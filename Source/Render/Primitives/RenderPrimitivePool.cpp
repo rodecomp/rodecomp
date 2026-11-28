@@ -3,10 +3,6 @@
 
 #include <new>
 
-// OFFSET: 0x00561A50
-// FUNCTION: fn_02167
-RenderPrimitivePool::~RenderPrimitivePool() = default;
-
 namespace {
 struct PrimitivePoolAccess : RenderPrimitivePool {
   // INLINED

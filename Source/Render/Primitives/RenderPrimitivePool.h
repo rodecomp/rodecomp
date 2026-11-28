@@ -20,7 +20,6 @@ public:
     this->m_current = this->m_commands.begin();
   }
 
-  ~RenderPrimitivePool();
   void Rewind();
 
 protected:
