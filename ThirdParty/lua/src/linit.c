@@ -27,6 +27,8 @@ static const luaL_Reg lualibs[] = {
 };
 
 
+// OFFSET: 0x0052E450
+// FUNCTION: fn_01418
 LUALIB_API void luaL_openlibs (lua_State *L) {
   const luaL_Reg *lib = lualibs;
   for (; lib->func; lib++) {

@@ -18,6 +18,8 @@
 #include "lzio.h"
 
 
+// OFFSET: 0x0053D8D0
+// FUNCTION: fn_01675
 int luaZ_fill (ZIO *z) {
   size_t size;
   lua_State *L = z->L;
@@ -45,6 +47,8 @@ int luaZ_lookahead (ZIO *z) {
 }
 
 
+// OFFSET: 0x0053D910
+// FUNCTION: fn_01676
 void luaZ_init (lua_State *L, ZIO *z, lua_Reader reader, void *data) {
   z->L = L;
   z->reader = reader;
