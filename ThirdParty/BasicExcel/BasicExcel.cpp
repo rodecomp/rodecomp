@@ -1405,6 +1405,8 @@ void CompoundFile::SaveHeader()
 }
 
 /*********************** Inaccessible BAT Functions ***************************/
+// OFFSET: 0x00C91810
+// FUNCTION: fn_20655
 void CompoundFile::LoadBAT()
 // PURPOSE: Load all block allocation table information for compound file.
 {
@@ -1547,6 +1549,8 @@ size_t CompoundFile::ReadData(size_t startIndex, char* data, bool isBig)
    }
 }
 
+// OFFSET: 0x00C9EBF0
+// FUNCTION: fn_20775
 size_t CompoundFile::WriteData(const char* data, size_t size, int startIndex, bool isBig)
 // PURPOSE: Write data to a property, starting from startIndex.
 // EXPLAIN: startIndex can be -2 if property initially has no data.
@@ -1866,6 +1870,8 @@ void CompoundFile::LinkBlocks(size_t from, size_t to, bool isBig)
    else sblocksIndices_[from] = to;
 }
 
+// OFFSET: 0x00C90190
+// FUNCTION: fn_20639
 void CompoundFile::FreeBlocks(vector<size_t>& indices, bool isBig)
 // PURPOSE: Delete blocks of data from compound file.
 // EXPLAIN: indices contains indices to blocks of data to be deleted.
@@ -2910,6 +2916,8 @@ Workbook::Workbook()
    bof_.lowestExcelVersion_ = 774;
 }
 
+// OFFSET: 0x00C96A90
+// FUNCTION: fn_20697
 size_t Workbook::Read(const char* data)
 {
    size_t bytesRead = 0;
@@ -4514,6 +4522,8 @@ size_t Worksheet::CellTable::RowBlock::DBCell::RecordSize()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C95750
+// FUNCTION: fn_20687
 size_t Worksheet::CellTable::RowBlock::Read(const char* data)
 {
    size_t bytesRead = 0;
@@ -4910,6 +4920,8 @@ BasicExcelWorksheet* BasicExcel::AddWorksheet(int sheetIndex)
 // Index starts from 0.
 // Worksheet is added to the last position if sheetIndex == -1.
 // Returns a pointer to the worksheet if successful, 0 if otherwise.
+// OFFSET: 0x00C8BFE0
+// FUNCTION: fn_20601
 BasicExcelWorksheet* BasicExcel::AddWorksheet(const char* name, int sheetIndex)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -4991,6 +5003,8 @@ BasicExcelWorksheet* BasicExcel::AddWorksheet(const wchar_t* name, int sheetInde
 // Delete an Excel worksheet at the given index.
 // Index starts from 0.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C8EFF0
+// FUNCTION: fn_20631
 bool BasicExcel::DeleteWorksheet(size_t sheetIndex)
 {
    if (sheetIndex<workbook_.boundSheets_.size())
