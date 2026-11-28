@@ -698,7 +698,7 @@ void UITextViewEX::SetText(std::string text) {
 
       attached = this->AddWords(segment.substr(offset, caret - offset), attached, 0, 0, 0);
       const std::size_t next = segment.find_first_of("^", caret + 1);
-      std::string colored = segment.substr(caret, next - caret + 7);
+      std::string colored(segment, caret, next - caret + 7);
       if (colored[0] == '^') {
         std::string color = colored.substr(1, 6);
         std::string words = colored.substr(7, colored.size() - 14);
