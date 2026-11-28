@@ -54,6 +54,8 @@ static void fileerror (lua_State *L, int arg, const char *filename) {
 #define tofilep(L)	((FILE **)luaL_checkudata(L, 1, LUA_FILEHANDLE))
 
 
+// OFFSET: 0x0052E490
+// FUNCTION: fn_01419
 static int io_type (lua_State *L) {
   void *ud;
   luaL_checkany(L, 1);
@@ -95,6 +97,7 @@ static FILE **newfile (lua_State *L) {
 /*
 ** function to (not) close the standard files stdin, stdout, and stderr
 */
+// OFFSET: 0x0052F320
 static int io_noclose (lua_State *L) {
   lua_pushnil(L);
   lua_pushliteral(L, "cannot close standard file");
@@ -105,6 +108,7 @@ static int io_noclose (lua_State *L) {
 /*
 ** function to close 'popen' files
 */
+// OFFSET: 0x0052F350
 static int io_pclose (lua_State *L) {
   FILE **p = tofilep(L);
   int ok = lua_pclose(L, *p);
@@ -116,6 +120,7 @@ static int io_pclose (lua_State *L) {
 /*
 ** function to close regular files
 */
+// OFFSET: 0x0052F2A0
 static int io_fclose (lua_State *L) {
   FILE **p = tofilep(L);
   int ok = (fclose(*p) == 0);
@@ -124,6 +129,7 @@ static int io_fclose (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052EE30
 static int aux_close (lua_State *L) {
   lua_getfenv(L, 1);
   lua_getfield(L, -1, "__close");
@@ -131,6 +137,8 @@ static int aux_close (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052E530
+// FUNCTION: fn_01420
 static int io_close (lua_State *L) {
   if (lua_isnone(L, 1))
     lua_rawgeti(L, LUA_ENVIRONINDEX, IO_OUTPUT);
@@ -139,6 +147,8 @@ static int io_close (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052E5B0
+// FUNCTION: fn_01421
 static int io_gc (lua_State *L) {
   FILE *f = *tofilep(L);
   /* ignore closed files */
@@ -148,6 +158,7 @@ static int io_gc (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052E600
 static int io_tostring (lua_State *L) {
   FILE *f = *tofilep(L);
   if (f == NULL)
@@ -158,6 +169,7 @@ static int io_tostring (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052E650
 static int io_open (lua_State *L) {
   const char *filename = luaL_checkstring(L, 1);
   const char *mode = luaL_optstring(L, 2, "r");
@@ -180,6 +192,7 @@ static int io_popen (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052E810
 static int io_tmpfile (lua_State *L) {
   FILE **pf = newfile(L);
   *pf = tmpfile();
@@ -197,6 +210,7 @@ static FILE *getiofile (lua_State *L, int findex) {
 }
 
 
+// OFFSET: 0x0052EEE0
 static int g_iofile (lua_State *L, int f, const char *mode) {
   if (!lua_isnoneornil(L, 1)) {
     const char *filename = lua_tostring(L, 1);
@@ -238,6 +252,7 @@ static void aux_lines (lua_State *L, int idx, int toclose) {
 }
 
 
+// OFFSET: 0x0052E8D0
 static int f_lines (lua_State *L) {
   tofile(L);  /* check that it's a valid file handle */
   aux_lines(L, 1, 0);
@@ -245,6 +260,7 @@ static int f_lines (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052E930
 static int io_lines (lua_State *L) {
   if (lua_isnoneornil(L, 1)) {  /* no arguments? */
     /* will iterate over default input */
@@ -288,6 +304,7 @@ static int test_eof (lua_State *L, FILE *f) {
 }
 
 
+// OFFSET: 0x0052F780
 static int read_line (lua_State *L, FILE *f) {
   luaL_Buffer b;
   luaL_buffinit(L, &b);
@@ -310,6 +327,7 @@ static int read_line (lua_State *L, FILE *f) {
 }
 
 
+// OFFSET: 0x0052F6B0
 static int read_chars (lua_State *L, FILE *f, size_t n) {
   size_t rlen;  /* how much to read */
   size_t nr;  /* number of chars actually read */
@@ -375,16 +393,19 @@ static int g_read (lua_State *L, FILE *f, int first) {
 }
 
 
+// OFFSET: 0x0052EA50
 static int io_read (lua_State *L) {
   return g_read(L, getiofile(L, IO_INPUT), 1);
 }
 
 
+// OFFSET: 0x0052EAA0
 static int f_read (lua_State *L) {
   return g_read(L, tofile(L), 2);
 }
 
 
+// OFFSET: 0x0052F3D0
 static int io_readline (lua_State *L) {
   FILE *f = *(FILE **)lua_touserdata(L, lua_upvalueindex(1));
   int sucess;
@@ -407,6 +428,7 @@ static int io_readline (lua_State *L) {
 /* }====================================================== */
 
 
+// OFFSET: 0x0052F1B0
 static int g_write (lua_State *L, FILE *f, int arg) {
   int nargs = lua_gettop(L) - 1;
   int status = 1;
@@ -426,6 +448,7 @@ static int g_write (lua_State *L, FILE *f, int arg) {
 }
 
 
+// OFFSET: 0x0052EAE0
 static int io_write (lua_State *L) {
   return g_write(L, getiofile(L, IO_OUTPUT), 1);
 }
@@ -436,6 +459,7 @@ static int f_write (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052EB70
 static int f_seek (lua_State *L) {
   static const int mode[] = {SEEK_SET, SEEK_CUR, SEEK_END};
   static const char *const modenames[] = {"set", "cur", "end", NULL};
@@ -452,6 +476,7 @@ static int f_seek (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052EC30
 static int f_setvbuf (lua_State *L) {
   static const int mode[] = {_IONBF, _IOFBF, _IOLBF};
   static const char *const modenames[] = {"no", "full", "line", NULL};
@@ -464,11 +489,13 @@ static int f_setvbuf (lua_State *L) {
 
 
 
+// OFFSET: 0x0052ECF0
 static int io_flush (lua_State *L) {
   return pushresult(L, fflush(getiofile(L, IO_OUTPUT)) == 0, NULL);
 }
 
 
+// OFFSET: 0x0052ED90
 static int f_flush (lua_State *L) {
   return pushresult(L, fflush(tofile(L)) == 0, NULL);
 }
@@ -531,6 +558,7 @@ static void newfenv (lua_State *L, lua_CFunction cls) {
 }
 
 
+// OFFSET: 0x0052F480
 LUALIB_API int luaopen_io (lua_State *L) {
   createmeta(L);
   /* create (private) environment (with fields IO_INPUT, IO_OUTPUT, __close) */
