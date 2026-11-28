@@ -133,6 +133,8 @@ static int getfield (lua_State *L, const char *key, int d) {
 }
 
 
+// OFFSET: 0x00532BA0
+// FUNCTION: fn_01531
 static int os_date (lua_State *L) {
   const char *s = luaL_optstring(L, 1, "%c");
   time_t t = luaL_opt(L, (time_t)luaL_checknumber, 2, time(NULL));
@@ -179,6 +181,8 @@ static int os_date (lua_State *L) {
 }
 
 
+// OFFSET: 0x00532E30
+// FUNCTION: fn_01532
 static int os_time (lua_State *L) {
   time_t t;
   if (lua_isnoneornil(L, 1))  /* called without args? */
