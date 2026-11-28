@@ -27,6 +27,8 @@ static bool containsControlCharacter( const char* str )
    }
    return false;
 }
+// OFFSET: 0x006E5810
+// FUNCTION: fn_06775
 static void uintToString( unsigned int value, 
                           char *&current )
 {
@@ -39,6 +41,8 @@ static void uintToString( unsigned int value,
    while ( value != 0 );
 }
 
+// OFFSET: 0x006E5FB0
+// FUNCTION: fn_06780
 std::string valueToString( Int value )
 {
    char buffer[32];
@@ -54,6 +58,8 @@ std::string valueToString( Int value )
 }
 
 
+// OFFSET: 0x006E6080
+// FUNCTION: fn_06781
 std::string valueToString( UInt value )
 {
    char buffer[32];
@@ -63,6 +69,8 @@ std::string valueToString( UInt value )
    return current;
 }
 
+// OFFSET: 0x006E6130
+// FUNCTION: fn_06782
 std::string valueToString( double value )
 {
    char buffer[32];
@@ -103,11 +111,15 @@ std::string valueToString( double value )
 }
 
 
+// OFFSET: 0x006E62A0
+// FUNCTION: fn_06783
 std::string valueToString( bool value )
 {
    return value ? "true" : "false";
 }
 
+// OFFSET: 0x006E58C0
+// FUNCTION: fn_06779
 std::string valueToQuotedString( const char *value )
 {
    // Not sure how to handle unicode...
@@ -194,6 +206,8 @@ FastWriter::enableYAMLCompatibility()
 }
 
 
+// OFFSET: 0x006E6340
+// FUNCTION: fn_06784
 std::string 
 FastWriter::write( const Value &root )
 {
@@ -204,6 +218,8 @@ FastWriter::write( const Value &root )
 }
 
 
+// OFFSET: 0x006E7450
+// FUNCTION: fn_06792
 void 
 FastWriter::writeValue( const Value &value )
 {
@@ -266,6 +282,8 @@ FastWriter::writeValue( const Value &value )
 // Class StyledWriter
 // //////////////////////////////////////////////////////////////////
 
+// OFFSET: 0x006E48D0
+// FUNCTION: fn_06762
 StyledWriter::StyledWriter()
    : rightMargin_( 74 )
    , indentSize_( 3 )
@@ -273,6 +291,8 @@ StyledWriter::StyledWriter()
 }
 
 
+// OFFSET: 0x006E6430
+// FUNCTION: fn_06785
 std::string 
 StyledWriter::write( const Value &root )
 {
@@ -287,67 +307,11 @@ StyledWriter::write( const Value &root )
 }
 
 
-void 
-StyledWriter::writeValue( const Value &value )
-{
-   switch ( value.type() )
-   {
-   case nullValue:
-      pushValue( "null" );
-      break;
-   case intValue:
-      pushValue( valueToString( value.asInt() ) );
-      break;
-   case uintValue:
-      pushValue( valueToString( value.asUInt() ) );
-      break;
-   case realValue:
-      pushValue( valueToString( value.asDouble() ) );
-      break;
-   case stringValue:
-      pushValue( valueToQuotedString( value.asCString() ) );
-      break;
-   case booleanValue:
-      pushValue( valueToString( value.asBool() ) );
-      break;
-   case arrayValue:
-      writeArrayValue( value);
-      break;
-   case objectValue:
-      {
-         Value::Members members( value.getMemberNames() );
-         if ( members.empty() )
-            pushValue( "{}" );
-         else
-         {
-            writeWithIndent( "{" );
-            indent();
-            Value::Members::iterator it = members.begin();
-            while ( true )
-            {
-               const std::string &name = *it;
-               const Value &childValue = value[name];
-               writeCommentBeforeValue( childValue );
-               writeWithIndent( valueToQuotedString( name.c_str() ) );
-               document_ += " : ";
-               writeValue( childValue );
-               if ( ++it == members.end() )
-               {
-                  writeCommentAfterValueOnSameLine( childValue );
-                  break;
-               }
-               document_ += ",";
-               writeCommentAfterValueOnSameLine( childValue );
-            }
-            unindent();
-            writeWithIndent( "}" );
-         }
-      }
-      break;
-   }
-}
+// OFFSET: 0x006E7B70
 
 
+// OFFSET: 0x006E6A20
+// FUNCTION: fn_06787
 void 
 StyledWriter::writeArrayValue( const Value &value )
 {
@@ -401,37 +365,11 @@ StyledWriter::writeArrayValue( const Value &value )
 }
 
 
-bool 
-StyledWriter::isMultineArray( const Value &value )
-{
-   int size = value.size();
-   bool isMultiLine = size*3 >= rightMargin_ ;
-   childValues_.clear();
-   for ( int index =0; index < size  &&  !isMultiLine; ++index )
-   {
-      const Value &childValue = value[index];
-      isMultiLine = isMultiLine  ||
-                     ( (childValue.isArray()  ||  childValue.isObject())  &&  
-                        childValue.size() > 0 );
-   }
-   if ( !isMultiLine ) // check if line length > max line length
-   {
-      childValues_.reserve( size );
-      addChildValues_ = true;
-      int lineLength = 4 + (size-1)*2; // '[ ' + ', '*n + ' ]'
-      for ( int index =0; index < size  &&  !isMultiLine; ++index )
-      {
-         writeValue( value[index] );
-         lineLength += int( childValues_[index].length() );
-         isMultiLine = isMultiLine  &&  hasCommentForValue( value[index] );
-      }
-      addChildValues_ = false;
-      isMultiLine = isMultiLine  ||  lineLength >= rightMargin_;
-   }
-   return isMultiLine;
-}
+// OFFSET: 0x006E4FC0
 
 
+// OFFSET: 0x006E57B0
+// FUNCTION: fn_06774
 void 
 StyledWriter::pushValue( const std::string &value )
 {
@@ -457,6 +395,8 @@ StyledWriter::writeIndent()
 }
 
 
+// OFFSET: 0x006E7FF0
+// FUNCTION: fn_06796
 void 
 StyledWriter::writeWithIndent( const std::string &value )
 {
@@ -465,6 +405,8 @@ StyledWriter::writeWithIndent( const std::string &value )
 }
 
 
+// OFFSET: 0x006E4E10
+// FUNCTION: fn_06769
 void 
 StyledWriter::indent()
 {
@@ -472,6 +414,8 @@ StyledWriter::indent()
 }
 
 
+// OFFSET: 0x006E5880
+// FUNCTION: fn_06777
 void 
 StyledWriter::unindent()
 {
@@ -480,6 +424,8 @@ StyledWriter::unindent()
 }
 
 
+// OFFSET: 0x006E7310
+// FUNCTION: fn_06791
 void 
 StyledWriter::writeCommentBeforeValue( const Value &root )
 {
@@ -563,6 +509,8 @@ StyledStreamWriter::write( std::ostream &out, const Value &root )
 }
 
 
+// OFFSET: 0x006E7700
+// FUNCTION: fn_06793
 void 
 StyledStreamWriter::writeValue( const Value &value )
 {
@@ -624,6 +572,8 @@ StyledStreamWriter::writeValue( const Value &value )
 }
 
 
+// OFFSET: 0x006E64E0
+// FUNCTION: fn_06786
 void 
 StyledStreamWriter::writeArrayValue( const Value &value )
 {
@@ -708,6 +658,8 @@ StyledStreamWriter::isMultineArray( const Value &value )
 }
 
 
+// OFFSET: 0x006E5750
+// FUNCTION: fn_06773
 void 
 StyledStreamWriter::pushValue( const std::string &value )
 {
@@ -737,6 +689,8 @@ StyledStreamWriter::writeIndent()
 }
 
 
+// OFFSET: 0x006E7FA0
+// FUNCTION: fn_06795
 void 
 StyledStreamWriter::writeWithIndent( const std::string &value )
 {
@@ -752,6 +706,8 @@ StyledStreamWriter::indent()
 }
 
 
+// OFFSET: 0x006E5850
+// FUNCTION: fn_06776
 void 
 StyledStreamWriter::unindent()
 {
@@ -760,6 +716,8 @@ StyledStreamWriter::unindent()
 }
 
 
+// OFFSET: 0x006E7240
+// FUNCTION: fn_06790
 void 
 StyledStreamWriter::writeCommentBeforeValue( const Value &root )
 {
