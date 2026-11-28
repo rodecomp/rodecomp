@@ -167,6 +167,7 @@ std::string XmlNode::DecodeEntity(const char* begin, const char* end) {
 
 // OFFSET: 0x00AFAA50
 // FUNCTION: fn_18300
+// VIRTUALIZED: 2022-03-31 0x00507D70
 char* XmlDocument::TerminateName(char* begin, char* end) {
   char* cursor = begin;
   while (cursor != end && *cursor != ' ' && *cursor != '\t' && *cursor != '>' && *cursor != '/') {
