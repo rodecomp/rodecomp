@@ -238,6 +238,7 @@ static const char *classend (MatchState *ms, const char *p) {
 
 
 // OFFSET: 0x00537E20
+// FUNCTION: fn_01603
 static int match_class (int c, int cl) {
   int res;
   switch (tolower(cl)) {
