@@ -575,6 +575,8 @@ png_create_write_struct_2,(png_const_charp user_png_ver, png_voidp error_ptr,
  * have called png_set_interlace_handling(), you will have to
  * "write" the image seven times.
  */
+// OFFSET: 0x00E7DF80
+// FUNCTION: fn_47627
 void PNGAPI
 png_write_rows(png_structrp png_ptr, png_bytepp row,
     png_uint_32 num_rows)
