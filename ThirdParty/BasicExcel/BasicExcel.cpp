@@ -4,6 +4,14 @@ using namespace std;
 
 namespace YCompoundFiles
 {
+
+// OFFSET: 0x00C7F5B0
+// FUNCTION: fn_20435
+template<> void LittleEndian::ReadString<char>(const char* buffer, char* str, int pos, int bytes)
+{
+    for (size_t i = 0; i < (size_t)bytes; ++i) Read(buffer, str[i], pos+i*sizeof(char));
+}
+
 /********************************** Start of Class Block *************************************/
 // PURPOSE: Manage a file by treating it as blocks of data of a certain size.
 Block::Block() : filename_(0), blockSize_(512), indexEnd_(0), fileSize_(0)
@@ -3826,6 +3834,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::Write(char* da
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::DataSize() {return (dataSize_ = 12 + formula_.size());}
+// OFFSET: 0x00C978F0
+// FUNCTION: fn_20703
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -4224,6 +4234,8 @@ size_t Worksheet::CellTable::RowBlock::DBCell::Write(char* data)
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::DBCell::DataSize() {return (dataSize_ = 4+offsets_.size()*2);}
+// OFFSET: 0x00C97BE0
+// FUNCTION: fn_20707
 size_t Worksheet::CellTable::RowBlock::DBCell::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -4557,6 +4569,8 @@ size_t BasicExcel::GetTotalWorkSheets()
 // Get a pointer to an Excel worksheet at the given index.
 // Index starts from 0.
 // Returns 0 if index is invalid.
+// OFFSET: 0x00C90EE0
+// FUNCTION: fn_20648
 BasicExcelWorksheet* BasicExcel::GetWorksheet(size_t sheetIndex)
 {
    return &(yesheets_[sheetIndex]);
@@ -5762,6 +5776,8 @@ int BasicExcelCell::GetInteger() const
 
 // Get a double value.
 // Returns 0.0 if cell does not contain a double.
+// OFFSET: 0x00C909D0
+// FUNCTION: fn_20641
 double BasicExcelCell::GetDouble() const
 {
    double val;
