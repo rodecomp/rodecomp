@@ -98,6 +98,7 @@ static FILE **newfile (lua_State *L) {
 ** function to (not) close the standard files stdin, stdout, and stderr
 */
 // OFFSET: 0x0052F320
+// FUNCTION: fn_01446
 static int io_noclose (lua_State *L) {
   lua_pushnil(L);
   lua_pushliteral(L, "cannot close standard file");
@@ -121,6 +122,7 @@ static int io_pclose (lua_State *L) {
 ** function to close regular files
 */
 // OFFSET: 0x0052F2A0
+// FUNCTION: fn_01445
 static int io_fclose (lua_State *L) {
   FILE **p = tofilep(L);
   int ok = (fclose(*p) == 0);
@@ -215,6 +217,7 @@ static FILE *getiofile (lua_State *L, int findex) {
 
 
 // OFFSET: 0x0052EEE0
+// FUNCTION: fn_01442
 static int g_iofile (lua_State *L, int f, const char *mode) {
   if (!lua_isnoneornil(L, 1)) {
     const char *filename = lua_tostring(L, 1);
@@ -311,6 +314,7 @@ static int test_eof (lua_State *L, FILE *f) {
 
 
 // OFFSET: 0x0052F780
+// FUNCTION: fn_01451
 static int read_line (lua_State *L, FILE *f) {
   luaL_Buffer b;
   luaL_buffinit(L, &b);
@@ -334,6 +338,7 @@ static int read_line (lua_State *L, FILE *f) {
 
 
 // OFFSET: 0x0052F6B0
+// FUNCTION: fn_01450
 static int read_chars (lua_State *L, FILE *f, size_t n) {
   size_t rlen;  /* how much to read */
   size_t nr;  /* number of chars actually read */
@@ -414,6 +419,7 @@ static int f_read (lua_State *L) {
 
 
 // OFFSET: 0x0052F3D0
+// FUNCTION: fn_01448
 static int io_readline (lua_State *L) {
   FILE *f = *(FILE **)lua_touserdata(L, lua_upvalueindex(1));
   int sucess;
@@ -437,6 +443,7 @@ static int io_readline (lua_State *L) {
 
 
 // OFFSET: 0x0052F1B0
+// FUNCTION: fn_01444
 static int g_write (lua_State *L, FILE *f, int arg) {
   int nargs = lua_gettop(L) - 1;
   int status = 1;
@@ -572,6 +579,7 @@ static void newfenv (lua_State *L, lua_CFunction cls) {
 
 
 // OFFSET: 0x0052F480
+// FUNCTION: fn_01449
 LUALIB_API int luaopen_io (lua_State *L) {
   createmeta(L);
   /* create (private) environment (with fields IO_INPUT, IO_OUTPUT, __close) */
