@@ -4278,6 +4278,8 @@ size_t Worksheet::CellTable::RowBlock::Row::Write(char* data)
 Worksheet::CellTable::RowBlock::CellBlock::CellBlock() :
    type_(-1), normalType_(true) {};
 // OFFSET: 0x00C89190
+// FUNCTION: fn_20552
+Worksheet::CellTable::RowBlock::CellBlock::~CellBlock() {};
 size_t Worksheet::CellTable::RowBlock::CellBlock::Read(const char* data)
 {
    size_t bytesRead = 0;
