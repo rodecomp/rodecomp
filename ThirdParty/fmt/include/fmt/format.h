@@ -1681,6 +1681,12 @@ FMT_NOINLINE FMT_CONSTEXPR auto fill(OutputIt it, size_t n,
 // width: output display width in (terminal) column positions.
 // OFFSET: 0x00586CD0
 // FUNCTION: fn_02709
+// OFFSET: 0x00586E30
+// FUNCTION: fn_02710
+// OFFSET: 0x00586FA0
+// FUNCTION: fn_02711
+// OFFSET: 0x00587120
+// FUNCTION: fn_02712
 template <align::type align = align::left, typename OutputIt, typename Char,
           typename F>
 FMT_CONSTEXPR auto write_padded(OutputIt out,
@@ -1701,9 +1707,6 @@ FMT_CONSTEXPR auto write_padded(OutputIt out,
   return base_iterator(out, it);
 }
 
-// OFFSET: 0x00586E30
-// OFFSET: 0x00586FA0
-// OFFSET: 0x00587120
 template <align::type align = align::left, typename OutputIt, typename Char,
           typename F>
 constexpr auto write_padded(OutputIt out, const basic_format_specs<Char>& specs,

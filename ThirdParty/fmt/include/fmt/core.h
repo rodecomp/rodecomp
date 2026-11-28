@@ -924,6 +924,7 @@ template <typename T> class buffer {
   }
 
   // OFFSET: 0x00590120
+  // FUNCTION: fn_02824
   FMT_CONSTEXPR20 void push_back(const T& value) {
     try_reserve(size_ + 1);
     ptr_[size_++] = value;
