@@ -1126,6 +1126,8 @@ png_colorspace_check_gamma(png_const_structrp png_ptr,
    return 1;
 }
 
+// OFFSET: 0x00E6E6A0
+// FUNCTION: fn_25094
 void /* PRIVATE */
 png_colorspace_set_gamma(png_const_structrp png_ptr,
     png_colorspacerp colorspace, png_fixed_point gAMA)
@@ -1181,6 +1183,8 @@ png_colorspace_set_gamma(png_const_structrp png_ptr,
    png_chunk_report(png_ptr, errmsg, PNG_CHUNK_WRITE_ERROR);
 }
 
+// OFFSET: 0x00E6EAD0
+// FUNCTION: fn_25099
 void /* PRIVATE */
 png_colorspace_sync_info(png_const_structrp png_ptr, png_inforp info_ptr)
 {
@@ -1227,6 +1231,8 @@ png_colorspace_sync_info(png_const_structrp png_ptr, png_inforp info_ptr)
 }
 
 #ifdef PNG_READ_SUPPORTED
+// OFFSET: 0x00E6EA70
+// FUNCTION: fn_25098
 void /* PRIVATE */
 png_colorspace_sync(png_const_structrp png_ptr, png_inforp info_ptr)
 {
@@ -1732,6 +1738,8 @@ png_colorspace_set_xy_and_XYZ(png_const_structrp png_ptr,
    return 2; /* ok and changed */
 }
 
+// OFFSET: 0x00E6E5A0
+// FUNCTION: fn_25092
 int /* PRIVATE */
 png_colorspace_set_chromaticities(png_const_structrp png_ptr,
     png_colorspacerp colorspace, const png_xy *xy, int preferred)
@@ -1769,6 +1777,8 @@ png_colorspace_set_chromaticities(png_const_structrp png_ptr,
    return 0; /* failed */
 }
 
+// OFFSET: 0x00E6E610
+// FUNCTION: fn_25093
 int /* PRIVATE */
 png_colorspace_set_endpoints(png_const_structrp png_ptr,
     png_colorspacerp colorspace, const png_XYZ *XYZ_in, int preferred)
