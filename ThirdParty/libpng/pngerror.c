@@ -216,6 +216,8 @@ png_format_number(png_const_charp start, png_charp end, int format,
  * you should supply a replacement warning function and use
  * png_set_error_fn() to replace the warning function at run-time.
  */
+// OFFSET: 0x00E752E0
+// FUNCTION: fn_25193
 void PNGAPI
 png_warning(png_const_structrp png_ptr, png_const_charp warning_message)
 {
