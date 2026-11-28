@@ -2235,6 +2235,8 @@ void CompoundFile::InsertPropertyTree(CompoundFile::PropertyTree* parentTree,
 // PROMISE: The property will be added as the parent tree's child and the parent's
 // PROMISE: child property and all the its children previous property and next property
 // PROMISE: will be readjusted to accomodate the next property.
+// OFFSET: 0x00C91400
+// FUNCTION: fn_20652
 {
    PropertyTree* tree = new PropertyTree;
    tree->parent_ = parentTree;
