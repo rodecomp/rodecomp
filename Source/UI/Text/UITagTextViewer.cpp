@@ -17,6 +17,10 @@ UITagTextViewer::UITagTextViewer()
       m_outlineColor(0xFFFFFF), m_horizontalAlign(TEXT_ALIGN_LEFT), m_verticalAlign(TEXT_ALIGN_TOP), m_cursorY(0), m_offsetY(m_topMargin) {
 }
 
+// OFFSET: 0x0083E4C0
+// FUNCTION: fn_47635
+TagTextViewer::UIScroll::~UIScroll() = default;
+
 // OFFSET: 0x0083E740
 // FUNCTION: fn_10520
 void TagTextViewer::UIScroll::StorePosition(UIWindow* child) {
