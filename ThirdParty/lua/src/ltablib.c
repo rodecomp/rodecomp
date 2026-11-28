@@ -19,6 +19,8 @@
 #define aux_getn(L,n)	(luaL_checktype(L, n, LUA_TTABLE), luaL_getn(L, n))
 
 
+// OFFSET: 0x00539430
+// FUNCTION: fn_01629
 static int foreachi (lua_State *L) {
   int i;
   int n = aux_getn(L, 1);
@@ -36,6 +38,8 @@ static int foreachi (lua_State *L) {
 }
 
 
+// OFFSET: 0x005394C0
+// FUNCTION: fn_01630
 static int foreach (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
   luaL_checktype(L, 2, LUA_TFUNCTION);
@@ -53,6 +57,8 @@ static int foreach (lua_State *L) {
 }
 
 
+// OFFSET: 0x00539550
+// FUNCTION: fn_01631
 static int maxn (lua_State *L) {
   lua_Number max = 0;
   luaL_checktype(L, 1, LUA_TTABLE);
@@ -69,6 +75,8 @@ static int maxn (lua_State *L) {
 }
 
 
+// OFFSET: 0x005395F0
+// FUNCTION: fn_01632
 static int getn (lua_State *L) {
   lua_pushinteger(L, aux_getn(L, 1));
   return 1;
@@ -87,6 +95,8 @@ static int setn (lua_State *L) {
 }
 
 
+// OFFSET: 0x00539650
+// FUNCTION: fn_01634
 static int tinsert (lua_State *L) {
   int e = aux_getn(L, 1) + 1;  /* first empty element */
   int pos;  /* where to insert new element */
@@ -115,6 +125,8 @@ static int tinsert (lua_State *L) {
 }
 
 
+// OFFSET: 0x00539700
+// FUNCTION: fn_01635
 static int tremove (lua_State *L) {
   int e = aux_getn(L, 1);
   int pos = luaL_optint(L, 2, e);
@@ -141,6 +153,8 @@ static void addfield (lua_State *L, luaL_Buffer *b, int i) {
 }
 
 
+// OFFSET: 0x00539790
+// FUNCTION: fn_01636
 static int tconcat (lua_State *L) {
   luaL_Buffer b;
   size_t lsep;
