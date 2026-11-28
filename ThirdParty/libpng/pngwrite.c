@@ -607,7 +607,7 @@ png_write_rows(png_structrp png_ptr, png_bytepp row,
  */
 // OFFSET: 0x00E7D380
 // FUNCTION: fn_25287
-void PNGAPI
+__declspec(noinline) void PNGAPI
 png_write_image(png_structrp png_ptr, png_bytepp image)
 {
    png_uint_32 i; /* row index */
@@ -706,7 +706,7 @@ png_do_write_intrapixel(png_row_infop row_info, png_bytep row)
 #endif /* MNG_FEATURES */
 
 /* Called by user to write a row of image data */
-void PNGAPI
+__declspec(noinline) void PNGAPI
 png_write_row(png_structrp png_ptr, png_const_bytep row)
 {
    /* 1.5.6: moved from png_struct to be a local structure: */
