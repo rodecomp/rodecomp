@@ -311,6 +311,8 @@ Value::Value( ValueType type )
 }
 
 
+// OFFSET: 0x006E0280
+// FUNCTION: fn_06674
 Value::Value( Int value )
    : type_( intValue )
    , comments_( 0 )
@@ -322,6 +324,8 @@ Value::Value( Int value )
 }
 
 
+// OFFSET: 0x006E02A0
+// FUNCTION: fn_06675
 Value::Value( UInt value )
    : type_( uintValue )
    , comments_( 0 )
@@ -332,6 +336,8 @@ Value::Value( UInt value )
    value_.uint_ = value;
 }
 
+// OFFSET: 0x006E02C0
+// FUNCTION: fn_06676
 Value::Value( double value )
    : type_( realValue )
    , comments_( 0 )
@@ -342,6 +348,8 @@ Value::Value( double value )
    value_.real_ = value;
 }
 
+// OFFSET: 0x006E0320
+// FUNCTION: fn_06677
 Value::Value( const char *value )
    : type_( stringValue )
    , allocated_( true )
@@ -406,6 +414,8 @@ Value::Value( const CppTL::ConstString &value )
 }
 # endif
 
+// OFFSET: 0x006E0450
+// FUNCTION: fn_06679
 Value::Value( bool value )
    : type_( booleanValue )
    , comments_( 0 )
