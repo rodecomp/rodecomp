@@ -192,7 +192,10 @@ int CGGHash::VerifyHash(const wchar_t* name, DWORD hash) {
     return 1;
   }
   const GGHashEntry* entries = reinterpret_cast<const GGHashEntry*>(&table[count + 1]);
-  return FindEntry(entries, count, nameCrc, nameHash) != nullptr ? 0 : 2;
+  if (FindEntry(entries, count, nameCrc, nameHash) == nullptr) {
+    return 2;
+  }
+  return 0;
 }
 
 // OFFSET: 0x00401870
