@@ -20,6 +20,8 @@
  * with unsigned numbers for convenience, although one supported
  * ancillary chunk uses signed (two's complement) numbers.
  */
+// OFFSET: 0x00E7EC50
+// FUNCTION: fn_25311
 void PNGAPI
 png_save_uint_32(png_bytep buf, png_uint_32 i)
 {
@@ -123,44 +125,10 @@ png_write_chunk_start(png_structrp png_ptr, png_const_bytep chunk_string,
  * sum of the lengths from these calls *must* add up to the total_length
  * given to png_write_chunk_header().
  */
-void PNGAPI
-png_write_chunk_data(png_structrp png_ptr, png_const_bytep data, size_t length)
-{
-   /* Write the data, and run the CRC over it */
-   if (png_ptr == NULL)
-      return;
-
-   if (data != NULL && length > 0)
-   {
-      png_write_data(png_ptr, data, length);
-
-      /* Update the CRC after writing the data,
-       * in case the user I/O routine alters it.
-       */
-      png_calculate_crc(png_ptr, data, length);
-   }
-}
+// OFFSET: 0x00E7FCB0
 
 /* Finish a chunk started with png_write_chunk_header(). */
-void PNGAPI
-png_write_chunk_end(png_structrp png_ptr)
-{
-   png_byte buf[4];
-
-   if (png_ptr == NULL) return;
-
-#ifdef PNG_IO_STATE_SUPPORTED
-   /* Inform the I/O callback that the chunk CRC is being written.
-    * PNG_IO_CHUNK_CRC requires a single I/O function call.
-    */
-   png_ptr->io_state = PNG_IO_WRITING | PNG_IO_CHUNK_CRC;
-#endif
-
-   /* Write the crc in a single operation */
-   png_save_uint_32(buf, png_ptr->crc);
-
-   png_write_data(png_ptr, buf, 4);
-}
+// OFFSET: 0x00E7FCF0
 
 /* Write a PNG chunk all at once.  The type is an array of ASCII characters
  * representing the chunk name.  The array must be at least 4 bytes in
@@ -188,6 +156,8 @@ png_write_complete_chunk(png_structrp png_ptr, png_uint_32 chunk_name,
 }
 
 /* This is the API that calls the internal function above. */
+// OFFSET: 0x00E7FC80
+// FUNCTION: fn_25327
 void PNGAPI
 png_write_chunk(png_structrp png_ptr, png_const_bytep chunk_string,
     png_const_bytep data, size_t length)
@@ -435,6 +405,8 @@ png_deflate_claim(png_structrp png_ptr, png_uint_32 owner,
 }
 
 /* Clean up (or trim) a linked list of compression buffers. */
+// OFFSET: 0x00E7EAA0
+// FUNCTION: fn_25308
 void /* PRIVATE */
 png_free_buffer_list(png_structrp png_ptr, png_compression_bufferp *listp)
 {
@@ -474,6 +446,8 @@ typedef struct
    png_byte             output[1024]; /* First block of output */
 } compression_state;
 
+// OFFSET: 0x00E7F6A0
+// FUNCTION: fn_25321
 static void
 png_text_compress_init(compression_state *comp, png_const_bytep input,
     png_alloc_size_t input_len)
@@ -1069,6 +1043,8 @@ png_compress_IDAT(png_structrp png_ptr, png_const_bytep input,
 }
 
 /* Write an IEND chunk */
+// OFFSET: 0x00E7F6C0
+// FUNCTION: fn_25322
 void /* PRIVATE */
 png_write_IEND(png_structrp png_ptr)
 {
@@ -1080,6 +1056,8 @@ png_write_IEND(png_structrp png_ptr)
 
 #ifdef PNG_WRITE_gAMA_SUPPORTED
 /* Write a gAMA chunk */
+// OFFSET: 0x00E802C0
+// FUNCTION: fn_25337
 void /* PRIVATE */
 png_write_gAMA_fixed(png_structrp png_ptr, png_fixed_point file_gamma)
 {
