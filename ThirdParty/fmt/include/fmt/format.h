@@ -556,6 +556,10 @@ constexpr auto base_iterator(Iterator, Iterator it) -> Iterator {
 
 // <algorithm> is spectacularly slow to compile in C++20 so use a simple fill_n
 // instead (#1998).
+// OFFSET: 0x0057FC20
+// FUNCTION: fn_02645
+// OFFSET: 0x0057FC70
+// FUNCTION: fn_02646
 template <typename OutputIt, typename Size, typename T>
 FMT_CONSTEXPR auto fill_n(OutputIt out, Size count, const T& value)
     -> OutputIt {
@@ -600,6 +604,8 @@ FMT_CONSTEXPR FMT_NOINLINE auto copy_str_noinline(InputIt begin, InputIt end,
  * occurs, this pointer will be a guess that depends on the particular
  * error, but it will always advance at least one byte.
  */
+// OFFSET: 0x00591120
+// FUNCTION: fn_02836
 FMT_CONSTEXPR inline auto utf8_decode(const char* s, uint32_t* c, int* e)
     -> const char* {
   constexpr const int masks[] = {0x00, 0x7f, 0x1f, 0x0f, 0x07};
@@ -640,6 +646,8 @@ constexpr uint32_t invalid_code_point = ~uint32_t();
 
 // Invokes f(cp, sv) for every code point cp in s with sv being the string view
 // corresponding to the code point. cp is invalid_code_point on error.
+// OFFSET: 0x0057FD50
+// FUNCTION: fn_02647
 template <typename F>
 FMT_CONSTEXPR void for_each_codepoint(string_view s, F f) {
   auto decode = [f](const char* buf_ptr, const char* ptr) {
@@ -767,6 +775,8 @@ using is_double_double = bool_constant<std::numeric_limits<T>::digits == 106>;
 #  define FMT_USE_FULL_CACHE_DRAGONBOX 0
 #endif
 
+// OFFSET: 0x0057E160
+// FUNCTION: fn_02631
 template <typename T>
 template <typename U>
 void buffer<T>::append(const U* begin, const U* end) {
@@ -894,6 +904,8 @@ class basic_memory_buffer final : public detail::buffer<T> {
     Resizes the buffer to contain *count* elements. If T is a POD type new
     elements may not be initialized.
    */
+  // OFFSET: 0x00591000
+  // FUNCTION: fn_02833
   FMT_CONSTEXPR20 void resize(size_t count) { this->try_resize(count); }
 
   /** Increases the buffer capacity to *new_capacity*. */
@@ -907,6 +919,14 @@ class basic_memory_buffer final : public detail::buffer<T> {
   }
 };
 
+// OFFSET: 0x0058F270
+// FUNCTION: fn_02811
+// OFFSET: 0x0058F330
+// FUNCTION: fn_02812
+// OFFSET: 0x0058F420
+// FUNCTION: fn_02813
+// OFFSET: 0x0058F510
+// FUNCTION: fn_02814
 template <typename T, size_t SIZE, typename Allocator>
 FMT_CONSTEXPR20 void basic_memory_buffer<T, SIZE, Allocator>::grow(
     size_t size) {
@@ -948,6 +968,8 @@ FMT_API void print(std::FILE*, string_view);
 FMT_CLASS_API
 class FMT_API format_error : public std::runtime_error {
  public:
+  // OFFSET: 0x00587B70
+  // FUNCTION: fn_02719
   explicit format_error(const char* message) : std::runtime_error(message) {}
   explicit format_error(const std::string& message)
       : std::runtime_error(message) {}
@@ -1090,6 +1112,8 @@ inline auto do_count_digits(uint64_t n) -> int {
 
 // Returns the number of decimal digits in n. Leading zeros are not counted
 // except for n == 0 in which case count_digits returns 1.
+// OFFSET: 0x0058CAF0
+// FUNCTION: fn_02780
 FMT_CONSTEXPR20 inline auto count_digits(uint64_t n) -> int {
 #ifdef FMT_BUILTIN_CLZLL
   if (!is_constant_evaluated()) {
@@ -1164,6 +1188,8 @@ template <typename Char> struct thousands_sep_result {
 
 template <typename Char>
 FMT_API auto thousands_sep_impl(locale_ref loc) -> thousands_sep_result<Char>;
+// OFFSET: 0x00581FC0
+// FUNCTION: fn_02669
 template <typename Char>
 inline auto thousands_sep(locale_ref loc) -> thousands_sep_result<Char> {
   auto result = thousands_sep_impl<char>(loc);
@@ -1176,6 +1202,8 @@ inline auto thousands_sep(locale_ref loc) -> thousands_sep_result<wchar_t> {
 
 template <typename Char>
 FMT_API auto decimal_point_impl(locale_ref loc) -> Char;
+// OFFSET: 0x0057E660
+// FUNCTION: fn_02637
 template <typename Char> inline auto decimal_point(locale_ref loc) -> Char {
   return Char(decimal_point_impl<char>(loc));
 }
@@ -1210,6 +1238,10 @@ template <typename Iterator> struct format_decimal_result {
 // Formats a decimal unsigned integer value writing into out pointing to a
 // buffer of specified size. The caller must ensure that the buffer is large
 // enough.
+// OFFSET: 0x00580060
+// FUNCTION: fn_02648
+// OFFSET: 0x005800C0
+// FUNCTION: fn_02649
 template <typename Char, typename UInt>
 FMT_CONSTEXPR20 auto format_decimal(Char* out, UInt value, int size)
     -> format_decimal_result<Char*> {
@@ -1257,6 +1289,8 @@ FMT_CONSTEXPR auto format_uint(Char* buffer, UInt value, int num_digits,
   return end;
 }
 
+// OFFSET: 0x00580740
+// FUNCTION: fn_02652
 template <unsigned BASE_BITS, typename Char, typename It, typename UInt>
 inline auto format_uint(It out, UInt value, int num_digits, bool upper = false)
     -> It {
@@ -1365,6 +1399,8 @@ template <typename Float> constexpr auto exponent_bias() -> int {
 }
 
 // Writes the exponent exp in the form "[+-]d{2,3}" to buffer.
+// OFFSET: 0x00585650
+// FUNCTION: fn_02695
 template <typename Char, typename It>
 FMT_CONSTEXPR auto write_exponent(int exp, It it) -> It {
   FMT_ASSERT(-10000 < exp && exp < 10000, "exponent out of range");
@@ -1510,10 +1546,6 @@ template <typename T = void> struct basic_data {
       0x9e19db92b4e31ba9, 0xeb96bf6ebadf77d9, 0xaf87023b9bf0ee6b,
   };
 
-#if FMT_GCC_VERSION && FMT_GCC_VERSION < 409
-#  pragma GCC diagnostic push
-#  pragma GCC diagnostic ignored "-Wnarrowing"
-#endif
   // Binary exponents of pow(10, k), for k = -348, -340, ..., 340, corresponding
   // to significands above.
   static constexpr int16_t pow10_exponents[87] = {
@@ -1525,10 +1557,6 @@ template <typename T = void> struct basic_data {
       242,   269,   295,   322,   348,   375,   402,   428,   455,   481,  508,
       534,   561,   588,   614,   641,   667,   694,   720,   747,   774,  800,
       827,   853,   880,   907,   933,   960,   986,   1013,  1039,  1066};
-#if FMT_GCC_VERSION && FMT_GCC_VERSION < 409
-#  pragma GCC diagnostic pop
-#endif
-
   static constexpr uint64_t power_of_10_64[20] = {
       1, FMT_POWERS_OF_10(1ULL), FMT_POWERS_OF_10(1000000000ULL),
       10000000000000000000ULL};
@@ -1575,6 +1603,8 @@ FMT_API auto fmt_snprintf(char* buf, size_t size, const char* fmt, ...) -> int;
 #endif  // _MSC_VER
 
 // Formats a floating-point number with snprintf using the hexfloat format.
+// OFFSET: 0x00581C40
+// FUNCTION: fn_02666
 template <typename T>
 auto snprintf_float(T value, int precision, float_specs specs,
                     buffer<char>& buf) -> int {
@@ -1633,6 +1663,8 @@ constexpr auto convert_float(T value) -> convert_float_result<T> {
   return static_cast<convert_float_result<T>>(value);
 }
 
+// OFFSET: 0x0057FBC0
+// FUNCTION: fn_02644
 template <typename OutputIt, typename Char>
 FMT_NOINLINE FMT_CONSTEXPR auto fill(OutputIt it, size_t n,
                                      const fill_t<Char>& fill) -> OutputIt {
@@ -1647,6 +1679,8 @@ FMT_NOINLINE FMT_CONSTEXPR auto fill(OutputIt it, size_t n,
 // Writes the output of f, padded according to format specifications in specs.
 // size: output size in code units.
 // width: output display width in (terminal) column positions.
+// OFFSET: 0x00586CD0
+// FUNCTION: fn_02709
 template <align::type align = align::left, typename OutputIt, typename Char,
           typename F>
 FMT_CONSTEXPR auto write_padded(OutputIt out,
@@ -1667,6 +1701,9 @@ FMT_CONSTEXPR auto write_padded(OutputIt out,
   return base_iterator(out, it);
 }
 
+// OFFSET: 0x00586E30
+// OFFSET: 0x00586FA0
+// OFFSET: 0x00587120
 template <align::type align = align::left, typename OutputIt, typename Char,
           typename F>
 constexpr auto write_padded(OutputIt out, const basic_format_specs<Char>& specs,
@@ -1674,6 +1711,8 @@ constexpr auto write_padded(OutputIt out, const basic_format_specs<Char>& specs,
   return write_padded<align>(out, specs, size, size, f);
 }
 
+// OFFSET: 0x00584DC0
+// FUNCTION: fn_02691
 template <align::type align = align::left, typename Char, typename OutputIt>
 FMT_CONSTEXPR auto write_bytes(OutputIt out, string_view bytes,
                                const basic_format_specs<Char>& specs)
@@ -1685,6 +1724,8 @@ FMT_CONSTEXPR auto write_bytes(OutputIt out, string_view bytes,
       });
 }
 
+// OFFSET: 0x00587260
+// FUNCTION: fn_02713
 template <typename Char, typename OutputIt, typename UIntPtr>
 auto write_ptr(OutputIt out, UIntPtr value,
                const basic_format_specs<Char>* specs) -> OutputIt {
@@ -1702,6 +1743,8 @@ auto write_ptr(OutputIt out, UIntPtr value,
 // Returns true iff the code point cp is printable.
 FMT_API auto is_printable(uint32_t cp) -> bool;
 
+// OFFSET: 0x0058FB10
+// FUNCTION: fn_02819
 inline auto needs_escape(uint32_t cp) -> bool {
   return cp < 0x20 || cp == 0x7f || cp == '"' || cp == '\\' ||
          !is_printable(cp);
@@ -1771,6 +1814,8 @@ inline auto find_escape(const char* begin, const char* end)
  */
 #define FMT_STRING(s) FMT_STRING_IMPL(s, fmt::detail::compile_string, )
 
+// OFFSET: 0x00584E90
+// FUNCTION: fn_02693
 template <size_t width, typename Char, typename OutputIt>
 auto write_codepoint(OutputIt out, char prefix, uint32_t cp) -> OutputIt {
   *out++ = static_cast<Char>('\\');
@@ -1781,6 +1826,8 @@ auto write_codepoint(OutputIt out, char prefix, uint32_t cp) -> OutputIt {
   return copy_str<Char>(buf, buf + width, out);
 }
 
+// OFFSET: 0x00585180
+// FUNCTION: fn_02694
 template <typename OutputIt, typename Char>
 auto write_escaped_cp(OutputIt out, const find_escape_result<Char>& escape)
     -> OutputIt {
@@ -1858,6 +1905,8 @@ auto write_escaped_char(OutputIt out, Char v) -> OutputIt {
   return out;
 }
 
+// OFFSET: 0x00584E60
+// FUNCTION: fn_02692
 template <typename Char, typename OutputIt>
 FMT_CONSTEXPR auto write_char(OutputIt out, Char value,
                               const basic_format_specs<Char>& specs)
@@ -1950,6 +1999,8 @@ template <typename Char> class digit_grouping {
   }
 
  public:
+  // OFFSET: 0x005877E0
+  // FUNCTION: fn_02717
   explicit digit_grouping(locale_ref loc, bool localized = true) {
     if (localized)
       sep_ = thousands_sep<Char>(loc);
@@ -1960,6 +2011,8 @@ template <typename Char> class digit_grouping {
 
   Char separator() const { return sep_.thousands_sep; }
 
+  // OFFSET: 0x0058CB50
+  // FUNCTION: fn_02781
   int count_separators(int num_digits) const {
     int count = 0;
     auto state = initial_state();
@@ -1968,6 +2021,8 @@ template <typename Char> class digit_grouping {
   }
 
   // Applies grouping to digits and write the output to out.
+  // OFFSET: 0x0057E240
+  // FUNCTION: fn_02632
   template <typename Out, typename C>
   Out apply(Out out, basic_string_view<C> digits) const {
     auto num_digits = static_cast<int>(digits.size());
@@ -1990,6 +2045,8 @@ template <typename Char> class digit_grouping {
   }
 };
 
+// OFFSET: 0x005869C0
+// FUNCTION: fn_02706
 template <typename OutputIt, typename UInt, typename Char>
 auto write_int_localized(OutputIt out, UInt value, unsigned prefix,
                          const basic_format_specs<Char>& specs,
@@ -2010,6 +2067,8 @@ auto write_int_localized(OutputIt out, UInt value, unsigned prefix,
       });
 }
 
+// OFFSET: 0x00586B10
+// FUNCTION: fn_02707
 template <typename OutputIt, typename UInt, typename Char>
 auto write_int_localized(OutputIt& out, UInt value, unsigned prefix,
                          const basic_format_specs<Char>& specs, locale_ref loc)
@@ -2045,6 +2104,10 @@ FMT_CONSTEXPR auto make_write_int_arg(T value, sign_t sign)
   return {abs_value, prefix};
 }
 
+// OFFSET: 0x00585790
+// FUNCTION: fn_02696
+// OFFSET: 0x005859D0
+// FUNCTION: fn_02697
 template <typename Char, typename OutputIt, typename T>
 FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
                                         const basic_format_specs<Char>& specs,
@@ -2062,6 +2125,8 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
     }
     auto num_digits = count_digits(abs_value);
     return write_int(
+        // OFFSET: 0x00585C70
+        // OFFSET: 0x00585E30
         out, num_digits, prefix, specs, [=](reserve_iterator<OutputIt> it) {
           return format_decimal<Char>(it, abs_value, num_digits).end;
         });
@@ -2073,6 +2138,8 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
       prefix_append(prefix, unsigned(upper ? 'X' : 'x') << 8 | '0');
     int num_digits = count_digits<4>(abs_value);
     return write_int(
+        // OFFSET: 0x00586000
+        // OFFSET: 0x005861A0
         out, num_digits, prefix, specs, [=](reserve_iterator<OutputIt> it) {
           return format_uint<4, Char>(it, abs_value, num_digits, upper);
         });
@@ -2084,6 +2151,8 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
       prefix_append(prefix, unsigned(upper ? 'B' : 'b') << 8 | '0');
     int num_digits = count_digits<1>(abs_value);
     return write_int(out, num_digits, prefix, specs,
+                     // OFFSET: 0x00586340
+                     // OFFSET: 0x005864E0
                      [=](reserve_iterator<OutputIt> it) {
                        return format_uint<1, Char>(it, abs_value, num_digits);
                      });
@@ -2095,6 +2164,8 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
     if (specs.alt && specs.precision <= num_digits && abs_value != 0)
       prefix_append(prefix, '0');
     return write_int(out, num_digits, prefix, specs,
+                     // OFFSET: 0x00586680
+                     // OFFSET: 0x00586820
                      [=](reserve_iterator<OutputIt> it) {
                        return format_uint<3, Char>(it, abs_value, num_digits);
                      });
@@ -2112,6 +2183,13 @@ FMT_CONSTEXPR FMT_NOINLINE auto write_int_noinline(
     locale_ref loc) -> OutputIt {
   return write_int(out, arg, specs, loc);
 }
+// OFFSET: 0x00583E30
+// FUNCTION: fn_02683
+// OFFSET: 0x00583EB0
+// OFFSET: 0x00583F60
+// OFFSET: 0x00584AA0
+// OFFSET: 0x00584BF0
+// OFFSET: 0x00584CD0
 template <typename Char, typename OutputIt, typename T,
           FMT_ENABLE_IF(is_integral<T>::value &&
                         !std::is_same<T, bool>::value &&
@@ -2173,6 +2251,8 @@ class counting_iterator {
   FMT_CONSTEXPR value_type operator*() const { return {}; }
 };
 
+// OFFSET: 0x00583BB0
+// FUNCTION: fn_02682
 template <typename Char, typename OutputIt>
 FMT_CONSTEXPR auto write(OutputIt out, basic_string_view<Char> s,
                          const basic_format_specs<Char>& specs) -> OutputIt {
@@ -2233,6 +2313,8 @@ FMT_CONSTEXPR auto write(OutputIt out, T value) -> OutputIt {
   return base_iterator(out, it);
 }
 
+// OFFSET: 0x00586BB0
+// FUNCTION: fn_02708
 template <typename Char, typename OutputIt>
 FMT_CONSTEXPR20 auto write_nonfinite(OutputIt out, bool isnan,
                                      basic_format_specs<Char> specs,
@@ -2277,6 +2359,7 @@ inline auto write_significand(OutputIt out, UInt significand,
                               int significand_size) -> OutputIt {
   return format_decimal<Char>(out, significand, significand_size).end;
 }
+// OFFSET: 0x00587320
 template <typename Char, typename OutputIt, typename T, typename Grouping>
 FMT_CONSTEXPR20 auto write_significand(OutputIt out, T significand,
                                        int significand_size, int exponent,
@@ -2314,6 +2397,10 @@ inline auto write_significand(Char* out, UInt significand, int significand_size,
   return end;
 }
 
+// OFFSET: 0x00587530
+// FUNCTION: fn_02715
+// OFFSET: 0x00587610
+// FUNCTION: fn_02716
 template <typename OutputIt, typename UInt, typename Char,
           FMT_ENABLE_IF(!std::is_pointer<remove_cvref_t<OutputIt>>::value)>
 inline auto write_significand(OutputIt out, UInt significand,
@@ -2356,6 +2443,12 @@ FMT_CONSTEXPR20 auto write_significand(OutputIt out, T significand,
                                          buffer.end(), out);
 }
 
+// OFFSET: 0x0057EB60
+// FUNCTION: fn_02641
+// OFFSET: 0x0057F060
+// FUNCTION: fn_02642
+// OFFSET: 0x0057F6A0
+// FUNCTION: fn_02643
 template <typename OutputIt, typename DecimalFP, typename Char,
           typename Grouping = digit_grouping<Char>>
 FMT_CONSTEXPR20 auto do_write_float(OutputIt out, const DecimalFP& f,
@@ -2535,6 +2628,8 @@ enum class round_direction { unknown, up, down };
 // some number v and the error, returns whether v should be rounded up, down, or
 // whether the rounding direction can't be determined due to error.
 // error should be less than divisor / 2.
+// OFFSET: 0x0058EC60
+// FUNCTION: fn_02807
 FMT_CONSTEXPR inline round_direction get_round_direction(uint64_t divisor,
                                                          uint64_t remainder,
                                                          uint64_t error) {
@@ -2601,6 +2696,8 @@ struct gen_digits_handler {
   }
 };
 
+// OFFSET: 0x0058C470
+// FUNCTION: fn_02772
 inline FMT_CONSTEXPR20 void adjust_precision(int& precision, int exp10) {
   // Adjust fixed precision by exponent because it is relative to decimal
   // point.
@@ -2760,6 +2857,8 @@ class bigint {
     if (carry != 0) bigits_.push_back(carry);
   }
 
+  // OFFSET: 0x00580C30
+  // FUNCTION: fn_02658
   template <typename UInt, FMT_ENABLE_IF(std::is_same<UInt, uint64_t>::value ||
                                          std::is_same<UInt, uint128_t>::value)>
   FMT_CONSTEXPR20 void multiply(UInt value) {
@@ -2838,6 +2937,8 @@ class bigint {
     return *this;
   }
 
+  // OFFSET: 0x0058C840
+  // FUNCTION: fn_02776
   friend FMT_CONSTEXPR20 int compare(const bigint& lhs, const bigint& rhs) {
     int num_lhs_bigits = lhs.num_bigits(), num_rhs_bigits = rhs.num_bigits();
     if (num_lhs_bigits != num_rhs_bigits)
@@ -2855,6 +2956,8 @@ class bigint {
   }
 
   // Returns compare(lhs1 + lhs2, rhs).
+  // OFFSET: 0x0058C2F0
+  // FUNCTION: fn_02771
   friend FMT_CONSTEXPR20 int add_compare(const bigint& lhs1, const bigint& lhs2,
                                          const bigint& rhs) {
     auto minimum = [](int a, int b) { return a < b ? a : b; };
@@ -2881,6 +2984,8 @@ class bigint {
   }
 
   // Assigns pow(10, exp) to this bigint.
+  // OFFSET: 0x0058C540
+  // FUNCTION: fn_02773
   FMT_CONSTEXPR20 void assign_pow10(int exp) {
     FMT_ASSERT(exp >= 0, "");
     if (exp == 0) return *this = 1;
@@ -2900,6 +3005,8 @@ class bigint {
     *this <<= exp;  // Multiply by pow(2, exp) by shifting.
   }
 
+  // OFFSET: 0x005908F0
+  // FUNCTION: fn_02830
   FMT_CONSTEXPR20 void square() {
     int num_bigits = static_cast<int>(bigits_.size());
     int num_result_bigits = 2 * num_bigits;
@@ -2943,6 +3050,8 @@ class bigint {
 
   // Divides this bignum by divisor, assigning the remainder to this and
   // returning the quotient.
+  // OFFSET: 0x0058CD10
+  // FUNCTION: fn_02783
   FMT_CONSTEXPR20 int divmod_assign(const bigint& divisor) {
     FMT_ASSERT(this != &divisor, "");
     if (compare(*this, divisor) < 0) return 0;
@@ -2967,6 +3076,8 @@ enum dragon {
 // Formats a floating-point number using a variation of the Fixed-Precision
 // Positive Floating-Point Printout ((FPP)^2) algorithm by Steele & White:
 // https://fmt.dev/papers/p372-steele.pdf.
+// OFFSET: 0x0058DA20
+// FUNCTION: fn_02799
 FMT_CONSTEXPR20 inline void format_dragon(basic_fp<uint128_t> value,
                                           unsigned flags, int num_digits,
                                           buffer<char>& buf, int& exp10) {
@@ -3094,6 +3205,8 @@ FMT_CONSTEXPR20 inline void format_dragon(basic_fp<uint128_t> value,
   buf[num_digits - 1] = static_cast<char>('0' + digit);
 }
 
+// OFFSET: 0x005801E0
+// FUNCTION: fn_02650
 template <typename Float>
 FMT_CONSTEXPR20 auto format_float(Float value, int precision, float_specs specs,
                                   buffer<char>& buf) -> int {
@@ -3315,6 +3428,8 @@ FMT_CONSTEXPR auto write(OutputIt out, Char value) -> OutputIt {
   return base_iterator(out, it);
 }
 
+// OFFSET: 0x00583B20
+// FUNCTION: fn_02680
 template <typename Char, typename OutputIt>
 FMT_CONSTEXPR_CHAR_TRAITS auto write(OutputIt out, const Char* value)
     -> OutputIt {
@@ -3618,6 +3733,8 @@ FMT_API auto vsystem_error(int error_code, string_view format_str,
      throw fmt::system_error(errno, "cannot open file '{}'", filename);
  \endrst
 */
+// OFFSET: 0x00581D40
+// FUNCTION: fn_02667
 template <typename... T>
 auto system_error(int error_code, format_string<T...> fmt, T&&... args)
     -> std::system_error {
@@ -4052,6 +4169,8 @@ FMT_NODISCARD auto to_string(const basic_memory_buffer<Char, SIZE>& buf)
 
 FMT_BEGIN_DETAIL_NAMESPACE
 
+// OFFSET: 0x00582F60
+// FUNCTION: fn_02676
 template <typename Char>
 void vformat_to(
     buffer<Char>& buf, basic_string_view<Char> fmt,
@@ -4105,6 +4224,8 @@ void vformat_to(
       return arg_id;
     }
 
+    // OFFSET: 0x0058FC20
+    // FUNCTION: fn_02820
     FMT_INLINE void on_replacement_field(int id, const Char*) {
       auto arg = get_arg(context, id);
       context.advance_to(visit_format_arg(

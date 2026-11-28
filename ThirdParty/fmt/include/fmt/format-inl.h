@@ -40,6 +40,8 @@ FMT_FUNC void assert_fail(const char* file, int line, const char* message) {
   std::terminate();
 }
 
+// OFFSET: 0x00590DF0
+// FUNCTION: fn_02831
 FMT_FUNC void throw_format_error(const char* message) {
   FMT_THROW(format_error(message));
 }
@@ -67,6 +69,8 @@ FMT_FUNC void format_error_code(detail::buffer<char>& out, int error_code,
   FMT_ASSERT(out.size() <= inline_buffer_size, "");
 }
 
+// OFFSET: 0x00590430
+// FUNCTION: fn_02827
 FMT_FUNC void report_error(format_func func, int error_code,
                            const char* message) noexcept {
   memory_buffer full_message;
@@ -77,6 +81,8 @@ FMT_FUNC void report_error(format_func func, int error_code,
 }
 
 // A wrapper around fwrite that throws on error.
+// OFFSET: 0x0058E980
+// FUNCTION: fn_02804
 inline void fwrite_fully(const void* ptr, size_t size, size_t count,
                          FILE* stream) {
   size_t written = std::fwrite(ptr, size, count, stream);
@@ -90,11 +96,17 @@ locale_ref::locale_ref(const Locale& loc) : locale_(&loc) {
   static_assert(std::is_same<Locale, std::locale>::value, "");
 }
 
+// OFFSET: 0x00580820
+// FUNCTION: fn_02653
 template <typename Locale> Locale locale_ref::get() const {
   static_assert(std::is_same<Locale, std::locale>::value, "");
   return locale_ ? *static_cast<const std::locale*>(locale_) : std::locale();
 }
 
+// OFFSET: 0x00582100
+// FUNCTION: fn_02670
+// OFFSET: 0x00582250
+// FUNCTION: fn_02671
 template <typename Char>
 FMT_FUNC auto thousands_sep_impl(locale_ref loc) -> thousands_sep_result<Char> {
   auto& facet = std::use_facet<std::numpunct<Char>>(loc.get<std::locale>());
@@ -102,6 +114,7 @@ FMT_FUNC auto thousands_sep_impl(locale_ref loc) -> thousands_sep_result<Char> {
   auto thousands_sep = grouping.empty() ? Char() : facet.thousands_sep();
   return {std::move(grouping), thousands_sep};
 }
+// OFFSET: 0x0057E770
 template <typename Char> FMT_FUNC Char decimal_point_impl(locale_ref loc) {
   return std::use_facet<std::numpunct<Char>>(loc.get<std::locale>())
       .decimal_point();
@@ -144,6 +157,8 @@ FMT_CONSTEXPR inline uint64_t rotr(uint64_t n, uint32_t r) noexcept {
 }
 
 // Computes 128-bit result of multiplication of two 64-bit unsigned integers.
+// OFFSET: 0x00591030
+// FUNCTION: fn_02834
 inline uint128_fallback umul128(uint64_t x, uint64_t y) noexcept {
 #if FMT_USE_INT128
   auto p = static_cast<uint128_opt>(x) * static_cast<uint128_opt>(y);
@@ -348,6 +363,8 @@ template <> struct cache_accessor<float> {
     return static_cast<uint32_t>(cache >> (64 - 1 - beta));
   }
 
+  // OFFSET: 0x0058C8E0
+  // FUNCTION: fn_02777
   static compute_mul_parity_result compute_mul_parity(
       carrier_uint two_f, const cache_entry_type& cache, int beta) noexcept {
     FMT_ASSERT(beta >= 1, "");
@@ -385,6 +402,8 @@ template <> struct cache_accessor<double> {
   using carrier_uint = float_info<double>::carrier_uint;
   using cache_entry_type = uint128_fallback;
 
+  // OFFSET: 0x0058EB10
+  // FUNCTION: fn_02806
   static uint128_fallback get_cached_power(int k) noexcept {
     FMT_ASSERT(k >= float_info<double>::min_k && k <= float_info<double>::max_k,
                "k is out of range");
@@ -1106,6 +1125,8 @@ template <> struct cache_accessor<double> {
     return static_cast<uint32_t>(cache.high() >> (64 - 1 - beta));
   }
 
+  // OFFSET: 0x0058C950
+  // FUNCTION: fn_02778
   static compute_mul_parity_result compute_mul_parity(
       carrier_uint two_f, const cache_entry_type& cache, int beta) noexcept {
     FMT_ASSERT(beta >= 1, "");
@@ -1148,6 +1169,8 @@ bool is_left_endpoint_integer_shorter_interval(int exponent) noexcept {
 }
 
 // Remove trailing zeros from n and return the number of zeros removed (float)
+// OFFSET: 0x00590260
+// FUNCTION: fn_02825
 FMT_INLINE int remove_trailing_zeros(uint32_t& n) noexcept {
   FMT_ASSERT(n != 0, "");
   const uint32_t mod_inv_5 = 0xcccccccd;
@@ -1170,6 +1193,8 @@ FMT_INLINE int remove_trailing_zeros(uint32_t& n) noexcept {
 }
 
 // Removes trailing zeros and returns the number of zeros removed (double)
+// OFFSET: 0x005902B0
+// FUNCTION: fn_02826
 FMT_INLINE int remove_trailing_zeros(uint64_t& n) noexcept {
   FMT_ASSERT(n != 0, "");
 
@@ -1270,6 +1295,10 @@ FMT_INLINE decimal_fp<T> shorter_interval_case(int exponent) noexcept {
   return ret_value;
 }
 
+// OFFSET: 0x005823A0
+// FUNCTION: fn_02672
+// OFFSET: 0x00582640
+// FUNCTION: fn_02673
 template <typename T> decimal_fp<T> to_decimal(T x) noexcept {
   // Step 1: integer promotion & Schubfach multiplier calculation.
 
@@ -1396,6 +1425,8 @@ small_divisor_case_label:
 }  // namespace dragonbox
 
 #ifdef _MSC_VER
+// OFFSET: 0x0058D9E0
+// FUNCTION: fn_02798
 FMT_FUNC auto fmt_snprintf(char* buf, size_t size, const char* fmt, ...)
     -> int {
   auto args = va_list();
@@ -1434,6 +1465,8 @@ template <> struct formatter<detail::bigint> {
   }
 };
 
+// OFFSET: 0x00587EC0
+// FUNCTION: fn_02723
 FMT_FUNC detail::utf8_to_utf16::utf8_to_utf16(string_view s) {
   for_each_codepoint(s, [this](uint32_t cp, string_view) {
     if (cp == invalid_code_point) FMT_THROW(std::runtime_error("invalid utf8"));
@@ -1465,6 +1498,8 @@ FMT_FUNC void report_system_error(int error_code,
   report_error(format_system_error, error_code, message);
 }
 
+// OFFSET: 0x00591270
+// FUNCTION: fn_02837
 FMT_FUNC std::string vformat(string_view fmt, format_args args) {
   // Don't optimize the "{}" case to keep the binary size small and because it
   // can be better optimized in fmt::format anyway.
@@ -1534,6 +1569,8 @@ struct singleton {
   unsigned char lower_count;
 };
 
+// OFFSET: 0x0058F720
+// FUNCTION: fn_02815
 inline auto is_printable(uint16_t x, const singleton* singletons,
                          size_t singletons_size,
                          const unsigned char* singleton_lowers,
@@ -1566,6 +1603,8 @@ inline auto is_printable(uint16_t x, const singleton* singletons,
 }
 
 // This code is generated by support/printable.py.
+// OFFSET: 0x0058F7E0
+// FUNCTION: fn_02816
 FMT_FUNC auto is_printable(uint32_t cp) -> bool {
   static constexpr singleton singletons0[] = {
       {0x00, 1},  {0x03, 5},  {0x05, 6},  {0x06, 3},  {0x07, 6},  {0x08, 8},

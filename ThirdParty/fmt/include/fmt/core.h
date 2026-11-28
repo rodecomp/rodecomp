@@ -33,12 +33,7 @@
 #endif
 
 #ifndef FMT_GCC_PRAGMA
-// Workaround _Pragma bug https://gcc.gnu.org/bugzilla/show_bug.cgi?id=59884.
-#  if FMT_GCC_VERSION >= 504
-#    define FMT_GCC_PRAGMA(arg) _Pragma(arg)
-#  else
-#    define FMT_GCC_PRAGMA(arg)
-#  endif
+#  define FMT_GCC_PRAGMA(arg)
 #endif
 
 #ifdef __ICL
@@ -410,7 +405,7 @@ FMT_CONSTEXPR auto to_unsigned(Int value) ->
   return static_cast<typename std::make_unsigned<Int>::type>(value);
 }
 
-FMT_MSC_WARNING(suppress : 4566) constexpr unsigned char micro[] = "\u00B5";
+FMT_MSC_WARNING(suppress : 4566) constexpr unsigned char micro[] = "\xF3";
 
 constexpr auto is_utf8() -> bool {
   // Avoid buggy sign extensions in MSVC's constant evaluation mode (#2297).
@@ -928,6 +923,7 @@ template <typename T> class buffer {
     if (new_capacity > capacity_) grow(new_capacity);
   }
 
+  // OFFSET: 0x00590120
   FMT_CONSTEXPR20 void push_back(const T& value) {
     try_reserve(size_ + 1);
     ptr_[size_++] = value;
@@ -1619,6 +1615,10 @@ template <typename Context> class basic_format_arg {
   ``vis(value)`` will be called with the value of type ``double``.
   \endrst
  */
+// OFFSET: 0x00583040
+// FUNCTION: fn_02677
+// OFFSET: 0x00583530
+// FUNCTION: fn_02678
 template <typename Visitor, typename Context>
 FMT_CONSTEXPR FMT_INLINE auto visit_format_arg(
     Visitor&& vis, const basic_format_arg<Context>& arg) -> decltype(vis(0)) {
@@ -2019,6 +2019,8 @@ template <typename Context> class basic_format_args {
                           args) {}
 
   /** Returns the argument with the specified id. */
+  // OFFSET: 0x0058EA90
+  // FUNCTION: fn_02805
   FMT_CONSTEXPR auto get(int id) const -> format_arg {
     format_arg arg;
     if (!is_packed()) {
@@ -2039,6 +2041,8 @@ template <typename Context> class basic_format_args {
   }
 
   template <typename Char>
+  // OFFSET: 0x00580AE0
+  // FUNCTION: fn_02656
   auto get_id(basic_string_view<Char> name) const -> int {
     if (!has_named_args()) return -1;
     const auto& named_args =
@@ -2332,6 +2336,8 @@ inline auto find<false, char>(const char* first, const char* last, char value,
 
 // Parses the range [begin, end) as an unsigned integer. This function assumes
 // that the range is non-empty and the first character is a digit.
+// OFFSET: 0x005817C0
+// FUNCTION: fn_02663
 template <typename Char>
 FMT_CONSTEXPR auto parse_nonnegative_int(const Char*& begin, const Char* end,
                                          int error_value) noexcept -> int {
@@ -2400,6 +2406,10 @@ template <typename Char> FMT_CONSTEXPR bool is_name_start(Char c) {
   return ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') || '_' == c;
 }
 
+// OFFSET: 0x0057E7F0
+// FUNCTION: fn_02639
+// OFFSET: 0x0057E9B0
+// FUNCTION: fn_02640
 template <typename Char, typename IDHandler>
 FMT_CONSTEXPR auto do_parse_arg_id(const Char* begin, const Char* end,
                                    IDHandler&& handler) -> const Char* {
@@ -2430,6 +2440,8 @@ FMT_CONSTEXPR auto do_parse_arg_id(const Char* begin, const Char* end,
   return it;
 }
 
+// OFFSET: 0x00580EE0
+// FUNCTION: fn_02659
 template <typename Char, typename IDHandler>
 FMT_CONSTEXPR FMT_INLINE auto parse_arg_id(const Char* begin, const Char* end,
                                            IDHandler&& handler) -> const Char* {
@@ -2511,6 +2523,8 @@ FMT_CONSTEXPR auto parse_precision(const Char* begin, const Char* end,
   return begin;
 }
 
+// OFFSET: 0x00581840
+// FUNCTION: fn_02664
 template <typename Char>
 FMT_CONSTEXPR auto parse_presentation_type(Char type) -> presentation_type {
   switch (to_ascii(type)) {
@@ -2557,6 +2571,8 @@ FMT_CONSTEXPR auto parse_presentation_type(Char type) -> presentation_type {
 
 // Parses standard format specifiers and sends notifications about parsed
 // components to handler.
+// OFFSET: 0x00581130
+// FUNCTION: fn_02661
 template <typename Char, typename SpecHandler>
 FMT_CONSTEXPR FMT_INLINE auto parse_format_specs(const Char* begin,
                                                  const Char* end,
@@ -2630,6 +2646,8 @@ FMT_CONSTEXPR FMT_INLINE auto parse_format_specs(const Char* begin,
   return begin;
 }
 
+// OFFSET: 0x00581940
+// FUNCTION: fn_02665
 template <typename Char, typename Handler>
 FMT_CONSTEXPR auto parse_replacement_field(const Char* begin, const Char* end,
                                            Handler&& handler) -> const Char* {
@@ -2670,6 +2688,8 @@ FMT_CONSTEXPR auto parse_replacement_field(const Char* begin, const Char* end,
   return begin + 1;
 }
 
+// OFFSET: 0x005815E0
+// FUNCTION: fn_02662
 template <bool IS_CONSTEXPR, typename Char, typename Handler>
 FMT_CONSTEXPR FMT_INLINE void parse_format_string(
     basic_string_view<Char> format_str, Handler&& handler) {
@@ -2786,6 +2806,8 @@ struct float_specs {
   bool showpoint : 1;
 };
 
+// OFFSET: 0x00581030
+// FUNCTION: fn_02660
 template <typename ErrorHandler = error_handler, typename Char>
 FMT_CONSTEXPR auto parse_float_type_spec(const basic_format_specs<Char>& specs,
                                          ErrorHandler&& eh = {})
@@ -2875,6 +2897,8 @@ template <typename Handler> class specs_checker : public Handler {
     Handler::on_align(align);
   }
 
+  // OFFSET: 0x0058FC90
+  // FUNCTION: fn_02821
   FMT_CONSTEXPR void on_sign(sign_t s) {
     require_numeric_argument();
     if (is_integral_type(arg_type_) && arg_type_ != type::int_type &&
