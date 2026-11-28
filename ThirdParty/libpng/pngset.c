@@ -322,6 +322,7 @@ png_set_oFFs(png_const_structrp png_ptr, png_inforp info_ptr,
 #endif
 
 #ifdef PNG_pCAL_SUPPORTED
+// OFFSET: 0x00E81FC0
 void PNGAPI
 png_set_pCAL(png_const_structrp png_ptr, png_inforp info_ptr,
     png_const_charp purpose, png_int_32 X0, png_int_32 X1, int type,
@@ -440,6 +441,8 @@ png_set_pCAL(png_const_structrp png_ptr, png_inforp info_ptr,
 #endif
 
 #ifdef PNG_sCAL_SUPPORTED
+// OFFSET: 0x00E82490
+// FUNCTION: fn_25371
 void PNGAPI
 png_set_sCAL_s(png_const_structrp png_ptr, png_inforp info_ptr,
     int unit, png_const_charp swidth, png_const_charp sheight)
@@ -1076,6 +1079,7 @@ png_set_tRNS(png_structrp png_ptr, png_inforp info_ptr,
 #endif
 
 #ifdef PNG_sPLT_SUPPORTED
+// OFFSET: 0x00E82610
 void PNGAPI
 png_set_sPLT(png_const_structrp png_ptr,
     png_inforp info_ptr, png_const_sPLT_tp entries, int nentries)
@@ -1214,6 +1218,8 @@ check_location(png_const_structrp png_ptr, int location)
    return (png_byte)location;
 }
 
+// OFFSET: 0x00E82D20
+// FUNCTION: fn_25377
 void PNGAPI
 png_set_unknown_chunks(png_const_structrp png_ptr,
     png_inforp info_ptr, png_const_unknown_chunkp unknowns, int num_unknowns)
@@ -1387,6 +1393,7 @@ add_one_chunk(png_bytep list, unsigned int count, png_const_bytep add, int keep)
    return count;
 }
 
+// OFFSET: 0x00E81DE0
 void PNGAPI
 png_set_keep_unknown_chunks(png_structrp png_ptr, int keep,
     png_const_bytep chunk_list, int num_chunks_in)
