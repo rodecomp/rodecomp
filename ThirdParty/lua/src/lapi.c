@@ -46,6 +46,8 @@ const char lua_ident[] =
 
 
 
+// OFFSET: 0x005229C0
+// FUNCTION: fn_01137
 static TValue *index2adr (lua_State *L, int idx) {
   if (idx > 0) {
     TValue *o = L->base + (idx - 1);
