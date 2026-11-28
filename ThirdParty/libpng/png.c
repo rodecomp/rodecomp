@@ -969,6 +969,8 @@ png_handle_as_unknown(png_const_structrp png_ptr, png_const_bytep chunk_name)
 
 #if defined(PNG_READ_UNKNOWN_CHUNKS_SUPPORTED) ||\
    defined(PNG_HANDLE_AS_UNKNOWN_SUPPORTED)
+// OFFSET: 0x00E6E2C0
+// FUNCTION: fn_25086
 int /* PRIVATE */
 png_chunk_unknown_handling(png_const_structrp png_ptr, png_uint_32 chunk_name)
 {
@@ -1826,6 +1828,8 @@ is_ICC_signature_char(png_alloc_size_t it)
       (it >= 97 && it <= 122);
 }
 
+// OFFSET: 0x00E6CDB0
+// FUNCTION: fn_25071
 static int
 is_ICC_signature(png_alloc_size_t it)
 {
@@ -2726,6 +2730,8 @@ png_check_IHDR(png_const_structrp png_ptr,
 #define png_fp_add(state, flags) ((state) |= (flags))
 #define png_fp_set(state, value) ((state) = (value) | ((state) & PNG_FP_STICKY))
 
+// OFFSET: 0x00E6E0E0
+// FUNCTION: fn_25084
 int /* PRIVATE */
 png_check_fp_number(png_const_charp string, size_t size, int *statep,
     png_size_tp whereami)
@@ -2853,6 +2859,8 @@ PNG_FP_End:
 
 
 /* The same but for a complete string. */
+// OFFSET: 0x00E6E270
+// FUNCTION: fn_25085
 int
 png_check_fp_string(png_const_charp string, size_t size)
 {
@@ -4131,6 +4139,8 @@ png_build_16to8_table(png_structrp png_ptr, png_uint_16pp *ptable,
  * typically much faster).  Note that libpng currently does no sBIT processing
  * (apparently contrary to the spec) so a 256-entry table is always generated.
  */
+// OFFSET: 0x00E6DB80
+// FUNCTION: fn_25080
 static void
 png_build_8bit_table(png_structrp png_ptr, png_bytepp ptable,
     png_fixed_point gamma_val)
