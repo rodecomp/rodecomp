@@ -18,6 +18,8 @@
 
 #ifdef PNG_READ_SUPPORTED
 
+// OFFSET: 0x00E83D80
+// FUNCTION: fn_25388
 png_uint_32 PNGAPI
 png_get_uint_31(png_const_structrp png_ptr, png_const_bytep buf)
 {
@@ -37,6 +39,8 @@ png_get_uint_31(png_const_structrp png_ptr, png_const_bytep buf)
  */
 #define PNG_FIXED_ERROR (-1)
 
+// OFFSET: 0x00E83CD0
+// FUNCTION: fn_25387
 static png_fixed_point /* PRIVATE */
 png_get_fixed_point(png_structrp png_ptr, png_const_bytep buf)
 {
@@ -192,6 +196,8 @@ png_read_chunk_header(png_structrp png_ptr)
 }
 
 /* Read data, and (optionally) run it through the CRC. */
+// OFFSET: 0x00E83610
+// FUNCTION: fn_25384
 void /* PRIVATE */
 png_crc_read(png_structrp png_ptr, png_bytep buf, png_uint_32 length)
 {
@@ -450,6 +456,8 @@ png_inflate_claim(png_structrp png_ptr, png_uint_32 owner)
  * contrast to implementations that call zlib in the normal way (e.g. libpng
  * 1.5).
  */
+// OFFSET: 0x00E87450
+// FUNCTION: fn_25428
 int /* PRIVATE */
 png_zlib_inflate(png_structrp png_ptr, int flush)
 {
@@ -1096,6 +1104,8 @@ png_handle_PLTE(png_structrp png_ptr, png_inforp info_ptr, png_uint_32 length)
 #endif
 }
 
+// OFFSET: 0x00E83DF0
+// FUNCTION: fn_25389
 void /* PRIVATE */
 png_handle_IEND(png_structrp png_ptr, png_inforp info_ptr, png_uint_32 length)
 {
@@ -3130,6 +3140,8 @@ png_handle_unknown(png_structrp png_ptr, png_inforp info_ptr,
  * ((c) < 65 || (c) > 122 || ((c) > 90 && (c) < 97))
  */
 
+// OFFSET: 0x00E83010
+// FUNCTION: fn_25380
 void /* PRIVATE */
 png_check_chunk_name(png_const_structrp png_ptr, png_uint_32 chunk_name)
 {
@@ -3961,6 +3973,8 @@ png_read_filter_row_up(png_row_infop row_info, png_bytep row,
    }
 }
 
+// OFFSET: 0x00E86C50
+// FUNCTION: fn_25419
 static void
 png_read_filter_row_avg(png_row_infop row_info, png_bytep row,
     png_const_bytep prev_row)
@@ -4127,6 +4141,8 @@ png_init_filter_functions(png_structrp pp)
 #endif
 }
 
+// OFFSET: 0x00E86C10
+// FUNCTION: fn_25418
 void /* PRIVATE */
 png_read_filter_row(png_structrp pp, png_row_infop row_info, png_bytep row,
     png_const_bytep prev_row, int filter)
