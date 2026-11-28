@@ -122,6 +122,8 @@ ValueIteratorBase::computeDistance( const SelfType &other ) const
 }
 
 
+// OFFSET: 0x006E31F0
+// FUNCTION: fn_06743
 bool 
 ValueIteratorBase::isEqual( const SelfType &other ) const
 {
