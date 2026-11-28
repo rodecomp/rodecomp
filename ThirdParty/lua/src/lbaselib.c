@@ -90,6 +90,8 @@ static int luaB_error (lua_State *L) {
 }
 
 
+// OFFSET: 0x00525690
+// FUNCTION: fn_01242
 static int luaB_getmetatable (lua_State *L) {
   luaL_checkany(L, 1);
   if (!lua_getmetatable(L, 1)) {
@@ -101,6 +103,8 @@ static int luaB_getmetatable (lua_State *L) {
 }
 
 
+// OFFSET: 0x005256E0
+// FUNCTION: fn_01243
 static int luaB_setmetatable (lua_State *L) {
   int t = lua_type(L, 2);
   luaL_checktype(L, 1, LUA_TTABLE);
@@ -245,6 +249,8 @@ static int luaB_next (lua_State *L) {
 }
 
 
+// OFFSET: 0x005265E0
+// FUNCTION: fn_01277
 static int luaB_pairs (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
   lua_pushvalue(L, lua_upvalueindex(1));  /* return generator, */
@@ -264,6 +270,8 @@ static int ipairsaux (lua_State *L) {
 }
 
 
+// OFFSET: 0x005264C0
+// FUNCTION: fn_01275
 static int luaB_ipairs (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
   lua_pushvalue(L, lua_upvalueindex(1));  /* return generator, */
@@ -600,6 +608,8 @@ static int luaB_cowrap (lua_State *L) {
 }
 
 
+// OFFSET: 0x005260E0
+// FUNCTION: fn_01267
 static int luaB_yield (lua_State *L) {
   return lua_yield(L, lua_gettop(L));
 }
