@@ -183,6 +183,8 @@ static void adjustlocalvars (LexState *ls, int nvars) {
 }
 
 
+// OFFSET: 0x00534EF0
+// FUNCTION: fn_01562
 static void removevars (LexState *ls, int tolevel) {
   FuncState *fs = ls->fs;
   while (fs->nactvar > tolevel)
@@ -231,6 +233,8 @@ static void markupval (FuncState *fs, int level) {
 }
 
 
+// OFFSET: 0x00535170
+// FUNCTION: fn_01565
 static int singlevaraux (FuncState *fs, TString *n, expdesc *var, int base) {
   if (fs == NULL) {  /* no more levels? */
     init_exp(var, VGLOBAL, NO_REG);  /* default is global variable */
@@ -255,6 +259,8 @@ static int singlevaraux (FuncState *fs, TString *n, expdesc *var, int base) {
 }
 
 
+// OFFSET: 0x00535100
+// FUNCTION: fn_01564
 static void singlevar (LexState *ls, expdesc *var) {
   TString *varname = str_checkname(ls);
   FuncState *fs = ls->fs;
@@ -456,6 +462,8 @@ struct ConsControl {
 };
 
 
+// OFFSET: 0x00534E00
+// FUNCTION: fn_01561
 static void recfield (LexState *ls, struct ConsControl *cc) {
   /* recfield -> (NAME | `['exp1`]') = exp1 */
   FuncState *fs = ls->fs;
