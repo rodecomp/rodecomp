@@ -203,6 +203,7 @@ LUA_API void lua_remove (lua_State *L, int idx) {
 
 
 // OFFSET: 0x00523080
+// FUNCTION: fn_01154
 LUA_API void lua_insert (lua_State *L, int idx) {
   StkId p;
   StkId q;
@@ -601,6 +602,7 @@ LUA_API int lua_pushthread (lua_State *L) {
 
 
 // OFFSET: 0x00522FA0
+// FUNCTION: fn_01151
 LUA_API void lua_gettable (lua_State *L, int idx) {
   StkId t;
   lua_lock(L);
@@ -1173,6 +1175,7 @@ static const char *aux_upvalue (StkId fi, int n, TValue **val) {
 
 
 // OFFSET: 0x00522FF0
+// FUNCTION: fn_01153
 LUA_API const char *lua_getupvalue (lua_State *L, int funcindex, int n) {
   const char *name;
   TValue *val;
