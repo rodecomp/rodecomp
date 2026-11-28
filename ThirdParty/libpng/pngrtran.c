@@ -181,6 +181,8 @@ png_set_background(png_structrp png_ptr,
  * TRANSFORM and API behavior to be somewhat consistent, and it's simpler.
  */
 #ifdef PNG_READ_SCALE_16_TO_8_SUPPORTED
+// OFFSET: 0x00E7A300
+// FUNCTION: fn_25229
 void PNGAPI
 png_set_scale_16(png_structrp png_ptr)
 {
@@ -195,6 +197,8 @@ png_set_scale_16(png_structrp png_ptr)
 
 #ifdef PNG_READ_STRIP_16_TO_8_SUPPORTED
 /* Chop 16-bit depth files to 8-bit depth */
+// OFFSET: 0x00E7A320
+// FUNCTION: fn_25230
 void PNGAPI
 png_set_strip_16(png_structrp png_ptr)
 {
@@ -208,6 +212,8 @@ png_set_strip_16(png_structrp png_ptr)
 #endif
 
 #ifdef PNG_READ_STRIP_ALPHA_SUPPORTED
+// OFFSET: 0x00E7A340
+// FUNCTION: fn_25231
 void PNGAPI
 png_set_strip_alpha(png_structrp png_ptr)
 {
@@ -874,6 +880,8 @@ png_set_gamma(png_structrp png_ptr, double scrn_gamma, double file_gamma)
  * less than 8-bit depth to 8-bit depth, and expand tRNS chunks
  * to alpha channels.
  */
+// OFFSET: 0x00E798C0
+// FUNCTION: fn_25222
 void PNGAPI
 png_set_expand(png_structrp png_ptr)
 {
@@ -916,6 +924,8 @@ png_set_palette_to_rgb(png_structrp png_ptr)
 }
 
 /* Expand grayscale images of less than 8-bit depth to 8 bits. */
+// OFFSET: 0x00E79900
+// FUNCTION: fn_25224
 void PNGAPI
 png_set_expand_gray_1_2_4_to_8(png_structrp png_ptr)
 {
@@ -944,6 +954,8 @@ png_set_tRNS_to_alpha(png_structrp png_ptr)
 /* Expand to 16-bit channels, expand the tRNS chunk too (because otherwise
  * it may not work correctly.)
  */
+// OFFSET: 0x00E798E0
+// FUNCTION: fn_25223
 void PNGAPI
 png_set_expand_16(png_structrp png_ptr)
 {
@@ -957,6 +969,8 @@ png_set_expand_16(png_structrp png_ptr)
 #endif
 
 #ifdef PNG_READ_GRAY_TO_RGB_SUPPORTED
+// OFFSET: 0x00E799E0
+// FUNCTION: fn_25226
 void PNGAPI
 png_set_gray_to_rgb(png_structrp png_ptr)
 {
@@ -1096,6 +1110,8 @@ png_set_read_user_transform_fn(png_structrp png_ptr, png_user_transform_ptr
  * the [file] gamma and screen_gamma are not close reciprocals, otherwise it
  * slows things down slightly, and also needlessly introduces small errors.
  */
+// OFFSET: 0x00E78630
+// FUNCTION: fn_25214
 static int /* PRIVATE */
 png_gamma_threshold(png_fixed_point screen_gamma, png_fixed_point file_gamma)
 {
