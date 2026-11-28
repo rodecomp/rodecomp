@@ -158,6 +158,8 @@ static int luaB_setfenv (lua_State *L) {
 }
 
 
+// OFFSET: 0x00525860
+// FUNCTION: fn_01246
 static int luaB_rawequal (lua_State *L) {
   luaL_checkany(L, 1);
   luaL_checkany(L, 2);
@@ -166,6 +168,8 @@ static int luaB_rawequal (lua_State *L) {
 }
 
 
+// OFFSET: 0x005258A0
+// FUNCTION: fn_01247
 static int luaB_rawget (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
   luaL_checkany(L, 2);
@@ -174,6 +178,8 @@ static int luaB_rawget (lua_State *L) {
   return 1;
 }
 
+// OFFSET: 0x005258E0
+// FUNCTION: fn_01248
 static int luaB_rawset (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
   luaL_checkany(L, 2);
@@ -184,6 +190,8 @@ static int luaB_rawset (lua_State *L) {
 }
 
 
+// OFFSET: 0x00525920
+// FUNCTION: fn_01249
 static int luaB_gcinfo (lua_State *L) {
   lua_pushinteger(L, lua_getgccount(L));
   return 1;
@@ -216,6 +224,8 @@ static int luaB_collectgarbage (lua_State *L) {
 }
 
 
+// OFFSET: 0x00525A20
+// FUNCTION: fn_01251
 static int luaB_type (lua_State *L) {
   luaL_checkany(L, 1);
   lua_pushstring(L, luaL_typename(L, 1));
