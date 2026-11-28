@@ -65,6 +65,8 @@ png_set_cHRM_fixed(png_const_structrp png_ptr, png_inforp info_ptr,
    png_colorspace_sync_info(png_ptr, info_ptr);
 }
 
+// OFFSET: 0x00E818B0
+// FUNCTION: fn_25361
 void PNGFAPI
 png_set_cHRM_XYZ_fixed(png_const_structrp png_ptr, png_inforp info_ptr,
     png_fixed_point int_red_X, png_fixed_point int_red_Y,
@@ -148,6 +150,8 @@ png_set_eXIf(png_const_structrp png_ptr, png_inforp info_ptr,
   PNG_UNUSED(eXIf_buf)
 }
 
+// OFFSET: 0x00E81AE0
+// FUNCTION: fn_25363
 void PNGAPI
 png_set_eXIf_1(png_const_structrp png_ptr, png_inforp info_ptr,
     png_uint_32 num_exif, png_bytep eXIf_buf)
@@ -214,6 +218,8 @@ png_set_gAMA(png_const_structrp png_ptr, png_inforp info_ptr, double file_gamma)
 #endif
 
 #ifdef PNG_hIST_SUPPORTED
+// OFFSET: 0x00E81BE0
+// FUNCTION: fn_25365
 void PNGAPI
 png_set_hIST(png_const_structrp png_ptr, png_inforp info_ptr,
     png_const_uint_16p hist)
@@ -576,6 +582,8 @@ png_set_pHYs(png_const_structrp png_ptr, png_inforp info_ptr,
 }
 #endif
 
+// OFFSET: 0x00E81530
+// FUNCTION: fn_25358
 void PNGAPI
 png_set_PLTE(png_structrp png_ptr, png_inforp info_ptr,
     png_const_colorp palette, int num_palette)
@@ -1737,6 +1745,8 @@ png_set_check_for_invalid_index(png_structrp png_ptr, int allowed)
  * trailing '\0').  If this routine returns 0 then there was no keyword, or a
  * valid one could not be generated, and the caller must png_error.
  */
+// OFFSET: 0x00E81310
+// FUNCTION: fn_25356
 png_uint_32 /* PRIVATE */
 png_check_keyword(png_structrp png_ptr, png_const_charp key, png_bytep new_key)
 {
