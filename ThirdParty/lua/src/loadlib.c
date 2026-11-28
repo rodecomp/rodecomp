@@ -109,6 +109,7 @@ static void setprogdir (lua_State *L) {
 }
 
 
+// OFFSET: 0x00532170
 static void pusherror (lua_State *L) {
   int error = GetLastError();
   char buffer[128];
@@ -283,6 +284,8 @@ static void **ll_register (lua_State *L, const char *path) {
 ** __gc tag method: calls library's `ll_unloadlib' function with the lib
 ** handle
 */
+// OFFSET: 0x00531C30
+// FUNCTION: fn_01505
 static int gctm (lua_State *L) {
   void **lib = (void **)luaL_checkudata(L, 1, "_LOADLIB");
   if (*lib) ll_unloadlib(*lib);
@@ -291,6 +294,7 @@ static int gctm (lua_State *L) {
 }
 
 
+// OFFSET: 0x00531C60
 static int ll_loadfunc (lua_State *L, const char *path, const char *sym) {
   void **reg = ll_register(L, path);
   if (*reg == NULL) *reg = ll_load(L, path);
@@ -306,6 +310,8 @@ static int ll_loadfunc (lua_State *L, const char *path, const char *sym) {
 }
 
 
+// OFFSET: 0x00531690
+// FUNCTION: fn_01500
 static int ll_loadlib (lua_State *L) {
   const char *path = luaL_checkstring(L, 1);
   const char *init = luaL_checkstring(L, 2);
@@ -348,6 +354,8 @@ static const char *pushnexttemplate (lua_State *L, const char *path) {
 }
 
 
+// OFFSET: 0x00531B00
+// FUNCTION: fn_01504
 static const char *findfile (lua_State *L, const char *name,
                                            const char *pname) {
   const char *path;
@@ -377,6 +385,7 @@ static void loaderror (lua_State *L, const char *filename) {
 }
 
 
+// OFFSET: 0x00531EB0
 static int loader_Lua (lua_State *L) {
   const char *filename;
   const char *name = luaL_checkstring(L, 1);
@@ -388,6 +397,7 @@ static int loader_Lua (lua_State *L) {
 }
 
 
+// OFFSET: 0x00532120
 static const char *mkfuncname (lua_State *L, const char *modname) {
   const char *funcname;
   const char *mark = strchr(modname, *LUA_IGMARK);
@@ -399,6 +409,7 @@ static const char *mkfuncname (lua_State *L, const char *modname) {
 }
 
 
+// OFFSET: 0x00531D60
 static int loader_C (lua_State *L) {
   const char *funcname;
   const char *name = luaL_checkstring(L, 1);
@@ -411,6 +422,7 @@ static int loader_C (lua_State *L) {
 }
 
 
+// OFFSET: 0x00531E10
 static int loader_Croot (lua_State *L) {
   const char *funcname;
   const char *filename;
@@ -432,6 +444,7 @@ static int loader_Croot (lua_State *L) {
 }
 
 
+// OFFSET: 0x00531F20
 static int loader_preload (lua_State *L) {
   const char *name = luaL_checkstring(L, 1);
   lua_getfield(L, LUA_ENVIRONINDEX, "preload");
@@ -448,6 +461,8 @@ static const int sentinel_ = 0;
 #define sentinel	((void *)&sentinel_)
 
 
+// OFFSET: 0x00531700
+// FUNCTION: fn_01501
 static int ll_require (lua_State *L) {
   const char *name = luaL_checkstring(L, 1);
   int i;
@@ -541,6 +556,8 @@ static void modinit (lua_State *L, const char *modname) {
 }
 
 
+// OFFSET: 0x005318C0
+// FUNCTION: fn_01502
 static int ll_module (lua_State *L) {
   const char *modname = luaL_checkstring(L, 1);
   int loaded = lua_gettop(L) + 1;  /* index of _LOADED table */
@@ -569,6 +586,8 @@ static int ll_module (lua_State *L) {
 }
 
 
+// OFFSET: 0x00531AA0
+// FUNCTION: fn_01503
 static int ll_seeall (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
   if (!lua_getmetatable(L, 1)) {
@@ -589,6 +608,7 @@ static int ll_seeall (lua_State *L) {
 /* auxiliary mark (for internal use) */
 #define AUXMARK		"\1"
 
+// OFFSET: 0x00532200
 static void setpath (lua_State *L, const char *fieldname, const char *envname,
                                    const char *def) {
   const char *path = getenv(envname);
