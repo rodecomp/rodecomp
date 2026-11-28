@@ -49,6 +49,8 @@ png_save_uint_16(png_bytep buf, unsigned int i)
  * we should call png_set_sig_bytes() to tell libpng how many of the
  * bytes have already been written.
  */
+// OFFSET: 0x00E80CD0
+// FUNCTION: fn_25348
 void PNGAPI
 png_write_sig(png_structrp png_ptr)
 {
@@ -264,6 +266,8 @@ optimize_cmf(png_bytep data, png_alloc_size_t data_size)
 #endif /* WRITE_OPTIMIZE_CMF */
 
 /* Initialize the compressor for the appropriate type of compression. */
+// OFFSET: 0x00E7E610
+// FUNCTION: fn_25306
 static int
 png_deflate_claim(png_structrp png_ptr, png_uint_32 owner,
     png_alloc_size_t data_size)
@@ -1522,6 +1526,8 @@ png_write_hIST(png_structrp png_ptr, png_const_uint_16p hist, int num_hist)
 
 #ifdef PNG_WRITE_tEXt_SUPPORTED
 /* Write a tEXt chunk */
+// OFFSET: 0x00E80E90
+// FUNCTION: fn_25350
 void /* PRIVATE */
 png_write_tEXt(png_structrp png_ptr, png_const_charp key, png_const_charp text,
     size_t text_len)
@@ -1803,6 +1809,8 @@ png_write_pCAL(png_structrp png_ptr, png_charp purpose, png_int_32 X0,
 
 #ifdef PNG_WRITE_sCAL_SUPPORTED
 /* Write the sCAL chunk */
+// OFFSET: 0x00E80A70
+// FUNCTION: fn_25345
 void /* PRIVATE */
 png_write_sCAL_s(png_structrp png_ptr, int unit, png_const_charp width,
     png_const_charp height)
@@ -1859,6 +1867,8 @@ png_write_pHYs(png_structrp png_ptr, png_uint_32 x_pixels_per_unit,
 /* Write the tIME chunk.  Use either png_convert_from_struct_tm()
  * or png_convert_from_time_t(), or fill in the structure yourself.
  */
+// OFFSET: 0x00E80F50
+// FUNCTION: fn_25351
 void /* PRIVATE */
 png_write_tIME(png_structrp png_ptr, png_const_timep mod_time)
 {
