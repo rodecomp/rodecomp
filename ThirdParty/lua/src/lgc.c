@@ -377,6 +377,8 @@ static void checkSizes (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052CC90
+// FUNCTION: fn_01398
 static void GCTM (lua_State *L) {
   global_State *g = G(L);
   GCObject *o = g->tmudata->gch.next;  /* get first element */
@@ -409,6 +411,8 @@ static void GCTM (lua_State *L) {
 /*
 ** Call all GC tag methods
 */
+// OFFSET: 0x0052D040
+// FUNCTION: fn_01402
 void luaC_callGCTM (lua_State *L) {
   while (G(L)->tmudata)
     GCTM(L);
@@ -606,6 +610,8 @@ void luaC_fullgc (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052D000
+// FUNCTION: fn_01401
 void luaC_barrierf (lua_State *L, GCObject *o, GCObject *v) {
   global_State *g = G(L);
   lua_assert(isblack(o) && iswhite(v) && !isdead(g, v) && !isdead(g, o));
@@ -619,6 +625,8 @@ void luaC_barrierf (lua_State *L, GCObject *o, GCObject *v) {
 }
 
 
+// OFFSET: 0x0052CFE0
+// FUNCTION: fn_01400
 void luaC_barrierback (lua_State *L, Table *t) {
   global_State *g = G(L);
   GCObject *o = obj2gco(t);
