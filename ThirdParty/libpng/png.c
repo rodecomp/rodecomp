@@ -1535,6 +1535,7 @@ png_XYZ_from_xy(png_XYZ *XYZ, const png_xy *xy)
 }
 
 // OFFSET: 0x00E6D150
+// FUNCTION: fn_25074
 static int
 png_XYZ_normalize(png_XYZ *XYZ)
 {
@@ -2465,6 +2466,7 @@ png_colorspace_set_ICC(png_const_structrp png_ptr, png_colorspacerp colorspace,
 
 #ifdef PNG_READ_RGB_TO_GRAY_SUPPORTED
 // OFFSET: 0x00E6E720
+// FUNCTION: fn_25095
 void /* PRIVATE */
 png_colorspace_set_rgb_coefficients(png_structrp png_ptr)
 {
@@ -4064,6 +4066,7 @@ png_build_16bit_table(png_structrp png_ptr, png_uint_16pp *ptable,
  * required.
  */
 // OFFSET: 0x00E6DA50
+// FUNCTION: fn_25079
 static void
 png_build_16to8_table(png_structrp png_ptr, png_uint_16pp *ptable,
     unsigned int shift, png_fixed_point gamma_val)
