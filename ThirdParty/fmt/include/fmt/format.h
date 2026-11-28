@@ -2185,11 +2185,6 @@ FMT_CONSTEXPR FMT_NOINLINE auto write_int_noinline(
 }
 // OFFSET: 0x00583E30
 // FUNCTION: fn_02683
-// OFFSET: 0x00583EB0
-// OFFSET: 0x00583F60
-// OFFSET: 0x00584AA0
-// OFFSET: 0x00584BF0
-// OFFSET: 0x00584CD0
 template <typename Char, typename OutputIt, typename T,
           FMT_ENABLE_IF(is_integral<T>::value &&
                         !std::is_same<T, bool>::value &&
@@ -2293,6 +2288,10 @@ FMT_CONSTEXPR auto write(OutputIt out, const Char* s,
 
 // OFFSET: 0x00583EB0
 // FUNCTION: fn_02684
+// OFFSET: 0x00584AA0
+// FUNCTION: fn_02688
+// OFFSET: 0x00584BF0
+// FUNCTION: fn_02689
 template <typename Char, typename OutputIt, typename T,
           FMT_ENABLE_IF(is_integral<T>::value &&
                         !std::is_same<T, bool>::value &&
@@ -2361,7 +2360,6 @@ inline auto write_significand(OutputIt out, UInt significand,
                               int significand_size) -> OutputIt {
   return format_decimal<Char>(out, significand, significand_size).end;
 }
-// OFFSET: 0x00587320
 template <typename Char, typename OutputIt, typename T, typename Grouping>
 FMT_CONSTEXPR20 auto write_significand(OutputIt out, T significand,
                                        int significand_size, int exponent,
@@ -2427,6 +2425,8 @@ FMT_CONSTEXPR auto write_significand(OutputIt out, const char* significand,
                                          significand + significand_size, out);
 }
 
+// OFFSET: 0x00587320
+// FUNCTION: fn_02714
 template <typename OutputIt, typename Char, typename T, typename Grouping>
 FMT_CONSTEXPR20 auto write_significand(OutputIt out, T significand,
                                        int significand_size, int integral_size,
@@ -3297,6 +3297,8 @@ FMT_CONSTEXPR20 auto format_float(Float value, int precision, float_specs specs,
   return exp;
 }
 
+// OFFSET: 0x00583F60
+// FUNCTION: fn_02685
 template <typename Char, typename OutputIt, typename T,
           FMT_ENABLE_IF(is_floating_point<T>::value)>
 FMT_CONSTEXPR20 auto write(OutputIt out, T value,
@@ -3412,6 +3414,8 @@ FMT_CONSTEXPR auto write(OutputIt out, T value) -> OutputIt {
   return write<Char>(out, static_cast<underlying_t<T>>(value));
 }
 
+// OFFSET: 0x00584CD0
+// FUNCTION: fn_02690
 template <typename Char, typename OutputIt, typename T,
           FMT_ENABLE_IF(std::is_same<T, bool>::value)>
 FMT_CONSTEXPR auto write(OutputIt out, T value,
