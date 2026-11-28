@@ -159,6 +159,7 @@ static int io_gc (lua_State *L) {
 
 
 // OFFSET: 0x0052E600
+// FUNCTION: fn_01422
 static int io_tostring (lua_State *L) {
   FILE *f = *tofilep(L);
   if (f == NULL)
