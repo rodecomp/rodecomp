@@ -185,6 +185,8 @@ struct LittleEndian
        }
    }
 
+    // OFFSET: 0x00C978A0
+    // FUNCTION: fn_20702
    static void ReadString(const char* buffer, wchar_t* str, int pos=0, int bytes=0)
    {
        for (int i=0; i<bytes; ++i) Read(buffer, str[i], pos+i*SIZEOFWCHAR_T);
@@ -200,6 +202,8 @@ struct LittleEndian
        }
    }
 
+    // OFFSET: 0x00C9F560
+    // FUNCTION: fn_20777
    static void WriteString(char* buffer, wchar_t* str, int pos=0, int bytes=0)
    {
        for (int i=0; i<bytes; ++i) Write(buffer, str[i], pos+i*SIZEOFWCHAR_T);
