@@ -1138,7 +1138,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
        size_t count = 0;
        for (size_t j=0; j<maxIndices; ++j)
        {
-           if (header_.BATArray_[i] >= (int)indices[j] &&
+           if (header_.BATArray_[i] >= indices[j] &&
                header_.BATArray_[i] != -1) ++count;
        }
        header_.BATArray_[i] += count;
@@ -1150,7 +1150,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
        size_t count = 0;
        for (size_t j=0; j<maxIndices; ++j)
        {
-           if (header_.XBATStart_ >= (int)indices[j] &&
+           if (header_.XBATStart_ >= indices[j] &&
                header_.XBATStart_ != -2) ++count;
        }
        header_.XBATStart_ += count;
@@ -1162,7 +1162,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
        size_t count = 0;
        for (size_t j=0; j<maxIndices; ++j)
        {
-           if (header_.SBATStart_ >= (int)indices[j] &&
+           if (header_.SBATStart_ >= indices[j] &&
                header_.SBATStart_ != -2) ++count;
        }
        header_.SBATStart_ += count;
@@ -1175,7 +1175,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
        size_t count = 0;
        for (size_t j=0; j<maxIndices; ++j)
        {
-           if (blocksIndices_[i] > (int)indices[j] &&
+           if (blocksIndices_[i] > indices[j] &&
                blocksIndices_[i] != -2 &&
                blocksIndices_[i] != -3) ++count;
        }
@@ -1186,7 +1186,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
    size_t count = 0;
    {for (size_t i=0; i<maxIndices; ++i)
    {
-       if (header_.propertiesStart_ >= (int)indices[i] &&
+       if (header_.propertiesStart_ >= indices[i] &&
            header_.propertiesStart_ != -2) ++count;
    }}
    header_.propertiesStart_ += count;
@@ -1198,7 +1198,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
        size_t count = 0;
        for (size_t j=0; j<maxIndices; ++j)
        {
-           if (properties_[0]->startBlock_ >= (int)indices[j] &&
+           if (properties_[0]->startBlock_ >= indices[j] &&
                properties_[0]->startBlock_ != -2) ++count;
        }
        properties_[0]->startBlock_ += count;
@@ -1210,7 +1210,7 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
            size_t count = 0;
            for (size_t j=0; j<maxIndices; ++j)
            {
-               if (properties_[i]->startBlock_ >= (int)indices[j] &&
+               if (properties_[i]->startBlock_ >= indices[j] &&
                    properties_[i]->startBlock_ != -2) ++count;
            }
            properties_[i]->startBlock_ += count;
