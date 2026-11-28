@@ -323,6 +323,7 @@ png_set_oFFs(png_const_structrp png_ptr, png_inforp info_ptr,
 
 #ifdef PNG_pCAL_SUPPORTED
 // OFFSET: 0x00E81FC0
+// FUNCTION: fn_25368
 void PNGAPI
 png_set_pCAL(png_const_structrp png_ptr, png_inforp info_ptr,
     png_const_charp purpose, png_int_32 X0, png_int_32 X1, int type,
@@ -1395,6 +1396,7 @@ add_one_chunk(png_bytep list, unsigned int count, png_const_bytep add, int keep)
 }
 
 // OFFSET: 0x00E81DE0
+// FUNCTION: fn_25366
 void PNGAPI
 png_set_keep_unknown_chunks(png_structrp png_ptr, int keep,
     png_const_bytep chunk_list, int num_chunks_in)
