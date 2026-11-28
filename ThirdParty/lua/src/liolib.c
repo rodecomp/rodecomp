@@ -110,6 +110,7 @@ static int io_noclose (lua_State *L) {
 ** function to close 'popen' files
 */
 // OFFSET: 0x0052F350
+// FUNCTION: fn_01447
 static int io_pclose (lua_State *L) {
   FILE **p = tofilep(L);
   int ok = lua_pclose(L, *p);
