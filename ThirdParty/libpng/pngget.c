@@ -54,24 +54,12 @@ png_get_rows(png_const_structrp png_ptr, png_const_inforp info_ptr)
 
 #ifdef PNG_EASY_ACCESS_SUPPORTED
 /* Easy access to info, added in libpng-0.99 */
-png_uint_32 PNGAPI
-png_get_image_width(png_const_structrp png_ptr, png_const_inforp info_ptr)
-{
-   if (png_ptr != NULL && info_ptr != NULL)
-      return info_ptr->width;
+// OFFSET: 0x00E7B3D0
 
-   return (0);
-}
+// OFFSET: 0x00E7B3B0
 
-png_uint_32 PNGAPI
-png_get_image_height(png_const_structrp png_ptr, png_const_inforp info_ptr)
-{
-   if (png_ptr != NULL && info_ptr != NULL)
-      return info_ptr->height;
-
-   return (0);
-}
-
+// OFFSET: 0x00E7ADD0
+// FUNCTION: fn_25254
 png_byte PNGAPI
 png_get_bit_depth(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
@@ -81,14 +69,7 @@ png_get_bit_depth(png_const_structrp png_ptr, png_const_inforp info_ptr)
    return (0);
 }
 
-png_byte PNGAPI
-png_get_color_type(png_const_structrp png_ptr, png_const_inforp info_ptr)
-{
-   if (png_ptr != NULL && info_ptr != NULL)
-      return info_ptr->color_type;
-
-   return (0);
-}
+// OFFSET: 0x00E7B190
 
 // OFFSET: 0x00E7B270
 // FUNCTION: fn_47589
@@ -473,14 +454,7 @@ png_get_pHYs_dpi(png_const_structrp png_ptr, png_const_inforp info_ptr,
 #endif /* EASY_ACCESS */
 
 
-png_byte PNGAPI
-png_get_channels(png_const_structrp png_ptr, png_const_inforp info_ptr)
-{
-   if (png_ptr != NULL && info_ptr != NULL)
-      return(info_ptr->channels);
-
-   return (0);
-}
+// OFFSET: 0x00E7B130
 
 #ifdef PNG_READ_SUPPORTED
 // OFFSET: 0x00E7BA10
