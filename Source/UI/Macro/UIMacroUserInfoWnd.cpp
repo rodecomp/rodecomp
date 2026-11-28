@@ -684,7 +684,7 @@ int UIMacroReporterWnd::SendMsg(
       } else {
         std::vector<unsigned int> accounts;
         for (auto it = this->m_entries.begin(); it != this->m_entries.end(); ++it) {
-          if (std::find(accounts.begin(), accounts.end(), it->id) == accounts.end()) {
+          if (accounts.end() == std::find(accounts.begin(), accounts.end(), it->id)) {
             accounts.push_back(it->id);
           }
         }
@@ -737,7 +737,7 @@ int UIMacroReporterWnd::SendMsg(
       }
       sender->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
 
-      if (this->m_tabs[1] == sender) {
+      if (sender == this->m_tabs[1]) {
         SetDisabledState(this->m_edit, 0);
       } else {
         SetDisabledState(this->m_edit, 1);
