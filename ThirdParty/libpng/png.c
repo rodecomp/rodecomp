@@ -72,6 +72,8 @@ png_set_sig_bytes(png_structrp png_ptr, int num_bytes)
  * respectively, to be less than, to match, or be greater than the correct
  * PNG signature (this is the same behavior as strcmp, memcmp, etc).
  */
+// OFFSET: 0x00E70570
+// FUNCTION: fn_25134
 int PNGAPI
 png_sig_cmp(png_const_bytep sig, size_t start, size_t num_to_check)
 {
@@ -974,6 +976,8 @@ png_access_version_number(void)
  * If it doesn't 'ret' is used to set it to something appropriate, even in cases
  * like Z_OK or Z_STREAM_END where the error code is apparently a success code.
  */
+// OFFSET: 0x00E70920
+// FUNCTION: fn_25139
 void /* PRIVATE */
 png_zstream_error(png_structrp png_ptr, int ret)
 {
@@ -3484,6 +3488,8 @@ png_muldiv_warn(png_const_structrp png_ptr, png_fixed_point a, png_int_32 times,
 
 #ifdef PNG_GAMMA_SUPPORTED /* more fixed point functions for gamma */
 /* Calculate a reciprocal, return 0 on div-by-zero or overflow. */
+// OFFSET: 0x00E703A0
+// FUNCTION: fn_25130
 png_fixed_point
 png_reciprocal(png_fixed_point a)
 {
@@ -3518,6 +3524,8 @@ png_gamma_significant(png_fixed_point gamma_val)
 #ifdef PNG_READ_GAMMA_SUPPORTED
 #ifdef PNG_16BIT_SUPPORTED
 /* A local convenience routine. */
+// OFFSET: 0x00E70330
+// FUNCTION: fn_25129
 static png_fixed_point
 png_product2(png_fixed_point a, png_fixed_point b)
 {
@@ -3541,6 +3549,8 @@ png_product2(png_fixed_point a, png_fixed_point b)
 #endif /* 16BIT */
 
 /* The inverse of the above. */
+// OFFSET: 0x00E70410
+// FUNCTION: fn_25131
 png_fixed_point
 png_reciprocal2(png_fixed_point a, png_fixed_point b)
 {
