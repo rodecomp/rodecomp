@@ -239,12 +239,16 @@ LUA_API void lua_pushvalue (lua_State *L, int idx) {
 */
 
 
+// OFFSET: 0x00523F10
+// FUNCTION: fn_01200
 LUA_API int lua_type (lua_State *L, int idx) {
   StkId o = index2adr(L, idx);
   return (o == luaO_nilobject) ? LUA_TNONE : ttype(o);
 }
 
 
+// OFFSET: 0x00523F40
+// FUNCTION: fn_01201
 LUA_API const char *lua_typename (lua_State *L, int t) {
   UNUSED(L);
   return (t == LUA_TNONE) ? "no value" : luaT_typenames[t];
@@ -396,6 +400,8 @@ LUA_API void *lua_touserdata (lua_State *L, int idx) {
 }
 
 
+// OFFSET: 0x00523EC0
+// FUNCTION: fn_01198
 LUA_API lua_State *lua_tothread (lua_State *L, int idx) {
   StkId o = index2adr(L, idx);
   return (!ttisthread(o)) ? NULL : thvalue(o);
@@ -430,6 +436,8 @@ LUA_API void lua_pushnil (lua_State *L) {
 }
 
 
+// OFFSET: 0x005235A0
+// FUNCTION: fn_01172
 LUA_API void lua_pushnumber (lua_State *L, lua_Number n) {
   lua_lock(L);
   setnvalue(L->top, n);
@@ -438,6 +446,8 @@ LUA_API void lua_pushnumber (lua_State *L, lua_Number n) {
 }
 
 
+// OFFSET: 0x005234F0
+// FUNCTION: fn_01168
 LUA_API void lua_pushinteger (lua_State *L, lua_Integer n) {
   lua_lock(L);
   setnvalue(L->top, cast_num(n));
@@ -504,6 +514,8 @@ LUA_API void lua_pushcclosure (lua_State *L, lua_CFunction fn, int n) {
 }
 
 
+// OFFSET: 0x005233F0
+// FUNCTION: fn_01165
 LUA_API void lua_pushboolean (lua_State *L, int b) {
   lua_lock(L);
   setbvalue(L->top, (b != 0));  /* ensure that true is 1 */
@@ -512,6 +524,8 @@ LUA_API void lua_pushboolean (lua_State *L, int b) {
 }
 
 
+// OFFSET: 0x00523520
+// FUNCTION: fn_01169
 LUA_API void lua_pushlightuserdata (lua_State *L, void *p) {
   lua_lock(L);
   setpvalue(L->top, p);
@@ -520,6 +534,8 @@ LUA_API void lua_pushlightuserdata (lua_State *L, void *p) {
 }
 
 
+// OFFSET: 0x00523630
+// FUNCTION: fn_01174
 LUA_API int lua_pushthread (lua_State *L) {
   lua_lock(L);
   setthvalue(L, L->top, L);
@@ -799,6 +815,8 @@ struct CallS {  /* data to `f_call' */
 };
 
 
+// OFFSET: 0x005229A0
+// FUNCTION: fn_01136
 static void f_call (lua_State *L, void *ud) {
   struct CallS *c = cast(struct CallS *, ud);
   luaD_call(L, c->func, c->nresults);
