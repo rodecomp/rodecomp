@@ -904,6 +904,8 @@ png_write_row(png_structrp png_ptr, png_const_bytep row)
 
 #ifdef PNG_WRITE_FLUSH_SUPPORTED
 /* Set the automatic flush interval or 0 to turn flushing off */
+// OFFSET: 0x00E7CF90
+// FUNCTION: fn_47622
 void PNGAPI
 png_set_flush(png_structrp png_ptr, int nrows)
 {
@@ -1180,6 +1182,8 @@ png_set_compression_mem_level(png_structrp png_ptr, int mem_level)
    png_ptr->zlib_mem_level = mem_level;
 }
 
+// OFFSET: 0x00E7CD70
+// FUNCTION: fn_47620
 void PNGAPI
 png_set_compression_strategy(png_structrp png_ptr, int strategy)
 {
@@ -1197,6 +1201,8 @@ png_set_compression_strategy(png_structrp png_ptr, int strategy)
 /* If PNG_WRITE_OPTIMIZE_CMF_SUPPORTED is defined, libpng will use a
  * smaller value of window_bits if it can do so safely.
  */
+// OFFSET: 0x00E7CD90
+// FUNCTION: fn_47621
 void PNGAPI
 png_set_compression_window_bits(png_structrp png_ptr, int window_bits)
 {
@@ -1224,6 +1230,8 @@ png_set_compression_window_bits(png_structrp png_ptr, int window_bits)
    png_ptr->zlib_window_bits = window_bits;
 }
 
+// OFFSET: 0x00E7CD40
+// FUNCTION: fn_47619
 void PNGAPI
 png_set_compression_method(png_structrp png_ptr, int method)
 {
@@ -1280,6 +1288,8 @@ png_set_text_compression_strategy(png_structrp png_ptr, int strategy)
 /* If PNG_WRITE_OPTIMIZE_CMF_SUPPORTED is defined, libpng will use a
  * smaller value of window_bits if it can do so safely.
  */
+// OFFSET: 0x00E7D040
+// FUNCTION: fn_47624
 void PNGAPI
 png_set_text_compression_window_bits(png_structrp png_ptr, int window_bits)
 {
@@ -1301,6 +1311,8 @@ png_set_text_compression_window_bits(png_structrp png_ptr, int window_bits)
    png_ptr->zlib_text_window_bits = window_bits;
 }
 
+// OFFSET: 0x00E7CFF0
+// FUNCTION: fn_47623
 void PNGAPI
 png_set_text_compression_method(png_structrp png_ptr, int method)
 {
@@ -1327,6 +1339,8 @@ png_set_write_status_fn(png_structrp png_ptr, png_write_status_ptr write_row_fn)
 }
 
 #ifdef PNG_WRITE_USER_TRANSFORM_SUPPORTED
+// OFFSET: 0x00E7D0B0
+// FUNCTION: fn_47625
 void PNGAPI
 png_set_write_user_transform_fn(png_structrp png_ptr, png_user_transform_ptr
     write_user_transform_fn)
