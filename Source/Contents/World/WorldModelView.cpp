@@ -302,8 +302,8 @@ void CView::Render() {
   g_effectMgr->Render();
 
   CRenderer* const renderer = g_renderer;
-  const float x = this->camera.target.x - this->frame.eye.x;
   const float y = this->camera.target.y - this->frame.eye.y;
+  const float x = this->camera.target.x - this->frame.eye.x;
   const float z = this->camera.target.z - this->frame.eye.z;
   renderer->viewDirectionX = x;
   renderer->viewDirectionY = y;
