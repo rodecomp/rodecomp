@@ -22,6 +22,8 @@
 #ifdef PNG_READ_SUPPORTED
 
 /* Create a PNG structure for reading, and allocate any memory needed. */
+// OFFSET: 0x00E711A0
+// FUNCTION: fn_25147
 PNG_FUNCTION(png_structp,PNGAPI
 png_create_read_struct,(png_const_charp user_png_ver, png_voidp error_ptr,
     png_error_ptr error_fn, png_error_ptr warn_fn),PNG_ALLOCATED)
@@ -37,6 +39,8 @@ png_create_read_struct,(png_const_charp user_png_ver, png_voidp error_ptr,
 /* Alternate create PNG structure for reading, and allocate any memory
  * needed.
  */
+// OFFSET: 0x00E711C0
+// FUNCTION: fn_25148
 PNG_FUNCTION(png_structp,PNGAPI
 png_create_read_struct_2,(png_const_charp user_png_ver, png_voidp error_ptr,
     png_error_ptr error_fn, png_error_ptr warn_fn, png_voidp mem_ptr,
@@ -88,6 +92,7 @@ png_create_read_struct_2,(png_const_charp user_png_ver, png_voidp error_ptr,
  * here.  The application can then have access to the signature bytes we
  * read if it is determined that this isn't a valid PNG file.
  */
+// OFFSET: 0x00E74010
 void PNGAPI
 png_read_info(png_structrp png_ptr, png_inforp info_ptr)
 {
@@ -263,6 +268,7 @@ png_read_info(png_structrp png_ptr, png_inforp info_ptr)
 #endif /* SEQUENTIAL_READ */
 
 /* Optional call to update the users info_ptr structure */
+// OFFSET: 0x00E748D0
 void PNGAPI
 png_read_update_info(png_structrp png_ptr, png_inforp info_ptr)
 {
@@ -294,6 +300,7 @@ png_read_update_info(png_structrp png_ptr, png_inforp info_ptr)
  * the user to obtain a gamma-corrected palette, for example.
  * If the user doesn't call this, we will do it ourselves.
  */
+// OFFSET: 0x00E74930
 void PNGAPI
 png_start_read_image(png_structrp png_ptr)
 {
@@ -317,6 +324,8 @@ png_start_read_image(png_structrp png_ptr)
 /* Undoes intrapixel differencing,
  * NOTE: this is apparently only supported in the 'sequential' reader.
  */
+// OFFSET: 0x00E71260
+// FUNCTION: fn_25150
 static void
 png_do_read_intrapixel(png_row_infop row_info, png_bytep row)
 {
@@ -698,6 +707,7 @@ png_read_rows(png_structrp png_ptr, png_bytepp row,
  *
  * [*] png_handle_alpha() does not exist yet, as of this version of libpng
  */
+// OFFSET: 0x00E73F60
 void PNGAPI
 png_read_image(png_structrp png_ptr, png_bytepp image)
 {
@@ -938,6 +948,8 @@ png_read_end(png_structrp png_ptr, png_inforp info_ptr)
 #endif /* SEQUENTIAL_READ */
 
 /* Free all memory used in the read struct */
+// OFFSET: 0x00E73AD0
+// FUNCTION: fn_25163
 static void
 png_read_destroy(png_structrp png_ptr)
 {
@@ -1003,6 +1015,8 @@ png_read_destroy(png_structrp png_ptr)
 }
 
 /* Free all memory used by the read */
+// OFFSET: 0x00E71220
+// FUNCTION: fn_25149
 void PNGAPI
 png_destroy_read_struct(png_structpp png_ptr_ptr, png_infopp info_ptr_ptr,
     png_infopp end_info_ptr_ptr)
@@ -1298,6 +1312,8 @@ typedef struct
  * called from here must *not* call png_malloc - it has to call png_malloc_warn
  * instead so that control is returned safely back to this routine.
  */
+// OFFSET: 0x00E739D0
+// FUNCTION: fn_25161
 static int
 png_image_read_init(png_imagep image)
 {
@@ -1347,6 +1363,8 @@ png_image_read_init(png_imagep image)
 }
 
 /* Utility to find the base format of a PNG file from a png_struct. */
+// OFFSET: 0x00E71710
+// FUNCTION: fn_25152
 static png_uint_32
 png_image_format(png_structrp png_ptr)
 {
@@ -1380,6 +1398,8 @@ png_image_format(png_structrp png_ptr)
  * arithmetic optimizes the division by using the fact that the inverse of the
  * file sRGB gamma is 2.2
  */
+// OFFSET: 0x00E71340
+// FUNCTION: fn_25151
 static int
 png_gamma_not_sRGB(png_fixed_point g)
 {
@@ -1399,6 +1419,8 @@ png_gamma_not_sRGB(png_fixed_point g)
  * header and fill in all the information.  This is executed in a safe context,
  * unlike the init routine above.
  */
+// OFFSET: 0x00E73920
+// FUNCTION: fn_25160
 static int
 png_image_read_header(png_voidp argument)
 {
@@ -1535,6 +1557,8 @@ png_image_begin_read_from_file(png_imagep image, const char *file_name)
 }
 #endif /* STDIO */
 
+// OFFSET: 0x00E71760
+// FUNCTION: fn_25153
 static void PNGCBAPI
 png_image_memory_read(png_structp png_ptr, png_bytep out, size_t need)
 {
@@ -1605,6 +1629,8 @@ int PNGAPI png_image_begin_read_from_memory(png_imagep image,
  * read functions and an appropriate macro to call it.
  */
 #ifdef PNG_HANDLE_AS_UNKNOWN_SUPPORTED
+// OFFSET: 0x00E73AA0
+// FUNCTION: fn_25162
 static void
 png_image_skip_unused_chunks(png_structrp png_ptr)
 {
@@ -1662,6 +1688,7 @@ png_image_skip_unused_chunks(png_structrp png_ptr)
 #define PNG_DIV51(v8) (((v8) * 5 + 130) >> 8)
 
 /* Utility functions to make particular color-maps */
+// OFFSET: 0x00E74960
 static void
 set_file_encoding(png_image_read_control *display)
 {
@@ -1682,6 +1709,8 @@ set_file_encoding(png_image_read_control *display)
       display->file_encoding = P_LINEAR8;
 }
 
+// OFFSET: 0x00E709F0
+// FUNCTION: fn_25140
 static unsigned int
 decode_gamma(png_image_read_control *display, png_uint_32 value, int encoding)
 {
@@ -1721,6 +1750,8 @@ decode_gamma(png_image_read_control *display, png_uint_32 value, int encoding)
    return value;
 }
 
+// OFFSET: 0x00E70BE0
+// FUNCTION: fn_25145
 static png_uint_32
 png_colormap_compose(png_image_read_control *display,
     png_uint_32 foreground, int foreground_encoding, png_uint_32 alpha,
@@ -1979,6 +2010,8 @@ png_create_colormap_entry(png_image_read_control *display,
    }
 }
 
+// OFFSET: 0x00E70B40
+// FUNCTION: fn_25143
 static int
 make_gray_file_colormap(png_image_read_control *display)
 {
@@ -1990,6 +2023,8 @@ make_gray_file_colormap(png_image_read_control *display)
    return (int)i;
 }
 
+// OFFSET: 0x00E70B00
+// FUNCTION: fn_25142
 static int
 make_gray_colormap(png_image_read_control *display)
 {
@@ -2002,6 +2037,8 @@ make_gray_colormap(png_image_read_control *display)
 }
 #define PNG_GRAY_COLORMAP_ENTRIES 256
 
+// OFFSET: 0x00E70A60
+// FUNCTION: fn_25141
 static int
 make_ga_colormap(png_image_read_control *display)
 {
@@ -2057,6 +2094,8 @@ make_ga_colormap(png_image_read_control *display)
 
 #define PNG_GA_COLORMAP_ENTRIES 256
 
+// OFFSET: 0x00E70B80
+// FUNCTION: fn_25144
 static int
 make_rgb_colormap(png_image_read_control *display)
 {
@@ -3129,6 +3168,8 @@ png_image_read_and_map(png_voidp argument)
    return 1;
 }
 
+// OFFSET: 0x00E72FF0
+// FUNCTION: fn_25157
 static int
 png_image_read_colormapped(png_voidp argument)
 {
