@@ -110,6 +110,7 @@ static void setprogdir (lua_State *L) {
 
 
 // OFFSET: 0x00532170
+// FUNCTION: fn_01514
 static void pusherror (lua_State *L) {
   int error = GetLastError();
   char buffer[128];
@@ -295,6 +296,7 @@ static int gctm (lua_State *L) {
 
 
 // OFFSET: 0x00531C60
+// FUNCTION: fn_01506
 static int ll_loadfunc (lua_State *L, const char *path, const char *sym) {
   void **reg = ll_register(L, path);
   if (*reg == NULL) *reg = ll_load(L, path);
@@ -386,6 +388,7 @@ static void loaderror (lua_State *L, const char *filename) {
 
 
 // OFFSET: 0x00531EB0
+// FUNCTION: fn_01509
 static int loader_Lua (lua_State *L) {
   const char *filename;
   const char *name = luaL_checkstring(L, 1);
@@ -398,6 +401,7 @@ static int loader_Lua (lua_State *L) {
 
 
 // OFFSET: 0x00532120
+// FUNCTION: fn_01513
 static const char *mkfuncname (lua_State *L, const char *modname) {
   const char *funcname;
   const char *mark = strchr(modname, *LUA_IGMARK);
@@ -410,6 +414,7 @@ static const char *mkfuncname (lua_State *L, const char *modname) {
 
 
 // OFFSET: 0x00531D60
+// FUNCTION: fn_01507
 static int loader_C (lua_State *L) {
   const char *funcname;
   const char *name = luaL_checkstring(L, 1);
@@ -423,6 +428,7 @@ static int loader_C (lua_State *L) {
 
 
 // OFFSET: 0x00531E10
+// FUNCTION: fn_01508
 static int loader_Croot (lua_State *L) {
   const char *funcname;
   const char *filename;
@@ -445,6 +451,7 @@ static int loader_Croot (lua_State *L) {
 
 
 // OFFSET: 0x00531F20
+// FUNCTION: fn_01510
 static int loader_preload (lua_State *L) {
   const char *name = luaL_checkstring(L, 1);
   lua_getfield(L, LUA_ENVIRONINDEX, "preload");
@@ -609,6 +616,7 @@ static int ll_seeall (lua_State *L) {
 #define AUXMARK		"\1"
 
 // OFFSET: 0x00532200
+// FUNCTION: fn_01515
 static void setpath (lua_State *L, const char *fieldname, const char *envname,
                                    const char *def) {
   const char *path = getenv(envname);
