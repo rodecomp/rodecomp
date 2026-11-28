@@ -75,6 +75,8 @@ static lua_Number LoadNumber(LoadState* S)
  return x;
 }
 
+// OFFSET: 0x0053B490
+// FUNCTION: fn_01659
 static TString* LoadString(LoadState* S)
 {
  size_t size;
@@ -99,6 +101,8 @@ static void LoadCode(LoadState* S, Proto* f)
 
 static Proto* LoadFunction(LoadState* S, TString* p);
 
+// OFFSET: 0x0053ABC0
+// FUNCTION: fn_01655
 static void LoadConstants(LoadState* S, Proto* f)
 {
  int i,n;
@@ -136,6 +140,8 @@ static void LoadConstants(LoadState* S, Proto* f)
  for (i=0; i<n; i++) f->p[i]=LoadFunction(S,f->source);
 }
 
+// OFFSET: 0x0053AED0
+// FUNCTION: fn_01656
 static void LoadDebug(LoadState* S, Proto* f)
 {
  int i,n;
@@ -196,6 +202,8 @@ static void LoadHeader(LoadState* S)
 /*
 ** load precompiled chunk
 */
+// OFFSET: 0x0053B550
+// FUNCTION: fn_01661
 Proto* luaU_undump (lua_State* L, ZIO* Z, Mbuffer* buff, const char* name)
 {
  LoadState S;
