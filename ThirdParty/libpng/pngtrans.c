@@ -127,6 +127,51 @@ png_set_interlace_handling(png_structrp png_ptr)
  * that don't like bytes as parameters.
  */
 // OFFSET: 0x00E7A9F0
+// FUNCTION: fn_25242
+__declspec(noinline) void PNGAPI
+png_set_filler(png_structrp png_ptr, png_uint_32 filler, int filler_loc)
+{
+   if (png_ptr == NULL)
+      return;
+
+   if ((png_ptr->mode & PNG_IS_READ_STRUCT) != 0)
+   {
+      png_ptr->filler = (png_uint_16)filler;
+   }
+
+   else
+   {
+      switch (png_ptr->color_type)
+      {
+         case PNG_COLOR_TYPE_RGB:
+            png_ptr->usr_channels = 4;
+            break;
+
+         case PNG_COLOR_TYPE_GRAY:
+            if (png_ptr->bit_depth >= 8)
+            {
+               png_ptr->usr_channels = 2;
+               break;
+            }
+
+            png_app_error(png_ptr,
+                "png_set_filler is invalid for low bit depth gray output");
+            return;
+
+         default:
+            png_app_error(png_ptr, "png_set_filler: inappropriate color type");
+            return;
+      }
+   }
+
+   png_ptr->transformations |= PNG_FILLER;
+
+   if (filler_loc == PNG_FILLER_AFTER)
+      png_ptr->flags |= PNG_FLAG_FILLER_AFTER;
+
+   else
+      png_ptr->flags &= ~PNG_FLAG_FILLER_AFTER;
+}
 
 /* Added to libpng-1.2.7 */
 // OFFSET: 0x00E7A9B0
