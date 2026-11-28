@@ -2230,6 +2230,8 @@ png_image_write_memory(png_voidp argument)
    return png_image_write_main(display);
 }
 
+// OFFSET: 0x00E7CB40
+// FUNCTION: fn_47617
 int PNGAPI
 png_image_write_to_memory(png_imagep image, void *memory,
     png_alloc_size_t * PNG_RESTRICT memory_bytes, int convert_to_8bit,
