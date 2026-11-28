@@ -1247,6 +1247,8 @@ png_write_sPLT(png_structrp png_ptr, png_const_sPLT_tp spalette)
 
 #ifdef PNG_WRITE_sBIT_SUPPORTED
 /* Write the sBIT chunk */
+// OFFSET: 0x00E809A0
+// FUNCTION: fn_25344
 void /* PRIVATE */
 png_write_sBIT(png_structrp png_ptr, png_const_color_8p sbit, int color_type)
 {
@@ -1487,6 +1489,8 @@ png_write_eXIf(png_structrp png_ptr, png_bytep exif, int num_exif)
 
 #ifdef PNG_WRITE_hIST_SUPPORTED
 /* Write the histogram */
+// OFFSET: 0x00E802F0
+// FUNCTION: fn_25338
 void /* PRIVATE */
 png_write_hIST(png_structrp png_ptr, png_const_uint_16p hist, int num_hist)
 {
@@ -1712,6 +1716,8 @@ png_write_iTXt(png_structrp png_ptr, int compression, png_const_charp key,
 
 #ifdef PNG_WRITE_oFFs_SUPPORTED
 /* Write the oFFs chunk */
+// OFFSET: 0x00E80720
+// FUNCTION: fn_25341
 void /* PRIVATE */
 png_write_oFFs(png_structrp png_ptr, png_int_32 x_offset, png_int_32 y_offset,
     int unit_type)
@@ -1827,6 +1833,8 @@ png_write_sCAL_s(png_structrp png_ptr, int unit, png_const_charp width,
 
 #ifdef PNG_WRITE_pHYs_SUPPORTED
 /* Write the pHYs chunk */
+// OFFSET: 0x00E80930
+// FUNCTION: fn_25343
 void /* PRIVATE */
 png_write_pHYs(png_structrp png_ptr, png_uint_32 x_pixels_per_unit,
     png_uint_32 y_pixels_per_unit,
@@ -2741,6 +2749,8 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
 
 
 /* Do the actual writing of a previously filtered row. */
+// OFFSET: 0x00E7FEF0
+// FUNCTION: fn_25334
 static void
 png_write_filtered_row(png_structrp png_ptr, png_bytep filtered_row,
     size_t full_row_length/*includes filter byte*/)
