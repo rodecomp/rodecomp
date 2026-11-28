@@ -293,6 +293,11 @@ LUA_API int lua_isnumber (lua_State *L, int idx) {
 
 
 // OFFSET: 0x00523140
+// FUNCTION: fn_01157
+LUA_API int lua_isstring (lua_State *L, int idx) {
+  int t = lua_type(L, idx);
+  return (t == LUA_TSTRING || t == LUA_TNUMBER);
+}
 
 
 // OFFSET: 0x00523170
@@ -965,6 +970,18 @@ LUA_API int lua_cpcall (lua_State *L, lua_CFunction func, void *ud) {
 
 
 // OFFSET: 0x005231F0
+// FUNCTION: fn_01159
+LUA_API int lua_load (lua_State *L, lua_Reader reader, void *data,
+                      const char *chunkname) {
+  ZIO z;
+  int status;
+  lua_lock(L);
+  if (!chunkname) chunkname = "?";
+  luaZ_init(L, &z, reader, data);
+  status = luaD_protectedparser(L, &z, chunkname);
+  lua_unlock(L);
+  return status;
+}
 
 
 // OFFSET: 0x00522C80
