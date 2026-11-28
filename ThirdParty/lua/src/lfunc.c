@@ -20,6 +20,8 @@
 
 
 
+// OFFSET: 0x0052CB10
+// FUNCTION: fn_01394
 Closure *luaF_newCclosure (lua_State *L, int nelems, Table *e) {
   Closure *c = cast(Closure *, luaM_malloc(L, sizeCclosure(nelems)));
   luaC_link(L, obj2gco(c), LUA_TFUNCTION);
@@ -41,6 +43,8 @@ Closure *luaF_newLclosure (lua_State *L, int nelems, Table *e) {
 }
 
 
+// OFFSET: 0x0052CC50
+// FUNCTION: fn_01397
 UpVal *luaF_newupval (lua_State *L) {
   UpVal *uv = luaM_new(L, UpVal);
   luaC_link(L, obj2gco(uv), LUA_TUPVAL);
@@ -86,6 +90,8 @@ static void unlinkupval (UpVal *uv) {
 }
 
 
+// OFFSET: 0x0052CA80
+// FUNCTION: fn_01392
 void luaF_freeupval (lua_State *L, UpVal *uv) {
   if (uv->v != &uv->u.value)  /* is it open? */
     unlinkupval(uv);  /* remove from open list */
@@ -149,6 +155,8 @@ void luaF_freeproto (lua_State *L, Proto *f) {
 }
 
 
+// OFFSET: 0x0052C9B0
+// FUNCTION: fn_01390
 void luaF_freeclosure (lua_State *L, Closure *c) {
   int size = (c->c.isC) ? sizeCclosure(c->c.nupvalues) :
                           sizeLclosure(c->l.nupvalues);
