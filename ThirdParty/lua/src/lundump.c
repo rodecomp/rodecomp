@@ -160,6 +160,8 @@ static void LoadDebug(LoadState* S, Proto* f)
  for (i=0; i<n; i++) f->upvalues[i]=LoadString(S);
 }
 
+// OFFSET: 0x0053B1D0
+// FUNCTION: fn_01657
 static Proto* LoadFunction(LoadState* S, TString* p)
 {
  Proto* f;
