@@ -229,6 +229,8 @@ png_warning(png_const_structrp png_ptr, png_const_charp warning_message)
  * is introduced by @<number>, where 'number' starts at 1.  This follows the
  * standard established by X/Open for internationalizable error messages.
  */
+// OFFSET: 0x00E75340
+// FUNCTION: fn_25194
 void
 png_warning_parameter(png_warning_parameters p, int number,
     png_const_charp string)
@@ -346,6 +348,8 @@ png_formatted_warning(png_const_structrp png_ptr, png_warning_parameters p,
 #endif /* WARNINGS */
 
 #ifdef PNG_BENIGN_ERRORS_SUPPORTED
+// OFFSET: 0x00E74A20
+// FUNCTION: fn_25173
 void PNGAPI
 png_benign_error(png_const_structrp png_ptr, png_const_charp error_message)
 {
@@ -515,6 +519,8 @@ png_chunk_benign_error(png_const_structrp png_ptr, png_const_charp
 #endif
 #endif /* READ */
 
+// OFFSET: 0x00E74AF0
+// FUNCTION: fn_25176
 void /* PRIVATE */
 png_chunk_report(png_const_structrp png_ptr, png_const_charp message, int error)
 {
