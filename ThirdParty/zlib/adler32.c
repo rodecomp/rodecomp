@@ -8,6 +8,7 @@
 #include "zutil.h"
 
 local uLong adler32_combine_ OF((uLong adler1, uLong adler2, z_off64_t len2));
+__declspec(noinline) local uLong adler32_combine_forward OF((uLong adler1, uLong adler2, z_off64_t len2));
 
 #define BASE 65521U     /* largest prime smaller than 65536 */
 #define NMAX 5552
@@ -142,6 +143,8 @@ uLong ZEXPORT adler32(adler, buf, len)
 }
 
 /* ========================================================================= */
+// OFFSET: 0x00E6B890
+// FUNCTION: fn_24985
 local uLong adler32_combine_(adler1, adler2, len2)
     uLong adler1;
     uLong adler2;
@@ -170,6 +173,12 @@ local uLong adler32_combine_(adler1, adler2, len2)
     return sum1 | (sum2 << 16);
 }
 
+// INLINED
+__declspec(noinline) local uLong adler32_combine_forward(uLong adler1, uLong adler2, z_off64_t len2)
+{
+    return adler32_combine_(adler1, adler2, len2);
+}
+
 /* ========================================================================= */
 // OFFSET: 0x00E6B850
 // FUNCTION: fn_47554
@@ -178,7 +187,7 @@ uLong ZEXPORT adler32_combine(adler1, adler2, len2)
     uLong adler2;
     z_off_t len2;
 {
-    return adler32_combine_(adler1, adler2, len2);
+    return adler32_combine_forward(adler1, adler2, len2);
 }
 
 // OFFSET: 0x00E6B870
@@ -188,5 +197,5 @@ uLong ZEXPORT adler32_combine64(adler1, adler2, len2)
     uLong adler2;
     z_off64_t len2;
 {
-    return adler32_combine_(adler1, adler2, len2);
+    return adler32_combine_forward(adler1, adler2, len2);
 }
