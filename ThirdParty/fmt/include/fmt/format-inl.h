@@ -115,6 +115,7 @@ FMT_FUNC auto thousands_sep_impl(locale_ref loc) -> thousands_sep_result<Char> {
   return {std::move(grouping), thousands_sep};
 }
 // OFFSET: 0x0057E770
+// FUNCTION: fn_02638
 template <typename Char> FMT_FUNC Char decimal_point_impl(locale_ref loc) {
   return std::use_facet<std::numpunct<Char>>(loc.get<std::locale>())
       .decimal_point();
