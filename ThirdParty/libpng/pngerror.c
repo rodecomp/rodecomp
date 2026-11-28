@@ -35,6 +35,8 @@ png_default_warning PNGARG((png_const_structrp png_ptr,
  * to replace the error function at run-time.
  */
 #ifdef PNG_ERROR_TEXT_SUPPORTED
+// OFFSET: 0x00E74C20
+// FUNCTION: fn_25180
 PNG_FUNCTION(void,PNGAPI
 png_error,(png_const_structrp png_ptr, png_const_charp error_message),
     PNG_NORETURN)
@@ -380,6 +382,8 @@ png_benign_error(png_const_structrp png_ptr, png_const_charp error_message)
 #  endif
 }
 
+// OFFSET: 0x00E749F0
+// FUNCTION: fn_25172
 void /* PRIVATE */
 png_app_warning(png_const_structrp png_ptr, png_const_charp error_message)
 {
@@ -393,6 +397,8 @@ png_app_warning(png_const_structrp png_ptr, png_const_charp error_message)
 #  endif
 }
 
+// OFFSET: 0x00E749C0
+// FUNCTION: fn_25171
 void /* PRIVATE */
 png_app_error(png_const_structrp png_ptr, png_const_charp error_message)
 {
@@ -468,6 +474,8 @@ png_format_buffer(png_const_structrp png_ptr, png_charp buffer, png_const_charp
 #endif /* WARNINGS || ERROR_TEXT */
 
 #if defined(PNG_READ_SUPPORTED) && defined(PNG_ERROR_TEXT_SUPPORTED)
+// OFFSET: 0x00E74AB0
+// FUNCTION: fn_25175
 PNG_FUNCTION(void,PNGAPI
 png_chunk_error,(png_const_structrp png_ptr, png_const_charp error_message),
     PNG_NORETURN)
@@ -502,6 +510,8 @@ png_chunk_warning(png_const_structrp png_ptr, png_const_charp warning_message)
 
 #ifdef PNG_READ_SUPPORTED
 #ifdef PNG_BENIGN_ERRORS_SUPPORTED
+// OFFSET: 0x00E74A80
+// FUNCTION: fn_25174
 void PNGAPI
 png_chunk_benign_error(png_const_structrp png_ptr, png_const_charp
     error_message)
