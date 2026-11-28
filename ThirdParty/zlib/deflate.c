@@ -196,6 +196,7 @@ local const config configuration_table[10] = {
  * keep the hash table consistent if we switch back to level > 0 later.
  */
 // OFFSET: 0x00E677E0
+// FUNCTION: fn_24959
 local void slide_hash(s)
     deflate_state *s;
 {
@@ -791,6 +792,7 @@ uLong ZEXPORT deflateBound(strm, sourceLen)
  * pending_buf.
  */
 // OFFSET: 0x00E67730
+// FUNCTION: fn_24957
 local void putShortMSB(s, b)
     deflate_state *s;
     uInt b;
@@ -1246,6 +1248,7 @@ int ZEXPORT deflateCopy(dest, source)
  * (See also flush_pending()).
  */
 // OFFSET: 0x00E67760
+// FUNCTION: fn_24958
 local unsigned read_buf(strm, buf, size)
     z_streamp strm;
     Bytef *buf;
@@ -1310,6 +1313,7 @@ local void lm_init(s)
  * OUT assertion: the match length is not greater than s->lookahead.
  */
 // OFFSET: 0x00E675B0
+// FUNCTION: fn_24956
 local uInt longest_match(s, cur_match)
     deflate_state *s;
     IPos cur_match;                             /* current match */
