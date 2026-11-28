@@ -146,6 +146,7 @@ static int str_char (lua_State *L) {
 
 
 // OFFSET: 0x00538650
+// FUNCTION: fn_01610
 static int writer (lua_State *L, const void* b, size_t size, void* B) {
   (void)L;
   luaL_addlstring((luaL_Buffer*) B, (const char *)b, size);
@@ -343,6 +344,7 @@ static const char *min_expand (MatchState *ms, const char *s,
 
 
 // OFFSET: 0x00538330
+// FUNCTION: fn_01608
 static const char *start_capture (MatchState *ms, const char *s,
                                     const char *p, int what) {
   const char *res;
@@ -483,6 +485,7 @@ static const char *lmemfind (const char *s1, size_t l1,
 
 
 // OFFSET: 0x00538290
+// FUNCTION: fn_01607
 static void push_onecapture (MatchState *ms, int i, const char *s,
                                                     const char *e) {
   if (i >= ms->level) {
