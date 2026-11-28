@@ -16,6 +16,8 @@
 
 #if defined(PNG_READ_SUPPORTED) || defined(PNG_WRITE_SUPPORTED)
 
+// OFFSET: 0x00E7BBE0
+// FUNCTION: fn_25261
 png_uint_32 PNGAPI
 png_get_valid(png_const_structrp png_ptr, png_const_inforp info_ptr,
     png_uint_32 flag)
@@ -26,6 +28,8 @@ png_get_valid(png_const_structrp png_ptr, png_const_inforp info_ptr,
    return(0);
 }
 
+// OFFSET: 0x00E7B800
+// FUNCTION: fn_25260
 size_t PNGAPI
 png_get_rowbytes(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
@@ -119,6 +123,8 @@ png_get_compression_type(png_const_structrp png_ptr, png_const_inforp info_ptr)
    return (0);
 }
 
+// OFFSET: 0x00E7BCE0
+// FUNCTION: fn_25263
 png_uint_32 PNGAPI
 png_get_x_pixels_per_meter(png_const_structrp png_ptr, png_const_inforp
    info_ptr)
@@ -165,6 +171,8 @@ png_get_y_pixels_per_meter(png_const_structrp png_ptr, png_const_inforp
    return (0);
 }
 
+// OFFSET: 0x00E7B7A0
+// FUNCTION: fn_25259
 png_uint_32 PNGAPI
 png_get_pixels_per_meter(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
@@ -246,6 +254,8 @@ png_get_pixel_aspect_ratio_fixed(png_const_structrp png_ptr,
 }
 #endif
 
+// OFFSET: 0x00E7BC60
+// FUNCTION: fn_25262
 png_int_32 PNGAPI
 png_get_x_offset_microns(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
