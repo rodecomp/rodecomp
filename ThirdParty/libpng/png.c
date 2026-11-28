@@ -394,6 +394,8 @@ png_create_info_struct,(png_const_structrp png_ptr),PNG_ALLOCATED)
  * APIs.  This ensures that all possible approaches free the same data (all of
  * it).
  */
+// OFFSET: 0x00E6F290
+// FUNCTION: fn_25105
 void PNGAPI
 png_destroy_info_struct(png_const_structrp png_ptr, png_infopp info_ptr_ptr)
 {
@@ -894,6 +896,8 @@ png_build_grayscale_palette(int bit_depth, png_colorp palette)
 #endif
 
 #ifdef PNG_SET_UNKNOWN_CHUNKS_SUPPORTED
+// OFFSET: 0x00E6F9A0
+// FUNCTION: fn_25115
 int PNGAPI
 png_handle_as_unknown(png_const_structrp png_ptr, png_const_bytep chunk_name)
 {
@@ -3304,6 +3308,8 @@ png_ascii_from_fixed(png_const_structrp png_ptr, png_charp ascii,
    defined(PNG_READ_RGB_TO_GRAY_SUPPORTED)) || \
    (defined(PNG_sCAL_SUPPORTED) && \
    defined(PNG_FLOATING_ARITHMETIC_SUPPORTED))
+// OFFSET: 0x00E6F2E0
+// FUNCTION: fn_25106
 png_fixed_point
 png_fixed(png_const_structrp png_ptr, double fp, png_const_charp text)
 {
@@ -3855,6 +3861,8 @@ png_exp16bit(png_fixed_point lg2)
 #endif /* 16BIT */
 #endif /* FLOATING_ARITHMETIC */
 
+// OFFSET: 0x00E6F880
+// FUNCTION: fn_25109
 png_byte
 png_gamma_8bit_correct(unsigned int value, png_fixed_point gamma_val)
 {
@@ -3903,6 +3911,8 @@ png_gamma_8bit_correct(unsigned int value, png_fixed_point gamma_val)
 }
 
 #ifdef PNG_16BIT_SUPPORTED
+// OFFSET: 0x00E6F810
+// FUNCTION: fn_25108
 png_uint_16
 png_gamma_16bit_correct(unsigned int value, png_fixed_point gamma_val)
 {
