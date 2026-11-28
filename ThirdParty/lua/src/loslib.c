@@ -35,12 +35,16 @@ static int os_pushresult (lua_State *L, int i, const char *filename) {
 }
 
 
+// OFFSET: 0x00532980
+// FUNCTION: fn_01525
 static int os_execute (lua_State *L) {
   lua_pushinteger(L, system(luaL_optstring(L, 1, NULL)));
   return 1;
 }
 
 
+// OFFSET: 0x005329B0
+// FUNCTION: fn_01526
 static int os_remove (lua_State *L) {
   const char *filename = luaL_checkstring(L, 1);
   return os_pushresult(L, remove(filename) == 0, filename);
@@ -65,12 +69,16 @@ static int os_tmpname (lua_State *L) {
 }
 
 
+// OFFSET: 0x00532B30
+// FUNCTION: fn_01529
 static int os_getenv (lua_State *L) {
   lua_pushstring(L, getenv(luaL_checkstring(L, 1)));  /* if NULL push nil */
   return 1;
 }
 
 
+// OFFSET: 0x00532B60
+// FUNCTION: fn_01530
 static int os_clock (lua_State *L) {
   lua_pushnumber(L, ((lua_Number)clock())/(lua_Number)CLOCKS_PER_SEC);
   return 1;
@@ -213,6 +221,8 @@ static int os_setlocale (lua_State *L) {
 }
 
 
+// OFFSET: 0x00533160
+// FUNCTION: fn_01535
 static int os_exit (lua_State *L) {
   exit(luaL_optint(L, 1, EXIT_SUCCESS));
 }
