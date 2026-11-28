@@ -1720,6 +1720,7 @@ local void fill_window(s)
  * maximizes the opportunities to have a single copy from next_in to next_out.
  */
 // OFFSET: 0x00E64660
+// FUNCTION: fn_24946
 local block_state deflate_stored(s, flush)
     deflate_state *s;
     int flush;
