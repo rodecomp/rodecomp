@@ -412,6 +412,7 @@ static int emptybuffer (luaL_Buffer *B) {
 
 
 // OFFSET: 0x00523FC0
+// FUNCTION: fn_01203
 static void adjuststack (luaL_Buffer *B) {
   if (B->lvl > 1) {
     lua_State *L = B->L;
@@ -432,6 +433,7 @@ static void adjuststack (luaL_Buffer *B) {
 
 
 // OFFSET: 0x005250D0
+// FUNCTION: fn_01233
 LUALIB_API char *luaL_prepbuffer (luaL_Buffer *B) {
   if (emptybuffer(B))
     adjuststack(B);
@@ -617,6 +619,7 @@ static const char *getS (lua_State *L, void *ud, size_t *size) {
 
 
 // OFFSET: 0x00524AD0
+// FUNCTION: fn_01226
 LUALIB_API int luaL_loadbuffer (lua_State *L, const char *buff, size_t size,
                                 const char *name) {
   LoadS ls;
@@ -650,6 +653,7 @@ static void *l_alloc (void *ud, void *ptr, size_t osize, size_t nsize) {
 
 
 // OFFSET: 0x00525410
+// FUNCTION: fn_01238
 static int panic (lua_State *L) {
   (void)L;  /* to avoid warnings */
   fprintf(stderr, "PANIC: unprotected error in call to Lua API (%s)\n",
