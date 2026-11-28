@@ -48,6 +48,7 @@ const char *const luaX_tokens [] = {
 #define save_and_next(ls) (save(ls, ls->current), next(ls))
 
 
+// OFFSET: 0x00530A10
 static void save (LexState *ls, int c) {
   Mbuffer *b = ls->buff;
   if (b->n + 1 > b->buffsize) {
@@ -61,6 +62,7 @@ static void save (LexState *ls, int c) {
 }
 
 
+// OFFSET: 0x0052FF80
 void luaX_init (lua_State *L) {
   int i;
   for (i=0; i<NUM_RESERVED; i++) {
@@ -75,6 +77,7 @@ void luaX_init (lua_State *L) {
 #define MAXSRC          80
 
 
+// OFFSET: 0x00530220
 const char *luaX_token2str (LexState *ls, int token) {
   if (token < FIRST_RESERVED) {
     lua_assert(token == cast(unsigned char, token));
@@ -124,6 +127,7 @@ TString *luaX_newstring (LexState *ls, const char *str, size_t l) {
 }
 
 
+// OFFSET: 0x0052F8E0
 static void inclinenumber (LexState *ls) {
   int old = ls->current;
   lua_assert(currIsNewline(ls));
@@ -135,6 +139,7 @@ static void inclinenumber (LexState *ls) {
 }
 
 
+// OFFSET: 0x00530170
 void luaX_setinput (lua_State *L, LexState *ls, ZIO *z, TString *source) {
   ls->decpoint = '.';
   ls->L = L;
@@ -158,6 +163,7 @@ void luaX_setinput (lua_State *L, LexState *ls, ZIO *z, TString *source) {
 
 
 
+// OFFSET: 0x0052F880
 static int check_next (LexState *ls, const char *set) {
   if (!strchr(set, ls->current))
     return 0;
@@ -189,6 +195,8 @@ static void trydecpoint (LexState *ls, SemInfo *seminfo) {
 
 
 /* LUA_NUMBER */
+// OFFSET: 0x005304D0
+// FUNCTION: fn_01464
 static void read_numeral (LexState *ls, SemInfo *seminfo) {
   lua_assert(isdigit(ls->current));
   do {
@@ -205,6 +213,7 @@ static void read_numeral (LexState *ls, SemInfo *seminfo) {
 }
 
 
+// OFFSET: 0x00530AD0
 static int skip_sep (LexState *ls) {
   int count = 0;
   int s = ls->current;
@@ -443,6 +452,7 @@ static int llex (LexState *ls, SemInfo *seminfo) {
 }
 
 
+// OFFSET: 0x00530130
 void luaX_next (LexState *ls) {
   ls->lastline = ls->linenumber;
   if (ls->lookahead.token != TK_EOS) {  /* is there a look-ahead token? */
@@ -454,6 +464,7 @@ void luaX_next (LexState *ls) {
 }
 
 
+// OFFSET: 0x005300B0
 void luaX_lookahead (LexState *ls) {
   lua_assert(ls->lookahead.token == TK_EOS);
   ls->lookahead.token = llex(ls, &ls->lookahead.seminfo);
