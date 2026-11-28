@@ -130,6 +130,7 @@ static int io_fclose (lua_State *L) {
 
 
 // OFFSET: 0x0052EE30
+// FUNCTION: fn_01439
 static int aux_close (lua_State *L) {
   lua_getfenv(L, 1);
   lua_getfield(L, -1, "__close");
@@ -171,6 +172,7 @@ static int io_tostring (lua_State *L) {
 
 
 // OFFSET: 0x0052E650
+// FUNCTION: fn_01423
 static int io_open (lua_State *L) {
   const char *filename = luaL_checkstring(L, 1);
   const char *mode = luaL_optstring(L, 2, "r");
@@ -194,6 +196,7 @@ static int io_popen (lua_State *L) {
 
 
 // OFFSET: 0x0052E810
+// FUNCTION: fn_01425
 static int io_tmpfile (lua_State *L) {
   FILE **pf = newfile(L);
   *pf = tmpfile();
@@ -254,6 +257,7 @@ static void aux_lines (lua_State *L, int idx, int toclose) {
 
 
 // OFFSET: 0x0052E8D0
+// FUNCTION: fn_01428
 static int f_lines (lua_State *L) {
   tofile(L);  /* check that it's a valid file handle */
   aux_lines(L, 1, 0);
@@ -262,6 +266,7 @@ static int f_lines (lua_State *L) {
 
 
 // OFFSET: 0x0052E930
+// FUNCTION: fn_01429
 static int io_lines (lua_State *L) {
   if (lua_isnoneornil(L, 1)) {  /* no arguments? */
     /* will iterate over default input */
@@ -395,12 +400,14 @@ static int g_read (lua_State *L, FILE *f, int first) {
 
 
 // OFFSET: 0x0052EA50
+// FUNCTION: fn_01430
 static int io_read (lua_State *L) {
   return g_read(L, getiofile(L, IO_INPUT), 1);
 }
 
 
 // OFFSET: 0x0052EAA0
+// FUNCTION: fn_01431
 static int f_read (lua_State *L) {
   return g_read(L, tofile(L), 2);
 }
@@ -450,6 +457,7 @@ static int g_write (lua_State *L, FILE *f, int arg) {
 
 
 // OFFSET: 0x0052EAE0
+// FUNCTION: fn_01432
 static int io_write (lua_State *L) {
   return g_write(L, getiofile(L, IO_OUTPUT), 1);
 }
@@ -461,6 +469,7 @@ static int f_write (lua_State *L) {
 
 
 // OFFSET: 0x0052EB70
+// FUNCTION: fn_01434
 static int f_seek (lua_State *L) {
   static const int mode[] = {SEEK_SET, SEEK_CUR, SEEK_END};
   static const char *const modenames[] = {"set", "cur", "end", NULL};
@@ -478,6 +487,7 @@ static int f_seek (lua_State *L) {
 
 
 // OFFSET: 0x0052EC30
+// FUNCTION: fn_01435
 static int f_setvbuf (lua_State *L) {
   static const int mode[] = {_IONBF, _IOFBF, _IOLBF};
   static const char *const modenames[] = {"no", "full", "line", NULL};
@@ -491,12 +501,14 @@ static int f_setvbuf (lua_State *L) {
 
 
 // OFFSET: 0x0052ECF0
+// FUNCTION: fn_01436
 static int io_flush (lua_State *L) {
   return pushresult(L, fflush(getiofile(L, IO_OUTPUT)) == 0, NULL);
 }
 
 
 // OFFSET: 0x0052ED90
+// FUNCTION: fn_01437
 static int f_flush (lua_State *L) {
   return pushresult(L, fflush(tofile(L)) == 0, NULL);
 }
