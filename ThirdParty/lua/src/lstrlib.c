@@ -515,6 +515,7 @@ static void push_onecapture (MatchState *ms, int i, const char *s,
 
 
 // OFFSET: 0x005381B0
+// FUNCTION: fn_01606
 static int push_captures (MatchState *ms, const char *s, const char *e) {
   int i;
   int nlevels = (ms->level == 0 && s) ? 1 : ms->level;
