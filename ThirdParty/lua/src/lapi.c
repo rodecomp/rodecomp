@@ -323,6 +323,15 @@ LUA_API int lua_lessthan (lua_State *L, int index1, int index2) {
 
 
 // OFFSET: 0x00523E10
+// FUNCTION: fn_01196
+LUA_API lua_Number lua_tonumber (lua_State *L, int idx) {
+  TValue n;
+  const TValue *o = index2adr(L, idx);
+  if (tonumber(o, &n))
+    return nvalue(o);
+  else
+    return 0;
+}
 
 
 LUA_API lua_Integer lua_tointeger (lua_State *L, int idx) {
@@ -396,6 +405,15 @@ LUA_API lua_CFunction lua_tocfunction (lua_State *L, int idx) {
 
 
 // OFFSET: 0x00523EE0
+// FUNCTION: fn_01199
+LUA_API void *lua_touserdata (lua_State *L, int idx) {
+  StkId o = index2adr(L, idx);
+  switch (ttype(o)) {
+    case LUA_TUSERDATA: return (rawuvalue(o) + 1);
+    case LUA_TLIGHTUSERDATA: return pvalue(o);
+    default: return NULL;
+  }
+}
 
 
 // OFFSET: 0x00523EC0
@@ -407,6 +425,19 @@ LUA_API lua_State *lua_tothread (lua_State *L, int idx) {
 
 
 // OFFSET: 0x00523E50
+// FUNCTION: fn_01197
+LUA_API const void *lua_topointer (lua_State *L, int idx) {
+  StkId o = index2adr(L, idx);
+  switch (ttype(o)) {
+    case LUA_TTABLE: return hvalue(o);
+    case LUA_TFUNCTION: return clvalue(o);
+    case LUA_TTHREAD: return thvalue(o);
+    case LUA_TUSERDATA:
+    case LUA_TLIGHTUSERDATA:
+      return lua_touserdata(L, idx);
+    default: return NULL;
+  }
+}
 
 
 
