@@ -96,24 +96,7 @@ png_sig_cmp(png_const_bytep sig, size_t start, size_t num_to_check)
 
 #if defined(PNG_READ_SUPPORTED) || defined(PNG_WRITE_SUPPORTED)
 /* Function to allocate memory for zlib */
-PNG_FUNCTION(voidpf /* PRIVATE */,
-png_zalloc,(voidpf png_ptr, uInt items, uInt size),PNG_ALLOCATED)
-{
-   png_alloc_size_t num_bytes = size;
-
-   if (png_ptr == NULL)
-      return NULL;
-
-   if (items >= (~(png_alloc_size_t)0)/size)
-   {
-      png_warning (png_voidcast(png_structrp, png_ptr),
-          "Potential overflow in png_zalloc()");
-      return NULL;
-   }
-
-   num_bytes *= items;
-   return png_malloc_warn(png_voidcast(png_structrp, png_ptr), num_bytes);
-}
+// OFFSET: 0x00E708D0
 
 /* Function to free memory for zlib */
 void /* PRIVATE */
@@ -125,6 +108,8 @@ png_zfree(voidpf png_ptr, voidpf ptr)
 /* Reset the CRC variable to 32 bits of 1's.  Care must be taken
  * in case CRC is > 32 bits to leave the top bits 0.
  */
+// OFFSET: 0x00E70490
+// FUNCTION: fn_25132
 void /* PRIVATE */
 png_reset_crc(png_structrp png_ptr)
 {
@@ -352,29 +337,7 @@ png_create_png_struct,(png_const_charp user_png_ver, png_voidp error_ptr,
 }
 
 /* Allocate the memory for an info_struct for the application. */
-PNG_FUNCTION(png_infop,PNGAPI
-png_create_info_struct,(png_const_structrp png_ptr),PNG_ALLOCATED)
-{
-   png_inforp info_ptr;
-
-   png_debug(1, "in png_create_info_struct");
-
-   if (png_ptr == NULL)
-      return NULL;
-
-   /* Use the internal API that does not (or at least should not) error out, so
-    * that this call always returns ok.  The application typically sets up the
-    * error handling *after* creating the info_struct because this is the way it
-    * has always been done in 'example.c'.
-    */
-   info_ptr = png_voidcast(png_inforp, png_malloc_base(png_ptr,
-       (sizeof *info_ptr)));
-
-   if (info_ptr != NULL)
-      memset(info_ptr, 0, (sizeof *info_ptr));
-
-   return info_ptr;
-}
+// OFFSET: 0x00E6EF00
 
 /* This function frees the memory associated with a single info struct.
  * Normally, one would use either png_destroy_read_struct() or
@@ -1811,12 +1774,7 @@ png_icc_tag_name(char *name, png_uint_32 tag)
    name[5] = '\'';
 }
 
-static int
-is_ICC_signature_char(png_alloc_size_t it)
-{
-   return it == 32 || (it >= 48 && it <= 57) || (it >= 65 && it <= 90) ||
-      (it >= 97 && it <= 122);
-}
+// OFFSET: 0x00E6CE10
 
 static int
 is_ICC_signature(png_alloc_size_t it)
@@ -1974,6 +1932,8 @@ png_colorspace_set_sRGB(png_const_structrp png_ptr, png_colorspacerp colorspace,
 static const png_byte D50_nCIEXYZ[12] =
    { 0x00, 0x00, 0xf6, 0xd6, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0xd3, 0x2d };
 
+// OFFSET: 0x00E6CD80
+// FUNCTION: fn_25070
 static int /* bool */
 icc_check_length(png_const_structrp png_ptr, png_colorspacerp colorspace,
     png_const_charp name, png_uint_32 profile_length)
@@ -3470,18 +3430,7 @@ png_muldiv(png_fixed_point_p res, png_fixed_point a, png_int_32 times,
 /* The following is for when the caller doesn't much care about the
  * result.
  */
-png_fixed_point
-png_muldiv_warn(png_const_structrp png_ptr, png_fixed_point a, png_int_32 times,
-    png_int_32 divisor)
-{
-   png_fixed_point result;
-
-   if (png_muldiv(&result, a, times, divisor) != 0)
-      return result;
-
-   png_warning(png_ptr, "fixed point overflow ignored");
-   return 0;
-}
+// OFFSET: 0x00E70270
 #endif
 
 #ifdef PNG_GAMMA_SUPPORTED /* more fixed point functions for gamma */
@@ -3507,6 +3456,8 @@ png_reciprocal(png_fixed_point a)
 /* This is the shared test on whether a gamma value is 'significant' - whether
  * it is worth doing gamma correction.
  */
+// OFFSET: 0x00E6F920
+// FUNCTION: fn_25111
 int /* PRIVATE */
 png_gamma_significant(png_fixed_point gamma_val)
 {
@@ -3945,6 +3896,8 @@ png_gamma_16bit_correct(unsigned int value, png_fixed_point gamma_val)
  * is nominally a 16-bit value if bit depth is 8 then the result is
  * 8-bit (as are the arguments.)
  */
+// OFFSET: 0x00E6F8F0
+// FUNCTION: fn_25110
 png_uint_16 /* PRIVATE */
 png_gamma_correct(png_structrp png_ptr, unsigned int value,
     png_fixed_point gamma_val)
@@ -4582,22 +4535,10 @@ png_image_free_function(png_voidp argument)
    return 1;
 }
 
-void PNGAPI
-png_image_free(png_imagep image)
-{
-   /* Safely call the real function, but only if doing so is safe at this point
-    * (if not inside an error handling context).  Otherwise assume
-    * png_safe_execute will call this API after the return.
-    */
-   if (image != NULL && image->opaque != NULL &&
-      image->opaque->error_buf == NULL)
-   {
-      /* Ignore errors here: */
-      (void)png_safe_execute(image, png_image_free_function, image);
-      image->opaque = NULL;
-   }
-}
+// OFFSET: 0x00E70080
 
+// OFFSET: 0x00E70050
+// FUNCTION: fn_25123
 int /* PRIVATE */
 png_image_error(png_imagep image, png_const_charp error_message)
 {
