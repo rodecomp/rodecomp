@@ -195,6 +195,8 @@ png_calculate_crc(png_structrp png_ptr, png_const_bytep ptr, size_t length)
 /* Check a user supplied version number, called from both read and write
  * functions that create a png_struct.
  */
+// OFFSET: 0x00E70650
+// FUNCTION: fn_25135
 int
 png_user_version_check(png_structrp png_ptr, png_const_charp user_png_ver)
 {
@@ -1253,6 +1255,8 @@ png_colorspace_sync(png_const_structrp png_ptr, png_inforp info_ptr)
  * non-zero on a parameter error.  The X, Y and Z values are required to be
  * positive and less than 1.0.
  */
+// OFFSET: 0x00E70780
+// FUNCTION: fn_25136
 static int
 png_xy_from_XYZ(png_xy *xy, const png_XYZ *XYZ)
 {
@@ -1859,6 +1863,8 @@ is_ICC_signature(png_alloc_size_t it)
       is_ICC_signature_char(it & 0xff);
 }
 
+// OFFSET: 0x00E6FE50
+// FUNCTION: fn_25119
 static int
 png_icc_profile_error(png_const_structrp png_ptr, png_colorspacerp colorspace,
     png_const_charp name, png_alloc_size_t value, png_const_charp reason)
@@ -2022,6 +2028,8 @@ icc_check_length(png_const_structrp png_ptr, png_colorspacerp colorspace,
 // OFFSET: 0x00E6FCF0
 #endif /* READ_iCCP */
 
+// OFFSET: 0x00E6F9E0
+// FUNCTION: fn_25116
 int /* PRIVATE */
 png_icc_check_header(png_const_structrp png_ptr, png_colorspacerp colorspace,
     png_const_charp name, png_uint_32 profile_length,
@@ -4158,6 +4166,8 @@ png_build_8bit_table(png_structrp png_ptr, png_bytepp ptable,
 /* Used from png_read_destroy and below to release the memory used by the gamma
  * tables.
  */
+// OFFSET: 0x00E6F120
+// FUNCTION: fn_25104
 void /* PRIVATE */
 png_destroy_gamma_table(png_structrp png_ptr)
 {
