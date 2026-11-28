@@ -1568,6 +1568,7 @@ png_XYZ_from_xy(png_XYZ *XYZ, const png_xy *xy)
    return 0; /*success*/
 }
 
+// OFFSET: 0x00E6D150
 static int
 png_XYZ_normalize(png_XYZ *XYZ)
 {
@@ -1916,6 +1917,8 @@ png_icc_profile_error(png_const_structrp png_ptr, png_colorspacerp colorspace,
 #endif /* sRGB || iCCP */
 
 #ifdef PNG_sRGB_SUPPORTED
+// OFFSET: 0x00E6E880
+// FUNCTION: fn_25096
 int /* PRIVATE */
 png_colorspace_set_sRGB(png_const_structrp png_ptr, png_colorspacerp colorspace,
     int intent)
@@ -2327,6 +2330,7 @@ static const struct
        "1998/02/09 06:49:00", 3144, "HP-Microsoft sRGB v2 media-relative")
 };
 
+// OFFSET: 0x00E6EB40
 static int
 png_compare_ICC_profile_with_sRGB(png_const_structrp png_ptr,
     png_const_bytep profile, uLong adler)
@@ -2493,6 +2497,7 @@ png_colorspace_set_ICC(png_const_structrp png_ptr, png_colorspacerp colorspace,
 #endif /* iCCP */
 
 #ifdef PNG_READ_RGB_TO_GRAY_SUPPORTED
+// OFFSET: 0x00E6E720
 void /* PRIVATE */
 png_colorspace_set_rgb_coefficients(png_structrp png_ptr)
 {
@@ -4079,6 +4084,7 @@ png_build_16bit_table(png_structrp png_ptr, png_uint_16pp *ptable,
 /* NOTE: this function expects the *inverse* of the overall gamma transformation
  * required.
  */
+// OFFSET: 0x00E6DA50
 static void
 png_build_16to8_table(png_structrp png_ptr, png_uint_16pp *ptable,
     unsigned int shift, png_fixed_point gamma_val)
