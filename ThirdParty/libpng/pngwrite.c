@@ -1004,6 +1004,8 @@ png_destroy_write_struct(png_structpp png_ptr_ptr, png_infopp info_ptr_ptr)
 }
 
 /* Allow the application to select one or more row filters to use. */
+// OFFSET: 0x00E7CDE0
+// FUNCTION: fn_25280
 void PNGAPI
 png_set_filter(png_structrp png_ptr, int method, int filters)
 {
@@ -1546,6 +1548,8 @@ typedef struct
  * do any necessary byte swapping.  The component order is defined by the
  * png_image format value.
  */
+// OFFSET: 0x00E7D3E0
+// FUNCTION: fn_25288
 static int
 png_write_image_16bit(png_voidp argument)
 {
