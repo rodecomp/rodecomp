@@ -111,6 +111,22 @@ png_err,(png_const_structrp png_ptr),PNG_NORETURN)
  * error checking is not required in the caller.
  */
 // OFFSET: 0x00E75200
+// FUNCTION: fn_25190
+__declspec(noinline) size_t
+png_safecat(png_charp buffer, size_t bufsize, size_t pos,
+    png_const_charp string)
+{
+   if (buffer != NULL && pos < bufsize)
+   {
+      if (string != NULL)
+         while (*string != '\0' && pos < bufsize-1)
+           buffer[pos++] = *string++;
+
+      buffer[pos] = '\0';
+   }
+
+   return pos;
+}
 
 #if defined(PNG_WARNINGS_SUPPORTED) || defined(PNG_TIME_RFC1123_SUPPORTED)
 /* Utility to dump an unsigned value into a buffer, given a start pointer and
@@ -928,7 +944,7 @@ png_safe_error),(png_structp png_nonconst_ptr, png_const_charp error_message),
 // OFFSET: 0x00E751D0
 #endif
 
-int /* PRIVATE */
+int
 png_safe_execute(png_imagep image_in, int (*function)(png_voidp), png_voidp arg)
 {
    volatile png_imagep image = image_in;
