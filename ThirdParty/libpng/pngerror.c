@@ -828,6 +828,22 @@ png_default_warning(png_const_structrp png_ptr, png_const_charp warning_message)
  * method used in the default routine calls longjmp(png_ptr->jmp_buf_ptr, 1)
  */
 // OFFSET: 0x00E75240
+// FUNCTION: fn_25191
+void PNGAPI
+png_set_error_fn(png_structrp png_ptr, png_voidp error_ptr,
+    png_error_ptr error_fn, png_error_ptr warning_fn)
+{
+   if (png_ptr == NULL)
+      return;
+
+   png_ptr->error_ptr = error_ptr;
+   png_ptr->error_fn = error_fn;
+#ifdef PNG_WARNINGS_SUPPORTED
+   png_ptr->warning_fn = warning_fn;
+#else
+   PNG_UNUSED(warning_fn)
+#endif
+}
 
 
 /* This function returns a pointer to the error_ptr associated with the user
