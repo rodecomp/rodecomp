@@ -56,6 +56,8 @@ in( Reader::Char c, Reader::Char c1, Reader::Char c2, Reader::Char c3, Reader::C
 }
 
 
+// OFFSET: 0x006DB9B0
+// FUNCTION: fn_06635
 static bool 
 containsNewLine( Reader::Location begin, 
                  Reader::Location end )
@@ -66,6 +68,8 @@ containsNewLine( Reader::Location begin,
    return false;
 }
 
+// OFFSET: 0x006DB780
+// FUNCTION: fn_06634
 static std::string codePointToUTF8(unsigned int cp)
 {
    std::string result;
@@ -118,6 +122,8 @@ Reader::Reader( const Features &features )
 }
 
 
+// OFFSET: 0x006DD380
+// FUNCTION: fn_06645
 bool
 Reader::parse( const std::string &document, 
                Value &root,
@@ -147,6 +153,8 @@ Reader::parse( std::istream& sin,
    return parse( doc, root, collectComments );
 }
 
+// OFFSET: 0x006DD3D0
+// FUNCTION: fn_06646
 bool 
 Reader::parse( const char *beginDoc, const char *endDoc, 
                Value &root,
@@ -191,6 +199,8 @@ Reader::parse( const char *beginDoc, const char *endDoc,
 }
 
 
+// OFFSET: 0x006DE400
+// FUNCTION: fn_06651
 bool
 Reader::readValue()
 {
@@ -270,6 +280,8 @@ Reader::expectToken( TokenType type, Token &token, const char *message )
 }
 
 
+// OFFSET: 0x006DE060
+// FUNCTION: fn_06650
 bool 
 Reader::readToken( Token &token )
 {
@@ -359,6 +371,8 @@ Reader::skipSpaces()
 }
 
 
+// OFFSET: 0x006DD210
+// FUNCTION: fn_06644
 bool 
 Reader::match( Location pattern, 
                int patternLength )
@@ -402,6 +416,8 @@ Reader::readComment()
 }
 
 
+// OFFSET: 0x006DB400
+// FUNCTION: fn_06632
 void 
 Reader::addComment( Location begin, 
                     Location end, 
@@ -476,6 +492,8 @@ Reader::readString()
 }
 
 
+// OFFSET: 0x006DDB20
+// FUNCTION: fn_06649
 bool 
 Reader::readObject( Token &tokenStart )
 {
@@ -535,6 +553,8 @@ Reader::readObject( Token &tokenStart )
 }
 
 
+// OFFSET: 0x006DD690
+// FUNCTION: fn_06648
 bool 
 Reader::readArray( Token &tokenStart )
 {
@@ -700,6 +720,8 @@ Reader::decodeString( Token &token, std::string &decoded )
    return true;
 }
 
+// OFFSET: 0x006DC4D0
+// FUNCTION: fn_06639
 bool
 Reader::decodeUnicodeCodePoint( Token &token, 
                                      Location &current, 
@@ -730,6 +752,8 @@ Reader::decodeUnicodeCodePoint( Token &token,
    return true;
 }
 
+// OFFSET: 0x006DC760
+// FUNCTION: fn_06640
 bool 
 Reader::decodeUnicodeEscapeSequence( Token &token, 
                                      Location &current, 
@@ -756,6 +780,8 @@ Reader::decodeUnicodeEscapeSequence( Token &token,
 }
 
 
+// OFFSET: 0x006DB5B0
+// FUNCTION: fn_06633
 bool 
 Reader::addError( const std::string &message, 
                   Token &token,
@@ -770,6 +796,8 @@ Reader::addError( const std::string &message,
 }
 
 
+// OFFSET: 0x006DE820
+// FUNCTION: fn_06652
 bool 
 Reader::recoverFromError( TokenType skipUntilToken )
 {
@@ -843,6 +871,8 @@ Reader::getLocationLineAndColumn( Location location,
 }
 
 
+// OFFSET: 0x006DD0A0
+// FUNCTION: fn_06643
 std::string
 Reader::getLocationLineAndColumn( Location location ) const
 {
