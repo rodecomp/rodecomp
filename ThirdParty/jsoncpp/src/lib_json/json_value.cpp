@@ -1405,6 +1405,8 @@ Value::hasComment( CommentPlacement placement ) const
    return comments_ != 0  &&  comments_[placement].comment_ != 0;
 }
 
+// OFFSET: 0x006E2C20
+// FUNCTION: fn_06736
 std::string 
 Value::getComment( CommentPlacement placement ) const
 {
