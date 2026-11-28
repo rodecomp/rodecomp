@@ -71,6 +71,8 @@ png_write_sig(png_structrp png_ptr)
  * The total_length is the sum of the lengths of all the data you will be
  * passing in png_write_chunk_data().
  */
+// OFFSET: 0x00E7FD30
+// FUNCTION: fn_25330
 static void
 png_write_chunk_header(png_structrp png_ptr, png_uint_32 chunk_name,
     png_uint_32 length)
@@ -139,6 +141,8 @@ png_write_chunk_start(png_structrp png_ptr, png_const_bytep chunk_string,
  * png_write_chunk_start(), png_write_chunk_data(), and png_write_chunk_end()
  * functions instead.
  */
+// OFFSET: 0x00E7FDE0
+// FUNCTION: fn_25331
 static void
 png_write_complete_chunk(png_structrp png_ptr, png_uint_32 chunk_name,
     png_const_bytep data, size_t length)
@@ -812,6 +816,8 @@ png_write_IHDR(png_structrp png_ptr, png_uint_32 width, png_uint_32 height,
  * correct order for PNG, so people can redefine it to any convenient
  * structure.
  */
+// OFFSET: 0x00E7F9B0
+// FUNCTION: fn_25324
 void /* PRIVATE */
 png_write_PLTE(png_structrp png_ptr, png_const_colorp palette,
     png_uint_32 num_pal)
@@ -1296,6 +1302,8 @@ png_write_sBIT(png_structrp png_ptr, png_const_color_8p sbit, int color_type)
 
 #ifdef PNG_WRITE_cHRM_SUPPORTED
 /* Write the cHRM chunk */
+// OFFSET: 0x00E7FBE0
+// FUNCTION: fn_25326
 void /* PRIVATE */
 png_write_cHRM_fixed(png_structrp png_ptr, const png_xy *xy)
 {
@@ -1451,6 +1459,8 @@ png_write_bKGD(png_structrp png_ptr, png_const_color_16p back, int color_type)
 
 #ifdef PNG_WRITE_eXIf_SUPPORTED
 /* Write the Exif data */
+// OFFSET: 0x00E7FEA0
+// FUNCTION: fn_25333
 void /* PRIVATE */
 png_write_eXIf(png_structrp png_ptr, png_bytep exif, int num_exif)
 {
