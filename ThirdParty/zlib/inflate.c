@@ -144,6 +144,8 @@ z_streamp strm;
     return Z_OK;
 }
 
+// OFFSET: 0x00E69620
+// FUNCTION: fn_24964
 int ZEXPORT inflateReset(strm)
 z_streamp strm;
 {
@@ -157,6 +159,8 @@ z_streamp strm;
     return inflateResetKeep(strm);
 }
 
+// OFFSET: 0x00E69750
+// FUNCTION: fn_24965
 int ZEXPORT inflateReset2(strm, windowBits)
 z_streamp strm;
 int windowBits;
@@ -197,6 +201,8 @@ int windowBits;
     return inflateReset(strm);
 }
 
+// OFFSET: 0x00E69390
+// FUNCTION: fn_24962
 int ZEXPORT inflateInit2_(strm, windowBits, version, stream_size)
 z_streamp strm;
 int windowBits;
@@ -241,6 +247,8 @@ int stream_size;
     return ret;
 }
 
+// OFFSET: 0x00E69500
+// FUNCTION: fn_24963
 int ZEXPORT inflateInit_(strm, version, stream_size)
 z_streamp strm;
 const char *version;
@@ -400,6 +408,8 @@ void makefixed()
    output will fall in the output data, making match copies simpler and faster.
    The advantage may be dependent on the size of the processor's data caches.
  */
+// OFFSET: 0x00E69C80
+// FUNCTION: fn_24968
 local int updatewindow(strm, end, copy)
 z_streamp strm;
 const Bytef *end;
@@ -626,6 +636,7 @@ unsigned copy;
    will return Z_BUF_ERROR if it has not reached the end of the stream.
  */
 
+// OFFSET: 0x00E67850
 int ZEXPORT inflate(strm, flush)
 z_streamp strm;
 int flush;
@@ -1305,6 +1316,8 @@ int flush;
     return ret;
 }
 
+// OFFSET: 0x00E69250
+// FUNCTION: fn_24961
 int ZEXPORT inflateEnd(strm)
 z_streamp strm;
 {
@@ -1411,6 +1424,8 @@ gz_headerp head;
    called again with more data and the *have state.  *have is initialized to
    zero for the first call.
  */
+// OFFSET: 0x00E69C10
+// FUNCTION: fn_24967
 local unsigned syncsearch(have, buf, len)
 unsigned FAR *have;
 const unsigned char FAR *buf;
@@ -1575,6 +1590,8 @@ int subvert;
 #endif
 }
 
+// OFFSET: 0x00E69BB0
+// FUNCTION: fn_24966
 int ZEXPORT inflateValidate(strm, check)
 z_streamp strm;
 int check;
