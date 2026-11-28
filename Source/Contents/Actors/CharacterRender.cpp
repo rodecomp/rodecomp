@@ -403,14 +403,15 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   float maxBottom = depthBias;
   float maxTop = depthBias;
   const auto first = quads.begin();
-  if (first != quads.end()) {
-    maxBottom = first->second.quad.bottomRhw;
-    maxTop = first->second.quad.topRhw;
-    for (auto it = std::next(first); it != quads.end(); ++it) {
-      const float bottom = it->second.quad.bottomRhw;
-      const float top = it->second.quad.topRhw;
+  for (auto it = first; it != quads.end(); ++it) {
+    const float bottom = it->second.quad.bottomRhw;
+    const float top = it->second.quad.topRhw;
+    if (it != first) {
       maxBottom = bottom > maxBottom ? bottom : maxBottom;
       maxTop = top > maxTop ? top : maxTop;
+    } else {
+      maxBottom = bottom;
+      maxTop = top;
     }
   }
 
