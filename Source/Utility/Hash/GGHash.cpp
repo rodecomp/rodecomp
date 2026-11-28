@@ -35,7 +35,7 @@ __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* 
     if (nameHash == mid->nameHash && fileHash == mid->fileHash) {
       return mid;
     }
-    if (fileHash >= mid->fileHash && (fileHash != mid->fileHash || nameHash > mid->nameHash)) {
+    if (fileHash >= mid->fileHash && (fileHash > mid->fileHash || nameHash > mid->nameHash)) {
       table = mid + 1;
       --count;
     }
