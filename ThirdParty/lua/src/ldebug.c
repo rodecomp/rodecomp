@@ -268,6 +268,18 @@ int luaG_checkopenop (Instruction i) {
 
 
 // OFFSET: 0x0052A580
+// FUNCTION: fn_01342
+static int checkArgMode (const Proto *pt, int r, enum OpArgMask mode) {
+  switch (mode) {
+    case OpArgN: check(r == 0); break;
+    case OpArgU: break;
+    case OpArgR: checkreg(pt, r); break;
+    case OpArgK:
+      check(ISK(r) ? INDEXK(r) < pt->sizek : r < pt->maxstacksize);
+      break;
+  }
+  return 1;
+}
 
 
 // OFFSET: 0x0052AEF0
