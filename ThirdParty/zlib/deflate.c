@@ -843,6 +843,7 @@ local void flush_pending(strm)
 
 /* ========================================================================= */
 // OFFSET: 0x00E65400
+// FUNCTION: fn_24947
 int ZEXPORT deflate(strm, flush)
     z_streamp strm;
     int flush;
