@@ -251,14 +251,17 @@ __declspec(safebuffers) int CGGHash::VerifyFile(const wchar_t* filename) {
     return 0;
   }
 
-  MD5 md5;
-  std::uint32_t hash = md5.HashFile(filename);
-  if (hash == 0) {
-    this->m_error = 2;
-    return 0;
+  int result = 0;
+  {
+    MD5 md5;
+    std::uint32_t hash = md5.HashFile(filename);
+    if (hash == 0) {
+      this->m_error = 2;
+      return 0;
+    }
+    result = this->VerifyHash(filename, hash);
   }
-
-  return this->VerifyHash(filename, hash);
+  return result;
 }
 
 // OFFSET: 0x00401AC0
