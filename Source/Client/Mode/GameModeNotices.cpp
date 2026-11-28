@@ -6368,7 +6368,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       break;
     case EFST_TRICKDEAD:
       std::sprintf(message, g_emptyText);
-      if (packet->aid == g_session.m_aid) {
+      if (g_session.m_aid == packet->aid) {
         this->scene->player->SetState(ST_STAND, 1);
         this->scene->player->render.isMotionFreezed = false;
       }
