@@ -1532,7 +1532,7 @@ void UISelectReplayDataWnd::Paint() {
 void UISelectServerWnd::Paint() {
   const char* title = LookupMessage(MSI_SERVICESELECT);
 
-  if (g_modeMgr.GetLoginMode()->cursorType == 30) {
+  if (g_modeMgr.GetLoginMode()->cursorType == LOGIN_STATE_SELECT_MAP) {
     title = LookupMessage(MSI_SHOW_MAPNAMETITLE);
   }
 
@@ -3972,7 +3972,7 @@ void UISelectServerWnd::OnCreate(int width, int height) {
       {"replay_interface\\btn_replay", "replay_interface\\btn_replay_a", "replay_interface\\btn_replay_b"},
   };
   int positions[4][2] = {{189, height - 24}, {234, height - 24}, {-100, -100}, {130, height - 24}};
-  if (g_modeMgr.GetLoginMode()->cursorType == 30) {
+  if (g_modeMgr.GetLoginMode()->cursorType == LOGIN_STATE_SELECT_MAP) {
     positions[3][0] = -100;
     positions[3][1] = -100;
   }

@@ -4,6 +4,7 @@
 #include "UI/Window/WindowId.h"
 #include "Contents/AdventureGuide/AdventureGuideMgr.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemType.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Quest/RenewQuestMgr.h"
@@ -478,9 +479,9 @@ void CUIItemInfo::SetDescription(int type, const std::vector<const char*>& descr
   this->descriptionViewer->Clear();
 
   if (type == ADVENTURE_GUIDE_ITEM) {
-    this->type = 5;
+    this->type = TYPE_WEAPON;
   } else if (type == ADVENTURE_GUIDE_EQUIPMENT) {
-    this->type = 4;
+    this->type = TYPE_ARMOR;
   }
 
   int lines = 0;
@@ -1338,9 +1339,9 @@ void CUIItemInfo::OnRBtnDown(int, int) {
   info.identified = 1;
   info.identity[0] = this->type;
   int location;
-  if (this->type == 5) {
+  if (this->type == TYPE_WEAPON) {
     location = this->location <= 9 ? 2 : 0x22;
-  } else if (this->type == 4) {
+  } else if (this->type == TYPE_ARMOR) {
     switch (this->location) {
     case GUIDE_EQUIP_HEAD_TOP:
       location = EQP_HEAD_TOP;

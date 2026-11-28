@@ -239,13 +239,13 @@ int UIEntryQueueRequestWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     this->RecordResponse(static_cast<int>(a), b, c, d);
     switch (a) {
     case ENTRYQUEUE_REQUEST_ACCEPT:
-      g_entryQueueMgr->SendAdmissionReply(1);
+      g_entryQueueMgr->SendAdmissionReply(ENTRYQUEUE_LOBBY_REPLY_ACCEPT);
       g_windowMgr.CloseWindow(WID_ENTRYQUEUESTANDBYWND);
       g_windowMgr.CloseWindow(WID_ENTRYQUEUEREQUESTWND);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BATTLEFIELD_WAIT_PLAYER)), 0x64FFFF, 0, 0, 0);
       break;
     case ENTRYQUEUE_REQUEST_DECLINE:
-      g_entryQueueMgr->SendAdmissionReply(2);
+      g_entryQueueMgr->SendAdmissionReply(ENTRYQUEUE_LOBBY_REPLY_DECLINE);
       g_windowMgr.CloseWindow(WID_ENTRYQUEUESTANDBYWND);
       g_windowMgr.CloseWindow(WID_ENTRYQUEUEREQUESTWND);
       break;

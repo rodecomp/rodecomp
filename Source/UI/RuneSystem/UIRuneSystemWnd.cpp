@@ -18,6 +18,15 @@
 #include "Network/Packets/PacketId.h"
 #include "Resource/MSGSTRINGID.h"
 
+namespace {
+enum RuneSetRewardState : int {
+  RUNE_SET_REWARD_EMPTY = 0,
+  RUNE_SET_REWARD_LOCKED = 1,
+  RUNE_SET_REWARD_CLAIMABLE = 2,
+  RUNE_SET_REWARD_CLAIMED = 3,
+};
+}
+
 // GLOBAL: gl_24886
 const int g_runeSetSlotX[6] = {87, 201, 19, 269, 87, 201};
 // GLOBAL: gl_24887
@@ -129,11 +138,11 @@ void UIRune_Info::OnCreate(int, int) {
 void UIRuneSetReWard::Paint() {
   this->ClearSurface(0xFFFF00FF);
   std::string_view name;
-  if (this->m_state == 3) {
+  if (this->m_state == RUNE_SET_REWARD_CLAIMED) {
     name = this->m_texts[1];
-  } else if (this->m_state == 0) {
+  } else if (this->m_state == RUNE_SET_REWARD_EMPTY) {
     name = this->m_texts[0];
-  } else if (this->m_state == 1) {
+  } else if (this->m_state == RUNE_SET_REWARD_LOCKED) {
     switch (this->geometry.state) {
     case BUTTON_STATE_NORMAL:
       name = this->m_disabledName;
@@ -299,15 +308,15 @@ void UIRuneSystem_tagListWnd::OnLBtnDown(int x, int) {
 // OFFSET: 0x0081C190
 // FUNCTION: fn_10202
 void UIRuneSetReWard::OnLBtnUp(int x, int y) {
-  if (this->m_state == 2) {
+  if (this->m_state == RUNE_SET_REWARD_CLAIMABLE) {
     UIBitmapButton::OnLBtnUp(x, y);
     return;
   }
 
-  if (this->m_state == 3) {
+  if (this->m_state == RUNE_SET_REWARD_CLAIMED) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_REWARD_COMPLETE)), 0xFF, 0, 0, 0);
   }
-  if (this->m_state == 0) {
+  if (this->m_state == RUNE_SET_REWARD_EMPTY) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_REWARD_EMPTY)), 0xFF, 0, 0, 0);
   }
 
@@ -542,10 +551,10 @@ int UIRuneSetReWard::SendMsg(
     this->m_itemId = argument2;
     this->SetDisabled(1);
     if (argument2 == 0) {
-      this->m_state = 0;
+      this->m_state = RUNE_SET_REWARD_EMPTY;
     } else {
       this->m_state = argument1;
-      if (argument1 == 2) {
+      if (argument1 == RUNE_SET_REWARD_CLAIMABLE) {
         this->SetDisabled(0);
       }
     }
@@ -719,7 +728,7 @@ void UIRuneSet_Info::RefreshDescription() {
 // FUNCTION: fn_10218
 void UIRuneSet_Info::UpdateRewards() {
   for (UIRuneSetReWard* reward : this->m_rewards) {
-    reward->SendMsg(this, UM_SETID, 0, 0, 0, 0);
+    reward->SendMsg(this, UM_SETID, RUNE_SET_REWARD_EMPTY, 0, 0, 0);
   }
 
   if (this->m_runeSet && 0 != this->m_runeSet->m_reward.values[0]) {
@@ -727,15 +736,18 @@ void UIRuneSet_Info::UpdateRewards() {
       const std::int64_t itemId = this->m_runeSet->m_reward.values[index + 1];
       if (0 != itemId) {
         if (index < this->m_runeSet->m_rewardStep) {
-          this->m_rewards[index]->SendMsg(this, UM_SETID, 3, static_cast<std::intptr_t>(itemId), 0, 0);
+          this->m_rewards[index]->SendMsg(this, UM_SETID, RUNE_SET_REWARD_CLAIMED, static_cast<std::intptr_t>(itemId), 0, 0);
         } else if (index == 0) {
-          this->m_rewards[0]->SendMsg(this, UM_SETID, this->m_runeSet->GetActiveState() ? 2 : 1, static_cast<std::intptr_t>(itemId), 0, 0);
+          this->m_rewards[0]->SendMsg(
+            this, UM_SETID, this->m_runeSet->GetActiveState() ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+            static_cast<std::intptr_t>(itemId), 0, 0
+          );
         } else {
-          int state = 2;
+          int state = RUNE_SET_REWARD_CLAIMABLE;
           if (index != 6 && this->m_runeSet->CountActiveSlots() <= index) {
-            state = 1;
+            state = RUNE_SET_REWARD_LOCKED;
           } else if (this->m_runeSet->FindLastReward(index + 1) > this->m_runeSet->m_rewardStep) {
-            state = 1;
+            state = RUNE_SET_REWARD_LOCKED;
           }
           this->m_rewards[index]->SendMsg(this, UM_SETID, state, static_cast<std::intptr_t>(this->m_runeSet->m_reward.values[index + 1]), 0, 0);
         }
@@ -1967,7 +1979,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
     this->m_rewards[index]->SendMsg(this, UM_SETINFO, 2, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_disabled_mouseon.tga"), 0, 0);
     this->m_rewards[index]->Move(rewardX[index], rewardY[index]);
     this->m_rewards[index]->SetId(rewardIds[index]);
-    this->m_rewards[index]->SendMsg(this, UM_SETID, 0, 0, 0, 0);
+    this->m_rewards[index]->SendMsg(this, UM_SETID, RUNE_SET_REWARD_EMPTY, 0, 0, 0);
   }
 
   this->m_rewards[6] = new UIRuneSetReWard();
@@ -1982,7 +1994,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_rewards[6]->SendMsg(this, UM_SETINFO, 2, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_l_disabled_mouseon.tga"), 0, 0);
   this->m_rewards[6]->Move(0x179, 0xCF);
   this->m_rewards[6]->SetId(RUNE_BUTTON_REWARD_7);
-  this->m_rewards[6]->SendMsg(this, UM_SETID, 0, 0, 0, 0);
+  this->m_rewards[6]->SendMsg(this, UM_SETID, RUNE_SET_REWARD_EMPTY, 0, 0, 0);
 
   this->Refresh();
 }
@@ -2277,17 +2289,28 @@ int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         const int activeCount = info->m_runeSet->CountActiveSlots();
         for (int index = 0; index < 7; ++index) {
           if (0 == info->m_runeSet->m_reward.values[0]) {
-            info->m_rewards[index]->SendMsg(info, UM_SETID, 0, 0, 0, 0);
+            info->m_rewards[index]->SendMsg(info, UM_SETID, RUNE_SET_REWARD_EMPTY, 0, 0, 0);
           }
 
           if (index < info->m_runeSet->m_rewardStep) {
-            info->m_rewards[index]->SendMsg(info, UM_SETID, 3, static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0);
+            info->m_rewards[index]->SendMsg(
+              info, UM_SETID, RUNE_SET_REWARD_CLAIMED, static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+            );
           } else if (index == 0) {
-            info->m_rewards[index]->SendMsg(info, UM_SETID, info->m_runeSet->GetActiveState() ? 2 : 1, static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0);
+            info->m_rewards[index]->SendMsg(
+              info, UM_SETID, info->m_runeSet->GetActiveState() ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+              static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+            );
           } else if (index == 6) {
-            info->m_rewards[index]->SendMsg(info, UM_SETID, slotCount == activeCount ? 2 : 1, static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0);
+            info->m_rewards[index]->SendMsg(
+              info, UM_SETID, slotCount == activeCount ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+              static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+            );
           } else {
-            info->m_rewards[index]->SendMsg(info, UM_SETID, index < activeCount ? 2 : 1, static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0);
+            info->m_rewards[index]->SendMsg(
+              info, UM_SETID, index < activeCount ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+              static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+            );
           }
         }
         info->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -2442,7 +2465,7 @@ UIRuneSetList::~UIRuneSetList() = default;
 
 // OFFSET: 0x008149C0
 // FUNCTION: fn_10133
-UIRuneSetReWard::UIRuneSetReWard() : UIBitmapButton(), m_itemId(0), m_state(0) {
+UIRuneSetReWard::UIRuneSetReWard() : UIBitmapButton(), m_itemId(0), m_state(RUNE_SET_REWARD_EMPTY) {
 }
 
 // OFFSET: 0x00814A50

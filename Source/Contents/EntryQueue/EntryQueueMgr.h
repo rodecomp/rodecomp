@@ -52,6 +52,11 @@ enum EntryQueueLobbyAdmissionResult : std::uint8_t {
   ENTRYQUEUE_LOBBY_ADMISSION_ACCEPTED = 1,
 };
 
+enum EntryQueueLobbyAdmissionReply : std::uint8_t {
+  ENTRYQUEUE_LOBBY_REPLY_ACCEPT = 1,
+  ENTRYQUEUE_LOBBY_REPLY_DECLINE = 2,
+};
+
 struct EntryQueueNotice {
   /* 0000 */ std::uint16_t id;
   /* 0002 */ std::uint8_t result;

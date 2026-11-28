@@ -720,7 +720,7 @@ void CGameActor::UpdateHpGauge() {
 
   if (g_serviceOptions.Get(TT_MONSTERHP_ON_OFF) && this->hpGaugeWindow->displayMode != 0 &&
       !IsHiding(this->stateFlags) && !IsCloaking(this->stateFlags) && !IsInvisible(this->stateFlags) &&
-      g_windowMgr.windowVisibilityState != 2) {
+      g_windowMgr.windowVisibilityState != WINDOW_VISIBILITY_HIDDEN) {
     this->hpGaugeWindow->Show(WINDOW_VISIBLE);
     if (this->render.state == ST_DEAD && this->hpGaugeWindow->current != 0) {
       this->hpGaugeWindow->SetValues(0, this->hpGaugeWindow->maximum);

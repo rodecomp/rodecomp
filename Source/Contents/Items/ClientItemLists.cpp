@@ -851,10 +851,10 @@ bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned c
       value.quantity += item.quantity;
       if (refresh == 1) {
         UIWindow* window;
-        if (type == 1) {
+        if (type == MERCHANT_MIRROR_BUYING) {
           window = g_windowMgr.buyingShopMirrorItemWnd;
         } else {
-          window = type == 2 ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
+          window = type == MERCHANT_MIRROR_PURCHASE ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
         }
         if (window) {
           window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -867,10 +867,10 @@ bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned c
   this->m_merchantMyShopItems.push_back(item);
   if (refresh == 1) {
     UIWindow* window;
-    if (type == 1) {
+    if (type == MERCHANT_MIRROR_BUYING) {
       window = g_windowMgr.buyingShopMirrorItemWnd;
     } else {
-      window = type == 2 ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
+      window = type == MERCHANT_MIRROR_PURCHASE ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
     }
     if (window) {
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);

@@ -1,5 +1,6 @@
 #include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
+#include "Contents/Items/ItemType.h"
 #include "UI/Window/UIControl.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Buttons/UIRadioButton.h"
@@ -2910,7 +2911,8 @@ namespace AdventureGuide {
 // OFFSET: 0x009D9150
 // FUNCTION: fn_14276
 __declspec(noinline) CUIItemInfo::CUIItemInfo()
-    : CUIListItem(), image(nullptr), nameText(nullptr), descriptionViewer(nullptr), optionsViewer(nullptr), sourcesViewer(nullptr), itemId(-1), type(21), location(-1),
+    : CUIListItem(), image(nullptr), nameText(nullptr), descriptionViewer(nullptr), optionsViewer(nullptr), sourcesViewer(nullptr), itemId(-1),
+      type(TYPE_UNKNOWN_21), location(-1),
       description() {
 }
 

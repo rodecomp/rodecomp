@@ -204,6 +204,10 @@ namespace {
   };
 #pragma pack(pop)
   static_assert(sizeof(FramedMessageHeader) == 6);
+
+  enum TipBoxAnimationKind : int {
+    TIP_BOX_ANIMATION_DOT_TRAIL = 6,
+  };
 }
 
 std::string CartTypeName(int type);
@@ -5671,7 +5675,7 @@ bool UITipboxWnd::BuildAnimations() {
   }
 
   for (unsigned int i = 0; i < manager->m_currentEntry.images.size(); ++i) {
-    if (manager->m_currentEntry.images[i].kind == 6) {
+    if (manager->m_currentEntry.images[i].kind == TIP_BOX_ANIMATION_DOT_TRAIL) {
       const TipBoxImage& image = manager->m_currentEntry.images[i];
       const float dx = static_cast<float>(image.toX - image.fromX);
       const float dy = static_cast<float>(image.toY - image.fromY);
@@ -8933,7 +8937,7 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     switch (a) {
     case ID_CANCEL:
       g_windowMgr.CloseWindow(WID_STOREPASSWORDINPUTWND);
-      if (mode->cursorType == 9) {
+      if (mode->cursorType == LOGIN_STATE_REQUEST_SELECT_CHARACTER) {
         g_windowMgr.EnsureWindow(WID_NEWSELECTCHARWND);
       }
       break;
@@ -10467,7 +10471,7 @@ int UIMakingArrowListWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::
       int found;
       ITEM_INFO item = this->GetItem(this->m_selected, &found);
       if (found != 0) {
-        if (this->listType == 2) {
+        if (this->listType == MAKING_ITEM_LIST_ARROW) {
           CMode* mode = g_modeMgr.currentMode;
           mode->SendMsg(MM_ARROW_FROM_LIST, item.GetItemId(), 0, 0, 0);
         } else {
@@ -10479,7 +10483,7 @@ int UIMakingArrowListWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::
       break;
     }
     case ID_CANCEL:
-      if (this->listType == 2) {
+      if (this->listType == MAKING_ITEM_LIST_ARROW) {
         g_modeMgr.currentMode->SendMsg(MM_ARROW_FROM_LIST, -1, 0, 0, 0);
       } else {
         g_modeMgr.currentMode->SendMsg(MM_ITEM_FROM_LIST, -1, this->listType, 0, 0);

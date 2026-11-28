@@ -813,10 +813,10 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           if (offset != -1) {
             g_windowMgr.SetChatInputText(buffer + offset);
           }
-          if (talkType == 0) {
-            talkType = 50;
-          } else if (talkType == 51) {
-            talkType = 52;
+          if (talkType == TT_NORMAL) {
+            talkType = TT_NORMAL_FROM_CHATROOM;
+          } else if (talkType == TT_EX_SAVE_CHAT) {
+            talkType = TT_REQ_SAVE_CHAT_FROM_CHATROOM;
           }
           g_modeMgr.currentMode->SendMsg(MM_PROCESS_TALK_TYPE, talkType, reinterpret_cast<int>(parts), 0, 0);
         }
@@ -961,7 +961,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     }
 
     std::string prefix;
-    prefix = LookupMessage((this->info.type != 0) + 89);
+    prefix = LookupMessage((this->info.type != CHAT_ROOM_TYPE_PRIVATE) + 89);
     char text[256];
     std::sprintf(text, "%s%s (%d/%d)", prefix.c_str(), this->info.title.c_str(), this->info.memberCount, this->info.memberLimit);
     if (g_forbiddenWords.Contains(text) == true) {

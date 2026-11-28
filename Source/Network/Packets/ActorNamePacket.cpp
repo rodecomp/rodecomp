@@ -36,9 +36,9 @@ void CGameMode::ReceiveActorNameTitle(const ActorNameTitlePacket* packet) {
 // OFFSET: 0x00D1DB50
 // FUNCTION: fn_21631
 void CGameMode::ReceivePlayerNameUpdate(const PlayerNameUpdatePacket* packet) {
-  if (packet->type == 4 || packet->type == 3) {
-    std::string name = packet->type == 4 ? std::string(LookupMessage(MSI_NAMELESS_USER))
-                                         : std::string(std::string(packet->name, packet->name + sizeof(packet->name)).c_str());
+  if (packet->type == PLAYER_NAME_UPDATE_NAMELESS || packet->type == PLAYER_NAME_UPDATE_NAMED) {
+    std::string name = packet->type == PLAYER_NAME_UPDATE_NAMELESS ? std::string(LookupMessage(MSI_NAMELESS_USER))
+                                                                 : std::string(std::string(packet->name, packet->name + sizeof(packet->name)).c_str());
     SetPlayerName(packet->characterId, name);
   }
 }

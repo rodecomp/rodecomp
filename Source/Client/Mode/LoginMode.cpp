@@ -315,7 +315,7 @@ int g_charServerAccountIdPending;
 // GLOBAL: gl_25147
 int g_isStopByLogin;
 // GLOBAL: gl_25146
-int g_loginStartMode = 3;
+int g_loginStartMode = LOGIN_STATE_LOGIN;
 // GLOBAL: gl_25148
 const char* g_loginWallpaperName = "";
 
@@ -1713,7 +1713,7 @@ void CLoginMode::Initialize(const char* name) {
   this->cursorFrame = 0;
   this->pendingCursorType = -1;
   this->OnChangeState(this->cursorType);
-  g_loginStartMode = 3;
+  g_loginStartMode = LOGIN_STATE_LOGIN;
   g_isStopByLogin = 1;
   g_session.ClearItemContainers();
   g_guildInfo.Init();
@@ -2545,7 +2545,7 @@ void CLoginMode::PollNetworkStatus() {
         g_windowMgr.Confirm(LookupMessage(MSI_FR_INVALID_MONEY), 0, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
-      this->pendingCursorType = GetRagConnection().NativeSocket() != INVALID_SOCKET ? 7 : 3;
+      this->pendingCursorType = GetRagConnection().NativeSocket() != INVALID_SOCKET ? LOGIN_STATE_SELECT_CHARACTER : LOGIN_STATE_LOGIN;
       break;
     case ID_ZC_ACCEPT_ENTER2:
       this->Zc_Accept_Enter3(reinterpret_cast<const AcceptEnterPositionPacket*>(g_gameModePacketBuffer));
@@ -2915,7 +2915,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       this->pendingCursorType = LOGIN_STATE_REQUEST_SELECT_CHARACTER;
       return 0;
     case LMM_CANCEL:
-      if (this->cursorType == 7) {
+      if (this->cursorType == LOGIN_STATE_SELECT_CHARACTER) {
         g_windowMgr.Shutdown();
         GetRagConnection().Close();
         this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
@@ -3109,7 +3109,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_session.ReloadLanguageTables();
       g_session.IgnoreText(suffix);
     }
-    this->pendingCursorType = (g_serviceType == ServiceThai || g_serviceType == ServicePhilippine) ? 13 : 3;
+    this->pendingCursorType = (g_serviceType == ServiceThai || g_serviceType == ServicePhilippine) ? LOGIN_STATE_RESET_LOGIN : LOGIN_STATE_LOGIN;
     return 0;
   case LMM_SELECTACCOUNT2:
     this->selectedSecondaryAccount = argument1;
@@ -3137,7 +3137,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     }
 
     ServerAddress2* servers = this->serverList;
-    if (servers[argument1].address.state != 3) {
+    if (servers[argument1].address.state != SERVER_ACCESS_PAY) {
       g_session.m_accountName = servers[argument1].address.name;
       const int selected = this->selectedServer;
       ConnectionEndpoint endpoint;
@@ -3162,11 +3162,11 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     this->pendingCursorType = LOGIN_STATE_REQUEST_CREATE_CHARACTER;
     return 0;
   case LMM_CANCEL:
-    if (this->cursorType == 6 || this->cursorType == 27) {
+    if (this->cursorType == LOGIN_STATE_SELECT_SERVER || this->cursorType == LOGIN_STATE_SELECT_REPLAY) {
       GetRagConnection().Close();
       goto resetToLogin;
     }
-    if (this->cursorType == 30) {
+    if (this->cursorType == LOGIN_STATE_SELECT_MAP) {
       this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     }
     return 0;

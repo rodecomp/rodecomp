@@ -82,6 +82,14 @@
 #include <timeapi.h>
 #include "Contents/Guild/GuildInfo.h"
 
+namespace {
+  enum AttackMode : int {
+    ATTM_REPEAT = 0,
+    ATTM_REPEAT_TILL_BUTTONUP = 1,
+    ATTM_ONCE = 2,
+  };
+}
+
 // GLOBAL: gl_24753
 int g_maxMoveSpeed = 432;
 
@@ -2985,7 +2993,7 @@ void CPlayer::UpdatePendingAction() {
       return;
     }
 
-    if (this->attackMode == 2) {
+    if (this->attackMode == ATTM_ONCE) {
       this->SendMsg(nullptr, AM_CANCELATTACK, 0, 0, 0, 0, 0, 0);
     }
     if (this->isAttackRequest != 0 || this->attackReqTime + 1200 >= timeGetTime()) {
@@ -2995,7 +3003,7 @@ void CPlayer::UpdatePendingAction() {
     ++this->totalAttackReqCnt;
     this->attackReqTime = now;
     this->isAttackRequest = 1;
-    if (this->attackMode != 2) {
+    if (this->attackMode != ATTM_ONCE) {
       this->SendMsg(nullptr, AM_REQ_ATTACK_REPEAT, 0, 0, 0, 0, 0, 0);
     } else {
       this->SendMsg(nullptr, AM_REQ_ATTACK, 0, 0, 0, 0, 0, 0);
@@ -3174,7 +3182,7 @@ void CPlayer::UpdatePendingAction() {
     case UNT_SWIFTTRAP:
     case UNT_FLAMETRAP:
       if (this->skillId == 0) {
-        if (this->attackMode == 2) {
+        if (this->attackMode == ATTM_ONCE) {
           this->SendMsg(nullptr, AM_CANCELATTACK, 0, 0, 0, 0, 0, 0);
         }
         if (this->isAttackRequest != 0 || this->attackReqTime + 1200 >= timeGetTime()) {
@@ -3183,7 +3191,7 @@ void CPlayer::UpdatePendingAction() {
         this->attackReqTime = timeGetTime();
         ++this->totalAttackReqCnt;
         this->isAttackRequest = 1;
-        if (this->attackMode == 2) {
+        if (this->attackMode == ATTM_ONCE) {
           this->SendMsg(nullptr, AM_REQ_ATTACK, 0, 0, 0, 0, 0, 0);
         } else {
           this->SendMsg(nullptr, AM_REQ_ATTACK_REPEAT, 0, 0, 0, 0, 0, 0);
@@ -4077,8 +4085,8 @@ void CPlayer::SendMsg(
         break;
       }
     }
-    if (this->attackMode != 0) {
-      this->attackMode = 2;
+    if (this->attackMode != ATTM_REPEAT) {
+      this->attackMode = ATTM_ONCE;
       if (this->totalAttackReqCnt != 0) {
         this->SendMsg(nullptr, AM_CANCELATTACK, 0, 0, 0, 0, 0, 0);
         mode->SendMsg(MM_CANCEL_LOCKON, 0, 0, 0, 0);
@@ -4343,7 +4351,7 @@ void CPlayer::Initialize() {
   this->preMoveStartTick = 0;
   this->preMoveOn = 0;
   this->proceedType = 0;
-  this->attackMode = 0;
+  this->attackMode = ATTM_REPEAT;
   this->totalAttackReqCnt = 0;
   this->isAttackRequest = 0;
   this->proceedTargetGid = 0;

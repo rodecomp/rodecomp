@@ -816,7 +816,7 @@ void UIWindowMgr::ResetWindows() {
   this->roulletteWnd = 0;
   this->hiddenWindows.clear();
   const bool hadNpcMarketWnd = this->paraResultWnd != nullptr;
-  this->windowVisibilityState = 0;
+  this->windowVisibilityState = WINDOW_VISIBILITY_UNINITIALIZED;
   this->miniMapWnd = nullptr;
   this->editCtrlWnd = nullptr;
   this->keyboardCommandRootWnd = nullptr;
@@ -908,7 +908,7 @@ UIWindowMgr::UIWindowMgr()
   this->lastWindowId = -1;
   this->inputSuggestionsEnabled = 0;
   this->chatModeChanged = 1;
-  this->windowVisibilityState = 0;
+  this->windowVisibilityState = WINDOW_VISIBILITY_UNINITIALIZED;
   this->replayControlWnd = nullptr;
   this->replayRecordControlWnd = nullptr;
   this->replayMessageBoxWnd = nullptr;
@@ -1756,7 +1756,7 @@ void UIWindowMgr::CycleWindowVisibility(int) {
   }
 
   const int state = this->windowVisibilityState;
-  if (state == 0) {
+  if (state == WINDOW_VISIBILITY_UNINITIALIZED) {
     if (this->basicInfoWnd) {
       this->basicInfoWnd->SendMsg(nullptr, UM_COMMAND, BASICINFO_BUTTON_CLOSE_ALL, 0, 0, 0);
     }
@@ -1767,8 +1767,8 @@ void UIWindowMgr::CycleWindowVisibility(int) {
         }
       }
     }
-    this->windowVisibilityState = 1;
-  } else if (state == 1) {
+    this->windowVisibilityState = WINDOW_VISIBILITY_SHOWN;
+  } else if (state == WINDOW_VISIBILITY_SHOWN) {
     bool closed = false;
     for (std::list<UIWindow*>::iterator it = this->rendered.begin(); it != this->rendered.end(); ++it) {
       UIWindow* window = *it;
@@ -1803,8 +1803,8 @@ void UIWindowMgr::CycleWindowVisibility(int) {
       player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STATUS_STATE, 0, 0, 0, 0, 0);
       player->skillEffect = 0;
     }
-    this->windowVisibilityState = 2;
-  } else if (state == 2) {
+    this->windowVisibilityState = WINDOW_VISIBILITY_HIDDEN;
+  } else if (state == WINDOW_VISIBILITY_HIDDEN) {
     bool closed = false;
     for (std::list<UIWindow*>::iterator it = this->rendered.begin(); it != this->rendered.end(); ++it) {
       if (*it != g_modeMgr.GetGameMode()->EnsureBroadcastBalloon() &&
@@ -1843,7 +1843,7 @@ void UIWindowMgr::CycleWindowVisibility(int) {
       this->EnsureWindow(WID_MINIMAPZOOMWND);
     }
     g_modeMgr.GetGameMode()->scene->player->RelaunchStatusStateEffect();
-    this->windowVisibilityState = 1;
+    this->windowVisibilityState = WINDOW_VISIBILITY_SHOWN;
   }
 }
 
@@ -2049,7 +2049,7 @@ __declspec(noinline) bool UIWindowMgr::HasModalWindow() {
 // FUNCTION: fn_17128
 int UIWindowMgr::TranslateHotkey(int key, int keyData) {
   if (!this->modalWindows.empty() && this->modalWindows.back() && this->hotkeyWnd) {
-    return 1;
+    return HOTKEY_ASSIGN_IGNORE;
   }
 
   if (key == VK_PROCESSKEY && keyData == 0x100001) {
@@ -2113,7 +2113,7 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
   }
   this->modifierKey = 0;
   if (key == VK_ESCAPE) {
-    return 0;
+    return HOTKEY_ASSIGN_ACCEPT;
   }
 
   int& primary = this->keyCode;
@@ -2131,25 +2131,25 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
   const int pressed = primary;
   if (modifier == 0) {
     if (pressed == VK_TAB || pressed == VK_MENU || pressed == VK_CONTROL || pressed == VK_SHIFT) {
-      return 2;
+      return HOTKEY_ASSIGN_INCOMPLETE;
     }
-    return 4;
+    return HOTKEY_ASSIGN_CHECK_CONFLICT;
   }
 
   if (pressed == VK_TAB) {
     if (modifier == VK_CONTROL) {
-      return 4;
+      return HOTKEY_ASSIGN_CHECK_CONFLICT;
     }
-    return 3;
+    return HOTKEY_ASSIGN_INVALID;
   }
   if ((pressed == VK_MENU && modifier == VK_TAB) || (pressed == VK_SHIFT && modifier == VK_TAB)) {
-    return 3;
+    return HOTKEY_ASSIGN_INVALID;
   }
   if ((pressed == VK_MENU && (modifier == VK_CONTROL || modifier == VK_SHIFT)) ||
       (pressed == VK_CONTROL && (modifier == VK_TAB || modifier == VK_SHIFT))) {
     std::swap(primary, this->modifierKey);
   }
-  return 4;
+  return HOTKEY_ASSIGN_CHECK_CONFLICT;
 }
 
 // OFFSET: 0x00AA8660
@@ -2563,7 +2563,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
     }
 
     if (id == -1) {
-      if (g_navigationManager.viewMode == 2) {
+      if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
         if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           g_navigationManager.displayMode = 0;
           g_navigationManager.expandedMap = false;

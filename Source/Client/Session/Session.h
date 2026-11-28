@@ -44,6 +44,13 @@ struct vector3d;
 
 using EquipSlots = std::tuple<int, int, int>;
 
+enum DamageSkinDriftMode : int {
+  DAMAGE_SKIN_DRIFT_OWNER_FACING = 0,
+  DAMAGE_SKIN_DRIFT_POSITIVE_X = 1,
+  DAMAGE_SKIN_DRIFT_CENTER = 2,
+  DAMAGE_SKIN_DRIFT_NEGATIVE_X = 3,
+};
+
 struct BlockedCharacter {
   /* 0000 */ std::uint32_t gid;
   /* 0004 */ char expireDate[20];

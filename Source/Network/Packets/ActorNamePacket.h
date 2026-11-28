@@ -5,6 +5,11 @@
 #include <cstdint>
 #include <string>
 
+enum PlayerNameUpdateType : std::int16_t {
+  PLAYER_NAME_UPDATE_NAMED = 3,
+  PLAYER_NAME_UPDATE_NAMELESS = 4,
+};
+
 #pragma pack(push, 1)
 struct ActorNameAllPacket {
   /* 0000 */ std::int16_t id;

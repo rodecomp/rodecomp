@@ -37,6 +37,7 @@
 #include "UI/Buttons/UISpriteButton.h"
 #include "UI/CashEmotion/UICashEmotionPiece.h"
 #include "UI/Lists/UIScrollBar.h"
+#include "UI/Lists/ScrollBarState.h"
 #include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Emotion/UIEmotionWnd.h"
@@ -52,6 +53,20 @@
 #include <string>
 #include <utility>
 #include <vector>
+
+namespace {
+enum CashEmotionSearchPackKind : char {
+  CASH_EMOTION_SEARCH_PACK_BASIC = 1,
+  CASH_EMOTION_SEARCH_PACK_OWNED = 2,
+  CASH_EMOTION_SEARCH_PACK_UNOWNED = 3,
+};
+
+enum CashEmotionSaleBadgeKind : char {
+  CASH_EMOTION_SALE_BADGE_NONE = 0,
+  CASH_EMOTION_SALE_BADGE_ACCOUNT = 1,
+  CASH_EMOTION_SALE_BADGE_CHARACTER = 2,
+};
+}
 
 extern "C" long long _Xtime_get_ticks();
 
@@ -656,7 +671,7 @@ const char* UICashEmotionListChildWnd_Search::Filter() {
 // FUNCTION: fn_09381
 __declspec(noinline) void UICashEmotionListChildWnd_Search::AddResults(char type, const std::vector<std::pair<int, int>>& results, int& y) {
   UICashEmotionPack_Search* pack;
-  if (type == 3) {
+  if (type == CASH_EMOTION_SEARCH_PACK_UNOWNED) {
     pack = new (std::nothrow) UICashEmotionPack_Search_UnPurchased();
   } else {
     pack = new (std::nothrow) UICashEmotionPack_Search();
@@ -667,11 +682,11 @@ __declspec(noinline) void UICashEmotionListChildWnd_Search::AddResults(char type
 
   pack->SetSize(243, 135);
   const char* title = nullptr;
-  if (type == 1) {
+  if (type == CASH_EMOTION_SEARCH_PACK_BASIC) {
     title = g_simpleStringMgr->GetString("EMSG_SEARCH_WND_BASIC_TITLE");
-  } else if (type == 2) {
+  } else if (type == CASH_EMOTION_SEARCH_PACK_OWNED) {
     title = g_simpleStringMgr->GetString("EMSG_SEARCH_WND_PURCHASE_TITLE");
-  } else if (type == 3) {
+  } else if (type == CASH_EMOTION_SEARCH_PACK_UNOWNED) {
     title = g_simpleStringMgr->GetString("EMSG_SEARCH_WND_UNPURCHASED_TITLE");
   }
   const int height = pack->SetResults(title, results);
@@ -703,9 +718,9 @@ __declspec(noinline) void UICashEmotionListChildWnd_Search::Refresh(const char* 
   std::vector<std::pair<int, int>> otherPacks;
   g_cashEmotionMgr->Search(filter, basePack, ownedPacks, otherPacks);
   if (!basePack.empty() || !ownedPacks.empty() || !otherPacks.empty()) {
-    this->AddResults(1, basePack, y);
-    this->AddResults(2, ownedPacks, y);
-    this->AddResults(3, otherPacks, y);
+    this->AddResults(CASH_EMOTION_SEARCH_PACK_BASIC, basePack, y);
+    this->AddResults(CASH_EMOTION_SEARCH_PACK_OWNED, ownedPacks, y);
+    this->AddResults(CASH_EMOTION_SEARCH_PACK_UNOWNED, otherPacks, y);
   }
   this->UpdateScrollBars();
 }
@@ -1859,9 +1874,9 @@ int UICashEmotionPack::SendMsg(
 // OFFSET: 0x007CA870
 // FUNCTION: fn_09453
 void UICashEmotionPack::SetSaleBadge(char type) {
-  if (type == 1) {
+  if (type == CASH_EMOTION_SALE_BADGE_ACCOUNT) {
     this->m_saleBadge = Resolve("유저인터페이스\\cashemotion\\sale_account.bmp");
-  } else if (type == 2) {
+  } else if (type == CASH_EMOTION_SALE_BADGE_CHARACTER) {
     this->m_saleBadge = Resolve("유저인터페이스\\cashemotion\\sale_char.bmp");
   } else {
     this->m_saleBadge = "";
@@ -2320,10 +2335,11 @@ void UICashEmotionScrollBar::Paint() {
   const char* name;
   if (!this->m_disabled && this->maximum != 0) {
     disabled = false;
-    if (this->state == 1) {
+    if (this->state == SCROLLBAR_STATE_UP_HOVER) {
       name = "유저인터페이스\\cashemotion\\scroll_btn_up_over.bmp";
     } else {
-      name = this->state == 4 ? "유저인터페이스\\cashemotion\\scroll_btn_up_press.bmp" : "유저인터페이스\\cashemotion\\scroll_btn_up_normal.bmp";
+      name = this->state == SCROLLBAR_STATE_UP_PRESSED ? "유저인터페이스\\cashemotion\\scroll_btn_up_press.bmp"
+                                                      : "유저인터페이스\\cashemotion\\scroll_btn_up_normal.bmp";
     }
   } else {
     disabled = true;
@@ -2337,10 +2353,11 @@ void UICashEmotionScrollBar::Paint() {
 
   if (disabled) {
     name = "유저인터페이스\\cashemotion\\scroll_btn_down_disable.bmp";
-  } else if (this->state == 2) {
+  } else if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
     name = "유저인터페이스\\cashemotion\\scroll_btn_down_over.bmp";
   } else {
-    name = this->state == 5 ? "유저인터페이스\\cashemotion\\scroll_btn_down_press.bmp" : "유저인터페이스\\cashemotion\\scroll_btn_down_normal.bmp";
+    name = this->state == SCROLLBAR_STATE_DOWN_PRESSED ? "유저인터페이스\\cashemotion\\scroll_btn_down_press.bmp"
+                                                      : "유저인터페이스\\cashemotion\\scroll_btn_down_normal.bmp";
   }
 
   auto* down = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));

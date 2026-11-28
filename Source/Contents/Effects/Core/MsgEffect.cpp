@@ -125,13 +125,16 @@ enum DamageDriftDirection : int {
   DAMAGE_DRIFT_POSITIVE_X_POSITIVE_Z = 6,
 };
 
+enum MsgEffectRenderState : int {
+  MSGEFFECT_STATE_RED_EMOTION = 10000,
+};
 
 // INLINED
 __forceinline static float MsgEffectDriftDirection(CMsgEffect* effect) {
   float dirX = effect->m_drift.x;
   const int skinMode = g_session.m_damageSkinMode;
   if (effect->m_drift.x == 0.0f && effect->m_owner != nullptr) {
-    if (skinMode == 0) {
+    if (skinMode == DAMAGE_SKIN_DRIFT_OWNER_FACING) {
       const int angle = static_cast<int>(effect->m_owner->render.angle);
       int dir;
       if (angle >= 0 && angle < 90) {
@@ -166,13 +169,13 @@ __forceinline static float MsgEffectDriftDirection(CMsgEffect* effect) {
           break;
       }
     } else {
-      if (skinMode == 1) {
+      if (skinMode == DAMAGE_SKIN_DRIFT_POSITIVE_X) {
         effect->m_drift.x = 0.8f;
         effect->m_drift.z = -0.8f;
-      } else if (skinMode == 2) {
+      } else if (skinMode == DAMAGE_SKIN_DRIFT_CENTER) {
         effect->m_drift.x = 0.01f;
         effect->m_drift.z = 0.01f;
-      } else if (skinMode == 3) {
+      } else if (skinMode == DAMAGE_SKIN_DRIFT_NEGATIVE_X) {
         effect->m_drift.x = -0.8f;
         effect->m_drift.z = -0.8f;
       }
@@ -448,7 +451,7 @@ bool CMsgEffect::OnProcess() {
       }
       const float motion = elapsed / this->render.speed;
       this->render.curMotion = static_cast<int>(motion) % frames;
-      if (this->m_type == MET_EMOTION && this->render.state == 10000) {
+      if (this->m_type == MET_EMOTION && this->render.state == MSGEFFECT_STATE_RED_EMOTION) {
         this->render.curMotion = 15;
         const ActionFrame& frame = action->Frame(this->render.previousAnimation, 15);
         const_cast<SpriteFrameCell&>(frame.cells[0]).mirrored = 0;
@@ -1384,7 +1387,7 @@ void CMsgEffect::FollowOwner() {
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
         this->render.position = owner->render.position;
-        if (this->render.state == 10000) {
+        if (this->render.state == MSGEFFECT_STATE_RED_EMOTION) {
           this->render.position.y -= 10.0f;
         } else {
           this->render.position.y -= 20.0f;
@@ -1419,7 +1422,7 @@ void CMsgEffect::FollowOwner() {
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
         this->render.position = owner->render.position;
-        if (this->render.state == 10000) {
+        if (this->render.state == MSGEFFECT_STATE_RED_EMOTION) {
           this->render.position.y -= 10.0f;
         } else {
           this->render.position.y -= 20.0f;
@@ -1478,14 +1481,14 @@ void CMsgEffect::FollowOwner() {
           const float movedX = this->render.position.x - oldPosition.x;
           const float movedZ = this->render.position.z - oldPosition.z;
           this->travelDistance += SquareRoot(movedZ * movedZ + movedX * movedX);
-          if (this->m_owner->render.state == 0 && dist < 16.0f) {
+          if (this->m_owner->render.state == ST_STAND && dist < 16.0f) {
             this->render.previousAnimation = this->render.animation + dir;
           }
         } else if (owner->render.state == ST_DAMAGE) {
           this->render.previousAnimation = this->render.animation + 0x18 + dir;
         } else if (owner->render.state == ST_DEAD) {
           this->render.previousAnimation = this->render.animation + 0x20 + dir;
-        } else if (owner->render.state == 0 || dist <= 14.0f) {
+        } else if (owner->render.state == ST_STAND || dist <= 14.0f) {
           this->render.previousAnimation = this->render.animation + dir;
         }
         this->Face(owner->render.position.x, owner->render.position.z);
@@ -1807,7 +1810,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
 
       if (d == 1000) {
         this->SetAction(10, 4, 0);
-        this->render.state = 10000;
+        this->render.state = MSGEFFECT_STATE_RED_EMOTION;
         this->render.color = 0xFFFF0000;
       } else {
         this->SetAction(static_cast<unsigned>(d), 4, 1);

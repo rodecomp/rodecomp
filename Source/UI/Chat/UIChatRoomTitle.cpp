@@ -47,8 +47,8 @@ void UIChatRoomTitle::OnCreate(int, int) {
 // FUNCTION: fn_10831
 void UIChatRoomTitle::OnLBtnDblClk(int, int) {
   CGameMode* mode = g_modeMgr.GetGameMode();
-  if (this->info.type != 0) {
-    if (this->info.type != 3) {
+  if (this->info.type != CHAT_ROOM_TYPE_PRIVATE) {
+    if (this->info.type != CHAT_ROOM_TYPE_PK_ZONE) {
       mode->SendMsg(MM_REQ_ENTER_ROOM, this->info.id, 0, 0, 0);
     }
   } else {
@@ -86,7 +86,7 @@ void UIChatRoomTitle::Paint() {
   bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_arr_l.bmp")));
   this->DrawBitmap(this->geometry.width / 2 - bitmap->image.width / 2, this->geometry.height - bitmap->image.height, bitmap, false);
 
-  const char* icon = this->info.type == 0 ? "유저인터페이스\\chat_close.bmp" : "유저인터페이스\\chat_open.bmp";
+  const char* icon = this->info.type == CHAT_ROOM_TYPE_PRIVATE ? "유저인터페이스\\chat_close.bmp" : "유저인터페이스\\chat_open.bmp";
   bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(icon)));
   this->DrawBitmap(3, 3, bitmap, true);
 }
@@ -121,10 +121,10 @@ int UIChatRoomTitle::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 
   std::string status;
   char text[384];
-  if (this->info.type == 0) {
+  if (this->info.type == CHAT_ROOM_TYPE_PRIVATE) {
     status = LookupMessage(MSI_ROOM_PRIVATE);
     std::sprintf(text, "%s (%d/%d)", this->info.title.c_str(), this->info.memberCount, this->info.memberLimit);
-  } else if (this->info.type == 3) {
+  } else if (this->info.type == CHAT_ROOM_TYPE_PK_ZONE) {
     status.clear();
     std::sprintf(text, "%s", this->info.title.c_str());
   } else {

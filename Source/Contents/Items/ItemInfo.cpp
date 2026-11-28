@@ -681,7 +681,7 @@ int ReadItemArray(ITEM_INFO* items, int offset, int size, const std::vector<unsi
 bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh) {
   for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end(); ++it) {
     if (it->identity[1] == item.identity[1]) {
-      if (type != 0) {
+      if (type != MERCHANT_MIRROR_VENDING) {
         this->m_merchantMyShopItems.erase(it);
       } else {
         it->quantity -= item.quantity;
@@ -692,10 +692,10 @@ bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigne
 
       if (refresh == 1) {
         UIWindow* window;
-        if (type == 1) {
+        if (type == MERCHANT_MIRROR_BUYING) {
           window = g_windowMgr.buyingShopMirrorItemWnd;
         } else {
-          window = type == 2 ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
+          window = type == MERCHANT_MIRROR_PURCHASE ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
         }
 
         if (window) {
@@ -708,10 +708,10 @@ bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigne
 
   if (refresh == 1) {
     UIWindow* window;
-    if (type == 1) {
+    if (type == MERCHANT_MIRROR_BUYING) {
       window = g_windowMgr.buyingShopMirrorItemWnd;
     } else {
-      window = type == 2 ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
+      window = type == MERCHANT_MIRROR_PURCHASE ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
     }
 
     if (window) {

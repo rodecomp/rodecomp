@@ -2,6 +2,14 @@
 
 #include <cstring>
 
+namespace {
+  enum VietnameseComposeState : int {
+    VIETNAMESE_COMPOSE_IDLE = 1001,
+    VIETNAMESE_COMPOSE_BASE_PENDING = 1002,
+    VIETNAMESE_COMPOSE_MODIFYING = 1003,
+  };
+}
+
 // GLOBAL: gl_24898
 unsigned char g_telexToneKeys[6] = "sfrxj";
 
@@ -103,7 +111,7 @@ void CInputMode::Reset() {
 // FUNCTION: fn_18311
 CVietnameseInput::CVietnameseInput() {
   std::memset(this->m_keys, 0, sizeof(this->m_keys) + sizeof(this->m_chars));
-  this->m_state = 1001;
+  this->m_state = VIETNAMESE_COMPOSE_IDLE;
   this->m_count = 0;
   this->m_mode = nullptr;
 }
@@ -122,9 +130,9 @@ int CVietnameseInput::Release() {
 int CVietnameseInput::Compose(char key, unsigned short* output, int* replaced) {
   int index;
   switch (this->m_state) {
-  case 1002:
+  case VIETNAMESE_COMPOSE_BASE_PENDING:
     this->m_vowel = key;
-    this->m_state = 1003;
+    this->m_state = VIETNAMESE_COMPOSE_MODIFYING;
     switch (key) {
     case 'A':
     case 'a':
@@ -155,22 +163,22 @@ int CVietnameseInput::Compose(char key, unsigned short* output, int* replaced) {
       index = 72;
       break;
     default:
-      this->m_state = 1001;
+      this->m_state = VIETNAMESE_COMPOSE_IDLE;
       index = -1;
       break;
     }
     break;
-  case 1003:
+  case VIETNAMESE_COMPOSE_MODIFYING:
     index = this->m_mode->Convert(key, this->m_vowel, this->m_index);
     if (index == 1000) {
       *output = this->m_chars[this->m_count - 2];
       this->Reset(0);
-      return 1001;
+      return VIETNAMESE_COMPOSE_IDLE;
     }
     if (index < 0) {
       *output = this->m_chars[this->m_count - 1];
       this->Reset(0);
-      return 1001;
+      return VIETNAMESE_COMPOSE_IDLE;
     }
     *replaced = 0;
     break;
@@ -212,21 +220,21 @@ int CVietnameseInput::SetMode(int type) {
 // OFFSET: 0x00AFC0D0
 // FUNCTION: fn_18315
 int CVietnameseInput::IsComposeKey(char key) {
-  if (this->m_state == 1003) {
+  if (this->m_state == VIETNAMESE_COMPOSE_MODIFYING) {
     if (this->m_mode->IsModifierKey(key, this->m_count, this->m_vowel)) {
       return 1;
     }
     this->Reset(0);
   }
   if (key == 'A' || key == 'a' || key == 'E' || key == 'e' || key == 'I' || key == 'i' || key == 'O' || key == 'o') {
-    if (this->m_state != 1002) {
-      this->m_state = 1002;
+    if (this->m_state != VIETNAMESE_COMPOSE_BASE_PENDING) {
+      this->m_state = VIETNAMESE_COMPOSE_BASE_PENDING;
     }
     return 1;
   }
   if (key == 'U' || key == 'u' || key == 'Y' || key == 'y' || key == 'D' || key == 'd') {
-    if (this->m_state != 1002) {
-      this->m_state = 1002;
+    if (this->m_state != VIETNAMESE_COMPOSE_BASE_PENDING) {
+      this->m_state = VIETNAMESE_COMPOSE_BASE_PENDING;
     }
     return 1;
   }
@@ -240,7 +248,7 @@ void CVietnameseInput::Reset(int resetMode) {
     this->m_mode->Reset();
   }
   std::memset(this->m_keys, 0, sizeof(this->m_keys) + sizeof(this->m_chars));
-  this->m_state = 1001;
+  this->m_state = VIETNAMESE_COMPOSE_IDLE;
   this->m_count = 0;
   this->m_vowel = 0;
 }

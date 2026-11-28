@@ -7,6 +7,13 @@
 
 class UIStaticText;
 
+enum ChatRoomType : int {
+  CHAT_ROOM_TYPE_PRIVATE = 0,
+  CHAT_ROOM_TYPE_PUBLIC = 1,
+  CHAT_ROOM_TYPE_NPC_WAITING_ROOM = 2,
+  CHAT_ROOM_TYPE_PK_ZONE = 3,
+};
+
 struct ChatRoomTitleInfo {
   /* 0000 */ std::string title;
   /* 0018 */ std::string password;

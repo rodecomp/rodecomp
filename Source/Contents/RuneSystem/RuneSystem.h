@@ -10,6 +10,13 @@
 
 struct lua_State;
 
+enum RuneGradeUpdateResult : int {
+  RUNE_GRADE_UPDATE_RUNE_NOT_FOUND = -1,
+  RUNE_GRADE_UPDATE_NO_INCREASE = 0,
+  RUNE_GRADE_UPDATE_LEVEL_INCREASED = 1,
+  RUNE_GRADE_UPDATE_GRADE_INCREASED = 2,
+};
+
 // VTABLE: vt_00501
 class Decom_ItemInfo {
 public:

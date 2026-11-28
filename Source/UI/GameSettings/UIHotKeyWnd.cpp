@@ -613,9 +613,9 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
     }
   }
 
-  if (mode == 2) {
+  if (mode == HOTKEY_ASSIGN_INCOMPLETE) {
     this->m_balloon->SetText(LookupMessage(MSI_HOTKEYWND_NOTICE2), 0x3C);
-  } else if (mode == 3) {
+  } else if (mode == HOTKEY_ASSIGN_INVALID) {
     this->m_balloon->SetText(LookupMessage(MSI_HOTKEYWND_NOTICE3), 0x3C);
   }
   {

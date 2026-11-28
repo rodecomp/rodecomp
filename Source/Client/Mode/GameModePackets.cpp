@@ -26885,7 +26885,7 @@ void CGameMode::ProcessIncomingPackets() {
       for (unsigned int i = count; i != 0; --i, entry += 4) {
         window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
       }
-      window->SendMsg(nullptr, UM_SETINFO, 2, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETINFO, MAKING_ITEM_LIST_ARROW, 0, 0, 0);
       break;
     }
     case ID_ZC_MAKINGITEM_LIST: {

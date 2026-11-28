@@ -91,6 +91,10 @@ namespace {
     PET_ACT_MALE_SPEECH = SEX_MALE,
     PET_ACT_CASH_EMOTION = 2,
   };
+
+  enum QuestNotifyEffectType : std::int16_t {
+    QTYPE_NONE = 9999,
+  };
 }
 
 #pragma pack(push, 1)
@@ -1294,7 +1298,7 @@ void CGameMode::ReceiveMinimapMarker(const unsigned char* data) {
   const MinimapMarkerPacket* packet = reinterpret_cast<const MinimapMarkerPacket*>(data);
   std::int16_t x = packet->x;
   std::int16_t y = packet->y;
-  if (packet->type == 9999) {
+  if (packet->type == QTYPE_NONE) {
     x = -1;
     y = -1;
   }
@@ -2223,10 +2227,10 @@ void CGameMode::ReceiveRuneGradeResult(int result, int tagId, int type, std::int
   if (this->HandleRuneResult(result) == RUNE_SYSTEM_SUCCESS) {
     const int previousSlots = g_runeSystemMgr->GetCurSlotCount();
     const int state = g_runeSystemMgr->SetRuneGrade(tagId, type, id, grade, gradeLevel);
-    if (state == 2) {
+    if (state == RUNE_GRADE_UPDATE_GRADE_INCREASED) {
       CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNESET_UPGRADE_SUCCESS, ZeroVector3d(), 0, -1, 0, 0);
       effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, 361);
-    } else if (state == 1) {
+    } else if (state == RUNE_GRADE_UPDATE_LEVEL_INCREASED) {
       CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNESET_UPGRADE_FAIL, ZeroVector3d(), 0, -1, 0, 0);
       effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, 361);
     } else {

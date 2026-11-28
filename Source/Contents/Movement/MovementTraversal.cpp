@@ -18,12 +18,12 @@ bool CPathFinder::CanMove(int startX, int startY, int targetX, int targetY, char
   }
 
   const TerrainHeightCell* side = attr->CellAt(startX, targetY);
-  if (!side || side->type == 1 || side->type == 5) {
+  if (!side || side->type == TERRAIN_CELL_BLOCKED || side->type == TERRAIN_CELL_CLIFF) {
     return false;
   }
 
   side = attr->CellAt(targetX, startY);
-  if (!side || side->type == 1 || side->type == 5) {
+  if (!side || side->type == TERRAIN_CELL_BLOCKED || side->type == TERRAIN_CELL_CLIFF) {
     return false;
   }
 

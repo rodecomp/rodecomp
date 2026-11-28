@@ -1247,7 +1247,7 @@ void UIWindowMgr::RestoreHiddenWindows() {
   }
 
   g_modeMgr.GetGameMode()->scene->player->RelaunchStatusStateEffect();
-  this->windowVisibilityState = 1;
+  this->windowVisibilityState = WINDOW_VISIBILITY_SHOWN;
 
   for (std::map<int, UIWindow*>::iterator it = this->overlays.begin(); it != this->overlays.end(); ++it) {
     this->CloseWindow(it->first + 216);

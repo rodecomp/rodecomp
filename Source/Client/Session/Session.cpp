@@ -1988,10 +1988,10 @@ void CSession::RefreshItem1740Window() {
 // FUNCTION: fn_23608
 void CSession::RefreshItem1750Window(int type) {
   UIWindow* window;
-  if (type == 1) {
+  if (type == MERCHANT_MIRROR_BUYING) {
     window = g_windowMgr.buyingShopMirrorItemWnd;
   } else {
-    window = type == 2 ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
+    window = type == MERCHANT_MIRROR_PURCHASE ? g_windowMgr.purchaseMirrorItemWnd : g_windowMgr.merchantMirrorItemWnd;
   }
 
   if (window) {
@@ -2792,7 +2792,12 @@ void CSession::LoadMiniPartyInfo() {
   data[size] = '\0';
   file.Close();
 
-  int state = 1;
+  enum MiniPartyParseState : int {
+    MINI_PARTY_PARSE_ACTIVE = 1,
+    MINI_PARTY_PARSE_ID = 2,
+    MINI_PARTY_PARSE_CELL = 3,
+  };
+  int state = MINI_PARTY_PARSE_ACTIVE;
   char name[24] = {0};
   SessionRecord0734 record;
   for (int i = 0; i < size; ++i) {
@@ -2801,14 +2806,14 @@ void CSession::LoadMiniPartyInfo() {
     case ',': {
       if (_mbsstr(reinterpret_cast<const unsigned char*>(name),
             reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) != nullptr) {
-        if (state == 2) {
+        if (state == MINI_PARTY_PARSE_ID) {
           ++i;
           record.id = std::atoi(&data[i]);
-          state = 3;
-        } else if (state == 3) {
+          state = MINI_PARTY_PARSE_CELL;
+        } else if (state == MINI_PARTY_PARSE_CELL) {
           ++i;
           record.cell = std::atoi(&data[i]);
-          state = 1;
+          state = MINI_PARTY_PARSE_ACTIVE;
         }
       }
       break;
@@ -2827,10 +2832,10 @@ void CSession::LoadMiniPartyInfo() {
         ++i;
       }
       strcpy_s(name, sizeof(name), token);
-      if (state == 1) {
+      if (state == MINI_PARTY_PARSE_ACTIVE) {
         ++i;
         record.active = std::atoi(&data[i]);
-        state = 2;
+        state = MINI_PARTY_PARSE_ID;
       }
       break;
     }
@@ -4186,7 +4191,7 @@ CSession::CSession()
   this->m_options.Clear();
   this->m_limitedSaleRequestTick = 0;
   this->m_damageSkinIndex = 0;
-  this->m_damageSkinMode = 0;
+  this->m_damageSkinMode = DAMAGE_SKIN_DRIFT_OWNER_FACING;
   this->m_damageMillionUnit = 0;
   this->m_navigationPlayerMap[0] = '\0';
 }
