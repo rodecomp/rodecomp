@@ -38,6 +38,8 @@ bool Block::Create(const wchar_t* filename)
    return ret;
 }
 
+// OFFSET: 0x00C92890
+// FUNCTION: fn_20660
 bool Block::Open(const wchar_t* filename, ios_base::openmode mode)
 // PURPOSE: Open an existing block file.
 // PROMISE: Return true if file is successfully opened, false if otherwise.
@@ -74,6 +76,8 @@ bool Block::Open(const wchar_t* filename, ios_base::openmode mode)
    return true;
 }
 
+// OFFSET: 0x00C8D560
+// FUNCTION: fn_20606
 bool Block::Close()
 // PURPOSE: Close the opened block file.
 // PROMISE: Return true if file is successfully closed, false if otherwise.
@@ -94,6 +98,8 @@ bool Block::IsOpen()
    return file_.is_open();
 }
 
+// OFFSET: 0x00C93C80
+// FUNCTION: fn_20668
 bool Block::Read(size_t index, char* block)
 // PURPOSE: Read a block of data from the opened file at the index position.
 // EXPLAIN: index is from [0..].
@@ -109,6 +115,8 @@ bool Block::Read(size_t index, char* block)
    else return false;
 }
 
+// OFFSET: 0x00C9BF20
+// FUNCTION: fn_20744
 bool Block::Write(size_t index, const char* block)
 // PURPOSE: Write a block of data to the opened file at the index position.
 // EXPLAIN: index is from [0..].
@@ -128,6 +136,8 @@ bool Block::Write(size_t index, const char* block)
    return file_.is_open();
 }
 
+// OFFSET: 0x00C99840
+// FUNCTION: fn_20735
 bool Block::Swap(size_t index1, size_t index2)
 // PURPOSE: Swap two blocks of data in the opened file at the index positions.
 // EXPLAIN: index1 and index2 are from [0..].
@@ -181,6 +191,8 @@ bool Block::Move(size_t from, size_t to)
    else return false;
 }
 
+// OFFSET: 0x00C91380
+// FUNCTION: fn_20651
 bool Block::Insert(size_t index, const char* block)
 // PURPOSE: Insert a new block of data in the opened file at the index position.
 // EXPLAIN: index is from [0..].
@@ -236,6 +248,8 @@ bool Block::Erase(size_t index)
    else return false;
 }
 
+// OFFSET: 0x00C8F820
+// FUNCTION: fn_20632
 bool Block::Erase(vector<size_t>& indices)
 // PURPOSE: Erase blocks of data in the opened file at the index positions.
 // EXPLAIN: Each index in indices is from [0..].
@@ -279,6 +293,8 @@ bool Block::Erase(vector<size_t>& indices)
 
 /********************************** Start of Class Header ************************************/
 // PURPOSE: Read and write data to a compound file header.
+// OFFSET: 0x00C85B40
+// FUNCTION: fn_20511
 CompoundFile::Header::Header() : fileType_(0xE11AB1A1E011CFD0LL),
    uk1_(0), uk2_(0), uk3_(0), uk4_(0), uk5_(0x003B), uk6_(0x0003), uk7_(-2),
    log2BigBlockSize_(9), log2SmallBlockSize_(6),
@@ -293,6 +309,8 @@ CompoundFile::Header::Header() : fileType_(0xE11AB1A1E011CFD0LL),
    Initialize();
 }
 
+// OFFSET: 0x00C9CB00
+// FUNCTION: fn_20752
 void CompoundFile::Header::Write(char* block)
 // PURPOSE: Write header information into a block of data.
 // REQUIRE: Block of data must be at least 512 bytes in size.
@@ -320,6 +338,8 @@ void CompoundFile::Header::Write(char* block)
    for (size_t i=0; i<109; ++i) LittleEndian::Write(block, BATArray_[i], 0x004C+i*4, 4);
 }
 
+// OFFSET: 0x00C947E0
+// FUNCTION: fn_20676
 void CompoundFile::Header::Read(char* block)
 // PURPOSE: Read header information from a block of data.
 // REQUIRE: Block of data must be at least 512 bytes in size.
@@ -357,6 +377,8 @@ void CompoundFile::Header::Initialize()
 
 /********************************** Start of Class Property **********************************/
 // PURPOSE: Read and write data to a compound file property.
+// OFFSET: 0x00C861B0
+// FUNCTION: fn_20513
 CompoundFile::Property::Property() :
    nameSize_(0),
    propertyType_(1), nodeColor_(1),
@@ -368,6 +390,8 @@ CompoundFile::Property::Property() :
    fill (name_, name_+32, 0);
 }
 
+// OFFSET: 0x00C9D450
+// FUNCTION: fn_20759
 void CompoundFile::Property::Write(char* block)
 // PURPOSE: Write property information from a block of data.
 // REQUIRE: Block of data must be at least 128 bytes in size.
@@ -392,6 +416,8 @@ void CompoundFile::Property::Write(char* block)
    LittleEndian::Write(block, size_, 0x78, 4);
 }
 
+// OFFSET: 0x00C95170
+// FUNCTION: fn_20683
 void CompoundFile::Property::Read(char* block)
 // PURPOSE: Read property information from a block of data.
 // REQUIRE: Block of data must be at least 128 bytes in size.
@@ -420,6 +446,8 @@ void CompoundFile::Property::Read(char* block)
 /********************************** Start of Class PropertyTree **********************************/
 CompoundFile::PropertyTree::PropertyTree() {};
 
+// OFFSET: 0x00C89AD0
+// FUNCTION: fn_20557
 CompoundFile::PropertyTree::~PropertyTree()
 {
    size_t maxChildren = children_.size();
@@ -429,6 +457,8 @@ CompoundFile::PropertyTree::~PropertyTree()
 
 /********************************** Start of Class CompoundFile ******************************/
 // PURPOSE: Manage a compound file.
+// OFFSET: 0x00C84C70
+// FUNCTION: fn_20505
 CompoundFile::CompoundFile() :
    block_(512), blocksIndices_(0), sblocksIndices_(0),
    propertyTrees_(0), properties_(0)
@@ -436,6 +466,8 @@ CompoundFile::CompoundFile() :
 CompoundFile::~CompoundFile() {this->Close();}
 
 /************************* Compound File Functions ***************************/
+// OFFSET: 0x00C8DB80
+// FUNCTION: fn_20609
 bool CompoundFile::Create(const wchar_t* filename)
 // PURPOSE: Create a new compound file and open it.
 // PURPOSE: If file is present, truncate it and then open it.
@@ -472,6 +504,8 @@ bool CompoundFile::Create(const wchar_t* filename)
    return true;
 }
 
+// OFFSET: 0x00C92A20
+// FUNCTION: fn_20661
 bool CompoundFile::Open(const wchar_t* filename, ios_base::openmode mode)
 // PURPOSE: Open an existing compound file.
 // PROMISE: Return true if file is successfully opened, false if otherwise.
@@ -493,6 +527,8 @@ bool CompoundFile::Open(const wchar_t* filename, ios_base::openmode mode)
    return true;
 }
 
+// OFFSET: 0x00C8D5D0
+// FUNCTION: fn_20607
 bool CompoundFile::Close()
 // PURPOSE: Close the opened compound file.
 // PURPOSE: Reset BAT indices, SBAT indices, properties and properties tree information.
@@ -528,6 +564,8 @@ bool CompoundFile::IsOpen()
 }
 
 /************************* Directory Functions ***************************/
+// OFFSET: 0x00C8D320
+// FUNCTION: fn_20605
 int CompoundFile::ChangeDirectory(const wchar_t* path)
 // PURPOSE: Change to a different directory in the compound file.
 // PROMISE: Current directory will not be changed if directory is not present.
@@ -596,6 +634,8 @@ int CompoundFile::ChangeDirectory(const wchar_t* path)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C91F10
+// FUNCTION: fn_20657
 int CompoundFile::MakeDirectory(const wchar_t* path)
 // PURPOSE: Create a new directory in the compound file.
 // PROMISE: Directory will not be created if it is already present or
@@ -613,6 +653,8 @@ int CompoundFile::MakeDirectory(const wchar_t* path)
    return ret;
 }
 
+// OFFSET: 0x00C93050
+// FUNCTION: fn_20663
 int CompoundFile::PresentWorkingDirectory(wchar_t* path)
 // PURPOSE: Get the full path of the current directory in the compound file.
 // REQUIRE: path must be large enough to receive the full path information.
@@ -639,6 +681,8 @@ int CompoundFile::PresentWorkingDirectory(wchar_t* path)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C92DA0
+// FUNCTION: fn_20662
 int CompoundFile::PresentWorkingDirectory(vector<wchar_t>& path)
 // PURPOSE: Get the full path of the current directory in the compound file.
 {
@@ -662,6 +706,8 @@ int CompoundFile::PresentWorkingDirectory(vector<wchar_t>& path)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C98070
+// FUNCTION: fn_20721
 int CompoundFile::RemoveDirectory(const wchar_t* path)
 // PURPOSE: Remove a directory in the compound file.
 // PROMISE: Directory will not be removed if it has subdirectories or files under it.
@@ -676,6 +722,8 @@ int CompoundFile::RemoveDirectory(const wchar_t* path)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C8EE00
+// FUNCTION: fn_20629
 int CompoundFile::DelTree(const wchar_t* path)
 // PURPOSE: Remove everything in the path in the compound file, including
 // PURPOSE: any files and subdirectories.
@@ -762,6 +810,8 @@ int CompoundFile::MakeFile(const wchar_t* path)
    return ret;
 }
 
+// OFFSET: 0x00C98150
+// FUNCTION: fn_20722
 int CompoundFile::RemoveFile(const wchar_t* path)
 // PURPOSE: Remove a file in the compound file.
 {
@@ -777,6 +827,8 @@ int CompoundFile::RemoveFile(const wchar_t* path)
    else return ret;
 }
 
+// OFFSET: 0x00C8FEA0
+// FUNCTION: fn_20635
 int CompoundFile::FileSize(const wchar_t* path, size_t& size)
 // PURPOSE: Get the size of a file in the compound file.
 // PROMISE: Return the data size stored in the Root Entry if path = "\".
@@ -799,6 +851,8 @@ int CompoundFile::FileSize(const wchar_t* path, size_t& size)
    }
 }
 
+// OFFSET: 0x00C97760
+// FUNCTION: fn_20701
 int CompoundFile::ReadFile(const wchar_t* path, char* data)
 // PURPOSE: Read a file's data in the compound file.
 // REQUIRE: data must be large enough to receive the file's data.
@@ -853,6 +907,8 @@ int CompoundFile::ReadFile(const wchar_t* path, vector<char>& data)
    return ReadFile(path, &*(data.begin()));
 }
 
+// OFFSET: 0x00C9F4A0
+// FUNCTION: fn_20776
 int CompoundFile::WriteFile(const wchar_t* path, const char* data, size_t size)
 // PURPOSE: Write data to a file in the compound file.
 // PROMISE: The file's original data will be replaced by the new data.
@@ -1062,6 +1118,8 @@ int CompoundFile::WriteFile(const char* path, vector<char>& data, size_t size)
 }
 
 /*********************** Inaccessible General Functions ***************************/
+// OFFSET: 0x00C91060
+// FUNCTION: fn_20649
 void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
 // PURPOSE: Increase block location references in header, BAT indices and properties,
 // PURPOSE: which will be affected by the insertion of new indices contained in indices.
@@ -1158,6 +1216,8 @@ void CompoundFile::IncreaseLocationReferences(vector<size_t> indices)
    }}
 }
 
+// OFFSET: 0x00C8E9E0
+// FUNCTION: fn_20627
 void CompoundFile::DecreaseLocationReferences(vector<size_t> indices)
 // PURPOSE: Decrease block location references in header, BAT indices and properties,
 // PURPOSE: which will be affected by the deletion of indices contained in indices.
@@ -1285,6 +1345,8 @@ void CompoundFile::DecreaseLocationReferences(vector<size_t> indices)
    }}
 }
 
+// OFFSET: 0x00C99700
+// FUNCTION: fn_20734
 void CompoundFile::SplitPath(const wchar_t* path,
                             wchar_t*& parentpath,
                             wchar_t*& propertyname)
@@ -1318,6 +1380,8 @@ void CompoundFile::SplitPath(const wchar_t* path,
 }
 
 /*********************** Inaccessible Header Functions ***************************/
+// OFFSET: 0x00C91C80
+// FUNCTION: fn_20656
 bool CompoundFile::LoadHeader()
 // PURPOSE: Load header information for compound file.
 // PROMISE: Return true if file header contain magic number, false if otherwise.
@@ -1379,6 +1443,8 @@ void CompoundFile::LoadBAT()
    }}
 }
 
+// OFFSET: 0x00C98E80
+// FUNCTION: fn_20726
 void CompoundFile::SaveBAT()
 // PURPOSE: Save all block allocation table information for compound file.
 {
@@ -1413,6 +1479,8 @@ void CompoundFile::SaveBAT()
    }}
 }
 
+// OFFSET: 0x00C8E150
+// FUNCTION: fn_20612
 size_t CompoundFile::DataSize(size_t startIndex, bool isBig)
 // PURPOSE: Gets the total size occupied by a property, starting from startIndex.
 // EXPLAIN: isBig is true if property uses big blocks, false if it uses small blocks.
@@ -1432,6 +1500,8 @@ size_t CompoundFile::DataSize(size_t startIndex, bool isBig)
    }
 }
 
+// OFFSET: 0x00C973A0
+// FUNCTION: fn_20700
 size_t CompoundFile::ReadData(size_t startIndex, char* data, bool isBig)
 // PURPOSE: Read a property's data, starting from startIndex.
 // REQUIRE: data must be large enough to receive the property's data
@@ -1658,6 +1728,8 @@ size_t CompoundFile::WriteData(const char* data, size_t size, int startIndex, bo
    }
 }
 
+// OFFSET: 0x00C90930
+// FUNCTION: fn_20640
 void CompoundFile::GetBlockIndices(size_t startIndex, vector<size_t>& indices, bool isBig)
 // PURPOSE: Get the indices of blocks where data are stored, starting from startIndex.
 // EXPLAIN: isBig is true if property uses big blocks, false if it uses small blocks.
@@ -1675,6 +1747,8 @@ void CompoundFile::GetBlockIndices(size_t startIndex, vector<size_t>& indices, b
    }
 }
 
+// OFFSET: 0x00C90A50
+// FUNCTION: fn_20642
 size_t CompoundFile::GetFreeBlockIndex(bool isBig)
 // PURPOSE: Get the index of a new block where data can be stored.
 // EXPLAIN: isBig is true if property uses big blocks, false if it uses small blocks.
@@ -1716,6 +1790,8 @@ size_t CompoundFile::GetFreeBlockIndex(bool isBig)
    return index;
 }
 
+// OFFSET: 0x00C8FB60
+// FUNCTION: fn_20634
 void CompoundFile::ExpandBATArray(bool isBig)
 // PURPOSE: Create a new block of BAT or SBAT indices.
 // EXPLAIN: isBig is true if property uses big blocks, false if it uses small blocks.
@@ -1938,6 +2014,8 @@ void CompoundFile::LoadProperties()
                       properties_[0]->childProp_);
 }
 
+// OFFSET: 0x00C98FF0
+// FUNCTION: fn_20727
 void CompoundFile::SaveProperties()
 // PURPOSE: Save properties information for compound file.
 {
@@ -1960,6 +2038,8 @@ void CompoundFile::SaveProperties()
    delete[] buffer;
 }
 
+// OFFSET: 0x00C92220
+// FUNCTION: fn_20658
 int CompoundFile::MakeProperty(const wchar_t* path, CompoundFile::Property* property)
 // PURPOSE: Create a new property in the compound file.
 // EXPLAIN: path is the full path name for the property.
@@ -2031,6 +2111,8 @@ int CompoundFile::MakeProperty(const wchar_t* path, CompoundFile::Property* prop
    }
 }
 
+// OFFSET: 0x00C8FF20
+// FUNCTION: fn_20636
 CompoundFile::PropertyTree* CompoundFile::FindProperty(size_t index)
 // PURPOSE: Find property in the compound file, given the index of the property.
 // PROMISE: Returns a pointer to the property tree of the property if property
@@ -2061,6 +2143,8 @@ CompoundFile::PropertyTree* CompoundFile::FindProperty(size_t index)
    return 0;
 }
 
+// OFFSET: 0x00C90080
+// FUNCTION: fn_20638
 CompoundFile::PropertyTree* CompoundFile::FindProperty(const wchar_t* path)
 // PURPOSE: Find property in the compound file, given the path of the property.
 // PROMISE: Returns a pointer to the property tree of the property if property
@@ -2106,6 +2190,8 @@ CompoundFile::PropertyTree* CompoundFile::FindProperty(const wchar_t* path)
 }
 
 CompoundFile::PropertyTree*
+// OFFSET: 0x00C90000
+// FUNCTION: fn_20637
 CompoundFile::FindProperty(CompoundFile::PropertyTree* parentTree,
                           wchar_t* name)
 // PURPOSE: Find property in the compound file, given the parent property tree and its name.
@@ -2181,6 +2267,8 @@ void CompoundFile::InsertPropertyTree(CompoundFile::PropertyTree* parentTree,
    UpdateChildrenIndices(parentTree);
 }
 
+// OFFSET: 0x00C8EF30
+// FUNCTION: fn_20630
 void CompoundFile::DeletePropertyTree(CompoundFile::PropertyTree* tree)
 // PURPOSE: Delete a property from properties.
 // EXPLAIN: tree is the property tree to be deleted.
@@ -2207,6 +2295,8 @@ void CompoundFile::DeletePropertyTree(CompoundFile::PropertyTree* tree)
    UpdateChildrenIndices(tree->parent_);
 }
 
+// OFFSET: 0x00C9A1A0
+// FUNCTION: fn_20738
 void CompoundFile::UpdateChildrenIndices(CompoundFile::PropertyTree* parentTree)
 {
    // Update indices for 1st to middle child
@@ -2252,6 +2342,8 @@ void CompoundFile::UpdateChildrenIndices(CompoundFile::PropertyTree* parentTree)
    }
 }
 
+// OFFSET: 0x00C912A0
+// FUNCTION: fn_20650
 void CompoundFile::IncreasePropertyReferences(CompoundFile::PropertyTree* parentTree,
                                              size_t index)
 // PURPOSE: Increase all property references (previous property, next property
@@ -2290,6 +2382,8 @@ void CompoundFile::IncreasePropertyReferences(CompoundFile::PropertyTree* parent
    }
 }
 
+// OFFSET: 0x00C8ED00
+// FUNCTION: fn_20628
 void CompoundFile::DecreasePropertyReferences(CompoundFile::PropertyTree* parentTree, size_t index)
 // PURPOSE: Decrease all property references (previous property, next property
 // PURPOSE: and child property) which will be affected by the deletion of the index.
@@ -2334,6 +2428,8 @@ using namespace YCompoundFiles;
 /************************************************************************************************************/
 Record::Record() : dataSize_(0), recordSize_(4) {};
 Record::~Record() {};
+// OFFSET: 0x00C95490
+// FUNCTION: fn_20685
 size_t Record::Read(const char* data)
 {
    LittleEndian::Read(data, code_, 0, 2);      // Read operation code.
@@ -2360,6 +2456,8 @@ size_t Record::Read(const char* data)
    };
    return recordSize_;
 }
+// OFFSET: 0x00C9D730
+// FUNCTION: fn_20761
 size_t Record::Write(char* data)
 {
    LittleEndian::Write(data, code_, 0, 2);     // Write operation code.
@@ -2429,7 +2527,11 @@ size_t Record::RecordSize() {return recordSize_;}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C83B70
+// FUNCTION: fn_20496
 BOF::BOF() : Record() {code_ = CODE::BOF; dataSize_ = 16; recordSize_ = 20;}
+// OFFSET: 0x00C93710
+// FUNCTION: fn_20665
 size_t BOF::Read(const char* data)
 {
    Record::Read(data);
@@ -2441,6 +2543,8 @@ size_t BOF::Read(const char* data)
    LittleEndian::Read(data_, lowestExcelVersion_, 12, 4);
    return RecordSize();
 }
+// OFFSET: 0x00C9BBB0
+// FUNCTION: fn_20742
 size_t BOF::Write(char* data)
 {
    data_.resize(dataSize_);
@@ -2455,12 +2559,16 @@ size_t BOF::Write(char* data)
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C881E0
+// FUNCTION: fn_20533
 YEOF::YEOF() : Record() {code_ = CODE::YEOF; dataSize_ = 0; recordSize_ = 4;}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
 SmallString::SmallString() : wname_(0), name_(0) {};
 SmallString::~SmallString() {Reset();}
+// OFFSET: 0x00C86C80
+// FUNCTION: fn_20520
 SmallString::SmallString(const SmallString& s) :
    wname_(0), name_(0), unicode_(s.unicode_)
 {
@@ -2518,6 +2626,8 @@ void SmallString::Reset()
    if (name_) {delete[] name_; name_ = 0;}
    if (wname_) {delete[] wname_; wname_ = 0;}
 }
+// OFFSET: 0x00C96480
+// FUNCTION: fn_20691
 size_t SmallString::Read(const char* data)
 {
    Reset();
@@ -2543,6 +2653,8 @@ size_t SmallString::Read(const char* data)
    }
    return bytesRead;
 }
+// OFFSET: 0x00C9E0B0
+// FUNCTION: fn_20767
 size_t SmallString::Write(char* data)
 {
    size_t stringSize = 0;
@@ -2604,6 +2716,8 @@ size_t SmallString::StringSize()
 /************************************************************************************************************/
 LargeString::LargeString() : unicode_(-1), richtext_(0), phonetic_(0) {};
 LargeString::~LargeString() {};
+// OFFSET: 0x00C85E70
+// FUNCTION: fn_20512
 LargeString::LargeString(const LargeString& s) :
    wname_(s.wname_), name_(s.name_),
    unicode_(s.unicode_), richtext_(s.richtext_), phonetic_(s.phonetic_) {};
@@ -2638,6 +2752,8 @@ const LargeString& LargeString::operator=(const wchar_t* str)
    wcscpy(&*(wname_.begin()), str);
    return *this;
 }
+// OFFSET: 0x00C94D00
+// FUNCTION: fn_20679
 size_t LargeString::Read(const char* data)
 {
    size_t stringSize;
@@ -2657,6 +2773,8 @@ size_t LargeString::Read(const char* data)
    else bytesRead = 3;
    return bytesRead;
 }
+// OFFSET: 0x00C8D860
+// FUNCTION: fn_20608
 size_t LargeString::ContinueRead(const char* data, size_t size)
 {
    if (size == 0) return 0;
@@ -2717,6 +2835,8 @@ size_t LargeString::ContinueRead(const char* data, size_t size)
        return npos;
    }
 }
+// OFFSET: 0x00C9CF80
+// FUNCTION: fn_20755
 size_t LargeString::Write(char* data)
 {
    size_t stringSize = 0;
@@ -2778,6 +2898,8 @@ size_t LargeString::StringSize()
 
 
 /************************************************************************************************************/
+// OFFSET: 0x00C87340
+// FUNCTION: fn_20525
 Workbook::Workbook()
 {
    bof_.version_ = 1536;
@@ -2842,6 +2964,8 @@ size_t Workbook::Read(const char* data)
    bytesRead += eof_.RecordSize();
    return bytesRead;
 }
+// OFFSET: 0x00C9E800
+// FUNCTION: fn_20773
 size_t Workbook::Write(char* data)
 {
    size_t bytesWritten = 0;
@@ -2869,6 +2993,8 @@ size_t Workbook::Write(char* data)
 
    return bytesWritten;
 }
+// OFFSET: 0x00C8E870
+// FUNCTION: fn_20626
 size_t Workbook::DataSize()
 {
    size_t size = 0;
@@ -2900,6 +3026,8 @@ Workbook::Window1::Window1() : Record(),
    horizontalPos_(0x78), verticalPos_(0x78), width_(0x3B1F), height_(0x2454),
    options_(0x38), activeWorksheetIndex_(0), firstVisibleTabIndex_(0), selectedWorksheetNo_(1),
    worksheetTabBarWidth_(0x258) {code_ = CODE::WINDOW1; dataSize_ = 18; recordSize_ = 22;}
+// OFFSET: 0x00C967D0
+// FUNCTION: fn_20695
 size_t Workbook::Window1::Read(const char* data)
 {
    Record::Read(data);
@@ -2914,6 +3042,8 @@ size_t Workbook::Window1::Read(const char* data)
    LittleEndian::Read(data_, worksheetTabBarWidth_, 16, 2);
    return RecordSize();
 }
+// OFFSET: 0x00C9E490
+// FUNCTION: fn_20771
 size_t Workbook::Window1::Write(char* data)
 {
    data_.resize(dataSize_);
@@ -2931,6 +3061,8 @@ size_t Workbook::Window1::Write(char* data)
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C852D0
+// FUNCTION: fn_20508
 Workbook::Font::Font() : Record(),
    height_(200), options_(0), colourIndex_(0x7FFF), weight_(400), escapementType_(0),
    underlineType_(0), family_(0), characterSet_(0), unused_(0)
@@ -2941,6 +3073,8 @@ Workbook::Font::Font() : Record(),
    name_ = L"Arial";
    name_.unicode_ = 1;
 }
+// OFFSET: 0x00C94440
+// FUNCTION: fn_20674
 size_t Workbook::Font::Read(const char* data)
 {
    Record::Read(data);
@@ -2956,6 +3090,8 @@ size_t Workbook::Font::Read(const char* data)
    name_.Read(&*(data_.begin())+14);
    return RecordSize();
 }
+// OFFSET: 0x00C9C750
+// FUNCTION: fn_20750
 size_t Workbook::Font::Write(char* data)
 {
    data_.resize(DataSize());
@@ -2971,15 +3107,21 @@ size_t Workbook::Font::Write(char* data)
    name_.Write(&*(data_.begin())+14);
    return Record::Write(data);
 }
+// OFFSET: 0x00C8E2F0
+// FUNCTION: fn_20615
 size_t Workbook::Font::DataSize() {return (dataSize_ = 14 + name_.RecordSize());}
 size_t Workbook::Font::RecordSize() {return (recordSize_ = DataSize()+4);}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C88100
+// FUNCTION: fn_20531
 Workbook::XF::XF() : Record(),
    fontRecordIndex_(0), formatRecordIndex_(0), protectionType_(0xFFF5), alignment_(0x20), rotation_(0x00),
    textProperties_(0x00), usedAttributes_(0x00), borderLines_(0x0000), colour1_(0x0000), colour2_(0x20C0)
    {code_ = CODE::XF; dataSize_ = 20; recordSize_ = 24;}
+// OFFSET: 0x00C97230
+// FUNCTION: fn_20699
 size_t Workbook::XF::Read(const char* data)
 {
    Record::Read(data);
@@ -2995,6 +3137,8 @@ size_t Workbook::XF::Read(const char* data)
    LittleEndian::Read(data_, colour2_, 18, 2);
    return RecordSize();
 }
+// OFFSET: 0x00C9EA50
+// FUNCTION: fn_20774
 size_t Workbook::XF::Write(char* data)
 {
    data_.resize(dataSize_);
@@ -3013,9 +3157,13 @@ size_t Workbook::XF::Write(char* data)
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C86FE0
+// FUNCTION: fn_20524
 Workbook::Style::Style() : Record(),
    XFRecordIndex_(0x8000), identifier_(0), level_(0xFF)
    {code_ = CODE::STYLE; dataSize_ = 2; recordSize_ = 6;}
+// OFFSET: 0x00C96610
+// FUNCTION: fn_20693
 size_t Workbook::Style::Read(const char* data)
 {
    Record::Read(data);
@@ -3033,6 +3181,8 @@ size_t Workbook::Style::Read(const char* data)
    }
    return RecordSize();
 }
+// OFFSET: 0x00C9E230
+// FUNCTION: fn_20769
 size_t Workbook::Style::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3050,11 +3200,15 @@ size_t Workbook::Style::Write(char* data)
    }
    return Record::Write(data);
 }
+// OFFSET: 0x00C8E810
+// FUNCTION: fn_20625
 size_t Workbook::Style::DataSize() {return (dataSize_ = (XFRecordIndex_ & 0x8000) ? 4 : 2+name_.RecordSize());}
 size_t Workbook::Style::RecordSize() {return (recordSize_ = DataSize()+4);}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C84310
+// FUNCTION: fn_20502
 Workbook::BoundSheet::BoundSheet() : Record(),
    BOFpos_(0x0000), visibility_(0), type_(0)
 {
@@ -3064,6 +3218,8 @@ Workbook::BoundSheet::BoundSheet() : Record(),
    name_ = "Sheet1";
    name_.unicode_ = false;
 }
+// OFFSET: 0x00C93DA0
+// FUNCTION: fn_20670
 size_t Workbook::BoundSheet::Read(const char* data)
 {
    Record::Read(data);
@@ -3073,6 +3229,8 @@ size_t Workbook::BoundSheet::Read(const char* data)
    name_.Read(&*(data_.begin())+6);
    return RecordSize();
 }
+// OFFSET: 0x00C9C100
+// FUNCTION: fn_20746
 size_t Workbook::BoundSheet::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3082,6 +3240,8 @@ size_t Workbook::BoundSheet::Write(char* data)
    name_.Write(&*(data_.begin())+6);
    return Record::Write(data);
 }
+// OFFSET: 0x00C8DE30
+// FUNCTION: fn_20611
 size_t Workbook::BoundSheet::DataSize() {return (dataSize_ = 6+name_.RecordSize());}
 size_t Workbook::BoundSheet::RecordSize() {return (recordSize_ = DataSize()+4);}
 /************************************************************************************************************/
@@ -3089,6 +3249,8 @@ size_t Workbook::BoundSheet::RecordSize() {return (recordSize_ = DataSize()+4);}
 /************************************************************************************************************/
 Workbook::SharedStringTable::SharedStringTable() : Record(),
    stringsTotal_(0), uniqueStringsTotal_(0) {code_ = CODE::SST; dataSize_ = 8; recordSize_ = 12;}
+// OFFSET: 0x00C95FC0
+// FUNCTION: fn_20688
 size_t Workbook::SharedStringTable::Read(const char* data)
 {
    Record::Read(data);
@@ -3153,6 +3315,8 @@ size_t Workbook::SharedStringTable::Read(const char* data)
    }
    return npos + 4*(npos/8224 + 1);
 }
+// OFFSET: 0x00C9DD50
+// FUNCTION: fn_20764
 size_t Workbook::SharedStringTable::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3175,6 +3339,8 @@ size_t Workbook::SharedStringTable::Write(char* data)
    }
    return Record::Write(data);
 }
+// OFFSET: 0x00C8E4B0
+// FUNCTION: fn_20621
 size_t Workbook::SharedStringTable::DataSize()
 {
    dataSize_ = 8;
@@ -3268,6 +3434,8 @@ size_t Workbook::SharedStringTable::DataSize()
    }
    return dataSize_;
 }
+// OFFSET: 0x00C97E70
+// FUNCTION: fn_20715
 size_t Workbook::SharedStringTable::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3282,6 +3450,8 @@ Workbook::ExtSST::ExtSST() : Record(),
    recordSize_ = 6;
 }
 
+// OFFSET: 0x00C94300
+// FUNCTION: fn_20673
 size_t Workbook::ExtSST::Read(const char* data)
 {
    Record::Read(data);
@@ -3305,6 +3475,8 @@ size_t Workbook::ExtSST::Read(const char* data)
    return RecordSize();
 }
 
+// OFFSET: 0x00C9C600
+// FUNCTION: fn_20749
 size_t Workbook::ExtSST::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3328,6 +3500,8 @@ size_t Workbook::ExtSST::DataSize()
    return dataSize_;
 }
 
+// OFFSET: 0x00C97C10
+// FUNCTION: fn_20708
 size_t Workbook::ExtSST::RecordSize() {return (recordSize_ = DataSize()+(int)((2+streamPos_.size()*8)/8224)*4)+4;}
 /************************************************************************************************************/
 
@@ -3335,6 +3509,8 @@ size_t Workbook::ExtSST::RecordSize() {return (recordSize_ = DataSize()+(int)((2
 
 
 /************************************************************************************************************/
+// OFFSET: 0x00C87C90
+// FUNCTION: fn_20528
 Worksheet::Worksheet()
 {
    bof_.version_ = 1536;
@@ -3345,6 +3521,8 @@ Worksheet::Worksheet()
    bof_.lowestExcelVersion_ = 774;
 }
 
+// OFFSET: 0x00C96EB0
+// FUNCTION: fn_20698
 size_t Worksheet::Read(const char* data)
 {
    size_t bytesRead = 0;
@@ -3418,6 +3596,8 @@ size_t Worksheet::RecordSize() {return DataSize();}
 Worksheet::Index::Index() : Record(),
    unused1_(0), firstUsedRowIndex_(0), firstUnusedRowIndex_(0), unused2_(0)
    {code_ = CODE::INDEX; dataSize_ = 16; recordSize_ = 20; DBCellPos_.resize(1);}
+// OFFSET: 0x00C94B20
+// FUNCTION: fn_20677
 size_t Worksheet::Index::Read(const char* data)
 {
    Record::Read(data);
@@ -3437,6 +3617,8 @@ size_t Worksheet::Index::Read(const char* data)
    }
    return RecordSize();
 }
+// OFFSET: 0x00C9CD80
+// FUNCTION: fn_20753
 size_t Worksheet::Index::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3452,6 +3634,8 @@ size_t Worksheet::Index::Write(char* data)
    return Record::Write(data);
 }
 size_t Worksheet::Index::DataSize() {return (dataSize_ = 16 + DBCellPos_.size()*4);}
+// OFFSET: 0x00C97D00
+// FUNCTION: fn_20711
 size_t Worksheet::Index::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3465,6 +3649,8 @@ Worksheet::Dimensions::Dimensions() : Record(),
    firstUsedRowIndex_(0), lastUsedRowIndexPlusOne_(0),
    firstUsedColIndex_(0), lastUsedColIndexPlusOne_(0),
    unused_(0) {code_ = CODE::DIMENSIONS; dataSize_ = 14; recordSize_ = 18;}
+// OFFSET: 0x00C94230
+// FUNCTION: fn_20672
 size_t Worksheet::Dimensions::Read(const char* data)
 {
    Record::Read(data);
@@ -3475,6 +3661,8 @@ size_t Worksheet::Dimensions::Read(const char* data)
    LittleEndian::Read(data_, unused_, 12, 2);
    return RecordSize();
 }
+// OFFSET: 0x00C9C4F0
+// FUNCTION: fn_20748
 size_t Worksheet::Dimensions::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3490,6 +3678,8 @@ size_t Worksheet::Dimensions::Write(char* data)
 /************************************************************************************************************/
 Worksheet::CellTable::RowBlock::CellBlock::Blank::Blank() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0) {code_ = CODE::BLANK; dataSize_ = 6; recordSize_ = 10;}
+// OFFSET: 0x00C93BF0
+// FUNCTION: fn_20667
 size_t Worksheet::CellTable::RowBlock::CellBlock::Blank::Read(const char* data)
 {
    Record::Read(data);
@@ -3498,6 +3688,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Blank::Read(const char* data)
    LittleEndian::Read(data_, XFRecordIndex_, 4, 2);
    return RecordSize();
 }
+// OFFSET: 0x00C9BE40
+// FUNCTION: fn_20743
 size_t Worksheet::CellTable::RowBlock::CellBlock::Blank::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3510,6 +3702,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Blank::Write(char* data)
 Worksheet::CellTable::RowBlock::CellBlock::BoolErr::BoolErr() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), value_(0), error_(0)
    {code_ = CODE::BOOLERR; dataSize_ = 8; recordSize_ = 12;}
+// OFFSET: 0x00C93D00
+// FUNCTION: fn_20669
 size_t Worksheet::CellTable::RowBlock::CellBlock::BoolErr::Read(const char* data)
 {
    Record::Read(data);
@@ -3520,6 +3714,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::BoolErr::Read(const char* data
    LittleEndian::Read(data_, error_, 7, 1);
    return RecordSize();
 }
+// OFFSET: 0x00C9C000
+// FUNCTION: fn_20745
 size_t Worksheet::CellTable::RowBlock::CellBlock::BoolErr::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3534,6 +3730,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::BoolErr::Write(char* data)
 Worksheet::CellTable::RowBlock::CellBlock::LabelSST::LabelSST() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), SSTRecordIndex_(0)
    {code_ = CODE::LABELSST; dataSize_ = 10; recordSize_ = 14;}
+// OFFSET: 0x00C94C40
+// FUNCTION: fn_20678
 size_t Worksheet::CellTable::RowBlock::CellBlock::LabelSST::Read(const char* data)
 {
    Record::Read(data);
@@ -3543,6 +3741,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::LabelSST::Read(const char* dat
    LittleEndian::Read(data_, SSTRecordIndex_, 6, 4);
    return RecordSize();
 }
+// OFFSET: 0x00C9CE80
+// FUNCTION: fn_20754
 size_t Worksheet::CellTable::RowBlock::CellBlock::LabelSST::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3556,6 +3756,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::LabelSST::Write(char* data)
 Worksheet::CellTable::RowBlock::CellBlock::MulBlank::MulBlank() : Record(),
    rowIndex_(0), firstColIndex_(0), lastColIndex_(0)
    {code_ = CODE::MULBLANK; dataSize_ = 10; recordSize_ = 14;}
+// OFFSET: 0x00C94DD0
+// FUNCTION: fn_20680
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::Read(const char* data)
 {
    Record::Read(data);
@@ -3571,6 +3773,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::Read(const char* dat
    }
    return RecordSize();
 }
+// OFFSET: 0x00C9D070
+// FUNCTION: fn_20756
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3585,6 +3789,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::Write(char* data)
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::DataSize() {return (dataSize_ = 6 + XFRecordIndices_.size()*2);}
+// OFFSET: 0x00C97D70
+// FUNCTION: fn_20712
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3606,6 +3812,8 @@ void Worksheet::CellTable::RowBlock::CellBlock::MulRK::XFRK::Write(char* data)
 
 Worksheet::CellTable::RowBlock::CellBlock::MulRK::MulRK() : Record(),
    rowIndex_(0), firstColIndex_(0), lastColIndex_(0) {code_ = CODE::MULRK; dataSize_ = 10; recordSize_ = 14;}
+// OFFSET: 0x00C94F00
+// FUNCTION: fn_20681
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::Read(const char* data)
 {
    Record::Read(data);
@@ -3621,6 +3829,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::Read(const char* data)
    }
    return RecordSize();
 }
+// OFFSET: 0x00C9D1D0
+// FUNCTION: fn_20757
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3635,6 +3845,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::Write(char* data)
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::DataSize() {return (dataSize_ = 6 + XFRK_.size()*6);}
+// OFFSET: 0x00C97DA0
+// FUNCTION: fn_20713
 size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3643,6 +3855,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::RecordSize()
 
 Worksheet::CellTable::RowBlock::CellBlock::Number::Number() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), value_(0) {code_ = CODE::NUMBER; dataSize_ = 14; recordSize_ = 18;}
+// OFFSET: 0x00C95050
+// FUNCTION: fn_20682
 size_t Worksheet::CellTable::RowBlock::CellBlock::Number::Read(const char* data)
 {
    Record::Read(data);
@@ -3655,6 +3869,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Number::Read(const char* data)
    value_ = intdouble_.doublevalue_;
    return RecordSize();
 }
+// OFFSET: 0x00C9D340
+// FUNCTION: fn_20758
 size_t Worksheet::CellTable::RowBlock::CellBlock::Number::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3669,6 +3885,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Number::Write(char* data)
 
 Worksheet::CellTable::RowBlock::CellBlock::RK::RK() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), value_(0) {code_ = CODE::RK; dataSize_ = 10; recordSize_ = 14;}
+// OFFSET: 0x00C953D0
+// FUNCTION: fn_20684
 size_t Worksheet::CellTable::RowBlock::CellBlock::RK::Read(const char* data)
 {
    Record::Read(data);
@@ -3678,6 +3896,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::RK::Read(const char* data)
    LittleEndian::Read(data_, value_, 6, 4);
    return RecordSize();
 }
+// OFFSET: 0x00C9D630
+// FUNCTION: fn_20760
 size_t Worksheet::CellTable::RowBlock::CellBlock::RK::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3688,9 +3908,13 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::RK::Write(char* data)
    return Record::Write(data);
 }
 
+// OFFSET: 0x00C857D0
+// FUNCTION: fn_20510
 Worksheet::CellTable::RowBlock::CellBlock::Formula::Formula() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), options_(0), unused_(0), type_(-1)
    {code_ = CODE::FORMULA; dataSize_ = 18; recordSize_ = 22;}
+// OFFSET: 0x00C94550
+// FUNCTION: fn_20675
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Read(const char* data)
 {
    Record::Read(data);
@@ -3737,6 +3961,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Read(const char* data
    if (code == CODE::STRING) string_.Read(data+offset);
    return RecordSize();
 }
+// OFFSET: 0x00C9C8C0
+// FUNCTION: fn_20751
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3776,6 +4002,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Write(char* data)
    return RecordSize();
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::DataSize() {return (dataSize_ = 18 + RPNtoken_.size());}
+// OFFSET: 0x00C97C60
+// FUNCTION: fn_20710
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3807,6 +4035,8 @@ Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::Array() : Record(),
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0),
    options_(0), unused_(0)
    {code_ = CODE::ARRAY; dataSize_ = 12; recordSize_ = 16;}
+// OFFSET: 0x00C935E0
+// FUNCTION: fn_20664
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::Read(const char* data)
 {
    Record::Read(data);
@@ -3821,6 +4051,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::Read(const cha
    LittleEndian::ReadString(data_, &*(formula_.begin()), 12, dataSize_-12);
    return RecordSize();
 }
+// OFFSET: 0x00C9BA80
+// FUNCTION: fn_20741
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3846,6 +4078,8 @@ Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::ShrFmla() : Record(
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0),
    unused_(0)
    {code_ = CODE::SHRFMLA; dataSize_ = 8; recordSize_ = 12;}
+// OFFSET: 0x00C96370
+// FUNCTION: fn_20690
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::Read(const char* data)
 {
    Record::Read(data);
@@ -3859,6 +4093,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::Read(const c
    LittleEndian::ReadString(data_, &*(formula_.begin()), 8, dataSize_-8);
    return RecordSize();
 }
+// OFFSET: 0x00C9DF90
+// FUNCTION: fn_20766
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3871,6 +4107,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::Write(char* 
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::DataSize() {return (dataSize_ = 8 + formula_.size());}
+// OFFSET: 0x00C97ED0
+// FUNCTION: fn_20717
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3881,6 +4119,8 @@ Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::ShrFmla1() : Recor
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0),
    unused_(0)
    {code_ = CODE::SHRFMLA1; dataSize_ = 8; recordSize_ = 12;}
+// OFFSET: 0x00C96260
+// FUNCTION: fn_20689
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::Read(const char* data)
 {
    Record::Read(data);
@@ -3894,6 +4134,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::Read(const 
    LittleEndian::ReadString(data_, &*(formula_.begin()), 8, dataSize_-8);
    return RecordSize();
 }
+// OFFSET: 0x00C9DE70
+// FUNCTION: fn_20765
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3906,6 +4148,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::Write(char*
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::DataSize() {return (dataSize_ = 8 + formula_.size());}
+// OFFSET: 0x00C97EA0
+// FUNCTION: fn_20716
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3917,6 +4161,8 @@ Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Table() : Record(),
    inputCellRowIndex_(0), inputCellColIndex_(0),
    inputCellColumnInputRowIndex_(0), inputCellColumnInputColIndex_(0)
    {code_ = CODE::TABLE; dataSize_ = 16; recordSize_ = 20;}
+// OFFSET: 0x00C966A0
+// FUNCTION: fn_20694
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Read(const char* data)
 {
    Record::Read(data);
@@ -3931,6 +4177,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Read(const cha
    LittleEndian::Read(data_, inputCellColumnInputColIndex_, 14, 2);
    return RecordSize();
 }
+// OFFSET: 0x00C9E300
+// FUNCTION: fn_20770
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3948,6 +4196,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Write(char* da
 
 Worksheet::CellTable::RowBlock::CellBlock::Formula::String::String() : Record()
    {code_ = CODE::STRING; dataSize_ = 0; recordSize_ = 4;}
+// OFFSET: 0x00C96590
+// FUNCTION: fn_20692
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::Read(const char* data)
 {
    Record::Read(data);
@@ -3956,6 +4206,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::Read(const ch
    LittleEndian::ReadString(data_, &*(string_.begin()), 0, dataSize_);
    return RecordSize();
 }
+// OFFSET: 0x00C9E160
+// FUNCTION: fn_20768
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::Write(char* data)
 {
    data_.resize(DataSize());
@@ -3963,6 +4215,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::Write(char* d
    return Record::Write(data);
 }
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::DataSize() {return (dataSize_ = string_.size());}
+// OFFSET: 0x00C97F60
+// FUNCTION: fn_20718
 size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::RecordSize()
 {
    size_t dataSize = DataSize();
@@ -3971,9 +4225,13 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::String::RecordSize()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C865A0
+// FUNCTION: fn_20516
 Worksheet::CellTable::RowBlock::Row::Row() : Record(),
    rowIndex_(0), firstCellColIndex_(0), lastCellColIndexPlusOne_(0), height_(255),
    unused1_(0), unused2_(0), options_(0) {code_ = CODE::ROW; dataSize_ = 16; recordSize_ = 20;}
+// OFFSET: 0x00C95630
+// FUNCTION: fn_20686
 size_t Worksheet::CellTable::RowBlock::Row::Read(const char* data)
 {
    Record::Read(data);
@@ -3986,6 +4244,8 @@ size_t Worksheet::CellTable::RowBlock::Row::Read(const char* data)
    LittleEndian::Read(data_, options_, 12, 4);
    return RecordSize();
 }
+// OFFSET: 0x00C9D9A0
+// FUNCTION: fn_20762
 size_t Worksheet::CellTable::RowBlock::Row::Write(char* data)
 {
    data_.resize(DataSize());
@@ -4001,6 +4261,8 @@ size_t Worksheet::CellTable::RowBlock::Row::Write(char* data)
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C848A0
+// FUNCTION: fn_20504
 Worksheet::CellTable::RowBlock::CellBlock::CellBlock() :
    type_(-1), normalType_(true) {};
 Worksheet::CellTable::RowBlock::CellBlock::~CellBlock() {};
@@ -4113,6 +4375,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::DataSize()
    }
    abort();
 }
+// OFFSET: 0x00C97930
+// FUNCTION: fn_20705
 size_t Worksheet::CellTable::RowBlock::CellBlock::RecordSize()
 {
    switch (type_)
@@ -4143,6 +4407,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::RecordSize()
    }
    abort();
 }
+// OFFSET: 0x00C987B0
+// FUNCTION: fn_20723
 short Worksheet::CellTable::RowBlock::CellBlock::RowIndex()
 {
    switch (type_)
@@ -4209,6 +4475,8 @@ short Worksheet::CellTable::RowBlock::CellBlock::ColIndex()
 /************************************************************************************************************/
 Worksheet::CellTable::RowBlock::DBCell::DBCell() : Record(),
    firstRowOffset_(0) {code_ = CODE::DBCELL; dataSize_ = 4; recordSize_ = 8;}
+// OFFSET: 0x00C94180
+// FUNCTION: fn_20671
 size_t Worksheet::CellTable::RowBlock::DBCell::Read(const char* data)
 {
    Record::Read(data);
@@ -4222,6 +4490,8 @@ size_t Worksheet::CellTable::RowBlock::DBCell::Read(const char* data)
    }
    return RecordSize();
 }
+// OFFSET: 0x00C9C400
+// FUNCTION: fn_20747
 size_t Worksheet::CellTable::RowBlock::DBCell::Write(char* data)
 {
    data_.resize(DataSize());
@@ -4283,6 +4553,8 @@ size_t Worksheet::CellTable::RowBlock::Read(const char* data)
    bytesRead += dbcell_.Read(data+bytesRead);
    return bytesRead;
 }
+// OFFSET: 0x00C9DB20
+// FUNCTION: fn_20763
 size_t Worksheet::CellTable::RowBlock::Write(char* data)
 {
    size_t bytesWritten = 0;
@@ -4350,6 +4622,8 @@ size_t Worksheet::CellTable::DataSize()
    for (size_t i=0; i<maxRowBlocks_; ++i) dataSize += rowBlocks_[i].RecordSize();
    return dataSize;
 }
+// OFFSET: 0x00C97AE0
+// FUNCTION: fn_20706
 size_t Worksheet::CellTable::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
@@ -4359,6 +4633,8 @@ Worksheet::Window2::Window2() : Record(),
    unused1_(0), magnificationFactorPageBreakPreview_(0), magnificationFactorNormalView_(0), unused2_(0)
    {code_ = CODE::WINDOW2; dataSize_ = 18; recordSize_ = 22;}
 
+// OFFSET: 0x00C96940
+// FUNCTION: fn_20696
 size_t Worksheet::Window2::Read(const char* data)
 {
    Record::Read(data);
@@ -4372,6 +4648,8 @@ size_t Worksheet::Window2::Read(const char* data)
    LittleEndian::Read(data_, unused2_, 14, 4);
    return RecordSize();
 }
+// OFFSET: 0x00C9E660
+// FUNCTION: fn_20772
 size_t Worksheet::Window2::Write(char* data)
 {
    data_.resize(DataSize());
@@ -4482,12 +4760,16 @@ BasicExcel::BasicExcel(const char* filename)
    Load(filename);
 }
 
+// OFFSET: 0x00C88ED0
+// FUNCTION: fn_20550
 BasicExcel::~BasicExcel()
 {
    if (file_.IsOpen()) file_.Close();
 }
 
 // Create a new Excel workbook with a given number of spreadsheets (Minimum 1)
+// OFFSET: 0x00C92530
+// FUNCTION: fn_20659
 void BasicExcel::New(int sheets)
 {
    workbook_ = Workbook();
@@ -4522,6 +4804,8 @@ bool BasicExcel::Load(const char* filename)
 }
 
 // Save current Excel workbook to opened file.
+// OFFSET: 0x00C98940
+// FUNCTION: fn_20724
 bool BasicExcel::Save()
 {
    if (file_.IsOpen())
@@ -4550,6 +4834,8 @@ bool BasicExcel::Save()
 }
 
 // Save current Excel workbook to a file.
+// OFFSET: 0x00C98CE0
+// FUNCTION: fn_20725
 bool BasicExcel::SaveAs(const char* filename)
 {
    if (file_.IsOpen()) file_.Close();
@@ -4875,6 +5161,8 @@ bool BasicExcel::RenameWorksheet(const wchar_t* from, const wchar_t* to)
    return false;
 }
 
+// OFFSET: 0x00C93810
+// FUNCTION: fn_20666
 size_t BasicExcel::Read(const char* data, size_t dataSize)
 {
    size_t bytesRead = 0;
@@ -4945,6 +5233,8 @@ void BasicExcel::AdjustBoundSheetBOFPositions()
    }
 }
 
+// OFFSET: 0x00C8CA30
+// FUNCTION: fn_20602
 void BasicExcel::AdjustDBCellPositions()
 {
    size_t offset = workbook_.RecordSize();
@@ -5095,6 +5385,8 @@ void BasicExcel::AdjustExtSSTPositions()
 }
 
 // Update yesheets_ using information from worksheets_.
+// OFFSET: 0x00C9B860
+// FUNCTION: fn_20740
 void BasicExcel::UpdateYExcelWorksheet()
 {
    size_t maxWorksheets = worksheets_.size();
@@ -5551,6 +5843,8 @@ size_t BasicExcelWorksheet::GetTotalCols()
 // Return a pointer to an Excel cell.
 // row and col starts from 0.
 // Returns 0 if row exceeds 65535 or col exceeds 255.
+// OFFSET: 0x00C8D120
+// FUNCTION: fn_20604
 BasicExcelCell* BasicExcelWorksheet::Cell(size_t row, size_t col)
 {
    // Check to ensure row and col does not exceed maximum allowable range for an Excel worksheet.
