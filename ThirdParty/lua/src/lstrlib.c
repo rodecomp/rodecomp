@@ -258,6 +258,7 @@ static int match_class (int c, int cl) {
 
 
 // OFFSET: 0x00537F60
+// FUNCTION: fn_01604
 static int matchbracketclass (int c, const char *p, const char *ec) {
   int sig = 1;
   if (*(p+1) == '^') {
@@ -315,19 +316,6 @@ static const char *matchbalance (MatchState *ms, const char *s,
 
 
 // OFFSET: 0x00538110
-static const char *max_expand (MatchState *ms, const char *s,
-                                 const char *p, const char *ep) {
-  ptrdiff_t i = 0;  /* counts maximum expand for item */
-  while ((s+i)<ms->src_end && singlematch(uchar(*(s+i)), p, ep))
-    i++;
-  /* keeps trying to match with the maximum repetitions */
-  while (i>=0) {
-    const char *res = match(ms, (s+i), ep+1);
-    if (res) return res;
-    i--;  /* else didn't match; reduce 1 repetition to try again */
-  }
-  return NULL;
-}
 
 
 static const char *min_expand (MatchState *ms, const char *s,
