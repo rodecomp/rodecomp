@@ -2291,6 +2291,8 @@ FMT_CONSTEXPR auto write(OutputIt out, const Char* s,
              : write_ptr<Char>(out, bit_cast<uintptr_t>(s), &specs);
 }
 
+// OFFSET: 0x00583EB0
+// FUNCTION: fn_02684
 template <typename Char, typename OutputIt, typename T,
           FMT_ENABLE_IF(is_integral<T>::value &&
                         !std::is_same<T, bool>::value &&
