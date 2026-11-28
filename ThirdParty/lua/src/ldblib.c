@@ -19,12 +19,16 @@
 
 
 
+// OFFSET: 0x00529550
+// FUNCTION: fn_01323
 static int db_getregistry (lua_State *L) {
   lua_pushvalue(L, LUA_REGISTRYINDEX);
   return 1;
 }
 
 
+// OFFSET: 0x00529570
+// FUNCTION: fn_01324
 static int db_getmetatable (lua_State *L) {
   luaL_checkany(L, 1);
   if (!lua_getmetatable(L, 1)) {
@@ -34,6 +38,8 @@ static int db_getmetatable (lua_State *L) {
 }
 
 
+// OFFSET: 0x005295A0
+// FUNCTION: fn_01325
 static int db_setmetatable (lua_State *L) {
   int t = lua_type(L, 2);
   luaL_argcheck(L, t == LUA_TNIL || t == LUA_TTABLE, 2,
@@ -50,6 +56,8 @@ static int db_getfenv (lua_State *L) {
 }
 
 
+// OFFSET: 0x00529620
+// FUNCTION: fn_01327
 static int db_setfenv (lua_State *L) {
   luaL_checktype(L, 2, LUA_TTABLE);
   lua_settop(L, 2);
@@ -140,6 +148,8 @@ static int db_getinfo (lua_State *L) {
 }
     
 
+// OFFSET: 0x00529900
+// FUNCTION: fn_01329
 static int db_getlocal (lua_State *L) {
   int arg;
   lua_State *L1 = getthread(L, &arg);
@@ -161,6 +171,8 @@ static int db_getlocal (lua_State *L) {
 }
 
 
+// OFFSET: 0x00529A00
+// FUNCTION: fn_01330
 static int db_setlocal (lua_State *L) {
   int arg;
   lua_State *L1 = getthread(L, &arg);
@@ -188,11 +200,15 @@ static int auxupvalue (lua_State *L, int get) {
 }
 
 
+// OFFSET: 0x00529AF0
+// FUNCTION: fn_01331
 static int db_getupvalue (lua_State *L) {
   return auxupvalue(L, 1);
 }
 
 
+// OFFSET: 0x00529B50
+// FUNCTION: fn_01332
 static int db_setupvalue (lua_State *L) {
   luaL_checkany(L, 3);
   return auxupvalue(L, 0);
@@ -254,6 +270,8 @@ static void gethooktable (lua_State *L) {
 }
 
 
+// OFFSET: 0x00529BC0
+// FUNCTION: fn_01333
 static int db_sethook (lua_State *L) {
   int arg, mask, count;
   lua_Hook func;
@@ -278,6 +296,8 @@ static int db_sethook (lua_State *L) {
 }
 
 
+// OFFSET: 0x00529CF0
+// FUNCTION: fn_01334
 static int db_gethook (lua_State *L) {
   int arg;
   lua_State *L1 = getthread(L, &arg);
@@ -298,6 +318,8 @@ static int db_gethook (lua_State *L) {
 }
 
 
+// OFFSET: 0x00529DE0
+// FUNCTION: fn_01335
 static int db_debug (lua_State *L) {
   for (;;) {
     char buffer[250];
@@ -318,6 +340,8 @@ static int db_debug (lua_State *L) {
 #define LEVELS1	12	/* size of the first part of the stack */
 #define LEVELS2	10	/* size of the second part of the stack */
 
+// OFFSET: 0x00529F20
+// FUNCTION: fn_01336
 static int db_errorfb (lua_State *L) {
   int level;
   int firstpart = 1;  /* still before eventual `...' */
