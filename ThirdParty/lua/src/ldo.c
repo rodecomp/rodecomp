@@ -181,6 +181,7 @@ void luaD_growstack (lua_State *L, int n) {
 
 
 // OFFSET: 0x0052B660
+// FUNCTION: fn_01366
 static CallInfo *growCI (lua_State *L) {
   if (L->size_ci > LUAI_MAXCALLS)  /* overflow while handling overflow? */
     luaD_throw(L, LUA_ERRERR);
@@ -223,6 +224,7 @@ void luaD_callhook (lua_State *L, int event, int line) {
 
 
 // OFFSET: 0x0052B420
+// FUNCTION: fn_01364
 static StkId adjust_varargs (lua_State *L, Proto *p, int actual) {
   int i;
   int nfixargs = p->numparams;
@@ -520,6 +522,7 @@ struct SParser {  /* data to `f_parser' */
 };
 
 // OFFSET: 0x0052B580
+// FUNCTION: fn_01365
 static void f_parser (lua_State *L, void *ud) {
   int i;
   Proto *tf;
