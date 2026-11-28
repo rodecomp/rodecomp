@@ -463,6 +463,8 @@ CompoundFile::CompoundFile() :
    block_(512), blocksIndices_(0), sblocksIndices_(0),
    propertyTrees_(0), properties_(0)
 {};
+// OFFSET: 0x00C893A0
+// FUNCTION: fn_20553
 CompoundFile::~CompoundFile() {this->Close();}
 
 /************************* Compound File Functions ***************************/
@@ -4273,7 +4275,7 @@ size_t Worksheet::CellTable::RowBlock::Row::Write(char* data)
 // FUNCTION: fn_20504
 Worksheet::CellTable::RowBlock::CellBlock::CellBlock() :
    type_(-1), normalType_(true) {};
-Worksheet::CellTable::RowBlock::CellBlock::~CellBlock() {};
+// OFFSET: 0x00C89190
 size_t Worksheet::CellTable::RowBlock::CellBlock::Read(const char* data)
 {
    size_t bytesRead = 0;
