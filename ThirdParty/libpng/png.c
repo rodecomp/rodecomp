@@ -479,6 +479,8 @@ png_data_freer(png_const_structrp png_ptr, png_inforp info_ptr,
       png_error(png_ptr, "Unknown freer parameter in png_data_freer");
 }
 
+// OFFSET: 0x00E6F340
+// FUNCTION: fn_25107
 void PNGAPI
 png_free_data(png_const_structrp png_ptr, png_inforp info_ptr, png_uint_32 mask,
     int num)
