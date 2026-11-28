@@ -92,6 +92,8 @@ static lua_State *getthread (lua_State *L, int *arg) {
 }
 
 
+// OFFSET: 0x0052A290
+// FUNCTION: fn_01340
 static void treatstackoption (lua_State *L, lua_State *L1, const char *fname) {
   if (L == L1) {
     lua_pushvalue(L, -2);
@@ -219,6 +221,8 @@ static int db_setupvalue (lua_State *L) {
 static const char KEY_HOOK = 'h';
 
 
+// OFFSET: 0x0052A1E0
+// FUNCTION: fn_01338
 static void hookf (lua_State *L, lua_Debug *ar) {
   static const char *const hooknames[] =
     {"call", "return", "line", "count", "tail return"};
@@ -257,6 +261,8 @@ static char *unmakemask (int mask, char *smask) {
 }
 
 
+// OFFSET: 0x0052A170
+// FUNCTION: fn_01337
 static void gethooktable (lua_State *L) {
   lua_pushlightuserdata(L, (void *)&KEY_HOOK);
   lua_rawget(L, LUA_REGISTRYINDEX);
@@ -414,6 +420,8 @@ static const luaL_Reg dblib[] = {
 };
 
 
+// OFFSET: 0x0052A270
+// FUNCTION: fn_01339
 LUALIB_API int luaopen_debug (lua_State *L) {
   luaL_register(L, LUA_DBLIBNAME, dblib);
   return 1;
