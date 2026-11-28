@@ -4619,6 +4619,17 @@ png_image_free_function(png_voidp argument)
 }
 
 // OFFSET: 0x00E70080
+// FUNCTION: fn_25124
+__declspec(noinline) void PNGAPI
+png_image_free(png_imagep image)
+{
+   if (image != NULL && image->opaque != NULL &&
+      image->opaque->error_buf == NULL)
+   {
+      (void)png_safe_execute(image, png_image_free_function, image);
+      image->opaque = NULL;
+   }
+}
 
 // OFFSET: 0x00E70050
 // FUNCTION: fn_25123
