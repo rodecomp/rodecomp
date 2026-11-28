@@ -73,6 +73,8 @@ void *luaM_toobig (lua_State *L) {
 /*
 ** generic allocation routine.
 */
+// OFFSET: 0x00531620
+// FUNCTION: fn_01498
 void *luaM_realloc_ (lua_State *L, void *block, size_t osize, size_t nsize) {
   global_State *g = G(L);
   lua_assert((osize == 0) == (block == NULL));
