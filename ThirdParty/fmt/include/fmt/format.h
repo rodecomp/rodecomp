@@ -1956,6 +1956,10 @@ template <typename Char> struct write_int_data {
 //   <left-padding><prefix><numeric-padding><digits><right-padding>
 // where <digits> are written by write_digits(it).
 // prefix contains chars in three lower bytes and the size in the fourth byte.
+// OFFSET: 0x00585C70
+// FUNCTION: fn_02698
+// OFFSET: 0x00585E30
+// FUNCTION: fn_02699
 template <typename OutputIt, typename Char, typename W>
 FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, int num_digits,
                                         unsigned prefix,
