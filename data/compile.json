@@ -442,6 +442,7 @@
   "Source/Contents/Effects/Primitives/EffectPrimitivePanels.cpp": 4,
   "Source/Contents/Effects/Primitives/EffectPrimitiveRecords.cpp": 4,
   "Source/Contents/Effects/Primitives/EffectPrimitiveRendering.cpp": 4,
+  "Source/Contents/Effects/Primitives/EffectPrimitiveSlots.cpp": 4,
   "Source/Contents/Effects/Primitives/EffectPrimitiveSprites.cpp": 4,
   "Source/Contents/Effects/Primitives/EffectPrimitiveState.cpp": 4,
   "Source/Contents/Effects/Primitives/EffectPrimitiveSweeps.cpp": 4,

@@ -6,6 +6,7 @@ struct matrix;
 struct vector3d;
 
 extern float g_cameraYawOffset;
+extern float g_effectPrimitiveOuterSpan;
 
 RenderVertex TransformVert(const matrix& view, const vector3d& position);
 
