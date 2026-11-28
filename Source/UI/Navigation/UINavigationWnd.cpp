@@ -590,8 +590,8 @@ void UINavigationWnd::DrawRouteLabels(int activeLabel) {
   for (int index = 0; index < labelCount; ++index) {
     const auto& line = g_navigationManager.routeLines[index];
     if (activeLabel == line.kind) {
-      const int x = line.x;
-      const int y = line.y;
+      const int x = line.position.first;
+      const int y = line.position.second;
       this->DrawTextAt(x + 1, y + 1, line.text.c_str(), 0, 0, 12, 0x1E1E1E, 0, 0);
       this->DrawTextAt(x, y, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12, 0xE6E6E6, 0, 0);
     }

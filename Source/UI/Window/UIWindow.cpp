@@ -3004,8 +3004,8 @@ void UINavigationV4Wnd::Paint() {
     int index = 0;
     while (index < count) {
       if (g_navigationManager.routeLines[index].kind == active) {
-        const int labelX = g_navigationManager.routeLines[index].x;
-        const int labelY = g_navigationManager.routeLines[index].y;
+        const int labelX = g_navigationManager.routeLines[index].position.first;
+        const int labelY = g_navigationManager.routeLines[index].position.second;
         this->DrawTextAt(labelX + 1, labelY + 1, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12,
           g_navigationManager.routeLines[index].color, 0, 0
         );

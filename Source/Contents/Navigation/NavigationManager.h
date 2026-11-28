@@ -199,10 +199,9 @@ struct NaviDataEntry {
 struct NaviRouteLine {
   // OFFSET: 0x00B92950
   // FUNCTION: fn_19552
-  NaviRouteLine(int kind, int x, int y, const char* text, int color, int shadowColor) : x(0), y(0) {
+  NaviRouteLine(int kind, int x, int y, const char* text, int color, int shadowColor) {
     this->kind = kind;
-    this->x = x;
-    this->y = y;
+    this->position = std::make_pair(x, y);
     this->text = text;
     this->color = color;
     this->shadowColor = shadowColor;
@@ -215,8 +214,7 @@ struct NaviRouteLine {
   }
 
   /* 0000 */ int kind;
-  /* 0004 */ int x;
-  /* 0008 */ int y;
+  /* 0004 */ std::pair<int, int> position;
   /* 000C */ std::string text;
   /* 0024 */ int color;
   /* 0028 */ int shadowColor;
