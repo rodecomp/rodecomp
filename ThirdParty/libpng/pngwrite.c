@@ -20,6 +20,8 @@
 
 #ifdef PNG_WRITE_UNKNOWN_CHUNKS_SUPPORTED
 /* Write out all the unknown chunks for the current given location */
+// OFFSET: 0x00E7DFB0
+// FUNCTION: fn_25293
 static void
 write_unknown_chunks(png_structrp png_ptr, png_const_inforp info_ptr,
     unsigned int where)
@@ -468,6 +470,8 @@ png_write_end(png_structrp png_ptr, png_inforp info_ptr)
 }
 
 #ifdef PNG_CONVERT_tIME_SUPPORTED
+// OFFSET: 0x00E7BEB0
+// FUNCTION: fn_25269
 void PNGAPI
 png_convert_from_struct_tm(png_timep ptime, const struct tm * ttime)
 {
@@ -507,10 +511,12 @@ png_create_write_struct,(png_const_charp user_png_ver, png_voidp error_ptr,
 }
 
 /* Alternate initialize png_ptr structure, and allocate any memory needed */
+// OFFSET: 0x00E7BF30
+// FUNCTION: fn_25271
 PNG_FUNCTION(png_structp,PNGAPI
 png_create_write_struct_2,(png_const_charp user_png_ver, png_voidp error_ptr,
     png_error_ptr error_fn, png_error_ptr warn_fn, png_voidp mem_ptr,
-    png_malloc_ptr malloc_fn, png_free_ptr free_fn),PNG_ALLOCATED)
+    png_malloc_ptr malloc_fn, png_free_ptr free_fn),PNG_ALLOCATED __declspec(noinline))
 {
    png_structrp png_ptr = png_create_png_struct(user_png_ver, error_ptr,
        error_fn, warn_fn, mem_ptr, malloc_fn, free_fn);
@@ -599,6 +605,8 @@ png_write_rows(png_structrp png_ptr, png_bytepp row,
 /* Write the image.  You only need to call this function once, even
  * if you are writing an interlaced image.
  */
+// OFFSET: 0x00E7D380
+// FUNCTION: fn_25287
 void PNGAPI
 png_write_image(png_structrp png_ptr, png_bytepp image)
 {
@@ -632,6 +640,8 @@ png_write_image(png_structrp png_ptr, png_bytepp image)
 
 #ifdef PNG_MNG_FEATURES_SUPPORTED
 /* Performs intrapixel differencing  */
+// OFFSET: 0x00E7C030
+// FUNCTION: fn_25273
 static void
 png_do_write_intrapixel(png_row_infop row_info, png_bytep row)
 {
@@ -920,6 +930,8 @@ png_set_flush(png_structrp png_ptr, int nrows)
 }
 
 /* Flush the current output buffers now */
+// OFFSET: 0x00E7D340
+// FUNCTION: fn_25286
 void PNGAPI
 png_write_flush(png_structrp png_ptr)
 {
@@ -939,7 +951,9 @@ png_write_flush(png_structrp png_ptr)
 #endif /* WRITE_FLUSH */
 
 /* Free any memory used in png_ptr struct without freeing the struct itself. */
-static void
+// OFFSET: 0x00E7D130
+// FUNCTION: fn_25284
+static __declspec(noinline) void
 png_write_destroy(png_structrp png_ptr)
 {
    png_debug(1, "in png_write_destroy");
@@ -983,7 +997,9 @@ png_write_destroy(png_structrp png_ptr)
  * inside them.  In 1.6.0 it quietly does nothing (it has to be quiet because it
  * has no png_ptr.)
  */
-void PNGAPI
+// OFFSET: 0x00E7BFF0
+// FUNCTION: fn_25272
+__declspec(noinline) void PNGAPI
 png_destroy_write_struct(png_structpp png_ptr_ptr, png_infopp info_ptr_ptr)
 {
    png_debug(1, "in png_destroy_write_struct");
@@ -1488,7 +1504,9 @@ png_write_png(png_structrp png_ptr, png_inforp info_ptr,
 
 #ifdef PNG_SIMPLIFIED_WRITE_SUPPORTED
 /* Initialize the write structure - general purpose utility. */
-static int
+// OFFSET: 0x00E7C5B0
+// FUNCTION: fn_25275
+static __declspec(noinline) int
 png_image_write_init(png_imagep image)
 {
    png_structp png_ptr = png_create_write_struct(PNG_LIBPNG_VER_STRING, image,
@@ -1664,6 +1682,8 @@ png_write_image_16bit(png_voidp argument)
  */
 #   define UNP_RECIPROCAL(alpha) ((((0xffff*0xff)<<7)+((alpha)>>1))/(alpha))
 
+// OFFSET: 0x00E7D0D0
+// FUNCTION: fn_25283
 static png_byte
 png_unpremultiply(png_uint_32 component, png_uint_32 alpha,
     png_uint_32 reciprocal/*from the above macro*/)
@@ -2187,6 +2207,8 @@ png_image_write_main(png_voidp argument)
 }
 
 
+// OFFSET: 0x00E7BE60
+// FUNCTION: fn_25268
 static void (PNGCBAPI
 image_memory_write)(png_structp png_ptr, png_bytep/*const*/ data, size_t size)
 {
@@ -2218,6 +2240,8 @@ image_memory_flush)(png_structp png_ptr)
    PNG_UNUSED(png_ptr)
 }
 
+// OFFSET: 0x00E7C9E0
+// FUNCTION: fn_25277
 static int
 png_image_write_memory(png_voidp argument)
 {
@@ -2303,6 +2327,8 @@ png_image_write_to_memory(png_imagep image, void *memory,
 }
 
 #ifdef PNG_SIMPLIFIED_WRITE_STDIO_SUPPORTED
+// OFFSET: 0x00E7CC40
+// FUNCTION: fn_25278
 int PNGAPI
 png_image_write_to_stdio(png_imagep image, FILE *file, int convert_to_8bit,
     const void *buffer, png_int_32 row_stride, const void *colormap)
