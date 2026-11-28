@@ -88,6 +88,8 @@ public:
       return newString;
    }
 
+// OFFSET: 0x006E3920
+// FUNCTION: fn_06750
    virtual void releaseStringValue( char *value )
    {
       if ( value )
@@ -95,6 +97,8 @@ public:
    }
 };
 
+// OFFSET: 0x006E4450
+// FUNCTION: fn_06759
 static ValueAllocator *&valueAllocator()
 {
    static DefaultValueAllocator defaultAllocator;
@@ -147,6 +151,8 @@ Value::CommentInfo::~CommentInfo()
 }
 
 
+// OFFSET: 0x006E40F0
+// FUNCTION: fn_06753
 void 
 Value::CommentInfo::setComment( const char *text )
 {
@@ -1363,6 +1369,8 @@ Value::setComment( const char *comment,
 }
 
 
+// OFFSET: 0x006E4150
+// FUNCTION: fn_06754
 void 
 Value::setComment( const std::string &comment,
                    CommentPlacement placement )
@@ -1388,6 +1396,8 @@ Value::getComment( CommentPlacement placement ) const
 }
 
 
+// OFFSET: 0x006E4380
+// FUNCTION: fn_06757
 std::string 
 Value::toStyledString() const
 {
