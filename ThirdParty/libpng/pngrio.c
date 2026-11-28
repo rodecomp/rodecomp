@@ -28,6 +28,8 @@
  * buffering if you are using unbuffered reads.  This should never be asked
  * to read more than 64K on a 16-bit machine.
  */
+// OFFSET: 0x00E7AC20
+// FUNCTION: fn_25252
 void /* PRIVATE */
 png_read_data(png_structrp png_ptr, png_bytep data, size_t length)
 {
