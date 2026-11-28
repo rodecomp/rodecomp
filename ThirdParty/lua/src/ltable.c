@@ -81,6 +81,8 @@ static const Node dummynode_ = {
 /*
 ** hash for lua_Numbers
 */
+// OFFSET: 0x00538670
+// FUNCTION: fn_01611
 static Node *hashnum (const Table *t, lua_Number n) {
   unsigned int a[numints];
   int i;
@@ -97,6 +99,8 @@ static Node *hashnum (const Table *t, lua_Number n) {
 ** returns the `main' position of an element in a table (that is, the index
 ** of its hash value)
 */
+// OFFSET: 0x00538D50
+// FUNCTION: fn_01623
 static Node *mainposition (const Table *t, const TValue *key) {
   switch (ttype(key)) {
     case LUA_TNUMBER:
@@ -260,6 +264,8 @@ static int numusehash (const Table *t, int *nums, int *pnasize) {
 }
 
 
+// OFFSET: 0x005392F0
+// FUNCTION: fn_01627
 static void setarrayvector (lua_State *L, Table *t, int size) {
   int i;
   luaM_reallocvector(L, t->array, t->sizearray, size, TValue);
@@ -269,31 +275,11 @@ static void setarrayvector (lua_State *L, Table *t, int size) {
 }
 
 
-static void setnodevector (lua_State *L, Table *t, int size) {
-  int lsize;
-  if (size == 0) {  /* no elements to hash part? */
-    t->node = cast(Node *, dummynode);  /* use common `dummynode' */
-    lsize = 0;
-  }
-  else {
-    int i;
-    lsize = ceillog2(size);
-    if (lsize > MAXBITS)
-      luaG_runerror(L, "table overflow");
-    size = twoto(lsize);
-    t->node = luaM_newvector(L, size, Node);
-    for (i=0; i<size; i++) {
-      Node *n = gnode(t, i);
-      gnext(n) = NULL;
-      setnilvalue(gkey(n));
-      setnilvalue(gval(n));
-    }
-  }
-  t->lsizenode = cast_byte(lsize);
-  t->lastfree = gnode(t, size);  /* all positions are free */
-}
+// OFFSET: 0x00539360
 
 
+// OFFSET: 0x00539150
+// FUNCTION: fn_01626
 static void resize (lua_State *L, Table *t, int nasize, int nhsize) {
   int i;
   int oldasize = t->sizearray;
@@ -324,6 +310,8 @@ static void resize (lua_State *L, Table *t, int nasize, int nhsize) {
 }
 
 
+// OFFSET: 0x00538B70
+// FUNCTION: fn_01619
 void luaH_resizearray (lua_State *L, Table *t, int nasize) {
   int nsize = (t->node == dummynode) ? 0 : sizenode(t);
   resize(L, t, nasize, nsize);
@@ -355,6 +343,8 @@ static void rehash (lua_State *L, Table *t, const TValue *ek) {
 */
 
 
+// OFFSET: 0x00538990
+// FUNCTION: fn_01617
 Table *luaH_new (lua_State *L, int narray, int nhash) {
   Table *t = luaM_new(L, Table);
   luaC_link(L, obj2gco(t), LUA_TTABLE);
@@ -371,6 +361,8 @@ Table *luaH_new (lua_State *L, int narray, int nhash) {
 }
 
 
+// OFFSET: 0x005386C0
+// FUNCTION: fn_01612
 void luaH_free (lua_State *L, Table *t) {
   if (t->node != dummynode)
     luaM_freearray(L, t->node, sizenode(t), Node);
@@ -396,6 +388,8 @@ static Node *getfreepos (Table *t) {
 ** put new key in its main position; otherwise (colliding node is in its main 
 ** position), new key goes to an empty position. 
 */
+// OFFSET: 0x00538E00
+// FUNCTION: fn_01624
 static TValue *newkey (lua_State *L, Table *t, const TValue *key) {
   Node *mp = mainposition(t, key);
   if (!ttisnil(gval(mp)) || mp == dummynode) {
@@ -432,6 +426,8 @@ static TValue *newkey (lua_State *L, Table *t, const TValue *key) {
 /*
 ** search function for integers
 */
+// OFFSET: 0x005388B0
+// FUNCTION: fn_01615
 const TValue *luaH_getnum (Table *t, int key) {
   /* (1 <= key && key <= t->sizearray) */
   if (cast(unsigned int, key-1) < cast(unsigned int, t->sizearray))
@@ -452,6 +448,8 @@ const TValue *luaH_getnum (Table *t, int key) {
 /*
 ** search function for strings
 */
+// OFFSET: 0x00538950
+// FUNCTION: fn_01616
 const TValue *luaH_getstr (Table *t, TString *key) {
   Node *n = hashstr(t, key);
   do {  /* check whether `key' is somewhere in the chain */
@@ -505,6 +503,8 @@ TValue *luaH_set (lua_State *L, Table *t, const TValue *key) {
 }
 
 
+// OFFSET: 0x00538CA0
+// FUNCTION: fn_01621
 TValue *luaH_setnum (lua_State *L, Table *t, int key) {
   const TValue *p = luaH_getnum(t, key);
   if (p != luaO_nilobject)
@@ -517,6 +517,8 @@ TValue *luaH_setnum (lua_State *L, Table *t, int key) {
 }
 
 
+// OFFSET: 0x00538CF0
+// FUNCTION: fn_01622
 TValue *luaH_setstr (lua_State *L, Table *t, TString *key) {
   const TValue *p = luaH_getstr(t, key);
   if (p != luaO_nilobject)
@@ -557,6 +559,8 @@ static int unbound_search (Table *t, unsigned int j) {
 ** Try to find a boundary in table `t'. A `boundary' is an integer index
 ** such that t[i] is non-nil and t[i+1] is nil (and 0 if t[1] is nil).
 */
+// OFFSET: 0x005387C0
+// FUNCTION: fn_01614
 int luaH_getn (Table *t) {
   unsigned int j = t->sizearray;
   if (j > 0 && ttisnil(&t->array[j - 1])) {
