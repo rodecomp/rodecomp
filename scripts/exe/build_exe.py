@@ -193,6 +193,35 @@ def _layout(root, kind, origin, env=None):
     return Toolchain(root / "VC", root / "Program Files" / "Windows Kits" / "10", kind, origin, env)
 
 
+def shape_toolchains(config, tc):
+    """Resolve explicit compiler overrides; an unavailable pinned kit must not use v142."""
+    overrides = config.get("shapeToolchains", {})
+    if not overrides:
+        return {}
+    settings = ROOT / ".td" / "config.json"
+    runners = json.loads(settings.read_text(encoding="utf-8")).get("runners", {}) if settings.exists() else {}
+    locks = json.loads((ROOT / "data" / "toolchain.lock.json").read_text(encoding="utf-8"))
+    selected = {}
+    for name in set(overrides.values()):
+        runner = runners.get(name, {})
+        variable = "RODECOMP_" + name.removeprefix("ragnarok-").upper().replace("-", "_") + "_TOOLCHAIN"
+        root = os.environ.get(variable) or runner.get("toolchainRoot")
+        if not root:
+            raise ToolchainNotFound(f"Set {variable} or configure runners.{name}.toolchainRoot in .td/config.json")
+        kind = runner.get("type") or (tc.kind if tc else ("native" if os.name == "nt" else "wine"))
+        if kind not in ("native", "wine"):
+            raise ToolchainNotFound(f"Standalone builds need a native or wine runner for {name}")
+        selected[name] = kit = _layout(Path(root).resolve(), kind, name, runner.get("env"))
+        cl = Path(kit.expand(config["toolchains"][name]["compiler"], native_paths=True))
+        kit.bin = cl.parent
+        lock = locks[name]
+        for file, digest in {cl.name: lock["clSha256"], **lock.get("compilerFiles", {})}.items():
+            path = kit.bin / file
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ToolchainNotFound(f"Missing or incorrect {name} compiler component: {path}")
+    return {int(shape): selected[name] for shape, name in overrides.items()}
+
+
 def _from_td():
     try:
         config = json.loads((ROOT / ".td" / "config.json").read_text(encoding="utf-8"))
@@ -565,9 +594,16 @@ def _write_atomic(path, data):
 
 
 def compile_units(tc, config, out_dir, jobs):
-    env = dict(tc.env)
-    for key, value in config["env"].items():
-        env[key] = tc.expand(value)
+    overrides = shape_toolchains(config, tc)
+    profiles = {}
+    for shape in set(config["units"].values()):
+        compiler = overrides.get(shape, tc)
+        name = config.get("shapeToolchains", {}).get(str(shape))
+        spec = config["toolchains"][name] if name else config
+        environment = spec.get("env", {})
+        env = dict(compiler.env)
+        env.update({k: compiler.expand(v) for k, v in environment.items()})
+        profiles[shape] = (compiler, env, environment)
 
     # Memoized per run: a header is included by hundreds of units, and the up-to-date test used
     # to stat it once per unit (265k stats for ~3k files).
@@ -612,18 +648,20 @@ def compile_units(tc, config, out_dir, jobs):
             return False
         return all(unchanged(path, saved) for path, saved in record["deps"].items())
 
-    cache = ObjectCache(tc, hash_file)
+    caches = {compiler: ObjectCache(compiler, hash_file) for compiler in {tc, *overrides.values()}}
     slots = Slots()
 
     def build(item):
         unit, (shape, includes) = item
+        compiler, env, environment = profiles[shape]
+        cache = caches[compiler]
         obj = out_dir / (unit.replace("/", "_") + ".obj")
         deps_file = obj.with_suffix(".deps.json")
-        extra = [f"/I{tc.path(ROOT / directory)}" for directory in includes]
+        extra = [f"/I{compiler.path(ROOT / directory)}" for directory in includes]
         prelude = unit_prelude(unit)
-        forced = [f"/FI{tc.path(prelude)}"] if prelude else []
-        args = [*(tc.expand(a) for a in config["shapes"][shape]), *extra, *forced, "/Z7", f"/Fo{tc.path(obj)}", tc.path(ROOT / unit)]
-        key = "\x00".join(args)
+        forced = [f"/FI{compiler.path(prelude)}"] if prelude else []
+        args = [*(compiler.expand(a) for a in config["shapes"][shape]), *extra, *forced, "/Z7", f"/Fo{compiler.path(obj)}", compiler.path(ROOT / unit)]
+        key = "\x00".join([cache.compiler, json.dumps(environment, sort_keys=True), *args])
         try:
             record = json.loads(deps_file.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -631,7 +669,7 @@ def compile_units(tc, config, out_dir, jobs):
         if up_to_date(obj, record, key):
             return unit, obj, 0, "", "up to date"
         deps_file.unlink(missing_ok=True)
-        cache_key = cache.key(args, unit, prelude, config["env"])
+        cache_key = cache.key(args, unit, prelude, environment)
         headers = cache.restore(cache_key, obj)
         if headers is not None:
             # Toolchain headers are not in the cache entry; the compiler path in the key covers them.
@@ -641,14 +679,14 @@ def compile_units(tc, config, out_dir, jobs):
             return unit, obj, 0, "", "cached"
         slot = slots.acquire()
         try:
-            result = tc.run("cl.exe", [*args, "/showIncludes"], env=env, cwd=ROOT)
+            result = compiler.run("cl.exe", [*args, "/showIncludes"], env=env, cwd=ROOT)
         finally:
             slots.release(slot)
         output = []
         headers = []
         for line in (result.stdout + result.stderr).splitlines():
             if line.startswith(INCLUDE_NOTE):
-                headers.append(tc.local(line[len(INCLUDE_NOTE):].strip()))
+                headers.append(compiler.local(line[len(INCLUDE_NOTE):].strip()))
             else:
                 output.append(line)
         if result.returncode == 0:

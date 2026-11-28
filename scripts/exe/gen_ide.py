@@ -2,9 +2,9 @@
 
     python scripts/exe/gen_ide.py
 
-Needs no td. System headers come from the toolchain scripts/exe/build_exe.py would build with (--toolchain DIR,
-RODECOMP_TOOLCHAIN, .td/config.json, then a Visual Studio install with MSVC v142 14.29 + Windows SDK 10.0.19041);
-without one the files are still written, only IntelliSense lacks the system headers until it is installed.
+Needs no td. System headers come from the same toolchains as scripts/exe/build_exe.py (see README.md).
+Without the default kit, its units still get editor commands without system headers. If a pinned kit is
+unavailable, its units remain in the solution but are omitted from the compilation database.
 
 Writes, all under build/ (git-ignored, regenerate after `td sync` or a data/compile.json change):
 
@@ -14,7 +14,8 @@ Writes, all under build/ (git-ignored, regenerate after `td sync` or a data/comp
       unit appears in Solution Explorer under its folder; IntelliSense gets the defines and include paths of
       each unit's flag set.
   build/editor-x86/compile_commands.json
-      One entry per unit with its exact cl.exe command, for clangd (.clangd points here), VS Code and CLion.
+      One entry per unit with a resolved compiler or the default editor fallback, for clangd
+      (.clangd points here), VS Code and CLion. System include paths are explicit for these editors.
 
 The build itself stays build_exe.py; these files only call it.
 """
@@ -45,7 +46,7 @@ def find_toolchain(explicit):
     try:
         return build_exe.find_toolchain(explicit, link=False)
     except build_exe.ToolchainNotFound as error:
-        print(f"warning: {error}\nIntelliSense will lack the system headers; rerun this script once a toolchain is installed.",
+        print(f"warning: {error}\nDefault units will lack system headers; rerun this script once the kit is installed.",
               file=sys.stderr)
         return None
 
@@ -56,14 +57,28 @@ def expand(value, tc):
     return value.replace("${SRC}", str(ROOT).replace("\\", "/"))
 
 
-def system_includes(config, tc):
-    if tc is None:
-        return []
-    return [p for p in expand(config["env"]["INCLUDE"], tc).split(";") if p]
+def shape_settings(config, units, tc):
+    try:
+        overrides = build_exe.shape_toolchains(config, tc)
+    except build_exe.ToolchainNotFound as error:
+        print(f"warning: {error}\nUnresolved pinned units will be omitted from the compilation database.",
+              file=sys.stderr)
+        overrides = {}
 
-
-def compiler(config, tc):
-    return expand(config["compiler"], tc) if tc is not None else "cl.exe"
+    settings = {}
+    names = config.get("shapeToolchains", {})
+    for shape in {shape for shape, _ in units.values()}:
+        name = names.get(str(shape))
+        spec, kit = (config["toolchains"][name], overrides.get(shape)) if name else (config, tc)
+        cl = None if name else "cl.exe"
+        system = []
+        if kit is not None:
+            cl = expand(spec["compiler"], kit)
+            include = spec.get("env", {}).get("INCLUDE", kit.env.get("INCLUDE", ""))
+            system = [p for p in expand(include, kit).split(";") if p]
+        flags = [expand(a, kit) for a in config["shapes"][shape]]
+        settings[shape] = (cl, flags, system)
+    return settings
 
 
 def defines_and_includes(flags):
@@ -79,14 +94,18 @@ def defines_and_includes(flags):
     return defines, includes
 
 
-def compile_commands(config, units, tc):
-    cl = compiler(config, tc)
-    # cl.exe reads the system headers from %INCLUDE%; tools reading this database don't, so pass them explicitly
-    system = [f"/imsvc{p}" for p in system_includes(config, tc)]
+def compile_commands(units, settings):
+    # A compilation database has no %INCLUDE%; clang-cl-compatible editors take /imsvc instead.
+    system_flags = {shape: ["/imsvc" + p.replace("\\", "/") for p in system]
+                    for shape, (_, _, system) in settings.items()}
     entries = []
     for unit, (shape, extra) in sorted(units.items()):
-        args = [cl, *(expand(a, tc) for a in config["shapes"][shape]), *system]
+        cl, flags, _ = settings[shape]
+        if cl is None:
+            continue
+        args = [cl, *flags]
         args += [f"/I{(ROOT / d).as_posix()}" for d in extra]
+        args.extend(system_flags[shape])
         prelude = build_exe.unit_prelude(unit)
         if prelude:
             args.append(f"/FI{prelude.as_posix()}")
@@ -102,8 +121,7 @@ def rel(path):
     return os.path.relpath(ROOT / path, BUILD).replace("/", "\\")
 
 
-def vcxproj(config, units, tc):
-    system = escape(";".join(system_includes(config, tc)))
+def vcxproj(units, settings, tc):
     python = sys.executable
     script = rel("scripts/exe/build_exe.py")
     exe_dir = "$(SolutionDir)exe"
@@ -111,23 +129,29 @@ def vcxproj(config, units, tc):
     build_cmd = f'"{python}" "$(SolutionDir){script}" --out "{exe_dir}"{toolchain}'
     clean_cmd = f'if exist "{exe_dir}" rmdir /s /q "{exe_dir}"'
 
-    # IntelliSense: per-unit defines/includes, grouped by flag set
+    # Keep kit headers and language standard on individual files, not on the whole project.
+    # The project-level includes and defines are for browsing when there is no source-file context.
     shapes = {}
-    for unit, (shape, extra) in units.items():
-        defines, includes = defines_and_includes(expand(a, tc) for a in config["shapes"][shape])
-        includes += [str(ROOT / d) for d in extra]
-        shapes.setdefault(shape, (defines, includes))
-    all_defines = sorted({d for defines, _ in shapes.values() for d in defines})
-    all_includes = sorted({i.replace("/", "\\") for _, includes in shapes.values() for i in includes})
+    all_defines, all_includes = set(), set()
+    for shape, (_, flags, system) in settings.items():
+        defines, includes = defines_and_includes(flags)
+        standard = ["/" + a[1:] for a in flags if a.startswith(("/std:", "-std:"))]
+        options = " ".join([*standard, "/Zc:__cplusplus"]) if standard else ""
+        shapes[shape] = (defines, includes, system, options)
+        all_defines.update(defines)
+        all_includes.update(i.replace("/", "\\") for i in includes)
 
     items = []
     for unit, (shape, extra) in sorted(units.items()):
-        defines, includes = defines_and_includes(expand(a, tc) for a in config["shapes"][shape])
-        includes = [i.replace("/", "\\") for i in includes] + [str(ROOT / d) for d in extra]
+        defines, includes, system, options = shapes[shape]
+        extra_paths = [str(ROOT / d) for d in extra]
+        all_includes.update(i.replace("/", "\\") for i in extra_paths)
+        include_path = ";".join(i.replace("/", "\\") for i in [*includes, *extra_paths, *system])
         items.append(
             f'    <ClCompile Include="{escape(rel(unit))}">\n'
             f'      <PreprocessorDefinitions>{escape(";".join(defines))}</PreprocessorDefinitions>\n'
-            f'      <AdditionalIncludeDirectories>{escape(";".join(includes))}</AdditionalIncludeDirectories>\n'
+            f'      <AdditionalIncludeDirectories>{escape(include_path)}</AdditionalIncludeDirectories>\n'
+            f'      <AdditionalOptions>{escape(options)}</AdditionalOptions>\n'
             f'    </ClCompile>')
     headers = sorted(p.relative_to(ROOT).as_posix() for d in ("Source", "Recovered") if (ROOT / d).is_dir()
                      for p in (ROOT / d).rglob("*") if p.suffix.lower() in (".h", ".hpp", ".inl", ".inc"))
@@ -161,11 +185,10 @@ def vcxproj(config, units, tc):
     <NMakeBuildCommandLine>{escape(build_cmd)}</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>{escape(clean_cmd)} &amp;&amp; {escape(build_cmd)}</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>{escape(clean_cmd)}</NMakeCleanCommandLine>
-    <NMakePreprocessorDefinitions>{escape(";".join(all_defines))}</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>{escape(";".join(all_includes))}</NMakeIncludeSearchPath>
-    <AdditionalOptions>/std:c++20 /Zc:__cplusplus</AdditionalOptions>
-    <IncludePath>{system}</IncludePath>
-    <ExternalIncludePath>{system}</ExternalIncludePath>
+    <NMakePreprocessorDefinitions>{escape(";".join(sorted(all_defines)))}</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>{escape(";".join(sorted(all_includes)))}</NMakeIncludeSearchPath>
+    <IncludePath></IncludePath>
+    <ExternalIncludePath></ExternalIncludePath>
     <LocalDebuggerCommand>{exe_dir}\\{NAME}.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>{exe_dir}\\</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
@@ -244,9 +267,10 @@ def main():
     tc = find_toolchain(args.toolchain)
     if tc is not None:
         print(f"toolchain: {tc.msvc} + {tc.kits} (from {tc.origin})")
+    settings = shape_settings(config, units, tc)
     BUILD.mkdir(exist_ok=True)
-    db = compile_commands(config, units, tc)
-    sln, n_units, n_headers = vcxproj(config, units, tc)
+    db = compile_commands(units, settings)
+    sln, n_units, n_headers = vcxproj(units, settings, tc)
     print(f"wrote {sln} ({n_units} units, {n_headers} headers)")
     print(f"wrote {db}")
 

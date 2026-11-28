@@ -3,6 +3,18 @@
  "env": {
   "INCLUDE": "${TC}\\VC\\Tools\\MSVC\\14.29.30133\\include;${TC}\\VC\\Tools\\MSVC\\14.29.30133\\atlmfc\\include;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\ucrt;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\shared;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\um;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\winrt"
  },
+ "toolchains": {
+  "ragnarok-vc90": {
+   "compiler": "${TC}/VC/bin/cl.exe",
+   "preprocessToStdout": true,
+   "env": {
+    "INCLUDE": "${TC}\\VC\\include;${TC}\\WinSDK\\Include"
+   }
+  }
+ },
+ "shapeToolchains": {
+  "13": "ragnarok-vc90"
+ },
  "shapes": [
   [
    "/nologo",
@@ -281,6 +293,22 @@
    "/FS",
    "/source-charset:utf-8",
    "/execution-charset:.949",
+   "-c"
+  ],
+  [
+   "/nologo",
+   "/TP",
+   "/O2",
+   "/GS",
+   "/MD",
+   "/Gy",
+   "/EHsc",
+   "/DNDEBUG",
+   "/DWIN32",
+   "/D_WINDOWS",
+   "/DNOMINMAX",
+   "/DWIN32_LEAN_AND_MEAN",
+   "-I${SRC}/Source",
    "-c"
   ]
  ],
@@ -1170,10 +1198,10 @@
   "Source/Utility/Cipher/Tiger.cpp": 0,
   "Source/Utility/Cipher/XorBytes.cpp": 0,
   "Source/Utility/Compression.cpp": 1,
-  "Source/Utility/Hash/CRC32.cpp": 10,
+  "Source/Utility/Hash/CRC32.cpp": 13,
   "Source/Utility/Hash/GGHash.cpp": 10,
   "Source/Utility/Hash/GGHashMgr.cpp": 0,
-  "Source/Utility/Hash/MD5.cpp": 10,
+  "Source/Utility/Hash/MD5.cpp": 13,
   "Source/Utility/Hash/Md5State.cpp": 0,
   "Source/Utility/Hash/SHA3.cpp": 0,
   "Source/Utility/Lexicon/LexiconBoundary.cpp": 0,

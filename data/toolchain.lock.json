@@ -6,5 +6,16 @@
     "image": "rodecomp/compiler:v142",
     "clSha256": "73e2bb370bfc32c04df58752b00f97db388207f29f2b7d4f23f5273e9dbfb212",
     "sdkVersion": "10.0.19041.0"
+  },
+  "ragnarok-vc90": {
+    "family": "msvc",
+    "version": "15.00.30729.01",
+    "machine": "x86",
+    "clSha256": "2954bed141f2f283e3109b2187406704a2d5cb6378cb3074f1b09bc5045d65c1",
+    "compilerFiles": {
+      "c1xx.dll": "93380e0bc9505d70896ec06d973cf6e06e4a4f27ee61f5365df1c83353151a45",
+      "c2.dll": "e3dd31ec4cb066fdf27cea24efc37944bb9d6a2720e6310213217e571f288404"
+    },
+    "packageSha256": "070474db76a2e625513a5835df4595df9324d820f9cc97eab2a596dcbc2f5cbf"
   }
 }

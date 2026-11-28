@@ -29,8 +29,8 @@ public:
   bool CalculateFile(const WCHAR* filename, DWORD* checksum);
 };
 
-static_assert(offsetof(CRC32, m_table) == 0x0000);
-static_assert(offsetof(CRC32, m_error) == 0x0400);
-static_assert(sizeof(CRC32) == 0x0404);
+typedef char m_tableLayoutCheck[(offsetof(CRC32, m_table) == 0x0000) ? 1 : -1];
+typedef char m_errorLayoutCheck[(offsetof(CRC32, m_error) == 0x0400) ? 1 : -1];
+typedef char CRC32LayoutCheck[(sizeof(CRC32) == 0x0404) ? 1 : -1];
 
 #endif
