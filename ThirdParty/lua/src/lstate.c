@@ -67,6 +67,8 @@ static void freestack (lua_State *L, lua_State *L1) {
 /*
 ** open parts that may cause memory-allocation errors
 */
+// OFFSET: 0x00535FE0
+// FUNCTION: fn_01573
 static void f_luaopen (lua_State *L, void *ud) {
   global_State *g = G(L);
   UNUSED(ud);
@@ -102,6 +104,8 @@ static void preinit_state (lua_State *L, global_State *g) {
 }
 
 
+// OFFSET: 0x00535F50
+// FUNCTION: fn_01572
 static void close_state (lua_State *L) {
   global_State *g = G(L);
   luaF_close(L, L->stack);  /* close all upvalues for this thread */
@@ -131,6 +135,8 @@ lua_State *luaE_newthread (lua_State *L) {
 }
 
 
+// OFFSET: 0x00536060
+// FUNCTION: fn_01574
 void luaE_freethread (lua_State *L, lua_State *L1) {
   luaF_close(L1, L1->stack);  /* close all upvalues for this thread */
   lua_assert(L1->openupval == NULL);
