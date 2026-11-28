@@ -35,6 +35,7 @@
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Login/UINewSelectCharWnd.h"
+#include "UI/Window/ReplayChunkTag.h"
 #include "UI/Window/UIResizer.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
@@ -483,7 +484,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     ItemListChunkHeader header;
     header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
     unsigned offset = 6;
-    if (20700 != header.type) {
+    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN != header.type) {
       break;
     }
 
@@ -491,7 +492,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     while (scanning && static_cast<unsigned>(b) > offset) {
       header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
       offset += 6;
-      if (header.type != 20701) {
+      if (header.type != REPLAY_CHUNK_ITEM_PURCHASE_END) {
         offset += header.size;
         continue;
       }

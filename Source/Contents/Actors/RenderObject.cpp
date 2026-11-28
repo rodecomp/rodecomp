@@ -1371,8 +1371,8 @@ static bool HasEffectOfType(const std::list<CRagEffect*>& effects, int type) {
 // OFFSET: 0x00CC2E50
 // FUNCTION: fn_21153
 void CGameActor::SetState(int state, int resetPosition) {
-  g_session.m_homunActionState = 0;
-  g_session.m_mercenaryActionState = 0;
+  g_session.m_homunActionState = ST_STAND;
+  g_session.m_mercenaryActionState = ST_STAND;
 
   if (this->render.state == ST_DEAD || this->isTrickDead != 0 || state == -1) {
     return;
@@ -4773,7 +4773,7 @@ void CGameActor::SpawnDamageDigits(int, int damage, std::uint32_t color, int typ
   if (type == MET_NUMBER_TOTAL && this->msgEffectList.size() > 0) {
     for (auto it = this->msgEffectList.begin(); it != this->msgEffectList.end();) {
       CMsgEffect* effect = static_cast<CMsgEffect*>(*it);
-      if (effect->m_type == 22) {
+      if (effect->m_type == MET_NUMBER_TOTAL) {
         this->ClearStatusEffectInstance(effect);
         effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
         it = this->msgEffectList.erase(it);
@@ -5037,7 +5037,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
   if (IsInvisibleChanged(this->stateFlags, previousFlags)) {
     this->ResetJobEffects();
     if (IsInvisible(this->stateFlags)) {
-      const int admin = g_session.IsAdminSubMode(8);
+      const int admin = g_session.IsAdminSubMode(ADMIN_SUBMODE_SEE_INVISIBLE);
       this->render.shadowVisible = 0;
       if (admin != 0) {
         this->render.visible = 1;

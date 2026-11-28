@@ -2703,7 +2703,8 @@ void CLoginMode::PollNetworkStatus() {
       memset(text, 0, sizeof(text));
       _snprintf(text, sizeof(text), LookupMessage(MSI_SHOUTDOWN_TIME), when.tm_year + 1900, when.tm_mon + 1, when.tm_mday, when.tm_hour, when.tm_min, when.tm_sec);
       g_windowMgr.Confirm(text, 0, true, true, 0, "메시지", 280, 120, 0);
-      CPartialShutDownSchedule* schedule = new CPartialShutDownSchedule(static_cast<std::int64_t>(startTime) * 10000000LL, static_cast<std::int64_t>(3600000), 1);
+      CPartialShutDownSchedule* schedule = new CPartialShutDownSchedule(
+        static_cast<std::int64_t>(startTime) * 10000000LL, static_cast<std::int64_t>(3600000), SCHEDULE_FIXED_INTERVAL);
       schedule->SetPeriod(endTime, startTime);
       g_timeScheduler->AddSchedule(schedule);
       break;
@@ -3831,7 +3832,7 @@ void CLoginMode::OnChangeState(int value) {
     break;
   }
   case LOGIN_STATE_OPEN_REPLAY:
-    if (ReplayFileList::Instance().Open(32, 0, 0) == 1) {
+    if (ReplayFileList::Instance().Open(REPLAY_FILE_READ, 0, 0) == 1) {
       this->pendingCursorType = LOGIN_STATE_PLAY_REPLAY;
     } else {
       g_windowMgr.Confirm(LookupMessage(MSI_NOT_FOUND_REPLAY_FILE), 4, true, true, 0, "메시지", 280, 120, 0);

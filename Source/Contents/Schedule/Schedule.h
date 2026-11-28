@@ -7,6 +7,12 @@
 
 extern std::mt19937 g_scheduleRandomEngine;
 
+enum ScheduleType : int {
+  SCHEDULE_ONCE = 0,
+  SCHEDULE_FIXED_INTERVAL = 1,
+  SCHEDULE_RANDOM_INTERVAL = 2,
+};
+
 #pragma pack(push, 4)
 class CSchedulerIDAlocator {
 public:

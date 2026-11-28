@@ -160,7 +160,7 @@ void CSession::SetShowRankingSchedule(bool show, const void* data) {
   if (show == true) {
     if (existing == nullptr) {
       std::uint64_t now = _Xtime_get_ticks();
-      CShowRankingScheduler* ranking = new CShowRankingScheduler(now, 1000, 1);
+      CShowRankingScheduler* ranking = new CShowRankingScheduler(now, 1000, SCHEDULE_FIXED_INTERVAL);
       if (ranking != nullptr) {
         ranking->delay = 3000;
         ranking->SetData(data);

@@ -14,6 +14,7 @@
 #include "Render/Renderer.h"
 #include "UI/Items/UIGameItem.h"
 #include "UI/Text/UIStaticTextControl.h"
+#include "UI/Window/UIEnums.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
@@ -607,7 +608,7 @@ void CUISelectPackageItemBox::OnOk() {
   }
   const int result = g_windowMgr
                        .Confirm(FormatOwnedString(LookupMessage(MSI_PACKAGEITEM_SELECT), it->name.c_str()).c_str(), 2, true, false, 0, "메시지", 280, 120, 0);
-  if (result == 187) {
+  if (result == ID_YES) {
     g_modeMgr.GetGameMode()->SendMsg(MM_USE_PACKAGEITEM, this->sourceIndex, this->packageId, index, 0);
   }
 }

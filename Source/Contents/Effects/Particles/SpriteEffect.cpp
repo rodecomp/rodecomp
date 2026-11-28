@@ -1,3 +1,4 @@
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Particles/SpriteEffect.h"
 #include "Render/Primitives/RenderQueues.h"
@@ -85,80 +86,80 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->renderOptions |= 0x200;
     particle->depthOffset = 0.0003f;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->frameDelay = 8.0f;
     break;
   case EF_POPCORN:
     particle->SetSprite("이팩트\\EF_POPCORN\\EF_POPCORN.spr");
     particle->SetAction("이팩트\\EF_POPCORN\\EF_POPCORN.act");
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->depthOffset = 0.0003f;
     particle->frameDelay = 8.0f;
     break;
   case EF_IMMUNE_PROPERTY_NOTHING:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_NOTHING.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_NOTHING.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_WATER:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_WATER.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_WATER.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_GROUND:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_GROUND.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_GROUND.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_FIRE:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_FIRE.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_FIRE.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_WIND:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_WIND.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_WIND.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_POISON:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_POISON.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_POISON.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_SAINT:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_SAINT.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_SAINT.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_DARKNESS:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_DARKNESS.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_DARKNESS.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_TELEKINESIS:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_TELEKINESIS.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_TELEKINESIS.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_IMMUNE_PROPERTY_UNDEAD:
     particle->SetSprite("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_UNDEAD.spr");
     particle->SetAction("이팩트\\EF_IMMUNE_PROPERTY\\EF_IMMUNE_PROPERTY_UNDEAD.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     break;
   case EF_RANDOM_OPT_YELLOW:
     particle->SetSprite("이팩트\\random_opt_spr\\yellow.spr");
     particle->SetAction("이팩트\\random_opt_spr\\yellow.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->frameDelay = 4.0f;
     break;
   case EF_SUBJECT_AURA_1211:
@@ -167,7 +168,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetSprite("이팩트\\subject_aura\\subject_aura.spr");
     particle->SetAction("이팩트\\subject_aura\\subject_aura.act");
     particle->frameDelay = 8.0f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.0003f;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     if (this->id == EF_SUBJECT_AURA_1212) {
@@ -182,28 +183,28 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetSprite("이팩트\\book_of_dimension\\book_of_dimension.spr");
     particle->SetAction("이팩트\\book_of_dimension\\book_of_dimension.act");
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_BOOK_OF_CREATINGSTAR:
     particle->SetSprite("이팩트\\book_of_creatingstar\\book_of_creatingstar.spr");
     particle->SetAction("이팩트\\book_of_creatingstar\\book_of_creatingstar.act");
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_CURSE_EXPLOSION:
     particle->SetSprite("이팩트\\curse_explosion\\curse_explosion.spr");
     particle->SetAction("이팩트\\curse_explosion\\curse_explosion.act");
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_SOUL_REAPER:
     particle->SetSprite("이팩트\\soul_reaper\\soul_reaper.spr");
     particle->SetAction("이팩트\\soul_reaper\\soul_reaper.act");
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_SOUL_SHADOW:
@@ -211,7 +212,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\soul_shadow\\soul_shadow.act");
     particle->depthOffset = 0.0003f;
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_SOUL_FAIRY:
@@ -219,7 +220,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\soul_fairy\\soul_fairy.act");
     particle->depthOffset = 0.0003f;
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_SOUL_FALCON:
@@ -227,7 +228,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\soul_falcon\\soul_falcon.act");
     particle->depthOffset = 0.0003f;
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_SOUL_EXPLOSION:
@@ -235,13 +236,13 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\soul_explosion\\soul_explosion.act");
     particle->depthOffset = 0.0003f;
     particle->frameDelay = 4.0f;
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
     break;
   case EF_VALKYRIE_WING:
     particle->SetSprite("이팩트\\valkyrie_wing\\valkyrie_wing.spr");
     particle->SetAction("이팩트\\valkyrie_wing\\valkyrie_wing.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 6.0f;
     particle->flags = RSF_ALPHA | RSF_DEPTH_SORTED;
@@ -251,7 +252,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\c_amdarais_effect.act");
     particle->depthOffset = 0.0001f;
     particle->frameDelay = 6.0f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->flags = RSF_ALPHA;
     break;
   case EF_BLACKBUBBLE_SMALL:
@@ -259,7 +260,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\black_bubble\\small\\blackbubble_small.act");
     particle->depthOffset = 0.0001f;
     particle->frameDelay = 6.0f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->flags = RSF_ALPHA;
     break;
   case EF_BLACKBUBBLE_MIDIUM:
@@ -267,7 +268,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\black_bubble\\midium\\blackbubble_midium.act");
     particle->depthOffset = 0.0001f;
     particle->frameDelay = 6.0f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->flags = RSF_ALPHA;
     break;
   case EF_BLACKBUBBLE_LARGE:
@@ -275,13 +276,13 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\black_bubble\\large\\blackbubble_large.act");
     particle->depthOffset = 0.0001f;
     particle->frameDelay = 6.0f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->flags = RSF_ALPHA;
     break;
   case EF_SERPENT_SHADOW:
     particle->SetSprite("이팩트\\Serpent_Shadow\\Serpent_Shadow.spr");
     particle->SetAction("이팩트\\Serpent_Shadow\\Serpent_Shadow.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
     particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
@@ -289,35 +290,35 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
   case EF_VIOLEN_HIT:
     particle->SetSprite("몬스터\\violen_hit.spr");
     particle->SetAction("몬스터\\violen_hit.act");
-    particle->loopMode = 1;
+    particle->loopMode = MT_ONETIME;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
     break;
   case EF_C_AURA_OF_GHOST_S:
     particle->SetSprite("이팩트\\C_Aura_Of_Ghost_S\\C_Aura_Of_Ghost_S.spr");
     particle->SetAction("이팩트\\C_Aura_Of_Ghost_S\\C_Aura_Of_Ghost_S.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
     break;
   case EF_C_GUIDE_OF_DEAD_TEXT:
     particle->SetSprite("이팩트\\C_Guide_Of_Dead_Text\\C_Guide_Of_Dead_Text.spr");
     particle->SetAction("이팩트\\C_Guide_Of_Dead_Text\\C_Guide_Of_Dead_Text.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 12.0f;
     break;
   case EF_C_MEDJED_TEXT:
     particle->SetSprite("이팩트\\C_Medjed_Text\\C_Medjed_Text.spr");
     particle->SetAction("이팩트\\C_Medjed_Text\\C_Medjed_Text.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 12.0f;
     break;
   case EF_ATQUE_POENITENTIA:
     particle->SetSprite("이팩트\\Atque_Poenitentia\\Atque_Poenitentia.spr");
     particle->SetAction("이팩트\\Atque_Poenitentia\\Atque_Poenitentia.act");
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
     particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
@@ -327,7 +328,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\Perm_Frost_Oblivion\\Perm_Frost_Oblivion.act");
     particle->depthOffset = 0.001f;
     particle->frameDelay = 4.0f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->flags = RSF_ALPHA;
     break;
   case EF_S_BEELZEBUB_WING:
@@ -335,7 +336,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction("이팩트\\S_Beelzebub_Wing\\S_Beelzebub_Wing.act");
     particle->flags = RSF_ALPHA;
     particle->depthOffset = 0.0015f;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->frameDelay = 8.0f;
     break;
   case EF_C_2025ROSFESTA: {
@@ -344,7 +345,7 @@ void CSpriteEffect::SetupParticle(CSpriteParticle* particle) {
     particle->SetAction(OBFUSCATE_SOURCE_TEXT("이팩트\\C_2025RosFesta.act", 0x51BB39B763BBBD8DULL));
     particle->depthOffset = 0.0015f;
     particle->flags = RSF_ALPHA;
-    particle->loopMode = 0;
+    particle->loopMode = MT_LOOP;
     particle->frameDelay = 8.0f;
     break;
   }

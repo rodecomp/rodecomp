@@ -355,6 +355,7 @@ enum MOTIONTYPE : int {
   MT_LOOP = 0,
   MT_ONETIME = 1,
   MT_STATIC = 2,
+  MT_MANUAL_FRAME = 3,
 };
 
 enum BLURACTORMESSAGE : int {

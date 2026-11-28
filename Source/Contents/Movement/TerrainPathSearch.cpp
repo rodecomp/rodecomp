@@ -3,6 +3,14 @@
 #include <algorithm>
 #include <cstdlib>
 
+namespace {
+  enum PathNodeState : int {
+    PATH_NODE_UNVISITED = 0,
+    PATH_NODE_OPEN = 1,
+    PATH_NODE_CLOSED = 2,
+  };
+}
+
 // INLINED
 inline PathNode* CPriorityQueue::Pop() {
   PathNode* node = this->nodes.front();
@@ -35,7 +43,7 @@ bool CPathFinder::FindPath(
   this->nodeCount = 0;
 
   PathNode* start = this->FindOrCreateNode(startX, startY);
-  start->state = 1;
+  start->state = PATH_NODE_OPEN;
   start->parent = nullptr;
   start->cost = 0;
   start->estimatedCost = 10 * (std::abs(startX - this->destinationX) + std::abs(startY - this->destinationY));
@@ -69,7 +77,7 @@ bool CPathFinder::FindPath(
       return false;
     }
 
-    current->state = 2;
+    current->state = PATH_NODE_CLOSED;
   }
 
   return false;
@@ -105,7 +113,7 @@ PathNode* CPathFinder::FindOrCreateNode(int x, int y) {
 
   node->x = x;
   node->y = y;
-  node->state = 0;
+  node->state = PATH_NODE_UNVISITED;
   this->nodeMap[y * this->attr->width + x] = node;
   return node;
 }
@@ -129,17 +137,17 @@ bool CPathFinder::AddNeighbor(PathNode* current, int cost, int nextX, int nextY,
     return false;
   }
 
-  if (next->state != 0) {
+  if (next->state != PATH_NODE_UNVISITED) {
     if (next->cost > totalCost) {
       next->parent = current;
       next->cost = totalCost;
       next->estimatedCost = totalCost + 10 * (std::abs(nextX - this->destinationX) + std::abs(nextY - this->destinationY));
       next->metadata = metadata;
 
-      if (next->state == 1) {
+      if (next->state == PATH_NODE_OPEN) {
         UpdateOpenNode(this->openList.Nodes(), next);
-      } else if (next->state == 2) {
-        next->state = 1;
+      } else if (next->state == PATH_NODE_CLOSED) {
+        next->state = PATH_NODE_OPEN;
       }
     }
 
@@ -147,7 +155,7 @@ bool CPathFinder::AddNeighbor(PathNode* current, int cost, int nextX, int nextY,
   }
 
   next->parent = current;
-  next->state = 1;
+  next->state = PATH_NODE_OPEN;
   next->cost = totalCost;
   next->estimatedCost = totalCost + 10 * (std::abs(nextX - this->destinationX) + std::abs(nextY - this->destinationY));
   next->metadata = metadata;

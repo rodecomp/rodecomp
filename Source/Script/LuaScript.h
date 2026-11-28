@@ -12,6 +12,12 @@
 
 struct lua_State;
 
+enum LuaTableKeyType : int {
+  LUA_TABLE_KEY_INTEGER = 0,
+  LUA_TABLE_KEY_STRING = 1,
+  LUA_TABLE_KEY_UNKNOWN_2 = 2,
+};
+
 class LuaScript {
 public:
   LuaScript();

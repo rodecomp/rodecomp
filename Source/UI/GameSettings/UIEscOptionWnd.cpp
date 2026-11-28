@@ -14,6 +14,14 @@
 #include <string>
 #include "Resource/MSGSTRINGID.h"
 
+namespace {
+enum EscOptionMode : int {
+  ESC_OPTION_ALIVE = 0,
+  ESC_OPTION_DEAD = 1,
+  ESC_OPTION_DEAD_CAN_REBIRTH = 2,
+};
+}
+
 // OFFSET: 0x0091F4F0
 // FUNCTION: fn_12638
 void UIEscOptionWnd::OnCreate(int, int) {
@@ -52,16 +60,16 @@ void UIEscOptionWnd::LayoutButtons() {
   }
 
   int titleHeight = this->m_titleHeight;
-  if (this->m_mode == 0) {
+  if (this->m_mode == ESC_OPTION_ALIVE) {
     this->Resize(this->geometry.width, titleHeight + 122);
     for (int i = 0; i < 5; ++i) {
       this->m_buttons[i]->Move(29, this->m_titleHeight + 5 + i * 23);
     }
-  } else if (this->m_mode == 1) {
+  } else if (this->m_mode == ESC_OPTION_DEAD) {
     this->Resize(this->geometry.width, titleHeight + 53);
     this->m_buttons[6]->Move(29, this->m_titleHeight + 5);
     this->m_buttons[4]->Move(29, this->m_titleHeight + 28);
-  } else if (this->m_mode == 2) {
+  } else if (this->m_mode == ESC_OPTION_DEAD_CAN_REBIRTH) {
     this->Resize(this->geometry.width, titleHeight + 76);
     this->m_buttons[5]->Move(29, this->m_titleHeight + 5);
     this->m_buttons[6]->Move(29, this->m_titleHeight + 28);
@@ -75,9 +83,9 @@ UIEscOptionWnd::UIEscOptionWnd()
     : UIFrameWnd(0), m_titleHeight(17) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode->isPlayerDead != 0) {
-    this->m_mode = !mode->HasResurrectionItem() && !g_session.HasSkillEffect(EFST_LIGHT_OF_REGENE) ? 1 : 2;
+    this->m_mode = !mode->HasResurrectionItem() && !g_session.HasSkillEffect(EFST_LIGHT_OF_REGENE) ? ESC_OPTION_DEAD : ESC_OPTION_DEAD_CAN_REBIRTH;
   } else {
-    this->m_mode = 0;
+    this->m_mode = ESC_OPTION_ALIVE;
   }
 }
 

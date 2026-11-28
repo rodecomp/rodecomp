@@ -11,6 +11,7 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIBmpTextButton.h"
@@ -278,7 +279,7 @@ void UIHotkeyGuideWnd::Paint() {
 void UIHotkeyGuideWnd::OnProcess() {
   auto tab = this->m_tabs.begin();
   for (; tab != this->m_tabs.end(); ++tab) {
-    if ((*tab)->geometry.state == 2) {
+    if ((*tab)->geometry.state == BUTTON_STATE_PRESSED) {
       int id = (*tab)->geometry.id;
       if (id != this->m_current) {
         this->m_keys.clear();

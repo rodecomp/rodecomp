@@ -51,7 +51,7 @@ bool CCommonObject::LoadTokens(std::vector<char*>& tokens, const char* name, int
     case '\r':
       buffer[index] = '\0';
 
-      if (start && *start != '\0' && mode != 0 && std::strncmp(start, "//", 2) != 0) {
+      if (start && *start != '\0' && mode != COMMON_OBJECT_TOKENS_HASH && std::strncmp(start, "//", 2) != 0) {
         tokens.emplace_back(start);
       }
 
@@ -62,7 +62,7 @@ bool CCommonObject::LoadTokens(std::vector<char*>& tokens, const char* name, int
         buffer[index] = '\0';
         tokens.emplace_back(start);
 
-        if (mode == 2) {
+        if (mode == COMMON_OBJECT_TOKENS_HASH_OR_LINE_WITH_SENTINEL) {
           tokens.push_back(nullptr);
         }
 

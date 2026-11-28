@@ -562,7 +562,7 @@ void UITagListBox::OnTagClick(std::intptr_t type, UIWindow* sender) {
       int code = std::atoi(button->GetString(4).c_str());
       if (code == -222) {
         std::string tag = "$$DB ";
-        if (mode != 3) {
+        if (mode != NAVIGATION_SEARCH_MOB) {
           tag.clear();
         }
 

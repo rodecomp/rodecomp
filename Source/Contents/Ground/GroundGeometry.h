@@ -11,6 +11,11 @@
 class CGndRes;
 class TextureCache;
 
+enum GroundWaterType : int {
+  GROUND_WATER_DEFAULT = 0,
+  GROUND_WATER_AMBIENT_LIT = 4,
+};
+
 union GroundCornerColor {
   /* 0000 */ std::uint32_t argb;
   struct {

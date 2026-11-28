@@ -207,7 +207,7 @@ Replay::Replay() : cipherIndex(0), cipherBase(0), cipherKey(0), recordingState(0
   this->header.signature = 0x52414705;
   this->header.closingSignature = 0x52414705;
   this->records = 0;
-  this->fileMode = -1;
+  this->fileMode = REPLAY_FILE_NONE;
   this->file = nullptr;
   this->fileOffset = 0;
   this->previousTick = timeGetTime();
@@ -351,7 +351,7 @@ Replay& Replay::Instance() {
 // FUNCTION: fn_19307
 bool Replay::MatchesService(int mode) const {
   const int type = this->header.serviceType;
-  if (mode == 2) {
+  if (mode == ServerLocal) {
     if (type == ServerPrimary || type == ServerStage || type == ServerSakray || type == ServerLocal) {
       return true;
     }
@@ -444,7 +444,7 @@ static bool Decipher(Replay& replay, std::uint32_t bytes, void* data) {
 // FUNCTION: fn_19312
 void Replay::CloseFile() {
   if (this->file) {
-    if (this->fileMode == 31) {
+    if (this->fileMode == REPLAY_FILE_WRITE) {
       this->WriteHeader(13);
     }
 
@@ -518,7 +518,7 @@ void Replay::ResetFile() {
   this->header.closingSignature = 0x52414705;
   this->records = 0;
   this->header.options = savedOptions;
-  this->fileMode = -1;
+  this->fileMode = REPLAY_FILE_NONE;
   this->file = nullptr;
   this->fileOffset = 0;
 }
@@ -835,7 +835,7 @@ static __forceinline bool OpenReplayFile(Replay* replay, const char* path, int m
 
   replay->fileMode = mode;
 
-  if (mode == 0x1F) {
+  if (mode == REPLAY_FILE_WRITE) {
     replay->file = std::fopen(path, "wb");
     if (!replay->file) {
       return false;
@@ -898,7 +898,7 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
     return 0;
   }
 
-  if (mode == 0x20) {
+  if (mode == REPLAY_FILE_READ) {
     if (this->selected < 0 || this->files.empty()) {
       return 0;
     }
@@ -907,7 +907,7 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
     name += this->files[this->selected].name;
     std::memset(this->path, 0, sizeof(this->path));
     std::memcpy(this->path, name.data(), name.size());
-    if (OpenReplayFile(this->replay, this->path, 0x20)) {
+    if (OpenReplayFile(this->replay, this->path, REPLAY_FILE_READ)) {
       return 1;
     }
   } else {
@@ -946,7 +946,7 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
       std::sprintf(this->path, g_replayNewFileFormat, index);
     }
 
-    if (OpenReplayFile(this->replay, this->path, 0x1F)) {
+    if (OpenReplayFile(this->replay, this->path, REPLAY_FILE_WRITE)) {
       return 1;
     }
   }

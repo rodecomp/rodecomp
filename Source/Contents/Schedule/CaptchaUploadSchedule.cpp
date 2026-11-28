@@ -17,7 +17,7 @@ struct CaptchaUploadHeader {
 // OFFSET: 0x006367B0
 // FUNCTION: fn_04710
 CCaptchaUploadSchedule::CCaptchaUploadSchedule(const std::uint64_t& timestamp, const std::uint32_t* sessionId, int size, const void* data)
-    : CSchedule(timestamp, 1000, 1, ++g_schedulerSerial, 0) {
+    : CSchedule(timestamp, 1000, SCHEDULE_FIXED_INTERVAL, ++g_schedulerSerial, 0) {
   this->size = size;
   this->buffer = new char[size];
   memcpy_s(this->buffer, size, data, size);

@@ -675,7 +675,7 @@ __declspec(noinline) void LoadItemNameTables() {
       continue;
     }
 
-    g_tableStorage.LoadTokens(tokens, itemFiles[index], 2);
+    g_tableStorage.LoadTokens(tokens, itemFiles[index], COMMON_OBJECT_TOKENS_HASH_OR_LINE_WITH_SENTINEL);
     std::vector<char*>::iterator cursor = tokens.begin();
 
     while (cursor < tokens.end()) {
@@ -732,7 +732,7 @@ __declspec(noinline) void LoadItemNameTables() {
 
   if (loaded == 0) {
     if (ResourceExists("EventNum2ItemDisplayNameTable.txt", 0)) {
-      g_tableStorage.LoadTokens(tokens, "EventNum2ItemDisplayNameTable.txt", 0);
+      g_tableStorage.LoadTokens(tokens, "EventNum2ItemDisplayNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
       for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
         ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
         g_session.ConvertTooltipText(token[1], token[1]);
@@ -742,7 +742,7 @@ __declspec(noinline) void LoadItemNameTables() {
 
     if (ResourceExists("EventNum2itemDescTable.txt", 0)) {
       int id = 0;
-      g_tableStorage.LoadTokens(tokens, "EventNum2itemDescTable.txt", 1);
+      g_tableStorage.LoadTokens(tokens, "EventNum2itemDescTable.txt", COMMON_OBJECT_TOKENS_HASH_OR_LINE);
       for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
         char* text = *token;
         if (text == nullptr || *text == '\0') {
@@ -759,7 +759,7 @@ __declspec(noinline) void LoadItemNameTables() {
     }
 
     if (ResourceExists("EventIdNum2ItemDisplayNameTable.txt", 0)) {
-      g_tableStorage.LoadTokens(tokens, "EventIdNum2ItemDisplayNameTable.txt", 0);
+      g_tableStorage.LoadTokens(tokens, "EventIdNum2ItemDisplayNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
       for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
         ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
         g_session.ConvertTooltipText(token[1], token[1]);
@@ -769,7 +769,7 @@ __declspec(noinline) void LoadItemNameTables() {
 
     if (ResourceExists("EventIdNum2itemDescTable.txt", 0)) {
       int id = 0;
-      g_tableStorage.LoadTokens(tokens, "EventIdNum2itemDescTable.txt", 1);
+      g_tableStorage.LoadTokens(tokens, "EventIdNum2itemDescTable.txt", COMMON_OBJECT_TOKENS_HASH_OR_LINE);
       for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
         char* text = *token;
         if (text == nullptr || *text == '\0') {
@@ -789,7 +789,7 @@ __declspec(noinline) void LoadItemNameTables() {
   }
 
   if (ResourceExists("EventNum2ItemResNameTable.txt", 0)) {
-    g_tableStorage.LoadTokens(tokens, "EventNum2ItemResNameTable.txt", 0);
+    g_tableStorage.LoadTokens(tokens, "EventNum2ItemResNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
     for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
       ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
       desc.unidentifiedResource = token[1];
@@ -797,57 +797,57 @@ __declspec(noinline) void LoadItemNameTables() {
   }
 
   if (ResourceExists("EventIdNum2ItemResNameTable.txt", 0)) {
-    g_tableStorage.LoadTokens(tokens, "EventIdNum2ItemResNameTable.txt", 0);
+    g_tableStorage.LoadTokens(tokens, "EventIdNum2ItemResNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
     for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
       ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
       desc.identifiedResource = token[1];
     }
   }
 
-  g_tableStorage.LoadTokens(tokens, "itemSlotTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "itemSlotTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
     ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
     desc.descriptionFlags = std::atoi(token[1]);
   }
 
-  g_tableStorage.LoadTokens(tokens, "itemParamTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "itemParamTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 3) {
     ITEM_DESC& desc = EnsureItemDescription(std::atoi(*token), g_itemDescriptions);
     desc.descriptionValues.push_back(std::atoi(token[1]));
     desc.descriptionValues.push_back(std::atoi(token[2]));
   }
 
-  g_tableStorage.LoadTokens(tokens, "CardItemNameTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "CardItemNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
     EnsureItemCardName(std::atoi(*token), g_itemCardNames);
   }
 
-  g_tableStorage.LoadTokens(tokens, "Num2CardIllustNameTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "Num2CardIllustNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
     ItemCardName& card = EnsureItemCardName(std::atoi(*token), g_itemCardNames);
     card.name = token[1];
   }
 
-  g_tableStorage.LoadTokens(tokens, "CardPrefixNameTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "CardPrefixNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); token += 2) {
     ItemCardName& card = EnsureItemCardName(std::atoi(*token), g_itemCardNames);
     card.prefix = token[1];
   }
 
-  g_tableStorage.LoadTokens(tokens, "CardPostfixNameTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "CardPostfixNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
     ItemCardName& card = EnsureItemCardName(std::atoi(*token), g_itemCardNames);
     card.suffix = card.prefix;
     card.prefix = "";
   }
 
-  g_tableStorage.LoadTokens(tokens, "BookItemNameTable.txt", 0);
+  g_tableStorage.LoadTokens(tokens, "BookItemNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
     EnsureItemDescriptionLines(std::atoi(*token), g_bookItemNames).push_back(*token);
   }
 
   int metalId = 0;
-  g_tableStorage.LoadTokens(tokens, "MetalProcessItemList.txt", 1);
+  g_tableStorage.LoadTokens(tokens, "MetalProcessItemList.txt", COMMON_OBJECT_TOKENS_HASH_OR_LINE);
   for (std::vector<char*>::iterator token = tokens.begin(); token != tokens.end(); ++token) {
     char* text = *token;
     if (text == nullptr || *text == '\0') {

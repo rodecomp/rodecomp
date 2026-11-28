@@ -20,7 +20,7 @@
 bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& entry) {
   std::string name;
 
-  if (type == 438) {
+  if (type == ID_NAVI_LINK) {
     NavigationLinkParser* const parser = g_navigationLinkParser;
     name = parser->FormatNavigationLink(static_cast<UINaviLinkButton*>(*entry)->Link(), false);
   }
@@ -171,7 +171,7 @@ void UIEditCtrl::UpdateLinks() {
   std::string remaining = this->text;
 
   for (auto entry = this->links.begin(); entry != this->links.end(); ++entry) {
-    if (this->RemoveInvalidLink(438, entry)) {
+    if (this->RemoveInvalidLink(ID_NAVI_LINK, entry)) {
       remaining = g_serverLanguage->text.c_str();
       break;
     }

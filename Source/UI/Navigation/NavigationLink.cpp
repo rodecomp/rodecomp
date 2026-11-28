@@ -1874,7 +1874,7 @@ void OpenTextButtonNavigation(UITextButton* button) {
     int code = std::atoi(button->GetLine(4).c_str());
     if (code == -222) {
       std::string tag = "$$DB ";
-      if (mode != 3) {
+      if (mode != NAVIGATION_SEARCH_MOB) {
         tag.clear();
       }
 

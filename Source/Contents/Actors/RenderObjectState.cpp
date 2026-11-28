@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/RenderObject.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/ResourceMgr.h"
@@ -24,7 +25,7 @@ void CRenderObject::Reset() {
   this->render.shadowScale = 1;
   this->render.motionType = 0;
   this->render.speed = 1;
-  this->render.state = 0;
+  this->render.state = ST_STAND;
   this->render.visible = 1;
   this->render.enabled = 1;
   this->render.color = 0xFFFFFFFFu;

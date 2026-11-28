@@ -106,6 +106,7 @@
 #include "UI/Quest/UIQuestDisplay.h"
 #include "UI/Replay/UIReplayRECControlWnd.h"
 #include "UI/Shop/UIMerchantMirrorItemWnd.h"
+#include "UI/Shop/UInCash_CallWnd.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Models/ModelAnimation.h"
@@ -3671,7 +3672,7 @@ void CGameMode::ReceiveLongParChange(const unsigned char* data) {
   bool refresh = true;
   switch (packet->type) {
   case SP_BASEEXP:
-    if (g_session.IsAdminSubMode(2)) {
+    if (g_session.IsAdminSubMode(ADMIN_SUBMODE_EXP_DEBUG)) {
       const int gained = static_cast<int>(packet->value - g_session.m_exp);
       const std::int64_t value = packet->value;
       if (value != 0 && gained != 0) {
@@ -3840,7 +3841,7 @@ void CGameMode::ReceiveTypedItemList(const unsigned char* data) {
     item.identified = 1;
     item.damaged = 0;
     item.refiningLevel = 0;
-    item.bindOnEquip = packet->type == 8 ? 0xFFFF : packet->type;
+    item.bindOnEquip = packet->type == NCASH_BUTTON_TAB_BARGAIN ? 0xFFFF : packet->type;
     item.SetItemId(packet->entries[i].itemId);
     int capacity = sizeof(name);
     item.GetIdDisplayName(name, capacity, 0);
@@ -5460,11 +5461,11 @@ void CGameMode::ReceiveRodexMailListRefresh(const unsigned char* data) {
   g_rodexMailStore->isPageComplete = packet->isEnd;
 
   RodexMailMap* mails;
-  if (g_rodexMailStore->inboxType == 0) {
+  if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
     mails = &g_rodexMailStore->m_mails0;
-  } else if (g_rodexMailStore->inboxType == 1) {
+  } else if (g_rodexMailStore->inboxType == MAIL_INBOX_ACCOUNT) {
     mails = &g_rodexMailStore->m_mails1;
-  } else if (g_rodexMailStore->inboxType == 2) {
+  } else if (g_rodexMailStore->inboxType == MAIL_INBOX_RETURNED) {
     mails = &g_rodexMailStore->m_mails2;
   }
   mails->clear();

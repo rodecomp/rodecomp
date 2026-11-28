@@ -3149,7 +3149,7 @@ void CSession::Init() {
   this->homunNameModified = 0;
   this->homunAlive = 0;
   this->m_traceAi = 0;
-  this->m_homunActionState = 0;
+  this->m_homunActionState = ST_STAND;
   this->m_homunHungerNotified = 0;
   this->m_homunAttackRange = 0;
   this->moveHomunEnemy = 0;
@@ -3174,7 +3174,7 @@ void CSession::Init() {
   this->m_mercenaryKills = 0;
   this->m_mercenaryAttackRange = 0;
   this->m_mercenaryExpiration = 0;
-  this->m_mercenaryActionState = 0;
+  this->m_mercenaryActionState = ST_STAND;
   this->m_autoReplyEnabled = false;
 
   this->m_itemSendTick = GetTickCount();
@@ -6002,7 +6002,7 @@ void CSession::LoadSessionTables() {
     std::vector<char*> tokens;
     session->m_bgmFileNames.clear();
     session->m_bgmFileNames.reserve(512);
-    session->m_tableLoader.LoadTokens(tokens, "mp3NameTable.txt", 0);
+    session->m_tableLoader.LoadTokens(tokens, "mp3NameTable.txt", COMMON_OBJECT_TOKENS_HASH);
     for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
       session->m_bgmFileNames.push_back(std::make_pair(token[0], token[1]));
     }
@@ -6012,7 +6012,7 @@ void CSession::LoadSessionTables() {
               });
   }
 
-  session->m_tableLoader.LoadTokens(session->m_indoorRswNames, "indoorRswTable.txt", 0);
+  session->m_tableLoader.LoadTokens(session->m_indoorRswNames, "indoorRswTable.txt", COMMON_OBJECT_TOKENS_HASH);
   std::sort(session->m_indoorRswNames.begin(), session->m_indoorRswNames.end(),
             [](const char* left, const char* right) { return std::strcmp(left, right) < 0; });
 
@@ -6053,7 +6053,7 @@ void CSession::LoadSessionTables() {
     std::vector<char*> buyingStoreItems;
     session->inventoryFilterIds.clear();
     session->inventoryFilterIds.reserve(512);
-    session->m_tableLoader.LoadTokens(buyingStoreItems, "BuyingStoreItemList.txt", 0);
+    session->m_tableLoader.LoadTokens(buyingStoreItems, "BuyingStoreItemList.txt", COMMON_OBJECT_TOKENS_HASH);
     for (auto it = buyingStoreItems.begin(); it != buyingStoreItems.end(); ++it) {
       session->inventoryFilterIds.push_back(std::atoi(*it));
     }

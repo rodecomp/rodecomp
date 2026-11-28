@@ -18,6 +18,7 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Script/LuaScript.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
 #include <cstring>
 #include <mbstring.h>
@@ -207,7 +208,7 @@ void UIStylingShopButton::OnMouseHover(int, int) {
 // FUNCTION: fn_10358
 void UIStylingShopButton::OnMouseMove(int x, int y) {
   if (this->m_disabled == 0 && g_windowMgr.Capture() == this && x >= 0 && x < this->geometry.width && y >= 0 && y < this->geometry.height &&
-      this->geometry.state != 2) {
+      this->geometry.state != BUTTON_STATE_PRESSED) {
     this->geometry.state = 2;
     this->Invalidate();
   }

@@ -99,6 +99,12 @@ enum ReplayState : int {
   REPLAY_STATE_PLAYING_MAP_CHANGE = 8
 };
 
+enum ReplayFileMode : int {
+  REPLAY_FILE_NONE = -1,
+  REPLAY_FILE_WRITE = 31,
+  REPLAY_FILE_READ = 32,
+};
+
 class Replay {
 public:
   static Replay& Instance();
@@ -129,7 +135,7 @@ public:
   // FUNCTION: fn_46522
   ~Replay() {
     if (this->file) {
-      if (this->fileMode == 31) {
+      if (this->fileMode == REPLAY_FILE_WRITE) {
         this->WriteHeader(13);
       }
       std::fclose(this->file);

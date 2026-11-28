@@ -91,10 +91,6 @@ namespace {
     PET_ACT_MALE_SPEECH = SEX_MALE,
     PET_ACT_CASH_EMOTION = 2,
   };
-
-  enum QuestNotifyEffectType : std::int16_t {
-    QTYPE_NONE = 9999,
-  };
 }
 
 #pragma pack(push, 1)

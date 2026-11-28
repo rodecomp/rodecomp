@@ -6,6 +6,7 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/Configuration/ServiceOptions.h"
@@ -366,7 +367,7 @@ void CSpriteMableEffect::Open() {
     particle->alpha = 200;
     particle->animationParameter = static_cast<float>(i) * 2.0943947f;
     particle->animationParameters[0] = 0.0f;
-    particle->loopMode = 3;
+    particle->loopMode = MT_MANUAL_FRAME;
     switch (i) {
     case 0:
       particle->SetSprite("이팩트\\su_spritemable\\su_spritemable_green.spr");
@@ -4227,7 +4228,7 @@ void CTunaPartyEffect::Open() {
   particle->SetSprite("이팩트\\su_tunaparty\\su_tunaparty.spr");
   particle->SetAction("이팩트\\su_tunaparty\\su_tunaparty.act");
   particle->animationParameter = 0.0f;
-  particle->loopMode = 3;
+  particle->loopMode = MT_MANUAL_FRAME;
   this->effectLifetime = 9999;
   this->emitters.push_back(created);
 }

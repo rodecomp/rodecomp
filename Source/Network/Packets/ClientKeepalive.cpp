@@ -19,7 +19,8 @@ namespace {
 // OFFSET: 0x00D8D960
 // FUNCTION: fn_22268
 void CLoginMode::SendKeepalive() {
-  if (this->cursorType != 7 && this->cursorType != 8 && this->cursorType != 11 && this->cursorType != 19) {
+  if (this->cursorType != LOGIN_STATE_SELECT_CHARACTER && this->cursorType != LOGIN_STATE_CREATE_CHARACTER &&
+      this->cursorType != LOGIN_STATE_REQUEST_DELETE_CHARACTER && this->cursorType != LOGIN_STATE_SELECT_UNION_CHARACTER) {
     return;
   }
 

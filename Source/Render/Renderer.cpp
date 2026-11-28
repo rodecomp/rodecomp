@@ -2,6 +2,7 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
@@ -179,7 +180,7 @@ void CRenderer::DrawOverlays() {
     this->DrawBattleFieldIcon();
   }
 
-  if (!g_serviceOptions.Get(TT_EFFECT_ON_OFF) || g_screenShakeDuration <= 0 || g_screenShakeMode == 2 || !this->LockBackBuffer()) {
+  if (!g_serviceOptions.Get(TT_EFFECT_ON_OFF) || g_screenShakeDuration <= 0 || g_screenShakeMode == SCREEN_SHAKE_ILLUSION || !this->LockBackBuffer()) {
     return;
   }
 
@@ -199,9 +200,9 @@ void CRenderer::DrawOverlays() {
       std::memcpy(line, row, this->backBuffer.pitch);
     } else {
       const int offset = std::rand() % 8 * 16;
-      if (g_screenShakeMode == 0) {
+      if (g_screenShakeMode == SCREEN_SHAKE_DEFAULT) {
         std::memcpy(row, line, this->backBuffer.pitch);
-      } else if (g_screenShakeMode == 1) {
+      } else if (g_screenShakeMode == SCREEN_SHAKE_DARKNESS) {
         std::memcpy(row + offset, line, this->backBuffer.pitch - offset);
       }
     }

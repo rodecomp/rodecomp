@@ -8,6 +8,12 @@
 
 class CFile;
 
+enum CommonObjectTokenMode : int {
+  COMMON_OBJECT_TOKENS_HASH = 0,
+  COMMON_OBJECT_TOKENS_HASH_OR_LINE = 1,
+  COMMON_OBJECT_TOKENS_HASH_OR_LINE_WITH_SENTINEL = 2,
+};
+
 class CCommonObject {
 public:
   // INLINED

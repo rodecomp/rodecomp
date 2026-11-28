@@ -8,6 +8,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "Contents/ClientState.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemType.h"
@@ -758,8 +759,8 @@ __declspec(noinline) int CSession::IsPlayerJob(int job) const {
 // OFFSET: 0x00E19110
 // FUNCTION: fn_23835
 int CSession::InheritedJob(int job) {
-  job = this->m_hotkeyScript->TableInteger("JobInheritTable", 0, reinterpret_cast<const void*>(job));
-  const int replacement = this->m_hotkeyScript->TableInteger("JOB_INHERIT_LIST2", 0, reinterpret_cast<const void*>(job));
+  job = this->m_hotkeyScript->TableInteger("JobInheritTable", LUA_TABLE_KEY_INTEGER, reinterpret_cast<const void*>(job));
+  const int replacement = this->m_hotkeyScript->TableInteger("JOB_INHERIT_LIST2", LUA_TABLE_KEY_INTEGER, reinterpret_cast<const void*>(job));
   return replacement != -1 ? replacement : job;
 }
 
@@ -1688,7 +1689,7 @@ int CSession::SetFlag(int value) {
 // OFFSET: 0x00DFB490
 // FUNCTION: fn_23582
 bool CSession::IsScreenShakeActive() {
-  return g_screenShakeDuration != 0 && g_screenShakeMode == 2;
+  return g_screenShakeDuration != 0 && g_screenShakeMode == SCREEN_SHAKE_ILLUSION;
 }
 
 // OFFSET: 0x00E25DD0

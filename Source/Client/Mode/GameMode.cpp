@@ -2545,7 +2545,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (IsHiding(state) || ((bodyState == OPT1_SLEEP || bodyState == OPT1_STONE) && item.GetItemId() != ITEMID_RUNSTONE_NOSIEGE)) {
         return 0;
       }
-      if (this->scene->player->render.state == 6 &&
+      if (this->scene->player->render.state == ST_SIT &&
           (item.GetItemId() == ITEMID_WING_OF_FLY || item.GetItemId() == ITEMID_WING_OF_BUTTERFLY || item.GetItemId() == ITEMID_MAGNIFIER ||
            item.GetItemId() == ITEMID_ANODYNE || item.GetItemId() == ITEMID_ALOEBERA || item.GetItemId() == ITEMID_ANODYNE_B)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_SITDOWN)), 0xFF, 0, 0, 0);
@@ -4324,7 +4324,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_PET_ACT: {
-      if (argument1 == -1 || (argument1 % 10 < 2 && g_session.m_petFriendly / 10 < 90 && !g_session.IsAdminSubMode(3))) {
+      if (argument1 == -1 || (argument1 % 10 < 2 && g_session.m_petFriendly / 10 < 90 && !g_session.IsAdminSubMode(ADMIN_SUBMODE_COMPANION_DEBUG))) {
         return 0;
       }
       const PACKET_CZ_PET_ACT packet{ID_CZ_PET_ACT, static_cast<std::uint32_t>(argument1)};
@@ -4832,7 +4832,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       ReplayFileList::Instance().SetReplay(&Replay::Instance());
       int windowIds[0x100];
       const int windowCount = g_windowMgr.GetRenderedWindowIds(windowIds);
-      const int result = ReplayFileList::Instance().Open(0x1F, windowCount, reinterpret_cast<int>(windowIds));
+      const int result = ReplayFileList::Instance().Open(REPLAY_FILE_WRITE, windowCount, reinterpret_cast<int>(windowIds));
       if (result == REPLAY_OPEN_SUCCESS) {
         Replay::Instance().SetState(REPLAY_STATE_IDLE);
         return 0;
@@ -5574,7 +5574,7 @@ char g_chatLogPath[260];
 // OFFSET: 0x00CED760
 // FUNCTION: fn_21369
 void CGameMode::WriteChatLog(const char* text) {
-  if (g_session.IsAdminSubMode(7) == 0) {
+  if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
     return;
   }
 
@@ -6286,7 +6286,7 @@ class CPingLiveSchedule : public CSchedule {
 public:
   // INLINED
   CPingLiveSchedule(const std::uint64_t& timestamp, const std::int64_t& interval)
-      : CSchedule(timestamp, interval, 1, ++g_schedulerSerial, 0) {
+      : CSchedule(timestamp, interval, SCHEDULE_FIXED_INTERVAL, ++g_schedulerSerial, 0) {
   }
 
   void Process(const std::uint64_t& now) override;
@@ -8270,7 +8270,7 @@ void CGameMode::ProcessRightButtonDrag() {
           yaw = high;
         }
         this->camera->camera.desiredYaw = yaw;
-      } else if (this->canRotateView == 0 && g_session.IsAdminSubMode(6) == 0) {
+      } else if (this->canRotateView == 0 && g_session.IsAdminSubMode(ADMIN_SUBMODE_ROTATE_VIEW) == 0) {
         float yaw = static_cast<float>(g_mouse.x) + this->camera->camera.desiredYaw - static_cast<float>(this->oldMouseX);
         const float low = this->fixedLongitude - 20.0f;
         const float high = this->fixedLongitude + 20.0f;
@@ -8335,7 +8335,7 @@ void CGameMode::ProcessRightButtonDrag() {
         if (g_cameraDistance > maxDistance) {
           g_cameraDistance = maxDistance;
         }
-      } else if (g_session.IsAdminSubMode(5) == 0) {
+      } else if (g_session.IsAdminSubMode(ADMIN_SUBMODE_UNRESTRICTED_ZOOM) == 0) {
         if (g_cameraDistance < g_cameraMinDistance) {
           g_cameraDistance = g_cameraMinDistance;
         }
@@ -8697,7 +8697,7 @@ void CGameMode::Initialize(const char* name) {
   this->strikeCount = 0;
   this->periodicTicks.resize(6);
 
-  if (g_session.m_whisperRecord && g_session.IsAdminSubMode(7)) {
+  if (g_session.m_whisperRecord && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED)) {
     char message[256];
     std::sprintf(message, "Now Auto chat Save System is ENABLED.");
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, 0, 0, 0);
@@ -8705,7 +8705,7 @@ void CGameMode::Initialize(const char* name) {
 
   if (g_replayAnimationScaling == 0) {
     std::uint64_t now = _Xtime_get_ticks();
-    g_timeScheduler->AddSchedule(new CCheckGDISchedule(now, 60000, 2));
+    g_timeScheduler->AddSchedule(new CCheckGDISchedule(now, 60000, SCHEDULE_RANDOM_INTERVAL));
     CPingLiveSchedule* ping = new CPingLiveSchedule(now, 5000);
     g_session.m_pingLiveSchedule = ping->serial;
     g_timeScheduler->AddSchedule(ping);
@@ -9989,7 +9989,7 @@ static __forceinline void PrepareChatLog(CGameMode* mode, char* directory) {
 // OFFSET: 0x00CD8650
 // FUNCTION: fn_46325
 void CGameMode::InitializeChatLog() {
-  if (g_session.IsAdminSubMode(7) != 0) {
+  if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) != 0) {
     char directory[2048];
     PrepareChatLog(this, directory);
   }
@@ -10042,7 +10042,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
     g_windowMgr.SendNotice(UIM_SAVE_CHAT_TO_FILE_FROM_CHATROOM, 0, 0, 0, 0, 0);
     break;
   case TT_REQ_AUTO_SAVE_CHAT: {
-    if (g_session.IsAdminSubMode(7) == 0) {
+    if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INVALID_COMMAND)), 0xFFFF, 0, 0, 0);
       break;
     }
@@ -10050,7 +10050,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
     g_session.m_whisperRecord = 1 - g_session.m_whisperRecord;
     if (g_session.m_whisperRecord != 0) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      if (g_session.IsAdminSubMode(7) != 0) {
+      if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) != 0) {
         char directory[2048];
         PrepareChatLog(mode, directory);
       }
@@ -11414,7 +11414,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             attack = 1;
           }
 
-          const int state = actor != nullptr ? actor->render.state : 3;
+          const int state = actor != nullptr ? actor->render.state : ST_DEAD;
           if (attack && state != ST_DEAD) {
             this->SetCursorAction(skillMode ? CURSOR_ACTION_SKILL_TARGET : CURSOR_ACTION_ATTACK);
             result = MOUSE_INPUT_HANDLED;

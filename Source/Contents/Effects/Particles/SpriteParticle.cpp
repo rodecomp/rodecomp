@@ -90,7 +90,7 @@ void CSpriteParticle::Reset() {
   this->velocity.z = 0;
   this->animation = 0;
   this->frame = 0;
-  this->loopMode = 0;
+  this->loopMode = MT_LOOP;
   this->applyActorExtent = 0;
   this->applyActorLift = 0;
   this->screenOffsetX = 0;
@@ -101,7 +101,7 @@ void CSpriteParticle::Reset() {
 // OFFSET: 0x00B40E30
 // FUNCTION: fn_18864
 void CSpriteParticle::UpdateFrame() {
-  if (!this->action || this->loopMode == 3) {
+  if (!this->action || this->loopMode == MT_MANUAL_FRAME) {
     return;
   }
 

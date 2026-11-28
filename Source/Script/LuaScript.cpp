@@ -1307,11 +1307,11 @@ int LuaScript::TableInteger(std::string table, int keyType, const void* key) {
   if (lua_type(this->m_state, -1) == LUA_TTABLE) {
     std::string signature;
 
-    if (keyType == 0) {
+    if (keyType == LUA_TABLE_KEY_INTEGER) {
       signature = "d";
-    } else if (keyType == 1) {
+    } else if (keyType == LUA_TABLE_KEY_STRING) {
       signature = "s";
-    } else if (keyType == 2) {
+    } else if (keyType == LUA_TABLE_KEY_UNKNOWN_2) {
       signature = "l";
     }
 

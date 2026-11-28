@@ -1349,7 +1349,7 @@ void CNpc::UpdateMinimapMarker() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   MinimapMarker* marker = mode->FindMinimapMarker(this->render.accountId);
-  if (marker && marker->effectType != 9999) {
+  if (marker && marker->effectType != QTYPE_NONE) {
     if (this->attachedEffect && marker->effectType == this->minimapMarkerCell[0] && marker->questIconId == this->minimapMarkerCell[1]) {
       return;
     }

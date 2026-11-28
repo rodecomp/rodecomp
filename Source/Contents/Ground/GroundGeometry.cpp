@@ -123,7 +123,7 @@ GroundBase::GroundBase() {
   this->waterPitch = 50;
   this->waterPhase = 2;
   this->waterHeight = 1.0f;
-  this->waterType = 0;
+  this->waterType = GROUND_WATER_DEFAULT;
   this->terrain = nullptr;
   this->waterStateB = 0;
   this->loaded = 0;

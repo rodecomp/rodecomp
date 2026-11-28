@@ -50,7 +50,7 @@ bool g_serviceFlag05;
 bool g_serviceFlag06;
 
 // GLOBAL: gl_24529
-int g_serviceType = 0;
+int g_serviceType = ServiceKorea;
 
 // GLOBAL: gl_24968
 const char* g_licenceFileName = "";
@@ -287,7 +287,7 @@ void LoadEtcInfo() {
     g_loadingScreens.clear();
 
     std::vector<char*> tokens;
-    storage.LoadTokens(tokens, "etcinfo.txt", 0);
+    storage.LoadTokens(tokens, "etcinfo.txt", COMMON_OBJECT_TOKENS_HASH);
 
     for (auto token = tokens.begin(); token != tokens.end(); ++token) {
       if (std::strcmp(*token, "loadingscreen") == 0) {

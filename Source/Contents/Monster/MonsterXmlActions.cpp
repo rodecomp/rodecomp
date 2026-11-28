@@ -31,7 +31,7 @@ bool IsMonsterJob(int job) {
 // OFFSET: 0x00DFA390
 // FUNCTION: fn_23572
 __declspec(noinline) int CSession::IsAdminSubMode(int subMode) {
-  if (IsAdminAccount(this->m_aid) && subMode == 7) {
+  if (IsAdminAccount(this->m_aid) && subMode == ADMIN_SUBMODE_PRIVILEGED) {
     return 1;
   }
 
@@ -75,7 +75,7 @@ void CSession::GetMonsterSkillInfo(const char* monster, int skill, int* action, 
   std::strcpy(tableName, "loopType");
   XmlNode* loopNode = skillNode->FindChild(DecodeMessageRot(tableName));
 
-  if (g_session.IsAdminSubMode(1) && (!actionNode || !loopNode)) {
+  if (g_session.IsAdminSubMode(ADMIN_SUBMODE_MONSTER_ACTION_VALIDATION) && (!actionNode || !loopNode)) {
     *action = 0;
     *loopType = 0;
     g_windowMgr.Confirm("에러발생. 클라이언트 담당자 에게 에러 사실을 통보 하세요. 위치 - CPlayer :: GetMonsterSkillInfo", 0, true, false, 0, "메시지", 280, 120, 0);

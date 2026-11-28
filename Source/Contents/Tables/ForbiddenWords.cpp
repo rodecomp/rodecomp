@@ -52,7 +52,7 @@ namespace {
 // FUNCTION: fn_18064
 bool ForbiddenWords::Load(const char* name) {
   std::vector<char*> tokens;
-  const bool loaded = g_forbiddenWordsObject.LoadTokens(tokens, name, 1);
+  const bool loaded = g_forbiddenWordsObject.LoadTokens(tokens, name, COMMON_OBJECT_TOKENS_HASH_OR_LINE);
 
   for (std::vector<char*>::iterator it = tokens.begin(); it != tokens.end(); ++it) {
     char* token = *it;

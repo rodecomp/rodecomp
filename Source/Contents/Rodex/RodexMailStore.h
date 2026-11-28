@@ -9,6 +9,7 @@
 #include <string>
 
 #include "Contents/Items/ItemInfo.h"
+#include "Network/Packets/NoticeEnums.h"
 
 #pragma pack(push, 1)
 struct RodexMailItem {
@@ -59,7 +60,7 @@ public:
     this->m_mails2.clear();
     this->currentMailIdLow = 0;
     this->currentMailIdHigh = 0;
-    this->inboxType = false;
+    this->inboxType = MAIL_INBOX_NORMAL;
     this->dailySendCount = 0;
     this->unreadCount = 0;
     this->isPageComplete = false;

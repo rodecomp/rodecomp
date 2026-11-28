@@ -1,6 +1,8 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_MODE_GAMEMODEENUMS_H
 #define RAGNAROK_SOURCE_CLIENT_MODE_GAMEMODEENUMS_H
 
+#include <cstdint>
+
 enum ReplayUiRecordType : int {
   REPLAY_UI_RESPONSE = 900,
   REPLAY_UI_DROP = 901,
@@ -89,6 +91,10 @@ enum MSGEFFECTTYPE : int {
   MET_LASSITUDE_EFFECT = 37,
   MET_MISFORTUNE_EFFECT = 38,
   MET_NUMBER_HEAL = 114,
+};
+
+enum QuestNotifyEffectType : std::int16_t {
+  QTYPE_NONE = 9999,
 };
 
 enum MAKE_MSG_EFFECT_TYPE : int {

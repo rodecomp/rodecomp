@@ -18,6 +18,7 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UISpriteButton.h"
@@ -292,7 +293,7 @@ void UIRoulletteWnd::OnProcess() {
     this->m_startButton->SetState(0);
   }
 
-  if (this->m_startSprite->geometry.state == 2) {
+  if (this->m_startSprite->geometry.state == BUTTON_STATE_PRESSED) {
     this->m_startSprite->SetState(3);
     this->m_startSprite->Move(-100, -100);
     this->m_startSprite->SetTooltip("");
@@ -306,7 +307,7 @@ void UIRoulletteWnd::OnProcess() {
     this->m_prizeButton->SetState(0);
   }
 
-  if (this->m_prizeSprite->geometry.state == 2) {
+  if (this->m_prizeSprite->geometry.state == BUTTON_STATE_PRESSED) {
     this->m_prizeSprite->SetState(3);
     this->m_prizeSprite->Move(-100, -100);
     this->m_prizeSprite->SetTooltip("");

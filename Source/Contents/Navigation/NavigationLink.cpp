@@ -59,7 +59,7 @@ int CNavi_Link::GetDepth() const {
 // OFFSET: 0x00B8E8F0
 // FUNCTION: fn_19497
 CNaviInfo* CNavi_Link::GetInfo() const {
-  if (this->type == 400) {
+  if (this->type == NAVIGATION_OBJECT_SCROLL) {
     return g_navigationManager.GetLinkedPlayerInfo();
   }
   return this->info;
@@ -275,17 +275,17 @@ NaviCell CNavi_Link::GetLinkedCell() const {
 // OFFSET: 0x00B90470
 // FUNCTION: fn_19510
 void CNavi_Link::SetType(int type) {
-  if (type >= 200 && type <= 206) {
+  if (type >= NAVIGATION_OBJECT_PORTAL && type <= NAVIGATION_OBJECT_UNKNOWN_206) {
     this->type = type;
   } else {
-    this->type = 200;
+    this->type = NAVIGATION_OBJECT_PORTAL;
   }
 }
 
 // OFFSET: 0x00B90490
 // FUNCTION: fn_19511
 void CNavi_Object::SetType(int type) {
-  this->type = 101;
+  this->type = NAVIGATION_OBJECT_NPC;
 }
 
 // OFFSET: 0x00B904A0

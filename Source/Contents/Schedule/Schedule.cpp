@@ -42,12 +42,12 @@ bool CSchedule::CheckTime(const std::uint64_t& now) {
 // OFFSET: 0x00BA8A20
 // FUNCTION: fn_19728
 void CSchedule::Process(const std::uint64_t& now) {
-  if (this->scheduleType == 0) {
+  if (this->scheduleType == SCHEDULE_ONCE) {
     this->active = false;
     return;
   }
 
-  if (this->scheduleType == 2) {
+  if (this->scheduleType == SCHEDULE_RANDOM_INTERVAL) {
     this->interval = static_cast<std::int64_t>(g_scheduleIntervalDistribution(g_scheduleRandomEngine)) * 1000;
   }
 

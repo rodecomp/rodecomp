@@ -1741,7 +1741,7 @@ __declspec(noinline) void CGameMode::ReceiveCharViewResult(const unsigned char* 
   case SWAP_EQUIPITEM_SUCCESS: {
     CMode* mode = g_modeMgr.currentMode;
     CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-    if (player->render.state != 0 && mode != nullptr) {
+    if (player->render.state != ST_STAND && mode != nullptr) {
       mode->SendMsg(MM_REQUEST_ACT, 3, player->proceedTargetGid, 0, 0);
     }
     return;
@@ -7966,7 +7966,7 @@ void CGameMode::ReceiveHomunculusChange(const unsigned char* packet) {
     if (g_windowMgr.homunInfoWnd) {
       g_windowMgr.homunInfoWnd->Invalidate();
     }
-    if (g_session.IsAdminSubMode(3)) {
+    if (g_session.IsAdminSubMode(ADMIN_SUBMODE_COMPANION_DEBUG)) {
       std::sprintf(text, "%d", p->data);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xF5F5F5, 0, 0, 0);
     }
@@ -7980,7 +7980,7 @@ void CGameMode::ReceiveHomunculusChange(const unsigned char* packet) {
     if (g_windowMgr.homunInfoWnd) {
       g_windowMgr.homunInfoWnd->Invalidate();
     }
-    if (g_session.IsAdminSubMode(3)) {
+    if (g_session.IsAdminSubMode(ADMIN_SUBMODE_COMPANION_DEBUG)) {
       std::sprintf(text, "Full : %d", p->data);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x1EF5F5, 0, 0, 0);
     }
@@ -8489,7 +8489,7 @@ void CGameMode::RefreshEmotionPurchaseSchedule() {
     const std::uint64_t now = current.time_since_epoch().count();
     const std::int64_t interval = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::from_time_t(expiry) - current).count();
     if (interval != 0 && interval >= 0) {
-      g_timeScheduler->AddSchedule(new CEmotionPurchaseExpireSchedule(now, interval, 1));
+      g_timeScheduler->AddSchedule(new CEmotionPurchaseExpireSchedule(now, interval, SCHEDULE_FIXED_INTERVAL));
     }
   }
   manager->RefreshCommands();
@@ -8822,7 +8822,7 @@ void CGameMode::RefreshEmotionSaleSchedule() {
     const std::uint64_t now = current.time_since_epoch().count();
     const std::int64_t interval = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::from_time_t(expiry) - current).count();
     if (interval != 0 && interval >= 0) {
-      g_timeScheduler->AddSchedule(new CEmotionSaleExpireSchedule(now, interval, 1));
+      g_timeScheduler->AddSchedule(new CEmotionSaleExpireSchedule(now, interval, SCHEDULE_FIXED_INTERVAL));
     }
   }
   manager->RefreshCommands();
@@ -10356,7 +10356,7 @@ void CGameMode::ReceiveFeedResult(const unsigned char* data) {
     }
   } else if (packet->packetType == ID_ZC_FEED_MER) {
     if (packet->result != 0) {
-      g_session.m_homunActionState = 0x1D;
+      g_session.m_homunActionState = ST_FEED;
 
       const int count = g_session.LookupClientItem(packet->itemId, 0).quantity;
       char name[260];
@@ -11455,7 +11455,7 @@ void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
     }
   }
 
-  if (!IsAdminAccount(actor->render.accountId) || g_session.IsAdminSubMode(7)) {
+  if (!IsAdminAccount(actor->render.accountId) || g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED)) {
     actor->SendMsg(nullptr, AM_CHANGE_RANK, packet->value, packet->count, 0, 0, 0, 0);
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
     if (packet->count <= 10) {
@@ -12828,7 +12828,7 @@ void CGameMode::ReceiveExpChange(const unsigned char* packet) {
   std::int64_t& jobExp = g_session.m_jobExp;
   switch (p->type) {
   case SP_BASEEXP:
-    if (g_session.IsAdminSubMode(2)) {
+    if (g_session.IsAdminSubMode(ADMIN_SUBMODE_EXP_DEBUG)) {
       char text[256];
       std::memset(text, 0, sizeof(text));
       const int raw = p->value;

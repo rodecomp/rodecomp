@@ -1335,7 +1335,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->hitTargetAid = static_cast<std::uint32_t>(b);
     break;
   case AM_MAKE_NUMBER: {
-    if ((g_session.GetSiegeMode() != 0 || g_session.GetBattleFieldMode() != 0) && g_session.IsAdminSubMode(7) == 0) {
+    if ((g_session.GetSiegeMode() != 0 || g_session.GetBattleFieldMode() != 0) && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
       break;
     }
     if (b == -29999) {
@@ -2925,7 +2925,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->render.accountId == g_session.m_aid) {
         if (on) {
           g_screenShakeDuration = 10000;
-          g_screenShakeMode = 2;
+          g_screenShakeMode = SCREEN_SHAKE_ILLUSION;
           CGameMode* gameMode = g_modeMgr.GetGameMode();
           if (gameMode) {
             const vector3d up{0.0f, -1.0f, 0.0f};
@@ -3260,7 +3260,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_DA_BLACK:
       if (this->render.accountId == g_session.m_aid) {
         g_screenShakeDuration = 1;
-        g_screenShakeMode = 1;
+        g_screenShakeMode = SCREEN_SHAKE_DARKNESS;
       }
       break;
     case EFST_MER_FLEE: {

@@ -1,12 +1,13 @@
 #include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
 
 // OFFSET: 0x00AD5290
 // FUNCTION: fn_17819
 int CSession::SetServiceFlags(int first, int second) {
   const int serviceType = g_serviceType;
-  if (serviceType == 0 || serviceType == 6 || serviceType == 0xA || serviceType == 0xC || serviceType == 2) {
+  if (serviceType == ServiceKorea || serviceType == ServiceIndonesia || serviceType == ServiceGermany || serviceType == ServiceBrazil || serviceType == ServiceJapan) {
     g_serviceFlag05 = first != 0;
     g_serviceFlag06 = second != 0;
   }

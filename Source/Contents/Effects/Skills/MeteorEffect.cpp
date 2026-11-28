@@ -1,6 +1,7 @@
 #include "Contents/Effects/Skills/SkillEffects.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Client/Mode/ModeMessage.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Camera/Camera.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -60,7 +61,7 @@ __forceinline void CMeteorEffect::CreateMeteor() {
   sprite->renderOptions |= 0x200;
   sprite->frameDelay = 4.0f;
   sprite->depthOffset = 0.00015f;
-  sprite->loopMode = 1;
+  sprite->loopMode = MT_ONETIME;
   if (this->id == EF_SU_CN_METEOR_FALL) {
     sprite->alpha = 100;
   }
@@ -98,7 +99,7 @@ __forceinline void CMeteorEffect::CreateMeteorShower() {
     sprite->renderOptions |= 0x200;
     sprite->frameDelay = 4.0f;
     sprite->depthOffset = 0.00015f;
-    sprite->loopMode = 1;
+    sprite->loopMode = MT_ONETIME;
     if (this->id == EF_SU_LUNATIC_CARROT_BEAT_METEOR_SHOWER) {
       sprite->alpha = 100;
     }

@@ -21,6 +21,11 @@
 #include <new>
 
 namespace {
+  enum AccountDataLoadType : int {
+    ACCOUNT_DATA_LOAD_WITH_PAYLOAD = 1,
+    ACCOUNT_DATA_LOAD_UNKNOWN_2 = 2,
+  };
+
   // INLINED
   const char* DefaultAccountName() {
     return OBFUSCATE_BYTES_TEXT("unknown", 0x1D6D75EDE7CD311FULL);
@@ -128,8 +133,8 @@ void CAccountLinkedUserDataMgr::CompleteLoad(
       constexpr std::array<std::uint8_t, 5> typeSourceArray = OBFUSCATE_SOURCE("Type", 0xC52FB5FBB94FF917ULL);
       const std::uint8_t (&typeSource)[5] = typeSourceArray._Elems;
       const int type = root[(OBFUSCATE_DECRYPT(0xC52FB5FBB94FF917ULL, typeSource))].asInt();
-      if (type == 1 || type == 2) {
-        if (type == 1) {
+      if (type == ACCOUNT_DATA_LOAD_WITH_PAYLOAD || type == ACCOUNT_DATA_LOAD_UNKNOWN_2) {
+        if (type == ACCOUNT_DATA_LOAD_WITH_PAYLOAD) {
           constexpr std::array<std::uint8_t, 5> whisperSourceArray = OBFUSCATE_SOURCE("data", 0x93E7A3A1F587CDC5ULL);
           const std::uint8_t (&whisperSource)[5] = whisperSourceArray._Elems;
           LoadWhisperBlockList(root[(OBFUSCATE_DECRYPT(0x93E7A3A1F587CDC5ULL, whisperSource))]);

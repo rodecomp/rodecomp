@@ -20665,7 +20665,7 @@ bool CRagEffect::OnProcess3() {
       this->render.position = this->state.parent->render.position;
       PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
     }
-    if (this->state.parent->render.state == 0 || this->state.parent->render.state == 2) {
+    if (this->state.parent->render.state == ST_STAND || this->state.parent->render.state == ST_ATTACK) {
       if (this->state.stateCnt <= 15) {
         this->state.parent->render.angle += 12.0f;
         if (this->state.parent->render.angle > 360.0f) {
@@ -21832,7 +21832,7 @@ bool CRagEffect::OnProcess3() {
       this->render.position = this->state.parent->render.position;
       PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
     }
-    if (this->state.parent->render.enabled != 0 && this->state.parent->render.state == 0) {
+    if (this->state.parent->render.enabled != 0 && this->state.parent->render.state == ST_STAND) {
       if (this->state.stateCnt <= 15) {
         this->state.parent->render.angle += 12.0f;
       } else if (this->state.stateCnt <= 30) {
@@ -21852,7 +21852,7 @@ bool CRagEffect::OnProcess3() {
       this->render.position = this->state.parent->render.position;
       PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
     }
-    if (this->state.parent->render.state == 0) {
+    if (this->state.parent->render.state == ST_STAND) {
       if (this->state.stateCnt <= 15) {
         this->state.parent->render.angle += 12.0f;
         if (this->state.parent->render.angle > 360.0f) {
@@ -23115,11 +23115,11 @@ bool CRagEffect::OnProcess3() {
     if (this->state.stateCnt == 5) {
       EffectActor* parent = this->state.parent;
       this->render.position = parent->render.position;
-      parent->render.state = 27;
+      parent->render.state = ST_A_JUMPKICK;
       this->state.parent->SetFrameSequence(96, 5, 5, 96, 5, 1, 25, 0);
     } else if (this->state.stateCnt == 35) {
-      if (this->state.parent->render.state == 27) {
-        this->state.parent->render.state = 2;
+      if (this->state.parent->render.state == ST_A_JUMPKICK) {
+        this->state.parent->render.state = ST_ATTACK;
       }
     }
     break;
@@ -24125,7 +24125,7 @@ bool CRagEffect::OnProcess() {
       if (this->state.stateCnt == 15) {
         this->render.position = this->state.parent->render.position;
         PlayEffectWaveInline(*this, "effect\\T_회피.wav");
-        this->state.parent->render.state = 37;
+        this->state.parent->render.state = ST_NINJAREADY;
         this->state.parent->SetFrameSequence(0x60, 2, 2, 0x60, 2, 1, 25, 0);
       }
       for (int index = 0; index < 30; ++index) {
@@ -25008,11 +25008,11 @@ bool CRagEffect::OnProcess() {
         PlayEffectWaveInline(*this, "effect\\T_날라차기.wav");
       }
       if (this->state.stateCnt == 5) {
-        this->state.parent->render.state = 27;
+        this->state.parent->render.state = ST_A_JUMPKICK;
         this->state.parent->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, 25, 0);
       }
-      if (this->state.stateCnt == 35 && this->state.parent->render.state == 27) {
-        this->state.parent->render.state = 2;
+      if (this->state.stateCnt == 35 && this->state.parent->render.state == ST_A_JUMPKICK) {
+        this->state.parent->render.state = ST_ATTACK;
       }
       break;
     case EF_DEVOTION:

@@ -72,7 +72,7 @@ __forceinline void UITextViewer::Activate(UITextButton* button, int id) {
         std::string name;
         name = "$$DB ";
 
-        if (type != 3) {
+        if (type != NAVIGATION_SEARCH_MOB) {
           name.clear();
         }
 

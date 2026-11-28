@@ -35,7 +35,7 @@ int g_serviceMode;
 CNavi_Object::CNavi_Object()
     : cellX(0), cellY(0) {
   this->id = -1;
-  this->type = 101;
+  this->type = NAVIGATION_OBJECT_NPC;
   this->index = 0;
   this->cellX = 0;
   this->cellY = 0;
@@ -69,7 +69,7 @@ CNavi_Object::CNavi_Object(int type, int index, const char* name, const char* ti
 // OFFSET: 0x00B8C520
 // FUNCTION: fn_19423
 CNavi_Link::CNavi_Link() : linkedCellX(0), linkedCellY(0) {
-  this->type = 200;
+  this->type = NAVIGATION_OBJECT_PORTAL;
   this->linkedInfo = nullptr;
   this->linkedCellX = 0;
   this->linkedCellY = 0;
@@ -819,7 +819,7 @@ BOOL CSession::LoadExceptionMinimapNameTable() {
   this->m_navigationForbiddenMaps.reserve(512);
 
   CCommonObject& storage = this->m_tableLoader;
-  const bool loaded = storage.LoadTokens(tokens, "ExceptionMinimapNameTable.txt", 0);
+  const bool loaded = storage.LoadTokens(tokens, "ExceptionMinimapNameTable.txt", COMMON_OBJECT_TOKENS_HASH);
 
   for (auto token = tokens.begin(); token != tokens.end(); ++token) {
     this->m_navigationForbiddenMaps.push_back(std::string(*token));

@@ -70,7 +70,7 @@ void UIEditCtrl3::PlaceLinks(const std::string& value, int y, int line, int firs
 
     std::list<UIWindow*>::iterator it;
     for (auto entry = this->links.begin(); entry != this->links.end(); entry = ++it) {
-      if (this->RemoveInvalidLink(438, entry)) {
+      if (this->RemoveInvalidLink(ID_NAVI_LINK, entry)) {
         break;
       }
 

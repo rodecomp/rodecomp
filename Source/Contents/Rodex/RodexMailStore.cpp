@@ -59,7 +59,7 @@ void RodexMailStore::Clear() {
   this->m_mails2.clear();
   this->currentMailIdLow = 0;
   this->currentMailIdHigh = 0;
-  this->inboxType = false;
+  this->inboxType = MAIL_INBOX_NORMAL;
   this->unreadCount = 0;
 }
 

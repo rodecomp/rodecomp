@@ -225,6 +225,16 @@ struct SessionTraits {
 };
 static_assert(sizeof(SessionTraits) == 0x50);
 
+enum AdminSubMode : int {
+  ADMIN_SUBMODE_MONSTER_ACTION_VALIDATION = 1,
+  ADMIN_SUBMODE_EXP_DEBUG = 2,
+  ADMIN_SUBMODE_COMPANION_DEBUG = 3,
+  ADMIN_SUBMODE_UNRESTRICTED_ZOOM = 5,
+  ADMIN_SUBMODE_ROTATE_VIEW = 6,
+  ADMIN_SUBMODE_PRIVILEGED = 7,
+  ADMIN_SUBMODE_SEE_INVISIBLE = 8,
+};
+
 class CSession {
 public:
   void IconPath(const char* id, char* output, int identified);

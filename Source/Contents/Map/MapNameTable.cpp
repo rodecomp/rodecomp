@@ -21,7 +21,7 @@
 BOOL CSession::LoadMapNameTable() {
   std::vector<char*> tokens;
   CCommonObject& storage = this->m_tableLoader;
-  const bool loaded = storage.LoadTokens(tokens, OBFUSCATE_TEXT("mapNameTable.txt", 0x17FB0F6BFF3BE93FULL), 0);
+  const bool loaded = storage.LoadTokens(tokens, OBFUSCATE_TEXT("mapNameTable.txt", 0x17FB0F6BFF3BE93FULL), COMMON_OBJECT_TOKENS_HASH);
 
   for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
     CMapInfoMgr* const mapInfoMgr = g_mapInfoMgr;

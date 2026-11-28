@@ -680,7 +680,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
   char text[256];
   const int job = pick->job;
   if ((job >= JT_WARPNPC && job < JT_MON_BEGIN) || g_session.IsMonsterClass(job) || g_session.IsCompanionJob(job) ||
-      pick->kind == 4) {
+      pick->kind == ACTOR_PICK_COMPANION) {
     CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
     if (actor != nullptr) {
       if (g_session.IsHomunAid(actor->render.accountId)) {

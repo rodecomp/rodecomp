@@ -84,7 +84,7 @@ void UIMiniMapWnd::AddTownMarks() {
       break;
     }
 
-    if (info.type == 8) {
+    if (info.type == TOWN_INFO_WARP) {
       const int y = this->MapToWindowY(static_cast<float>(info.y), 6);
       const int x = this->MapToWindowX(static_cast<float>(info.x), 6);
       this->marks[2].push_back(MiniMapMark{x, y});
