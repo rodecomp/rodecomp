@@ -97,6 +97,7 @@ void luaA_pushobject (lua_State *L, const TValue *o) {
 
 
 // OFFSET: 0x00522B10
+// FUNCTION: fn_01141
 LUA_API int lua_checkstack (lua_State *L, int size) {
   int res = 1;
   lua_lock(L);
@@ -930,6 +931,7 @@ struct CCallS {  /* data to `f_Ccall' */
 
 
 // OFFSET: 0x00522930
+// FUNCTION: fn_01135
 static void f_Ccall (lua_State *L, void *ud) {
   struct CCallS *c = cast(struct CCallS *, ud);
   Closure *cl;
@@ -1091,6 +1093,7 @@ LUA_API int lua_next (lua_State *L, int idx) {
 
 
 // OFFSET: 0x00522B80
+// FUNCTION: fn_01142
 LUA_API void lua_concat (lua_State *L, int n) {
   lua_lock(L);
   api_checknelems(L, n);
