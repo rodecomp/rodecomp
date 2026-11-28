@@ -104,6 +104,7 @@ static int math_fmod (lua_State *L) {
 }
 
 // OFFSET: 0x00530FC0
+// FUNCTION: fn_01482
 static int math_modf (lua_State *L) {
   double ip;
   double fp = modf(luaL_checknumber(L, 1), &ip);
@@ -120,6 +121,7 @@ static int math_sqrt (lua_State *L) {
 }
 
 // OFFSET: 0x00531070
+// FUNCTION: fn_01484
 static int math_pow (lua_State *L) {
   lua_pushnumber(L, pow(luaL_checknumber(L, 1), luaL_checknumber(L, 2)));
   return 1;
@@ -141,18 +143,21 @@ static int math_exp (lua_State *L) {
 }
 
 // OFFSET: 0x00531180
+// FUNCTION: fn_01488
 static int math_deg (lua_State *L) {
   lua_pushnumber(L, luaL_checknumber(L, 1)/RADIANS_PER_DEGREE);
   return 1;
 }
 
 // OFFSET: 0x005311B0
+// FUNCTION: fn_01489
 static int math_rad (lua_State *L) {
   lua_pushnumber(L, luaL_checknumber(L, 1)*RADIANS_PER_DEGREE);
   return 1;
 }
 
 // OFFSET: 0x005311E0
+// FUNCTION: fn_01490
 static int math_frexp (lua_State *L) {
   int e;
   lua_pushnumber(L, frexp(luaL_checknumber(L, 1), &e));
@@ -161,6 +166,7 @@ static int math_frexp (lua_State *L) {
 }
 
 // OFFSET: 0x00531220
+// FUNCTION: fn_01491
 static int math_ldexp (lua_State *L) {
   lua_pushnumber(L, ldexp(luaL_checknumber(L, 1), luaL_checkint(L, 2)));
   return 1;
@@ -169,6 +175,7 @@ static int math_ldexp (lua_State *L) {
 
 
 // OFFSET: 0x00531260
+// FUNCTION: fn_01492
 static int math_min (lua_State *L) {
   int n = lua_gettop(L);  /* number of arguments */
   lua_Number dmin = luaL_checknumber(L, 1);
@@ -184,6 +191,7 @@ static int math_min (lua_State *L) {
 
 
 // OFFSET: 0x005312E0
+// FUNCTION: fn_01493
 static int math_max (lua_State *L) {
   int n = lua_gettop(L);  /* number of arguments */
   lua_Number dmax = luaL_checknumber(L, 1);
@@ -199,6 +207,7 @@ static int math_max (lua_State *L) {
 
 
 // OFFSET: 0x00531360
+// FUNCTION: fn_01494
 static int math_random (lua_State *L) {
   /* the `%' avoids the (rare) case of r==1, and is needed also because on
      some systems (SunOS!) `rand()' may return a value larger than RAND_MAX */
@@ -228,6 +237,7 @@ static int math_random (lua_State *L) {
 
 
 // OFFSET: 0x005314B0
+// FUNCTION: fn_01495
 static int math_randomseed (lua_State *L) {
   srand(luaL_checkint(L, 1));
   return 0;
@@ -271,6 +281,7 @@ static const luaL_Reg mathlib[] = {
 ** Open math library
 */
 // OFFSET: 0x005314D0
+// FUNCTION: fn_01496
 LUALIB_API int luaopen_math (lua_State *L) {
   luaL_register(L, LUA_MATHLIBNAME, mathlib);
   lua_pushnumber(L, PI);
