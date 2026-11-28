@@ -266,6 +266,8 @@ translate_gamma_flags(png_structrp png_ptr, png_fixed_point output_gamma,
 }
 
 #  ifdef PNG_FLOATING_POINT_SUPPORTED
+// OFFSET: 0x00E75430
+// FUNCTION: fn_25196
 static png_fixed_point
 convert_gamma_value(png_structrp png_ptr, double output_gamma)
 {
