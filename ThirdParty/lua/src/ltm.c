@@ -62,6 +62,8 @@ const TValue *luaT_gettm (Table *events, TMS event, TString *ename) {
 }
 
 
+// OFFSET: 0x00539DD0
+// FUNCTION: fn_01642
 const TValue *luaT_gettmbyobj (lua_State *L, const TValue *o, TMS event) {
   Table *mt;
   switch (ttype(o)) {
