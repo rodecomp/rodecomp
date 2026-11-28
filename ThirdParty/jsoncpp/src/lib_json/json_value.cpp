@@ -439,6 +439,8 @@ Value::Value( bool value )
 }
 
 
+// OFFSET: 0x006DFFB0
+// FUNCTION: fn_06672
 Value::Value( const Value &other )
    : type_( other.type_ )
    , comments_( 0 )
@@ -651,6 +653,8 @@ Value::operator >( const Value &other ) const
    return other < *this;
 }
 
+// OFFSET: 0x006E0DA0
+// FUNCTION: fn_06690
 bool 
 Value::operator ==( const Value &other ) const
 {
@@ -1249,6 +1253,8 @@ Value::isMember( const CppTL::ConstString &key ) const
 }
 #endif
 
+// OFFSET: 0x006E2D00
+// FUNCTION: fn_06737
 Value::Members 
 Value::getMemberNames() const
 {
