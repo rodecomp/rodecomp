@@ -653,7 +653,8 @@ static void luaK_goiffalse (FuncState *fs, expdesc *e) {
 }
 
 
-static void codenot (FuncState *fs, expdesc *e) {
+// INLINED
+static __forceinline void codenot (FuncState *fs, expdesc *e) {
   luaK_dischargevars(fs, e);
   switch (e->k) {
     case VNIL: case VFALSE: {
@@ -724,7 +725,7 @@ static int constfolding (OpCode op, expdesc *e1, expdesc *e2) {
 
 // OFFSET: 0x00526830
 // FUNCTION: fn_01280
-__declspec(noinline) void codearith (FuncState *fs, OpCode op, expdesc *e1, expdesc *e2) {
+void codearith (FuncState *fs, OpCode op, expdesc *e1, expdesc *e2) {
   if (constfolding(op, e1, e2))
     return;
   else {
@@ -761,6 +762,7 @@ __declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc 
   e1->k = VJMP;
 }
 
+#pragma optimize("s", on)
 // OFFSET: 0x00528D10
 // FUNCTION: fn_01310
 void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
@@ -782,6 +784,7 @@ void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
     default: lua_assert(0);
   }
 }
+#pragma optimize("", on)
 
 
 void luaK_infix (FuncState *fs, BinOpr op, expdesc *v) {
