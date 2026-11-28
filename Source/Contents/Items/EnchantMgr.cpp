@@ -129,17 +129,17 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
       return;
     }
 
-    if (ID_CZ_REQUEST_RESET_ENCHANT == this->m_request.packetType) {
+    if (ID_CZ_REQUEST_RESET_ENCHANT != this->m_request.packetType) {
+      if (static_cast<uint16_t>(this->m_request.slot) > 3) {
+        return;
+      }
+      item.cards[this->m_request.slot] = itemId;
+    } else {
       for (const int slot : enchant->second.slots) {
         if (static_cast<uint32_t>(slot) < 4) {
           item.cards[slot] = 0;
         }
       }
-    } else {
-      if (static_cast<uint16_t>(this->m_request.slot) > 3) {
-        return;
-      }
-      item.cards[this->m_request.slot] = itemId;
     }
 
     g_session.UpdateInventoryItem(item, 1);
