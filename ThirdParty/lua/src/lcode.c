@@ -146,6 +146,11 @@ static int patchtestreg (FuncState *fs, int node, int reg) {
 
 
 // OFFSET: 0x005294D0
+// FUNCTION: fn_01322
+__declspec(noinline) void removevalues (FuncState *fs, int list) {
+  for (; list != NO_JUMP; list = getjump(fs, list))
+    patchtestreg(fs, list, NO_REG);
+}
 
 
 // OFFSET: 0x00529390
