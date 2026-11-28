@@ -5100,6 +5100,7 @@ void UISkillListWnd::UpdateScrollBar() {
 
 // OFFSET: 0x0098A3F0
 // FUNCTION: fn_13414
+// VIRTUALIZED: 2022-03-31 0x00616130
 void UIMerchantShopMakeWnd::UpdateLayout() {
   if (!this->scrollBar) {
     return;
