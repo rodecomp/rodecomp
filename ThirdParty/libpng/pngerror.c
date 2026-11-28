@@ -682,6 +682,8 @@ png_set_longjmp_fn(png_structrp png_ptr, png_longjmp_ptr longjmp_fn,
    return png_ptr->jmp_buf_ptr;
 }
 
+// OFFSET: 0x00E75000
+// FUNCTION: fn_25185
 void /* PRIVATE */
 png_free_jmpbuf(png_structrp png_ptr)
 {
@@ -941,9 +943,10 @@ png_safe_error),(png_structp png_nonconst_ptr, png_const_charp error_message),
 }
 
 #ifdef PNG_WARNINGS_SUPPORTED
-// OFFSET: 0x00E751D0
 #endif
 
+// OFFSET: 0x00E75140
+// FUNCTION: fn_25188
 int
 png_safe_execute(png_imagep image_in, int (*function)(png_voidp), png_voidp arg)
 {
