@@ -406,6 +406,8 @@ void ZLIB_INTERNAL _tr_init(s)
 /* ===========================================================================
  * Initialize a new block.
  */
+// OFFSET: 0x00E6AE40
+// FUNCTION: fn_24979
 local void init_block(s)
     deflate_state *s;
 {
@@ -450,6 +452,8 @@ local void init_block(s)
  * when the heap property is re-established (each father smaller than its
  * two sons).
  */
+// OFFSET: 0x00E6AED0
+// FUNCTION: fn_24980
 local void pqdownheap(s, tree, k)
     deflate_state *s;
     ct_data *tree;  /* the tree to restore */
@@ -485,6 +489,8 @@ local void pqdownheap(s, tree, k)
  *     The length opt_len is updated; static_len is also updated if stree is
  *     not null.
  */
+// OFFSET: 0x00E6AC40
+// FUNCTION: fn_24978
 local void gen_bitlen(s, desc)
     deflate_state *s;
     tree_desc *desc;    /* the tree descriptor */
@@ -614,6 +620,8 @@ local void gen_codes(tree, max_code, bl_count)
  *     and corresponding code. The length opt_len is updated; static_len is
  *     also updated if stree is not null. The field max_code is set.
  */
+// OFFSET: 0x00E6A580
+// FUNCTION: fn_24976
 local void build_tree(s, desc)
     deflate_state *s;
     tree_desc *desc; /* the tree descriptor */
@@ -702,6 +710,8 @@ local void build_tree(s, desc)
  * Scan a literal or distance tree to determine the frequencies of the codes
  * in the bit length tree.
  */
+// OFFSET: 0x00E6AFC0
+// FUNCTION: fn_24981
 local void scan_tree(s, tree, max_code)
     deflate_state *s;
     ct_data *tree;   /* the tree to be scanned */
@@ -747,6 +757,8 @@ local void scan_tree(s, tree, max_code)
  * Send a literal or distance tree in compressed form, using the codes in
  * bl_tree.
  */
+// OFFSET: 0x00E6B330
+// FUNCTION: fn_24983
 local void send_tree(s, tree, max_code)
     deflate_state *s;
     ct_data *tree; /* the tree to be scanned */
@@ -833,6 +845,8 @@ local int build_bl_tree(s)
  * lengths of the bit length codes, the literal tree and the distance tree.
  * IN assertion: lcodes >= 257, dcodes >= 1, blcodes >= 4.
  */
+// OFFSET: 0x00E6B0C0
+// FUNCTION: fn_24982
 local void send_all_trees(s, lcodes, dcodes, blcodes)
     deflate_state *s;
     int lcodes, dcodes, blcodes; /* number of codes for each tree */
@@ -862,6 +876,8 @@ local void send_all_trees(s, lcodes, dcodes, blcodes)
 /* ===========================================================================
  * Send a stored block
  */
+// OFFSET: 0x00E6A2E0
+// FUNCTION: fn_24973
 void ZLIB_INTERNAL _tr_stored_block(s, buf, stored_len, last)
     deflate_state *s;
     charf *buf;       /* input block */
@@ -1047,6 +1063,8 @@ int ZLIB_INTERNAL _tr_tally(s, dist, lc)
 /* ===========================================================================
  * Send the block data compressed using the given Huffman trees
  */
+// OFFSET: 0x00E6A820
+// FUNCTION: fn_24977
 local void compress_block(s, ltree, dtree)
     deflate_state *s;
     const ct_data *ltree; /* literal tree */
@@ -1156,6 +1174,8 @@ local unsigned bi_reverse(code, len)
 /* ===========================================================================
  * Flush the bit buffer, keeping at most 7 bits in it.
  */
+// OFFSET: 0x00E6A4A0
+// FUNCTION: fn_24974
 local void bi_flush(s)
     deflate_state *s;
 {
@@ -1173,6 +1193,8 @@ local void bi_flush(s)
 /* ===========================================================================
  * Flush the bit buffer and align the output on a byte boundary
  */
+// OFFSET: 0x00E6A520
+// FUNCTION: fn_24975
 local void bi_windup(s)
     deflate_state *s;
 {
