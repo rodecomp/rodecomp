@@ -637,6 +637,7 @@ unsigned copy;
  */
 
 // OFFSET: 0x00E67850
+// FUNCTION: fn_24960
 int ZEXPORT inflate(strm, flush)
 z_streamp strm;
 int flush;
