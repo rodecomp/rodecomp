@@ -71,6 +71,10 @@ int luaK_jump (FuncState *fs) {
 
 
 // OFFSET: 0x00528F50
+// FUNCTION: fn_01312
+void luaK_ret (FuncState *fs, int first, int nret) {
+  luaK_codeABC(fs, OP_RETURN, first, nret+1, 0);
+}
 
 
 // OFFSET: 0x00526B20
@@ -142,9 +146,23 @@ static void dischargejpc (FuncState *fs) {
 
 
 // OFFSET: 0x00527A80
+// FUNCTION: fn_01307
+void luaK_patchlist (FuncState *fs, int list, int target) {
+  if (target == fs->pc)
+    luaK_patchtohere(fs, list);
+  else {
+    lua_assert(target < fs->pc);
+    patchlistaux(fs, list, target, NO_REG, target);
+  }
+}
 
 
 // OFFSET: 0x00527AC0
+// FUNCTION: fn_01308
+void luaK_patchtohere (FuncState *fs, int list) {
+  luaK_getlabel(fs);
+  luaK_concat(fs, &fs->jpc, list);
+}
 
 
 // OFFSET: 0x005271E0
@@ -176,6 +194,11 @@ void luaK_checkstack (FuncState *fs, int n) {
 
 
 // OFFSET: 0x00528F10
+// FUNCTION: fn_01311
+void luaK_reserveregs (FuncState *fs, int n) {
+  luaK_checkstack(fs, n);
+  fs->freereg += n;
+}
 
 
 static void freereg (FuncState *fs, int reg) {
@@ -201,6 +224,12 @@ static void freeexp (FuncState *fs, expdesc *e) {
 
 
 // OFFSET: 0x00527A50
+// FUNCTION: fn_01306
+int luaK_numberK (FuncState *fs, lua_Number r) {
+  TValue o;
+  setnvalue(&o, r);
+  return addk(fs, &o, &o);
+}
 
 
 static int boolK (FuncState *fs, int b) {
@@ -220,9 +249,31 @@ static int nilK (FuncState *fs) {
 
 
 // OFFSET: 0x00529160
+// FUNCTION: fn_01316
+void luaK_setreturns (FuncState *fs, expdesc *e, int nresults) {
+  if (e->k == VCALL) {  /* expression is an open function call? */
+    SETARG_C(getcode(fs, e), nresults+1);
+  }
+  else if (e->k == VVARARG) {
+    SETARG_B(getcode(fs, e), nresults+1);
+    SETARG_A(getcode(fs, e), fs->freereg);
+    luaK_reserveregs(fs, 1);
+  }
+}
 
 
 // OFFSET: 0x00529100
+// FUNCTION: fn_01315
+void luaK_setoneret (FuncState *fs, expdesc *e) {
+  if (e->k == VCALL) {  /* expression is an open function call? */
+    e->k = VNONRELOC;
+    e->u.s.info = GETARG_A(getcode(fs, e));
+  }
+  else if (e->k == VVARARG) {
+    SETARG_B(getcode(fs, e), 2);
+    e->k = VRELOCABLE;  /* can relocate its simple result */
+  }
+}
 
 
 // OFFSET: 0x00527270
@@ -390,6 +441,18 @@ int luaK_exp2RK (FuncState *fs, expdesc *e) {
 
 
 // OFFSET: 0x00528F80
+// FUNCTION: fn_01313
+void luaK_self (FuncState *fs, expdesc *e, expdesc *key) {
+  int func;
+  luaK_exp2anyreg(fs, e);
+  freeexp(fs, e);
+  func = fs->freereg;
+  luaK_reserveregs(fs, 2);
+  luaK_codeABC(fs, OP_SELF, func, e->u.s.info, luaK_exp2RK(fs, key));
+  freeexp(fs, key);
+  e->u.s.info = func;
+  e->k = VNONRELOC;
+}
 
 
 // OFFSET: 0x00526F40
@@ -624,4 +687,17 @@ int luaK_codeABx (FuncState *fs, OpCode o, int a, unsigned int bc) {
 
 
 // OFFSET: 0x00529070
+// FUNCTION: fn_01314
+void luaK_setlist (FuncState *fs, int base, int nelems, int tostore) {
+  int c =  (nelems - 1)/LFIELDS_PER_FLUSH + 1;
+  int b = (tostore == LUA_MULTRET) ? 0 : tostore;
+  lua_assert(tostore != 0);
+  if (c <= MAXARG_C)
+    luaK_codeABC(fs, OP_SETLIST, base, b, c);
+  else {
+    luaK_codeABC(fs, OP_SETLIST, base, b, 0);
+    luaK_code(fs, cast(Instruction, c), fs->ls->lastline);
+  }
+  fs->freereg = base + 1;  /* free registers with list values */
+}
 
