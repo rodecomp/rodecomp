@@ -192,6 +192,8 @@ static void removevars (LexState *ls, int tolevel) {
 }
 
 
+// OFFSET: 0x00534760
+// FUNCTION: fn_01556
 static int indexupvalue (FuncState *fs, TString *name, expdesc *v) {
   int i;
   Proto *f = fs->f;
@@ -723,6 +725,8 @@ static void prefixexp (LexState *ls, expdesc *v) {
 }
 
 
+// OFFSET: 0x00534B60
+// FUNCTION: fn_01560
 static void primaryexp (LexState *ls, expdesc *v) {
   /* primaryexp ->
         prefixexp { `.' NAME | `[' exp `]' | `:' NAME funcargs | funcargs } */
@@ -861,6 +865,8 @@ static const struct {
 ** subexpr -> (simpleexp | unop subexpr) { binop subexpr }
 ** where `binop' is any binary operator with a priority higher than `limit'
 */
+// OFFSET: 0x00535960
+// FUNCTION: fn_01567
 static BinOpr subexpr (LexState *ls, expdesc *v, unsigned int limit) {
   BinOpr op;
   UnOpr uop;
@@ -1049,6 +1055,8 @@ static void whilestat (LexState *ls, int line) {
 }
 
 
+// OFFSET: 0x00534F40
+// FUNCTION: fn_01563
 static void repeatstat (LexState *ls, int line) {
   /* repeatstat -> REPEAT block UNTIL cond */
   int condexit;
@@ -1188,6 +1196,8 @@ static int test_then_block (LexState *ls) {
 }
 
 
+// OFFSET: 0x00534570
+// FUNCTION: fn_01555
 static void ifstat (LexState *ls, int line) {
   /* ifstat -> IF cond THEN block {ELSEIF cond THEN block} [ELSE block] END */
   FuncState *fs = ls->fs;
