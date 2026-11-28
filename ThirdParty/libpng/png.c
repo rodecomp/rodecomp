@@ -1082,6 +1082,8 @@ png_zstream_error(png_structrp png_ptr, int ret)
 
 /* Added at libpng version 1.2.34 and 1.4.0 (moved from pngset.c) */
 #ifdef PNG_GAMMA_SUPPORTED /* always set if COLORSPACE */
+// OFFSET: 0x00E6E360
+// FUNCTION: fn_25088
 static int
 png_colorspace_check_gamma(png_const_structrp png_ptr,
     png_colorspacerp colorspace, png_fixed_point gAMA, int from)
@@ -1610,6 +1612,8 @@ png_XYZ_normalize(png_XYZ *XYZ)
    return 0;
 }
 
+// OFFSET: 0x00E6E440
+// FUNCTION: fn_25090
 static int
 png_colorspace_endpoints_match(const png_xy *xy1, const png_xy *xy2, int delta)
 {
@@ -1636,6 +1640,8 @@ png_colorspace_endpoints_match(const png_xy *xy1, const png_xy *xy2, int delta)
  * check is to round-trip xy -> XYZ -> xy and then check that the result is
  * within a small percentage of the original.
  */
+// OFFSET: 0x00E6E3F0
+// FUNCTION: fn_25089
 static int
 png_colorspace_check_xy(png_XYZ *XYZ, const png_xy *xy)
 {
@@ -1662,6 +1668,8 @@ png_colorspace_check_xy(png_XYZ *XYZ, const png_xy *xy)
 /* This is the check going the other way.  The XYZ is modified to normalize it
  * (another side-effect) and the xy chromaticities are returned.
  */
+// OFFSET: 0x00E6E310
+// FUNCTION: fn_25087
 static int
 png_colorspace_check_XYZ(png_xy *xy, png_XYZ *XYZ)
 {
@@ -2470,6 +2478,8 @@ png_icc_set_sRGB(png_const_structrp png_ptr,
 #endif /* PNG_sRGB_PROFILE_CHECKS >= 0 */
 #endif /* sRGB */
 
+// OFFSET: 0x00E6E520
+// FUNCTION: fn_25091
 int /* PRIVATE */
 png_colorspace_set_ICC(png_const_structrp png_ptr, png_colorspacerp colorspace,
     png_const_charp name, png_uint_32 profile_length, png_const_bytep profile,
