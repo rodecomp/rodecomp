@@ -734,6 +734,8 @@ png_do_check_palette_indexes(png_structrp png_ptr, png_row_infop row_info)
 #if defined(PNG_READ_USER_TRANSFORM_SUPPORTED) || \
     defined(PNG_WRITE_USER_TRANSFORM_SUPPORTED)
 #ifdef PNG_USER_TRANSFORM_PTR_SUPPORTED
+// OFFSET: 0x00E7ABA0
+// FUNCTION: fn_47579
 void PNGAPI
 png_set_user_transform_info(png_structrp png_ptr, png_voidp
    user_transform_ptr, int user_transform_depth, int user_transform_channels)
