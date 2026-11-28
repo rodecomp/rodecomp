@@ -880,8 +880,8 @@ void CGameMode::RefreshMiniMapTooltips() {
     return;
   }
 
-  g_miniMapTooltipId = this->miniMapTooltipId;
   std::sprintf(g_miniMapTooltipText, this->miniMapTooltipText.c_str());
+  g_miniMapTooltipId = this->miniMapTooltipId;
   if (this->miniMapTooltipText.size() == 0) {
     return;
   }
@@ -891,8 +891,8 @@ void CGameMode::RefreshMiniMapTooltips() {
     if (this->miniMapTooltipWindows.find(windowId) == this->miniMapTooltipWindows.end()) {
       window = g_windowMgr.EnsureWindow(windowId);
       MiniMapTooltip tooltip{};
-      tooltip.text = this->miniMapTooltipText;
       tooltip.windowId = windowId;
+      tooltip.text = this->miniMapTooltipText;
       this->miniMapTooltipWindows.insert({windowId, tooltip});
       break;
     }
