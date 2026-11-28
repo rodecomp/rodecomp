@@ -29,6 +29,8 @@
  * to write more than 64K on a 16-bit machine.
  */
 
+// OFFSET: 0x00E87570
+// FUNCTION: fn_25433
 void /* PRIVATE */
 png_write_data(png_structrp png_ptr, png_const_bytep data, size_t length)
 {
@@ -67,6 +69,8 @@ png_default_write_data(png_structp png_ptr, png_bytep data, size_t length)
  * writing in any buffers.
  */
 #ifdef PNG_WRITE_FLUSH_SUPPORTED
+// OFFSET: 0x00E87500
+// FUNCTION: fn_25431
 void /* PRIVATE */
 png_flush(png_structrp png_ptr)
 {
