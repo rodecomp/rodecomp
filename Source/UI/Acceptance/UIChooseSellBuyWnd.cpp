@@ -2174,7 +2174,6 @@ void UIMenuWnd::OnMouseHover(int x, int y) {
 
 // OFFSET: 0x008D99D0
 // FUNCTION: fn_12134
-// VIRTUALIZED: 2022-03-31 0x0057F700
 int UIMenuWnd::ItemAt(int x, int y) {
   if (x < 0 || x >= this->geometry.width || y < 0 || y >= this->geometry.height) {
     return -1;

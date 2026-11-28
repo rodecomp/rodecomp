@@ -745,7 +745,6 @@ void UIComboBox::Refresh() {
 
 // OFFSET: 0x00896FA0
 // FUNCTION: fn_11523
-// VIRTUALIZED: 2022-03-31 0x00563E60
 void UITabControl::RecalculateWidths() {
   if (this->uniformWidths) {
     int widest = 0;

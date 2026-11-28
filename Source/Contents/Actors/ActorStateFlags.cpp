@@ -98,7 +98,6 @@ bool IsRidingWarg(std::uint32_t flags) {
 
 // OFFSET: 0x00DF9720
 // FUNCTION: fn_23525
-// VIRTUALIZED: 2022-03-31 0x008677D0
 bool IsHidingChanged(std::uint32_t previous, std::uint32_t current) {
   return ((previous >> 1) ^ (current >> 1)) & 1;
 }

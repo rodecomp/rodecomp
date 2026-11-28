@@ -1810,7 +1810,6 @@ void CGameMode::ReceiveMacroBlackListResult(int result) {
 
 // OFFSET: 0x00D6E520
 // FUNCTION: fn_22101
-// VIRTUALIZED: 2022-03-31 0x007FA960
 void CGameMode::ReceiveMacroDetectorResult(int result) {
   switch (result) {
   case MCD_TIMEOUT:
