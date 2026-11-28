@@ -106,6 +106,8 @@ png_set_crc_action(png_structrp png_ptr, int crit_action, int ancil_action)
  * to have been read in all cases; the need_IHDR parameter allows for this
  * check too.
  */
+// OFFSET: 0x00E79570
+// FUNCTION: fn_25219
 static int
 png_rtran_ok(png_structrp png_ptr, int need_IHDR)
 {
@@ -133,6 +135,8 @@ png_rtran_ok(png_structrp png_ptr, int need_IHDR)
 
 #ifdef PNG_READ_BACKGROUND_SUPPORTED
 /* Handle alpha and tRNS via a background color */
+// OFFSET: 0x00E79770
+// FUNCTION: fn_25221
 void PNGFAPI
 png_set_background_fixed(png_structrp png_ptr,
     png_const_color_16p background_color, int background_gamma_code,
@@ -227,6 +231,8 @@ png_set_strip_alpha(png_structrp png_ptr)
 #endif
 
 #if defined(PNG_READ_ALPHA_MODE_SUPPORTED) || defined(PNG_READ_GAMMA_SUPPORTED)
+// OFFSET: 0x00E7A380
+// FUNCTION: fn_25233
 static png_fixed_point
 translate_gamma_flags(png_structrp png_ptr, png_fixed_point output_gamma,
     int is_screen)
@@ -293,6 +299,8 @@ convert_gamma_value(png_structrp png_ptr, double output_gamma)
 #endif /* READ_ALPHA_MODE || READ_GAMMA */
 
 #ifdef PNG_READ_ALPHA_MODE_SUPPORTED
+// OFFSET: 0x00E79600
+// FUNCTION: fn_25220
 void PNGFAPI
 png_set_alpha_mode_fixed(png_structrp png_ptr, int mode,
     png_fixed_point output_gamma)
@@ -826,6 +834,8 @@ png_set_quantize(png_structrp png_ptr, png_colorp palette,
 #endif /* READ_QUANTIZE */
 
 #ifdef PNG_READ_GAMMA_SUPPORTED
+// OFFSET: 0x00E79970
+// FUNCTION: fn_25225
 void PNGFAPI
 png_set_gamma_fixed(png_structrp png_ptr, png_fixed_point scrn_gamma,
     png_fixed_point file_gamma)
@@ -988,6 +998,8 @@ png_set_gray_to_rgb(png_structrp png_ptr)
 #endif
 
 #ifdef PNG_READ_RGB_TO_GRAY_SUPPORTED
+// OFFSET: 0x00E7A200
+// FUNCTION: fn_25228
 void PNGFAPI
 png_set_rgb_to_gray_fixed(png_structrp png_ptr, int error_action,
     png_fixed_point red, png_fixed_point green)
@@ -1228,6 +1240,8 @@ png_init_palette_transformations(png_structrp png_ptr)
 #endif /* READ_EXPAND && READ_BACKGROUND */
 }
 
+// OFFSET: 0x00E792A0
+// FUNCTION: fn_25217
 static void /* PRIVATE */
 png_init_rgb_transformations(png_structrp png_ptr)
 {
@@ -2174,6 +2188,8 @@ defined(PNG_READ_USER_TRANSFORM_SUPPORTED)
  * the numbers 0 or 1.  If you would rather they contain 0 and 255, use
  * png_do_shift() after this.
  */
+// OFFSET: 0x00E78290
+// FUNCTION: fn_25212
 static void
 png_do_unpack(png_row_infop row_info, png_bytep row)
 {
@@ -2411,6 +2427,8 @@ png_do_unshift(png_row_infop row_info, png_bytep row,
 
 #ifdef PNG_READ_SCALE_16_TO_8_SUPPORTED
 /* Scale rows of bit depth 16 down to 8 accurately */
+// OFFSET: 0x00E78230
+// FUNCTION: fn_25211
 static void
 png_do_scale_16_to_8(png_row_infop row_info, png_bytep row)
 {
@@ -2497,6 +2515,8 @@ png_do_chop(png_row_infop row_info, png_bytep row)
 #endif
 
 #ifdef PNG_READ_SWAP_ALPHA_SUPPORTED
+// OFFSET: 0x00E778D0
+// FUNCTION: fn_25208
 static void
 png_do_read_swap_alpha(png_row_infop row_info, png_bytep row)
 {
@@ -2593,6 +2613,8 @@ png_do_read_swap_alpha(png_row_infop row_info, png_bytep row)
 #endif
 
 #ifdef PNG_READ_INVERT_ALPHA_SUPPORTED
+// OFFSET: 0x00E77830
+// FUNCTION: fn_25207
 static void
 png_do_read_invert_alpha(png_row_infop row_info, png_bytep row)
 {
@@ -2882,6 +2904,8 @@ png_do_read_filler(png_row_infop row_info, png_bytep row,
 
 #ifdef PNG_READ_GRAY_TO_RGB_SUPPORTED
 /* Expand grayscale files to RGB, with or without alpha */
+// OFFSET: 0x00E77250
+// FUNCTION: fn_25204
 static void
 png_do_gray_to_rgb(png_row_infop row_info, png_bytep row)
 {
@@ -3021,6 +3045,8 @@ png_do_gray_to_rgb(png_row_infop row_info, png_bytep row)
  *  calculated to make the sum 32768.  This will result in different rounding
  *  to that used above.
  */
+// OFFSET: 0x00E77E20
+// FUNCTION: fn_25210
 static int
 png_do_rgb_to_gray(png_structrp png_ptr, png_row_infop row_info, png_bytep row)
 {
@@ -4231,6 +4257,8 @@ png_do_encode_alpha(png_row_infop row_info, png_bytep row, png_structrp png_ptr)
 /* Expands a palette row to an RGB or RGBA row depending
  * upon whether you supply trans and num_trans.
  */
+// OFFSET: 0x00E76BE0
+// FUNCTION: fn_25202
 static void
 png_do_expand_palette(png_structrp png_ptr, png_row_infop row_info,
     png_bytep row, png_const_colorp palette, png_const_bytep trans_alpha,
@@ -4631,6 +4659,8 @@ png_do_expand(png_row_infop row_info, png_bytep row,
 /* If the bit depth is 8 and the color type is not a palette type expand the
  * whole row to 16 bits.  Has no effect otherwise.
  */
+// OFFSET: 0x00E76B90
+// FUNCTION: fn_25201
 static void
 png_do_expand_16(png_row_infop row_info, png_bytep row)
 {
@@ -4661,6 +4691,8 @@ png_do_expand_16(png_row_infop row_info, png_bytep row)
 #endif
 
 #ifdef PNG_READ_QUANTIZE_SUPPORTED
+// OFFSET: 0x00E77410
+// FUNCTION: fn_25205
 static void
 png_do_quantize(png_row_infop row_info, png_bytep row,
     png_const_bytep palette_lookup, png_const_bytep quantize_lookup)
