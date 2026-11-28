@@ -548,6 +548,8 @@ local void braid(ltl, big, n, w)
   Return a(x) multiplied by b(x) modulo p(x), where p(x) is the CRC polynomial,
   reflected. For speed, this requires that a not be zero.
  */
+// OFFSET: 0x00E6C130
+// FUNCTION: fn_24989
 local z_crc_t multmodp(a, b)
     z_crc_t a;
     z_crc_t b;
@@ -572,6 +574,8 @@ local z_crc_t multmodp(a, b)
   Return x^(n * 2^k) modulo p(x). Requires that x2n_table[] has been
   initialized.
  */
+// OFFSET: 0x00E6C170
+// FUNCTION: fn_24990
 local z_crc_t x2nmodp(n, k)
     z_off64_t n;
     unsigned k;
