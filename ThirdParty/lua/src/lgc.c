@@ -467,6 +467,8 @@ static void remarkupvals (global_State *g) {
 }
 
 
+// OFFSET: 0x0052CD70
+// FUNCTION: fn_01399
 static void atomic (lua_State *L) {
   global_State *g = G(L);
   size_t udsize;  /* total size of userdata to be finalized */
