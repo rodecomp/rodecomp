@@ -471,6 +471,8 @@ Value::Value( const Value &other )
 }
 
 
+// OFFSET: 0x006E0AB0
+// FUNCTION: fn_06685
 Value::~Value()
 {
    switch ( type_ )
@@ -683,6 +685,8 @@ Value::asCString() const
 }
 
 
+// OFFSET: 0x006E2350
+// FUNCTION: fn_06720
 std::string 
 Value::asString() const
 {
@@ -714,6 +718,8 @@ Value::asConstString() const
 }
 # endif
 
+// OFFSET: 0x006E22A0
+// FUNCTION: fn_06719
 Value::Int 
 Value::asInt() const
 {
@@ -741,6 +747,8 @@ Value::asInt() const
    return 0; // unreachable;
 }
 
+// OFFSET: 0x006E2480
+// FUNCTION: fn_06721
 Value::UInt 
 Value::asUInt() const
 {
@@ -768,6 +776,8 @@ Value::asUInt() const
    return 0; // unreachable;
 }
 
+// OFFSET: 0x006E21E0
+// FUNCTION: fn_06718
 double 
 Value::asDouble() const
 {
@@ -793,6 +803,8 @@ Value::asDouble() const
    return 0; // unreachable;
 }
 
+// OFFSET: 0x006E2160
+// FUNCTION: fn_06716
 bool 
 Value::asBool() const
 {
@@ -871,6 +883,8 @@ Value::isConvertibleTo( ValueType other ) const
 
 
 /// Number of values in array or object
+// OFFSET: 0x006E4280
+// FUNCTION: fn_06755
 Value::UInt 
 Value::size() const
 {
@@ -907,6 +921,8 @@ Value::size() const
 }
 
 
+// OFFSET: 0x006E2760
+// FUNCTION: fn_06731
 bool 
 Value::empty() const
 {
