@@ -224,6 +224,7 @@ local void slide_hash(s)
 
 /* ========================================================================= */
 // OFFSET: 0x00E66520
+// FUNCTION: fn_24950
 int ZEXPORT deflateInit_(strm, level, version, stream_size)
     z_streamp strm;
     int level;
@@ -237,6 +238,7 @@ int ZEXPORT deflateInit_(strm, level, version, stream_size)
 
 /* ========================================================================= */
 // OFFSET: 0x00E662E0
+// FUNCTION: fn_24949
 int ZEXPORT deflateInit2_(strm, level, method, windowBits, memLevel, strategy,
                   version, stream_size)
     z_streamp strm;
@@ -548,6 +550,7 @@ int ZEXPORT deflateResetKeep(strm)
 
 /* ========================================================================= */
 // OFFSET: 0x00E66860
+// FUNCTION: fn_24951
 int ZEXPORT deflateReset(strm)
     z_streamp strm;
 {
@@ -803,6 +806,7 @@ local void putShortMSB(s, b)
  * strm->next_out buffer and copying into it. (See also read_buf()).
  */
 // OFFSET: 0x00E67560
+// FUNCTION: fn_24955
 local void flush_pending(strm)
     z_streamp strm;
 {
@@ -1556,6 +1560,7 @@ local void check_match(s, start, match, length)
  *    option -- not supported here).
  */
 // OFFSET: 0x00E67350
+// FUNCTION: fn_24954
 local void fill_window(s)
     deflate_state *s;
 {
@@ -2146,6 +2151,7 @@ local block_state deflate_slow(s, flush)
  * deflate switches away from Z_RLE.)
  */
 // OFFSET: 0x00E66FD0
+// FUNCTION: fn_24953
 local block_state deflate_rle(s, flush)
     deflate_state *s;
     int flush;
@@ -2221,6 +2227,7 @@ local block_state deflate_rle(s, flush)
  * (It will be regenerated if this run of deflate switches away from Huffman.)
  */
 // OFFSET: 0x00E66DC0
+// FUNCTION: fn_24952
 local block_state deflate_huff(s, flush)
     deflate_state *s;
     int flush;
