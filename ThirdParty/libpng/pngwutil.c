@@ -652,6 +652,8 @@ png_write_compressed_data_out(png_structrp png_ptr, compression_state *comp)
  * information.  Note that the rest of this code depends upon this
  * information being correct.
  */
+// OFFSET: 0x00E7F6E0
+// FUNCTION: fn_25323
 void /* PRIVATE */
 png_write_IHDR(png_structrp png_ptr, png_uint_32 width, png_uint_32 height,
     int bit_depth, int color_type, int compression_type, int filter_type,
@@ -1105,6 +1107,8 @@ png_write_sRGB(png_structrp png_ptr, int srgb_intent)
 
 #ifdef PNG_WRITE_iCCP_SUPPORTED
 /* Write an iCCP chunk */
+// OFFSET: 0x00E80370
+// FUNCTION: fn_25339
 void /* PRIVATE */
 png_write_iCCP(png_structrp png_ptr, png_const_charp name,
     png_const_bytep profile)
@@ -1406,6 +1410,8 @@ png_write_tRNS(png_structrp png_ptr, png_const_bytep trans_alpha,
 
 #ifdef PNG_WRITE_bKGD_SUPPORTED
 /* Write the background chunk */
+// OFFSET: 0x00E7FA80
+// FUNCTION: fn_25325
 void /* PRIVATE */
 png_write_bKGD(png_structrp png_ptr, png_const_color_16p back, int color_type)
 {
@@ -1622,6 +1628,8 @@ png_write_zTXt(png_structrp png_ptr, png_const_charp key, png_const_charp text,
 
 #ifdef PNG_WRITE_iTXt_SUPPORTED
 /* Write an iTXt chunk */
+// OFFSET: 0x00E804B0
+// FUNCTION: fn_25340
 void /* PRIVATE */
 png_write_iTXt(png_structrp png_ptr, int compression, png_const_charp key,
     png_const_charp lang, png_const_charp lang_key, png_const_charp text)
@@ -2011,6 +2019,8 @@ png_write_start_row(png_structrp png_ptr)
 }
 
 /* Internal use only.  Called when finished processing a row of data. */
+// OFFSET: 0x00E80180
+// FUNCTION: fn_25336
 void /* PRIVATE */
 png_write_finish_row(png_structrp png_ptr)
 {
