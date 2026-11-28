@@ -163,6 +163,8 @@ png_set_background_fixed(png_structrp png_ptr,
 }
 
 #  ifdef PNG_FLOATING_POINT_SUPPORTED
+// OFFSET: 0x00E79730
+// FUNCTION: fn_47576
 void PNGAPI
 png_set_background(png_structrp png_ptr,
     png_const_color_16p background_color, int background_gamma_code,
@@ -396,6 +398,8 @@ png_set_alpha_mode_fixed(png_structrp png_ptr, int mode,
 }
 
 #  ifdef PNG_FLOATING_POINT_SUPPORTED
+// OFFSET: 0x00E795D0
+// FUNCTION: fn_47575
 void PNGAPI
 png_set_alpha_mode(png_structrp png_ptr, int mode, double output_gamma)
 {
@@ -854,6 +858,8 @@ png_set_gamma_fixed(png_structrp png_ptr, png_fixed_point scrn_gamma,
 }
 
 #  ifdef PNG_FLOATING_POINT_SUPPORTED
+// OFFSET: 0x00E79920
+// FUNCTION: fn_47577
 void PNGAPI
 png_set_gamma(png_structrp png_ptr, double scrn_gamma, double file_gamma)
 {
@@ -1055,6 +1061,8 @@ png_set_rgb_to_gray_fixed(png_structrp png_ptr, int error_action,
  * for example, to convert a 24 bpp RGB image into an 8 bpp grayscale image.
  */
 
+// OFFSET: 0x00E7A1B0
+// FUNCTION: fn_47578
 void PNGAPI
 png_set_rgb_to_gray(png_structrp png_ptr, int error_action, double red,
     double green)
