@@ -49,6 +49,7 @@ struct lua_longjmp {
 
 
 // OFFSET: 0x0052BF60
+// FUNCTION: fn_01377
 void luaD_seterrorobj (lua_State *L, int errcode, StkId oldtop) {
   switch (errcode) {
     case LUA_ERRMEM: {
@@ -144,6 +145,7 @@ static void correctstack (lua_State *L, TValue *oldstack) {
 
 
 // OFFSET: 0x0052BE90
+// FUNCTION: fn_01376
 void luaD_reallocstack (lua_State *L, int newsize) {
   TValue *oldstack = L->stack;
   int realsize = newsize + 1 + EXTRA_STACK;
@@ -156,6 +158,7 @@ void luaD_reallocstack (lua_State *L, int newsize) {
 
 
 // OFFSET: 0x0052BE10
+// FUNCTION: fn_01375
 void luaD_reallocCI (lua_State *L, int newsize) {
   CallInfo *oldci = L->base_ci;
   luaM_reallocvector(L, L->base_ci, L->size_ci, newsize, CallInfo);
@@ -531,6 +534,7 @@ static void f_parser (lua_State *L, void *ud) {
 
 
 // OFFSET: 0x0052BC90
+// FUNCTION: fn_01373
 int luaD_protectedparser (lua_State *L, ZIO *z, const char *name) {
   struct SParser p;
   int status;
