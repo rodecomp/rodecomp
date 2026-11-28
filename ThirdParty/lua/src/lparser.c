@@ -139,6 +139,8 @@ static void codestring (LexState *ls, expdesc *e, TString *s) {
 }
 
 
+// OFFSET: 0x00533860
+// FUNCTION: fn_01544
 static void checkname(LexState *ls, expdesc *e) {
   codestring(ls, e, str_checkname(ls));
 }
@@ -168,6 +170,8 @@ static void new_localvar (LexState *ls, TString *name, int n) {
 }
 
 
+// OFFSET: 0x00533220
+// FUNCTION: fn_01538
 static void adjustlocalvars (LexState *ls, int nvars) {
   FuncState *fs = ls->fs;
   fs->nactvar = cast_byte(fs->nactvar + nvars);
@@ -257,6 +261,8 @@ static void singlevar (LexState *ls, expdesc *var) {
 }
 
 
+// OFFSET: 0x005331A0
+// FUNCTION: fn_01537
 static void adjust_assign (LexState *ls, int nvars, int nexps, expdesc *e) {
   FuncState *fs = ls->fs;
   int extra = nvars - nexps;
@@ -882,6 +888,8 @@ static int block_follow (int token) {
 }
 
 
+// OFFSET: 0x00533410
+// FUNCTION: fn_01540
 static void block (LexState *ls) {
   /* block -> chunk */
   FuncState *fs = ls->fs;
@@ -976,6 +984,8 @@ static int cond (LexState *ls) {
 }
 
 
+// OFFSET: 0x00533780
+// FUNCTION: fn_01542
 static void breakstat (LexState *ls) {
   FuncState *fs = ls->fs;
   BlockCnt *bl = fs->bl;
