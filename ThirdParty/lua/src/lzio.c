@@ -35,6 +35,18 @@ int luaZ_fill (ZIO *z) {
 
 
 // OFFSET: 0x0053D940
+// FUNCTION: fn_01677
+int luaZ_lookahead (ZIO *z) {
+  if (z->n == 0) {
+    if (luaZ_fill(z) == EOZ)
+      return EOZ;
+    else {
+      z->n++;  /* luaZ_fill removed first byte; put back it */
+      z->p--;
+    }
+  }
+  return char2int(*z->p);
+}
 
 
 // OFFSET: 0x0053D910
