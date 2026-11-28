@@ -2714,12 +2714,12 @@ void CEffectPrim::RenderRotatedRing(matrix& wtm) {
     const float dist = slot.distance;
     const float sn = g_sinTable[slot.rotStart];
     const vector3d& center = slot.vecBNow;
-    int angle = slot.riseAngle;
+    int angle = slot.riseAngle + (slot.riseAngle < 270 ? 90 : -270);
 
     for (int index = 0; index < 4; ++index) {
-      angle += angle + 90 < 360 ? 90 : -270;
       const float radial = dist * g_cosTable[angle];
       corners[index].Set(cs * radial + center.x, dist * g_sinTable[angle] + center.y, radial * sn + center.z);
+      angle += angle + 90 < 360 ? 90 : -270;
     }
 
     this->RenderTeiRect(&rpCnt, slot.alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 0, 0, 1, 80, 255, 80, 0.0f, 1.0f, 0.0f, 1.0f, 0);
