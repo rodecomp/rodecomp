@@ -51,6 +51,8 @@ static int os_remove (lua_State *L) {
 }
 
 
+// OFFSET: 0x00532A30
+// FUNCTION: fn_01527
 static int os_rename (lua_State *L) {
   const char *fromname = luaL_checkstring(L, 1);
   const char *toname = luaL_checkstring(L, 2);
@@ -58,6 +60,8 @@ static int os_rename (lua_State *L) {
 }
 
 
+// OFFSET: 0x00532AC0
+// FUNCTION: fn_01528
 static int os_tmpname (lua_State *L) {
   char buff[LUA_TMPNAMBUFSIZE];
   int err;
@@ -200,6 +204,8 @@ static int os_time (lua_State *L) {
 }
 
 
+// OFFSET: 0x005330B0
+// FUNCTION: fn_01533
 static int os_difftime (lua_State *L) {
   lua_pushnumber(L, difftime((time_t)(luaL_checknumber(L, 1)),
                              (time_t)(luaL_optnumber(L, 2, 0))));
@@ -209,6 +215,8 @@ static int os_difftime (lua_State *L) {
 /* }====================================================== */
 
 
+// OFFSET: 0x00533110
+// FUNCTION: fn_01534
 static int os_setlocale (lua_State *L) {
   static const int cat[] = {LC_ALL, LC_COLLATE, LC_CTYPE, LC_MONETARY,
                       LC_NUMERIC, LC_TIME};
