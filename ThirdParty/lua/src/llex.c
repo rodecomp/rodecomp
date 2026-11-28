@@ -49,6 +49,7 @@ const char *const luaX_tokens [] = {
 
 
 // OFFSET: 0x00530A10
+// FUNCTION: fn_01466
 static void save (LexState *ls, int c) {
   Mbuffer *b = ls->buff;
   if (b->n + 1 > b->buffsize) {
@@ -78,6 +79,7 @@ void luaX_init (lua_State *L) {
 
 
 // OFFSET: 0x00530220
+// FUNCTION: fn_01462
 const char *luaX_token2str (LexState *ls, int token) {
   if (token < FIRST_RESERVED) {
     lua_assert(token == cast(unsigned char, token));
@@ -214,6 +216,7 @@ static void read_numeral (LexState *ls, SemInfo *seminfo) {
 
 
 // OFFSET: 0x00530AD0
+// FUNCTION: fn_01467
 static int skip_sep (LexState *ls) {
   int count = 0;
   int s = ls->current;
