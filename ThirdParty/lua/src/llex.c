@@ -64,6 +64,7 @@ static void save (LexState *ls, int c) {
 
 
 // OFFSET: 0x0052FF80
+// FUNCTION: fn_01455
 void luaX_init (lua_State *L) {
   int i;
   for (i=0; i<NUM_RESERVED; i++) {
@@ -130,6 +131,7 @@ TString *luaX_newstring (LexState *ls, const char *str, size_t l) {
 
 
 // OFFSET: 0x0052F8E0
+// FUNCTION: fn_01453
 static void inclinenumber (LexState *ls) {
   int old = ls->current;
   lua_assert(currIsNewline(ls));
@@ -142,6 +144,7 @@ static void inclinenumber (LexState *ls) {
 
 
 // OFFSET: 0x00530170
+// FUNCTION: fn_01460
 void luaX_setinput (lua_State *L, LexState *ls, ZIO *z, TString *source) {
   ls->decpoint = '.';
   ls->L = L;
@@ -166,6 +169,7 @@ void luaX_setinput (lua_State *L, LexState *ls, ZIO *z, TString *source) {
 
 
 // OFFSET: 0x0052F880
+// FUNCTION: fn_01452
 static int check_next (LexState *ls, const char *set) {
   if (!strchr(set, ls->current))
     return 0;
@@ -456,6 +460,7 @@ static int llex (LexState *ls, SemInfo *seminfo) {
 
 
 // OFFSET: 0x00530130
+// FUNCTION: fn_01459
 void luaX_next (LexState *ls) {
   ls->lastline = ls->linenumber;
   if (ls->lookahead.token != TK_EOS) {  /* is there a look-ahead token? */
@@ -468,6 +473,7 @@ void luaX_next (LexState *ls) {
 
 
 // OFFSET: 0x005300B0
+// FUNCTION: fn_01457
 void luaX_lookahead (LexState *ls) {
   lua_assert(ls->lookahead.token == TK_EOS);
   ls->lookahead.token = llex(ls, &ls->lookahead.seminfo);
