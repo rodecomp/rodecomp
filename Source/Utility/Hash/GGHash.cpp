@@ -218,28 +218,27 @@ BOOL CGGHash::Load(const char* filename) {
 // OFFSET: 0x00401920
 // FUNCTION: fn_00116
 int CGGHash::VerifyBuffer(const wchar_t* name, const unsigned char* buf, unsigned int size) {
-  volatile const wchar_t* n = name;
   this->m_error = 0;
-  if (n == nullptr) {
+  if (name == nullptr) {
     this->m_error = 1;
     return 0;
   }
 
-  volatile const unsigned char* b = buf;
-  if (b == nullptr) {
+  if (buf == nullptr) {
     this->m_error = 2;
     return 0;
   }
 
   volatile unsigned int s = size;
-  if (s == 0) {
+  unsigned int t = s;
+  if (t == 0) {
     this->m_error = 2;
     return 0;
   }
 
   MD5 md5;
-  std::uint32_t hash = md5.HashBuffer(const_cast<const unsigned char*>(b), s);
-  return this->VerifyHash(const_cast<const wchar_t*>(n), hash);
+  std::uint32_t hash = md5.HashBuffer(buf, t);
+  return this->VerifyHash(name, hash);
 }
 
 // OFFSET: 0x004019E0
