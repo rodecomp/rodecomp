@@ -984,6 +984,7 @@
   "Source/UI/Items/UIItemRepairWnd.cpp": 2,
   "Source/UI/Items/UIItemStoreComboBox.cpp": 2,
   "Source/UI/Items/UIItemStoreWnd.cpp": 2,
+  "Source/UI/Items/UIItemWindows.cpp": 2,
   "Source/UI/Items/UILapineBoxWnd.cpp": 2,
   "Source/UI/Items/UILapineScrollBar.cpp": 2,
   "Source/UI/Items/UILapineUpgradeBoxWnd.cpp": 2,
