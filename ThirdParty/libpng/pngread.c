@@ -93,6 +93,7 @@ png_create_read_struct_2,(png_const_charp user_png_ver, png_voidp error_ptr,
  * read if it is determined that this isn't a valid PNG file.
  */
 // OFFSET: 0x00E74010
+// FUNCTION: fn_25166
 void PNGAPI
 png_read_info(png_structrp png_ptr, png_inforp info_ptr)
 {
@@ -269,6 +270,7 @@ png_read_info(png_structrp png_ptr, png_inforp info_ptr)
 
 /* Optional call to update the users info_ptr structure */
 // OFFSET: 0x00E748D0
+// FUNCTION: fn_25168
 void PNGAPI
 png_read_update_info(png_structrp png_ptr, png_inforp info_ptr)
 {
@@ -301,6 +303,7 @@ png_read_update_info(png_structrp png_ptr, png_inforp info_ptr)
  * If the user doesn't call this, we will do it ourselves.
  */
 // OFFSET: 0x00E74930
+// FUNCTION: fn_25169
 void PNGAPI
 png_start_read_image(png_structrp png_ptr)
 {
@@ -708,6 +711,7 @@ png_read_rows(png_structrp png_ptr, png_bytepp row,
  * [*] png_handle_alpha() does not exist yet, as of this version of libpng
  */
 // OFFSET: 0x00E73F60
+// FUNCTION: fn_25165
 void PNGAPI
 png_read_image(png_structrp png_ptr, png_bytepp image)
 {
@@ -1689,6 +1693,7 @@ png_image_skip_unused_chunks(png_structrp png_ptr)
 
 /* Utility functions to make particular color-maps */
 // OFFSET: 0x00E74960
+// FUNCTION: fn_25170
 static void
 set_file_encoding(png_image_read_control *display)
 {
