@@ -21,6 +21,8 @@
 
 #if defined(PNG_READ_SUPPORTED) || defined(PNG_WRITE_SUPPORTED)
 /* Free a png_struct */
+// OFFSET: 0x00E7E090
+// FUNCTION: fn_25295
 void /* PRIVATE */
 png_destroy_png_struct(png_structrp png_ptr)
 {
@@ -46,6 +48,8 @@ png_destroy_png_struct(png_structrp png_ptr)
  * need to allocate exactly 64K, so whatever you call here must
  * have the ability to do that.
  */
+// OFFSET: 0x00E7E060
+// FUNCTION: fn_25294
 PNG_FUNCTION(png_voidp,PNGAPI
 png_calloc,(png_const_structrp png_ptr, png_alloc_size_t size),PNG_ALLOCATED)
 {
@@ -105,7 +109,9 @@ png_malloc_base,(png_const_structrp png_ptr, png_alloc_size_t size),
  * that arises because of the checks in png_realloc_array that are repeated in
  * png_malloc_array.
  */
-static png_voidp
+// OFFSET: 0x00E7E1E0
+// FUNCTION: fn_25299
+static __declspec(noinline) png_voidp
 png_malloc_array_checked(png_const_structrp png_ptr, int nelements,
     size_t element_size)
 {
@@ -118,6 +124,8 @@ png_malloc_array_checked(png_const_structrp png_ptr, int nelements,
    return NULL;
 }
 
+// OFFSET: 0x00E7E1B0
+// FUNCTION: fn_25298
 PNG_FUNCTION(png_voidp /* PRIVATE */,
 png_malloc_array,(png_const_structrp png_ptr, int nelements,
     size_t element_size),PNG_ALLOCATED)
@@ -128,6 +136,8 @@ png_malloc_array,(png_const_structrp png_ptr, int nelements,
    return png_malloc_array_checked(png_ptr, nelements, element_size);
 }
 
+// OFFSET: 0x00E7E2B0
+// FUNCTION: fn_25302
 PNG_FUNCTION(png_voidp /* PRIVATE */,
 png_realloc_array,(png_const_structrp png_ptr, png_const_voidp old_array,
     int old_elements, int add_elements, size_t element_size),PNG_ALLOCATED)
@@ -168,8 +178,10 @@ png_realloc_array,(png_const_structrp png_ptr, png_const_voidp old_array,
  * png_malloc always exists, but if PNG_USER_MEM_SUPPORTED is defined a separate
  * function png_malloc_default is also provided.
  */
+// OFFSET: 0x00E7E180
+// FUNCTION: fn_25297
 PNG_FUNCTION(png_voidp,PNGAPI
-png_malloc,(png_const_structrp png_ptr, png_alloc_size_t size),PNG_ALLOCATED)
+png_malloc,(png_const_structrp png_ptr, png_alloc_size_t size),PNG_ALLOCATED __declspec(noinline))
 {
    png_voidp ret;
 
@@ -210,6 +222,8 @@ png_malloc_default,(png_const_structrp png_ptr, png_alloc_size_t size),
  * function will issue a png_warning and return NULL instead of issuing a
  * png_error, if it fails to allocate the requested memory.
  */
+// OFFSET: 0x00E7E280
+// FUNCTION: fn_25301
 PNG_FUNCTION(png_voidp,PNGAPI
 png_malloc_warn,(png_const_structrp png_ptr, png_alloc_size_t size),
     PNG_ALLOCATED)
@@ -230,7 +244,9 @@ png_malloc_warn,(png_const_structrp png_ptr, png_alloc_size_t size),
 /* Free a pointer allocated by png_malloc().  If ptr is NULL, return
  * without taking any action.
  */
-void PNGAPI
+// OFFSET: 0x00E7E100
+// FUNCTION: fn_25296
+__declspec(noinline) void PNGAPI
 png_free(png_const_structrp png_ptr, png_voidp ptr)
 {
    if (png_ptr == NULL || ptr == NULL)
@@ -260,6 +276,8 @@ png_free_default,(png_const_structrp png_ptr, png_voidp ptr),PNG_DEPRECATED)
 /* This function is called when the application wants to use another method
  * of allocating and freeing memory.
  */
+// OFFSET: 0x00E7E350
+// FUNCTION: fn_25303
 void PNGAPI
 png_set_mem_fn(png_structrp png_ptr, png_voidp mem_ptr, png_malloc_ptr
   malloc_fn, png_free_ptr free_fn)
