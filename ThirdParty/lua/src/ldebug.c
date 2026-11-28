@@ -139,6 +139,35 @@ static void collectvalidlines (lua_State *L, Closure *f) {
 
 
 // OFFSET: 0x0052AC50
+// FUNCTION: fn_01358
+LUA_API int lua_getinfo (lua_State *L, const char *what, lua_Debug *ar) {
+  int status;
+  Closure *f = NULL;
+  CallInfo *ci = NULL;
+  lua_lock(L);
+  if (*what == '>') {
+    StkId func = L->top - 1;
+    luai_apicheck(L, ttisfunction(func));
+    what++;  /* skip the '>' */
+    f = clvalue(func);
+    L->top--;  /* pop function */
+  }
+  else if (ar->i_ci != 0) {  /* no tail call? */
+    ci = L->base_ci + ar->i_ci;
+    lua_assert(ttisfunction(ci->func));
+    f = clvalue(ci->func);
+  }
+  status = auxgetinfo(L, what, ar, f, ci);
+  if (strchr(what, 'f')) {
+    if (f == NULL) setnilvalue(L->top);
+    else setclvalue(L, L->top, f);
+    incr_top(L);
+  }
+  if (strchr(what, 'L'))
+    collectvalidlines(L, f);
+  lua_unlock(L);
+  return status;
+}
 
 
 /*
@@ -196,9 +225,20 @@ int luaG_checkopenop (Instruction i) {
 
 
 // OFFSET: 0x0052A8F0
+// FUNCTION: fn_01349
+int luaG_checkcode (const Proto *pt) {
+  return (symbexec(pt, pt->sizecode, NO_REG) != 0);
+}
 
 
 // OFFSET: 0x0052A880
+// FUNCTION: fn_01347
+static const char *kname (Proto *p, int c) {
+  if (ISK(c) && ttisstring(&p->k[INDEXK(c)]))
+    return svalue(&p->k[INDEXK(c)]);
+  else
+    return "?";
+}
 
 
 // OFFSET: 0x0052A720
@@ -288,6 +328,12 @@ void luaG_typeerror (lua_State *L, const TValue *o, const char *op) {
 
 
 // OFFSET: 0x0052A960
+// FUNCTION: fn_01350
+void luaG_concaterror (lua_State *L, StkId p1, StkId p2) {
+  if (ttisstring(p1) || ttisnumber(p1)) p1 = p2;
+  lua_assert(!ttisstring(p1) && !ttisnumber(p1));
+  luaG_typeerror(L, p1, "concatenate");
+}
 
 
 void luaG_aritherror (lua_State *L, const TValue *p1, const TValue *p2) {
