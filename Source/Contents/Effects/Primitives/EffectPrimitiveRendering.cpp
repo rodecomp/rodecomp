@@ -6537,10 +6537,8 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     vec3.Set(rx * g_cosTable[225], 0.0f, rx * g_sinTable[225]);
     vec4.Set(rx * g_cosTable[315], 0.0f, rx * g_sinTable[315]);
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-    const vector3d corner1{vec1.x, vec1.y, vec1.z};
-    const vector3d corner2{vec2.x, vec2.y, vec2.z};
-    const vector3d corner3{vec3.x, vec3.y, vec3.z};
-    const vector3d corner4{vec4.x, vec4.y, vec4.z};
+    const vector3d corners[4] = {vec1, vec2, vec3, vec4};
+    const auto& [corner1, corner2, corner3, corner4] = corners;
     int alpha;
 
     vec1.Set(slot.vecBPre.x + corner1.x, slot.vecBPre.y + corner1.y, slot.vecBPre.z + corner1.z);
