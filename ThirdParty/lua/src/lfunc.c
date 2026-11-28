@@ -124,6 +124,8 @@ void luaF_close (lua_State *L, StkId level) {
 }
 
 
+// OFFSET: 0x0052CBB0
+// FUNCTION: fn_01396
 Proto *luaF_newproto (lua_State *L) {
   Proto *f = luaM_new(L, Proto);
   luaC_link(L, obj2gco(f), LUA_TPROTO);
