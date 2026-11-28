@@ -1052,6 +1052,8 @@ Value::operator[]( const char *key )
 }
 
 
+// OFFSET: 0x006E3EA0
+// FUNCTION: fn_06752
 Value &
 Value::resolveReference( const char *key, 
                          bool isStatic )
@@ -1173,6 +1175,8 @@ Value::get( const std::string &key,
    return get( key.c_str(), defaultValue );
 }
 
+// OFFSET: 0x006E39A0
+// FUNCTION: fn_06751
 Value
 Value::removeMember( const char* key )
 {
@@ -1601,6 +1605,8 @@ Path::Path( const std::string &path,
 }
 
 
+// OFFSET: 0x006E34B0
+// FUNCTION: fn_06748
 void 
 Path::makePath( const std::string &path,
                 const InArgs &in )
