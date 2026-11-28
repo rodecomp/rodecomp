@@ -94,6 +94,7 @@ void luaA_pushobject (lua_State *L, const TValue *o) {
 }
 
 
+// OFFSET: 0x00522B10
 LUA_API int lua_checkstack (lua_State *L, int size) {
   int res = 1;
   lua_lock(L);
@@ -184,6 +185,7 @@ LUA_API void lua_remove (lua_State *L, int idx) {
 }
 
 
+// OFFSET: 0x00523080
 LUA_API void lua_insert (lua_State *L, int idx) {
   StkId p;
   StkId q;
@@ -255,6 +257,7 @@ LUA_API const char *lua_typename (lua_State *L, int t) {
 }
 
 
+// OFFSET: 0x005230D0
 LUA_API int lua_iscfunction (lua_State *L, int idx) {
   StkId o = index2adr(L, idx);
   return iscfunction(o);
@@ -579,6 +582,7 @@ LUA_API int lua_pushthread (lua_State *L) {
 */
 
 
+// OFFSET: 0x00522FA0
 LUA_API void lua_gettable (lua_State *L, int idx) {
   StkId t;
   lua_lock(L);
@@ -589,6 +593,7 @@ LUA_API void lua_gettable (lua_State *L, int idx) {
 }
 
 
+// OFFSET: 0x00522EE0
 LUA_API void lua_getfield (lua_State *L, int idx, const char *k) {
   StkId t;
   TValue key;
@@ -638,6 +643,7 @@ LUA_API void lua_createtable (lua_State *L, int narray, int nrec) {
 }
 
 
+// OFFSET: 0x00522F40
 LUA_API int lua_getmetatable (lua_State *L, int objindex) {
   const TValue *obj;
   Table *mt = NULL;
@@ -667,6 +673,7 @@ LUA_API int lua_getmetatable (lua_State *L, int objindex) {
 }
 
 
+// OFFSET: 0x00522E70
 LUA_API void lua_getfenv (lua_State *L, int idx) {
   StkId o;
   lua_lock(L);
@@ -906,6 +913,7 @@ struct CCallS {  /* data to `f_Ccall' */
 };
 
 
+// OFFSET: 0x00522930
 static void f_Ccall (lua_State *L, void *ud) {
   struct CCallS *c = cast(struct CCallS *, ud);
   Closure *cl;
@@ -946,6 +954,8 @@ LUA_API int lua_load (lua_State *L, lua_Reader reader, void *data,
 }
 
 
+// OFFSET: 0x00522C80
+// FUNCTION: fn_01145
 LUA_API int lua_dump (lua_State *L, lua_Writer writer, void *data) {
   int status;
   TValue *o;
@@ -970,6 +980,7 @@ LUA_API int  lua_status (lua_State *L) {
 ** Garbage-collection function
 */
 
+// OFFSET: 0x00522D40
 LUA_API int lua_gc (lua_State *L, int what, int data) {
   int res = 0;
   global_State *g;
@@ -1063,6 +1074,7 @@ LUA_API int lua_next (lua_State *L, int idx) {
 }
 
 
+// OFFSET: 0x00522B80
 LUA_API void lua_concat (lua_State *L, int n) {
   lua_lock(L);
   api_checknelems(L, n);
@@ -1136,6 +1148,7 @@ static const char *aux_upvalue (StkId fi, int n, TValue **val) {
 }
 
 
+// OFFSET: 0x00522FF0
 LUA_API const char *lua_getupvalue (lua_State *L, int funcindex, int n) {
   const char *name;
   TValue *val;
