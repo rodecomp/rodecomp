@@ -1826,6 +1826,8 @@ png_icc_tag_char(png_uint_32 byte)
       return '?';
 }
 
+// OFFSET: 0x00E70000
+// FUNCTION: fn_25122
 static void
 png_icc_tag_name(char *name, png_uint_32 tag)
 {
@@ -2017,37 +2019,7 @@ icc_check_length(png_const_structrp png_ptr, png_colorspacerp colorspace,
 }
 
 #ifdef PNG_READ_iCCP_SUPPORTED
-int /* PRIVATE */
-png_icc_check_length(png_const_structrp png_ptr, png_colorspacerp colorspace,
-    png_const_charp name, png_uint_32 profile_length)
-{
-   if (!icc_check_length(png_ptr, colorspace, name, profile_length))
-      return 0;
-
-   /* This needs to be here because the 'normal' check is in
-    * png_decompress_chunk, yet this happens after the attempt to
-    * png_malloc_base the required data.  We only need this on read; on write
-    * the caller supplies the profile buffer so libpng doesn't allocate it.  See
-    * the call to icc_check_length below (the write case).
-    */
-#  ifdef PNG_SET_USER_LIMITS_SUPPORTED
-      else if (png_ptr->user_chunk_malloc_max > 0 &&
-               png_ptr->user_chunk_malloc_max < profile_length)
-         return png_icc_profile_error(png_ptr, colorspace, name, profile_length,
-             "exceeds application limits");
-#  elif PNG_USER_CHUNK_MALLOC_MAX > 0
-      else if (PNG_USER_CHUNK_MALLOC_MAX < profile_length)
-         return png_icc_profile_error(png_ptr, colorspace, name, profile_length,
-             "exceeds libpng limits");
-#  else /* !SET_USER_LIMITS */
-      /* This will get compiled out on all 32-bit and better systems. */
-      else if (PNG_SIZE_MAX < profile_length)
-         return png_icc_profile_error(png_ptr, colorspace, name, profile_length,
-             "exceeds system limits");
-#  endif /* !SET_USER_LIMITS */
-
-   return 1;
-}
+// OFFSET: 0x00E6FCF0
 #endif /* READ_iCCP */
 
 int /* PRIVATE */
@@ -2233,6 +2205,8 @@ png_icc_check_header(png_const_structrp png_ptr, png_colorspacerp colorspace,
    return 1;
 }
 
+// OFFSET: 0x00E6FD50
+// FUNCTION: fn_25118
 int /* PRIVATE */
 png_icc_check_tag_table(png_const_structrp png_ptr, png_colorspacerp colorspace,
     png_const_charp name, png_uint_32 profile_length,
@@ -2464,6 +2438,8 @@ png_compare_ICC_profile_with_sRGB(png_const_structrp png_ptr,
    return 0; /* no match */
 }
 
+// OFFSET: 0x00E6FF90
+// FUNCTION: fn_25120
 void /* PRIVATE */
 png_icc_set_sRGB(png_const_structrp png_ptr,
     png_colorspacerp colorspace, png_const_bytep profile, uLong adler)
@@ -3386,6 +3362,8 @@ png_fixed(png_const_structrp png_ptr, double fp, png_const_charp text)
  * optimizer is moving an add or subtract into the 'if' somewhere.
  */
 #endif /* GCC_STRICT_OVERFLOW */
+// OFFSET: 0x00E701C0
+// FUNCTION: fn_25126
 int
 png_muldiv(png_fixed_point_p res, png_fixed_point a, png_int_32 times,
     png_int_32 divisor)
