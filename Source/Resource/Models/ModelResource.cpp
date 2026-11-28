@@ -945,7 +945,8 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
         }
       }
 
-      for (int index : groups[group]) {
+      for (std::list<int>::iterator it = groups[group].begin(); it != groups[group].end(); it++) {
+        const int index = *it;
         const AnimatedModelFace& face = this->faces[index];
 
         for (int corner = 0; corner < 3; ++corner) {
@@ -979,8 +980,10 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
   }
   }
 
-  for (AnimatedModelNode* child : this->children) {
-    child->CalcFaceLight(matrix, frame, light, diffuse, ambient, shadeType, alpha);
+  auto it = this->children.begin();
+  while (it != this->children.end()) {
+    (*it)->CalcFaceLight(matrix, frame, light, diffuse, ambient, shadeType, alpha);
+    it++;
   }
 }
 
