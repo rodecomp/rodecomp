@@ -110,6 +110,8 @@ static std::string codePointToUTF8(unsigned int cp)
 // Class Reader
 // //////////////////////////////////////////////////////////////////
 
+// OFFSET: 0x006DA830
+// FUNCTION: fn_06626
 Reader::Reader()
    : features_( Features::all() )
 {
