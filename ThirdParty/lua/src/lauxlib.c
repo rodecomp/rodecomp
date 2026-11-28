@@ -232,6 +232,8 @@ LUALIB_API int luaL_getmetafield (lua_State *L, int obj, const char *event) {
 }
 
 
+// OFFSET: 0x005243B0
+// FUNCTION: fn_01213
 LUALIB_API int luaL_callmeta (lua_State *L, int obj, const char *event) {
   obj = abs_index(L, obj);
   if (!luaL_getmetafield(L, obj, event))  /* no metafield? */
@@ -475,6 +477,8 @@ LUALIB_API void luaL_pushresult (luaL_Buffer *B) {
 }
 
 
+// OFFSET: 0x00524220
+// FUNCTION: fn_01210
 LUALIB_API void luaL_addvalue (luaL_Buffer *B) {
   lua_State *L = B->L;
   size_t vl;
@@ -554,6 +558,8 @@ typedef struct LoadF {
 } LoadF;
 
 
+// OFFSET: 0x005240B0
+// FUNCTION: fn_01206
 static const char *getF (lua_State *L, void *ud, size_t *size) {
   LoadF *lf = (LoadF *)ud;
   (void)L;
@@ -568,6 +574,8 @@ static const char *getF (lua_State *L, void *ud, size_t *size) {
 }
 
 
+// OFFSET: 0x00524030
+// FUNCTION: fn_01204
 static int errfile (lua_State *L, const char *what, int fnameindex) {
   const char *serr = strerror(errno);
   const char *filename = lua_tostring(L, fnameindex) + 1;
