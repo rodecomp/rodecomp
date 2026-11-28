@@ -98,7 +98,7 @@ enum TexturedClassChangeKind : char {
 
 struct EffectActor;
 class TextureCache;
-class CEffectPrim;
+struct CEffectPrim;
 struct matrix;
 
 struct CRagEffect : CRenderObject {
