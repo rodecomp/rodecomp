@@ -226,8 +226,8 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
           state->uv[corner][0] = u * uv.u;
         }
         const ModelTextureVertex& uv = textureVertices[face->textureVertices[2]];
-        lastU = u * uv.u;
         lastV = v * uv.v;
+        lastU = u * uv.u;
       }
       state->uv[2][0] = lastU;
       state->uv[2][1] = lastV;
