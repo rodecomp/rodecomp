@@ -275,6 +275,7 @@ LUA_API const char *lua_typename (lua_State *L, int t) {
 
 
 // OFFSET: 0x005230D0
+// FUNCTION: fn_01155
 LUA_API int lua_iscfunction (lua_State *L, int idx) {
   StkId o = index2adr(L, idx);
   return iscfunction(o);
@@ -611,6 +612,7 @@ LUA_API void lua_gettable (lua_State *L, int idx) {
 
 
 // OFFSET: 0x00522EE0
+// FUNCTION: fn_01149
 LUA_API void lua_getfield (lua_State *L, int idx, const char *k) {
   StkId t;
   TValue key;
@@ -661,6 +663,7 @@ LUA_API void lua_createtable (lua_State *L, int narray, int nrec) {
 
 
 // OFFSET: 0x00522F40
+// FUNCTION: fn_01150
 LUA_API int lua_getmetatable (lua_State *L, int objindex) {
   const TValue *obj;
   Table *mt = NULL;
@@ -691,6 +694,7 @@ LUA_API int lua_getmetatable (lua_State *L, int objindex) {
 
 
 // OFFSET: 0x00522E70
+// FUNCTION: fn_01148
 LUA_API void lua_getfenv (lua_State *L, int idx) {
   StkId o;
   lua_lock(L);
@@ -999,6 +1003,7 @@ LUA_API int  lua_status (lua_State *L) {
 */
 
 // OFFSET: 0x00522D40
+// FUNCTION: fn_01147
 LUA_API int lua_gc (lua_State *L, int what, int data) {
   int res = 0;
   global_State *g;
