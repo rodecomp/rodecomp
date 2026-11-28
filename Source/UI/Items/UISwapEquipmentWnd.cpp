@@ -147,48 +147,48 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
         this->DrawItemIcon(iconColumns[row], 22, item, 0);
         this->DrawItemName(nameColumns[slot - 8], 30, 70, &item, 0, 0, 12);
       }
+      continue;
+    }
+    const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+    int locations[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
+    for (int i = 0; i < 3; ++i) {
+      const ITEM_INFO occupant = this->GetSlotItem(locations[i]);
+      fromSwap = occupant.identity[1] > 0;
+    }
+
+    char path[128];
+    if (fromSwap == true) {
+      continue;
+    }
+
+    this->SetSlotValue(slot, item.sprite);
+    if (slot < 8) {
+      const char* id = item.itemId.c_str();
+      const int iconX = iconColumns[slot / 4];
+      std::memset(path, 0, sizeof(path));
+      g_session.IconPath(id, path, 1);
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      const int row = slot & 3;
+      if (bitmap) {
+        this->DrawAuxiliary(1, iconX, row * 26 + 48, bitmap, true, false);
+      }
+      this->DrawItemName(nameColumns[slot / 4], yCoords[row], 70, &item, 0, 0, 12);
+      if (0 < item.grade) {
+        DrawGradeIcon(
+          this, iconX, row * 26 + 60,
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str())))
+        );
+      }
     } else {
-      const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
-      int locations[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
-      for (int i = 0; i < 3; ++i) {
-        const ITEM_INFO occupant = this->GetSlotItem(locations[i]);
-        fromSwap = occupant.identity[1] > 0;
+      const char* id = item.itemId.c_str();
+      const int iconX = iconColumns[slot & 3];
+      std::memset(path, 0, sizeof(path));
+      g_session.IconPath(id, path, 1);
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      if (bitmap) {
+        this->DrawAuxiliary(1, iconX, 22, bitmap, true, false);
       }
-
-      char path[128];
-      if (fromSwap == true) {
-        continue;
-      }
-
-      this->SetSlotValue(slot, item.sprite);
-      if (slot < 8) {
-        const char* id = item.itemId.c_str();
-        const int iconX = iconColumns[slot / 4];
-        std::memset(path, 0, sizeof(path));
-        g_session.IconPath(id, path, 1);
-        CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-        const int row = slot & 3;
-        if (bitmap) {
-          this->DrawAuxiliary(1, iconX, row * 26 + 48, bitmap, true, false);
-        }
-        this->DrawItemName(nameColumns[slot / 4], yCoords[row], 70, &item, 0, 0, 12);
-        if (0 < item.grade) {
-          DrawGradeIcon(
-            this, iconX, row * 26 + 60,
-            static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str())))
-          );
-        }
-      } else {
-        const char* id = item.itemId.c_str();
-        const int iconX = iconColumns[slot & 3];
-        std::memset(path, 0, sizeof(path));
-        g_session.IconPath(id, path, 1);
-        CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-        if (bitmap) {
-          this->DrawAuxiliary(1, iconX, 22, bitmap, true, false);
-        }
-        this->DrawItemName(nameColumns[slot - 8], 30, 70, &item, 0, 0, 12);
-      }
+      this->DrawItemName(nameColumns[slot - 8], 30, 70, &item, 0, 0, 12);
     }
   }
 }
