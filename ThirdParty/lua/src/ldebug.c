@@ -118,6 +118,20 @@ static Proto *getluaproto (CallInfo *ci) {
 
 
 // OFFSET: 0x0052A690
+// FUNCTION: fn_01345
+static const char *findlocal (lua_State *L, CallInfo *ci, int n) {
+  const char *name;
+  Proto *fp = getluaproto(ci);
+  if (fp && (name = luaF_getlocalname(fp, n, currentpc(L, ci))) != NULL)
+    return name;
+  else {
+    StkId limit = (ci == L->ci) ? L->top : (ci+1)->func;
+    if (limit - ci->base >= n && n > 0)
+      return "(*temporary)";
+    else
+      return NULL;
+  }
+}
 
 
 // OFFSET: 0x0052AD90
@@ -191,6 +205,44 @@ static void collectvalidlines (lua_State *L, Closure *f) {
 
 
 // OFFSET: 0x0052A2E0
+// FUNCTION: fn_01341
+static int auxgetinfo (lua_State *L, const char *what, lua_Debug *ar,
+                    Closure *f, CallInfo *ci) {
+  int status = 1;
+  if (f == NULL) {
+    info_tailcall(ar);
+    return status;
+  }
+  for (; *what; what++) {
+    switch (*what) {
+      case 'S': {
+        funcinfo(ar, f);
+        break;
+      }
+      case 'l': {
+        ar->currentline = (ci) ? currentline(L, ci) : -1;
+        break;
+      }
+      case 'u': {
+        ar->nups = f->c.nupvalues;
+        break;
+      }
+      case 'n': {
+        ar->namewhat = (ci) ? getfuncname(L, ci, &ar->name) : NULL;
+        if (ar->namewhat == NULL) {
+          ar->namewhat = "";
+          ar->name = NULL;
+        }
+        break;
+      }
+      case 'L':
+      case 'f':
+        break;
+      default: status = 0;
+    }
+  }
+  return status;
+}
 
 
 // OFFSET: 0x0052AC50
