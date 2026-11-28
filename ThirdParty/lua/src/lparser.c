@@ -1328,6 +1328,8 @@ static void retstat (LexState *ls) {
 }
 
 
+// OFFSET: 0x00535270
+// FUNCTION: fn_01566
 static int statement (LexState *ls) {
   int line = ls->linenumber;  /* may be needed for error messages */
   switch (ls->t.token) {
