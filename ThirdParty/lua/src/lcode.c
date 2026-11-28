@@ -242,6 +242,26 @@ static void freeexp (FuncState *fs, expdesc *e) {
 
 
 // OFFSET: 0x00526740
+// FUNCTION: fn_01279
+__declspec(noinline) int addk (FuncState *fs, TValue *k, TValue *v) {
+  lua_State *L = fs->L;
+  TValue *idx = luaH_set(L, fs->h, k);
+  Proto *f = fs->f;
+  int oldsize = f->sizek;
+  if (ttisnumber(idx)) {
+    lua_assert(luaO_rawequalObj(&fs->f->k[cast_int(nvalue(idx))], v));
+    return cast_int(nvalue(idx));
+  }
+  else {
+    setnvalue(idx, cast_num(fs->nk));
+    luaM_growvector(L, f->k, fs->nk, f->sizek, TValue,
+                    MAXARG_Bx, "constant table overflow");
+    while (oldsize < f->sizek) setnilvalue(&f->k[oldsize++]);
+    setobj(L, &f->k[fs->nk], v);
+    luaC_barrier(L, f, v);
+    return fs->nk++;
+  }
+}
 
 
 // OFFSET: 0x00529300
@@ -670,9 +690,6 @@ static int constfolding (OpCode op, expdesc *e1, expdesc *e2) {
 
 
 // OFFSET: 0x00526A40
-
-
-// OFFSET: 0x00528D10
 
 
 void luaK_infix (FuncState *fs, BinOpr op, expdesc *v) {
