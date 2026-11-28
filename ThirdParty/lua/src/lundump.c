@@ -58,13 +58,7 @@ static int LoadChar(LoadState* S)
  return x;
 }
 
-static int LoadInt(LoadState* S)
-{
- int x;
- LoadVar(S,x);
- IF (x<0, "bad integer");
- return x;
-}
+// OFFSET: 0x0053B420
 
 static lua_Number LoadNumber(LoadState* S)
 {

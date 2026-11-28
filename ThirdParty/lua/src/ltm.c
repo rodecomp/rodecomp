@@ -27,6 +27,8 @@ const char *const luaT_typenames[] = {
 };
 
 
+// OFFSET: 0x00539E20
+// FUNCTION: fn_01643
 void luaT_init (lua_State *L) {
   static const char *const luaT_eventname[] = {  /* ORDER TM */
     "__index", "__newindex",
