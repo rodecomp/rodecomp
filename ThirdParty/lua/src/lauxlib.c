@@ -139,6 +139,8 @@ LUALIB_API void *luaL_checkudata (lua_State *L, int ud, const char *tname) {
 }
 
 
+// OFFSET: 0x00524660
+// FUNCTION: fn_01219
 LUALIB_API void luaL_checkstack (lua_State *L, int space, const char *mes) {
   if (!lua_checkstack(L, space))
     luaL_error(L, "stack overflow (%s)", mes);
@@ -151,6 +153,8 @@ LUALIB_API void luaL_checktype (lua_State *L, int narg, int t) {
 }
 
 
+// OFFSET: 0x00524440
+// FUNCTION: fn_01214
 LUALIB_API void luaL_checkany (lua_State *L, int narg) {
   if (lua_type(L, narg) == LUA_TNONE)
     luaL_argerror(L, narg, "value expected");
@@ -479,6 +483,8 @@ LUALIB_API void luaL_addvalue (luaL_Buffer *B) {
 }
 
 
+// OFFSET: 0x00524390
+// FUNCTION: fn_01212
 LUALIB_API void luaL_buffinit (lua_State *L, luaL_Buffer *B) {
   B->L = L;
   B->p = B->buffer;
@@ -608,6 +614,8 @@ typedef struct LoadS {
 } LoadS;
 
 
+// OFFSET: 0x00524120
+// FUNCTION: fn_01207
 static const char *getS (lua_State *L, void *ud, size_t *size) {
   LoadS *ls = (LoadS *)ud;
   (void)L;
@@ -640,6 +648,8 @@ LUALIB_API int (luaL_loadstring) (lua_State *L, const char *s) {
 /* }====================================================== */
 
 
+// OFFSET: 0x00524150
+// FUNCTION: fn_01208
 static void *l_alloc (void *ud, void *ptr, size_t osize, size_t nsize) {
   (void)ud;
   (void)osize;
