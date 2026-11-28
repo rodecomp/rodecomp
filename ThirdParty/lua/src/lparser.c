@@ -77,6 +77,8 @@ static void errorlimit (FuncState *fs, int limit, const char *what) {
 }
 
 
+// OFFSET: 0x00535EB0
+// FUNCTION: fn_01569
 static int testnext (LexState *ls, int c) {
   if (ls->t.token == c) {
     luaX_next(ls);
@@ -130,6 +132,8 @@ static void init_exp (expdesc *e, expkind k, int i) {
 }
 
 
+// OFFSET: 0x00533B30
+// FUNCTION: fn_01547
 static void codestring (LexState *ls, expdesc *e, TString *s) {
   init_exp(e, VK, luaK_stringK(ls->fs, s));
 }
