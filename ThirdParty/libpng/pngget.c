@@ -352,6 +352,31 @@ png_get_y_offset_pixels(png_const_structrp png_ptr, png_const_inforp info_ptr)
 
 #ifdef PNG_INCH_CONVERSIONS_SUPPORTED
 // OFFSET: 0x00E7BE20
+// FUNCTION: fn_25266
+__declspec(noinline) static png_uint_32
+ppi_from_ppm(png_uint_32 ppm)
+{
+#if 0
+   png_uint_32 t1001, t1101;
+   ppm >>= 1;
+   t1001 = ppm + (ppm >> 3);
+   t1101 = t1001 + (ppm >> 1);
+   ppm >>= 20;
+   t1101 += t1101 >> 15;
+   t1001 >>= 11;
+   t1001 += t1001 >> 12;
+   ppm += t1001;
+   ppm += t1101;
+   return (ppm + 16) >> 5;
+#else
+   png_fixed_point result;
+   if (ppm <= PNG_UINT_31_MAX && png_muldiv(&result, (png_int_32)ppm, 127,
+       5000) != 0)
+      return (png_uint_32)result;
+
+   return 0;
+#endif
+}
 
 // OFFSET: 0x00E7B780
 // FUNCTION: fn_47602
