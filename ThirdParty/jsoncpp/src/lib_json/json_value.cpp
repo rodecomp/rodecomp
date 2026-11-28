@@ -1142,6 +1142,8 @@ Value::operator[]( const CppTL::ConstString &key ) const
 # endif
 
 
+// OFFSET: 0x006E2130
+// FUNCTION: fn_06715
 Value &
 Value::append( const Value &value )
 {
@@ -1369,6 +1371,8 @@ Value::setComment( const std::string &comment,
 }
 
 
+// OFFSET: 0x006E2F20
+// FUNCTION: fn_06738
 bool 
 Value::hasComment( CommentPlacement placement ) const
 {
@@ -1427,6 +1431,8 @@ Value::begin() const
    return const_iterator();
 }
 
+// OFFSET: 0x006E27C0
+// FUNCTION: fn_06733
 Value::const_iterator 
 Value::end() const
 {
@@ -1498,6 +1504,8 @@ Value::begin()
    return iterator();
 }
 
+// OFFSET: 0x006E2780
+// FUNCTION: fn_06732
 Value::iterator 
 Value::end()
 {
