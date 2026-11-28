@@ -86,6 +86,7 @@ int ZEXPORT uncompress2(dest, destLen, source, sourceLen)
 }
 
 // OFFSET: 0x00E64420
+// FUNCTION: fn_24945
 int ZEXPORT uncompress(dest, destLen, source, sourceLen)
     Bytef *dest;
     uLongf *destLen;
