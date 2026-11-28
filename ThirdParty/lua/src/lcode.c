@@ -419,6 +419,29 @@ static void discharge2anyreg (FuncState *fs, expdesc *e) {
 
 
 // OFFSET: 0x00526DF0
+// FUNCTION: fn_01285
+__declspec(noinline) void exp2reg (FuncState *fs, expdesc *e, int reg) {
+  discharge2reg(fs, e, reg);
+  if (e->k == VJMP)
+    luaK_concat(fs, &e->t, e->u.s.info);
+  if (hasjumps(e)) {
+    int final;
+    int p_f = NO_JUMP;
+    int p_t = NO_JUMP;
+    if (need_value(fs, e->t) || need_value(fs, e->f)) {
+      int fj = (e->k == VJMP) ? NO_JUMP : luaK_jump(fs);
+      p_f = code_label(fs, reg, 0, 1);
+      p_t = code_label(fs, reg, 1, 0);
+      luaK_patchtohere(fs, fj);
+    }
+    final = luaK_getlabel(fs);
+    patchlistaux(fs, e->f, final, reg, p_f);
+    patchlistaux(fs, e->t, final, reg, p_t);
+  }
+  e->f = e->t = NO_JUMP;
+  e->u.s.info = reg;
+  e->k = VNONRELOC;
+}
 
 
 // OFFSET: 0x00527580
@@ -687,9 +710,43 @@ static int constfolding (OpCode op, expdesc *e1, expdesc *e2) {
 
 
 // OFFSET: 0x00526830
+// FUNCTION: fn_01280
+__declspec(noinline) void codearith (FuncState *fs, OpCode op, expdesc *e1, expdesc *e2) {
+  if (constfolding(op, e1, e2))
+    return;
+  else {
+    int o2 = (op != OP_UNM && op != OP_LEN) ? luaK_exp2RK(fs, e2) : 0;
+    int o1 = luaK_exp2RK(fs, e1);
+    if (o1 > o2) {
+      freeexp(fs, e1);
+      freeexp(fs, e2);
+    }
+    else {
+      freeexp(fs, e2);
+      freeexp(fs, e1);
+    }
+    e1->u.s.info = luaK_codeABC(fs, op, 0, o1, o2);
+    e1->k = VRELOCABLE;
+  }
+}
 
 
 // OFFSET: 0x00526A40
+// FUNCTION: fn_01281
+__declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc *e1,
+                                                          expdesc *e2) {
+  int o1 = luaK_exp2RK(fs, e1);
+  int o2 = luaK_exp2RK(fs, e2);
+  freeexp(fs, e2);
+  freeexp(fs, e1);
+  if (cond == 0 && op != OP_EQ) {
+    int temp;
+    temp = o1; o1 = o2; o2 = temp;
+    cond = 1;
+  }
+  e1->u.s.info = condjump(fs, op, cond, o1, o2);
+  e1->k = VJMP;
+}
 
 
 void luaK_infix (FuncState *fs, BinOpr op, expdesc *v) {
