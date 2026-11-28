@@ -98,6 +98,8 @@ LUALIB_API int luaL_error (lua_State *L, const char *fmt, ...) {
 /* }====================================================== */
 
 
+// OFFSET: 0x005245C0
+// FUNCTION: fn_01218
 LUALIB_API int luaL_checkoption (lua_State *L, int narg, const char *def,
                                  const char *const lst[]) {
   const char *name = (def) ? luaL_optstring(L, narg, def) :
@@ -147,6 +149,8 @@ LUALIB_API void luaL_checkstack (lua_State *L, int space, const char *mes) {
 }
 
 
+// OFFSET: 0x00524690
+// FUNCTION: fn_01220
 LUALIB_API void luaL_checktype (lua_State *L, int narg, int t) {
   if (lua_type(L, narg) != t)
     tag_error(L, narg, t);
@@ -161,6 +165,8 @@ LUALIB_API void luaL_checkany (lua_State *L, int narg) {
 }
 
 
+// OFFSET: 0x005244E0
+// FUNCTION: fn_01216
 LUALIB_API const char *luaL_checklstring (lua_State *L, int narg, size_t *len) {
   const char *s = lua_tolstring(L, narg, len);
   if (!s) tag_error(L, narg, LUA_TSTRING);
@@ -179,6 +185,8 @@ LUALIB_API const char *luaL_optlstring (lua_State *L, int narg,
 }
 
 
+// OFFSET: 0x00524540
+// FUNCTION: fn_01217
 LUALIB_API lua_Number luaL_checknumber (lua_State *L, int narg) {
   lua_Number d = lua_tonumber(L, narg);
   if (d == 0 && !lua_isnumber(L, narg))  /* avoid extra test when d is not 0 */
@@ -192,6 +200,8 @@ LUALIB_API lua_Number luaL_optnumber (lua_State *L, int narg, lua_Number def) {
 }
 
 
+// OFFSET: 0x00524470
+// FUNCTION: fn_01215
 LUALIB_API lua_Integer luaL_checkinteger (lua_State *L, int narg) {
   lua_Integer d = lua_tointeger(L, narg);
   if (d == 0 && !lua_isnumber(L, narg))  /* avoid extra test when d is not 0 */
