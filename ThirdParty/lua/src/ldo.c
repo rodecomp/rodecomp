@@ -81,6 +81,7 @@ static void restore_stack_limit (lua_State *L) {
 
 
 // OFFSET: 0x0052C160
+// FUNCTION: fn_01381
 static void resetstack (lua_State *L, int status) {
   L->ci = L->base_ci;
   L->base = L->ci->base;
@@ -95,6 +96,7 @@ static void resetstack (lua_State *L, int status) {
 
 
 // OFFSET: 0x0052BFE0
+// FUNCTION: fn_01378
 void luaD_throw (lua_State *L, int errcode) {
   if (L->errorJmp) {
     L->errorJmp->status = errcode;
@@ -403,6 +405,7 @@ void luaD_call (lua_State *L, StkId func, int nResults) {
 
 
 // OFFSET: 0x0052C1E0
+// FUNCTION: fn_01382
 static void resume (lua_State *L, void *ud) {
   StkId firstArg = cast(StkId, ud);
   CallInfo *ci = L->ci;
@@ -438,6 +441,7 @@ static int resume_error (lua_State *L, const char *msg) {
 
 
 // OFFSET: 0x0052C030
+// FUNCTION: fn_01379
 LUA_API int lua_resume (lua_State *L, int nargs) {
   int status;
   lua_lock(L);
@@ -465,6 +469,7 @@ LUA_API int lua_resume (lua_State *L, int nargs) {
 
 
 // OFFSET: 0x0052C120
+// FUNCTION: fn_01380
 LUA_API int lua_yield (lua_State *L, int nresults) {
   luai_userstateyield(L, nresults);
   lua_lock(L);
