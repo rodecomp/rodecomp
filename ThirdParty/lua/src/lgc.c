@@ -361,6 +361,29 @@ static void freeobj (lua_State *L, GCObject *o) {
 
 
 // OFFSET: 0x0052E000
+// FUNCTION: fn_01415
+static GCObject **sweeplist (lua_State *L, GCObject **p, lu_mem count) {
+  GCObject *curr;
+  global_State *g = G(L);
+  int deadmask = otherwhite(g);
+  while ((curr = *p) != NULL && count-- > 0) {
+    if (curr->gch.tt == LUA_TTHREAD)
+      sweepwholelist(L, &gco2th(curr)->openupval);
+    if ((curr->gch.marked ^ WHITEBITS) & deadmask) {
+      lua_assert(!isdead(g, curr) || testbit(curr->gch.marked, FIXEDBIT));
+      makewhite(g, curr);
+      p = &curr->gch.next;
+    }
+    else {
+      lua_assert(isdead(g, curr) || deadmask == bitmask(SFIXEDBIT));
+      *p = curr->gch.next;
+      if (curr == g->rootgc)
+        g->rootgc = curr->gch.next;
+      freeobj(L, curr);
+    }
+  }
+  return p;
+}
 
 
 static void checkSizes (lua_State *L) {
