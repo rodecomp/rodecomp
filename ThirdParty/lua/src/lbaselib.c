@@ -645,6 +645,8 @@ static void base_open (lua_State *L) {
 }
 
 
+// OFFSET: 0x00526620
+// FUNCTION: fn_01278
 LUALIB_API int luaopen_base (lua_State *L) {
   base_open(L);
   luaL_register(L, LUA_COLIBNAME, co_funcs);
