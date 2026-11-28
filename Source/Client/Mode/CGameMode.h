@@ -36,7 +36,7 @@ struct AchievementStatePacket;
 struct AchievementRecordPacket;
 struct BuyingStoreResultPacket;
 struct GameOptionEntry;
-struct CWorld;
+class CWorld;
 struct RenewQuestOngoingInfo;
 struct ActorPickInfo;
 struct TextureRegion;

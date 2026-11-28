@@ -7,7 +7,7 @@
 
 #include <cstddef>
 
-struct CWorld;
+class CWorld;
 class CSkyBox;
 
 enum CameraShakeDuration : unsigned {

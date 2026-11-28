@@ -42,7 +42,7 @@ class UIListBoxAgitMenu;
 class UIScrollBar;
 class UIStaticText;
 struct GuildWndInfo;
-class ForbiddenWords;
+struct ForbiddenWords;
 
 enum GuildTab : int {
   GUILD_TAB_INFO = 0,
