@@ -373,6 +373,7 @@ static void open_func (LexState *ls, FuncState *fs) {
 }
 
 
+// OFFSET: 0x00533980
 static void close_func (LexState *ls) {
   lua_State *L = ls->L;
   FuncState *fs = ls->fs;
@@ -437,6 +438,7 @@ static void field (LexState *ls, expdesc *v) {
 }
 
 
+// OFFSET: 0x00535EE0
 static void yindex (LexState *ls, expdesc *v) {
   /* index -> '[' expr ']' */
   luaX_next(ls);  /* skip the '[' */
@@ -597,6 +599,7 @@ static void parlist (LexState *ls) {
 }
 
 
+// OFFSET: 0x00533490
 static void body (LexState *ls, expdesc *e, int needself, int line) {
   /* body ->  `(' parlist `)' chunk END */
   FuncState new_fs;
@@ -956,6 +959,7 @@ static void check_conflict (LexState *ls, struct LHS_assign *lh, expdesc *v) {
 }
 
 
+// OFFSET: 0x00533270
 static void assignment (LexState *ls, struct LHS_assign *lh, int nvars) {
   expdesc e;
   check_condition(ls, VLOCAL <= lh->v.k && lh->v.k <= VINDEXED,
@@ -1157,6 +1161,8 @@ static void forstat (LexState *ls, int line) {
 }
 
 
+// OFFSET: 0x00535E10
+// FUNCTION: fn_01568
 static int test_then_block (LexState *ls) {
   /* test_then_block -> [IF | ELSEIF] cond THEN block */
   int condexit;
