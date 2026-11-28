@@ -2293,6 +2293,7 @@ static const struct
 };
 
 // OFFSET: 0x00E6EB40
+// FUNCTION: fn_25100
 static int
 png_compare_ICC_profile_with_sRGB(png_const_structrp png_ptr,
     png_const_bytep profile, uLong adler)
