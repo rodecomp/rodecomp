@@ -376,6 +376,8 @@ void gen_trees_header()
 /* ===========================================================================
  * Initialize the tree data structures for a new zlib stream.
  */
+// OFFSET: 0x00E6A280
+// FUNCTION: fn_24972
 void ZLIB_INTERNAL _tr_init(s)
     deflate_state *s;
 {
@@ -894,6 +896,8 @@ void ZLIB_INTERNAL _tr_flush_bits(s)
  * Send one empty static block to give enough lookahead for inflate.
  * This takes 10 bits, of which 7 may remain in the bit buffer.
  */
+// OFFSET: 0x00E69D70
+// FUNCTION: fn_24969
 void ZLIB_INTERNAL _tr_align(s)
     deflate_state *s;
 {
@@ -909,6 +913,8 @@ void ZLIB_INTERNAL _tr_align(s)
  * Determine the best encoding for the current block: dynamic trees, static
  * trees or store, and write out the encoded block.
  */
+// OFFSET: 0x00E69E50
+// FUNCTION: fn_24971
 void ZLIB_INTERNAL _tr_flush_block(s, buf, stored_len, last)
     deflate_state *s;
     charf *buf;       /* input block, or NULL if too old */
