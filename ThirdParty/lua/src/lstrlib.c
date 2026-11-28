@@ -40,6 +40,8 @@ static ptrdiff_t posrelat (ptrdiff_t pos, size_t len) {
 }
 
 
+// OFFSET: 0x005367D0
+// FUNCTION: fn_01584
 static int str_sub (lua_State *L) {
   size_t l;
   const char *s = luaL_checklstring(L, 1, &l);
@@ -54,6 +56,8 @@ static int str_sub (lua_State *L) {
 }
 
 
+// OFFSET: 0x00536880
+// FUNCTION: fn_01585
 static int str_reverse (lua_State *L) {
   size_t l;
   luaL_Buffer b;
