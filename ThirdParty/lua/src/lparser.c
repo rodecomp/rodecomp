@@ -523,6 +523,8 @@ static void listfield (LexState *ls, struct ConsControl *cc) {
 }
 
 
+// OFFSET: 0x00533B60
+// FUNCTION: fn_01548
 static void constructor (LexState *ls, expdesc *t) {
   /* constructor -> ?? */
   FuncState *fs = ls->fs;
@@ -638,6 +640,8 @@ static int explist1 (LexState *ls, expdesc *v) {
 }
 
 
+// OFFSET: 0x00534410
+// FUNCTION: fn_01554
 static void funcargs (LexState *ls, expdesc *f) {
   FuncState *fs = ls->fs;
   expdesc args;
@@ -1081,6 +1085,8 @@ static int exp1 (LexState *ls) {
 }
 
 
+// OFFSET: 0x00533E90
+// FUNCTION: fn_01551
 static void forbody (LexState *ls, int base, int line, int nvars, int isnum) {
   /* forbody -> DO block */
   BlockCnt bl;
@@ -1102,6 +1108,8 @@ static void forbody (LexState *ls, int base, int line, int nvars, int isnum) {
 }
 
 
+// OFFSET: 0x00534020
+// FUNCTION: fn_01552
 static void fornum (LexState *ls, TString *varname, int line) {
   /* fornum -> NAME = exp1,exp1[,exp1] forbody */
   FuncState *fs = ls->fs;
@@ -1147,6 +1155,8 @@ static void forlist (LexState *ls, TString *indexname) {
 }
 
 
+// OFFSET: 0x005341B0
+// FUNCTION: fn_01553
 static void forstat (LexState *ls, int line) {
   /* forstat -> FOR (fornum | forlist) END */
   FuncState *fs = ls->fs;
