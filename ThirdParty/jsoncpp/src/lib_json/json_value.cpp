@@ -73,6 +73,8 @@ public:
       releaseStringValue( memberName );
    }
 
+// OFFSET: 0x006E2710
+// FUNCTION: fn_06730
    virtual char *duplicateStringValue( const char *value, 
                                        unsigned int length = unknown )
    {
@@ -273,6 +275,8 @@ Value::CZString::isStaticString() const
  * memset( this, 0, sizeof(Value) )
  * This optimization is used in ValueInternalMap fast allocator.
  */
+// OFFSET: 0x006E0360
+// FUNCTION: fn_06678
 Value::Value( ValueType type )
    : type_( type )
    , allocated_( 0 )
@@ -382,6 +386,8 @@ Value::Value( const char *beginValue,
 }
 
 
+// OFFSET: 0x006E0200
+// FUNCTION: fn_06673
 Value::Value( const std::string &value )
    : type_( stringValue )
    , allocated_( true )
@@ -524,6 +530,8 @@ Value::~Value()
       delete[] comments_;
 }
 
+// OFFSET: 0x006E0C50
+// FUNCTION: fn_06687
 Value &
 Value::operator=( const Value &other )
 {
