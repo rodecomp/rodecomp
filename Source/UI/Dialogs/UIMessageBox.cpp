@@ -1188,7 +1188,7 @@ void UILoginWnd::SaveLogin() {
 void UIReplayRECControlWnd::ApplyMode() {
   this->Resize(194, 34);
 
-  if (this->mode == 0) {
+  if (this->mode == REPLAY_RECORDING_WINDOW_MODE_IDLE) {
     this->recordStopButton->Move(-100, -100);
 
     for (int index = 0; index < 5; ++index) {
@@ -1222,7 +1222,7 @@ void UIReplayRECControlWnd::ApplyMode() {
     }
     this->recordTimeText->Move(32, 12);
     this->tabs[0]->Move(6, 5);
-  } else if (this->mode == 1) {
+  } else if (this->mode == REPLAY_RECORDING_WINDOW_MODE_RECORDING) {
     this->recordStart = timeGetTime();
     this->recordStartButton->Move(-100, -100);
 
@@ -1257,7 +1257,7 @@ void UIReplayRECControlWnd::ApplyMode() {
     }
     this->recordTimeText->Move(32, 12);
     this->tabs[0]->Move(6, 5);
-  } else if (this->mode == 2) {
+  } else if (this->mode == REPLAY_RECORDING_WINDOW_MODE_OPTIONS) {
     this->Resize(194, 200);
     this->recordStartButton->Move(-100, -100);
     this->recordStopButton->Move(-100, -100);
@@ -1285,7 +1285,7 @@ void UIReplayRECControlWnd::ApplyMode() {
     this->options[9]->Move(104, 63);
     this->userFilenameCheckBox->Move(17, 160);
     this->rejectExistingNameCheckBox->Move(17, 178);
-  } else if (this->mode == 3) {
+  } else if (this->mode == REPLAY_RECORDING_WINDOW_MODE_FILENAME) {
     this->recordStartButton->Move(-100, -100);
     this->recordStopButton->Move(-100, -100);
     this->button_00C8->Move(-100, -100);
@@ -1507,7 +1507,7 @@ void UIReplayRECControlWnd::Paint() {
   this->DrawRoundedOutline(2, 2, this->geometry.width - 4, 30, 0xFFFFFF);
   this->DrawRoundedOutline(3, 3, this->geometry.width - 6, 28, 0xAD7B84);
 
-  if (this->mode == 2) {
+  if (this->mode == REPLAY_RECORDING_WINDOW_MODE_OPTIONS) {
     this->DrawFilledRoundedOutline(0, 34, this->geometry.width, this->geometry.height - 34, 0xDEDEDE);
     this->DrawFilledRoundedOutline(4, 38, this->geometry.width - 8, 95, 0xFFFFFF);
     this->DrawFilledRoundedOutline(4, 138, this->geometry.width - 8, 57, 0xFFFFFF);
@@ -2333,17 +2333,17 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     switch (a) {
     case ID_START_REPLAY_RECORDING:
       if (!this->replayPathEnabled) {
-        this->mode = 1;
+        this->mode = REPLAY_RECORDING_WINDOW_MODE_RECORDING;
         g_modeMgr.currentMode->SendMsg(MM_START_REPLAY_RECORDING, 0, 0, 0, 0);
         this->ApplyMode();
         break;
       }
 
-      this->mode = 3;
+      this->mode = REPLAY_RECORDING_WINDOW_MODE_FILENAME;
       this->ApplyMode();
       break;
     case ID_STOP_REPLAY_RECORDING:
-      this->mode = 0;
+      this->mode = REPLAY_RECORDING_WINDOW_MODE_IDLE;
       this->ApplyMode();
       g_modeMgr.currentMode->SendMsg(MM_STOP_REPLAY_RECORDING, 0, 0, 0, 0);
       break;
@@ -2365,21 +2365,21 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       g_modeMgr.currentMode->SendMsg(MM_START_REPLAY_RECORDING, 0, 0, 0, 0);
 
       if (Replay::Instance().state != REPLAY_STATE_IDLE) {
-        this->mode = 1;
+        this->mode = REPLAY_RECORDING_WINDOW_MODE_RECORDING;
         this->ApplyMode();
       }
       break;
     }
     case ID_REPLAY_RECORDING_OPTIONS:
-      this->mode = 2;
+      this->mode = REPLAY_RECORDING_WINDOW_MODE_OPTIONS;
       this->ApplyMode();
       break;
     case ID_CANCEL_REPLAY_RECORDING_OPTIONS:
-      this->mode = 0;
+      this->mode = REPLAY_RECORDING_WINDOW_MODE_IDLE;
       this->ApplyMode();
       break;
     case ID_CLOSE_REPLAY_RECORDING:
-      this->mode = 0;
+      this->mode = REPLAY_RECORDING_WINDOW_MODE_IDLE;
       g_windowMgr.CloseWindow(WID_REPLAYRECCONTROLWND);
       break;
     case ID_CHECK:

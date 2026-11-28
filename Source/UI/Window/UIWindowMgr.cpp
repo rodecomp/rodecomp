@@ -6367,9 +6367,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_REPLAYRECCONTROLWND:
     if (this->replayRecordControlWnd == nullptr) {
       if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
-        window = this->replayRecordControlWnd = new UIReplayRECControlWnd(1);
+        window = this->replayRecordControlWnd = new UIReplayRECControlWnd(REPLAY_RECORDING_WINDOW_MODE_RECORDING);
       } else {
-        window = this->replayRecordControlWnd = new UIReplayRECControlWnd(0);
+        window = this->replayRecordControlWnd = new UIReplayRECControlWnd(REPLAY_RECORDING_WINDOW_MODE_IDLE);
       }
       window->SetSize(194, 34);
       window->Move(CenterOnViewportX(259), CenterOnViewportY(230));

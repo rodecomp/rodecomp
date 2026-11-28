@@ -10,6 +10,13 @@ namespace {
     PACKED_BITMAP_INDEXED8 = 1,
   };
 
+  enum BitmapAuxiliaryMode : int {
+    BITMAP_AUXILIARY_GRAYSCALE = 1,
+    BITMAP_AUXILIARY_RED_TINT = 2,
+    BITMAP_AUXILIARY_GREEN_TINT = 3,
+    BITMAP_AUXILIARY_BLUE_TINT = 4,
+  };
+
   // INLINED
   std::uint16_t Read16(const unsigned char* data) {
     std::uint16_t value;
@@ -84,18 +91,18 @@ bool CBitmapRes::CreateAuxiliary(int mode) {
       unsigned blue = value & 255;
       if (red != 255 || blue != 255 || green != 0) {
         int intensity = (red + green + blue) / 3;
-        const int minimum = mode != 1 ? 100 : 120;
+        const int minimum = mode != BITMAP_AUXILIARY_GRAYSCALE ? 100 : 120;
         if (intensity < minimum) {
           intensity = minimum;
         }
         red = intensity;
         green = intensity;
         blue = intensity;
-        if (mode == 2) {
+        if (mode == BITMAP_AUXILIARY_RED_TINT) {
           red = 200;
-        } else if (mode == 3) {
+        } else if (mode == BITMAP_AUXILIARY_GREEN_TINT) {
           green = 200;
-        } else if (mode == 4) {
+        } else if (mode == BITMAP_AUXILIARY_BLUE_TINT) {
           blue = 200;
         }
       }

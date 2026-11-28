@@ -1270,6 +1270,13 @@ void CGameMode::ReceiveGuildAgitList(const unsigned char* packet) {
   }
 }
 
+namespace {
+  enum QuestStatusListState : unsigned char {
+    QUEST_STATUS_LIST_COMPLETED = 1,
+    QUEST_STATUS_LIST_UNKNOWN_2 = 2,
+  };
+}
+
 #pragma pack(push, 1)
 struct ShortcutPagePayload {
   /* 0000 */ NormalItemSlot slots[36];
@@ -1399,13 +1406,13 @@ void CGameMode::ReceiveQuestStates(int count, const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const auto* entry = reinterpret_cast<const QuestStateEntry*>(data) + i;
     const unsigned int questId = entry->questId;
-    if (entry->state == 1) {
+    if (entry->state == QUEST_STATUS_LIST_COMPLETED) {
       g_renewQuestMgr->AddNewQuest(questId);
       UIWindow* window = g_windowMgr.LookupWindow(WID_ADVENTUREGUIDE);
       if (window) {
         static_cast<CUIAdventureGuide*>(window)->MarkQuest(questId);
       }
-    } else if (entry->state == 2) {
+    } else if (entry->state == QUEST_STATUS_LIST_UNKNOWN_2) {
       g_renewQuestMgr->RemoveStatusRequest(questId);
     }
   }
@@ -2773,10 +2780,10 @@ void CGameMode::ReceiveExpGainNotice(const unsigned char* data) {
   }
 
   char buffer[256];
-  if (packet->type == 1) {
+  if (packet->type == SP_BASEEXP) {
     std::sprintf(buffer, LookupMessage(MSI_NOTIFY_EXP_INT64), packet->amount);
     text += buffer;
-  } else if (packet->type == 2) {
+  } else if (packet->type == SP_JOBEXP) {
     std::sprintf(buffer, LookupMessage(MSI_NOTIFY_JOBEXP_INT64), packet->amount);
     text += buffer;
   }
@@ -3041,6 +3048,14 @@ void CGameMode::ReceiveBankCheck(const unsigned char* data) {
   }
 }
 
+namespace {
+  enum TradeItemFilterType : int {
+    TRADE_ITEM_FILTER_CHANGE_MATERIAL = 0,
+    TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 = 1,
+    TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 = 2,
+  };
+}
+
 #pragma pack(push, 1)
 struct TradeItemFilterPacket {
   /* 0000 */ std::uint16_t opcode;
@@ -3057,10 +3072,10 @@ void CGameMode::ReceiveTradeItemFilter(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = g_session.GetInventoryItemAt(i);
     if (item.identity[1] > 0) {
-      if (packet->type == 1 && !this->IsEffectId994Group(std::atoi(item.itemId.c_str()))) {
+      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 && !this->IsEffectId994Group(std::atoi(item.itemId.c_str()))) {
         continue;
       }
-      if (packet->type == 2 && !this->IsEffectId990Group(std::atoi(item.itemId.c_str()))) {
+      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 && !this->IsEffectId990Group(std::atoi(item.itemId.c_str()))) {
         continue;
       }
       if (item.identity[1] == g_session.equippedArrowIndex) {

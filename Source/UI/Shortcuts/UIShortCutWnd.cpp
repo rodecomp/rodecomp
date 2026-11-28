@@ -6,6 +6,7 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
+#include "Client/Session/MemorialDungeonState.h"
 #include "Client/Session/Session.h"
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/ModeDragState.h"
@@ -835,7 +836,7 @@ void UIMemorialDunWnd::ResetDungeonInfo() {
   g_session.memorialQueuePosition = 0;
   g_session.memorialCreationTime = 0;
   g_session.memorialExpirationTime = 0;
-  g_session.memorialDungeonState = 0;
+  g_session.memorialDungeonState = MEMORIAL_DUNGEON_STATE_WAITING;
 }
 
 // OFFSET: 0x0092C6B0
@@ -854,7 +855,7 @@ void UIMemorialDunWnd::Paint() {
   char text[500];
   const unsigned short codePage = static_cast<unsigned short>(g_textCodePage);
 
-  if (g_session.memorialDungeonState != 3) {
+  if (g_session.memorialDungeonState != MEMORIAL_DUNGEON_STATE_ENTRY_EXPIRED) {
     char nameColor[10];
     char endColor[10];
     char name[50];
@@ -862,16 +863,16 @@ void UIMemorialDunWnd::Paint() {
     sprintf(nameColor, "^%02X%02X%02X", 0x41, 0x69, 0xE1);
     sprintf(endColor, "^%02X%02X%02X", 0, 0, 0);
     sprintf(name, "%s[%s]%s", nameColor, g_session.memorialDungeonName.c_str(), endColor);
-    sprintf(title, LookupMessage(g_session.memorialDungeonState + 0x539), name);
+    sprintf(title, LookupMessage(g_session.memorialDungeonState + MSI_MEMORIAL_DUN_WAITING), name);
     const int width = this->ColoredTextWidth(title, 0, 0, 12, 0);
     this->DrawColoredText((this->geometry.width - width) / 2, 30, title, 0, color, 0, 12, false);
   }
 
-  if (g_session.memorialDungeonState == 0) {
+  if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_WAITING) {
     sprintf(text, LookupMessage(MSI_MEMORIAL_DUN_PRIORITY), g_session.memorialQueuePosition);
     const int width = this->ColoredTextWidth(text, 0, 0, 12, 0);
     this->DrawColoredText((this->geometry.width - width) / 2, (this->geometry.height - 17) / 2, text, 0, color, 0, 12, false);
-  } else if (g_session.memorialDungeonState == 1) {
+  } else if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_READY) {
     char timeText[128];
     if (g_session.memorialExpirationTime) {
       const tm* time = _localtime32(&g_session.memorialExpirationTime);
@@ -890,7 +891,7 @@ void UIMemorialDunWnd::Paint() {
         this->DrawColoredText((this->geometry.width - width) / 2, 55, lines[0].c_str(), 0, color, 0, 12, false);
       }
     }
-  } else if (g_session.memorialDungeonState == 2) {
+  } else if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_IN_PROGRESS) {
     char timeText[128];
     if (g_session.memorialCreationTime) {
       this->DrawTextAt(10, 55, LookupMessage(MSI_MEMORIAL_DUN_NOTIFY2), 0, 0, 12, 0, 0, 0);
@@ -900,7 +901,7 @@ void UIMemorialDunWnd::Paint() {
       const int width = this->ColoredTextWidth(text, 0, 0, 12, 0);
       this->DrawColoredText((this->geometry.width - width) / 2, 75, text, 0, color, 0, 12, false);
     }
-  } else if (g_session.memorialDungeonState == 3) {
+  } else if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_ENTRY_EXPIRED) {
     std::vector<std::string> lines;
     this->WrapPixelText(LookupMessage(MSI_MEMORIAL_DUN_OUT1), lines, this->geometry.width - 20);
     for (unsigned int index = 0; index < lines.size(); ++index) {
@@ -1085,13 +1086,14 @@ void UIMemorialDunWnd::ArrangeButtons() {
     this->m_partyButton->Move(-100, -100);
   }
 
-  if (g_session.memorialDungeonState == 0 || g_session.memorialDungeonState == 1 || g_session.memorialDungeonState == 2) {
+  if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_WAITING || g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_READY ||
+      g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_IN_PROGRESS) {
     this->m_actionButton->Move(-100, -100);
     this->m_message0 = ID_NO_DEFAULT_PUSH;
-    if (g_session.partyLeader && this->m_partyButton && g_session.memorialDungeonState == 1) {
+    if (g_session.partyLeader && this->m_partyButton && g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_READY) {
       this->m_partyButton->Move(41, 115);
     }
-  } else if (g_session.memorialDungeonState == 3) {
+  } else if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_ENTRY_EXPIRED) {
     this->m_actionButton->Move((this->geometry.width - this->m_actionButton->geometry.width) / 2, this->geometry.height - 30);
     this->m_message0 = ID_OK;
   }
@@ -1114,16 +1116,16 @@ int UIMemorialDunWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
       return 0;
     case ID_CLOSE:
       this->Show(WINDOW_HIDDEN);
-      if (g_session.memorialDungeonState == 2) {
+      if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_IN_PROGRESS) {
         g_session.memorialWindowOpen = 0;
       }
       return 0;
     case ID_CANCEL: {
       MemorialDungeonCommandPacket packet;
       packet.id = ID_CZ_MEMORIALDUNGEON_COMMAND;
-      if (g_session.memorialDungeonState == 0) {
+      if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_WAITING) {
         packet.command = 0;
-      } else if (g_session.memorialDungeonState == 1) {
+      } else if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_READY) {
         packet.command = 1;
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);

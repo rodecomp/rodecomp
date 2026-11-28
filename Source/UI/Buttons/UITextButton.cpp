@@ -43,6 +43,7 @@
 #include "UI/SelectPackageItemBox/UIPackageBoxNameList.h"
 #include "UI/Lists/UIListBoxEx.h"
 #include "UI/Lists/UIListBoxID.h"
+#include "UI/Lists/ScrollBarState.h"
 #include "UI/Lists/UIScrollBarVariants.h"
 #include "UI/Lists/TableBox.h"
 #include "UI/Text/UITransBalloonText.h"
@@ -2043,9 +2044,9 @@ void UIScrollBar2::Paint() {
   switch (this->vertical) {
   case SCROLLBAR_VERTICAL: {
     this->FillRegion(0, 11, 10, this->geometry.height - 21, 0);
-    if (this->state == 1) {
+    if (this->state == SCROLLBAR_STATE_UP_HOVER) {
       this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up.bmp").c_str()))), false);
-    } else if (this->state == 4) {
+    } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
       this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up.bmp").c_str()))), false);
     } else {
       this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up.bmp").c_str()))), false);
@@ -2053,9 +2054,9 @@ void UIScrollBar2::Paint() {
 
     const int thumb = this->ThumbOffset() + this->arrowLength;
     this->FillRegion(0, thumb + 1, 10, this->ThumbLength() - 1, 0xAFAAA5);
-    if (this->state == 2) {
+    if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))), false);
-    } else if (this->state == 5) {
+    } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))), false);
     } else {
       this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))), false);
@@ -2077,9 +2078,9 @@ void UIScrollBar3::Paint() {
   switch (this->vertical) {
   case SCROLLBAR_VERTICAL: {
     this->FillRegion(0, 10, 9, this->geometry.height - 20, 0xF1F1F1);
-    if (this->state == 1) {
+    if (this->state == SCROLLBAR_STATE_UP_HOVER) {
       this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up1.bmp").c_str()))), false);
-    } else if (this->state == 4) {
+    } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
       this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up1.bmp").c_str()))), false);
     } else {
       this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_up1.bmp").c_str()))), false);
@@ -2096,9 +2097,9 @@ void UIScrollBar3::Paint() {
     }
 
     this->FillRegion(0, thumb + 1, 9, length - 1, 0xE9E9E9);
-    if (this->state == 2) {
+    if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
       this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))), false);
-    } else if (this->state == 5) {
+    } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
       this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))), false);
     } else {
       this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))), false);

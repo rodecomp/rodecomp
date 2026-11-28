@@ -13,6 +13,13 @@ class UIEditCtrl;
 class UIStaticBitmap;
 class UIStaticText;
 
+enum ReplayRecordingWindowMode : int {
+  REPLAY_RECORDING_WINDOW_MODE_IDLE = 0,
+  REPLAY_RECORDING_WINDOW_MODE_RECORDING = 1,
+  REPLAY_RECORDING_WINDOW_MODE_OPTIONS = 2,
+  REPLAY_RECORDING_WINDOW_MODE_FILENAME = 3,
+};
+
 class UIReplayRECControlWnd : public UIFrameWnd {
 public:
   UIReplayRECControlWnd(int mode);

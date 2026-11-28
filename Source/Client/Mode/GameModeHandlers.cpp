@@ -85,6 +85,14 @@
 #include "UI/Rodex/UIRodexContentsWnd.h"
 #include "UI/Skill/UISkillListWnd.h"
 
+namespace {
+  enum PetActKind : int {
+    PET_ACT_FEMALE_SPEECH = SEX_FEMALE,
+    PET_ACT_MALE_SPEECH = SEX_MALE,
+    PET_ACT_CASH_EMOTION = 2,
+  };
+}
+
 #pragma pack(push, 1)
 struct ClanInfoPacket {
   /* 0000 */ std::int16_t id;
@@ -1018,7 +1026,7 @@ void CGameMode::ReceivePetAct(unsigned char* packet) {
 
   const int kind = pet->data % 10;
   const int value = pet->data / 10;
-  if (kind == 2) {
+  if (kind == PET_ACT_CASH_EMOTION) {
     const std::int64_t emotion = value;
     const std::int64_t basePack = g_cashEmotionMgr->BasePackId();
     actor->SendMsg(nullptr, AM_CASH_EMOTION, basePack, emotion, 0, 0, 0, 0);

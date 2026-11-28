@@ -641,10 +641,10 @@ int UIMacroReporterWnd::SendMsg(
         break;
       }
       this->activeOnly = argument2 != 0;
-      if (this->m_mode == 2 || this->m_mode == 3) {
+      if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
         this->m_namesValid = this->ValidateNames(1);
         this->m_targetValid = this->ValidateTarget(1);
-      } else if (this->m_mode == 1 || this->m_mode == 0) {
+      } else if (this->m_mode == MACRO_REPORT_MODE_CELL || this->m_mode == MACRO_REPORT_MODE_CHARACTER) {
         if (argument2) {
           this->geometry.targetAlpha = 128;
           this->geometry.alphaStart = timeGetTime();
@@ -656,7 +656,7 @@ int UIMacroReporterWnd::SendMsg(
       break;
 
     case ID_SEND:
-      if (this->m_mode == 2 || this->m_mode == 3) {
+      if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
         this->m_namesValid = this->ValidateNames(1);
         this->m_targetValid = this->ValidateTarget(1);
         if (this->m_namesValid == true && this->m_targetValid == true) {
@@ -714,20 +714,20 @@ int UIMacroReporterWnd::SendMsg(
 
     case ID_RADIOBTN: {
       if (this->activeOnly) {
-        if (this->m_mode == 1 || this->m_mode == 0) {
-          if (argument2 == 2 || argument2 == 3) {
+        if (this->m_mode == MACRO_REPORT_MODE_CELL || this->m_mode == MACRO_REPORT_MODE_CHARACTER) {
+          if (argument2 == MACRO_REPORT_MODE_MAP || argument2 == MACRO_REPORT_MODE_QUIZ) {
             this->activeCheckBox->SetChecked(0);
           }
-        } else if (this->m_mode == 2 || this->m_mode == 3) {
-          if (argument2 == 0 || argument2 == 1) {
+        } else if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
+          if (argument2 == MACRO_REPORT_MODE_CHARACTER || argument2 == MACRO_REPORT_MODE_CELL) {
             this->activeCheckBox->SetChecked(0);
           }
         }
       }
 
-      if (this->m_mode == 2) {
+      if (this->m_mode == MACRO_REPORT_MODE_MAP) {
         this->ValidateNames(0);
-      } else if (this->m_mode == 3) {
+      } else if (this->m_mode == MACRO_REPORT_MODE_QUIZ) {
         this->ValidateTarget(0);
       }
 
@@ -737,13 +737,13 @@ int UIMacroReporterWnd::SendMsg(
       }
       sender->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
 
-      if (sender == this->m_tabs[1]) {
+      if (sender == this->m_tabs[MACRO_REPORT_MODE_CELL]) {
         SetDisabledState(this->m_edit, 0);
       } else {
         SetDisabledState(this->m_edit, 1);
       }
 
-      if (sender == this->m_tabs[0] || sender == this->m_tabs[1]) {
+      if (sender == this->m_tabs[MACRO_REPORT_MODE_CHARACTER] || sender == this->m_tabs[MACRO_REPORT_MODE_CELL]) {
         g_windowMgr.SetFocus(nullptr);
         for (int index = 0; index < this->m_visibleRows; ++index) {
           SetDisabledState(this->m_fields[index], 1);
@@ -785,12 +785,12 @@ int UIMacroReporterWnd::SendMsg(
     break;
 
   case UM_DEFPUSH:
-    if (this->m_mode == 2) {
+    if (this->m_mode == MACRO_REPORT_MODE_MAP) {
       if (sender) {
         const int index = (sender->geometry.y - 56) / 22;
         this->m_names[index] = static_cast<UIEditCtrl*>(sender)->Text();
       }
-    } else if (this->m_mode == 3) {
+    } else if (this->m_mode == MACRO_REPORT_MODE_QUIZ) {
       if (sender && sender == this->m_fields[0]) {
         this->m_target = this->m_fields[0]->Text();
       }

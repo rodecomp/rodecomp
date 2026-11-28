@@ -33,6 +33,7 @@
 #include "UI/Macro/UICaptchaPreviewWnd.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Session/MemorialDungeonState.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/ActorStateFlags.h"
 #include "Contents/Actors/GameActor.h"
@@ -1809,11 +1810,11 @@ __declspec(noinline) void CGameMode::ReceiveMemorialDungeonInfo(const unsigned c
   const auto* p = reinterpret_cast<const PACKET_ZC_MEMORIALDUNGEON_INFO*>(packet);
   g_session.memorialDungeonName = p->name;
   g_session.memorialCreationTime = p->creationTime;
-  const int state = p->expirationTime != 0 ? 1 : 2;
+  const int state = p->expirationTime != 0 ? MEMORIAL_DUNGEON_STATE_READY : MEMORIAL_DUNGEON_STATE_IN_PROGRESS;
   g_session.memorialExpirationTime = p->expirationTime;
   const int previous = g_session.memorialDungeonState;
   g_session.memorialDungeonState = state;
-  if (state != previous || previous != 2 || g_session.memorialWindowOpen != 0) {
+  if (state != previous || previous != MEMORIAL_DUNGEON_STATE_IN_PROGRESS || g_session.memorialWindowOpen != 0) {
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MEMORIALDUNWND)) {
       window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
@@ -1841,9 +1842,9 @@ __declspec(noinline) void CGameMode::ReceiveMemorialDungeonNotify(const unsigned
   const int previous = g_session.memorialDungeonState;
   g_session.memorialExpirationTime = p->expirationTime;
   const int time = p->expirationTime;
-  g_session.memorialDungeonState = 0 != time ? 1 : 2;
+  g_session.memorialDungeonState = 0 != time ? MEMORIAL_DUNGEON_STATE_READY : MEMORIAL_DUNGEON_STATE_IN_PROGRESS;
   if (p->type == MEMORIAL_DUNGEON_NOTIFY) {
-    if (previous != (time != 0 ? 1 : 2) || time != 0 || g_session.memorialWindowOpen != 0) {
+    if (previous != (time != 0 ? MEMORIAL_DUNGEON_STATE_READY : MEMORIAL_DUNGEON_STATE_IN_PROGRESS) || time != 0 || g_session.memorialWindowOpen != 0) {
       if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MEMORIALDUNWND)) {
         window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
       }
@@ -1882,7 +1883,7 @@ __declspec(noinline) void CGameMode::ReceiveMemorialDungeonSubscriptionInfo(cons
   const auto* p = reinterpret_cast<const PACKET_ZC_MEMORIALDUNGEON_SUBSCRIPTION_INFO*>(packet);
   g_session.memorialDungeonName = p->name;
   g_session.memorialQueuePosition = p->queuePosition;
-  g_session.memorialDungeonState = 0;
+  g_session.memorialDungeonState = MEMORIAL_DUNGEON_STATE_WAITING;
   if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MEMORIALDUNWND)) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
@@ -1912,7 +1913,7 @@ __declspec(noinline) void CGameMode::ReceiveMemorialDungeonSubscriptionNotify(co
   }
 
   if (p->queuePosition > -1) {
-    g_session.memorialDungeonState = 0;
+    g_session.memorialDungeonState = MEMORIAL_DUNGEON_STATE_WAITING;
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     return;
   }

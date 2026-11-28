@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "Client/Session/MemorialDungeonState.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Configuration/ServiceEnums.h"
@@ -3182,7 +3183,7 @@ void CSession::Init() {
   this->memorialQueuePosition = 0;
   this->memorialCreationTime = 0;
   this->memorialExpirationTime = 0;
-  this->memorialDungeonState = 0;
+  this->memorialDungeonState = MEMORIAL_DUNGEON_STATE_WAITING;
   this->m_allowEquipView = 0;
   this->m_simplifiedSkillList = 0;
   this->m_showSkillDescription = 1;

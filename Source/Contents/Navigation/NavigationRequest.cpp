@@ -71,7 +71,7 @@ std::size_t CNaviInfo::GetNameLength() const {
 // OFFSET: 0x00B8E840
 // FUNCTION: fn_19488
 int CNavi_Object::GetIndex() const {
-  if (this->type == 300 || this->type == 301) {
+  if (this->type == NAVIGATION_OBJECT_MOB || this->type == NAVIGATION_OBJECT_BOSS_MOB) {
     return static_cast<std::uint16_t>(this->index);
   }
   return this->index;
@@ -148,7 +148,7 @@ void CNavigationManager::SetViewIcon(int icon) {
 // OFFSET: 0x00B9F9B0
 // FUNCTION: fn_19630
 bool CNavigationManager::SetViewMode(int mode) {
-  if (mode != 1 && mode != 2 && mode != 0) {
+  if (mode != NAVIGATION_VIEW_SEARCH && mode != NAVIGATION_VIEW_ROUTE && mode != NAVIGATION_VIEW_INACTIVE) {
     return false;
   }
 
@@ -178,7 +178,7 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
     const std::string resolved = ResourceMgr::Instance().ResolveMapName(g_session.m_navigationPlayerMap);
     info = this->FindObject(resolved.c_str());
     if (info == nullptr) {
-      return -93;
+      return NAVIGATION_RESULT_MAP_NOT_NAVIGATION;
     }
   }
 
@@ -186,24 +186,24 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   const int type = this->savedTarget.type;
   volatile int destX = cellX;
   volatile int destY = cellY;
-  if (type == 3) {
+  if (type == NAVIGATION_TARGET_MOB) {
     if (info == static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo()) {
-      return 2;
+      return NAVIGATION_RESULT_MOB_TARGET_MAP;
     }
-    return -99;
+    return NAVIGATION_RESULT_NOT_SAME_MAP;
   }
-  if (type == 1) {
+  if (type == NAVIGATION_TARGET_MAP) {
     if (info == this->savedTarget.object) {
-      return 3;
+      return NAVIGATION_RESULT_TARGET_MAP;
     }
-    return -99;
+    return NAVIGATION_RESULT_NOT_SAME_MAP;
   }
-  if (type == 0) {
+  if (type == NAVIGATION_TARGET_CELL) {
     if (requestedX < 0 || requestedY < 0) {
-      return -97;
+      return NAVIGATION_RESULT_FAIL_TARGET;
     }
     target = static_cast<CNaviInfo*>(this->savedTarget.object);
-  } else if (type == 2) {
+  } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     target = object->GetInfo();
     NaviCell cell;
@@ -212,7 +212,7 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
     destY = result->y;
   }
   if (info != target) {
-    return -99;
+    return NAVIGATION_RESULT_NOT_SAME_MAP;
   }
 
   int startX = 0;
@@ -222,16 +222,16 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
     mode->PlayerCell(&startX, &startY);
     this->UpdateGround();
     if (!this->BuildRoute(startX, startY, destX, destY, false)) {
-      return -99;
+      return NAVIGATION_RESULT_NOT_SAME_MAP;
     }
     this->data.SetDestination(target, destX, destY);
     this->drawRoute = true;
     this->routeFlag = true;
     this->drawDestination = true;
-    this->viewMode = 2;
-    return 9;
+    this->viewMode = NAVIGATION_VIEW_ROUTE;
+    return NAVIGATION_RESULT_SAME_TARGET;
   }
-  return -95;
+  return NAVIGATION_RESULT_FAIL_PLAYER;
 }
 
 // OFFSET: 0x00B8E350
@@ -255,7 +255,7 @@ bool CNaviInfo::IsVisited() const {
 // OFFSET: 0x00B90410
 // FUNCTION: fn_19509
 void CNaviInfo::SetVisited(bool visited) {
-  if (this->type == 5001) {
+  if (this->type == NAVIGATION_MAP_STANDARD) {
     this->visited = visited;
   }
 }
@@ -411,10 +411,10 @@ bool CNaviInfo::IsSearchable(const char* name) const {
 // FUNCTION: fn_19499
 void CNaviInfo::Search(int type, const std::vector<std::string>& keywords, std::vector<NavigationTarget>& out) {
   this->SearchMap(keywords, out);
-  if (type == 2 || type == 0) {
+  if (type == NAVIGATION_SEARCH_NPC || type == NAVIGATION_SEARCH_ALL) {
     this->SearchMobs(keywords, out);
   }
-  if (type == 3 || type == 0) {
+  if (type == NAVIGATION_SEARCH_MOB || type == NAVIGATION_SEARCH_ALL) {
     this->SearchNpcs(keywords, out);
   }
 }
@@ -422,7 +422,7 @@ void CNaviInfo::Search(int type, const std::vector<std::string>& keywords, std::
 // OFFSET: 0x00B8F560
 // FUNCTION: fn_19504
 void CNaviInfo::SearchMobs(const std::vector<std::string>& keywords, std::vector<NavigationTarget>& out) {
-  NavigationTarget target(3, nullptr);
+  NavigationTarget target(NAVIGATION_TARGET_MOB, nullptr);
   wchar_t buffer[100];
   std::memset(buffer, 0, sizeof(buffer));
 
@@ -466,7 +466,7 @@ void CNaviInfo::SearchMobs(const std::vector<std::string>& keywords, std::vector
 // OFFSET: 0x00B8FE40
 // FUNCTION: fn_19506
 void CNaviInfo::SearchNpcs(const std::vector<std::string>& keywords, std::vector<NavigationTarget>& out) {
-  NavigationTarget target(2, nullptr);
+  NavigationTarget target(NAVIGATION_TARGET_NPC, nullptr);
   wchar_t buffer[100];
   std::memset(buffer, 0, sizeof(buffer));
 

@@ -4817,7 +4817,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     }
 
     this->m_log.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_WRITE_CHAT_TO_FILE)).c_str(), 11));
-    if (!g_windowMgr.IsFriend(this->m_target.c_str()) && g_serviceMode != 3) {
+    if (!g_windowMgr.IsFriend(this->m_target.c_str()) && g_serviceMode != ServerInstantEvent) {
       this->m_log.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), 21));
     }
 
