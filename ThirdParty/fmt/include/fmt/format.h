@@ -1960,6 +1960,18 @@ template <typename Char> struct write_int_data {
 // FUNCTION: fn_02698
 // OFFSET: 0x00585E30
 // FUNCTION: fn_02699
+// OFFSET: 0x00586820
+// FUNCTION: fn_02705
+// OFFSET: 0x005864E0
+// FUNCTION: fn_02703
+// OFFSET: 0x005861A0
+// FUNCTION: fn_02701
+// OFFSET: 0x00586680
+// FUNCTION: fn_02704
+// OFFSET: 0x00586340
+// FUNCTION: fn_02702
+// OFFSET: 0x00586000
+// FUNCTION: fn_02700
 template <typename OutputIt, typename Char, typename W>
 FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, int num_digits,
                                         unsigned prefix,
