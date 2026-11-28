@@ -32,6 +32,8 @@ const TValue luaO_nilobject_ = {{NULL}, LUA_TNIL};
 ** (eeeeexxx), where the real value is (1xxx) * 2^(eeeee - 1) if
 ** eeeee != 0 and (xxx) otherwise.
 */
+// OFFSET: 0x00532470
+// FUNCTION: fn_01518
 int luaO_int2fb (unsigned int x) {
   int e = 0;  /* expoent */
   while (x >= 16) {
@@ -44,6 +46,8 @@ int luaO_int2fb (unsigned int x) {
 
 
 /* converts back */
+// OFFSET: 0x00532450
+// FUNCTION: fn_01517
 int luaO_fb2int (int x) {
   int e = (x >> 3) & 31;
   if (e == 0) return x;
@@ -51,6 +55,8 @@ int luaO_fb2int (int x) {
 }
 
 
+// OFFSET: 0x005324A0
+// FUNCTION: fn_01519
 int luaO_log2 (unsigned int x) {
   static const lu_byte log_2[256] = {
     0,1,2,2,3,3,3,3,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
@@ -69,6 +75,8 @@ int luaO_log2 (unsigned int x) {
 }
 
 
+// OFFSET: 0x00532830
+// FUNCTION: fn_01522
 int luaO_rawequalObj (const TValue *t1, const TValue *t2) {
   if (ttype(t1) != ttype(t2)) return 0;
   else switch (ttype(t1)) {
@@ -87,6 +95,8 @@ int luaO_rawequalObj (const TValue *t1, const TValue *t2) {
 }
 
 
+// OFFSET: 0x00532890
+// FUNCTION: fn_01523
 int luaO_str2d (const char *s, lua_Number *result) {
   char *endptr;
   *result = lua_str2number(s, &endptr);
@@ -108,6 +118,8 @@ static void pushstr (lua_State *L, const char *str) {
 
 
 /* this function handles only `%d', `%c', %f, %p, and `%s' formats */
+// OFFSET: 0x005324F0
+// FUNCTION: fn_01521
 const char *luaO_pushvfstring (lua_State *L, const char *fmt, va_list argp) {
   int n = 1;
   pushstr(L, "");
@@ -179,6 +191,8 @@ const char *luaO_pushfstring (lua_State *L, const char *fmt, ...) {
 }
 
 
+// OFFSET: 0x00532300
+// FUNCTION: fn_01516
 void luaO_chunkid (char *out, const char *source, size_t bufflen) {
   if (*source == '=') {
     strncpy(out, source+1, bufflen);  /* remove first char */
