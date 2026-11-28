@@ -163,6 +163,8 @@ static int registerlocalvar (LexState *ls, TString *varname) {
   new_localvar(ls, luaX_newstring(ls, "" v, (sizeof(v)/sizeof(char))-1), n)
 
 
+// OFFSET: 0x005349A0
+// FUNCTION: fn_01558
 static void new_localvar (LexState *ls, TString *name, int n) {
   FuncState *fs = ls->fs;
   luaY_checklimit(fs, fs->nactvar+n+1, LUAI_MAXVARS, "local variables");
@@ -335,6 +337,8 @@ static void pushclosure (LexState *ls, FuncState *func, expdesc *v) {
 }
 
 
+// OFFSET: 0x00534A80
+// FUNCTION: fn_01559
 static void open_func (LexState *ls, FuncState *fs) {
   lua_State *L = ls->L;
   Proto *f = luaF_newproto(L);
@@ -390,6 +394,8 @@ static void close_func (LexState *ls) {
 }
 
 
+// OFFSET: 0x005348B0
+// FUNCTION: fn_01557
 Proto *luaY_parser (lua_State *L, ZIO *z, Mbuffer *buff, const char *name) {
   struct LexState lexstate;
   struct FuncState funcstate;
@@ -603,6 +609,8 @@ static void body (LexState *ls, expdesc *e, int needself, int line) {
 }
 
 
+// OFFSET: 0x00533E40
+// FUNCTION: fn_01550
 static int explist1 (LexState *ls, expdesc *v) {
   /* explist1 -> expr { `,' expr } */
   int n = 1;  /* at least one expression */
@@ -1336,6 +1344,8 @@ static int statement (LexState *ls) {
 }
 
 
+// OFFSET: 0x005338D0
+// FUNCTION: fn_01545
 static void chunk (LexState *ls) {
   /* chunk -> { stat [`;'] } */
   int islast = 0;
