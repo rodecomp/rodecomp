@@ -86,6 +86,8 @@ static Table *getcurrenv (lua_State *L) {
 }
 
 
+// OFFSET: 0x00522A80
+// FUNCTION: fn_01138
 void luaA_pushobject (lua_State *L, const TValue *o) {
   setobj2s(L, L->top, o);
   api_incr_top(L);
@@ -172,6 +174,8 @@ LUA_API void lua_insert (lua_State *L, int idx) {
 // OFFSET: 0x005238B0
 
 
+// OFFSET: 0x00523660
+// FUNCTION: fn_01175
 LUA_API void lua_pushvalue (lua_State *L, int idx) {
   lua_lock(L);
   setobj2s(L, L->top, index2adr(L, idx));
@@ -356,6 +360,8 @@ LUA_API void lua_pushinteger (lua_State *L, lua_Integer n) {
 }
 
 
+// OFFSET: 0x00523540
+// FUNCTION: fn_01170
 LUA_API void lua_pushlstring (lua_State *L, const char *s, size_t len) {
   lua_lock(L);
   luaC_checkGC(L);
@@ -443,6 +449,8 @@ LUA_API void lua_getfield (lua_State *L, int idx, const char *k) {
 // OFFSET: 0x00523740
 
 
+// OFFSET: 0x00522C40
+// FUNCTION: fn_01144
 LUA_API void lua_createtable (lua_State *L, int narray, int nrec) {
   lua_lock(L);
   luaC_checkGC(L);
@@ -541,6 +549,8 @@ LUA_API void lua_getfenv (lua_State *L, int idx) {
      api_check(L, (nr) == LUA_MULTRET || (L->ci->top - L->top >= (nr) - (na)))
 	
 
+// OFFSET: 0x00522AD0
+// FUNCTION: fn_01140
 LUA_API void lua_call (lua_State *L, int nargs, int nresults) {
   StkId func;
   lua_lock(L);
@@ -619,6 +629,8 @@ static void f_Ccall (lua_State *L, void *ud) {
 }
 
 
+// OFFSET: 0x00522C00
+// FUNCTION: fn_01143
 LUA_API int lua_cpcall (lua_State *L, lua_CFunction func, void *ud) {
   struct CCallS c;
   int status;
