@@ -1423,13 +1423,13 @@ bool CNpc::OnProcess() {
     this->PlayFrameSounds();
   }
 
-  WIN32_FIND_DATAA findData;
   if (g_session.IsHomunAid(this->render.accountId)) {
     if (this->homunAI) {
       if (this->homunAI->state) {
         this->homunAI->Process(this->render.accountId);
       } else {
         if (g_serviceOptions.Get(TT_HOMUN_USERAI_ON_OFF)) {
+          WIN32_FIND_DATAA findData;
           HANDLE find = FindFirstFileA(".\\AI\\USER_AI", &findData);
           if (find == INVALID_HANDLE_VALUE) {
             CreateDirectoryA(".\\AI\\USER_AI", nullptr);
@@ -1452,19 +1452,18 @@ bool CNpc::OnProcess() {
       if (this->merAI->state) {
         this->merAI->Process(this->render.accountId);
       } else {
-        const char* path;
         if (g_serviceOptions.Get(TT_MER_USERAI_ON_OFF)) {
+          WIN32_FIND_DATAA findData;
           HANDLE find = FindFirstFileA(".\\AI\\USER_AI", &findData);
           if (find == INVALID_HANDLE_VALUE) {
             CreateDirectoryA(".\\AI\\USER_AI", nullptr);
           }
           FindClose(find);
           CopyFileA(".\\AI\\AI_M.lua", ".\\AI\\USER_AI\\AI_M.lua", TRUE);
-          path = ".\\AI\\USER_AI\\AI_M.lua";
+          this->merAI->Load(".\\AI\\USER_AI\\AI_M.lua");
         } else {
-          path = ".\\AI\\AI_M.lua";
+          this->merAI->Load(".\\AI\\AI_M.lua");
         }
-        this->merAI->Load(path);
         this->SendMsg(nullptr, AM_UPDATEGAGE, 0, 0, 0, 0, 0, 0);
       }
     } else {
@@ -1478,7 +1477,7 @@ bool CNpc::OnProcess() {
 
   this->UpdateBubblePositions();
 
-  if (g_session.homunAlive && this->render.accountId == g_session.homunEnemyGid) {
+  if (g_session.homunAlive && g_session.homunEnemyGid == this->render.accountId) {
     this->SendMsg(nullptr, AM_MAKE_CURSOR_EFFECT, 0, 0, 0, 0, 0, 0);
   } else if (g_session.mercenaryAlive && g_session.mercenaryEnemyGid == this->render.accountId) {
     this->SendMsg(nullptr, AM_MAKE_CURSOR_EFFECT, 0, 0, 0, 0, 0, 0);
