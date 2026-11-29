@@ -49,6 +49,7 @@ EncryptedName<14, 0x2B8725D7E95325F5ULL>& NoviceBodyPath3();
 EncryptedName<10, 0x899D11BB83695B0DULL>& SwordmanBodyPath3();
 EncryptedName<14, 0xBDADDD87C5A50B6BULL>& MagicianBodyPath3();
 EncryptedName<10, 0x7989830DE73B9DBDULL>& ArcherBodyPath3();
+EncryptedName<14, 0x5FFD7FABB5D1EF57ULL>& AcolyteBodyPath3Encrypted();
 EncryptedName<10, 0xA7471985F93F9BDFULL>& MerchantBodyPath3();
 EncryptedName<10, 0xF535E561137F138DULL>& ThiefBodyPath4();
 EncryptedName<10, 0xD3E5516F89F161D1ULL>& KnightBodyPath2();
