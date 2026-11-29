@@ -11,10 +11,10 @@
 // INLINED
 static void SetScreenQuadVertex(RenderVertex& vertex, float x, float y, std::uint32_t color, float u, float v) {
   vertex.x = x;
-  vertex.diffuse = color;
   vertex.y = y;
   vertex.z = 0.8f;
   vertex.rhw = 1.0f;
+  vertex.diffuse = color;
   vertex.u = u;
   vertex.v = v;
 }
