@@ -1955,6 +1955,12 @@ std::string g_itemLinkTagEnd = "</ITEML>";
 std::string g_naviLinkTagBegin = "<NAVIL>";
 // GLOBAL: gl_24659
 std::string g_naviLinkTagEnd = "</NAVIL>";
+// STRING: st_16864
+static const char linkOpenTag[] = "<";
+// STRING: st_16865
+static const char linkCloseTag[] = ">";
+// STRING: st_03267
+static const char titleLinkPrefix[] = "00000T";
 
 // OFFSET: 0x00882460
 // FUNCTION: fn_11305
@@ -2067,8 +2073,8 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
 // OFFSET: 0x00883460
 // FUNCTION: fn_11306
 std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& source) {
-  if (_mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>("<")) == nullptr &&
-      _mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(">")) == nullptr) {
+  if (_mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(linkOpenTag)) == nullptr &&
+      _mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(linkCloseTag)) == nullptr) {
     const std::size_t position = source.find(text);
     if (position != std::string::npos) {
       source = source.substr(position + std::strlen(text));
@@ -2100,10 +2106,10 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     NavigationLinkParser* const parser = g_navigationLinkParser;
     const std::string name = parser->FormatNavigationLink(link, false);
     std::string label("");
-    label += "<";
+    label += linkOpenTag;
     const int width = this->geometry.width / 2;
     label += this->FitTextToWidth(name, width);
-    label += ">";
+    label += linkCloseTag;
 
     std::string tail;
     const std::string line(text);
@@ -2115,7 +2121,7 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     UINaviLinkButton* button = new (std::nothrow) UINaviLinkButton();
     button->link = link;
     button->Configure(label.c_str(), 0x82F2E1, 0, 12, 0, 0);
-    if (name.size() > label.size() - 2) {
+    if (label.size() - 2 < name.size()) {
       button->SetTooltip(name.c_str());
     }
     button->m_hoverColor = 0x82F2E1;
