@@ -3243,7 +3243,28 @@ void CPlayer::ReapplySkillEffects() {
       }
       break;
     }
+    case EFST_ONEHANDQUICKEN: {
+      CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_TWOHANDQUICKEN, 0, 0, 0);
+      }
+      break;
+    }
+    case EFST_NJ_BUNSINJYUTSU: {
+      CRagEffect* effect = this->LaunchEffect(EF_BUNSINJYUTSU, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_BUNSINJYUTSU, 0, 0, 0);
+      }
+      break;
+    }
     case EFST_OVERTHRUST: {
+      CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_OVERTHRUST, 0, 0, 0);
+      }
+      break;
+    }
+    case EFST_OVERTHRUSTMAX: {
       CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (effect) {
         effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_OVERTHRUST, 0, 0, 0);
@@ -3271,32 +3292,34 @@ void CPlayer::ReapplySkillEffects() {
       this->LaunchEffect(EF_STEELBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->LaunchEffect(EF_SU_STOOP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
-    case EFST_PROPERTYUNDEAD:
-      this->LaunchEffect(EF_UNDEADBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_AURABLADE:
-      this->LaunchEffect(EF_AURABLADE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_LKCONCENTRATION:
-      this->LaunchEffect(EF_LKCONCENTRATION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_BERSERK:
-      this->LaunchEffect(EF_REDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    case EFST_SG_SUN_WARM:
+    case EFST_SG_MOON_WARM:
+    case EFST_SG_STAR_WARM:
+      this->LaunchEffect(EF_DOUBLEGUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      this->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case EFST_ASSUMPTIO:
     case EFST_ASSUMPTIO2:
     case EFST_ASSUMPTIO_BUFF:
       this->LaunchEffect(EF_ASSUMPTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
+    case EFST_KAITE:
+      this->LaunchEffect(EF_REFLECTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_AURABLADE:
+      this->LaunchEffect(EF_AURABLADE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_BERSERK:
+      this->LaunchEffect(EF_REDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_LKCONCENTRATION:
+      this->LaunchEffect(EF_LKCONCENTRATION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
     case EFST_MAGICPOWER:
       this->LaunchEffect(EF_LIGHTBLADE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case EFST_MOON:
       this->LaunchEffect(EF_SPHEREWIND2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_SOULLINK:
-      g_weatherEffect.StartDarken();
-      this->LaunchEffect(EF_ASURABODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case EFST_DEVIL1: {
       CSkillInfo skill = g_session.m_skillBundle.Lookup(0x1B9);
@@ -3322,39 +3345,16 @@ void CPlayer::ReapplySkillEffects() {
       this->skillEffect = this->LaunchEffect(EF_STATUS_STATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     }
-    case EFST_KAITE:
-      this->LaunchEffect(EF_REFLECTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    case EFST_SOULLINK:
+      g_weatherEffect.StartDarken();
+      this->LaunchEffect(EF_ASURABODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_PROPERTYUNDEAD:
+      this->LaunchEffect(EF_UNDEADBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case EFST_SKE:
       g_weatherEffect.StartDarken();
       break;
-    case EFST_ONEHANDQUICKEN: {
-      CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      if (effect) {
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_TWOHANDQUICKEN, 0, 0, 0);
-      }
-      break;
-    }
-    case EFST_SG_SUN_WARM:
-    case EFST_SG_MOON_WARM:
-    case EFST_SG_STAR_WARM:
-      this->LaunchEffect(EF_DOUBLEGUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      this->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_OVERTHRUSTMAX: {
-      CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      if (effect) {
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_OVERTHRUST, 0, 0, 0);
-      }
-      break;
-    }
-    case EFST_NJ_BUNSINJYUTSU: {
-      CRagEffect* effect = this->LaunchEffect(EF_BUNSINJYUTSU, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      if (effect) {
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_BUNSINJYUTSU, 0, 0, 0);
-      }
-      break;
-    }
     case EFST_DAURA:
       this->LaunchEffect(EF_DOUBLEGUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -3372,11 +3372,38 @@ void CPlayer::ReapplySkillEffects() {
     case EFST_EQUIPPED_HOLY_ARMOR:
       this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, 0, 0, 0, 0);
       break;
-    case EFST_KAGEMUSYA:
-      while (this->HasId(EF_KAGEMUSYA)) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
+    case EFST_ON_PUSH_CART:
+      this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, g_session.replayPacketMode, 0, 0, 0);
+      break;
+    case EFST_TELEKINESIS_INTENSE:
+      while (this->HasId(EF_WL_TELEKINESIS_INTENSE)) {
+        this->SendMsg(this, AM_DELETE_EFFECT, EF_WL_TELEKINESIS_INTENSE, 0, 0, 0, 0, 0);
       }
-      this->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      this->LaunchEffect(EF_WL_TELEKINESIS_INTENSE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_WIDEWEB:
+      while (this->HasId(EF_BOTTOM_SPIDER)) {
+        this->SendMsg(this, AM_DELETE_EFFECT, EF_BOTTOM_SPIDER, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_BOTTOM_SPIDER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_BURNT:
+      while (this->HasId(EF_NPC_BURNT)) {
+        this->SendMsg(this, AM_DELETE_EFFECT, EF_NPC_BURNT, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_NPC_BURNT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_CHILL:
+      while (this->HasId(EF_NPC_CHILL)) {
+        this->SendMsg(this, AM_DELETE_EFFECT, EF_NPC_CHILL, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_NPC_CHILL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_OFFERTORIUM:
+      while (this->HasId(EF_AB_OFFERTORIUM_RING)) {
+        this->SendMsg(this, AM_DELETE_EFFECT, EF_AB_OFFERTORIUM_RING, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_AB_OFFERTORIUM_RING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case EFST_ZANGETSU:
       while (this->HasId(EF_BLUELIGHTBODY)) {
@@ -3397,26 +3424,23 @@ void CPlayer::ReapplySkillEffects() {
       }
       this->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
-    case EFST_ON_PUSH_CART:
-      this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, g_session.replayPacketMode, 0, 0, 0);
+    case EFST_KAGEMUSYA:
+      while (this->HasId(EF_KAGEMUSYA)) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EFST_ANTI_M_BLAST:
+      g_effectMgr->Retire(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST);
+      if (g_effectMgr->HasAllocator(EF_RL_ANTI_MATERIAL_BLAST) == true) {
+        g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->render.position, 0, -1, 0, 0);
+      }
       break;
     case EFST_FLOWER_LEAF:
       g_effectMgr->Retire(this->render.accountId, EF_CHERRYBLOSSOM);
       if (g_effectMgr->HasAllocator(EF_CHERRYBLOSSOM) == true) {
         g_effectMgr->Spawn(this->render.accountId, EF_CHERRYBLOSSOM, this->render.position, 0, -1, 0, 0);
       }
-      break;
-    case EFST_OFFERTORIUM:
-      while (this->HasId(EF_AB_OFFERTORIUM_RING)) {
-        this->SendMsg(this, AM_DELETE_EFFECT, EF_AB_OFFERTORIUM_RING, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_AB_OFFERTORIUM_RING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_TELEKINESIS_INTENSE:
-      while (this->HasId(EF_WL_TELEKINESIS_INTENSE)) {
-        this->SendMsg(this, AM_DELETE_EFFECT, EF_WL_TELEKINESIS_INTENSE, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_WL_TELEKINESIS_INTENSE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
     case EFST_DARKCROW:
       while (this->HasId(EF_GC_DARKCROW)) {
@@ -3426,28 +3450,20 @@ void CPlayer::ReapplySkillEffects() {
       this->LaunchEffect(EF_GC_DARKCROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->LaunchEffect(EF_GC_DARKCROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
-    case EFST_WIDEWEB:
-      while (this->HasId(EF_BOTTOM_SPIDER)) {
-        this->SendMsg(this, AM_DELETE_EFFECT, EF_BOTTOM_SPIDER, 0, 0, 0, 0, 0);
+    case EFST_SPRITEMABLE:
+      g_effectMgr->Retire(this->render.accountId, EF_SPRITEMABLE);
+      if (g_effectMgr->HasAllocator(EF_SPRITEMABLE) == true) {
+        g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->render.position, 0, -1, 0, 0);
       }
-      this->LaunchEffect(EF_BOTTOM_SPIDER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       break;
-    case EFST_CHILL:
-      while (this->HasId(EF_NPC_CHILL)) {
-        this->SendMsg(this, AM_DELETE_EFFECT, EF_NPC_CHILL, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_NPC_CHILL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    case EFST_SUHIDE:
+      this->SetState(ST_SU_HIDE, 1);
+      this->render.isMotionFreezed = true;
       break;
-    case EFST_BURNT:
-      while (this->HasId(EF_NPC_BURNT)) {
-        this->SendMsg(this, AM_DELETE_EFFECT, EF_NPC_BURNT, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_NPC_BURNT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      break;
-    case EFST_ANTI_M_BLAST:
-      g_effectMgr->Retire(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST);
-      if (g_effectMgr->HasAllocator(EF_RL_ANTI_MATERIAL_BLAST) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->render.position, 0, -1, 0, 0);
+    case EFST_TUNAPARTY:
+      g_effectMgr->Retire(this->render.accountId, EF_TUNAPARTY);
+      if (g_effectMgr->HasAllocator(EF_TUNAPARTY) == true) {
+        g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->render.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SV_ROOTTWIST:
@@ -3460,22 +3476,6 @@ void CPlayer::ReapplySkillEffects() {
       g_effectMgr->Retire(this->render.accountId, EF_BITE_SCAR);
       if (g_effectMgr->HasAllocator(EF_BITE_SCAR) == true) {
         g_effectMgr->Spawn(this->render.accountId, EF_BITE_SCAR, this->render.position, 0, -1, 0, 0);
-      }
-      break;
-    case EFST_TUNAPARTY:
-      g_effectMgr->Retire(this->render.accountId, EF_TUNAPARTY);
-      if (g_effectMgr->HasAllocator(EF_TUNAPARTY) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->render.position, 0, -1, 0, 0);
-      }
-      break;
-    case EFST_SUHIDE:
-      this->SetState(ST_SU_HIDE, 1);
-      this->render.isMotionFreezed = true;
-      break;
-    case EFST_SPRITEMABLE:
-      g_effectMgr->Retire(this->render.accountId, EF_SPRITEMABLE);
-      if (g_effectMgr->HasAllocator(EF_SPRITEMABLE) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->render.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SOULATTACK:
@@ -3493,17 +3493,12 @@ void CPlayer::ReapplySkillEffects() {
     case EFST_IMMUNE_PROPERTY_UNDEAD:
       g_effectMgr->Spawn(this->render.accountId, type + 0x87, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       break;
-    case EFST_LUNARSTANCE:
-      if (g_effectMgr->Has(this->render.accountId, EF_LUNAR_STANCE) == true) {
-        g_effectMgr->Retire(this->render.accountId, EF_LUNAR_STANCE);
+    case EFST_GRAVITYCONTROL:
+      if (g_effectMgr->Has(this->render.accountId, EF_GRAVITY_CONTROL) == true) {
+        g_effectMgr->Retire(this->render.accountId, EF_GRAVITY_CONTROL);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_LUNAR_STANCE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      break;
-    case EFST_UNIVERSESTANCE:
-      if (g_effectMgr->Has(this->render.accountId, EF_UNIVERSE_STANCE) == true) {
-        g_effectMgr->Retire(this->render.accountId, EF_UNIVERSE_STANCE);
-      }
-      g_effectMgr->Spawn(this->render.accountId, EF_UNIVERSE_STANCE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_GRAVITY_CONTROL, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      g_soundMgr->PlayWave("effect\\t_캐스팅.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       break;
     case EFST_SUNSTANCE:
       if (g_effectMgr->Has(this->render.accountId, EF_SUN_STANCE) == true) {
@@ -3511,11 +3506,11 @@ void CPlayer::ReapplySkillEffects() {
       }
       g_effectMgr->Spawn(this->render.accountId, EF_SUN_STANCE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       break;
-    case EFST_FLASHKICK:
-      if (g_effectMgr->Has(this->render.accountId, EF_FLASH_KICK) == true) {
-        g_effectMgr->Retire(this->render.accountId, EF_FLASH_KICK);
+    case EFST_LUNARSTANCE:
+      if (g_effectMgr->Has(this->render.accountId, EF_LUNAR_STANCE) == true) {
+        g_effectMgr->Retire(this->render.accountId, EF_LUNAR_STANCE);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_FLASH_KICK, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_LUNAR_STANCE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       break;
     case EFST_STARSTANCE:
       if (g_effectMgr->Has(this->render.accountId, EF_STAR_STANCE) == true) {
@@ -3523,12 +3518,17 @@ void CPlayer::ReapplySkillEffects() {
       }
       g_effectMgr->Spawn(this->render.accountId, EF_STAR_STANCE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       break;
-    case EFST_GRAVITYCONTROL:
-      if (g_effectMgr->Has(this->render.accountId, EF_GRAVITY_CONTROL) == true) {
-        g_effectMgr->Retire(this->render.accountId, EF_GRAVITY_CONTROL);
+    case EFST_UNIVERSESTANCE:
+      if (g_effectMgr->Has(this->render.accountId, EF_UNIVERSE_STANCE) == true) {
+        g_effectMgr->Retire(this->render.accountId, EF_UNIVERSE_STANCE);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_GRAVITY_CONTROL, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      g_soundMgr->PlayWave("effect\\t_캐스팅.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_UNIVERSE_STANCE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      break;
+    case EFST_FLASHKICK:
+      if (g_effectMgr->Has(this->render.accountId, EF_FLASH_KICK) == true) {
+        g_effectMgr->Retire(this->render.accountId, EF_FLASH_KICK);
+      }
+      g_effectMgr->Spawn(this->render.accountId, EF_FLASH_KICK, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       break;
     case EFST_SOULUNITY:
       if (g_effectMgr->Has(this->render.accountId, EF_SOUL_UNITY) == true) {
@@ -3838,6 +3838,9 @@ void CPlayer::ReapplySkillEffects() {
       break;
     default:
       switch (type) {
+      case EFST_HEAD_EQUIPMENT_EFFECT:
+        this->ApplyEffectState(value + EF_HAT_EFFECT_BASE, true);
+        break;
       case EFST_HAT_EFFECT:
       case EFST_MOONSTAR:
       case EFST_STRANGELIGHTS:
@@ -3853,9 +3856,6 @@ void CPlayer::ReapplySkillEffects() {
       case EFST_MAGICAL_FEATHER:
       case EFST_TIME_ACCESSORY:
         this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, 0, 0, 0, 0);
-        break;
-      case EFST_HEAD_EQUIPMENT_EFFECT:
-        this->ApplyEffectState(value + EF_HAT_EFFECT_BASE, true);
         break;
       default:
         if (!g_skillActionMgr) {
