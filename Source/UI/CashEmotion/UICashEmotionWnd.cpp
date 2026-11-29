@@ -1570,7 +1570,7 @@ void UICashEmotionMiniWnd::SetIndex(int index) {
 int UICashEmotionMiniWnd::SendMsg(
   UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
 ) {
-  CashEmotionData* data;
+  std::pair<int, int> entry;
 
   switch (message) {
   case UM_REFRESH:
@@ -1578,7 +1578,8 @@ int UICashEmotionMiniWnd::SendMsg(
     return 0;
 
   case UM_CASH_EMOTION_ACTIVATE:
-    data = g_cashEmotionMgr->GetEmotionData(static_cast<int>(argument1), static_cast<int>(argument2));
+    entry.first = static_cast<int>(argument1);
+    entry.second = static_cast<int>(argument2);
     break;
 
   case UM_COMMAND:
@@ -1595,7 +1596,14 @@ int UICashEmotionMiniWnd::SendMsg(
   case UM_CASH_EMOTION_KEY:
     switch (argument1) {
     case VK_RETURN:
-      data = this->GetSelectedEmotion();
+      if (!this->m_selected) {
+        return 0;
+      }
+      {
+        CashEmotionEntry selected = this->m_selected->Get(this->m_selectedIndex);
+        entry.first = selected.packId;
+        entry.second = selected.emotionId;
+      }
       break;
     case VK_LEFT:
       this->Previous();
@@ -1612,12 +1620,13 @@ int UICashEmotionMiniWnd::SendMsg(
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 
+  CashEmotionData* data = g_cashEmotionMgr->GetEmotionData(entry.first, entry.second);
   if (!data) {
     return 0;
   }
 
-  const int packId = data->id;
-  if (g_cashEmotionMgr->BasePackId() == packId || g_cashEmotionMgr->IsOwnedPack(packId)) {
+  int packId = data->id;
+  if (packId == g_cashEmotionMgr->BasePackId() || g_cashEmotionMgr->IsOwnedPack(packId)) {
     if (UINewChatWnd* chat = ChatWindow()) {
       if (chat->m_chatEdit) {
         chat->m_chatEdit->SetText(data->name.c_str());
