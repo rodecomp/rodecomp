@@ -66,7 +66,7 @@ UIListBoxTitle::UIListBoxTitle() {
 // FUNCTION: fn_11073
 UIScrollBar::UIScrollBar() : UIWindow(0), arrowLength(13) {
   this->maximum = 0;
-  this->position = 0;
+  position = 0;
   this->vertical = SCROLLBAR_VERTICAL;
   this->state = SCROLLBAR_STATE_NORMAL;
   this->pressX = 0;
