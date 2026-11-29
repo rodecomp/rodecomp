@@ -1951,9 +1951,10 @@ png_create_colormap_entry(png_image_read_control *display,
                   else
                      red = green = blue = 0;
                }
-               entry[afirst + (2 ^ bgr)] = (png_uint_16)blue;
-               entry[afirst + 1] = (png_uint_16)green;
-               entry[afirst + bgr] = (png_uint_16)red;
+               entry += afirst;
+               entry[2 ^ bgr] = (png_uint_16)blue;
+               entry[1] = (png_uint_16)green;
+               entry[bgr] = (png_uint_16)red;
                break;
 
             case 2:
