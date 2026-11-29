@@ -8,7 +8,7 @@
 
 // OFFSET: 0x007AF6D0
 // FUNCTION: fn_09154
-BinkMovie::BinkMovie() : m_handle(nullptr), m_state(0), m_loop(0), m_file(nullptr) {
+BinkMovie::BinkMovie() : m_handle(nullptr), m_state(BINK_MOVIE_IDLE), m_loop(0), m_file(nullptr) {
 }
 
 // OFFSET: 0x007AF6F0
@@ -59,7 +59,7 @@ bool BinkMovie::Open(const char* name, int loop, bool memory) {
   }
 
   this->m_loop = loop;
-  this->m_state = 1;
+  this->m_state = BINK_MOVIE_PLAYING;
   return true;
 }
 
@@ -67,7 +67,7 @@ bool BinkMovie::Open(const char* name, int loop, bool memory) {
 // FUNCTION: fn_09159
 bool BinkMovie::Update() {
   bool result = false;
-  if (this->m_state != 1) {
+  if (this->m_state != BINK_MOVIE_PLAYING) {
     return false;
   }
 
@@ -82,7 +82,7 @@ bool BinkMovie::Update() {
     if (this->m_handle->frame == this->m_handle->frames) {
       if (this->m_loop == 0) {
         this->Close();
-        this->m_state = 2;
+        this->m_state = BINK_MOVIE_FINISHED;
         return false;
       }
 

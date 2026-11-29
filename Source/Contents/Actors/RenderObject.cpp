@@ -970,18 +970,18 @@ void CGameActor::SetRenderInfo(const float* bounds, float x, float y) {
       info->job = this->GetEffectiveJob(-1);
       info->healthState = this->healthState;
       if (this->objectType == NPC_PET_TYPE) {
-        info->kind = 3;
+        info->kind = ACTOR_PICK_PET;
       } else if (g_session.IsCompanionJob(this->GetEffectiveJob(-1))) {
-        info->kind = 4;
+        info->kind = ACTOR_PICK_COMPANION;
       } else {
-        info->kind = 0;
+        info->kind = ACTOR_PICK_CHARACTER;
       }
       switch (this->objectType) {
       case NPC_MERSOL_TYPE:
       case NPC_ELEMENTAL_TYPE:
       case NPC_ABR_TYPE:
       case NPC_BIONIC_TYPE:
-        info->kind = 4;
+        info->kind = ACTOR_PICK_COMPANION;
         break;
       }
 
@@ -2196,7 +2196,7 @@ int CGameActor::GetNpcLocationRadius() {
 // OFFSET: 0x005A13B0
 // FUNCTION: fn_03049
 int CGameActor::GetMadogearType() {
-  return 0;
+  return MADOGEAR_TYPE_NONE;
 }
 
 // OFFSET: 0x005A13C0
@@ -2640,7 +2640,7 @@ int CGameActor::GetEffectiveJob(int job) {
     }
   }
 
-  if (this->GetMadogearType() != 0) {
+  if (this->GetMadogearType() != MADOGEAR_TYPE_NONE) {
     switch (job) {
       case JT_MECHANIC:
         return JT_MADOGEAR;

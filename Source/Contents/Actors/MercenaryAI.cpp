@@ -920,7 +920,7 @@ int AiGetMsg(lua_State* state) {
     break;
   }
 
-  message.type = 0;
+  message.type = NONE_CMD;
   actor->SetMsg2AI(&message, index);
   return 1;
 }
@@ -964,7 +964,7 @@ int AiGetResMsg(lua_State* state) {
     break;
   }
 
-  message.type = 0;
+  message.type = NONE_CMD;
   actor->SetResMsg2AI(&message, index);
   return 1;
 }

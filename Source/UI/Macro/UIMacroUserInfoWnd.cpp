@@ -664,7 +664,7 @@ int UIMacroReporterWnd::SendMsg(
           strncpy_s(report.header.target, sizeof(report.header.target), this->m_target.c_str(), _TRUNCATE);
           report.header.count = static_cast<std::uint8_t>(this->m_nameCount);
           const int length = this->m_nameCount * 16 + sizeof(report.header);
-          report.header.type = 6;
+          report.header.type = MACRO_REPORT_TARGET_MAP_LIST;
           char buffer[2048];
           std::memset(buffer + sizeof(report.header), 0, sizeof(buffer) - sizeof(report.header));
           if (length > sizeof(buffer)) {

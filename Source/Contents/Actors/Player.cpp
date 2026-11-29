@@ -131,7 +131,7 @@ CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
   this->alternateDoramAppearance[0] = 0;
   this->isHelmRobe = false;
   this->appearanceFlags = 0;
-  this->madogearType = 0;
+  this->madogearType = MADOGEAR_TYPE_NONE;
   this->arrowEffectSuppressed = false;
   this->extentLeft = 0.0f;
   this->extentTop = 0.0f;
@@ -1292,7 +1292,7 @@ void CPc::SetSprWeapon2(std::int64_t weapon) {
     case JT_MADOGEAR_B: {
       std::string actName = g_session.GetWeaponEffectActName(viewJob, this->sex, 0, -1, 0, this->bodyStyle);
       std::string sprName = g_session.GetWeaponEffectSprName(viewJob, this->sex, 0, -1, 0, this->bodyStyle);
-      if (this->GetMadogearType() == 2) {
+      if (this->GetMadogearType() == MADOGEAR_TYPE_ARMOR) {
         std::size_t pos = actName.rfind("마도기어_");
         if (pos != std::string::npos) {
           actName.replace(pos, 9, "마도아머_", 9);
@@ -1309,7 +1309,7 @@ void CPc::SetSprWeapon2(std::int64_t weapon) {
     case JT_MEISTER_MADOGEAR: {
       std::string actName = g_session.GetWeaponEffectActName(viewJob, this->sex, 0, -1, 0, this->bodyStyle);
       std::string sprName = g_session.GetWeaponEffectSprName(viewJob, this->sex, 0, -1, 0, this->bodyStyle);
-      if (this->GetMadogearType() == 2) {
+      if (this->GetMadogearType() == MADOGEAR_TYPE_ARMOR) {
         std::size_t pos = actName.rfind("MEISTER_MADOGEAR1");
         if (pos != std::string::npos) {
           actName.replace(pos, 17, "MEISTER_MADOGEAR2", 17);
@@ -2609,12 +2609,12 @@ void CPc::SetSprJob(int job) {
       case JT_MADOGEAR:
       case JT_MADOGEAR_H:
       case JT_MEISTER_MADOGEAR:
-        if (this->GetMadogearType() == 2) {
+        if (this->GetMadogearType() == MADOGEAR_TYPE_ARMOR) {
           this->render.shadowScale = 1.5f;
         }
         break;
       case JT_MADOGEAR_B:
-        if (this->GetMadogearType() == 2) {
+        if (this->GetMadogearType() == MADOGEAR_TYPE_ARMOR) {
           this->render.shadowScale = 1.12f;
         }
         break;
@@ -4405,7 +4405,7 @@ void CPlayer::Initialize() {
   }
 
   this->msgEffect = nullptr;
-  this->objectType = 0;
+  this->objectType = PC_TYPE;
   this->SetShapeShift(g_session.GetPlayerSkillMode());
 }
 

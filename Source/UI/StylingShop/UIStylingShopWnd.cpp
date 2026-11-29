@@ -172,7 +172,7 @@ void UIStylingShopButton::OnLBtnUp(int, int) {
     return;
   }
 
-  this->geometry.state = 2;
+  this->geometry.state = BUTTON_STATE_PRESSED;
   if (this->parent) {
     if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) != 0) {
       int id = this->geometry.id;
@@ -209,7 +209,7 @@ void UIStylingShopButton::OnMouseHover(int, int) {
 void UIStylingShopButton::OnMouseMove(int x, int y) {
   if (this->m_disabled == 0 && g_windowMgr.Capture() == this && x >= 0 && x < this->geometry.width && y >= 0 && y < this->geometry.height &&
       this->geometry.state != BUTTON_STATE_PRESSED) {
-    this->geometry.state = 2;
+    this->geometry.state = BUTTON_STATE_PRESSED;
     this->Invalidate();
   }
 }

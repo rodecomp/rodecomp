@@ -12,7 +12,7 @@
 // FUNCTION: fn_11504
 void UIWindow::WrapLinkText(int kind, std::vector<std::string>* lines, const std::string& text) {
   const int width = this->geometry.width;
-  if (*reinterpret_cast<int*>(kind) != 3) {
+  if (*reinterpret_cast<int*>(kind) != LINK_WRAP_WITH_BREAKS) {
     const int inner = width - 16;
     this->WrapPixelText(text.c_str(), *lines, inner);
     return;

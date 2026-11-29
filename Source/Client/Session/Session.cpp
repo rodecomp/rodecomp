@@ -4,6 +4,7 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "UI/Window/UIEnums.h"
@@ -3109,7 +3110,7 @@ void CSession::Init() {
   this->m_isSiegeZone = 0;
   this->m_isPvpZone = 0;
   this->partyBlocked = 0;
-  this->m_timeAttackMode = 0;
+  this->m_timeAttackMode = TIME_ATTACK_STATIC;
   this->m_hotkeyPage = 0;
   this->m_whisperRecord = 0;
   this->mapPropertyId = 0;
@@ -4184,7 +4185,7 @@ CSession::CSession()
   this->m_equipViewLook[9] = 0;
   this->extraInventorySlots = 0;
   CMapInfoMgr::Create();
-  this->madogearType = 0;
+  this->madogearType = MADOGEAR_TYPE_NONE;
   this->m_maxBaseLevel4th = 0;
   this->m_maxJobLevel4th = 0;
   CChangeMaterialMgr::CreateInstance();

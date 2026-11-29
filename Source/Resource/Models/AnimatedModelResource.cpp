@@ -356,7 +356,7 @@ bool C3dGrannyModelRes::Load(const char* name) {
   this->modelCount = 0;
   this->maxBoneCount = 0;
   this->textureCount = 0;
-  this->animationMode = 0;
+  this->animationMode = GRANNY_ANIMATION_MODE_DEFAULT;
   const char* cursor = std::strchr(name, '_');
 
   if (!cursor) {
@@ -406,7 +406,7 @@ bool C3dGrannyModelRes::Load(const char* name) {
       this->localPose = GrannyNewLocalPose(this->maxBoneCount);
 
       if (this->deformBufferSize) {
-        this->animationMode = 4;
+        this->animationMode = GRANNY_ANIMATION_MODE_DEFORMABLE;
       }
 
       result = true;

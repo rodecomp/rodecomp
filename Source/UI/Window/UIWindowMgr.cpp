@@ -4513,7 +4513,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
         if (actor) {
           if (actor->HasActiveHomunculusAI()) {
             AiMessage command = {};
-            command.type = 9;
+            command.type = FOLLOW_CMD;
             actor->SetMsg2AI(&command, 0);
           }
         }
@@ -4527,7 +4527,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
         CGameActor* actor = static_cast<CGameMode*>(mode)->scene->GetGameActorByAID(g_session.m_mercenaryAid);
         if (actor && actor->HasActiveMercenaryAI()) {
           AiMessage command = {};
-          command.type = 9;
+          command.type = FOLLOW_CMD;
           actor->SetMsg2AI(&command, 1);
         }
       }

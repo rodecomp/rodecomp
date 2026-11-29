@@ -1346,7 +1346,7 @@ bool UIEditCtrl::DecodeItemLink(const std::vector<int>& values, ITEM_INFO& item)
   item.location = values[0];
   item.SetItemId(values[2]);
   if (values[1] != 0) {
-    item.itemType = 4;
+    item.itemType = TYPE_ARMOR;
   }
 
   if (values.size() > 3) {

@@ -3970,22 +3970,22 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         break;
       }
       if (c == 1) {
-        if (d == 2) {
-          target->SetMadogearType(2);
+        if (d == MADOGEAR_TYPE_ARMOR) {
+          target->SetMadogearType(MADOGEAR_TYPE_ARMOR);
           if (this->render.accountId == g_session.m_aid) {
-            g_session.madogearType = 2;
+            g_session.madogearType = MADOGEAR_TYPE_ARMOR;
           }
         } else {
-          target->SetMadogearType(1);
+          target->SetMadogearType(MADOGEAR_TYPE_GEAR);
           if (this->render.accountId == g_session.m_aid) {
-            g_session.madogearType = 1;
+            g_session.madogearType = MADOGEAR_TYPE_GEAR;
           }
         }
         target->SendMsg(nullptr, AM_MAKE_CHICKEN, 0, 0, 0, 0, 0, 0);
       } else {
-        target->SetMadogearType(0);
+        target->SetMadogearType(MADOGEAR_TYPE_NONE);
         if (this->render.accountId == g_session.m_aid) {
-          g_session.madogearType = 0;
+          g_session.madogearType = MADOGEAR_TYPE_NONE;
         }
         target->SendMsg(nullptr, AM_DELETE_CHICKEN, 0, 0, 0, 0, 0, 0);
       }

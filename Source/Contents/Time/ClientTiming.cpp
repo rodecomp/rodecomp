@@ -172,7 +172,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
   }
 
   for (index = 1; index < 99999; ++index) {
-    objectType = 100;
+    objectType = NAVIGATION_OBJECT_UNKNOWN_100;
     title = nullptr;
     name = nullptr;
     mapName = nullptr;
@@ -196,7 +196,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
   }
 
   for (index = 1; index < 99999; ++index) {
-    objectType = 100;
+    objectType = NAVIGATION_OBJECT_UNKNOWN_100;
     title = nullptr;
     name = nullptr;
     mapName = nullptr;
@@ -220,7 +220,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
   }
 
   for (index = 1; index < 99999; ++index) {
-    objectType = 100;
+    objectType = NAVIGATION_OBJECT_UNKNOWN_100;
     linkedMap = nullptr;
     title = nullptr;
     name = nullptr;

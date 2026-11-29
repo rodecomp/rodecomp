@@ -6772,15 +6772,15 @@ void CGameMode::ApplyStatusChange(
         break;
       }
 
-      if (value1 == 2) {
-        actor->SetMadogearType(2);
+      if (value1 == MADOGEAR_TYPE_ARMOR) {
+        actor->SetMadogearType(MADOGEAR_TYPE_ARMOR);
         if (aid == g_session.m_aid) {
-          g_session.madogearType = 2;
+          g_session.madogearType = MADOGEAR_TYPE_ARMOR;
         }
       } else {
-        actor->SetMadogearType(1);
+        actor->SetMadogearType(MADOGEAR_TYPE_GEAR);
         if (aid == g_session.m_aid) {
-          g_session.madogearType = 1;
+          g_session.madogearType = MADOGEAR_TYPE_GEAR;
         }
       }
       actor->SendMsg(nullptr, AM_MAKE_CHICKEN, 0, 0, 0, 0, 0, 0);
@@ -24466,7 +24466,7 @@ void CGameMode::ProcessIncomingPackets() {
         g_timeScheduler->RemoveSchedulesByKey(5);
         g_timeScheduler->RemoveSchedulesByKey(7);
         GetRagConnection().Close();
-        g_loginStartMode = 5;
+        g_loginStartMode = LOGIN_STATE_CONNECT_CHARACTER_SERVER;
         g_modeMgr.Switch(0, "login.rsw");
       }
       break;
@@ -26931,22 +26931,22 @@ void CGameMode::ProcessIncomingPackets() {
       const int seconds = packet->itemId;
       switch (packet->result) {
       case SHOW_DIGIT_STATIC:
-        g_session.m_timeAttackMode = 0;
+        g_session.m_timeAttackMode = TIME_ATTACK_STATIC;
         g_session.m_timeAttackVisible = 1;
         g_session.m_timeAttackCountdown = seconds * 1000;
         break;
       case SHOW_DIGIT_COUNTDOWN:
         g_session.m_timeAttackCountdown = timeGetTime() + seconds * 1000;
-        g_session.m_timeAttackMode = 1;
+        g_session.m_timeAttackMode = TIME_ATTACK_ELAPSED;
         g_session.m_timeAttackVisible = 1;
         break;
       case SHOW_DIGIT_ELAPSED:
         g_session.m_timeAttackCountdown = timeGetTime() - seconds * 1000;
-        g_session.m_timeAttackMode = 2;
+        g_session.m_timeAttackMode = TIME_ATTACK_REMAINING;
         g_session.m_timeAttackVisible = 1;
         break;
       case SHOW_DIGIT_FRAME_COUNTDOWN:
-        g_session.m_timeAttackMode = 3;
+        g_session.m_timeAttackMode = TIME_ATTACK_FRAME_COUNTDOWN;
         g_session.m_timeAttackCountdown = seconds * 30 + 29;
         g_session.m_timeAttackVisible = 1;
         break;

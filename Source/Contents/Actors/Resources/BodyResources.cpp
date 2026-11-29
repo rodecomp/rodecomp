@@ -1,5 +1,6 @@
 #include "Contents/Actors/Resources/BodyResources.h"
 #include "Client/Session/Session.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
 #include "Contents/Jobs/JobId.h"
 #include "Utility/Cipher/XorBytes.h"
@@ -94,7 +95,7 @@ std::string EquipmentResourceMgr::GetBodyResourceName(int type, int job, int sex
              static_cast<const std::string&>(FormatOwnedString("\\몸통\\%s\\%s_%s.%s", sexName.c_str(), jobName.c_str(), sexName.c_str(), g_equipmentResourceExtensions[type]));
   }
 
-  if (costume == 2) {
+  if (costume == MADOGEAR_TYPE_ARMOR) {
     std::size_t found = result.rfind("마도기어_");
     if (found != std::string::npos) {
       result.replace(found, 9, "마도아머_", 9);

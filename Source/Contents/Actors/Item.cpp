@@ -2,6 +2,7 @@
 
 #include "Contents/Actors/ActorPickNode.h"
 #include "Client/Mode/CGameMode.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
@@ -66,7 +67,7 @@ void CItem::SetRenderInfo(const float* bounds, float x, float y) {
     info->accountId = this->itemAid;
     info->job = ItemPickJob;
     info->healthState = 0;
-    info->kind = 1;
+    info->kind = ACTOR_PICK_ITEM;
 
     const int width = static_cast<int>(info->corners[1].x - info->corners[0].x);
     if (width < minimumSize) {

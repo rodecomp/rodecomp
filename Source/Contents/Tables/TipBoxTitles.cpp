@@ -5,6 +5,7 @@
 #include "Resource/Sprites/SpriteResource.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Script/NLuaState.h"
+#include "UI/Dialogs/TipBoxImageKind.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
@@ -191,7 +192,7 @@ std::string CTipBoxMgr::Title(int id, std::string* abbreviated, int width) const
 // FUNCTION: fn_09128
 void CTipBoxMgr::Sub7ACF50() {
   if (this->m_currentEntry.bitmapName.size() == 0) {
-    this->m_image.kind = 2;
+    this->m_image.kind = TIP_BOX_IMAGE_NONE;
     return;
   }
 
@@ -236,7 +237,7 @@ void CTipBoxMgr::Sub7ACF50() {
 
     this->m_image.width = static_cast<float>(bitmap->image.width) * scale;
     this->m_image.height = static_cast<float>(bitmap->image.height) * scale;
-    this->m_image.kind = 0;
+    this->m_image.kind = TIP_BOX_IMAGE_BITMAP;
     this->m_image.scale = scale;
   } else {
     this->m_image.path = "sprite\\" + this->m_currentEntry.bitmapName;
@@ -269,7 +270,7 @@ void CTipBoxMgr::Sub7ACF50() {
     this->m_image.width = static_cast<float>(image->width) * scale;
     this->m_image.height = static_cast<float>(image->height) * scale;
     this->m_image.scale = scale;
-    this->m_image.kind = 1;
+    this->m_image.kind = TIP_BOX_IMAGE_SPRITE;
   }
 }
 

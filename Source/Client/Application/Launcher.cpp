@@ -612,6 +612,10 @@ char g_launchAccountSex;
 // GLOBAL: gl_25078
 bool g_launchPassCommandLine;
 
+enum LaunchServerKind : char {
+  LAUNCH_SERVER_KIND_UNKNOWN_2 = 2,
+};
+
 // GLOBAL: gl_25446
 char g_launchServerKind;
 
@@ -1249,12 +1253,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
       const std::array<char, 10> nonPaySource = OBFUSCATE_SOURCE_ARRAY_CHAR("NonPayRag", 0x8BBF792B47E72173ULL);
       EncryptedName<sizeof(nonPaySource), 0x8BBF792B47E72173ULL>& nonPay = OBFUSCATE_DECRYPT_NAME(0x8BBF792B47E72173ULL, nonPaySource);
       if (std::strstr(g_launchServerName, nonPay.Text())) {
-        g_launchServerKind = 2;
+        g_launchServerKind = LAUNCH_SERVER_KIND_UNKNOWN_2;
       } else {
         const std::array<char, 6> eventSource = OBFUSCATE_SOURCE_ARRAY_CHAR("Event", 0x9B9D51AD3515F779ULL);
         EncryptedName<sizeof(eventSource), 0x9B9D51AD3515F779ULL>& event = OBFUSCATE_DECRYPT_NAME(0x9B9D51AD3515F779ULL, eventSource);
         if (std::strstr(g_launchServerName, event.Text())) {
-          g_launchServerKind = 2;
+          g_launchServerKind = LAUNCH_SERVER_KIND_UNKNOWN_2;
         }
       }
     } else {

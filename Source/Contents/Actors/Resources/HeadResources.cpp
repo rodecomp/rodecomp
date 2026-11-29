@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
 #include "Resource/ResourceMgr.h"
@@ -105,19 +106,19 @@ int CSession::GetDisplayJob() {
       return job + 13;
     }
   } else if (job == JT_MECHANIC) {
-    if (g_session.madogearType != 0) {
+    if (g_session.madogearType != MADOGEAR_TYPE_NONE) {
       return job + 28;
     }
   } else if (job == JT_MECHANIC_H) {
-    if (g_session.madogearType != 0) {
+    if (g_session.madogearType != MADOGEAR_TYPE_NONE) {
       return job + 23;
     }
   } else if (job == JT_MECHANIC_B) {
-    if (g_session.madogearType != 0) {
+    if (g_session.madogearType != MADOGEAR_TYPE_NONE) {
       return job + 12;
     }
   } else if (job == JT_MEISTER) {
-    if (g_session.madogearType != 0) {
+    if (g_session.madogearType != MADOGEAR_TYPE_NONE) {
       return job + 26;
     }
   } else if (job == JT_STAR_B) {

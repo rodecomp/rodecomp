@@ -215,7 +215,7 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
       if (player) {
         player->SetMadogearType(this->madogearType);
-        if (this->madogearType) {
+        if (this->madogearType != MADOGEAR_TYPE_NONE) {
           player->SendMsg(nullptr, AM_MAKE_CHICKEN, 0, 0, 0, 0, 0, 0);
         } else {
           player->SendMsg(nullptr, AM_DELETE_CHICKEN, 0, 0, 0, 0, 0, 0);

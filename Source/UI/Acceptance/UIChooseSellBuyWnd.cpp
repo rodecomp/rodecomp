@@ -208,6 +208,10 @@ namespace {
   enum TipBoxAnimationKind : int {
     TIP_BOX_ANIMATION_DOT_TRAIL = 6,
   };
+
+  enum StorePasswordMode : int {
+    STORE_PASSWORD_MODE_CHANGE = 2,
+  };
 }
 
 std::string CartTypeName(int type);
@@ -9048,7 +9052,7 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       break;
 
     case ID_CHANGE_STORE_PASSWORD:
-      g_session.m_storePasswordMode = 2;
+      g_session.m_storePasswordMode = STORE_PASSWORD_MODE_CHANGE;
       this->isChangingPassword = 1;
       this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
       this->activeInputY = this->currentPasswordY;
@@ -11197,7 +11201,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
       break;
 
     case ID_CHANGE_STORE_PASSWORD:
-      g_session.m_storePasswordMode = 2;
+      g_session.m_storePasswordMode = STORE_PASSWORD_MODE_CHANGE;
       this->isChangingPassword = 1;
       this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
       this->activeInputY = this->currentPasswordY;
@@ -11597,7 +11601,7 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       break;
 
     case ID_CHANGE_STORE_PASSWORD:
-      g_session.m_storePasswordMode = 2;
+      g_session.m_storePasswordMode = STORE_PASSWORD_MODE_CHANGE;
       this->isChangingPassword = 1;
       this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
       this->activeInputY = this->currentPasswordY;

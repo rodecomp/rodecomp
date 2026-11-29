@@ -7927,10 +7927,10 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     return 0;
   case UM_TAB:
     this->m_sortMode = a;
-    if (this->m_sortMode < 0) {
-      this->m_sortMode = 0;
-    } else if (this->m_sortMode > 7) {
-      this->m_sortMode = 7;
+    if (this->m_sortMode < STORAGE_ITEM_TAB_USABLE) {
+      this->m_sortMode = STORAGE_ITEM_TAB_USABLE;
+    } else if (this->m_sortMode > STORAGE_ITEM_TAB_MISC) {
+      this->m_sortMode = STORAGE_ITEM_TAB_MISC;
     }
 
     this->Invalidate();

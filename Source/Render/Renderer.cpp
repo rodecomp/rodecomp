@@ -22,6 +22,12 @@
 #include <cstring>
 #include <windows.h>
 
+enum HourlyBannerState : char {
+  HOURLY_BANNER_HIDDEN = 0,
+  HOURLY_BANNER_SHOWING = 1,
+  HOURLY_BANNER_FADING_OUT = 2,
+};
+
 // GLOBAL: gl_24883
 char s_hourlyBannerState;
 // GLOBAL: gl_24884
@@ -129,12 +135,12 @@ void CRenderer::DrawBattleFieldIcon() {
 void CRenderer::DrawHourlyBanner() {
   SYSTEMTIME now;
   GetLocalTime(&now);
-  if (now.wMinute == 0 && now.wSecond == 0 && s_hourlyBannerState == 0) {
-    s_hourlyBannerState = 1;
+  if (now.wMinute == 0 && now.wSecond == 0 && s_hourlyBannerState == HOURLY_BANNER_HIDDEN) {
+    s_hourlyBannerState = HOURLY_BANNER_SHOWING;
     s_hourlyBannerAlpha = 0;
-  } else if (now.wMinute == 0 && now.wSecond >= 10 && s_hourlyBannerState == 1) {
-    s_hourlyBannerState = 2;
-  } else if (s_hourlyBannerState < 1) {
+  } else if (now.wMinute == 0 && now.wSecond >= 10 && s_hourlyBannerState == HOURLY_BANNER_SHOWING) {
+    s_hourlyBannerState = HOURLY_BANNER_FADING_OUT;
+  } else if (s_hourlyBannerState < HOURLY_BANNER_SHOWING) {
     return;
   }
 
@@ -146,14 +152,14 @@ void CRenderer::DrawHourlyBanner() {
     rect.left = width - texture->Width() - 140;
     rect.top = 45;
     rect.right = width - 140;
-    if (s_hourlyBannerState == 1) {
+    if (s_hourlyBannerState == HOURLY_BANNER_SHOWING) {
       if (s_hourlyBannerAlpha < 220) {
         ++s_hourlyBannerAlpha;
       }
     } else if (s_hourlyBannerAlpha > 0) {
       --s_hourlyBannerAlpha;
     } else {
-      s_hourlyBannerState = 0;
+      s_hourlyBannerState = HOURLY_BANNER_HIDDEN;
     }
 
     const std::uint32_t color = (s_hourlyBannerAlpha << 24) + 0xFFFFFF;

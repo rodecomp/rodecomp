@@ -4,6 +4,7 @@
 #include "Contents/Actors/Pc.h"
 #include "Contents/Guild/GuildMgr.h"
 #include "Network/Packets/ActorEntryPacket.h"
+#include "Network/Packets/NoticeEnums.h"
 #include "Network/Packets/PacketId.h"
 
 #include <cstdint>
@@ -169,7 +170,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->font = static_cast<std::uint16_t>(actor->render.fontSequenceState);
     entry->bodyPalette = static_cast<std::uint16_t>(actor->render.bodyPalette);
 
-    if (actor->objectType == 0) {
+    if (actor->objectType == PC_TYPE) {
       CPc* pc = static_cast<CPc*>(actor);
       entry->honor = static_cast<std::uint16_t>(pc->honor);
       entry->virtue = pc->virtue;
@@ -198,11 +199,11 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->posDir[2] = static_cast<std::uint8_t>((cellY << 4) | (direction & 0x0F));
 
     if (actor->render.state == ST_DEAD) {
-      entry->state = 1;
+      entry->state = PCSTATE_DEAD;
     } else if (actor->render.state == ST_SIT) {
-      entry->state = 2;
+      entry->state = PCSTATE_SIT;
     } else {
-      entry->state = 0;
+      entry->state = PCSTATE_STAND;
     }
 
     entry->packetType = packetType;
@@ -232,7 +233,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       entry->emblemVersion = static_cast<std::uint16_t>(guildMgr->GetEmblemVersion(actor->GetGdid()));
     }
 
-    if (actor->objectType == 0) {
+    if (actor->objectType == PC_TYPE) {
       CPc* pc = static_cast<CPc*>(actor);
       entry->honor = static_cast<std::uint16_t>(pc->honor);
       entry->virtue = pc->virtue;
@@ -335,7 +336,7 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
     entry.moveData[3] = static_cast<unsigned char>((destinationX << 2) | ((destinationY >> 8) & 3));
     entry.moveData[4] = static_cast<unsigned char>(destinationY);
     entry.moveData[5] = static_cast<unsigned char>((static_cast<unsigned int>(subX) << 4) | (subY & 0x0F));
-    if (actor->objectType == 0) {
+    if (actor->objectType == PC_TYPE) {
       FillLegacyPcAppearance(entry, static_cast<const CPc*>(actor));
     }
 
@@ -351,13 +352,13 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
     entry.posDir[1] = static_cast<unsigned char>((cellX << 6) | ((cellY >> 4) & 0x3F));
     entry.posDir[2] = static_cast<unsigned char>((cellY << 4) | (direction & 0x0F));
     if (actor->render.state == ST_DEAD) {
-      entry.state = 1;
+      entry.state = PCSTATE_DEAD;
     } else if (actor->render.state == ST_SIT) {
-      entry.state = 2;
+      entry.state = PCSTATE_SIT;
     } else {
-      entry.state = 0;
+      entry.state = PCSTATE_STAND;
     }
-    if (actor->objectType == 0) {
+    if (actor->objectType == PC_TYPE) {
       FillLegacyPcAppearance(entry, static_cast<const CPc*>(actor));
     }
 

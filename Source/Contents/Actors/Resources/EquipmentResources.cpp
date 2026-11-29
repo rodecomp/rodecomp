@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
 #include "Resource/ResourceMgr.h"
 #include "Utility/Text/FormatString.h"
@@ -150,7 +151,7 @@ std::string EquipmentResourceMgr::GetBodyPalName(int job, int sex, int palette, 
       result = static_cast<const std::string&>(FormatOwnedString("몸\\%s_%s_%d.pal", g_session.m_palJobNames[spriteJob], sexName.c_str(), style));
     }
 
-    if (costume == 2) {
+    if (costume == MADOGEAR_TYPE_ARMOR) {
       std::size_t found = result.rfind("마도기어_");
       if (found != std::string::npos) {
         result.replace(found, 9, "마도아머_", 9);

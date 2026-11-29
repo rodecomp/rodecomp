@@ -695,7 +695,7 @@ bool GrannyAnimationLibrary::Load(const char* name, int job, int action) {
   this->modelCount = 0;
   this->maxBoneCount = 0;
   this->textureCount = 0;
-  this->animationMode = 0;
+  this->animationMode = GRANNY_ANIMATION_MODE_DEFAULT;
   CFile file;
 
   if (!file.Open(name, 0, true, false)) {
@@ -735,7 +735,7 @@ bool GrannyAnimationLibrary::Load(const char* name, int job, int action) {
     this->localPose = GrannyNewLocalPose(this->maxBoneCount);
 
     if (this->deformBufferSize != 0) {
-      this->animationMode = 4;
+      this->animationMode = GRANNY_ANIMATION_MODE_DEFORMABLE;
     }
 
     result = true;

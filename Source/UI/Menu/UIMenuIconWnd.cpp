@@ -16,6 +16,7 @@
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
+#include "Network/Packets/UiOpenPacket.h"
 #include "Script/LuaScript.h"
 #include "UI/Navigation/UINavigationWnd.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -474,7 +475,7 @@ int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         } else {
           MenuIconOpenUiPacket packet;
           packet.id = ID_CZ_UI_OPEN;
-          packet.type = 5;
+          packet.type = CZ_UI_OPEN_ATTENDANCE;
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
         }
         break;

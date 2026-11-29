@@ -8,6 +8,7 @@
 #include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "Network/Packets/ActorNamePacket.h"
+#include "Network/Packets/UiOpenPacket.h"
 #include "Client/Mode/CGameMode.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMessage.h"
@@ -2032,7 +2033,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           g_session.m_homunAid);
       if (actor != nullptr && actor->HasActiveHomunculusAI()) {
         AiMessage message = {};
-        message.type = 9;
+        message.type = FOLLOW_CMD;
         actor->SetMsg2AI(&message, 0);
       }
       return 0;
@@ -2246,7 +2247,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           auto* actor = this->scene->GetGameActorByAID(g_session.m_homunAid);
           if (actor && actor->HasActiveHomunculusAI()) {
             AiMessage value = {};
-            value.type = 9;
+            value.type = FOLLOW_CMD;
             actor->SetMsg2AI(&value, 0);
           }
           return 0;
@@ -2261,7 +2262,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           auto* actor = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (actor && actor->merAI && actor->merAI->state) {
             AiMessage value = {};
-            value.type = 9;
+            value.type = FOLLOW_CMD;
             actor->SetMsg2AI(&value, 1);
           }
           return 0;
@@ -4361,11 +4362,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_REQ_GIVE_MANNER_POINT_PLUS:
-      this->SendMsg(MM_REQ_GIVE_MANNER_POINT, this->menuTargetAid, 0, argument1, 0);
+      this->SendMsg(MM_REQ_GIVE_MANNER_POINT, this->menuTargetAid, MP_PLUS, argument1, 0);
       g_session.DeleteProhibitionLog(this->menuTargetAid, argument1);
       return 0;
     case MM_REQ_GIVE_MANNER_POINT_MINUS:
-      this->SendMsg(MM_REQ_GIVE_MANNER_POINT, this->menuTargetAid, 1, argument1, 0);
+      this->SendMsg(MM_REQ_GIVE_MANNER_POINT, this->menuTargetAid, MP_MINUS, argument1, 0);
       g_session.AddProhibitionLog(this->menuTargetAid, argument1);
       return 0;
     case MM_ARROW_FROM_LIST: {
@@ -5389,7 +5390,7 @@ void CGameMode::RequestAdminStatus() {
   AdminStatusRequestPacket packet = {};
   packet.id = ID_CZ_REQ_GIVE_MANNER_POINT;
   packet.accountId = static_cast<std::uint32_t>(g_session.m_aid);
-  packet.requestType = 2;
+  packet.requestType = MP_SELF;
   packet.requestValue = 0xA;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_GIVE_MANNER_POINT), &packet);
 }
@@ -6763,7 +6764,7 @@ std::vector<unsigned char> CGameMode::SaveActorStates() {
     }
 
     const int count = (*it)->GetMadogearType();
-    if (count > 0) {
+    if (count > MADOGEAR_TYPE_NONE) {
       GameModeStoredRecord0191 record;
       record.packetType = 0;
       record.aid = (*it)->render.accountId;
@@ -10801,7 +10802,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
   case TT_MACRO_REGISTER: {
     TalkConfigPacket packet;
     packet.id = ID_CZ_UI_OPEN;
-    packet.value = 2;
+    packet.value = CZ_UI_OPEN_MACRO_REGISTER;
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
     break;
   }
@@ -10815,7 +10816,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
   case TT_MACRO_DETECTOR: {
     TalkConfigPacket packet;
     packet.id = ID_CZ_UI_OPEN;
-    packet.value = 3;
+    packet.value = CZ_UI_OPEN_MACRO_DETECTOR;
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
     break;
   }

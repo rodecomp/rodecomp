@@ -75,7 +75,7 @@ void UIVideoSkipButton::Paint() {
 // FUNCTION: fn_17443
 void UIVideoWnd::Paint() {
   this->SetSolid(this->geometry.width, this->geometry.height, 0xFF000000);
-  if (this->m_movie->State() != 1) {
+  if (this->m_movie->State() != BINK_MOVIE_PLAYING) {
     return;
   }
 
@@ -94,7 +94,7 @@ void UIVideoWnd::OnProcess() {
     this->Invalidate();
   }
 
-  if (this->m_movie->State() == 2) {
+  if (this->m_movie->State() == BINK_MOVIE_FINISHED) {
     g_windowMgr.CloseWindow(WID_VIDEOWND);
   }
 }

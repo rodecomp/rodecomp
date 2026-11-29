@@ -10,6 +10,11 @@
 
 class CTexture;
 
+enum GrannyAnimationMode : int {
+  GRANNY_ANIMATION_MODE_DEFAULT = 0,
+  GRANNY_ANIMATION_MODE_DEFORMABLE = 4,
+};
+
 struct granny_animation;
 struct granny_control;
 struct granny_file;

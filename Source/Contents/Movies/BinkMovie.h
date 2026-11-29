@@ -6,6 +6,12 @@
 class CFile;
 class CTexture;
 
+enum BinkMovieState : int {
+  BINK_MOVIE_IDLE = 0,
+  BINK_MOVIE_PLAYING = 1,
+  BINK_MOVIE_FINISHED = 2,
+};
+
 class BinkMovie {
 public:
   BinkMovie();

@@ -4,6 +4,11 @@
 #include <string>
 #include <vector>
 
+enum LinkWrapMode : int {
+  LINK_WRAP_WITH_BREAKS = 3,
+  LINK_WRAP_PIXEL_TEXT = 4,
+};
+
 class CDC;
 class FontCache;
 struct TextLocale;

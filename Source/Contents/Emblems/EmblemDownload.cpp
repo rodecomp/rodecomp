@@ -1,4 +1,5 @@
 #include "Contents/Emblems/EmblemDownload.h"
+#include "Contents/Emblems/GuildEmblemReqBundle.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 #include "Utility/Async/AsyncDiagnostic.h"
@@ -40,7 +41,7 @@ void CEmblemDataMgr::CompleteDownload(AsyncDiagnostic diagnostic, int responseCo
 
   packet->id = ID_CR_NEW_EMBLEM_DOWNLOAD;
   packet->bytes = 14;
-  packet->state = 2;
+  packet->state = EMBLEM_RECEIVE_END;
   packet->guildId = guildId;
   packet->version = version;
   GetRagConnection().Prepend(packet->bytes, packet);
@@ -49,7 +50,7 @@ void CEmblemDataMgr::CompleteDownload(AsyncDiagnostic diagnostic, int responseCo
   while (remaining > 0) {
     const int bytes = std::min(1010, remaining);
     packet->id = ID_CR_NEW_EMBLEM_DOWNLOAD;
-    packet->state = 1;
+    packet->state = EMBLEM_RECEIVE_DATA;
     packet->bytes = static_cast<std::int16_t>(bytes + 14);
     packet->guildId = guildId;
     packet->version = version;
@@ -60,7 +61,7 @@ void CEmblemDataMgr::CompleteDownload(AsyncDiagnostic diagnostic, int responseCo
 
   packet->id = ID_CR_NEW_EMBLEM_DOWNLOAD;
   packet->bytes = 14;
-  packet->state = 0;
+  packet->state = EMBLEM_RECEIVE_BEGIN;
   packet->guildId = guildId;
   packet->version = version;
   GetRagConnection().Prepend(packet->bytes, packet);

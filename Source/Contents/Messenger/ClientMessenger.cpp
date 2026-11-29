@@ -247,6 +247,22 @@ EquipmentProperties::CEquipmentProperties* EquipmentProperties::CEquipmentProper
 }
 
 namespace EquipmentProperties {
+  enum EquipmentGradeKind : int {
+    EQUIP_GRADE_KIND_NONE = 0,
+    EQUIP_GRADE_KIND_NORMAL_WEAPON = 1,
+    EQUIP_GRADE_KIND_NORMAL_ARMOR = 2,
+    EQUIP_GRADE_KIND_SHADOW_WEAPON = 3,
+    EQUIP_GRADE_KIND_SHADOW_ARMOR = 4,
+  };
+
+  enum EquipmentRefiningBonusKind : int {
+    EQUIP_REFINING_BONUS_NONE = 0,
+    EQUIP_REFINING_BONUS_WEAPON_ATK = 1,
+    EQUIP_REFINING_BONUS_WEAPON_ADV_ATK = 2,
+    EQUIP_REFINING_BONUS_ARMOR_DEF = 3,
+    EQUIP_REFINING_BONUS_ARMOR_RES = 4,
+  };
+
   enum EquipmentInfoKind : int {
     EQUIP_INFO_UNCLASSIFIED = 0,
     EQUIP_INFO_ARMOR = 1,
@@ -856,12 +872,12 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
           if (level > 0) {
             switch (this->m_info->kind) {
             case EQUIP_INFO_ARMOR: {
-              const int attack = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(3, key, level);
+              const int attack = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_ARMOR_DEF, key, level);
               if (attack != 0) {
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0x2D), "AddExtParam", -1, attack, -1);
               }
 
-              const int resist = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(4, key, level);
+              const int resist = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_ARMOR_RES, key, level);
               if (resist != 0) {
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF4), "AddExtParam", -1, resist, -1);
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF5), "AddExtParam", -1, resist, -1);
@@ -870,19 +886,19 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
             }
             case EQUIP_INFO_MELEE_WEAPON:
             case EQUIP_INFO_RANGED_WEAPON: {
-              const int bonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(1, key, level);
+              const int bonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_WEAPON_ATK, key, level);
               if (bonus != 0) {
-                const int rate = CEquipmentPropertiesMgr::GetInstance()->GetGradeBonus(1, equipped.grade, 1);
+                const int rate = CEquipmentPropertiesMgr::GetInstance()->GetGradeBonus(EQUIP_GRADE_KIND_NORMAL_WEAPON, equipped.grade, 1);
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0x29), "AddExtParam", -1,
                                   static_cast<int>(static_cast<float>(rate * bonus) / 10.0f + static_cast<float>(bonus)), -1);
                 if (this->m_info->kind == EQUIP_INFO_MELEE_WEAPON) {
-                  const int magicRate = CEquipmentPropertiesMgr::GetInstance()->GetGradeBonus(1, equipped.grade, 2);
+                  const int magicRate = CEquipmentPropertiesMgr::GetInstance()->GetGradeBonus(EQUIP_GRADE_KIND_NORMAL_WEAPON, equipped.grade, 2);
                   this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xC8), "AddExtParam", -1,
                                     static_cast<int>(static_cast<float>(magicRate * bonus) / 10.0f + static_cast<float>(bonus)), -1);
                 }
               }
 
-              const int defense = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(2, key, level);
+              const int defense = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_WEAPON_ADV_ATK, key, level);
               if (defense != 0) {
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF2), "AddExtParam", -1, defense, -1);
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF3), "AddExtParam", -1, defense, -1);
@@ -2368,19 +2384,19 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadGradeBonus() {
       if (!this->loadValid) {
         continue;
       }
-      int kind = 0;
+      int kind = EQUIP_GRADE_KIND_NONE;
       switch (HashName(key.c_str())) {
       case HASH_NORMAL_WEAPON:
-        kind = 1;
+        kind = EQUIP_GRADE_KIND_NORMAL_WEAPON;
         break;
       case HASH_NORMAL_ARMOR:
-        kind = 2;
+        kind = EQUIP_GRADE_KIND_NORMAL_ARMOR;
         break;
       case HASH_SHADOW_WEAPON:
-        kind = 3;
+        kind = EQUIP_GRADE_KIND_SHADOW_WEAPON;
         break;
       case HASH_SHADOW_ARMOR:
-        kind = 4;
+        kind = EQUIP_GRADE_KIND_SHADOW_ARMOR;
         break;
       default:
         valid = false;
@@ -2542,19 +2558,19 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadRefiningBonus() {
       if (!this->loadValid) {
         continue;
       }
-      int kind = 0;
+      int kind = EQUIP_REFINING_BONUS_NONE;
       switch (HashName(key.c_str())) {
       case HASH_WEAPON_ATK:
-        kind = 1;
+        kind = EQUIP_REFINING_BONUS_WEAPON_ATK;
         break;
       case HASH_WEAPON_ADV_ATK:
-        kind = 2;
+        kind = EQUIP_REFINING_BONUS_WEAPON_ADV_ATK;
         break;
       case HASH_ARMOR_DEF:
-        kind = 3;
+        kind = EQUIP_REFINING_BONUS_ARMOR_DEF;
         break;
       case HASH_ARMOR_RES:
-        kind = 4;
+        kind = EQUIP_REFINING_BONUS_ARMOR_RES;
         break;
       default:
         valid = false;

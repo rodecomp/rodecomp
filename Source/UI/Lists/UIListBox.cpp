@@ -168,7 +168,7 @@ void UIChatHisBox3::AddText(const char* text, std::uint32_t color) {
 
   this->lineColors.push_back(color);
 
-  int mode = 3;
+  int mode = LINK_WRAP_WITH_BREAKS;
   const auto* bytes = reinterpret_cast<const unsigned char*>(text);
 
   if (_mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str())) || _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagEnd.c_str()))) {
@@ -214,10 +214,10 @@ void UIChatHisBox::AddText(const char* text, std::uint32_t color, const char* st
   const auto* bytes = reinterpret_cast<const unsigned char*>(text);
 
   if (_mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str())) || _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagEnd.c_str()))) {
-    int mode = 4;
+    int mode = LINK_WRAP_PIXEL_TEXT;
     this->AddItemLinkLine(text, color, reinterpret_cast<int>(&mode));
   } else if (GetNavigationLinkParser()->HasLink(std::string(text))) {
-    int mode = 4;
+    int mode = LINK_WRAP_PIXEL_TEXT;
     this->AddNavigationLinkLine(text, color, reinterpret_cast<int>(&mode));
   } else {
     this->UIListBox::AddLine(text);

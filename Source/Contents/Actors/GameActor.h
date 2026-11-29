@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_GAMEACTOR_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_GAMEACTOR_H
 
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Movement/MovementRouteInterpolation.h"
 
@@ -71,7 +72,7 @@ struct ActorDamageMessage {
 };
 
 struct AiMessage {
-  /* 0000 */ int type = 0;
+  /* 0000 */ int type = NONE_CMD;
   /* 0004 */ int x;
   /* 0008 */ int y;
   /* 000C */ int level;

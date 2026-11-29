@@ -13,6 +13,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemType.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Render/Text/FontCache.h"
 #include "Render/Text/TextContext.h"
@@ -156,7 +157,7 @@ std::pair<bool, BarterMarketItem> UIBarterItemPurchaseWnd::GetBarterItemOrPriceA
         std::memset(buffer, 0, sizeof(buffer));
         _itoa(it->currencyItemId, buffer, 10);
         price.name = buffer;
-        price.itemType = 20;
+        price.itemType = TYPE_BARTER_CURRENCY;
         return std::make_pair(true, price);
       }
       ++visible;
@@ -188,7 +189,7 @@ std::pair<bool, BarterMarketItem> UIBartermarketWnd::GetBarterItemOrPriceAt(int 
         std::memset(buffer, 0, sizeof(buffer));
         _itoa(it->currencyItemId, buffer, 10);
         price.name = buffer;
-        price.itemType = 20;
+        price.itemType = TYPE_BARTER_CURRENCY;
         return std::make_pair(true, price);
       }
       ++visible;

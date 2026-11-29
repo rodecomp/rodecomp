@@ -176,12 +176,20 @@ enum AIPROPERTY : int {
 };
 
 enum AICOMMAND : int {
+  NONE_CMD = 0,
   MOVE_CMD = 1,
   ATTACK_OBJECT_CMD = 3,
   ATTACK_AREA_CMD = 4,
   PATROL_CMD = 5,
   SKILL_OBJECT_CMD = 7,
   SKILL_AREA_CMD = 8,
+  FOLLOW_CMD = 9,
+};
+
+enum MadogearType : int {
+  MADOGEAR_TYPE_NONE = 0,
+  MADOGEAR_TYPE_GEAR = 1,
+  MADOGEAR_TYPE_ARMOR = 2,
 };
 
 enum ACTORMESSAGE : int {

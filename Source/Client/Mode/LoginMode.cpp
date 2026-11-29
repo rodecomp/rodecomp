@@ -9,6 +9,7 @@
 #include "Network/Packets/ModeResultEnums.h"
 #include "Utility/Cipher/EncryptedName.h"
 #include "Client/Mode/CGameMode.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Client/Application/ApplicationMessages.h"
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Application/Launcher.h"
@@ -1734,7 +1735,7 @@ void CLoginMode::Initialize(const char* name) {
   this->otpPending = false;
   this->otpTimedOut = false;
   this->remainingLoginSeconds = 0;
-  g_session.madogearType = 0;
+  g_session.madogearType = MADOGEAR_TYPE_NONE;
   g_session.summonHp.clear();
   g_session.summonMaxHp.clear();
 }

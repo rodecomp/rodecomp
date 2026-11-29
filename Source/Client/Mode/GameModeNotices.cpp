@@ -6958,9 +6958,9 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       if (!actor) {
         break;
       }
-      actor->SetMadogearType(0);
+      actor->SetMadogearType(MADOGEAR_TYPE_NONE);
       if (packet->aid == g_session.m_aid) {
-        g_session.madogearType = 0;
+        g_session.madogearType = MADOGEAR_TYPE_NONE;
       }
       actor->SendMsg(nullptr, AM_DELETE_CHICKEN, 0, 0, 0, 0, 0, 0);
       break;

@@ -508,7 +508,7 @@ void CGameActor::ResetState() {
   this->isBladeStop = 0;
   this->homunAI = nullptr;
   this->merAI = nullptr;
-  this->objectType = 4;
+  this->objectType = PACKET_OBJECT_UNKNOWN_4;
   this->actorWindows[4] = 0;
   for (int index = 0; index < 3; ++index) {
     this->transformJobs[index] = -1;
