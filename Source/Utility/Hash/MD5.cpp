@@ -4,6 +4,17 @@
 #include <cwchar>
 #include <windows.h>
 
+#pragma pack(push, 1)
+struct DigestStorage {
+  /* 0000 */ unsigned char b0;
+  /* 0001 */ unsigned int b1;
+  /* 0005 */ unsigned int b2;
+  /* 0009 */ unsigned int b3;
+  /* 000D */ unsigned short b4;
+  /* 000F */ unsigned char b5;
+};
+#pragma pack(pop)
+
 namespace {
   // INLINED
   __forceinline unsigned int FoldDigest(const unsigned char* digest) {
@@ -287,9 +298,10 @@ __declspec(noinline) unsigned int MD5::HashFile(const wchar_t* filename) {
   if (mapping != NULL) {
     const unsigned char* view = static_cast<const unsigned char*>(MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, size.LowPart));
     if (view != NULL) {
-      unsigned char digest[16] = {0};
-      DigestBuffer(view, size.LowPart, digest);
-      result = FoldDigest(digest);
+      DigestStorage digest;
+      digest.b5 = digest.b4 = digest.b3 = digest.b2 = digest.b1 = digest.b0 = 0;
+      DigestBuffer(view, size.LowPart, reinterpret_cast<unsigned char*>(&digest));
+      result = FoldDigest(reinterpret_cast<const unsigned char*>(&digest));
       UnmapViewOfFile(view);
     }
     CloseHandle(mapping);
