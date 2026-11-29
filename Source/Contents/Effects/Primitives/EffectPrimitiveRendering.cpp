@@ -6833,7 +6833,8 @@ void CEffectPrim::Render3DCasting2(matrix& wtm) {
       vec1 = this->state.slots[ec].vecTNow;
       vec2 = this->state.slots[ec].vecBNow;
       vec1.x += this->state.slots[ec].flag1[0];
-      vec2.z += this->state.slots[ec].flag1[1];
+      const float offsetZ = this->state.slots[ec].flag1[1];
+      vec2.z += offsetZ;
       vec1.z += this->state.slots[ec].flag1[1];
       vec2.x += this->state.slots[ec].flag1[0];
 
@@ -6843,7 +6844,7 @@ void CEffectPrim::Render3DCasting2(matrix& wtm) {
 
       vec4 = this->state.slots[ec].vecBPre;
       vec4.x += this->state.slots[ec].flag1[0];
-      vec4.z += this->state.slots[ec].flag1[1];
+      vec4.z += offsetZ;
 
       if (order > 0) {
         this->RenderTeiRect(&rpCnt, order - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, vec4, vec2, vec1, vec3, wtm, 0);
