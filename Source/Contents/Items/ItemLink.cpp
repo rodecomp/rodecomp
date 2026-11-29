@@ -79,7 +79,7 @@ void UIChatHisBox::DecodeOptions(std::vector<std::int32_t>& options, const char*
                                  const char& recordSeparator) {
   std::string value("");
 
-  while (++position < length + 1) {
+  for (++position; position < length + 1; ++position) {
     const char byte = text[position];
 
     if (byte >= '0') {
