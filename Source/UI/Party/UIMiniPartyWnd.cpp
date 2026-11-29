@@ -1,3 +1,4 @@
+#define RAGNAROK_FORCE_INLINE_MEMBER_COPY
 #include "UI/Party/UIMiniPartyWnd.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
@@ -423,7 +424,7 @@ void UIMiniPartyWnd::OnLBtnUp(int x, int y) {
     UIMiniPartyWnd* other = static_cast<UIMiniPartyWnd*>(g_windowMgr.FindSnapExcludedWindow(cell));
     if (other) {
       other->m_cell = this->m_cell;
-      g_session.SetRecord0734Value(other->GetMember().accountId, this->m_cell);
+      g_session.SetRecord0734Value(other->GetMemberImpl().accountId, this->m_cell);
       this->m_cell = cell;
       g_session.SetRecord0734Value(this->m_member.accountId, cell);
     } else {

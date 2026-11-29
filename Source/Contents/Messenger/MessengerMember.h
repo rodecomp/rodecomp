@@ -38,7 +38,11 @@ struct MessengerMember {
 
   // OFFSET: 0x00739AB0
   // FUNCTION: fn_07695
+#ifdef RAGNAROK_FORCE_INLINE_MEMBER_COPY
+  __forceinline MessengerMember(const MessengerMember& other) = default;
+#else
   MessengerMember(const MessengerMember& other) = default;
+#endif
 
 
   // OFFSET: 0x00DC6FA0
