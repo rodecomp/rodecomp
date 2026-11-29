@@ -6322,6 +6322,9 @@ void CPingLiveSchedule::Process(const std::uint64_t& now) {
 #include "Security/NProtectGameGuardMgr.h"
 #include "Utility/Cipher/XorBytes.h"
 
+std::uint32_t FadeOutMode(CRenderer& renderer, CRenderSystemBase& system, ResourceMgr& resources,
+  int showLogo, bool depthAlpha, float depthStart, float depthEnd);
+
 namespace {
 
 }
@@ -6366,7 +6369,7 @@ int CGameMode::Run() {
     Sleep(1);
   }
 
-  this->FadeOutMode(0);
+  ::FadeOutMode(*g_renderer, *GetRenderSystemHolder()->system, ResourceMgr::Instance(), 0, false, 0.0f, 0.0f);
   return 1;
 }
 
