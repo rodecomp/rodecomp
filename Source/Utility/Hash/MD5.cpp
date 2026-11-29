@@ -4,17 +4,6 @@
 #include <cwchar>
 #include <windows.h>
 
-#pragma pack(push, 1)
-struct DigestStorage {
-  /* 0000 */ unsigned char b0;
-  /* 0001 */ unsigned int b1;
-  /* 0005 */ unsigned int b2;
-  /* 0009 */ unsigned int b3;
-  /* 000D */ unsigned short b4;
-  /* 000F */ unsigned char b5;
-};
-#pragma pack(pop)
-
 namespace {
   // INLINED
   __forceinline unsigned int FoldDigest(const unsigned char* digest) {
@@ -254,12 +243,11 @@ unsigned int MD5::HashBuffer(const unsigned char* input, unsigned int length) {
 // OFFSET: 0x00402640
 // FUNCTION: fn_00130
 unsigned int MD5::HashString(const char* text) {
-  DigestStorage digest;
-  digest.b5 = digest.b4 = digest.b3 = digest.b2 = digest.b1 = digest.b0 = 0;
+  unsigned char digest[16] = {0};
   const unsigned int length = static_cast<unsigned int>(std::strlen(text));
 
-  DigestBuffer(reinterpret_cast<const unsigned char*>(text), length, reinterpret_cast<unsigned char*>(&digest));
-  return FoldDigest(reinterpret_cast<const unsigned char*>(&digest));
+  DigestBuffer(reinterpret_cast<const unsigned char*>(text), length, digest);
+  return FoldDigest(digest);
 }
 
 // OFFSET: 0x00402710
