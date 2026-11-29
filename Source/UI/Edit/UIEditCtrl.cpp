@@ -942,7 +942,7 @@ int UIEditCtrl3::DecodeLinkNumber(std::string text) {
 // FUNCTION: fn_10899
 void UIEditCtrl3::DecodeLinkOptions(std::vector<int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate) {
   std::string value("");
-  while (++position < length + 1) {
+  for (++position; position < length + 1; ++position) {
     const char byte = text[position];
     if (byte >= '0') {
       value += byte;
