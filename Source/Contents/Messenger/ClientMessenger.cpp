@@ -6558,6 +6558,11 @@ EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* ite
     }
   }
 
+  enum RandomOptionId : int {
+    ATTR_TOLERACE_NOTHING = 25,
+    ATTR_TOLERACE_ALLBUTNOTHING = 35,
+  };
+
   for (int index = 0; index < 5; ++index) {
     const ItemOptionRecord& option = item->options[index];
     const int optionId = option.id;
@@ -6581,8 +6586,8 @@ EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* ite
       CEquipmentProperties1Dim* property = new CEquipmentProperties1Dim(definition);
       property->SetValue(option.value * multiplier, -1);
       this->m_children.push_back(property);
-      if (optionId == 35) {
-        definition = CEquipmentPropertiesMgr::GetInstance()->FindRandomOptionDefinition(25);
+      if (optionId == ATTR_TOLERACE_ALLBUTNOTHING) {
+        definition = CEquipmentPropertiesMgr::GetInstance()->FindRandomOptionDefinition(ATTR_TOLERACE_NOTHING);
         if (definition != nullptr) {
           CEquipmentProperties1Dim* additional = new CEquipmentProperties1Dim(definition);
           additional->SetValue(-option.value, -1);

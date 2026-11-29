@@ -202,7 +202,7 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
 
     UIMenuWnd* drag = this->menuWnd;
     if (drag != nullptr) {
-      if (drag->m_menuId != 301) {
+      if (drag->m_menuId != WID_MINIPARTYWND) {
         continue;
       }
       if (drag->m_targetWindowId == record.cell) {

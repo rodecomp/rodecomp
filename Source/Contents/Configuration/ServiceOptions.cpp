@@ -667,14 +667,14 @@ void GameSettings::ToggleOption(int id) {
 // FUNCTION: fn_06324
 __declspec(noinline) int SetOption(const char* name, bool value) {
   if (IsNullOrEmpty(name)) {
-    return 3;
+    return TT_UNKNOWN;
   }
 
-  int optionId = 3;
+  int optionId = TT_UNKNOWN;
   std::string strings[3];
   g_session.GetTalkType(name, &optionId, strings);
-  if (optionId == 3) {
-    return 3;
+  if (optionId == TT_UNKNOWN) {
+    return TT_UNKNOWN;
   }
 
   g_serviceOptions.values[optionId] = value;

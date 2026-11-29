@@ -20,6 +20,7 @@
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Window/UIWindow.h"
+#include "UI/GameSettings/TalkType.h"
 #include "UI/Events/UICheckAttendanceWnd.h"
 #include "UI/Items/UILapineScrollBar.h"
 #include "UI/Items/UILapineUpgradeBoxWnd.h"
@@ -177,8 +178,8 @@ int SetCmdOnOffList(lua_State* state) {
   const bool enabled = luaL_checknumber(state, 2) != 0.0;
   GameSettingsInstance();
   const int optionId = SetOption(name, enabled);
-  if (optionId != 3) {
-    if (optionId == 229) {
+  if (optionId != TT_UNKNOWN) {
+    if (optionId == TT_MIN_EFFECT_ON_OFF) {
       g_session.m_serviceOption229 = enabled;
     }
     g_session.m_commandOptions.emplace_back(name, optionId);

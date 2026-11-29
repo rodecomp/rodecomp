@@ -7,6 +7,7 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Network/Connection/Connection.h"
+#include "Network/Packets/NoticeEnums.h"
 #include "Network/Packets/PacketId.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
@@ -65,7 +66,7 @@ void UIMileageWnd::OnLBtnDown(int x, int y) {
 // OFFSET: 0x0094EF10
 // FUNCTION: fn_12923
 void UIMileageWnd::OnLBtnUp(int x, int y) {
-  if (g_session.mapPropertyId == 20) {
+  if (g_session.mapPropertyId == MAPTYPE_PVP_TOURNAMENT) {
     return;
   }
 

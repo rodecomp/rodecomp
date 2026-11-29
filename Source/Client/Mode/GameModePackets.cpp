@@ -26869,7 +26869,7 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_PAR_CHANGE_USER: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_PAR_CHANGE_USER*>(g_gameModePacketBuffer);
       if (CGameActor *actor = static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
-        if (packet->varId == 4) {
+        if (packet->varId == SP_MANNER) {
           actor->SetHonor(packet->count);
         }
       }
