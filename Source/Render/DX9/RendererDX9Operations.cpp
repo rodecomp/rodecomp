@@ -169,8 +169,11 @@ bool CRendererDX9::RenderToTexture(int width, int height, const std::list<Render
 
     if (SUCCEEDED(this->nativeDevice->BeginScene())) {
       for (const auto& primitive : primitives) {
-        IDirect3DTexture9* selected = primitive->texture ? static_cast<CTextureDX9*>(primitive->texture)->NativeTexture() : nullptr;
-        this->device->state.SetTexture(0, selected);
+        if (primitive->texture) {
+          this->device->SetTexture(0, static_cast<CTextureDX9*>(primitive->texture)->NativeTexture());
+        } else {
+          this->device->SetTexture(0, nullptr);
+        }
         this->DrawPrimitive(primitive);
       }
 
