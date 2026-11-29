@@ -1362,11 +1362,10 @@ int CCashEmotionMgr::InsertEmotionListTable(lua_State* state) {
   const std::string actFile = FromUtf8(luaL_checkstring(state, 6), g_textCodePage);
   const std::string sprFile = FromUtf8(luaL_checkstring(state, 7), g_textCodePage);
 
-  const char* result;
   if (key.empty()) {
     CCashEmotionMgr* mgr = g_cashEmotionMgr;
     mgr->AddEmotion(packId, emotionId, "", actionIndex, frameIndex, actFile.c_str(), sprFile.c_str());
-    result = nullptr;
+    lua_pushstring(state, nullptr);
   } else {
     const char* name = g_simpleStringMgr->GetString(key.c_str());
     if (!name) {
@@ -1374,10 +1373,9 @@ int CCashEmotionMgr::InsertEmotionListTable(lua_State* state) {
     }
 
     CCashEmotionMgr* mgr = g_cashEmotionMgr;
-    result = !mgr->AddEmotion(packId, emotionId, name, actionIndex, frameIndex, actFile.c_str(), sprFile.c_str()) ? nullptr : name;
+    lua_pushstring(state, mgr->AddEmotion(packId, emotionId, name, actionIndex, frameIndex, actFile.c_str(), sprFile.c_str()) ? name : nullptr);
   }
 
-  lua_pushstring(state, result);
   return 1;
 }
 
