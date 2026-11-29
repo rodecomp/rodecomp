@@ -264,7 +264,8 @@ bool CSession::HasJobShieldSprite(int job, int shield) const {
   case JT_TROUBADOUR:
   case JT_TROUVERE:
   case JT_HYPER_NOVICE:
-    if (shield == SHIELD_GUARD) {
+    switch (shield) {
+    case SHIELD_GUARD:
       return true;
     }
     return false;
