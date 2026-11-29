@@ -118,9 +118,9 @@ void UIResizer::OnMouseMove(int x, int y) {
 // FUNCTION: fn_10879
 void UIResizer::ResetCursor(int x, int y) {
   if (g_windowMgr.Capture() == this) {
-    g_modeMgr.currentMode->SetCursorAction(2);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
   } else if (x >= 0 && x < this->geometry.width && y >= 0 && y <= this->geometry.height) {
-    g_modeMgr.currentMode->SetCursorAction(2);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
   } else if (g_windowMgr.Capture() != this) {
     g_modeMgr.currentMode->SetCursorAction(0);
   }

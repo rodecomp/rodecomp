@@ -56,6 +56,7 @@
 #include "UI/Login/UIMakeCharWnd.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Replay/Replay.h"
+#include "UI/Window/ReplayChunkTag.h"
 #include "Client/Application/Launcher.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UIMemberListBox.h"
@@ -2557,14 +2558,14 @@ void UIChatRoomWnd::WriteChatToFile() {
 // FUNCTION: fn_11725
 std::vector<unsigned char> UIChatRoomWnd::SerializeReplayData() {
   std::vector<unsigned char> records;
-  AppendRecord(records, BuildReplayTaggedRecord(0x5014, nullptr, 0));
-  AppendRecord(records, BuildReplayTaggedRecord(0x5016, this->saved, 0x10));
-  AppendRecord(records, BuildReplayTaggedRecord(0x5017, this->info.title.data(), static_cast<std::uint32_t>(this->info.title.size())));
-  AppendRecord(records, BuildReplayTaggedRecord(0x5018, this->info.password.data(), static_cast<std::uint32_t>(this->info.password.size())));
-  AppendRecord(records, BuildReplayTaggedRecord(0x5019, &this->info.type, 4));
-  AppendRecord(records, BuildReplayTaggedRecord(0x501A, &this->info.memberCount, 4));
-  AppendRecord(records, BuildReplayTaggedRecord(0x501B, &this->info.memberLimit, 4));
-  AppendRecord(records, BuildReplayTaggedRecord(0x501C, &this->info.id, 4));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_BEGIN, nullptr, 0));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_SAVED, this->saved, 0x10));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_TITLE, this->info.title.data(), static_cast<std::uint32_t>(this->info.title.size())));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_PASSWORD, this->info.password.data(), static_cast<std::uint32_t>(this->info.password.size())));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_TYPE, &this->info.type, 4));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_MEMBER_COUNT, &this->info.memberCount, 4));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_MEMBER_LIMIT, &this->info.memberLimit, 4));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_ID, &this->info.id, 4));
 
   for (auto it = this->memberRoles.begin(); it != this->memberRoles.end(); ++it) {
     if (it->second == CHAT_ROOM_ROLE_OWNER) {
@@ -2578,7 +2579,7 @@ std::vector<unsigned char> UIChatRoomWnd::SerializeReplayData() {
     }
   }
 
-  AppendRecord(records, BuildReplayTaggedRecord(0x5015, nullptr, 0));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_END, nullptr, 0));
   return records;
 }
 

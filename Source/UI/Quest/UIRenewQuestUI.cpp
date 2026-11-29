@@ -1935,7 +1935,7 @@ static void SetTabTooltip(CUITabButton* button, const std::string& text) {
 // OFFSET: 0x00A66DA0
 // FUNCTION: fn_16624
 void CUIRenewQuestUI::OnInit() {
-  g_windowMgr.RecordWindowPacket(0x2718);
+  g_windowMgr.RecordWindowPacket(WID_RENEWQUESTUI);
   g_windowMgr.CloseWindow(WID_NOTIFYQUESTWND);
 
   this->titleBar->SetTitle(LookupMessage(MSI_RENEW_QUEST_TITLE));

@@ -4862,7 +4862,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       }
 
       this->render.enabled = 0;
-      if (this->render.accountId != g_session.m_aid && g_session.IsAdminSubMode(7) == 0) {
+      if (this->render.accountId != g_session.m_aid && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
         this->render.shadowVisible = 0;
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_REMOVEGAGE, 0, 0, 0, 0, 0, 0);
@@ -4917,7 +4917,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     if (IsCloaking(this->stateFlags)) {
       this->render.visible = 0;
       this->render.enabled = 0;
-      if (this->render.accountId != g_session.m_aid && g_session.IsAdminSubMode(7) == 0) {
+      if (this->render.accountId != g_session.m_aid && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
         this->render.shadowVisible = 0;
         this->SendMsg(nullptr, AM_REMOVEGAGE, 0, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);

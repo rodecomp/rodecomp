@@ -201,7 +201,7 @@ void UIButton::ResetCursor(int x, int y) {
     return;
   }
 
-  g_modeMgr.currentMode->SetCursorAction(2);
+  g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
 }
 
 // OFFSET: 0x0085EED0

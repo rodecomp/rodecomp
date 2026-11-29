@@ -333,7 +333,7 @@ void UICheckAttendanceWnd::OnMouseHover(int x, int y) {
 // OFFSET: 0x007DDEF0
 // FUNCTION: fn_09646
 void UICheckAttendanceWnd_Banner::ResetCursor(int, int) {
-  g_modeMgr.currentMode->SetCursorAction(2);
+  g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
 }
 
 // OFFSET: 0x007DDF00

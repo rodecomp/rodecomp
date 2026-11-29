@@ -1281,16 +1281,16 @@ struct ReplayShopFlagRecord {
 // FUNCTION: fn_24171
 std::vector<unsigned char> MessengerMember::Serialize() const {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(251, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(253, &this->valid, sizeof(this->valid)));
-  AppendBytes(records, MakeReplayRecord(254, &this->accountId, sizeof(this->accountId)));
-  AppendBytes(records, MakeReplayRecord(255, &this->characterId, sizeof(this->characterId)));
-  AppendBytes(records, MakeReplayRecord(258, &this->leader, sizeof(this->leader)));
-  AppendBytes(records, MakeReplayRecord(259, &this->offline, sizeof(this->offline)));
-  AppendBytes(records, MakeReplayRecord(260, &this->color, sizeof(this->color)));
-  AppendBytes(records, BuildReplayTaggedRecord(256, this->name.c_str(), this->name.size()));
-  AppendBytes(records, BuildReplayTaggedRecord(257, this->map.c_str(), this->map.size()));
-  AppendBytes(records, MakeReplayRecord(252, nullptr, 0));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_VALID, &this->valid, sizeof(this->valid)));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_ACCOUNT_ID, &this->accountId, sizeof(this->accountId)));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_CHARACTER_ID, &this->characterId, sizeof(this->characterId)));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_LEADER, &this->leader, sizeof(this->leader)));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_OFFLINE, &this->offline, sizeof(this->offline)));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_COLOR, &this->color, sizeof(this->color)));
+  AppendBytes(records, BuildReplayTaggedRecord(MESSENGER_MEMBER_RECORD_NAME, this->name.c_str(), this->name.size()));
+  AppendBytes(records, BuildReplayTaggedRecord(MESSENGER_MEMBER_RECORD_MAP, this->map.c_str(), this->map.size()));
+  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_END, nullptr, 0));
   return records;
 }
 

@@ -1,4 +1,5 @@
 #include "UI/Events/UIRoulletteWnd.h"
+#include "UI/GameSettings/TalkType.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Configuration/ServiceOptions.h"
@@ -74,7 +75,7 @@ void UIWindowMgr::EnableRouletteWnd() {
 void UIWindowMgr::UpdateSnapRectangles() {
   this->snapRectangles.clear();
 
-  if (ServiceOptions::Get(141) == 0) {
+  if (ServiceOptions::Get(TT_WINDOW_SNAP_ON_OFF) == 0) {
     return;
   }
 
@@ -89,7 +90,7 @@ void UIWindowMgr::UpdateSnapRectangles() {
       continue;
     }
 
-    if (ServiceOptions::Get(141) != 0 && window) {
+    if (ServiceOptions::Get(TT_WINDOW_SNAP_ON_OFF) != 0 && window) {
       this->snapRectangles[window].Set(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height);
     }
   }

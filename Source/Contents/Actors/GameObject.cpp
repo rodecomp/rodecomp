@@ -2900,7 +2900,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (on) {
         this->isTrickDead = 1;
         if (this->GetMonsterTransformJob() > 0) {
-          this->SetAction(0x20, 4, 1);
+          this->SetAction(MONSTER_SPRITE_ACTION_DEAD, 4, 1);
         } else {
           this->SetAction(this->WeaponActionBase(3), 4, 1);
         }

@@ -361,7 +361,7 @@ void UISerachStoreInfoWnd::OnMouseHover(int x, int y) {
           text = text.substr(0, end);
         }
 
-        g_modeMgr.currentMode->SetCursorAction(2);
+        g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
       }
     } else {
       text = item.DisplayName(0);

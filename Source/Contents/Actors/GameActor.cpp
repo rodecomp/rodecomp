@@ -146,12 +146,12 @@ bool CGameActor::ProcessState() {
       this->isCounter = 1;
       if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) != 0) {
         if (g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
-          this->SetAction(0x58, 4, 1);
+          this->SetAction(SPRITE_ACTION_ATTACK2, 4, 1);
         } else {
-          this->SetAction(0x50, 4, 1);
+          this->SetAction(SPRITE_ACTION_ATTACK, 4, 1);
         }
       } else {
-        this->SetAction(0x10, 4, 1);
+        this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, 1);
       }
       this->render.isMotionFreezed = true;
     }

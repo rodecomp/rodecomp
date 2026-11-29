@@ -2209,7 +2209,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           auto* window = new UINormalMB;
           window->Create(nullptr, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
           g_windowMgr.AddRendered(window);
-          window->SetAction(0xBB, reinterpret_cast<void (*)()>(action == MENUID_PET_FEEDING ? ConfirmGameModeAction96 : ConfirmGameModeActionB8));
+          window->SetAction(ID_YES, reinterpret_cast<void (*)()>(action == MENUID_PET_FEEDING ? ConfirmGameModeAction96 : ConfirmGameModeActionB8));
           return 0;
         }
         case MENUID_PET_PERFORMANCE:

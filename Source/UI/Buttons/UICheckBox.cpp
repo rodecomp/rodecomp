@@ -149,7 +149,7 @@ void UICheckBox::OnMouseHover(int x, int y) {
 // FUNCTION: fn_10877
 void UICheckBox::ResetCursor(int, int) {
   if (this->m_disabled == 0) {
-    g_modeMgr.currentMode->SetCursorAction(2);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
   }
 }
 

@@ -417,12 +417,12 @@ void CGrannyPc::SetState(int state, int resetPosition) {
   switch (state) {
   case ST_BEGIN_SKILL:
     this->RegisterPos();
-    this->SetAction(0x60, 6, 1);
+    this->SetAction(SPRITE_ACTION_SKILL, 6, 1);
     this->render.isMotionFinished = true;
     break;
   case ST_SIT:
     this->RegisterPos();
-    this->SetAction(0x10, 4, 1);
+    this->SetAction(SPRITE_ACTION_SIT, 4, 1);
     this->render.isMotionFinished = true;
     this->render.curMotion = this->headDir;
     break;
@@ -438,7 +438,7 @@ void CGrannyPc::SetState(int state, int resetPosition) {
     CGameActor::SetState(ST_STAND, resetPosition);
     this->render.curMotion = this->headDir;
     if (current == ST_DAMAGE || current == ST_ATTACK || this->healthState != 0 || current == ST_BEGIN_SKILL) {
-      this->SetAction(0x20, 4, 0);
+      this->SetAction(SPRITE_ACTION_ATTACKWAIT, 4, 0);
     }
     g_modeMgr.GetGameMode()->waitingUseItemAck = 0;
     break;
@@ -451,20 +451,20 @@ void CGrannyPc::SetState(int state, int resetPosition) {
         this->GetEffectiveJob(-1) == JT_BARD_B || this->GetEffectiveJob(-1) == JT_DANCER_B || this->GetEffectiveJob(-1) == JT_CRUSADER_B ||
         this->GetEffectiveJob(-1) == JT_MINSTREL || this->GetEffectiveJob(-1) == JT_MINSTREL_H || this->GetEffectiveJob(-1) == JT_WANDERER ||
         this->GetEffectiveJob(-1) == JT_WANDERER_H || this->GetEffectiveJob(-1) == JT_ROYAL_GUARD_H || this->GetEffectiveJob(-1) == JT_ROYAL_GUARD) {
-      this->SetAction(0x20, 6, 1);
+      this->SetAction(SPRITE_ACTION_ATTACKWAIT, 6, 1);
     } else if (this->GetEffectiveJob(-1) == JT_MONK || this->GetEffectiveJob(-1) == JT_MONK_H || this->GetEffectiveJob(-1) == JT_MONK_B ||
                this->GetEffectiveJob(-1) == JT_SURA || this->GetEffectiveJob(-1) == JT_SURA_H || this->GetEffectiveJob(-1) == JT_SURA_B) {
-      this->SetAction(0x60, 6, 1);
+      this->SetAction(SPRITE_ACTION_SKILL, 6, 1);
       this->SetSequenceInterval(4);
       this->SetFrameSequence(0x60, 0, 0, 0x60, 0, 1, 400, 0);
     } else if (this->GetEffectiveJob(-1) == JT_INQUISITOR) {
-      this->SetAction(0x60, 6, 1);
+      this->SetAction(SPRITE_ACTION_SKILL, 6, 1);
       this->SetSequenceInterval(4);
       this->SetFrameSequence(0x60, 0, 0, 0x60, 0, 1, 400, 0);
     } else if (this->GetEffectiveJob(-1) == JT_TROUBADOUR || this->GetEffectiveJob(-1) == JT_TROUVERE) {
-      this->SetAction(0x20, 6, 1);
+      this->SetAction(SPRITE_ACTION_ATTACKWAIT, 6, 1);
     } else {
-      this->SetAction(0x60, 6, 1);
+      this->SetAction(SPRITE_ACTION_SKILL, 6, 1);
     }
     this->attackMotion = 6.0f;
     break;
