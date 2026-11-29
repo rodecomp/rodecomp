@@ -1742,10 +1742,12 @@ int UICashEmotionPack::SetPack(int packId, bool showTooltip, bool hoverable) {
     CashEmotionTable* table = g_cashEmotionMgr->GetPackEmotionTable(packId);
     if (table) {
       this->m_pieces.reserve(table->size());
+      int* emotion = emotions.data();
+      int* end = emotion + emotions.size();
       int x = 8;
       int y = 63;
       int index = 0;
-      for (auto emotion = emotions.begin(); emotion != emotions.end(); ++emotion) {
+      for (; emotion != end; ++emotion) {
         auto it = table->find(*emotion);
         if (it == table->end()) {
           continue;
