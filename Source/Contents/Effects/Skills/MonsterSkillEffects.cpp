@@ -2522,6 +2522,11 @@ void CPneumaticusProcellaEffect::Open() {
   case 6:
     scale = 0.8f;
     break;
+  case 7:
+  case 8:
+  case 9:
+    scale = 1.0;
+    break;
   case 10:
     scale = 1.2f;
     break;
