@@ -869,9 +869,10 @@ int UIMonsterInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
 // OFFSET: 0x008C1DB0
 // FUNCTION: fn_11817
 int UITalkboxTrapInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  volatile std::intptr_t& arg = a;
   switch (message) {
   case UM_COMMAND:
-    switch (a) {
+    switch (arg) {
     case ID_OK: {
       TalkboxTrapRequest request;
       request.target.skillId = this->target.skillId;
@@ -888,7 +889,7 @@ int UITalkboxTrapInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     return 0;
   case UM_SET_SKILL_INFO:
   {
-    const auto* target = reinterpret_cast<const TalkboxTrapTarget*>(a);
+    const auto* target = reinterpret_cast<const TalkboxTrapTarget*>(arg);
     this->target.skillId = target->skillId;
     this->target.cellX = target->cellX;
     this->target.cellY = target->cellY;
