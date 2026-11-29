@@ -17031,7 +17031,7 @@ void CGameMode::ReceiveRefineStatusGraded(const char* playerName, int itemId, un
   }
 
   std::string itemName = item.DisplayName(1);
-  std::string text = FormatOwnedString(LookupMessage(!success + 0x1108), playerName, itemName.c_str());
+  std::string text = FormatOwnedString(LookupMessage(!success + MSI_BROADCASTING_REFINING_SUCCESS_LEVEL_9_WITH_ITEM_LINK), playerName, itemName.c_str());
   std::string line = text;
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0x62B0FF, 0, 0, 0);
   if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {

@@ -1009,10 +1009,10 @@ void CSession::SetPetAutoFeed(bool enabled) {
 // OFFSET: 0x00E489C0
 // FUNCTION: fn_24224
 void CSession::SetPetInfoAlert(bool enabled) {
-  std::string notice = LookupMessage(enabled ? 4357 : 4379);
+  std::string notice = LookupMessage(enabled ? MSI_PETINFO_SHOW_OPTION_ON : MSI_PETINFO_SHOW_OPTION_OFF);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice.c_str()), 0x64FFFF, 0, 0, 0);
   g_serviceOptions.Set(TT_PETINFO_ALERT_ONOFF, enabled);
-  g_windowMgr.RefreshGameSettingOption(0x128);
+  g_windowMgr.RefreshGameSettingOption(TT_PETINFO_ALERT_ONOFF);
 }
 
 // OFFSET: 0x00E48B00
