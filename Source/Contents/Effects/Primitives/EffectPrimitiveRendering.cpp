@@ -6253,84 +6253,85 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life != 1) {
+    EffectPrimitiveSlot& slot = this->state.slots[ec];
+    if (slot.life != 1) {
       continue;
     }
 
     const float size = this->state.size;
     int angle;
     if (size == static_cast<float>(SIZED_SQUARE_DOUBLE_WHITE) || size >= static_cast<float>(SIZED_SQUARE_WHITE_ALPHA_BLEND) ||
-        (size == static_cast<float>(SIZED_SQUARE_CONDITIONAL_ROTATION) && this->state.slots[ec].height[4] == static_cast<float>(LAND_PROTECTOR_FAST_SPIN)) ||
+        (size == static_cast<float>(SIZED_SQUARE_CONDITIONAL_ROTATION) && slot.height[4] == static_cast<float>(LAND_PROTECTOR_FAST_SPIN)) ||
         size == static_cast<float>(SIZED_SQUARE_ROTATING_WHITE) || size == static_cast<float>(SIZED_SQUARE_ROTATING_WHITE_ALPHA_BLEND)) {
-      angle = this->state.slots[ec].rotStart;
+      angle = slot.rotStart;
     } else {
       angle = ec * 23;
     }
 
-    const float rx = this->state.slots[ec].distance * 0.1f * (g_sinTable[this->state.slots[ec].riseAngle] + 1.0f);
+    const float rx = slot.distance * 0.1f * (g_sinTable[slot.riseAngle] + 1.0f);
     float cs = g_cosTable[angle];
     float sn = g_sinTable[angle];
-    const double radius = this->state.slots[ec].distance * 0.8 + rx;
-    this->state.slots[ec].vecBPre.x = static_cast<float>(cs * radius);
-    this->state.slots[ec].vecBPre.z = static_cast<float>(sn * radius);
-    this->state.slots[ec].vecBPre.y = this->state.slots[ec].height[0];
+    const double radius = slot.distance * 0.8 + rx;
+    slot.vecBPre.x = static_cast<float>(cs * radius);
+    slot.vecBPre.z = static_cast<float>(sn * radius);
+    slot.vecBPre.y = slot.height[0];
     angle += 90;
     if (angle >= 360) {
       angle -= 360;
     }
     cs = g_cosTable[angle];
     sn = g_sinTable[angle];
-    this->state.slots[ec].vecBNow.x = static_cast<float>(cs * radius);
-    this->state.slots[ec].vecBNow.z = static_cast<float>(sn * radius);
-    this->state.slots[ec].vecBNow.y = this->state.slots[ec].height[0];
+    slot.vecBNow.x = static_cast<float>(cs * radius);
+    slot.vecBNow.z = static_cast<float>(sn * radius);
+    slot.vecBNow.y = slot.height[0];
     angle += 90;
     if (angle >= 360) {
       angle -= 360;
     }
     cs = g_cosTable[angle];
     sn = g_sinTable[angle];
-    this->state.slots[ec].vecTNow.x = static_cast<float>(cs * radius);
-    this->state.slots[ec].vecTNow.z = static_cast<float>(sn * radius);
-    this->state.slots[ec].vecTNow.y = this->state.slots[ec].height[0];
+    slot.vecTNow.x = static_cast<float>(cs * radius);
+    slot.vecTNow.z = static_cast<float>(sn * radius);
+    slot.vecTNow.y = slot.height[0];
     angle += 90;
     if (angle >= 360) {
       angle -= 360;
     }
     cs = g_cosTable[angle];
     sn = g_sinTable[angle];
-    this->state.slots[ec].vecTPre.x = static_cast<float>(cs * radius);
-    this->state.slots[ec].vecTPre.z = static_cast<float>(sn * radius);
-    this->state.slots[ec].vecTPre.y = this->state.slots[ec].height[0];
+    slot.vecTPre.x = static_cast<float>(cs * radius);
+    slot.vecTPre.z = static_cast<float>(sn * radius);
+    slot.vecTPre.y = slot.height[0];
 
     const float mode = this->state.size;
     if (mode == static_cast<float>(SIZED_SQUARE_DOUBLE_RED)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_CYAN)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_ROTATING_BLUE)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 55, 55, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 55, 55, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_ROTATING_SOFT_GREEN)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 105, 225, 105, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 105, 225, 105, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_DOUBLE_WHITE)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_WHITE_ALPHA_BLEND)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_FOREGROUND_BLUE)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     } else if (mode == static_cast<float>(SIZED_SQUARE_FOREGROUND_RED)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 155, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 155, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     } else if (mode == static_cast<float>(SIZED_SQUARE_GREEN)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 35, 255, 35, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 35, 255, 35, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_PALE_BLUE)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode == static_cast<float>(SIZED_SQUARE_BLUE)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 35, 35, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 35, 35, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (mode != static_cast<float>(SIZED_SQUARE_ROTATING_WHITE_ALPHA_BLEND)) {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else {
-      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
   }
 }
