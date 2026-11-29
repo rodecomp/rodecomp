@@ -464,7 +464,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     for (int i = 0; i < size; ++i) {
       ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(i);
       if (item.identity[1] > 0) {
-        sum += item.quantity * static_cast<int>(item.prices[1]);
+        sum += item.realPrice * item.quantity;
         this->items.push_back(item);
       }
     }
