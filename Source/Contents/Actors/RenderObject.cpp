@@ -5385,7 +5385,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   } else {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
     targetPos.x = this->render.position.x - (player->render.position.x - this->render.position.x);
-    targetPos.y = this->render.position.y - (player->render.position.y - this->render.position.y);
     targetPos.z = this->render.position.z - (player->render.position.z - this->render.position.z);
   }
 
