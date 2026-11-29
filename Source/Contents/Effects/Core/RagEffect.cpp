@@ -16345,11 +16345,7 @@ void CRagEffect::Cloud11Burst(char kind) {
       }
     } else {
       this->state.lastPrim->state.slots[i].alphaT = 1;
-      if (kind == 1) {
-        this->state.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(101)) * 0.01f + 2.5f;
-      } else {
-        this->state.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
-      }
+      this->state.lastPrim->state.slots[i].distance = kind == 1 ? static_cast<float>(ClampedRandomAtZero(101)) * 0.01f + 2.5f : static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
     }
 
     this->state.lastPrim->state.slots[i].riseAngle = static_cast<std::int16_t>(ClampedRandomAtZero(21) + 80);
