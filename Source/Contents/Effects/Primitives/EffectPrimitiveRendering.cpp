@@ -2811,39 +2811,37 @@ void CEffectPrim::RenderColorPlane(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    const EffectPrimitiveSlot& slot = this->state.slots[ec];
-
-    if (slot.life != 1 || slot.alphaB <= 0) {
+    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
 
-    vec1.x = slot.vecBNow.x;
-    vec1.z = slot.vecBNow.z;
-    vec1.y = -slot.maxHeight;
+    vec1.x = this->state.slots[ec].vecBNow.x;
+    vec1.z = this->state.slots[ec].vecBNow.z;
+    vec1.y = -this->state.slots[ec].maxHeight;
 
-    vec2.x = slot.vecBNow.x;
-    vec2.z = slot.vecBNow.z;
+    vec2.x = this->state.slots[ec].vecBNow.x;
+    vec2.z = this->state.slots[ec].vecBNow.z;
     vec2.y = 0.0f;
 
-    vec3.x = slot.vecBPre.x;
-    vec3.z = slot.vecBPre.z;
+    vec3.x = this->state.slots[ec].vecBPre.x;
+    vec3.z = this->state.slots[ec].vecBPre.z;
     vec3.y = 0.0f;
 
-    vec4.x = slot.vecBPre.x;
-    vec4.z = slot.vecBPre.z;
-    vec4.y = -slot.maxHeight;
-    const float kind = slot.height[0];
+    vec4.x = this->state.slots[ec].vecBPre.x;
+    vec4.z = this->state.slots[ec].vecBPre.z;
+    vec4.y = -this->state.slots[ec].maxHeight;
+    const float kind = this->state.slots[ec].height[0];
 
     if (kind == static_cast<float>(COLOR_PLANE_PALE_RED_ALPHA_BLEND)) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec3, vec4, vec1, wtm, 1, 0, 0, 255, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec3, vec4, vec1, wtm, 1, 0, 0, 255, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == static_cast<float>(COLOR_PLANE_PALE_GREEN_ALPHA_BLEND)) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec3, vec4, vec1, wtm, 1, 0, 0, 155, 255, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec3, vec4, vec1, wtm, 1, 0, 0, 155, 255, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == static_cast<float>(COLOR_PLANE_YELLOW)) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec3, vec4, vec1, wtm, 0, 0, 0, 255, 255, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec3, vec4, vec1, wtm, 0, 0, 0, 255, 255, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == static_cast<float>(COLOR_PLANE_PALE_RED_ADDITIVE)) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec3, vec4, vec1, wtm, 0, 0, 0, 255, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec3, vec4, vec1, wtm, 0, 0, 0, 255, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec3, vec4, vec1, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec3, vec4, vec1, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
   }
 }
