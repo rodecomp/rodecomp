@@ -2719,9 +2719,9 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
 
 // INLINED
 static __forceinline void SaveWindowRectangle(UIWindowMgr* manager, int id) {
-  std::map<int, SavedWindowRectangle*>& savedRectangles = manager->savedRectangles;
   UIWindow* window = manager->LookupWindow(static_cast<WindowId>(id));
   if (window) {
+    auto& savedRectangles = manager->savedRectangles;
     if (savedRectangles.find(id) != savedRectangles.end()) {
       savedRectangles[id]->x = window->geometry.x;
       savedRectangles[id]->y = window->geometry.y;
