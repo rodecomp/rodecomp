@@ -5472,19 +5472,36 @@ void CEffectPrim::RenderRectUp(matrix& wtm) {
     const float sn1 = g_sinTable[slot.rotStart];
     float rx = slot.height[0];
     float rz = slot.height[1];
-    slot.vecBPre = {cs1 * rx - sn1 * rz, -1.0f, sn1 * rx + cs1 * rz};
-    rz = -slot.height[1];
-    slot.vecBNow = {cs1 * rx - sn1 * rz, -1.0f, sn1 * rx + cs1 * rz};
-    rx = -slot.height[0];
-    slot.vecTNow = {cs1 * rx - sn1 * rz, -1.0f, sn1 * rx + cs1 * rz};
-    rz = slot.height[1];
-    slot.vecTPre = {cs1 * rx - sn1 * rz, -1.0f, sn1 * rx + cs1 * rz};
+    slot.vecBPre.x = cs1 * rx - sn1 * rz;
+    slot.vecBPre.z = sn1 * rx + cs1 * rz;
+    slot.vecBPre.y = -1.0f;
 
-    const float y = -1.0f - slot.height[2];
-    vec1.Set(slot.vecBPre.x, y, slot.vecBPre.z);
-    vec2.Set(slot.vecBNow.x, y, slot.vecBNow.z);
-    vec3.Set(slot.vecTPre.x, y, slot.vecTPre.z);
-    vec4.Set(slot.vecTNow.x, y, slot.vecTNow.z);
+    rx = slot.height[0];
+    rz = -slot.height[1];
+    slot.vecBNow.x = cs1 * rx - sn1 * rz;
+    slot.vecBNow.z = sn1 * rx + cs1 * rz;
+    slot.vecBNow.y = -1.0f;
+
+    rx = -slot.height[0];
+    rz = -slot.height[1];
+    slot.vecTNow.x = cs1 * rx - sn1 * rz;
+    slot.vecTNow.z = sn1 * rx + cs1 * rz;
+    slot.vecTNow.y = -1.0f;
+
+    rx = -slot.height[0];
+    rz = slot.height[1];
+    slot.vecTPre.x = cs1 * rx - sn1 * rz;
+    slot.vecTPre.z = sn1 * rx + cs1 * rz;
+    slot.vecTPre.y = -1.0f;
+
+    vec1 = slot.vecBPre;
+    vec1.y -= slot.height[2];
+    vec2 = slot.vecBNow;
+    vec2.y -= slot.height[2];
+    vec3 = slot.vecTPre;
+    vec3.y -= slot.height[2];
+    vec4 = slot.vecTNow;
+    vec4.y -= slot.height[2];
 
     if (slot.height[3] == static_cast<float>(PULSE_RING_WHITE_ADDITIVE)) {
       r = 255;
