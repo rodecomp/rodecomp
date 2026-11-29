@@ -4363,7 +4363,7 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       this->m_info.head = static_cast<std::int16_t>(head);
       this->m_view.imfName = g_session.GetBodyImfName(this->m_info.job, sex, this->m_info.head, this->m_info.bodyCostume);
       if (this->m_view.headPalette) {
-        this->m_view.headPaletteName.assign(static_cast<const std::string&>(g_session.GetHeadPalName(head, this->m_info.job, sex, this->m_view.headPalette)));
+        this->m_view.headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(head, this->m_info.job, sex, this->m_view.headPalette));
       }
       return this->m_hairStyle - previous;
     }
