@@ -1165,7 +1165,7 @@ void CLoginMode::SubD97F00(int) {
 void CLoginMode::OpenAccountRegistration() {
   switch (g_serviceType) {
   case ServiceKorea:
-    if (g_session.m_channelCopId == 1) {
+    if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
       const char* url = LookupMessage(MSI_SETTLE_WEB_URL_HANGAME);
       constexpr std::array<char, 5> source = OBFUSCATE_SOURCE("open", 0xCFF3899D95AF355FULL);
       ShellExecuteA(hWnd, OBFUSCATE_DECRYPT(0xCFF3899D95AF355FULL, source), url, nullptr, nullptr, SW_SHOWNORMAL);
@@ -1862,7 +1862,7 @@ void CLoginMode::ShowLoginError(int code, int argument) {
     if (g_serviceType == ServiceKorea && ++g_loginFailCount >= 3) {
       message = std::string(PasswordRetryExceededMessage{}().Text());
       if (g_windowMgr.Confirm(message.c_str(), 0, true, true, 0, "메시지", 280, 120, 0) == ID_OK) {
-        if (g_session.m_channelCopId == 1) {
+        if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
           constexpr std::array<char, 23> urlSource = OBFUSCATE_SOURCE("http://www.hangame.com", 0xED796785D1DF137FULL);
           const char* file = OBFUSCATE_DECRYPT(0xED796785D1DF137FULL, urlSource);
           constexpr std::array<char, 5> source = OBFUSCATE_SOURCE("open", 0x83EFBFBB37EDBDBDULL);

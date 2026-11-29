@@ -102,8 +102,14 @@ bool CSelectPackageItemMgr::LoadScript() {
   return false;
 }
 
+namespace {
+  enum ItemOptionSpecialId : short {
+    ITEM_OPTION_PENDING_RANDOM = 9999,
+  };
+}
+
 // GLOBAL: gl_24907
-short g_itemOptionPlaceholderId = 9999;
+short g_itemOptionPlaceholderId = ITEM_OPTION_PENDING_RANDOM;
 
 // OFFSET: 0x0061FA50
 // FUNCTION: fn_04455

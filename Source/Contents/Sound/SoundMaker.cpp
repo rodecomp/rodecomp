@@ -45,6 +45,15 @@
 #include <windows.h>
 #include <timeapi.h>
 
+namespace {
+  enum PetSpriteActionBase : int {
+    PET_SPRITE_ACTION_PERFORMANCE1 = 40,
+    PET_SPRITE_ACTION_PERFORMANCE2 = 48,
+    PET_SPRITE_ACTION_PERFORMANCE3 = 56,
+    PET_SPRITE_ACTION_PERFORMANCE_SPECIAL = 64,
+  };
+}
+
 // OFFSET: 0x00DA1190
 // FUNCTION: fn_22354
 CCorpse::CCorpse() {
@@ -154,7 +163,7 @@ CNpc::CNpc() {
   this->effectTick = timeGetTime();
   this->appearanceInitialized = 0;
   this->attachedEffect = nullptr;
-  this->attachedEffectId = 9999;
+  this->attachedEffectId = QTYPE_NONE;
 }
 
 // OFFSET: 0x00DA1DB0
@@ -1356,7 +1365,7 @@ void CNpc::UpdateMinimapMarker() {
     if (this->attachedEffect) {
       this->attachedEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
       this->attachedEffect = nullptr;
-      this->attachedEffectId = 9999;
+      this->attachedEffectId = QTYPE_NONE;
     }
 
     CMsgEffect* effect = mode->SpawnMsgEffect(
@@ -1373,7 +1382,7 @@ void CNpc::UpdateMinimapMarker() {
   if (this->attachedEffect) {
     this->attachedEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
     this->attachedEffect = nullptr;
-    this->attachedEffectId = 9999;
+    this->attachedEffectId = QTYPE_NONE;
   }
 }
 
@@ -1670,7 +1679,7 @@ void CNpc::SetState(int state, int) {
       }
       if (g_session.IsAllyActor(this->render.accountId, this->GetEffectiveJob(-1)) == 1 && this->GetEffectiveJob(-1) != JT_MOB_TOMB &&
           !isDisguised) {
-        this->SetAction(0, 4, 0);
+        this->SetAction(MONSTER_SPRITE_ACTION_STAND, 4, MT_LOOP);
         this->RegisterPos();
         break;
       }
@@ -1684,29 +1693,29 @@ void CNpc::SetState(int state, int) {
         case ST_STAND:
           this->render.isLieOnGround = false;
           this->render.trackBounds = 1;
-          this->SetAction(0, 4, 0);
+          this->SetAction(MONSTER_SPRITE_ACTION_STAND, 4, MT_LOOP);
           if (this->healthState != OPT1_NONE) {
             int emotion;
             int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
             switch (this->healthState) {
               case OPT1_STONE:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
-                this->SetAction(40, 4, 1);
+                this->SetAction(PET_SPRITE_ACTION_PERFORMANCE1, 4, MT_ONETIME);
                 break;
               case OPT1_FREEZE:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 8, hungerLevel);
-                this->SetAction(48, 4, 1);
+                this->SetAction(PET_SPRITE_ACTION_PERFORMANCE2, 4, MT_ONETIME);
                 break;
               case OPT1_STUN:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 9, hungerLevel);
-                this->SetAction(56, 4, 1);
+                this->SetAction(PET_SPRITE_ACTION_PERFORMANCE3, 4, MT_ONETIME);
                 break;
               case OPT1_SLEEP:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 5, hungerLevel);
-                this->SetAction(64, 4, 1);
+                this->SetAction(PET_SPRITE_ACTION_PERFORMANCE_SPECIAL, 4, MT_ONETIME);
                 break;
               default:
-                this->SetAction(40, 4, 1);
+                this->SetAction(PET_SPRITE_ACTION_PERFORMANCE1, 4, MT_ONETIME);
                 break;
             }
             if (this->render.accountId == g_session.petGid) {
@@ -1736,26 +1745,26 @@ void CNpc::SetState(int state, int) {
             this->render.isMotionFreezed = false;
           }
           if (this->GetEffectiveJob(-1) >= JT_MER_ARCHER01 && this->GetEffectiveJob(-1) <= JT_MER_SWORDMAN10) {
-            this->SetAction(8, 6, 0);
+            this->SetAction(SPRITE_ACTION_MOVE, 6, MT_LOOP);
           } else {
-            this->SetAction(8, 4, 0);
+            this->SetAction(MONSTER_SPRITE_ACTION_MOVE, 4, MT_LOOP);
           }
           this->UnRegisterPos();
           break;
         case ST_SKILL:
           switch (this->objectType) {
             case NPC_MERSOL_TYPE:
-              this->SetAction(16, 4, 1);
+              this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
               break;
             case NPC_HO_TYPE:
             case NPC_ELEMENTAL_TYPE:
             case NPC_ABR_TYPE:
             case NPC_BIONIC_TYPE:
-              this->SetAction(40, 4, 1);
+              this->SetAction(MONSTER_SPRITE_ACTION_SKILL, 4, MT_ONETIME);
               break;
           }
           if (this->GetEffectiveJob(-1) >= JT_MER_ARCHER01 && this->GetEffectiveJob(-1) <= JT_MER_SWORDMAN10) {
-            this->SetAction(96, 6, 1);
+            this->SetAction(SPRITE_ACTION_SKILL, 6, MT_ONETIME);
           }
           break;
         case ST_ATTACK:
@@ -1764,16 +1773,16 @@ void CNpc::SetState(int state, int) {
           }
           if (this->objectType == NPC_HO_TYPE) {
             if (this->GetEffectiveJob(-1) == JT_MER_ELEANOR) {
-              this->SetAction(16, 4, 1);
+              this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
             } else if (std::rand() % 2) {
-              this->SetAction(16, 4, 1);
+              this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
             } else {
-              this->SetAction(48, 4, 1);
+              this->SetAction(MONSTER_SPRITE_ACTION_ATTACK2, 4, MT_ONETIME);
             }
           } else if (this->GetEffectiveJob(-1) >= JT_MER_ARCHER01 && this->GetEffectiveJob(-1) <= JT_MER_SWORDMAN10) {
-            this->SetAction(80, 3, 1);
+            this->SetAction(SPRITE_ACTION_ATTACK, 3, MT_ONETIME);
           } else {
-            this->SetAction(16, 4, 1);
+            this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
           }
           this->attackMotion = static_cast<float>(this->GetAttackMotion());
           this->RegisterPos();
@@ -1784,11 +1793,11 @@ void CNpc::SetState(int state, int) {
             return;
           }
           if (this->GetEffectiveJob(-1) >= JT_MER_ARCHER01 && this->GetEffectiveJob(-1) <= JT_MER_SWORDMAN10) {
-            this->SetAction(48, 5, 1);
+            this->SetAction(SPRITE_ACTION_DAMAGE, 5, MT_ONETIME);
             break;
           }
           if (this->render.previousAnimation < 40) {
-            this->SetAction(24, 4, 1);
+            this->SetAction(MONSTER_SPRITE_ACTION_DAMAGE, 4, MT_ONETIME);
             this->RegisterPos();
             break;
           }
@@ -1807,10 +1816,10 @@ void CNpc::SetState(int state, int) {
           this->render.isMotionFreezed = false;
           this->render.trackBounds = 0;
           if (this->GetEffectiveJob(-1) >= JT_MER_ARCHER01 && this->GetEffectiveJob(-1) <= JT_MER_SWORDMAN10) {
-            this->SetAction(64, 4, 1);
+            this->SetAction(SPRITE_ACTION_DEAD, 4, MT_ONETIME);
             this->UnRegisterPos();
           } else {
-            this->SetAction(32, 8, 1);
+            this->SetAction(MONSTER_SPRITE_ACTION_DEAD, 8, MT_ONETIME);
             this->UnRegisterPos();
           }
           break;
@@ -1822,7 +1831,7 @@ void CNpc::SetState(int state, int) {
           this->render.isLieOnGround = false;
           this->render.isMotionFinished = true;
           this->render.isMotionFreezed = true;
-          this->SetAction(0, 8, 1);
+          this->SetAction(MONSTER_SPRITE_ACTION_STAND, 8, MT_ONETIME);
           break;
       }
       break;

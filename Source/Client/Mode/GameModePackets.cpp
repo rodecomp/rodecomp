@@ -2878,7 +2878,7 @@ __declspec(noinline) void CGameMode::ReceiveActorMessage7(const unsigned char* p
 // OFFSET: 0x00D7AEB0
 // FUNCTION: fn_22194
 __declspec(noinline) void CGameMode::Zc_Start_Baby(const unsigned char*) {
-  this->skillId = 20001;
+  this->skillId = TARGET_SELECTION_SKILL_BABY;
   this->skillAttackRange = 5;
   this->skillUseLevel = 0;
   this->skillUseType = SUT_TO_CHARACTER;
@@ -2887,7 +2887,7 @@ __declspec(noinline) void CGameMode::Zc_Start_Baby(const unsigned char*) {
 // OFFSET: 0x00D7AEE0
 // FUNCTION: fn_22195
 __declspec(noinline) void CGameMode::Zc_Start_Capture(const unsigned char*) {
-  this->skillId = 10000;
+  this->skillId = TARGET_SELECTION_SKILL_CAPTURE;
   this->skillAttackRange = 5;
   this->skillUseLevel = 0;
   this->skillUseType = SUT_TO_CHARACTER;
@@ -2896,7 +2896,7 @@ __declspec(noinline) void CGameMode::Zc_Start_Capture(const unsigned char*) {
 // OFFSET: 0x00D7AF10
 // FUNCTION: fn_22196
 __declspec(noinline) void CGameMode::Zc_Start_Collection(const unsigned char*) {
-  this->skillId = 40000;
+  this->skillId = TARGET_SELECTION_SKILL_COLLECTION;
   this->skillAttackRange = 1;
   this->skillUseLevel = 0;
   this->skillUseType = SUT_TO_CHARACTER;
@@ -2905,7 +2905,7 @@ __declspec(noinline) void CGameMode::Zc_Start_Collection(const unsigned char*) {
 // OFFSET: 0x00D7AF40
 // FUNCTION: fn_22197
 __declspec(noinline) void CGameMode::Zc_Start_Couple(const unsigned char*) {
-  this->skillId = 20000;
+  this->skillId = TARGET_SELECTION_SKILL_COUPLE;
   this->skillAttackRange = 5;
   this->skillUseLevel = 0;
   this->skillUseType = SUT_TO_CHARACTER;
@@ -5986,7 +5986,7 @@ void CGameMode::ApplyStatusChange(
         g_session.m_requestTimers.push_back(timer);
       } else if (type == EFST_GDSKILL_POSTDELAY) {
         ShortcutCooldownRecord timer;
-        for (int requestId = 10000; requestId < 10020; ++requestId) {
+        for (int requestId = GD_APPROVAL; requestId < GD_LAST; ++requestId) {
           std::list<ShortcutCooldownRecord>::iterator it = g_session.m_requestTimers.begin();
           for (; it != g_session.m_requestTimers.end(); ++it) {
             if (it->id == requestId) {
@@ -6308,7 +6308,7 @@ void CGameMode::ApplyStatusChange(
     case EFST_TRICKDEAD:
       std::sprintf(message, g_emptyText);
       if (aid == g_session.m_aid) {
-        this->scene->player->SetAction(64, 4, 1);
+        this->scene->player->SetAction(SPRITE_ACTION_DEAD, 4, MT_ONETIME);
         this->scene->player->render.isMotionFreezed = true;
       }
       break;

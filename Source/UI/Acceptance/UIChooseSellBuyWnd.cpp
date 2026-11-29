@@ -5342,7 +5342,7 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     FramedMessageHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (22500 != header.type) {
+    if (REPLAY_CHUNK_SAY_DIALOG_BEGIN != header.type) {
       break;
     }
     bool scanning = true;
@@ -5350,10 +5350,10 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
       switch (header.type) {
-      case 22501:
+      case REPLAY_CHUNK_SAY_DIALOG_END:
         scanning = false;
         break;
-      case 22503: {
+      case REPLAY_CHUNK_SAY_DIALOG_TEXT: {
         char text[260];
         std::memset(text, 0, sizeof(text));
         std::memcpy(text, records + position, header.length);
@@ -5361,7 +5361,7 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         this->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(text), 0, 0, 0);
         break;
       }
-      case 22504:
+      case REPLAY_CHUNK_SAY_DIALOG_RESPONSE_PENDING:
         std::memcpy(&this->m_responsePending, records + position, header.length);
         position += header.length;
         break;
@@ -10134,13 +10134,13 @@ std::vector<unsigned char> UIExchangeWnd::GetReplayData() {
 // FUNCTION: fn_12117
 std::vector<unsigned char> UISayDialogWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendReplayRecord(records, MakeReplayTaggedRecord(22500, nullptr, 0));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SAY_DIALOG_BEGIN, nullptr, 0));
   const std::vector<std::string>& texts = this->m_viewer->m_texts;
   for (auto text = texts.begin(); text != texts.end(); ++text) {
-    AppendReplayRecord(records, MakeReplayTaggedRecord(22503, text->c_str(), text->size()));
+    AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SAY_DIALOG_TEXT, text->c_str(), text->size()));
   }
-  AppendReplayRecord(records, MakeReplayTaggedRecord(22504, &this->m_responsePending, sizeof(this->m_responsePending)));
-  AppendReplayRecord(records, MakeReplayTaggedRecord(22501, nullptr, 0));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SAY_DIALOG_RESPONSE_PENDING, &this->m_responsePending, sizeof(this->m_responsePending)));
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SAY_DIALOG_END, nullptr, 0));
   return records;
 }
 

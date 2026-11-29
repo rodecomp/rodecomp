@@ -7,6 +7,16 @@
 
 class UIWindow;
 
+enum ItemLinkDelimiter : int {
+  ITEM_LINK_DELIMITER_REFINE = 3,
+  ITEM_LINK_DELIMITER_SPRITE = 4,
+  ITEM_LINK_DELIMITER_GRADE = 5,
+  ITEM_LINK_DELIMITER_CARD = 7,
+  ITEM_LINK_DELIMITER_OPTION_ID = 9,
+  ITEM_LINK_DELIMITER_OPTION_PARAMETER = 10,
+  ITEM_LINK_DELIMITER_OPTION_VALUE = 11,
+};
+
 struct ItemTagRecord {
   /* 0000 */ UIWindow* child;
   /* 0004 */ char number[64];

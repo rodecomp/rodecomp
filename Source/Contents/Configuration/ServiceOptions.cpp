@@ -1408,7 +1408,7 @@ void CSession::LoadOptionInfo() {
   this->m_showSkillDescription = this->GetOptionInteger("Show_SkillDescript", 0);
   g_windowMgr.chatModeChanged = this->GetOptionInteger("ChangeChatMode", 1) != 0;
   this->m_lockMouse = this->GetOptionInteger("LockMouse", 0) != 0;
-  this->m_channelCopId = this->GetOptionInteger("ChannelCopID", 0);
+  this->m_channelCopId = this->GetOptionInteger("ChannelCopID", CHANNEL_COP_GRAVITY);
 
   g_outdoorCameraPitch = this->GetOptionFloat("Outdoor_ViewLatitude", -45.0f);
   g_outdoorCameraDistance = this->GetOptionFloat("Outdoor_ViewDistance", 300.0f);

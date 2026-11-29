@@ -51,6 +51,12 @@ enum ListItemState : int {
   LIST_ITEM_HIGHLIGHTED = 2,
 };
 
+enum TabButtonState : int {
+  TAB_BUTTON_NORMAL = 0,
+  TAB_BUTTON_SELECTED = 1,
+  TAB_BUTTON_HOVER = 2,
+};
+
 // GLOBAL: gl_25174
 const char* g_uiInfoTempPath = "savedata\\UIInfo.temp";
 
@@ -776,16 +782,16 @@ void CUIVThumb::Paint() {
 // OFFSET: 0x009F1650
 // FUNCTION: fn_14692
 void CUITabButton::OnMouseEnter() {
-  if (this->state != 1) {
-    this->SetState(2);
+  if (this->state != TAB_BUTTON_SELECTED) {
+    this->SetState(TAB_BUTTON_HOVER);
   }
 }
 
 // OFFSET: 0x009F1670
 // FUNCTION: fn_14693
 void CUITabButton::OnMouseLeave() {
-  if (this->state != 1) {
-    this->SetState(0);
+  if (this->state != TAB_BUTTON_SELECTED) {
+    this->SetState(TAB_BUTTON_NORMAL);
   }
 }
 
@@ -3340,7 +3346,7 @@ void CUITabButton::Paint() {
   this->ClearSurface(0xFFFF00FF);
   if (this->useSkinColors) {
     if (this->orientation == 1) {
-      if (this->state == 1) {
+      if (this->state == TAB_BUTTON_SELECTED) {
         this->FillRegion(1, 1, this->geometry.width - 1, this->geometry.height - 2, this->selectedColor);
         this->FillRegion(0, 2, 1, this->geometry.height - 4, this->borderColor);
         this->FillRegion(1, 1, 1, 1, this->borderColor);
@@ -3356,7 +3362,7 @@ void CUITabButton::Paint() {
         this->FillRegion(3, this->geometry.height - 1, this->geometry.width - 3, 1, this->borderColor);
         this->FillRegion(this->geometry.width - 1, 0, 1, this->geometry.height, this->borderColor);
       }
-    } else if (this->state == 1) {
+    } else if (this->state == TAB_BUTTON_SELECTED) {
       this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 1, this->selectedColor);
       this->FillRegion(2, 0, this->geometry.width - 4, 1, this->borderColor);
       this->FillRegion(1, 1, 1, 1, this->borderColor);

@@ -9,6 +9,7 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Network/TextEncoding.h"
 #include "UI/Buttons/UITagButton.h"
+#include "UI/Edit/ItemTagRetirement.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/CreateLineInfo.h"
@@ -181,21 +182,21 @@ void UITagListBox::DecodeItemFields(const std::string& text, std::vector<int>& f
       }
 
       switch (type) {
-      case 7: {
+      case ITEM_LINK_DELIMITER_CARD: {
         if (!value.empty()) {
           fields[index] = this->DecodeNumber(value);
         }
         int end = static_cast<int>(text.size());
-        cardIndex = this->DecodeCards(fields, buffer, position, delimiters[7], end, 6);
+        cardIndex = this->DecodeCards(fields, buffer, position, delimiters[ITEM_LINK_DELIMITER_CARD], end, 6);
         break;
       }
-      case 9: {
+      case ITEM_LINK_DELIMITER_OPTION_ID: {
         ++optionCount;
         if (!value.empty()) {
           fields[index] = this->DecodeNumber(value);
         }
         int end = static_cast<int>(text.size());
-        this->DecodeValues(options, buffer, position, end, delimiters[10], delimiters[11]);
+        this->DecodeValues(options, buffer, position, end, delimiters[ITEM_LINK_DELIMITER_OPTION_PARAMETER], delimiters[ITEM_LINK_DELIMITER_OPTION_VALUE]);
         break;
       }
       default:

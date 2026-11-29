@@ -101,6 +101,7 @@
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
+#include "UI/Edit/ItemTagRetirement.h"
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Window/WindowBorder.h"
 #include "UI/Login/UINewSelectCharWnd.h"
@@ -1439,23 +1440,23 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
       }
 
       switch (kind) {
-      case 7: {
+      case ITEM_LINK_DELIMITER_CARD: {
         if (!value.empty()) {
           fields[field] = this->DecodeLinkNumber(value);
         }
 
         const int size = static_cast<int>(link.size());
-        cardCount = this->DecodeLinkCards(fields, text, position, delimiters[7], size, 6);
+        cardCount = this->DecodeLinkCards(fields, text, position, delimiters[ITEM_LINK_DELIMITER_CARD], size, 6);
         break;
       }
-      case 9: {
+      case ITEM_LINK_DELIMITER_OPTION_ID: {
         ++optionCount;
         if (!value.empty()) {
           fields[field] = this->DecodeLinkNumber(value);
         }
 
         const int size = static_cast<int>(link.size());
-        this->DecodeLinkOptions(options, text, position, size, delimiters[10], delimiters[11]);
+        this->DecodeLinkOptions(options, text, position, size, delimiters[ITEM_LINK_DELIMITER_OPTION_PARAMETER], delimiters[ITEM_LINK_DELIMITER_OPTION_VALUE]);
         break;
       }
       default:

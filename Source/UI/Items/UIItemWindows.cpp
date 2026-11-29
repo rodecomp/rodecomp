@@ -913,7 +913,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       if (g_serviceType == ServiceIndonesia) {
         format = "Total : %d Koin";
       } else if (g_serviceType == ServiceKorea) {
-        format = g_session.m_channelCopId == 1 ? "Total : %d 한코인" : "Total : %d 캐시";
+        format = g_session.m_channelCopId == CHANNEL_COP_HANGAME ? "Total : %d 한코인" : "Total : %d 캐시";
       } else {
         format = "Total : %d Point";
       }
@@ -1145,7 +1145,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       if (g_serviceType == ServiceIndonesia) {
         format = "Total : %s Koin";
       } else if (g_serviceType == ServiceKorea) {
-        format = g_session.m_channelCopId == 1 ? "Total : %s 한코인" : "Total : %s 캐시";
+        format = g_session.m_channelCopId == CHANNEL_COP_HANGAME ? "Total : %s 한코인" : "Total : %s 캐시";
       } else {
         format = "Total : %s Point";
       }
@@ -6485,7 +6485,7 @@ void UIItemPurchaseWnd::OnMouseHover(int x, int y) {
       if (g_serviceType == ServiceIndonesia) {
         sprintf(currency, "Koin");
       } else if (g_serviceType == ServiceKorea) {
-        if (g_session.m_channelCopId == 1) {
+        if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
           sprintf(currency, "한코인");
         } else {
           sprintf(currency, LookupMessage(MSI_CASH));
@@ -6630,7 +6630,7 @@ void UIItemShopWnd::OnMouseHover(int x, int y) {
       if (g_serviceType == ServiceIndonesia) {
         sprintf(currency, "Koin");
       } else if (g_serviceType == ServiceKorea) {
-        if (g_session.m_channelCopId == 1) {
+        if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
           sprintf(currency, "한코인");
         } else {
           sprintf(currency, LookupMessage(MSI_CASH));
@@ -8217,7 +8217,7 @@ void UIItemPurchaseWnd::Paint() {
       if (g_serviceType == ServiceIndonesia) {
         sprintf(currency, "Koin");
       } else if (g_serviceType == ServiceKorea) {
-        if (g_session.m_channelCopId == 1) {
+        if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
           sprintf(currency, "한코인");
         } else {
           sprintf(currency, LookupMessage(MSI_CASH));
@@ -8467,7 +8467,7 @@ void UIItemShopWnd::Paint() {
       if (g_serviceType == ServiceIndonesia) {
         sprintf(currency, "K");
       } else if (g_serviceType == ServiceKorea) {
-        sprintf(currency, g_session.m_channelCopId == 1 ? "H" : "C");
+        sprintf(currency, g_session.m_channelCopId == CHANNEL_COP_HANGAME ? "H" : "C");
       } else {
         sprintf(currency, "P");
       }
@@ -8492,7 +8492,7 @@ void UIItemShopWnd::Paint() {
 
   if (this->showFooter != 0) {
     int message;
-    if (g_serviceType == ServiceKorea && g_session.m_channelCopId == 1) {
+    if (g_serviceType == ServiceKorea && g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
       message = MSI_POINT_SHOP_NHN;
     } else {
       message = MSI_POINT_SHOP;

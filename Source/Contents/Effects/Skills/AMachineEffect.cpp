@@ -7,6 +7,14 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 
+namespace {
+  enum AMachineState : int {
+    A_MACHINE_ATTACK_WAITING = 0,
+    A_MACHINE_ATTACK = 1,
+    A_MACHINE_WAITING = 2,
+  };
+}
+
 // INLINED
 static void TransformToView(vector3d& result, const vector3d& v, const float* view) {
   const float y = v.y;
@@ -40,7 +48,7 @@ static __forceinline vector3d TransformPoint(const matrix& transform, const vect
 
 // OFFSET: 0x006F6510
 // FUNCTION: fn_06846
-CAMachineEffect::CAMachineEffect() : CEffect(EF_NONE), state(0) {
+CAMachineEffect::CAMachineEffect() : CEffect(EF_NONE), state(A_MACHINE_ATTACK_WAITING) {
 }
 
 // OFFSET: 0x006F6770
@@ -66,20 +74,20 @@ void CAMachineEffect::Open() {
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (particle) {
     particle->Load("a_machine\\a_machine\\a_machine_attack_waiting.str");
-    this->stateParticles[0] = particle;
+    this->stateParticles[A_MACHINE_ATTACK_WAITING] = particle;
   }
 
   particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (particle) {
     particle->Load("a_machine\\a_machine\\a_machine_attack.str");
-    this->stateParticles[1] = particle;
+    this->stateParticles[A_MACHINE_ATTACK] = particle;
   }
 
   particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (particle) {
     particle->Load("a_machine\\a_machine\\a_machine_waiting.str");
     particle->m_loop = true;
-    this->stateParticles[2] = particle;
+    this->stateParticles[A_MACHINE_WAITING] = particle;
   }
 }
 
@@ -118,7 +126,7 @@ void CAMachineEffect::OnProcess() {
   viewPos += offset;
   particle->position = TransformPoint(inverse, viewPos);
   if (!particle->Process(0.0f, 0.0f, 0.0f)) {
-    this->SetState(2);
+    this->SetState(A_MACHINE_WAITING);
   }
 }
 
@@ -142,13 +150,13 @@ bool CAMachineEffect::IsAlive() {
 // OFFSET: 0x006F7070
 // FUNCTION: fn_06855
 void CAMachineEffect::PlayAttack() {
-  CEZ2STRParticle* particle = this->FindStateParticle(1);
+  CEZ2STRParticle* particle = this->FindStateParticle(A_MACHINE_ATTACK);
   if (!particle) {
     return;
   }
 
   particle->Restart();
-  this->state = 1;
+  this->state = A_MACHINE_ATTACK;
 }
 
 // OFFSET: 0x006F70E0

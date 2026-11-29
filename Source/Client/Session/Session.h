@@ -234,6 +234,12 @@ enum AdminSubMode : int {
   ADMIN_SUBMODE_SEE_INVISIBLE = 8,
 };
 
+enum ChannelCopId : int {
+  CHANNEL_COP_GRAVITY = 0,
+  CHANNEL_COP_HANGAME = 1,
+  CHANNEL_COP_HANGAME_BUTTON = 2,
+};
+
 class CSession {
 public:
   void IconPath(const char* id, char* output, int identified);

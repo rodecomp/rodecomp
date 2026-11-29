@@ -1062,7 +1062,7 @@ __declspec(noinline) void CGameMode::CompleteGuildMemberStatusLookup(std::uint32
 // OFFSET: 0x00CD52F0
 // FUNCTION: fn_21279
 int CGameMode::GetSkillAttackRange(int id, int level) {
-  if (id == 10000) {
+  if (id == TARGET_SELECTION_SKILL_CAPTURE) {
     return 5;
   }
 
@@ -3628,7 +3628,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       this->RecordReplayMessage(event, argument1, argument2, argument3);
-      if (argument1 == 10000) {
+      if (argument1 == TARGET_SELECTION_SKILL_CAPTURE) {
         if (static_cast<std::uint32_t>(argument2) == g_session.petGid) {
           return 0;
         }
@@ -3639,12 +3639,12 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.EnsureWindow(WID_PETTAMINGDECEIVEWND)->SendMsg(nullptr, UM_SET_TARGET, 0, argument2, 0, 0);
         return 0;
       }
-      if (argument1 == 20000) {
+      if (argument1 == TARGET_SELECTION_SKILL_COUPLE) {
         const PACKET_CZ_REQ_JOIN_COUPLE packet{ID_CZ_REQ_JOIN_COUPLE, static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         return 0;
       }
-      if (argument1 == 20001) {
+      if (argument1 == TARGET_SELECTION_SKILL_BABY) {
         char message[260];
         std::sprintf(message, "[ (val1 == 20001) ]");
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x6E96FF, 0, 0, 0);
@@ -3652,7 +3652,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         return 0;
       }
-      if (argument1 == 40000) {
+      if (argument1 == TARGET_SELECTION_SKILL_COLLECTION) {
         if (static_cast<std::uint32_t>(argument2) != g_session.petGid) {
           g_windowMgr.EnsureWindow(WID_COLLECTIONSYSTEMWND)->SendMsg(nullptr, UM_SET_TARGET, 0, argument2, 0, 0);
         }
@@ -5494,13 +5494,13 @@ std::uint64_t CGameMode::LaunchDummyEffect(const vector3d* position, int effectI
 // FUNCTION: fn_21326
 void CGameMode::RequestPlayerAction(int target, int argument) {
   int value = this->skillId;
-  if (value != 10000) {
+  if (value != TARGET_SELECTION_SKILL_CAPTURE) {
     const int maxWeight = g_session.m_maxWeight < 1 ? 1 : g_session.m_maxWeight;
     if (g_session.m_weight * 100 / maxWeight >= 90) {
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NO_ATTACK_OVERWEIGHT)), 0xFF, 0, 0, 0);
       value = this->skillId;
-      if (value != 40000) {
+      if (value != TARGET_SELECTION_SKILL_COLLECTION) {
         return;
       }
     }
@@ -5717,7 +5717,7 @@ static_assert(sizeof(GameModeMessageRecord) == 0x16);
 // OFFSET: 0x00CE8FC0
 // FUNCTION: fn_21345
 bool CGameMode::RecordReplayMessage(int message, int value, int first, int second) {
-  if (Replay::Instance().state != REPLAY_STATE_RECORDING || message != 0x45 || value != 10000) {
+  if (Replay::Instance().state != REPLAY_STATE_RECORDING || message != 0x45 || value != TARGET_SELECTION_SKILL_CAPTURE) {
     return false;
   }
 
@@ -5725,7 +5725,7 @@ bool CGameMode::RecordReplayMessage(int message, int value, int first, int secon
   record.header = ReplayUiRecordHeader(REPLAY_UI_MODE_MESSAGE);
   record.length = sizeof(GameModeMessageRecord);
   record.message = 0x45;
-  record.value = 10000;
+  record.value = TARGET_SELECTION_SKILL_CAPTURE;
   record.first = first;
   record.second = second;
 
@@ -7372,13 +7372,13 @@ void CGameMode::UpdateBalloons() {
     if (shownSkill != this->skillId || created == true) {
       shownSkill = this->skillId;
       std::string text;
-      if (shownSkill == 10000) {
+      if (shownSkill == TARGET_SELECTION_SKILL_CAPTURE) {
         text.assign(OBFUSCATE_TEXT("Capture Monster", 0x3FA3AFA7035DE3FFULL));
-      } else if (shownSkill == 20000) {
+      } else if (shownSkill == TARGET_SELECTION_SKILL_COUPLE) {
         text = OBFUSCATE_TEXT("Please Marry Me", 0xDB27CB557D038759ULL);
-      } else if (shownSkill == 20001) {
+      } else if (shownSkill == TARGET_SELECTION_SKILL_BABY) {
         text = OBFUSCATE_TEXT("Be my Baby", 0x51BB39B763BBBD8DULL);
-      } else if (shownSkill == 40000) {
+      } else if (shownSkill == TARGET_SELECTION_SKILL_COLLECTION) {
         text = OBFUSCATE_TEXT("Capture Monster", 0x87E3D1C50D572DEFULL);
       } else if (g_session.IsAbracadabraSpecialSkill(shownSkill)) {
         text = OBFUSCATE_TEXT("????", 0xB7AFBD2FD9FD7501ULL);
@@ -9715,17 +9715,17 @@ void CGameMode::Update() {
     StatusPointRequestPacket packet;
     packet.packetType = ID_CZ_STATUS_CHANGE;
     if (index == 0) {
-      packet.statusId = 13;
+      packet.statusId = SP_STR;
     } else if (index == 1) {
-      packet.statusId = 14;
+      packet.statusId = SP_AGI;
     } else if (index == 2) {
-      packet.statusId = 18;
+      packet.statusId = SP_LUK;
     } else if (index == 3) {
-      packet.statusId = 16;
+      packet.statusId = SP_INT;
     } else if (index == 4) {
-      packet.statusId = 15;
+      packet.statusId = SP_VIT;
     } else if (index == 5) {
-      packet.statusId = 17;
+      packet.statusId = SP_DEX;
     }
     packet.amount = 1;
     if (this->isPlayerDead == 0) {

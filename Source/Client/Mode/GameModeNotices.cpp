@@ -1538,16 +1538,16 @@ void CGameMode::ReceiveRefineResult(const unsigned char* data) {
   if (window) {
     switch (packet->result) {
     case ITEMREFINING_SUCCESS:
-      window->SetState(2, 3);
+      window->SetState(REFINING_STATE_PROCESS, REFINING_STATE_SUCCESS);
       break;
     case ITEMREFINING_FAILURE:
-      window->SetState(2, 4);
+      window->SetState(REFINING_STATE_PROCESS, REFINING_STATE_FAIL);
       break;
     case ITEMREFINING_DOWNGRADE:
-      window->SetState(2, 5);
+      window->SetState(REFINING_STATE_PROCESS, REFINING_STATE_DOWNGRADE);
       break;
     case ITEMREFINING_FAILURE2:
-      window->SetState(2, 6);
+      window->SetState(REFINING_STATE_PROCESS, REFINING_STATE_FAIL2);
       break;
     }
     return;
@@ -5915,7 +5915,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
     case EFST_TRICKDEAD:
       std::sprintf(message, g_emptyText);
       if (packet->aid == g_session.m_aid) {
-        this->scene->player->SetAction(64, 4, 1);
+        this->scene->player->SetAction(SPRITE_ACTION_DEAD, 4, MT_ONETIME);
         this->scene->player->render.isMotionFreezed = true;
       }
       break;

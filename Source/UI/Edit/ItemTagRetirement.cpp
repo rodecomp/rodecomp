@@ -246,13 +246,13 @@ void UIItemTagCtrl::AddItemTag(const ITEM_INFO& item, unsigned int color) {
   link += this->ItemLinkNumberText(std::atoi(item.itemId.c_str()));
 
   if (item.refiningLevel != 0) {
-    link.push_back(delimiters[3]);
+    link.push_back(delimiters[ITEM_LINK_DELIMITER_REFINE]);
     link += this->ItemLinkNumberText(item.refiningLevel);
   }
 
-  link += delimiters[4];
+  link += delimiters[ITEM_LINK_DELIMITER_SPRITE];
   link += this->ItemLinkNumberText(item.sprite);
-  link.push_back(delimiters[5]);
+  link.push_back(delimiters[ITEM_LINK_DELIMITER_GRADE]);
   link += this->ItemLinkNumberText(item.grade);
 
   int slots = item.SlotCount();
@@ -268,18 +268,18 @@ void UIItemTagCtrl::AddItemTag(const ITEM_INFO& item, unsigned int color) {
   }
 
   for (int index = 0; index < slots; ++index, ++cards) {
-    link += delimiters[7];
+    link += delimiters[ITEM_LINK_DELIMITER_CARD];
     link += this->ItemLinkNumberText(index < 4 ? *cards : 0);
   }
 
   const ItemOptionRecord* options = item.options;
   const int optionCount = item.optionCount;
   for (int index = 0; index < optionCount; ++index) {
-    link += delimiters[9];
+    link += delimiters[ITEM_LINK_DELIMITER_OPTION_ID];
     link += this->ItemLinkNumberText(options[index].id);
-    link += delimiters[10];
+    link += delimiters[ITEM_LINK_DELIMITER_OPTION_PARAMETER];
     link += this->ItemLinkNumberText(options[index].parameter);
-    link += delimiters[11];
+    link += delimiters[ITEM_LINK_DELIMITER_OPTION_VALUE];
     link += this->ItemLinkNumberText(options[index].value);
   }
 

@@ -1,6 +1,8 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DRAWING_TEXTURESTAGEMODES_H
 #define RAGNAROK_SOURCE_RENDER_DRAWING_TEXTURESTAGEMODES_H
 
+#include "Render/Primitives/RenderPrimitive.h"
+
 #include <span>
 #include <windows.h>
 
@@ -125,36 +127,36 @@ namespace {
 // INLINED
 static inline std::span<const TextureStageWrite> TextureStageModeWrites(int mode) {
   switch (mode) {
-  case 0:
+  case TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA:
     return mode0;
-  case 1:
-  case 2:
+  case TEXTURE_MODE_MODULATE:
+  case TEXTURE_MODE_UNKNOWN_2:
     return mode2;
-  case 3:
+  case TEXTURE_MODE_ADD:
     return mode3;
-  case 4:
+  case TEXTURE_MODE_DECAL_ALPHA:
     return mode4;
-  case 5:
+  case TEXTURE_MODE_COLORED_LIGHTMAP:
     return mode5;
-  case 6:
+  case TEXTURE_MODE_INVERSE_COLORED_LIGHTMAP:
     return mode6;
-  case 7:
+  case TEXTURE_MODE_SINGLE_CHANNEL_LIGHTMAP:
     return mode7;
-  case 8:
+  case TEXTURE_MODE_MODULATE_AND_LATE_ADD:
     return mode8;
-  case 9:
+  case TEXTURE_MODE_BLEND_TEXTURE_ALPHA:
     return mode9;
-  case 10:
+  case TEXTURE_MODE_BLEND_DIFFUSE_ALPHA:
     return mode10;
-  case 11:
+  case TEXTURE_MODE_MULTITEXTURE_ADD:
     return mode11;
-  case 12:
+  case TEXTURE_MODE_MULTITEXTURE_SUBTRACT:
     return mode12;
-  case 13:
+  case TEXTURE_MODE_ADD_THEN_MODULATE:
     return mode13;
-  case 14:
+  case TEXTURE_MODE_DETAIL_MODULATE:
     return mode14;
-  case 15:
+  case TEXTURE_MODE_DETAIL_ADD:
     return mode15;
   default:
     return {};

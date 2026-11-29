@@ -21,6 +21,7 @@
 #include "Network/Packets/ModeResultEnums.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowManagerWindows.h"
@@ -511,14 +512,14 @@ void UIGradeEnchantWnd::OnProcess() {
       startButton->SetDisabled(1);
       startButton->Invalidate();
     }
-    this->startButton->SetState(3);
+    this->startButton->SetState(BUTTON_STATE_DISABLED);
   } else {
     {
       auto* startButton = this->startButton;
       startButton->SetDisabled(0);
       startButton->Invalidate();
     }
-    this->startButton->SetState(0);
+    this->startButton->SetState(BUTTON_STATE_NORMAL);
   }
 }
 

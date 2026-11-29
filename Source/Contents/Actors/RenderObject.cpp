@@ -1412,10 +1412,10 @@ void CGameActor::SetState(int state, int resetPosition) {
     if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1))) {
       const std::int64_t weapon = this->GetWeapon();
       g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, weapon);
-      this->SetAction(action, 4, 1);
+      this->SetAction(action, 4, MT_ONETIME);
       this->render.isMotionFreezed = true;
     } else {
-      this->SetAction(16, 4, 1);
+      this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
       this->render.isMotionFreezed = true;
     }
     break;
@@ -3053,19 +3053,19 @@ void CRenderObject::UpdateTlvertex(const float* matrix) {
 // OFFSET: 0x00CABE60
 // FUNCTION: fn_21039
 int CGameActor::ActionBase(int state) {
-  int base = 16;
+  int base = MONSTER_SPRITE_ACTION_ATTACK;
   switch (state) {
   case ST_STAND:
-    base = 0;
+    base = MONSTER_SPRITE_ACTION_STAND;
     break;
   case ST_MOVE:
-    base = 8;
+    base = MONSTER_SPRITE_ACTION_MOVE;
     break;
   case ST_DAMAGE:
-    base = 24;
+    base = MONSTER_SPRITE_ACTION_DAMAGE;
     break;
   case ST_DEAD:
-    base = 32;
+    base = MONSTER_SPRITE_ACTION_DEAD;
     break;
   }
 
@@ -6040,5 +6040,5 @@ CMousePointer::CMousePointer() {
     this->render.action->Lock();
   }
 
-  static_cast<CRenderObject*>(this)->SetAction(3, 2, 0);
+  static_cast<CRenderObject*>(this)->SetAction(CURSOR_ACTION_WORLD_POINTER, 2, MT_LOOP);
 }

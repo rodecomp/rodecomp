@@ -3295,7 +3295,7 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     switch (a) {
     case ID_MAKEACCOUNT:
       if (g_serviceType == ServiceKorea) {
-        if (g_session.m_channelCopId == 1) {
+        if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
           g_modeMgr.Quit();
           const char* url = HangameJoinUrl()().Text();
           ShellExecuteA(hWnd, OBFUSCATE_TEXT_NAMED("open", 0x839B27DF8F5967B3ULL, verbName), url, nullptr, nullptr, SW_SHOWNORMAL);
@@ -3367,11 +3367,11 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       break;
     }
     case ID_B_GRAVITY:
-      g_session.m_channelCopId = 0;
+      g_session.m_channelCopId = CHANNEL_COP_GRAVITY;
       this->Invalidate();
       break;
     case ID_B_HANGAME:
-      g_session.m_channelCopId = 2;
+      g_session.m_channelCopId = CHANNEL_COP_HANGAME_BUTTON;
       this->Invalidate();
       break;
     }

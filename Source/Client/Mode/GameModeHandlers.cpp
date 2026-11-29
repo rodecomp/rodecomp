@@ -3192,7 +3192,7 @@ void CGameMode::ReceivePendingItem1718List(const unsigned char* packet) {
   }
 
   g_session.ClearTradeItems();
-  if (g_session.m_channelCopId == 1) {
+  if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("한게임 유저는 12월 3일부로 유료아이템 구매가 불가능합니다."), 0xFF, 0, 0, 0);
     return;

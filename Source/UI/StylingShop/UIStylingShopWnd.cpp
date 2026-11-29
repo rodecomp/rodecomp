@@ -308,12 +308,12 @@ int UIBasicStylingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           g_windowMgr.Confirm(LookupMessage(MSI_STYLING_SHOP_IS_NOT_COLORING_HEAD), 0, false, false, 0, g_messageTitle, 280, 120, 0);
         }
       } else {
-        this->m_paletteButtons[i]->SetState(0);
+        this->m_paletteButtons[i]->SetState(BUTTON_STATE_NORMAL);
       }
     }
 
     if (!unselected) {
-      this->m_defaultPaletteButton->SetState(0);
+      this->m_defaultPaletteButton->SetState(BUTTON_STATE_NORMAL);
     } else if (unselected == true && sender == this->m_defaultPaletteButton) {
       this->m_display->headPalette = 0;
       this->m_display->Invalidate();
@@ -1468,7 +1468,7 @@ int UIStylingShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
           it->second->Show(WINDOW_VISIBLE);
           it->second->InvalidateChildren();
         } else {
-          static_cast<UIButton*>(it->first)->SetState(0);
+          static_cast<UIButton*>(it->first)->SetState(BUTTON_STATE_NORMAL);
           it->second->Show(WINDOW_HIDDEN);
         }
       }
@@ -1590,7 +1590,7 @@ void UIStylingShopWnd::OnCreate(int, int) {
   this->AddTab("유저인터페이스\\styleshop\\tab_hair_off.bmp", "유저인터페이스\\styleshop\\tab_hair_off.bmp", "유저인터페이스\\styleshop\\tab_hair_on.bmp", ID_BASE, basic,
                LookupMessage(MSI_STYLING_SHOP_BASICSTYLE));
   basic->Show(WINDOW_VISIBLE);
-  static_cast<UIButton*>(this->m_tabs.begin()->first)->SetState(2);
+  static_cast<UIButton*>(this->m_tabs.begin()->first)->SetState(BUTTON_STATE_PRESSED);
 
   UIAccessoryCusWnd* accessory = new (std::nothrow) UIAccessoryCusWnd();
   this->AddTab("유저인터페이스\\styleshop\\tab_accessories_off.bmp", "유저인터페이스\\styleshop\\tab_accessories_off_over.bmp",

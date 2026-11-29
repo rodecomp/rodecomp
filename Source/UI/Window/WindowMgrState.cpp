@@ -700,7 +700,7 @@ void UIWindowMgr::SaveVisibleWindowIds() {
       this->savedWindowIds.push_back(id);
     } else if (id == 205 && this->questWndVisible) {
       this->savedWindowIds.push_back(id);
-    } else if (id == 134 && this->questWndVisible) {
+    } else if (id == WID_LEGACYQUESTWND && this->questWndVisible) {
       this->savedWindowIds.push_back(id);
     } else if ((id == WID_MESSENGERWND || id == WID_MESSENGERGROUPWND) && this->messengerGroupWndInfo.visible) {
       this->savedWindowIds.push_back(id);

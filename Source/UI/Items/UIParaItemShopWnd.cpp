@@ -788,7 +788,7 @@ void UIParaItemShopWnd::Paint() {
       if (g_serviceType == ServiceIndonesia) {
         currency = "K";
       } else if (g_serviceType == ServiceKorea) {
-        if (g_session.m_channelCopId == 1) {
+        if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
           currency = "H";
         } else {
           currency = "C";
@@ -815,7 +815,7 @@ void UIParaItemShopWnd::Paint() {
 
   if (this->showFooter == 1) {
     std::string text;
-    if (g_serviceType == ServiceKorea && g_session.m_channelCopId == 1) {
+    if (g_serviceType == ServiceKorea && g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_POINT_SHOP_NHN), this->ClipTextToWidth(g_session.DecodePlayerName(), 100, 0, 12, 0), g_session.m_pendingAid));
     } else {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_POINT_SHOP), this->ClipTextToWidth(g_session.DecodePlayerName(), 100, 0, 12, 0), g_session.m_pendingAid));

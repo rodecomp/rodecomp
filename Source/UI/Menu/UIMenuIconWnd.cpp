@@ -281,7 +281,7 @@ void UIMenuIcon::OnMouseMove(int x, int y) {
     message = MSI_GRAPHIC_MSG_BATTLE;
     break;
   case ID_QUEST:
-    behaviorId = 134;
+    behaviorId = WID_LEGACYQUESTWND;
     message = MSI_QUESTWIN;
     break;
   case ID_MAP:

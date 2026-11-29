@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_CASHEMOTION_CASHEMOTIONMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_CASHEMOTION_CASHEMOTIONMGR_H
 
+#include "Contents/Items/ItemId.h"
 #include "Utility/Timestamp.h"
 
 #include <cstddef>
@@ -261,7 +262,7 @@ protected:
   /* 01B0 */ std::list<std::pair<int, Timestamp>> m_expiry;
   /* 01B8 */ std::vector<int> m_unownedPacks;
   /* 01C4 */ int selectedPackId = -1;
-  /* 01C8 */ int purchaseItemId = 6909;
+  /* 01C8 */ int purchaseItemId = ITEMID_NYANGVINE_FRUIT;
   /* 01CC */ int intendedDelay = 0;
   /* 01D0 */ int serverTimeOffset = 0;
   /* 01D4 */ int serverTimezoneOffset = 0;

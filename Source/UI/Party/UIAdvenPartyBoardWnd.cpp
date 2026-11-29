@@ -19,6 +19,7 @@
 #include "UI/Window/InputFocus.h"
 #include "UI/Party/UIAdvenPartyBoardWnd.h"
 #include "UI/Party/UIApplyForPartyWnd.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBmpTextButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
@@ -786,7 +787,7 @@ void UIAdvenPartyBoardWnd::LoadPage(int pageValue) {
 // FUNCTION: fn_09318
 void UIJobSlotButton::SetSelected(bool value) {
   this->selected = value;
-  this->SetState(0);
+  this->SetState(BUTTON_STATE_NORMAL);
 
   if (value == 1) {
     this->SetBitmap(this->selectedImage.c_str(), 0, 0);
@@ -957,7 +958,7 @@ void UIAdvenPartyBoardWnd::UpdatePagination() {
   this->Invalidate();
 
   if (g_session.partyLeader == 0) {
-    this->ownParty->SetState(3);
+    this->ownParty->SetState(BUTTON_STATE_DISABLED);
   }
 
   DisableButton(this->refresh, 0);
@@ -976,7 +977,7 @@ void UIAdvenPartyBoardWnd::ResetSearch() {
   this->types->Select(0);
 
   for (int index = 0; index < 4; ++index) {
-    this->jobs[index]->SetState(0);
+    this->jobs[index]->SetState(BUTTON_STATE_NORMAL);
     this->jobs[index]->SetSelected(0);
   }
 

@@ -887,7 +887,7 @@ void CGameMode::RefreshMiniMapTooltips() {
   }
 
   UIWindow* window = nullptr;
-  for (int windowId = 216; windowId < 225; ++windowId) {
+  for (int windowId = WID_MULTIILLUSTWND_SLOT_0; windowId < WID_MULTIILLUSTWND_SLOT_9; ++windowId) {
     if (this->miniMapTooltipWindows.find(windowId) == this->miniMapTooltipWindows.end()) {
       window = g_windowMgr.EnsureWindow(windowId);
       MiniMapTooltip tooltip{};
