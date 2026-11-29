@@ -1166,28 +1166,31 @@ std::string UIExpandedBarterPurchaseButton::FormatChunkText(int refine, std::str
 // OFFSET: 0x00848790
 // FUNCTION: fn_10590
 void UIExpandedBarterPurchaseButton::OnMouseHover(int x, int y) {
+  int tooltipX;
+  int tooltipY;
   std::string text;
   std::vector<BarterChunk16> chunks = *g_expandedBarterMarketItemMgr->GetChunks();
   int index = 0;
-  for (std::vector<BarterChunk16>::iterator chunk = chunks.begin(); chunk != chunks.end(); ++chunk, ++index) {
+  for (std::vector<BarterChunk16>::iterator chunk = chunks.begin(); chunk != chunks.end();) {
     ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(chunk->field_0));
-    const char* name = description.identifiedName;
     if (index == 30) {
       text += "...";
       break;
     }
-    text += this->FormatChunkText(chunk->field_4, name, chunk->amount);
+    text += this->FormatChunkText(chunk->field_4, description.identifiedName, chunk->amount);
     if (index != static_cast<int>(chunks.size()) - 1) {
       text += "\n";
     }
+    ++chunk;
+    ++index;
   }
   const auto total = g_expandedBarterMarketItemMgr->total;
   if (total > 0) {
     text += "\n" + static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_TOTAL_NEED_MONEY), total));
   }
   if (!text.empty()) {
-    int tooltipX = 0;
-    int tooltipY = -4 - index * 16;
+    tooltipX = 0;
+    tooltipY = -4 - index * 16;
     this->ToScreen(tooltipX, tooltipY);
     CMode* tooltip = g_modeMgr.currentMode;
     if (tooltip) {
