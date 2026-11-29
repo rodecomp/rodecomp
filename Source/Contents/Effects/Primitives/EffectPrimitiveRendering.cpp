@@ -2123,15 +2123,12 @@ void CEffectPrim::RenderHitLine(matrix& wtm) {
       for (int i = 0; i < this->state.slots[ec].flag1[j + 1]; ++i) {
         radius *= 0.7f;
       }
-      vecB.y *= radius;
 
+      vecB.y *= radius;
       vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
       vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
 
-      std::int16_t angle;
-      {
-        const float y = vecA.z - vecB.z;
-        const float x = vecA.x - vecB.x;
+      const auto bearing = [](float x, float y) -> std::int16_t {
         const float length = SquareRoot(x * x + y * y);
         const float normalY = y / length;
         const float normalX = x / length;
@@ -2139,27 +2136,21 @@ void CEffectPrim::RenderHitLine(matrix& wtm) {
 
         for (; index <= 180; ++index) {
           if (normalX >= g_cosTable[index]) {
-            break;
+            return normalY >= 0.0f ? index : static_cast<std::int16_t>(360 - index);
           }
         }
 
-        if (index <= 180) {
-          if (normalY >= 0.0f) {
-            angle = index;
-          } else {
-            angle = 360 - index;
-          }
-        } else {
-          angle = 180;
-        }
-      }
+        return 180;
+      };
+      std::int16_t angle = bearing(vecA.x - vecB.x, vecA.z - vecB.z);
       vecA += this->state.slots[ec].vecBNow;
       vecB += this->state.slots[ec].vecBNow;
       angle = static_cast<std::int16_t>((angle + 90) % 360);
 
       for (int i = 0; i <= 3; ++i) {
-        const float tx = this->state.slots[ec].maxHeight * g_cosTable[i * 120];
-        const float ry = this->state.slots[ec].maxHeight * g_sinTable[i * 120];
+        radius = this->state.slots[ec].maxHeight;
+        const float ry = radius * g_sinTable[i * 120];
+        const float tx = radius * g_cosTable[i * 120];
         const float rx = tx * g_cosTable[angle];
         const float rz = tx * g_sinTable[angle];
         vec2.Set(vecA.x + rx, vecA.y + ry, vecA.z + rz);
