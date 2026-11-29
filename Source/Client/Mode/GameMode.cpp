@@ -2649,17 +2649,17 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     case MM_BROADCASTMSG: {
       std::string text;
       if (argument1 == 0 || argument1 == 1) {
-        text = std::string(g_session.DecodePlayerName()) + ": " + g_windowMgr.chatInputText.c_str();
+        text = std::string(g_session.DecodePlayerName()) + ": " + g_windowMgr.ChatInputText();
       } else if (argument1 == 4 || argument1 == 5) {
-        text = std::string("blue") + g_windowMgr.chatInputText.c_str();
+        text = std::string("blue") + g_windowMgr.ChatInputText();
       } else {
-        text = g_windowMgr.chatInputText.c_str();
+        text = g_windowMgr.ChatInputText();
       }
       char message[0x16A];
       std::strcpy(message, text.c_str());
       message[0x169] = 0;
       const std::size_t length = std::strlen(message) + 1;
-      if (std::strlen(g_windowMgr.chatInputText.c_str()) != 0) {
+      if (std::strlen(g_windowMgr.ChatInputText()) != 0) {
         std::uint16_t packetId;
         if (argument1 == 0 || argument1 == 2 || argument1 == 4) {
           packetId = ID_CZ_BROADCAST;
@@ -2677,11 +2677,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_CHAT_BATTLEFIELD: {
-      if (std::strlen(g_windowMgr.chatInputText.c_str()) == 0 || g_session.IsBerserkActive() == 1) {
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_session.IsBerserkActive() == 1) {
         return 0;
       }
       char text[0x16A];
-      std::strcpy(text, g_windowMgr.chatInputText.c_str());
+      std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
         std::string masked("");
         g_forbiddenWords.Mask(text, &masked);
@@ -2696,7 +2696,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       this->lastChat.assign(text, std::strlen(text));
-      const char* message = g_windowMgr.chatInputText.c_str();
+      const char* message = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
       const char* name = g_session.DecodePlayerName();
       char formatted[0x16A];
@@ -2715,7 +2715,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       char text[0x16A];
-      std::strcpy(text, g_windowMgr.chatInputText.c_str());
+      std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
         std::string replacement("");
         g_forbiddenWords.Mask(text, &replacement);
@@ -2850,11 +2850,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           break;
         }
       }
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.chatInputText.c_str())) == true) {
+      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
         return 0;
       }
       char message[0x169]{};
-      const char* input = g_windowMgr.chatInputText.c_str();
+      const char* input = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
       const char* name = g_session.DecodePlayerName();
       StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", name, prefix, input);
@@ -2868,11 +2868,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_CHAT_ALLY: {
-      if (std::strlen(g_windowMgr.chatInputText.c_str()) == 0 || g_guildInfo.m_guildId == 0 || g_session.IsBerserkActive() == 1) {
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_guildInfo.m_guildId == 0 || g_session.IsBerserkActive() == 1) {
         return 0;
       }
       char filtered[0x16A];
-      strncpy_s(filtered, sizeof(filtered), g_windowMgr.chatInputText.c_str(), static_cast<std::size_t>(-1));
+      strncpy_s(filtered, sizeof(filtered), g_windowMgr.ChatInputText(), static_cast<std::size_t>(-1));
       if (g_forbiddenWords.Contains(filtered)) {
         std::string masked("");
         g_forbiddenWords.Mask(filtered, &masked);
@@ -2888,11 +2888,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       this->lastChat.assign(filtered, std::strlen(filtered));
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.chatInputText.c_str())) == true) {
+      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
         return 0;
       }
       char text[0x169]{};
-      const char* message = g_windowMgr.chatInputText.c_str();
+      const char* message = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
       const char* name = g_session.DecodePlayerName();
       const char separator[4]{' ', ':', ' ', 0};
@@ -2916,11 +2916,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_CHAT_GUILD: {
-      if (std::strlen(g_windowMgr.chatInputText.c_str()) == 0 || g_guildInfo.m_guildId == 0 || g_session.IsBerserkActive() == 1) {
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_guildInfo.m_guildId == 0 || g_session.IsBerserkActive() == 1) {
         return 0;
       }
       char text[0x16A];
-      std::strcpy(text, g_windowMgr.chatInputText.c_str());
+      std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
         std::string masked("");
         g_forbiddenWords.Mask(text, &masked);
@@ -2935,11 +2935,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       this->lastChat.assign(text, std::strlen(text));
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.chatInputText.c_str())) == true) {
+      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
         return 0;
       }
       char message[0x169] = {};
-      const char* body = g_windowMgr.chatInputText.c_str();
+      const char* body = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
       StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", g_session.DecodePlayerName(), prefix, body);
       g_windowMgr.ClearChatInputText();
@@ -2956,7 +2956,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       char text[0x16A];
-      std::strcpy(text, g_windowMgr.chatInputText.c_str());
+      std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
         std::string masked("");
         g_forbiddenWords.Mask(text, &masked);
@@ -2971,11 +2971,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       this->lastChat.assign(text, std::strlen(text));
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.chatInputText.c_str())) == true) {
+      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
         return 0;
       }
       char message[0x169] = {};
-      const char* input = g_windowMgr.chatInputText.c_str();
+      const char* input = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
       const char* name = g_session.DecodePlayerName();
       StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", name, prefix, input);
@@ -2989,11 +2989,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_WHISPERMSG: {
-      if (std::strlen(g_windowMgr.chatInputText.c_str()) == 0 || g_session.IsBerserkActive() == 1) {
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_session.IsBerserkActive() == 1) {
         return 0;
       }
       char text[0x152];
-      std::strncpy(text, g_windowMgr.chatInputText.c_str(), 0x151);
+      std::strncpy(text, g_windowMgr.ChatInputText(), 0x151);
       text[0x151] = 0;
       if (g_forbiddenWords.Contains(text)) {
         std::string replacement("");
@@ -3018,16 +3018,16 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         char message[0x152];
         if (g_inlineCharset != 0) {
           std::strcpy(message, g_serverLanguage->Prefix(false));
-          std::strncpy(message + 3, g_windowMgr.chatInputText.c_str(), 0x14E);
+          std::strncpy(message + 3, g_windowMgr.ChatInputText(), 0x14E);
         } else {
-          std::strncpy(message, g_windowMgr.chatInputText.c_str(), 0x151);
+          std::strncpy(message, g_windowMgr.ChatInputText(), 0x151);
         }
         message[0x151] = 0;
         this->lastWhisper.assign(message, std::strlen(message));
         const std::size_t length = std::strlen(message);
         if (length - 1 <= 0x14F) {
           g_windowMgr.ClearChatInputText();
-          RecordWhisper(target, reinterpret_cast<const unsigned char*>(message));
+          this->RecordWhisper(target, reinterpret_cast<const unsigned char*>(message));
           unsigned char packet[0x16D];
           const std::uint16_t packetId = ID_CZ_WHISPER;
           const std::uint16_t packetLength = static_cast<std::uint16_t>(length + 0x1C);
@@ -4986,11 +4986,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_CHAT_CLAN: {
-      if (std::strlen(g_windowMgr.chatInputText.c_str()) == 0 || !g_clanInfo->m_hasClan || g_session.IsBerserkActive() == 1) {
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || !g_clanInfo->m_hasClan || g_session.IsBerserkActive() == 1) {
         return 0;
       }
       char text[0x16A];
-      strcpy_s(text, sizeof(text), g_windowMgr.chatInputText.c_str());
+      strcpy_s(text, sizeof(text), g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
         std::string replacement("");
         g_forbiddenWords.Mask(text, &replacement);
@@ -5005,7 +5005,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->sameChatRepeatCount = 0;
       }
       this->lastChat.assign(text, std::strlen(text));
-      const char* message = g_windowMgr.chatInputText.c_str();
+      const char* message = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
       const char* playerName = g_session.DecodePlayerName();
       char formatted[0x16A];
