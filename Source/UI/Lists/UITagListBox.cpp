@@ -607,7 +607,7 @@ namespace {
 struct TagPositionLess {
   // INLINED
   bool operator()(const STagString& left, const STagString& right) const {
-    return static_cast<int>(left.position) < static_cast<int>(right.position);
+    return static_cast<int>(right.position) > static_cast<int>(left.position);
   }
 };
 }
