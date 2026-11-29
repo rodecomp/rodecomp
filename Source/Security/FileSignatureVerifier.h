@@ -39,25 +39,25 @@ public:
   bool VerifyFile(const char* fileName, bool verifyFileName);
 };
 
-static_assert(sizeof(FileSignatureFooter) == 0x10);
-static_assert(offsetof(FileSignatureFooter, fileNameSize) == 0x04);
-static_assert(offsetof(FileSignatureFooter, signatureSize) == 0x08);
-static_assert(offsetof(FileSignatureFooter, endMarker) == 0x0C);
-static_assert(sizeof(FileSignatureVerifier) == 0x48);
-static_assert(offsetof(FileSignatureVerifier, provider) == 0x00);
-static_assert(offsetof(FileSignatureVerifier, fileData) == 0x04);
-static_assert(offsetof(FileSignatureVerifier, contentSize) == 0x08);
-static_assert(offsetof(FileSignatureVerifier, hash) == 0x0C);
-static_assert(offsetof(FileSignatureVerifier, publicKey) == 0x10);
-static_assert(offsetof(FileSignatureVerifier, signature) == 0x14);
-static_assert(offsetof(FileSignatureVerifier, signatureSize) == 0x18);
-static_assert(offsetof(FileSignatureVerifier, hasSignature) == 0x1C);
-static_assert(offsetof(FileSignatureVerifier, signatureBlockSize) == 0x20);
-static_assert(offsetof(FileSignatureVerifier, fileSize) == 0x24);
-static_assert(offsetof(FileSignatureVerifier, footer) == 0x28);
-static_assert(offsetof(FileSignatureVerifier, fileNameSize) == 0x38);
-static_assert(offsetof(FileSignatureVerifier, secondaryKey) == 0x3C);
-static_assert(offsetof(FileSignatureVerifier, secondaryHash) == 0x40);
-static_assert(offsetof(FileSignatureVerifier, error) == 0x44);
+typedef char FileSignatureFooterLayoutCheck[(sizeof(FileSignatureFooter) == 0x10) ? 1 : -1];
+typedef char FileSignatureFooter_fileNameSizeLayoutCheck[(offsetof(FileSignatureFooter, fileNameSize) == 0x04) ? 1 : -1];
+typedef char FileSignatureFooter_signatureSizeLayoutCheck[(offsetof(FileSignatureFooter, signatureSize) == 0x08) ? 1 : -1];
+typedef char FileSignatureFooter_endMarkerLayoutCheck[(offsetof(FileSignatureFooter, endMarker) == 0x0C) ? 1 : -1];
+typedef char FileSignatureVerifierLayoutCheck[(sizeof(FileSignatureVerifier) == 0x48) ? 1 : -1];
+typedef char FileSignatureVerifier_providerLayoutCheck[(offsetof(FileSignatureVerifier, provider) == 0x00) ? 1 : -1];
+typedef char FileSignatureVerifier_fileDataLayoutCheck[(offsetof(FileSignatureVerifier, fileData) == 0x04) ? 1 : -1];
+typedef char FileSignatureVerifier_contentSizeLayoutCheck[(offsetof(FileSignatureVerifier, contentSize) == 0x08) ? 1 : -1];
+typedef char FileSignatureVerifier_hashLayoutCheck[(offsetof(FileSignatureVerifier, hash) == 0x0C) ? 1 : -1];
+typedef char FileSignatureVerifier_publicKeyLayoutCheck[(offsetof(FileSignatureVerifier, publicKey) == 0x10) ? 1 : -1];
+typedef char FileSignatureVerifier_signatureLayoutCheck[(offsetof(FileSignatureVerifier, signature) == 0x14) ? 1 : -1];
+typedef char FileSignatureVerifier_signatureSizeLayoutCheck[(offsetof(FileSignatureVerifier, signatureSize) == 0x18) ? 1 : -1];
+typedef char FileSignatureVerifier_hasSignatureLayoutCheck[(offsetof(FileSignatureVerifier, hasSignature) == 0x1C) ? 1 : -1];
+typedef char FileSignatureVerifier_signatureBlockSizeLayoutCheck[(offsetof(FileSignatureVerifier, signatureBlockSize) == 0x20) ? 1 : -1];
+typedef char FileSignatureVerifier_fileSizeLayoutCheck[(offsetof(FileSignatureVerifier, fileSize) == 0x24) ? 1 : -1];
+typedef char FileSignatureVerifier_footerLayoutCheck[(offsetof(FileSignatureVerifier, footer) == 0x28) ? 1 : -1];
+typedef char FileSignatureVerifier_fileNameSizeLayoutCheck[(offsetof(FileSignatureVerifier, fileNameSize) == 0x38) ? 1 : -1];
+typedef char FileSignatureVerifier_secondaryKeyLayoutCheck[(offsetof(FileSignatureVerifier, secondaryKey) == 0x3C) ? 1 : -1];
+typedef char FileSignatureVerifier_secondaryHashLayoutCheck[(offsetof(FileSignatureVerifier, secondaryHash) == 0x40) ? 1 : -1];
+typedef char FileSignatureVerifier_errorLayoutCheck[(offsetof(FileSignatureVerifier, error) == 0x44) ? 1 : -1];
 
 #endif

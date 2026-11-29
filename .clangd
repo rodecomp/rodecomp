@@ -4,11 +4,11 @@ CompileFlags:
   Remove: [/FS, /O2, /Ob2, /execution-charset:*]
 ---
 If:
-  PathExclude: Source/Utility/Hash/(CRC32|MD5)\.cpp
+  PathExclude: Source/(Utility/Hash/(CRC32|MD5)|Security/FileSignatureVerifier)\.cpp
 CompileFlags:
   Add: [-fms-compatibility-version=19.29]
 ---
 If:
-  PathMatch: Source/Utility/Hash/(CRC32|MD5)\.cpp
+  PathMatch: Source/(Utility/Hash/(CRC32|MD5)|Security/FileSignatureVerifier)\.cpp
 CompileFlags:
   Add: [-fms-compatibility-version=15.00, -std=c++98]

@@ -912,7 +912,7 @@
   "Source/Script/LuaInstance.cpp": 5,
   "Source/Script/LuaScript.cpp": 5,
   "Source/Script/NLuaState.cpp": 5,
-  "Source/Security/FileSignatureVerifier.cpp": 10,
+  "Source/Security/FileSignatureVerifier.cpp": 13,
   "Source/Security/NProtectGameGuardMgr.cpp": 4,
   "Source/Security/ProcessSecurity.cpp": 0,
   "Source/Security/ReassemblyPacketMgr.cpp": 4,
