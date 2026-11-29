@@ -275,17 +275,17 @@ bool CRendererDX7::SaveLogo(std::string filename) {
 
   const int pixelBytes = locked.lPitch / locked.dwWidth;
   const int paddedWidth = locked.lPitch / pixelBytes;
-  const int rowBytes = 3 * paddedWidth;
-  const int size = rowBytes * locked.dwHeight;
+  const int size = locked.dwHeight * paddedWidth * 3;
   auto* pixels = new unsigned char[size];
   const auto& image = logo->image;
 
   for (DWORD y = 0; y < locked.dwHeight; ++y) {
     const unsigned char* source = static_cast<const unsigned char*>(locked.lpSurface) + y * locked.lPitch;
-    int remaining = size - rowBytes * y;
-    unsigned char* destination = pixels + rowBytes * y;
+    int remaining = size - 3 * paddedWidth * y;
+    unsigned char* destination = pixels + 3 * paddedWidth * y;
+    int offset = 0;
 
-    for (DWORD x = 0; x < locked.dwWidth && remaining > 0; ++x, destination += 3, remaining -= 3) {
+    for (DWORD x = 0; x < locked.dwWidth && remaining > 0; ++x, destination += 3, remaining -= 3, offset += pixelBytes) {
       if (x >= locked.dwWidth - image.width && y >= locked.dwHeight - image.height) {
         const std::uint32_t* color = &image.pixels[(image.height - locked.dwHeight + y) * image.width + (image.width - locked.dwWidth + x)];
 
@@ -295,7 +295,7 @@ bool CRendererDX7::SaveLogo(std::string filename) {
         }
       }
 
-      const unsigned char* pixel = source + x * pixelBytes;
+      const unsigned char* pixel = source + offset;
 
       if (locked.ddpfPixelFormat.dwRGBBitCount == 16) {
         const std::uint16_t value = *reinterpret_cast<const std::uint16_t*>(pixel);
