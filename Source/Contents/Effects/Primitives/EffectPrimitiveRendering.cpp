@@ -2653,11 +2653,15 @@ void CEffectPrim::RenderFloorRect(matrix& wtm) {
     const float back = this->state.slots[ec].maxHeight;
     const float width = this->state.slots[ec].height[0];
 
-    int angle = rot < 90 ? rot + 270 : rot - 90;
+    int angle = rot + (rot >= 90 ? -90 : 270);
     const float widthX = width * g_cosTable[angle];
     const float widthZ = width * g_sinTable[angle];
     int& backAngle = angle;
-    backAngle = rot < 90 ? rot + 270 : rot - 90;
+    if (rot < 90) {
+      backAngle = rot + 270;
+    } else {
+      backAngle = rot - 90;
+    }
     const float baseX = back * g_cosTable[angle] + widthX;
     const float baseZ = back * g_sinTable[angle] + widthZ;
 
