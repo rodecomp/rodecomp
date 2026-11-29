@@ -25,7 +25,7 @@ struct ActorTintColor {
 static_assert(sizeof(ActorTintColor) == 4);
 
 struct RenderObjectState {
-  RenderObjectState() = default;
+  RenderObjectState() : position() {}
   RenderObjectState(const RenderObjectState&) = delete;
   RenderObjectState& operator=(const RenderObjectState&) = delete;
 
