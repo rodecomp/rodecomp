@@ -1492,19 +1492,13 @@ size_t CompoundFile::DataSize(size_t startIndex, bool isBig)
 // PROMISE: number of blocks occupied multiply by the block size.
 {
    vector<size_t> indices;
-   size_t i = startIndex;
    if (isBig)
    {
-       for (; i != (size_t)-2; i = blocksIndices_[i])
-           indices.push_back(i);
-       return indices.size()*header_.bigBlockSize_;
+       GetBlockIndices(startIndex, indices, true);
+       return indices.size() * header_.bigBlockSize_;
    }
-   else
-   {
-       for (; i != (size_t)-2; i = sblocksIndices_[i])
-           indices.push_back(i);
-       return indices.size()*header_.smallBlockSize_;
-   }
+   GetBlockIndices(startIndex, indices, false);
+   return indices.size() * header_.smallBlockSize_;
 }
 
 // OFFSET: 0x00C973A0
