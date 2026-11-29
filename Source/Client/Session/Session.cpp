@@ -1073,46 +1073,46 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
   LowercaseText(tokenizer[0]);
   if (text[0] != '/') {
     *talkType = TT_NORMAL;
-  } else if (IsTalkCommand<std::array{'/', '\xA4', '\xD0'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/\xA4\xD0") {
     *talkType = TT_BROADCAST;
     offset = 3;
-  } else if (IsTalkCommand<std::array{'/', 'b'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/b") {
     *talkType = TT_BROADCAST;
     offset = 2;
-  } else if (IsTalkCommand<std::array{'/', 'l', 'b'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "lb") {
     *talkType = TT_LOCALBROADCAST;
     offset = 3;
-  } else if (IsTalkCommand<std::array{'/', '\xA4', '\xD3', '\xA4', '\xD0'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "\xA4\xD3" "\xA4\xD0") {
     *talkType = TT_LOCALBROADCAST;
     offset = 5;
-  } else if (IsTalkCommand<std::array{'/', 'n', 'b'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "nb") {
     *talkType = TT_NAMELESS_BROADCAST;
     offset = 3;
-  } else if (IsTalkCommand<std::array{'/', '\xC6', '\xC4', '\xB6', '\xF5', '\xB8', '\xBB'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "\xC6\xC4" "\xB6\xF5" "\xB8\xBB") {
     *talkType = TT_NAMELESS_BLUEBROADCAST;
     offset = 7;
-  } else if (IsTalkCommand<std::array{'/', '\xA4', '\xCC', '\xA4', '\xD0'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "\xA4\xCC" "\xA4\xD0") {
     *talkType = TT_NAMELESS_BROADCAST;
     offset = 5;
-  } else if (IsTalkCommand<std::array{'/', 'n', 'l', 'b'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/nlb") {
     *talkType = TT_NAMELESS_LOCALBROADCAST;
     offset = 4;
-  } else if (IsTalkCommand<std::array{'/', '\xA4', '\xCF', '\xA4', '\xD0'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "\xA4\xCF" "\xA4\xD0") {
     *talkType = TT_NAMELESS_LOCALBROADCAST;
     offset = 5;
-  } else if (IsTalkCommand<std::array{'/', 'b', 'b'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "bb") {
     *talkType = TT_NAMELESS_BLUEBROADCAST;
     offset = 3;
   } else if (tokenizer[0] == "/지역파란말") {
     *talkType = TT_NAMELESS_BLUELOCALBROADCAST;
     offset = 11;
-  } else if (IsTalkCommand<std::array{'/', 'm', 'b'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "mb") {
     *talkType = TT_NAMELESS_BLUELOCALBROADCAST;
     offset = 3;
-  } else if (IsTalkCommand<std::array{'/', 'k', 'i', 'l', 'l'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/kill") {
     *talkType = TT_DISCONNECT_CHARACTER;
     offset = 5;
-  } else if (IsTalkCommand<std::array{'/', 'v'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', '\xA4', '\xBD'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/v" || tokenizer[0] == "/" "\xA4\xBD") {
     *talkType = TT_VOLUME;
     if (tokenizer.TokenCount() >= 2) {
       parts[0] = tokenizer[1];
@@ -1122,7 +1122,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       parts[0].assign(volume, std::strlen(volume));
     }
     offset = -1;
-  } else if (IsTalkCommand<std::array{'/', 'b', 'v'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', '\xA4', '\xD0', '\xA4', '\xBD'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/" "bv" || tokenizer[0] == "/" "\xA4\xD0" "\xA4\xBD") {
     *talkType = TT_BVOLUME;
     if (tokenizer.TokenCount() >= 2) {
       parts[0] = tokenizer[1];
@@ -1132,19 +1132,19 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       parts[0].assign(volume, std::strlen(volume));
     }
     offset = -1;
-  } else if ((IsTalkCommand<std::array{'/', 'g', 'c'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', 'g', 'u', 'i', 'l', 'd', 'c', 'h', 'a', 't'}>(tokenizer[0])) && tokenizer.TokenCount() >= 2) {
+  } else if ((tokenizer[0] == "/" "gc" || tokenizer[0] == "/" "g" "u" "i" "l" "d" "c" "h" "a" "t") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_GUILD_CHAT;
-    parts[0] = text + (IsTalkCommand<std::array{'/', 'g', 'c'}>(tokenizer[0]) ? 4 : 11);
+    parts[0] = text + (tokenizer[0] == "/" "gc" ? 4 : 11);
     offset = -1;
-  } else if ((IsTalkCommand<std::array{'/', 'e', 'x'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', '\xC2', '\xF7', '\xB4', '\xDC'}>(tokenizer[0])) && tokenizer.TokenCount() >= 2) {
+  } else if ((tokenizer[0] == "/ex" || tokenizer[0] == "/\xC2\xF7\xB4\xDC") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_EX;
-    parts[0] = text + (IsTalkCommand<std::array{'/', 'e', 'x'}>(tokenizer[0]) ? 4 : 6);
+    parts[0] = text + (tokenizer[0] == "/ex" ? 4 : 6);
     offset = -1;
-  } else if ((IsTalkCommand<std::array{'/', 'i', 'n'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', '\xC7', '\xD8', '\xC1', '\xA6'}>(tokenizer[0])) && tokenizer.TokenCount() >= 2) {
+  } else if ((tokenizer[0] == "/in" || tokenizer[0] == "/\xC7\xD8\xC1\xA6") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_IN;
-    parts[0] = text + (IsTalkCommand<std::array{'/', 'i', 'n'}>(tokenizer[0]) ? 4 : 6);
+    parts[0] = text + (tokenizer[0] == "/in" ? 4 : 6);
     offset = -1;
-  } else if (IsTalkCommand<std::array{'/', 'r', 'e', 'd'}>(tokenizer[0])) {
+  } else if (tokenizer[0] == "/red") {
     *talkType = TT_IS_REDCELL;
     for (int index = 1; index < tokenizer.TokenCount(); ++index) {
       const std::string& token = tokenizer[index];
@@ -1152,15 +1152,15 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       parts[0].append(" ");
     }
     offset = -1;
-  } else if ((IsTalkCommand<std::array{'/', '\xB0', '\xC5', '\xB7', '\xA1'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', 'r', 'j', 'f', 'o'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', '\xB1', '\xB3', '\xC8', '\xAF'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', 'r', 'y', 'g', 'h', 'k', 's'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', 'd', 'e', 'a', 'l'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', '\xA4', '\xB7', '\xA4', '\xA7', '\xB9', '\xCC'}>(tokenizer[0])) && tokenizer.TokenCount() == 2) {
+  } else if ((tokenizer[0] == "/" "\xB0\xC5" "\xB7\xA1" || tokenizer[0] == "/" "r" "j" "f" "o" || tokenizer[0] == "/" "\xB1\xB3" "\xC8\xAF" || tokenizer[0] == "/" "r" "y" "g" "h" "k" "s" || tokenizer[0] == "/" "deal" || tokenizer[0] == "/" "\xA4\xB7" "\xA4\xA7" "\xB9\xCC") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_EXCHANGE_ITEM;
     parts[0] = tokenizer[1];
     offset = -1;
-  } else if ((IsTalkCommand<std::array{'/', '\xB1', '\xE6', '\xB5', '\xE5'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', 'r', 'l', 'f', 'e', 'm'}>(tokenizer[0]) || IsTalkCommand<std::array{'/', 'g', 'u', 'i', 'l', 'd'}>(tokenizer[0])) && tokenizer.TokenCount() == 2) {
+  } else if ((tokenizer[0] == "/\xB1\xE6\xB5\xE5" || tokenizer[0] == "/rlfem" || tokenizer[0] == "/guild") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_MAKE_GUILD;
     parts[0] = tokenizer[1];
     offset = -1;
-  } else if ((IsTalkCommand<std::array{'/', '\xC7', '\xD8', '\xC3', '\xBC'}>(tokenizer[0]) || tokenizer[0] == "/gocp" || tokenizer[0] == "/breakguild") && tokenizer.TokenCount() == 2) {
+  } else if ((tokenizer[0] == "/" "\xC7\xD8" "\xC3\xBC" || tokenizer[0] == "/gocp" || tokenizer[0] == "/breakguild") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_BREAK_GUILD;
     parts[0] = tokenizer[1];
     offset = -1;
@@ -1444,7 +1444,6 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
 
   return offset;
 }
-
 // OFFSET: 0x00DDF890
 // FUNCTION: fn_23426
 int CSession::GetNumSellItems() const {
