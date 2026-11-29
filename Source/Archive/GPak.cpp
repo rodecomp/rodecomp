@@ -1540,7 +1540,7 @@ struct PakHeaderDecryptor {
 // FUNCTION: fn_46751
 static std::shared_ptr<AES> CreateHeaderCipher(const PakObfuscated<PakKeyMaterial>& key, std::shared_ptr<AES> cipher) {
   PakKeyMaterial material = key.Unmask();
-  cipher->Initialize(std::span<UCHAR>(material.key, sizeof(material.key)), AES::CBC);
+  cipher->Initialize(material.key, AES::CBC);
   SecureZeroMemory(&material, sizeof(material));
   return cipher;
 }
@@ -1574,7 +1574,8 @@ bool PakHeaderDecryptor::Decrypt(std::shared_ptr<AES>& cipher, const PakObfuscat
 
   cipher->SetIV(iv);
   cipher->SetMode(mode);
-  return cipher->Decrypt(this->input, this->output, 0) == RevealConstant<0x60, 0xF63071D0, 0x13F3B990>();
+  const ULONG decrypted = cipher->Decrypt(this->input, this->output, 0);
+  return decrypted == RevealConstant<0x60, 0xF63071D0, 0x13F3B990>();
 }
 
 // OFFSET: 0x00659000
