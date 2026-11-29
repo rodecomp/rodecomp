@@ -1,6 +1,7 @@
 #include "Contents/Effects/Skills/RedLineEffect.h"
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Core/EffectPoint.h"
 #include "Contents/Effects/Particles/Particle.h"
@@ -69,9 +70,8 @@ void CRedLineEffect::CreateLines(int layer) {
   }
 }
 
-// OFFSET: 0x00B71940
-// FUNCTION: fn_46051
-__forceinline void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
+// INLINED
+__forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -144,6 +144,77 @@ __forceinline void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
   this->previousPoints[1].z = outerZ;
 }
 
+// OFFSET: 0x00B71940
+// FUNCTION: fn_46051
+__declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const int age = particle->elapsedFrames;
+  const int segment = particle->columnIndex;
+  float width;
+
+  if (age < 100) {
+    width = 0.0f;
+  } else if (age <= 115) {
+    width = g_sinTable[(age - 100) * 6] * particle->speedParameter;
+  } else {
+    width = particle->speedParameter;
+  }
+
+  width = std::max(width, 0.0f);
+
+  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
+  const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  const float cosAngle = g_cosTable[angle];
+  const float sinAngle = g_sinTable[angle];
+  const float flat = width * g_cosTable[particle->phaseParameter];
+  const float rise = width * g_sinTable[particle->phaseParameter];
+  const float outerX = flat * cosAngle;
+  const float outerZ = flat * sinAngle;
+
+  EffectPoint points[2];
+  float innerX = particle->scale * cosAngle;
+  float innerY = 0.0f;
+  float innerZ = particle->scale * sinAngle;
+
+  if (g_projectionDepthNumerator == particle->animationParameter) {
+    innerX *= 1.5f;
+    innerZ *= 1.5f;
+  }
+
+  const float finalInnerX = innerX + particle->offsetX;
+  const float finalInnerY = innerY + particle->offsetY;
+  const float finalInnerZ = innerZ + particle->offsetZ;
+  const float finalOuterX = outerX + innerX + particle->offsetX;
+  const float finalOuterY = innerY - rise + particle->offsetY;
+  const float finalOuterZ = outerZ + innerZ + particle->offsetZ;
+
+  particle->vertices[3].y = finalInnerY;
+  particle->vertices[3].x = finalInnerX;
+  particle->vertices[1].y = finalOuterY;
+  particle->vertices[1].z = finalOuterZ;
+  particle->vertices[3].z = finalInnerZ;
+  particle->vertices[1].x = finalOuterX;
+
+  if (segment != 0) {
+    particle->vertices[0].x = this->previousPoints[1].x;
+    particle->vertices[0].y = this->previousPoints[1].y;
+    particle->vertices[0].z = this->previousPoints[1].z;
+    particle->vertices[2].x = this->previousPoints[0].x;
+    particle->vertices[2].y = this->previousPoints[0].y;
+    particle->vertices[2].z = this->previousPoints[0].z;
+  }
+
+  this->previousPoints[0].x = finalInnerX;
+  this->previousPoints[0].y = finalInnerY;
+  this->previousPoints[0].z = finalInnerZ;
+  this->previousPoints[1].x = finalOuterX;
+  this->previousPoints[1].y = finalOuterY;
+  this->previousPoints[1].z = finalOuterZ;
+}
+
 // OFFSET: 0x00B71BF0
 // FUNCTION: fn_46052
 __forceinline void CRedLineEffect::UpdateSegment(CParticle* particle) {
@@ -168,7 +239,7 @@ __forceinline void CRedLineEffect::UpdateSegment(CParticle* particle) {
     particle->speedParameter = std::max(particle->speedParameter - 5.0f, 0.0f);
   }
 
-  this->UpdateSegmentVertices(particle);
+  this->UpdateSegmentVerticesCore(particle);
 }
 
 // OFFSET: 0x00B71B80

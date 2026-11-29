@@ -27,6 +27,7 @@ public:
 
 private:
   void UpdateSegmentVertices(CParticle* particle);
+  void UpdateSegmentVerticesCore(CParticle* particle);
   void UpdateSegment(CParticle* particle);
   void RenderSegment(CParticle* particle);
 };
