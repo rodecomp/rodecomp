@@ -65,7 +65,7 @@ int MD5::Initialize() {
 
 // OFFSET: 0x00401CD0
 // FUNCTION: fn_00125
-unsigned int* MD5::Transform(unsigned int* state, const unsigned int* input) {
+void MD5::Transform(unsigned int* state, const unsigned int* input) {
   unsigned int a = state[0];
   unsigned int b = state[1];
   unsigned int c = state[2];
@@ -143,7 +143,6 @@ unsigned int* MD5::Transform(unsigned int* state, const unsigned int* input) {
   state[1] += b;
   state[2] += c;
   state[3] += d;
-  return state;
 }
 
 #undef MD5_STEP

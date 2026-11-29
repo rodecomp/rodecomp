@@ -20,7 +20,7 @@ public:
 
 private:
   __declspec(noinline) const unsigned char* Decode(unsigned int* output, const unsigned char* input, unsigned int count);
-  unsigned int* Transform(unsigned int* state, const unsigned int* input);
+  void Transform(unsigned int* state, const unsigned int* input);
 
   union {
     /* 0000 */ unsigned char m_buffer[64];
