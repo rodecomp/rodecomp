@@ -52,13 +52,6 @@ static_assert(sizeof(CUIRadioButton) == 0x178);
 static_assert(offsetof(CUIRadioItem, onSelect) == 0x88);
 #endif
 
-#ifndef RODECOMP_CUICHECKBOX_OUT_OF_LINE_CTOR
-// OFFSET: 0x009E8430
-// FUNCTION: fn_14492
-inline CUICheckBox::CUICheckBox() : CUIImageButton(), checked(false), onCheck() {
-}
-#endif
-
 // OFFSET: 0x00A19D30
 // FUNCTION: fn_15347
 inline CUIRadioButton::CUIRadioButton() : CUICheckBox(CUICheckBox::NoInlineInit), onSelect() {

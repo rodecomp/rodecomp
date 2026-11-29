@@ -3055,7 +3055,7 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmSlider->SetBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1mid.bmp", 0xFD69A9B3F311818DULL)));
   this->m_bgmSlider->SetThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x7F2DFFC1ABE91F2BULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0xD98F5345098D630DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0x9B0F234DEFDF7593ULL)));
   this->AddChild(this->m_bgmSlider);
-  this->m_bgmMute = new CUICheckBox();
+  this->m_bgmMute = new CUICheckBox(CUICheckBox::NoInlineInit);
   this->m_bgmMute->SetSize(10, 10);
   this->m_bgmMute->Move(334, 13);
   this->m_bgmMute->SetOnCheck([this](bool checked) { this->OnBgmMute(checked); });
@@ -3878,7 +3878,7 @@ void CUIGameSettingsUI::OnInit() {
 // OFFSET: 0x00A33250
 // FUNCTION: fn_15406
 void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
-  this->m_check = new CUICheckBox();
+  this->m_check = new CUICheckBox(CUICheckBox::NoInlineInit);
   this->m_check->SetSize(34, 15);
   this->m_check->Move(8, 5);
   this->m_check->SetOnCheck([this](bool checked) { this->OnCheck(checked); });

@@ -913,8 +913,11 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->partnerZenyShadow->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->partnerZenyShadow);
 
-  this->logCheckBox = new CUICheckBox();
-  this->logCheckBox->SetSize(10, 10);
+  {
+    CUICheckBox* const button = new CUICheckBox(CUICheckBox::NoInlineInit);
+    this->logCheckBox = button;
+    button->SetSize(10, 10);
+  }
   this->logCheckBox->Move(105, 359);
   this->logCheckBox->SetOnCheck([this](bool checked) { this->OnCheckChanged(checked); });
   {

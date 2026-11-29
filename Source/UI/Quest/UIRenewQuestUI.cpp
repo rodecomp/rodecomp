@@ -1276,8 +1276,11 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   this->descriptionText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->descriptionText);
 
-  this->simpleViewCheckBox = new CUICheckBox();
-  this->simpleViewCheckBox->SetSize(14, 14);
+  {
+    CUICheckBox* const button = new CUICheckBox(CUICheckBox::NoInlineInit);
+    this->simpleViewCheckBox = button;
+    button->SetSize(14, 14);
+  }
   this->simpleViewCheckBox->Move(312, 3);
   this->simpleViewCheckBox->SetOnCheck([this](bool checked) { this->OnSimpleView(checked); });
   CUICheckBox* simpleViewCheckBox = this->simpleViewCheckBox;
@@ -1296,8 +1299,11 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   }
   this->AddChild(this->simpleViewCheckBox);
 
-  this->activeCheckBox = new CUICheckBox();
-  this->activeCheckBox->SetSize(20, 17);
+  {
+    CUICheckBox* const button = new CUICheckBox(CUICheckBox::NoInlineInit);
+    this->activeCheckBox = button;
+    button->SetSize(20, 17);
+  }
   this->activeCheckBox->Move(306, 22);
   this->activeCheckBox->SetOnCheck([this](bool checked) { this->OnActiveStateChanged(checked); });
   CUICheckBox* activeCheckBox = this->activeCheckBox;

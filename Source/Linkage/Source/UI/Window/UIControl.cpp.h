@@ -1,7 +1,5 @@
 #pragma once
 
-#define RODECOMP_CUICHECKBOX_OUT_OF_LINE_CTOR
-
 #include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
 #include "UI/Window/UIControl.h"
