@@ -485,10 +485,10 @@ void CGameActor::ResetState() {
   this->render.visible = 1;
   this->render.flatDepth = 0;
   this->willBeDead = 0;
-  this->bodyState = 0;
+  this->bodyState = OPT1_NONE;
   this->stateFlags = 0;
   this->SetRiding(0);
-  this->effectState = 0;
+  this->effectState = OPT2_NONE;
   this->healthState = 0;
   this->vanishTime = 0;
   this->levelAuraType = 0;
@@ -500,7 +500,7 @@ void CGameActor::ResetState() {
   std::memset(this->hitWaveName, 0, sizeof(this->hitWaveName));
   this->guildId = 0;
   this->freezeEndTick = 0;
-  this->actorType = 0;
+  this->actorType = GRANNY_ACTOR_DEFAULT;
   this->sceneNameWindow = nullptr;
   this->actorTitleWindow = nullptr;
   this->isNeverAnimation = 0;

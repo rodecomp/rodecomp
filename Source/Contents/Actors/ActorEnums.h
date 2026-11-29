@@ -69,6 +69,7 @@ enum HatEffectType : int {
 };
 
 enum AccountIdSentinel : unsigned int {
+  AID_NONE = 0,
   INVALID_AID = 0xFFFFFFFF,
 };
 
@@ -351,6 +352,7 @@ enum ACTORMESSAGE : int {
 };
 
 enum PROCEEDTYPE : int {
+  PT_NONE = 0,
   PT_ATTACK = 1,
   PT_PICKUPITEM = 2,
   PT_SKILL = 3,

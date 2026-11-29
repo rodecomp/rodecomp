@@ -334,9 +334,9 @@ void UIMiniMapWnd::StoreInfo() {
     this->m_saved->expandedWidth = this->geometry.width;
     this->m_saved->expandedHeight = this->geometry.height;
   }
-  this->m_saved->showQuests = this->questCheckBox->geometry.state != 0;
-  this->m_saved->showTowns = this->townCheckBox->geometry.state != 0;
-  this->m_saved->showMembers = this->guildCheckBox->geometry.state != 0;
+  this->m_saved->showQuests = this->questCheckBox->geometry.state != CHECKBOX_UNCHECKED;
+  this->m_saved->showTowns = this->townCheckBox->geometry.state != CHECKBOX_UNCHECKED;
+  this->m_saved->showMembers = this->guildCheckBox->geometry.state != CHECKBOX_UNCHECKED;
 }
 
 // OFFSET: 0x0099C560
@@ -365,7 +365,7 @@ void UIMiniMapWnd::Paint() {
     }
   }
 
-  if (this->guildCheckBox->geometry.state != 0) {
+  if (this->guildCheckBox->geometry.state != CHECKBOX_UNCHECKED) {
     auto* guild = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\minimap\\guild.bmp")));
     for (unsigned index = 0; index < this->marks[1].size(); ++index) {
       const int x = this->marks[1][index].x;
@@ -552,7 +552,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 // OFFSET: 0x0099D920
 // FUNCTION: fn_45726
 void UIMiniMapWnd::UpdateTownButtons() {
-  const bool enabled = this->townCheckBox->geometry.state != 0;
+  const bool enabled = this->townCheckBox->geometry.state != CHECKBOX_UNCHECKED;
   for (auto it = this->townButtons.begin(); it != this->townButtons.end(); ++it) {
     it->second->Enable(enabled);
   }
@@ -562,7 +562,7 @@ void UIMiniMapWnd::UpdateTownButtons() {
 // OFFSET: 0x0099D9B0
 // FUNCTION: fn_45724
 void UIMiniMapWnd::UpdateQuestButtons() {
-  const bool enabled = this->questCheckBox->geometry.state != 0;
+  const bool enabled = this->questCheckBox->geometry.state != CHECKBOX_UNCHECKED;
   for (auto it = this->questButtons.begin(); it != this->questButtons.end(); ++it) {
     it->second->Enable(enabled);
   }

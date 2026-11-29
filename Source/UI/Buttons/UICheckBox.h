@@ -3,6 +3,11 @@
 
 #include "UI/Buttons/UIButton.h"
 
+enum CheckBoxState : unsigned int {
+  CHECKBOX_UNCHECKED = 0,
+  CHECKBOX_CHECKED = 1,
+};
+
 class UICheckBox : public UIWindow {
   friend class CMergeItemWnd;
   friend class UIFrameWnd;

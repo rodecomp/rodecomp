@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_SKILLS_SKILLID_H
 
 enum SkillId : int {
+  SKILLID_NONE = 0,
   NV_BASIC = 1,
   SM_SWORD = 2,
   SM_TWOHAND = 3,

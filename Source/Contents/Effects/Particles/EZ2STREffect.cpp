@@ -6124,7 +6124,7 @@ void CEZ2STRScreenEffect::InitEvents() {
 
   case EF_DEADLY_PROJECTION_HIT: {
     CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor));
-    if (actor && actor->bodyState == 0 && actor->effectState == 0) {
+    if (actor && actor->bodyState == OPT1_NONE && actor->effectState == OPT2_NONE) {
       this->AddEvent(EFFECT_EVENT_SOUND, "effect\\AG_DEADLY_PROJECTION.wav", 0, 0);
     }
     break;

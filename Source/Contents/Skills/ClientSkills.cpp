@@ -797,15 +797,15 @@ float CSession::GetSkillFactor(int job) const {
 void CSession::ClearAdditionalShortcutSkills() {
   for (int slot = 0; slot < 36; ++slot) {
     const NormalItemSlot& value = this->m_shortcutSlots[slot];
-    if (value.itemId != 0 && value.enabled != 0 && value.itemId >= 10000 && value.itemId < 10020) {
-      this->AssignShortcut(1, 0, 0, slot, 0);
+    if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= 10000 && value.itemId < 10020) {
+      this->AssignShortcut(1, ITEMID_NONE, 0, slot, 0);
     }
   }
 
   for (int slot = 0; slot < 36; ++slot) {
     const NormalItemSlot& value = this->m_secondaryShortcutSlots[slot];
-    if (value.itemId != 0 && value.enabled != 0 && value.itemId >= 10000 && value.itemId < 10020) {
-      this->AssignShortcut(1, 0, 0, slot, 1);
+    if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= 10000 && value.itemId < 10020) {
+      this->AssignShortcut(1, ITEMID_NONE, 0, slot, 1);
     }
   }
 }

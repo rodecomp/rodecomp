@@ -216,7 +216,7 @@ static __forceinline void ToggleItemStoreTab(UIItemStoreWnd& wnd, const int& ind
     return;
   }
 
-  if (tab->geometry.state != 0) {
+  if (tab->geometry.state != CHECKBOX_UNCHECKED) {
     wnd.m_tabWindows[index] = nullptr;
     wnd.m_tabWindows[index] = g_windowMgr.EnsureWindow(windowId);
     if (wnd.m_tabWindows[index]) {
@@ -7109,7 +7109,7 @@ void UIItemStoreWnd::OnCreate(int width, int height) {
     );
     this->tabs[index]->SetSize(23, 23);
     this->tabs[index]->Move(index * 26 + 5, this->geometry.height - 52);
-    this->tabs[index]->SetChecked(0);
+    this->tabs[index]->SetChecked(CHECKBOX_UNCHECKED);
     this->tabs[index]->SetId(tabIds[index]);
 
     if (index < 4) {
@@ -7731,7 +7731,7 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     this->m_sortOptionE = 4;
     for (int index = 0; index < 8; ++index) {
       if ((this->saved->openTabs & (1 << index)) != 0 && this->tabs[index]) {
-        this->tabs[index]->SetChecked(1);
+        this->tabs[index]->SetChecked(CHECKBOX_CHECKED);
       }
     }
 
@@ -10175,7 +10175,7 @@ void UIItemDropCntWnd::OnCreate(int, int) {
     this->AddChild(button);
   }
   this->m_message0 = ID_OK;
-  this->geometry.state = 0;
+  this->geometry.state = ITEM_DROP_COUNT_THROW;
 }
 
 // OFFSET: 0x00975050

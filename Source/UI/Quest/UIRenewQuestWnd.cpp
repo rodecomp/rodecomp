@@ -3,6 +3,7 @@
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/DeviceContext/DCSurface.h"
+#include "UI/Quest/UIRenewQuestUI.h"
 #include "UI/Quest/UIRenewQuestWnd.h"
 
 #include "Client/Application/ApplicationWindow.h"
@@ -1000,7 +1001,7 @@ void UIRenewQuestWnd::RefreshQuestLists(int type, unsigned int questId) {
     this->m_questIds[3].clear();
     CRenewQuestMgr* mgr = g_renewQuestMgr;
     for (auto it = mgr->m_ongoingQuests.begin(); mgr->m_ongoingQuests.end() != it; ++it) {
-      if (it->second.questType == 1) {
+      if (it->second.questType == ONGOING_QUEST_COOLDOWN) {
         this->m_questIds[3].push_back(it->first);
       } else if (it->second.m_state == 1) {
         this->m_questIds[0].push_back(it->first);

@@ -735,7 +735,7 @@ void UIGradeEnchantWnd::SetResult(int state, int result) {
 // FUNCTION: fn_09748
 void UIGradeEnchantWnd::UpdateEnchantMessages() {
   this->messageIds.clear();
-  if (this->state != 1) {
+  if (this->state != GRADEENCHANT_STATE_READY) {
     return;
   }
 

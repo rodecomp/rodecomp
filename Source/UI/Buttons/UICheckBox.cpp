@@ -9,11 +9,6 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UICheckBox.h"
 
-enum CheckBoxState : unsigned int {
-  CHECKBOX_UNCHECKED = 0,
-  CHECKBOX_CHECKED = 1,
-};
-
 // OFFSET: 0x0084F010
 // FUNCTION: fn_10656
 UICheckBox::UICheckBox() : UIWindow(0) {

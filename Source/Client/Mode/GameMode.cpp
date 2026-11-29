@@ -2504,7 +2504,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     case MM_CANCEL_USE_SKILL:
       this->skillUseType = SUT_NOSKILL;
-      this->skillId = 0;
+      this->skillId = SKILLID_NONE;
       this->skillUseLevel = 0;
       g_pickInvert = 0;
       return 0;
@@ -8076,7 +8076,7 @@ void CGameMode::InitializeState() {
   this->serverTimeSyncCount = 0;
   this->lastChat = "";
   this->skillUseType = SUT_NOSKILL;
-  this->skillId = 0;
+  this->skillId = SKILLID_NONE;
   g_pickInvert = 0;
   this->cardItemIndex = 0;
   this->miniMapTooltipId = ILLUSTRATION_CLEAR;
@@ -9465,7 +9465,7 @@ int CGameMode::ProcessGroundClick(int result) {
 
   std::uint32_t& clickTick = this->leftBtnClickTick;
   const bool elapsed = timeGetTime() > clickTick + 600;
-  if (this->scene->player->proceedType == 0 && g_mouse.buttons[0] == 2) {
+  if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2) {
     if (!elapsed) {
       return result;
     }

@@ -1416,7 +1416,7 @@ void CPc::SetSprWeapon2(std::int64_t weapon) {
       viewType = this->MapMotion(viewType);
     } else {
       viewType = g_session.GetWeaponViewValue(weaponItem);
-      if (viewType == -1 || viewType == 0 || weaponItem == 1599) {
+      if (viewType == -1 || viewType == W_FIST || weaponItem == 1599) {
         return;
       }
 
@@ -2690,7 +2690,7 @@ void CGrannyPc::SetSprActFull(int first, int second, int third, std::int64_t wea
 
   this->lastClock = GrannyGetSystemSeconds();
   this->animationTime = 0.0f;
-  this->actorType = 0;
+  this->actorType = GRANNY_ACTOR_DEFAULT;
 
   char* tag = std::strstr(this->modelName, "@hd");
   if (!tag) {
@@ -2803,7 +2803,7 @@ void CPc::SetSprShield(int value) {
 // FUNCTION: fn_22668
 void CPlayer::ApplyFollowOffset(CGameActor* target, float x, float z, int* row, int* column) {
   int step = target->GetNpcLocationRadius();
-  if (target->actorType == 1) {
+  if (target->actorType == GRANNY_ACTOR_LARGE_MONSTER) {
     step = 5;
   } else if (step == 0) {
     return;
@@ -2848,7 +2848,7 @@ void CPlayer::ApplyFollowOffset(CGameActor* target, float x, float z, int* row, 
 // FUNCTION: fn_22669
 float CPlayer::AdjustFollowDistance(CGameActor* target, float distance) {
   float adjusted;
-  if (target->actorType == 1) {
+  if (target->actorType == GRANNY_ACTOR_LARGE_MONSTER) {
     adjusted = distance - 20.0f;
   } else if (target->GetNpcLocationRadius() > 0) {
     adjusted = distance - static_cast<float>(target->GetNpcLocationRadius() + 1) * 4.0f;
@@ -3181,7 +3181,7 @@ void CPlayer::UpdatePendingAction() {
     case UNT_SOLIDTRAP:
     case UNT_SWIFTTRAP:
     case UNT_FLAMETRAP:
-      if (this->skillId == 0) {
+      if (this->skillId == SKILLID_NONE) {
         if (this->attackMode == ATTM_ONCE) {
           this->SendMsg(nullptr, AM_CANCELATTACK, 0, 0, 0, 0, 0, 0);
         }
@@ -4071,7 +4071,7 @@ void CPlayer::SendMsg(
     break;
   case AM_CANCELATTACK:
     this->isAttackRequest = 0;
-    this->proceedType = 0;
+    this->proceedType = PT_NONE;
     mode->SendMsg(MM_SETLOCKONMOUSE, 0, 0, 0, 0);
     break;
   case AM_ATTACKCLICKUP: {
@@ -4351,13 +4351,13 @@ void CPlayer::Initialize() {
   this->pathStartCell = -1;
   this->preMoveStartTick = 0;
   this->preMoveOn = 0;
-  this->proceedType = 0;
+  this->proceedType = PT_NONE;
   this->attackMode = ATTM_REPEAT;
   this->totalAttackReqCnt = 0;
   this->isAttackRequest = 0;
   this->proceedTargetGid = 0;
   this->render.trackBounds = 1;
-  this->skillId = 0;
+  this->skillId = SKILLID_NONE;
   this->skillUseLevel = 0;
   this->tickOfMoveForAttack = timeGetTime() - 1200;
   this->attackReqTime = timeGetTime() - 1200;

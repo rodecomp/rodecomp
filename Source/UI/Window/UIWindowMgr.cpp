@@ -2564,7 +2564,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
     if (id == -1) {
       if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
         if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-          g_navigationManager.displayMode = 0;
+          g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
           g_navigationManager.expandedMap = false;
           g_navigationManager.Reset(true);
           g_worldViewMgr.ClearMarks();
@@ -4913,7 +4913,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
     g_session.m_requestTimers.clear();
-    if (g_session.m_passwordWndMode == 1) {
+    if (g_session.m_passwordWndMode == PASSWORDWND_MODE_PASSED) {
       this->newSelectCharWnd->EnableButtonById(418);
     } else {
       this->newSelectCharWnd->DisableButtonById(418);

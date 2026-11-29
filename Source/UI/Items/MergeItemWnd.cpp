@@ -58,25 +58,25 @@ void CMergeItemWnd::SelectSameItems(int id) {
   }
 
   const int itemId = this->ItemIdOf(id);
-  int checked = 0;
+  int checked = CHECKBOX_UNCHECKED;
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
     if (itemId == this->ItemIdOf((*it)->m_message)) {
       const std::uint32_t state = (*it)->geometry.state;
       if ((*it)->m_message == id) {
-        if (state == 0) {
+        if (state == CHECKBOX_UNCHECKED) {
           continue;
         }
-      } else if (state != 0) {
+      } else if (state != CHECKBOX_UNCHECKED) {
         continue;
       }
-      checked = 1;
+      checked = CHECKBOX_CHECKED;
       break;
     }
   }
 
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
     const int value = this->ItemIdOf((*it)->m_message);
-    (*it)->SetChecked(itemId == value ? checked : 0);
+    (*it)->SetChecked(itemId == value ? checked : CHECKBOX_UNCHECKED);
   }
 }
 
@@ -185,7 +185,7 @@ void CMergeItemWnd::OnLBtnDown(int x, int y) {
   const int id = this->ItemAt(x, y);
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
     if (id == (*it)->m_message) {
-      (*it)->SetChecked((*it)->geometry.state == 0);
+      (*it)->SetChecked((*it)->geometry.state == CHECKBOX_UNCHECKED);
       break;
     }
   }
@@ -393,7 +393,7 @@ bool CMergeItemWnd::RequestMerge() {
   std::vector<std::uint16_t> ids;
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
     UICheckBox* item = *it;
-    if (item != nullptr && item->geometry.state != 0) {
+    if (item != nullptr && item->geometry.state != CHECKBOX_UNCHECKED) {
       ids.push_back(static_cast<std::uint16_t>(item->m_message));
     }
   }

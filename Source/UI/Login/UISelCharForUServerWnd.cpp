@@ -150,7 +150,7 @@ int UISelCharForUServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     int characterIds[9] = {};
     int count = 0;
     for (int index = 0; index < g_session.characterCount; ++index) {
-      if (this->m_checkBoxes[index]->geometry.state != 0) {
+      if (this->m_checkBoxes[index]->geometry.state != CHECKBOX_UNCHECKED) {
         CMode* mode = g_modeMgr.currentMode;
         const int* character = reinterpret_cast<const int*>(mode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
         if (character) {
@@ -174,11 +174,11 @@ int UISelCharForUServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     break;
   }
   case ID_CHECK:
-    const int checkedCount = this->m_checkedCount + (sender->geometry.state != 0 ? 1 : -1);
+    const int checkedCount = this->m_checkedCount + (sender->geometry.state != CHECKBOX_UNCHECKED ? 1 : -1);
     this->m_checkedCount = checkedCount;
     if (checkedCount > 9) {
       g_windowMgr.Confirm(LookupMessage(MSI_ERROR_SELECT_CHARACTERS), 0, true, true, 0, "메시지", 280, 120, 0);
-      static_cast<UICheckBox*>(sender)->SetChecked(0);
+      static_cast<UICheckBox*>(sender)->SetChecked(CHECKBOX_UNCHECKED);
     }
     break;
   }

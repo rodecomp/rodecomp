@@ -110,7 +110,7 @@ static void ClearChangedStyles(bool (&changed)[6]) {
 // FUNCTION: fn_10328
 void UIShowInfoWnd::ResetCheckBoxes() {
   for (int i = 0; i < 8; ++i) {
-    this->m_checks[i]->SetChecked(0);
+    this->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
     this->m_checks[i]->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
   }
 
@@ -152,7 +152,7 @@ void UISlotForSelectWnd::OnLBtnDblClk(int, int) {
 // OFFSET: 0x0082A0C0
 // FUNCTION: fn_10354
 void UI2ndCostumeCheckBox::OnLBtnDown(int x, int y) {
-  if (this->m_disabled == 0 && this->geometry.state != 1) {
+  if (this->m_disabled == 0 && this->geometry.state != CHECKBOX_CHECKED) {
     UICheckBox::OnLBtnDown(x, y);
   }
 }
@@ -250,15 +250,15 @@ int UI2ndCostumeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
   if (argument1 == ID_CHECK) {
     if (sender == this->m_showCheckBox) {
-      if (this->m_display && this->m_hideCheckBox && this->m_showCheckBox->geometry.state != 0) {
+      if (this->m_display && this->m_hideCheckBox && this->m_showCheckBox->geometry.state != CHECKBOX_UNCHECKED) {
         this->m_display->job = 1;
-        this->m_hideCheckBox->SetChecked(0);
+        this->m_hideCheckBox->SetChecked(CHECKBOX_UNCHECKED);
         this->m_showInfo->Invalidate();
       }
     } else if (sender == this->m_hideCheckBox) {
-      if (this->m_display && this->m_showCheckBox && this->m_hideCheckBox->geometry.state != 0) {
+      if (this->m_display && this->m_showCheckBox && this->m_hideCheckBox->geometry.state != CHECKBOX_UNCHECKED) {
         this->m_display->job = 0;
-        this->m_showCheckBox->SetChecked(0);
+        this->m_showCheckBox->SetChecked(CHECKBOX_UNCHECKED);
         this->m_showInfo->Invalidate();
       }
     } else {
@@ -736,7 +736,7 @@ void UIShowInfoWnd::CheckColoringGoods(bool* coloring) {
 
   for (unsigned int i = 0; i < this->m_list.size(); ++i) {
     this->m_checks[i]->SetTooltip("");
-    this->m_checks[i]->SetChecked(0);
+    this->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
   }
   this->m_list.clear();
   ClearChangedStyles(this->m_changed);
@@ -1056,19 +1056,19 @@ void UIShowInfoWnd::UpdateChangedStyles() {
   bool coloring = true;
   this->CheckColoringGoods(&coloring);
   if (!this->m_changed[0] && this->m_display->headPalette != g_session.m_headPalette && coloring == true) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(1);
     this->m_changed[0] = 1;
   }
 
   if (!this->m_changed[1] && this->m_display->head != g_session.m_head) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(2);
     this->m_changed[1] = 1;
   }
 
   if (!this->m_changed[2] && this->m_display->bodyStyle != g_session.m_bodyStyle) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(3);
     this->m_changed[2] = 1;
   }
@@ -1077,7 +1077,7 @@ void UIShowInfoWnd::UpdateChangedStyles() {
   g_session.m_hotkeyScript->Call("StylingShop_GetSeqnumber_by_goods", "sd>d", "TopAccessory", this->m_display->topAccessoryItemId, &sequence);
   if (!this->m_changed[3] && this->m_display->topAccessory != g_session.m_accessory2 && this->m_display->topAccessory != 0 &&
       sequence != 0) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(4);
     this->m_changed[3] = 1;
   }
@@ -1085,7 +1085,7 @@ void UIShowInfoWnd::UpdateChangedStyles() {
   g_session.m_hotkeyScript->Call("StylingShop_GetSeqnumber_by_goods", "sd>d", "MidAccessory", this->m_display->middleAccessoryItemId, &sequence);
   if (!this->m_changed[4] && this->m_display->middleAccessory != g_session.m_accessory3 && this->m_display->middleAccessory != 0 &&
       sequence != 0) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(5);
     this->m_changed[4] = 1;
   }
@@ -1093,13 +1093,13 @@ void UIShowInfoWnd::UpdateChangedStyles() {
   g_session.m_hotkeyScript->Call("StylingShop_GetSeqnumber_by_goods", "sd>d", "BottomAccessory", this->m_display->bottomAccessoryItemId, &sequence);
   if (!this->m_changed[5] && this->m_display->bottomAccessory != g_session.m_accessory && this->m_display->bottomAccessory != 0 &&
       sequence != 0) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(6);
     this->m_changed[5] = 1;
   }
 
   if (!this->costumeChanged && this->m_display->job != g_session.m_bodyCostume) {
-    this->m_checks[this->m_list.size()]->SetChecked(1);
+    this->m_checks[this->m_list.size()]->SetChecked(CHECKBOX_CHECKED);
     this->m_list.push_back(7);
     this->costumeChanged = 1;
   }
@@ -1463,7 +1463,7 @@ int UIStylingShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
           if (it->first->geometry.id == STYLINGSHOP_LAYOUT_2ND_COSTUME) {
             UI2ndCostumeWnd* costume = static_cast<UI2ndCostumeWnd*>(it->second);
             costume->m_hideCheckBox->SetChecked(costume->m_display->job == JT_NOVICE);
-            costume->m_showCheckBox->SetChecked(costume->m_hideCheckBox->geometry.state == 0);
+            costume->m_showCheckBox->SetChecked(costume->m_hideCheckBox->geometry.state == CHECKBOX_UNCHECKED);
           }
           it->second->Show(WINDOW_VISIBLE);
           it->second->InvalidateChildren();
@@ -1725,13 +1725,13 @@ void UIShowInfoWnd::DrawPayments() {
     std::uint32_t color = 0xBFBFBF;
     if (payable == true) {
       color = 0x5A5A84;
-      if (this->m_checks[row]->geometry.state != 0) {
+      if (this->m_checks[row]->geometry.state != CHECKBOX_UNCHECKED) {
         totalZeny += zeny;
       }
-      this->m_checks[row]->SetChecked(1);
+      this->m_checks[row]->SetChecked(CHECKBOX_CHECKED);
     } else {
       this->m_buyable = false;
-      this->m_checks[row]->SetChecked(0);
+      this->m_checks[row]->SetChecked(CHECKBOX_UNCHECKED);
     }
 
     if (zeny) {
@@ -1791,7 +1791,7 @@ void UIShowInfoWnd::DrawPayments() {
 
   if (this->m_list.size() < 8) {
     for (int i = static_cast<int>(this->m_list.size()); i < 8; ++i) {
-      this->m_checks[i]->SetChecked(0);
+      this->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
     }
   }
 
@@ -1898,7 +1898,7 @@ bool UIShowInfoWnd::SendStyleChange() {
     int value = 0;
     const int type = *it;
     if (type == STYLE_TABLE_HEAD_PALETTE) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         int table = STYLE_TABLE_HEAD_PALETTE;
         int seq = 0;
@@ -1906,7 +1906,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         value = seq;
       }
     } else if (type == STYLE_TABLE_HEAD_STYLE) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         int table = STYLE_TABLE_HEAD_STYLE;
         int seq = 0;
@@ -1915,7 +1915,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         value = seq;
       }
     } else if (type == STYLE_TABLE_BODY_PALETTE) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         int table = STYLE_TABLE_BODY_PALETTE;
         int seq = 0;
@@ -1924,7 +1924,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         value = seq;
       }
     } else if (type == STYLE_TABLE_TOP_ACCESSORY) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         int table = STYLE_TABLE_TOP_ACCESSORY;
         int seq = 0;
@@ -1933,7 +1933,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         value = seq;
       }
     } else if (type == STYLE_TABLE_MID_ACCESSORY) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         int table = STYLE_TABLE_MID_ACCESSORY;
         int seq = 0;
@@ -1942,7 +1942,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         value = seq;
       }
     } else if (type == STYLE_TABLE_BOTTOM_ACCESSORY) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         int table = STYLE_TABLE_BOTTOM_ACCESSORY;
         int seq = 0;
@@ -1951,7 +1951,7 @@ bool UIShowInfoWnd::SendStyleChange() {
         value = seq;
       }
     } else if (type == STYLE_TABLE_BODY_STYLE) {
-      if (this->m_checks[index]->geometry.state != 0) {
+      if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
         std::map<int, int>::iterator job = this->m_display->m_jobs.find(this->m_display->job);
         if (this->m_display->m_jobs.end() != job) {
@@ -2344,7 +2344,7 @@ void UIShowInfoWnd::OnCreate(int, int) {
     this->m_checks[i] = new (std::nothrow) UICheckBox();
     this->m_checks[i]->SetSize(17, 13);
     this->m_checks[i]->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
-    this->m_checks[i]->SetChecked(0);
+    this->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
     this->m_checks[i]->Move(static_cast<int>(this->geometry.width * 0.1), this->geometry.height / 8 * i + this->m_checkTop);
     this->m_checks[i]->SetId(ID_BUTTON1);
     this->AddChild(this->m_checks[i]);
@@ -2365,7 +2365,7 @@ void UI2ndCostumeWnd::OnCreate(int, int) {
   this->m_hideCheckBox = new (std::nothrow) UI2ndCostumeCheckBox();
   this->m_hideCheckBox->SetSize(17, 13);
   this->m_hideCheckBox->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
-  this->m_hideCheckBox->SetChecked(0);
+  this->m_hideCheckBox->SetChecked(CHECKBOX_UNCHECKED);
   this->m_hideCheckBox->Move(13, 230);
   this->AddChild(this->m_hideCheckBox);
 
@@ -2379,7 +2379,7 @@ void UI2ndCostumeWnd::OnCreate(int, int) {
   this->m_showCheckBox = new (std::nothrow) UI2ndCostumeCheckBox();
   this->m_showCheckBox->SetSize(17, 13);
   this->m_showCheckBox->SetBitmaps("유저인터페이스\\styleshop\\check_able.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
-  this->m_showCheckBox->SetChecked(0);
+  this->m_showCheckBox->SetChecked(CHECKBOX_UNCHECKED);
   this->m_showCheckBox->Move(13, 255);
   this->AddChild(this->m_showCheckBox);
 
@@ -2399,7 +2399,7 @@ void UI2ndCostumeWnd::OnCreate(int, int) {
   this->AddChild(this->m_showInfo);
 
   this->m_hideCheckBox->SetChecked(this->m_display->job == JT_NOVICE);
-  this->m_showCheckBox->SetChecked(this->m_hideCheckBox->geometry.state == 0);
+  this->m_showCheckBox->SetChecked(this->m_hideCheckBox->geometry.state == CHECKBOX_UNCHECKED);
 }
 
 // OFFSET: 0x00828380

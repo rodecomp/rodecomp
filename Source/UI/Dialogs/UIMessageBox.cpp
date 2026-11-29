@@ -2402,7 +2402,7 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           for (int index = 0; index < 10; ++index) {
             if (index != 9) {
               this->recordOptions[index] = 1;
-              this->options[index]->SetChecked(1);
+              this->options[index]->SetChecked(CHECKBOX_CHECKED);
             }
           }
         }
@@ -2412,19 +2412,19 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         if (b == 0) {
           for (int index = 1; index < 10; ++index) {
             this->recordOptions[index] = 0;
-            this->options[index]->SetChecked(0);
+            this->options[index]->SetChecked(CHECKBOX_UNCHECKED);
           }
         }
 
         this->recordOptions[0] = b != 0;
       } else {
         if (b == 1) {
-          if (this->options[0]->geometry.state == 0) {
-            this->options[0]->SetChecked(1);
+          if (this->options[0]->geometry.state == CHECKBOX_UNCHECKED) {
+            this->options[0]->SetChecked(CHECKBOX_CHECKED);
             this->recordOptions[0] = 1;
           }
-        } else if (this->options[9]->geometry.state == 1) {
-          this->options[9]->SetChecked(0);
+        } else if (this->options[9]->geometry.state == CHECKBOX_CHECKED) {
+          this->options[9]->SetChecked(CHECKBOX_UNCHECKED);
           this->recordOptions[9] = 0;
         }
 

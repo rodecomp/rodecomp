@@ -4842,20 +4842,20 @@ void CGameMode::Zc_Spirits2(const unsigned char* data) {
 
   CRagEffect* effect;
   if (actor->GetEffectiveJob(-1) == JT_MONK_B) {
-    if (actor->HasId(EF_CHOOKGI2) || packet->accountId == 0) {
+    if (actor->HasId(EF_CHOOKGI2) || packet->accountId == AID_NONE) {
       return;
     }
 
     effect = actor->LaunchEffect(EF_CHOOKGI2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   } else if (actor->GetEffectiveJob(-1) == JT_GUNSLINGER || actor->GetEffectiveJob(-1) == JT_REBELLION || actor->GetEffectiveJob(-1) == JT_GUNSLINGER_B ||
              actor->GetEffectiveJob(-1) == JT_REBELLION_B || actor->GetEffectiveJob(-1) == JT_NIGHT_WATCH) {
-    if (actor->HasId(EF_CHOOKGI3) || packet->accountId == 0) {
+    if (actor->HasId(EF_CHOOKGI3) || packet->accountId == AID_NONE) {
       return;
     }
 
     effect = actor->LaunchEffect(EF_CHOOKGI3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   } else {
-    if (actor->HasId(EF_CHOOKGI) || packet->accountId == 0) {
+    if (actor->HasId(EF_CHOOKGI) || packet->accountId == AID_NONE) {
       return;
     }
 

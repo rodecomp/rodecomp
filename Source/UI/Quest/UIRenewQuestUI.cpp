@@ -31,10 +31,6 @@
 #include <cstring>
 #include <format>
 
-enum OngoingQuestType : __int64 {
-  ONGOING_QUEST_COOLDOWN = 1,
-};
-
 // GLOBAL: gl_25249
 static bool s_recommendedTabFirstSelect = true;
 

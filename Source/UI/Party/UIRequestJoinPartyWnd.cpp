@@ -80,7 +80,7 @@ void UIRequestJoinPartyWnd::OnCreate(int, int) {
   this->block->SetSize(24, 47);
   this->block->SetImages("유저인터페이스\\uiadventureragency\\btn_block_on.bmp", "유저인터페이스\\uiadventureragency\\btn_block_off.bmp", "");
   this->block->Move(7, 81);
-  this->block->SetChecked(0);
+  this->block->SetChecked(CHECKBOX_UNCHECKED);
   this->block->SetId(ID_CHECK);
   this->AddChild(this->block);
   std::vector<std::string> unused;
@@ -115,16 +115,16 @@ int UIRequestJoinPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     case REQUESTJOIN_BUTTON_ACCEPT:
       g_modeMgr.currentMode->SendMsg(MM_PARTY_REQ_ACK_MASTER_TO_JOIN, this->characterId, 1, reinterpret_cast<std::intptr_t>(&this->accountId), 0);
       g_requestJoinPartyMgr->Advance();
-      this->block->SetChecked(0);
+      this->block->SetChecked(CHECKBOX_UNCHECKED);
       break;
     case REQUESTJOIN_BUTTON_REJECT:
-      if (this->block->geometry.state != 0) {
+      if (this->block->geometry.state != CHECKBOX_UNCHECKED) {
         g_requestJoinPartyMgr->Block(this->accountId);
       }
 
       g_modeMgr.currentMode->SendMsg(MM_PARTY_REQ_ACK_MASTER_TO_JOIN, this->characterId, 0, reinterpret_cast<std::intptr_t>(&this->accountId), 0);
       g_requestJoinPartyMgr->Advance();
-      this->block->SetChecked(0);
+      this->block->SetChecked(CHECKBOX_UNCHECKED);
       break;
     }
 

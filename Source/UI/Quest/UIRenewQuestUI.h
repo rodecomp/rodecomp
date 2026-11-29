@@ -15,6 +15,10 @@ class CUICheckBox;
 class CUIEditBoxEx;
 class CUIStaticText;
 
+enum OngoingQuestType : __int64 {
+  ONGOING_QUEST_COOLDOWN = 1,
+};
+
 enum RenewQuestListType : int {
   RENEW_QUEST_LIST_PROGRESS = 1,
   RENEW_QUEST_LIST_RECOMMENDED = 2,

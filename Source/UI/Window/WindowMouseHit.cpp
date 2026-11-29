@@ -1,5 +1,6 @@
 #include "UI/Window/WindowId.h"
 #include "Client/Session/Session.h"
+#include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Browser/WebBrowser.h"
 #include "Client/Input/Mouse.h"
@@ -257,7 +258,7 @@ int UIWindowMgr::ProcessMouse() {
     const int localX = x - left;
     const int localY = y - top;
 
-    if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == 0)) {
+    if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == MT_LOGIN)) {
       this->inputWindow->OnLBtnDown(localX, localY);
       this->inputWindow->OnLBtnDblClk(localX, localY);
     }
@@ -304,7 +305,7 @@ int UIWindowMgr::ProcessMouse() {
       int top;
       WindowScreenPosition(window, left, top);
 
-      if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == 0)) {
+      if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == MT_LOGIN)) {
         window->OnLBtnDblClk(x - left, y - top);
       }
 

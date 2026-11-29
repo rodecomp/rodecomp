@@ -2394,7 +2394,7 @@ void UINavigationV4Wnd::DrawMapTexture(int x, int y, int size) {
 // OFFSET: 0x005C45D0
 // FUNCTION: fn_03568
 bool UINavigationV4Wnd::IsListShown() const {
-  return this->minimizeCheck->geometry.state != 0;
+  return this->minimizeCheck->geometry.state != CHECKBOX_UNCHECKED;
 }
 
 // OFFSET: 0x005C4690
@@ -2716,7 +2716,7 @@ void UINavigationV4Wnd::OnCreate(int, int) {
   this->minimizeCheck = new UICheckBox();
   this->minimizeCheck->SetSize(110, 12);
   this->minimizeCheck->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "Minimize");
-  this->minimizeCheck->SetChecked(0);
+  this->minimizeCheck->SetChecked(CHECKBOX_UNCHECKED);
   this->minimizeCheck->SetTooltip(LookupMessage(MSI_NAVIGATION_MINI));
   this->AddChild(this->minimizeCheck);
 

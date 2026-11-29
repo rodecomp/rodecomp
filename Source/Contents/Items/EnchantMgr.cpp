@@ -656,7 +656,7 @@ void CEnchantMgr::AddPerfectEnchant(uint64_t group, uint32_t optionKey, const st
 void CEnchantMgr::AddPerfectUpgradeEnchant(uint64_t group, uint32_t optionKey, const std::string& baseItemName, const std::string& itemName,
                                            uint64_t cost, const std::map<std::string, int>& materials) {
   int baseItemId = ItemDbToIdMgr()->GetItemID(baseItemName);
-  if (baseItemId == 0) {
+  if (baseItemId == ITEMID_NONE) {
     return;
   }
 
