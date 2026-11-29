@@ -376,6 +376,16 @@ int UICostumeChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
   return 0;
 }
 
+// INLINED
+__forceinline static void CopyFavoriteStyles(UIStylingShopWnd* shop, UIDisplayCharacter* display) {
+  for (std::map<UIWindow*, UIStylingshopTabParentWnd*>::iterator it = shop->m_tabs.begin(); it != shop->m_tabs.end(); ++it) {
+    if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE && it->second->geometry.visible == 1) {
+      shop->m_preview->CopyStyle(display);
+      shop->SendMsg(nullptr, UM_COMMAND, ID_BASE, 0, 0, 0);
+    }
+  }
+}
+
 // OFFSET: 0x0082D980
 // FUNCTION: fn_10372
 int UIMyStyleWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
@@ -387,12 +397,7 @@ int UIMyStyleWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     UIStylingShopWnd* shop = static_cast<UIStylingShopWnd*>(g_windowMgr.LookupWindow(WID_STYLINGSHOPWND));
     if (this->m_slots[this->m_selectedSlot]) {
       UIDisplayCharacter* display = this->m_slots[this->m_selectedSlot]->m_display;
-      for (std::map<UIWindow*, UIStylingshopTabParentWnd*>::iterator it = shop->m_tabs.begin(); it != shop->m_tabs.end(); ++it) {
-        if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE && it->second->geometry.visible == 1) {
-          shop->m_preview->CopyStyle(display);
-          shop->SendMsg(nullptr, UM_COMMAND, ID_BASE, 0, 0, 0);
-        }
-      }
+      CopyFavoriteStyles(shop, display);
       shop->Invalidate();
     }
   } else {
