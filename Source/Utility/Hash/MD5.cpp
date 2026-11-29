@@ -254,11 +254,12 @@ unsigned int MD5::HashBuffer(const unsigned char* input, unsigned int length) {
 // OFFSET: 0x00402640
 // FUNCTION: fn_00130
 unsigned int MD5::HashString(const char* text) {
-  unsigned char digest[16] = {0};
+  DigestStorage digest;
+  digest.b5 = digest.b4 = digest.b3 = digest.b2 = digest.b1 = digest.b0 = 0;
   const unsigned int length = static_cast<unsigned int>(std::strlen(text));
 
-  DigestBuffer(reinterpret_cast<const unsigned char*>(text), length, digest);
-  return FoldDigest(digest);
+  DigestBuffer(reinterpret_cast<const unsigned char*>(text), length, reinterpret_cast<unsigned char*>(&digest));
+  return FoldDigest(reinterpret_cast<const unsigned char*>(&digest));
 }
 
 // OFFSET: 0x00402710
