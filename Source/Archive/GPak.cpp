@@ -1680,7 +1680,8 @@ bool PakAuxiliary::Extract(
   }
 
   if (header.compression == static_cast<std::uint8_t>(RevealConstant<1, 0x817B6EC5, 0x077B8495>())) {
-    if (utility::DecompressZlib(work, output, outputSize) < 0) {
+    const std::span<std::uint8_t> destination(static_cast<std::uint8_t*>(output), outputSize);
+    if (utility::DecompressZlib(std::span<const std::uint8_t>(work), destination) < 0) {
       return false;
     }
   } else if (header.compression == static_cast<std::uint8_t>(RevealConstant<2, 0x568000F0, 0x7F8F35D2>())) {

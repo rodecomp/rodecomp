@@ -7,7 +7,7 @@
 namespace utility {
 
   int DecompressLz4(std::span<const std::uint8_t> input, void* output, std::uint32_t outputSize);
-  int DecompressZlib(std::span<const std::uint8_t> input, void* output, std::uint32_t outputSize);
+  int DecompressZlib(std::span<const std::uint8_t> input, std::span<std::uint8_t> output);
 
 }
 
