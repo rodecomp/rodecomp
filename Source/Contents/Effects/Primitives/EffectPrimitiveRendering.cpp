@@ -6759,12 +6759,17 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     } else if (vec1.y <= 0.0f) {
-      if (slot.flag1[0] == GROUND_FOG_DOUBLE_WHITE) {
-        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (slot.flag1[0] == GROUND_FOG_DOUBLE_BLUE) {
-        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      const char mode = slot.flag1[0];
+      if (mode == GROUND_FOG_DOUBLE_WHITE || mode == GROUND_FOG_DOUBLE_BLUE) {
+        unsigned char brightness;
+        if (mode == GROUND_FOG_DOUBLE_WHITE) {
+          this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          brightness = 255;
+        } else {
+          this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          brightness = 80;
+        }
+        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, brightness, brightness, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (slot.flag1[0] == GROUND_FOG_YELLOW_GHOST) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 55, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (slot.flag1[0] == GROUND_FOG_WHITE || slot.flag1[0] == GROUND_FOG_RISING_WHITE) {
