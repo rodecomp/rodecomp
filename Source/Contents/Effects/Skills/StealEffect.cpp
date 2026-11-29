@@ -168,23 +168,26 @@ __declspec(noinline) void CSteal::UpdateParticle(CSpriteParticle* particle) {
   const float scale = particle->scale;
   const float scaleStep = particle->animationParameters[4];
   const vector3d origin = this->positionVector;
+  float x = particle->velocity.x;
+  float y = particle->velocity.y;
   const int index = particle->columnIndex;
-  const float velocityX = particle->velocity.x;
-  const float velocityY = particle->velocity.y;
-  const float velocityZ = particle->velocity.z;
+  float z = particle->velocity.z;
   float lift = particle->animationParameters[2] + particle->animationParameters[3];
   const float distance = std::max(particle->animationParameter + particle->frameDelay, 0.0f);
 
   matrix rotation;
   rotation.MakeYRotation(GetRadian(static_cast<int>(particle->animationParameters[0])));
 
-  this->offsets[index].x = 0.0f * rotation.values[3] + 0.0f * rotation.values[0] + distance * rotation.values[6] + rotation.values[9] + this->offsets[index].x;
-  this->offsets[index].y = lift + this->offsets[index].y;
-  this->offsets[index].z = 0.0f * rotation.values[5] + 0.0f * rotation.values[2] + distance * rotation.values[8] + rotation.values[11] + this->offsets[index].z;
+  EffectPoint& offset = this->offsets[index];
+  const float moveX = 0.0f * rotation.values[3] + 0.0f * rotation.values[0] + distance * rotation.values[6] + rotation.values[9];
+  const float moveZ = 0.0f * rotation.values[5] + 0.0f * rotation.values[2] + distance * rotation.values[8] + rotation.values[11];
+  this->offsets[index].y += lift;
+  offset.z += moveZ;
+  offset.x += moveX;
 
-  const float x = velocityX + origin.x + this->offsets[index].x;
-  const float y = velocityY + origin.y + this->offsets[index].y;
-  const float z = velocityZ + origin.z + this->offsets[index].z;
+  x = x + origin.x + offset.x;
+  y = y + origin.y + offset.y;
+  z = z + origin.z + offset.z;
   const float newScale = scaleStep + scale;
 
   if (lift > 0.0f) {
