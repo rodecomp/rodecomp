@@ -256,7 +256,7 @@ int CChangeMaterialMgr::LuaInsertRecipe(lua_State* L) {
     {
       lua_pushinteger(L, 1);
       lua_gettable(L, -2);
-      double itemId = lua_tonumber(L, -1);
+      const int itemId = static_cast<int>(lua_tonumber(L, -1));
       lua_pop(L, 1);
 
       lua_pushinteger(L, 2);
@@ -266,7 +266,7 @@ int CChangeMaterialMgr::LuaInsertRecipe(lua_State* L) {
 
       lua_pushinteger(L, 3);
       lua_gettable(L, -2);
-      double count = lua_tonumber(L, -1);
+      const int count = static_cast<int>(lua_tonumber(L, -1));
       lua_pop(L, 1);
 
       lua_pushinteger(L, 4);
@@ -275,7 +275,7 @@ int CChangeMaterialMgr::LuaInsertRecipe(lua_State* L) {
       lua_pop(L, 1);
       lua_pop(L, 1);
 
-      ChangeMaterialProduct product(static_cast<int>(itemId), static_cast<int>(count), rate);
+      ChangeMaterialProduct product(itemId, count, rate);
       products.push_back(product);
     }
 
