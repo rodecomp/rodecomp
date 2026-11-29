@@ -6095,6 +6095,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRecordQuads(matrix& wtm) {
 __declspec(safebuffers) void CEffectPrim::RenderRecordRings(matrix& wtm) {
   float innerSize;
   float temp;
+  float i;
   float uInc = 0.0f;
   int rpCnt = 0;
   float cs1;
@@ -6109,9 +6110,10 @@ __declspec(safebuffers) void CEffectPrim::RenderRecordRings(matrix& wtm) {
   temp = g_fullCircleAngle - this->state.arcAngle;
 
   for (int j = 0; j < this->state.numSegment; ++j) {
+    i = 0.0f;
     innerSize = this->state.records[j].radius - this->state.size;
 
-    for (float i = 0.0f; i <= temp; i += this->state.arcAngle) {
+    for (; i <= temp; i += this->state.arcAngle) {
       cs1 = g_cosTable[static_cast<int>(i)];
       sn1 = g_sinTable[static_cast<int>(i)];
       cs2 = g_cosTable[static_cast<int>(i + this->state.arcAngle)];
