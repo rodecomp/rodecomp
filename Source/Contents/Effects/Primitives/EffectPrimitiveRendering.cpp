@@ -6541,8 +6541,8 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     vec3.Set(rx * g_cosTable[225], 0.0f, rx * g_sinTable[225]);
     vec4.Set(rx * g_cosTable[315], 0.0f, rx * g_sinTable[315]);
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-    const vector3d corners[3] = {vec2, vec3, vec4};
     const vector3d first{vec1.x, vec1.y, vec1.z};
+    const vector3d corners[3] = {vec2, vec3, vec4};
     const auto translate = [&](vector3d origin) {
       vec1.Set(origin.x + first.x, origin.y + first.y, origin.z + first.z);
       vec2.Set(origin.x + corners[0].x, origin.y + corners[0].y, origin.z + corners[0].z);
