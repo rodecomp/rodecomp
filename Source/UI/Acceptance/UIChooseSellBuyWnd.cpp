@@ -7362,33 +7362,34 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
   const CSession& lists = g_session;
   int top = this->m_listTop;
   if (x < 252) {
-    std::list<ITEM_INFO>::iterator it = this->items.begin();
+    int index = 0;
     for (int row = 0; row < 4; ++row) {
       if (y >= top && y <= top + this->m_rowHeight) {
+        index = row + (this->m_page - 1) * 8;
         int count = lists.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           count = static_cast<int>(this->items.size());
         }
-        int index = row + (this->m_page - 1) * 8;
         if (count <= index) {
           return ITEM_INFO(0);
         }
         this->m_selected = row;
-        for (int step = 0; step < index; ++step) {
-          ++it;
-        }
         break;
       }
       top += this->m_rowHeight;
+    }
+    std::list<ITEM_INFO>::iterator it = this->items.begin();
+    for (int step = 0; step < index; ++step) {
+      ++it;
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
   }
 
   if (x < 444) {
-    std::list<ITEM_INFO>::iterator it = this->items.begin();
+    int index = 0;
     for (int row = 0; row < 4; ++row) {
       if (y >= top && y <= top + this->m_rowHeight) {
-        int index = this->m_page * 8 - 4 + row;
+        index = this->m_page * 8 - 4 + row;
         int count = lists.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           count = static_cast<int>(this->items.size());
@@ -7397,12 +7398,13 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
           return ITEM_INFO(0);
         }
         this->m_selected = row + 4;
-        for (int step = 0; step < index; ++step) {
-          ++it;
-        }
         break;
       }
       top += this->m_rowHeight;
+    }
+    std::list<ITEM_INFO>::iterator it = this->items.begin();
+    for (int step = 0; step < index; ++step) {
+      ++it;
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
   }
