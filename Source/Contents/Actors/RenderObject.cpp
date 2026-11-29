@@ -861,7 +861,7 @@ void CGameActor::SetGuildInfo(int guildId, int version) {
   }
 
   this->guildId = guildId;
-  if (this->GetEffectiveJob(-1) != 20269) {
+  if (this->GetEffectiveJob(-1) != JT_GUILD_SKILL_FLAG) {
     if (this->GetEffectiveJob(-1) != JT_GUILD_FLAG && version <= 0) {
       return;
     }

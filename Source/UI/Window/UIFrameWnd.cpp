@@ -281,7 +281,7 @@ std::vector<unsigned char> UIFrameWnd::GetReplayData() {
 // OFFSET: 0x005C44F0
 // FUNCTION: fn_03562
 int UIFrameWnd::GetWindowType() {
-  return 1;
+  return WINDOW_TYPE_FRAME;
 }
 
 // OFFSET: 0x008CEF10

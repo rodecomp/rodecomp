@@ -9101,7 +9101,7 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
     if (g_session.IsMonsterActor(actor) == 1) {
       UINameBalloonText* balloon = itemBalloon;
       unsigned char monsterType;
-      if (actor->GetEffectiveJob(-1) == 20269) {
+      if (actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG) {
         monsterType = MONSTER_BALLOON_NO_ICON;
       } else {
         monsterType = actor->hpGaugeFlags;

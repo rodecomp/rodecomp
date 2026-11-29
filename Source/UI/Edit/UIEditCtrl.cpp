@@ -418,7 +418,7 @@ int UIEditCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 // OFFSET: 0x005C44E0
 // FUNCTION: fn_03561
 int UIEditCtrl::GetWindowType() {
-  return 2;
+  return WINDOW_TYPE_EDIT;
 }
 
 // OFFSET: 0x008680D0

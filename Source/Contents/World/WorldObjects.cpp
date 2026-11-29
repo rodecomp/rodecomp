@@ -473,7 +473,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
 
   if (g_session.IsMonsterActor(actor) == 1) {
     this->nameBalloon->SetName(
-      card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == 20269 ? 0 : actor->hpGaugeFlags
+      card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? 0 : actor->hpGaugeFlags
     );
   } else if (actor->objectType == NPC_PET_TYPE || actor->objectType == NPC_HO_TYPE) {
     CActorNameCard masked = card;

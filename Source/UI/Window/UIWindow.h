@@ -37,6 +37,12 @@ enum WindowVisibility : int {
   WINDOW_VISIBLE = 1,
 };
 
+enum WindowType : int {
+  WINDOW_TYPE_BASIC = 0,
+  WINDOW_TYPE_FRAME = 1,
+  WINDOW_TYPE_EDIT = 2,
+};
+
 class UIWindow : public UIRPData {
   friend class UIWindowMgr;
   friend class CUIDropDownBox;

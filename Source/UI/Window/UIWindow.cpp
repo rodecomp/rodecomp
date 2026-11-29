@@ -718,7 +718,7 @@ std::vector<unsigned char> UIWindow::GetReplayData() {
 // OFFSET: 0x005C4500
 // FUNCTION: fn_03563
 int UIWindow::GetWindowType() {
-  return 0;
+  return WINDOW_TYPE_BASIC;
 }
 
 // OFFSET: 0x005C7250
@@ -2163,7 +2163,7 @@ int UIWindow::RestoreEditTexts(const unsigned char* data) {
   std::memset(text, 0, sizeof(text));
 
   for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != end; ++it) {
-    if ((*it)->GetWindowType() != 2) {
+    if ((*it)->GetWindowType() != WINDOW_TYPE_EDIT) {
       continue;
     }
 
@@ -2595,7 +2595,7 @@ int UIWindow::RecordEditTexts() {
   int count = 0;
   const std::list<UIWindow*>::iterator end = this->m_children.end();
   for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != end; ++it) {
-    if ((*it)->GetWindowType() == 2) {
+    if ((*it)->GetWindowType() == WINDOW_TYPE_EDIT) {
       ++count;
     }
   }
@@ -2607,7 +2607,7 @@ int UIWindow::RecordEditTexts() {
   }
 
   for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != end; ++it) {
-    if ((*it)->GetWindowType() != 2) {
+    if ((*it)->GetWindowType() != WINDOW_TYPE_EDIT) {
       continue;
     }
 
