@@ -27,7 +27,8 @@
 #define hasjumps(e)	((e)->t != (e)->f)
 
 
-static int isnumeral(expdesc *e) {
+// INLINED
+static __forceinline int isnumeral(expdesc *e) {
   return (e->k == VKNUM && e->t == NO_JUMP && e->f == NO_JUMP);
 }
 
@@ -238,7 +239,8 @@ void luaK_reserveregs (FuncState *fs, int n) {
 }
 
 
-static void freereg (FuncState *fs, int reg) {
+// INLINED
+static __forceinline void freereg (FuncState *fs, int reg) {
   if (!ISK(reg) && reg >= fs->nactvar) {
     fs->freereg--;
     lua_assert(reg == fs->freereg);
@@ -763,6 +765,18 @@ __declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc 
 }
 
 #pragma optimize("s", on)
+// INLINED
+static __forceinline void codearith_unm (FuncState *fs, expdesc *e) {
+  if (isnumeral(e) && !luai_numisnan(luai_numunm(e->u.nval))) {
+    e->u.nval = luai_numunm(e->u.nval);
+    return;
+  }
+  int o1 = luaK_exp2RK(fs, e);
+  freeexp(fs, e);
+  e->u.s.info = luaK_codeABC(fs, OP_UNM, 0, o1, 0);
+  e->k = VRELOCABLE;
+}
+
 // OFFSET: 0x00528D10
 // FUNCTION: fn_01310
 void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
@@ -772,7 +786,7 @@ void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
     case OPR_MINUS: {
       if (!isnumeral(e))
         luaK_exp2anyreg(fs, e);  /* cannot operate on non-numeric constants */
-      codearith(fs, OP_UNM, e, &e2);
+      codearith_unm(fs, e);
       break;
     }
     case OPR_NOT: codenot(fs, e); break;
