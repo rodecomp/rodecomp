@@ -1,4 +1,3 @@
-#define RAGNAROK_INLINE_ITEM_DESC_COPY
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/ItemFilterEnums.h"
 #include "UI/Edit/ItemDropCountMode.h"
@@ -27,7 +26,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "Resource/Bitmap/BitmapImage.h"
 #include "Resource/Bitmap/BitmapResource.h"
-#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "Utility/Text/FormatString.h"
@@ -1329,7 +1328,7 @@ bool UIEditCtrl::DecodeItemLink(const std::vector<int>& values, ITEM_INFO& item)
     return false;
   }
 
-  ITEM_DESC description = FindItemDescription(values[2]);
+  ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(values[2]));
   item.SetName(description.identifiedName);
   std::string name(description.identifiedName);
   LowercaseText(name);

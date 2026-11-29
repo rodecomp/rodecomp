@@ -1,5 +1,4 @@
-#define RAGNAROK_INLINE_ITEM_DESC_COPY
-#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemLink.h"
 #include "Network/TextEncoding.h"
@@ -211,7 +210,7 @@ bool UIChatHisBox::ItemFromLinkFields(const std::vector<std::int32_t>& fields, I
     return false;
   }
 
-  ITEM_DESC description = FindItemDescription(fields[2]);
+  ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(fields[2]));
   item.SetName(description.identifiedName);
   std::string name = description.identifiedName;
   LowercaseText(name);

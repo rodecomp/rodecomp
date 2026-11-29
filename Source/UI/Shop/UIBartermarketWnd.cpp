@@ -1,4 +1,3 @@
-#define RAGNAROK_INLINE_ITEM_DESC_COPY
 #include "UI/Shop/UIBartermarketWnd.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
@@ -11,7 +10,7 @@
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemType.h"
 #include "Contents/Tables/MessageTable.h"
@@ -1126,7 +1125,7 @@ void UIPurchaseButton::OnMouseHover(int x, int y) {
   int count = 0;
   for (std::map<int, int>::iterator it = totals.begin(); it != totals.end();) {
     const int amount = it->second;
-    ITEM_DESC description = FindItemDescription(it->first);
+    ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(it->first));
     ++it;
     ++count;
     if (count == 30) {
@@ -1171,7 +1170,7 @@ void UIExpandedBarterPurchaseButton::OnMouseHover(int x, int y) {
   std::vector<BarterChunk16> chunks = *g_expandedBarterMarketItemMgr->GetChunks();
   int index = 0;
   for (std::vector<BarterChunk16>::iterator chunk = chunks.begin(); chunk != chunks.end(); ++chunk, ++index) {
-    ITEM_DESC description = FindItemDescription(chunk->field_0);
+    ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(chunk->field_0));
     const char* name = description.identifiedName;
     if (index == 30) {
       text += "...";

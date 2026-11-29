@@ -51,7 +51,7 @@
 #include "Contents/Skills/ClientSkills.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Tables/ForbiddenWords.h"
-#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
@@ -13209,7 +13209,7 @@ void CGameMode::ReceiveEquipItemResult(const unsigned char* packet) {
 
   ITEM_INFO item = g_session.FindItemByIdentity(p->index, p->position);
   item.identity[3] = p->position;
-  ITEM_DESC description = FindItemDescription(std::atoi(item.itemId.c_str()));
+  ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(std::atoi(item.itemId.c_str())));
   item.sprite = description.viewId;
   if (g_session.IsCostumeLocation(p->position)) {
     g_session.EquipSwapEquipmentItem(item);

@@ -1,7 +1,5 @@
 #pragma once
 
-#define RAGNAROK_INLINE_ITEM_DESC_COPY
-
 #include <vector>
 
 #include "UI/Window/WindowId.h"
@@ -176,6 +174,7 @@
 #include <new>
 
 extern template std::vector<int>::vector(const std::vector<int>&);
+extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 
 template __declspec(noinline) decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
 template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;

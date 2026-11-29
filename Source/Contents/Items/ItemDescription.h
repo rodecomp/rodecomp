@@ -10,13 +10,12 @@ struct ITEM_INFO;
 class ITEM_DESC {
 public:
   ITEM_DESC();
-#ifdef RAGNAROK_INLINE_ITEM_DESC_COPY
-  ITEM_DESC(const ITEM_DESC& other) = default;
-#else
   ITEM_DESC(const ITEM_DESC& other);
-#endif
   virtual ~ITEM_DESC();
   ITEM_DESC& operator=(const ITEM_DESC& other);
+
+  enum InlineCopyTag { InlineCopy };
+  ITEM_DESC(InlineCopyTag, const ITEM_DESC& other);
 
   /* 0004 */ const char* identifiedName;
   /* 0008 */ const char* identifiedResource;
@@ -29,10 +28,6 @@ public:
   /* 0034 */ std::vector<int> descriptionValues;
   /* 0040 */ int viewId;
 };
-
-#ifdef RAGNAROK_INLINE_ITEM_DESC_COPY
-template __declspec(noinline) std::vector<const char*>::vector(const std::vector<const char*>&);
-#endif
 
 // OFFSET: 0x006D3610
 // FUNCTION: fn_06541
