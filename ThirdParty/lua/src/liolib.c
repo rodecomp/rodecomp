@@ -302,7 +302,8 @@ static int read_number (lua_State *L, FILE *f) {
     lua_pushnumber(L, d);
     return 1;
   }
-  else return 0;  /* read fails */
+  lua_pushnil(L);
+  return 0;
 }
 
 
