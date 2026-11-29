@@ -1991,7 +1991,7 @@ void CGameMode::ReceiveRuneRewardPacket(const unsigned char* packet) {
   case RUNE_DECOMPOSE_SUCCESS: {
     CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNE_BROKEN, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     const vector3d offset = {598.0f, 219.0f, 0.0f};
-    effect->SetWindowOffset(offset, 1, 361);
+    effect->SetWindowOffset(offset, 1, WID_RUNESYSTEMWND);
     if (UIWindow* window = g_windowMgr.LookupWindow(WID_RUNESYSTEMWND)) {
       window->SendMsg(window, UM_REFRESH, 0, 0, 0, 0);
     }
@@ -2231,13 +2231,13 @@ void CGameMode::ReceiveRuneGradeResult(int result, int tagId, int type, std::int
     const int state = g_runeSystemMgr->SetRuneGrade(tagId, type, id, grade, gradeLevel);
     if (state == RUNE_GRADE_UPDATE_GRADE_INCREASED) {
       effect = SpawnRuneGradeEffect(g_effectMgr, EF_RUNESET_UPGRADE_SUCCESS);
-      effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, 361);
+      effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
     } else if (state == RUNE_GRADE_UPDATE_LEVEL_INCREASED) {
       effect = SpawnRuneGradeEffect(g_effectMgr, EF_RUNESET_UPGRADE_FAIL);
-      effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, 361);
+      effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
     } else {
       effect = SpawnRuneGradeEffect(g_effectMgr, type != 0 ? EF_RUNE_ACTIVE_FINISH : EF_RUNESET_ACTIVE);
-      effect->SetWindowOffset(type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f}, 1, 361);
+      effect->SetWindowOffset(type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
     }
 
     if (RuneSetData* runeSet = g_runeSystemMgr->GetCurRuneSet()) {
@@ -2369,7 +2369,7 @@ void CGameMode::ReceiveServiceRequest(unsigned char type, int value) {
   case SERVICE_WINDOW_STYLING:
   case SERVICE_WINDOW_CAPTCHA_REGISTRATION:
   case SERVICE_WINDOW_MACRO_REPORT:
-  case 4:
+  case SERVICE_WINDOW_UNKNOWN_4:
     this->OpenServiceWindow(type);
     break;
   case OUT_UI_TIP:

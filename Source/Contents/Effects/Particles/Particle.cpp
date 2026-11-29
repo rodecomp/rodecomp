@@ -570,9 +570,9 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
   if (this->m_attachToWindow == true) {
     switch (this->m_windowId) {
     case WID_RUNESYSTEMWND:
-    case 10022:
-    case 10023:
-    case 10026:
+    case WID_UNKNOWN_10022:
+    case WID_UNKNOWN_10023:
+    case WID_UNKNOWN_10026:
       scale = 1.0f;
       break;
     }
