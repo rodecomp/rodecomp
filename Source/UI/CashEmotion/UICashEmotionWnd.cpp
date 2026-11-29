@@ -1198,19 +1198,17 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         return 0;
       }
 
-      CSkillInfo* skill;
+      bool enough;
       if (g_session.IsDoramJob(g_session.GetDisplayJob())) {
-        skill = g_session.m_skillBundle.Find(SU_BASIC_SKILL);
-        if (!skill || skill->level <= 0) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
-          return 0;
-        }
+        CSkillInfo* skill = g_session.m_skillBundle.Find(SU_BASIC_SKILL);
+        enough = skill && skill->level > 0;
       } else {
-        skill = g_session.m_skillBundle.Find(NV_BASIC);
-        if (!skill || skill->level <= 1) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
-          return 0;
-        }
+        CSkillInfo* skill = g_session.m_skillBundle.Find(NV_BASIC);
+        enough = skill && skill->level > 1;
+      }
+      if (!enough) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
+        return 0;
       }
 
       const int price = g_cashEmotionMgr->GetPackPrice(packId);
