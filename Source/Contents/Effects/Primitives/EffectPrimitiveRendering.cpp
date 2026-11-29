@@ -3718,72 +3718,131 @@ void CEffectPrim::RenderFanBeam(matrix& wtm) {
   ZeroVector3d vec3;
   ZeroVector3d vec4;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  float cs1;
+  float sn1;
+  float dist;
+  int angle;
 
+  for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
 
-    float mode = this->state.slots[ec].height[4];
-    float length = this->state.slots[ec].distance;
-    float lift = this->state.slots[ec].height[0];
-    float rotCos = g_cosTable[this->state.slots[ec].rotStart];
-    float rotSin = g_sinTable[this->state.slots[ec].rotStart];
-    vec3 = {0.0f, lift, 0.0f};
-    vec4 = {0.0f, lift, 0.0f};
+    vec3.x = 0.0f;
+    vec3.z = 0.0f;
+    vec3.y = this->state.slots[ec].height[0];
 
-    int left = this->state.slots[ec].riseAngle - (mode == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW) ? 1 : 2);
-    if (left < 0) {
-      left += 360;
-    }
-    vec1 = {rotCos * (length * g_cosTable[left]), rotSin * (length * g_cosTable[left]) + lift, length * g_sinTable[left]};
-    int right = this->state.slots[ec].riseAngle + (mode == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW) ? 1 : 2);
-    if (right >= 360) {
-      right -= 360;
-    }
-    vec2 = {length * g_cosTable[right] * rotCos, length * g_cosTable[right] * rotSin + lift, length * g_sinTable[right]};
+    vec4.x = 0.0f;
+    vec4.z = 0.0f;
+    vec4.y = this->state.slots[ec].height[0];
 
-    if (mode == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
+    if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
+      angle = this->state.slots[ec].riseAngle - 1;
+    } else {
+      angle = this->state.slots[ec].riseAngle - 2;
+    }
+    if (angle < 0) {
+      angle += 360;
+    }
+    cs1 = g_cosTable[angle];
+    sn1 = g_sinTable[angle];
+    vec1.x = cs1 * this->state.slots[ec].distance;
+    vec1.z = sn1 * this->state.slots[ec].distance;
+    dist = vec1.x;
+    cs1 = g_cosTable[this->state.slots[ec].rotStart];
+    sn1 = g_sinTable[this->state.slots[ec].rotStart];
+    vec1.x = cs1 * dist;
+    vec1.y = sn1 * dist;
+    vec1.y += this->state.slots[ec].height[0];
+
+    if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
+      angle = this->state.slots[ec].riseAngle + 1;
+    } else {
+      angle = this->state.slots[ec].riseAngle + 2;
+    }
+    if (angle >= 360) {
+      angle -= 360;
+    }
+    cs1 = g_cosTable[angle];
+    sn1 = g_sinTable[angle];
+    vec2.x = cs1 * this->state.slots[ec].distance;
+    vec2.z = sn1 * this->state.slots[ec].distance;
+    dist = vec2.x;
+    cs1 = g_cosTable[this->state.slots[ec].rotStart];
+    sn1 = g_sinTable[this->state.slots[ec].rotStart];
+    vec2.x = cs1 * dist;
+    vec2.y = sn1 * dist;
+    vec2.y += this->state.slots[ec].height[0];
+
+    if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_WHITE)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_WHITE)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_BLUE_WITH_ALPHA_BLENDED_YELLOW)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_BLUE_WITH_ALPHA_BLENDED_YELLOW)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_GRAY_WITH_ALPHA_BLENDED_WHITE)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_GRAY_WITH_ALPHA_BLENDED_WHITE)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_FOREGROUND_BLUE)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_FOREGROUND_BLUE)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     } else {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
-    lift = this->state.slots[ec].height[0];
-    mode = this->state.slots[ec].height[4];
-    length = this->state.slots[ec].distance;
-    rotCos = g_cosTable[this->state.slots[ec].rotStart];
-    rotSin = g_sinTable[this->state.slots[ec].rotStart];
-    vec3 = {0.0f, lift, 0.0f};
-    vec4 = {0.0f, lift, 0.0f};
-    left = this->state.slots[ec].riseAngle - (mode == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW) ? 2 : 5);
-    if (left < 0) {
-      left += 360;
-    }
-    vec1 = {rotCos * (length * g_cosTable[left]), rotSin * (length * g_cosTable[left]) + lift, length * g_sinTable[left]};
-    right = this->state.slots[ec].riseAngle + (mode == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW) ? 2 : 5);
-    if (right >= 360) {
-      right -= 360;
-    }
-    vec2 = {length * g_cosTable[right] * rotCos, length * g_cosTable[right] * rotSin + lift, length * g_sinTable[right]};
+    vec3.x = 0.0f;
+    vec3.z = 0.0f;
+    vec3.y = this->state.slots[ec].height[0];
 
-    if (mode == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
+    vec4.x = 0.0f;
+    vec4.z = 0.0f;
+    vec4.y = this->state.slots[ec].height[0];
+
+    if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
+      angle = this->state.slots[ec].riseAngle - 2;
+    } else {
+      angle = this->state.slots[ec].riseAngle - 5;
+    }
+    if (angle < 0) {
+      angle += 360;
+    }
+    cs1 = g_cosTable[angle];
+    sn1 = g_sinTable[angle];
+    vec1.x = cs1 * this->state.slots[ec].distance;
+    vec1.z = sn1 * this->state.slots[ec].distance;
+    dist = vec1.x;
+    cs1 = g_cosTable[this->state.slots[ec].rotStart];
+    sn1 = g_sinTable[this->state.slots[ec].rotStart];
+    vec1.x = cs1 * dist;
+    vec1.y = sn1 * dist;
+    vec1.y += this->state.slots[ec].height[0];
+
+    if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
+      angle = this->state.slots[ec].riseAngle + 2;
+    } else {
+      angle = this->state.slots[ec].riseAngle + 5;
+    }
+    if (angle >= 360) {
+      angle -= 360;
+    }
+    cs1 = g_cosTable[angle];
+    sn1 = g_sinTable[angle];
+    vec2.x = cs1 * this->state.slots[ec].distance;
+    vec2.z = sn1 * this->state.slots[ec].distance;
+    dist = vec2.x;
+    cs1 = g_cosTable[this->state.slots[ec].rotStart];
+    sn1 = g_sinTable[this->state.slots[ec].rotStart];
+    vec2.x = cs1 * dist;
+    vec2.y = sn1 * dist;
+    vec2.y += this->state.slots[ec].height[0];
+
+    if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_WHITE)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_WHITE)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_BLUE_WITH_ALPHA_BLENDED_YELLOW)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_BLUE_WITH_ALPHA_BLENDED_YELLOW)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 250, 250, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_GRAY_WITH_ALPHA_BLENDED_WHITE)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_GRAY_WITH_ALPHA_BLENDED_WHITE)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    } else if (mode == static_cast<float>(FAN_BEAM_FOREGROUND_BLUE)) {
+    } else if (this->state.slots[ec].height[4] == static_cast<float>(FAN_BEAM_FOREGROUND_BLUE)) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     } else {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
