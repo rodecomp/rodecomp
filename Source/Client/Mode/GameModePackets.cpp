@@ -15509,10 +15509,10 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
   entry.headDirection = packet->headDir;
   entry.guildId = packet->guildId;
   entry.honor = packet->honor;
-  entry.virtue = packet->virtue;
   entry.shield = static_cast<int>(weapon >> 32);
-  entry.guildVersion = packet->guildVersion;
   entry.aid = packet->aid;
+  entry.guildVersion = packet->guildVersion;
+  entry.virtue = packet->virtue;
   if (packet->objectType == PC_TYPE) {
     entry.state = 0;
   } else {
