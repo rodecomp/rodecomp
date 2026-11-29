@@ -5623,54 +5623,67 @@ void CEffectPrim::RenderSaintWing(matrix& wtm) {
     }
 
     for (int i = 0; i < 10; ++i) {
-      const float rx = this->state.slots[ec].distance;
+      float rx = this->state.slots[ec].distance;
       int angle = this->state.slots[ec].rotStart - 65;
-
       if (angle >= 360) {
         angle -= 360;
       }
-
       if (angle < 0) {
         angle += 360;
       }
 
-      SetVector(vec1, rx * g_cosTable[angle], this->state.slots[ec].height[0], rx * g_sinTable[angle]);
-      int angle2 = this->state.slots[ec].rotStart + 65;
+      float cs1 = g_cosTable[angle];
+      float sn1 = g_sinTable[angle];
+      vec1.x = rx * cs1;
+      vec1.z = rx * sn1;
+      vec1.y = this->state.slots[ec].height[0];
 
+      int angle2 = this->state.slots[ec].rotStart + 65;
       if (angle2 >= 360) {
         angle2 -= 360;
       }
-
       if (angle2 < 0) {
         angle2 += 360;
       }
 
-      SetVector(vec4, rx * g_cosTable[angle2], this->state.slots[ec].height[0], rx * g_sinTable[angle2]);
-      const float rz = i < 5 ? this->state.slots[ec].maxHeight : g_sinTable[this->state.slots[ec].riseAngle] * 0.5f + 0.5f + this->state.slots[ec].maxHeight;
+      const float cs2 = g_cosTable[angle2];
+      const float sn2 = g_sinTable[angle2];
+      vec4.x = rx * cs2;
+      vec4.z = rx * sn2;
+      vec4.y = this->state.slots[ec].height[0];
+
+      float rz;
+      if (i < 5) {
+        rz = this->state.slots[ec].maxHeight;
+      } else {
+        rz = this->state.slots[ec].maxHeight + (0.5f * g_sinTable[this->state.slots[ec].riseAngle] + 0.5f);
+      }
 
       angle = this->state.slots[ec].rotStart;
-
       if (angle >= 360) {
         angle -= 360;
       }
-
       if (angle < 0) {
         angle += 360;
       }
 
-      const float sn1 = g_sinTable[angle];
-      const float cs1 = g_cosTable[angle];
-      int add = i / 5 * 45 + i % 5 * 3;
+      sn1 = g_sinTable[angle];
+      cs1 = g_cosTable[angle];
 
+      int add;
       if (i < 5) {
-        add += this->state.slots[ec].fullDisplayAngle;
+        add = (i - i % 5) * 9 + i % 5 * 3 + this->state.slots[ec].fullDisplayAngle;
+      } else {
+        add = (i - i % 5) * 9 + i % 5 * 3;
       }
+      rx = g_cosTable[add] * rz;
+      const float ry = g_sinTable[add] * rz;
 
-      this->state.slots[ec].vecBNow.x = cs1 * rz * g_cosTable[add];
-      this->state.slots[ec].vecBNow.z = sn1 * rz * g_cosTable[add];
-      const float ly = rz * g_sinTable[add];
-      SetVector(vec2, vec1.x + this->state.slots[ec].vecBNow.x, vec1.y - ly, vec1.z + this->state.slots[ec].vecBNow.z);
-      SetVector(vec3, vec4.x + this->state.slots[ec].vecBNow.x, vec4.y - ly, vec4.z + this->state.slots[ec].vecBNow.z);
+      this->state.slots[ec].vecBNow.z = sn1 * rx;
+      this->state.slots[ec].vecBNow.x = cs1 * rx;
+
+      SetVector(vec2, vec1.x + this->state.slots[ec].vecBNow.x, vec1.y - ry, vec1.z + this->state.slots[ec].vecBNow.z);
+      SetVector(vec3, vec4.x + this->state.slots[ec].vecBNow.x, vec4.y - ry, vec4.z + this->state.slots[ec].vecBNow.z);
 
       if (ec == 1) {
         if (i % 5 < 4) {
