@@ -644,7 +644,7 @@ int UIMacroReporterWnd::SendMsg(
       if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
         this->m_namesValid = this->ValidateNames(1);
         this->m_targetValid = this->ValidateTarget(1);
-      } else if (this->m_mode == MACRO_REPORT_MODE_CELL || this->m_mode == MACRO_REPORT_MODE_CHARACTER) {
+      } else if (this->m_mode == MACRO_REPORT_MODE_CHARACTER || this->m_mode == MACRO_REPORT_MODE_CELL) {
         if (argument2) {
           this->geometry.targetAlpha = 128;
           this->geometry.alphaStart = timeGetTime();
@@ -689,7 +689,7 @@ int UIMacroReporterWnd::SendMsg(
           }
         }
         const int result = g_windowMgr
-                             .Confirm(FormatOwnedString(LookupMessage(MSI_MACRO_REPORTER), accounts.size()).c_str(), 2, false, false, 0, "Message", 280, 120, 0);
+                             .Confirm(FormatOwnedString(LookupMessage(MSI_MACRO_REPORTER), accounts.size()).c_str(), 2, false, false, 0, "메시지", 280, 120, 0);
         if (result == ID_NO) {
           break;
         }
@@ -713,8 +713,8 @@ int UIMacroReporterWnd::SendMsg(
       break;
 
     case ID_RADIOBTN: {
-      if (this->activeOnly) {
-        if (this->m_mode == MACRO_REPORT_MODE_CELL || this->m_mode == MACRO_REPORT_MODE_CHARACTER) {
+      if (this->activeOnly == 1) {
+        if (this->m_mode == MACRO_REPORT_MODE_CHARACTER || this->m_mode == MACRO_REPORT_MODE_CELL) {
           if (argument2 == MACRO_REPORT_MODE_MAP || argument2 == MACRO_REPORT_MODE_QUIZ) {
             this->activeCheckBox->SetChecked(0);
           }
@@ -829,9 +829,10 @@ int UIMacroReporterWnd::SendMsg(
     if (!g_windowMgr.CloseWindow(WID_MACROUSERINFOWND)) {
       UIMacroUserInfoWnd* info = static_cast<UIMacroUserInfoWnd*>(g_windowMgr.EnsureWindow(WID_MACROUSERINFOWND));
       info->Move(this->geometry.x + 15, this->geometry.y + row * 22 + 78);
+      const unsigned short job = entry->reportValue;
       std::string name = entry->name;
       info->m_name = name;
-      info->m_message = g_session.GetJobName(entry->reportValue, -1);
+      info->m_message = g_session.GetJobName(job, -1);
       info->Invalidate();
     }
     break;
