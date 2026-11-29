@@ -875,14 +875,18 @@ static __forceinline bool MoveWindowHorizontally(bool canMoveLeft, bool canMoveR
   }
 
   if (canMoveLeft) {
-    if (canMoveRight && left > right) {
-      moveRight();
-    } else {
+    if (canMoveRight) {
+      if (left > right) {
+        moveRight();
+        return true;
+      }
       moveLeft();
+      return true;
     }
-  } else {
-    moveRight();
+    moveLeft();
+    return true;
   }
+  moveRight();
   return true;
 }
 
