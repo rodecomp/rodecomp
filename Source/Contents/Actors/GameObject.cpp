@@ -1478,36 +1478,29 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[1] != 0) {
       break;
     }
+    int effectId;
     switch (this->GetEffectiveJob(-1)) {
     case JT_RANGER:
     case JT_RANGER_H:
     case JT_WOLF_RANGER:
-    case JT_WOLF_RANGER_H: {
-      CGameObject* effect = mode->SpawnMsgEffect(MAKETYPE_WARG_EFFECT, &this->render.position, this->render.accountId, true);
-      this->msgEffectList.push_back(std::move(effect));
-      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
-      this->statusEffects[1] = effect;
+    case JT_WOLF_RANGER_H:
+      effectId = MAKETYPE_WARG_EFFECT;
       break;
-    }
     case JT_RANGER_B:
-    case JT_WOLF_RANGER_B: {
-      CGameObject* effect = mode->SpawnMsgEffect(MAKETYPE_BABY_WARG_EFFECT, &this->render.position, this->render.accountId, true);
-      this->msgEffectList.push_back(std::move(effect));
-      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
-      this->statusEffects[1] = effect;
+    case JT_WOLF_RANGER_B:
+      effectId = MAKETYPE_BABY_WARG_EFFECT;
       break;
-    }
     case JT_WINDHAWK:
-    case JT_WOLF_WINDHAWK: {
-      CGameObject* effect = mode->SpawnMsgEffect(MAKETYPE_WINDHAWK_WOLF_EFFECT, &this->render.position, this->render.accountId, true);
-      this->msgEffectList.push_back(std::move(effect));
-      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
-      this->statusEffects[1] = effect;
+    case JT_WOLF_WINDHAWK:
+      effectId = MAKETYPE_WINDHAWK_WOLF_EFFECT;
       break;
-    }
     default:
       return;
     }
+    CGameObject* effect = mode->SpawnMsgEffect(effectId, &this->render.position, this->render.accountId, true);
+    this->msgEffectList.push_back(std::move(effect));
+    effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
+    this->statusEffects[1] = effect;
     break;
   }
   case AM_MAKE_PKEFFECT: {
