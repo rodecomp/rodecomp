@@ -2109,7 +2109,7 @@ std::list<int> UIWindow::WrapFormattedText(std::string text, std::list<std::stri
       }
 
       char color[7] = {};
-      strncpy_s(color, sizeof(color), current + 1, 6);
+      strncpy_s(color, current + 1, 6);
       char* parsed = nullptr;
       std::strtol(color, &parsed, 16);
       if (parsed - color == 6) {
