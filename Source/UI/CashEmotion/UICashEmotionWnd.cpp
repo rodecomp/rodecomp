@@ -442,8 +442,9 @@ __declspec(noinline) void UICashEmotionListChildWnd_Basic::Refresh(const char* f
 
   CashEmotionTable* table = g_cashEmotionMgr->GetBasePackEmotions();
   int index = 0;
-  for (const int& emotionId : emotions) {
-    if (table->find(emotionId) == table->end()) {
+  for (int emotionId : emotions) {
+    auto it = table->find(emotionId);
+    if (table->end() == it) {
       continue;
     }
 
