@@ -637,7 +637,7 @@ void EquipmentProperties::CEquipment::AddProperty(const std::string& name, const
 
   EquipmentPropertyDefinition* definition = CEquipmentPropertiesMgr::GetInstance()->FindDefinition(nameKey);
   if (definition == nullptr) {
-    CEquipmentPropertiesMgr::GetInstance()->HasFunctionPair(nameKey);
+    volatile const bool hasPair = CEquipmentPropertiesMgr::GetInstance()->HasFunctionPair(nameKey);
     return;
   }
 
