@@ -48,9 +48,10 @@ __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* 
 // FUNCTION: fn_00109
 CGGHash::CGGHash() {
   volatile DWORD zero = 0;
-  m_error = zero;
-  m_size = zero;
-  m_data = reinterpret_cast<DWORD*>(zero);
+  DWORD value = zero;
+  m_error = value;
+  m_size = value;
+  m_data = reinterpret_cast<DWORD*>(value);
 }
 
 // OFFSET: 0x00401300
