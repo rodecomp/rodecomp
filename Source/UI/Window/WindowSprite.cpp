@@ -76,11 +76,11 @@ void UIWindow::AddSpriteCellOverlay(
     const float centerX = startX + halfWidth;
     const float centerY = upper + halfHeight;
     x0 = (-halfWidth) * cosine - (-halfHeight) * sine + centerX;
+    y2 = (-halfWidth) * sine + halfHeight * cosine + centerY;
     y0 = (-halfWidth) * sine + (-halfHeight) * cosine + centerY;
     x1 = halfWidth * cosine - (-halfHeight) * sine + centerX;
     y1 = halfWidth * sine + (-halfHeight) * cosine + centerY;
     x2 = (-halfWidth) * cosine - halfHeight * sine + centerX;
-    y2 = (-halfWidth) * sine + halfHeight * cosine + centerY;
     x3 = halfWidth * cosine - halfHeight * sine + centerX;
     y3 = halfWidth * sine + halfHeight * cosine + centerY;
   } else {
