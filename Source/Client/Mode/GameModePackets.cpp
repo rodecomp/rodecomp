@@ -65,6 +65,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
+#include "Render/Projection/RenderProjection.h"
 #include "Render/RenderSystemBase.h"
 #include "Render/Renderer.h"
 #include "Render/DeviceContext/DCSurface.h"
@@ -219,6 +220,18 @@ char g_pendingWhisperCount;
 
 // GLOBAL: gl_25467
 std::uint32_t g_playTimeNoticeHours;
+
+// GLOBAL: gl_26232
+float g_cameraYawLimit270 = 270.0f;
+
+// GLOBAL: gl_13426
+float dword_1115448 = 0.7f;
+
+// GLOBAL: gl_25976
+float g_effectIconMidRadius = 1.2f;
+
+// GLOBAL: gl_28463
+float g_earthDriveScaleLevel5 = 0.9f;
 
 namespace {
 #pragma pack(push, 1)
@@ -19751,7 +19764,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         effectId = EF_NEW_WINDCUTTER_BOTTOM_05;
       } else if (angle >= g_cameraYawOffset && angle < g_angleDivisor) {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_01;
-      } else if (angle >= 180.0f && angle < 270.0f) {
+      } else if (angle >= g_angleDivisor && angle < g_cameraYawLimit270) {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_05;
       } else {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_01;
@@ -20364,18 +20377,18 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case LG_EARTHDRIVE:
     if (source != nullptr) {
       vector3d position = source->render.position;
-      float scale = 1.0f;
+      float scale = g_projectionDepthNumerator;
       switch (effectLevel) {
       case 1:
       case 2:
-        scale = 0.5f;
+        scale = g_depthAverageHalf;
         break;
       case 3:
       case 4:
-        scale = 0.7f;
+        scale = dword_1115448;
         break;
       case 5:
-        scale = 0.9f;
+        scale = g_earthDriveScaleLevel5;
         break;
       }
       CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHDRIVE, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
@@ -20797,14 +20810,14 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       g_effectMgr->Spawn(source->render.accountId, EF_EXPLOSION_BLASTER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       g_effectMgr->Spawn(source->render.accountId, EF_EXPLOSION_BLASTER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       source->SetSequenceInterval(5);
-      source->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, 1000, 0);
+      source->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, 1100, 0);
     }
     break;
   case IQ_MASSIVE_F_BLASTER:
     if (source != nullptr) {
       g_effectMgr->Spawn(0, EF_MASSIVE_FLAME_BLASTER, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
       source->SetSequenceInterval(5);
-      source->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, 1000, 0);
+      source->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, 1100, 0);
     }
     break;
   case IQ_THIRD_FLAME_BOMB:
@@ -20951,11 +20964,11 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     }
     break;
   case MT_AXE_STOMP: {
-    float scale = 1.0f;
+    float scale = g_projectionDepthNumerator;
     if (level == 1 || level == 2) {
-      scale = 0.7f;
+      scale = dword_1115448;
     } else if (level == 5) {
-      scale = 1.2f;
+      scale = g_effectIconMidRadius;
     }
     if (source != nullptr) {
       CEffect* effect = g_effectMgr->Spawn(source->render.accountId, EF_NEW_AXE_STOMP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
