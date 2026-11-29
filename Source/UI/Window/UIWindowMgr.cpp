@@ -4713,6 +4713,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_MACRO_10 + 200:
     if (g_modeMgr.currentMode) {
       this->SendEmotionHotkey(hotkey - 200);
+      return true;
     }
     break;
   case HK_FLAG_1 + 200:
@@ -4726,7 +4727,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_FLAG_9 + 200:
   case HK_FLAG_10 + 200:
     this->SendFlagEffect(hotkey);
-    break;
+    return true;
   default:
     goto fail;
   }
