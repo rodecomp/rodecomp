@@ -2859,11 +2859,11 @@ void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
       continue;
     }
 
+    const int tilt = this->state.slots[ec].fullDisplayAngle;
     const float shift = static_cast<float>(this->state.slots[ec].flag1[1]) * this->state.slots[ec].height[1];
     const float outer = shift + this->state.slots[ec].distance;
     const float inner = this->state.slots[ec].distance - shift;
     const float height = this->state.slots[ec].height[1];
-    const int tilt = this->state.slots[ec].fullDisplayAngle;
     const int turn = this->state.slots[ec].riseAngle;
 
     float across;
