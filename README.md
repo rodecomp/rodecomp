@@ -11,7 +11,7 @@ with the **Windows SDK 10.0.19041.0**. It can use `--toolchain DIR`,
 `RODECOMP_TOOLCHAIN`, the `ragnarok` runner in `.td/config.json`, or a Visual
 Studio / Build Tools installation with those components.
 
-`CRC32.cpp`, `MD5.cpp`, and `FileSignatureVerifier.cpp` compile with
+`CRC32.cpp`, `GGHash.cpp`, `MD5.cpp`, and `FileSignatureVerifier.cpp` compile with
 the pinned **Visual C++ 2008 SP1 (VC9 x86)** kit. Set `RODECOMP_VC90_TOOLCHAIN`
 to the extracted kit root containing `VC/bin/cl.exe`, `VC/include`, and
 `WinSDK/Include`, or set `runners.ragnarok-vc90.toolchainRoot` in `.td/config.json`.
@@ -26,6 +26,6 @@ python scripts/exe/build_exe.py    # or build the .sln -> build/exe/Ragexe.exe
 ```
 
 IDE files can still be generated without the kits. Without the default kit, its
-editor entries lack system headers. Without a usable VC9 kit, these three files
+editor entries lack system headers. Without a usable VC9 kit, these four files
 remain in the solution but have no entries in the editor compilation database.
 Regenerate the IDE files after configuring the kits.

@@ -1199,7 +1199,7 @@
   "Source/Utility/Cipher/XorBytes.cpp": 0,
   "Source/Utility/Compression.cpp": 1,
   "Source/Utility/Hash/CRC32.cpp": 13,
-  "Source/Utility/Hash/GGHash.cpp": 10,
+  "Source/Utility/Hash/GGHash.cpp": 13,
   "Source/Utility/Hash/GGHashMgr.cpp": 0,
   "Source/Utility/Hash/MD5.cpp": 13,
   "Source/Utility/Hash/Md5State.cpp": 0,

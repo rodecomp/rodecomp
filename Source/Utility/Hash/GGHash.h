@@ -27,7 +27,7 @@ protected:
     this->m_size = 0;
     if (this->m_data) {
       ::operator delete(this->m_data);
-      this->m_data = nullptr;
+      this->m_data = NULL;
     }
   }
 
@@ -37,7 +37,7 @@ protected:
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(CGGHash) == 16);
+typedef char CGGHashLayoutCheck[(sizeof(CGGHash) == 16) ? 1 : -1];
 #endif
 
 #endif

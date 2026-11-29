@@ -4,12 +4,11 @@
 #include "Utility/Hash/CRC32.h"
 #include "Utility/Hash/MD5.h"
 
-#include <cstdint>
 #include <cstdlib>
 
 struct GGHashEntry {
-  std::uint32_t nameHash;
-  std::uint32_t fileHash;
+  unsigned int nameHash;
+  unsigned int fileHash;
 };
 
 static const DWORD* FindHash(const DWORD* table, DWORD count, DWORD value) {
@@ -24,7 +23,7 @@ static const DWORD* FindHash(const DWORD* table, DWORD count, DWORD value) {
     }
     count >>= 1;
   }
-  return nullptr;
+  return NULL;
 }
 
 // OFFSET: 0x004016E0
@@ -41,17 +40,15 @@ __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* 
     }
     count >>= 1;
   }
-  return nullptr;
+  return NULL;
 }
 
 // OFFSET: 0x004012B0
 // FUNCTION: fn_00109
 CGGHash::CGGHash() {
-  volatile DWORD zero = 0;
-  DWORD value = zero;
-  m_error = value;
-  m_size = value;
-  m_data = reinterpret_cast<DWORD*>(value);
+  m_error = 0;
+  m_size = 0;
+  m_data = NULL;
 }
 
 // OFFSET: 0x00401300
@@ -60,7 +57,7 @@ CGGHash::CGGHash() {
 BOOL CGGHash::Load(const wchar_t* filename) {
   this->Clear();
 
-  HANDLE file = CreateFileW(filename, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  HANDLE file = CreateFileW(filename, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
   if (file == INVALID_HANDLE_VALUE) {
     this->m_error = 1;
     return FALSE;
@@ -74,14 +71,14 @@ BOOL CGGHash::Load(const wchar_t* filename) {
   }
 
   BOOL result = FALSE;
-  HANDLE mapping = CreateFileMappingW(file, nullptr, PAGE_READONLY, 0, 0, nullptr);
-  if (mapping != nullptr) {
+  HANDLE mapping = CreateFileMappingW(file, NULL, PAGE_READONLY, 0, 0, NULL);
+  if (mapping != NULL) {
     const DWORD* view = static_cast<const DWORD*>(MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, 0));
-    if (view != nullptr) {
+    if (view != NULL) {
       BOOL ok = TRUE;
       MD5 md5;
 
-      std::uint32_t seed = view[1];
+      unsigned int seed = view[1];
       DWORD encryptedCount = view[2];
       DWORD encryptedChecksum = view[3];
       const DWORD* src = &view[4];
@@ -173,7 +170,7 @@ static CRC32 s_crc;
 // FUNCTION: fn_00112
 // VIRTUALIZED: 2022-03-31 0x00401730
 int CGGHash::VerifyHash(const wchar_t* name, DWORD hash) {
-  if (name == nullptr) {
+  if (name == NULL) {
     this->m_error = 1;
     return 0;
   }
@@ -184,16 +181,16 @@ int CGGHash::VerifyHash(const wchar_t* name, DWORD hash) {
   }
 
   MD5 md5;
-  std::uint32_t nameHash = md5.HashStringLower(name);
+  unsigned int nameHash = md5.HashStringLower(name);
   DWORD nameCrc = s_crc.CalculateLowercase(name);
   DWORD count = this->m_size;
   const DWORD* table = this->m_data;
 
-  if (FindHash(table, count, hash ^ nameHash) != nullptr) {
+  if (FindHash(table, count, hash ^ nameHash) != NULL) {
     return 1;
   }
   const GGHashEntry* entries = reinterpret_cast<const GGHashEntry*>(&table[count + 1]);
-  if (FindEntry(entries, count, nameCrc, nameHash) == nullptr) {
+  if (FindEntry(entries, count, nameCrc, nameHash) == NULL) {
     return 2;
   }
   return 0;
@@ -223,33 +220,26 @@ BOOL CGGHash::Load(const char* filename) {
 // FUNCTION: fn_00116
 int CGGHash::VerifyBuffer(const wchar_t* name, const unsigned char* buf, unsigned int size) {
   this->m_error = 0;
-  if (name == nullptr) {
+  if (name == NULL) {
     this->m_error = 1;
     return 0;
   }
 
-  if (buf == nullptr) {
-    this->m_error = 2;
-    return 0;
-  }
-
-  volatile unsigned int s = size;
-  unsigned int t = s;
-  if (t == 0) {
+  if (buf == NULL || size == 0) {
     this->m_error = 2;
     return 0;
   }
 
   MD5 md5;
-  std::uint32_t hash = md5.HashBuffer(buf, t);
+  unsigned int hash = md5.HashBuffer(buf, size);
   return this->VerifyHash(name, hash);
 }
 
 // OFFSET: 0x004019E0
 // FUNCTION: fn_00117
-__declspec(safebuffers) int CGGHash::VerifyFile(const wchar_t* filename) {
+int CGGHash::VerifyFile(const wchar_t* filename) {
   this->m_error = 0;
-  if (filename == nullptr) {
+  if (filename == NULL) {
     this->m_error = 1;
     return 0;
   }
@@ -257,7 +247,7 @@ __declspec(safebuffers) int CGGHash::VerifyFile(const wchar_t* filename) {
   int result = 0;
   {
     MD5 md5;
-    std::uint32_t hash = md5.HashFile(filename);
+    unsigned int hash = md5.HashFile(filename);
     if (hash == 0) {
       this->m_error = 2;
       return 0;
@@ -277,12 +267,12 @@ CGGHash::~CGGHash() {
 // FUNCTION: fn_00119
 int CGGHash::VerifyBuffer(const char* name, const unsigned char* buf, unsigned int size) {
   this->m_error = 0;
-  if (name == nullptr) {
+  if (name == NULL) {
     this->m_error = 1;
     return 0;
   }
 
-  if (buf == nullptr || size == 0) {
+  if (buf == NULL || size == 0) {
     this->m_error = 2;
     return 0;
   }
@@ -296,7 +286,7 @@ int CGGHash::VerifyBuffer(const char* name, const unsigned char* buf, unsigned i
 // FUNCTION: fn_00120
 int CGGHash::VerifyFile(const char* filename) {
   this->m_error = 0;
-  if (filename == nullptr) {
+  if (filename == NULL) {
     this->m_error = 1;
     return 0;
   }
