@@ -313,7 +313,10 @@ void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQu
   RotationQuaternion end;
   if (0.0 > dot) {
     dot = -dot;
-    end = {-second.w, -second.x, -second.y, -second.z};
+    end.x = -second.x;
+    end.y = -second.y;
+    end.z = -second.z;
+    end.w = -second.w;
   } else {
     end = second;
   }
