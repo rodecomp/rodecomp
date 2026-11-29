@@ -55,17 +55,17 @@ __declspec(noinline) void SetRoMapMarker(std::string name, const WorldViewArea& 
 // OFFSET: 0x0091BE80
 // FUNCTION: fn_12611
 void SetRoMapMarker(std::string name, const WorldViewArea& area, RoMapMarker& marker) {
-  const int width = area.right - area.left;
-  const int height = area.bottom - area.top;
-  const float centerX = static_cast<float>(width) * g_depthAverageHalf + static_cast<float>(area.left);
-  const float centerY = static_cast<float>(height) * g_depthAverageHalf + static_cast<float>(area.top);
+  const float width = static_cast<float>(area.right - area.left);
+  const float height = static_cast<float>(area.bottom - area.top);
+  const float centerX = width * g_depthAverageHalf + static_cast<float>(area.left);
+  const float centerY = height * g_depthAverageHalf + static_cast<float>(area.top);
 
   marker.name = name;
   marker.area = area;
   marker.center.x = centerX;
   marker.center.y = centerY;
-  marker.width = static_cast<float>(width);
-  marker.height = static_cast<float>(height);
+  marker.width = width;
+  marker.height = height;
 }
 
 // OFFSET: 0x0091CF40
