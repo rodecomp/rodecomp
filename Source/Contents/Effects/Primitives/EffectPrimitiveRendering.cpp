@@ -6542,13 +6542,15 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     vec4.Set(rx * g_cosTable[315], 0.0f, rx * g_sinTable[315]);
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
     const vector3d corners[4] = {vec1, vec2, vec3, vec4};
-    const auto& [corner1, corner2, corner3, corner4] = corners;
+    const auto translate = [&](vector3d origin) {
+      vec1.Set(origin.x + corners[0].x, origin.y + corners[0].y, origin.z + corners[0].z);
+      vec2.Set(origin.x + corners[1].x, origin.y + corners[1].y, origin.z + corners[1].z);
+      vec3.Set(origin.x + corners[2].x, origin.y + corners[2].y, origin.z + corners[2].z);
+      vec4.Set(origin.x + corners[3].x, origin.y + corners[3].y, origin.z + corners[3].z);
+    };
     int alpha;
 
-    vec1.Set(slot.vecBPre.x + corner1.x, slot.vecBPre.y + corner1.y, slot.vecBPre.z + corner1.z);
-    vec2.Set(slot.vecBPre.x + corner2.x, slot.vecBPre.y + corner2.y, slot.vecBPre.z + corner2.z);
-    vec3.Set(slot.vecBPre.x + corner3.x, slot.vecBPre.y + corner3.y, slot.vecBPre.z + corner3.z);
-    vec4.Set(slot.vecBPre.x + corner4.x, slot.vecBPre.y + corner4.y, slot.vecBPre.z + corner4.z);
+    translate(slot.vecBPre);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE) {
       alpha = 250;
@@ -6609,10 +6611,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       }
     }
 
-    vec1.Set(slot.vecBNow.x + corner1.x, slot.vecBNow.y + corner1.y, slot.vecBNow.z + corner1.z);
-    vec2.Set(slot.vecBNow.x + corner2.x, slot.vecBNow.y + corner2.y, slot.vecBNow.z + corner2.z);
-    vec3.Set(slot.vecBNow.x + corner3.x, slot.vecBNow.y + corner3.y, slot.vecBNow.z + corner3.z);
-    vec4.Set(slot.vecBNow.x + corner4.x, slot.vecBNow.y + corner4.y, slot.vecBNow.z + corner4.z);
+    translate(slot.vecBNow);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE) {
       alpha = 250;
@@ -6671,10 +6670,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       }
     }
 
-    vec1.Set(slot.vecTPre.x + corner1.x, slot.vecTPre.y + corner1.y, slot.vecTPre.z + corner1.z);
-    vec2.Set(slot.vecTPre.x + corner2.x, slot.vecTPre.y + corner2.y, slot.vecTPre.z + corner2.z);
-    vec3.Set(slot.vecTPre.x + corner3.x, slot.vecTPre.y + corner3.y, slot.vecTPre.z + corner3.z);
-    vec4.Set(slot.vecTPre.x + corner4.x, slot.vecTPre.y + corner4.y, slot.vecTPre.z + corner4.z);
+    translate(slot.vecTPre);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE || slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
       alpha = 250;
@@ -6728,10 +6724,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       }
     }
 
-    vec1.Set(slot.vecTNow.x + corner1.x, slot.vecTNow.y + corner1.y, slot.vecTNow.z + corner1.z);
-    vec2.Set(slot.vecTNow.x + corner2.x, slot.vecTNow.y + corner2.y, slot.vecTNow.z + corner2.z);
-    vec3.Set(slot.vecTNow.x + corner3.x, slot.vecTNow.y + corner3.y, slot.vecTNow.z + corner3.z);
-    vec4.Set(slot.vecTNow.x + corner4.x, slot.vecTNow.y + corner4.y, slot.vecTNow.z + corner4.z);
+    translate(slot.vecTNow);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE || slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
       alpha = 250;
