@@ -861,11 +861,9 @@ void UIEditCtrl_Custom::Synchronize() {
   this->Trim();
 
   bool clamped = false;
-  const auto length = static_cast<unsigned>(this->text.size());
-
-  if (static_cast<unsigned>(this->cursor) > length || static_cast<unsigned>(this->anchor) > length) {
-    this->anchor = std::min<unsigned>(this->anchor, length);
-    this->cursor = std::min<unsigned>(this->cursor, length);
+  if (static_cast<unsigned>(this->cursor) > this->text.size() || static_cast<unsigned>(this->anchor) > this->text.size()) {
+    this->anchor = std::min<unsigned>(this->anchor, this->text.size());
+    this->cursor = std::min<unsigned>(this->cursor, this->text.size());
     g_serverLanguage->Select(this->anchor, this->cursor);
     clamped = true;
   }
@@ -888,9 +886,7 @@ void UIEditCtrl_Custom::Synchronize() {
       before = this->TextWidth(this->text.c_str(), this->firstVisible, 0, 12, this->labelBold, 0);
     }
 
-    const int position = this->TextWidth(this->text.c_str(), this->cursor, 0, 12, this->labelBold, 0) + 3 - before;
-
-    if (position > this->geometry.width - 12) {
+    if (this->TextWidth(this->text.c_str(), this->cursor, 0, 12, this->labelBold, 0) + 3 - before > this->geometry.width - 12) {
       const char* end = this->text.c_str() + this->text.size();
       const char* next = CharNextExA(static_cast<WORD>(g_textCodePage), this->text.c_str(), 0);
 
@@ -898,9 +894,7 @@ void UIEditCtrl_Custom::Synchronize() {
         next = CharNextExA(static_cast<WORD>(g_textCodePage), next, 0);
       }
 
-      const auto tail = static_cast<unsigned>(std::strlen(next));
-      const auto scrolled = static_cast<unsigned>(this->firstVisible + (this->cursor - previousCursor));
-      this->firstVisible = std::min<unsigned>(scrolled, this->cursor - tail);
+      this->firstVisible = std::min<unsigned>(this->firstVisible + (this->cursor - previousCursor), this->cursor - std::strlen(next));
     }
   } else if (this->cursor < previousCursor) {
     if (this->TextWidth(this->text.c_str(), this->cursor, 0, 12, this->labelBold, 0) + 3 < this->geometry.width - 12 && this->firstVisible > this->cursor) {
