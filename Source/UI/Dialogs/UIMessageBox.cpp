@@ -605,9 +605,10 @@ void UIFrameWnd::DrawBorder(int x, int y, int width, int height) {
     bitmap = load("유저인터페이스\\sysbox_lm.bmp");
     this->DrawBitmap(x, y + 14 + i * 14, bitmap, false);
   }
+  const int top = y + 14;
   for (int i = 0; i < rows; ++i) {
     bitmap = load("유저인터페이스\\sysbox_rm.bmp");
-    this->DrawBitmap(x + width - bitmap->image.width, y + 14 + i * 14, bitmap, false);
+    this->DrawBitmap(x + width - bitmap->image.width, top + i * 14, bitmap, false);
   }
   for (int i = 0; i < TileCount(innerWidth, 14); ++i) {
     bitmap = load("유저인터페이스\\sysbox_md.bmp");
