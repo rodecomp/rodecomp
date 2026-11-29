@@ -333,11 +333,7 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   properties.dibColor = 2;
   properties.jpegHeight = locked.dwHeight;
 
-  if (ijlWrite(&properties, 8) != 0) {
-    delete[] pixels;
-    return false;
-  }
-
+  const bool saved = ijlWrite(&properties, 8) == 0;
   delete[] pixels;
-  return true;
+  return saved;
 }
