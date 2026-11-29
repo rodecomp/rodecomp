@@ -767,9 +767,12 @@ __declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc 
 #pragma optimize("s", on)
 // INLINED
 static __forceinline void codearith_unm (FuncState *fs, expdesc *e) {
-  if (isnumeral(e) && !luai_numisnan(luai_numunm(e->u.nval))) {
-    e->u.nval = luai_numunm(e->u.nval);
-    return;
+  if (isnumeral(e)) {
+    lua_Number value = luai_numunm(e->u.nval);
+    if (!luai_numisnan(value)) {
+      e->u.nval = value;
+      return;
+    }
   }
   int o1 = luaK_exp2RK(fs, e);
   freeexp(fs, e);
@@ -783,17 +786,19 @@ void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
   expdesc e2;
   e2.t = e2.f = NO_JUMP; e2.k = VKNUM; e2.u.nval = 0;
   switch (op) {
+    case OPR_LEN: {
+      luaK_exp2anyreg(fs, e);  /* cannot operate on constants */
+      codearith(fs, OP_LEN, e, &e2);
+      return;
+    }
+    case OPR_NOT:
+      codenot(fs, e);
+      return;
     case OPR_MINUS: {
       if (!isnumeral(e))
         luaK_exp2anyreg(fs, e);  /* cannot operate on non-numeric constants */
       codearith_unm(fs, e);
-      break;
-    }
-    case OPR_NOT: codenot(fs, e); break;
-    case OPR_LEN: {
-      luaK_exp2anyreg(fs, e);  /* cannot operate on constants */
-      codearith(fs, OP_LEN, e, &e2);
-      break;
+      return;
     }
     default: lua_assert(0);
   }
