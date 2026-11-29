@@ -166,24 +166,24 @@ unsigned int* MD5::Transform(unsigned int* state, const unsigned int* input) {
 // OFFSET: 0x00402360
 // FUNCTION: fn_00126
 __declspec(noinline) void MD5::Update(const unsigned char* input, unsigned int length) {
-  unsigned int buffered = m_byteCount[0];
-  m_byteCount[0] = buffered + length;
-  if (m_byteCount[0] < buffered) {
+  const unsigned int previous = m_byteCount[0];
+  m_byteCount[0] = previous + length;
+  if (m_byteCount[0] < previous) {
     ++m_byteCount[1];
   }
-  buffered &= 63;
+  const unsigned int offset = previous & 63;
 
-  if (64 - buffered > length) {
-    std::memcpy(m_buffer + buffered, input, length);
+  if (64 - offset > length) {
+    std::memcpy(m_buffer + offset, input, length);
     return;
   }
 
-  if (buffered != 0) {
-    std::memcpy(m_buffer + buffered, input, 64 - buffered);
+  if (offset != 0) {
+    std::memcpy(m_buffer + offset, input, 64 - offset);
     Decode(m_words, m_buffer, 16);
     Transform(m_state, m_words);
-    input += 64 - buffered;
-    length += buffered - 64;
+    input += 64 - offset;
+    length += offset - 64;
   }
 
   while (length >= 64) {
@@ -284,30 +284,27 @@ __declspec(noinline) unsigned int MD5::HashFile(const wchar_t* filename) {
 
   unsigned int result = 0;
   LARGE_INTEGER size;
-  if (!GetFileSizeEx(file, &size)) {
-    return result;
-  }
-  if (size.QuadPart > 500000000) {
-    size.LowPart = 500000000;
-    size.HighPart = 0;
-  }
-  if (0 == size.QuadPart) {
-    return 0;
-  }
-
-  HANDLE mapping = CreateFileMappingW(file, NULL, PAGE_READONLY, size.HighPart, size.LowPart, NULL);
-  if (mapping != NULL) {
-    const unsigned char* view = static_cast<const unsigned char*>(MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, size.LowPart));
-    if (view != NULL) {
-      DigestStorage digest;
-      digest.b5 = digest.b4 = digest.b3 = digest.b2 = digest.b1 = digest.b0 = 0;
-      DigestBuffer(view, size.LowPart, reinterpret_cast<unsigned char*>(&digest));
-      result = FoldDigest(reinterpret_cast<const unsigned char*>(&digest));
-      UnmapViewOfFile(view);
+  if (GetFileSizeEx(file, &size)) {
+    const LONGLONG maxSize = 500000000;
+    if (size.QuadPart > maxSize) {
+      size.QuadPart = maxSize;
+    } else if (size.QuadPart == 0LL) {
+      return 0;
     }
-    CloseHandle(mapping);
+
+    HANDLE mapping = CreateFileMappingW(file, NULL, PAGE_READONLY, size.HighPart, size.LowPart, NULL);
+    if (mapping != NULL) {
+      const unsigned char* view = static_cast<const unsigned char*>(MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, size.LowPart));
+      if (view != NULL) {
+        unsigned char digest[16] = {0};
+        DigestBuffer(view, size.LowPart, digest);
+        result = FoldDigest(digest);
+        UnmapViewOfFile(view);
+      }
+      CloseHandle(mapping);
+    }
+    CloseHandle(file);
   }
-  CloseHandle(file);
   return result;
 }
 
