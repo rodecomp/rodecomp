@@ -3445,6 +3445,7 @@ void CSession::ClearStoreSearchResults() {
 // OFFSET: 0x00D8D9E0
 // FUNCTION: fn_22269
 void CSession::ClearAchievements() {
+  CSession* volatile self = this;
   this->achievements.clear();
   this->achievementLevel = 0;
   this->achievementCompleted = 0;
@@ -3456,7 +3457,7 @@ void CSession::ClearAchievements() {
   for (SessionRecord6178& record : this->trackedAchievements) {
     record.objectives.clear();
   }
-  this->trackedAchievements.clear();
+  self->trackedAchievements.clear();
 }
 
 namespace {
