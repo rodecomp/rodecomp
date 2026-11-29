@@ -963,14 +963,14 @@ int UIEditCtrl3::DecodeLinkCards(std::vector<int>& fields, const char* text, int
   std::string value("");
   int count = 1;
   std::vector<int> cards;
-  while (++position < length + 1) {
+  for (++position; position < length + 1; ++position) {
     const char byte = text[position];
     if (byte >= '0') {
       value += byte;
     } else if (separator == byte) {
       ++count;
       cards.push_back(this->DecodeLinkNumber(value));
-      value = "";
+      value.clear();
     } else {
       --position;
       cards.push_back(this->DecodeLinkNumber(value));
