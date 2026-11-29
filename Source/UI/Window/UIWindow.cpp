@@ -4243,19 +4243,21 @@ int UIWindow::DrawWrappedFormattedText(
   std::list<std::string> lines;
   this->WrapFormattedText(text, &lines, width, family, height, bold);
 
-  if (width == 0) {
-    width = this->FormattedTextWidth(text, 0, 12, 0);
+  int textWidth = width;
+  if (textWidth == 0) {
+    textWidth = this->FormattedTextWidth(text, 0, 12, 0);
   }
 
   int totalHeight = 0;
-  for (auto line = lines.begin(); line != lines.end(); ++line) {
-    this->DrawFormattedText(x, y + totalHeight, *line, width, align, family, height, color, bold);
+  auto line = lines.begin();
+  while (line != lines.end()) {
+    this->DrawFormattedText(x, y + totalHeight, *line, textWidth, align, family, height, color, bold);
+    ++line;
     totalHeight += height;
-    auto nextLine = line;
-    ++nextLine;
-    if (nextLine != lines.end()) {
-      totalHeight += lineSpacing;
+    if (line == lines.end()) {
+      break;
     }
+    totalHeight += lineSpacing;
   }
   return totalHeight;
 }
