@@ -228,7 +228,7 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
 // OFFSET: 0x0075AB20
 // FUNCTION: fn_08021
 void C3dModelResV2::ReadVersion2(CFile& input) {
-  unsigned bytes = 0;
+  unsigned bytes;
   input.Read(&this->animationLength, 4);
   input.Read(&this->shade, 4);
   input.Read(&this->alpha, 1);
