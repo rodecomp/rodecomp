@@ -18,12 +18,8 @@ void CRendererDX7::DrawDepthSortedQueue() {
 // OFFSET: 0x0055B9E0
 // FUNCTION: fn_02091
 void CRendererDX7::DrawOpaqueQueues() {
-  const auto before = [](const RenderCommand* left, const RenderCommand* right) {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
-  };
-
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
-  std::sort(this->queue_015C.begin(), this->queue_015C.end(), before);
+  std::sort(this->queue_015C.begin(), this->queue_015C.end(), RenderCommandTextureLess());
 
   for (auto it = this->queue_015C.begin(); it != this->queue_015C.end(); ++it) {
     if (RenderCommand* command = *it) {
@@ -33,7 +29,7 @@ void CRendererDX7::DrawOpaqueQueues() {
   }
 
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
-  std::sort(this->queue_01B0.begin(), this->queue_01B0.end(), before);
+  std::sort(this->queue_01B0.begin(), this->queue_01B0.end(), RenderCommandTextureLess());
 
   for (auto it = this->queue_01B0.begin(); it != this->queue_01B0.end(); ++it) {
     if (RenderCommand* command = *it) {
@@ -48,9 +44,7 @@ void CRendererDX7::DrawOpaqueQueues() {
 // OFFSET: 0x0055BC40
 // FUNCTION: fn_02092
 void CRendererDX7::DrawGroundBaseQueue() {
-  std::sort(this->queue_0168.begin(), this->queue_0168.end(), [](const RenderCommand* left, const RenderCommand* right) {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
-  });
+  std::sort(this->queue_0168.begin(), this->queue_0168.end(), RenderCommandTextureLess());
 
   for (auto it = this->queue_0168.begin(); it != this->queue_0168.end(); ++it) {
     RenderCommand* command = *it;

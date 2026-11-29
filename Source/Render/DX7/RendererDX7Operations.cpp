@@ -221,9 +221,7 @@ void CRendererDX7::FlushRenderList() {
       this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, 1);
       this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
       this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_SRCALPHA);
-      std::sort(this->queue_0174.begin(), this->queue_0174.end(), [](const RenderCommand* left, const RenderCommand* right) {
-        return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
-      });
+      std::sort(this->queue_0174.begin(), this->queue_0174.end(), RenderCommandTextureLess());
 
       for (auto it = this->queue_0174.begin(); it != this->queue_0174.end(); ++it) {
         RenderCommand* command = *it;
