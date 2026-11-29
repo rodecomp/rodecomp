@@ -1880,11 +1880,12 @@ void CEffectPrim::RenderHermode(matrix& wtm) {
     int angle = slot.rotStart;
     float cs = g_cosTable[angle];
     float sn = g_sinTable[angle];
+    const float heightOffset = sn * 2.0f;
     const double radius = slot.distance * 0.8 + rx;
 
     slot.vecBPre.x = static_cast<float>(cs * radius);
     slot.vecBPre.z = static_cast<float>(sn * radius);
-    slot.vecBPre.y = sn * 2.0f + slot.height[0];
+    slot.vecBPre.y = slot.height[0] + heightOffset;
     angle += 90;
     if (angle >= 360) {
       angle -= 360;
@@ -1893,7 +1894,7 @@ void CEffectPrim::RenderHermode(matrix& wtm) {
     sn = g_sinTable[angle];
     slot.vecBNow.x = static_cast<float>(cs * radius);
     slot.vecBNow.z = static_cast<float>(sn * radius);
-    slot.vecBNow.y = slot.vecBPre.y;
+    slot.vecBNow.y = slot.height[0] + heightOffset;
     angle += 90;
     if (angle >= 360) {
       angle -= 360;
@@ -1902,7 +1903,7 @@ void CEffectPrim::RenderHermode(matrix& wtm) {
     sn = g_sinTable[angle];
     slot.vecTNow.x = static_cast<float>(cs * radius);
     slot.vecTNow.z = static_cast<float>(sn * radius);
-    slot.vecTNow.y = slot.vecBPre.y;
+    slot.vecTNow.y = slot.height[0] + heightOffset;
     angle += 90;
     if (angle >= 360) {
       angle -= 360;
@@ -1911,7 +1912,7 @@ void CEffectPrim::RenderHermode(matrix& wtm) {
     sn = g_sinTable[angle];
     slot.vecTPre.x = static_cast<float>(cs * radius);
     slot.vecTPre.z = static_cast<float>(sn * radius);
-    slot.vecTPre.y = slot.vecBPre.y;
+    slot.vecTPre.y = slot.height[0] + heightOffset;
 
     vec1 = slot.vecBPre;
     vec1.y -= slot.distance;
