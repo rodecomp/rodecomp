@@ -6613,12 +6613,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
 
     translate(slot.vecBNow);
 
-    if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE) {
-      alpha = 250;
-      if (vec1.y < -20.0f) {
-        alpha = static_cast<int>((vec1.y + 20.0f) * 25.0f + 250.0f);
-      }
-    } else if (slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
+    if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE || slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
       alpha = 250;
       if (vec1.y < -20.0f) {
         alpha = static_cast<int>((vec1.y + 20.0f) * 25.0f + 250.0f);
