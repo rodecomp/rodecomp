@@ -4237,8 +4237,9 @@ void CGrannyPc::RenderModel(
   const float lightZ = scale * direction.z;
 
   float bounds[5];
-  bounds[0] = static_cast<float>(g_renderer->viewport.width);
-  bounds[1] = static_cast<float>(g_renderer->viewport.height);
+  auto& viewport = g_renderer->viewport;
+  bounds[0] = static_cast<float>(viewport.width);
+  bounds[1] = static_cast<float>(viewport.height);
   bounds[2] = 0.0f;
   bounds[3] = 0.0f;
   bounds[4] = reciprocalDepth;
@@ -4307,8 +4308,8 @@ void CGrannyPc::RenderModel(
       }
     }
 
-    command->texture = texture;
     command->vertexCount = vertexCount;
+    command->texture = texture;
     static_cast<CRendererDX9*>(g_renderer)->Submit(command, 0);
     this->meshTextures[layer][mesh] = texture;
     this->meshIndices[layer][mesh] = indices;
