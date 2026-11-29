@@ -58,6 +58,11 @@ namespace myGPack {
   static_assert(offsetof(PakEntry, flags) == 24);
   static_assert(offsetof(PakEntry, name) == 28);
 
+  struct PakEntryNameLess {
+    // INLINED
+    bool operator()(const PakEntry& first, const PakEntry& second) const { return first.name < second.name; }
+  };
+
 }
 
 template <class T>

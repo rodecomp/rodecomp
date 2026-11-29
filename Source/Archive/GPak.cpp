@@ -277,7 +277,7 @@ bool CGPak::ReadTableV1() {
     maximum = std::max(maximum, entry.alignedSize);
   }
 
-  std::sort(this->m_entries.begin(), this->m_entries.end(), [](const auto& first, const auto& second) { return first.name < second.name; });
+  std::sort(this->m_entries.begin(), this->m_entries.end(), myGPack::PakEntryNameLess());
   this->m_scratch.resize(maximum);
   return true;
 }
@@ -316,7 +316,7 @@ bool CGPak::ReadTableV2() {
     maximum = std::max(maximum, entry.alignedSize);
   }
 
-  std::sort(this->m_entries.begin(), this->m_entries.end(), [](const auto& first, const auto& second) { return first.name < second.name; });
+  std::sort(this->m_entries.begin(), this->m_entries.end(), myGPack::PakEntryNameLess());
   this->m_scratch.resize(maximum);
   return true;
 }
@@ -356,7 +356,7 @@ bool CGPak::ReadTableV3() {
     maximum = std::max(maximum, entry.alignedSize);
   }
 
-  std::sort(this->m_entries.begin(), this->m_entries.end(), [](const auto& first, const auto& second) { return first.name < second.name; });
+  std::sort(this->m_entries.begin(), this->m_entries.end(), myGPack::PakEntryNameLess());
   this->m_scratch.resize(maximum);
   return true;
 }
