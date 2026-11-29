@@ -4845,8 +4845,8 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
   }
   {
       if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_TWO_EXTRA_GLOWS) {
-        rx = this->state.slots[ec].distance * g_masterReachDistance;
-        rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * g_fireflyNormalDrift;
+        rx = this->state.slots[ec].distance * 3.0f;
+        rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
         vec1.z = g_sinTable[angle] * rx;
@@ -4870,8 +4870,8 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha / 2), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
-        rx = this->state.slots[ec].distance * g_layeredGlowModeTwentyOneScale;
-        rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * g_fireflyNormalDrift;
+        rx = this->state.slots[ec].distance * 1.7f;
+        rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
         vec1.z = g_sinTable[angle] * rx;
@@ -4895,8 +4895,8 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 
         this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_ONE_EXTRA_GLOW) {
-        rx = this->state.slots[ec].distance * g_layeredGlowModeTwentyScale;
-        rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * g_fireflyNormalDrift;
+        rx = this->state.slots[ec].distance * 1.3f;
+        rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
         vec1.z = g_sinTable[angle] * rx;
@@ -4922,7 +4922,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
       }
 
       rx = this->state.slots[ec].distance;
-      rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * g_fireflyNormalDrift;
+      rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
       vec1.x = g_cosTable[angle] * rx;
       vec1.z = g_sinTable[angle] * rx;
@@ -4964,8 +4964,8 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
 
-      rx = this->state.slots[ec].distance * g_depthAverageHalf;
-      rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * g_fireflyNormalDrift;
+      rx = this->state.slots[ec].distance * 0.5f;
+      rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
       vec1.x = g_cosTable[angle] * rx;
       vec1.z = g_sinTable[angle] * rx;
