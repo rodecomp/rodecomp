@@ -4,7 +4,6 @@
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Contents/UserData/AccountUserData.h"
 #include "Contents/Async/AsyncWorkMgr.h"
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
 #include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Network/TextEncoding.h"
@@ -173,7 +172,7 @@ void CAccountLinkedUserDataMgr::Reset() {
   this->m_accountName = "unknown";
   this->m_loaded = false;
   g_whisperBlockMgr->Reset();
-  g_session.m_emotionHotkeys.saved.clear();
+  g_session.m_savedEmotionHotkeys.clear();
   g_userHotkeyMgr->Reset();
   this->RefreshUrls();
 }
@@ -185,11 +184,11 @@ void CAccountLinkedUserDataMgr::CompleteSave() {
 }
 
 // INLINED
-void EmotionHotkeys::Export(Json::Value& data) const {
+static void ExportEmotionHotkeys(const std::vector<std::string>& hotkeys, Json::Value& data) {
   Json::Value values;
 
   for (int index = 0; index < 10; ++index) {
-    values.append(ToUtf8(this->current[index], g_textCodePage));
+    values.append(ToUtf8(hotkeys[index], g_textCodePage));
   }
 
   data["EmotionHotkey"] = values;
@@ -212,7 +211,7 @@ void CAccountLinkedUserDataMgr::Save() {
   }
 
   if (g_session.HasEmotionHotkeyChanges() == true) {
-    g_session.m_emotionHotkeys.Export(data);
+    ExportEmotionHotkeys(g_session.m_emotionHotkeys, data);
   }
 
   if (g_userHotkeyMgr->HasChanges() == true) {

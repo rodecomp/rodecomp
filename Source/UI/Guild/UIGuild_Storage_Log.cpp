@@ -23,11 +23,11 @@ UIGuild_Storage_Log::UIGuild_Storage_Log() : UIFrameWnd(0) {
   this->m_offset = 0;
   this->m_state = 1;
   this->m_logTextHeight = 0;
-  const int first = static_cast<int>(g_session.guildStorageLogs[0].size());
+  const int first = static_cast<int>(g_session.guildStorageAllLogs.size());
   this->m_categoryCounts[0] = first;
-  const int second = static_cast<int>(g_session.guildStorageLogs[1].size());
+  const int second = static_cast<int>(g_session.guildStorageDepositLogs.size());
   this->m_categoryCounts[1] = second;
-  const int third = static_cast<int>(g_session.guildStorageLogs[2].size());
+  const int third = static_cast<int>(g_session.guildStorageWithdrawLogs.size());
   this->m_page = 1;
   this->m_categoryCounts[2] = third;
   this->m_pageCounts[0] = (first + 9) / 10;
@@ -124,8 +124,7 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 }
 
 // INLINED
-__forceinline void UIGuild_Storage_Log::FillLogRows(int index) {
-  const std::vector<GuildStorageLogEntry>& logs = g_session.guildStorageLogs[index];
+__forceinline void UIGuild_Storage_Log::FillLogRows(const std::vector<GuildStorageLogEntry>& logs, int index) {
   auto it = logs.begin();
   char number[256];
   std::memset(number, 0, 255);
@@ -169,7 +168,7 @@ void UIGuild_Storage_Log::FillRows() {
   if (this->m_category == 0) {
     std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[0]);
     this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
-    this->FillLogRows(0);
+    this->FillLogRows(g_session.guildStorageAllLogs, 0);
   } else if (this->m_category == 1) {
     if (this->m_pageCounts[1] == 0) {
       std::sprintf(pages, "%02d / 01", page);
@@ -177,7 +176,7 @@ void UIGuild_Storage_Log::FillRows() {
       std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[1]);
     }
     this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
-    this->FillLogRows(1);
+    this->FillLogRows(g_session.guildStorageDepositLogs, 1);
   } else {
     if (this->m_pageCounts[2] == 0) {
       std::sprintf(pages, "%02d / 01", page);
@@ -185,7 +184,7 @@ void UIGuild_Storage_Log::FillRows() {
       std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[2]);
     }
     this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
-    this->FillLogRows(2);
+    this->FillLogRows(g_session.guildStorageWithdrawLogs, 2);
   }
 }
 

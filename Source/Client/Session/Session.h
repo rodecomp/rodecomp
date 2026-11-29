@@ -3,7 +3,6 @@
 #include "Render/Renderer.h"
 
 #include "Contents/InstantVar.h"
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Messenger/MessengerMember.h"
 #include "Contents/Party/PartyBookingMgr.h"
@@ -371,7 +370,8 @@ public:
   /* 0FD8 */ std::vector<const char*> m_jobKeyNames;
   /* 0FE4 */ std::list<std::uint32_t> m_pingSamples;
   /* 0FEC */ std::vector<const char*> m_palJobNames;
-  /* 0FF8 */ EmotionHotkeys m_emotionHotkeys;
+  /* 0FF8 */ std::vector<std::string> m_emotionHotkeys;
+  /* 1004 */ std::vector<std::string> m_savedEmotionHotkeys;
   /* 1010 */ std::uint32_t petGid;
   /* 1014 */ int m_petNameModified;
   /* 1018 */ char petName[0x20];
@@ -684,7 +684,9 @@ public:
   /* 5C34 */ int m_buyingStoreDbNumber;
   /* 5C38 */ int m_buyingStoreNoPermission;
   /* 5C3C */ unsigned char padding_5C3C[0x04];
-  /* 5C40 */ std::vector<GuildStorageLogEntry> guildStorageLogs[3];
+  /* 5C40 */ std::vector<GuildStorageLogEntry> guildStorageAllLogs;
+  /* 5C4C */ std::vector<GuildStorageLogEntry> guildStorageDepositLogs;
+  /* 5C58 */ std::vector<GuildStorageLogEntry> guildStorageWithdrawLogs;
   /* 5C64 */ unsigned char padding_5C64[0x04];
   /* 5C68 */ ITEM_INFO selectionItems[5];
   /* 6140 */ std::uint16_t achievementResult;
@@ -1523,7 +1525,7 @@ static_assert(offsetof(CSession, m_mileageWndActive) == 0x5C04);
 static_assert(offsetof(CSession, m_monsterInfoActorId) == 0x5C18);
 static_assert(offsetof(CSession, replayPacketMode) == 0x5C1C);
 static_assert(offsetof(CSession, m_buyingStoreMode) == 0x5C30);
-static_assert(offsetof(CSession, guildStorageLogs) == 0x5C40);
+static_assert(offsetof(CSession, guildStorageAllLogs) == 0x5C40);
 static_assert(offsetof(CSession, selectionItems) == 0x5C68);
 static_assert(offsetof(CSession, m_selectedIndex) == 0x7F80);
 static_assert(offsetof(CSession, m_loginModeFlag) == 0x7F88);

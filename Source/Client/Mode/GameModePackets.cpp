@@ -12468,7 +12468,7 @@ void CGameMode::ApplyGuildStorageLog(std::uint16_t result, const std::vector<Gui
     std::memcpy(entry.cards, it->item.cards, sizeof(entry.cards));
     entry.category = it->logFlags;
     entry.grade = it->item.grade;
-    g_session.guildStorageLogs[0].push_back(entry);
+    g_session.guildStorageAllLogs.push_back(entry);
   }
 
   if (0 == result) {
@@ -12476,12 +12476,12 @@ void CGameMode::ApplyGuildStorageLog(std::uint16_t result, const std::vector<Gui
   }
 
   if (1 == result) {
-    std::sort(g_session.guildStorageLogs[0].begin(), g_session.guildStorageLogs[0].end(), GuildStorageLogEntry());
-    for (std::vector<GuildStorageLogEntry>::iterator it = g_session.guildStorageLogs[0].begin(); it != g_session.guildStorageLogs[0].end(); ++it) {
+    std::sort(g_session.guildStorageAllLogs.begin(), g_session.guildStorageAllLogs.end(), GuildStorageLogEntry());
+    for (std::vector<GuildStorageLogEntry>::iterator it = g_session.guildStorageAllLogs.begin(); it != g_session.guildStorageAllLogs.end(); ++it) {
       if (it->operation != 1) {
-        g_session.guildStorageLogs[2].push_back(*it);
+        g_session.guildStorageWithdrawLogs.push_back(*it);
       } else {
-        g_session.guildStorageLogs[1].push_back(*it);
+        g_session.guildStorageDepositLogs.push_back(*it);
       }
     }
     g_windowMgr.EnsureWindow(WID_GUILD_STORAGE_LOG);
@@ -12490,17 +12490,17 @@ void CGameMode::ApplyGuildStorageLog(std::uint16_t result, const std::vector<Gui
     std::memset(text, 0, sizeof(text));
     sprintf_s(text, sizeof(text), LookupMessage(MSI_GUILD_STORAGE_LOG_FINISH));
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
-    g_session.guildStorageLogs[0].clear();
-    g_session.guildStorageLogs[1].clear();
-    g_session.guildStorageLogs[2].clear();
+    g_session.guildStorageAllLogs.clear();
+    g_session.guildStorageDepositLogs.clear();
+    g_session.guildStorageWithdrawLogs.clear();
   } else {
     char text[250];
     std::memset(text, 0, sizeof(text));
     sprintf_s(text, sizeof(text), LookupMessage(MSI_RESULT_FAIL_UNKNOWN));
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
-    g_session.guildStorageLogs[0].clear();
-    g_session.guildStorageLogs[1].clear();
-    g_session.guildStorageLogs[2].clear();
+    g_session.guildStorageAllLogs.clear();
+    g_session.guildStorageDepositLogs.clear();
+    g_session.guildStorageWithdrawLogs.clear();
   }
 }
 

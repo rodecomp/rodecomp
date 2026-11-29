@@ -6,7 +6,6 @@
 #include "Client/Session/Session.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "UI/CashEmotion/UICashEmotionListWnd.h"
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
@@ -64,7 +63,7 @@ void UIEmotionWnd::OnCreate(int, int) {
     this->m_edits[index]->Move(83, y - 3);
     this->m_edits[index]->maximum = 50;
     this->m_edits[index]->Background(232, 232, 232);
-    this->m_edits[index]->SetText(emotions->current[index].c_str());
+    this->m_edits[index]->SetText((*emotions)[index].c_str());
     this->AddChild(this->m_edits[index]);
 
     std::sprintf(buffer, "Alt + %d", ++number);
@@ -185,7 +184,7 @@ void UIEmotionWnd::StoreInfo() {
   for (unsigned i = 0; i < 10; ++i, ++edit) {
     std::string value = (*edit)->Text();
     if (!value.empty()) {
-      g_session.m_emotionHotkeys.current[i] = value;
+      g_session.m_emotionHotkeys[i] = value;
     }
   }
 

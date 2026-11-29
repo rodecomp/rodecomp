@@ -70,7 +70,6 @@
 #include "UI/Window/UIRegisterMgr.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Guild/GuildMgr.h"
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "UI/Text/TextMarkup.h"
 #include "UI/Login/UIWaitDBSaveWnd.h"
 #include "UI/Text/UITextViewer.h"

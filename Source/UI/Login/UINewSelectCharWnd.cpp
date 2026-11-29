@@ -24,7 +24,6 @@
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "UI/Buttons/UIStaticBitmap.h"
 #include "Contents/Async/AsyncWorkMgr.h"
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Network/Connection/Connection.h"

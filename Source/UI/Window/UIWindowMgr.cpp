@@ -73,7 +73,6 @@
 #include "UI/Window/UIRegisterMgr.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Guild/GuildMgr.h"
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "UI/Text/TextMarkup.h"
 #include "UI/Login/UIWaitDBSaveWnd.h"
 #include "UI/Text/UITextViewer.h"
@@ -1702,8 +1701,8 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
 // FUNCTION: fn_17224
 void UIWindowMgr::SendEmotionHotkey(int index) {
   char text[256];
-  const EmotionHotkeys* emotions = &g_session.m_emotionHotkeys;
-  std::strcpy(text, emotions->current[index].c_str());
+  const std::vector<std::string>* emotions = &g_session.m_emotionHotkeys;
+  std::strcpy(text, (*emotions)[index].c_str());
 
   if (UIBasicInfoWnd* basicInfoWnd = g_windowMgr.basicInfoWnd) {
     const bool linked = basicInfoWnd->HasTextLinks(std::string(text));

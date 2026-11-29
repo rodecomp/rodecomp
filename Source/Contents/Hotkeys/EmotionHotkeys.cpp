@@ -1,4 +1,3 @@
-#include "Contents/Hotkeys/EmotionHotkeys.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
@@ -16,25 +15,24 @@
 // FUNCTION: fn_03463
 void CAccountLinkedUserDataMgr::LoadEmotionHotkeys(Json::Value& data) {
   Json::Value values = data["EmotionHotkey"];
-  EmotionHotkeys& hotkeys = g_session.m_emotionHotkeys;
-  hotkeys.saved.clear();
-  hotkeys.saved.resize(10);
+  g_session.m_savedEmotionHotkeys.clear();
+  g_session.m_savedEmotionHotkeys.resize(10);
 
   for (Json::UInt i = 0; i < values.size(); ++i) {
-    hotkeys.current[i] = static_cast<const std::string&>(FromUtf8(values[i].asString(), g_textCodePage));
-    hotkeys.saved[i] = static_cast<const std::string&>(FromUtf8(values[i].asString(), g_textCodePage));
+    g_session.m_emotionHotkeys[i] = static_cast<const std::string&>(FromUtf8(values[i].asString(), g_textCodePage));
+    g_session.m_savedEmotionHotkeys[i] = static_cast<const std::string&>(FromUtf8(values[i].asString(), g_textCodePage));
   }
 }
 
 // OFFSET: 0x00E24D10
 // FUNCTION: fn_23900
 bool CSession::HasEmotionHotkeyChanges() const {
-  auto saved = this->m_emotionHotkeys.saved.begin();
-  if (saved == this->m_emotionHotkeys.saved.end()) {
+  auto saved = this->m_savedEmotionHotkeys.begin();
+  if (saved == this->m_savedEmotionHotkeys.end()) {
     return true;
   }
 
-  auto current = this->m_emotionHotkeys.current.begin();
+  auto current = this->m_emotionHotkeys.begin();
   for (int i = 0; i < 10; ++i) {
     if (saved[i] != current[i]) {
       return true;
@@ -47,14 +45,14 @@ bool CSession::HasEmotionHotkeyChanges() const {
 // OFFSET: 0x00E48460
 // FUNCTION: fn_24220
 void CSession::SaveEmotionHotkeys() const {
-  if (this->m_emotionHotkeys.current.empty()) {
+  if (this->m_emotionHotkeys.empty()) {
     return;
   }
 
   std::string output;
   output += "tbl = \r\n";
   output += "{\r\n";
-  for (const std::string& entry : this->m_emotionHotkeys.current) {
+  for (const std::string& entry : this->m_emotionHotkeys) {
     output += std::format("\t[=[{}]=],\r\n", entry);
   }
   output += "}\r\n";
@@ -78,21 +76,21 @@ void CSession::SaveEmotionHotkeys() const {
 // OFFSET: 0x00E3D4D0
 // FUNCTION: fn_24191
 bool CSession::LoadEmotionHotkeyDefaults() {
-  this->m_emotionHotkeys.current.clear();
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_SURPRISE));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_QUESTION));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_DELIGHT));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_THROB));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_SWEAT));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_AHA));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_FRET));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_ANGER));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_MONEY));
-  this->m_emotionHotkeys.current.emplace_back(LookupMessage(MSI_EMOTION_THINK));
+  this->m_emotionHotkeys.clear();
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_SURPRISE));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_QUESTION));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_DELIGHT));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_THROB));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_SWEAT));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_AHA));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_FRET));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_ANGER));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_MONEY));
+  this->m_emotionHotkeys.emplace_back(LookupMessage(MSI_EMOTION_THINK));
 
   CLuaInstance script;
   if (!script.LoadFile(std::format("savedata\\shortcutlist\\{}.lua", this->ShortcutFilename(this->m_aid)), false)) {
     return false;
   }
-  return script.ReadStrings(this->m_emotionHotkeys.current, "tbl") == 0 && this->m_emotionHotkeys.current.size() == 10;
+  return script.ReadStrings(this->m_emotionHotkeys, "tbl") == 0 && this->m_emotionHotkeys.size() == 10;
 }

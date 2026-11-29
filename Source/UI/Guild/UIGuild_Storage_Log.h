@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+struct GuildStorageLogEntry;
 class UIStaticText;
 class UITabControl;
 
@@ -32,7 +33,7 @@ protected:
   /* 0178 */ std::uint32_t m_categoryCounts[3];
   /* 0184 */ std::vector<std::uint32_t> m_rowFlags;
 
-  void FillLogRows(int index);
+  void FillLogRows(const std::vector<GuildStorageLogEntry>& logs, int index);
   void FillRows();
 };
 
