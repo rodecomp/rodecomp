@@ -38,6 +38,7 @@ ULONG AES::Decrypt(std::span<UCHAR> input, std::span<UCHAR> output, UCHAR flags)
 // OFFSET: 0x0061B1A0
 // FUNCTION: fn_04419
 bool AES::Initialize(std::span<UCHAR> secret, std::span<UCHAR> iv, int mode) {
+  volatile int unusedMode = mode;
   UCHAR* ivData = iv.data();
   volatile ULONG ivSize = iv.size();
   if (m_key != nullptr) {
