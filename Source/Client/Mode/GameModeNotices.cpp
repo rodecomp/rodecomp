@@ -7080,6 +7080,8 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
         if (action.text) {
           color = action.color;
           StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", action.text);
+        } else {
+          color = 0xFF;
         }
         break;
       }
