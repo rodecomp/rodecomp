@@ -3575,10 +3575,10 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
 // OFFSET: 0x00BD4E40
 // FUNCTION: fn_19881
 __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
-  ZeroVector3d vec1;
   ZeroVector3d vec2;
-  ZeroVector3d vec3;
+  ZeroVector3d vec1;
   ZeroVector3d vec4;
+  ZeroVector3d vec3;
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
