@@ -11,6 +11,7 @@
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
+#define RAGNAROK_INLINE_ITEM_DESC_COPY
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Tables/MessageTable.h"
@@ -35,6 +36,7 @@
 #include <new>
 #include <string>
 
+extern template std::vector<int>::vector(const std::vector<int>&);
 template __declspec(noinline) std::map<int, int>::map(const std::map<int, int>&);
 template __declspec(noinline) std::vector<int>::~vector() noexcept;
 template __declspec(noinline) std::vector<const char*>::~vector() noexcept;
