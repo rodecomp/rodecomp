@@ -443,6 +443,7 @@ void CWorldViewMgr::LoadTextures() {
 // FUNCTION: fn_04376
 unsigned int CWorldViewMgr::FindWorld(int mapId) {
   std::string name;
+  std::string* volatile namePtr = &name;
   if (mapId == -1) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (!mode) {
@@ -453,7 +454,7 @@ unsigned int CWorldViewMgr::FindWorld(int mapId) {
   }
 
   for (unsigned int index = 0; index < this->worlds.size(); ++index) {
-    if (this->worlds[index]->FindField(name.c_str())) {
+    if (this->worlds[index]->FindField(namePtr->c_str())) {
       return index;
     }
   }
