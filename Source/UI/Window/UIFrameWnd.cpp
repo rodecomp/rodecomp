@@ -738,8 +738,8 @@ struct ChatRoomRecordHeader {
   ChatRoomRecordHeader() : tag(0), size(0) {}
   // INLINED
   ~ChatRoomRecordHeader() {
-    this->size = 0;
     this->tag = 0;
+    this->size = 0;
   }
 
   /* 0000 */ std::int16_t tag;
