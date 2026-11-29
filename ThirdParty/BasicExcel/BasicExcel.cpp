@@ -1746,12 +1746,12 @@ void CompoundFile::GetBlockIndices(size_t startIndex, vector<size_t>& indices, b
    indices.clear();
    if (isBig)
    {
-       for (int i = (int)startIndex; i != -2; i = blocksIndices_[i])
+       for (size_t i = startIndex; i != static_cast<size_t>(-2); i = blocksIndices_[i])
            indices.push_back(i);
    }
    else
    {
-       for (int i = (int)startIndex; i != -2; i = sblocksIndices_[i])
+       for (size_t i = startIndex; i != static_cast<size_t>(-2); i = sblocksIndices_[i])
            indices.push_back(i);
    }
 }
