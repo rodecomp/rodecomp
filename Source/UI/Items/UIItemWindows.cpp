@@ -5850,7 +5850,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
     for (int i = 0; i < count; ++i) {
       ITEM_INFO item = g_session.GetMerchantHopeToSellItemInfoBySequence(i);
       if (item.itemIndex > 0) {
-        sum += item.quantity * static_cast<int>(item.realPrice);
+        sum += item.realPrice * item.quantity;
         this->items.push_back(item);
       }
     }
