@@ -17,8 +17,11 @@ bool ResourceMgr::Exists(std::string name) {
     char normalized[260] = {};
     strncpy_s(normalized, sizeof(normalized), text, _TRUNCATE);
 
-    for (char* c = normalized; *c; ++c) {
-      *c = g_lowercaseTable[static_cast<unsigned char>(*c)];
+    char* current = normalized;
+    char character = *current++;
+    while (character) {
+      current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
+      character = *current++;
     }
 
     const char* dot = ReverseFindChar(normalized, '.');
