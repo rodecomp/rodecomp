@@ -5957,7 +5957,7 @@ void CGameMode::ApplyStatusChange(
   }
 
   char name[256];
-  std::sprintf(name, "");
+  std::sprintf(name, g_emptyText);
   if (aid != g_session.m_aid) {
     std::sprintf(name, LookupMessage(MSI_CHARACTER_NAME), member.name.c_str());
   }
@@ -6187,7 +6187,7 @@ void CGameMode::ApplyStatusChange(
         g_effectMgr->Spawn(
           player->render.accountId, g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? value1 + (EF_MINEFFECT_ROLLINGCUTTER_01 - 1) : value1 + (EF_NEW_ROLLINGCUTTER_COUNT_01 - 1), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
         );
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_SIREN:
@@ -6195,7 +6195,7 @@ void CGameMode::ApplyStatusChange(
         CPlayer* player = this->scene->player;
         player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_HEARTASURA, 0, 0, 0, 0, 0);
         player->LaunchEffect(EF_HEARTASURA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_SONG_OF_MANA:
@@ -6203,7 +6203,7 @@ void CGameMode::ApplyStatusChange(
         CPlayer* player = this->scene->player;
         player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
         player->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_DANCE_WITH_WUG:
@@ -6211,7 +6211,7 @@ void CGameMode::ApplyStatusChange(
         CPlayer* player = this->scene->player;
         player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER4, 0, 0, 0, 0, 0);
         player->LaunchEffect(EF_CIRCLEPOWER4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_LERADS_DEW:
@@ -6219,25 +6219,25 @@ void CGameMode::ApplyStatusChange(
         CPlayer* player = this->scene->player;
         player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER5, 0, 0, 0, 0, 0);
         player->LaunchEffect(EF_CIRCLEPOWER5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_DEEP_SLEEP:
       if (aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_MAKE_SLEEP_EFFECT, 0, 0, 0, 0, 0, 0);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_NETHERWORLD:
       if (aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP, 0, 0, 0, 0, 0);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_WUGDASH:
       if (aid == g_session.m_aid) {
         this->scene->player->LaunchEffect(EF_BUNSINJYUTSU2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_IMPOSITIO:
@@ -6306,7 +6306,7 @@ void CGameMode::ApplyStatusChange(
       std::sprintf(message, LookupMessage(MSI_ENST_ADRENALINE));
       break;
     case EFST_TRICKDEAD:
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       if (aid == g_session.m_aid) {
         this->scene->player->SetAction(64, 4, 1);
         this->scene->player->render.isMotionFreezed = true;
@@ -6328,7 +6328,7 @@ void CGameMode::ApplyStatusChange(
       if (aid == g_session.m_aid) {
         g_soundMgr->PlayWave("lava_golem_move.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_PROVOKE:
     case EFST_ENDURE:
@@ -6594,19 +6594,19 @@ void CGameMode::ApplyStatusChange(
     case EFST_SOULFALCON:
     case EFST_SOULGOLEM:
     case EFST_ASSUMPTIO_BUFF:
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_MARSHOFABYSS:
       if (aid == g_session.m_aid) {
         this->scene->player->LaunchEffect(EF_SPR_MASH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
-      std::printf(message, "");
+      std::printf(message, g_emptyText);
       break;
     case EFST_DA_ILLUSION:
       if (aid == g_session.m_aid) {
         g_session.guildLeader = 1;
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_FOOD_STR:
     case EFST_FOOD_STR_CASH:
@@ -6967,7 +6967,7 @@ void CGameMode::ApplyStatusChange(
       std::sprintf(message, LookupMessage(MSI_DSST_ADRENALINE));
       break;
     case EFST_TRICKDEAD:
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       if (aid == g_session.m_aid) {
         this->scene->player->SetState(ST_STAND, 1);
         this->scene->player->render.isMotionFreezed = false;
@@ -7016,7 +7016,7 @@ void CGameMode::ApplyStatusChange(
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_GROUND, 0, 0, 0, 0, 0);
         }
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_PROVOKE:
     case EFST_ENDURE:
@@ -7294,7 +7294,7 @@ void CGameMode::ApplyStatusChange(
     case EFST_SOULFALCON:
     case EFST_SOULGOLEM:
     case EFST_ASSUMPTIO_BUFF:
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_ROLLINGCUTTER:
       if (aid == g_session.m_aid) {
@@ -7304,25 +7304,25 @@ void CGameMode::ApplyStatusChange(
           g_effectMgr->Retire(player->render.accountId, EF_MINEFFECT_ROLLINGCUTTER_01 + i);
         }
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_SIREN:
       if (aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_HEARTASURA, 0, 0, 0, 0, 0);
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_DEEP_SLEEP:
       if (aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_SLEEP_EFFECT, 0, 0, 0, 0, 0, 0);
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_NETHERWORLD:
       if (aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP, 0, 0, 0, 0, 0);
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_WUGDASH:
       if (aid == g_session.m_aid) {
@@ -7330,7 +7330,7 @@ void CGameMode::ApplyStatusChange(
         while (player->HasId(EF_BUNSINJYUTSU2)) {
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BUNSINJYUTSU2, 0, 0, 0, 0, 0);
         }
-        std::sprintf(message, "");
+        std::sprintf(message, g_emptyText);
       }
       break;
     case EFST_INC_AGI:
@@ -7351,7 +7351,7 @@ void CGameMode::ApplyStatusChange(
       if (aid == g_session.m_aid) {
         g_session.guildLeader = 0;
       }
-      std::sprintf(message, "");
+      std::sprintf(message, g_emptyText);
       break;
     case EFST_FOOD_STR:
     case EFST_FOOD_STR_CASH:
