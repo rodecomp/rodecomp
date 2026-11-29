@@ -254,6 +254,11 @@ __forceinline CUIButton::CUIButton() : CUIControl(), state(0), disabled(0), tool
 CUIImageButton::CUIImageButton() : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {
 }
 
+// OFFSET: 0x009E8430
+// FUNCTION: fn_14492
+CUICheckBox::CUICheckBox() : CUIImageButton(CUIImageButton::InlineInit), checked(false), onCheck() {
+}
+
 // OFFSET: 0x009D5490
 // FUNCTION: fn_14047
 bool CUIControl::CanHitTest() {

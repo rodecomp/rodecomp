@@ -270,6 +270,9 @@ public:
 
 class CUIImageButton : public CUIButton {
 public:
+  enum InlineInitTag { InlineInit };
+  // INLINED
+  __forceinline CUIImageButton(InlineInitTag) : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {}
   CUIImageButton();
   ~CUIImageButton() override;
   void Paint() override;
