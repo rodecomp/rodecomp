@@ -1,3 +1,4 @@
+#define RAGNAROK_INLINE_ITEM_DESC_COPY
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/ItemFilterEnums.h"
 #include "UI/Edit/ItemDropCountMode.h"
