@@ -521,7 +521,9 @@ std::pair<std::string, std::string> UITagListBox::ParseTag(std::string text, int
     std::string marker = infoTagOpening;
     const std::size_t start = g_textTagRegistry[tagIndex].opening.size();
     result.first = text.substr(start, opening - start);
-    result.second = text.substr(opening + marker.size(), closing - marker.size() - opening);
+    const std::size_t markerLength = marker.size();
+    closing -= markerLength;
+    result.second = text.substr(markerLength + opening, closing - opening);
     break;
   }
   case LINE_SEGMENT_ITEM_LINK: {
