@@ -61,8 +61,13 @@ void CCherryBlossomEffect::Open() {
         particle->alpha = 0;
 
         EffectPoint offset;
+        offset.x = 0.0f;
         offset.y = static_cast<float>(Random(100));
-        this->offsets[row * 4 + column] = offset;
+        offset.z = 0.0f;
+        EffectPoint& target = this->offsets[row * 4 + column];
+        target.x = offset.x;
+        target.y = offset.y;
+        target.z = offset.z;
 
         for (int i = 0; i < 4; ++i) {
           particle->animationValues[i] = static_cast<float>(Random(360));
