@@ -45,32 +45,32 @@ RenderPrimitive* CCharacterRender::DrawShadow(const float* matrix, float scale) 
   const SpriteFrameCell& cell = action->Frame(0, 0).Cell(0);
   if (cell.image == -1) {
     return nullptr;
+  } else {
+    const SpriteRleImage* image = sprite->images[cell.imageType][0];
+    const float size = g_session.GetNpcLocationRadius(this->job, this->riding) * scale;
+    const double factor = distanceScale;
+
+    const float top = static_cast<float>(cell.y * factor * cell.scaleY * size + screenY);
+    const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * factor * cell.scaleY * size + screenY + 1.0);
+    const float left = static_cast<float>(cell.x * factor * cell.scaleX * size + screenX);
+    const float right = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * factor * cell.scaleX * size + screenX + 1.0);
+    if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f || left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
+      return nullptr;
+    }
+
+    SpriteQuad quad;
+    quad.image = image;
+    quad.top = top;
+    quad.bottom = bottom;
+    quad.left = left;
+    quad.color = (((((cell.colorChannels.alpha << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+    const float topRhw = 1.0f / (depth - (top - screenY) * g_cotangent);
+    const float bottomRhw = 1.0f / (depth - (bottom - screenY) * g_cotangent);
+    quad.right = right;
+    quad.bottomRhw = bottomRhw + 0.00001f;
+    quad.topRhw = topRhw + 0.00001f;
+    quad.angle = static_cast<float>(cell.rotation);
+
+    return this->BuildSpriteQuad(quad, sprite->palette, 257, 0.0f, 0.0f);
   }
-
-  const SpriteRleImage* image = sprite->images[cell.imageType][0];
-  const float size = g_session.GetNpcLocationRadius(this->job, this->riding) * scale;
-  const double factor = distanceScale;
-
-  const float top = static_cast<float>(cell.y * factor * cell.scaleY * size + screenY);
-  const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * factor * cell.scaleY * size + screenY + 1.0);
-  const float left = static_cast<float>(cell.x * factor * cell.scaleX * size + screenX);
-  const float right = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * factor * cell.scaleX * size + screenX + 1.0);
-  if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f || left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
-    return nullptr;
-  }
-
-  SpriteQuad quad;
-  quad.image = image;
-  quad.top = top;
-  quad.bottom = bottom;
-  quad.left = left;
-  quad.color = (((((cell.colorChannels.alpha << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
-  const float topRhw = 1.0f / (depth - (top - screenY) * g_cotangent);
-  const float bottomRhw = 1.0f / (depth - (bottom - screenY) * g_cotangent);
-  quad.right = right;
-  quad.bottomRhw = bottomRhw + 0.00001f;
-  quad.topRhw = topRhw + 0.00001f;
-  quad.angle = static_cast<float>(cell.rotation);
-
-  return this->BuildSpriteQuad(quad, sprite->palette, 257, 0.0f, 0.0f);
 }
