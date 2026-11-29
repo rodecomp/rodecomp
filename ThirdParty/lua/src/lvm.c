@@ -332,7 +332,7 @@ void luaV_concat (lua_State *L, int total, int last) {
 
 // OFFSET: 0x0053B650
 // FUNCTION: fn_01662
-__declspec(noinline) void Arith (lua_State *L, StkId ra, const TValue *rb,
+__inline void Arith (lua_State *L, StkId ra, const TValue *rb,
                    const TValue *rc, TMS op) {
   TValue tempb, tempc;
   const TValue *b, *c;
