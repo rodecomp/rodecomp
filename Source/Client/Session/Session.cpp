@@ -5986,6 +5986,18 @@ void CSession::ReloadLanguageTables() {
   Sub7739F0();
 }
 
+struct BgmFileNameLess {
+  // INLINED
+  bool operator()(const std::pair<const char*, const char*>& left, const std::pair<const char*, const char*>& right) const {
+    return std::strcmp(left.first, right.first) < 0;
+  }
+};
+
+struct RswNameLess {
+  // INLINED
+  bool operator()(const char* left, const char* right) const { return std::strcmp(left, right) < 0; }
+};
+
 // OFFSET: 0x00DF33B0
 // FUNCTION: fn_23506
 void CSession::LoadSessionTables() {
@@ -6001,15 +6013,11 @@ void CSession::LoadSessionTables() {
     for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
       session->m_bgmFileNames.push_back(std::make_pair(token[0], token[1]));
     }
-    std::sort(session->m_bgmFileNames.begin(), session->m_bgmFileNames.end(),
-              [](const std::pair<const char*, const char*>& left, const std::pair<const char*, const char*>& right) {
-                return std::strcmp(left.first, right.first) < 0;
-              });
+    std::sort(session->m_bgmFileNames.begin(), session->m_bgmFileNames.end(), BgmFileNameLess());
   }
 
   session->m_tableLoader.LoadTokens(session->m_indoorRswNames, "indoorRswTable.txt", COMMON_OBJECT_TOKENS_HASH);
-  std::sort(session->m_indoorRswNames.begin(), session->m_indoorRswNames.end(),
-            [](const char* left, const char* right) { return std::strcmp(left, right) < 0; });
+  std::sort(session->m_indoorRswNames.begin(), session->m_indoorRswNames.end(), RswNameLess());
 
   session->LoadMapViewParameters();
   session->InitSkillEffectIds();
