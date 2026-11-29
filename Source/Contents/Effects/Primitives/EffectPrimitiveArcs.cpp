@@ -90,13 +90,11 @@ void CEffectPrim::RenderGroundArcGlow(matrix& wtm) {
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
       const float radius = g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].distance;
-      const float baseX = radius * cosine;
-      const float baseZ = radius * sine;
-      curB.x = baseX;
+      curB.x = radius * cosine;
       curB.y = 0.0f;
-      curB.z = baseZ;
-      curT.x = this->state.slots[ec].height[i] * g_cosTable[this->state.slots[ec].riseAngle] * cosine + baseX;
-      curT.z = this->state.slots[ec].height[i] * g_cosTable[this->state.slots[ec].riseAngle] * sine + baseZ;
+      curB.z = radius * sine;
+      curT.x = this->state.slots[ec].height[i] * g_cosTable[this->state.slots[ec].riseAngle] * cosine + curB.x;
+      curT.z = this->state.slots[ec].height[i] * g_cosTable[this->state.slots[ec].riseAngle] * sine + curB.z;
       curT.y = -(this->state.slots[ec].height[i] * g_sinTable[this->state.slots[ec].riseAngle]);
 
       if (i > 0) {
