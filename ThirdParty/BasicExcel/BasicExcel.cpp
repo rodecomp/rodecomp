@@ -2368,21 +2368,21 @@ void CompoundFile::IncreasePropertyReferences(CompoundFile::PropertyTree* parent
    if (parentTree->index_ >= index) ++parentTree->index_;
    if (parentTree->self_->previousProp_ != -1)
    {
-       if (parentTree->self_->previousProp_ >= (int)index)
+       if (parentTree->self_->previousProp_ >= index)
        {
            ++parentTree->self_->previousProp_;
        }
    }
    if (parentTree->self_->nextProp_!= -1)
    {
-       if (parentTree->self_->nextProp_ >= (int)index)
+       if (parentTree->self_->nextProp_ >= index)
        {
            ++parentTree->self_->nextProp_;
        }
    }
    if (parentTree->self_->childProp_ != -1)
    {
-       if (parentTree->self_->childProp_ >= (int)index)
+       if (parentTree->self_->childProp_ >= index)
        {
            ++parentTree->self_->childProp_;
        }
@@ -2407,21 +2407,21 @@ void CompoundFile::DecreasePropertyReferences(CompoundFile::PropertyTree* parent
    if (parentTree->index_ > index) --parentTree->index_;
    if (parentTree->self_->previousProp_ != -1)
    {
-       if (parentTree->self_->previousProp_ > (int)index)
+       if (parentTree->self_->previousProp_ > index)
        {
            --parentTree->self_->previousProp_;
        }
    }
    if (parentTree->self_->nextProp_!= -1)
    {
-       if (parentTree->self_->nextProp_ > (int)index)
+       if (parentTree->self_->nextProp_ > index)
        {
            --parentTree->self_->nextProp_;
        }
    }
    if (parentTree->self_->childProp_ != -1)
    {
-       if (parentTree->self_->childProp_ > (int)index)
+       if (parentTree->self_->childProp_ > index)
        {
            --parentTree->self_->childProp_;
        }
