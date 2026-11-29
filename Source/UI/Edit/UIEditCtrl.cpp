@@ -1419,7 +1419,7 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
   }
 
   fields[6] = -1;
-  value.assign(text, 5);
+  value = std::string(text, 5);
   fields[0] = this->DecodeLinkNumber(std::move(value));
   value = "";
   value += text[5];
