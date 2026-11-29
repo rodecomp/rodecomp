@@ -1115,22 +1115,22 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = 5;
   } else if (tokenizer[0] == "/v" || tokenizer[0] == "/" "\xA4\xBD") {
     *talkType = TT_VOLUME;
-    if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
-    } else {
+    if (tokenizer.TokenCount() < 2) {
       char volume[36];
       _itoa(g_soundMgr->sampleVolume, volume, 10);
       parts[0].assign(volume, std::strlen(volume));
+    } else {
+      parts[0] = tokenizer[1];
     }
     offset = -1;
   } else if (tokenizer[0] == "/" "bv" || tokenizer[0] == "/" "\xA4\xD0" "\xA4\xBD") {
     *talkType = TT_BVOLUME;
-    if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
-    } else {
+    if (tokenizer.TokenCount() < 2) {
       char volume[36];
       _itoa(g_soundMgr->Volume(), volume, 10);
       parts[0].assign(volume, std::strlen(volume));
+    } else {
+      parts[0] = tokenizer[1];
     }
     offset = -1;
   } else if ((tokenizer[0] == "/" "gc" || tokenizer[0] == "/" "g" "u" "i" "l" "d" "c" "h" "a" "t") && tokenizer.TokenCount() >= 2) {
@@ -1191,7 +1191,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       parts[2] = tokenizer[3];
       parts[1] = tokenizer[2];
     } else {
-      parts[1] = parts[2].assign("0");
+      parts[1] = parts[2] = "0";
     }
     offset = -1;
   } else if ((tokenizer[0] == "/제명" || tokenizer[0] == "/wpaud" || tokenizer[0] == "/expel") && tokenizer.TokenCount() == 2) {
@@ -1210,7 +1210,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     if (tokenizer.TokenCount() >= 2) {
       parts[0] = tokenizer[1];
     } else {
-      parts[0].assign("1");
+      parts[0] = "1";
     }
     offset = -1;
   } else if ((tokenizer[0] == "/changemaptype" || tokenizer[0] == "/cmt") && tokenizer.TokenCount() == 4) {
