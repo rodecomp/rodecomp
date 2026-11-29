@@ -94,7 +94,6 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
   while (face != faceEnd) {
     const std::uint16_t texture = face->texture;
-    int flags = 0;
 
     while (face != faceEnd && face != nullptr && face->texture == texture) {
       const RenderVertex& a = projected[face->vertices[0]];
@@ -102,9 +101,9 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
       const RenderVertex& c = projected[face->vertices[2]];
 
       if (!clip || ModelTriangleVisible(&a, &b, &c)) {
-        const bool winding = (b.y - a.y) * (c.x - a.x) > (c.y - a.y) * (b.x - a.x);
+        const bool winding = (c.y - a.y) * (b.x - a.x) < (b.y - a.y) * (c.x - a.x);
 
-        if (winding == (reversed == 0) || face->twoSided != 0) {
+        if ((winding && reversed == 0) || (!winding && reversed != 0) || face->twoSided != 0) {
           output[0] = a;
           output[1] = b;
           output[2] = c;
@@ -170,10 +169,10 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
       reinterpret_cast<unsigned char*>(&command->depthFlags)[1] = commandMode;
 
       if (alpha < 255 || command->texture->Format() == TextureFormat::A4R4G4B4) {
-        flags |= 1;
+        g_renderer->Submit(command, 1);
+      } else {
+        g_renderer->Submit(command, 0);
       }
-
-      g_renderer->Submit(command, flags);
       vertices = output;
     }
   }
