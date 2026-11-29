@@ -6831,12 +6831,11 @@ void CEffectPrim::Render3DCasting2(matrix& wtm) {
       this->state.slots[ec].vecTNow.y = -ry;
 
       vec1 = this->state.slots[ec].vecTNow;
-      vec1.x += this->state.slots[ec].flag1[0];
-      vec1.z += this->state.slots[ec].flag1[1];
-
       vec2 = this->state.slots[ec].vecBNow;
-      vec2.x += this->state.slots[ec].flag1[0];
+      vec1.x += this->state.slots[ec].flag1[0];
       vec2.z += this->state.slots[ec].flag1[1];
+      vec1.z += this->state.slots[ec].flag1[1];
+      vec2.x += this->state.slots[ec].flag1[0];
 
       vec3 = this->state.slots[ec].vecTPre;
       vec3.x += this->state.slots[ec].flag1[0];
