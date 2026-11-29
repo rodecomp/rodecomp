@@ -1,3 +1,4 @@
+#define RAGNAROK_INLINE_ITEM_DESC_COPY
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemLink.h"
