@@ -2739,13 +2739,15 @@ __declspec(noinline) void CGameMode::ReceivePartyDead(const unsigned char* packe
 
 // OFFSET: 0x00D5AB80
 // FUNCTION: fn_21962
-void CGameMode::ReceiveShopItemList(
+__declspec(safebuffers) void CGameMode::ReceiveShopItemList(
   const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, unsigned char myShop
 ) {
+  volatile int unused = unused1;
   CSession* lists = &g_session;
   if (myShop == 1) {
     lists->ClearMerchantPurchaseItems();
-    for (auto it = items.begin(); it != items.end(); ++it) {
+    auto end = items.end();
+    for (auto it = items.begin(); it != end; ++it) {
       ITEM_INFO item = *it;
       lists->AddMerchantPurchaseItem(item);
     }
@@ -2759,7 +2761,8 @@ void CGameMode::ReceiveShopItemList(
   } else {
     lists->ClearMerchantMirrorItems();
     lists->ClearMerchantHopeToSellItems();
-    for (auto it = items.begin(); it != items.end(); ++it) {
+    auto end = items.end();
+    for (auto it = items.begin(); it != end; ++it) {
       ITEM_INFO item = *it;
       lists->AddMerchantMirrorItem(item);
     }
