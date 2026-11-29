@@ -1532,7 +1532,6 @@ void CMsgEffect::FollowOwner() {
         this->render.previousAnimation = this->render.animation + dir;
         float movedX;
         float movedZ;
-        float moved;
         bool approach = false;
         if (dist > 25.0f && this->motionInitialized == 0) {
           approach = true;
@@ -1551,7 +1550,7 @@ void CMsgEffect::FollowOwner() {
           this->render.curMotion = 8;
           movedX = this->render.position.x - oldPosition.x;
           movedZ = this->render.position.z - oldPosition.z;
-          moved = SquareRoot(movedZ * movedZ + movedX * movedX);
+          const float moved = SquareRoot(movedZ * movedZ + movedX * movedX);
           this->travelDistance += moved;
         } else if (dist > 12.0f && this->activeMotion == 0) {
           const vector3d oldPosition = this->render.position;
@@ -1563,7 +1562,7 @@ void CMsgEffect::FollowOwner() {
           this->render.position.z += (owner->render.position.z - this->render.position.z) / dist;
           movedX = this->render.position.x - oldPosition.x;
           movedZ = this->render.position.z - oldPosition.z;
-          moved = SquareRoot(movedZ * movedZ + movedX * movedX);
+          const float moved = SquareRoot(movedZ * movedZ + movedX * movedX);
           this->travelDistance += moved;
         } else if (dist > 3.0f) {
           const vector3d oldPosition = this->render.position;
@@ -1575,7 +1574,7 @@ void CMsgEffect::FollowOwner() {
           this->render.position.z += (owner->render.position.z - this->render.position.z) / 20.0f;
           movedX = this->render.position.x - oldPosition.x;
           movedZ = this->render.position.z - oldPosition.z;
-          moved = SquareRoot(movedZ * movedZ + movedX * movedX);
+          const float moved = SquareRoot(movedZ * movedZ + movedX * movedX);
           this->travelDistance += moved;
         }
         this->Face(owner->render.position.x, owner->render.position.z);
