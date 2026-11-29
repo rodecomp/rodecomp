@@ -1149,7 +1149,7 @@ unsigned int IdeaMulInv(unsigned int x) {
 
 // OFFSET: 0x0065AA70
 // FUNCTION: fn_05134
-// VIRTUALIZED: 2025-12-02 0x00603EF0
+// VIRTUALIZED: 2026-01-07 0x00659C00
 void GPakEx::IDEA::Base::ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const {
   const std::uint32_t* key = this->m_key.m_data;
   std::uint32_t x0;
