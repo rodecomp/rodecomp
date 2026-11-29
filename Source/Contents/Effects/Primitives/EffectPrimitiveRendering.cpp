@@ -3816,10 +3816,8 @@ void CEffectPrim::RenderStackedRings(matrix& wtm) {
         angle -= 360;
       }
       vec2.Set(radius * g_cosTable[angle], y - 1.0f, radius * g_sinTable[angle]);
-      angle += 90;
-      if (angle >= 360) {
-        angle -= 360;
-      }
+      const short next = static_cast<short>(angle + 90);
+      angle = next >= 360 ? static_cast<short>(next - 360) : next;
       vec3.Set(radius * g_cosTable[angle], y, radius * g_sinTable[angle]);
       angle += 90;
       if (angle >= 360) {
