@@ -2408,24 +2408,22 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    const EffectPrimitiveSlot& slot = this->state.slots[ec];
-
-    if (slot.life != 1 || slot.alphaB <= 0) {
+    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
 
-    const float topY = slot.vecTPre.y;
-    const float topX = slot.vecTPre.x;
-    const float topZ = slot.vecTPre.z;
-    const float radius = slot.maxHeight;
+    const float topY = this->state.slots[ec].vecTPre.y;
+    const float topX = this->state.slots[ec].vecTPre.x;
+    const float topZ = this->state.slots[ec].vecTPre.z;
+    const float radius = this->state.slots[ec].maxHeight;
 
     for (int point = 0; point <= 5; ++point) {
-      vec2 = slot.vecTNow;
+      vec2 = this->state.slots[ec].vecTNow;
       vec3.x = topX;
       vec3.y = topY;
       vec3.z = topZ;
 
-      short angle = static_cast<short>(slot.rotStart + point * 72);
+      short angle = static_cast<short>(this->state.slots[ec].rotStart + point * 72);
       if (angle >= 360) {
         angle -= 360;
       }
@@ -2438,10 +2436,10 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
       vec3.z += dz;
 
       if (point != 0) {
-        if (slot.flag1[0] == 13) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        if (this->state.slots[ec].flag1[0] == 13) {
+          this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         }
       }
 
