@@ -393,7 +393,8 @@ bool C3dGrannyModelRes::Load(const char* name) {
       this->textures = new GrannyTextureEntry[this->textureCount];
 
       for (int index = 0; index < this->textureCount; ++index) {
-        this->textures[index].texture = nullptr;
+        GrannyTextureEntry& entry = this->textures[index];
+        entry.texture = nullptr;
         this->InitializeTexture(this->textures[index], info->textures[index]);
       }
 
