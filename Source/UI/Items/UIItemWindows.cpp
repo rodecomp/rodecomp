@@ -5739,10 +5739,9 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
     }
 
     if (item.quantity > 0) {
-      const int price = static_cast<int>(drag.price);
       const long long pending = g_session.GetMerchantHopeToSellItemTotalPrice();
       if (this->buyingStore) {
-        const long long cost = price * item.quantity;
+        const long long cost = static_cast<int>(drag.price) * item.quantity;
         if (g_session.m_zeny + cost + pending <= 0x7FFFFFFF) {
           g_session.AddMerchantHopeToSellItem(item);
           g_session.RemoveMerchantMyShopItem(item, 2, 1);
@@ -5754,7 +5753,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_OR_LOW_MONEY)), 255, 0, 0, 0);
         }
-      } else if (g_session.m_zeny >= static_cast<long long>(item.quantity) * price + pending) {
+      } else if (g_session.m_zeny >= static_cast<long long>(item.quantity) * static_cast<int>(drag.price) + pending) {
         g_session.AddMerchantHopeToSellItem(item);
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       } else {
