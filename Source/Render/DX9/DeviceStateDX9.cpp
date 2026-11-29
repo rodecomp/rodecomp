@@ -18,7 +18,7 @@ void DeviceStateDX9::Initialize(IDirect3DDevice9* value) {
   this->device = value;
   value->GetFVF(&this->fvf);
 
-  for (int state = 0; state < 210; ++state) {
+  for (int state = 0; state < D3DRS_BLENDOPALPHA + 1; ++state) {
     DWORD result;
     if (SUCCEEDED(this->device->GetRenderState(static_cast<D3DRENDERSTATETYPE>(state), &result))) {
       this->render[state] = result;
@@ -176,7 +176,7 @@ void ScopedDeviceStateDX9::Save() {
 // OFFSET: 0x005516A0
 // FUNCTION: fn_01998
 void ScopedDeviceStateDX9::Restore() {
-  for (int state = 0; state < 210; ++state) {
+  for (int state = 0; state < D3DRS_BLENDOPALPHA + 1; ++state) {
     if (this->m_render[state] != this->m_state->render[state]) {
       this->m_state->SetRenderState(static_cast<D3DRENDERSTATETYPE>(state), this->m_render[state]);
     }

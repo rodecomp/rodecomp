@@ -764,7 +764,7 @@ void UIRoMapWnd::OnLBtnUp(int x, int y) {
       const int height = static_cast<int>((std::min)(160u, this->fieldNames.size() * 16));
       menu->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
       menu->Resize(width, height);
-      menu->SendMsg(nullptr, UM_SET_CALLER_WID, 140, 0, 0, 0);
+      menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_ROMAPWND, 0, 0, 0);
 
       const int below = mouseY + 1;
       const int right = mouseX + 2;

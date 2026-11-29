@@ -15,6 +15,7 @@
 #include "Contents/Jobs/JobId.h"
 #include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Map/MapPropertyMgr.h"
+#include "Contents/Skills/SkillId.h"
 #include "Contents/World/World.h"
 #include "File/File.h"
 #include "Network/TextEncoding.h"
@@ -797,14 +798,14 @@ float CSession::GetSkillFactor(int job) const {
 void CSession::ClearAdditionalShortcutSkills() {
   for (int slot = 0; slot < 36; ++slot) {
     const NormalItemSlot& value = this->m_shortcutSlots[slot];
-    if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= 10000 && value.itemId < 10020) {
+    if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= GD_APPROVAL && value.itemId < GD_LAST) {
       this->AssignShortcut(1, ITEMID_NONE, 0, slot, 0);
     }
   }
 
   for (int slot = 0; slot < 36; ++slot) {
     const NormalItemSlot& value = this->m_secondaryShortcutSlots[slot];
-    if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= 10000 && value.itemId < 10020) {
+    if (value.itemId != ITEMID_NONE && value.enabled != 0 && value.itemId >= GD_APPROVAL && value.itemId < GD_LAST) {
       this->AssignShortcut(1, ITEMID_NONE, 0, slot, 1);
     }
   }

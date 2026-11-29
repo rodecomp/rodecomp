@@ -2,6 +2,7 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
+#include "UI/Edit/ItemDropCountMode.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
@@ -77,7 +78,7 @@ void UIBarterItemPurchaseWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 
     g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
     if (UIWindow* window = g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND)) {
-      window->SendMsg(nullptr, UM_SETSTATE, 24, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_BARTER_PURCHASE, 0, 0, 0);
     }
   } else {
     g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -107,7 +108,7 @@ void UIBartermarketWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 
   g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND)) {
-    window->SendMsg(nullptr, UM_SETSTATE, 23, 0, 0, 0);
+    window->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_BARTER_MARKET, 0, 0, 0);
   }
 }
 
@@ -244,7 +245,7 @@ void UIExpandedBarterItemPurchaseWnd::DragAndDrop(int x, int y, std::intptr_t va
       return;
     }
     g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-    g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND)->SendMsg(0, UM_SETSTATE, 26, 0, 0, 0);
+    g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND)->SendMsg(0, UM_SETSTATE, ITEM_DROP_COUNT_EXPANDED_BARTER_PURCHASE, 0, 0, 0);
   } else {
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
   }
@@ -263,7 +264,7 @@ void UIExpandedBartermarketWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     return;
   }
   g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-  g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND)->SendMsg(0, UM_SETSTATE, 25, 0, 0, 0);
+  g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND)->SendMsg(0, UM_SETSTATE, ITEM_DROP_COUNT_EXPANDED_BARTER_MARKET, 0, 0, 0);
 }
 
 // OFFSET: 0x00845F60
@@ -1313,7 +1314,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     if (!this->saved->IsValid()) {
       this->saved->Reset();
     }
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     break;
   }
@@ -1521,7 +1522,7 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     if (!this->saved->IsValid()) {
       this->saved->Reset();
     }
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     break;
   }

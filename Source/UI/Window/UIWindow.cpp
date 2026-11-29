@@ -3129,7 +3129,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         const int height = (std::min)(0xA0, count * 0x10);
         history->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
         history->Resize(0xA0, height);
-        history->SendMsg(nullptr, UM_SET_CALLER_WID, 0xCB, 0, 0, 0);
+        history->SendMsg(nullptr, UM_SET_CALLER_WID, WID_NAVIGATIONV4WND, 0, 0, 0);
         int x = this->geometry.width - 0xA5;
         int y = 0x24;
         this->ToScreen(x, y);

@@ -756,7 +756,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     if (this->saved->IsValid() == 0) {
       this->saved->Reset();
     }
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     break;
   case UM_COMMAND:

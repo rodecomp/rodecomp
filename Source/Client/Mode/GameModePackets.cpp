@@ -6011,7 +6011,7 @@ void CGameMode::ApplyStatusChange(
         ActiveSkillEffect effect;
         effect.id = type;
         effect.expiration = remaining == 9999 ? 999999 : now + remaining;
-        if (type >= 363 && type <= 367) {
+        if (type >= EFST_SUMMON1 && type <= EFST_SUMMON5) {
           effect.value1 = value1 & 3;
         } else if (type == EFST_ROLLINGCUTTER || type == EFST_HEAD_EQUIPMENT_EFFECT || type == EFST_MADOGEAR_TYPE) {
           effect.value1 = value1;

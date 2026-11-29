@@ -2214,7 +2214,7 @@ void UIRune_Decom::Paint() {
 int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   switch (message) {
   case UM_RUNE_REWARD_EFFECT:
-    if (argument1 == 0xE0) {
+    if (argument1 == RUNE_REWARD_EFFECT_PLAY) {
       const vector3d positions[7] = {{712.0f, 144.0f, 0.0f}, {799.0f, 169.0f, 0.0f}, {853.0f, 244.0f, 0.0f}, {853.0f, 337.0f, 0.0f},
                                      {799.0f, 412.0f, 0.0f}, {711.0f, 438.0f, 0.0f}, {712.0f, 290.0f, 0.0f}};
       const int effects[7] = {0x975, 0x975, 0x975, 0x975, 0x975, 0x975, 0x976};

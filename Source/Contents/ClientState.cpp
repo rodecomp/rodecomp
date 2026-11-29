@@ -1030,7 +1030,7 @@ void CSession::CollectCardItems() {
 // FUNCTION: fn_24226
 void CSession::RequestBasicInfoRefresh() {
   if (g_windowMgr.equipWnd != nullptr) {
-    g_windowMgr.equipWnd->SendMsg(nullptr, UM_SET_DISABLE, 575, 0, 0, 0);
+    g_windowMgr.equipWnd->SendMsg(nullptr, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
   }
 }
 

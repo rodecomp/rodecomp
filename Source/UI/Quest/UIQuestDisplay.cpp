@@ -287,7 +287,7 @@ int UIQuestDisplay::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       for (size_t i = 0; i < this->m_menuItems.size(); ++i) {
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->m_menuItems[i].text.c_str()), 0, 0, 0);
       }
-      menu->SendMsg(nullptr, UM_SET_CALLER_WID, 204, 0, 0, 0);
+      menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_QUESTDISPLAY, 0, 0, 0);
       menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
 
       int x = g_mouse.x + 1;

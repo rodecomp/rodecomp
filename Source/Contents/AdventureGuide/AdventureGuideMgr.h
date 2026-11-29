@@ -19,6 +19,7 @@ enum AdventureGuideCategory : int {
   ADVENTURE_GUIDE_DUNGEON = 4,
   ADVENTURE_GUIDE_ITEM = 5,
   ADVENTURE_GUIDE_EQUIPMENT = 6,
+  ADVENTURE_GUIDE_UNKNOWN_7 = 7,
 };
 
 struct AdventureGuideDetail {

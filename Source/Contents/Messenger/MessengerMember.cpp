@@ -1449,7 +1449,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       this->saved->Reset();
     }
     this->iconIndex = this->saved->iconIndex;
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     break;
   case UM_REFRESHITEM: {
@@ -1624,7 +1624,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       for (unsigned index = 0; index < this->menuItems.size(); ++index) {
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->menuItems[index].text.c_str()), 0, 0, 0);
       }
-      menu->SendMsg(nullptr, UM_SET_CALLER_WID, 0x22, 0, 0, 0);
+      menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_MESSENGERGROUPWND, 0, 0, 0);
       menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
       int x = g_mouse.x + 1;
       int y = g_mouse.y + 1;
@@ -1835,7 +1835,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       if (this->mode != previous) {
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
-      this->SendMsg(nullptr, UM_RESIZE, 7, this->geometry.width, this->geometry.height, 0);
+      this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->geometry.width, this->geometry.height, 0);
       break;
     }
     case ID_UPDATE_MEMBER_HP: {
@@ -1868,7 +1868,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       this->iconIndex = 1;
       this->iconModeButtons[1]->Enable(1);
       this->iconModeButtons[0]->Enable(0);
-      this->SendMsg(sender, UM_RESIZE, 7, 0xF3, 0xB3, 0);
+      this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0xF3, 0xB3, 0);
       break;
     case 0x16C:
       if (g_session.m_lockMouse != true) {
@@ -1955,7 +1955,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       this->iconIndex = 0;
       this->iconModeButtons[1]->Enable(0);
       this->iconModeButtons[0]->Enable(1);
-      this->SendMsg(sender, UM_RESIZE, 7, 0x111, 0x146, 0);
+      this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0x111, 0x146, 0);
       break;
     }
     break;

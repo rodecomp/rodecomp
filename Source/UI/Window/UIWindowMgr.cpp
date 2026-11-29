@@ -7318,7 +7318,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       } else {
         window->Move(static_cast<int>((g_renderer->viewport.width - 358) * 0.5), static_cast<int>((g_renderer->viewport.height - 275) * 0.5));
       }
-      window->SendMsg(nullptr, UM_SETINFO, 0xC95, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETINFO, MSI_CHARGE_FEE_HELP, 0, 0, 0);
       this->AddRendered(window);
     } else {
       window = this->LookupWindow(WID_NOTEWND);

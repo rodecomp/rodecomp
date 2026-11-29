@@ -1558,7 +1558,7 @@ CUISubTab::CUISubTab() : CUIListItem(), labelText(nullptr), stampImage(nullptr),
 // OFFSET: 0x009D9550
 // FUNCTION: fn_14282
 CUITab::CUITab()
-    : CUIListItem(), labelText(nullptr), subTabs(nullptr), title(), type(7), page(nullptr), collapsedHeight(0) {
+    : CUIListItem(), labelText(nullptr), subTabs(nullptr), title(), type(ADVENTURE_GUIDE_UNKNOWN_7), page(nullptr), collapsedHeight(0) {
 }
 
 }

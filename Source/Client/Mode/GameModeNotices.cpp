@@ -839,13 +839,13 @@ void CGameMode::ReceiveBasicInfoResult(unsigned char result) {
   case TAKEOFF_EQUIP_ALL_UNKNOWN_2:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_BUSY)), 0xFF, 0, 0, 0);
     if (auto* window = equipWnd) {
-      window->SendMsg(nullptr, UM_SET_DISABLE, 575, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
     }
     break;
   }
 
   if (auto* window = equipWnd) {
-    window->SendMsg(nullptr, UM_SET_DISABLE, 575, 0, 0, 0);
+    window->SendMsg(nullptr, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
   }
 }
 
@@ -1022,7 +1022,7 @@ void CGameMode::ReceiveWindow154Close(std::int16_t value) {
   if (value == 0) {
     UIWindow* window = g_windowMgr.LookupWindow(WID_ACCOUNTLIMITEDTOOLWND);
     if (window) {
-      window->SendMsg(nullptr, UM_PARAM, 2, 0, 0, 0);
+      window->SendMsg(nullptr, UM_PARAM, ACCOUNT_LIMITED_DELETE, 0, 0, 0);
     }
   }
 }

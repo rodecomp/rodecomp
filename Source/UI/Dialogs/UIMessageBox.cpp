@@ -3357,7 +3357,7 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         height = 48;
       }
       list->Resize(74, height);
-      list->SendMsg(nullptr, UM_SET_CALLER_WID, 3, 0, 0, 0);
+      list->SendMsg(nullptr, UM_SET_CALLER_WID, WID_LOGINWND, 0, 0, 0);
       int y = 96;
       this->ToScreen(x, y);
       list->Move(x + 1, y);
@@ -3914,7 +3914,7 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       const int height = (static_cast<int>(targets.second.size()) + 4) * 16;
       menu->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
       menu->Resize(110, height);
-      menu->SendMsg(nullptr, UM_SET_CALLER_WID, 88, 0, 0, 0);
+      menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_PETINFOWND, 0, 0, 0);
       int x = 160;
       int y = 44;
       this->ToScreen(x, y);

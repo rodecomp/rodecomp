@@ -7,6 +7,7 @@
 #include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "UI/Window/UIEnums.h"
+#include "UI/Window/UIResizer.h"
 #include "Contents/Items/ItemType.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Contents/UserData/NormalItemSlots.h"
@@ -3177,7 +3178,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
     }
 
-    this->SendMsg(this, UM_SET_DISABLE, 575, 0, 0, 0);
+    this->SendMsg(this, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
     this->Invalidate();
     break;
   case UM_SETINFO:
@@ -3259,7 +3260,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         menu->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>("카트 해제"), 0, 0, 0);
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(notice.c_str()), 0, 0, 0);
-        menu->SendMsg(nullptr, UM_SET_CALLER_WID, 10, 0, 0, 0);
+        menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_EQUIPWND, 0, 0, 0);
         menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
         static_cast<UIMenuWnd*>(menu)->m_menuFlags = 1;
         int x = g_mouse.x + 1;
@@ -3578,7 +3579,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
   this->unequipButton->SetId(ID_TAKEOFF_ALL);
   this->unequipButton->SetTooltip(LookupMessage(MSI_TAKEOFF_ALL));
   this->AddChild(this->unequipButton);
-  this->SendMsg(this, UM_SET_DISABLE, 575, 0, 0, 0);
+  this->SendMsg(this, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
 
   if (this->m_viewOther == 0) {
     this->m_tabs->AddTab(LookupMessage(MSI_DAMAGE_EQUIPMENT), LookupMessage(MSI_DAMAGE_EQUIPMENT_TOOLTIP));
@@ -3744,7 +3745,7 @@ int UIBabyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     switch (a) {
     case ID_OK:
       g_windowMgr.CloseWindow(WID_BABYACCEPTWND);
-      g_windowMgr.EnsureWindow(WID_BABYACCEPTWND2)->SendMsg(nullptr, UM_SET_BABY_MSG, 184, b, 0, 0);
+      g_windowMgr.EnsureWindow(WID_BABYACCEPTWND2)->SendMsg(nullptr, UM_SET_BABY_MSG, ID_OK, b, 0, 0);
       break;
     case ID_CANCEL:
       g_windowMgr.CloseWindow(WID_BABYACCEPTWND);
@@ -4748,7 +4749,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (info->IsValid() == 0) {
       this->placement->Reset();
     }
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->placement->width, this->placement->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->placement->width, this->placement->height, 0);
     this->Move(this->placement->x, this->placement->y);
     break;
   }
@@ -5299,13 +5300,13 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   case UM_ENABLENEXTBUTTON:
     this->m_message0 = ID_NEXT;
     this->m_responseMessage = 22;
-    this->SendMsg(nullptr, UM_ADD_BUTTON, 218, reinterpret_cast<std::intptr_t>("btn_next"), 0, 0);
+    this->SendMsg(nullptr, UM_ADD_BUTTON, ID_NEXT, reinterpret_cast<std::intptr_t>("btn_next"), 0, 0);
     this->Invalidate();
     break;
   case UM_ENABLECLOSEBUTTON:
     this->m_message0 = ID_CLOSE;
     this->m_responseMessage = 89;
-    this->SendMsg(nullptr, UM_ADD_BUTTON, 218, reinterpret_cast<std::intptr_t>("btn_close"), 0, 0);
+    this->SendMsg(nullptr, UM_ADD_BUTTON, ID_NEXT, reinterpret_cast<std::intptr_t>("btn_close"), 0, 0);
     this->Invalidate();
     break;
   case UM_ADD_BUTTON: {
@@ -5324,7 +5325,7 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   }
   case UM_DISABLENEXTBUTTON:
     this->m_message0 = ID_NO_DEFAULT_PUSH;
-    this->SendMsg(nullptr, UM_DELETE_BUTTON, 218, 0, 0, 0);
+    this->SendMsg(nullptr, UM_DELETE_BUTTON, ID_NEXT, 0, 0, 0);
     this->Invalidate();
     break;
   case UM_DELETE_BUTTON:
@@ -6076,7 +6077,7 @@ int UIChatRoomMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       const int height = count * 16;
       list->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
       list->Resize(74, height > 48 ? 48 : height);
-      list->SendMsg(nullptr, UM_SET_CALLER_WID, 27, 0, 0, 0);
+      list->SendMsg(nullptr, UM_SET_CALLER_WID, WID_CHATROOMMAKEWND, 0, 0, 0);
       int x = this->m_listKind * 137 + 44;
       int y = 64;
       this->ToScreen(x, y);
@@ -6169,7 +6170,7 @@ int UIChatRoomChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       const int height = count * 16;
       list->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
       list->Resize(74, height > 48 ? 48 : height);
-      list->SendMsg(nullptr, UM_SET_CALLER_WID, 30, 0, 0, 0);
+      list->SendMsg(nullptr, UM_SET_CALLER_WID, WID_CHATROOMCHANGEWND, 0, 0, 0);
       int x = this->m_listKind * 137 + 44;
       int y = 64;
       this->ToScreen(x, y);
@@ -12698,7 +12699,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REDUCE_PROHIBIT)), 0, 0, 0);
       menu->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
       menu->Resize(0x82, 0x30);
-      menu->SendMsg(nullptr, UM_SET_CALLER_WID, 0x67, 0, 0, 0);
+      menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_PROHIBITLISTWND, 0, 0, 0);
       int x = 0xA0;
       int y = 0x2C;
       this->ToScreen(x, y);
@@ -12727,7 +12728,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       counter->SetSize(0xB6, 0x2E);
       counter->Move((g_renderer->viewport.width - 640) / 2 + 200, ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
-      counter->SendMsg(nullptr, UM_SET_TARGET, 0x98, 0, 0, 0);
+      counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
       counter->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
       counter->SendMsg(nullptr, UM_SET_COUNT, 1, 0, 0, 0);
       break;
@@ -12745,7 +12746,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       counter->SetSize(0xB6, 0x2E);
       counter->Move((g_renderer->viewport.width - 640) / 2 + 200, ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
-      counter->SendMsg(nullptr, UM_SET_TARGET, 0x97, 0, 0, 0);
+      counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_PLUS, 0, 0, 0);
       counter->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_PLUS_MANNER_POINT)), 0, 0, 0);
       counter->SendMsg(nullptr, UM_SET_COUNT, 1, 0, 0, 0);
       break;

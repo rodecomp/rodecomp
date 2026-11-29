@@ -1340,9 +1340,9 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       this->m_saved->Reset();
     }
     if (g_session.m_simplifiedSkillList != 0) {
-      this->SendMsg(nullptr, UM_RESIZE, 3, 330, this->m_saved->height, 0);
+      this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, 330, this->m_saved->height, 0);
     } else {
-      this->SendMsg(nullptr, UM_RESIZE, 3, 560, 400, 0);
+      this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, 560, 400, 0);
     }
     break;
   case UM_RESIZE:
@@ -1391,9 +1391,9 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       this->m_needsRedraw = 1;
       g_session.m_simplifiedSkillList = g_session.m_simplifiedSkillList == 0;
       if (g_session.m_simplifiedSkillList != 0) {
-        this->SendMsg(nullptr, UM_RESIZE, 3, 330, this->m_saved->height, 0);
+        this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, 330, this->m_saved->height, 0);
       } else {
-        this->SendMsg(nullptr, UM_RESIZE, 3, 560, 400, 0);
+        this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, 560, 400, 0);
       }
       break;
     }

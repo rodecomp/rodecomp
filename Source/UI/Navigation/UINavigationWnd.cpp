@@ -313,62 +313,62 @@ void UINavigationWnd::RefreshRouteList() {
     return;
   }
 
-  this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_RESULTINFO)), 0, 0);
+  this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_RESULTINFO)), 0, 0);
   char text[100];
   std::memset(text, 0, sizeof(text));
   std::sprintf(text, LookupMessage(MSI_NAVIGATION_LENGTH), g_navigationManager.GetRouteResult(), nodeCount);
-  this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+  this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
   int lineOffset;
   if (target.type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* npc = static_cast<CNavi_Object*>(target.object);
     std::memset(text, 0, sizeof(text));
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGETMAP_S_S), npc->GetInfo()->GetTitle(), npc->GetInfo()->GetName());
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
     std::memset(text, 0, sizeof(text));
     NaviCell cellX;
     NaviCell cellY;
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_S_D_D), npc->GetName(), npc->GetCell(&cellX)->x, npc->GetCell(&cellY)->y);
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     lineOffset = 5;
   } else if (target.type == NAVIGATION_TARGET_MOB) {
     CNavi_Object* mob = static_cast<CNavi_Object*>(target.object);
     std::memset(text, 0, sizeof(text));
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGETMAP_S_S), mob->GetInfo()->GetTitle(), mob->GetInfo()->GetName());
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
     {
       std::string kind;
       kind = LookupMessage(mob->GetType() == NAVIGATION_OBJECT_BOSS_MOB ? MSI_NAVIGATION_BOSS : MSI_NAVIGATION_NORMAL);
       std::memset(text, 0, sizeof(text));
       std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_S_S), mob->GetName(), kind.c_str());
-      this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+      this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     }
     lineOffset = 5;
   } else if (target.type == NAVIGATION_TARGET_MAP) {
     CNaviInfo* map = static_cast<CNaviInfo*>(target.object);
     std::memset(text, 0, sizeof(text));
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGETMAP_S_S), map->GetTitle(), map->GetName());
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     lineOffset = 4;
   } else if (target.type == NAVIGATION_TARGET_CELL) {
     CNaviInfo* map = static_cast<CNaviInfo*>(target.object);
     std::memset(text, 0, sizeof(text));
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGETMAP_S_S), map->GetTitle(), map->GetName());
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
     std::memset(text, 0, sizeof(text));
     NaviCell cellX;
     NaviCell cellY;
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_D_D), g_navigationManager.GetDestinationCell(&cellX)->x, g_navigationManager.GetDestinationCell(&cellY)->y);
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     lineOffset = 5;
   } else {
     return;
   }
 
-  this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_GOINFO)), 0, 0);
+  this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_GOINFO)), 0, 0);
   this->m_searchPanel->SetLineOffset(lineOffset);
 
   CNavi_Link* previous = nullptr;
@@ -403,7 +403,7 @@ void UINavigationWnd::RefreshRouteList() {
       );
     }
     previous = node;
-    this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
   }
 
   const int savedType = g_navigationManager.GetSavedTarget().type;
@@ -431,7 +431,7 @@ void UINavigationWnd::RefreshRouteList() {
   } else {
     std::sprintf(text, LookupMessage(MSI_NAVIGATION_E_D_S), nodeCount, destination.c_str());
   }
-  this->SendMsg(nullptr, UM_ADDITEM, 441, reinterpret_cast<std::intptr_t>(text), 0, 0);
+  this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
   if (g_navigationManager.GetSelectedNode() == -1) {
     if (g_navigationManager.GetRouteFlag()) {
@@ -812,7 +812,7 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         const int height = (std::min)(0xA0, count * 0x10);
         historyWindow->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
         historyWindow->Resize(0xA0, height);
-        historyWindow->SendMsg(nullptr, UM_SET_CALLER_WID, 0xCB, 0, 0, 0);
+        historyWindow->SendMsg(nullptr, UM_SET_CALLER_WID, WID_NAVIGATIONV4WND, 0, 0, 0);
 
         int x = this->geometry.width - 0xA5;
         int y = 0x24;
@@ -932,7 +932,7 @@ void UINavigationWnd::FillRouteList() {
   char text[64];
   std::memset(text, 0, sizeof(text));
   std::sprintf(text, LookupMessage(MSI_NAVIGATION_SEARCHRESULT_D), g_navigationManager.StateCount());
-  this->SendMsg(nullptr, UM_ADDITEM, 0x150, reinterpret_cast<std::intptr_t>(text), 0, 0);
+  this->SendMsg(nullptr, UM_ADDITEM, ID_SELECT_ITEM, reinterpret_cast<std::intptr_t>(text), 0, 0);
   this->m_routePanel->SetLineOffset(1);
 
   for (int index = 0; index < g_navigationManager.StateCount(); ++index) {
@@ -960,7 +960,7 @@ void UINavigationWnd::FillRouteList() {
         std::sprintf(text, LookupMessage(MSI_NAVIGATION_ALL_SD), state.name.c_str(), info->GetName(), state.cell.first, state.cell.second);
       }
     }
-    this->SendMsg(nullptr, UM_ADDITEM, 0x150, reinterpret_cast<std::intptr_t>(text), 0, 0);
+    this->SendMsg(nullptr, UM_ADDITEM, ID_SELECT_ITEM, reinterpret_cast<std::intptr_t>(text), 0, 0);
   }
 }
 

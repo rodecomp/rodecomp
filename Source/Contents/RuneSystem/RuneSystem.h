@@ -17,6 +17,10 @@ enum RuneGradeUpdateResult : int {
   RUNE_GRADE_UPDATE_GRADE_INCREASED = 2,
 };
 
+enum RuneRewardEffectCommand : int {
+  RUNE_REWARD_EFFECT_PLAY = 0xE0,
+};
+
 // VTABLE: vt_00501
 class Decom_ItemInfo {
 public:

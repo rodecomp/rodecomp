@@ -721,7 +721,7 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_RESIZE:
@@ -931,7 +931,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_DROP: {
@@ -3162,7 +3162,7 @@ void UIMerchantItemMyShopWnd::OpenShop() {
   const int previousHeight = this->footerHeight;
   this->footerHeight = 57;
   this->Resize(this->geometry.width, this->geometry.height - previousHeight + 57);
-  this->SendMsg(nullptr, UM_RESIZE, 7, this->geometry.width, this->geometry.height, 0);
+  this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->geometry.width, this->geometry.height, 0);
   this->Invalidate();
 }
 
@@ -3518,7 +3518,7 @@ void UIMerchantItemShopWnd::StartTimer(std::uint32_t value) {
   const int previousHeight = this->footerHeight;
   this->footerHeight = 57;
   this->Resize(this->geometry.width, this->geometry.height - previousHeight + 57);
-  this->SendMsg(nullptr, UM_RESIZE, 3, this->geometry.width, this->geometry.height, 0);
+  this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->geometry.width, this->geometry.height, 0);
 }
 
 // OFFSET: 0x009970A0
@@ -4668,7 +4668,7 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       this->saved->Reset();
     }
     this->Move(this->saved->x, this->saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     break;
   case UM_RESIZE:
     if (a == 3) {
@@ -5320,7 +5320,7 @@ int UIMerchantItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_COMMAND:
@@ -5442,7 +5442,7 @@ int UIMerchantMirrorItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_RESIZE:
@@ -5526,7 +5526,7 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_DROP: {
@@ -5677,7 +5677,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_SETNAID:
@@ -5912,7 +5912,7 @@ int UIMerchantItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       this->saved->Reset(this->buyingShop != 0);
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_SETNAID:
@@ -7359,7 +7359,7 @@ int UIItemShopWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_COMMAND:
@@ -7467,7 +7467,7 @@ int UIItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_COMMAND: {
@@ -7601,7 +7601,7 @@ int UIItemStoreSubWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
 
     this->Move(this->saved->x, this->saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     return 0;
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
@@ -7723,7 +7723,7 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     }
 
     this->Move(this->saved->x, this->saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->m_sortOptionA = 3;
     this->m_sortOptionB = 3;
     this->m_sortOptionC = 3;
@@ -8886,7 +8886,7 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     if (this->saved->IsValid() == 0) {
       this->saved->Reset();
     }
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->expandedHeight, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->expandedHeight, 0);
     this->categoryFilter = this->saved->selectedTab;
     this->usableFilter = INVENTORY_USABLE_FILTER_ALL;
     this->equipmentFilter = INVENTORY_EQUIPMENT_FILTER_ALL;
@@ -9840,7 +9840,7 @@ int UIItemSellWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_DROP: {
@@ -10247,7 +10247,7 @@ int UIItemStoreFindWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     }
 
     this->Move(this->saved->x, this->saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     return 0;
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());

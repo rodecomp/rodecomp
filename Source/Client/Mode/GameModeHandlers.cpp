@@ -34,6 +34,7 @@
 #include "Contents/Guild/GuildMgr.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Jobs/JobId.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/RuneSystem/RuneSystem.h"
 #include "Contents/Tables/MessageTable.h"
@@ -679,8 +680,8 @@ void CGameMode::ReceiveGroundSkillExtended(const unsigned char* record) {
   CSkill* skill = this->scene->GetSkillByAID(packet.aid);
   if (!skill) {
     const int type = packet.type;
-    if (!((type >= 45 && type < 1000) || (type > 1000 && type < 3999) ||
-          static_cast<unsigned>(type) - 20021u <= 11978u)) {
+    if (!((type >= JT_WARPNPC && type < JT_MON_BEGIN) || (type > JT_MON_BEGIN && type < JT_MONSTER_LAST) ||
+          static_cast<unsigned>(type) - JT_EXTENDED_JOB_NAME_START <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u)) {
       return;
     }
     skill = new (std::nothrow) CSkill(packet.aid);
@@ -720,8 +721,8 @@ void CGameMode::SpawnGroundSkill(std::uint32_t aid, std::uint32_t owner, int val
     }
     CSkill* skill = this->scene->GetSkillByAID(aid);
     if (!skill) {
-      if (!((type >= 45 && type < 1000) || (type > 1000 && type < 3999) ||
-            static_cast<unsigned>(type) - 20021u <= 11978u)) {
+      if (!((type >= JT_WARPNPC && type < JT_MON_BEGIN) || (type > JT_MON_BEGIN && type < JT_MONSTER_LAST) ||
+            static_cast<unsigned>(type) - JT_EXTENDED_JOB_NAME_START <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u)) {
         return;
       }
       skill = new (std::nothrow) CSkill(aid);
@@ -2127,7 +2128,7 @@ void CGameMode::ReceiveRuneRewardResult(int result, int tagId, std::int64_t id, 
     UIWindow* window = g_windowMgr.LookupWindow(WID_RUNESYSTEMWND);
     if (window) {
       if (step > 0) {
-        window->SendMsg(window, UM_RUNE_REWARD_EFFECT, 224, step - 1, 0, 0);
+        window->SendMsg(window, UM_RUNE_REWARD_EFFECT, RUNE_REWARD_EFFECT_PLAY, step - 1, 0, 0);
       }
 
       window->SendMsg(window, UM_REFRESH, 0, 0, 0, 0);
@@ -3121,8 +3122,8 @@ void CGameMode::ReceiveGroundSkill32(const unsigned char* record) {
   CSkill* skill = this->scene->GetSkillByAID(packet.aid);
   if (!skill) {
     const int type = packet.type;
-    if (!((type >= 45 && type < 1000) || (type > 1000 && type < 3999) ||
-          static_cast<unsigned>(type) - 20021u <= 11978u)) {
+    if (!((type >= JT_WARPNPC && type < JT_MON_BEGIN) || (type > JT_MON_BEGIN && type < JT_MONSTER_LAST) ||
+          static_cast<unsigned>(type) - JT_EXTENDED_JOB_NAME_START <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u)) {
       return;
     }
     skill = new (std::nothrow) CSkill(packet.aid);

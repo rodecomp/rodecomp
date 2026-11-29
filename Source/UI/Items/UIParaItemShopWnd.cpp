@@ -2,6 +2,7 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
+#include "UI/Edit/ItemDropCountMode.h"
 #include "UI/Window/WindowId.h"
 #include "Contents/Items/ItemType.h"
 #include "UI/Window/UIEnums.h"
@@ -146,7 +147,7 @@ void UIParaItemPurchaseWnd::DragAndDrop(int x, int y, std::intptr_t value) {
       return;
     default:
       g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-      dynamic_cast<UIItemDropCntWnd*>(g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND))->SendMsg(nullptr, UM_SETSTATE, 21, 0, 0, 0);
+      dynamic_cast<UIItemDropCntWnd*>(g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND))->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_PARA_PURCHASE, 0, 0, 0);
       return;
     }
   }
@@ -174,7 +175,7 @@ void UIParaItemShopWnd::DragAndDrop(int x, int y, std::intptr_t value) {
   }
 
   g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-  dynamic_cast<UIItemDropCntWnd*>(g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND))->SendMsg(nullptr, UM_SETSTATE, 22, 0, 0, 0);
+  dynamic_cast<UIItemDropCntWnd*>(g_windowMgr.LookupWindow(WID_ITEMDROPCNTWND))->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_PARA_SHOP, 0, 0, 0);
 }
 
 // OFFSET: 0x009A83B0
@@ -309,7 +310,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_DROP: {
@@ -526,7 +527,7 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       this->saved->Reset();
     }
 
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->saved->width, this->saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_COMMAND:
@@ -646,7 +647,7 @@ int UIParaResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
   case UM_SETTITLE:
     this->showQuantity = 0;
     this->title->SetTextAutoWidth(LookupMessage(MSI_PARA_RESULT_TITLE));
-    this->SendMsg(nullptr, UM_RESIZE, 7, this->geometry.width, a, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->geometry.width, a, 0);
     return 0;
   case UM_RESIZE:
     if (a == 7) {
