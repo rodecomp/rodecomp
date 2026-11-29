@@ -1,4 +1,5 @@
 #include "Contents/Actors/ActorEnums.h"
+#include "Render/Projection/RenderProjection.h"
 #include "Client/Mode/GameModeResultEnums.h"
 #include "Client/Mode/ModeDragState.h"
 #include "Contents/Ground/TerrainHeight.h"
@@ -8287,7 +8288,7 @@ void CGameMode::ProcessRightButtonDrag() {
 
     if (!HIBYTE(GetAsyncKeyState(VK_MENU)) && HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       const int delta = (g_mouse.y - this->oldMouseY) / 2;
-      float range = 10.0f;
+      float range = g_projectionDepthOffset;
       if (this->canRotateView) {
         range = 20.0f;
       }
