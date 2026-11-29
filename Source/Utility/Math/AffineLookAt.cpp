@@ -1,5 +1,6 @@
 #include "Utility/Math/AffineMatrix.h"
 #include "Render/Projection/RenderProjection.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <bit>
 #include <cmath>
@@ -17,47 +18,39 @@ namespace {
 // OFFSET: 0x00555110
 // FUNCTION: fn_02033
 void matrix::LookAt(const float* origin, const float* target, const float* up) {
-  std::memcpy(this->values, g_identityMatrix, sizeof(g_identityMatrix));
-  const float dx = target[0] - origin[0];
-  const float dy = target[1] - origin[1];
-  const float dz = target[2] - origin[2];
-  const float forwardLength = LengthRoot((dy * dy + dx * dx) + dz * dz);
+  this->Identity();
+  vector3d forward{target[0] - origin[0], target[1] - origin[1], target[2] - origin[2]};
+  const float forwardLength = LengthRoot((forward.y * forward.y + forward.x * forward.x) + forward.z * forward.z);
   const float numerator = g_projectionDepthNumerator;
-  const float forwardInverse = numerator / forwardLength;
-  const float forwardY = dy * forwardInverse;
-  const float forwardZ = dz * forwardInverse;
-  const float forwardX = dx * forwardInverse;
+  forward *= numerator / forwardLength;
 
-  const float sideX = forwardZ * up[1] - forwardY * up[2];
-  const float sideY = forwardX * up[2] - forwardZ * up[0];
-  const float sideZ = forwardY * up[0] - forwardX * up[1];
-  const float sideLength = LengthRoot((sideY * sideY + sideX * sideX) + sideZ * sideZ);
-  const float sideInverse = numerator / sideLength;
-  const float rightY = sideY * sideInverse;
-  const float rightX = sideX * sideInverse;
-  const float rightZ = sideZ * sideInverse;
+  vector3d right{
+    forward.z * up[1] - forward.y * up[2],
+    forward.x * up[2] - forward.z * up[0],
+    forward.y * up[0] - forward.x * up[1]
+  };
+  const float sideLength = LengthRoot((right.y * right.y + right.x * right.x) + right.z * right.z);
+  right *= numerator / sideLength;
 
-  const float crossX = rightZ * forwardY - rightY * forwardZ;
-  const float crossY = rightX * forwardZ - rightZ * forwardX;
-  const float crossZ = rightY * forwardX - rightX * forwardY;
-  const float upLength = LengthRoot((crossY * crossY + crossX * crossX) + crossZ * crossZ);
-  const float upInverse = numerator / upLength;
+  vector3d cameraUp{
+    right.z * forward.y - right.y * forward.z,
+    right.x * forward.z - right.z * forward.x,
+    right.y * forward.x - right.x * forward.y
+  };
+  const float upLength = LengthRoot((cameraUp.y * cameraUp.y + cameraUp.x * cameraUp.x) + cameraUp.z * cameraUp.z);
+  cameraUp *= numerator / upLength;
 
-  const float upX = crossX * upInverse;
-  const float upY = crossY * upInverse;
-  const float upZ = crossZ * upInverse;
+  this->values[2] = forward.x;
+  this->values[0] = right.x;
+  this->values[7] = cameraUp.z;
+  this->values[5] = forward.y;
+  this->values[1] = cameraUp.x;
+  this->values[3] = right.y;
+  this->values[6] = right.z;
+  this->values[4] = cameraUp.y;
+  this->values[8] = forward.z;
 
-  this->values[8] = forwardZ;
-  this->values[0] = rightX;
-  this->values[7] = upZ;
-  this->values[5] = forwardY;
-  this->values[1] = upX;
-  this->values[3] = rightY;
-  this->values[6] = rightZ;
-  this->values[4] = upY;
-  this->values[2] = forwardX;
-
-  this->values[9] = -((rightX * origin[0] + rightY * origin[1]) + rightZ * origin[2]);
-  this->values[10] = -((upX * origin[0] + upY * origin[1]) + upZ * origin[2]);
-  this->values[11] = -((forwardX * origin[0] + forwardY * origin[1]) + forwardZ * origin[2]);
+  this->values[9] = -((right.x * origin[0] + right.y * origin[1]) + right.z * origin[2]);
+  this->values[10] = -((cameraUp.x * origin[0] + cameraUp.y * origin[1]) + cameraUp.z * origin[2]);
+  this->values[11] = -((forward.x * origin[0] + forward.y * origin[1]) + forward.z * origin[2]);
 }
