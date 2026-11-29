@@ -3708,11 +3708,11 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
 // OFFSET: 0x00BD0CC0
 // FUNCTION: fn_19871
 void CEffectPrim::RenderFanBeam(matrix& wtm) {
+  vector3d vec4 = {0.0f, 0.0f, 0.0f};
+  vector3d vec1 = {0.0f, 0.0f, 0.0f};
+  vector3d vec2 = {0.0f, 0.0f, 0.0f};
+  vector3d vec3 = {0.0f, 0.0f, 0.0f};
   int rpCnt = 0;
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
 
   float cs1;
   float sn1;
