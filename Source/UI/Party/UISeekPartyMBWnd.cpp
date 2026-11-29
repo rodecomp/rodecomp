@@ -186,7 +186,7 @@ void UISeekPartyMBWnd::CreateJobChecks() {
     UICheckBox* check = new UICheckBox();
     check->SetSize(110, 12);
     const int job = i + 1;
-    check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(0x6AF + job));
+    check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_JOB_ATTACKER + (job - 1)));
     if (i < 8) {
       check->Move(54, 99 + i * 25);
     } else {
@@ -203,7 +203,7 @@ void UISeekPartyMBWnd::CreateJobChecks() {
     for (int i = 0; i < counts[category]; ++i) {
       UICheckBox* check = new UICheckBox();
       check->SetSize(110, 12);
-      check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(0x65D + message));
+      check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_JOB_SWORDMAN + message));
       if (i < 8) {
         check->Move(54, 99 + i * 25);
       } else {

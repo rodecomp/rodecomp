@@ -53,7 +53,7 @@ __declspec(noinline) UIMerchantItemLogWnd::~UIMerchantItemLogWnd() {
 void UIMerchantItemLogWnd::OnCreate(int width, int height) {
   UIStaticText* title = new UIStaticText();
   title->SetSize(160, 15);
-  const char* text = LookupMessage(2559 + (this->mode != 0));
+  const char* text = LookupMessage(MSI_MERCHANT_SOLD_ITEM_LOG + (this->mode != 0));
   title->SetText(text, 0);
   title->Move(16, 2);
   title->shadow = 1;
