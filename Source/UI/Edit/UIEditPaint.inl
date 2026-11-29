@@ -80,11 +80,7 @@ __forceinline void UIEditCtrl::PaintTextWithPolicy(const std::string* placeholde
       display = this->text;
     }
     if (this->secondColor == 0xFFFFFFFF) {
-      if (placeholderEnabled) {
-        this->DrawTextAt(x, this->textY, display == "" ? placeholder->c_str() : display.c_str(), 0, 0, 12, placeholderColor, 0, 0);
-      } else {
-        this->DrawTextAt(x, this->textY, display.c_str(), 0, 0, 12, this->textColor, 0, 0);
-      }
+      this->DrawTextAt(x, this->textY, display.c_str(), 0, 0, 12, this->textColor, 0, 0);
     } else {
       this->DrawEmboldenedText(x, this->textY, display.c_str(), this->textColor, this->secondColor, 0, 0, 12);
     }
