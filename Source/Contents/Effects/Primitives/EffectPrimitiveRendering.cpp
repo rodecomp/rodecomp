@@ -7412,13 +7412,14 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
   float ry;
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life == 1) {
-      rx = this->state.slots[ec].maxHeight;
+    EffectPrimitiveSlot& slot = this->state.slots[ec];
+    if (slot.life == 1) {
+      rx = slot.maxHeight;
 
-      cs2 = g_cosTable[this->state.slots[ec].riseAngle];
-      sn2 = g_sinTable[this->state.slots[ec].riseAngle];
+      cs2 = g_cosTable[slot.riseAngle];
+      sn2 = g_sinTable[slot.riseAngle];
 
-      angle = this->state.slots[ec].rotStart;
+      angle = slot.rotStart;
       if (angle >= 360) {
         angle -= 360;
       }
@@ -7437,7 +7438,7 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
       vec1.y = ry * cs2;
       vec1.z = ry * sn2;
 
-      angle = this->state.slots[ec].rotStart + 90;
+      angle = slot.rotStart + 90;
       if (angle >= 360) {
         angle -= 360;
       }
@@ -7456,7 +7457,7 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
       vec2.y = ry * cs2;
       vec2.z = ry * sn2;
 
-      angle = this->state.slots[ec].rotStart + 180;
+      angle = slot.rotStart + 180;
       if (angle >= 360) {
         angle -= 360;
       }
@@ -7475,7 +7476,7 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
       vec3.y = ry * cs2;
       vec3.z = ry * sn2;
 
-      angle = this->state.slots[ec].rotStart + 270;
+      angle = slot.rotStart + 270;
       if (angle >= 360) {
         angle -= 360;
       }
@@ -7494,14 +7495,14 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
       vec4.y = ry * cs2;
       vec4.z = ry * sn2;
 
-      vec3 += this->state.slots[ec].vecBNow;
-      vec4 += this->state.slots[ec].vecBNow;
-      vec1 += this->state.slots[ec].vecBNow;
-      vec2 += this->state.slots[ec].vecBNow;
+      vec3 += slot.vecBNow;
+      vec4 += slot.vecBNow;
+      vec1 += slot.vecBNow;
+      vec2 += slot.vecBNow;
 
       this->RenderTeiRect(
-        &rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, static_cast<unsigned char>(static_cast<int>(this->state.slots[ec].height[0])),
-        static_cast<unsigned char>(static_cast<int>(this->state.slots[ec].height[1])), static_cast<unsigned char>(static_cast<int>(this->state.slots[ec].height[2])), 0.0f, 1.0f, 0.0f,
+        &rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, static_cast<unsigned char>(static_cast<int>(slot.height[0])),
+        static_cast<unsigned char>(static_cast<int>(slot.height[1])), static_cast<unsigned char>(static_cast<int>(slot.height[2])), 0.0f, 1.0f, 0.0f,
         1.0f, 0
       );
     }
