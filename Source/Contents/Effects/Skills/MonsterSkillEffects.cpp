@@ -2720,10 +2720,7 @@ void CRandomOptEffect::Init() {
       }
 
       particle->SetTexture("effect\\alpha_down.tga");
-      particle->effectId = this->id;
-      particle->rowIndex = ring;
-      particle->columnIndex = i;
-      particle->groupIndex = 3;
+      SetIndices(particle, this->id, 3, i, ring);
       particle->sourceBlend = 5;
       particle->destinationBlend = 6;
       particle->alpha = alpha;
