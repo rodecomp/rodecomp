@@ -1248,7 +1248,6 @@
   "ThirdParty/libpng/pngwrite.c": 7,
   "ThirdParty/libpng/pngwtran.c": 7,
   "ThirdParty/libpng/pngwutil.c": 7,
-  "ThirdParty/libpng/pngwutil_chunk.c": 7,
   "ThirdParty/lua/src/lapi.c": 9,
   "ThirdParty/lua/src/lauxlib.c": 9,
   "ThirdParty/lua/src/lbaselib.c": 9,
