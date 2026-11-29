@@ -1429,11 +1429,7 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
   int field = 2;
   for (int position = 6; static_cast<unsigned>(position) < link.size() + 1; ++position) {
     const char byte = text[position];
-    if (byte >= '0') {
-      value += byte;
-      continue;
-    }
-
+    if (byte < '0') {
     for (unsigned int kind = 0; kind < 14; ++kind) {
       if (delimiters[kind] != byte) {
         continue;
@@ -1469,6 +1465,9 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
       value.clear();
       field = kind;
       break;
+    }
+    } else {
+      value += byte;
     }
   }
 
