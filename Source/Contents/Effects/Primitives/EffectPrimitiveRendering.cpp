@@ -2402,8 +2402,8 @@ void CEffectPrim::RenderRing(matrix& wtm) {
 // FUNCTION: fn_19888
 void CEffectPrim::RenderPentagon(matrix& wtm) {
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
-  vector3d vec4 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
+  vector3d vec4 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
   int rpCnt = 0;
 
