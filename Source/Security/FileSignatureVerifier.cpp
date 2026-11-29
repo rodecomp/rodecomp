@@ -31,7 +31,6 @@ BYTE g_rsaPublicKeyBlob[] = {
 // GLOBAL: gl_24468
 DWORD g_rsaPublicKeyBlobLen = 276;
 
-#pragma optimize("s", on)
 // OFFSET: 0x00402B10
 // FUNCTION: fn_00136
 FileSignatureVerifier::FileSignatureVerifier() {
@@ -49,54 +48,41 @@ FileSignatureVerifier::FileSignatureVerifier() {
   signatureBlockSize = 0;
   error = 0;
   publicKey = 0;
-  provider = CryptAcquireContextW(&provider, NULL, aMicrosoftBaseC, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT) ? provider : 0;
+  if (!CryptAcquireContextW(&provider, NULL, aMicrosoftBaseC, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT)) {
+    provider = 0;
+  }
 }
-#pragma optimize("", on)
 
 // OFFSET: 0x00402B60
 // FUNCTION: fn_45444
 FileSignatureVerifier::~FileSignatureVerifier() {
-  BYTE* data = fileData;
-  HCRYPTHASH hashHandle = hash;
-  HCRYPTKEY keyHandle = publicKey;
-
-  if (data != NULL) {
-    std::free(data);
+  if (fileData != NULL) {
+    std::free(fileData);
   }
-  data = signature;
-  if (data != NULL) {
-    std::free(data);
+  if (signature != NULL) {
+    std::free(signature);
   }
-
-  if (hashHandle != 0) {
-    CryptDestroyHash(hashHandle);
+  if (hash != 0) {
+    CryptDestroyHash(hash);
   }
-  if (keyHandle != 0) {
-    CryptDestroyKey(keyHandle);
+  if (publicKey != 0) {
+    CryptDestroyKey(publicKey);
   }
-  keyHandle = secondaryKey;
-  if (keyHandle != 0) {
-    CryptDestroyKey(keyHandle);
+  if (secondaryKey != 0) {
+    CryptDestroyKey(secondaryKey);
   }
-
-  hashHandle = secondaryHash;
-  if (hashHandle != 0) {
-    CryptDestroyHash(hashHandle);
+  if (secondaryHash != 0) {
+    CryptDestroyHash(secondaryHash);
   }
-
-  HCRYPTPROV context = provider;
-  if (context != 0) {
-    CryptReleaseContext(context, 0);
+  if (provider != 0) {
+    CryptReleaseContext(provider, 0);
   }
 }
 
 // OFFSET: 0x00402BE0
 // FUNCTION: fn_00138
 bool FileSignatureVerifier::VerifyBuffer(const WCHAR* fileName, const BYTE* data, DWORD dataSize, bool verifyFileName) {
-  footer.startMarker = *reinterpret_cast<const DWORD*>(data + dataSize - sizeof(footer));
-  footer.fileNameSize = *reinterpret_cast<const DWORD*>(data + dataSize - sizeof(footer) + 4);
-  footer.signatureSize = *reinterpret_cast<const DWORD*>(data + dataSize - sizeof(footer) + 8);
-  footer.endMarker = *reinterpret_cast<const DWORD*>(data + dataSize - sizeof(footer) + 12);
+  footer = *reinterpret_cast<const FileSignatureFooter*>(data + dataSize - sizeof(footer));
   if (footer.startMarker == 0x32812622 && footer.endMarker == 0x32812621) {
     const DWORD blockSize = footer.signatureSize + footer.fileNameSize + sizeof(footer);
     contentSize = dataSize - blockSize;
