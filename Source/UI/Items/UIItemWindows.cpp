@@ -10636,9 +10636,15 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         std::memcpy(&header, data + offset, sizeof(header));
         offset += 6;
         switch (header.type) {
-        case REPLAY_CHUNK_SHOP_MAKE_END:
+        case REPLAY_CHUNK_SHOP_MAKE_END: {
+          UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND);
+          if (window) {
+            window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+          }
+          return 0;
+        }
         case REPLAY_CHUNK_BUYING_SHOP_MAKE_END: {
-          UIWindow* window = g_windowMgr.EnsureWindow(header.type == REPLAY_CHUNK_SHOP_MAKE_END ? WID_MERCHANTMIRRORITEMWND : WID_MERCHANTMIRRORITEMWND_MODE_1);
+          UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND_MODE_1);
           if (window) {
             window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           }
