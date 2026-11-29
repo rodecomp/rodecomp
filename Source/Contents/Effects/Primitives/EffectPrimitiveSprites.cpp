@@ -224,8 +224,8 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
 
         const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
         const double scale = record.scale;
-        const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
         const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
+        const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
         if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
           continue;
         }
@@ -246,12 +246,12 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           }
         }
 
-        const std::uint32_t red = cell.colorChannels.red;
         const std::uint32_t green = cell.colorChannels.green;
+        const std::uint32_t red = cell.colorChannels.red;
         const std::uint32_t blue = cell.colorChannels.blue;
         const std::uint8_t alphaByte = static_cast<unsigned char>(alpha);
-        const std::uint32_t color = (((((alphaByte << 8) + red) << 8) + green) << 8) + blue;
         const float angle = static_cast<float>(cell.rotation) + this->state.roll;
+        const std::uint32_t color = (((((alphaByte << 8) + red) << 8) + green) << 8) + blue;
         DrawTrailSpriteQuad(*this, this->state.slots[ec].vecBPre, top, left, bottom, right, screenY, depth, 0.0001f, angle, color, image, sprite->palette, 0x101);
 
         const std::uint32_t paleGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x64FF64;
