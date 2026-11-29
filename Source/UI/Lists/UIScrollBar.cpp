@@ -729,13 +729,13 @@ void UIChatHisBox::PlaceNaviLinks(int line) {
 // FUNCTION: fn_11272
 void UIEditCtrl_Custom::DrawLabel(int x, int y, const char* text) {
   const std::uint32_t outline = this->secondColor;
-  const unsigned char bold = this->labelBold;
-  const std::uint32_t color = this->textColor;
   if (outline == 0xFFFFFFFF) {
-    this->DrawTextAt(x, y, text, 0, 0, 12, color, bold, 0);
+    this->DrawTextAt(x, y, text, 0, 0, 12, this->textColor, this->labelBold, 0);
     return;
   }
 
+  const unsigned char bold = this->labelBold;
+  const std::uint32_t color = this->textColor;
   TextContext context(*this->geometry.surface);
   context.SetFont(0, 12, bold, 0);
   context.SetColor(color);
