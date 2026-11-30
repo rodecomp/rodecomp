@@ -72,7 +72,7 @@ extern "C" {
 ServiceOptions g_serviceOptions;
 
 // GLOBAL: gl_24569
-const float g_jitterDistanceScale = 400.0f;
+extern const float g_jitterDistanceScale = 400.0f;
 
 // GLOBAL: gl_25022
 float g_serviceOptionJitterScale = 400.0f;

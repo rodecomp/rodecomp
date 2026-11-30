@@ -36,6 +36,7 @@ struct ServiceOptions {
 };
 
 extern ServiceOptions g_serviceOptions;
+extern const float g_jitterDistanceScale;
 extern float g_serviceOptionJitterScale;
 extern const GUID g_defaultDrawGuidDX7;
 

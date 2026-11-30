@@ -1863,7 +1863,7 @@ void CRenderObject::RenderBlur(
   for (int direction = 1; direction <= 4; ++direction) {
     const float distance = static_cast<float>(this->render.effectPhase) * scale;
     CGameMode* mode = g_modeMgr.GetGameMode();
-    const float spread = 400.0f / mode->camera->camera.desiredDistance * distance;
+    const float spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * distance;
     short alpha = static_cast<short>((30 - this->render.effectPhase) * 5);
     if (alpha < 0) {
       alpha = 0;
