@@ -1242,7 +1242,8 @@ void UIEditCtrl3::WrapLines(std::vector<std::string>& lines) {
         }
 
         if (index + 1 < lines.size() && lines[index + 1].find(close) != std::string::npos) {
-          lines[index + 1].swap(remaining.append(lines[index + 1]));
+          remaining += lines[index + 1];
+          lines[index + 1].swap(remaining);
           lines[index] = lines[index].substr(0, position);
         }
       }
