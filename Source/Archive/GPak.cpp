@@ -2509,19 +2509,71 @@ namespace {
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter107.Id()), &s_crypter107);
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter108.Id()), &s_crypter108);
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter109.Id()), &s_crypter109);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter10A.Id()), &s_crypter10A);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter10B.Id()), &s_crypter10B);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter10C.Id()), &s_crypter10C);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter10D.Id()), &s_crypter10D);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter10E.Id()), &s_crypter10E);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter10F.Id()), &s_crypter10F);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter110.Id()), &s_crypter110);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter111.Id()), &s_crypter111);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter112.Id()), &s_crypter112);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter113.Id()), &s_crypter113);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter201.Id()), &s_crypter201);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter202.Id()), &s_crypter202);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter203.Id()), &s_crypter203);
+    {
+      auto* crypter = &s_crypter10A;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter10B;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter10C;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter10D;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter10E;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter10F;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter110;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter111;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter112;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter113;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter201;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter202;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter203;
+      auto id = static_cast<std::uint16_t>(crypter->Id());
+      g_pakCrypters.emplace(id, crypter);
+    }
 
     g_pakDecryptFunctions.emplace(0x005, DecryptSubXorAesBody<1, 0, 16, GPakEx::IDEA, true, 0x30, 0, 1024>);
     g_pakDecryptFunctions.emplace(0x006, DecryptSubXorAesBody<2, 16, 32, GPakEx::IDEA, true, 0x31, 0, 1024>);
