@@ -1575,7 +1575,7 @@ bool PakHeaderDecryptor::Decrypt(std::shared_ptr<AES>& cipher, const PakObfuscat
   cipher->SetIV(iv);
   cipher->SetMode(mode);
   const ULONG decrypted = cipher->Decrypt(this->input, this->output, 0);
-  return decrypted == RevealConstant<0x60, 0xF63071D0, 0x13F3B990>();
+  return RevealConstant<0x60, 0xF63071D0, 0x13F3B990>() == decrypted;
 }
 
 // OFFSET: 0x00659000
