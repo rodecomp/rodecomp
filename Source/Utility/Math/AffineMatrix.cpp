@@ -1,5 +1,6 @@
 #include "Utility/Math/AffineMatrix.h"
 
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Render/Projection/RenderProjection.h"
 
@@ -355,7 +356,7 @@ void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation) {
   const float wz = z > w ? z : w;
   const float wyz = y > wz ? y : wz;
   const float largest = x > wyz ? x : wyz;
-  const float divisor = FastSquareRoot(largest) * 2.0f;
+  const float divisor = FastSquareRoot(largest) * g_effectIconOuterRadius;
 
   if (x == largest) {
     result.x = largest / divisor;
