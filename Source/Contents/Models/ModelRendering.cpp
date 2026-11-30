@@ -68,13 +68,12 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   combined.Compose(this->transform, camera);
   // GLOBAL: gl_24586
   static ProjectedVertex projected[30000];
+  const int vertexCount = this->mesh->vertexCount;
+  const std::array<float, 3>* meshVertices = this->mesh->vertices;
   float lightColor[3];
   std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
   float ambient[3];
   std::memcpy(ambient, g_worldLighting.ambient, sizeof(ambient));
-
-  const int vertexCount = this->mesh->vertexCount;
-  const std::array<float, 3>* meshVertices = this->mesh->vertices;
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();
@@ -166,7 +165,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
       command->vertices = vertices;
       command->vertexCount = count;
       command->texture = this->textures[texture % this->textures.size()];
-      reinterpret_cast<unsigned char*>(&command->depthFlags)[1] = commandMode;
+      command->commandMode = commandMode;
 
       if (alpha < 255 || command->texture->Format() == TextureFormat::A4R4G4B4) {
         g_renderer->Submit(command, 1);
