@@ -26,6 +26,7 @@
 #include "Utility/Math/AffineMatrix.h"
 #include "Render/Renderer.h"
 #include "Render/Projection/RenderProjection.h"
+#include "Utility/Math/ClientAngles.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/World/TerrainResource.h"
 #include "UI/Gauges/UIPcGage.h"
@@ -221,7 +222,7 @@ bool CGameActor::ProcessState() {
           angle = (static_cast<float>(std::atan2(static_cast<double>(this->render.position.x - old.x),
                                                  static_cast<double>(-(this->render.position.z - old.z)))) /
                    3.141592f) *
-                  180.0f;
+                  g_angleDivisor;
           if (angle >= 360.0f) {
             angle -= 360.0f;
           }
@@ -932,7 +933,7 @@ float CGameActor::GetNameOffset() {
   if (0 != (this->render.flags & 0x10)) {
     int index = this->render.shrinkPhase * 4 + 90;
     if (index > 270) {
-      scale = 0.5f;
+      scale = g_depthAverageHalf;
     } else {
       if (index < 90) {
         index = 90;
