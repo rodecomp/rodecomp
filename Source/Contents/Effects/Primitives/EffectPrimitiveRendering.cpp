@@ -74,6 +74,9 @@ float g_layeredGlowModeTwentyOneScale = 1.7f;
 // GLOBAL: gl_26239
 float g_fogDepthOffset = 40.0f;
 
+// GLOBAL: gl_26157
+float g_fireflyDriftStep = 0.1f;
+
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
   v.x = 0.0f;
@@ -7902,7 +7905,7 @@ void CEffectPrim::RenderMagicTarget(matrix& wtm) {
         ground->DrawGridDecal(
           wtm.values, cellX, cellZ, 0xAA9999FF, *g_texMgr.Load("effect\\magic_target.tga", 0, false, true, false), uv);
 
-        scale = this->state.slots[ec].maxHeight + 0.1f;
+        scale = this->state.slots[ec].maxHeight + g_fireflyDriftStep;
         uv[0] = (scale * u00 + 3.5f) / 7.0f;
         uv[1] = (scale * v00 + 3.5f) / 7.0f;
         uv[2] = (scale * u10 + 3.5f) / 7.0f;
