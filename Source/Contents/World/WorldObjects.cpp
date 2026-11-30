@@ -160,10 +160,11 @@ void CWorld::OnProcess() {
 
   const int ready = this->pending;
   if (ready != 0) {
-    const int end = this->published + ready;
+    int published = this->published;
+    const int end = published + ready;
     WorldSpatialTree& root = this->spatial;
-    while (this->published < end) {
-      C3dActor& model = *this->models[this->published];
+    while (published < end) {
+      C3dActor& model = *this->models[published];
       for (int index = 0; index < 4; ++index) {
         WorldSpatialTree* child = root.children[index];
         if (IntersectsBounds(model.oriented, child->minimum)) {
@@ -172,7 +173,7 @@ void CWorld::OnProcess() {
       }
 
       _InterlockedDecrement(&this->pending);
-      ++this->published;
+      published = ++this->published;
     }
   }
 
