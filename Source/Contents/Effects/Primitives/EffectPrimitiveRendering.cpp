@@ -2434,8 +2434,8 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
 
       const float dx = radius * g_cosTable[angle];
       const float dz = radius * g_sinTable[angle];
-      vec2.z += dz;
       vec2.x += dx;
+      vec2.z += dz;
       vec3.x += dx;
       vec3.z += dz;
 
