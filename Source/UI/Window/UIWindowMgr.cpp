@@ -1092,9 +1092,9 @@ void UIWindowMgr::ClearMapWindows() {
     this->secondSubChatHistoryWnd = savedSecondSubChatHistoryWnd;
     this->retainedWindows = savedWindows;
 
-    for (UIWindow*& window : this->snapExcluded) {
-      this->Destroy(window);
-      window = nullptr;
+    for (auto entry = this->snapExcluded.begin(); entry != this->snapExcluded.end(); ++entry) {
+      this->Destroy(*entry);
+      *entry = nullptr;
     }
     this->snapExcluded.clear();
   } else {
