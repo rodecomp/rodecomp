@@ -1490,18 +1490,24 @@ int CCashEmotionMgr::InsertPackInfo(lua_State* state) {
   }
 
   if (startTime != 0) {
+    const int year = startTime / 10000;
+    const int month = startTime % 10000 / 100;
+    const int day = startTime % 100;
     std::tm date = {};
-    date.tm_mon = static_cast<int>(startTime % 10000 / 100 - 1);
-    date.tm_mday = static_cast<int>(startTime % 100);
-    date.tm_year = static_cast<int>(startTime / 10000 - 1900);
+    date.tm_year = year - 1900;
+    date.tm_mon = month - 1;
+    date.tm_mday = day;
     startTime = _mktime32(&date);
   }
 
   if (endTime != 0) {
+    const int year = endTime / 10000;
+    const int month = endTime % 10000 / 100;
+    const int day = endTime % 100;
     std::tm date = {};
-    date.tm_mon = static_cast<int>(endTime % 10000 / 100 - 1);
-    date.tm_mday = static_cast<int>(endTime % 100);
-    date.tm_year = static_cast<int>(endTime / 10000 - 1900);
+    date.tm_year = year - 1900;
+    date.tm_mon = month - 1;
+    date.tm_mday = day;
     endTime = _mktime32(&date);
   }
 
