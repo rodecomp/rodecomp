@@ -11,14 +11,11 @@ void CRendererDX7::DrawAuxiliaryQueue() {
   }
 
   std::sort(this->queue_0240.begin(), this->queue_0240.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
-    const auto first = reinterpret_cast<std::uintptr_t>(left->texture);
-    const auto second = reinterpret_cast<std::uintptr_t>(right->texture);
-
-    if (first != second) {
-      return first < second;
+    if (left->texture == right->lightmap) {
+      return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
     }
 
-    return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
+    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
   });
   this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
   this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
