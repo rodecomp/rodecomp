@@ -2972,9 +2972,9 @@ __declspec(safebuffers) void CEffectPrim::RenderTrailSquares(matrix& wtm) {
       }
 
       if (step == 0) {
-        shrink += 0.5f;
+        shrink += g_depthAverageHalf;
       } else {
-        shrink += 0.25f;
+        shrink += g_gageThreshold;
       }
     } while (index < 2);
   }
