@@ -275,36 +275,38 @@ void CHealEffect::UpdateParticleVertices(CParticle* particle) {
     }
   }
 
-  const float scale = particle->scale;
-  EffectPoint points[4];
+  {
+    const float scale = particle->scale;
+    EffectPoint points[4];
 
-  const int angle = particle->angleParameter;
-  for (int i = 0; i < 4; ++i) {
-    points[i].x = scale * g_cosTable[(angle + i * 90) % 360];
-    points[i].y = 0.0f;
-    points[i].z = scale * g_sinTable[(angle + i * 90) % 360];
+    const int angle = particle->angleParameter;
+    for (int i = 0; i < 4; ++i) {
+      points[i].x = scale * g_cosTable[(angle + i * 90) % 360];
+      points[i].y = 0.0f;
+      points[i].z = scale * g_sinTable[(angle + i * 90) % 360];
+    }
+
+    this->RotateToCamera(points);
+
+    const vector3d base = {particle->offsetX, particle->offsetY, particle->offsetZ};
+    const vector3d corner0 = {base.x + points[0].x, base.y + points[0].y, base.z + points[0].z};
+    const vector3d corner1 = {base.x + points[1].x, base.y + points[1].y, base.z + points[1].z};
+    const vector3d corner2 = {base.x + points[2].x, base.y + points[2].y, base.z + points[2].z};
+    const vector3d corner3 = {base.x + points[3].x, base.y + points[3].y, base.z + points[3].z};
+
+    particle->vertices[0].x = corner3.x;
+    particle->vertices[0].y = corner3.y;
+    particle->vertices[1].x = corner0.x;
+    particle->vertices[0].z = corner3.z;
+    particle->vertices[1].y = corner0.y;
+    particle->vertices[1].z = corner0.z;
+    particle->vertices[2].y = corner2.y;
+    particle->vertices[2].x = corner2.x;
+    particle->vertices[2].z = corner2.z;
+    particle->vertices[3].x = corner1.x;
+    particle->vertices[3].y = corner1.y;
+    particle->vertices[3].z = corner1.z;
   }
-
-  this->RotateToCamera(points);
-
-  const vector3d base = {particle->offsetX, particle->offsetY, particle->offsetZ};
-  const vector3d corner0 = {base.x + points[0].x, base.y + points[0].y, base.z + points[0].z};
-  const vector3d corner1 = {base.x + points[1].x, base.y + points[1].y, base.z + points[1].z};
-  const vector3d corner2 = {base.x + points[2].x, base.y + points[2].y, base.z + points[2].z};
-  const vector3d corner3 = {base.x + points[3].x, base.y + points[3].y, base.z + points[3].z};
-
-  particle->vertices[0].x = corner3.x;
-  particle->vertices[0].y = corner3.y;
-  particle->vertices[1].x = corner0.x;
-  particle->vertices[0].z = corner3.z;
-  particle->vertices[1].y = corner0.y;
-  particle->vertices[1].z = corner0.z;
-  particle->vertices[2].y = corner2.y;
-  particle->vertices[2].x = corner2.x;
-  particle->vertices[2].z = corner2.z;
-  particle->vertices[3].x = corner1.x;
-  particle->vertices[3].y = corner1.y;
-  particle->vertices[3].z = corner1.z;
 }
 
 // OFFSET: 0x00B686D0
