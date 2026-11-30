@@ -1122,8 +1122,8 @@ void CPc::ApplyLayerEffects(
     }
     jitter.left = left;
     jitter.right = right;
-    const float jitterBottomRhw = bottomRhw - 0.00005f;
-    const float jitterTopRhw = topRhw - 0.00005f;
+    const float jitterBottomRhw = bottomRhw - g_layerDepthEpsilon;
+    const float jitterTopRhw = topRhw - g_layerDepthEpsilon;
     jitter.bottomRhw = jitterBottomRhw;
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x64FFFFFF;
@@ -3873,6 +3873,12 @@ void CPlayer::ReapplySkillEffects() {
 
 // GLOBAL: gl_25218
 bool g_moveRequestPending;
+
+// GLOBAL: gl_26171
+float g_followDistancePadding = 5.5f;
+
+// GLOBAL: gl_28271
+float g_layerDepthEpsilon = 0.00005f;
 
 struct PlayerSkillRequest {
   int skill;

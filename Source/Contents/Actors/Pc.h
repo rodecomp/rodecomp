@@ -422,5 +422,7 @@ static_assert(offsetof(CPc, arrowEffectSuppressed) == 0x4E0);
 
 extern unsigned char g_statusRefreshSuppressed;
 extern bool g_moveRequestPending;
+extern float g_followDistancePadding;
+extern float g_layerDepthEpsilon;
 
 #endif
