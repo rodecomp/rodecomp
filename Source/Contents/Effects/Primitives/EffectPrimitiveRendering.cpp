@@ -2871,7 +2871,7 @@ void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
     RotatePoint(vec2.x, vec2.z, across, 0.0f, g_cosTable[turn], g_sinTable[turn]);
     RotatePoint(across, vec3.y, inner, height, g_cosTable[tilt], g_sinTable[tilt]);
     RotatePoint(vec3.x, vec3.z, across, 0.0f, g_cosTable[turn], g_sinTable[turn]);
-    const float back = this->state.slots[ec].height[1] * -1.0f;
+    const float back = this->state.slots[ec].height[1] * g_heightSpeedSign;
     RotatePoint(across, vec4.y, inner, back, g_cosTable[tilt], g_sinTable[tilt]);
     RotatePoint(vec4.x, vec4.z, across, 0.0f, g_cosTable[turn], g_sinTable[turn]);
     RotatePoint(across, vec1.y, outer, back, g_cosTable[tilt], g_sinTable[tilt]);
