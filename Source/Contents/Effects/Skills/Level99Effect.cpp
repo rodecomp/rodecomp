@@ -41,6 +41,14 @@ void CLevel99Effect::SetParticleTexture(std::string name) {
   }
 }
 
+// INLINED
+static __forceinline void SetIndices(CParticle* particle, int effectId, int column, int row, int group) {
+  particle->effectId = effectId;
+  particle->columnIndex = column;
+  particle->rowIndex = row;
+  particle->groupIndex = group;
+}
+
 // OFFSET: 0x00B6A520
 // FUNCTION: fn_19083
 void CLevel99Effect::AddRings() {
@@ -55,10 +63,7 @@ void CLevel99Effect::AddRings() {
       }
 
       particle->SetTexture("effect\\ring_blue.tga");
-      particle->effectId = this->id;
-      particle->columnIndex = segment;
-      particle->rowIndex = row;
-      particle->groupIndex = 3;
+      SetIndices(particle, this->id, segment, row, 3);
       particle->alpha = 120;
       particle->SetColor(100, 100, 255);
       particle->angle = static_cast<float>(startAngle);
