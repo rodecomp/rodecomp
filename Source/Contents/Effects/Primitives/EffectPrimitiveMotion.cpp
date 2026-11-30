@@ -58,6 +58,9 @@ float g_fogSurfaceHeight = -10.0f;
 // GLOBAL: gl_25999
 float g_fireflyModeFourteen = 14.0f;
 
+// GLOBAL: gl_25986
+float g_zeroValue = 0.0f;
+
 namespace {
   // INLINED
   __forceinline int Random(int range) {
@@ -4787,7 +4790,7 @@ bool CEffectPrim::PrimFieldFireflies() {
         slot.vecBNow.x += g_sinTable[static_cast<int>(slot.height[0])] * 0.015f;
         slot.vecBNow.z += g_sinTable[static_cast<int>(slot.height[2])] * 0.015f;
       } else if (motion == g_effectIconRadius) {
-        if (g_sinTable[static_cast<int>(slot.height[0])] > 0.0f) {
+        if (g_sinTable[static_cast<int>(slot.height[0])] > g_zeroValue) {
           slot.vecBNow.x += g_sinTable[static_cast<int>(slot.height[0])] * 0.2f;
         } else {
           slot.vecBNow.x -= g_sinTable[static_cast<int>(slot.height[0])] * 0.2f;
