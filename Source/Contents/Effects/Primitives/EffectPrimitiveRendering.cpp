@@ -4416,7 +4416,7 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
       mode = this->state.slots[ec].flag1[4];
       const float lift = mode == HALO_LAYER_TIGHT_RAISED || mode == HALO_LAYER_TIGHT_RAISED_QUICK_FADE ||
-                         mode == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || mode == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW ? 40.0f : 30.0f;
+                         mode == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || mode == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW ? g_fogDepthOffset : 30.0f;
       vec1.y -= lift;
       vec2.y -= lift;
       vec4.y -= lift;
@@ -4451,7 +4451,7 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
         vec3.Set(this->state.slots[ec].vecTNow.x + this->state.slots[ec].height[0], this->state.slots[ec].vecTNow.y, this->state.slots[ec].vecTNow.z);
         vec4.Set(this->state.slots[ec].vecTPre.x + this->state.slots[ec].height[0], this->state.slots[ec].vecTPre.y, this->state.slots[ec].vecTPre.z);
         this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-        const float outerLift = mode == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW ? 30.0f : 40.0f;
+        const float outerLift = mode == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW ? 30.0f : g_fogDepthOffset;
         vec1.y -= outerLift;
         vec2.y -= outerLift;
         vec3.y -= outerLift;
