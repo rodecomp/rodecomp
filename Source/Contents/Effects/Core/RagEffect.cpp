@@ -7905,7 +7905,7 @@ void CRagEffect::TexturedQuadSpiral(const char* name) {
     this->state.lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(i * 90);
     this->state.lastPrim->state.slots[i].alphaB = 0;
     this->state.lastPrim->state.slots[i].alphaT = 5;
-    this->state.lastPrim->state.slots[i].distance = static_cast<float>(i) + 1.0f;
+    this->state.lastPrim->state.slots[i].distance = static_cast<float>(i) + g_projectionDepthNumerator;
     this->state.lastPrim->state.slots[i].vecBNow.y = 0.0f;
     this->state.lastPrim->state.accel = 99.0f;
     for (long long j = 0; j < 21; ++j) {
