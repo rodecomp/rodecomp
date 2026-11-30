@@ -9029,7 +9029,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
 
   const float x = this->render.position.x;
   const float z = this->render.position.z;
-  const float y = this->render.position.y - 5.0f;
+  const float y = this->render.position.y - g_fireflyModeFive;
   for (int i = 0; i < 4; ++i) {
     EffectPrimitiveSlot& slot = particle.slots[i];
     slot.life = 1;
@@ -9037,7 +9037,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
     if (kind == 3) {
       slot.distance = static_cast<float>(ClampedRandom(41)) * 0.1f + 1.0f;
     } else {
-      slot.distance = static_cast<float>(ClampedRandom(21)) * 0.1f + 3.0f;
+      slot.distance = static_cast<float>(ClampedRandom(21)) * 0.1f + g_masterReachDistance;
     }
 
     slot.process = 0;
@@ -10767,9 +10767,9 @@ void CRagEffect::SkyCloud(char kind) {
                                                              this->state.lastPrim->state.slots[index].vecBNow.x + this->render.position.x,
                                                              this->state.lastPrim->state.slots[index].vecBNow.z + this->render.position.z
                                                            ) -
-                                                           20.0f - static_cast<float>(ClampedRandom(5));
+                                                           g_fireflyGroundOffset - static_cast<float>(ClampedRandom(5));
     } else if (kind == 5) {
-      this->state.lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) + 20.0f;
+      this->state.lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) + g_fireflyGroundOffset;
       this->state.lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
       this->state.lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
     } else if (kind == 9 || kind == 15) {
@@ -18854,7 +18854,7 @@ void CRagEffect::TorchDust(char kind) {
   float distance = this->state.param[0];
   EffectPrimitiveSlot& slot = stored()->state.slots[0];
   if (distance <= 0.0f) {
-    distance = 20.0f;
+    distance = g_fireflyGroundOffset;
   }
   slot.distance = distance;
   stored()->state.slots[0].vecBPre.y = this->render.position.y - 10.0f;
