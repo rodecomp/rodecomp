@@ -5202,7 +5202,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     }
   }
 
-  if (this->effectState & 0x80) {
+  if (this->effectState & OPT2_DPOISON) {
     if (this->render.accountId == g_session.m_aid) {
       g_playerPoisoned = 1;
     }
@@ -5220,7 +5220,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
         this->LaunchEffect(EF_POISON, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
     }
-  } else if (this->effectState & 0x01) {
+  } else if (this->effectState & OPT2_POISON) {
     if (this->render.accountId == g_session.m_aid) {
       g_playerPoisoned = 1;
     }
@@ -5247,7 +5247,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     g_playerPoisoned = 0;
   }
 
-  if (this->effectState & 0x02) {
+  if (this->effectState & OPT2_CURSE) {
     this->SendMsg(nullptr, AM_MAKE_CURSE_EFFECT, 0, 0, 0, 0, 0, 0);
     this->render.colorLocked = 1;
     color.green = 0x32;
@@ -5263,7 +5263,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     this->SendMsg(nullptr, AM_DELETE_CURSE_EFFECT, 0, 0, 0, 0, 0, 0);
   }
 
-  if (this->effectState & 0x04) {
+  if (this->effectState & OPT2_SILENCE) {
     if (notify) {
       const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
       g_soundMgr->PlayWave(
@@ -5275,20 +5275,20 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     this->SendMsg(nullptr, AM_DELETE_SILENCE_EFFECT, 0, 0, 0, 0, 0, 0);
   }
 
-  if (this->effectState & 0x20) {
+  if (this->effectState & OPT2_ANGELUS) {
     this->SendMsg(nullptr, AM_MAKE_ANGELUS_EFFECT, 0, 0, 0, 0, 0, 0);
   } else {
     this->SendMsg(nullptr, AM_DELETE_ANGELUS_EFFECT, 0, 0, 0, 0, 0, 0);
   }
 
-  if ((this->effectState & 0x08) && notify) {
+  if ((this->effectState & OPT2_CONFUSION) && notify) {
     const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
     g_soundMgr->PlayWave(
       "_confusion.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
     );
   }
 
-  if (this->effectState & 0x10) {
+  if (this->effectState & OPT2_BLIND) {
     if (this->render.accountId == g_session.m_aid) {
       g_overrideColor = 1;
     }
@@ -5315,7 +5315,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     this->render.isMotionFreezed = false;
   }
 
-  if ((this->effectState & 0x83) == 0 && this->bodyState != OPT1_FREEZE && this->bodyState != OPT1_STONE && this->bodyState != OPT1_STONEWAIT &&
+  if ((this->effectState & (OPT2_DPOISON | OPT2_POISON | OPT2_CURSE)) == 0 && this->bodyState != OPT1_FREEZE && this->bodyState != OPT1_STONE && this->bodyState != OPT1_STONEWAIT &&
       static_cast<int>(this->GetInstant(3)) != 1 && static_cast<int>(this->GetInstant(12)) != 1 &&
       static_cast<int>(this->GetInstant(13)) != 1 && static_cast<int>(this->GetInstant(14)) != 1 &&
       static_cast<int>(this->GetInstant(15)) != 1) {

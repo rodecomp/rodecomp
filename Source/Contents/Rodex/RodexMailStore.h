@@ -11,6 +11,13 @@
 #include "Contents/Items/ItemInfo.h"
 #include "Network/Packets/NoticeEnums.h"
 
+enum RodexMailTypeFlags : unsigned char {
+  MAIL_TYPE_TEXT = 0x0,
+  MAIL_TYPE_ZENY = 0x2,
+  MAIL_TYPE_ITEM = 0x4,
+  MAIL_TYPE_NPC = 0x8,
+};
+
 #pragma pack(push, 1)
 struct RodexMailItem {
   /* 0000 */ std::uint16_t quantity;

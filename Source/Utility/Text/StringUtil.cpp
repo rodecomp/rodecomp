@@ -47,7 +47,7 @@ bool CGPak::Extract(const myGPack::PakEntry* entry, void* buffer) {
   }
   myGPack::PakCipher cipher(key);
   const std::uint8_t* source;
-  if (entry->flags & 2) {
+  if (entry->flags & myGPack::PAK_ENTRY_ENCRYPT_MIXED) {
     const std::uint32_t size = entry->compressedSize;
     int magnitude;
     if (size >= 1000000000u) {
@@ -75,7 +75,7 @@ bool CGPak::Extract(const myGPack::PakEntry* entry, void* buffer) {
     } else {
       source = nullptr;
     }
-  } else if (entry->flags & 4) {
+  } else if (entry->flags & myGPack::PAK_ENTRY_ENCRYPT_HEADER) {
     cipher.DecodePrefix(mapped, static_cast<int>(entry->alignedSize), this->m_scratch.empty() ? nullptr : this->m_scratch.data(), &decodedLength);
     if (!this->m_scratch.empty()) {
       source = this->m_scratch.data();

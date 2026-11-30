@@ -13,6 +13,11 @@ enum GifExtensionLabel : std::uint8_t {
   GIF_EXTENSION_APPLICATION = 0xFF,
 };
 
+enum GifPackedFieldFlags : std::uint8_t {
+  GIF_COLOR_TABLE_SIZE_MASK = 0x07,
+  GIF_COLOR_TABLE_PRESENT = 0x80,
+};
+
 class CGifRes : public CBitmapRes {
 public:
   using Frame = std::pair<std::uint16_t, std::uint32_t*>;

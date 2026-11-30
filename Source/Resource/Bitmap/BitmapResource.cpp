@@ -352,8 +352,8 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
 
   std::uint16_t globalCount = 256;
   std::uint32_t* globalPalette = nullptr;
-  if (screen.flags & 0x80) {
-    globalCount = static_cast<std::uint16_t>(1 << ((screen.flags & 7) + 1));
+  if (screen.flags & GIF_COLOR_TABLE_PRESENT) {
+    globalCount = static_cast<std::uint16_t>(1 << ((screen.flags & GIF_COLOR_TABLE_SIZE_MASK) + 1));
     globalPalette = new std::uint32_t[globalCount];
     for (std::uint16_t i = 0; i < globalCount; ++i) {
       globalPalette[i] = 0xFF000000u | (cursor[0] << 16) | (cursor[1] << 8) | cursor[2];
@@ -422,9 +422,9 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
 
       std::uint16_t localCount = 0;
       std::uint32_t* localPalette = nullptr;
-      const std::uint8_t localTable = descriptor.flags & 0x80;
+      const std::uint8_t localTable = descriptor.flags & GIF_COLOR_TABLE_PRESENT;
       if (localTable > 0) {
-        localCount = static_cast<std::uint16_t>(1 << ((descriptor.flags & 7) + 1));
+        localCount = static_cast<std::uint16_t>(1 << ((descriptor.flags & GIF_COLOR_TABLE_SIZE_MASK) + 1));
         localPalette = new std::uint32_t[localCount];
         for (std::uint16_t i = 0; i < localCount; ++i) {
           localPalette[i] = 0xFF000000u | (cursor[0] << 16) | (cursor[1] << 8) | cursor[2];

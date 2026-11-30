@@ -123,13 +123,13 @@ void UIRodexInboxWnd::DrawMailIcons(int row, int attachmentType, unsigned char r
   this->DrawBitmap(0x24, y + 0x7C, statusIcon, true);
 
   const unsigned char attachments = static_cast<unsigned char>(attachmentType);
-  if ((attachments & 6) == 6) {
+  if ((attachments & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) {
     this->DrawBitmap(0xD8, y + 0x8B, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
     this->DrawBitmap(0xDB, y + 0x7F, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny_n_item.bmp"))), true);
-  } else if ((attachments & 2) != 0) {
+  } else if ((attachments & MAIL_TYPE_ZENY) != 0) {
     this->DrawBitmap(0xD8, y + 0x8B, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
     this->DrawBitmap(0xDB, y + 0x7F, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true);
-  } else if ((attachments & 4) != 0) {
+  } else if ((attachments & MAIL_TYPE_ITEM) != 0) {
     this->DrawBitmap(0xD8, y + 0x8B, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
     this->DrawBitmap(0xDB, y + 0x7F, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_item.bmp"))), true);
   }
@@ -727,13 +727,13 @@ void UIRodexInboxWnd::RequestMailAttachments(int type, std::int64_t mailId) {
   }
 
   RodexMailRequestPacket packet;
-  if ((flags & 4) != 0) {
+  if ((flags & MAIL_TYPE_ITEM) != 0) {
     packet.id = ID_CZ_REQ_ITEM_FROM_RODEX;
     packet.mailId = mailId;
     packet.type = static_cast<std::uint8_t>(type);
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
   }
-  if ((flags & 2) != 0) {
+  if ((flags & MAIL_TYPE_ZENY) != 0) {
     packet.id = ID_CZ_REQ_ZENY_FROM_RODEX;
     packet.mailId = mailId;
     packet.type = static_cast<std::uint8_t>(type);

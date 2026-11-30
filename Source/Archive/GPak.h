@@ -42,6 +42,13 @@ void FillRandomBytes(char* first, char* last, PakUniformRandom& random);
 
 namespace myGPack {
 
+  enum PakEntryFlags : std::uint8_t {
+    PAK_ENTRY_FILE = 0x1,
+    PAK_ENTRY_ENCRYPT_MIXED = 0x2,
+    PAK_ENTRY_ENCRYPT_HEADER = 0x4,
+    PAK_ENTRY_UNKNOWN_80 = 0x80,
+  };
+
   struct PakEntry {
     /* 0000 */ std::uint32_t alignedSize;
     /* 0004 */ std::uint32_t compressedSize;

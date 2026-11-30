@@ -569,7 +569,7 @@ namespace myGPack {
       return false;
     }
 
-    if (entry->flags & 0x80) {
+    if (entry->flags & PAK_ENTRY_UNKNOWN_80) {
       entry->dataOffset = 0;
       std::memcpy(buffer, data, entry->alignedSize);
       return true;
@@ -579,10 +579,10 @@ namespace myGPack {
     std::uint8_t key[8];
     PakCipher cipher(DerivePakKey(entry->name.m_name, key));
 
-    if (entry->flags & 2) {
+    if (entry->flags & PAK_ENTRY_ENCRYPT_MIXED) {
       cipher.Decode(data, entry->alignedSize, this->m_scratch.data(), &length, CountDigits(entry->compressedSize));
       data = this->m_scratch.data();
-    } else if (entry->flags & 4) {
+    } else if (entry->flags & PAK_ENTRY_ENCRYPT_HEADER) {
       cipher.DecodePrefix(data, entry->alignedSize, this->m_scratch.data(), &length);
       data = this->m_scratch.data();
     } else {

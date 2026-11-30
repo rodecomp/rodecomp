@@ -2937,73 +2937,73 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
       return;
     }
 
-    if (options & 0x1) {
+    if (options & OPT3_QUICKEN) {
       if (!actor->HasId(EF_MAKEBLUR)) {
         CRagEffect* effect = actor->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
           effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_TWOHANDQUICKEN, 0, 0, 0);
         }
       }
-    } else if (options & 0x2) {
+    } else if (options & OPT3_OVERTHRUST) {
       if (!actor->HasId(EF_MAKEBLUR)) {
         CRagEffect* effect = actor->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
           effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_OVERTHRUST, 0, 0, 0);
         }
       }
-    } else if (options & 0x4) {
+    } else if (options & OPT3_ENERGYCOAT) {
       if (!actor->HasId(EF_MAKEBLUR)) {
         CRagEffect* effect = actor->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
           effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_ENERGYCOAT, 0, 0, 0);
         }
       }
-    } else if (options & 0x4000) {
+    } else if (options & OPT3_BUNSIN) {
       if (!actor->HasId(EF_BUNSINJYUTSU)) {
         actor->LaunchEffect(EF_BUNSINJYUTSU, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
     }
 
-    if ((options & 0x8) && !actor->HasId(EF_GUMGANG)) {
+    if ((options & OPT3_EXPLOSIONSPIRITS) && !actor->HasId(EF_GUMGANG)) {
       actor->LaunchEffect(EF_GUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x10) && !actor->HasId(EF_STEELBODY)) {
+    if ((options & OPT3_STEELBODY) && !actor->HasId(EF_STEELBODY)) {
       actor->LaunchEffect(EF_STEELBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       actor->LaunchEffect(EF_SU_STOOP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x1000) && !actor->HasId(EF_DOUBLEGUMGANG)) {
+    if ((options & OPT3_WARM) && !actor->HasId(EF_DOUBLEGUMGANG)) {
       actor->LaunchEffect(EF_DOUBLEGUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       actor->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x2000) && !actor->HasId(EF_REFLECTBODY)) {
+    if ((options & OPT3_KAITE) && !actor->HasId(EF_REFLECTBODY)) {
       actor->LaunchEffect(EF_REFLECTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x8000) && !actor->HasId(EF_ASURABODY)) {
+    if ((options & OPT3_SOULLINK) && !actor->HasId(EF_ASURABODY)) {
       actor->LaunchEffect(EF_ASURABODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x20000) && !actor->HasId(EF_M04)) {
+    if ((options & OPT3_CONTRACT) && !actor->HasId(EF_M04)) {
       actor->LaunchEffect(EF_M04, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x10000) && !actor->HasId(EF_UNDEADBODY)) {
+    if ((options & OPT3_UNDEAD) && !actor->HasId(EF_UNDEADBODY)) {
       actor->LaunchEffect(EF_UNDEADBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x40) && !actor->HasId(EF_AURABLADE2)) {
+    if ((options & OPT3_AURABLADE) && !actor->HasId(EF_AURABLADE2)) {
       actor->LaunchEffect(EF_AURABLADE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x100) && !actor->HasId(EF_LIGHTBLADE)) {
+    if ((options & OPT3_LIGHTBLADE) && !actor->HasId(EF_LIGHTBLADE)) {
       actor->LaunchEffect(EF_LIGHTBLADE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x80) && !actor->HasId(EF_REDBODY)) {
+    if ((options & OPT3_BERSERK) && !actor->HasId(EF_REDBODY)) {
       actor->LaunchEffect(EF_REDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x200) && !actor->HasId(EF_SPHEREWIND2)) {
+    if ((options & OPT3_MOONLIT) && !actor->HasId(EF_SPHEREWIND2)) {
       actor->LaunchEffect(EF_SPHEREWIND2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x400) && !actor->HasId(EF_PINKBODY)) {
+    if ((options & OPT3_MARIONETTE) && !actor->HasId(EF_PINKBODY)) {
       actor->LaunchEffect(EF_PINKBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
 
-    if (options & 0x20) {
+    if (options & OPT3_BLADESTOP) {
       switch (actor->GetEffectiveJob(-1)) {
       case JT_MONK:
       case JT_MONK_H:
@@ -3022,10 +3022,10 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
       actor->SetColor(-1, 64, 64, 64);
     }
 
-    if ((options & 0x800) && !actor->HasId(EF_ASSUMPTIO)) {
+    if ((options & OPT3_ASSUMPTIO) && !actor->HasId(EF_ASSUMPTIO)) {
       actor->LaunchEffect(EF_ASSUMPTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if ((options & 0x40000) && !actor->HasId(EF_CLOAKING2)) {
+    if ((options & OPT3_UNKNOWN_40000) && !actor->HasId(EF_CLOAKING2)) {
       actor->LaunchEffect(EF_CLOAKING2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
     return;
@@ -3039,13 +3039,13 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     return;
   }
 
-  if (options & 0x20) {
+  if (options & OPT3_BLADESTOP) {
     actor->render.isMotionFreezed = true;
     actor->render.colorLocked = 1;
     actor->SetColor(-1, 64, 64, 64);
   }
 
-  if (options & 0x2) {
+  if (options & OPT3_OVERTHRUST) {
     if (!actor->HasId(EF_BABYBODY)) {
       actor->LaunchEffect(EF_BABYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
@@ -3056,7 +3056,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     }
   }
 
-  if (options & 0x4) {
+  if (options & OPT3_ENERGYCOAT) {
     if (!actor->HasId(EF_ASURABODY_MONSTER)) {
       actor->LaunchEffect(EF_ASURABODY_MONSTER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
@@ -3066,7 +3066,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     }
   }
 
-  if (options & 0x10) {
+  if (options & OPT3_STEELBODY) {
     if (!actor->HasId(EF_STEELBODY)) {
       actor->LaunchEffect(EF_STEELBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       actor->LaunchEffect(EF_SU_STOOP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -3078,7 +3078,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     }
   }
 
-  if (options & 0x10000) {
+  if (options & OPT3_UNDEAD) {
     if (!actor->HasId(EF_UNDEADBODY)) {
       actor->LaunchEffect(EF_UNDEADBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
@@ -3089,7 +3089,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     }
   }
 
-  if (options & 0x8000) {
+  if (options & OPT3_SOULLINK) {
     if (!actor->HasId(EF_DA_SPACE)) {
       actor->LaunchEffect(EF_DA_SPACE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
@@ -3099,7 +3099,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     }
   }
 
-  if (options & 0x800) {
+  if (options & OPT3_ASSUMPTIO) {
     if (!actor->HasId(EF_ASSUMPTIO)) {
       actor->LaunchEffect(EF_ASSUMPTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
@@ -3109,7 +3109,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
     }
   }
 
-  if (options & 0x40000) {
+  if (options & OPT3_UNKNOWN_40000) {
     if (!actor->HasId(EF_CLOAKING2)) {
       actor->LaunchEffect(EF_CLOAKING2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
