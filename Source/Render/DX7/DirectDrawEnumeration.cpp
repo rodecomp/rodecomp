@@ -143,16 +143,7 @@ HRESULT CALLBACK DirectDrawEnumeration::Device(char*, char* name, D3DDEVICEDESC7
     const DDSURFACEDESC2 mode = source.modes[index];
     const DWORD bits = mode.ddpfPixelFormat.dwRGBBitCount;
     const DWORD supported = record.device.dwDeviceRenderBitDepth;
-    bool accepted = false;
-    if (bits == 32) {
-      accepted = (supported & DDBD_32) != 0;
-    } else if (bits == 24) {
-      accepted = (supported & DDBD_24) != 0;
-    } else if (bits == 16) {
-      accepted = (supported & DDBD_16) != 0;
-    }
-
-    if (accepted) {
+    if ((bits == 32 && (supported & DDBD_32)) || (bits == 24 && (supported & DDBD_24)) || (bits == 16 && (supported & DDBD_16))) {
       record.modes[record.modeCount++] = mode;
 
       if (mode.ddsCaps.dwCaps2 & DDSCAPS2_STEREOSURFACELEFT) {
