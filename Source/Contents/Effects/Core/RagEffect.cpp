@@ -8941,7 +8941,7 @@ void CRagEffect::ScatterItemIcons(char kind) {
       terrain->Height(
         this->state.lastPrim->state.slots[i].vecBNow.x + this->render.position.x, this->state.lastPrim->state.slots[i].vecBNow.z + this->render.position.z
       ) -
-      5.0f - static_cast<float>(drop);
+      g_fireflyModeFive - static_cast<float>(drop);
     this->state.lastPrim->state.slots[i].vecBNow.x = this->render.position.x + this->state.lastPrim->state.slots[i].vecBNow.x;
     this->state.lastPrim->state.slots[i].vecBNow.z = this->render.position.z + this->state.lastPrim->state.slots[i].vecBNow.z;
     this->state.lastPrim->state.slots[i].height[0] = static_cast<float>(ClampedRandom(360));
