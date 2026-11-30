@@ -1352,7 +1352,7 @@ bool CEffectPrim::PrimLineLink() {
   this->state.slots[0].vecTNow = this->render.position;
   this->state.slots[0].vecTNow.y -= 8.0f;
 
-  if (this->state.slots[0].height[4] == 2.0f) {
+  if (this->state.slots[0].height[4] == g_effectIconOuterRadius) {
     if (this->state.slots[0].process > 40) {
       this->state.slots[0].alphaB -= 3;
 
@@ -1362,7 +1362,7 @@ bool CEffectPrim::PrimLineLink() {
     } else if (this->state.slots[0].process < 20) {
       this->state.slots[0].alphaB += 6;
     }
-  } else if (this->state.slots[0].height[4] == 3.0f) {
+  } else if (this->state.slots[0].height[4] == g_masterReachDistance) {
     const int phase = this->state.slots[0].process % 360;
 
     if (this->state.slots[0].process <= 80) {
