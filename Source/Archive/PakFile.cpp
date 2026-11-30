@@ -652,7 +652,7 @@ namespace myGPack {
     }
 
     this->m_entries.insert(this->m_entries.end(), this->m_added.begin(), this->m_added.end());
-    std::sort(this->m_entries.begin(), this->m_entries.end(), [](const PakEntry& first, const PakEntry& second) { return first.name < second.name; });
+    std::sort(this->m_entries.begin(), this->m_entries.end(), PakEntryNameLess());
 
     std::vector<std::uint8_t> table;
     table.reserve(this->m_entries.size() * 101);
