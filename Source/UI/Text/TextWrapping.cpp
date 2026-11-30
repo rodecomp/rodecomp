@@ -65,9 +65,13 @@ void WrapPlainText(const char* text, std::vector<std::string>& lines, int width)
         breakAt = current++;
       }
 
-      const char* chunk = breakAt <= text ? current : breakAt;
-      AppendLine(lines, text, chunk);
-      text = chunk;
+      if (breakAt > text) {
+        AppendLine(lines, text, breakAt);
+        text = breakAt;
+      } else {
+        AppendLine(lines, text, current);
+        text = current;
+      }
       limit = text + width;
     }
   }
