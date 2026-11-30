@@ -67,42 +67,48 @@ int GroundBase::Lighting(int, int, float&, float&, float&) const {
 }
 
 // INLINED
-static __forceinline void ReadLightmapSample(const GroundCell& cell, unsigned sample, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) {
+static __forceinline unsigned char ReadLightmapSample(const GroundCell& cell, unsigned sample, unsigned char& alpha, unsigned char& red, unsigned char& green) {
   alpha = cell.top->lightmap->cornerColors[sample].a;
   red = cell.top->lightmap->cornerColors[sample].r;
   green = cell.top->lightmap->cornerColors[sample].g;
-  blue = cell.top->lightmap->cornerColors[sample].b;
+  return cell.top->lightmap->cornerColors[sample].b;
 }
 
 // OFFSET: 0x00AC11D0
 // FUNCTION: fn_17579
 void GroundGeometry::LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const {
-  if (column >= 0 && (column >> 1) < this->width && row >= 0 && (row >> 1) < this->height && !this->cells.empty()) {
-    const unsigned index = static_cast<unsigned>(column >> 1) + static_cast<unsigned>(row >> 1) * static_cast<unsigned>(this->width);
-    const GroundCell& cell = this->cells[index];
-
-    if (cell.top && cell.top->lightmap) {
-      if ((column & 1) == 0) {
-        if ((row & 1) == 0) {
-          ReadLightmapSample(cell, 0, alpha, red, green, blue);
-        } else {
-          ReadLightmapSample(cell, 2, alpha, red, green, blue);
-        }
-      } else {
-        if ((row & 1) == 0) {
-          ReadLightmapSample(cell, 1, alpha, red, green, blue);
-        } else {
-          ReadLightmapSample(cell, 3, alpha, red, green, blue);
-        }
-      }
-      return;
-    }
+  const GroundCell* cell;
+  bool lit = false;
+  const int cellColumn = column >> 1;
+  const int cellRow = row >> 1;
+  if (column >= 0 && cellColumn < this->width && row >= 0 && cellRow < this->height && !this->cells.empty()) {
+    cell = &this->cells[static_cast<unsigned>(cellColumn) + static_cast<unsigned>(cellRow) * static_cast<unsigned>(this->width)];
+    lit = cell->top && cell->top->lightmap;
   }
 
-  alpha = 255;
-  red = 255;
-  green = 255;
-  blue = 255;
+  unsigned char value;
+  if (lit) {
+    if (column % 2 == 0) {
+      if (row % 2 == 0) {
+        value = ReadLightmapSample(*cell, 0, alpha, red, green);
+      } else {
+        value = ReadLightmapSample(*cell, 2, alpha, red, green);
+      }
+    } else {
+      if (row % 2 == 0) {
+        value = ReadLightmapSample(*cell, 1, alpha, red, green);
+      } else {
+        value = ReadLightmapSample(*cell, 3, alpha, red, green);
+      }
+    }
+  } else {
+    alpha = 255;
+    red = 255;
+    green = 255;
+    value = 255;
+  }
+
+  blue = value;
 }
 
 #pragma inline_depth(0)
