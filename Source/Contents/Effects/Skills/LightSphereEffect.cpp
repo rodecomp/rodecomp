@@ -346,20 +346,20 @@ void CLightSphereEffect::OnProcess() {
       float corner2X;
       float corner2Y;
       float corner2Z;
-      if (0.0f != particle->animationParameters[0]) {
-        corner1X = 0.0f;
-        corner1Y = -particle->animationParameter;
-        corner1Z = -0.5f;
-        corner2X = 0.0f;
-        corner2Y = -particle->animationParameter;
-        corner2Z = 0.5f;
-      } else {
+      if (0.0f == particle->animationParameters[0]) {
         corner1X = -0.5f;
         corner1Y = -particle->animationParameter;
         corner1Z = 0.0f;
         corner2X = 0.5f;
         corner2Y = -particle->animationParameter;
         corner2Z = 0.0f;
+      } else {
+        corner1X = 0.0f;
+        corner1Y = -particle->animationParameter;
+        corner1Z = -0.5f;
+        corner2X = 0.0f;
+        corner2Y = -particle->animationParameter;
+        corner2Z = 0.5f;
       }
 
       particle->vertices[0].z = corner0Z;
