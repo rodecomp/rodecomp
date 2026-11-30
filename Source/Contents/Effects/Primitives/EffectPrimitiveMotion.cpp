@@ -6895,7 +6895,7 @@ bool CEffectPrim::OnProcess() {
         }
 
         slot.vecBPre.x = static_cast<float>(static_cast<int>(angle)) / g_effectPrimitiveOuterSpan - 30.0f;
-        slot.vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * g_fireflyGroundOffset) - 40.0f;
+        slot.vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * g_fireflyGroundOffset) - g_fogDepthOffset;
         slot.vecBPre.z = 0.0f;
       }
     } break;
@@ -7350,7 +7350,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        slot.height[2] = slot.maxHeight * g_sinTable[slot.fullDisplayAngle] * 0.1f + slot.maxHeight * 0.9f;
+        slot.height[2] = slot.maxHeight * g_sinTable[slot.fullDisplayAngle] * 0.1f + slot.maxHeight * g_earthDriveScaleLevel5;
 
         if (slot.height[2] < 0.0f) {
           slot.height[2] = 0;
