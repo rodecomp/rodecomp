@@ -2848,8 +2848,8 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
   if ((this->state.pattern & 4u) != 0) {
     if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
       this->state.speed = static_cast<float>(ClampedRandom(35) + 15) / 100.0f;
-      this->state.longitude = (this->state.longitude - 40.0f) + static_cast<float>(ClampedRandom(80));
-      this->state.latitude = (this->state.latitude - 40.0f) + static_cast<float>(ClampedRandom(80));
+      this->state.longitude = (this->state.longitude - g_fogDepthOffset) + static_cast<float>(ClampedRandom(80));
+      this->state.latitude = (this->state.latitude - g_fogDepthOffset) + static_cast<float>(ClampedRandom(80));
       this->state.transform.MakeYRotation(GetRadian(static_cast<int>(this->state.longitude)));
       this->state.transform.AppendXRotation(GetRadian(static_cast<int>(this->state.latitude)));
       this->state.chCnt = ClampedRandom(10) + 5;
