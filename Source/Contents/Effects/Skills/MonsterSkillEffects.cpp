@@ -3832,7 +3832,7 @@ void CSevereRainStorm::SpawnCrossRain() {
   const float half = static_cast<float>(spread) * g_depthAverageHalf;
   position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
   position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + position.z;
-  position.y -= 10.0f;
+  position.y -= g_projectionDepthOffset;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
   CEZ2STRParticle* emitter = particle;
