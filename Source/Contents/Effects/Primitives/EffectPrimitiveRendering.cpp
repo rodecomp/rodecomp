@@ -6315,7 +6315,7 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm) {
       angle = ec * 23;
     }
 
-    const float rx = slot.distance * 0.1f * (g_sinTable[slot.riseAngle] + 1.0f);
+    const float rx = slot.distance * g_fireflyDriftStep * (g_sinTable[slot.riseAngle] + g_projectionDepthNumerator);
     float cs = g_cosTable[angle];
     float sn = g_sinTable[angle];
     const double radius = slot.distance * 0.8 + rx;
