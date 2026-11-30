@@ -1074,8 +1074,7 @@ void CUIBasicButton::LoadSkin(bool resolveSkin) {
     rightImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
   {
-    std::string name;
-    name = "유저인터페이스\\basic_interface\\btn_disable_right.bmp";
+    const std::string name("유저인터페이스\\basic_interface\\btn_disable_right.bmp");
     this->disabledRight = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
 }
