@@ -6,6 +6,7 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Core/EffectPoint.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/Actors/Pc.h"
@@ -186,7 +187,7 @@ __forceinline void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
       }
       spin = rotation;
 
-      const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
+      const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
       const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
       const int angle = particle->phaseParameter;
       EffectPoint points[4];
