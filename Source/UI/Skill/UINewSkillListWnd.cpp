@@ -31,6 +31,7 @@
 #include "UI/Lists/UITabControl.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
+#include "UI/Text/UITextViewer.h"
 #include "UI/Window/InputFocus.h"
 #include "UI/Skill/UISkillDescribeWnd.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -519,7 +520,7 @@ std::list<CSkillInfo>& UINewSkillListWnd::SkillList(int tab, bool live) {
 // OFFSET: 0x009B0820
 // FUNCTION: fn_13810
 void UINewSkillListWnd::InitTabs() {
-  const int initialTabCount = this->m_tabs->labels.size();
+  const bool noInitialTabs = this->m_tabs->labels.empty();
   const char* func = OBFUSCATE_BYTES_TEXT("JobSkillTab_GetTabName", 0x03772763F96D9DA5ULL);
 
   const char* defaultTabs[4] = {};
@@ -747,13 +748,13 @@ void UINewSkillListWnd::InitTabs() {
       if (!name) {
         name = defaultTabs[i];
       }
-      this->m_tabs->AddTab(name, "");
+      this->m_tabs->AddTab(name, g_emptyText);
       this->m_tab = i;
     }
   }
 
-  if (initialTabCount == 0) {
-    this->m_tabs->AddTab(LookupMessage(MSI_ETC), "");
+  if (noInitialTabs) {
+    this->m_tabs->AddTab(LookupMessage(MSI_ETC), g_emptyText);
   }
   this->m_tabs->activeTabIndex = this->m_tab;
 }
