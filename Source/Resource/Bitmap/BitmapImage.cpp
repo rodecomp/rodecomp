@@ -139,8 +139,8 @@ bool CBitmapRes::DecodeBitmap(const void* input, int, bool iconOnly) {
   BITMAPFILEHEADER fileHeader;
   std::memcpy(&fileHeader, data, sizeof(fileHeader));
   char prefix[13];
-  std::memcpy(prefix, data, 12);
-  prefix[12] = 0;
+  std::memcpy(prefix, &fileHeader, sizeof(prefix) - 1);
+  prefix[sizeof(prefix) - 1] = 0;
   RGBQUAD palette[256];
   unsigned char row[4096];
   unsigned char* rgb;
