@@ -3483,12 +3483,14 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
       slot.alphaB = 100;
     }
 
-    if (slot.height[8] >= g_fullCircleAngle || slot.height[8] < 0.0f) {
-      slot.height[8] = 0.0f;
+    float phase = slot.height[8];
+    const int angle1 = slot.fullDisplayAngle;
+    if (g_fullCircleAngle <= phase || phase < 0.0f) {
+      phase = 0.0f;
+      slot.height[8] = phase;
     }
 
-    const float rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
-    const int angle1 = slot.fullDisplayAngle;
+    const float rx = slot.distance * g_sinTable[static_cast<int>(phase)] * g_fireflyNormalDrift + slot.distance;
     const int angle2 = angle1 + (angle1 < 270 ? 90 : -270);
     const int angle3 = angle2 + (angle2 + 90 >= 360 ? -270 : 90);
     const int angle4 = angle3 + (angle3 + 90 >= 360 ? -270 : 90);
