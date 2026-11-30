@@ -1,4 +1,5 @@
 #include "Contents/Effects/Skills/MapMagicZoneEffect.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -259,7 +260,7 @@ __forceinline void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle
   if (particle) {
     const int segment = particle->columnIndex;
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
+    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
     const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
     const float flat = wave * g_cosTable[particle->phaseParameter];
     const float rise = wave * g_sinTable[particle->phaseParameter];
@@ -306,7 +307,7 @@ __forceinline void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle
 void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
   if (particle) {
     float& spinAngle = particle->angle;
-    spinAngle = static_cast<float>(static_cast<int>(particle->rowIndex + spinAngle + 3.0f));
+    spinAngle = static_cast<float>(static_cast<int>(particle->rowIndex + spinAngle + g_masterReachDistance));
 
     {
       matrix rotation;
