@@ -417,7 +417,7 @@ void CRagEffect::FireSparks() {
   TransformVector(forward, vector3d{0.0f, 0.0f, distance}, m);
   EffectPrimitiveState& moving = this->state.lastPrim->state;
   moving.deltaPos2.x = forward.x + 0.0f;
-  moving.deltaPos2.y = forward.y - 10.0f;
+  moving.deltaPos2.y = forward.y - g_projectionDepthOffset;
   moving.deltaPos2.z = forward.z + 0.0f;
   this->state.lastPrim->state.chCnt = ClampedRandom(25) + 5;
   this->state.lastPrim->state.size = static_cast<float>(ClampedRandom(70) + 30) / 100.0f;
