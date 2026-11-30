@@ -27,7 +27,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     float tilt = slot.height[8];
     const int angle1 = slot.fullDisplayAngle;
     float radius = slot.distance;
-    if (tilt >= 360.0f || tilt < 0.0f) {
+    if (tilt >= g_fullCircleAngle || tilt < 0.0f) {
       slot.height[8] = 0.0f;
       tilt = 0.0f;
     }
@@ -42,7 +42,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     vec4.y = 0.0f;
 
     int angle = angle1 + (angle1 < 270 ? 90 : -270);
-    radius += radius * g_sinTable[static_cast<int>(tilt)] * 0.05f;
+    radius += radius * g_sinTable[static_cast<int>(tilt)] * g_fireflyNormalDrift;
     vec1.x = radius * g_cosTable[angle1];
     vec1.z = radius * g_sinTable[angle1];
     vec2.x = radius * g_cosTable[angle];
