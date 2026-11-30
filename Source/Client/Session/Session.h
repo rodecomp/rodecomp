@@ -458,7 +458,7 @@ public:
   /* 1760 */ std::list<ITEM_INFO> m_merchantHopeToSellItems;
   /* 1768 */ std::list<ITEM_INFO> m_merchantPurchaseSavedItems;
   /* 1770 */ std::list<ITEM_INFO> m_filteredInventoryItems;
-  /* 1778 */ std::vector<int> inventoryFilterIds;
+  /* 1778 */ std::vector<unsigned int> inventoryFilterIds;
   /* 1784 */ std::list<ITEM_INFO> inventoryCategories[11];
   /* 17DC */ std::list<MessengerMember> m_partyMembers;
   /* 17E4 */ std::list<MessengerMember> m_friends;
