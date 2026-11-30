@@ -7,7 +7,10 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectPoint.h"
 #include "Contents/Effects/Particles/Particle.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
+#include "Contents/Models/ModelAnimation.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/ClientAngles.h"
 #include "Utility/Math/Vector3d.h"
 
 #include <algorithm>
@@ -391,14 +394,15 @@ void CLightSphereEffect::UpdateSphere(CParticle* particle) {
       alpha = alpha - 1 < 0 ? 0 : alpha - 1;
     }
 
-    const int spin = (static_cast<int>(particle->animationParameters[0]) + 2) % 360;
     particle->alpha = alpha;
+
+    const int spin = (static_cast<int>(particle->animationParameters[0]) + 2) % 360;
     particle->animationParameters[0] = static_cast<float>(spin);
-    const float scale = particle->scale * g_sinTable[spin] * 0.05f + particle->scale;
+    const float scale = particle->scale * g_sinTable[spin] * g_fireflyNormalDrift + particle->scale;
 
     matrix rotation;
     rotation.Identity();
-    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
+    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * g_piApprox);
 
     matrix scaling;
     scaling.Identity();
