@@ -986,7 +986,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
         bend5.x = g_cosTable[dir] * g_fireflyModeThirteen;
         bend5.z = g_sinTable[dir] * g_fireflyModeThirteen;
       }
-      if (dist > 20.0f) {
+      if (dist > g_fireflyGroundOffset) {
         dir += 5;
         if (dir >= 360) {
           dir -= 360;
