@@ -8162,7 +8162,7 @@ void CGameMode::InitializeState() {
   this->SendSyncRequest(true);
   g_weatherEffect.ResetEffect();
   g_weatherEffect.ApplyMapWeather(this->mapName);
-  if (std::strcmp(this->mapName, "xmas_fild01.rsw") == 0 || std::strcmp(this->mapName, "xmas.rsw") == 0) {
+  if (std::strcmp("xmas_fild01.rsw", this->mapName) == 0 || std::strcmp("xmas.rsw", this->mapName) == 0) {
     if (g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
       g_weatherEffect.Snow();
     } else {
@@ -8173,10 +8173,10 @@ void CGameMode::InitializeState() {
   CMapSkyMgr* skyMgr = g_mapSkyMgr;
   if (!skyMgr) {
     skyMgr = new (std::nothrow) CMapSkyMgr;
+    g_mapSkyMgr = skyMgr;
   }
-  g_mapSkyMgr = skyMgr;
   skyMgr->Apply(this->mapName);
-  if ((g_serviceType == ServiceMalaysia || g_serviceType == ServiceSingapore) && std::strcmp(this->mapName, "comodo.rsw") == 0 && g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
+  if ((g_serviceType == ServiceMalaysia || g_serviceType == ServiceSingapore) && std::strcmp("comodo.rsw", this->mapName) == 0 && g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
     g_weatherEffect.Fireworks();
   }
 
@@ -8194,7 +8194,6 @@ void CGameMode::InitializeState() {
     g_windowMgr.EnsureWindow(WID_REPLAYCONTROLWND);
     if (replayState == REPLAY_STATE_PLAYING_MAP_CHANGE) {
       g_windowMgr.replayControlWnd->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
-      Replay::Instance().SetState(REPLAY_STATE_PLAYING);
     }
   }
 
@@ -8203,7 +8202,7 @@ void CGameMode::InitializeState() {
     g_windowMgr.EnsureWindow(WID_REPLAYRECCONTROLWND);
     g_windowMgr.replayRecordControlWnd->Move(Replay::Instance().recordingState, Replay::Instance().playbackState);
     g_windowMgr.replayRecordControlWnd->SendMsg(nullptr, UM_REPLAY_FRAMED_DATA, 0, 0, 0, 0);
-  } else if (replayState == REPLAY_STATE_PLAYING_MAP_CHANGE && !g_replayAnimationScaling) {
+  } else if (replayState == REPLAY_STATE_PLAYING_MAP_CHANGE) {
     Replay::Instance().SetState(REPLAY_STATE_PLAYING);
   }
 
@@ -8218,11 +8217,11 @@ void CGameMode::InitializeState() {
   this->achievementBalloon = nullptr;
   this->achievementBalloonTick = 0;
   s_signBoardMgr->Initialize();
-  g_statusRefreshSuppressed = 0;
   int& localMapMove = g_session.m_localMapMove;
   if (localMapMove == 1) {
     localMapMove = 0;
   }
+  g_statusRefreshSuppressed = 0;
 
   g_guildInfo.ClearAgitIds();
   this->menuTargetName = "";
