@@ -25,7 +25,7 @@
 #include "Resource/MSGSTRINGID.h"
 
 // STRING: st_00939
-static const char g_messageTitle[] = "Message";
+static const char g_messageTitle[] = "메시지";
 
 // OFFSET: 0x00823C90
 // FUNCTION: fn_47478

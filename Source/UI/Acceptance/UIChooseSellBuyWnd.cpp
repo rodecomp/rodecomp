@@ -182,7 +182,7 @@
 #include "UI/Edit/ItemDropCountMode.h"
 
 // STRING: st_00939
-static const char g_messageTitle[] = "Message";
+static const char g_messageTitle[] = "메시지";
 
 // STRING: st_03510
 static const char g_slotMachineAct[] = "SlotMachine.act";

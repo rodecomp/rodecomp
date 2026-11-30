@@ -92,7 +92,7 @@ static bool g_subChatMiniFirstCollapsed;
 static bool g_subChatMiniSecondCollapsed;
 
 // STRING: st_00939
-static const char g_messageTitle[] = "Message";
+static const char g_messageTitle[] = "메시지";
 
 // OFFSET: 0x009122B0
 // FUNCTION: fn_12528

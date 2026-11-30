@@ -31,7 +31,7 @@
 #include <list>
 
 // STRING: st_00939
-static const char g_messageTitle[] = "Message";
+static const char g_messageTitle[] = "메시지";
 
 namespace {
 #pragma pack(push, 1)

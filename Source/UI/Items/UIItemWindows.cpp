@@ -137,7 +137,7 @@ constexpr int kMsPerHour = 60 * kMsPerMinute;
 constexpr int kMsPerDay = 24 * kMsPerHour;
 
 // STRING: st_00939
-static const char g_messageTitle[] = "Message";
+static const char g_messageTitle[] = "메시지";
 
 enum MerchantShopMode : int {
   MERCHANT_SHOP_VENDING = 0,

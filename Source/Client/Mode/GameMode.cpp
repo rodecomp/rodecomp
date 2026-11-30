@@ -124,7 +124,7 @@
 #include "UI/Replay/UIReplayRECControlWnd.h"
 
 // STRING: st_00939
-static const char g_messageTitle[] = "Message";
+static const char g_messageTitle[] = "메시지";
 
 extern "C" long long _Xtime_get_ticks();
 
