@@ -743,8 +743,8 @@ CCreateLineInfo::CCreateLineInfo(
 )
     : m_align(align), m_newSegment(true), m_height(0) {
   if (parent && (this->m_parent = parent, text)) {
-    this->m_width = width;
     this->m_text = text;
+    this->m_width = width;
     this->m_lineSpacing = lineSpacing;
     this->m_defaultColor = style.color;
     this->m_color = style.color;
@@ -1620,8 +1620,10 @@ void CCreateLineInfo::ArrangeLines() {
   for (auto lineIt = this->m_lines.begin(); lineIt != this->m_lines.end(); ++lineIt) {
     std::vector<UIWindow*>& line = lineIt->windows;
     unsigned lineHeight = 0;
+    unsigned maxHeight = 0;
     for (UIWindow* window : line) {
-      lineHeight = static_cast<unsigned>(window->geometry.height) > lineHeight ? window->geometry.height : lineHeight;
+      lineHeight = static_cast<unsigned>(window->geometry.height) > maxHeight ? window->geometry.height : maxHeight;
+      maxHeight = lineHeight;
     }
 
     switch (this->m_align) {
