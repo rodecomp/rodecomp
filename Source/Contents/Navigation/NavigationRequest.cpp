@@ -221,10 +221,11 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   if (mode != nullptr) {
     mode->PlayerCell(&startX, &startY);
     this->UpdateGround();
-    if (!this->BuildRoute(startX, startY, destX, destY, false)) {
+    const int destinationX = destX;
+    if (!this->BuildRoute(startX, startY, destinationX, destY, false)) {
       return NAVIGATION_RESULT_NOT_SAME_MAP;
     }
-    this->data.SetDestination(target, destX, destY);
+    this->data.SetDestination(target, destinationX, destY);
     this->drawRoute = true;
     this->routeFlag = true;
     this->drawDestination = true;
