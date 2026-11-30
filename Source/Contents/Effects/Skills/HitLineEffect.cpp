@@ -171,8 +171,8 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
       points[index].z = g_sinTable[phase] * distance;
     }
 
-    const float dz = points[0].z - points[1].z;
     const float dx = points[0].x - points[1].x;
+    const float dz = points[0].z - points[1].z;
     const int heading = (this->LineDirection(dx, dz) + 90) % 360;
     int corner = 0;
     for (int degree = 0; degree <= 360; degree += 120) {
