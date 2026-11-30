@@ -31,7 +31,7 @@ __declspec(noinline) CFriggSongEffect::~CFriggSongEffect() {
 
 // OFFSET: 0x00701D40
 // FUNCTION: fn_46107
-void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) {
+__forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -50,20 +50,20 @@ void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) {
   const float offsetX = spread * cosine;
   const float offsetZ = spread * sine;
   EffectPoint points[2];
-  const float innerX = particle->scale * cosine;
-  const float innerY = 0.0f;
-  const float innerZ = particle->scale * sine;
-  const float outerY = 0.0f - height;
-  const float outerX = innerX + offsetX;
-  const float outerZ = innerZ + offsetZ;
+  points[0].x = particle->scale * cosine;
+  points[0].y = 0.0f;
+  points[0].z = particle->scale * sine;
+  points[1].y = points[0].y - height;
+  points[1].x = points[0].x + offsetX;
+  points[1].z = points[0].z + offsetZ;
 
   if (particle->columnIndex >= 1 && particle->columnIndex <= 20) {
-    particle->vertices[1].x = outerX;
-    particle->vertices[1].y = outerY;
-    particle->vertices[1].z = outerZ;
-    particle->vertices[3].x = innerX;
-    particle->vertices[3].y = innerY;
-    particle->vertices[3].z = innerZ;
+    particle->vertices[1].x = points[1].x;
+    particle->vertices[1].y = points[1].y;
+    particle->vertices[1].z = points[1].z;
+    particle->vertices[3].x = points[0].x;
+    particle->vertices[3].y = points[0].y;
+    particle->vertices[3].z = points[0].z;
     particle->vertices[0].x = this->lastInner[1].x;
     particle->vertices[0].y = this->lastInner[1].y;
     particle->vertices[0].z = this->lastInner[1].z;
@@ -72,17 +72,17 @@ void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) {
     particle->vertices[2].z = this->lastInner[0].z;
   }
 
-  this->lastInner[0].x = innerX;
-  this->lastInner[0].y = innerY;
-  this->lastInner[0].z = innerZ;
-  this->lastInner[1].x = outerX;
-  this->lastInner[1].y = outerY;
-  this->lastInner[1].z = outerZ;
+  this->lastInner[0].x = points[0].x;
+  this->lastInner[0].y = points[0].y;
+  this->lastInner[0].z = points[0].z;
+  this->lastInner[1].x = points[1].x;
+  this->lastInner[1].y = points[1].y;
+  this->lastInner[1].z = points[1].z;
 }
 
 // OFFSET: 0x007021C0
 // FUNCTION: fn_46108
-void CFriggSongEffect::SetupParticle(CParticle* particle) {
+__forceinline void CFriggSongEffect::SetupParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -121,58 +121,7 @@ void CFriggSongEffect::Open() {
 
     particle->SetTexture("effect\\ring_blue.tga");
     SetIndices(particle, this->id, column, 0, 1);
-    particle->alpha = 50;
-    particle->SetColor(50, 200, 50);
-    const int row = particle->rowIndex;
-    particle->angleParameter = 360;
-    particle->speedParameter = 120.0f;
-    particle->phaseParameter = 90;
-    particle->angle = static_cast<float>(row * 10);
-    particle->scale = static_cast<float>(row) * 0.5f + 2.5f;
-    (&particle->animationParameter)[row] = 0.0f;
-    particle->elapsedFrames = particle->rowIndex;
-
-    const float speed = particle->speedParameter;
-    int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * particle->columnIndex) + particle->angle) % 360;
-    if (particle->columnIndex == 20) {
-      angle = static_cast<int>(particle->angle);
-    }
-
-    const int tilt = particle->phaseParameter;
-    const float cosine = g_cosTable[angle];
-    const float sine = g_sinTable[angle];
-    const float spread = speed * g_cosTable[tilt];
-    const float height = speed * g_sinTable[tilt];
-    const float offsetX = spread * cosine;
-    EffectPoint points[2];
-    const float innerX = particle->scale * cosine;
-    const float innerY = 0.0f;
-    const float innerZ = particle->scale * sine;
-    const float outerX = innerX + offsetX;
-    const float outerY = 0.0f - height;
-    const float outerZ = innerZ + spread * sine;
-
-    if (static_cast<unsigned int>(particle->columnIndex - 1) <= 19) {
-      particle->vertices[1].x = outerX;
-      particle->vertices[1].y = outerY;
-      particle->vertices[1].z = outerZ;
-      particle->vertices[3].x = innerX;
-      particle->vertices[3].y = innerY;
-      particle->vertices[3].z = innerZ;
-      particle->vertices[0].x = this->lastInner[1].x;
-      particle->vertices[0].y = this->lastInner[1].y;
-      particle->vertices[0].z = this->lastInner[1].z;
-      particle->vertices[2].x = this->lastInner[0].x;
-      particle->vertices[2].y = this->lastInner[0].y;
-      particle->vertices[2].z = this->lastInner[0].z;
-    }
-
-    this->lastInner[0].x = innerX;
-    this->lastInner[0].y = innerY;
-    this->lastInner[0].z = innerZ;
-    this->lastInner[1].x = outerX;
-    this->lastInner[1].y = outerY;
-    this->lastInner[1].z = outerZ;
+    this->SetupParticle(particle);
     this->particles.push_back(particle);
   }
 }
