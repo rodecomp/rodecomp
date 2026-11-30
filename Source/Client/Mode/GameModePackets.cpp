@@ -17590,16 +17590,16 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     return;
   case NC_ARMSCANNON: {
     float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + actor->render.angle;
-    if (angle >= 360.0f) {
-      angle -= 360.0f;
+    if (angle >= g_fullCircleAngle) {
+      angle -= g_fullCircleAngle;
     }
 
     int id;
-    if (angle > 0.0f && angle < 90.0f) {
+    if (angle > 0.0f && angle < g_cameraYawOffset) {
       id = EF_NEW_ARMSCANNON_05_UP;
-    } else if (angle >= 90.0f && angle < 180.0f) {
+    } else if (angle >= g_cameraYawOffset && angle < g_angleDivisor) {
       id = EF_NEW_ARMSCANNON_01_UP;
-    } else if (angle >= 180.0f && angle < 270.0f) {
+    } else if (angle >= g_angleDivisor && angle < g_cameraYawLimit270) {
       id = EF_NEW_ARMSCANNON_11_UP;
     } else {
       id = EF_NEW_ARMSCANNON_07_UP;
