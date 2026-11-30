@@ -2467,7 +2467,14 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
       CRagEffect* effect = gameMode->scene->player->LaunchEffect(EF_SMA2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (effect) {
         vector3d position = slot.vecBNow;
-        float extra[3] = {static_cast<float>(slot.process), slot.process % 16 == 0 ? 0.0f : 1.0f, 0.0f};
+        float extra[3];
+        extra[2] = 0.0f;
+        extra[0] = static_cast<float>(slot.process);
+        if (slot.process % 16 == 0) {
+          extra[1] = 0.0f;
+        } else {
+          extra[1] = 1.0f;
+        }
         effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), reinterpret_cast<int>(extra), static_cast<int>(static_cast<std::int64_t>(reinterpret_cast<int>(extra)) >> 32), 0, 0);
       }
     }
@@ -2484,7 +2491,14 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
       CRagEffect* effect = gameMode->scene->player->LaunchEffect(EF_SMA_BLACK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (effect) {
         vector3d position = slot.vecBNow;
-        float extra[3] = {static_cast<float>(slot.process), slot.process % 16 == 0 ? 0.0f : 1.0f, 0.0f};
+        float extra[3];
+        extra[2] = 0.0f;
+        extra[0] = static_cast<float>(slot.process);
+        if (slot.process % 16 == 0) {
+          extra[1] = 0.0f;
+        } else {
+          extra[1] = 1.0f;
+        }
         effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), reinterpret_cast<int>(extra), static_cast<int>(static_cast<std::int64_t>(reinterpret_cast<int>(extra)) >> 32), 0, 0);
       }
     }
