@@ -715,7 +715,7 @@ int CRenderObject::HoverHeight() {
     --this->render.hoverHeight;
   }
 
-  const short height = static_cast<short>(g_sinTable[angle] * 4.0f + this->render.hoverHeight);
+  const short height = static_cast<short>(g_sinTable[angle] * g_effectIconRadius + this->render.hoverHeight);
   CGameMode* mode = g_modeMgr.GetGameMode();
   const unsigned short scaled = static_cast<short>(400.0f / mode->camera->camera.desiredDistance * height);
   return static_cast<short>(scaled) < 0 ? 0 : scaled;
@@ -3033,12 +3033,12 @@ void CRenderObject::ScaleByFadePulse(float& scale) const {
   if (0 != (this->render.flags & 0x10)) {
     int index = this->render.shrinkPhase * 4 + 90;
     if (index > 270) {
-      scale = scale * 0.5f;
+      scale = scale * g_depthAverageHalf;
     } else {
       if (index < 90) {
         index = 90;
       }
-      scale = ((g_sinTable[index] + 1.0f) * 0.25f + 0.5f) * scale;
+      scale = ((g_sinTable[index] + 1.0f) * 0.25f + g_depthAverageHalf) * scale;
     }
   }
 }
