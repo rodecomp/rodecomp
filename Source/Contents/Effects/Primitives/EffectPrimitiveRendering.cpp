@@ -3950,11 +3950,11 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
       int i = 0;
       do {
         const int y = std::rand() % 11;
-        jitterY[i] = static_cast<float>(y >= 0 ? y : 0) * 0.1f - 0.5f;
+        jitterY[i] = static_cast<float>(y >= 0 ? y : 0) * 0.1f - g_depthAverageHalf;
         const int x = std::rand() % 11;
-        jitterX[i] = static_cast<float>(x >= 0 ? x : 0) * 0.1f - 0.5f;
+        jitterX[i] = static_cast<float>(x >= 0 ? x : 0) * 0.1f - g_depthAverageHalf;
         const int z = std::rand() % 11;
-        jitterZ[i] = static_cast<float>(z >= 0 ? z : 0) * 0.1f - 0.5f;
+        jitterZ[i] = static_cast<float>(z >= 0 ? z : 0) * 0.1f - g_depthAverageHalf;
         ++i;
       } while (this->state.slots[ec].vecTNow.y > static_cast<float>(i));
     }
