@@ -1576,21 +1576,24 @@ void CUIImageButton::SetImages(const std::string& normal, const std::string& hov
 // OFFSET: 0x009E31B0
 // FUNCTION: fn_14411
 void CUICheckBox::Paint() {
-  const std::map<int, CResPtr<CBitmapRes>>& images = this->images;
-  const auto drawImage = [&](const int& key) {
-    const auto found = images.find(key);
-    if (found != images.end() && found->second) {
-      this->DrawBitmap(0, 0, found->second, false);
-    }
-  };
+  int checkedState;
+  const int* key;
   if (this->checked) {
-    drawImage(1);
+    checkedState = 1;
+    key = &checkedState;
   } else if (this->disabled) {
     if (this->disabledImage) {
       this->DrawBitmap(0, 0, this->disabledImage, false);
     }
+    return;
   } else {
-    drawImage(this->state);
+    key = &this->state;
+  }
+
+  const std::map<int, CResPtr<CBitmapRes>>& images = this->images;
+  const auto found = images.find(*key);
+  if (found != images.end() && found->second) {
+    this->DrawBitmap(0, 0, found->second, false);
   }
 }
 
