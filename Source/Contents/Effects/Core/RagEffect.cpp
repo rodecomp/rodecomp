@@ -10246,7 +10246,7 @@ void CRagEffect::NapalmFragments() {
   const float angle = static_cast<float>(ClampedRandomAtZero(360));
   this->state.lastPrim->state.deltaPos2.x = ClientSine(static_cast<int>(angle)) * radius;
   this->state.lastPrim->state.deltaPos2.y = ClientCosine(static_cast<int>(angle)) * -static_cast<float>(distance);
-  this->state.lastPrim->state.deltaPos2.y -= 20.0f;
+  this->state.lastPrim->state.deltaPos2.y -= g_fireflyGroundOffset;
   const float size = static_cast<float>(ClampedRandomAtZero(40) + 20);
   this->state.lastPrim->state.heightSize = size;
   this->state.lastPrim->state.widthSize = size;
