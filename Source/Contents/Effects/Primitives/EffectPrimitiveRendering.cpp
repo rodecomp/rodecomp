@@ -1467,7 +1467,7 @@ void CEffectPrim::RenderPentaRing(matrix& wtm) {
           if (slot.height[4] == g_masterReachDistance) {
             radius = slot.maxHeight + slot.maxHeight;
           } else {
-            radius = slot.maxHeight + 0.25f;
+            radius = slot.maxHeight + g_gageThreshold;
           }
         }
 
@@ -1485,7 +1485,7 @@ void CEffectPrim::RenderPentaRing(matrix& wtm) {
         if (i > 0) {
           if (pass == 0) {
             const short alpha = slot.alphaB;
-            if (slot.height[4] == 2.0f) {
+            if (slot.height[4] == g_effectIconOuterRadius) {
               this->RenderTeiRect(&rpCnt, alpha, prevB, curB, curT, prevT, wtm, 1, 0, 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
             } else if (slot.height[4] == 3.0f) {
               this->RenderTeiRect(&rpCnt, alpha, prevB, curB, curT, prevT, wtm, 1, 0, 1, 255, 89, 182, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -1498,7 +1498,7 @@ void CEffectPrim::RenderPentaRing(matrix& wtm) {
             }
           } else if (pass == 1) {
             const short alpha = slot.alphaB;
-            if (slot.height[4] == 2.0f) {
+            if (slot.height[4] == g_effectIconOuterRadius) {
               this->RenderTeiRect(&rpCnt, alpha, prevB, curB, curT, prevT, wtm, 0, 0, 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
             } else if (slot.height[4] == 3.0f) {
               this->RenderTeiRect(&rpCnt, alpha, prevB, curB, curT, prevT, wtm, 0, 0, 1, 255, 89, 182, 0.0f, 1.0f, 0.0f, 1.0f, 0);
