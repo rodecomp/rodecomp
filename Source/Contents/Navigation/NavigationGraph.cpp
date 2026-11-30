@@ -54,9 +54,9 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
   int first = 0;
   int count = static_cast<int>(this->entries.size());
   int best = -1;
-  bool arrived = false;
+  int result = 0;
 
-  for (int depth = 1; !arrived && depth < 100; ++depth) {
+  for (int depth = 1; depth < 100; ++depth) {
     for (int i = first; i < count; ++i) {
       NaviDataEntry& entry = this->entries[i];
       if (this->info != entry.link->GetLinkedInfo()) {
@@ -85,12 +85,17 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
         best = i;
       }
 
-      arrived = true;
-      break;
-    }
-
-    if (arrived) {
-      continue;
+      result = this->range;
+      std::vector<CNavi_Link*> path;
+      for (int index = best; index != -1; index = this->entries[index].previous) {
+        CNavi_Link* link = this->entries[index].link;
+        path.push_back(link);
+      }
+      route->clear();
+      for (int index = static_cast<int>(path.size()) - 1; index >= 0; --index) {
+        route->push_back(path[index]);
+      }
+      goto cleanup;
     }
 
     for (int i = first; i < count; ++i) {
@@ -158,21 +163,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
     }
   }
 
-  int result = 0;
-
-  if (arrived) {
-    result = this->range;
-    std::vector<CNavi_Link*> path;
-    for (int index = best; index != -1; index = this->entries[index].previous) {
-      CNavi_Link* link = this->entries[index].link;
-      path.push_back(link);
-    }
-    route->clear();
-    for (int index = static_cast<int>(path.size()) - 1; index >= 0; --index) {
-      route->push_back(path[index]);
-    }
-  }
-
+cleanup:
   this->range = 50000;
   this->entries.clear();
   this->ResetLinkDepths();
