@@ -106,7 +106,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   const float scaled = distance * scale;
   float tilt = slot.height[8];
   const int angle1 = slot.fullDisplayAngle;
-  if (tilt >= 360.0f || tilt < 0.0f) {
+  if (tilt >= g_fullCircleAngle || tilt < 0.0f) {
     slot.height[8] = 0.0f;
     tilt = 0.0f;
   }
@@ -120,7 +120,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   vec3.y = 0.0f;
   vec4.y = 0.0f;
 
-  const float radius = distance * g_sinTable[static_cast<int>(tilt)] * 0.05f + scaled;
+  const float radius = distance * g_sinTable[static_cast<int>(tilt)] * g_fireflyNormalDrift + scaled;
   const int angle2 = angle1 + (angle1 < 270 ? 90 : -270);
   vec1.x = radius * g_cosTable[angle1];
   vec1.z = radius * g_sinTable[angle1];
