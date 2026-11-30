@@ -716,7 +716,7 @@ void CEffectPrim::Render(int argument) {
           continue;
         }
         const float radius = slot.maxHeight;
-        const float outerRadius = radius * 4.0f;
+        const float outerRadius = radius * g_effectIconRadius;
         for (int i = 0; i <= 10; ++i) {
           std::int16_t angle = static_cast<std::int16_t>(slot.rotStart + 36 * i);
           if (angle >= 360) {
