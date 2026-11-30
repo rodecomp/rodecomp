@@ -2167,15 +2167,7 @@ void UIScrollBar_Custom::Paint() {
       this->DrawBitmap(0, this->geometry.height - this->m_arrowDown->image.height, this->m_arrowDown, true);
     }
 
-    int length = this->geometry.height;
-    switch (this->vertical) {
-    case SCROLLBAR_HORIZONTAL:
-      length = this->geometry.width;
-      break;
-    case SCROLLBAR_VERTICAL:
-      length = this->geometry.height;
-      break;
-    }
+    const int length = this->vertical == SCROLLBAR_HORIZONTAL ? this->geometry.width : this->geometry.height;
     const int thumb = this->arrowLength + ((length - 2 * this->arrowLength - this->ThumbLength()) * this->position) / this->maximum;
     const int thumbLength = this->ThumbLength();
 
