@@ -4,6 +4,7 @@
 #include "Contents/Items/ItemId.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "UI/Window/UIEnums.h"
@@ -212,6 +213,10 @@ namespace {
 
   enum StorePasswordMode : int {
     STORE_PASSWORD_MODE_CHANGE = 2,
+  };
+
+  enum UninstallationType : int {
+    UNINSTALLATION_CART = 6,
   };
 }
 
@@ -5050,7 +5055,7 @@ int UInCash_CallWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 
   if (a == ID_STATUS) {
     if (g_session.m_launchPassCommandLine) {
-      g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, 2, 0, 0, 0);
+      g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_TERMS_AGREEMENT, 0, 0, 0);
       return 0;
     }
     g_modeMgr.GetGameMode()->SendMsg(MM_REQUEST_CASH_SHOP, 0, 0, 0, 0);
@@ -5063,7 +5068,7 @@ int UInCash_CallWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 void UIEquipWnd::UpdateCharacterView(int reset) {
   CMode* mode = g_modeMgr.currentMode;
   if (!reset && g_session.replayPacketMode > 0) {
-    mode->SendMsg(MM_REQ_CARTOFF, 6, 0, 0, 0);
+    mode->SendMsg(MM_REQ_CARTOFF, UNINSTALLATION_CART, 0, 0, 0);
     return;
   }
 

@@ -1127,7 +1127,8 @@ void CNpc::Render(int argument) {
               this->SetColor(-1, 0, 0, 0);
               const int job = this->GetEffectiveJob(-1);
               bool monster;
-              if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || static_cast<unsigned int>(job - 20021) <= 11978) {
+              if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
+                  static_cast<unsigned int>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
                 monster = true;
               } else {
                 monster = false;

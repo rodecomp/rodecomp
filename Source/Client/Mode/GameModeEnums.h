@@ -416,8 +416,11 @@ enum ServiceWindowType : unsigned char {
 
 enum StoveOperation : int {
   STOVE_OPERATION_NONE = 0,
+  STOVE_OPERATION_UNKNOWN_1 = 1,
   STOVE_OPERATION_TERMS_AGREEMENT = 2,
   STOVE_OPERATION_PURCHASE = 3,
+  STOVE_OPERATION_CONFIRM_PURCHASE = 4,
+  STOVE_OPERATION_UNKNOWN_5 = 5,
 };
 
 enum IllustrationDisplayMode : int {
@@ -488,6 +491,31 @@ enum MannerPointType : unsigned char {
 enum RestartType : unsigned char {
   QUIT_RESTART = 0,
   QUIT_EXIT = 1,
+};
+
+enum BroadcastMessageType : int {
+  BROADCAST_NAMED = 0,
+  BROADCAST_NAMED_LOCAL = 1,
+  BROADCAST_NAMELESS = 2,
+  BROADCAST_NAMELESS_LOCAL = 3,
+  BROADCAST_NAMELESS_BLUE = 4,
+  BROADCAST_NAMELESS_BLUE_LOCAL = 5,
+};
+
+enum RequestActionType : unsigned char {
+  REQUEST_ACTION_ATTACK = 0,
+  REQUEST_ACTION_SIT = 2,
+  REQUEST_ACTION_STAND = 3,
+  REQUEST_ACTION_ATTACK_REPEAT = 7,
+};
+
+enum GuildMenuRequest : unsigned int {
+  GUILD_MENU_INFO = 0,
+  GUILD_MENU_MEMBERS = 1,
+  GUILD_MENU_POSITIONS = 2,
+  GUILD_MENU_SKILLS = 3,
+  GUILD_MENU_EXPULSIONS = 4,
+  GUILD_MENU_UNKNOWN_5 = 5,
 };
 
 #endif

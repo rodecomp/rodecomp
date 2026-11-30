@@ -173,8 +173,8 @@ int CSession::GetSpriteJob(int job, int costumeJob, bool spriteIndex) {
     }
   }
 
-  if (spriteIndex == true && costumeJob > 3950) {
-    costumeJob -= 3950;
+  if (spriteIndex == true && costumeJob > JOB_SPRITE_INDEX_OFFSET) {
+    costumeJob -= JOB_SPRITE_INDEX_OFFSET;
   }
 
   return costumeJob;

@@ -979,7 +979,9 @@ int AiIsMonster(lua_State* state) {
   if (actor) {
     int job = actor->GetEffectiveJob(-1);
     bool checkState = false;
-    if (((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || static_cast<unsigned>(job - 20021) <= 11978) && actor->objectType != NPC_PET_TYPE) {
+    if (((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
+         static_cast<unsigned>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) &&
+        actor->objectType != NPC_PET_TYPE) {
       switch (actor->objectType) {
       case NPC_MERSOL_TYPE:
       case NPC_ELEMENTAL_TYPE:

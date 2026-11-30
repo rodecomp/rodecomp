@@ -1,3 +1,4 @@
+#include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
@@ -771,7 +772,7 @@ void NotifyServiceOption(bool enabled, int enabledMessage, int disabledMessage, 
 // FUNCTION: fn_06372
 void NotifyGameModeOption() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
-    mode->SendMsg(MM_REQ_RANKING, 0, 0, 0, 0);
+    mode->SendMsg(MM_REQ_RANKING, RANKING_POINT_BLACKSMITH, 0, 0, 0);
   }
 }
 
@@ -779,7 +780,7 @@ void NotifyGameModeOption() {
 // FUNCTION: fn_06373
 void NotifyGameModeOptionAlt() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
-    mode->SendMsg(MM_REQ_RANKING, 2, 0, 0, 0);
+    mode->SendMsg(MM_REQ_RANKING, RANKING_POINT_TAEKWON, 0, 0, 0);
   }
 }
 
@@ -1263,7 +1264,7 @@ void RequestModeAction61() {
 // FUNCTION: fn_45465
 void NotifyGameModeOptionFirst() {
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
-    mode->SendMsg(MM_REQ_RANKING, 1, 0, 0, 0);
+    mode->SendMsg(MM_REQ_RANKING, RANKING_POINT_ALCHEMIST, 0, 0, 0);
   }
 }
 

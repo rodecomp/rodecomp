@@ -4087,4 +4087,6 @@ enum JobId : int {
   JT_FUMI_HAUSU = 23435,
 };
 
+inline constexpr int JOB_SPRITE_INDEX_OFFSET = 3950;
+
 #endif

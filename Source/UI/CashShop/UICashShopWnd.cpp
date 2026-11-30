@@ -1,4 +1,5 @@
 #include "Client/Mode/ModeMessage.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/CashShop/UICashShopWnd.h"
 #include "UI/Window/UIEnums.h"
@@ -906,7 +907,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       return 0;
     case ID_CLOSE:
       if (g_session.m_launchPassCommandLine) {
-        g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, 5, 0, 0, 0);
+        g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_UNKNOWN_5, 0, 0, 0);
       }
       g_windowMgr.CloseWindow(WID_CASHSHOP_WND);
       return 0;
@@ -1015,7 +1016,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
           return 0;
         }
 
-        g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, 3, 0, 0, 0);
+        g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_PURCHASE, 0, 0, 0);
         return 0;
       }
 

@@ -1196,7 +1196,7 @@ std::string EquipmentResourceMgr::GetWeaponResourceName(int type, int job, int s
   std::string sexName("");
   std::string weaponName("");
 
-  const int spriteJob = g_session.GetSpriteJob(job > JT_MAX_BASIC ? job + 3950 : job, costume, true);
+  const int spriteJob = g_session.GetSpriteJob(job > JT_MAX_BASIC ? job + JOB_SPRITE_INDEX_OFFSET : job, costume, true);
   jobName = g_session.m_jobSpriteNames[spriteJob];
   sexName = SexNameOf(sex);
 
@@ -1206,7 +1206,7 @@ std::string EquipmentResourceMgr::GetWeaponResourceName(int type, int job, int s
       static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), g_equipmentResourceExtensions[type]));
   } else {
     const char* const className = g_session.GetWeaponClassName(weaponItem);
-    result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob + 3950)) +
+    result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob + JOB_SPRITE_INDEX_OFFSET)) +
       static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s.%s", jobName.c_str(), sexName.c_str(), className, g_equipmentResourceExtensions[type]));
   }
 
@@ -1222,7 +1222,7 @@ std::string EquipmentResourceMgr::GetWeaponEffectResourceName(int type, int job,
   std::string weaponName("");
   const char* const effects[] = {"_검광", "_발광"};
 
-  const int spriteJob = g_session.GetSpriteJob(job > JT_MAX_BASIC ? job + 3950 : job, costume, true);
+  const int spriteJob = g_session.GetSpriteJob(job > JT_MAX_BASIC ? job + JOB_SPRITE_INDEX_OFFSET : job, costume, true);
   jobName = g_session.m_jobSpriteNames[spriteJob];
   sexName = SexNameOf(sex);
   weaponName = static_cast<const std::string&>(g_session.GetWeaponName(weapon));

@@ -1,6 +1,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
+#include "Contents/Jobs/JobId.h"
 #include "Resource/ResourceMgr.h"
 #include "Utility/Text/FormatString.h"
 
@@ -127,8 +128,8 @@ std::string EquipmentResourceMgr::GetBodyPalName(int job, int sex, int palette, 
   const int style = g_session.GetBodyStyle(job, palette, costumeJob);
   const bool secondJob = g_session.IsSecondJob(costumeJob);
   int spriteJob = g_session.GetSpriteJob(job, costumeJob, false);
-  if (spriteJob > 3950) {
-    spriteJob -= 3950;
+  if (spriteJob > JOB_SPRITE_INDEX_OFFSET) {
+    spriteJob -= JOB_SPRITE_INDEX_OFFSET;
   }
 
   std::string result = "";

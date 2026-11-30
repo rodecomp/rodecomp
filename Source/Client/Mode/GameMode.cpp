@@ -2649,9 +2649,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     case MM_BROADCASTMSG: {
       std::string text;
-      if (argument1 == 0 || argument1 == 1) {
+      if (argument1 == BROADCAST_NAMED || argument1 == BROADCAST_NAMED_LOCAL) {
         text = std::string(g_session.DecodePlayerName()) + ": " + g_windowMgr.ChatInputText();
-      } else if (argument1 == 4 || argument1 == 5) {
+      } else if (argument1 == BROADCAST_NAMELESS_BLUE || argument1 == BROADCAST_NAMELESS_BLUE_LOCAL) {
         text = std::string("blue") + g_windowMgr.ChatInputText();
       } else {
         text = g_windowMgr.ChatInputText();
@@ -2662,9 +2662,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const std::size_t length = std::strlen(message) + 1;
       if (std::strlen(g_windowMgr.ChatInputText()) != 0) {
         std::uint16_t packetId;
-        if (argument1 == 0 || argument1 == 2 || argument1 == 4) {
+        if (argument1 == BROADCAST_NAMED || argument1 == BROADCAST_NAMELESS || argument1 == BROADCAST_NAMELESS_BLUE) {
           packetId = ID_CZ_BROADCAST;
-        } else if (argument1 == 1 || argument1 == 3 || argument1 == 5) {
+        } else if (argument1 == BROADCAST_NAMED_LOCAL || argument1 == BROADCAST_NAMELESS_LOCAL || argument1 == BROADCAST_NAMELESS_BLUE_LOCAL) {
           packetId = ID_CZ_LOCALBROADCAST;
         }
         unsigned char packet[0x800];
@@ -4243,7 +4243,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_REQUEST_ACT:
-      if (this->scene->player->isRiding != 0 && (argument1 == 0 || argument1 == 7)) {
+      if (this->scene->player->isRiding != 0 && (argument1 == REQUEST_ACTION_ATTACK || argument1 == REQUEST_ACTION_ATTACK_REPEAT)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_ATTACK_IN_RIDING_STATE)), 0xFF, 0, 0, 0);
       } else {
         const PACKET_CZ_REQUEST_ACT2 packet{
@@ -5318,7 +5318,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_STOVE_AUTHENTICATION: {
-      if (g_stoveMgr->m_pendingOperation != 0) {
+      if (g_stoveMgr->m_pendingOperation != STOVE_OPERATION_NONE) {
         return 0;
       }
       g_stoveMgr->m_pendingOperation = argument1;
@@ -8718,7 +8718,7 @@ void CGameMode::Initialize(const char* name) {
 
   if (g_session.AreInventoryCategoriesEmpty()) {
     if (g_launchPassCommandLine) {
-      this->SendMsg(MM_STOVE_AUTHENTICATION, 1, 0, 0, 0);
+      this->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_UNKNOWN_1, 0, 0, 0);
       g_stoveMgr->FetchAllProducts();
     } else {
       CashItemSchedulePacket packet;
@@ -10149,22 +10149,22 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
     break;
   }
   case TT_BROADCAST:
-    this->SendMsg(MM_BROADCASTMSG, 0, 0, 0, 0);
+    this->SendMsg(MM_BROADCASTMSG, BROADCAST_NAMED, 0, 0, 0);
     break;
   case TT_LOCALBROADCAST:
-    this->SendMsg(MM_BROADCASTMSG, 1, 0, 0, 0);
+    this->SendMsg(MM_BROADCASTMSG, BROADCAST_NAMED_LOCAL, 0, 0, 0);
     break;
   case TT_NAMELESS_BROADCAST:
-    this->SendMsg(MM_BROADCASTMSG, 2, 0, 0, 0);
+    this->SendMsg(MM_BROADCASTMSG, BROADCAST_NAMELESS, 0, 0, 0);
     break;
   case TT_NAMELESS_LOCALBROADCAST:
-    this->SendMsg(MM_BROADCASTMSG, 3, 0, 0, 0);
+    this->SendMsg(MM_BROADCASTMSG, BROADCAST_NAMELESS_LOCAL, 0, 0, 0);
     break;
   case TT_NAMELESS_BLUEBROADCAST:
-    this->SendMsg(MM_BROADCASTMSG, 4, 0, 0, 0);
+    this->SendMsg(MM_BROADCASTMSG, BROADCAST_NAMELESS_BLUE, 0, 0, 0);
     break;
   case TT_NAMELESS_BLUELOCALBROADCAST:
-    this->SendMsg(MM_BROADCASTMSG, 5, 0, 0, 0);
+    this->SendMsg(MM_BROADCASTMSG, BROADCAST_NAMELESS_BLUE_LOCAL, 0, 0, 0);
     break;
   case TT_REQ_NUM_USER:
     this->SendMsg(MM_REQ_NUM_USER, 0, 0, 0, 0);

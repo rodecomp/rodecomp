@@ -100,7 +100,8 @@ std::uint32_t CGameMode::ActorNameColor(int job, std::uint32_t aid) {
     return 0xF7B895;
   }
 
-  if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || static_cast<unsigned int>(job - 20021) <= 11978) {
+  if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
+      static_cast<unsigned int>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
     return 0xC3C3FF;
   }
 

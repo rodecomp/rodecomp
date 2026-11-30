@@ -1265,7 +1265,7 @@ void CPc::SetSprWeapon2(std::int64_t weapon) {
     job = this->appearanceJob;
   }
 
-  const int viewJob = job > 3950 ? job - 3950 : job;
+  const int viewJob = job > JOB_SPRITE_INDEX_OFFSET ? job - JOB_SPRITE_INDEX_OFFSET : job;
 
   if (this->isRiding) {
     return;
@@ -3936,19 +3936,19 @@ void CPlayer::SendMsg(
   case AM_REQ_ATTACK_REPEAT: {
     CRenderObject* target = mode->scene->GetGameActorByAID(this->proceedTargetGid);
     if (target == nullptr || static_cast<CGameActor*>(target)->objectType != NPC_PET_TYPE) {
-      mode->SendMsg(MM_REQUEST_ACT, 7, this->proceedTargetGid, 0, 0);
+      mode->SendMsg(MM_REQUEST_ACT, REQUEST_ACTION_ATTACK_REPEAT, this->proceedTargetGid, 0, 0);
     }
     break;
   }
   case AM_REQ_ATTACK:
-    mode->SendMsg(MM_REQUEST_ACT, 0, this->proceedTargetGid, 0, 0);
+    mode->SendMsg(MM_REQUEST_ACT, REQUEST_ACTION_ATTACK, this->proceedTargetGid, 0, 0);
     break;
   case AM_REQ_SIT:
     if (!IsHiding(this->stateFlags)) {
       if (this->render.state == ST_STAND) {
-        mode->SendMsg(MM_REQUEST_ACT, 2, this->proceedTargetGid, 0, 0);
+        mode->SendMsg(MM_REQUEST_ACT, REQUEST_ACTION_SIT, this->proceedTargetGid, 0, 0);
       } else if (this->render.state == ST_SIT) {
-        mode->SendMsg(MM_REQUEST_ACT, 3, this->proceedTargetGid, 0, 0);
+        mode->SendMsg(MM_REQUEST_ACT, REQUEST_ACTION_STAND, this->proceedTargetGid, 0, 0);
       }
     }
     break;

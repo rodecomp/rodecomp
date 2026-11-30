@@ -126,6 +126,20 @@ namespace {
     LOGIN_ACCOUNT_CLASS_RAGNAROK = 1,
   };
 
+  enum MercenaryCommand : int {
+    MERCENARY_COMMAND_DISMISS = 2,
+  };
+
+  enum HomunculusCommand : int {
+    HOMUNCULUS_COMMAND_DELETE = 2,
+  };
+
+  enum PetCommand : int {
+    PET_COMMAND_PERFORMANCE = 2,
+    PET_COMMAND_RETURN_TO_EGG = 3,
+    PET_COMMAND_UNEQUIP_ACCESSORY = 4,
+  };
+
   // INLINED
   int TileCount(int length, int tile) {
     const std::div_t tiles = std::div(length, tile);
@@ -997,7 +1011,7 @@ int UIMerInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       CGameMode* mode = g_modeMgr.GetGameMode();
 
       if (g_windowMgr.Confirm(LookupMessage(MSI_DELETE_MER), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        mode->SendMsg(MM_COMMAND_MER, 2, 0, 0, 0);
+        mode->SendMsg(MM_COMMAND_MER, MERCENARY_COMMAND_DISMISS, 0, 0, 0);
         g_windowMgr.CloseWindow(WID_MERINFOWND);
         g_windowMgr.CloseWindow(WID_SKILLLISTWND_SKILLTAB_1);
         g_session.ResetMercenaryStats();
@@ -3112,7 +3126,7 @@ void UIPetInfoWnd::Paint() {
 
   const int job = g_session.petJob;
 
-  if (job == -1 || !((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || (job >= JT_EXTENDED_JOB_NAME_START && job <= 31999))) {
+  if (job == -1 || !((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || (job >= JT_EXTENDED_JOB_NAME_START && job <= JT_EXTENDED_JOB_NAME_END - 1))) {
     return;
   }
 
@@ -3685,7 +3699,7 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     case ID_DELETE_HOMUN: {
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (g_windowMgr.Confirm(LookupMessage(MSI_DELETE_HOMUN), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        mode->SendMsg(MM_COMMAND_HOMUN, 2, 0, 0, 0);
+        mode->SendMsg(MM_COMMAND_HOMUN, HOMUNCULUS_COMMAND_DELETE, 0, 0, 0);
         g_windowMgr.CloseWindow(WID_HOMUNINFOWND);
         g_windowMgr.CloseWindow(WID_SKILLLISTWND_SKILLTAB_0);
         g_session.ClearHomunStatus();
@@ -3812,13 +3826,13 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       g_windowMgr.AddRendered(this->feedConfirmationWnd);
       break;
     case ID_PET_PERFORMANCE:
-      mode->SendMsg(MM_COMMAND_PET, 2, 0, 0, 0);
+      mode->SendMsg(MM_COMMAND_PET, PET_COMMAND_PERFORMANCE, 0, 0, 0);
       break;
     case ID_PET_UNEQUIP_ACCESSORY:
-      mode->SendMsg(MM_COMMAND_PET, 4, 0, 0, 0);
+      mode->SendMsg(MM_COMMAND_PET, PET_COMMAND_UNEQUIP_ACCESSORY, 0, 0, 0);
       break;
     case ID_PET_RETURN_TO_EGG:
-      mode->SendMsg(MM_COMMAND_PET, 3, 0, 0, 0);
+      mode->SendMsg(MM_COMMAND_PET, PET_COMMAND_RETURN_TO_EGG, 0, 0, 0);
       break;
     case ID_PET_EVOLUTION:
       if (g_session.m_petFriendly > 900) {

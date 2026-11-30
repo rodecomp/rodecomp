@@ -912,7 +912,7 @@ void UIGuildTotalInfoWnd::OnCreate(int, int) {
   }
 
   g_guildInfo.masterCharacterId = 1;
-  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, 5, 0, 0, 0);
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_UNKNOWN_5, 0, 0, 0);
   this->m_scrollTop = 0;
   this->m_hoverRow = 0;
   this->m_columns = 1;
@@ -942,7 +942,7 @@ void UIGuildBanishedMemberWnd::OnCreate(int, int) {
   }
 
   g_guildInfo.bansRequested = 1;
-  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, 4, 0, 0, 0);
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_EXPULSIONS, 0, 0, 0);
   this->m_scrollTop = 0;
   this->m_hoverRow = 0;
   this->m_columns = 1;
@@ -990,7 +990,7 @@ void UIGuildInfoManageWnd::OnCreate(int, int) {
   }
 
   g_guildInfo.bansRequested = 1;
-  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, 4, 0, 0, 0);
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_EXPULSIONS, 0, 0, 0);
   g_guildInfo.infoRequested = 1;
   g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, 0, 0, 0, 0);
   g_guildInfo.membersRequested = 1;
@@ -2312,7 +2312,7 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
   }
 
   g_guildInfo.skillsRequested = 1;
-  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, 3, 0, 0, 0);
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_SKILLS, 0, 0, 0);
   this->m_scrollBar = new UIScrollBar();
   this->m_scrollBar->Configure(this->geometry.width - 15, 41, 1, this->geometry.height - 70);
   this->AddChild(this->m_scrollBar);
@@ -2940,7 +2940,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
   }
 
   g_guildInfo.positionsRequested = 1;
-  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, 2, 0, 0, 0);
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_POSITIONS, 0, 0, 0);
   this->m_scrollTop = 0;
   this->m_hoverIndex = 0;
   this->m_columns = 1;

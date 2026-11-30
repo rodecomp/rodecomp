@@ -7,6 +7,7 @@
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
+#include "Network/Packets/NoticeEnums.h"
 #include "Render/Renderer.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
@@ -114,11 +115,11 @@ int UIExchangeAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     switch (a) {
     case ID_OK:
       g_windowMgr.CloseWindow(WID_EXCHANGEACCEPTWND);
-      g_modeMgr.currentMode->SendMsg(MM_ACK_EXCHANGE_ITEM, 3, 0, 0, 0);
+      g_modeMgr.currentMode->SendMsg(MM_ACK_EXCHANGE_ITEM, TRADE_ACK_ACCEPT, 0, 0, 0);
       return 0;
     case ID_CANCEL:
       g_windowMgr.CloseWindow(WID_EXCHANGEACCEPTWND);
-      g_modeMgr.currentMode->SendMsg(MM_ACK_EXCHANGE_ITEM, 4, 0, 0, 0);
+      g_modeMgr.currentMode->SendMsg(MM_ACK_EXCHANGE_ITEM, TRADE_ACK_CANCEL, 0, 0, 0);
       return 0;
     }
     break;

@@ -61,7 +61,7 @@ int CSession::IsMonsterActor(CGameActor* actor) const {
   }
 
   const int job = actor->GetEffectiveJob(-1);
-  if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || (job >= JT_EXTENDED_JOB_NAME_START && job <= 31999)) {
+  if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || (job >= JT_EXTENDED_JOB_NAME_START && job <= JT_EXTENDED_JOB_NAME_END - 1)) {
     return 1;
   }
 

@@ -1,4 +1,5 @@
 #include "Client/Application/ApplicationWindow.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
@@ -467,7 +468,7 @@ void ConfirmPurchaseCallback::operator()(Stove::PCSDK::CallbackResult callbackRe
   g_stoveWaitingCallback = false;
   if (callbackResult.GetResult().IsSuccessful()) {
     if (count > 0 && purchased == true) {
-      g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, 4, 0, 0, 0);
+      g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_CONFIRM_PURCHASE, 0, 0, 0);
       g_stoveMgr->FetchAllProducts();
       UIWindow* window = g_windowMgr.LookupWindow(WID_CASHSHOP_WND);
       if (window != nullptr) {
