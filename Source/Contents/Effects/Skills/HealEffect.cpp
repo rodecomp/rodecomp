@@ -583,7 +583,7 @@ void CHealEffect::ProcessCone(CParticle* particle) {
 
 // INLINED
 template <bool kCacheFrames>
-static __forceinline void UpdateSparkParticle(CParticle* particle, int effectId) {
+static __forceinline void UpdateSparkParticle(CParticle* particle, const int& effectId) {
   const int cachedFrames = particle->elapsedFrames;
   if constexpr (kCacheFrames) {
     volatile int step = -5;
@@ -772,7 +772,8 @@ void CHealEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
     if (particle) {
-      UpdateSparkParticle<false>(particle, this->id);
+      const int effectId = this->id;
+      UpdateSparkParticle<false>(particle, effectId);
     }
     this->UpdateParticleVertices(particle);
     ++particle->elapsedFrames;
