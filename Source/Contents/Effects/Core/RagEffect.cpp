@@ -30,6 +30,7 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "Resource/Effects/EZeffectResource.h"
 #include "Resource/World/TerrainResource.h"
@@ -5143,7 +5144,7 @@ void CRagEffect::TexturedSlashCross(const char* name) {
       this->state.lastPrim->state.slots[index].vecBNow.z = this->render.position.z - 5.0f;
     }
 
-    this->state.lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(5)) + (this->render.position.y - 10.0f);
+    this->state.lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(5)) + (this->render.position.y - g_projectionDepthOffset);
     this->state.lastPrim->state.slots[index].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
     this->state.lastPrim->state.slots[index].riseAngle = static_cast<std::int16_t>(index);
     this->state.lastPrim->state.slots[index].height[1] = 1.5f;
