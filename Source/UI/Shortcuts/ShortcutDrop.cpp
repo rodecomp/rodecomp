@@ -96,9 +96,10 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     const std::string copiedName = value.skillName;
     const std::uint32_t id = value.id;
     const int column = this->HitTestSlot(x, y);
+    const int target = 9 * g_session.m_hotkeyPage + column;
 
     if (column != -1) {
-      if (9 * g_session.m_hotkeyPage + column != value.slot) {
+      if (target != value.slot) {
         CSkillInfo skill = g_session.LookupSkill(id);
         const int index = 9 * g_session.m_hotkeyPage + column;
         if (skill.level == 0 && skill.available == 0) {
