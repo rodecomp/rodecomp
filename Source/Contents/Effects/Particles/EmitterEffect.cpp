@@ -182,13 +182,15 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         const float value = static_cast<float>(particle->alpha);
         const float fade = this->timeScale * g_unshadedColorScale;
 
+        int alpha;
         if (60.0f > particle->life * 60.0f - static_cast<float>(age)) {
           const int faded = static_cast<int>(value - fade);
-          particle->alpha = faded >= 0 ? faded : 0;
+          alpha = faded >= 0 ? faded : 0;
         } else {
           const int raised = static_cast<int>(fade + value);
-          particle->alpha = raised > 255 ? 255 : raised;
+          alpha = raised > 255 ? 255 : raised;
         }
+        particle->alpha = alpha;
       }
 
       auto& speedParameterRef = particle->speedParameter;
