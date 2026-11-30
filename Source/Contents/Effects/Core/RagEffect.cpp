@@ -9423,7 +9423,7 @@ void CRagEffect::AlphaDownRipples(const char* name, char kind) {
   }
 
   this->state.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLEORBIT, vector3d{0.0f, 0.0f, 0.0f});
-  this->state.lastPrim->state.radius = static_cast<float>(ClampedRandom(200) / 100) * 0.75f + 4.5f;
+  this->state.lastPrim->state.radius = static_cast<float>(ClampedRandom(200) / 100) * g_pulsingColumnBaseHeightScale + 4.5f;
   this->state.lastPrim->state.radiusSpeed = 0.0005f;
   this->state.lastPrim->state.duration = 70;
   this->state.lastPrim->state.longitude = static_cast<float>(ClampedRandom(360));
@@ -11823,6 +11823,9 @@ void CRagEffect::FireArrow() {
 
 // GLOBAL: gl_24762
 static int g_blitzBeatCount;
+
+// GLOBAL: gl_28272
+float g_pulsingColumnBaseHeightScale = 0.75f;
 
 // OFFSET: 0x00C0CAC0
 // FUNCTION: fn_20020
