@@ -795,7 +795,7 @@ __declspec(noinline) bool UIRodexInboxWnd::RequestMailAction(int type, std::int6
   }
 
   RodexMailMap::iterator mail = mails->find(mailId);
-  if (mail == mails->end() || (mail->second.type & 6) != 0) {
+  if (mail == mails->end() || (mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) != 0) {
     return false;
   }
 
@@ -823,7 +823,7 @@ void UIRodexInboxWnd::RequestAllMailActions() {
         continue;
       }
 
-      if ((mail->second.type & 6) == 0) {
+      if ((mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == 0) {
         g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(entry->second), entry->first, 0, 0);
         ++requested;
       } else {
@@ -838,7 +838,7 @@ void UIRodexInboxWnd::RequestAllMailActions() {
     }
 
     for (RodexMailMap::iterator mail = mails->begin(); mail != mails->end(); ++mail) {
-      if ((mail->second.type & 6) == 0) {
+      if ((mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == 0) {
         g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(mail->first), type, 0, 0);
         ++requested;
       } else {
@@ -1198,7 +1198,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     case RODEX_BUTTON_SENDER:
       if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
         RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
-        if (mail != g_rodexMailStore->m_mails0.end() && (mail->second.type & 8) == 0 && mail->second.sender.size() != 0) {
+        if (mail != g_rodexMailStore->m_mails0.end() && (mail->second.type & MAIL_TYPE_NPC) == 0 && mail->second.sender.size() != 0) {
           if (g_navigationLinkParser->RemoveLineBreakTag(mail->second.title).first != true) {
             mode->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(mail->second.sender.c_str()), 0, 0, 0);
           }
