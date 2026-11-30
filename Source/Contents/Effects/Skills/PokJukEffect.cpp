@@ -277,12 +277,17 @@ __forceinline void CPokJukEffect::RenderParticle(CParticle* particle) {
       particle->vertices[3].y = corners[1].y;
       particle->vertices[3].z = corners[1].z;
 
-      if (this->beats[index] == 0) {
-        particle->SetTexture("effect\\pok1.tga");
-      } else if (this->beats[index] == 1) {
-        particle->SetTexture("effect\\pok3.tga");
-      } else if (this->beats[index] == 2) {
-        particle->SetTexture("effect\\pok2.tga");
+      const int beat = this->beats[index];
+      const char* texture = nullptr;
+      if (beat == 0) {
+        texture = "effect\\pok1.tga";
+      } else if (beat == 1) {
+        texture = "effect\\pok3.tga";
+      } else if (beat == 2) {
+        texture = "effect\\pok2.tga";
+      }
+      if (texture) {
+        particle->SetTexture(texture);
       }
 
       const int alpha = particle->alpha;
