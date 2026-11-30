@@ -207,10 +207,10 @@ void UIPlayerGage::Paint() {
 
         maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
         curVal = this->m_secondCurrent();
-        num = static_cast<double>(this->m_secondCurrent());
-        den = curVal > maxVal ? curVal : maxVal;
-        ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(den)));
+        const std::int64_t& secondDenominator = curVal < maxVal ? maxVal : curVal;
+        const std::int64_t secondCurrent = this->m_secondCurrent();
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
+        ratio = static_cast<float>(static_cast<double>(secondCurrent) / static_cast<double>(static_cast<int>(secondDenominator)));
         this->FillRegion(1, 5, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          this->colors[3]);
 
