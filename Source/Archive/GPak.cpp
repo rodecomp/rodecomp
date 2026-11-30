@@ -1894,8 +1894,9 @@ void DataHashBlockTransform(
   );
   std::array<std::uint8_t, 16> key = std::bit_cast<std::array<std::uint8_t, 16>>(XXH3_128bits(name.data(), name.size()));
   GPakEx::CipherModeFinal<CIPHER, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, typename CIPHER::Base>, GPakEx::CBC_Encryption> cipher;
+  const std::span<const std::uint8_t, 16> input = hash;
   cipher.SetKeyWithIV(key, iv);
-  cipher.Process(hash, output, false);
+  cipher.Process(input, output, false);
   SecureZeroMemory(key.data(), key.size());
 }
 
