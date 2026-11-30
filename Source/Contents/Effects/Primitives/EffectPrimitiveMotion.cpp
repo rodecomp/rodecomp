@@ -52,6 +52,12 @@ float g_cameraYawOffset = 90.0f;
 // GLOBAL: gl_26027
 float g_effectPrimitiveOuterSpan = 6.0f;
 
+// GLOBAL: gl_26242
+float g_fogSurfaceHeight = -10.0f;
+
+// GLOBAL: gl_25999
+float g_fireflyModeFourteen = 14.0f;
+
 namespace {
   // INLINED
   __forceinline int Random(int range) {
@@ -6738,7 +6744,7 @@ bool CEffectPrim::OnProcess() {
 
         slot.vecBNow.y = slot.distance + slot.vecBNow.y;
 
-        if (slot.vecBNow.y > -10.0f) {
+        if (slot.vecBNow.y > g_fogSurfaceHeight) {
           slot.alphaB -= 10;
 
           if (slot.alphaB < 0) {
@@ -6800,7 +6806,7 @@ bool CEffectPrim::OnProcess() {
     case PP_MAPMAGICZONE: {
       this->render.position = this->state.master->render.position;
 
-      if (this->state.slots[0].height[4] == 14.0f) {
+      if (this->state.slots[0].height[4] == g_fireflyModeFourteen) {
         --this->state.slots[0].rotStart;
 
         if (this->state.slots[0].rotStart < 0) {
