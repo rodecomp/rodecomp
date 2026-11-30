@@ -862,10 +862,12 @@ int CNavigationManager::RouteFromPlayer() {
     }
 
   search:
-    for (int index = 0; index < static_cast<int>(candidates.size()); ++index) {
-      if (this->BuildRoute(start.x, start.y, this->nodes[candidates[index]]->GetCell(&cellX3)->x, this->nodes[candidates[index]]->GetCell(&cellY3)->y, true)) {
-        this->selectedNode = candidates[index];
-        this->SelectTarget(candidates[index]);
+    const int candidateCount = static_cast<int>(candidates.size());
+    for (int index = 0; index < candidateCount; ++index) {
+      const int nodeIndex = candidates[index];
+      if (this->BuildRoute(start.x, start.y, this->nodes[nodeIndex]->GetCell(&cellX3)->x, this->nodes[nodeIndex]->GetCell(&cellY3)->y, true)) {
+        this->selectedNode = nodeIndex;
+        this->SelectTarget(nodeIndex);
         this->drawRoute = true;
         goto selected;
       }
