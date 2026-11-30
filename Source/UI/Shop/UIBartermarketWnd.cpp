@@ -1778,6 +1778,11 @@ void UIBarterItemPurchaseWnd::Paint() {
   }
 }
 
+// INLINED
+static void DrawEntryItemName(UIFrameWnd* window, int x, int y, int width, const ITEM_INFO& item) {
+  window->DrawWrappedItemName(x, y, width, &item, 0, 0, 12);
+}
+
 // OFFSET: 0x00842BF0
 // FUNCTION: fn_10555
 void UIBartermarketWnd::Paint() {
@@ -1829,8 +1834,8 @@ void UIBartermarketWnd::Paint() {
       continue;
     }
 
-    const int y = visible / this->columns * 32;
     const int x = visible % this->columns * 32;
+    const int y = visible / this->columns * 32;
     if (this->hovered == index) {
       unsigned hoverRed;
       unsigned hoverGreen;
@@ -1844,10 +1849,7 @@ void UIBartermarketWnd::Paint() {
     } else {
       this->DrawItemAndQuantity(x + 44, y + 21, it->ToItemInfo(), 0, 0);
     }
-    {
-      const ITEM_INFO item = it->ToItemInfo();
-      this->DrawWrappedItemName(x + 76, y + 29, 120, &item, 0, 0, 12);
-    }
+    DrawEntryItemName(this, x + 76, y + 29, 120, it->ToItemInfo());
     char iconId[64];
     StringFormat(iconId, sizeof(iconId), static_cast<std::size_t>(-1), "%d", it->currencyItemId);
     this->DrawItemIconFromId(this->geometry.width - 70, y + 21, iconId, 1);
@@ -1862,11 +1864,6 @@ void UIBartermarketWnd::Paint() {
       break;
     }
   }
-}
-
-// INLINED
-static void DrawEntryItemName(UIFrameWnd* window, int x, int y, int width, const ITEM_INFO& item) {
-  window->DrawWrappedItemName(x, y, width, &item, 0, 0, 12);
 }
 
 // OFFSET: 0x008473F0
