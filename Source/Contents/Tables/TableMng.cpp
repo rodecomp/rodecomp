@@ -88,7 +88,7 @@ bool CTableMng::ReadEntryQueueXls(void* excelPtr) {
 
   BasicExcel* excel = static_cast<BasicExcel*>(excelPtr);
   if (!excel->Load("Data\\Table\\EntryQueue.xls")) {
-    MessageBoxA(nullptr, "Data\\Table\\EntryQueue.xls Load Fail", "Load Failed", 0x30);
+    MessageBoxA(nullptr, "Data\\Table\\EntryQueue.xls Load Fail", "Load Failed", MB_ICONWARNING);
     return false;
   }
 
@@ -272,7 +272,7 @@ bool CTableMng::ReadEntryQueueXls(void* excelPtr) {
 
 fail_row:
     delete info;
-    MessageBoxA(nullptr, "Data\\Table\\EntryQueue.xls Load Fail", "Load Failed", 0x30);
+    MessageBoxA(nullptr, "Data\\Table\\EntryQueue.xls Load Fail", "Load Failed", MB_ICONWARNING);
   }
 
   return true;

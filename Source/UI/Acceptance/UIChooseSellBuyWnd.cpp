@@ -9479,7 +9479,7 @@ template <class Window> static __forceinline void AppendAcceptanceReplayRecords(
 // FUNCTION: fn_12109
 std::vector<unsigned char> UIExchangeAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN, 93);
+  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN, MSI_SUGGEST_DEAL);
   return records;
 }
 
@@ -9487,7 +9487,7 @@ std::vector<unsigned char> UIExchangeAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12105
 std::vector<unsigned char> UIBabyAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_BABY_ACCEPT_BEGIN, 794);
+  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_BABY_ACCEPT_BEGIN, MSI_SUGGEST_BABY);
   return records;
 }
 
@@ -9495,7 +9495,7 @@ std::vector<unsigned char> UIBabyAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12113
 std::vector<unsigned char> UIJoinFriendAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN, 818);
+  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN, MSI_SUGGEST_JOIN_FRIEND);
   return records;
 }
 
@@ -9503,7 +9503,7 @@ std::vector<unsigned char> UIJoinFriendAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12114
 std::vector<unsigned char> UIJoinGuildAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN, 377);
+  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN, MSI_SUGGEST_JOIN_GUILD);
   return records;
 }
 
@@ -9511,7 +9511,7 @@ std::vector<unsigned char> UIJoinGuildAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12115
 std::vector<unsigned char> UIJoinPartyAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN, 94);
+  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN, MSI_SUGGEST_JOIN_PARTY);
   return records;
 }
 
