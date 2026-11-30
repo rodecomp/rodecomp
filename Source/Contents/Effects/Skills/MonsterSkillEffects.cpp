@@ -1620,9 +1620,7 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
       if (emitter) {
         emitter->Load("from_the_abyss\\from_the_abyss_shadowball_create\\from_the_abyss_shadowball_create.str");
         emitter->m_scale = this->waves[i].scale;
-        emitter->offset.x = this->waves[i].offset.x;
-        emitter->offset.y = this->waves[i].offset.y;
-        emitter->offset.z = this->waves[i].offset.z;
+        emitter->offset = this->waves[i].offset;
         AbyssParticle& entry = this->particles[i];
         entry.emitter = emitter;
         entry.kind = ABYSS_PARTICLE_CREATE;
@@ -1646,8 +1644,9 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
           emitter->offset.z = offset.z;
         }
 
-        this->particles[i].kind = ABYSS_PARTICLE_DIE;
-        this->particles[i].emitter = emitter;
+        AbyssParticle& entry = this->particles[i];
+        entry.kind = ABYSS_PARTICLE_DIE;
+        entry.emitter = emitter;
       }
     }
   }
