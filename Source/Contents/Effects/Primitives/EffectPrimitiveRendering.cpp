@@ -3598,7 +3598,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       continue;
     }
 
-    const float rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
+    const float rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
     const float shape = slot.height[10];
     int angle = slot.fullDisplayAngle;
     vec1.x = rx * g_cosTable[angle];
@@ -3676,7 +3676,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       short alpha = slot.alphaB;
       const float along = std::max(
         length / static_cast<float>(this->state.slots[0].flag1[5]) * static_cast<float>(slot.process) - static_cast<float>(i), 0.0f);
-      const vector3d base{along * g_cosTable[slot.riseAngle] + position.x, position.y - 12.0f + 0.0f, along * g_sinTable[slot.riseAngle] + position.z};
+      const vector3d base{along * g_cosTable[slot.riseAngle] + position.x, position.y - g_fireflyModeTwelve + 0.0f, along * g_sinTable[slot.riseAngle] + position.z};
       const vector3d p2 = Sum(base, vec2);
       const vector3d p1 = Sum(base, vec1);
       const vector3d p4 = Sum(base, vec4);
