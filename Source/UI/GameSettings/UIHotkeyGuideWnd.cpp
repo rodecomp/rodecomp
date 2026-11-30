@@ -21,6 +21,8 @@
 
 #include "Resource/MSGSTRINGID.h"
 
+#include <algorithm>
+
 // OFFSET: 0x009663D0
 // FUNCTION: fn_13154
 UIHotkeyGuideWnd::UIHotkeyGuideWnd()
@@ -283,15 +285,12 @@ void UIHotkeyGuideWnd::OnProcess() {
       int id = (*tab)->geometry.id;
       if (id != this->m_current) {
         this->m_keys.clear();
-        for (auto& entry : this->m_entries) {
-          if (id == entry.id) {
-            if (entry.firstKey != 0) {
-              this->m_keys.push_back(entry.firstKey);
-              if (entry.secondKey != 0) {
-                this->m_keys.push_back(entry.secondKey);
-              }
-            }
-            break;
+        const auto entry = std::find_if(this->m_entries.begin(), this->m_entries.end(),
+            [id](const HotkeyGuideEntry& entry) { return entry.id == id; });
+        if (entry != this->m_entries.end() && entry->firstKey != 0) {
+          this->m_keys.push_back(entry->firstKey);
+          if (entry->secondKey != 0) {
+            this->m_keys.push_back(entry->secondKey);
           }
         }
         this->m_current = id;
