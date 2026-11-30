@@ -484,7 +484,7 @@ void CGrannyPc::SetState(int state, int resetPosition) {
     if (usesArrow == true) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
-      this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+      this->attackMotion = g_fadingColumnDistanceScale / this->render.speed + this->attackMotion;
     }
     break;
   }
@@ -502,7 +502,7 @@ void CGrannyPc::SetState(int state, int resetPosition) {
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
-      this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+      this->attackMotion = g_fadingColumnDistanceScale / this->render.speed + this->attackMotion;
     }
     break;
   }
@@ -3881,6 +3881,9 @@ float g_followDistancePadding = 5.5f;
 // GLOBAL: gl_28271
 float g_layerDepthEpsilon = 0.00005f;
 
+// GLOBAL: gl_28273
+float g_fadingColumnDistanceScale = 8.0f;
+
 struct PlayerSkillRequest {
   int skill;
   int x;
@@ -4606,18 +4609,18 @@ void CPc::SetState(int state, int resetPosition) {
     if (usesArrow == true) {
       if (this->IsArrowEffectSuppressed() == true) {
         this->SetArrowEffectSuppressed(false);
-        this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+        this->attackMotion = g_fadingColumnDistanceScale / this->render.speed + this->attackMotion;
       } else {
         CGameMode* mode = g_modeMgr.GetGameMode();
         mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->render.speed * this->attackMotion, 0);
-        this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+        this->attackMotion = g_fadingColumnDistanceScale / this->render.speed + this->attackMotion;
       }
     }
 
     if (g_session.IsDoramJob(this->GetEffectiveJob(-1)) == true && this->alternateDoramAppearance[0] == 1) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, this->GetEffectiveJob(-1));
-      this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+      this->attackMotion = g_fadingColumnDistanceScale / this->render.speed + this->attackMotion;
     }
     break;
   }
@@ -4632,7 +4635,7 @@ void CPc::SetState(int state, int resetPosition) {
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
-      this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+      this->attackMotion = g_fadingColumnDistanceScale / this->render.speed + this->attackMotion;
     }
     break;
   }
