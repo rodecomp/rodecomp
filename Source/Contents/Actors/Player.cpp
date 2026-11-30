@@ -1923,7 +1923,7 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
   bool attached = false;
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
-  rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
+  rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   vector3d position;
   position.y = this->render.position.y;
