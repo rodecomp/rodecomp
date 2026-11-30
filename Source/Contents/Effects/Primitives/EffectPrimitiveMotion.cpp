@@ -2849,8 +2849,8 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
 
   if ((this->state.pattern & 8u) != 0) {
     if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
-      this->state.longitude = (this->state.longitude - 5.0f) + static_cast<float>(ClampedRandom(10));
-      this->state.latitude = (this->state.latitude - 5.0f) + static_cast<float>(ClampedRandom(10));
+      this->state.longitude = (this->state.longitude - g_fireflyModeFive) + static_cast<float>(ClampedRandom(10));
+      this->state.latitude = (this->state.latitude - g_fireflyModeFive) + static_cast<float>(ClampedRandom(10));
       this->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));
       this->state.transform.AppendYRotation(GetRadian(static_cast<int>(this->state.longitude)));
       this->state.chCnt = ClampedRandom(15) + 5;
