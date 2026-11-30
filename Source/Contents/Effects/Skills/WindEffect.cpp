@@ -4,6 +4,7 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/ClientAngles.h"
 
 #include <algorithm>
 #include <cmath>
@@ -134,8 +135,8 @@ __forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
   }
   angle = nextAngle;
 
-  const float cosine = ClientCos(angle / 180.0f * 3.141592f);
-  const float sine = ClientSin(angle / 180.0f * 3.141592f);
+  const float cosine = ClientCos(angle / g_angleDivisor * 3.141592f);
+  const float sine = ClientSin(angle / g_angleDivisor * 3.141592f);
 
   EffectPoint points[4];
   const float scale = particle->scale;
@@ -147,8 +148,8 @@ __forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
   points[1].z = (sine + 0.0f) * this->width + points[0].z;
 
   matrix transform;
-  transform.MakeXRotation(this->rotation.x / 180.0f * 3.141592f);
-  transform.AppendZRotation(this->rotation.z / 180.0f * 3.141592f);
+  transform.MakeXRotation(this->rotation.x / g_angleDivisor * 3.141592f);
+  transform.AppendZRotation(this->rotation.z / g_angleDivisor * 3.141592f);
   transform.AppendTranslate(this->position);
 
   const EffectPoint bottom = TransformPoint(transform, points[0]);
