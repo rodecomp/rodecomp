@@ -2584,7 +2584,7 @@ void CEffectPrim::RenderCone(matrix& wtm) {
       vec2.x = cs2 * dist;
       vec2.z = sn2 * dist;
       vec2.y -= this->state.slots[ec].maxHeight;
-      dist = scale * baseDist * 0.1f + baseDist;
+      dist = scale * baseDist * g_fireflyDriftStep + baseDist;
       vec2.x += this->state.slots[ec].vecTNow.x;
       vec2.z += this->state.slots[ec].vecTNow.z;
 
