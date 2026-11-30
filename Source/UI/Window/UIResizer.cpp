@@ -77,14 +77,10 @@ static __forceinline void DragResizer(UIResizer* self, int x, int y) {
   case RESIZE_RIGHT:
     width += dx;
     break;
-  case RESIZE_TOP:
-    height -= dy;
-    break;
-  case RESIZE_BOTTOM:
-    height += dy;
-    break;
   case RESIZE_TOP_LEFT:
     width -= dx;
+    [[fallthrough]];
+  case RESIZE_TOP:
     height -= dy;
     break;
   case RESIZE_TOP_RIGHT:
@@ -97,6 +93,8 @@ static __forceinline void DragResizer(UIResizer* self, int x, int y) {
     break;
   case RESIZE_BOTTOM_RIGHT:
     width += dx;
+    [[fallthrough]];
+  case RESIZE_BOTTOM:
     height += dy;
     break;
   }
