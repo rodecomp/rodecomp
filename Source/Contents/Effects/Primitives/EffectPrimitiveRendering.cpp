@@ -4262,7 +4262,7 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
       } while (this->state.slots[ec].vecTNow.y > static_cast<float>(i));
     }
 
-    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0 || this->state.slots[ec].process <= 0 || this->state.slots[ec].vecTNow.y <= 0.0f) {
+    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0 || this->state.slots[ec].process <= 0 || !(this->state.slots[ec].vecTNow.y > 0.0f)) {
       continue;
     }
 
