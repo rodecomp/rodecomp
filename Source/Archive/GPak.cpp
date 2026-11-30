@@ -1803,10 +1803,10 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
 // FUNCTION: fn_18136
 bool CGPak::ApplyAuxiliary(std::span<const std::uint8_t> data) {
   std::vector<std::uint8_t> auxiliary;
-  this->ReadAuxiliary(auxiliary);
-  const std::int64_t identifier = ReadAuxiliaryIdentifier(auxiliary);
+  std::uint64_t identifier;
+  this->ReadAuxiliary(auxiliary, &identifier);
 
-  if (auxiliary.empty() || identifier <= 0) {
+  if (auxiliary.empty() || static_cast<std::int64_t>(identifier) <= 0) {
     return false;
   }
 
