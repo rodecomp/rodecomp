@@ -1870,7 +1870,7 @@ void CHawkVumerangEffect::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it, ++index) {
     CEZ2STRParticle* current = *it;
     if (current) {
-      const double alpha = 1.0f - 1.0f / static_cast<float>(this->count) * static_cast<float>(index);
+      const double alpha = g_projectionDepthNumerator - g_projectionDepthNumerator / static_cast<float>(this->count) * static_cast<float>(index);
       current->m_scale = static_cast<float>(alpha);
       current->m_alpha = static_cast<float>(alpha);
       current->Process(0.0f, 0.0f, 0.0f);
