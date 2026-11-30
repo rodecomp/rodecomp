@@ -338,7 +338,7 @@ void CRenderObject::ProcessMotion() {
       float elapsed = frame;
       motion = static_cast<int>(frame / this->render.speed);
       if (motion == 2 || motion == 3) {
-        elapsed = this->render.speed * 4.0f;
+        elapsed = this->render.speed * g_effectIconRadius;
         motion = 4;
       }
       progress = elapsed / this->render.speed;
