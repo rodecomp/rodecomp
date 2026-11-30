@@ -346,9 +346,10 @@ void UIComboBoxEx2::Paint() {
     static_cast<unsigned>((top + (geometryRef.height / this->lineHeight - this->bottomMargin))), static_cast<unsigned>(this->lines.size())
   ));
 
-  for (int row = top; row < end; ++row) {
+  int visibleRow = 0;
+  for (int row = top; row < end; ++row, ++visibleRow) {
     if (row == this->selected) {
-      this->FillRegion(3, ((this->lineHeight * (row - top)) + 1), (geometryRef.width - 6), (this->lineHeight - 2), 0xF8D5C4u);
+      this->FillRegion(3, this->lineHeight * visibleRow + 1, geometryRef.width - 6, this->lineHeight - 2, 0xF8D5C4u);
     }
   }
 
