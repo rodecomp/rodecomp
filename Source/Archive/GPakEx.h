@@ -175,7 +175,17 @@ namespace GPakEx {
     BLOCKCIPHER m_object;
 
     CipherModeFinal();
-    ~CipherModeFinal() override;
+    // OFFSET: 0x00649B50
+    // FUNCTION: fn_04899
+    // OFFSET: 0x00649C50
+    // FUNCTION: fn_04900
+    // OFFSET: 0x00649D80
+    // FUNCTION: fn_04901
+    // OFFSET: 0x00649EB0
+    // FUNCTION: fn_04902
+    // OFFSET: 0x00649FB0
+    // FUNCTION: fn_04903
+    ~CipherModeFinal() override = default;
     bool IsForwardTransformation() const override;
   };
 

@@ -940,19 +940,6 @@ GPakEx::CFB_Decryption::CFB_Decryption() {
 GPakEx::OFB_Base::OFB_Base() {
 }
 
-// OFFSET: 0x00649B50
-// FUNCTION: fn_04899
-// OFFSET: 0x00649C50
-// FUNCTION: fn_04900
-// OFFSET: 0x00649D80
-// FUNCTION: fn_04901
-// OFFSET: 0x00649EB0
-// FUNCTION: fn_04902
-// OFFSET: 0x00649FB0
-// FUNCTION: fn_04903
-template <class CIPHER, GPakEx::CipherDir DIR, class BLOCKCIPHER, class MODE> GPakEx::CipherModeFinal<CIPHER, DIR, BLOCKCIPHER, MODE>::~CipherModeFinal() {
-}
-
 // OFFSET: 0x00654400
 // FUNCTION: fn_04983
 unsigned int GPakEx::RC6::Base::BlockSize() const {
