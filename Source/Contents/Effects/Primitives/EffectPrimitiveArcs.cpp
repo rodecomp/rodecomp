@@ -1310,7 +1310,7 @@ __declspec(safebuffers) void CEffectPrim::RenderPillarSquares(matrix& wtm) {
   vec3.y = 0.0f;
   vec4.y = 0.0f;
 
-  float radius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
+  float radius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
   vec1.x = radius * g_cosTable[0];
   vec1.z = radius * g_sinTable[0];
   vec2.x = radius * g_cosTable[90];
