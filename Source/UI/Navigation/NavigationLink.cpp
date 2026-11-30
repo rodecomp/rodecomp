@@ -266,7 +266,7 @@ bool NavigationLinkParser::HasLink(std::string text) {
 
 // OFFSET: 0x00832640
 // FUNCTION: fn_10408
-std::string NavigationLinkParser::ExpandMessages(std::string text) {
+std::string NavigationLinkParser::ExpandMessages(const std::string text) {
   std::string expanded;
 
   for (;;) {
