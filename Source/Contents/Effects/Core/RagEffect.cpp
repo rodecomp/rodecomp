@@ -6534,11 +6534,12 @@ void CRagEffect::TexturedScatterSphere(const char* name, char flag, int) {
     this->state.lastPrim->state.slots[index].flag1[2] = flag;
     const float radius = g_cosTable[this->state.lastPrim->state.slots[index].riseAngle] * 70.0f;
     const float z = g_sinTable[this->state.lastPrim->state.slots[index].riseAngle] * 70.0f;
-    const float y = radius * g_sinTable[this->state.lastPrim->state.slots[index].rotStart] + this->state.lastPrim->state.slots[index].height[0];
     const float x = radius * g_cosTable[this->state.lastPrim->state.slots[index].rotStart];
-    this->state.lastPrim->state.slots[index].vecBNow.x = x;
-    this->state.lastPrim->state.slots[index].vecBNow.z = z;
-    this->state.lastPrim->state.slots[index].vecBNow.y = y;
+    const float y = radius * g_sinTable[this->state.lastPrim->state.slots[index].rotStart] + this->state.lastPrim->state.slots[index].height[0];
+    vector3d& position = this->state.lastPrim->state.slots[index].vecBNow;
+    position.y = y;
+    position.x = x;
+    position.z = z;
   }
 }
 
