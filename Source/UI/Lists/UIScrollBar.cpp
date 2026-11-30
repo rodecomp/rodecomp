@@ -1977,10 +1977,11 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
   std::string result = "";
   unsigned previous = 0;
   std::vector<UIItemTagButton*> buttons;
-  unsigned position = 0;
+  unsigned position;
 
   for (;;) {
     std::string encoded = "";
+    position = previous;
     if (!this->Next(remaining, encoded, position, source.c_str())) {
       break;
     }
