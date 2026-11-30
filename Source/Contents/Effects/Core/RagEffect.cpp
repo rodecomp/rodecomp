@@ -3880,7 +3880,7 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     if (kind == 0 || kind == 10 || kind == 20) {
       this->state.lastPrim->state.slots[index].maxHeight = static_cast<float>(index) + 30.0f;
     } else {
-      this->state.lastPrim->state.slots[index].maxHeight = static_cast<float>(index) + 20.0f;
+      this->state.lastPrim->state.slots[index].maxHeight = static_cast<float>(index) + g_fireflyGroundOffset;
     }
 
     if (kind == 0 || kind == 10) {
@@ -3923,7 +3923,7 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     if (kind == 0 || kind == 10 || kind == 20) {
       this->state.lastPrim->state.slots[index].maxHeight = static_cast<float>(index) + 30.0f;
     } else {
-      this->state.lastPrim->state.slots[index].maxHeight = static_cast<float>(index) + 20.0f;
+      this->state.lastPrim->state.slots[index].maxHeight = static_cast<float>(index) + g_fireflyGroundOffset;
     }
 
     if (kind == 10 || kind == 20) {
