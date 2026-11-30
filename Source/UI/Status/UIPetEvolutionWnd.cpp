@@ -137,6 +137,14 @@ namespace {
 // FUNCTION: fn_13765
 int UIPetEvolutionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   switch (message) {
+  case UM_TEXT_LBTN_UP: {
+    ITEM_INFO item;
+    item.SetItemId(argument1);
+    item.identified = 1;
+    g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+    break;
+  }
+
   case UM_COMMAND:
     switch (argument1) {
     case ID_OK: {
@@ -187,14 +195,6 @@ int UIPetEvolutionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     }
     this->RebuildButtons();
   } break;
-
-  case UM_TEXT_LBTN_UP: {
-    ITEM_INFO item;
-    item.SetItemId(argument1);
-    item.identified = 1;
-    g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
-    break;
-  }
 
   default:
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
