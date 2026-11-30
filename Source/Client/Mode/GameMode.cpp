@@ -7169,6 +7169,10 @@ void CGameMode::EnsureNameBalloon(UINameBalloonText*& balloon) {
     balloon = new UIVerticalNameBalloonText();
     balloon->SetSize(8, 8);
     break;
+  default:
+    balloon = new UINameBalloonText();
+    balloon->SetSize(8, 8);
+    break;
   }
 
   g_windowMgr.AddRenderedFront(balloon);
