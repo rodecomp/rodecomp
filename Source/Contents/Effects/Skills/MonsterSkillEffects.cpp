@@ -1607,10 +1607,11 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
     return;
   }
 
-  auto& particles = this->particles;
   if (level > this->level) {
+    auto& particles = this->particles;
     for (long long i = this->level; i < level; ++i) {
-      auto it = this->particles.find(i);
+      const long long index = i;
+      auto it = particles.find(index);
       if (it != this->particles.end() && it->second.emitter) {
         FreeParticle(it->second.emitter);
       }
@@ -1619,17 +1620,19 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
           static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
       if (emitter) {
         emitter->Load("from_the_abyss\\from_the_abyss_shadowball_create\\from_the_abyss_shadowball_create.str");
-        emitter->m_scale = this->waves[i].scale;
-        emitter->offset = this->waves[i].offset;
-        AbyssParticle& entry = this->particles[i];
+        emitter->m_scale = this->waves[index].scale;
+        emitter->offset = this->waves[index].offset;
+        AbyssParticle& entry = particles[index];
         entry.emitter = emitter;
         entry.kind = ABYSS_PARTICLE_CREATE;
       }
     }
   } else if (level < this->level) {
+    auto& particles = this->particles;
     for (long long i = this->level - 1; i > level - 1; --i) {
-      auto it = particles.find(i);
-      if (it != particles.end() && it->second.emitter) {
+      const long long index = i;
+      auto it = particles.find(index);
+      if (it != this->particles.end() && it->second.emitter) {
         CEZ2STRParticle* previous = it->second.emitter;
         const double scale = previous->m_scale;
         const vector3d offset = previous->offset;
@@ -1644,7 +1647,7 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
           emitter->offset.z = offset.z;
         }
 
-        AbyssParticle& entry = this->particles[i];
+        AbyssParticle& entry = particles[index];
         entry.kind = ABYSS_PARTICLE_DIE;
         entry.emitter = emitter;
       }
