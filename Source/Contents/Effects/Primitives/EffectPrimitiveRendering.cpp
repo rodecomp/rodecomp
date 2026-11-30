@@ -6552,24 +6552,24 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
     MatrixMult(rotVec[2], vec[i][2], this->state.transform.values);
     MatrixMult(rotVec[3], vec[i][3], this->state.transform.values);
 
-    RenderVertex projected{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     const vector3d point00 = this->render.position + rotVec[0];
+    RenderVertex projected{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point00.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[0].u = 0.0f;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
 
-    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     const vector3d point11 = this->render.position + rotVec[1];
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point11.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[1] = projected;
     this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[1].u = 1.0f;
     this->state.triangles[rpCnt].vertices[1].v = 1.0f;
 
-    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     const vector3d point22 = this->render.position + rotVec[2];
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point22.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[2] = projected;
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
@@ -6581,24 +6581,24 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
       g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 1);
     }
 
-    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     const vector3d point30 = this->render.position + rotVec[3];
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point30.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[0].u = 1.0f;
     this->state.triangles[rpCnt].vertices[0].v = 0.0f;
 
-    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     const vector3d point21 = this->render.position + rotVec[2];
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point21.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[1] = projected;
     this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[1].u = 0.0f;
     this->state.triangles[rpCnt].vertices[1].v = 0.0f;
 
-    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     const vector3d point12 = this->render.position + rotVec[1];
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point12.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[2] = projected;
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
