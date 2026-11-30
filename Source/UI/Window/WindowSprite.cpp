@@ -28,12 +28,12 @@ void UIWindow::AddSpriteCellOverlay(
 
   SpriteAtlasRecord record{};
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
-  const SpriteFrameCell* frame = cell;
   const SpriteRleImage* rle = image;
+  const SpriteFrameCell* frame = cell;
 
+  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x - 1) * scale * frame->scaleX * extentScale;
   float left = static_cast<float>(frame->x) * scale * frame->scaleX;
   record.u0 = record.v0 = 0.0f;
-  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x - 1) * scale * frame->scaleX * extentScale;
   float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + frame->y) * scale * frame->scaleY * extentScale;
   float top = static_cast<float>(frame->y) * scale * frame->scaleY;
   CTexture* texture;
@@ -76,11 +76,11 @@ void UIWindow::AddSpriteCellOverlay(
     const float centerX = startX + halfWidth;
     const float centerY = upper + halfHeight;
     x0 = (-halfWidth) * cosine - (-halfHeight) * sine + centerX;
-    y2 = (-halfWidth) * sine + halfHeight * cosine + centerY;
     y0 = (-halfWidth) * sine + (-halfHeight) * cosine + centerY;
     x1 = halfWidth * cosine - (-halfHeight) * sine + centerX;
     y1 = halfWidth * sine + (-halfHeight) * cosine + centerY;
     x2 = (-halfWidth) * cosine - halfHeight * sine + centerX;
+    y2 = (-halfWidth) * sine + halfHeight * cosine + centerY;
     x3 = halfWidth * cosine - halfHeight * sine + centerX;
     y3 = halfWidth * sine + halfHeight * cosine + centerY;
   } else {
