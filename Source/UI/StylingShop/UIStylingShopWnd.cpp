@@ -2066,18 +2066,18 @@ void UIMyStyleWnd::LoadLikeList() {
         }
 
         UIDisplayCharacter* display = new UIDisplayCharacter();
-        display->headPalette = style.headPaletteNum;
+        display->slotNumber = style.slotNum;
         display->robe = style.robe;
         display->head = style.headStyle;
         display->job = style.bodyStyle;
-        display->slotNumber = style.slotNum;
+        display->headPalette = style.headPaletteNum;
         display->bodyStyle = style.bodyPaletteNum;
         display->topAccessory = style.topAccNum;
         display->middleAccessory = style.midAccNum;
         display->bottomAccessory = style.bottomAccNum;
 
-        int count = 0;
         int goods = 0;
+        int count = 0;
         if (style.topAccNum != 0) {
           g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "TopAccessory", &count);
           for (int index = 1; index < count + 1; ++index) {
