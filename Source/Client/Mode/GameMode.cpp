@@ -8386,7 +8386,7 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
 
   if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
     const float step = g_mouse.wheel > 0 ? -5.0f : 5.0f;
-    float range = 10.0f;
+    float range = g_projectionDepthOffset;
     if (this->canRotateView) {
       range = 20.0f;
     }
