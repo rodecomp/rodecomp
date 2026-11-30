@@ -273,6 +273,7 @@ extern float g_effectHoverAlphaScale;
 extern float g_effectHoverBaseAlpha;
 extern float g_heightSpeedSign;
 extern float g_fireflyGroundOffset;
+extern float g_fogAlphaSlope;
 extern float g_masterReachDistance;
 extern float g_fireflyArcLength;
 extern float g_unshadedColorScale;

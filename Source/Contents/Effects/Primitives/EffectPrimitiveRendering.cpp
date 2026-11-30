@@ -50,6 +50,9 @@ float g_heightSpeedSign = -1.0f;
 // GLOBAL: gl_26011
 float g_groundBubbleAlphaBase = 130.0f;
 
+// GLOBAL: gl_26240
+float g_fogAlphaSlope = 25.0f;
+
 // GLOBAL: gl_25990
 float g_fullCircleAngle = 360.0f;
 
