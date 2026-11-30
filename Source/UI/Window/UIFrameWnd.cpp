@@ -503,9 +503,8 @@ void UIMonsterInfoWnd::OnMouseHover(int x, int y) {
     return;
   }
 
-  int screenY = 0;
-  int screenX = 0;
-  this->ToScreen(screenX, screenY);
+  int screen[2] = {0, 0};
+  this->ToScreen(screen[0], screen[1]);
   std::string name = g_modeMgr.GetGameMode()->ActorName(g_session.m_monsterInfoActorId);
   const std::size_t mark = name.find("#", 0);
   if (mark != std::string::npos) {
@@ -514,8 +513,8 @@ void UIMonsterInfoWnd::OnMouseHover(int x, int y) {
 
   if (this->TextWidth(name.c_str(), 0, 0, 12, 0, 0) > 100) {
     CMode* mode = g_modeMgr.currentMode;
-    const int tipX = screenX + x;
-    y += screenY;
+    const int tipX = screen[0] + x;
+    y += screen[1];
     mode->ShowTooltip(name.c_str(), tipX, y, -1, false, true);
   }
 }
