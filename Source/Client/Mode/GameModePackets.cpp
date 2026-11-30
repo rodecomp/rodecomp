@@ -18456,7 +18456,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   if (level < 1) {
     effectLevel = 1;
   } else if (level > 10) {
-    effectLevel = skillId != MG_SRECOVERY ? 10 : level;
+    effectLevel = MG_SRECOVERY == skillId ? level : 10;
   }
 
   switch (skillId) {
