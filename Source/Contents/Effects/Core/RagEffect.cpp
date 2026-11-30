@@ -1822,7 +1822,7 @@ void CRagEffect::Bash() {
   this->state.lastPrim->state.radius = 100.0f;
   this->state.lastPrim->state.alpha = 0.0f;
   this->state.lastPrim->state.maxAlpha = 170.0f;
-  this->state.lastPrim->state.alphaSpeed = this->state.lastPrim->state.maxAlpha / 6.0f;
+  this->state.lastPrim->state.alphaSpeed = this->state.lastPrim->state.maxAlpha / g_effectPrimitiveOuterSpan;
   this->state.lastPrim->state.fadeOutCnt = this->state.lastPrim->state.duration - 10;
   this->state.lastPrim->state.textures = new CTexture*[this->state.lastPrim->state.totalTexture];
   this->state.lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_down.tga", 0, false, true, false);
