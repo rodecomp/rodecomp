@@ -3968,8 +3968,9 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
 // FUNCTION: fn_11751
 void UISelectServerWnd::OnCreate(int width, int height) {
   const int listWidth = width - 24;
+  const int listHeight = height - 55;
   this->m_serverList = new UIServerListBox();
-  this->m_serverList->Configure(12, 22, listWidth, height - 55, 0);
+  this->m_serverList->Configure(12, 22, listWidth, listHeight, 0);
   this->m_serverList->backgroundGreen = 240;
   this->m_serverList->backgroundBlue = 240;
   this->m_serverList->backgroundRed = 240;
