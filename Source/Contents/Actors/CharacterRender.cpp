@@ -407,8 +407,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     const float bottom = it->second.quad.bottomRhw;
     const float top = it->second.quad.topRhw;
     if (it != first) {
-      maxBottom = bottom > maxBottom ? bottom : maxBottom;
-      maxTop = top > maxTop ? top : maxTop;
+      maxBottom = bottom <= maxBottom ? maxBottom : bottom;
+      maxTop = top <= maxTop ? maxTop : top;
     } else {
       maxBottom = bottom;
       maxTop = top;
