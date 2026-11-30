@@ -18280,11 +18280,11 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
 
   int action = -1;
   if (source != nullptr) {
-    if (skillId == CR_AUTOGUARD || skillId == ML_AUTOGUARD) {
+    if (CR_AUTOGUARD == skillId || ML_AUTOGUARD == skillId) {
       source->SetState(ST_ATTACK, 1);
     }
-    if (g_session.IsMonsterActor(source) == 0 && skillId != MG_SRECOVERY) {
-      if (skillId == WE_MALE || skillId == WE_FEMALE) {
+    if (g_session.IsMonsterActor(source) == 0 && MG_SRECOVERY != skillId) {
+      if (WE_MALE == skillId || WE_FEMALE == skillId) {
         this->SendMsg(MM_MAKE_SKILL_USED_MSG, skill, reinterpret_cast<std::intptr_t>(source), targetAid, 0);
       } else {
         this->SendMsg(MM_MAKE_SKILL_USED_MSG, skill, reinterpret_cast<std::intptr_t>(source), level, 0);
