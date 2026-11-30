@@ -55,7 +55,7 @@ public:
   const std::string BracketName(const std::string& name);
   int Number(std::string text);
   int DecodeCards(std::vector<std::int32_t>& fields, const char* text, int& position, const char& delimiter, const int& length, int field);
-  void DecodeOptions(std::vector<std::int32_t>& options, const char* text, int& position, const int& length, const char& separator,
+  void DecodeOptions(std::vector<unsigned int>& options, const char* text, int& position, const int& length, const char& separator,
                      const char& recordSeparator);
   void DecodeItemLinkFields(const std::string& text, std::vector<std::int32_t>& fields);
   bool ItemFromLinkFields(const std::vector<std::int32_t>& fields, ITEM_INFO& item);

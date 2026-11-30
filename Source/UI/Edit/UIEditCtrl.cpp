@@ -940,7 +940,7 @@ int UIEditCtrl3::DecodeLinkNumber(std::string text) {
 
 // OFFSET: 0x008603D0
 // FUNCTION: fn_10899
-void UIEditCtrl3::DecodeLinkOptions(std::vector<int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate) {
+void UIEditCtrl3::DecodeLinkOptions(std::vector<unsigned int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate) {
   std::string value("");
   for (++position; position < length + 1; ++position) {
     const char byte = text[position];
@@ -962,22 +962,28 @@ void UIEditCtrl3::DecodeLinkOptions(std::vector<int>& options, const char* text,
 int UIEditCtrl3::DecodeLinkCards(std::vector<int>& fields, const char* text, int& position, const char& separator, const int& length, int index) {
   std::string value("");
   int count = 1;
-  std::vector<int> cards;
-  for (++position; position < length + 1; ++position) {
+  std::vector<unsigned int> cards;
+  bool done = false;
+  while (++position < length + 1) {
     const char byte = text[position];
     if (byte >= '0') {
-      value += byte;
+      value.push_back(byte);
+      continue;
     } else if (separator == byte) {
       ++count;
       cards.push_back(this->DecodeLinkNumber(value));
-      value.clear();
+      value = "";
+      continue;
     } else {
       --position;
       cards.push_back(this->DecodeLinkNumber(value));
       fields[index] = count;
-      for (std::size_t i = 0; i < cards.size(); ++i) {
+      for (unsigned int i = 0; i < cards.size(); ++i) {
         fields[index + 1 + i] = cards[i];
       }
+      done = true;
+    }
+    if (done) {
       break;
     }
   }
@@ -1411,7 +1417,7 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
 
   std::string value = "";
   int optionCount = 0;
-  std::vector<int> options;
+  std::vector<unsigned int> options;
   int cardCount = 0;
 
   fields.reserve(23);

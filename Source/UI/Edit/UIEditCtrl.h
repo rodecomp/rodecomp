@@ -143,7 +143,7 @@ public:
   void ClearTags();
   void ClearLineState();
   int DecodeLinkNumber(std::string text);
-  void DecodeLinkOptions(std::vector<int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate);
+  void DecodeLinkOptions(std::vector<unsigned int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate);
   int DecodeLinkCards(std::vector<int>& fields, const char* text, int& position, const char& separator, const int& length, int index);
   void DecodeLinkFields(const std::string& link, std::vector<int>& fields);
   bool LinkDisplayName(const std::string& encoded, std::string& output);
