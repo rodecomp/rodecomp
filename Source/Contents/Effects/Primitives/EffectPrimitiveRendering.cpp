@@ -4175,7 +4175,7 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
     float reach;
     float cs;
     float sn;
-    if (100.0f > length) {
+    if (g_fireflyArcLength > length) {
       const int opposite = angle < 180 ? angle + 180 : angle - 180;
       cs = g_cosTable[opposite];
       sn = g_sinTable[opposite];
@@ -4188,10 +4188,12 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
 
     const float startX = reach * cs;
     const float startZ = reach * sn;
-    vec3 = {startX + farX, -6.0f, startZ + farZ};
+    vec3.y = -6.0f;
+    vec3.x = startX + farX;
+    vec3.z = startZ + farZ;
 
     length += this->state.slots[ec].height[2];
-    if (100.0f > length) {
+    if (g_fireflyArcLength > length) {
       const int opposite = angle + (angle >= 180 ? -180 : 180);
       cs = g_cosTable[opposite];
       sn = g_sinTable[opposite];
@@ -4204,13 +4206,19 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
 
     const float endX = reach * cs;
     const float endZ = reach * sn;
-    vec4 = {endX + farX, -6.0f, endZ + farZ};
+    vec4.y = -6.0f;
+    vec4.x = endX + farX;
+    vec4.z = endZ + farZ;
 
     const int front = angle + (angle < 270 ? 90 : -270);
     const float nearX = width * g_cosTable[front] + baseX;
     const float nearZ = width * g_sinTable[front] + baseZ;
-    vec2 = {nearX + startX, -6.0f, nearZ + startZ};
-    vec1 = {nearX + endX, -6.0f, nearZ + endZ};
+    vec2.y = -6.0f;
+    vec2.x = nearX + startX;
+    vec2.z = nearZ + startZ;
+    vec1.y = -6.0f;
+    vec1.x = nearX + endX;
+    vec1.z = nearZ + endZ;
 
     if (this->state.slots[ec].flag1[0] == 0) {
       this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 225, 225, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
