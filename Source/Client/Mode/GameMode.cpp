@@ -9465,9 +9465,9 @@ int CGameMode::ProcessGroundClick(int result) {
   }
 
   std::uint32_t& clickTick = this->leftBtnClickTick;
-  const bool elapsed = timeGetTime() > clickTick + 600;
+  const DWORD now = timeGetTime();
   if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2) {
-    if (!elapsed) {
+    if (now <= clickTick + 600) {
       return result;
     }
     if (this->isAutoMoveClickOn == 0) {
