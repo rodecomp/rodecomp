@@ -222,7 +222,7 @@ void UICashShopWnd::OnCreate(int, int) {
     if (static_cast<unsigned int>(tab) >= _countof(tooltips)) {
       break;
     }
-    if (tab != 8 && tab != 10) {
+    if (tab != CASHSHOP_TAB_BARGAIN && tab != CASHSHOP_TAB_SEARCH) {
       button = new UIBmpRadioBtn();
       button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), 0);
       button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), 1);
@@ -431,7 +431,7 @@ void UICashShopWnd_Item::OnCreate(int, int) {
 // OFFSET: 0x007CFF20
 // FUNCTION: fn_09539
 void UICashShopWnd::Paint() {
-  const char* background = this->m_selectedTab == 9 ? "유저인터페이스\\cashshop\\img_shop_bg2.bmp" : "유저인터페이스\\cashshop\\img_shop_bg.bmp";
+  const char* background = this->m_selectedTab == CASHSHOP_TAB_ACCOUNT_LIMITED ? "유저인터페이스\\cashshop\\img_shop_bg2.bmp" : "유저인터페이스\\cashshop\\img_shop_bg.bmp";
   CBitmapRes* backgroundBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background)));
   this->DrawBitmap(0, 0, backgroundBitmap, false);
   if (g_session.m_launchPassCommandLine) {
@@ -812,7 +812,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       }
     }
 
-    this->m_itemsPerPage = this->m_selectedTab != 9 ? 9 : 6;
+    this->m_itemsPerPage = this->m_selectedTab != CASHSHOP_TAB_ACCOUNT_LIMITED ? 9 : 6;
     if (argument1 == 0) {
       this->m_page = 0;
     }
@@ -859,7 +859,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       break;
     }
     case DRAG_ITEM_STORAGE: {
-      if (this->m_selectedTab == 9) {
+      if (this->m_selectedTab == CASHSHOP_TAB_ACCOUNT_LIMITED) {
         std::list<ITEM_INFO>::iterator product = std::find_if(this->m_items.begin(), this->m_items.end(), [drag](const ITEM_INFO& item) {
           return atoi(drag->name.c_str()) == atoi(item.itemId.c_str());
         });
@@ -933,7 +933,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
 
-      this->m_refreshButton->Enable(this->m_selectedTab == 9);
+      this->m_refreshButton->Enable(this->m_selectedTab == CASHSHOP_TAB_ACCOUNT_LIMITED);
       HKEY key;
       DWORD disposition = 0;
       if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
@@ -960,13 +960,13 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
           }
         }
 
-        if (lists.GetInventoryCategorySize(10) > 0) {
+        if (lists.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH) > 0) {
           this->m_items.clear();
-          for (int index = 0; index < lists.GetInventoryCategorySize(10); ++index) {
-            this->m_items.push_back(g_session.GetInventoryCategoryItemInfoBySequence(10, index));
+          for (int index = 0; index < lists.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH); ++index) {
+            this->m_items.push_back(g_session.GetInventoryCategoryItemInfoBySequence(CASHSHOP_TAB_SEARCH, index));
           }
 
-          this->m_selectedTab = 10;
+          this->m_selectedTab = CASHSHOP_TAB_SEARCH;
           this->m_page = 0;
           this->m_pageCount = this->m_items.size() / this->m_itemsPerPage + (this->m_items.size() % this->m_itemsPerPage != 0);
           for (std::map<int, UIWindow*>::iterator tab = this->m_tabButtons.begin(); tab != this->m_tabButtons.end(); ++tab) {
@@ -1364,7 +1364,7 @@ void UICashShopWnd::LayoutPage() {
       break;
     }
 
-    if (this->m_selectedTab == 9) {
+    if (this->m_selectedTab == CASHSHOP_TAB_ACCOUNT_LIMITED) {
       this->m_itemWindows[slot]->Resize(0xAC, 0xBD);
       this->m_itemWindows[slot]->Move(slot % this->m_columns * 0xAF + 8, slot / this->m_columns * 0xC0 + 0x6B);
     } else {

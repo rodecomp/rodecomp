@@ -34,11 +34,6 @@
 #include <string>
 #include <timeapi.h>
 
-enum CreationRace : int {
-  CREATION_RACE_HUMAN = 0,
-  CREATION_RACE_DORAM = 1,
-};
-
 // GLOBAL: gl_25613
 static const std::string s_makeCharItemLinkOpen = "<ITEML>";
 
@@ -103,7 +98,7 @@ UINewMakeCharWnd::UINewMakeCharWnd()
     this->m_view.actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(this->m_character.job, this->m_character.sex, 0, 0));
     this->m_view.spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(this->m_character.job, this->m_character.sex, 0, 0));
 
-    if (!g_session.IsDoramJob(this->m_character.job) && this->m_character.sex == 1 && 13 == this->m_character.head) {
+    if (!g_session.IsDoramJob(this->m_character.job) && this->m_character.sex == SEX_MALE && 13 == this->m_character.head) {
       this->m_character.head = 14;
     }
 
@@ -450,9 +445,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->m_genderButtons[0]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[0]);
 
-  if (this->m_character.sex == 1) {
+  if (this->m_character.sex == SEX_MALE) {
     this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", 0, 0);
-  } else if (this->m_character.sex == 0) {
+  } else if (this->m_character.sex == SEX_FEMALE) {
     this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", 0, 0);
   }
 

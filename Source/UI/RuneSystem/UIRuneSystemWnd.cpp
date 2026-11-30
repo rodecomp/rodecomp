@@ -796,14 +796,14 @@ void UIRuneSet_Info::Refresh() {
 
     this->m_tab->Show(WINDOW_VISIBLE);
     const std::uint32_t tab = this->m_tab->geometry.state;
-    if (tab == 1) {
+    if (tab == RUNESYSTEM_TAB_RUNE) {
       if (this->m_runeSet->m_reward.values[0] == 1) {
         for (int index = 0; index < this->m_runeSet->CountSlots(); ++index) {
           this->m_rewards[index]->Enable(1);
         }
         this->m_rewards[6]->Enable(1);
       }
-    } else if (tab == 2) {
+    } else if (tab == RUNESYSTEM_TAB_DECOMPOSE) {
       if (this->m_runeSet->m_grade < 15) {
         this->m_gradeText->Show(WINDOW_VISIBLE);
         this->m_gauge->m_max = false;
@@ -2045,7 +2045,7 @@ void UIRuneSet_Info::Paint() {
   }
 
   const std::uint32_t tab = this->m_tab->geometry.state;
-  if (tab == 0) {
+  if (tab == RUNESYSTEM_TAB_RUNESET) {
     this->DrawBitmap(
       0x179, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_desc_title.bmp"))), true
     );
@@ -2053,7 +2053,7 @@ void UIRuneSet_Info::Paint() {
       0x179, this->geometry.height - 0x48,
       static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_desc_down.bmp"))), true
     );
-  } else if (tab == 1) {
+  } else if (tab == RUNESYSTEM_TAB_RUNE) {
     this->DrawBitmap(
       0x179, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_reward.bmp"))), true
     );

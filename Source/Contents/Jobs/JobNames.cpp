@@ -1,6 +1,7 @@
 #include "Contents/Jobs/JobNames.h"
 #include "Client/Session/Session.h"
 #include "Contents/Jobs/JobId.h"
+#include "Contents/Actors/ActorEnums.h"
 
 // OFFSET: 0x00E2FE80
 // FUNCTION: fn_24165
@@ -333,14 +334,14 @@ const char* CSession::GetJobName(unsigned job, int sex) {
     sex = this->GetCurrentSex();
   }
 
-  if (sex == 0) {
+  if (sex == SEX_FEMALE) {
     const std::map<unsigned, const char*>& table = this->m_jobNameTableWoman;
     const auto found = table.find(base);
 
     if (table.end() != found) {
       return found->second;
     }
-  } else if (sex == 1) {
+  } else if (sex == SEX_MALE) {
     const auto found = this->m_jobNameTableMan.find(base);
 
     if (this->m_jobNameTableMan.end() != found) {

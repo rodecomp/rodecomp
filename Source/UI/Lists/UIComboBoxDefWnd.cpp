@@ -19,6 +19,7 @@
 #include "Client/Input/InputCharset.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
+#include "Contents/Jobs/JobId.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Render/DeviceContext/DCSurface.h"
@@ -566,7 +567,7 @@ void UIString::ParseTags(std::string text) {
 // OFFSET: 0x008A0B10
 // FUNCTION: fn_11630
 void UIDescriptRace::DrawRaceDescription() {
-  if (this->m_race == 1) {
+  if (this->m_race == CREATION_RACE_DORAM) {
     if (!g_session.m_makeableDoram) {
       return;
     }
@@ -578,7 +579,7 @@ void UIDescriptRace::DrawRaceDescription() {
     for (unsigned index = 0; index < lines.size(); ++index) {
       this->DrawTextAt(112, index * 20 + 22, lines[index].c_str(), 0, 0, 12, 0, 0, 0);
     }
-  } else if (this->m_race == 0) {
+  } else if (this->m_race == CREATION_RACE_HUMAN) {
     this->DrawTextAt(50, 23, LookupMessage(MSI_NEWMAKECHAR_HUMAN), 0, 0, 12, 0x99634C, 1, 0);
     this->DrawTextAt(49, 22, LookupMessage(MSI_NEWMAKECHAR_HUMAN), 0, 0, 12, 0xFFFFFF, 1, 0);
     std::vector<std::string> lines;
@@ -588,7 +589,7 @@ void UIDescriptRace::DrawRaceDescription() {
     }
   }
 
-  const int job = this->m_race != 1 ? 0 : 4218;
+  const int job = this->m_race != CREATION_RACE_DORAM ? JT_NOVICE : JT_DO_SUMMONER;
   const int action = this->m_noRace != 0 ? 9 : 1;
   int frame = 0;
   for (int layer = 0; layer < 2; ++layer) {

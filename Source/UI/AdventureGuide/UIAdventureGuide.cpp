@@ -1420,59 +1420,59 @@ void CUIMonsterInfo::SetMonster(const std::string& title) {
   this->sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(spriteName + ".spr"));
   this->action = static_cast<CActRes*>(ResourceMgr::Instance().Load(spriteName + ".act"));
 
-  if (element == 1) {
+  if (element == ELE_WATER) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY1), elementLevel));
-  } else if (element == 2) {
+  } else if (element == ELE_EARTH) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY2), elementLevel));
-  } else if (element == 3) {
+  } else if (element == ELE_FIRE) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY3), elementLevel));
-  } else if (element == 4) {
+  } else if (element == ELE_WIND) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY4), elementLevel));
-  } else if (element == 5) {
+  } else if (element == ELE_POISON) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY5), elementLevel));
-  } else if (element == 6) {
+  } else if (element == ELE_HOLY) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY6), elementLevel));
-  } else if (element == 7) {
+  } else if (element == ELE_DARK) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY7), elementLevel));
-  } else if (element == 8) {
+  } else if (element == ELE_GHOST) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY8), elementLevel));
-  } else if (element == 9) {
+  } else if (element == ELE_UNDEAD) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY9), elementLevel));
   } else {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_PROPERTY0), elementLevel));
   }
 
-  if (race == 1) {
+  if (race == RC_UNDEAD) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE1)));
-  } else if (race == 2) {
+  } else if (race == RC_BRUTE) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE2)));
-  } else if (race == 3) {
+  } else if (race == RC_PLANT) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE3)));
-  } else if (race == 4) {
+  } else if (race == RC_INSECT) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE4)));
-  } else if (race == 5) {
+  } else if (race == RC_FISH) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE5)));
-  } else if (race == 6) {
+  } else if (race == RC_DEMON) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE6)));
-  } else if (race == 7) {
+  } else if (race == RC_DEMIHUMAN) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE7)));
-  } else if (race == 8) {
+  } else if (race == RC_ANGEL) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE8)));
-  } else if (race == 9) {
+  } else if (race == RC_DRAGON) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE9)));
   } else {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_RACE0)));
   }
 
-  if (size == 1) {
+  if (size == SZ_MEDIUM) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_SCALE1)));
-  } else if (size == 2) {
+  } else if (size == SZ_BIG) {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_SCALE2)));
   } else {
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_SCALE0)));
   }
 
-  if (type == 0x12D) {
+  if (type == NAVIGATION_OBJECT_BOSS_MOB) {
     this->detailsViewer->SetTextColor(0x6464FFu);
     this->detailsViewer->AddLine(FormatOwnedString(LookupMessage(MSI_NAVIGATION_BOSS)));
   }

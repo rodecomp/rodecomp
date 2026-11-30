@@ -1378,11 +1378,11 @@ int UIAccessoryShowCase::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       }
 
       memset(table, 0, sizeof(table));
-      if (button->m_slot == 0) {
+      if (button->m_slot == STYLING_ACCESSORY_TOP) {
         strcpy_s(table, sizeof(table), "TopAccessory");
-      } else if (button->m_slot == 1) {
+      } else if (button->m_slot == STYLING_ACCESSORY_MID) {
         strcpy_s(table, sizeof(table), "MidAccessory");
-      } else if (button->m_slot == 2) {
+      } else if (button->m_slot == STYLING_ACCESSORY_LOW) {
         strcpy_s(table, sizeof(table), "BottomAccessory");
       }
 
@@ -1401,11 +1401,11 @@ int UIAccessoryShowCase::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     if (sender) {
       UIAccBitmapButton* button = static_cast<UIAccBitmapButton*>(sender);
       memset(table, 0, sizeof(table));
-      if (button->m_slot == 0) {
+      if (button->m_slot == STYLING_ACCESSORY_TOP) {
         strcpy_s(table, sizeof(table), "TopAccessory");
-      } else if (button->m_slot == 1) {
+      } else if (button->m_slot == STYLING_ACCESSORY_MID) {
         strcpy_s(table, sizeof(table), "MidAccessory");
-      } else if (button->m_slot == 2) {
+      } else if (button->m_slot == STYLING_ACCESSORY_LOW) {
         strcpy_s(table, sizeof(table), "BottomAccessory");
       }
 

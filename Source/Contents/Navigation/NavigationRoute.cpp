@@ -1,5 +1,6 @@
 #include "Contents/Navigation/NavigationManager.h"
 #include "Client/Mode/GameModeEnums.h"
+#include "Contents/CombatTypes.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
@@ -1556,49 +1557,49 @@ bool CNavigationManager::BuildTargetRouteLines() {
     const unsigned int property = static_cast<unsigned char>(attributes >> 16);
     const unsigned int propertyLevel = property / 20;
     const unsigned int element = property % 10;
-    const int size = attributes & 0xFF;
+    const int race = attributes & 0xFF;
 
     int message;
-    if (element == 1) {
+    if (element == ELE_WATER) {
       message = MSI_NAVIGATION_PROPERTY1;
-    } else if (element == 2) {
+    } else if (element == ELE_EARTH) {
       message = MSI_NAVIGATION_PROPERTY2;
-    } else if (element == 3) {
+    } else if (element == ELE_FIRE) {
       message = MSI_NAVIGATION_PROPERTY3;
-    } else if (element == 4) {
+    } else if (element == ELE_WIND) {
       message = MSI_NAVIGATION_PROPERTY4;
-    } else if (element == 5) {
+    } else if (element == ELE_POISON) {
       message = MSI_NAVIGATION_PROPERTY5;
-    } else if (element == 6) {
+    } else if (element == ELE_HOLY) {
       message = MSI_NAVIGATION_PROPERTY6;
-    } else if (element == 7) {
+    } else if (element == ELE_DARK) {
       message = MSI_NAVIGATION_PROPERTY7;
-    } else if (element == 8) {
+    } else if (element == ELE_GHOST) {
       message = MSI_NAVIGATION_PROPERTY8;
     } else {
-      message = element == 9 ? 2271 : 2272;
+      message = element == ELE_UNDEAD ? MSI_NAVIGATION_PROPERTY9 : MSI_NAVIGATION_PROPERTY0;
     }
     std::sprintf(text, LookupMessage(message), propertyLevel);
     this->routeLines.push_back({NAVIGATION_PREVIEW_OBJECT, 142, 93, text, 0xDCDCDC, 0xCB6B54});
 
-    if (size == 1) {
+    if (race == RC_UNDEAD) {
       message = MSI_NAVIGATION_RACE1;
-    } else if (size == 2) {
+    } else if (race == RC_BRUTE) {
       message = MSI_NAVIGATION_RACE2;
-    } else if (size == 3) {
+    } else if (race == RC_PLANT) {
       message = MSI_NAVIGATION_RACE3;
-    } else if (size == 4) {
+    } else if (race == RC_INSECT) {
       message = MSI_NAVIGATION_RACE4;
-    } else if (size == 5) {
+    } else if (race == RC_FISH) {
       message = MSI_NAVIGATION_RACE5;
-    } else if (size == 6) {
+    } else if (race == RC_DEMON) {
       message = MSI_NAVIGATION_RACE6;
-    } else if (size == 7) {
+    } else if (race == RC_DEMIHUMAN) {
       message = MSI_NAVIGATION_RACE7;
-    } else if (size == 8) {
+    } else if (race == RC_ANGEL) {
       message = MSI_NAVIGATION_RACE8;
     } else {
-      message = size == 9 ? 2284 : 2285;
+      message = race == RC_DRAGON ? MSI_NAVIGATION_RACE9 : MSI_NAVIGATION_RACE0;
     }
     std::sprintf(text, LookupMessage(message));
     this->routeLines.push_back({NAVIGATION_PREVIEW_OBJECT, 142, 109, text, 0xDCDCDC, 0xCB6B54});

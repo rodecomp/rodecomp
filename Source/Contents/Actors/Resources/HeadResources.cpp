@@ -178,8 +178,8 @@ std::string EquipmentResourceMgr::GetHeadName(int type, int job, int sex, int* h
     job = 0;
   }
 
-  if (sex != 0) {
-    sex = 1;
+  if (sex != SEX_FEMALE) {
+    sex = SEX_MALE;
   }
   std::string result = "";
   std::string sexName = "";
@@ -190,9 +190,9 @@ std::string EquipmentResourceMgr::GetHeadName(int type, int job, int sex, int* h
       *head = 10;
     }
 
-    if (sex == 1) {
+    if (sex == SEX_MALE) {
       headName = g_session.m_doramMaleHeadNames[*head];
-    } else if (sex == 0) {
+    } else if (sex == SEX_FEMALE) {
       headName = g_session.m_doramFemaleHeadNames[*head];
     }
   } else {
@@ -200,9 +200,9 @@ std::string EquipmentResourceMgr::GetHeadName(int type, int job, int sex, int* h
       *head = 13;
     }
 
-    if (sex == 1) {
+    if (sex == SEX_MALE) {
       headName = g_session.m_humanMaleHeadNames[*head];
-    } else if (sex == 0) {
+    } else if (sex == SEX_FEMALE) {
       headName = g_session.m_humanFemaleHeadNames[*head];
     }
   }
@@ -264,9 +264,9 @@ std::string EquipmentResourceMgr::GetHeadPalName(int head, int job, int sex, int
       head = 10;
     }
 
-    if (sex == 1) {
+    if (sex == SEX_MALE) {
       headName = g_session.m_doramMaleHeadNames[head];
-    } else if (sex == 0) {
+    } else if (sex == SEX_FEMALE) {
       headName = g_session.m_doramFemaleHeadNames[head];
     }
 
@@ -279,9 +279,9 @@ std::string EquipmentResourceMgr::GetHeadPalName(int head, int job, int sex, int
   } else {
     g_session.NormalizeHead(&head, job);
 
-    if (sex == 1) {
+    if (sex == SEX_MALE) {
       headName = g_session.m_humanMaleHeadNames[head];
-    } else if (sex == 0) {
+    } else if (sex == SEX_FEMALE) {
       headName = g_session.m_humanFemaleHeadNames[head];
     }
 

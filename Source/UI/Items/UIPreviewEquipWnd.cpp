@@ -321,7 +321,7 @@ void UIPreviewEquipWnd::RefreshHeadgearLocations() {
     ITEM_INFO equipped = g_session.GetEquippedItemAt(0);
     if (this->m_render->lowerHeadgear == equipped.sprite) {
       this->m_render->lowerHeadgearLocation = EQP_HEAD_LOW;
-      if (equipped.identity[2] == 0x301) {
+      if (equipped.identity[2] == (EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW)) {
         this->m_render->lowerHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW;
         this->m_render->upperHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW;
         this->m_render->middleHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW;
@@ -342,21 +342,21 @@ void UIPreviewEquipWnd::RefreshHeadgearLocations() {
   if (this->m_render->upperHeadgear) {
     ITEM_INFO equipped = g_session.GetEquippedItemAt(8);
     if (this->m_render->upperHeadgear == equipped.sprite) {
-      if (equipped.identity[2] == 0x100) {
+      if (equipped.identity[2] == EQP_HEAD_TOP) {
         this->m_render->upperHeadgearLocation = EQP_HEAD_TOP;
       }
 
-      if (equipped.identity[2] == 0x101) {
+      if (equipped.identity[2] == (EQP_HEAD_TOP | EQP_HEAD_LOW)) {
         this->m_render->upperHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_LOW;
         this->m_render->lowerHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_LOW;
       }
 
-      if (equipped.identity[2] == 0x300) {
+      if (equipped.identity[2] == (EQP_HEAD_TOP | EQP_HEAD_MID)) {
         this->m_render->upperHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID;
         this->m_render->middleHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID;
       }
 
-      if (equipped.identity[2] == 0x301) {
+      if (equipped.identity[2] == (EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW)) {
         this->m_render->lowerHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW;
         this->m_render->upperHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW;
         this->m_render->middleHeadgearLocation = EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW;
@@ -365,7 +365,7 @@ void UIPreviewEquipWnd::RefreshHeadgearLocations() {
 
     ITEM_INFO costume = g_session.GetCostumeItemAt(8);
     if (this->m_render->upperHeadgear == costume.sprite) {
-      if (costume.identity[2] == 0x400) {
+      if (costume.identity[2] == EQP_COSTUME_HEAD_TOP) {
         this->m_render->upperHeadgearLocation = EQP_HEAD_TOP;
       }
 
@@ -390,11 +390,11 @@ void UIPreviewEquipWnd::RefreshHeadgearLocations() {
   if (this->m_render->middleHeadgear) {
     ITEM_INFO equipped = g_session.GetEquippedItemAt(9);
     if (this->m_render->middleHeadgear == equipped.sprite) {
-      if (equipped.identity[2] == 0x200) {
+      if (equipped.identity[2] == EQP_HEAD_MID) {
         this->m_render->middleHeadgearLocation = EQP_HEAD_MID;
       }
 
-      if (equipped.identity[2] == 0x201) {
+      if (equipped.identity[2] == (EQP_HEAD_MID | EQP_HEAD_LOW)) {
         this->m_render->middleHeadgearLocation = EQP_HEAD_MID | EQP_HEAD_LOW;
         this->m_render->lowerHeadgearLocation = EQP_HEAD_MID | EQP_HEAD_LOW;
       }
@@ -402,7 +402,7 @@ void UIPreviewEquipWnd::RefreshHeadgearLocations() {
 
     ITEM_INFO costume = g_session.GetCostumeItemAt(9);
     if (this->m_render->middleHeadgear == costume.sprite) {
-      if (costume.identity[2] == 0x800) {
+      if (costume.identity[2] == EQP_COSTUME_HEAD_MID) {
         this->m_render->middleHeadgearLocation = EQP_HEAD_MID;
       }
 

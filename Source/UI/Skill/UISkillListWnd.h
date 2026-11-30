@@ -14,6 +14,11 @@ class UIResizer;
 class UIScrollBar;
 class UIBitmapButton;
 
+enum SkillListTab : int {
+  SKILL_LIST_TAB_HOMUNCULUS = 0,
+  SKILL_LIST_TAB_MERCENARY = 1,
+};
+
 class UISkillListWnd : public UIFrameWnd {
 public:
   UISkillListWnd();

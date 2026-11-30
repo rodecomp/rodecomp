@@ -981,7 +981,7 @@ const ActionFrame& CPc::SelectStanceFrame(int layer, CActRes* actRes, int* anima
   }
 
   if (this->render.previousAnimation >= 88 && this->render.previousAnimation <= 95 && this->render.curMotion >= 3 && this->render.curMotion <= 5) {
-    if (this->sex == 0) {
+    if (this->sex == SEX_FEMALE) {
       if (this->render.curMotion != 3) {
         *replaced = true;
         if (this->render.previousAnimation <= 89) {
@@ -1010,7 +1010,7 @@ const ActionFrame& CPc::SelectStanceFrame(int layer, CActRes* actRes, int* anima
           }
         }
       }
-    } else if (this->sex == 1) {
+    } else if (this->sex == SEX_MALE) {
       if (this->render.curMotion != 5) {
         *replaced = true;
         if (this->render.previousAnimation <= 89) {
@@ -2538,41 +2538,41 @@ void CPc::SetSprAct2(int first, int second, int third, std::int64_t weapon, int 
 // OFFSET: 0x00DB1AE0
 // FUNCTION: fn_22640
 void CPc::SetSprJob(int job) {
-  if (job == JT_BARD && this->sex == 0) {
-    this->sex = 1;
+  if (job == JT_BARD && this->sex == SEX_FEMALE) {
+    this->sex = SEX_MALE;
   }
-  if (job == JT_BARD_H && this->sex == 0) {
-    this->sex = 1;
+  if (job == JT_BARD_H && this->sex == SEX_FEMALE) {
+    this->sex = SEX_MALE;
   }
-  if (job == JT_BARD_B && this->sex == 0) {
-    this->sex = 1;
+  if (job == JT_BARD_B && this->sex == SEX_FEMALE) {
+    this->sex = SEX_MALE;
   }
-  if (job == JT_DANCER && this->sex == 1) {
-    this->sex = 0;
+  if (job == JT_DANCER && this->sex == SEX_MALE) {
+    this->sex = SEX_FEMALE;
   }
-  if (job == JT_DANCER_H && this->sex == 1) {
-    this->sex = 0;
+  if (job == JT_DANCER_H && this->sex == SEX_MALE) {
+    this->sex = SEX_FEMALE;
   }
-  if (job == JT_DANCER_B && this->sex == 1) {
-    this->sex = 0;
+  if (job == JT_DANCER_B && this->sex == SEX_MALE) {
+    this->sex = SEX_FEMALE;
   }
-  if (job == JT_MINSTREL && this->sex == 0) {
-    this->sex = 1;
+  if (job == JT_MINSTREL && this->sex == SEX_FEMALE) {
+    this->sex = SEX_MALE;
   }
-  if (job == JT_WANDERER && this->sex == 1) {
-    this->sex = 0;
+  if (job == JT_WANDERER && this->sex == SEX_MALE) {
+    this->sex = SEX_FEMALE;
   }
-  if (job == JT_MINSTREL_H && this->sex == 0) {
-    this->sex = 1;
+  if (job == JT_MINSTREL_H && this->sex == SEX_FEMALE) {
+    this->sex = SEX_MALE;
   }
-  if (job == JT_WANDERER_H && this->sex == 1) {
-    this->sex = 0;
+  if (job == JT_WANDERER_H && this->sex == SEX_MALE) {
+    this->sex = SEX_FEMALE;
   }
-  if (job == JT_TROUBADOUR && this->sex == 0) {
-    this->sex = 1;
+  if (job == JT_TROUBADOUR && this->sex == SEX_FEMALE) {
+    this->sex = SEX_MALE;
   }
-  if (job == JT_TROUVERE && this->sex == 1) {
-    this->sex = 0;
+  if (job == JT_TROUVERE && this->sex == SEX_MALE) {
+    this->sex = SEX_FEMALE;
   }
 
   this->render.shadowScale = g_session.GetNpcLocationRadius(job, this->isRiding == 1);
@@ -4106,7 +4106,7 @@ void CPlayer::SendMsg(
     break;
   case AM_PROCEEDGROUNDSKILL:
     if (this->render.state != ST_SIT &&
-        (!IsHiding(this->stateFlags) || b == 0x89 || b == 0xD4 || b == 0x211 || b == 0x212)) {
+        (!IsHiding(this->stateFlags) || b == AS_GRIMTOOTH || b == RG_BACKSTAP || b == NJ_SHADOWJUMP || b == NJ_KIRIKAGE)) {
       this->proceedType = PT_GROUNDSKILL;
       this->skillId = bLow;
       this->gSkillDx = cLow;
@@ -4116,7 +4116,7 @@ void CPlayer::SendMsg(
     break;
   case AM_PROCEEDSKILL:
     if (this->render.state != ST_SIT &&
-        (!IsHiding(this->stateFlags) || c == 0x89 || c == 0xD4 || c == 0x211 || c == 0x212 || c == 0x250)) {
+        (!IsHiding(this->stateFlags) || c == AS_GRIMTOOTH || c == RG_BACKSTAP || c == NJ_SHADOWJUMP || c == NJ_KIRIKAGE || c == DE_SLASH)) {
       this->proceedType = PT_SKILL;
       this->proceedTargetGid = bLow;
       this->skillId = cLow;

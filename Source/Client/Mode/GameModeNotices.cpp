@@ -4071,10 +4071,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
     int action;
     int loopType;
     g_session.GetMonsterSkillInfo(g_session.GetJobName(job, -1), *reinterpret_cast<const std::uint16_t*>(packet + 2), &action, &loopType);
-    if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == 0x2C8) {
+    if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == NPC_PULSESTRIKE2) {
       actor->LaunchEffect(EF_SOULBREAKER2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == 0x2E0) {
+    if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == NPC_PSYCHIC_WAVE) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       g_soundMgr->PlayWave("effect\\S사이킥웨이브.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       actor->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);

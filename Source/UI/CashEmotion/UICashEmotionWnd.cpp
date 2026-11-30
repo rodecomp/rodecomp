@@ -66,6 +66,14 @@ enum CashEmotionSaleBadgeKind : char {
   CASH_EMOTION_SALE_BADGE_ACCOUNT = 1,
   CASH_EMOTION_SALE_BADGE_CHARACTER = 2,
 };
+
+enum CashEmotionTab : char {
+  CASH_EMOTION_TAB_NONE = 0,
+  CASH_EMOTION_TAB_BASIC = 1,
+  CASH_EMOTION_TAB_PURCHASED = 2,
+  CASH_EMOTION_TAB_UNPURCHASED = 3,
+  CASH_EMOTION_TAB_SEARCH = 4,
+};
 }
 
 extern "C" long long _Xtime_get_ticks();
@@ -994,7 +1002,7 @@ void UICashEmotionListWnd::OnCreate(int width, int height) {
     this->AddChild(this->m_searchList);
   }
 
-  this->SelectTab(1);
+  this->SelectTab(CASH_EMOTION_TAB_BASIC);
 
   this->m_period = new UIStaticText();
   this->m_period->SetSize(200, 14);
@@ -1043,7 +1051,7 @@ void UICashEmotionListWnd::ShowPack(int packId) {
     return;
   }
 
-  this->SelectTab(3);
+  this->SelectTab(CASH_EMOTION_TAB_UNPURCHASED);
 
   if (this->m_searchEdit) {
     this->m_searchEdit->SetText(title);
@@ -1064,15 +1072,15 @@ void UICashEmotionListWnd::ShowPack(int packId) {
 // FUNCTION: fn_09413
 void UICashEmotionListWnd::RefreshPackLists() {
   if (this->m_purchaseList) {
-    this->m_purchaseList->Refresh(this->m_tab == 2 && this->m_searchEdit ? this->m_searchEdit->Text() : nullptr);
+    this->m_purchaseList->Refresh(this->m_tab == CASH_EMOTION_TAB_PURCHASED && this->m_searchEdit ? this->m_searchEdit->Text() : nullptr);
   }
 
   if (this->m_unpurchasedList) {
-    this->m_unpurchasedList->Refresh(this->m_tab == 3 && this->m_searchEdit ? this->m_searchEdit->Text() : nullptr);
+    this->m_unpurchasedList->Refresh(this->m_tab == CASH_EMOTION_TAB_UNPURCHASED && this->m_searchEdit ? this->m_searchEdit->Text() : nullptr);
   }
 
   if (this->m_searchList) {
-    this->m_searchList->Refresh(this->m_tab == 4 && this->m_searchEdit ? this->m_searchEdit->Text() : nullptr);
+    this->m_searchList->Refresh(this->m_tab == CASH_EMOTION_TAB_SEARCH && this->m_searchEdit ? this->m_searchEdit->Text() : nullptr);
   }
 }
 
@@ -1172,7 +1180,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       return 0;
 
     case ID_RADIOBTN: {
-      if (this->m_tab != 0) {
+      if (this->m_tab != CASH_EMOTION_TAB_NONE) {
         auto current = std::as_const(this->m_tabs).find(this->m_tab);
         if (current == this->m_tabs.end() || sender == current->second) {
           return 0;
@@ -1271,37 +1279,37 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 // OFFSET: 0x007C8800
 // FUNCTION: fn_09418
 void UICashEmotionListWnd::SetTab(char tab) {
-  if (tab == this->m_tab || tab == 0) {
+  if (tab == this->m_tab || tab == CASH_EMOTION_TAB_NONE) {
     return;
   }
 
-  if (tab == 1) {
+  if (tab == CASH_EMOTION_TAB_BASIC) {
     this->m_currentList = this->m_basicList;
-  } else if (tab == 2) {
+  } else if (tab == CASH_EMOTION_TAB_PURCHASED) {
     this->m_currentList = this->m_purchaseList;
-  } else if (tab == 3) {
+  } else if (tab == CASH_EMOTION_TAB_UNPURCHASED) {
     this->m_currentList = this->m_unpurchasedList;
-  } else if (tab == 4) {
+  } else if (tab == CASH_EMOTION_TAB_SEARCH) {
     this->m_currentList = this->m_searchList;
   } else {
     this->m_currentList = nullptr;
   }
 
   if (this->m_basicList) {
-    this->m_basicList->Show(tab == 1);
+    this->m_basicList->Show(tab == CASH_EMOTION_TAB_BASIC);
   }
   if (this->m_purchaseList) {
-    this->m_purchaseList->Show(tab == 2);
+    this->m_purchaseList->Show(tab == CASH_EMOTION_TAB_PURCHASED);
   }
   if (this->m_unpurchasedList) {
-    this->m_unpurchasedList->Show(tab == 3);
+    this->m_unpurchasedList->Show(tab == CASH_EMOTION_TAB_UNPURCHASED);
   }
   if (this->m_searchList) {
-    this->m_searchList->Show(tab == 4);
+    this->m_searchList->Show(tab == CASH_EMOTION_TAB_SEARCH);
   }
 
   this->m_tab = tab;
-  if (this->m_tab == 3) {
+  if (this->m_tab == CASH_EMOTION_TAB_UNPURCHASED) {
     const int packId = g_cashEmotionMgr->selectedPackId;
     if (this->m_buyButton) {
       this->m_buyButton->Enable(packId > 0);
@@ -1359,7 +1367,7 @@ void UICashEmotionListWnd::UpdateExpiry(int packId, Timestamp* expiry) {
 // OFFSET: 0x007C8B50
 // FUNCTION: fn_09422
 void UICashEmotionListWnd::RefreshSelection() {
-  if (this->m_tab == 3) {
+  if (this->m_tab == CASH_EMOTION_TAB_UNPURCHASED) {
     const int packId = g_cashEmotionMgr->selectedPackId;
     if (this->m_buyButton) {
       this->m_buyButton->Enable(packId > 0);

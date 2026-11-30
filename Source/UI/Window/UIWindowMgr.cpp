@@ -6327,13 +6327,13 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->homunculusSkillWnd;
     if (window == nullptr) {
       window = this->homunculusSkillWnd = new UISkillListWnd();
-      static_cast<UISkillListWnd*>(window)->skillTab = 0;
+      static_cast<UISkillListWnd*>(window)->skillTab = SKILL_LIST_TAB_HOMUNCULUS;
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->homunculusSkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->homunculusSkillWndInfo.x), 0, 0, 0);
     }
-    this->homunculusSkillWnd->skillTab = 0;
+    this->homunculusSkillWnd->skillTab = SKILL_LIST_TAB_HOMUNCULUS;
     this->homunculusSkillWnd->Show(WINDOW_VISIBLE);
     this->homunculusSkillWndVisible = 1;
     break;
@@ -6430,13 +6430,13 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window = this->mercenarySkillWnd;
     if (window == nullptr) {
       window = this->mercenarySkillWnd = new UISkillListWnd();
-      static_cast<UISkillListWnd*>(window)->skillTab = 1;
+      static_cast<UISkillListWnd*>(window)->skillTab = SKILL_LIST_TAB_MERCENARY;
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->mercenarySkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->mercenarySkillWndInfo.x), 0, 0, 0);
     }
-    this->mercenarySkillWnd->skillTab = 1;
+    this->mercenarySkillWnd->skillTab = SKILL_LIST_TAB_MERCENARY;
     this->mercenarySkillWnd->Show(WINDOW_VISIBLE);
     this->mercenarySkillWndVisible = 1;
     break;

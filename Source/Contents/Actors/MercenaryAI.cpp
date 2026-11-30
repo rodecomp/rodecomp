@@ -410,7 +410,7 @@ int AiHomunGetV(lua_State* state) {
 
     int skillId = 0;
     int skillLevel = 0;
-    if (property == 13) {
+    if (property == V_POSITION_APPLY_SKILLATTACKRANGE) {
       skillId = static_cast<int>(luaL_checknumber(state, 3));
       skillLevel = static_cast<int>(luaL_checknumber(state, 4));
     }
@@ -484,7 +484,7 @@ int AiHomunGetV(lua_State* state) {
     double result;
     if (skill.available) {
       int range = skill.range;
-      if (property == 14) {
+      if (property == V_SKILLATTACKRANGE_LEVEL) {
         int level = static_cast<int>(luaL_checknumber(state, 4));
         range = g_modeMgr.GetGameMode()->GetSkillAttackRange(skillId, level);
       }
@@ -597,7 +597,7 @@ int AiMercenaryGetV(lua_State* state) {
 
     int skillId = 0;
     int skillLevel = 0;
-    if (property == 13) {
+    if (property == V_POSITION_APPLY_SKILLATTACKRANGE) {
       skillId = static_cast<int>(luaL_checknumber(state, 3));
       skillLevel = static_cast<int>(luaL_checknumber(state, 4));
     }
@@ -672,7 +672,7 @@ int AiMercenaryGetV(lua_State* state) {
     double result;
     if (skill.available) {
       int range = skill.range;
-      if (property == 14) {
+      if (property == V_SKILLATTACKRANGE_LEVEL) {
         int level = static_cast<int>(luaL_checknumber(state, 4));
         range = g_modeMgr.GetGameMode()->GetSkillAttackRange(skillId, level);
       }

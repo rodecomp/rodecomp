@@ -12,6 +12,20 @@
 #include <utility>
 #include <vector>
 
+enum CashShopTab : int {
+  CASHSHOP_TAB_NEW = 0,
+  CASHSHOP_TAB_HOT = 1,
+  CASHSHOP_TAB_LIMITED = 2,
+  CASHSHOP_TAB_LEASE = 3,
+  CASHSHOP_TAB_PERMANENT = 4,
+  CASHSHOP_TAB_BUFF = 5,
+  CASHSHOP_TAB_RECOVERY = 6,
+  CASHSHOP_TAB_ETC = 7,
+  CASHSHOP_TAB_BARGAIN = 8,
+  CASHSHOP_TAB_ACCOUNT_LIMITED = 9,
+  CASHSHOP_TAB_SEARCH = 10,
+};
+
 class UIBmpTextButton;
 class UIEditCtrl;
 class UIEditCtrl_Custom;

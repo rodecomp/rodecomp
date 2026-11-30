@@ -1,5 +1,6 @@
 #include "Contents/Effects/Skills/SkillEffects.h"
 #include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Actors/ActorEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
@@ -111,7 +112,7 @@ void CShadowExceedNew::OnProcess() {
     CEZ2STRParticle* emitter = *it;
     const vector3d position = {x + emitter->offsetX, y + emitter->offsetY, z + emitter->offsetZ};
     emitter->position = position;
-    emitter->m_flipX = direction == 0 || direction == 1;
+    emitter->m_flipX = direction == SPRITE_DIR_DOWN || direction == SPRITE_DIR_DOWN_LEFT;
     if ((*it)->Process(0.0f, 0.0f, 0.0f)) {
       ++it;
     } else {
@@ -124,7 +125,7 @@ void CShadowExceedNew::OnProcess() {
     CEZ2STRParticle* emitter = *it;
     const vector3d position = {x + emitter->offsetX, y + emitter->offsetY, z + emitter->offsetZ};
     emitter->position = position;
-    emitter->m_flipX = direction == 4 || direction == 5;
+    emitter->m_flipX = direction == SPRITE_DIR_UP || direction == SPRITE_DIR_UP_RIGHT;
     if ((*it)->Process(0.0f, 0.0f, 0.0f)) {
       ++it;
     } else {

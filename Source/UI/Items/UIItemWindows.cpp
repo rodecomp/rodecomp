@@ -2175,16 +2175,16 @@ void UISkillListWnd::Paint() {
     this->FillRegion(72, 17, slotColumns * 32 - 32, slotRows * 32, RGB(red, green, blue));
   }
 
-  if (this->skillTab == 0) {
+  if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
     this->DrawTextAt(17, 4, LookupMessage(MSI_HOMUN_SKILLLIST), 0, 0, 12, 0xFFFFFF, 0, 0);
     this->DrawTextAt(16, 3, LookupMessage(MSI_HOMUN_SKILLLIST), 0, 0, 12, 0, 0, 0);
     std::sprintf(text, LookupMessage(MSI_SKILLPOINT), g_session.m_homunSkillPoint);
-  } else if (this->skillTab == 1) {
+  } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
     this->DrawTextAt(17, 4, LookupMessage(MSI_MER_SKILLLIST), 0, 0, 12, 0xFFFFFF, 0, 0);
     this->DrawTextAt(16, 3, LookupMessage(MSI_MER_SKILLLIST), 0, 0, 12, 0, 0, 0);
   }
 
-  if (this->skillTab != 1) {
+  if (this->skillTab != SKILL_LIST_TAB_MERCENARY) {
     this->DrawTextAt(16, this->geometry.height - 20, text, 0, 0, 12, 0, 0, 0);
   }
 
@@ -2222,9 +2222,9 @@ void UISkillListWnd::Paint() {
       if (CSkillInfo::UsesLevel(static_cast<int>(it->id))) {
         std::sprintf(text, g_serviceType == ServiceBrazil ? "Nv :" : "Lv :");
         this->DrawTextAt(x + 124, top + 34, text, 0, 0, 12, 0, 0, 0);
-        if (this->skillTab == 0) {
+        if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
           skillLevel = g_session.HomunSkillLevel(static_cast<int>(it->id));
-        } else if (this->skillTab == 1) {
+        } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
           skillLevel = g_session.MercSkillLevel(static_cast<int>(it->id));
         }
         if (skillLevel <= 0 || skillLevel > it->level) {
@@ -2246,9 +2246,9 @@ void UISkillListWnd::Paint() {
       } else {
         int sp = static_cast<int>(it->spCost);
         if (CSkillInfo::UsesLevel(static_cast<int>(it->id))) {
-          if (this->skillTab == 0) {
+          if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
             spLevel = g_session.HomunSkillLevel(static_cast<int>(it->id));
-          } else if (this->skillTab == 1) {
+          } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
             spLevel = g_session.MercSkillLevel(static_cast<int>(it->id));
           }
           const int amount = it->UseSpAmount(spLevel);
@@ -4138,9 +4138,9 @@ void UISkillListWnd::UpdateRowButtons() {
   for (int row = 0, y = 34; y < 258; ++row, y += 32) {
     CSkillInfo skill = this->GetVisibleSkill(row);
     int points = 0;
-    if (this->skillTab == 0) {
+    if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
       points = g_session.m_homunSkillPoint;
-    } else if (this->skillTab == 1) {
+    } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
       points = g_session.m_mercenarySkillPoint;
     }
 
@@ -4710,9 +4710,9 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     if (skill->level != 0) {
       CMode* mode = g_modeMgr.currentMode;
       int level;
-      if (this->skillTab == 0) {
+      if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
         level = g_session.HomunSkillLevel(skill->id);
-      } else if (this->skillTab == 1) {
+      } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
         level = g_session.MercSkillLevel(skill->id);
       }
       mode->SendMsg(MM_USING_SKILL, a, level, 0, 0);
@@ -4722,11 +4722,11 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   case UM_COMMAND:
     switch (a) {
     case ID_CLOSE:
-      if (this->skillTab == 0) {
+      if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
         g_windowMgr.CloseWindow(WID_SKILLLISTWND_SKILLTAB_0);
         break;
       }
-      if (this->skillTab == 1) {
+      if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
         g_windowMgr.CloseWindow(WID_SKILLLISTWND_SKILLTAB_1);
       }
       break;
@@ -4745,11 +4745,11 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     case ID_LVLUP5:
     case ID_LVLUP6:
     case ID_LVLUP7: {
-      if (this->skillTab == 0) {
+      if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
         if (g_session.m_homunSkillPoint == 0) {
           break;
         }
-      } else if (this->skillTab == 1) {
+      } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
         if (g_session.m_mercenarySkillPoint == 0) {
           break;
         }
@@ -4780,9 +4780,9 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       const int id = skill.id;
       if (skill.available != 0) {
         int current;
-        if (this->skillTab == 0) {
+        if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
           current = g_session.HomunSkillLevel(id);
-        } else if (this->skillTab == 1) {
+        } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
           current = g_session.MercSkillLevel(id);
         }
         int level = current - 1;
@@ -4792,10 +4792,10 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         if (level > skill.level) {
           level = skill.level;
         }
-        if (this->skillTab == 0) {
+        if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
           g_session.SetOption(8, 1);
           g_session.SetHomunSkillLevel(id, level);
-        } else if (this->skillTab == 1) {
+        } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
           g_session.SetMercSkillLevel(id, level);
         }
         this->Invalidate();
@@ -4813,9 +4813,9 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       const int id = skill.id;
       if (skill.available != 0) {
         int current;
-        if (this->skillTab == 0) {
+        if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
           current = g_session.HomunSkillLevel(id);
-        } else if (this->skillTab == 1) {
+        } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
           current = g_session.MercSkillLevel(id);
         }
         int level = current + 1;
@@ -4825,10 +4825,10 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         if (level > skill.level) {
           level = skill.level;
         }
-        if (this->skillTab == 0) {
+        if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
           g_session.SetOption(8, 1);
           g_session.SetHomunSkillLevel(id, level);
-        } else if (this->skillTab == 1) {
+        } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
           g_session.SetMercSkillLevel(id, level);
         }
         this->Invalidate();
@@ -4860,18 +4860,18 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   case UM_REFRESHITEM: {
     this->skills.erase(this->skills.begin(), this->skills.end());
     int count;
-    if (this->skillTab == 0) {
+    if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
       count = static_cast<int>(g_session.m_homunSkills.size());
-    } else if (this->skillTab == 1) {
+    } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
       count = static_cast<int>(g_session.m_mercSkills.size());
     }
 
     char upgradable = 0;
     for (int index = 0; index < count; ++index) {
       CSkillInfo skill;
-      if (this->skillTab == 0) {
+      if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
         skill = g_session.HomunSkillAt(index);
-      } else if (this->skillTab == 1) {
+      } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
         skill = g_session.MercSkillAt(index);
       }
 
@@ -4882,15 +4882,15 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         }
         if (CSkillInfo::UsesLevel(skill.id) && skill.level != 0) {
           int current = 0;
-          if (this->skillTab == 0) {
+          if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
             current = g_session.HomunSkillLevel(skill.id);
-          } else if (this->skillTab == 1) {
+          } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
             current = g_session.MercSkillLevel(skill.id);
           }
           if (current <= 0 || current > skill.level) {
-            if (this->skillTab == 0) {
+            if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
               g_session.SetHomunSkillLevel(skill.id, skill.level);
-            } else if (this->skillTab == 1) {
+            } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
               g_session.SetMercSkillLevel(skill.id, skill.level);
             }
           }
@@ -4926,9 +4926,9 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       for (unsigned index = 0; index < this->contextMenuEntries.size(); ++index) {
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->contextMenuEntries[index].text.c_str()), 0, 0, 0);
       }
-      if (this->skillTab == 0) {
+      if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
         menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_SKILLLISTWND_SKILLTAB_0, 0, 0, 0);
-      } else if (this->skillTab == 1) {
+      } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
         menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_SKILLLISTWND_SKILLTAB_1, 0, 0, 0);
       }
       menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);

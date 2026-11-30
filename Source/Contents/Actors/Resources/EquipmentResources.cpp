@@ -86,9 +86,9 @@ std::string EquipmentResourceMgr::GetAccessoryResourceName(int type, int job, in
   std::string headName = "";
   std::string accessoryName = "";
 
-  if (sex == 1) {
+  if (sex == SEX_MALE) {
     headName = g_session.m_humanMaleHeadNames[head];
-  } else if (sex == 0) {
+  } else if (sex == SEX_FEMALE) {
     headName = g_session.m_humanFemaleHeadNames[head];
   }
 

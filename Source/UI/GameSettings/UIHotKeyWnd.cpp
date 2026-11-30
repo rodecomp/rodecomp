@@ -195,7 +195,7 @@ void UIHotKeyWnd::SaveHotkeys() {
   for (; tab < 4; ++tab) {
     for (const auto& entry : tables[tab]) {
       g_session.m_hotkeyScript->Call("ChangeUserHotKey", "ddsdd", tab + 1, entry.first, entry.second.description.c_str(), entry.second.key1, entry.second.key2);
-      if (tab == 1) {
+      if (tab == HOTKEY_TAB_INTERFACE) {
         g_windowMgr.RefreshGameSettingHotkeys();
       }
     }
@@ -422,7 +422,7 @@ void UIHotKeyWnd::Paint() {
                                      : halfWidth - keyColumnWidth;
       const int keyX = column ? halfWidth : this->m_horizontalMargin;
 
-      const std::uint32_t color = this->m_tab != 0 ? (this->m_tab != 3 ? 0xDFFFFE : 0xEFD6FF) : 0xFFEFD6;
+      const std::uint32_t color = this->m_tab != HOTKEY_TAB_SKILL_BAR_1 ? (this->m_tab != HOTKEY_TAB_SKILL_BAR_2 ? 0xDFFFFE : 0xEFD6FF) : 0xFFEFD6;
 
       this->FillRegion(backgroundX, rowY, keyColumnWidth, this->m_rowHeight - 1, color);
 
@@ -518,7 +518,7 @@ void UIHotKeyWnd::ReloadHotkeys() {
 // OFFSET: 0x00916820
 // FUNCTION: fn_45678
 int UIHotKeyWnd::ValidateSpecialHotkeyMode(int mode) {
-  if (this->m_tab == 1 && g_session.HotkeyIndex(1, this->m_selectedRow) + 100 == 131) {
+  if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == 131) {
     const int key = g_windowMgr.keyCode;
     if (key == 0x12 || g_windowMgr.modifierKey == 0x12 || key == 0x11 || g_windowMgr.modifierKey == 0x11 || key == 0x10 || g_windowMgr.modifierKey == 0x10) {
       return HOTKEY_ASSIGN_INVALID;
@@ -559,7 +559,7 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
     return false;
   }
 
-  if (this->m_tab != 1 || g_session.HotkeyIndex(1, this->m_selectedRow) + 100 != 131) {
+  if (this->m_tab != HOTKEY_TAB_INTERFACE || g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 != 131) {
     if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT) {
       mode = this->CheckHotkeyConflict();
     }
@@ -635,7 +635,7 @@ int UIHotKeyWnd::CheckHotkeyConflict() {
   std::memset(message, 0, sizeof(message));
 
   for (int tab = 0; tab < 4; ++tab) {
-    if ((this->m_tab == 0 && tab == 3) || (this->m_tab == 3 && tab == 0)) {
+    if ((this->m_tab == HOTKEY_TAB_SKILL_BAR_1 && tab == HOTKEY_TAB_SKILL_BAR_2) || (this->m_tab == HOTKEY_TAB_SKILL_BAR_2 && tab == HOTKEY_TAB_SKILL_BAR_1)) {
       continue;
     }
 
@@ -655,16 +655,16 @@ int UIHotKeyWnd::CheckHotkeyConflict() {
           info.text = "";
           this->SetHotkey(tab, entry.index, info);
 
-          if (tab == 0 && this->m_tab != 0) {
-            const int shortcutCount = g_session.HotkeyCount(3);
+          if (tab == HOTKEY_TAB_SKILL_BAR_1 && this->m_tab != HOTKEY_TAB_SKILL_BAR_1) {
+            const int shortcutCount = g_session.HotkeyCount(HOTKEY_TAB_SKILL_BAR_2);
             for (int shortcut = 0; shortcut < shortcutCount; ++shortcut) {
-              const HotkeyEntry other = this->GetHotkey(3, shortcut, true);
+              const HotkeyEntry other = this->GetHotkey(HOTKEY_TAB_SKILL_BAR_2, shortcut, true);
               HotkeyInfo otherInfo = other.info;
               if (otherInfo.key1 == g_windowMgr.keyCode && otherInfo.key2 == g_windowMgr.modifierKey) {
                 otherInfo.key1 = 0;
                 otherInfo.key2 = 0;
                 otherInfo.text = "";
-                this->SetHotkey(3, other.index, otherInfo);
+                this->SetHotkey(HOTKEY_TAB_SKILL_BAR_2, other.index, otherInfo);
               }
             }
           }
@@ -693,7 +693,7 @@ int UIHotKeyWnd::SendMsg(
     }
 
     const int tab = g_userHotkeyMgr->TabAt(static_cast<int>(argument1));
-    if (this->m_tab != tab || tab != 1) {
+    if (this->m_tab != tab || tab != HOTKEY_TAB_INTERFACE) {
       this->m_prevButton->Enable(0);
       this->m_nextButton->Enable(0);
     }

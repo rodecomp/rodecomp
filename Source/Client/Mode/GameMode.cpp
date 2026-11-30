@@ -11234,7 +11234,7 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
     timeText = this->GetActiveSkillEffectTimeText(id, &activeId);
   }
 
-  if (this->hoveredStatusIconId == id && this->statusIconTooltip && id != 0x175 && id != EFST_CLIENT_ONLY_EQUIP_ARROW) {
+  if (this->hoveredStatusIconId == id && this->statusIconTooltip && id != EFST_OVERHEAT && id != EFST_CLIENT_ONLY_EQUIP_ARROW) {
     if (this->statusIconTooltip->GetLine(0).size() != 0) {
       this->statusIconTooltip->Show(WINDOW_VISIBLE);
     }
@@ -11298,7 +11298,7 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
         ++line;
       }
 
-      if (id == 0x175) {
+      if (id == EFST_OVERHEAT) {
         if (timeGetTime() - g_session.nameValidationTick > 10000) {
           g_session.minimumNameLength = 0;
         } else if (g_session.minimumNameLength != 0) {

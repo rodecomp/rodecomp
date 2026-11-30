@@ -72,7 +72,7 @@ void CShadowExceed::Open() {
   if (static_cast<unsigned int>(direction - 2) <= 3) {
     CEZ2STRParticle* shadow = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
     shadow->Load(std::string("shadow_exceed\\shadow_exceed\\shadow_exceed_b_shadow.str"));
-    if (direction == 4 || direction == 5) {
+    if (direction == SPRITE_DIR_UP || direction == SPRITE_DIR_UP_RIGHT) {
       shadow->m_flipX = true;
     }
     this->emitters.push_back(shadow);
@@ -83,7 +83,7 @@ void CShadowExceed::Open() {
   } else {
     CEZ2STRParticle* shadow = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
     shadow->Load(std::string("shadow_exceed\\shadow_exceed\\shadow_exceed_f_shadow.str"));
-    if (direction == 0 || direction == 1) {
+    if (direction == SPRITE_DIR_DOWN || direction == SPRITE_DIR_DOWN_LEFT) {
       shadow->m_flipX = true;
     }
     this->emitters.push_back(shadow);
