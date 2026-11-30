@@ -3367,14 +3367,12 @@ void CLoginMode::OnChangeState(int value) {
   this->connectionReady = 1;
 
   switch (value) {
-  case LOGIN_STATE_WARNING:
-    if (g_serviceType == ServiceKorea) {
-      constexpr std::array<char, 44> source = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0xF3CB6F7711A71B6DULL);
-      this->wallpaperName = std::string(OBFUSCATE_DECRYPT(0xF3CB6F7711A71B6DULL, source));
-    } else {
-      constexpr std::array<char, 43> source = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL);
-      this->wallpaperName = std::string(OBFUSCATE_DECRYPT(0x839B27DF8F5967B3ULL, source));
-    }
+  case LOGIN_STATE_WARNING: {
+    constexpr std::array<char, 44> koreanSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0xF3CB6F7711A71B6DULL);
+    constexpr std::array<char, 43> defaultSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL);
+    this->wallpaperName = g_serviceType == ServiceKorea
+        ? std::string(OBFUSCATE_DECRYPT(0xF3CB6F7711A71B6DULL, koreanSource))
+        : std::string(OBFUSCATE_DECRYPT(0x839B27DF8F5967B3ULL, defaultSource));
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     if (g_replayMode) {
       ReplayFileList::Instance().SetReplay(&Replay::Instance());
@@ -3383,6 +3381,7 @@ void CLoginMode::OnChangeState(int value) {
       g_windowMgr.EnsureWindow(WID_NOTICECONFIRMWND)->SendMsg(nullptr, UM_SET_TARGET, LMM_GOTOSELECTACCOUNT, 0, 0, 0);
     }
     break;
+  }
   case LOGIN_STATE_LICENSE: {
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     this->wallpaperName = g_loginWallpaperName;
