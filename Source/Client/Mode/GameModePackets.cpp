@@ -233,6 +233,9 @@ float g_effectIconMidRadius = 1.2f;
 // GLOBAL: gl_28463
 float g_earthDriveScaleLevel5 = 0.9f;
 
+// GLOBAL: gl_26243
+float g_fogAlphaPeak = 150.0f;
+
 namespace {
 #pragma pack(push, 1)
   struct SimulationPacketHeader {
@@ -12575,7 +12578,7 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
     const float speed = target->render.speed;
     EffectLists* effects = g_effectMgr;
     effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    const int duration = static_cast<int>(speed * 150.0f + 200.0f) + delay;
+    const int duration = static_cast<int>(speed * g_fogAlphaPeak + 200.0f) + delay;
     if (effect) {
       effect->SetLifeTime(duration);
     }
