@@ -71,6 +71,9 @@ float g_layeredGlowModeTwentyScale = 1.3f;
 // GLOBAL: gl_26025
 float g_layeredGlowModeTwentyOneScale = 1.7f;
 
+// GLOBAL: gl_26239
+float g_fogDepthOffset = 40.0f;
+
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
   v.x = 0.0f;
@@ -2261,7 +2264,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRipple(matrix& wtm) {
       SetVector(vec4, this->state.slots[ec].height[0] + this->state.slots[ec].vecTPre.x, 0.0f, this->state.slots[ec].vecTPre.z);
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      const float drop = kind == RIPPLE_TIGHT_RAISED_LAYERS ? 40.0f : 30.0f;
+      const float drop = kind == RIPPLE_TIGHT_RAISED_LAYERS ? g_fogDepthOffset : 30.0f;
       vec1.y -= drop;
       vec2.y -= drop;
       vec3.y -= drop;
