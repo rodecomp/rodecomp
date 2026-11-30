@@ -256,22 +256,24 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
       const float height = slot.height[0];
       const float cosRot = g_cosTable[slot.rotStart];
       const float sinRot = g_sinTable[slot.rotStart];
-      const float baseY = slot.vecBNow.y;
-      const float baseX = slot.vecBNow.x;
-      const float baseZ = slot.vecBNow.z;
 
-      vec1.x = distance * g_cosTable[angle1] * cosRot + baseX;
-      vec1.y = distance * g_cosTable[angle1] * sinRot + height + baseY;
-      vec1.z = distance * g_sinTable[angle1] + baseZ;
-      vec2.x = distance * g_cosTable[angle2] * cosRot + baseX;
-      vec2.y = distance * g_cosTable[angle2] * sinRot + height + baseY;
-      vec2.z = distance * g_sinTable[angle2] + baseZ;
-      vec3.x = distance * g_cosTable[angle3] * cosRot + baseX;
-      vec3.y = distance * g_cosTable[angle3] * sinRot + height + baseY;
-      vec3.z = distance * g_sinTable[angle3] + baseZ;
-      vec4.x = distance * g_cosTable[angle4] * cosRot + baseX;
-      vec4.y = distance * g_cosTable[angle4] * sinRot + height + baseY;
-      vec4.z = distance * g_sinTable[angle4] + baseZ;
+      vec1.x = distance * g_cosTable[angle1] * cosRot;
+      vec1.y = distance * g_cosTable[angle1] * sinRot + height;
+      vec1.z = distance * g_sinTable[angle1];
+      vec2.x = distance * g_cosTable[angle2] * cosRot;
+      vec2.y = distance * g_cosTable[angle2] * sinRot + height;
+      vec2.z = distance * g_sinTable[angle2];
+      vec3.x = distance * g_cosTable[angle3] * cosRot;
+      vec3.y = distance * g_cosTable[angle3] * sinRot + height;
+      vec3.z = distance * g_sinTable[angle3];
+      vec4.x = distance * g_cosTable[angle4] * cosRot;
+      vec4.y = distance * g_cosTable[angle4] * sinRot + height;
+      vec4.z = distance * g_sinTable[angle4];
+
+      vec1 += slot.vecBNow;
+      vec2 += slot.vecBNow;
+      vec3 += slot.vecBNow;
+      vec4 += slot.vecBNow;
 
       if (slot.flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
         this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -292,22 +294,24 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
       const float heightB = slot.height[0];
       const float cosRotB = g_cosTable[slot.rotStart];
       const float sinRotB = g_sinTable[slot.rotStart];
-      const float baseXB = slot.vecBNow.x;
-      const float baseYB = slot.vecBNow.y;
-      const float baseZB = slot.vecBNow.z;
 
-      vec1.x = distanceB * g_cosTable[angleB1] * cosRotB + baseXB;
-      vec1.y = distanceB * g_cosTable[angleB1] * sinRotB + heightB + baseYB;
-      vec1.z = distanceB * g_sinTable[angleB1] + baseZB;
-      vec2.x = distanceB * g_cosTable[angleB2] * cosRotB + baseXB;
-      vec2.y = distanceB * g_cosTable[angleB2] * sinRotB + heightB + baseYB;
-      vec2.z = distanceB * g_sinTable[angleB2] + baseZB;
-      vec3.x = distanceB * g_cosTable[angleB3] * cosRotB + baseXB;
-      vec3.y = distanceB * g_cosTable[angleB3] * sinRotB + heightB + baseYB;
-      vec3.z = distanceB * g_sinTable[angleB3] + baseZB;
-      vec4.x = distanceB * g_cosTable[angleB4] * cosRotB + baseXB;
-      vec4.y = distanceB * g_cosTable[angleB4] * sinRotB + heightB + baseYB;
-      vec4.z = distanceB * g_sinTable[angleB4] + baseZB;
+      vec1.x = distanceB * g_cosTable[angleB1] * cosRotB;
+      vec1.y = distanceB * g_cosTable[angleB1] * sinRotB + heightB;
+      vec1.z = distanceB * g_sinTable[angleB1];
+      vec2.x = distanceB * g_cosTable[angleB2] * cosRotB;
+      vec2.y = distanceB * g_cosTable[angleB2] * sinRotB + heightB;
+      vec2.z = distanceB * g_sinTable[angleB2];
+      vec3.x = distanceB * g_cosTable[angleB3] * cosRotB;
+      vec3.y = distanceB * g_cosTable[angleB3] * sinRotB + heightB;
+      vec3.z = distanceB * g_sinTable[angleB3];
+      vec4.x = distanceB * g_cosTable[angleB4] * cosRotB;
+      vec4.y = distanceB * g_cosTable[angleB4] * sinRotB + heightB;
+      vec4.z = distanceB * g_sinTable[angleB4];
+
+      vec1 += slot.vecBNow;
+      vec2 += slot.vecBNow;
+      vec3 += slot.vecBNow;
+      vec4 += slot.vecBNow;
 
       if (slot.flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
         this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
