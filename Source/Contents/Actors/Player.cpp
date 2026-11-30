@@ -2966,7 +2966,7 @@ void CPlayer::UpdatePendingAction() {
 
     const float targetDistance = target->CalcDist(this->render.position.x, this->render.position.y, this->render.position.z);
     const float distance = this->AdjustFollowDistance(target, targetDistance);
-    const bool inRange = static_cast<float>(g_session.storeItemLimit * 5) + 5.5f >= distance;
+    const bool inRange = static_cast<float>(g_session.storeItemLimit * 5) + g_followDistancePadding >= distance;
     if ((this->destCellX != column || this->destCellZ != row) && !inRange) {
       const std::uint32_t delay = this->proceedType != PT_ATTACK_2 ? 450 : 1200;
       const bool elapsed = timeGetTime() > this->tickOfMoveForAttack + delay;
@@ -3036,7 +3036,7 @@ void CPlayer::UpdatePendingAction() {
 
       const float targetDistance = target->CalcDist(this->render.position.x, this->render.position.y, this->render.position.z);
       const float distance = this->AdjustFollowDistance(target, targetDistance);
-      const bool inRange = distance <= static_cast<float>(range * 5) + 5.5f;
+      const bool inRange = distance <= static_cast<float>(range * 5) + g_followDistancePadding;
       const bool atDestination = this->destCellX == column && this->destCellZ == row;
       if (inRange || atDestination) {
         this->SendMsg(nullptr, AM_REQ_SKILL, 0, 0, 0, 0, 0, 0);
@@ -3073,7 +3073,7 @@ void CPlayer::UpdatePendingAction() {
     }
 
     const float distance = this->CalcDist(x, this->render.position.y, z);
-    const bool inRange = distance <= static_cast<float>(range * 5) + 5.5f;
+    const bool inRange = distance <= static_cast<float>(range * 5) + g_followDistancePadding;
     const bool atDestination = this->destCellX == column && this->destCellZ == row;
     if (inRange || atDestination) {
       this->SendMsg(nullptr, AM_REQ_GROUND_SKILL, 0, 0, 0, 0, 0, 0);
@@ -3154,7 +3154,7 @@ void CPlayer::UpdatePendingAction() {
     }
 
     const float distance = this->CalcDist(x, this->render.position.y, z);
-    const bool inRange = distance <= static_cast<float>(range * 5) + 5.5f;
+    const bool inRange = distance <= static_cast<float>(range * 5) + g_followDistancePadding;
     const bool atDestination = this->destCellX == column && this->destCellZ == row;
     if (!inRange && !atDestination) {
       if (this->destCellX == cellX && this->destCellZ == cellY) {
