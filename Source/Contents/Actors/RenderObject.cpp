@@ -1,5 +1,7 @@
 #include "Contents/Actors/Npc.h"
 #include "Render/Projection/RenderProjection.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
+#include "Render/Projection/RenderProjection.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -1949,7 +1951,7 @@ void CRenderObject::RenderAura(
       phase -= 20.0f;
     }
 
-    const std::uint16_t alpha = static_cast<std::uint16_t>(100.0f - phase * 5.0f);
+    const std::uint16_t alpha = static_cast<std::uint16_t>(100.0f - phase * g_fireflyModeFive);
     CGameMode* mode = g_modeMgr.GetGameMode();
     const float spread = 400.0f / mode->camera->camera.desiredDistance * phase;
 
