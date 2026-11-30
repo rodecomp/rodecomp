@@ -64,7 +64,7 @@ void DrawScreenLine(ScreenPoint start, ScreenPoint end, int thickness, CTexture*
 void DrawDashedScreenLine(
   ScreenPoint start, ScreenPoint end, int dashLength, int thickness, CTexture* texture, std::uint32_t color
 ) {
-  const float length = SquareRoot((end.y - start.y) * (end.y - start.y) + (end.x - start.x) * (end.x - start.x));
+  const float length = PointDistance(start, end);
   if (0.0f == length) {
     return;
   }
@@ -89,7 +89,7 @@ void DrawDashedScreenLine(
   float currentY = start.y;
   float nextY = dashY + currentY;
   float nextX = dashX + currentX;
-  float distance = SquareRoot((nextY - start.y) * (nextY - start.y) + (nextX - start.x) * (nextX - start.x));
+  float distance = PointDistance(start, ScreenPoint(nextX, nextY));
   if (!(length > distance)) {
     return;
   }
@@ -107,7 +107,7 @@ void DrawDashedScreenLine(
     currentY = halfDashY + nextY;
     nextX = dashX + currentX;
     nextY = dashY + currentY;
-    distance = SquareRoot((nextY - start.y) * (nextY - start.y) + (nextX - start.x) * (nextX - start.x));
+    distance = PointDistance(start, ScreenPoint(nextX, nextY));
   } while (length > distance);
 }
 
