@@ -2035,7 +2035,7 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
 
       if (this->state.slots[ec].alphaT >= 3) {
         for (int i = 0; i <= 3; ++i) {
-          const float radius = this->state.slots[ec].maxHeight * 4.0f;
+          const float radius = this->state.slots[ec].maxHeight * g_effectIconRadius;
           const float tx = radius * g_cosTable[i * 120];
           const float ry = radius * g_sinTable[i * 120] - 5.0f;
           const float rx = tx * g_cosTable[angle];
