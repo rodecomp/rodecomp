@@ -520,7 +520,7 @@ void CRagEffect::FrostDiver(char type) {
     this->state.lastPrim->state.slots[0].flag1[0] = 0;
   }
   const int angle = ClampedRandom(360);
-  const float distance = static_cast<float>(ClampedRandom(10) + 5) / 10.0f;
+  const float distance = static_cast<float>(ClampedRandom(10) + 5) / g_projectionDepthOffset;
   const float sine = ClientSine(angle);
   const float cosine = ClientCosine(angle);
   vector3d& drift = this->state.lastPrim->state.deltaPos2;
@@ -529,7 +529,7 @@ void CRagEffect::FrostDiver(char type) {
   drift.z = -distance * cosine;
   this->state.lastPrim->state.deltaPos2 += this->state.deltaPos3;
   this->state.lastPrim->state.size = static_cast<float>(ClampedRandom(40) + 60) / 100.0f;
-  this->state.lastPrim->state.heightSize = static_cast<float>(ClampedRandom(30) + 150) / 10.0f;
+  this->state.lastPrim->state.heightSize = static_cast<float>(ClampedRandom(30) + 150) / g_projectionDepthOffset;
   this->state.lastPrim->state.longitude = static_cast<float>(ClampedRandom(360));
   this->state.lastPrim->state.latitude = static_cast<float>(ClampedRandom(30) + 75);
   this->state.lastPrim->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->state.lastPrim->state.latitude)));
