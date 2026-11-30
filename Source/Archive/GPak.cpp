@@ -2077,15 +2077,22 @@ bool GPakEx::Crypter_SUB_XOR_BlockCipher_A<ID, CIPHER, MODE, KEY_OFFSET, IV_OFFS
     XorWithKey16(mask, input, output);
   } else if (input.size() <= PLAIN_SIZE + encryptedSize) {
     XorWithKey16(mask, input.first(PLAIN_SIZE), output.first(PLAIN_SIZE));
-    if (cipher.Process(input.subspan(PLAIN_SIZE), output.subspan(PLAIN_SIZE), true) != output.size() - PLAIN_SIZE) {
+    const std::span<const std::uint8_t> encryptedInput = input.subspan(PLAIN_SIZE);
+    const std::span<std::uint8_t> decryptedOutput = output.subspan(PLAIN_SIZE);
+    const std::size_t expectedSize = decryptedOutput.size();
+    if (expectedSize != cipher.Process(encryptedInput, decryptedOutput, true)) {
       return false;
     }
   } else {
     XorWithKey16(mask, input.first(PLAIN_SIZE), output.first(PLAIN_SIZE));
-    if (cipher.Process(input.subspan(PLAIN_SIZE, encryptedSize), output.subspan(PLAIN_SIZE, BLOCK_SIZE), true) != BLOCK_SIZE) {
+    const std::span<const std::uint8_t> encryptedInput = input.subspan(PLAIN_SIZE, encryptedSize);
+    const std::span<std::uint8_t> decryptedOutput = output.subspan(PLAIN_SIZE, BLOCK_SIZE);
+    if (cipher.Process(encryptedInput, decryptedOutput, true) != BLOCK_SIZE) {
       return false;
     }
-    XorWithKey16(mask, input.subspan(PLAIN_SIZE + encryptedSize), output.subspan(PLAIN_SIZE + BLOCK_SIZE));
+    const std::span<const std::uint8_t> remainingInput = input.subspan(PLAIN_SIZE + encryptedSize);
+    const std::span<std::uint8_t> remainingOutput = output.subspan(PLAIN_SIZE + BLOCK_SIZE);
+    XorWithKey16(mask, remainingInput, remainingOutput);
   }
   return true;
 }
