@@ -159,27 +159,23 @@ void CMagnumBreak::RenderRing(CParticle* ring) {
 // OFFSET: 0x00B49E60
 // FUNCTION: fn_18942
 void CMagnumBreak::OnProcess() {
-  for (std::vector<CParticle*>::iterator it = this->rings.begin(); it != this->rings.end(); ++it) {
-    CParticle* ring = *it;
+  for (std::vector<CParticle*>::iterator it = this->rings.begin(); it != this->rings.end();) {
+    CParticle* ring = *it++;
     this->AdvanceRing(ring);
     ++ring->elapsedFrames;
   }
 
-  for (std::vector<CParticle*>::iterator it = this->waves.begin(); it != this->waves.end(); ++it) {
-    CParticle* wave = *it;
+  for (std::vector<CParticle*>::iterator it = this->waves.begin(); it != this->waves.end();) {
+    CParticle* wave = *it++;
     this->AdvanceWave(wave);
     ++wave->elapsedFrames;
   }
 
-  float step;
   if (this->frame == this->fadeFrame) {
-    step = static_cast<float>(-(this->alpha / (this->effectLifetime - this->frame)));
-    this->fadeStep = step;
-  } else {
-    step = this->fadeStep;
+    this->fadeStep = static_cast<float>(-(this->alpha / (this->effectLifetime - this->frame)));
   }
 
-  this->alpha = static_cast<int>(static_cast<float>(this->alpha) + step);
+  this->alpha = static_cast<int>(static_cast<float>(this->alpha) + this->fadeStep);
   if (static_cast<float>(this->alpha) < 0.0f) {
     this->alpha = 0;
   } else if (this->alpha > 255) {
