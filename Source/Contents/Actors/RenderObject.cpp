@@ -1,4 +1,5 @@
 #include "Contents/Actors/Npc.h"
+#include "Render/Projection/RenderProjection.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -350,7 +351,7 @@ void CRenderObject::ProcessMotion() {
 
   this->render.curMotion = motion % count;
   progress /= static_cast<float>(count);
-  if (progress >= 1.0f) {
+  if (progress >= g_projectionDepthNumerator) {
     this->render.curMotion = count - 1;
     if (progress >= this->render.motionFinishThreshold) {
       this->render.isMotionFinished = true;
@@ -5413,7 +5414,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   const int address = reinterpret_cast<int>(&message);
   if (type == DMG_SPLASH) {
     if (skillId == SC_STARTMARK || skillId == NPC_FATALMENACE) {
-      this->SetAnimationSpeed(static_cast<float>(attackSpeed) / 432.0f * 4.0f);
+      this->SetAnimationSpeed(static_cast<float>(attackSpeed) / 432.0f * g_effectIconRadius);
     }
 
     g_session.PlaySkillEffect(skillId, hitCount, this, static_cast<CGameActor*>(target));
