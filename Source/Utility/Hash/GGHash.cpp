@@ -31,10 +31,12 @@ static const DWORD* FindHash(const DWORD* table, DWORD count, DWORD value) {
 __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* table, DWORD count, DWORD nameHash, DWORD fileHash) {
   while (count != 0) {
     const GGHashEntry* mid = table + (count >> 1);
-    if (nameHash == mid->nameHash && fileHash == mid->fileHash) {
+    const DWORD midNameHash = mid->nameHash;
+    const DWORD midFileHash = mid->fileHash;
+    if (nameHash == midNameHash && fileHash == midFileHash) {
       return mid;
     }
-    if (fileHash >= mid->fileHash && (fileHash > mid->fileHash || nameHash > mid->nameHash)) {
+    if (fileHash >= midFileHash && (fileHash > midFileHash || nameHash > midNameHash)) {
       table = mid + 1;
       --count;
     }
