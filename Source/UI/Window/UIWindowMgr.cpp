@@ -300,6 +300,9 @@ CInstantVar g_modalFrameOptions;
 // GLOBAL: gl_24683
 const int* g_windowCloseValue;
 
+// GLOBAL: gl_28265
+float g_loginSidePanelMaxXScale = 3.5f;
+
 // GLOBAL: gl_24684
 const int* g_savedWindowCloseValue;
 
@@ -2365,7 +2368,7 @@ void UIWindowMgr::DrawLoginOverlay() {
 
       if (g_serviceType != ServiceKorea && static_cast<signed char>(g_startupSecondPhase) > 0 &&
           static_cast<float>(g_mouse.x) > static_cast<float>(quarter) * 2.2f + this->loginSidePanelOffset.x &&
-          static_cast<float>(g_mouse.x) < static_cast<float>(quarter) * 3.5f + this->loginSidePanelOffset.x &&
+          static_cast<float>(g_mouse.x) < static_cast<float>(quarter) * g_loginSidePanelMaxXScale + this->loginSidePanelOffset.x &&
           g_mouse.y > this->loginSidePanelOffset.y && g_mouse.y < this->loginSidePanelOffset.y + third * 3) {
         this->loginDragRegion = 5;
       }
