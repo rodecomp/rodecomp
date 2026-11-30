@@ -26,6 +26,7 @@
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "UI/Shop/UInCash_CallWnd.h"
 #include "UI/Skill/UINewSkillListWnd.h"
+#include "UI/Text/UITextViewer.h"
 
 #include <algorithm>
 
@@ -233,7 +234,7 @@ int UIWindowMgr::ProcessMouse() {
       if (outside && outsideCompanion) {
         suggestions->ShowSuggestions(0);
         if (suggestions->m_chatEdit) {
-          static_cast<UIEditCtrl*>(suggestions->m_chatEdit)->SetText("");
+          suggestions->m_chatEdit->SetText(g_emptyText);
         }
         suggestions->ToggleInput();
       }
@@ -300,7 +301,7 @@ int UIWindowMgr::ProcessMouse() {
     }
 
     if (window) {
-      handled = window->IsTransmitMouseInput() ? 2 : 1;
+      handled = static_cast<int>(window->IsTransmitMouseInput()) + 1;
       int left;
       int top;
       WindowScreenPosition(window, left, top);
