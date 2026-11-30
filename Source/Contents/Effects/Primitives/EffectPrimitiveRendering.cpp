@@ -1372,8 +1372,9 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     return;
   }
 
-  const std::uint32_t color = static_cast<std::uint32_t>(((((alphaB << 8) + static_cast<unsigned char>(red)) << 8) + static_cast<unsigned char>(green)) << 8) +
-                              static_cast<unsigned char>(blue);
+  const std::uint32_t color =
+    (((((static_cast<std::uint32_t>(alphaB) << 8) + static_cast<unsigned char>(red)) << 8) + static_cast<unsigned char>(green)) << 8) +
+    static_cast<unsigned char>(blue);
   float top = static_cast<float>(texPart) / 21.0f;
   if (texPart == 0) {
     top = 0.0f;
@@ -1386,7 +1387,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   vec3 += position;
   vec4 += position;
 
-  alignas(16) RenderVertex vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
+  alignas(16) RenderTriangleVertex vertex;
   this->state.triangles[*rpCnt].sourceBlend = 5;
   this->state.triangles[*rpCnt].destinationBlend = destBlend;
   g_renderer->Project(&vec1.x, wtm.values, vertex);
@@ -1394,13 +1395,13 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   this->state.triangles[*rpCnt].vertices[0].diffuse = color;
   this->state.triangles[*rpCnt].vertices[0].u = 1.0f;
   this->state.triangles[*rpCnt].vertices[0].v = top;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
+  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec2.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[1] = vertex;
   this->state.triangles[*rpCnt].vertices[1].diffuse = color;
   this->state.triangles[*rpCnt].vertices[1].u = 1.0f;
   this->state.triangles[*rpCnt].vertices[1].v = bottom;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
+  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec3.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[2] = vertex;
   this->state.triangles[*rpCnt].vertices[2].diffuse = color;
@@ -1413,21 +1414,21 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     ++*rpCnt;
   }
 
+  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].sourceBlend = 5;
   this->state.triangles[*rpCnt].destinationBlend = destBlend;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&vec4.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[0] = vertex;
   this->state.triangles[*rpCnt].vertices[0].diffuse = color;
   this->state.triangles[*rpCnt].vertices[0].u = 0.0f;
   this->state.triangles[*rpCnt].vertices[0].v = top;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
+  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec3.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[1] = vertex;
   this->state.triangles[*rpCnt].vertices[1].diffuse = color;
   this->state.triangles[*rpCnt].vertices[1].u = 0.0f;
   this->state.triangles[*rpCnt].vertices[1].v = bottom;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
+  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec1.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[2] = vertex;
   this->state.triangles[*rpCnt].vertices[2].diffuse = color;
