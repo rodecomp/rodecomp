@@ -5422,10 +5422,10 @@ void SetPlayerName(std::uint32_t id, std::string name) {
 void CGameMode::PlaceWindowAtActor(UIWindow* window, CRenderObject* actor) {
   const int width = window->geometry.width;
   const int height = window->geometry.height;
-  const bool raised = g_serviceOptions.Get(TT_NAME_ABOVE_HEAD_ON_OFF) != 0;
+  const auto placement = g_serviceOptions.Get(TT_NAME_ABOVE_HEAD_ON_OFF) ? NAME_BALLOON_TOP : NAME_BALLOON_BOTTOM;
   int offsetX = 0;
   int offsetY = 0;
-  switch (actor->render.isCharacter != 0 ? raised : 0) {
+  switch (actor->render.isCharacter ? placement : NAME_BALLOON_BOTTOM) {
   case NAME_BALLOON_BOTTOM:
     offsetX = -(width / 2);
     offsetY = static_cast<int>(static_cast<float>(g_renderer->viewport.height * 20 / 480) * actor->render.distanceScale);
