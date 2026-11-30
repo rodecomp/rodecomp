@@ -7,6 +7,8 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
+#include "UI/Gauges/UIPcGage.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -498,14 +500,14 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
 
   const int segment = particle->columnIndex;
   const int age = particle->elapsedFrames;
-  float height = particle->speedParameter * 0.25f * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
+  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
   if (age <= 90) {
     height *= g_sinTable[age];
   }
   height = (std::max)(height, 0.0f);
 
   const float baseAngle = particle->angle;
-  const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) + baseAngle) % 360;
+  const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset) * segment) + baseAngle) % 360;
   const float tiltCos = g_cosTable[particle->phaseParameter];
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
