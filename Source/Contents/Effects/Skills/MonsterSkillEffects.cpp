@@ -27,6 +27,8 @@
 #include "Render/Textures/Texture.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Contents/Models/ModelAnimation.h"
+#include "Utility/Math/ClientAngles.h"
 #include "Utility/Text/FormatString.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Particles/EZ2STREffectEx.h"
@@ -2228,7 +2230,7 @@ void CNewCloudKillEffect::OnProcess() {
         particle->angle = static_cast<float>(angle);
 
         matrix rotation;
-        rotation.MakeZRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
+        rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * g_piApprox);
         rotation.AppendXRotation(1.570796f);
 
         matrix scale;
@@ -2279,9 +2281,9 @@ void CNewCloudKillEffect::OnProcess() {
         particle->angle = static_cast<float>(angle);
 
         matrix rotation;
-        rotation.MakeZRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
+        rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * g_piApprox);
         rotation.AppendXRotation(
-            g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
+            g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * g_piApprox
         );
 
         matrix scale;
@@ -2337,7 +2339,7 @@ void CNewCloudKillEffect::OnProcess() {
 
     matrix rotation;
     rotation.MakeXRotation(
-        g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
+        g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * g_piApprox
     );
 
     matrix transform;
@@ -2358,9 +2360,9 @@ void CNewCloudKillEffect::OnProcess() {
       scale.SetScale(particle->scale, particle->scale, 1.0f);
 
       matrix rotation;
-      rotation.MakeZRotation(particle->angle / 180.0f * 3.141592f);
+      rotation.MakeZRotation(particle->angle / g_angleDivisor * g_piApprox);
       rotation.AppendXRotation(
-          g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
+          g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * g_piApprox
       );
 
       matrix transform;
@@ -2369,7 +2371,7 @@ void CNewCloudKillEffect::OnProcess() {
 
       matrix yaw;
       yaw.MakeYRotation(
-          g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f
+          g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * g_piApprox
       );
 
       const float offsetX = particle->offsetX;
@@ -2425,7 +2427,7 @@ void CNewCloudKillEffect::OnProcess() {
 
     matrix rotation;
     rotation.MakeXRotation(
-        g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
+        g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * g_piApprox
     );
 
     matrix transform;
