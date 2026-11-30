@@ -95,7 +95,7 @@ bool CEvilLandEffect::IsAlive() {
 
 // OFFSET: 0x006FE880
 // FUNCTION: fn_46239
-__forceinline void CEvilLandEffect::ScrollParticleTexture(CMultiTexParticle* particle) {
+void CEvilLandEffect::ScrollParticleTexture(CMultiTexParticle* particle) {
   if (particle) {
     particle->offsetV += 0.001f;
   }
@@ -105,7 +105,9 @@ __forceinline void CEvilLandEffect::ScrollParticleTexture(CMultiTexParticle* par
 // FUNCTION: fn_06950
 void CEvilLandEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    this->ScrollParticleTexture(*it);
+    if (*it) {
+      (*it)->offsetV = (*it)->offsetV + 0.001f;
+    }
   }
 }
 
