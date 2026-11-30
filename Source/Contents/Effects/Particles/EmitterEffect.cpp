@@ -6,6 +6,7 @@
 #include "Contents/Effects/Particles/Particle.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 
 #include <cstring>
 
@@ -179,7 +180,7 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
 
       if (!this->fixedAlpha) {
         const float value = static_cast<float>(particle->alpha);
-        const float fade = this->timeScale * 255.0f;
+        const float fade = this->timeScale * g_unshadedColorScale;
 
         if (60.0f > particle->life * 60.0f - static_cast<float>(age)) {
           const int faded = static_cast<int>(value - fade);
