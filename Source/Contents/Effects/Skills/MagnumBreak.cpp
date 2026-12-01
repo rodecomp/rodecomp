@@ -215,10 +215,10 @@ void CMagnumBreak::Render() {
 }
 
 // INLINED
-static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
-  result.x = v.x * m[0] + v.y * m[3] + v.z * m[6] + m[9];
-  result.y = v.x * m[1] + v.y * m[4] + v.z * m[7] + m[10];
-  result.z = v.x * m[2] + v.y * m[5] + v.z * m[8] + m[11];
+static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
+  result.x = v.y * m.values[3] + v.x * m.values[0] + v.z * m.values[6] + m.values[9];
+  result.y = v.y * m.values[4] + v.x * m.values[1] + v.z * m.values[7] + m.values[10];
+  result.z = v.y * m.values[5] + v.x * m.values[2] + v.z * m.values[8] + m.values[11];
 }
 
 // OFFSET: 0x00B4A590
@@ -248,22 +248,22 @@ void CMagnumBreak::UpdateWave(CParticle* particle) {
 
   const vector3d offset{0.0f, 0.0f, scale};
   vector3d corner0;
-  vector3d corner2;
   vector3d corner1;
+  vector3d corner2;
   vector3d corner3;
-  MatrixMult(corner0, offset, first.values);
-  MatrixMult(corner2, offset, second.values);
-  MatrixMult(corner1, offset, third.values);
-  MatrixMult(corner3, offset, fourth.values);
+  MatrixMult(corner0, offset, first);
+  MatrixMult(corner2, offset, second);
+  MatrixMult(corner1, offset, third);
+  MatrixMult(corner3, offset, fourth);
   particle->vertices[0].x = corner0.x;
   particle->vertices[0].y = corner0.y;
   particle->vertices[0].z = corner0.z;
-  particle->vertices[2].x = corner2.x;
-  particle->vertices[2].y = corner2.y;
   particle->vertices[1].x = corner1.x;
-  particle->vertices[2].z = corner2.z;
   particle->vertices[1].y = corner1.y;
   particle->vertices[1].z = corner1.z;
+  particle->vertices[2].x = corner2.x;
+  particle->vertices[2].y = corner2.y;
+  particle->vertices[2].z = corner2.z;
   particle->vertices[3].x = corner3.x;
   particle->vertices[3].y = corner3.y;
   particle->vertices[3].z = corner3.z;
