@@ -12,6 +12,8 @@ enum CreationRace : int {
 };
 
 struct UIDescriptRaceText {
+  ~UIDescriptRaceText();
+
   /* 0000 */ int padding_0000;
   /* 0004 */ int padding_0004;
   /* 0008 */ std::string names[5];

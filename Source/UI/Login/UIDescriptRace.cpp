@@ -5,6 +5,11 @@
 #include <windows.h>
 #include <mmsystem.h>
 
+// OFFSET: 0x00871FD0
+// FUNCTION: fn_11112
+UIDescriptRaceText::~UIDescriptRaceText() {
+}
+
 // OFFSET: 0x0086D060
 // FUNCTION: fn_11041
 UIDescriptRace::UIDescriptRace(int race) : m_race(race), m_frameIndex(0) {
