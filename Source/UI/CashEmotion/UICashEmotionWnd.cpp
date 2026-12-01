@@ -2561,16 +2561,16 @@ void UICashEmotionSprBtn::PaintSelected() {
       y += cell->y - baseY - halfHeight;
     }
 
-    const int clipX = x < 0 ? -x : 0;
-    const int clipY = y < 0 ? -y : 0;
+    const int clipX = x >= 0 ? 0 : -x;
+    const int clipY = y >= 0 ? 0 : -y;
     int drawWidth = image->width;
-    if (drawWidth + x > width) {
+    if (width < x + image->width) {
       drawWidth = width - x;
     }
     drawWidth -= clipX;
 
     int drawHeight = image->height;
-    if (drawHeight + y > height) {
+    if (height < y + image->height) {
       drawHeight = height - y;
     }
     drawHeight -= clipY;
