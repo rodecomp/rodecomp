@@ -674,7 +674,7 @@ void UIEquipWnd::Paint() {
     if (this->m_viewOther == 0) {
       if (this->m_page == EQUIPMENT_PAGE_NORMAL) {
         ITEM_INFO dragItem = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
-        if (dragItem.identity[1] != 0) {
+        if (dragItem.identity[1] > 0) {
           this->DrawItemIcon(this->geometry.width / 2 - 25, this->m_contentTop + 44, dragItem, 0);
           this->DrawItemName(this->geometry.width / 2 - 25, this->m_contentTop + 68, 40, &dragItem, 0, 0, 12);
         }
@@ -9880,8 +9880,10 @@ void UIItemCollectionWnd::Paint() {
     int offset = 0;
     if (this->m_item.identified == 1 && this->m_optionCount > 0) {
       for (std::map<int, std::list<std::string>>::iterator card = this->m_cardTexts.begin(); card != this->m_cardTexts.end(); card++) {
-        const char* box = this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\sysbox_" : "유저인터페이스\\basic_interface\\sysbox_comparison_";
-        this->DrawSkinBox(box, 0, bottom + offset, this->geometry.width, static_cast<int>(card->second.size()) * 15 + 14, true);
+        this->DrawSkinBox(
+          this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\sysbox_" : "유저인터페이스\\basic_interface\\sysbox_comparison_",
+          0, bottom + offset, this->geometry.width, static_cast<int>(card->second.size()) * 15 + 14, true
+        );
         offset += 8;
         for (std::list<std::string>::iterator line = card->second.begin();;) {
           if (*line == LookupMessage(MSI_NEW_RANDOM_OPTION)) {
