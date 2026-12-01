@@ -801,7 +801,7 @@ __declspec(noinline) void UICashEmotionListChildWnd_UnPurchased::Refresh(const c
     int height;
     auto it = std::find_if(unused.begin(), unused.end(), [packId](UICashEmotionPack_Unpurchase* item) { return item->packId == packId; });
     if (it != unused.end() && (pack = *it) != nullptr) {
-      unused.remove(pack);
+      unused.remove(*it);
       height = pack->geometry.height;
     } else {
       pack = new (std::nothrow) UICashEmotionPack_Unpurchase();
