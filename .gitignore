@@ -6,3 +6,5 @@ tmp/
 scripts/data
 scripts/exe/__pycache__/
 scripts/exe/patches/__pycache__/
+scripts/exe/third_party/__pycache__/
+scripts/exe/third_party/ordlookup/__pycache__/

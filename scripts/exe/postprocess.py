@@ -29,7 +29,9 @@ import struct
 import sys
 from pathlib import Path
 
-import pefile
+# Vendored (third_party/README.md): the build needs nothing but Python.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "third_party"))
+import pefile  # noqa: E402
 
 
 sys.modules.setdefault("postprocess", sys.modules[__name__])  # patches import this module, also when run as a script
