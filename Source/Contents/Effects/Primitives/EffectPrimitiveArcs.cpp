@@ -693,7 +693,6 @@ void CEffectPrim::RenderFanWedge(matrix& wtm) {
 
     const int angle = this->state.slots[ec].riseAngle;
     const float dist = this->state.slots[ec].distance;
-    const float base = this->state.slots[ec].height[0];
     int leftAngle = angle - 7;
     if (leftAngle < 0) {
       leftAngle += 360;
@@ -708,18 +707,18 @@ void CEffectPrim::RenderFanWedge(matrix& wtm) {
     }
     const float leftSpread = dist * g_cosTable[leftAngle];
     left.z = dist * g_sinTable[leftAngle];
-    const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
     const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
-    left.y = leftSpread * rotSin + base;
+    const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
+    left.y = leftSpread * rotSin + this->state.slots[ec].height[0];
     left.x = leftSpread * rotCos;
     const float rightSpread = dist * g_cosTable[rightAngle];
     right.z = dist * g_sinTable[rightAngle];
     right.x = rightSpread * rotCos;
-    right.y = rightSpread * rotSin + base;
+    right.y = rightSpread * rotSin + this->state.slots[ec].height[0];
     const float backSpread = 7.0f * g_cosTable[backAngle];
     back.z = 7.0f * g_sinTable[backAngle];
     back.x = backSpread * rotCos;
-    back.y = backSpread * rotSin + base;
+    back.y = backSpread * rotSin + this->state.slots[ec].height[0];
     int tipAngle = angle - 90;
     if (tipAngle < 0) {
       tipAngle += 360;
@@ -727,7 +726,7 @@ void CEffectPrim::RenderFanWedge(matrix& wtm) {
     const float tipSpread = 7.0f * g_cosTable[tipAngle];
     tip.z = 7.0f * g_sinTable[tipAngle];
     tip.x = tipSpread * rotCos;
-    tip.y = tipSpread * rotSin + base;
+    tip.y = tipSpread * rotSin + this->state.slots[ec].height[0];
 
     this->RenderTeiRect(
       &rpCnt, this->state.slots[ec].alphaB, tip, left, right, back, wtm, 0, static_cast<unsigned char>(this->state.slots[ec].height[1]), 0, 105,
@@ -1365,9 +1364,9 @@ __declspec(safebuffers) void CEffectPrim::RenderPillarSquares(matrix& wtm) {
 
     const float cosA = g_cosTable[angle];
     const float sinA = g_sinTable[angle];
-    this->state.slots[ec].vecTPre.y = height;
-    this->state.slots[ec].vecTPre.z = sinA * height + cosA * 0.0f;
     this->state.slots[ec].vecTPre.x = cosA * height - sinA * 0.0f;
+    this->state.slots[ec].vecTPre.z = sinA * height + cosA * 0.0f;
+    this->state.slots[ec].vecTPre.y = height;
     const float cosB = g_cosTable[opposite];
     const float sinB = g_sinTable[opposite];
     this->state.slots[ec].vecTNow.y = height;
