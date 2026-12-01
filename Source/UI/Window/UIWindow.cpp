@@ -897,24 +897,18 @@ bool UIWindow::CalculateUIPosNearSide(UIWindow* anchor) {
     return false;
   }
 
-  const auto screenPosition = [](const UIWindow* window, int bounds[4]) {
-    int x = window->geometry.x;
-    int y = window->geometry.y;
+  const auto screenPosition = [](const UIWindow* window) {
+    POINT position{window->geometry.x, window->geometry.y};
     for (const UIWindow* parent = window->parent; parent; parent = parent->parent) {
-      x += parent->geometry.x;
-      y += parent->geometry.y;
+      position.x += parent->geometry.x;
+      position.y += parent->geometry.y;
     }
-    bounds[0] = x;
-    bounds[1] = y;
+    return position;
   };
-  int windowBounds[4];
-  int anchorBounds[4];
-  screenPosition(this, windowBounds);
-  screenPosition(anchor, anchorBounds);
-  anchorBounds[2] = anchorBounds[0] + anchor->geometry.width;
-  windowBounds[2] = windowBounds[0] + this->geometry.width;
-  windowBounds[3] = windowBounds[1] + this->geometry.height;
-  anchorBounds[3] = anchorBounds[1] + anchor->geometry.height;
+  const POINT windowPos = screenPosition(this);
+  const POINT anchorPos = screenPosition(anchor);
+  int windowBounds[4] = {windowPos.x, windowPos.y, this->geometry.width + windowPos.x, this->geometry.height + windowPos.y};
+  int anchorBounds[4] = {anchorPos.x, anchorPos.y, anchor->geometry.width + anchorPos.x, anchor->geometry.height + anchorPos.y};
   if (!WindowBoundsOverlap(windowBounds, anchorBounds)) {
     return false;
   }
