@@ -3642,18 +3642,16 @@ void CUIRegisterMgr::Load() {
     if (script.Execute(data.c_str(), data.size()) && script.Load(g_uiInfoScriptPath, true, false)) {
       for (const auto& entry : this->entries) {
         bool available = false;
-        int x = 0;
-        int y = 0;
-        script.Call("GetWindowPos", "d>bdd", entry.first, &available, &x, &y);
+        POINT position{};
+        script.Call("GetWindowPos", "d>bdd", entry.first, &available, &position.x, &position.y);
         if (available) {
-          this->windowPositions[entry.first] = POINT{x, y};
+          this->windowPositions[entry.first] = position;
         }
 
-        int width = 0;
-        int height = 0;
-        script.Call("GetWindowSize", "d>bdd", entry.first, &available, &width, &height);
+        SIZE size{};
+        script.Call("GetWindowSize", "d>bdd", entry.first, &available, &size.cx, &size.cy);
         if (available) {
-          this->windowSizes[entry.first] = SIZE{width, height};
+          this->windowSizes[entry.first] = size;
         }
       }
     }
