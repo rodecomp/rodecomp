@@ -3168,7 +3168,7 @@ CEZ2STRParticle* CServantWeaponNewEffect::CreateShot(float angle, int skill) {
 
 // INLINED
 static __forceinline bool IsServantEmitterAlive(CEZ2STRParticle* emitter) {
-  if (emitter->life == 0.0f) {
+  if (0.0f == emitter->life) {
     return true;
   }
 
