@@ -438,12 +438,7 @@ bool CSpriteEffect::IsAlive() {
 
 // INLINED
 static void SetOffsetPosition(vector3d& position, const float* origin, const vector3d& offset) {
-  const float x = origin[0] + offset.x;
-  const float y = origin[1] + offset.y;
-  const float z = origin[2] + offset.z;
-  position.x = x;
-  position.y = y;
-  position.z = z;
+  position = vector3d{origin[0] + offset.x, origin[1] + offset.y, origin[2] + offset.z};
 }
 
 // OFFSET: 0x00B79780
