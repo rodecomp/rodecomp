@@ -527,18 +527,18 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
       vector3d start;
       vector3d end;
       const float depth = -this->state.slots[layer].distance;
-      start.x = g_cosTable[this->state.slots[layer].riseAngle] * radius1 + jitterX[i];
-      start.y = depth * g_sinTable[static_cast<short>(height1)] * this->state.slots[layer].vecTNow.x + (jitterY[i] - 2.0f);
       start.z = g_sinTable[this->state.slots[layer].riseAngle] * radius1 + jitterZ[i];
+      start.y = depth * g_sinTable[static_cast<short>(height1)] * this->state.slots[layer].vecTNow.x + (jitterY[i] - 2.0f);
+      start.x = g_cosTable[this->state.slots[layer].riseAngle] * radius1 + jitterX[i];
       float height2 = this->state.slots[layer].height[i + 1];
       float radius2 = 0.0f;
       if (height2 > 0.0f) {
         radius2 += height2 / 90.0f * this->state.slots[layer].distance;
       }
+      short facing = static_cast<short>(height2);
       end.x = g_cosTable[this->state.slots[layer].riseAngle] * radius2 + jitterX[i + 1];
       end.z = g_sinTable[this->state.slots[layer].riseAngle] * radius2 + jitterZ[i + 1];
-      end.y = depth * g_sinTable[static_cast<short>(height2)] * this->state.slots[layer].vecTNow.x + (jitterY[i + 1] - 2.0f);
-      short facing = static_cast<short>(height2);
+      end.y = depth * g_sinTable[facing] * this->state.slots[layer].vecTNow.x + (jitterY[i + 1] - 2.0f);
       this->Get_Angle(start.x - end.x, start.z - end.z, &facing);
       start += this->state.slots[layer].vecBNow;
       end += this->state.slots[layer].vecBNow;
