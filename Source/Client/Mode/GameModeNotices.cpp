@@ -5387,8 +5387,7 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
     return;
   }
 
-  RodexMail& mail = found->second;
-  if (!mail.isRead) {
+  if (!found->second.isRead) {
     --g_rodexMailStore->unreadCount;
     if (g_rodexMailStore->unreadCount == 0) {
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
@@ -5397,30 +5396,33 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
     }
   }
 
-  mail.body.insert(mail.body.end() - mail.body.begin(), text, textLength);
-  mail.hasItem = itemCount;
-  mail.zeny = zeny;
-  mail.isRead = 1;
+  found->second.body.insert(found->second.body.end() - found->second.body.begin(), text, textLength);
+  found->second.hasItem = itemCount;
+  found->second.zeny = zeny;
+  found->second.isRead = 1;
 
   for (long long i = 0; i < packet->itemCount; ++i) {
-    memcpy_s(&mail.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
+    memcpy_s(&found->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
 
     ITEM_INFO item;
-    item.identity[0] = mail.attachments.items[i].type;
-    item.identity[2] = mail.attachments.items[i].expireTime;
-    item.quantity = mail.attachments.items[i].quantity;
-    std::memcpy(item.cards, mail.attachments.items[i].cards, sizeof(mail.attachments.items[i].cards));
-    item.SetItemId(mail.attachments.items[i].itemId);
-    item.identified = mail.attachments.items[i].identified;
-    item.damaged = mail.attachments.items[i].damaged;
-    item.refiningLevel = mail.attachments.items[i].refine;
-    item.bindOnEquip = mail.attachments.items[i].wearState;
-    item.sprite = mail.attachments.items[i].bindType;
-    item.optionCount = CountItemSlotOptions(mail.attachments.items[i].options);
+    item.identity[0] = found->second.attachments.items[i].type;
+    item.identity[2] = found->second.attachments.items[i].expireTime;
+    item.quantity = found->second.attachments.items[i].quantity;
+    item.cards[0] = found->second.attachments.items[i].cards[0];
+    item.cards[1] = found->second.attachments.items[i].cards[1];
+    item.cards[2] = found->second.attachments.items[i].cards[2];
+    item.cards[3] = found->second.attachments.items[i].cards[3];
+    item.SetItemId(found->second.attachments.items[i].itemId);
+    item.identified = found->second.attachments.items[i].identified;
+    item.damaged = found->second.attachments.items[i].damaged;
+    item.refiningLevel = found->second.attachments.items[i].refine;
+    item.bindOnEquip = found->second.attachments.items[i].wearState;
+    item.sprite = found->second.attachments.items[i].bindType;
+    item.optionCount = CountItemSlotOptions(found->second.attachments.items[i].options);
     for (long long option = 0; option < item.optionCount; ++option) {
-      item.options[option] = mail.attachments.items[i].options[option];
+      item.options[option] = found->second.attachments.items[i].options[option];
     }
-    item.grade = mail.attachments.items[i].grade;
+    item.grade = found->second.attachments.items[i].grade;
     g_session.AddItemToFreeSlot(item);
   }
 
