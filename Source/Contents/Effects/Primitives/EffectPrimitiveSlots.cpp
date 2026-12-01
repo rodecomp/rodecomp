@@ -1775,7 +1775,7 @@ void CEffectPrim::PrimFallingPetals2() {
       continue;
     }
 
-    const std::int16_t angle = slot.fullDisplayAngle;
+    const std::int16_t angle = this->state.slots[index].fullDisplayAngle;
     const float scale = static_cast<float>(slot.riseAngle) / 10.0f;
     DriftSlotAngles(slot, 8);
 
@@ -1784,7 +1784,7 @@ void CEffectPrim::PrimFallingPetals2() {
       slot.vecBPre.z = g_sinTable[static_cast<int>(slot.height[2])] * 0.01f + slot.vecBPre.z;
 
       if (slot.vecBPre.y < scale * -8.0f) {
-        RespawnRotatedPoint(slot.vecBPre, scale, slot.flag1[12] != 0, angle);
+        RespawnRotatedPoint(this->state.slots[index].vecBPre, scale, slot.flag1[12] != 0, angle);
       }
     }
 
@@ -1795,7 +1795,7 @@ void CEffectPrim::PrimFallingPetals2() {
       slot.vecBNow.z -= g_sinTable[static_cast<int>(slot.height[6])] * 0.01f;
 
       if (slot.vecBNow.y < scale * -8.0f) {
-        RespawnRotatedPoint(slot.vecBNow, scale, false, angle);
+        RespawnRotatedPoint(this->state.slots[index].vecBNow, scale, false, angle);
       }
     }
 
@@ -1806,7 +1806,7 @@ void CEffectPrim::PrimFallingPetals2() {
       slot.vecTPre.z -= g_sinTable[static_cast<int>(slot.height[10])] * 0.01f;
 
       if (slot.vecTPre.y < scale * -8.0f) {
-        RespawnRotatedPoint(slot.vecTPre, scale, false, angle);
+        RespawnRotatedPoint(this->state.slots[index].vecTPre, scale, false, angle);
       }
     }
 
@@ -1817,7 +1817,7 @@ void CEffectPrim::PrimFallingPetals2() {
       slot.vecTNow.z = g_sinTable[static_cast<int>(slot.height[14])] * 0.01f + slot.vecTNow.z;
 
       if (slot.vecTNow.y < scale * -8.0f) {
-        RespawnRotatedPoint(slot.vecTNow, scale, false, angle);
+        RespawnRotatedPoint(this->state.slots[index].vecTNow, scale, false, angle);
       }
     }
 
