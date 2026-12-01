@@ -709,7 +709,7 @@ void UITagListBox::AppendTaggedLines(std::string text, std::vector<STagInfoV2>& 
 
 // OFFSET: 0x009BB7A0
 // FUNCTION: fn_45779
-__forceinline std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineCount) {
+std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineCount) {
   std::pair<unsigned int, int> position;
   position.second = 0;
   position.first = 0;
@@ -721,9 +721,32 @@ __forceinline std::pair<unsigned int, int> UITagListBox::FindTagPosition(int off
     bytes += length;
     if (bytes > offset) {
       const int prefixLength = length - bytes + offset;
-      const std::string stripped = StripColorTokens(std::string_view(text[index].c_str(), prefixLength));
+      const std::string* const volatile& line = text;
+      const std::string stripped = StripColorTokens(std::string_view(line[index].c_str(), prefixLength));
       position.first = index;
       position.second = this->TextWidth(stripped.substr(0, prefixLength).c_str(), 0, 0, 12, 0, 0) + 2;
+      break;
+    }
+  }
+  return position;
+}
+
+// INLINED
+static __forceinline std::pair<unsigned int, int> FindTagPositionInlined(UITagListBox* self, int offset, int lineCount) {
+  std::pair<unsigned int, int> position;
+  position.second = 0;
+  position.first = 0;
+  const std::string* text = self->lines.data();
+  const unsigned int count = static_cast<unsigned int>(self->lines.size());
+  int bytes = 0;
+  for (unsigned int index = count - lineCount; index < count; ++index) {
+    const int length = static_cast<int>(text[index].size());
+    bytes += length;
+    if (bytes > offset) {
+      const int prefixLength = length - bytes + offset;
+      const std::string stripped = StripColorTokens(std::string_view(text[index].c_str(), prefixLength));
+      position.first = index;
+      position.second = self->TextWidth(stripped.substr(0, prefixLength).c_str(), 0, 0, 12, 0, 0) + 2;
       break;
     }
   }
@@ -792,7 +815,7 @@ void UITagListBox::AddTagButton(STagInfoV2 tag, int lineCount) {
     }
   }
 
-  const auto position = this->FindTagPosition(tag.startOffset, lineCount);
+  const auto position = FindTagPositionInlined(this, tag.startOffset, lineCount);
   button->m_value = position.first;
   button->Move(position.second, -100);
   this->AddChild(button);
