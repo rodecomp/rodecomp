@@ -22,9 +22,6 @@
 
 #include <cstring>
 
-// GLOBAL: gl_24540
-const float spriteShadowDepthEpsilon = 0.00001f;
-
 // INLINED
 static __forceinline float ToRadians(float degrees) {
   return (degrees / 180.0f) * 3.141592f;
@@ -291,7 +288,7 @@ void CSpriteParticle::Draw(char mode) {
       }
     }
 
-    const float depthOffset = static_cast<float>(i) * spriteShadowDepthEpsilon + this->depthOffset;
+    const float depthOffset = static_cast<float>(i) * 0.00001f + this->depthOffset;
     if (0.0f != depthOffset) {
       for (int v = 0; v < 4; ++v) {
         primitive->vertices[v].rhw += depthOffset;
