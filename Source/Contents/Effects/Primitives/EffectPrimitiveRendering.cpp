@@ -1966,8 +1966,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
 
       vector3d vecB;
       vecB.y = -this->state.slots[ec].distance * g_sinTable[static_cast<std::int16_t>(this->state.slots[ec].height[j + 1])] * this->state.slots[ec].vecTNow.x;
-      vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
       vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
+      vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
 
       std::int16_t angle;
       {
@@ -3587,10 +3587,10 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
 // OFFSET: 0x00BD4E40
 // FUNCTION: fn_19881
 __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
-  ZeroVector3d vec2;
   ZeroVector3d vec1;
-  ZeroVector3d vec4;
+  ZeroVector3d vec2;
   ZeroVector3d vec3;
+  ZeroVector3d vec4;
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
@@ -3669,8 +3669,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
 
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-    int trail = 0;
-    for (int i = 0; i < 10; i += 2) {
+    for (int i = 0, trail = 0; i < 10; i += 2, ++trail) {
       const vector3d position{this->render.position.x, this->render.position.y, this->render.position.z};
       const float deltaX = slot.vecBNow.x - position.x;
       const float deltaZ = slot.vecBNow.z - position.z;
@@ -3679,10 +3678,10 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       const float along = std::max(
         length / static_cast<float>(this->state.slots[0].flag1[5]) * static_cast<float>(slot.process) - static_cast<float>(i), 0.0f);
       const vector3d base{along * g_cosTable[slot.riseAngle] + position.x, position.y - g_fireflyModeTwelve + 0.0f, along * g_sinTable[slot.riseAngle] + position.z};
-      const vector3d p2 = Sum(base, vec2);
       const vector3d p1 = Sum(base, vec1);
-      const vector3d p4 = Sum(base, vec4);
+      const vector3d p2 = Sum(base, vec2);
       const vector3d p3 = Sum(base, vec3);
+      const vector3d p4 = Sum(base, vec4);
 
       if (trail > 0) {
         alpha = static_cast<short>(alpha + 20 * (-5 - trail));
@@ -3705,8 +3704,6 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, alpha, p2, p1, p4, p3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 85, 85, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       }
-
-      ++trail;
     }
   }
 }
