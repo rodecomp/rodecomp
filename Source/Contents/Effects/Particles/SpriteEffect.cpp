@@ -441,6 +441,12 @@ static void SetOffsetPosition(vector3d& position, const float* origin, const vec
   position = vector3d{origin[0] + offset.x, origin[1] + offset.y, origin[2] + offset.z};
 }
 
+// GLOBAL: gl_28281
+const volatile float g_spritePoenitentiaLift = 17.0f;
+
+// GLOBAL: gl_28280
+const volatile float g_spritePoenitentiaDoramLift = 13.7f;
+
 // OFFSET: 0x00B79780
 // FUNCTION: fn_19200
 void CSpriteEffect::OnProcess() {
@@ -545,7 +551,7 @@ void CSpriteEffect::OnProcess() {
       }
 
       const float height = actor->GetNameOffset();
-      const float lift = g_session.IsDoramJob(actor->GetEffectiveJob(-1)) ? height + 13.7f : height + 17.0f;
+      const float lift = g_session.IsDoramJob(actor->GetEffectiveJob(-1)) ? height + g_spritePoenitentiaDoramLift : height + g_spritePoenitentiaLift;
       const vector3d offset = {0.0f, -lift, 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
