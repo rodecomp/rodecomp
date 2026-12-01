@@ -1478,30 +1478,33 @@ int CCreateLineInfo::ParseItemImage(int index) {
 int CCreateLineInfo::ParseItemName(int index) {
   const std::string keyword = "^nItemID^";
 
-  if (index == static_cast<int>(this->m_text.find(keyword, index))) {
-    std::string digits;
-    for (long long position = static_cast<unsigned int>(index) + 9u; position < this->m_text.size(); ++position) {
-      const char ch = this->m_text.at(static_cast<std::size_t>(position));
-      if (!IsValidIdentChar(ch)) {
-        break;
-      }
-      digits.push_back(ch);
-    }
-
-    if (!digits.empty()) {
-      ITEM_INFO item;
-      item.SetItemId(std::atoi(digits.c_str()));
-      char name[260];
-      std::memset(name, 0, sizeof(name));
-      int capacity = sizeof(name);
-      item.GetIdDisplayName(name, capacity, 0);
-      this->AddSegment(LINE_SEGMENT_TEXT);
-      this->AppendText(std::string(name));
-      index += static_cast<int>(digits.size()) + 9;
-      this->m_newSegment = true;
-    }
+  if (index != static_cast<int>(this->m_text.find(keyword, index))) {
+    return index;
   }
 
+  std::string digits;
+  for (long long position = index + keyword.size(); position < this->m_text.size(); ++position) {
+    const char ch = this->m_text.at(static_cast<std::size_t>(position));
+    if (!IsValidIdentChar(ch)) {
+      break;
+    }
+    digits.push_back(ch);
+  }
+
+  if (digits.empty()) {
+    return index;
+  }
+
+  ITEM_INFO item;
+  item.SetItemId(std::atoi(digits.c_str()));
+  char name[260];
+  std::memset(name, 0, sizeof(name));
+  int capacity = sizeof(name);
+  item.GetIdDisplayName(name, capacity, 0);
+  this->AddSegment(LINE_SEGMENT_TEXT);
+  this->AppendText(std::string(name));
+  index += static_cast<int>(digits.size() + keyword.size());
+  this->m_newSegment = true;
   return index;
 }
 
