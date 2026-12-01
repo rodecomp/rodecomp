@@ -4328,7 +4328,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     }
   }
 
-  if (static_cast<int>(g_modalFrameOptions.Get(5)) > 0) {
+  if (static_cast<int>(g_session.m_options.Get(5)) > 0) {
     return false;
   }
 
@@ -4417,6 +4417,11 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
       } else if (!g_windowMgr.CloseWindow(WID_GUILDHELPERWND)) {
         g_windowMgr.EnsureWindow(WID_GUILDHELPERWND);
       }
+    }
+    break;
+  case HK_CLANWND_ONOFF + 100:
+    if (this->basicInfoWnd && !g_windowMgr.CloseWindow(WID_CLANINFOMANAGEWND)) {
+      g_windowMgr.EnsureWindow(WID_CLANINFOMANAGEWND);
     }
     break;
   case HK_EMOTIONWND_ONOFF + 100:
@@ -4546,6 +4551,9 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
       g_windowMgr.EnsureWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
     }
     break;
+  case HK_GROUND_CURSOR_ONOFF + 100:
+    g_session.m_showEffects = 1 - g_session.m_showEffects;
+    break;
   case HK_CHATMODE_ONOFF + 100:
     if (this->basicInfoWnd && this->chatModeChanged && this->chatWnd && (this->IsHoverOnWindow01C8Button() || this->hoverWindow == nullptr)) {
       this->chatWnd->ToggleInput();
@@ -4558,9 +4566,6 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     if (UIWindow* window = this->LookupWindow(WID_MENUICONWND)) {
       window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
-    break;
-  case HK_GROUND_CURSOR_ONOFF + 100:
-    g_session.m_showEffects = 1 - g_session.m_showEffects;
     break;
   case HK_CASHSHOPWND + 100:
     if (this->basicInfoWnd) {
@@ -4604,11 +4609,6 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
       g_windowMgr.modal->SendMsg(nullptr, UM_COMMAND, ID_BASE, 0, 0, 0);
     } else {
       g_windowMgr.EnsureWindow(WID_NAVIGATIONV4WND);
-    }
-    break;
-  case HK_CLANWND_ONOFF + 100:
-    if (this->basicInfoWnd && !g_windowMgr.CloseWindow(WID_CLANINFOMANAGEWND)) {
-      g_windowMgr.EnsureWindow(WID_CLANINFOMANAGEWND);
     }
     break;
 
