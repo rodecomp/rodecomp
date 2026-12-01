@@ -44,6 +44,7 @@
 #include "Contents/Actors/MousePointer.h"
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Skills/ClientSkills.h"
@@ -7055,7 +7056,7 @@ void CGameMode::ReceiveUiDragMessage(const unsigned char* message) {
     this->isDragAllowed = 0;
   } else if (this->isDragAllowed == 1 && g_windowMgr.itemDropCntWnd != nullptr) {
     if (drag.type != TYPE_CARD) {
-      const ITEM_DESC description = FindItemDescription(std::atoi(drag.name.c_str()));
+      const ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(std::atoi(drag.name.c_str())));
       g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETTEXT, 0, reinterpret_cast<std::intptr_t>(description.identifiedName), 0, 0);
     } else {
       const ItemCardName card = FindItemCardName(std::atoi(drag.name.c_str()));
@@ -7077,35 +7078,37 @@ std::vector<unsigned char> CGameMode::SaveGroundItems() {
   }
 
   for (auto it = this->scene->items.begin(); it != this->scene->items.end(); ++it) {
-    CItem* item = static_cast<CItem*>(*it);
+    CItem* item = *it;
     ItemEntryPacket packet;
     packet.packetType = ID_ZC_ITEM_ENTRY;
     packet.aid = item->itemAid;
     packet.itemId = item->itemId;
     packet.identified = item->identified;
 
-    int column;
-    int row;
-    int subColumn;
-    int subRow;
-    const float x = item->render.position.x;
-    const float z = item->render.position.z;
-    this->WorldSubcell(x, z, column, row, subColumn, subRow);
-    packet.x = static_cast<std::int16_t>(column);
-    packet.y = static_cast<std::int16_t>(row);
-    packet.subX = static_cast<unsigned char>(subColumn);
-    packet.subY = static_cast<unsigned char>(subRow);
+    {
+      int column;
+      int row;
+      int subColumn;
+      int subRow;
+      const float x = item->render.position.x;
+      const float z = item->render.position.z;
+      this->WorldSubcell(x, z, column, row, subColumn, subRow);
+      packet.x = static_cast<std::int16_t>(column);
+      packet.y = static_cast<std::int16_t>(row);
+      packet.subX = static_cast<unsigned char>(subColumn);
+      packet.subY = static_cast<unsigned char>(subRow);
+    }
 
     const int length = static_cast<int>(item->name.size());
     std::size_t digits = 0;
     for (int index = length - 4; index >= 0; --index) {
-      if (static_cast<CItem*>(*it)->name[index] == ' ') {
+      if ((*it)->name[index] == ' ') {
         break;
       }
       ++digits;
     }
     char text[6] = {};
-    std::memcpy(text, static_cast<CItem*>(*it)->name.c_str() + (length - 3) - digits, digits);
+    std::memcpy(text, (*it)->name.c_str() + (length - 3) - digits, digits);
     packet.count = static_cast<std::int16_t>(std::atoi(text));
 
     const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_GROUND_ITEMS_FALL_ENTRY, packet);
