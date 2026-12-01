@@ -4703,111 +4703,129 @@ bool CEffectPrim::PrimFieldFireflies() {
   this->render.position.z = this->state.master->render.position.z;
 
   for (int index = 0; index < 4; ++index) {
-    EffectPrimitiveSlot& slot = this->state.slots[index];
-
-    if (slot.life != 1) {
+    if (this->state.slots[index].life != 1) {
       continue;
     }
 
-    const float mode = slot.height[7];
-    if (mode < static_cast<float>(FIELD_FIREFLY_MAP_CLOUD)) {
-      ++slot.process;
-      if (slot.flag1[2] == FIELD_PANEL_ANIMATED_WHITE && slot.process % 14 == 0) {
-        ++slot.flag1[0];
-        if (slot.flag1[0] > 5) {
-          slot.flag1[0] = 0;
+    if (this->state.slots[index].height[7] < static_cast<float>(FIELD_FIREFLY_MAP_CLOUD)) {
+      ++this->state.slots[index].process;
+      if (this->state.slots[index].flag1[2] == FIELD_PANEL_ANIMATED_WHITE && this->state.slots[index].process % 14 == 0) {
+        ++this->state.slots[index].flag1[0];
+        if (this->state.slots[index].flag1[0] > 5) {
+          this->state.slots[index].flag1[0] = 0;
         }
       }
 
-      if (mode == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
-        if (slot.process < 80 && this->render.position.y < slot.height[6]) {
-          slot.alphaB += 2;
+      if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
+        if (this->state.slots[index].process < 80 && this->render.position.y < this->state.slots[index].height[6]) {
+          this->state.slots[index].alphaB += 2;
         }
-      } else if (mode == g_effectIconOuterRadius) {
-        if (slot.process < 80) {
-          slot.alphaB += 2;
+      } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD)) {
+        if (this->state.slots[index].process < 80) {
+          this->state.slots[index].alphaB += 2;
         }
-      } else if (mode == g_masterReachDistance) {
-        if (slot.process < 170) {
-          ++slot.alphaB;
+      } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
+        if (this->state.slots[index].process < 170) {
+          ++this->state.slots[index].alphaB;
         }
-      } else if (mode == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
-        if (slot.process < 80) {
-          slot.alphaB += 2;
+      } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+        if (this->state.slots[index].process < 80) {
+          this->state.slots[index].alphaB += 2;
         }
-      } else if (mode == static_cast<float>(FIELD_FIREFLY_DARK_RED_CLOUD) || mode == static_cast<float>(FIELD_FIREFLY_BLACK_CLOUD) ||
-                 mode == static_cast<float>(FIELD_FIREFLY_PALE_RED_CLOUD) || mode == static_cast<float>(FIELD_FIREFLY_INDIGO_CLOUD)) {
-        if (slot.process < 70) {
-          ++slot.alphaB;
+      } else if (static_cast<float>(FIELD_FIREFLY_DARK_RED_CLOUD) == this->state.slots[index].height[7] || static_cast<float>(FIELD_FIREFLY_BLACK_CLOUD) == this->state.slots[index].height[7] ||
+                 static_cast<float>(FIELD_FIREFLY_PALE_RED_CLOUD) == this->state.slots[index].height[7] || static_cast<float>(FIELD_FIREFLY_INDIGO_CLOUD) == this->state.slots[index].height[7]) {
+        if (this->state.slots[index].process < 70) {
+          ++this->state.slots[index].alphaB;
         }
-      } else if (slot.process < 80) {
-        slot.alphaB += 3;
+      } else if (this->state.slots[index].process < 80) {
+        this->state.slots[index].alphaB += 3;
       }
 
-      if (slot.process > slot.rotStart && --slot.alphaB <= 0) {
-        slot.process = 0;
-        slot.alphaB = 0;
+      if (this->state.slots[index].process > this->state.slots[index].rotStart && --this->state.slots[index].alphaB <= 0) {
+        this->state.slots[index].process = 0;
+        this->state.slots[index].alphaB = 0;
 
-        const float respawn = slot.height[7];
-        if (respawn == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
-          if (this->render.position.y > slot.height[6]) {
-            slot.process = 300;
+        vector3d& offset = this->state.slots[index].vecBNow;
+        if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
+          if (this->render.position.y > this->state.slots[index].height[6]) {
+            this->state.slots[index].process = 300;
           }
-          slot.vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-          slot.vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
-        } else if (respawn == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD) || respawn == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
-          slot.vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-          slot.vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
-        } else if (respawn == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
-          slot.vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-          slot.vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
+          this->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
+          this->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
+        } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD) || this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+          offset.x = static_cast<float>(ClampedRandom(300) - 150);
+          offset.z = static_cast<float>(ClampedRandom(300) - 150);
+        } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
+          offset.x = static_cast<float>(ClampedRandom(300) - 150);
+          offset.z = static_cast<float>(ClampedRandom(300) - 150);
           const C3dAttr* grid = g_modeMgr.GetGameMode()->scene->terrain;
           const int sink = ClampedRandom(5);
-          slot.vecBNow.y = grid->Height(this->render.position.x + slot.vecBNow.x, this->render.position.z + slot.vecBNow.z) - g_fireflyGroundOffset - static_cast<float>(sink);
+          offset.y = grid->Height(this->render.position.x + offset.x, this->render.position.z + offset.z) - 20.0f - static_cast<float>(sink);
         } else {
-          slot.vecBNow.x = static_cast<float>(ClampedRandom(200) + 25);
-          slot.vecBNow.z = static_cast<float>(ClampedRandom(200) + 25);
+          offset.x = static_cast<float>(ClampedRandom(200) + 25);
+          offset.z = static_cast<float>(ClampedRandom(200) + 25);
           if (g_modeMgr.GetGameMode()->MapName() == "ecl_fild01.rsw") {
-            slot.vecBNow.x = static_cast<float>(ClampedRandom(400) + 25);
-            slot.vecBNow.z = static_cast<float>(ClampedRandom(400) + 25);
+            offset.x = static_cast<float>(ClampedRandom(400) + 25);
+            offset.z = static_cast<float>(ClampedRandom(400) + 25);
           }
           if (ClampedRandom(2) == 0) {
-            slot.vecBNow.x *= -1.0f;
+            offset.x *= -1.0f;
           }
           if (ClampedRandom(2) == 0) {
-            slot.vecBNow.z *= -1.0f;
+            offset.z *= -1.0f;
           }
         }
 
-        slot.vecBNow.x = this->render.position.x + slot.vecBNow.x;
-        slot.vecBNow.z = this->render.position.z + slot.vecBNow.z;
+        offset.x = this->render.position.x + offset.x;
+        offset.z = this->render.position.z + offset.z;
       }
 
-      DriftSlotAngles(slot, 2);
+      for (int axis = 0; axis < 4; axis += 2) {
+        if (this->state.slots[index].height[axis + 1] > this->state.slots[index].height[axis]) {
+          this->state.slots[index].height[axis] += 1.0f;
 
-      const float motion = slot.height[7];
-      if (motion == g_masterReachDistance) {
-        slot.vecBNow.x += g_sinTable[static_cast<int>(slot.height[0])] * 0.015f;
-        slot.vecBNow.z += g_sinTable[static_cast<int>(slot.height[2])] * 0.015f;
-      } else if (motion == g_effectIconRadius) {
-        if (g_sinTable[static_cast<int>(slot.height[0])] > g_zeroValue) {
-          slot.vecBNow.x += g_sinTable[static_cast<int>(slot.height[0])] * 0.2f;
+          if (this->state.slots[index].height[axis] > 359.0f) {
+            this->state.slots[index].height[axis] = 359.0f;
+          }
+
+          if (this->state.slots[index].height[axis] > this->state.slots[index].height[axis + 1]) {
+            this->state.slots[index].height[axis + 1] = static_cast<float>(SafeRandom(static_cast<int>(this->state.slots[index].height[axis])));
+          }
         } else {
-          slot.vecBNow.x -= g_sinTable[static_cast<int>(slot.height[0])] * 0.2f;
+          this->state.slots[index].height[axis] -= 1.0f;
+
+          if (this->state.slots[index].height[axis] < 0.0f) {
+            this->state.slots[index].height[axis] = 0.0f;
+          }
+
+          if (this->state.slots[index].height[axis] <= this->state.slots[index].height[axis + 1]) {
+            this->state.slots[index].height[axis + 1] = static_cast<float>(359 - SafeRandom(static_cast<int>(this->state.slots[index].height[axis])));
+          }
         }
-        slot.vecBNow.z += g_sinTable[static_cast<int>(slot.height[2])] * 0.05f;
-      } else if (motion == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
-        slot.vecBNow.x += g_sinTable[static_cast<int>(slot.height[0])] * 0.035f;
-        slot.vecBNow.z += g_sinTable[static_cast<int>(slot.height[2])] * 0.035f;
+      }
+
+      if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
+        this->state.slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.015f;
+        this->state.slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->state.slots[index].height[2])] * 0.015f;
+      } else if (this->state.slots[index].height[7] == g_effectIconRadius) {
+        if (g_sinTable[static_cast<int>(this->state.slots[index].height[0])] > g_zeroValue) {
+          this->state.slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.2f;
+        } else {
+          this->state.slots[index].vecBNow.x -= g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.2f;
+        }
+        this->state.slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->state.slots[index].height[2])] * 0.05f;
+      } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+        this->state.slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.035f;
+        this->state.slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->state.slots[index].height[2])] * 0.035f;
       } else {
-        slot.vecBNow.x += g_sinTable[static_cast<int>(slot.height[0])] * 0.05f;
-        slot.vecBNow.z += g_sinTable[static_cast<int>(slot.height[2])] * 0.05f;
+        this->state.slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.05f;
+        this->state.slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->state.slots[index].height[2])] * 0.05f;
       }
     }
 
-    slot.height[8] += g_projectionDepthNumerator;
-    if (slot.height[8] >= 360.0f) {
-      slot.height[8] -= 360.0f;
+    this->state.slots[index].height[8] += 1.0f;
+    if (this->state.slots[index].height[8] >= 360.0f) {
+      this->state.slots[index].height[8] -= 360.0f;
     }
   }
 
