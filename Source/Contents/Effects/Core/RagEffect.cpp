@@ -24363,9 +24363,7 @@ bool CRagEffect::OnProcess() {
         this->render.position = this->state.parent->render.position;
         PlayEffectWaveInline(*this, "effect\\black_overthrust.wav");
       }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        return false;
-      }
+      this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
       break;
     case EF_TWOHANDQUICKEN:
     case EF_SPEARQUICKEN:
@@ -24729,9 +24727,7 @@ bool CRagEffect::OnProcess() {
         this->render.position = this->state.parent->render.position;
         PlayEffectWaveInline(*this, "effect\\아숨프티오.wav");
       }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        return false;
-      }
+      this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
       break;
     case EF_SOULBREAKER2:
       if (this->state.stateCnt == 0) {
