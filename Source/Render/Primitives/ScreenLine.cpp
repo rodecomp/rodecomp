@@ -32,12 +32,6 @@
 #include <windows.h>
 #include <timeapi.h>
 
-// GLOBAL: gl_24530
-float ScreenLineQuarterTurn = 1.570796f;
-
-// GLOBAL: gl_24531
-float ScreenLineFullTurn = 6.283184f;
-
 // OFFSET: 0x00918380
 // FUNCTION: fn_12594
 void UIRoMapWnd::DrawDashedArrow(
@@ -49,9 +43,9 @@ void UIRoMapWnd::DrawDashedArrow(
   NormalizePoint(direction);
   float angle = static_cast<float>(std::acos(static_cast<double>(direction.x)));
   if (direction.y < 0.0f) {
-    angle = ScreenLineFullTurn - angle;
+    angle = 6.283184f - angle;
   }
-  angle += ScreenLineQuarterTurn;
+  angle += 1.570796f;
 
   const float sine = ClientSin(angle);
   const float cosine = ClientCos(angle);
@@ -257,9 +251,9 @@ void UIRoMapWnd::DrawArrow(
   const float dirY = length * dy;
   float angle = static_cast<float>(std::acos(static_cast<double>(dirX)));
   if (dirY < 0.0f) {
-    angle = ScreenLineFullTurn - angle;
+    angle = 6.283184f - angle;
   }
-  angle += ScreenLineQuarterTurn;
+  angle += 1.570796f;
   const float sine = ClientSin(angle);
   const float cosine = ClientCos(angle);
   const float normal = 1.0f / SquareRoot(cosine * cosine + sine * sine);
