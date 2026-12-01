@@ -477,7 +477,8 @@ void CGrannyPc::SetState(int state, int resetPosition) {
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
-    CGameActor::SetState(weaponAllowed ? ST_ATTACK2 : ST_ATTACK, resetPosition);
+    const int attackState = weaponAllowed ? ST_ATTACK2 : ST_ATTACK;
+    CGameActor::SetState(attackState, resetPosition);
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     bool usesArrow = false;
     g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", this->weapon, &usesArrow);
@@ -497,7 +498,8 @@ void CGrannyPc::SetState(int state, int resetPosition) {
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
-    CGameActor::SetState(weaponAllowed ? ST_ATTACK2 : ST_ATTACK, resetPosition);
+    const int attackState = weaponAllowed ? ST_ATTACK2 : ST_ATTACK;
+    CGameActor::SetState(attackState, resetPosition);
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
@@ -2141,7 +2143,8 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
 
   CActRes* action = static_cast<CActRes*>(this->GetEquipAction(layer));
   CSprRes* sprite = static_cast<CSprRes*>(this->equipSprites[layer]);
-  if (this->render.curMotion >= static_cast<int>(action->FrameCount(this->render.previousAnimation))) {
+  const int frameCount = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+  if (this->render.curMotion >= frameCount) {
     return;
   }
 
@@ -2997,17 +3000,15 @@ void CPlayer::UpdatePendingAction() {
     if (this->attackMode == ATTM_ONCE) {
       this->SendMsg(nullptr, AM_CANCELATTACK, 0, 0, 0, 0, 0, 0);
     }
-    if (this->isAttackRequest != 0 || this->attackReqTime + 1200 >= timeGetTime()) {
-      return;
-    }
-    const std::uint32_t now = timeGetTime();
-    ++this->totalAttackReqCnt;
-    this->attackReqTime = now;
-    this->isAttackRequest = 1;
-    if (this->attackMode != ATTM_ONCE) {
-      this->SendMsg(nullptr, AM_REQ_ATTACK_REPEAT, 0, 0, 0, 0, 0, 0);
-    } else {
-      this->SendMsg(nullptr, AM_REQ_ATTACK, 0, 0, 0, 0, 0, 0);
+    if (this->isAttackRequest == 0 && this->attackReqTime + 1200 < timeGetTime()) {
+      this->attackReqTime = timeGetTime();
+      ++this->totalAttackReqCnt;
+      this->isAttackRequest = 1;
+      if (this->attackMode == ATTM_ONCE) {
+        this->SendMsg(nullptr, AM_REQ_ATTACK, 0, 0, 0, 0, 0, 0);
+      } else {
+        this->SendMsg(nullptr, AM_REQ_ATTACK_REPEAT, 0, 0, 0, 0, 0, 0);
+      }
     }
     return;
   }
@@ -3024,10 +3025,10 @@ void CPlayer::UpdatePendingAction() {
       int column;
       int row;
       mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
-      const float x = target->render.position.x;
-      const float z = target->render.position.z;
       int cellX = target->movementState[5];
       int cellY = target->destCellY;
+      const float x = target->render.position.x;
+      const float z = target->render.position.z;
       const int range = mode->GetSkillAttackRange(this->skillId, this->skillUseLevel);
       mode->FindWalkableCellToward(this->render.position.x, this->render.position.z, x, z, cellX, cellY, range);
       const int state = static_cast<int>(this->render.state);
