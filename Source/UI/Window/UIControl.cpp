@@ -1028,26 +1028,26 @@ void CUIBasicButton::LoadSkin(bool resolveSkin) {
   bool skin = resolveSkin;
   int index = 0;
   auto& leftImagesRef = this->leftImages;
-  leftImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_left.bmp", skin));
+  leftImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_left.bmp", skin));
   index = 1;
-  leftImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_press_left.bmp", skin));
+  leftImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_press_left.bmp", skin));
   index = 2;
-  leftImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_over_left.bmp", skin));
+  leftImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_over_left.bmp", skin));
   this->disabledLeft = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_disable_left.bmp", skin));
   auto& middleImagesRef = this->middleImages;
   index = 0;
-  middleImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_mid.bmp", skin));
+  middleImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_mid.bmp", skin));
   {
     std::string name;
     index = 1;
     name = "유저인터페이스\\basic_interface\\btn_press_mid.bmp";
-    middleImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
+    middleImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
   {
     std::string name;
     name = "유저인터페이스\\basic_interface\\btn_over_mid.bmp";
     index = 2;
-    middleImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
+    middleImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
   {
     std::string name;
@@ -1059,19 +1059,19 @@ void CUIBasicButton::LoadSkin(bool resolveSkin) {
     std::string name;
     name = "유저인터페이스\\basic_interface\\btn_out_right.bmp";
     index = 0;
-    rightImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
+    rightImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
   {
     std::string name;
     name = "유저인터페이스\\basic_interface\\btn_press_right.bmp";
     index = 1;
-    rightImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
+    rightImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
   {
     std::string name;
     name = "유저인터페이스\\basic_interface\\btn_over_right.bmp";
     index = 2;
-    rightImagesRef[index] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
+    rightImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
   }
   {
     const std::string name("유저인터페이스\\basic_interface\\btn_disable_right.bmp");
