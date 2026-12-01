@@ -13,8 +13,9 @@ void GroundGeometry::CellBounds(int column, int row, float& minimum, float& maxi
     return;
   }
 
+  float high = -999999.0f;
   minimum = 999999.0f;
-  maximum = -999999.0f;
+  maximum = high;
   const GroundQuad* quad = this->cells[static_cast<unsigned>(column) + static_cast<unsigned>(row) * static_cast<unsigned>(this->width)].top;
 
   if (quad) {
@@ -22,7 +23,6 @@ void GroundGeometry::CellBounds(int column, int row, float& minimum, float& maxi
     const float height1 = quad->vertices[1].position[1];
     const float height2 = quad->vertices[2].position[1];
     const float height3 = quad->vertices[3].position[1];
-    float high = -999999.0f;
 
     if (height0 > high) {
       maximum = height0;
