@@ -50,21 +50,20 @@ __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
   const float spreadZ = spread * sine;
 
   EffectPoint points[2];
-
-  const float innerX = particle->scale * cosine;
-  const float innerY = 0.0f;
-  const float innerZ = particle->scale * sine;
-  const float outerY = 0.0f - height;
-  const float outerX = innerX + spreadX;
-  const float outerZ = innerZ + spreadZ;
+  points[0].x = particle->scale * cosine;
+  points[0].y = 0.0f;
+  points[0].z = particle->scale * sine;
+  points[1].x = points[0].x + spreadX;
+  points[1].y = points[0].y - height;
+  points[1].z = points[0].z + spreadZ;
 
   if (particle->columnIndex >= 1 && particle->columnIndex <= 20) {
-    particle->vertices[1].x = outerX;
-    particle->vertices[1].y = outerY;
-    particle->vertices[1].z = outerZ;
-    particle->vertices[3].x = innerX;
-    particle->vertices[3].y = innerY;
-    particle->vertices[3].z = innerZ;
+    particle->vertices[1].x = points[1].x;
+    particle->vertices[1].y = points[1].y;
+    particle->vertices[1].z = points[1].z;
+    particle->vertices[3].x = points[0].x;
+    particle->vertices[3].y = points[0].y;
+    particle->vertices[3].z = points[0].z;
     particle->vertices[0].x = this->lastPoints[1].x;
     particle->vertices[0].y = this->lastPoints[1].y;
     particle->vertices[0].z = this->lastPoints[1].z;
@@ -73,12 +72,11 @@ __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
     particle->vertices[2].z = this->lastPoints[0].z;
   }
 
-  this->lastPoints[0].x = innerX;
-  this->lastPoints[0].y = innerY;
-  this->lastPoints[0].z = innerZ;
-  this->lastPoints[1].x = outerX;
-  this->lastPoints[1].y = outerY;
-  this->lastPoints[1].z = outerZ;
+  for (int i = 0; i < 2; ++i) {
+    this->lastPoints[i].x = points[i].x;
+    this->lastPoints[i].y = points[i].y;
+    this->lastPoints[i].z = points[i].z;
+  }
 }
 
 // OFFSET: 0x00B4BBB0
