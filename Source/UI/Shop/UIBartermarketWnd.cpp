@@ -1341,6 +1341,8 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       break;
     }
 
+    const char* message;
+    char buffer[200];
     CBarterMarketItemMgr* itemMgr = g_barterMarketItemMgr;
     if (itemMgr->HasItemByName(mode->drag.name) == true) {
       int messageId = 0;
@@ -1353,19 +1355,19 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       }
       if (messageId != 0) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        const char* message = LookupMessage(messageId);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, 0, 0, 0);
-        break;
+        message = LookupMessage(messageId);
+        goto notice;
       }
     }
 
     itemMgr = g_barterMarketItemMgr;
-    const int value = itemMgr->GetAllItemValueByName(mode->drag.name);
-    if (mode->drag.quantity + value > 30000) {
-      char buffer[200] = {};
+    if (mode->drag.quantity + itemMgr->GetAllItemValueByName(mode->drag.name) > 30000) {
+      std::memset(buffer, 0, sizeof(buffer));
       StringFormat(buffer, 200, static_cast<std::size_t>(-1), LookupMessage(MSI_LIMIT_BUY_ITEM2), 30000);
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 255, 0, 0, 0);
+      message = buffer;
+    notice:
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, 0, 0, 0);
       break;
     }
 
