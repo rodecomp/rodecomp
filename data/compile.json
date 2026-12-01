@@ -1109,6 +1109,7 @@
   "Source/UI/Shop/PriceColor.cpp": 2,
   "Source/UI/Shop/PriceCommission.cpp": 2,
   "Source/UI/Shop/UIBartermarketWnd.cpp": 2,
+  "Source/UI/Shop/UIExpandedBartermarketWnd.cpp": 2,
   "Source/UI/Shop/UIMerchantShopTitle.cpp": 2,
   "Source/UI/Shop/UISerachStoreInfoWnd.cpp": 2,
   "Source/UI/Shortcuts/NormalItemSlotLoad.cpp": 2,
