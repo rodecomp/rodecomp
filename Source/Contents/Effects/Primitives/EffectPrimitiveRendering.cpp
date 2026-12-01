@@ -4505,19 +4505,20 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
     vec4.Set(rx * g_cosTable[315], 0.0f, rx * g_sinTable[315]);
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-    const vector3d c1{vec1.x, vec1.y, vec1.z};
-    const vector3d c2{vec2.x, vec2.y, vec2.z};
-    const vector3d c3{vec3.x, vec3.y, vec3.z};
-    const vector3d c4{vec4.x, vec4.y, vec4.z};
+    ZeroVector3d c1, c2, c3, c4;
+    c1.Set(vec1.x, vec1.y, vec1.z);
+    c2.Set(vec2.x, vec2.y, vec2.z);
+    c3.Set(vec3.x, vec3.y, vec3.z);
+    c4.Set(vec4.x, vec4.y, vec4.z);
 
     {
       vec1.Set(c1.x + slot.vecBPre.x, c1.y + slot.vecBPre.y, c1.z + slot.vecBPre.z);
       vec2.Set(c2.x + slot.vecBPre.x, c2.y + slot.vecBPre.y, c2.z + slot.vecBPre.z);
       vec3.Set(c3.x + slot.vecBPre.x, c3.y + slot.vecBPre.y, c3.z + slot.vecBPre.z);
       vec4.Set(c4.x + slot.vecBPre.x, c4.y + slot.vecBPre.y, c4.z + slot.vecBPre.z);
-      int alpha = 150;
-      if (slot.flag1[1] != 2) {
-        alpha = 130;
+      int alpha = 130;
+      if (slot.flag1[1] == 2) {
+        alpha = 150;
       }
       if (g_heightSpeedSign > vec1.y) {
         alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
@@ -4539,9 +4540,9 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
       vec2.Set(c2.x + slot.vecBNow.x, c2.y + slot.vecBNow.y, c2.z + slot.vecBNow.z);
       vec3.Set(c3.x + slot.vecBNow.x, c3.y + slot.vecBNow.y, c3.z + slot.vecBNow.z);
       vec4.Set(c4.x + slot.vecBNow.x, c4.y + slot.vecBNow.y, c4.z + slot.vecBNow.z);
-      int alpha = 150;
-      if (slot.flag1[1] != 2) {
-        alpha = 130;
+      int alpha = 130;
+      if (slot.flag1[1] == 2) {
+        alpha = 150;
       }
       if (g_heightSpeedSign > vec1.y) {
         alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
@@ -4563,9 +4564,9 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
       vec2.Set(c2.x + slot.vecTPre.x, c2.y + slot.vecTPre.y, c2.z + slot.vecTPre.z);
       vec3.Set(c3.x + slot.vecTPre.x, c3.y + slot.vecTPre.y, c3.z + slot.vecTPre.z);
       vec4.Set(c4.x + slot.vecTPre.x, c4.y + slot.vecTPre.y, c4.z + slot.vecTPre.z);
-      int alpha = 150;
-      if (slot.flag1[1] != 2) {
-        alpha = 130;
+      int alpha = 130;
+      if (slot.flag1[1] == 2) {
+        alpha = 150;
       }
       if (g_heightSpeedSign > vec1.y) {
         alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
@@ -4587,9 +4588,9 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
       vec2.Set(c2.x + slot.vecTNow.x, c2.y + slot.vecTNow.y, c2.z + slot.vecTNow.z);
       vec3.Set(c3.x + slot.vecTNow.x, c3.y + slot.vecTNow.y, c3.z + slot.vecTNow.z);
       vec4.Set(c4.x + slot.vecTNow.x, c4.y + slot.vecTNow.y, c4.z + slot.vecTNow.z);
-      int alpha = 150;
-      if (slot.flag1[1] != 2) {
-        alpha = 130;
+      int alpha = 130;
+      if (slot.flag1[1] == 2) {
+        alpha = 150;
       }
       if (g_heightSpeedSign > vec1.y) {
         alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
