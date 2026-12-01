@@ -6747,7 +6747,7 @@ bool CEffectPrim::OnProcess() {
 
         slot.vecBNow.y = slot.distance + slot.vecBNow.y;
 
-        if (slot.vecBNow.y > g_fogSurfaceHeight) {
+        if (slot.vecBNow.y > -10.0f) {
           slot.alphaB -= 10;
 
           if (slot.alphaB < 0) {
@@ -6809,7 +6809,7 @@ bool CEffectPrim::OnProcess() {
     case PP_MAPMAGICZONE: {
       this->render.position = this->state.master->render.position;
 
-      if (this->state.slots[0].height[4] == g_fireflyModeFourteen) {
+      if (this->state.slots[0].height[4] == 14.0f) {
         --this->state.slots[0].rotStart;
 
         if (this->state.slots[0].rotStart < 0) {
@@ -6877,9 +6877,9 @@ bool CEffectPrim::OnProcess() {
         }
 
         if (process <= 10) {
-          slot.height[13] += g_fireflyGroundOffset;
+          slot.height[13] += 20.0f;
         } else if (process > 170) {
-          slot.height[13] -= g_fireflyModeFive;
+          slot.height[13] -= 5.0f;
 
           if (slot.height[13] < 0.0f) {
             slot.height[13] = 0.0f;
@@ -6895,7 +6895,7 @@ bool CEffectPrim::OnProcess() {
         }
 
         slot.vecBPre.x = static_cast<float>(static_cast<int>(angle)) / g_effectPrimitiveOuterSpan - 30.0f;
-        slot.vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * g_fireflyGroundOffset) - g_fogDepthOffset;
+        slot.vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * g_fireflyGroundOffset) - 40.0f;
         slot.vecBPre.z = 0.0f;
       }
     } break;
@@ -7335,7 +7335,7 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB -= 3;
 
           if (slot.alphaB < 1) {
-            if (slot.height[5] < static_cast<float>(COLOR_PANEL_FOREGROUND_GREEN)) {
+            if (slot.height[5] < 2.0f) {
               slot.maxHeight = 10.0f;
               slot.rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
               slot.alphaB = 200;
@@ -7350,7 +7350,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        slot.height[2] = slot.maxHeight * g_sinTable[slot.fullDisplayAngle] * 0.1f + slot.maxHeight * g_earthDriveScaleLevel5;
+        slot.height[2] = slot.maxHeight * g_sinTable[slot.fullDisplayAngle] * 0.1f + slot.maxHeight * 0.9f;
 
         if (slot.height[2] < 0.0f) {
           slot.height[2] = 0;
@@ -7712,15 +7712,13 @@ bool CEffectPrim::OnProcess() {
           continue;
         }
 
-        if (slot.height[4] == static_cast<float>(LAND_PROTECTOR_FAST_SPIN)) {
+        if (slot.height[4] == 4.0f) {
           slot.rotStart += 6;
 
           if (slot.rotStart >= 360) {
             slot.rotStart -= 360;
           }
-        } else if (slot.height[4] == static_cast<float>(LAND_PROTECTOR_SPINNING_FLARE) ||
-                   slot.height[4] == static_cast<float>(LAND_PROTECTOR_SPINNING_OUTER_RING) ||
-                   slot.height[4] == static_cast<float>(LAND_PROTECTOR_SPINNING_INNER_RING)) {
+        } else if (slot.height[4] == 10.0f || slot.height[4] == 11.0f || slot.height[4] == 12.0f) {
           slot.rotStart += 3;
 
           if (slot.rotStart >= 360) {
@@ -7728,16 +7726,15 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        if (slot.height[4] == static_cast<float>(LAND_PROTECTOR_SLOW_PULSE)) {
+        if (slot.height[4] == 2.0f) {
           ++slot.riseAngle;
-        } else if (slot.height[4] == static_cast<float>(LAND_PROTECTOR_SPINNING_FLARE)) {
+        } else if (slot.height[4] == 10.0f) {
           if (slot.rotStart < 181) {
             slot.distance -= 0.3f;
           } else {
             slot.distance += 0.3f;
           }
-        } else if (slot.height[4] != static_cast<float>(LAND_PROTECTOR_SPINNING_OUTER_RING) &&
-                   slot.height[4] != static_cast<float>(LAND_PROTECTOR_SPINNING_INNER_RING)) {
+        } else if (slot.height[4] != 11.0f && slot.height[4] != 12.0f) {
           slot.riseAngle += 3;
         }
 
@@ -7889,7 +7886,7 @@ bool CEffectPrim::OnProcess() {
 
         const float kind = slot.height[4];
 
-        if (kind == static_cast<float>(FAN_BEAM_NARROW_BLUE_AND_YELLOW) || kind == static_cast<float>(FAN_BEAM_FOREGROUND_BLUE)) {
+        if (kind == 2.0f || kind == 6.0f) {
           if (process <= 10) {
             slot.alphaB += 10;
           } else if (process > 11) {
@@ -7901,7 +7898,7 @@ bool CEffectPrim::OnProcess() {
           }
 
           slot.distance = slot.distance + 3.0f;
-        } else if (kind == static_cast<float>(FAN_BEAM_WHITE)) {
+        } else if (kind == 3.0f) {
           if (process <= 10) {
             slot.alphaB += 6;
           } else if (process > 11) {
