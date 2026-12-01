@@ -392,7 +392,7 @@ void UIItemTagCtrl::UpdateItemTags() {
             break;
           }
 
-          if (prefix.size() >= static_cast<std::size_t>(firstVisible)) {
+          if (static_cast<std::size_t>(firstVisible) <= prefix.size()) {
             visible = prefix.substr(firstVisible);
           }
 
