@@ -166,11 +166,11 @@ void CSteal::OnProcess() {
 // FUNCTION: fn_46188
 __declspec(noinline) void CSteal::UpdateParticle(CSpriteParticle* particle) {
   const float scale = particle->scale;
+  const int index = particle->columnIndex;
   const float scaleStep = particle->animationParameters[4];
   const vector3d origin = this->positionVector;
   float x = particle->velocity.x;
   float y = particle->velocity.y;
-  const int index = particle->columnIndex;
   float z = particle->velocity.z;
   float lift = particle->animationParameters[2] + particle->animationParameters[3];
   const float distance = std::max(particle->animationParameter + particle->frameDelay, 0.0f);
@@ -218,3 +218,4 @@ void CSteal::Render() {
 __declspec(noinline) void CSteal::RenderParticle(CSpriteParticle* particle) {
   particle->Draw(1);
 }
+
