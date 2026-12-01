@@ -87,7 +87,7 @@ bool CRotateLineEffect::IsAlive() {
 
 // OFFSET: 0x00B74C20
 // FUNCTION: fn_46216
-__forceinline void CRotateLineEffect::UpdateVertices(CParticle* particle) {
+void CRotateLineEffect::UpdateVertices(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     const int& particleSpread = particle->angleParameter;
@@ -96,7 +96,6 @@ __forceinline void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     if (particleSpread == 360 && segment == 20) {
       index = static_cast<int>(particleAngle);
     }
-
     const float cosine = g_cosTable[index];
     const float sine = g_sinTable[index];
     const int tilt = particle->phaseParameter;
@@ -104,13 +103,15 @@ __forceinline void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     const float tiltSine = g_sinTable[tilt];
     const float offsetX = tiltCosine * cosine;
     const float offsetZ = tiltCosine * sine;
-    EffectPoint points[2];
     const float height = particle->animationParameters[0];
+    const float offsetY = height - tiltSine;
+    EffectPoint points[2];
     points[0].x = cosine * particle->scale;
     points[0].y = -particle->animationParameter;
     points[0].z = sine * particle->scale;
+
     points[1].x = points[0].x + offsetX;
-    points[1].y = height - tiltSine + points[0].y;
+    points[1].y = points[0].y + offsetY;
     points[1].z = points[0].z + offsetZ;
 
     particle->vertices[3].x = points[0].x;
@@ -134,6 +135,58 @@ __forceinline void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     this->previous[1].y = points[1].y;
     this->previous[1].z = points[1].z;
   }
+}
+
+namespace {
+// INLINED
+__forceinline void UpdateVerticesInlined(CRotateLineEffect* self, CParticle* particle) {
+  if (particle) {
+    const int segment = particle->columnIndex;
+    const int& particleSpread = particle->angleParameter;
+    const float& particleAngle = particle->angle;
+    int index = static_cast<int>(static_cast<float>(static_cast<int>(particleSpread / 21.0f) * segment) + particleAngle) % 360;
+    if (particleSpread == 360 && segment == 20) {
+      index = static_cast<int>(particleAngle);
+    }
+    const float cosine = g_cosTable[index];
+    const float sine = g_sinTable[index];
+    const int tilt = particle->phaseParameter;
+    const float tiltCosine = g_cosTable[tilt];
+    const float tiltSine = g_sinTable[tilt];
+    const float offsetX = tiltCosine * cosine;
+    const float offsetZ = tiltCosine * sine;
+    EffectPoint points[2];
+    const float height = particle->animationParameters[0];
+    points[0].x = cosine * particle->scale;
+    points[0].y = -particle->animationParameter;
+    points[0].z = sine * particle->scale;
+
+    points[1].x = points[0].x + offsetX;
+    points[1].y = height - tiltSine + points[0].y;
+    points[1].z = points[0].z + offsetZ;
+
+    particle->vertices[3].x = points[0].x;
+    particle->vertices[3].y = points[0].y;
+    particle->vertices[3].z = points[0].z;
+    particle->vertices[1].x = points[1].x;
+    particle->vertices[1].y = points[1].y;
+    particle->vertices[1].z = points[1].z;
+    if (segment != 0) {
+      particle->vertices[0].x = self->previous[1].x;
+      particle->vertices[0].y = self->previous[1].y;
+      particle->vertices[0].z = self->previous[1].z;
+      particle->vertices[2].x = self->previous[0].x;
+      particle->vertices[2].y = self->previous[0].y;
+      particle->vertices[2].z = self->previous[0].z;
+    }
+    self->previous[0].x = points[0].x;
+    self->previous[0].y = points[0].y;
+    self->previous[0].z = points[0].z;
+    self->previous[1].x = points[1].x;
+    self->previous[1].y = points[1].y;
+    self->previous[1].z = points[1].z;
+  }
+}
 }
 
 // OFFSET: 0x00B74870
@@ -171,7 +224,7 @@ __forceinline void CRotateLineEffect::UpdateParticle(CParticle* particle) {
       }
     }
 
-    this->UpdateVertices(particle);
+    UpdateVerticesInlined(this, particle);
   }
 }
 
