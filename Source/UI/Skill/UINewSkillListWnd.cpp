@@ -1604,7 +1604,10 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
         return false;
       }
 
-      const int added = (std::min)(this->m_skillPoints, target - current);
+      int added = target - current;
+      if (added > this->m_skillPoints) {
+        added = this->m_skillPoints;
+      }
       this->m_skillPoints -= added;
       const int level = current + added;
 
