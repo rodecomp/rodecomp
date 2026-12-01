@@ -114,7 +114,7 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         }
 
         const WORD sample = static_cast<WORD>(pixel);
-        const DWORD intensity = this->UnpackBlue(sample) + this->UnpackGreen(sample) + this->UnpackRed(sample);
+        const DWORD intensity = this->UnpackGreen(sample) + this->UnpackBlue(sample) + this->UnpackRed(sample);
         if (pattern[k]) {
           bright += intensity;
         } else {
