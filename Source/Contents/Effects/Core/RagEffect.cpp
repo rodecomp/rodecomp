@@ -22300,10 +22300,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_NC_MAGMA_ERUPTION:
-    if (!this->ProcessEZ2STR(0.0f, -25.0f, 0.0f)) {
-      return false;
-    }
-    break;
+    return this->ProcessEZ2STR(0.0f, -25.0f, 0.0f);
   case EF_LG_KINGS_GRACE:
     this->render.position = this->state.parent->render.position;
     if (this->state.stateCnt == 0) {
