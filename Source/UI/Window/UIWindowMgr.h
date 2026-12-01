@@ -16,6 +16,7 @@
 #include <unordered_set>
 #include <vector>
 
+class UIFrameWnd;
 class CUICollectionSystemWnd;
 class UIAdvenPartyBoardWnd;
 class UIAllyGuildAcceptWnd;
@@ -195,10 +196,16 @@ struct WindowTextEntry {
   /* 0018 */ std::uint32_t color;
 };
 
-struct WindowTextRecord {
-  /* 0000 */ std::string text;
-  /* 0018 */ std::uint32_t padding_0018;
-  /* 001C */ std::uint32_t padding_001C;
+struct MacroReporterRecord {
+  /* 0000 */ std::string name;
+  /* 0018 */ unsigned int id;
+  /* 001C */ short reportValue;
+};
+
+struct MacroReporterState : MacroReporterWndInfo {
+  /* 0010 */ bool visible = false;
+  /* 0011 */ bool activeOnly = false;
+  /* 0014 */ std::vector<MacroReporterRecord> entries;
 };
 
 struct SavedWindowRectangle {
@@ -610,7 +617,7 @@ public:
   /* 4F178 */ NavigationWindowInfo navigationWindowInfo;
   /* 4F18C */ CUICollectionSystemWnd* collectionSystemWnd;
   /* 4F190 */ std::map<int, SavedWindowRectangle*> savedRectangles;
-  /* 4F198 */ std::map<int, UIWindow*> overlays;
+  /* 4F198 */ std::map<int, UIFrameWnd*> overlays;
   /* 4F1A0 */ unsigned previousHitUid;
   /* 4F1A4 */ unsigned currentHitUid;
   /* 4F1A8 */ MiniMapWndInfo miniMapWndInfo;
@@ -626,10 +633,7 @@ public:
   /* 4F1F4 */ UIMacroUserInfoWnd* macroUserInfoWnd;
   /* 4F1F8 */ UICaptchaPreviewWnd* captchaPreviewWnd;
   /* 4F1FC */ UIWindow* macroDetectorEditWnd;
-  /* 4F200 */ MacroReporterWndInfo macroReporterWndInfo;
-  /* 4F210 */ bool macroReporterVisible;
-  /* 4F211 */ bool unknown_4F211;
-  /* 4F214 */ std::vector<WindowTextRecord> unknown_4F214;
+  /* 4F200 */ MacroReporterState macroReporterWndInfo;
   /* 4F220 */ PreviewEquipWndInfo previewEquipWndInfo;
   /* 4F228 */ int swapEquipmentPlacement[4];
   /* 4F238 */ int miniPartyWidth;
@@ -728,7 +732,7 @@ public:
   void UnregisterNamedWindow(std::string name);
   void ShowTransient(UIWindow* window);
   void RequestAddFriend(const char* name);
-  void AddOverlay(int id, UIWindow* window);
+  void AddOverlay(int id, UIFrameWnd* window);
   void AddRenderedFront(UIWindow* window);
   void ShowWindows189(unsigned char show);
   void DestroyPersistentWindows();
@@ -837,7 +841,8 @@ void __fastcall RefreshItemWindows(UIWindowMgr* mgr);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(WindowTextEntry) == 0x1C);
-static_assert(sizeof(WindowTextRecord) == 0x20);
+static_assert(sizeof(MacroReporterRecord) == 0x20);
+static_assert(sizeof(MacroReporterState) == 0x20);
 static_assert(sizeof(SavedWindowRectangle) == 0x10);
 static_assert(sizeof(WindowPolicyEntry) == 0x20);
 static_assert(offsetof(UIWindowMgr, windows) == 0x8);
@@ -865,7 +870,7 @@ static_assert(offsetof(UIWindowMgr, messageBoxes) == 0x9E4);
 static_assert(offsetof(UIWindowMgr, policy) == 0xA34);
 static_assert(offsetof(UIWindowMgr, savedRectangles) == 0x4F190);
 static_assert(offsetof(UIWindowMgr, overlays) == 0x4F198);
-static_assert(offsetof(UIWindowMgr, unknown_4F214) == 0x4F214);
+static_assert(offsetof(UIWindowMgr, macroReporterWndInfo) == 0x4F200);
 static_assert(offsetof(UIWindowMgr, snapExcluded) == 0x4F240);
 static_assert(offsetof(UIWindowMgr, closedMiniPartyIds) == 0x4F248);
 static_assert(offsetof(UIWindowMgr, savedWindowIds) == 0x4F280);

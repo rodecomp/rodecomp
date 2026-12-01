@@ -41,18 +41,6 @@ struct MacroReporterEntry {
   /* 001C */ short reportValue;
 };
 
-struct MacroReporterRecord {
-  /* 0000 */ std::string name;
-  /* 0018 */ unsigned int id;
-  /* 001C */ short reportValue;
-};
-
-struct MacroReporterState : MacroReporterWndInfo {
-  /* 0010 */ unsigned char padding_0010;
-  /* 0011 */ bool activeOnly;
-  /* 0014 */ std::vector<MacroReporterRecord> entries;
-};
-
 enum MacroReportMode : int {
   MACRO_REPORT_MODE_CHARACTER = 0,
   MACRO_REPORT_MODE_CELL = 1,

@@ -706,7 +706,7 @@ void UIWindowMgr::SaveVisibleWindowIds() {
       this->savedWindowIds.push_back(id);
     } else if (id == WID_ACHTRACINGWND && g_session.HasTrackedAchievements() == true) {
       this->savedWindowIds.push_back(id);
-    } else if (id == WID_MACROREPORTERWND && this->macroReporterVisible == true) {
+    } else if (id == WID_MACROREPORTERWND && this->macroReporterWndInfo.visible == true) {
       this->savedWindowIds.push_back(id);
     } else if (id == WID_GAMESETTINGSUI && g_session.lowMemory && g_session.performanceWarningEnabled &&
                g_effectDetailLevel == SPRITE_QUALITY_HIGH && g_textureDetailLevel == TEXTURE_QUALITY_HIGH) {
@@ -1249,7 +1249,7 @@ void UIWindowMgr::RestoreHiddenWindows() {
   g_modeMgr.GetGameMode()->scene->player->RelaunchStatusStateEffect();
   this->windowVisibilityState = WINDOW_VISIBILITY_SHOWN;
 
-  for (std::map<int, UIWindow*>::iterator it = this->overlays.begin(); it != this->overlays.end(); ++it) {
+  for (std::map<int, UIFrameWnd*>::iterator it = this->overlays.begin(); it != this->overlays.end(); ++it) {
     this->CloseWindow(it->first + 216);
   }
 }

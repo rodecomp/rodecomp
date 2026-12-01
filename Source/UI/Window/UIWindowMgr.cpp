@@ -865,7 +865,7 @@ void UIWindowMgr::ResetWindows() {
 // FUNCTION: fn_17086
 UIWindowMgr::UIWindowMgr()
     : activeWindowId(0), retainedPersistentWindow(false), changeNameWnd(nullptr), previousMouseX(-1), previousMouseY(-1),
-      dropDownBoxWnd(nullptr), macroReporterVisible(false), unknown_4F211(false), waitDBSaveWnd(nullptr) {
+      dropDownBoxWnd(nullptr), waitDBSaveWnd(nullptr) {
   this->ResetWindows();
   this->backgroundSurface = nullptr;
   this->screenWidth = 0;
@@ -1322,7 +1322,7 @@ void UIWindowMgr::RequestAddFriend(const char* name) {
 
 // OFFSET: 0x00A8AE20
 // FUNCTION: fn_17118
-void UIWindowMgr::AddOverlay(int id, UIWindow* window) {
+void UIWindowMgr::AddOverlay(int id, UIFrameWnd* window) {
   this->overlays.emplace(id, window);
 }
 
@@ -4094,7 +4094,7 @@ bool UIWindowMgr::CloseWindow(int id) {
       this->Schedule(this->macroReporterWnd);
       this->macroReporterWnd = nullptr;
       closed = true;
-      this->macroReporterVisible = false;
+      this->macroReporterWndInfo.visible = false;
     }
     break;
   case WID_MACROUSERINFOWND:
@@ -4818,7 +4818,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       if (g_session.HasTrackedAchievements() == true) {
         this->EnsureWindow(WID_ACHTRACINGWND);
       }
-      if (this->macroReporterVisible == true) {
+      if (this->macroReporterWndInfo.visible == true) {
         this->EnsureWindow(WID_MACROREPORTERWND);
       }
       this->RebuildMiniPartyWindows();
@@ -5453,7 +5453,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->multiIllustWnds[id - 216] = window;
       window->SetSize(4, 4);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
-      this->AddOverlay(id - 216, window);
+      this->AddOverlay(id - 216, static_cast<UIFrameWnd*>(window));
     }
     window->Show(WINDOW_VISIBLE);
     break;
@@ -5681,7 +5681,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = this->sayDialogOverlayWnd = new UISayDialogWnd();
       window->SetSize(g_renderer->viewport.width, 100);
       window->Move(0, g_renderer->viewport.height - 100);
-      this->AddOverlay(WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND, window);
+      this->AddOverlay(WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND, static_cast<UIFrameWnd*>(window));
     }
     window->Show(WINDOW_VISIBLE);
     break;
@@ -7027,7 +7027,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     window->Show(WINDOW_VISIBLE);
     window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->macroReporterWndInfo), 0, 0, 0);
-    this->macroReporterVisible = true;
+    this->macroReporterWndInfo.visible = true;
     break;
   case WID_MACROUSERINFOWND:
     window = this->macroUserInfoWnd;

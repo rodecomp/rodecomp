@@ -1,4 +1,5 @@
 #include "Client/Browser/WebBrowser.h"
+#include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
