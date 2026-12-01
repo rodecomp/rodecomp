@@ -85,17 +85,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
         best = i;
       }
 
-      result = this->range;
-      std::vector<CNavi_Link*> path;
-      for (int index = best; index != -1; index = this->entries[index].previous) {
-        CNavi_Link* link = this->entries[index].link;
-        path.push_back(link);
-      }
-      route->clear();
-      for (int index = static_cast<int>(path.size()) - 1; index >= 0; --index) {
-        route->push_back(path[index]);
-      }
-      goto cleanup;
+      goto found;
     }
 
     for (int i = first; i < count; ++i) {
@@ -160,6 +150,22 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
     count = static_cast<int>(this->entries.size());
     if (first == count) {
       break;
+    }
+  }
+
+  goto cleanup;
+
+found:
+  {
+    result = this->range;
+    std::vector<CNavi_Link*> path;
+    for (int index = best; index != -1; index = this->entries[index].previous) {
+      CNavi_Link* link = this->entries[index].link;
+      path.push_back(link);
+    }
+    route->clear();
+    for (int index = static_cast<int>(path.size()) - 1; index >= 0; --index) {
+      route->push_back(path[index]);
     }
   }
 
