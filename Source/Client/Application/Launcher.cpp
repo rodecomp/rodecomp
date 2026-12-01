@@ -1241,14 +1241,14 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
       char* password = accountEnd + 1;
       char* passwordEnd = std::strstr(password, " ");
       length = passwordEnd - password;
-      std::strncpy(g_launchAccountPassword, password, length > 24 ? 24 : length);
-      g_launchAccountPassword[length > 23 ? 23 : length] = 0;
+      std::strncpy(g_session.m_launchAccountPassword, password, length > 24 ? 24 : length);
+      g_session.m_launchAccountPassword[length > 23 ? 23 : length] = 0;
 
-      g_launchAccountSex = passwordEnd[1];
+      g_session.m_launchAccountSex = passwordEnd[1];
       char* server = passwordEnd + 3;
       length = commandLine + std::strlen(commandLine) - server;
-      std::strncpy(g_launchServerName, server, length > 24 ? 24 : length);
-      g_launchServerName[length > 23 ? 23 : length] = 0;
+      std::strncpy(g_session.m_launchServerName, server, length > 24 ? 24 : length);
+      g_session.m_launchServerName[length > 23 ? 23 : length] = 0;
 
       const std::array<char, 10> nonPaySource = OBFUSCATE_SOURCE_ARRAY_CHAR("NonPayRag", 0x8BBF792B47E72173ULL);
       EncryptedName<sizeof(nonPaySource), 0x8BBF792B47E72173ULL>& nonPay = OBFUSCATE_DECRYPT_NAME(0x8BBF792B47E72173ULL, nonPaySource);
@@ -1278,13 +1278,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
       }
 
       g_session.m_launchAccountEnabled = false;
-      for (int index = 0; index < 500; ++index) {
-        g_session.m_loginErrorText[index] = 0;
-      }
-
-      for (int index = 0; index < 24; ++index) {
-        g_launchAccountPassword[index] = 0;
-      }
+      SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
+      SecureZeroMemory(g_session.m_launchAccountPassword, sizeof(g_session.m_launchAccountPassword));
     }
   }
 
@@ -1318,8 +1313,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   {
     std::string arguments(commandLine);
     std::smatch match;
-    std::regex pattern("-inf:(\\d+)");
-    if (std::regex_search(arguments, match, pattern)) {
+    if (std::regex_search(arguments, match, std::regex("-inf:(\\d+)"))) {
       g_clientVersion = std::stoi(match[1].str());
     }
   }
@@ -1351,9 +1345,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 
   const std::array<char, 10> setupSource = OBFUSCATE_SOURCE_ARRAY_CHAR("Setup.exe", 0x4755C1355575FD37ULL);
   EncryptedName<sizeof(setupSource), 0x4755C1355575FD37ULL>& setup = OBFUSCATE_DECRYPT_NAME(0x4755C1355575FD37ULL, setupSource);
+  char* setupPath = const_cast<char*>(setup.Text());
   while (ReadSetup() == 0) {
-    if (_access(setup.Text(), 0) == 0) {
-      WaitForSingleObject(StartClientProcess(const_cast<char*>(setup.Text())), INFINITE);
+    if (_access(setupPath, 0) == 0) {
+      WaitForSingleObject(StartClientProcess(setupPath), INFINITE);
     }
   }
 
