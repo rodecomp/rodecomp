@@ -272,7 +272,7 @@ public:
   void RequestPlayerAction(int target, int argument);
   void UpdateLoopSounds();
   void AddSceneObject(CGameObject* object);
-  void SendMousePointerPosition(float x, float y, int value);
+  __declspec(noinline) void SendMousePointerPosition(float x, float y, int value);
   void InitializeChatLog();
   void WriteChatLog(const char* text);
   bool IsEffectId990Group(int id);
@@ -307,7 +307,7 @@ public:
   std::string LocationText();
   bool HasInventoryItem(int id);
   bool HasResurrectionItem();
-  void SendMousePointerState(int value);
+  __declspec(noinline) void SendMousePointerState(int value);
   void ShowSpecialPopup(int popupId);
   void ReceiveZoneServerChange(const unsigned char* packet);
   void ReceiveZoneServerChange(const char* mapName, std::int16_t x, std::int16_t y, int ip, std::int16_t port);

@@ -1657,7 +1657,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       if (argument1 == WE_CALLPARTNER) {
-        std::sprintf(text, "%s", this->coupleName);
+        wsprintfA(text, "%s", this->coupleName);
         std::strcpy(skillName, CSkillInfo::DisplayName(*g_session.m_hotkeyScript, argument1));
         if (g_serviceType == ServiceKorea) {
           std::strcat(skillName, " \xA2\xBD");
@@ -3306,20 +3306,24 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     case MM_ADD_ITEM_TO_STORE: {
       g_session.FlagInventoryItem(static_cast<std::uint32_t>(argument1));
-      const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{
-        g_session.m_buyingStoreMode != 0 ? ID_CZ_MOVE_ITEM_FROM_BODY_TO_GUILDSTORAGE : ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2,
-        static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)
-      };
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      if (g_session.m_buyingStoreMode != 0) {
+        const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      } else {
+        const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      }
       return 0;
     }
     case MM_MOVE_ITEM_FROM_STORE_TO_BODY: {
       g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
-      const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{
-        g_session.m_buyingStoreMode != 0 ? ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_BODY : ID_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2,
-        static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)
-      };
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      if (g_session.m_buyingStoreMode != 0) {
+        const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_BODY, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      } else {
+        const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{ID_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      }
       return 0;
     }
     case MM_INVENTORY_TAB: {
@@ -3373,21 +3377,25 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     case MM_MOVE_ITEM_FROM_STORE_TO_CART:
       if (!this->IsMenuWindowOpen()) {
         g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
-        const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_CART packet{
-          g_session.m_buyingStoreMode != 0 ? ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_CART : ID_CZ_MOVE_ITEM_FROM_STORE_TO_CART,
-          static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)
-        };
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        if (g_session.m_buyingStoreMode != 0) {
+          const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_CART packet{ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_CART, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        } else {
+          const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_CART packet{ID_CZ_MOVE_ITEM_FROM_STORE_TO_CART, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        }
       }
       return 0;
     case MM_MOVE_ITEM_FROM_CART_TO_STORE:
       if (!this->IsMenuWindowOpen()) {
         g_session.FlagMerchantShopItem(static_cast<std::uint32_t>(argument1));
-        const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{
-          g_session.m_buyingStoreMode != 0 ? ID_CZ_MOVE_ITEM_FROM_CART_TO_GUILDSTORAGE : ID_CZ_MOVE_ITEM_FROM_CART_TO_STORE,
-          static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)
-        };
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        if (g_session.m_buyingStoreMode != 0) {
+          const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        } else {
+          const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_STORE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        }
       }
       return 0;
     case MM_CONCLUDE_EXCHANGE_ITEM: {
