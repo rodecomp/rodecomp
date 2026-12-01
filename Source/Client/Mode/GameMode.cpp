@@ -53,6 +53,7 @@
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/PacketId.h"
+#include "Network/Packets/UseSkillPacket.h"
 #include "Render/Renderer.h"
 #include "Resource/World/TerrainResource.h"
 #include "Script/LuaScript.h"
@@ -3757,16 +3758,16 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_session.m_automaticSkills.Use(static_cast<std::int16_t>(id), static_cast<std::int16_t>(level), argument2);
         return 0;
       }
-      unsigned char packet[10];
       const std::uint16_t packetId = ID_CZ_USE_SKILL2;
-      std::memcpy(packet, &packetId, sizeof(packetId));
-      std::memcpy(packet + 2, &level, sizeof(level));
-      std::memcpy(packet + 4, &id, sizeof(id));
-      std::memcpy(packet + 6, &argument2, sizeof(argument2));
+      PACKET_CZ_USE_SKILL2 packet;
+      packet.packetType = packetId;
+      packet.level = level;
+      packet.skillId = id;
+      packet.targetId = argument2;
       if (id == 0x5D) {
         g_session.m_monsterInfoActorId = argument2;
       }
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packetId), packet);
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packetId), &packet);
       return 0;
     }
     case MM_USE_SKILL_TOGROUND: {
