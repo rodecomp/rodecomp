@@ -56,8 +56,6 @@ HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::Invoke(DISPID id, REFIID, LCID, 
 
   *args->rgvarg[3].pboolVal = 11;
 
-  // STATIC: 0x01115448
-  // GLOBAL: gl_13426
   const float scale = 0.7f;
   CWebBrowser* browser = g_windowMgr.CreateBrowser(
     static_cast<int>(static_cast<float>(g_renderer->viewport.width) * scale), static_cast<int>(static_cast<float>(g_renderer->viewport.height) * scale)
