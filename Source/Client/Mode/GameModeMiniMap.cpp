@@ -876,24 +876,25 @@ void CGameMode::RefreshMiniMapTooltips() {
     return;
   }
 
-  if (this->miniMapTooltipId == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapTooltipText.c_str()) == 0) {
+  int id = this->miniMapTooltipId;
+  if (id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapTooltipText.c_str()) == 0) {
     return;
   }
 
+  g_miniMapTooltipId = id;
   std::sprintf(g_miniMapTooltipText, this->miniMapTooltipText.c_str());
-  g_miniMapTooltipId = this->miniMapTooltipId;
   if (this->miniMapTooltipText.size() == 0) {
     return;
   }
 
   UIWindow* window = nullptr;
   for (int windowId = WID_MULTIILLUSTWND_SLOT_0; windowId < WID_MULTIILLUSTWND_SLOT_9; ++windowId) {
-    if (this->miniMapTooltipWindows.find(windowId) == this->miniMapTooltipWindows.end()) {
+    if (this->miniMapTooltipWindows.find(static_cast<int>(windowId)) == this->miniMapTooltipWindows.end()) {
       window = g_windowMgr.EnsureWindow(windowId);
-      MiniMapTooltip tooltip{};
-      tooltip.windowId = windowId;
+      MiniMapTooltip tooltip;
       tooltip.text = this->miniMapTooltipText;
-      this->miniMapTooltipWindows.insert({windowId, tooltip});
+      tooltip.windowId = windowId;
+      this->miniMapTooltipWindows.insert(std::make_pair(windowId, tooltip));
       break;
     }
   }
