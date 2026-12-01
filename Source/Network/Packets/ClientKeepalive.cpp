@@ -33,3 +33,17 @@ void CLoginMode::SendKeepalive() {
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
   }
 }
+
+// OFFSET: 0x00D8D9E0
+// FUNCTION: fn_22269
+void CSession::ClearAchievements() {
+  this->achievements.clear();
+  this->achievementLevel = 0;
+  this->achievementCompleted = 0;
+  this->achievementTotal = 0;
+  this->jobTitles.clear();
+  this->achievementScore = 0;
+  this->achievementIds.clear();
+  this->jobTitle = 0;
+  this->trackedAchievements.clear();
+}

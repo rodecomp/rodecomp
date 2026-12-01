@@ -3446,24 +3446,6 @@ void CSession::ClearStoreSearchResults() {
   this->storeSearchOwnerAid = INVALID_AID;
 }
 
-// OFFSET: 0x00D8D9E0
-// FUNCTION: fn_22269
-void CSession::ClearAchievements() {
-  CSession* volatile self = this;
-  this->achievements.clear();
-  this->achievementLevel = 0;
-  this->achievementCompleted = 0;
-  this->achievementTotal = 0;
-  this->jobTitles.clear();
-  this->achievementScore = 0;
-  this->achievementIds.clear();
-  this->jobTitle = 0;
-  for (SessionRecord6178& record : this->trackedAchievements) {
-    record.objectives.clear();
-  }
-  self->trackedAchievements.clear();
-}
-
 namespace {
 struct ParameterNameLess {
   // INLINED
