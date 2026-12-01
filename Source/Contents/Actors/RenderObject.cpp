@@ -2131,7 +2131,7 @@ void CRenderObject::DrawSpriteEffects(
     }
   }
 
-  this->RenderBlur(cell, box, offset, bottomRhw, topRhw, palette, image, static_cast<float>(box->bottom - box->top) * g_fireflyNormalDrift, 0);
+  this->RenderBlur(cell, box, offset, bottomRhw, topRhw, palette, image, static_cast<float>(box->bottom - box->top) * 0.05f, 0);
   this->RenderAura(quad, cell, box, offset, bottomRhw, topRhw, palette, image, *blend, 0);
   this->ApplySpriteJitter(quad, box, offset, 21, 10);
 

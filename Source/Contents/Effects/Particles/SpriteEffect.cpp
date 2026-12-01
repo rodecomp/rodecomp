@@ -475,7 +475,7 @@ void CSpriteEffect::OnProcess() {
     case EF_IMMUNE_PROPERTY_UNDEAD: {
       int height = 25;
       if (CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
-        height = static_cast<int>(actor->GetNameOffset() + g_fogAlphaSlope);
+        height = static_cast<int>(actor->GetNameOffset() + 25.0f);
       }
 
       const vector3d offset = {0.0f, -static_cast<float>(height), 0.0f};

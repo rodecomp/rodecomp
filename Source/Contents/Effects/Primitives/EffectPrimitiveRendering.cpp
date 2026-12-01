@@ -48,38 +48,14 @@ float g_effectIconRadius = 4.0f;
 // GLOBAL: gl_25989
 float g_heightSpeedSign = -1.0f;
 
-// GLOBAL: gl_26011
-float g_groundBubbleAlphaBase = 130.0f;
-
-// GLOBAL: gl_26240
-float g_fogAlphaSlope = 25.0f;
-
 // GLOBAL: gl_25990
 float g_fullCircleAngle = 360.0f;
 
 // GLOBAL: gl_25987
 float g_masterReachDistance = 3.0f;
 
-// GLOBAL: gl_26003
-float g_fireflyNormalDrift = 0.05f;
-
 // GLOBAL: gl_26023
 float g_unshadedColorScale = 255.0f;
-
-// GLOBAL: gl_26002
-float g_fireflyWideDrift = 0.2f;
-
-// GLOBAL: gl_26024
-float g_layeredGlowModeTwentyScale = 1.3f;
-
-// GLOBAL: gl_26025
-float g_layeredGlowModeTwentyOneScale = 1.7f;
-
-// GLOBAL: gl_26239
-float g_fogDepthOffset = 40.0f;
-
-// GLOBAL: gl_26157
-float g_fireflyDriftStep = 0.1f;
 
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
@@ -2264,7 +2240,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRipple(matrix& wtm) {
       SetVector(vec4, this->state.slots[ec].height[0] + this->state.slots[ec].vecTPre.x, 0.0f, this->state.slots[ec].vecTPre.z);
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      const float drop = kind == RIPPLE_TIGHT_RAISED_LAYERS ? g_fogDepthOffset : 30.0f;
+      const float drop = kind == RIPPLE_TIGHT_RAISED_LAYERS ? 40.0f : 30.0f;
       vec1.y -= drop;
       vec2.y -= drop;
       vec3.y -= drop;
@@ -2583,7 +2559,7 @@ void CEffectPrim::RenderCone(matrix& wtm) {
       vec2.x = cs2 * dist;
       vec2.z = sn2 * dist;
       vec2.y -= this->state.slots[ec].maxHeight;
-      dist = scale * baseDist * g_fireflyDriftStep + baseDist;
+      dist = scale * baseDist * 0.1f + baseDist;
       vec2.x += this->state.slots[ec].vecTNow.x;
       vec2.z += this->state.slots[ec].vecTNow.z;
 
@@ -3213,8 +3189,8 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   }
 
   int rpCnt = 0;
-  float rx = (static_cast<float>(slot.alphaB) / g_unshadedColorScale * g_fireflyWideDrift + g_projectionDepthNumerator) * slot.distance
-    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift;
+  float rx = (static_cast<float>(slot.alphaB) / g_unshadedColorScale * 0.2f + g_projectionDepthNumerator) * slot.distance
+    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f;
   ZeroVector3d vec1;
   ZeroVector3d vec2;
   ZeroVector3d vec3;
@@ -3234,7 +3210,7 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   glowTm.AppendTranslate(offset);
   this->RenderTeiRect(&rpCnt, slot.alphaB, p1, p2, p3, p4, glowTm, 0, 0, 0, 180, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
-  rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
+  rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
   vec1.Set(g_cosTable[45] * rx, 0.0f, g_sinTable[45] * rx);
   vec2.Set(g_cosTable[135] * rx, 0.0f, g_sinTable[135] * rx);
   vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
@@ -3486,7 +3462,7 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
       slot.height[8] = phase;
     }
 
-    const float rx = slot.distance * g_sinTable[static_cast<int>(phase)] * g_fireflyNormalDrift + slot.distance;
+    const float rx = slot.distance * g_sinTable[static_cast<int>(phase)] * 0.05f + slot.distance;
     vec1.x = rx * g_cosTable[angle1];
     vec1.z = rx * g_sinTable[angle1];
     vec1.y = 0.0f;
@@ -3613,7 +3589,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       continue;
     }
 
-    const float rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
+    const float rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
     const float shape = slot.height[10];
     int angle = slot.fullDisplayAngle;
     vec1.x = rx * g_cosTable[angle];
@@ -4420,7 +4396,7 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
       mode = this->state.slots[ec].flag1[4];
       const float lift = mode == HALO_LAYER_TIGHT_RAISED || mode == HALO_LAYER_TIGHT_RAISED_QUICK_FADE ||
-                         mode == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || mode == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW ? g_fogDepthOffset : 30.0f;
+                         mode == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || mode == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW ? 40.0f : 30.0f;
       vec1.y -= lift;
       vec2.y -= lift;
       vec4.y -= lift;
@@ -4455,7 +4431,7 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
         vec3.Set(this->state.slots[ec].vecTNow.x + this->state.slots[ec].height[0], this->state.slots[ec].vecTNow.y, this->state.slots[ec].vecTNow.z);
         vec4.Set(this->state.slots[ec].vecTPre.x + this->state.slots[ec].height[0], this->state.slots[ec].vecTPre.y, this->state.slots[ec].vecTPre.z);
         this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-        const float outerLift = mode == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW ? 30.0f : g_fogDepthOffset;
+        const float outerLift = mode == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW ? 30.0f : 40.0f;
         vec1.y -= outerLift;
         vec2.y -= outerLift;
         vec3.y -= outerLift;
@@ -4492,7 +4468,7 @@ static __forceinline void RenderGroundBubbleQuad(
     alpha = 130;
   }
   if (g_heightSpeedSign > vec1.y) {
-    alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + g_groundBubbleAlphaBase);
+    alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
   }
   if (alpha < 0) {
     alpha = 0;
@@ -4544,7 +4520,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
         alpha = 130;
       }
       if (g_heightSpeedSign > vec1.y) {
-        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + g_groundBubbleAlphaBase);
+        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
       }
       if (alpha < 0) {
         alpha = 0;
@@ -4568,7 +4544,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
         alpha = 130;
       }
       if (g_heightSpeedSign > vec1.y) {
-        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + g_groundBubbleAlphaBase);
+        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
       }
       if (alpha < 0) {
         alpha = 0;
@@ -4592,7 +4568,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
         alpha = 130;
       }
       if (g_heightSpeedSign > vec1.y) {
-        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + g_groundBubbleAlphaBase);
+        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
       }
       if (alpha < 0) {
         alpha = 0;
@@ -4616,7 +4592,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
         alpha = 130;
       }
       if (g_heightSpeedSign > vec1.y) {
-        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + g_groundBubbleAlphaBase);
+        alpha = static_cast<int>((vec1.y + g_projectionDepthNumerator) * g_effectIconRadius + 130.0f);
       }
       if (alpha < 0) {
         alpha = 0;
@@ -4954,7 +4930,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha / 2), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
-        rx = this->state.slots[ec].distance * g_layeredGlowModeTwentyOneScale;
+        rx = this->state.slots[ec].distance * 1.7f;
         rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
@@ -4979,7 +4955,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 
         this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_ONE_EXTRA_GLOW) {
-        rx = this->state.slots[ec].distance * g_layeredGlowModeTwentyScale;
+        rx = this->state.slots[ec].distance * 1.3f;
         rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
@@ -6316,7 +6292,7 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm) {
       angle = ec * 23;
     }
 
-    const float rx = slot.distance * g_fireflyDriftStep * (g_sinTable[slot.riseAngle] + g_projectionDepthNumerator);
+    const float rx = slot.distance * 0.1f * (g_sinTable[slot.riseAngle] + g_projectionDepthNumerator);
     float cs = g_cosTable[angle];
     float sn = g_sinTable[angle];
     const double radius = slot.distance * 0.8 + rx;
@@ -7924,7 +7900,7 @@ void CEffectPrim::RenderMagicTarget(matrix& wtm) {
         ground->DrawGridDecal(
           wtm.values, cellX, cellZ, 0xAA9999FF, *g_texMgr.Load("effect\\magic_target.tga", 0, false, true, false), uv);
 
-        scale = this->state.slots[ec].maxHeight + g_fireflyDriftStep;
+        scale = this->state.slots[ec].maxHeight + 0.1f;
         uv[0] = (scale * u00 + 3.5f) / 7.0f;
         uv[1] = (scale * v00 + 3.5f) / 7.0f;
         uv[2] = (scale * u10 + 3.5f) / 7.0f;
@@ -8243,7 +8219,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       continue;
     }
 
-    const float dist = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
+    const float dist = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
     const float shape = slot.height[10];
 
     int angle = slot.fullDisplayAngle;

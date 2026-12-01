@@ -42,7 +42,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     vec4.y = 0.0f;
 
     int angle = angle1 + (angle1 < 270 ? 90 : -270);
-    radius += radius * g_sinTable[static_cast<int>(tilt)] * g_fireflyNormalDrift;
+    radius += radius * g_sinTable[static_cast<int>(tilt)] * 0.05f;
     vec1.x = radius * g_cosTable[angle1];
     vec1.z = radius * g_sinTable[angle1];
     vec2.x = radius * g_cosTable[angle];
@@ -120,7 +120,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   vec3.y = 0.0f;
   vec4.y = 0.0f;
 
-  const float radius = distance * g_sinTable[static_cast<int>(tilt)] * g_fireflyNormalDrift + scaled;
+  const float radius = distance * g_sinTable[static_cast<int>(tilt)] * 0.05f + scaled;
   const int angle2 = angle1 + (angle1 < 270 ? 90 : -270);
   vec1.x = radius * g_cosTable[angle1];
   vec1.z = radius * g_sinTable[angle1];

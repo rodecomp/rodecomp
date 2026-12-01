@@ -398,7 +398,7 @@ void CLightSphereEffect::UpdateSphere(CParticle* particle) {
 
     const int spin = (static_cast<int>(particle->animationParameters[0]) + 2) % 360;
     particle->animationParameters[0] = static_cast<float>(spin);
-    const float scale = particle->scale * g_sinTable[spin] * g_fireflyNormalDrift + particle->scale;
+    const float scale = particle->scale * g_sinTable[spin] * 0.05f + particle->scale;
 
     matrix rotation;
     rotation.Identity();
