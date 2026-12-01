@@ -685,7 +685,7 @@ public:
   /* 5C18 */ std::uint32_t m_monsterInfoActorId;
   /* 5C1C */ int replayPacketMode;
   /* 5C20 */ long long m_bankBalance;
-  /* 5C28 */ std::map<int, int> actorEffectStates;
+  /* 5C28 */ std::map<int, unsigned long long> actorEffectStates;
   /* 5C30 */ int m_buyingStoreMode;
   /* 5C34 */ int m_buyingStoreDbNumber;
   /* 5C38 */ int m_buyingStoreNoPermission;
