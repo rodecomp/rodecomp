@@ -1181,7 +1181,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
     case ID_RADIOBTN: {
       if (this->m_tab != CASH_EMOTION_TAB_NONE) {
-        auto current = std::as_const(this->m_tabs).find(this->m_tab);
+        auto current = this->m_tabs.find(this->m_tab);
         if (current == this->m_tabs.end() || sender == current->second) {
           return 0;
         }
@@ -1242,7 +1242,8 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       std::string text;
-      text = free ? fmt::vformat(format, fmt::make_format_args(title)) : fmt::vformat(format, fmt::make_format_args(title, price));
+      const fmt::string_view formatView(format);
+      text = free ? fmt::vformat(formatView, fmt::make_format_args(title)) : fmt::vformat(formatView, fmt::make_format_args(title, price));
 
       UINormalMB* box = new UINormalMB();
       box->Create(nullptr, text.c_str(), 2, true, nullptr, 280, 128, nullptr);
