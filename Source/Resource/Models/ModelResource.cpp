@@ -75,9 +75,9 @@ struct ModelVolumeRecordV1 {
     }
   }
 
-  /* 0000 */ float size[3];
-  /* 000C */ float position[3];
-  /* 0018 */ float rotation[3];
+  /* 0000 */ float size[3]{};
+  /* 000C */ float position[3]{};
+  /* 0018 */ float rotation[3]{};
 };
 
 struct ModelVolumeRecord : ModelVolumeRecordV1 {
@@ -365,7 +365,7 @@ bool C3dModelResV1::Load(const char* name) {
     if (minor > 2) {
       for (int index = 0; index < volumeCount; ++index) {
         auto* volume = new ModelVolume;
-        ModelVolumeRecord record{};
+        ModelVolumeRecord record;
         file.Read(&record, sizeof(record));
         volume->flag = record.flag;
         record.CopyTo(*volume);
