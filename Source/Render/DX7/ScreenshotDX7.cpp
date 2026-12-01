@@ -299,7 +299,7 @@ bool CRendererDX7::SaveLogo(std::string filename) {
       const unsigned char* pixel = source + offset;
 
       if (locked.ddpfPixelFormat.dwRGBBitCount == 16) {
-        const std::uint16_t value = *reinterpret_cast<const std::uint16_t*>(pixel);
+        const DWORD value = *reinterpret_cast<const std::uint16_t*>(pixel);
         destination[0] = static_cast<unsigned char>(
           static_cast<unsigned char>((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blueMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.shift : 0))
           << (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.expansion : 8)
