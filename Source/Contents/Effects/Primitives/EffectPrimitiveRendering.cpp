@@ -976,12 +976,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   this->state.triangles[*rpCnt].vertices[2].v = ty2;
   this->state.triangles[*rpCnt].texture = this->state.textures[tn];
 
-  if (extra == 1) {
-    for (int index = 0; index < 3; ++index) {
-      this->state.triangles[*rpCnt].vertices[index].z = 1e-09f;
-      this->state.triangles[*rpCnt].vertices[index].rhw = 1.0f;
-    }
-  } else if (extra == 2) {
+  if (extra == 2) {
     for (int index = 0; index < 3; ++index) {
       this->state.triangles[*rpCnt].vertices[index].rhw += 0.000045f;
       this->state.triangles[*rpCnt].vertices[index].z = RhwToDepth(this->state.triangles[*rpCnt].vertices[index].rhw);
@@ -996,7 +991,9 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     for (int index = 0; index < 3; ++index) {
       this->state.triangles[*rpCnt].vertices[index].y += static_cast<float>(-30 * g_renderer->viewport.height / 480) * this->render.distanceScale;
     }
+  }
 
+  if (extra == 1 || extra == 3) {
     for (int index = 0; index < 3; ++index) {
       this->state.triangles[*rpCnt].vertices[index].z = 1e-09f;
       this->state.triangles[*rpCnt].vertices[index].rhw = 1.0f;
