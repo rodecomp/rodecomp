@@ -1081,7 +1081,8 @@ std::string UIEditCtrl3::PlaceLineLinks(const char* line, std::string& text, con
             buttons.push_back(button);
             button->line = *lineIndex;
             button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->textY;
-            result += std::string(button->label);
+            const std::string buttonLabel(button->label);
+            result.append(buttonLabel.data(), buttonLabel.size());
           }
         }
 
