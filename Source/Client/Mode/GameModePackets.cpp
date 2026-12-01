@@ -15935,16 +15935,16 @@ void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
   entry.headDirection = packet->headDir;
+  entry.aid = packet->aid;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
   entry.shield = static_cast<int>(weapon >> 32);
-  entry.aid = packet->aid;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
   entry.state = 0;
 
-  CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
+  CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
   if (actor) {
     actor->render.font = packet->font;
     actor->characterLevel = packet->level;
