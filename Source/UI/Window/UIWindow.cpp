@@ -1754,49 +1754,50 @@ const std::string UIWindow::DisplayTipBoxTextTag(const std::string& text) {
 // FUNCTION: fn_16977
 std::string UIWindow::FitDisplayText(int width, const char* text, int family, int height, unsigned char bold) {
   std::string display = DisplayUrlTextTag(text);
-  display = DisplayTextTag(display, g_naviTagBegin, g_naviTagEnd);
-  display = DisplayTextTag(display, g_tipBoxTagBegin, g_tipBoxTagEnd);
-  display = DisplayTextTag(display, g_itemTagBegin, g_itemTagEnd);
+  display = DisplayNavigationTextTag(display);
+  display = DisplayTipBoxTextTag(display);
+  display = DisplayItemTextTag(display);
   display = RemoveTextLinkInfo(display);
 
   if (g_windowMgr.chatWnd) {
-    display = g_windowMgr.chatWnd->ConvertChat(std::move(display));
+    display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
-  NavigationLinkParser* const parser = g_navigationLinkParser;
-  display = parser->DisplayNavigationLink(display);
-  display = DisplayTextTag(display, g_questTagBegin, g_questTagEnd);
+  display = g_navigationLinkParser->DisplayNavigationLink(display);
+  display = DisplayQuestTextTag(display);
 
-  int extent = this->TextWidth(display.c_str(), display.size(), family, height, bold, 0);
+  int extent = this->TextWidth(display.c_str(), 0, family, height, bold, 0);
   this->TextWidth("...", 3, family, height, bold, 0);
 
   if (width >= extent) {
     return display;
-  }
+  } else {
+    std::string fitted(display);
+    std::wstring remaining(ATL::CA2WEX<128>(display.c_str(), CP_THREAD_ACP));
 
-  std::string fitted(display);
-  std::wstring remaining(ATL::CA2WEX<128>(display.c_str(), CP_THREAD_ACP));
+    while (width < extent) {
+      if (remaining.size() <= 1) {
+        fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
+        break;
+      }
 
-  do {
-    if (remaining.size() <= 1) {
+      if (remaining.size() >= 2) {
+        std::size_t length;
+        if ((remaining[remaining.size() - 2] & 0x80) != 0 && (remaining[remaining.size() - 1] & 0x80) != 0) {
+          length = remaining.size() - 2;
+        } else {
+          length = remaining.size() - 1;
+        }
+
+        remaining.resize(length);
+      }
+
       fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
-      return fitted;
+      extent = this->TextWidth(fitted.c_str(), 0, family, height, bold, 0);
     }
 
-    const std::size_t length = remaining.size();
-    std::size_t newLength;
-    if ((remaining[length - 2] & 0x80) != 0 && (remaining[length - 1] & 0x80) != 0) {
-      newLength = length - 2;
-    } else {
-      newLength = length - 1;
-    }
-    remaining.resize(newLength);
-
-    fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
-    extent = this->TextWidth(fitted.c_str(), 0, family, height, bold, 0);
-  } while (width < extent);
-
-  return fitted;
+    return fitted;
+  }
 }
 
 // OFFSET: 0x00A81400
