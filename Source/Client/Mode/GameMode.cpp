@@ -435,13 +435,6 @@ struct PACKET_CZ_MOVE_ITEM_TO_PERSONAL {
   /* 0008 */ std::uint32_t amount;
 };
 
-struct PACKET_CZ_NPC_BARTER_MARKET_PURCHASE_sub {
-  /* 0000 */ std::uint32_t itemId;
-  /* 0004 */ std::uint32_t amount;
-  /* 0008 */ std::uint16_t inventoryIndex;
-  /* 000A */ std::uint32_t shopIndex;
-};
-
 struct PACKET_CZ_NOTIFY_ACTORINIT {
   /* 0000 */ std::int16_t packetType;
 };
@@ -1970,15 +1963,15 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       }
       const std::uint16_t header[2] = {ID_CZ_NPC_BARTER_MARKET_PURCHASE, static_cast<std::uint16_t>(size)};
       std::memcpy(packet, header, sizeof(header));
-      PACKET_CZ_NPC_BARTER_MARKET_PURCHASE_sub* output = reinterpret_cast<PACKET_CZ_NPC_BARTER_MARKET_PURCHASE_sub*>(packet + sizeof(header));
+      unsigned char* output = packet + sizeof(header);
       for (const BarterMarketItem item : *g_barterMarketItemMgr->GetAllItems()) {
-        PACKET_CZ_NPC_BARTER_MARKET_PURCHASE_sub entry;
-        entry.itemId = std::atoi(item.name.c_str());
-        entry.amount = item.value;
-        entry.inventoryIndex = static_cast<std::uint16_t>(g_session.FindInventoryIndexByItemId(item.currencyItemId));
-        entry.shopIndex = item.id;
-        *output = entry;
-        ++output;
+        const int id = std::atoi(item.name.c_str());
+        const std::uint16_t index = static_cast<std::uint16_t>(g_session.FindInventoryIndexByItemId(item.currencyItemId));
+        std::memcpy(output, &id, 4);
+        std::memcpy(output + 4, &item.value, 4);
+        std::memcpy(output + 8, &index, 2);
+        std::memcpy(output + 10, &item.id, 4);
+        output += 14;
       }
       if (count > 0 && this->isPlayerDead == 0) {
         GetRagConnection().Send(static_cast<std::int16_t>(size), packet);
@@ -3742,8 +3735,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_session.m_automaticSkills.Complete(argument1);
         return 0;
       }
-      if (argument1 == 154) {
-        if (g_session.m_sp < 40) {
+      if (argument1 == 154 || argument1 == 41) {
+        if (g_session.m_sp < (argument1 == 154 ? 40 : 30)) {
           char message[256];
           std::sprintf(message, LookupMessage(MSI_USESKILL_FAIL_SP_INSUFFICIENT));
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
@@ -3755,19 +3748,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
           return 0;
         }
-        g_windowMgr.EnsureWindow(WID_SELECTCARTWND);
-      } else if (argument1 == 41) {
-        if (g_session.m_sp < 30) {
-          char message[256];
-          std::sprintf(message, LookupMessage(MSI_USESKILL_FAIL_SP_INSUFFICIENT));
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-          return 0;
-        }
-        if (g_session.replayPacketMode <= 0) {
-          char message[256];
-          std::sprintf(message, LookupMessage(MSI_MUST_EQUIP_CART));
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-          return 0;
+        if (argument1 == 154) {
+          g_windowMgr.EnsureWindow(WID_SELECTCARTWND);
         }
       }
       const std::uint16_t id = static_cast<std::uint16_t>(argument1);
