@@ -53,8 +53,8 @@ __forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) 
   points[0].x = particle->scale * cosine;
   points[0].y = 0.0f;
   points[0].z = particle->scale * sine;
-  points[1].y = points[0].y - height;
   points[1].x = points[0].x + offsetX;
+  points[1].y = points[0].y - height;
   points[1].z = points[0].z + offsetZ;
 
   if (particle->columnIndex >= 1 && particle->columnIndex <= 20) {
@@ -72,12 +72,11 @@ __forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) 
     particle->vertices[2].z = this->lastInner[0].z;
   }
 
-  this->lastInner[0].x = points[0].x;
-  this->lastInner[0].y = points[0].y;
-  this->lastInner[0].z = points[0].z;
-  this->lastInner[1].x = points[1].x;
-  this->lastInner[1].y = points[1].y;
-  this->lastInner[1].z = points[1].z;
+  for (int i = 0; i < 2; ++i) {
+    this->lastInner[i].x = points[i].x;
+    this->lastInner[i].y = points[i].y;
+    this->lastInner[i].z = points[i].z;
+  }
 }
 
 // OFFSET: 0x007021C0
