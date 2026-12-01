@@ -1116,8 +1116,9 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
   } else if (tokenizer[0] == "/v" || tokenizer[0] == "/" "\xA4\xBD") {
     *talkType = TT_VOLUME;
     if (tokenizer.TokenCount() < 2) {
+      const int volumeValue = g_soundMgr->sampleVolume;
       char volume[36];
-      _itoa(g_soundMgr->sampleVolume, volume, 10);
+      _itoa(volumeValue, volume, 10);
       parts[0] = volume;
     } else {
       parts[0] = tokenizer[1];
@@ -1126,8 +1127,9 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
   } else if (tokenizer[0] == "/" "bv" || tokenizer[0] == "/" "\xA4\xD0" "\xA4\xBD") {
     *talkType = TT_BVOLUME;
     if (tokenizer.TokenCount() < 2) {
+      const int volumeValue = g_soundMgr->Volume();
       char volume[36];
-      _itoa(g_soundMgr->Volume(), volume, 10);
+      _itoa(volumeValue, volume, 10);
       parts[0] = volume;
     } else {
       parts[0] = tokenizer[1];
@@ -1147,12 +1149,12 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if (tokenizer[0] == "/red") {
     *talkType = TT_IS_REDCELL;
+    offset = -1;
     for (int index = 1; index < tokenizer.TokenCount(); ++index) {
       const std::string& token = tokenizer[index];
       parts[0].append(token.c_str(), token.size());
       parts[0].append(" ");
     }
-    offset = -1;
   } else if ((tokenizer[0] == "/" "\xB0\xC5" "\xB7\xA1" || tokenizer[0] == "/" "r" "j" "f" "o" || tokenizer[0] == "/" "\xB1\xB3" "\xC8\xAF" || tokenizer[0] == "/" "r" "y" "g" "h" "k" "s" || tokenizer[0] == "/" "deal" || tokenizer[0] == "/" "\xA4\xB7" "\xA4\xA7" "\xB9\xCC") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_EXCHANGE_ITEM;
     parts[0] = tokenizer[1];
@@ -1187,13 +1189,13 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
   } else if ((tokenizer[0] == "/맵이동" || tokenizer[0] == "/mapmove" || tokenizer[0] == "/mm") && tokenizer.TokenCount() > 1) {
     *talkType = TT_REQ_MOVETO_MAP;
     parts[0] = tokenizer[1];
+    offset = -1;
     if (tokenizer.TokenCount() == 4) {
-      parts[2] = tokenizer[3];
       parts[1] = tokenizer[2];
+      parts[2] = tokenizer[3];
     } else {
       parts[1] = parts[2] = "0";
     }
-    offset = -1;
   } else if ((tokenizer[0] == "/제명" || tokenizer[0] == "/wpaud" || tokenizer[0] == "/expel") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_EXPEL_GROUP_MEMBER;
     parts[0] = tokenizer[1];
@@ -1300,7 +1302,8 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     *talkType = TT_SIYEON_STATUS;
     g_modeMgr.GetGameMode()->SendMsg(MM_ADVANCED_STATUS_CHANGE, SP_CRT, std::atoi(tokenizer[1].c_str()), 0, 0);
   } else if (tokenizer[0] == "/hi") {
-    std::string message("");
+    std::string message;
+    message = "";
     *talkType = TT_EX_HI;
     if (tokenizer.TokenCount() > 1) {
       parts[0] = tokenizer[1];
@@ -1336,15 +1339,15 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     parts[0] = tokenizer[1];
   } else if ((tokenizer[0] == "/navi" || tokenizer[0] == "/navigation") && tokenizer.TokenCount() >= 3) {
     *talkType = TT_NAVIGATION;
+    offset = -1;
     parts[0] = tokenizer[1];
     parts[1] = tokenizer[2];
-    offset = -1;
   } else if ((tokenizer[0] == "/navi2" || tokenizer[0] == "/navigation2") && tokenizer.TokenCount() >= 4) {
     *talkType = TT_NAVIGATION2;
+    offset = -1;
     parts[0] = tokenizer[1];
     parts[1] = tokenizer[2];
     parts[2] = tokenizer[3];
-    offset = -1;
   } else if (tokenizer[0] == "/naviopen") {
     *talkType = TT_NAVIGATION3;
     offset = -1;
@@ -1372,24 +1375,24 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if (tokenizer[0] == "/매크로확인" || tokenizer[0] == "/macro_preview" || tokenizer[0] == "/mp") {
     *talkType = TT_MACRO_PREVIEW;
+    offset = -1;
     if (tokenizer.TokenCount() >= 2) {
       parts[0] = tokenizer[1];
     }
-    offset = -1;
   } else if (tokenizer[0] == "/매크로신고" || tokenizer[0] == "/macro_detector" || tokenizer[0] == "/md") {
     *talkType = TT_MACRO_DETECTOR;
+    offset = -1;
     if (tokenizer.TokenCount() >= 2) {
       parts[0] = tokenizer[1];
     }
-    offset = -1;
   } else if (tokenizer[0] == "/setcamera" && tokenizer.TokenCount() > 2) {
     *talkType = TT_SET_CAMERA;
     parts[0] = tokenizer[1];
     parts[1] = tokenizer[2];
+    offset = -1;
     if (tokenizer.TokenCount() == 4) {
       parts[2] = tokenizer[3];
     }
-    offset = -1;
   } else if (tokenizer[0] == "/resetcooltime" || tokenizer[0] == "/rct") {
     *talkType = TT_RESET_COOLTIME;
     offset = -1;
