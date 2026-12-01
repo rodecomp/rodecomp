@@ -33,12 +33,6 @@
 #include <algorithm>
 #include <string>
 
-// GLOBAL: gl_25083
-float g_navigationPointScale = 0.0078125f;
-
-// GLOBAL: gl_25084
-float g_navigationMarkerScale = 0.453125f;
-
 namespace {
   enum NavigationRouteListMode : int {
     NAVIGATION_ROUTE_LIST_MODE_SHOW_ROUTE = 2,
@@ -560,7 +554,7 @@ void UINavigationWnd::StoreInfo() {
 // OFFSET: 0x0091B600
 // FUNCTION: fn_45670
 void UINavigationWnd::DrawRoutePoints(int x, int y, float size) {
-  const float scale = size * g_navigationPointScale;
+  const float scale = size * 0.0078125f;
   const auto pointEnd = g_navigationManager.cells.end();
   for (auto pointIt = g_navigationManager.cells.begin(); pointIt != pointEnd; ++pointIt) {
     const NaviCell& point = *pointIt;
@@ -624,8 +618,8 @@ void UINavigationWnd::Paint() {
       markerSize = size - 0x3D;
       size = 0x3A;
       if (mapCellX > -1 && mapCellY > -1) {
-        mapCellX = static_cast<int>(static_cast<float>(mapCellX) * g_navigationMarkerScale);
-        mapCellY = static_cast<int>(static_cast<float>(mapCellY) * g_navigationMarkerScale);
+        mapCellX = static_cast<int>(static_cast<float>(mapCellX) * 0.453125f);
+        mapCellY = static_cast<int>(static_cast<float>(mapCellY) * 0.453125f);
       }
     } else if (targetType == NAVIGATION_TARGET_MOB) {
       size = 0x20;
