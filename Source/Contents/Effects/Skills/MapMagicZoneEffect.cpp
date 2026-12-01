@@ -256,7 +256,7 @@ void CMapMagicZoneEffect::UpdateSpinner(CParticle* particle) {
 
 // OFFSET: 0x00B6DF90
 // FUNCTION: fn_46227
-__forceinline void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
+void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
@@ -264,10 +264,9 @@ __forceinline void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle
     const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
     const float flat = wave * g_cosTable[particle->phaseParameter];
     const float rise = wave * g_sinTable[particle->phaseParameter];
+    EffectPoint points[2];
     const float offsetX = flat * g_cosTable[angle];
     const float offsetZ = flat * g_sinTable[angle];
-
-    EffectPoint points[2];
     const float innerX = particle->scale * g_cosTable[angle];
     const float innerZ = particle->scale * g_sinTable[angle];
     points[0].x = innerX + offsetX;
@@ -302,6 +301,53 @@ __forceinline void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle
   }
 }
 
+// INLINED
+static __forceinline void UpdateRibbonVerticesInlined(CMapMagicZoneEffect* effect, CParticle* particle) {
+  if (particle) {
+    const int segment = particle->columnIndex;
+    const float wave = g_sinTable[segment * 9] * particle->speedParameter;
+    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
+    const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+    const float flat = wave * g_cosTable[particle->phaseParameter];
+    const float rise = wave * g_sinTable[particle->phaseParameter];
+    const float offsetX = flat * g_cosTable[angle];
+    const float offsetZ = flat * g_sinTable[angle];
+
+    EffectPoint points[2];
+    const float innerX = particle->scale * g_cosTable[angle];
+    const float innerZ = particle->scale * g_sinTable[angle];
+    points[0].x = innerX + offsetX;
+    points[0].y = 0.0f - rise;
+    points[0].z = innerZ + offsetZ;
+    points[1].x = innerX;
+    points[1].y = 0.0f;
+    points[1].z = innerZ;
+
+    particle->vertices[1].x = points[0].x;
+    particle->vertices[1].y = points[0].y;
+    particle->vertices[1].z = points[0].z;
+    particle->vertices[3].x = points[1].x;
+    particle->vertices[3].y = points[1].y;
+    particle->vertices[3].z = points[1].z;
+
+    if (segment != 0) {
+      particle->vertices[0].x = effect->previousPoints[1].x;
+      particle->vertices[0].y = effect->previousPoints[1].y;
+      particle->vertices[0].z = effect->previousPoints[1].z;
+      particle->vertices[2].x = effect->previousPoints[0].x;
+      particle->vertices[2].y = effect->previousPoints[0].y;
+      particle->vertices[2].z = effect->previousPoints[0].z;
+    }
+
+    effect->previousPoints[0].x = points[1].x;
+    effect->previousPoints[0].y = points[1].y;
+    effect->previousPoints[0].z = points[1].z;
+    effect->previousPoints[1].x = points[0].x;
+    effect->previousPoints[1].y = points[0].y;
+    effect->previousPoints[1].z = points[0].z;
+  }
+}
+
 // OFFSET: 0x00B6EDC0
 // FUNCTION: fn_46082
 void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
@@ -316,7 +362,7 @@ void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
       particle->transform = rotation;
     }
 
-    this->UpdateRibbonVertices(particle);
+    UpdateRibbonVerticesInlined(this, particle);
   }
 }
 
