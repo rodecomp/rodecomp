@@ -190,7 +190,7 @@ bool CSaintCastingEffect::IsAlive() {
 
 // OFFSET: 0x00B75960
 // FUNCTION: fn_46268
-__forceinline void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
+void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
   if (!particle || particle->elapsedFrames <= 0) {
     return;
   }
@@ -236,16 +236,14 @@ __forceinline void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
   const float sine = g_sinTable[angle];
   const float spread = radius * g_cosTable[tilt];
   const float height = radius * g_sinTable[tilt];
-  const float offsetX = spread * cosine;
-  const float offsetZ = spread * sine;
 
   EffectPoint points[2];
   points[0].x = cosine * particle->scale;
   points[0].y = 0.0f;
   points[0].z = sine * particle->scale;
-  points[1].x = points[0].x + offsetX;
+  points[1].x = points[0].x + spread * cosine;
   points[1].y = points[0].y - height;
-  points[1].z = points[0].z + offsetZ;
+  points[1].z = points[0].z + spread * sine;
 
   particle->vertices[3].x = points[0].x;
   particle->vertices[3].y = points[0].y;
@@ -271,6 +269,88 @@ __forceinline void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
   this->lastPoints[1].z = points[1].z;
 }
 
+// INLINED
+static __forceinline void UpdateParticleInlined(CSaintCastingEffect* effect, CParticle* particle) {
+  if (!particle || particle->elapsedFrames <= 0) {
+    return;
+  }
+
+  int tilt = particle->phaseParameter - 1;
+  float scale = particle->scale + 0.07f;
+  int alpha = particle->alpha;
+  if (tilt < 10) {
+    tilt = 10;
+    alpha = 0;
+  }
+
+  if (scale >= 4.0f) {
+    alpha -= 3;
+    if (alpha <= 0) {
+      alpha = 0;
+      if (effect->effectLifetime - 30 > particle->elapsedFrames) {
+        tilt = effect->id == EF_AURABLADE ? 64 : 74;
+        scale = 3.37f;
+      }
+    }
+  } else if (effect->id == EF_AURABLADE) {
+    alpha += 5;
+  } else {
+    alpha += 10;
+  }
+
+  particle->scale = scale;
+  particle->phaseParameter = tilt;
+  particle->alpha = alpha;
+
+  const int ring = particle->rowIndex;
+  const int wave =
+    ring < 2 ? (ring * 90 + particle->elapsedFrames) % 360 : (ring * 45 + particle->elapsedFrames) * 2 % 360;
+  const int segment = particle->columnIndex;
+  const float radius =
+    particle->speedParameter * g_sinTable[segment * 9] * 0.3f * g_sinTable[wave] + particle->speedParameter;
+  const int angle =
+    static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) +
+                     particle->angle) %
+    360;
+  const float cosine = g_cosTable[angle];
+  const float sine = g_sinTable[angle];
+  const float spread = radius * g_cosTable[tilt];
+  const float height = radius * g_sinTable[tilt];
+  const float offsetX = spread * cosine;
+  const float offsetZ = spread * sine;
+
+  EffectPoint points[2];
+  points[0].x = cosine * particle->scale;
+  points[0].y = 0.0f;
+  points[0].z = sine * particle->scale;
+  points[1].x = points[0].x + offsetX;
+  points[1].y = points[0].y - height;
+  points[1].z = points[0].z + offsetZ;
+
+  particle->vertices[3].x = points[0].x;
+  particle->vertices[3].y = points[0].y;
+  particle->vertices[3].z = points[0].z;
+  particle->vertices[1].x = points[1].x;
+  particle->vertices[1].y = points[1].y;
+  particle->vertices[1].z = points[1].z;
+
+  if (segment != 0) {
+    particle->vertices[0].x = effect->lastPoints[1].x;
+    particle->vertices[0].y = effect->lastPoints[1].y;
+    particle->vertices[0].z = effect->lastPoints[1].z;
+    particle->vertices[2].x = effect->lastPoints[0].x;
+    particle->vertices[2].y = effect->lastPoints[0].y;
+    particle->vertices[2].z = effect->lastPoints[0].z;
+  }
+
+  effect->lastPoints[0].x = points[0].x;
+  effect->lastPoints[0].y = points[0].y;
+  effect->lastPoints[0].z = points[0].z;
+  effect->lastPoints[1].x = points[1].x;
+  effect->lastPoints[1].y = points[1].y;
+  effect->lastPoints[1].z = points[1].z;
+}
+
 // OFFSET: 0x00B756B0
 // FUNCTION: fn_19165
 void CSaintCastingEffect::OnProcess() {
@@ -278,7 +358,7 @@ void CSaintCastingEffect::OnProcess() {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
     position = vector3d{this->position[0], this->position[1], this->position[2]};
-    this->UpdateParticle(particle);
+    UpdateParticleInlined(this, particle);
 
     ++particle->elapsedFrames;
   }
