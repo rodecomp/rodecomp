@@ -186,10 +186,10 @@ void matrix::Compose(const matrix& first, const matrix& second) {
 // OFFSET: 0x00554920
 // FUNCTION: fn_02027
 void matrix::MakeInverse(const matrix& source) {
-  const float minor = source.values[4] * source.values[8] - source.values[5] * source.values[7];
-  const float inverse = 1.0f / ((minor * source.values[0] - (source.values[3] * source.values[8] - source.values[6] * source.values[5]) * source.values[1]) + (source.values[3] * source.values[7] - source.values[6] * source.values[4]) * source.values[2]);
+  const float determinant = ((source.values[4] * source.values[8] - source.values[5] * source.values[7]) * source.values[0] - (source.values[3] * source.values[8] - source.values[6] * source.values[5]) * source.values[1]) + (source.values[3] * source.values[7] - source.values[6] * source.values[4]) * source.values[2];
+  const float inverse = g_projectionDepthNumerator / determinant;
   const float negative = -inverse;
-  const float firstX = minor * inverse;
+  const float firstX = (source.values[4] * source.values[8] - source.values[5] * source.values[7]) * inverse;
   values[0] = firstX;
   const float firstY = (source.values[1] * source.values[8] - source.values[7] * source.values[2]) * negative;
   values[1] = firstY;
