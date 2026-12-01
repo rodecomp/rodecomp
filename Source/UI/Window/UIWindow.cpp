@@ -3558,7 +3558,8 @@ std::string UINavigationV4Wnd::ObjectLabel(int type, void* object) {
 void UINavigationV4Wnd::SelectRoute(int route) {
   this->searchList->Invalidate();
   this->searchList->Clear();
-  if (g_navigationManager.nodePaths.empty()) {
+  const auto& paths = g_navigationManager.nodePaths;
+  if (paths.empty()) {
     return;
   }
 
@@ -3567,10 +3568,11 @@ void UINavigationV4Wnd::SelectRoute(int route) {
     return;
   }
 
-  const int count = static_cast<int>(g_navigationManager.nodePaths[route].size());
+  const int count = static_cast<int>(paths[route].size());
   std::string text;
   for (int index = 0; index < count; ++index) {
-    NavigationTarget target = g_navigationManager.GetState(g_navigationManager.nodePaths[route][index]);
+    const int node = paths[route][index];
+    NavigationTarget target = g_navigationManager.GetState(node);
     const bool cellUnset = target.cell.first == -1000 && target.cell.second == -1000;
     if (cellUnset) {
       text = this->MobName(static_cast<CNavi_Object*>(target.object));
@@ -3879,6 +3881,7 @@ void UIWindow::DrawAlignedText(
   while (current != end) {
     const char* const next = CharNextExA(static_cast<WORD>(g_textCodePage), current, 0);
     const int glyphWidth = this->TextWidth(std::string(current, next).c_str(), 0, family, height, bold, 0);
+    const int glyphX = drawX + offset;
 
     if (outlined == 1) {
       {
@@ -3888,7 +3891,7 @@ void UIWindow::DrawAlignedText(
         TextContext context(*this->geometry.surface);
         context.SetFont(family, height, bold, 0);
         context.SetColor(outlineColor);
-        context.Draw(drawX + 1 + offset, y, string, bytes);
+        context.Draw(glyphX + 1, y, string, bytes);
       }
       {
         const std::string glyph(current, next);
@@ -3897,7 +3900,7 @@ void UIWindow::DrawAlignedText(
         TextContext context(*this->geometry.surface);
         context.SetFont(family, height, bold, 0);
         context.SetColor(outlineColor);
-        context.Draw(drawX - 1 + offset, y, string, bytes);
+        context.Draw(glyphX - 1, y, string, bytes);
       }
       {
         const std::string glyph(current, next);
@@ -3906,7 +3909,7 @@ void UIWindow::DrawAlignedText(
         TextContext context(*this->geometry.surface);
         context.SetFont(family, height, bold, 0);
         context.SetColor(outlineColor);
-        context.Draw(drawX + offset, y + 1, string, bytes);
+        context.Draw(glyphX, y + 1, string, bytes);
       }
       {
         const std::string glyph(current, next);
@@ -3915,7 +3918,7 @@ void UIWindow::DrawAlignedText(
         TextContext context(*this->geometry.surface);
         context.SetFont(family, height, bold, 0);
         context.SetColor(outlineColor);
-        context.Draw(drawX + offset, y - 1, string, bytes);
+        context.Draw(glyphX, y - 1, string, bytes);
       }
     }
 
@@ -3926,7 +3929,7 @@ void UIWindow::DrawAlignedText(
       TextContext context(*this->geometry.surface);
       context.SetFont(family, height, bold, 0);
       context.SetColor(color);
-      context.Draw(drawX + offset, y, string, bytes);
+      context.Draw(glyphX, y, string, bytes);
     }
 
     offset += glyphWidth;
