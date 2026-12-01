@@ -346,7 +346,8 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->AddChild(this->m_slotButtons[index]);
   }
 
-  for (int index = 0; index < this->m_totalSlots; ++index) {
+  int index = 0;
+  for (; index < this->m_totalSlots; ++index) {
     CharacterInfo* character = reinterpret_cast<CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
     if (character == nullptr) {
       continue;
@@ -373,7 +374,10 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
 
     this->m_slotStatus[slot] = 0;
     const int page = slot / this->m_slotsPerPage;
-    const int column = page != 0 ? index % (page * this->m_slotsPerPage) : slot;
+    int column = slot;
+    if (page != 0) {
+      column = index % (page * this->m_slotsPerPage);
+    }
     this->m_charSlotInfos[slot].x = (column % 5) * 0x9D + 0x5A;
     this->m_charSlotInfos[slot].y = (column / 5) * 0xC3 + 0x9E;
     this->m_charSlotInfos[slot].job = character->job;
