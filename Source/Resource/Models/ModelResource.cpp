@@ -856,19 +856,20 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
     };
   };
 
+  int faceIndex = 0;
   switch (shadeType) {
   case ANIMATED_MODEL_SHADE_NONE: {
-    for (int index = 0; index < this->faceCount; ++index) {
+    for (; faceIndex < this->faceCount; ++faceIndex) {
       const std::uint32_t color = (alpha << 24) + 0xFFFFFF;
-      this->faceColors[index][0] = color;
-      this->faceColors[index][1] = color;
-      this->faceColors[index][2] = color;
+      this->faceColors[faceIndex][0] = color;
+      this->faceColors[faceIndex][1] = color;
+      this->faceColors[faceIndex][2] = color;
     }
     break;
   }
   case ANIMATED_MODEL_SHADE_FLAT: {
-    for (int index = 0; index < this->faceCount; ++index) {
-      const AnimatedModelFace& face = this->faces[index];
+    for (; faceIndex < this->faceCount; ++faceIndex) {
+      const AnimatedModelFace& face = this->faces[faceIndex];
       const AnimatedModelVertex* vertices = this->frames[frame].vertices;
       const vector3d v2 = transform(vertices[face.vertices[2]].position);
       const vector3d v0 = transform(vertices[face.vertices[0]].position);
@@ -891,21 +892,21 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       for (int corner = 0; corner < 3; ++corner) {
         const int source = this->sharedTextureVertices == 0 ? frame : 0;
         const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : g_unshadedColorScale;
-        this->faceColors[index][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
+        this->faceColors[faceIndex][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
       }
     }
     break;
   }
   case ANIMATED_MODEL_SHADE_SMOOTH: {
-    for (int index = 0; index < this->faceCount; ++index) {
-      const AnimatedModelFace& face = this->faces[index];
+    for (; faceIndex < this->faceCount; ++faceIndex) {
+      const AnimatedModelFace& face = this->faces[faceIndex];
       const AnimatedModelVertex* vertices = this->frames[frame].vertices;
       const vector3d v0 = transform(vertices[face.vertices[0]].position);
       const vector3d v1 = transform(vertices[face.vertices[1]].position);
       const vector3d v2 = transform(vertices[face.vertices[2]].position);
       const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
       const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
-      ShadeVector& normal = faceNormals[index];
+      ShadeVector& normal = faceNormals[faceIndex];
       normal.x = b.y * a.z - b.z * a.y;
       normal.y = a.x * b.z - b.x * a.z;
       normal.z = b.x * a.y - a.x * b.y;
@@ -913,7 +914,7 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       normal.x = inverse * normal.x;
       normal.y = inverse * normal.y;
       normal.z = inverse * normal.z;
-      groups[face.smoothGroup].push_back(index);
+      groups[face.smoothGroup].push_back(faceIndex);
     }
 
     for (int group = 0; group < 32; ++group) {
@@ -967,11 +968,11 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
     break;
   }
   default: {
-    for (int index = 0; index < this->faceCount; ++index) {
+    for (; faceIndex < this->faceCount; ++faceIndex) {
       const std::uint32_t color = (alpha << 24) + 0xFFFFFF;
-      this->faceColors[index][0] = color;
-      this->faceColors[index][1] = color;
-      this->faceColors[index][2] = color;
+      this->faceColors[faceIndex][0] = color;
+      this->faceColors[faceIndex][1] = color;
+      this->faceColors[faceIndex][2] = color;
     }
 
     ShowErrorDialog("Invalid Shade Type", 0);
