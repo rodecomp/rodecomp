@@ -567,23 +567,23 @@ void UIString::ParseTags(std::string text) {
 // OFFSET: 0x008A0B10
 // FUNCTION: fn_11630
 void UIDescriptRace::DrawRaceDescription() {
-  if (this->m_race == CREATION_RACE_DORAM) {
-    if (!g_session.m_makeableDoram) {
-      return;
-    }
+  if (this->m_race == CREATION_RACE_DORAM && !g_session.m_makeableDoram) {
+    return;
+  }
 
-    this->DrawTextAt(50, 23, LookupMessage(MSI_NEWMAKECHAR_DORAM), 0, 0, 12, 0x99634C, 1, 0);
-    this->DrawTextAt(49, 22, LookupMessage(MSI_NEWMAKECHAR_DORAM), 0, 0, 12, 0xFFFFFF, 1, 0);
-    std::vector<std::string> lines;
-    WrapPlainText(LookupMessage(MSI_NEWMAKECHAR_DORAMINFO), lines, 40);
-    for (unsigned index = 0; index < lines.size(); ++index) {
-      this->DrawTextAt(112, index * 20 + 22, lines[index].c_str(), 0, 0, 12, 0, 0, 0);
-    }
-  } else if (this->m_race == CREATION_RACE_HUMAN) {
+  if (this->m_race == CREATION_RACE_HUMAN) {
     this->DrawTextAt(50, 23, LookupMessage(MSI_NEWMAKECHAR_HUMAN), 0, 0, 12, 0x99634C, 1, 0);
     this->DrawTextAt(49, 22, LookupMessage(MSI_NEWMAKECHAR_HUMAN), 0, 0, 12, 0xFFFFFF, 1, 0);
     std::vector<std::string> lines;
     WrapPlainText(LookupMessage(MSI_NEWMAKECHAR_HUMANINFO), lines, 40);
+    for (unsigned index = 0; index < lines.size(); ++index) {
+      this->DrawTextAt(112, index * 20 + 22, lines[index].c_str(), 0, 0, 12, 0, 0, 0);
+    }
+  } else if (this->m_race == CREATION_RACE_DORAM) {
+    this->DrawTextAt(50, 23, LookupMessage(MSI_NEWMAKECHAR_DORAM), 0, 0, 12, 0x99634C, 1, 0);
+    this->DrawTextAt(49, 22, LookupMessage(MSI_NEWMAKECHAR_DORAM), 0, 0, 12, 0xFFFFFF, 1, 0);
+    std::vector<std::string> lines;
+    WrapPlainText(LookupMessage(MSI_NEWMAKECHAR_DORAMINFO), lines, 40);
     for (unsigned index = 0; index < lines.size(); ++index) {
       this->DrawTextAt(112, index * 20 + 22, lines[index].c_str(), 0, 0, 12, 0, 0, 0);
     }
