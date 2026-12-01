@@ -11594,7 +11594,7 @@ void CGameMode::ReceiveGuildBanList3(const unsigned char* data) {
       std::string name(record->name, record->name + sizeof(record->name));
       SetPlayerName(characterId, name.c_str());
     }
-    entry.name = LookupPlayerName(entry.characterId);
+    entry.name = LookupPlayerName(record->characterId);
     if (entry.name.size() == 0) {
       entry.name = LookupMessage(MSI_NAMELESS_USER) + g_gameModeNamelessTag;
     }
