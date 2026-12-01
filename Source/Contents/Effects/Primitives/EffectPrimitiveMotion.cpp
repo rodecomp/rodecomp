@@ -43,23 +43,11 @@
 
 #include <timeapi.h>
 
-// GLOBAL: gl_25974
-float g_changeEpsilon = 0.0001f;
-
 // GLOBAL: gl_25988
 float g_cameraYawOffset = 90.0f;
 
 // GLOBAL: gl_26027
 float g_effectPrimitiveOuterSpan = 6.0f;
-
-// GLOBAL: gl_26242
-float g_fogSurfaceHeight = -10.0f;
-
-// GLOBAL: gl_25999
-float g_fireflyModeFourteen = 14.0f;
-
-// GLOBAL: gl_25986
-float g_zeroValue = 0.0f;
 
 namespace {
   // INLINED
@@ -4808,7 +4796,7 @@ bool CEffectPrim::PrimFieldFireflies() {
         this->state.slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.015f;
         this->state.slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->state.slots[index].height[2])] * 0.015f;
       } else if (this->state.slots[index].height[7] == g_effectIconRadius) {
-        if (g_sinTable[static_cast<int>(this->state.slots[index].height[0])] > g_zeroValue) {
+        if (g_sinTable[static_cast<int>(this->state.slots[index].height[0])] > 0.0f) {
           this->state.slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.2f;
         } else {
           this->state.slots[index].vecBNow.x -= g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.2f;
