@@ -799,12 +799,12 @@ void UITVTextButton::ResizeToTextClipped(int width, int height) {
     std::string& text = this->displayText;
     text = this->label;
     if (this->geometry.width > width) {
-      text = this->ClipTextToWidth(this->label.c_str(), width - 2, this->m_fontFamily, this->m_fontHeight, this->m_outlined);
+      this->displayText = this->ClipTextToWidth(this->label.c_str(), width - 2, this->m_fontFamily, this->m_fontHeight, this->m_outlined);
+      this->UIWindow::Resize(this->m_border ? width + 2 : width, height);
     } else {
       width = this->TextWidth(this->label.c_str(), 0, this->m_fontFamily, this->m_fontHeight, this->m_outlined, 0) + 2;
+      this->UIWindow::Resize(this->m_border ? width + 2 : width, height);
     }
-
-    this->UIWindow::Resize(this->m_border ? width + 2 : width, height);
   }
 }
 
