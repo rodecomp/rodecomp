@@ -43,12 +43,8 @@ void DrawScreenLine(ScreenPoint start, ScreenPoint end, int thickness, CTexture*
 
   ScreenPoint direction = {end.x - start.x, end.y - start.y};
   NormalizePoint(direction);
-  float angle = static_cast<float>(std::acos(static_cast<double>(direction.x)));
-  if (direction.y < 0.0f) {
-    angle = 6.283184f - angle;
-  }
-
-  angle += 1.570796f;
+  const float heading = static_cast<float>(std::acos(static_cast<double>(direction.x)));
+  const float angle = (direction.y < 0.0f ? 6.283184f - heading : heading) + 1.570796f;
   const float width = static_cast<float>(thickness);
   const float offsetY = ClientSin(angle) * width;
   const float offsetX = ClientCos(angle) * width;
