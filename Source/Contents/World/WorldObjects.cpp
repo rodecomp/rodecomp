@@ -793,127 +793,127 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
     menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_STORE_ASSISTANT_TRADE_FORCED_REMOVAL)), 0, 0, 0);
     menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
     menu->Move(g_mouse.x + 1, g_mouse.y + 1);
-  } else {
-    std::string name;
-    if (target->hasHp == 1 && (this->scene->isPKZone == 1 || this->scene->isSiegeMode == 1)) {
-      name.resize(6);
-      std::memcpy(name.data(), "??????", 6);
-    } else {
-      name = static_cast<const std::string&>(this->ActorName(pick->accountId));
-    }
-
-    if (g_windowMgr.menuWnd != nullptr) {
-      g_windowMgr.CloseWindow(WID_MENUWND);
-    }
-    this->actorMenuIds.erase(this->actorMenuIds.begin(), this->actorMenuIds.end());
-    menu = g_windowMgr.EnsureWindow(WID_MENUWND);
-    this->menuTargetAid = pick->accountId;
-
-    char line[128];
-    std::memset(line, 0, sizeof(line));
-    if (isAdmin) {
-      this->actorMenuIds.push_back(MENUID_DISCONNECT_CHARACTER);
-      sprintf(line, LookupMessage(MSI_BAN_USER), name.c_str());
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-    }
-
-    CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-    if (!IsHiding(player->GetStateFlags()) && !IsCloaking(player->GetStateFlags())) {
-      this->actorMenuIds.push_back(MENUID_VIEW_OTHERUSER_EQUIPWND);
-      sprintf(line, LookupMessage(MSI_REQ_VIEW_OTHERUSER), name.c_str());
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-    }
-    if (!IsHiding(player->GetStateFlags()) && !IsCloaking(player->GetStateFlags())) {
-      this->actorMenuIds.push_back(MENUID_DEAL);
-      sprintf(line, LookupMessage(MSI_REQ_DEAL_WITH2), name.c_str());
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-    }
-
-    const bool canInviteParty =
-      g_session.partyLeader != 0 && g_session.PartyByName(name.c_str()).valid == 0;
-    if (canInviteParty) {
-      this->actorMenuIds.push_back(MENUID_INVITE_IN_PARTY);
-      sprintf(line, LookupMessage(MSI_REQ_JOIN_PARTY2), name.c_str());
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-    }
-
-    if (g_session.IsPartyRecommendTarget(pick->accountId) == true) {
-      this->actorMenuIds.push_back(MENUID_INVITE_IN_BABY);
-      sprintf(line, LookupMessage(MSI_REQ_JOIN_BABY), name.c_str());
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-    }
-
-    if (g_guildInfo.m_guildId != 0) {
-      CGameActor* member = this->scene->GetGameActorByAID(pick->accountId);
-      const std::uint32_t guildId = member != nullptr ? member->GetGdid() : 0;
-      if (g_guildInfo.canInvite != 0 && guildId == 0) {
-        this->actorMenuIds.push_back(MENUID_INVITE_IN_GUILD);
-        sprintf(line, LookupMessage(MSI_REQ_JOIN_GUILD), name.c_str());
-        menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-      }
-      if (g_guildInfo.isMaster != 0 && guildId != g_guildInfo.m_guildId) {
-        menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
-        this->actorMenuIds.push_back(MENUID_ALLY_GUILD);
-        menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQ_ALLY_GUILD)), 0, 0, 0);
-        this->actorMenuIds.push_back(MENUID_HOSTILE_GUILD);
-        menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQ_HOSTILE_GUILD)), 0, 0, 0);
-      }
-    }
-
-    menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
-    this->actorMenuIds.push_back(MENUID_MAKE_WHISPER_WINDOW);
-    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OPEN_1ON1_WINDOW)), 0, 0, 0);
-    if (!IsAdminAccount(pick->accountId) && !g_windowMgr.IsFriend(name.c_str()) && g_serviceMode != ServerInstantEvent) {
-      this->actorMenuIds.push_back(MENUID_ADD_TO_FRIEND_CHAR_LIST);
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)), 0, 0, 0);
-    }
-    this->actorMenuIds.push_back(MENUID_WRITE_RODEX);
-    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SEND_RODEX)), 0, 0, 0);
-    menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
-
-    CWhisperBlockMgr* whisperBlockMgr = g_whisperBlockMgr;
-    if (whisperBlockMgr->Contains(name)) {
-      this->actorMenuIds.push_back(MENUID_REQ_IN);
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_UNBLOCK_CHAT)), 0, 0, 0);
-    } else {
-      this->actorMenuIds.push_back(MENUID_REQ_EX_LIST);
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BLOCK_CHAT)), 0, 0, 0);
-    }
-
-    if (IsAdminAccount(g_session.m_aid)) {
-      menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
-      this->actorMenuIds.push_back(MENUID_GM_FULLSTRIP);
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REMOVE_EQUIPEDITEM)), 0, 0, 0);
-      if (g_serviceMode != ServerInstantEvent) {
-        this->actorMenuIds.push_back(MENUID_REQ_MANNER_POINT_PLUS);
-        menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_PLUS_MANNER_POINT)), 0, 0, 0);
-        this->actorMenuIds.push_back(MENUID_REQ_MANNER_POINT_MINUS);
-        menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
-        sprintf(line, LookupMessage(MSI_PROHIBIT_LOG), g_session.CountProhibitionLog(this->menuTargetAid));
-        this->actorMenuIds.push_back(MENUID_SHOW_CHAT_PROHIBIT_LOG);
-        menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-      }
-      sprintf(line, "%s : %d (GID) : %s", g_session.m_serverName.c_str(), this->menuTargetAid, name.c_str());
-      this->actorMenuIds.push_back(MENUID_COPY_GID);
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
-    }
-
-    this->menuTargetName = name;
-    menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
-    this->actorMenuIds.push_back(MENUID_MACRO_REPORT);
-    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_USER_REPORT)), 0xFF, 0, 0);
-    menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
-
-    if (CPc* pc = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(pick->accountId))) {
-      const std::string code = std::string("[C-Code] : ") + g_session.ShortcutFilename(pc->GetPkState());
-      this->actorMenuIds.push_back(MENUID_COPY_CCODE);
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0, 0);
-    }
-
-    menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
-    menu->Move(g_mouse.x + 1, g_mouse.y + 1);
     return;
   }
+
+  const int hasHp = target->hasHp;
+  std::string name = "";
+  if (hasHp == 1 && (this->scene->isPKZone == 1 || this->scene->isSiegeMode == 1)) {
+    name = "??????";
+  } else {
+    name = static_cast<const std::string&>(this->ActorName(pick->accountId));
+  }
+
+  if (g_windowMgr.menuWnd != nullptr) {
+    g_windowMgr.CloseWindow(WID_MENUWND);
+  }
+  this->actorMenuIds.erase(this->actorMenuIds.begin(), this->actorMenuIds.end());
+  menu = g_windowMgr.EnsureWindow(WID_MENUWND);
+  this->menuTargetAid = pick->accountId;
+
+  char line[128];
+  std::memset(line, 0, sizeof(line));
+  if (isAdmin) {
+    this->actorMenuIds.push_back(MENUID_DISCONNECT_CHARACTER);
+    sprintf(line, LookupMessage(MSI_BAN_USER), name.c_str());
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+  }
+
+  CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
+  if (!IsHiding(player->GetStateFlags()) && !IsCloaking(player->GetStateFlags())) {
+    this->actorMenuIds.push_back(MENUID_VIEW_OTHERUSER_EQUIPWND);
+    sprintf(line, LookupMessage(MSI_REQ_VIEW_OTHERUSER), name.c_str());
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+  }
+  if (!IsHiding(player->GetStateFlags()) && !IsCloaking(player->GetStateFlags())) {
+    this->actorMenuIds.push_back(MENUID_DEAL);
+    sprintf(line, LookupMessage(MSI_REQ_DEAL_WITH2), name.c_str());
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+  }
+
+  const bool canInviteParty =
+    g_session.partyLeader != 0 && g_session.PartyByName(name.c_str()).valid == 0;
+  if (canInviteParty) {
+    this->actorMenuIds.push_back(MENUID_INVITE_IN_PARTY);
+    sprintf(line, LookupMessage(MSI_REQ_JOIN_PARTY2), name.c_str());
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+  }
+
+  if (g_session.IsPartyRecommendTarget(pick->accountId) == true) {
+    this->actorMenuIds.push_back(MENUID_INVITE_IN_BABY);
+    sprintf(line, LookupMessage(MSI_REQ_JOIN_BABY), name.c_str());
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+  }
+
+  if (g_guildInfo.m_guildId != 0) {
+    CGameActor* member = this->scene->GetGameActorByAID(pick->accountId);
+    const std::uint32_t guildId = member != nullptr ? member->GetGdid() : 0;
+    if (g_guildInfo.canInvite != 0 && guildId == 0) {
+      this->actorMenuIds.push_back(MENUID_INVITE_IN_GUILD);
+      sprintf(line, LookupMessage(MSI_REQ_JOIN_GUILD), name.c_str());
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+    }
+    if (g_guildInfo.isMaster != 0 && guildId != g_guildInfo.m_guildId) {
+      menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
+      this->actorMenuIds.push_back(MENUID_ALLY_GUILD);
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQ_ALLY_GUILD)), 0, 0, 0);
+      this->actorMenuIds.push_back(MENUID_HOSTILE_GUILD);
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQ_HOSTILE_GUILD)), 0, 0, 0);
+    }
+  }
+
+  menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
+  this->actorMenuIds.push_back(MENUID_MAKE_WHISPER_WINDOW);
+  menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OPEN_1ON1_WINDOW)), 0, 0, 0);
+  if (!IsAdminAccount(pick->accountId) && !g_windowMgr.IsFriend(name.c_str()) && g_serviceMode != ServerInstantEvent) {
+    this->actorMenuIds.push_back(MENUID_ADD_TO_FRIEND_CHAR_LIST);
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)), 0, 0, 0);
+  }
+  this->actorMenuIds.push_back(MENUID_WRITE_RODEX);
+  menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SEND_RODEX)), 0, 0, 0);
+  menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
+
+  CWhisperBlockMgr* whisperBlockMgr = g_whisperBlockMgr;
+  if (whisperBlockMgr->Contains(name)) {
+    this->actorMenuIds.push_back(MENUID_REQ_IN);
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_UNBLOCK_CHAT)), 0, 0, 0);
+  } else {
+    this->actorMenuIds.push_back(MENUID_REQ_EX_LIST);
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BLOCK_CHAT)), 0, 0, 0);
+  }
+
+  if (IsAdminAccount(g_session.m_aid)) {
+    menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
+    this->actorMenuIds.push_back(MENUID_GM_FULLSTRIP);
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REMOVE_EQUIPEDITEM)), 0, 0, 0);
+    if (g_serviceMode != ServerInstantEvent) {
+      this->actorMenuIds.push_back(MENUID_REQ_MANNER_POINT_PLUS);
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_PLUS_MANNER_POINT)), 0, 0, 0);
+      this->actorMenuIds.push_back(MENUID_REQ_MANNER_POINT_MINUS);
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
+      sprintf(line, LookupMessage(MSI_PROHIBIT_LOG), g_session.CountProhibitionLog(this->menuTargetAid));
+      this->actorMenuIds.push_back(MENUID_SHOW_CHAT_PROHIBIT_LOG);
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+    }
+    sprintf(line, "%s : %d (GID) : %s", g_session.m_serverName.c_str(), this->menuTargetAid, name.c_str());
+    this->actorMenuIds.push_back(MENUID_COPY_GID);
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(line), 0, 0, 0);
+  }
+
+  this->menuTargetName = name;
+  menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
+  this->actorMenuIds.push_back(MENUID_MACRO_REPORT);
+  menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_USER_REPORT)), 0xFF, 0, 0);
+  menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
+
+  if (CPc* pc = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(pick->accountId))) {
+    const std::string code = std::string("[C-Code] : ") + g_session.ShortcutFilename(pc->GetPkState());
+    this->actorMenuIds.push_back(MENUID_COPY_CCODE);
+    menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0, 0);
+  }
+
+  menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
+  menu->Move(g_mouse.x + 1, g_mouse.y + 1);
 }
 
 // OFFSET: 0x00ACA540
