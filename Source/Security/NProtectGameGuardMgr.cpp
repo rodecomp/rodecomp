@@ -10,7 +10,6 @@
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Threading/NSyncObject.h"
-#include "Utility/StackAlloc.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -93,7 +92,7 @@ void CNProtectGameGuardMgr::Stop() {
 
     const std::size_t byteCount = token.bytes.size();
     const std::size_t length = byteCount + 4;
-    CsAuthPacket* const packet = static_cast<CsAuthPacket*>(STACK_ALLOC(length));
+    CsAuthPacket* const packet = static_cast<CsAuthPacket*>(_malloca(length));
     if (packet) {
       memcpy_s(packet->data, byteCount, token.bytes.data(), token.bytes.size());
       packet->id = static_cast<std::uint16_t>(ID_CZ_NPROTECTGAMEGUARDCSAUTH);

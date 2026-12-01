@@ -6141,13 +6141,7 @@ void CGameMode::SendNpcInputText(std::uint32_t npcId, const char* text, const ch
 
   const std::size_t length = std::strlen(buffer);
   const std::size_t size = length + 8;
-  unsigned char* packet = static_cast<unsigned char*>(
-    _MallocaComputeSize(size) != 0
-      ? (_MallocaComputeSize(size) <= _ALLOCA_S_THRESHOLD
-          ? _MarkAllocaS(_alloca(_MallocaComputeSize(size)), _ALLOCA_S_STACK_MARKER)
-          : _MarkAllocaS(std::malloc(_MallocaComputeSize(size)), _ALLOCA_S_HEAP_MARKER))
-      : nullptr
-  );
+  unsigned char* packet = static_cast<unsigned char*>(_malloca(size));
   if (packet == nullptr) {
     return;
   }

@@ -2875,13 +2875,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     this->pendingCursorType = LOGIN_STATE_LOGIN;
     return 0;
   case LMM_SEND_CHARACTER_AUTH_CODE: {
-    unsigned char* buffer = static_cast<unsigned char*>(
-      _MallocaComputeSize(0x14) != 0
-        ? (_MallocaComputeSize(0x14) <= _ALLOCA_S_THRESHOLD
-            ? _MarkAllocaS(_alloca(_MallocaComputeSize(0x14)), _ALLOCA_S_STACK_MARKER)
-            : _MarkAllocaS(std::malloc(_MallocaComputeSize(0x14)), _ALLOCA_S_HEAP_MARKER))
-        : nullptr
-    );
+    unsigned char* buffer = static_cast<unsigned char*>(_malloca(0x14));
     if (buffer) {
       CharacterAuthCodePacket* packet = reinterpret_cast<CharacterAuthCodePacket*>(buffer);
       packet->id = ID_CA_ACK_MOBILE_OTP;

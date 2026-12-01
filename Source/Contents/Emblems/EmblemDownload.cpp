@@ -30,11 +30,7 @@ void CEmblemDataMgr::CompleteDownload(AsyncDiagnostic diagnostic, int responseCo
     return;
   }
 
-  auto* packet = static_cast<EmblemPacket*>(
-    _MallocaComputeSize(sizeof(EmblemPacket)) <= _ALLOCA_S_THRESHOLD
-      ? _MarkAllocaS(_alloca(_MallocaComputeSize(sizeof(EmblemPacket))), _ALLOCA_S_STACK_MARKER)
-      : _MarkAllocaS(std::malloc(_MallocaComputeSize(sizeof(EmblemPacket))), _ALLOCA_S_HEAP_MARKER)
-  );
+  auto* packet = static_cast<EmblemPacket*>(_malloca(sizeof(EmblemPacket)));
   if (!packet) {
     return;
   }

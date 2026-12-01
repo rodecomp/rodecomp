@@ -1,7 +1,6 @@
 #include "Contents/Tables/ForbiddenWords.h"
 #include "File/CommonObject.h"
 #include "Network/TextEncoding.h"
-#include "Utility/StackAlloc.h"
 
 #include <algorithm>
 #include <atlconv.h>
@@ -90,7 +89,7 @@ static const std::string g_forbiddenWordCloseTag = "</iteml>";
 // FUNCTION: fn_18063
 bool ForbiddenWords::Allows(const char* text) const {
   const std::size_t size = std::strlen(text) + 1;
-  char* storage = static_cast<char*>(STACK_ALLOC(size));
+  char* storage = static_cast<char*>(_malloca(size));
   if (!storage) {
     return false;
   }

@@ -28,7 +28,6 @@
 #include "UI/Text/ColoredText.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Login/UINewSelectCharWnd.h"
-#include "Utility/StackAlloc.h"
 #include "Utility/Text/FormatString.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Resource/MSGSTRINGID.h"

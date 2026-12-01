@@ -231,12 +231,7 @@ SIZE TextContext::MeasurePart(const char* text, int bytes, unsigned charset) {
   }
 
   const unsigned extent = 2u * static_cast<unsigned>(bytes);
-  const std::size_t allocation = _MallocaComputeSize(extent);
-  auto* wide = static_cast<WCHAR*>(
-    allocation == 0                       ? nullptr
-    : allocation <= _ALLOCA_S_THRESHOLD ? _MarkAllocaS(_alloca(allocation), _ALLOCA_S_STACK_MARKER)
-                                        : _MarkAllocaS(std::malloc(allocation), _ALLOCA_S_HEAP_MARKER)
-  );
+  auto* wide = static_cast<WCHAR*>(_malloca(extent));
   if (!wide) {
     return size;
   }
@@ -270,12 +265,7 @@ void TextContext::DrawPart(int x, int y, const char* text, int bytes, unsigned c
   }
 
   const unsigned extent = 2u * static_cast<unsigned>(bytes);
-  const std::size_t allocation = _MallocaComputeSize(extent);
-  auto* wide = static_cast<WCHAR*>(
-    allocation == 0                       ? nullptr
-    : allocation <= _ALLOCA_S_THRESHOLD ? _MarkAllocaS(_alloca(allocation), _ALLOCA_S_STACK_MARKER)
-                                        : _MarkAllocaS(std::malloc(allocation), _ALLOCA_S_HEAP_MARKER)
-  );
+  auto* wide = static_cast<WCHAR*>(_malloca(extent));
   if (!wide) {
     return;
   }

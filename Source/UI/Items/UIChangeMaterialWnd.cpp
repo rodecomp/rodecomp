@@ -28,7 +28,6 @@
 #include "UI/Text/ColoredText.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Login/UINewSelectCharWnd.h"
-#include "Utility/StackAlloc.h"
 #include "Utility/Text/FormatString.h"
 #include "Client/Mode/ModeMgr.h"
 
@@ -333,7 +332,7 @@ void UIChangeMaterialWnd_List::RefreshVisibleEntries() {
 void UIChangeMaterialWnd::SendChangeMaterial() {
   const std::int16_t count = static_cast<std::int16_t>(this->m_materials.size());
   const int length = count * 4 + 0xC;
-  auto* packet = static_cast<ChangeMaterialPacket*>(STACK_ALLOC(static_cast<std::size_t>(length)));
+  auto* packet = static_cast<ChangeMaterialPacket*>(_malloca(static_cast<std::size_t>(length)));
 
   if (!packet) {
     return;
