@@ -3646,14 +3646,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
         radio->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
       }
       static_cast<UIRadioBtn*>(radio)->SetText(labels[index]);
-      {
-        UIRadioBtn* button = static_cast<UIRadioBtn*>(radio);
-        const std::string unchecked("유저인터페이스\\tipbox\\checkBox.bmp");
-        const std::string checked("유저인터페이스\\tipbox\\checkBox_check.bmp");
-        button->checkedBitmap = checked;
-        button->uncheckedBitmap = unchecked;
-        button->Invalidate();
-      }
+      static_cast<UIRadioBtn*>(radio)->SetBitmaps("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp");
       radio->Show(WINDOW_HIDDEN);
       this->AddChild(radio);
     }
