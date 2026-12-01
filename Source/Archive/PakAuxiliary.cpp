@@ -10,10 +10,11 @@ namespace {
     /* 0001 */ std::uint8_t padding_0001[3];
     /* 0004 */ std::uint64_t identifier;
     /* 000C */ std::uint32_t padding_000C;
+    /* 0010 */ std::uint32_t padding_0010;
   };
 #pragma pack(pop)
 
-  static_assert(sizeof(PakAuxiliaryFile) == 16);
+  static_assert(sizeof(PakAuxiliaryFile) == 20);
   static_assert(offsetof(PakAuxiliaryFile, identifier) == 4);
 }
 
@@ -50,7 +51,7 @@ __declspec(noinline) PakUniformRandom::PakUniformRandom(int minimum, int maximum
 std::uint64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data) {
   if (data.size() != 0) {
     PakAuxiliaryFile header;
-    std::memcpy(&header, data.data(), sizeof(header));
+    std::memcpy(&header, data.data(), 16);
     if (header.version <= 1) {
       return header.identifier;
     }
