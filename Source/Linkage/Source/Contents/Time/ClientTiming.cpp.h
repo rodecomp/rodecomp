@@ -37,3 +37,4 @@ template __declspec(noinline) std::_Tree_find_result<std::map<int, SessionRecord
 template __declspec(noinline) std::vector<CNaviInfo*>::size_type std::vector<CNaviInfo*>::size() const noexcept;
 extern template SessionRecord6178Entry* std::vector<SessionRecord6178Entry>::_Ucopy<SessionRecord6178Entry*>(SessionRecord6178Entry*, SessionRecord6178Entry*, SessionRecord6178Entry*);
 template __declspec(noinline) SessionRecord6178Entry* std::allocator<SessionRecord6178Entry>::allocate(std::size_t);
+extern template std::vector<AchievementReward>::~vector() noexcept;
