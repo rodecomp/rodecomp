@@ -117,7 +117,7 @@ bool JsonCppLoader::LoadJson(const std::string& path) {
 
     this->document = jsoncons::json::parse(file);
     file.close();
-  } catch (const std::exception& exception) {
+  } catch (std::exception& exception) {
     this->Fail("error : JsonCppLoader::LoadJson failed (reason : %s)", exception.what());
     return false;
   }
@@ -158,7 +158,7 @@ __declspec(noinline) bool JsonCppLoader::LoadBson(const std::vector<unsigned cha
 
   try {
     this->document = jsoncons::bson::decode_bson<jsoncons::json>(buffer);
-  } catch (const std::exception& exception) {
+  } catch (std::exception& exception) {
     this->Fail("error : JsonCppLoader::LoadBson failed (reason : %s)", exception.what());
     return false;
   }
