@@ -1016,6 +1016,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   int motion;
   int dummyEffect;
   int dummyLifetime;
+  vector3d dummyPosition;
   g_session.GetSkillActionInfo2(skillId, effectId, motion);
   float x;
   float z;
@@ -1142,6 +1143,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   }
   case WZ_STORMGUST:
   case NPC_STORMGUST2: {
+    dummyPosition = vector3d{x, height, z};
     dummyEffect = 0x2C4;
     dummyLifetime = 0x59;
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) == false) {
@@ -1177,15 +1179,18 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   }
   case CR_SLIMPITCHER: {
     g_soundMgr->PlayWave("assulter_attack.wav", 0.0f, -150.0f, 0.0f, 250, 40, 1.0f, 0);
-    vector3d position{x, height, z};
+    dummyPosition = vector3d{x, height, z};
     if (level < 6) {
-      mode->LaunchDummyEffect(&position, EF_SLIM, EffectLifetime(EF_SLIM) + 10, 0);
+      dummyEffect = EF_SLIM;
+      dummyLifetime = EF_SLIM;
     } else if (level < 10) {
-      mode->LaunchDummyEffect(&position, EF_SLIM2, EffectLifetime(EF_SLIM2) + 10, 0);
+      dummyEffect = EF_SLIM2;
+      dummyLifetime = EF_SLIM2;
     } else {
-      mode->LaunchDummyEffect(&position, EF_SLIM3, EffectLifetime(EF_SLIM3) + 10, 0);
+      dummyEffect = EF_SLIM3;
+      dummyLifetime = EF_SLIM3;
     }
-    return;
+    break;
   }
   case HW_GANBANTEIN: {
     g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -1199,14 +1204,14 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     g_soundMgr->PlayWave("effect\\wizard_earthspike.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     return;
   }
-  case GS_GROUNDDRIFT:
-    g_soundMgr->PlayWave("effect\\그라운드.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+  case CR_CULTIVATION:
+    this->LaunchEffect(EF_BEGINSPELL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     return;
   case NJ_SUITON:
     g_soundMgr->PlayWave("effect\\수둔.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     return;
-  case CR_CULTIVATION:
-    this->LaunchEffect(EF_BEGINSPELL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+  case GS_GROUNDDRIFT:
+    g_soundMgr->PlayWave("effect\\그라운드.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     return;
   case NPC_ICEEXPLO:
     this->LaunchEffect(EF_ICECRASH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1230,6 +1235,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
   case NPC_GROUNDDRIVE: {
+    dummyPosition = vector3d{x, height, z};
     dummyEffect = 0x577;
     dummyLifetime = 0x577;
     break;
@@ -1264,6 +1270,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   }
   case NPC_MAGMA_ERUPTION:
   case NC_MAGMA_ERUPTION: {
+    dummyPosition = vector3d{x, height, z};
     dummyEffect = 0x66;
     dummyLifetime = 0x66;
     break;
@@ -1320,10 +1327,11 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   case ABC_ABYSS_SQUARE:
     this->SetFrameSequence(0x60, 0, 0, 0x60, 0, 1, 500, 0);
     return;
+  default:
+    return;
   }
 
-  vector3d position{x, height, z};
-  mode->LaunchDummyEffect(&position, dummyEffect, EffectLifetime(dummyLifetime) + 10, 0);
+  mode->LaunchDummyEffect(&dummyPosition, dummyEffect, EffectLifetime(dummyLifetime) + 10, 0);
 }
 // OFFSET: 0x00CC2D50
 // FUNCTION: fn_21145
