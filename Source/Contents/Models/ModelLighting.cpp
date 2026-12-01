@@ -153,13 +153,11 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     const ModelFace* faces = this->mesh->faces;
     const ModelTextureVertex* textureVertices = this->mesh->textureVertices;
     const ShadeVector* normals = this->mesh->vertexNormals;
-    ModelColor* color = g_modelFaceColors;
-
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       for (unsigned corner = 0; corner < 3; ++corner) {
         float light[3];
         Light(&normals[index * 3 + corner].x, rotation, direction, diffuse, ambient, light);
-        *color++ = LitColor(this->model->color, this->alpha, textureVertices[faces[index].textureVertices[corner]].shaded, light);
+        g_modelFaceColors[index * 3 + corner] = LitColor(this->model->color, this->alpha, textureVertices[faces[index].textureVertices[corner]].shaded, light);
       }
     }
     break;
@@ -168,26 +166,21 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     const ModelFace* faces = this->mesh->faces;
     const ModelTextureVertex* textureVertices = this->mesh->textureVertices;
     const ShadeVector* normals = this->mesh->faceNormals;
-    ModelColor* color = g_modelFaceColors;
-
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       float light[3];
       Light(&normals[index].x, rotation, direction, diffuse, ambient, light);
 
       for (unsigned corner = 0; corner < 3; ++corner) {
-        *color++ = LitColor(this->model->color, this->alpha, textureVertices[faces[index].textureVertices[corner]].shaded, light);
+        g_modelFaceColors[index * 3 + corner] = LitColor(this->model->color, this->alpha, textureVertices[faces[index].textureVertices[corner]].shaded, light);
       }
     }
     break;
   }
   case MODEL_SHADE_UNLIT: {
-    ModelColor* color = g_modelFaceColors;
-
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       for (unsigned corner = 0; corner < 3; ++corner) {
-        color->value = this->model->color;
-        color->a = static_cast<unsigned char>(this->alpha * 255.0f);
-        ++color;
+        g_modelFaceColors[index * 3 + corner].value = this->model->color;
+        g_modelFaceColors[index * 3 + corner].a = static_cast<unsigned char>(this->alpha * 255.0f);
       }
     }
     break;
@@ -212,13 +205,15 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
         state->colors[corner] = colors[corner].value;
       }
 
-      float lastU = u;
-      float lastV = v;
+      float lastU;
+      float lastV;
       if (this->mesh->textureVertexCount == 0) {
         for (unsigned corner = 0; corner < 2; ++corner) {
           state->uv[corner][0] = u;
           state->uv[corner][1] = v;
         }
+        lastV = v;
+        lastU = u;
       } else {
         for (unsigned corner = 0; corner < 2; ++corner) {
           const ModelTextureVertex& uv = textureVertices[face->textureVertices[corner]];
