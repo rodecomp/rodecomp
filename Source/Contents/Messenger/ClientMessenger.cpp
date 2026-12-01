@@ -445,6 +445,11 @@ std::unordered_map<std::string, std::string>& EquipmentPropertyStore::GetNames()
   return this->names;
 }
 
+// OFFSET: 0x0069B9F0
+// FUNCTION: fn_05805
+__declspec(noinline) EquipmentPropertyGroup::EquipmentPropertyGroup(const char* name) : name(name) {
+}
+
 // OFFSET: 0x0069BB80
 // FUNCTION: fn_05807
 EquipmentPropertyGroup::~EquipmentPropertyGroup() {
@@ -461,7 +466,7 @@ std::string& EquipmentPropertyGroup::GetName() {
 
 // OFFSET: 0x0069BD00
 // FUNCTION: fn_05809
-__declspec(noinline) std::map<std::int64_t, EquipmentPropertyDefinition*>& EquipmentPropertyGroup::GetDefinitions() {
+__declspec(noinline) std::map<std::uint64_t, EquipmentPropertyDefinition*>& EquipmentPropertyGroup::GetDefinitions() {
   return this->definitions;
 }
 
@@ -6237,7 +6242,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
   lua_getfield(state, LUA_GLOBALSINDEX, name);
   if (lua_type(state, -1) == LUA_TTABLE) {
     lua_pushnil(state);
-    while (lua_next(state, -2) != 0) {
+    for (; lua_next(state, -2) != 0; lua_settop(state, -2)) {
       CLuaInstance* script = &this->script;
       unsigned int category;
       int result;
@@ -6252,17 +6257,23 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
       if (result != 0) {
         ShowErrorDialog(fmt::format("{0} table has invalid entry key({1})", name, static_cast<int>(result)), 0);
       }
-      if (this->loadValid) {
+      if (!this->loadValid) {
+        continue;
+      }
+      {
         std::string categoryName;
         result = script->GetFieldString(categoryName, "name");
         this->loadValid &= result == 0;
         if (result != 0) {
           ShowErrorDialog(fmt::format("Category[{0}] has invalid 'name' field({1})", category, static_cast<int>(result)), 0);
         }
-        if (this->loadValid) {
-          categoryName = FromUtf8(categoryName, g_textCodePage);
-          std::map<std::int64_t, EquipmentPropertyDefinition*>& definitions =
-              this->propertyGroups.try_emplace(category, EquipmentPropertyGroup(categoryName.c_str())).first->second.GetDefinitions();
+        if (!this->loadValid) {
+          continue;
+        }
+        {
+          categoryName = static_cast<const std::string&>(FromUtf8(categoryName, g_textCodePage));
+          const auto group = this->propertyGroups.emplace(category, EquipmentPropertyGroup(categoryName.c_str())).first;
+          std::map<std::uint64_t, EquipmentPropertyDefinition*>& definitions = group->second.GetDefinitions();
           lua_pushstring(state, "order");
           lua_gettable(state, -2);
           if (lua_type(state, -1) == LUA_TTABLE) {
@@ -6299,7 +6310,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 break;
               }
 
-              orderName = FromUtf8(orderName, g_textCodePage);
+              orderName = static_cast<const std::string&>(FromUtf8(orderName, g_textCodePage));
               definition->formatText = orderName;
               const bool hasSeparator = ContainsText(definition->formatText, "{sep}");
               const bool hasValue = ContainsText(definition->formatText, "{val}");
@@ -6322,16 +6333,18 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 break;
               }
 
-              this->loadValid &= definition->functions.size() != 0;
-              if (definition->functions.size() == 0) {
+              const std::size_t functionCount = definition->functions.size();
+              this->loadValid &= functionCount != 0;
+              if (functionCount == 0) {
                 ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has 0 value", categoryName, order), 0);
               }
               if (!this->loadValid) {
                 break;
               }
 
-              this->loadValid &= definition->functions.size() <= 2;
-              if (definition->functions.size() > 2) {
+              const std::size_t functionCountMax = definition->functions.size();
+              this->loadValid &= functionCountMax <= 2;
+              if (functionCountMax > 2) {
                 ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has more than 2 values", categoryName, order), 0);
               }
               if (!this->loadValid) {
@@ -6418,7 +6431,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
               }
               for (std::string& symbolText : definition->signLabels) {
-                symbolText = FromUtf8(symbolText, g_textCodePage);
+                symbolText = static_cast<const std::string&>(FromUtf8(symbolText, g_textCodePage));
               }
 
               std::map<unsigned int, std::string> separators;
@@ -6530,7 +6543,6 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
           lua_settop(state, -2);
         }
       }
-      lua_settop(state, -2);
     }
   } else {
     ShowErrorDialog(fmt::format("Can't find global table '{0}'", name), 0);

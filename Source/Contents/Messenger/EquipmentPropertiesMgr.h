@@ -60,13 +60,11 @@ struct EquipmentPropertyDefinition {
 
 struct EquipmentPropertyGroup {
   /* 0000 */ std::string name;
-  /* 0018 */ std::map<std::int64_t, EquipmentPropertyDefinition*> definitions;
-  // INLINED
-  explicit EquipmentPropertyGroup(const char* name) : name(name) {
-  }
+  /* 0018 */ std::map<std::uint64_t, EquipmentPropertyDefinition*> definitions;
+  explicit EquipmentPropertyGroup(const char* name);
   ~EquipmentPropertyGroup();
   std::string& GetName();
-  std::map<std::int64_t, EquipmentPropertyDefinition*>& GetDefinitions();
+  std::map<std::uint64_t, EquipmentPropertyDefinition*>& GetDefinitions();
 };
 
 namespace EquipmentProperties {
