@@ -177,6 +177,9 @@ extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 
 template __declspec(noinline) decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
+// OFFSET: 0x00D01210
+// FUNCTION: fn_21524
+template __declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Emplace<const char*, std::uint32_t&>(const std::list<BroadcastBalloonLine>::_Nodeptr, const char*&&, std::uint32_t&);
 template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;
 template __declspec(noinline) void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
 template __forceinline bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
