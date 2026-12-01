@@ -1108,6 +1108,7 @@ std::pair<bool, std::string> InitializeManagers() {
 
 // OFFSET: 0x00E5D390
 // FUNCTION: fn_24380
+// VIRTUALIZED: emulated 0x027E280E
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, int showCommand) {
   ExitForProtectionCheck(commandLine);
 

@@ -435,6 +435,7 @@ void InitializeLanguage() {
 // - Cases 2 and 3 and the code before the switch are fully intact and ported as they are.
 // OFFSET: 0x00AD1C90
 // FUNCTION: fn_17817
+// VIRTUALIZED: emulated 0x027AB0FE
 void InitializeServiceConfiguration() {
   const std::uint8_t portSource[] = OBFUSCATE_SOURCE_BYTES(5, "6900", 0xEB3D4FAB0FC183DBULL);
   g_servicePort = OBFUSCATE_DECRYPT(0xEB3D4FAB0FC183DBULL, portSource);

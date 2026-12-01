@@ -1610,6 +1610,7 @@ void PakAuxiliary::Initialize() {
 
 // OFFSET: 0x006583D0
 // FUNCTION: fn_05111
+// VIRTUALIZED: emulated 0x02781AA4
 bool PakAuxiliary::Extract(
   std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize, bool verify
 ) {
@@ -2504,6 +2505,7 @@ namespace {
 
   // OFFSET: 0x00647310
   // FUNCTION: fn_46739
+  // VIRTUALIZED: emulated 0x027805D6
   PakCrypterRegistrar::PakCrypterRegistrar() {
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter005.Id()), &s_crypter005);
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter006.Id()), &s_crypter006);

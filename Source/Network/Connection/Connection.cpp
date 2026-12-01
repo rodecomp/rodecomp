@@ -399,6 +399,7 @@ void CConnection::SetBlock(unsigned char value) {
 
 // OFFSET: 0x00C7D020
 // FUNCTION: fn_20408
+// VIRTUALIZED: emulated 0x01907E9B
 bool InitializeConnections() {
   if (WSAStartup(MAKEWORD(1, 1), &wsaData) != 0) {
     ShowErrorDialog(OBFUSCATE_TEXT("Failed to load Winsock library!", 0x51BB39B763BBBD8DULL), 0);
