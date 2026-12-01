@@ -71,9 +71,6 @@ extern "C" {
 // GLOBAL: gl_24579
 ServiceOptions g_serviceOptions;
 
-// GLOBAL: gl_24569
-extern const float g_jitterDistanceScale = 400.0f;
-
 // GLOBAL: gl_25022
 float g_serviceOptionJitterScale = 400.0f;
 
@@ -1225,7 +1222,7 @@ void ApplyServiceOptionJitterScale(int id, bool value, bool notify, int enabledM
   if (value) {
     g_serviceOptionJitterScale = 480.0f;
   } else {
-    g_serviceOptionJitterScale = g_jitterDistanceScale;
+    g_serviceOptionJitterScale = 400.0f;
   }
 }
 
@@ -1433,7 +1430,7 @@ void CSession::LoadOptionInfo() {
 
   Singleton<CGameSettingsMgr>::GetInstance();
   ::SetOption(LookupMessage(MSI_EXPAND_SIGHT), this->GetOptionInteger(LookupMessage(MSI_EXPAND_SIGHT), 0) != 0);
-  g_serviceOptionJitterScale = g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF) ? 480.0f : g_jitterDistanceScale;
+  g_serviceOptionJitterScale = g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF) ? 480.0f : 400.0f;
 
   if (g_outdoorCameraPitch < -65.0f) {
     g_outdoorCameraPitch = -65.0f;
