@@ -181,12 +181,11 @@ __forceinline void CGlassWall::RenderScreenEffect() {
 // FUNCTION: fn_45945
 __forceinline void CGlassWall::RenderPanel(CParticle* particle) {
   const float width = particle->scale;
-  const float height = particle->animationParameter;
-  const float top = -height;
-  const float back = -width;
+  const float top = -particle->animationParameter;
   particle->vertices[0].x = 0.0f;
   particle->vertices[0].y = top;
   particle->vertices[0].z = width;
+  const float back = -width;
   particle->vertices[1].x = 0.0f;
   particle->vertices[1].y = top;
   particle->vertices[1].z = back;
