@@ -1748,17 +1748,32 @@ const std::string UIWindow::DisplayTipBoxTextTag(const std::string& text) {
 // FUNCTION: fn_16977
 std::string UIWindow::FitDisplayText(int width, const char* text, int family, int height, unsigned char bold) {
   std::string display = DisplayUrlTextTag(text);
-  display = DisplayNavigationTextTag(display);
-  display = DisplayTipBoxTextTag(display);
-  display = DisplayItemTextTag(display);
-  display = RemoveTextLinkInfo(display);
+  {
+    const std::string label = DisplayNavigationTextTag(display);
+    display = label;
+  }
+  {
+    const std::string label = DisplayTipBoxTextTag(display);
+    display = label;
+  }
+  {
+    const std::string label = DisplayItemTextTag(display);
+    display = label;
+  }
+  {
+    const std::string label = RemoveTextLinkInfo(display);
+    display = label;
+  }
 
   if (g_windowMgr.chatWnd) {
     display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
   display = g_navigationLinkParser->DisplayNavigationLink(display);
-  display = DisplayQuestTextTag(display);
+  {
+    const std::string label = DisplayQuestTextTag(display);
+    display = label;
+  }
 
   int extent = this->TextWidth(display.c_str(), 0, family, height, bold, 0);
   this->TextWidth("...", 3, family, height, bold, 0);
