@@ -8,6 +8,7 @@
 #include "Render/Primitives/RenderQueues.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 #include "Contents/Effects/Core/RagEffectState.h"
 #include "Render/Renderer.h"
 #include "Render/Projection/RenderProjection.h"
@@ -92,15 +93,6 @@ static __forceinline void TransformPrimitiveVertex(const float* matrix, const ve
   out.x = in.z * matrix[6] + (in.y * matrix[3] + in.x * matrix[0]) + matrix[9];
   out.y = in.z * matrix[7] + (in.y * matrix[4] + in.x * matrix[1]) + matrix[10];
   out.z = in.z * matrix[8] + (in.y * matrix[5] + in.x * matrix[2]) + matrix[11];
-}
-
-// INLINED
-static __forceinline vector3d operator+(const vector3d& a, const vector3d& b) {
-  vector3d result;
-  result.x = a.x + b.x;
-  result.y = a.y + b.y;
-  result.z = a.z + b.z;
-  return result;
 }
 
 // INLINED
@@ -8159,19 +8151,19 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
 
       mat[2].MakeXRotation(radian[1]);
       mat[2].AppendYRotation(radian[0]);
-      MatrixMult(vec1, vector3d{0.0f, 0.0f, this->state.radius}, mat[2].values);
+      Forward(vec1, this->state.radius, mat[2].values);
 
       mat[0].MakeXRotation(radian[3]);
       mat[0].AppendYRotation(radian[0]);
-      MatrixMult(vec2, vector3d{0.0f, 0.0f, this->state.radius}, mat[0].values);
+      Forward(vec2, this->state.radius, mat[0].values);
 
       mat[1].MakeXRotation(radian[1]);
       mat[1].AppendYRotation(radian[2]);
-      MatrixMult(vec3, vector3d{0.0f, 0.0f, this->state.radius}, mat[1].values);
+      Forward(vec3, this->state.radius, mat[1].values);
 
       mat[3].MakeXRotation(radian[3]);
       mat[3].AppendYRotation(radian[2]);
-      MatrixMult(vec4, vector3d{0.0f, 0.0f, this->state.radius}, mat[3].values);
+      Forward(vec4, this->state.radius, mat[3].values);
       vec1 += this->render.position;
       vec2 += this->render.position;
       vec3 += this->render.position;
