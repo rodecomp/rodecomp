@@ -1155,6 +1155,18 @@ void UIWindowMgr::SelectWhisperName(const char* name) {
 }
 
 // INLINED
+static __forceinline void PromoteWindowId(UIWindowMgr* manager, int id) {
+  for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
+    if ((*entry)->geometry.id == id) {
+      UIWindow* value = *entry;
+      manager->rendered.erase(entry);
+      manager->rendered.push_back(value);
+      break;
+    }
+  }
+}
+
+// INLINED
 static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) {
   if (!window || (manager->modal != nullptr && manager->navigationWnd != window)) {
     return;
@@ -1174,20 +1186,15 @@ static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) 
   }
 
   if (companion != -1) {
-    for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
-      if ((*entry)->geometry.id == companion) {
-        UIWindow* value = *entry;
-        manager->rendered.erase(entry);
-        manager->rendered.push_back(value);
-        break;
-      }
-    }
+    PromoteWindowId(manager, companion);
   }
 
-  const auto entry = std::find(manager->rendered.begin(), manager->rendered.end(), window);
-  if (entry != manager->rendered.end()) {
-    manager->rendered.erase(entry);
-    manager->rendered.push_back(window);
+  for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
+    if (*entry == window) {
+      manager->rendered.erase(entry);
+      manager->rendered.push_back(window);
+      break;
+    }
   }
 }
 
@@ -4222,7 +4229,8 @@ void UIWindowMgr::ShowDropDown(UIWindow* owner, UIWindow* child, int x, int y) {
   if (rendered.end() != std::find(rendered.begin(), rendered.end(), popup)) {
     PromoteWindow(this, popup);
   } else {
-    rendered.push_back(popup);
+    UIWindow* window = popup;
+    rendered.push_back(window);
   }
 
   popup->Show(WINDOW_VISIBLE);
@@ -4239,38 +4247,9 @@ void UIWindowMgr::ShowWaitDBSaveWindow() {
   this->waitDBSaveWnd->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
   this->waitDBSaveWnd->Move(0, 0);
   this->waitDBSaveWnd->SetId(WID_WAITDBSAVEWND);
-  this->rendered.push_back(this->waitDBSaveWnd);
-
-  UIWindow* window = this->waitDBSaveWnd;
-  if (window && (this->modal == nullptr || this->navigationWnd == window) && !this->LookupWindow(WID_NEWMAKECHARWND) && !this->LookupWindow(WID_MAKECHARWND) &&
-      !this->LookupWindow(WID_SECONDPASSWORDINPUTWND) && !this->LookupWindow(WID_SECONDPASSWORDEDITWND)) {
-    int companion = -1;
-    if (window->geometry.id == WID_ITEMCOLLECTIONWND) {
-      companion = 234;
-    }
-    if (window->geometry.id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
-      companion = 250;
-    }
-
-    if (companion != -1) {
-      for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
-        if ((*it)->geometry.id == companion) {
-          UIWindow* value = *it;
-          this->rendered.erase(it);
-          this->rendered.push_back(value);
-          break;
-        }
-      }
-    }
-
-    for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
-      if (*it == window) {
-        this->rendered.erase(it);
-        this->rendered.push_back(window);
-        break;
-      }
-    }
-  }
+  UIWindow* added = this->waitDBSaveWnd;
+  this->rendered.push_back(added);
+  PromoteWindow(this, this->waitDBSaveWnd);
 
   this->waitDBSaveWnd->Show(WINDOW_VISIBLE);
 }
