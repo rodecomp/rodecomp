@@ -9130,6 +9130,7 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
 // OFFSET: 0x00CDFE10
 // FUNCTION: fn_21328
 int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
+  volatile int& ret = result;
   if (g_mouse.buttons[0] == 1 && pick) {
     UIMacroReporterWnd* reporter = static_cast<UIMacroReporterWnd*>(g_windowMgr.LookupWindow(WID_MACROREPORTERWND));
     if (reporter && reporter->activeOnly == true && reporter->m_mode == MACRO_REPORT_MODE_CHARACTER) {
@@ -9139,7 +9140,7 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
   }
 
   if (g_windowMgr.LookupWindow(WID_COLLECTIONSYSTEMWND) || this->skillUseType == SUT_TO_GROUND) {
-    return result;
+    return ret;
   }
 
   int& lockedPick = this->forcedAttack;
@@ -9154,9 +9155,9 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
       } else {
         this->SetCursorAction(CURSOR_ACTION_DEFAULT);
         if (!pick) {
-          return result;
+          return ret;
         }
-        result = MOUSE_INPUT_UNHANDLED;
+        ret = MOUSE_INPUT_UNHANDLED;
       }
     } else {
       if (g_mouse.buttons[0] == 2) {
@@ -9168,14 +9169,14 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
     }
   } else if (!pick) {
     if (lockedPick != 0 || g_mouse.buttons[0] == 1) {
-      return result;
+      return ret;
     }
     if (this->oldMouseX == g_mouse.x && this->oldMouseY == g_mouse.y) {
-      return result;
+      return ret;
     }
     pickTarget = 0;
     clickTarget = 0;
-    return result;
+    return ret;
   }
 
   if (lockedPick == 0) {
@@ -9195,10 +9196,10 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
       CGameActor* actor = this->scene->GetGameActorByAID(clickTarget);
       if (actor) {
         this->ProcessActorClick(result, pick, actor);
-        return result;
+        return ret;
       }
       clickTarget = 0;
-      return result;
+      return ret;
     }
 
     if (pickTarget != 0) {
@@ -9208,18 +9209,18 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
           lockedPick = 0;
         }
         this->ProcessActorPick(result, pick, actor);
-        return result;
+        return ret;
       }
       pickTarget = 0;
-      return result;
+      return ret;
     }
   }
 
-  if (pick && result == MOUSE_INPUT_UNHANDLED) {
+  if (pick && ret == MOUSE_INPUT_UNHANDLED) {
     this->ShowActorNameBalloon(pick->accountId);
-    result = this->HandleActorPick(pick, MOUSE_INPUT_UNHANDLED);
+    ret = this->HandleActorPick(pick, MOUSE_INPUT_UNHANDLED);
   }
-  return result;
+  return ret;
 }
 
 #include "Contents/World/WorldModelView.h"
