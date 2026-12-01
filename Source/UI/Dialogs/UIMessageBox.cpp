@@ -486,7 +486,10 @@ long long UIBank_NewWnd::TransactionAmount(unsigned char deposit) {
       return 0;
     }
     const long long amount = g_session.m_bankBalance - excess;
-    return cash + amount > 0x7FFFFFFF ? static_cast<long long>(0x7FFFFFFF - g_session.m_zeny) : amount;
+    if (g_session.m_zeny + amount > 0x7FFFFFFF) {
+      return 0x7FFFFFFF - g_session.m_zeny;
+    }
+    return amount;
   }
   if (text.empty()) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BANK_NOMSG)), 255, 0, 0, 0);
@@ -3971,28 +3974,27 @@ void UISelectServerWnd::OnCreate(int width, int height) {
   const int listHeight = height - 55;
   this->m_serverList = new UIServerListBox();
   this->m_serverList->Configure(12, 22, listWidth, listHeight, 0);
+  this->m_serverList->backgroundRed = 240;
   this->m_serverList->backgroundGreen = 240;
   this->m_serverList->backgroundBlue = 240;
-  this->m_serverList->backgroundRed = 240;
   this->m_serverList->SetId(ID_OK);
   this->AddChild(this->m_serverList);
 
   const std::string prefix("유저인터페이스\\");
-  const int ids[4] = {ID_OK, ID_CANCEL, ID_EXIT, ID_SELECT_REPLAY};
   const char* const names[4][3] = {
       {"btn_ok", "btn_ok_a", "btn_ok_b"},
       {"btn_cancel", "btn_cancel_a", "btn_cancel_b"},
       {"login_interface\\btn_exit", "login_interface\\btn_exit_a", "login_interface\\btn_exit_b"},
       {"replay_interface\\btn_replay", "replay_interface\\btn_replay_a", "replay_interface\\btn_replay_b"},
   };
+  const int ids[4] = {ID_OK, ID_CANCEL, ID_EXIT, ID_SELECT_REPLAY};
   int positions[4][2] = {{189, height - 24}, {234, height - 24}, {-100, -100}, {130, height - 24}};
   if (g_modeMgr.GetLoginMode()->cursorType == LOGIN_STATE_SELECT_MAP) {
-    positions[3][0] = -100;
-    positions[3][1] = -100;
+    positions[3][0] = positions[3][1] = -100;
   }
 
   for (int i = 0; i < 4; ++i) {
-    if (!g_launchPassCommandLine && ids[i] == 400) {
+    if (!g_launchPassCommandLine && ids[i] == ID_SELECT_REPLAY) {
       continue;
     }
 
@@ -4004,7 +4006,7 @@ void UISelectServerWnd::OnCreate(int width, int height) {
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
     this->AddChild(button);
-    if (ids[i] == 221) {
+    if (ids[i] == ID_EXIT) {
       this->m_okButton = button;
     }
   }
