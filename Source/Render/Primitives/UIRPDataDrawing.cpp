@@ -201,7 +201,7 @@ void UIRPData::DrawNamedScaledRegion(float x, float y, std::string name, std::ui
   }
 
   const unsigned backingWidth = texture->TextureWidth();
-  const float scale = g_fireflyArcLength / scalePercent;
+  const float scale = 100.0f / scalePercent;
   const float textureWidth = static_cast<float>(backingWidth);
   const float textureHeight = static_cast<float>(texture->TextureHeight());
 

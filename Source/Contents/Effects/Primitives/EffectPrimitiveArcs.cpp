@@ -31,17 +31,11 @@ float g_fireflyArcStep71 = 71.0f;
 // GLOBAL: gl_26009
 float g_fireflyArcStep84 = 84.0f;
 
-// GLOBAL: gl_26010
-float g_fireflyArcLength = 100.0f;
-
 // GLOBAL: gl_25995
 float g_fireflyModeFive = 5.0f;
 
 // GLOBAL: gl_25998
 float g_fireflyModeThirteen = 13.0f;
-
-// GLOBAL: gl_25997
-float g_fireflyModeTwelve = 12.0f;
 
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
@@ -843,7 +837,7 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
       offset.x = dist * dirCos;
       offset.y = 0.0f;
       offset.z = dist * dirSin;
-      if (dist > g_fireflyArcLength) {
+      if (dist > 100.0f) {
         break;
       }
 
@@ -973,8 +967,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep71;
-        bend4.x = g_cosTable[dir] * g_fireflyModeTwelve;
-        bend4.z = g_sinTable[dir] * g_fireflyModeTwelve;
+        bend4.x = g_cosTable[dir] * 12.0f;
+        bend4.z = g_sinTable[dir] * 12.0f;
       }
       vector3d bend5{};
       if (dist > 84.0f) {
@@ -1010,7 +1004,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       vec4.y = backLeft.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
       vec4.z = backLeft.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
 
-      if (dist > g_fireflyArcLength) {
+      if (dist > 100.0f) {
         break;
       }
 
@@ -1125,8 +1119,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep71;
-        bend4.x = g_cosTable[dir] * g_fireflyModeTwelve;
-        bend4.z = g_sinTable[dir] * g_fireflyModeTwelve;
+        bend4.x = g_cosTable[dir] * 12.0f;
+        bend4.z = g_sinTable[dir] * 12.0f;
       }
       vector3d bend5{};
       if (dist > 84.0f) {
@@ -1162,7 +1156,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       vec4.y = backLeft.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
       vec4.z = backLeft.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
 
-      if (dist > g_fireflyArcLength) {
+      if (dist > 100.0f) {
         break;
       }
 

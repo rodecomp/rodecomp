@@ -3690,7 +3690,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       short alpha = slot.alphaB;
       const float along = std::max(
         length / static_cast<float>(this->state.slots[0].flag1[5]) * static_cast<float>(slot.process) - static_cast<float>(i), 0.0f);
-      const vector3d base{along * g_cosTable[slot.riseAngle] + position.x, position.y - g_fireflyModeTwelve + 0.0f, along * g_sinTable[slot.riseAngle] + position.z};
+      const vector3d base{along * g_cosTable[slot.riseAngle] + position.x, position.y - 12.0f + 0.0f, along * g_sinTable[slot.riseAngle] + position.z};
       const vector3d p1 = Sum(base, vec1);
       const vector3d p2 = Sum(base, vec2);
       const vector3d p3 = Sum(base, vec3);
@@ -4169,7 +4169,7 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
     float reach;
     float cs;
     float sn;
-    if (g_fireflyArcLength > length) {
+    if (100.0f > length) {
       const int opposite = angle < 180 ? angle + 180 : angle - 180;
       cs = g_cosTable[opposite];
       sn = g_sinTable[opposite];
@@ -4187,7 +4187,7 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
     vec3.z = startZ + farZ;
 
     length += this->state.slots[ec].height[2];
-    if (g_fireflyArcLength > length) {
+    if (100.0f > length) {
       const int opposite = angle + (angle >= 180 ? -180 : 180);
       cs = g_cosTable[opposite];
       sn = g_sinTable[opposite];

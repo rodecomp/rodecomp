@@ -16,7 +16,6 @@ class CTexture;
 extern float g_fullCircleAngle;
 extern float g_fireflyNormalDrift;
 extern float g_fireflyModeFive;
-extern float g_fireflyModeTwelve;
 
 enum TeiRectPalette : int {
   TEI_RECT_WHITE_ALPHA_BLEND = 0,
