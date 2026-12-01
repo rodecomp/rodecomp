@@ -120,13 +120,37 @@ bool CBash::IsAlive() {
 
 // OFFSET: 0x00B42610
 // FUNCTION: fn_45936
-__forceinline void CBash::UpdateRay(CParticle* particle) {
+void CBash::UpdateRay(CParticle* particle) {
   float* values = particle->animationValues;
   const int fadeFrame = static_cast<int>(values[1]);
   float step = values[0];
   const int limit = static_cast<int>(values[2]);
   if (this->frame == fadeFrame) {
-    step = static_cast<float>(-(particle->alpha / (this->effectLifetime - this->frame)));
+    const volatile int& current = particle->alpha;
+    step = static_cast<float>(-(current / (this->effectLifetime - this->frame)));
+  }
+
+  int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);
+  values[0] = step;
+  if (alpha < 0.0f) {
+    alpha = 0;
+  }
+
+  if (alpha > limit) {
+    alpha = limit;
+  }
+
+  particle->alpha = alpha;
+}
+
+// INLINED
+static __forceinline void UpdateRayInlined(CParticle* particle, int frame, int effectLifetime) {
+  float* values = particle->animationValues;
+  const int fadeFrame = static_cast<int>(values[1]);
+  float step = values[0];
+  const int limit = static_cast<int>(values[2]);
+  if (frame == fadeFrame) {
+    step = static_cast<float>(-(particle->alpha / (effectLifetime - frame)));
   }
 
   int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);
@@ -185,7 +209,33 @@ static __forceinline void UpdateBashSpark(CParticle* particle, int frame, int ef
 // OFFSET: 0x00B42680
 // FUNCTION: fn_45937
 void CBash::UpdateSpark(CParticle* particle) {
-  UpdateBashSpark<false>(particle, this->frame, this->effectLifetime);
+  float* values = particle->animationValues;
+  const int fadeFrame = static_cast<int>(values[8]);
+  const int limit = static_cast<int>(values[6]);
+  const float speed = values[2] + values[1];
+  const float angle = speed + values[0];
+  const float radius = values[5] + values[4];
+  float step = values[7];
+  if (this->frame == fadeFrame) {
+    const volatile int& current = particle->alpha;
+    step = static_cast<float>(-(current / (this->effectLifetime - this->frame)));
+  }
+
+  int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);
+  values[0] = angle;
+  values[1] = speed;
+  values[4] = radius;
+  values[7] = step;
+
+  if (alpha < 0.0f) {
+    alpha = 0;
+  }
+
+  if (alpha > limit) {
+    alpha = limit;
+  }
+
+  particle->alpha = alpha;
 }
 
 // OFFSET: 0x00B42720
@@ -193,7 +243,7 @@ void CBash::UpdateSpark(CParticle* particle) {
 void CBash::OnProcess() {
   for (auto it = this->rays.begin(); it != this->rays.end(); ++it) {
     CParticle* particle = *it;
-    this->UpdateRay(particle);
+    UpdateRayInlined(particle, this->frame, this->effectLifetime);
     ++particle->elapsedFrames;
   }
 
