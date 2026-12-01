@@ -260,7 +260,16 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
               color.alpha = 0x80;
               output[corner].diffuseChannels = color;
             }
-          } else if (g_weatherEffect.enabled) {
+          } else if (!g_weatherEffect.enabled) {
+            for (int corner = 0; corner < 3; ++corner) {
+              SpriteColor color = state->colorChannels[corner];
+              color.alpha = alpha;
+              color.red = static_cast<int>(color.red * lightColor[0]);
+              color.green = static_cast<int>(color.green * lightColor[1]);
+              color.blue = static_cast<int>(color.blue * lightColor[2]);
+              output[corner].diffuseChannels = color;
+            }
+          } else {
             const int faceIndex = static_cast<int>(state - (this->faceState.empty() ? nullptr : &this->faceState[0]));
 
             for (int corner = 0; corner < 3; ++corner) {
@@ -270,15 +279,6 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
               color.red = static_cast<int>(values[0] * lightColor[0]);
               color.green = static_cast<int>(values[1] * lightColor[1]);
               color.blue = static_cast<int>(values[2] * lightColor[2]);
-              output[corner].diffuseChannels = color;
-            }
-          } else {
-            for (int corner = 0; corner < 3; ++corner) {
-              SpriteColor color = state->colorChannels[corner];
-              color.alpha = alpha;
-              color.red = static_cast<int>(color.red * lightColor[0]);
-              color.green = static_cast<int>(color.green * lightColor[1]);
-              color.blue = static_cast<int>(color.blue * lightColor[2]);
               output[corner].diffuseChannels = color;
             }
           }
