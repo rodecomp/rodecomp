@@ -280,6 +280,5 @@ extern float g_fireflyArcLength;
 extern float g_fogDepthOffset;
 extern float g_earthDriveScaleLevel5;
 extern float g_unshadedColorScale;
-extern float g_pulsingColumnBaseHeightScale;
 
 #endif
