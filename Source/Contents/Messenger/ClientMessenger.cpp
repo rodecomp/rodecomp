@@ -870,38 +870,39 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
           const int key = this->GetValue(2);
           const int level = equipped.refiningLevel;
           if (level > 0) {
+            int refiningBonus;
             switch (this->m_info->kind) {
             case EQUIP_INFO_ARMOR: {
-              const int attack = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_ARMOR_DEF, key, level);
-              if (attack != 0) {
-                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0x2D), "AddExtParam", -1, attack, -1);
+              refiningBonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_ARMOR_DEF, key, level);
+              if (refiningBonus != 0) {
+                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0x2D), "AddExtParam", -1, refiningBonus, -1);
               }
 
-              const int resist = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_ARMOR_RES, key, level);
-              if (resist != 0) {
-                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF4), "AddExtParam", -1, resist, -1);
-                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF5), "AddExtParam", -1, resist, -1);
+              refiningBonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_ARMOR_RES, key, level);
+              if (refiningBonus != 0) {
+                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF4), "AddExtParam", -1, refiningBonus, -1);
+                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF5), "AddExtParam", -1, refiningBonus, -1);
               }
               break;
             }
             case EQUIP_INFO_MELEE_WEAPON:
             case EQUIP_INFO_RANGED_WEAPON: {
-              const int bonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_WEAPON_ATK, key, level);
-              if (bonus != 0) {
+              refiningBonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_WEAPON_ATK, key, level);
+              if (refiningBonus != 0) {
                 const int rate = CEquipmentPropertiesMgr::GetInstance()->GetGradeBonus(EQUIP_GRADE_KIND_NORMAL_WEAPON, equipped.grade, 1);
                 this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0x29), "AddExtParam", -1,
-                                  static_cast<int>(static_cast<float>(rate * bonus) / 10.0f + static_cast<float>(bonus)), -1);
+                                  static_cast<int>(static_cast<float>(rate * refiningBonus) / 10.0f + static_cast<float>(refiningBonus)), -1);
                 if (this->m_info->kind == EQUIP_INFO_MELEE_WEAPON) {
                   const int magicRate = CEquipmentPropertiesMgr::GetInstance()->GetGradeBonus(EQUIP_GRADE_KIND_NORMAL_WEAPON, equipped.grade, 2);
                   this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xC8), "AddExtParam", -1,
-                                    static_cast<int>(static_cast<float>(magicRate * bonus) / 10.0f + static_cast<float>(bonus)), -1);
+                                    static_cast<int>(static_cast<float>(magicRate * refiningBonus) / 10.0f + static_cast<float>(refiningBonus)), -1);
                 }
               }
 
-              const int defense = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_WEAPON_ADV_ATK, key, level);
-              if (defense != 0) {
-                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF2), "AddExtParam", -1, defense, -1);
-                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF3), "AddExtParam", -1, defense, -1);
+              refiningBonus = CEquipmentPropertiesMgr::GetInstance()->GetRefiningBonus(EQUIP_REFINING_BONUS_WEAPON_ADV_ATK, key, level);
+              if (refiningBonus != 0) {
+                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF2), "AddExtParam", -1, refiningBonus, -1);
+                this->AddProperty(fmt::format("AddExtParam arg1:0 arg2:{0}", 0xF3), "AddExtParam", -1, refiningBonus, -1);
               }
               break;
             }
@@ -1962,23 +1963,23 @@ int GetEquipLocationIndex(const int& mask) {
   case EQP_SHOES:
     index = EQUIP_LOCATION_SHOES;
     break;
-  case (EQP_HEAD_TOP | EQP_HEAD_LOW):
-    index = EQUIP_LOCATION_HEAD_LOW;
+  case EQP_ACC_L:
+    index = EQUIP_LOCATION_ACC_L;
     break;
   case EQP_HEAD_TOP:
     index = EQUIP_LOCATION_HEAD_TOP;
     break;
-  case EQP_ACC_L:
-    index = EQUIP_LOCATION_ACC_L;
+  case (EQP_HEAD_TOP | EQP_HEAD_LOW):
+    index = EQUIP_LOCATION_HEAD_LOW;
     break;
   case EQP_HEAD_MID:
     index = EQUIP_LOCATION_HEAD_MID;
     break;
-  case (EQP_HEAD_MID | EQP_HEAD_LOW):
-    index = EQUIP_LOCATION_HEAD_LOW;
-    break;
   case (EQP_HEAD_TOP | EQP_HEAD_MID):
     index = EQUIP_LOCATION_HEAD_TOP;
+    break;
+  case (EQP_HEAD_MID | EQP_HEAD_LOW):
+    index = EQUIP_LOCATION_HEAD_LOW;
     break;
   case (EQP_HEAD_TOP | EQP_HEAD_MID | EQP_HEAD_LOW):
     index = EQUIP_LOCATION_HEAD_LOW;
@@ -5350,6 +5351,12 @@ int CLuaInstance::GetInt(int& value, int index) {
 bool CGameMode::IsAllowedPair(int kind, int value) {
   bool result = false;
   switch (kind) {
+  case WID_NCASHWND:
+  case WID_CASHSHOP_WND:
+    if (value == DRAG_ITEM_STORAGE || value == DRAG_ITEM_PURCHASE_CART) {
+      result = true;
+    }
+    break;
   case WID_ITEMWND:
     if (value == DRAG_ITEM_STORAGE || value == DRAG_ITEM_MERCHANT_INVENTORY) {
       result = true;
@@ -5399,12 +5406,6 @@ bool CGameMode::IsAllowedPair(int kind, int value) {
     break;
   case WID_MERCHANTMIRRORITEMWND_MODE_1:
     result = value == DRAG_BUYINGSTORE_ITEM_PURCHASE;
-    break;
-  case WID_NCASHWND:
-  case WID_CASHSHOP_WND:
-    if (value == DRAG_ITEM_STORAGE || value == DRAG_ITEM_PURCHASE_CART) {
-      result = true;
-    }
     break;
   case WID_EXCHANGEWND:
   case WID_EXCHANGEUI:
