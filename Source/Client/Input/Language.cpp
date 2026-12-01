@@ -402,6 +402,11 @@ UIChatHisBox2::UIChatHisBox2()
     : UIChatHisBox(), backgroundRed(255), backgroundGreen(255), backgroundBlue(255) {
 }
 
+// OFFSET: 0x00870420
+// FUNCTION: fn_47687
+UIChatHisBox2::~UIChatHisBox2() {
+}
+
 // OFFSET: 0x0086C830
 // FUNCTION: fn_11031
 UIChatHisBox3::UIChatHisBox3() : UIChatHisBox2(), autoScroll(1), fontHeight(12) {

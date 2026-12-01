@@ -6,6 +6,7 @@
 class UIChatHisBox2 : public UIChatHisBox {
 public:
   UIChatHisBox2();
+  ~UIChatHisBox2() override;
   bool IsTransmitMouseInput() override;
   void Paint() override;
   void OnCreate(int width, int height) override;
