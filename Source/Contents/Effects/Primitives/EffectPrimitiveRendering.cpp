@@ -5863,34 +5863,34 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulLink(matrix& wtm) {
 
 // INLINED
 static __forceinline void RenderSoulParticleQuad(
-  CEffectPrim& prim, int* rpCnt, const EffectPrimitiveSlot& slot, const vector3d& c1, const vector3d& c2, const vector3d& c3, const vector3d& c4, ZeroVector3d& vec1, ZeroVector3d& vec2, ZeroVector3d& vec3, ZeroVector3d& vec4, const vector3d& base, float countValue, unsigned char extraShade, matrix& wtm
+  CEffectPrim& prim, int* rpCnt, const EffectPrimitiveSlot& slot, vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, const vector3d& c1, const vector3d& c2, const vector3d& c3, const vector3d& c4, const vector3d& base, float countValue, unsigned char extraShade, matrix& wtm
 ) {
+  vec1 = {base.x + c1.x, base.y + c1.y, base.z + c1.z};
+  vec2 = {base.x + c2.x, base.y + c2.y, base.z + c2.z};
+  vec3 = {base.x + c3.x, base.y + c3.y, base.z + c3.z};
+  vec4 = {base.x + c4.x, base.y + c4.y, base.z + c4.z};
+
   int count = static_cast<int>(countValue);
 
   if (count < 0) {
     count = 0;
   }
 
-  vec1.Set(c1.x + base.x, c1.y + base.y, c1.z + base.z);
-  vec2.Set(c2.x + base.x, c2.y + base.y, c2.z + base.z);
-  vec3.Set(c3.x + base.x, c3.y + base.y, c3.z + base.z);
-  vec4.Set(c4.x + base.x, c4.y + base.y, c4.z + base.z);
+  const short alpha = static_cast<short>(count);
 
   if (0.0f < vec1.y) {
     return;
   }
 
-  const short alpha = static_cast<short>(count);
-
   if (slot.height[15] == 0.0f) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.height[15] == 1.0f) {
+  } else if (slot.height[15] == g_projectionDepthNumerator) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 200, 200, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.height[15] == 2.0f) {
+  } else if (slot.height[15] == g_effectIconOuterRadius) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 160, 160, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.height[15] == 3.0f) {
+  } else if (slot.height[15] == g_masterReachDistance) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 120, 120, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.height[15] == 4.0f) {
+  } else if (slot.height[15] == g_effectIconRadius) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, extraShade, extraShade, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   }
 }
@@ -5903,16 +5903,13 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
   ZeroVector3d vec3;
   ZeroVector3d vec4;
   int rpCnt = 0;
-  matrix& wtmRef = wtm;
 
   for (int ec = 0; ec < 4; ++ec) {
-    const EffectPrimitiveSlot& slot = this->state.slots[ec];
-
-    if (slot.life != 1) {
+    if (this->state.slots[ec].life != 1) {
       continue;
     }
 
-    const float rx = slot.distance;
+    const float rx = this->state.slots[ec].distance;
     vec1.Set(g_cosTable[45] * rx, 0.0f, g_sinTable[45] * rx);
     vec2.Set(g_cosTable[135] * rx, 0.0f, g_sinTable[135] * rx);
     vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
@@ -5923,9 +5920,9 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
     const vector3d c2{vec2.x, vec2.y, vec2.z};
     const vector3d c3{vec3.x, vec3.y, vec3.z};
     const vector3d c4{vec4.x, vec4.y, vec4.z};
-    RenderSoulParticleQuad(*this, &rpCnt, slot, c1, c2, c3, c4, vec1, vec2, vec3, vec4, slot.vecBPre, slot.height[12], 40, wtmRef);
-    RenderSoulParticleQuad(*this, &rpCnt, slot, c1, c2, c3, c4, vec1, vec2, vec3, vec4, slot.vecBNow, slot.height[13], 10, wtmRef);
-    RenderSoulParticleQuad(*this, &rpCnt, slot, c1, c2, c3, c4, vec1, vec2, vec3, vec4, slot.vecTPre, slot.height[14], 70, wtmRef);
+    RenderSoulParticleQuad(*this, &rpCnt, this->state.slots[ec], vec1, vec2, vec3, vec4, c1, c2, c3, c4, this->state.slots[ec].vecBPre, this->state.slots[ec].height[12], 40, wtm);
+    RenderSoulParticleQuad(*this, &rpCnt, this->state.slots[ec], vec1, vec2, vec3, vec4, c1, c2, c3, c4, this->state.slots[ec].vecBNow, this->state.slots[ec].height[13], 10, wtm);
+    RenderSoulParticleQuad(*this, &rpCnt, this->state.slots[ec], vec1, vec2, vec3, vec4, c1, c2, c3, c4, this->state.slots[ec].vecTPre, this->state.slots[ec].height[14], 70, wtm);
   }
 }
 
