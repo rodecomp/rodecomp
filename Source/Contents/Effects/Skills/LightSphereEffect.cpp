@@ -412,8 +412,9 @@ void CLightSphereEffect::UpdateSphere(CParticle* particle) {
     billboard.Compose(scaling, rotation);
 
     matrix translation;
-    translation.Identity();
-    translation.MakeTranslate(0.0f, particle->animationParameter, 0.0f);
+    std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
+    const vector3d offset{0.0f, particle->animationParameter, 0.0f};
+    translation.MakeTranslate(offset.x, offset.y, offset.z);
 
     matrix transform;
     transform.Compose(billboard, translation);
