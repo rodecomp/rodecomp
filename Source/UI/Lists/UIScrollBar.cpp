@@ -2006,7 +2006,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
     if (encoded.substr(0, 6) == "00000T") {
       const int titleId = g_navigationLinkParser->ItemLinkMessageId(encoded);
       if (g_itemTagOwner->maxTipId >= titleId) {
-        std::string label;
+        std::string label = "";
         const std::string title = g_itemTagOwner->Title(titleId, &label, 17);
         if (!title.empty()) {
           UIItemTagButton* button = this->CreateItemTagButton(title, label, titleId, this, 0x7F00E4);
@@ -2014,8 +2014,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
             buttons.push_back(button);
             button->line = static_cast<int>(this->lines.size());
             button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->horizontalOffset;
-            const std::string buttonLabel(button->label);
-            result.append(buttonLabel.data(), buttonLabel.size());
+            result += std::string(button->label);
           }
         }
         position += static_cast<unsigned>(encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size());
