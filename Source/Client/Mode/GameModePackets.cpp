@@ -24196,12 +24196,12 @@ void CGameMode::ProcessIncomingPackets() {
           g_session.petEggIndex = item.identity[1];
         }
 
-        if (item.identity[3] == 0) {
-          g_session.AddInventoryItem(item, 0);
-          g_session.UpdateInventoryItem(item, 0);
-        } else {
+        if (item.identity[3] != 0) {
           char equipped = 1;
           g_session.EquipInventoryItem(item, &equipped);
+        } else {
+          g_session.AddInventoryItem(item, 0);
+          g_session.UpdateInventoryItem(item, 0);
         }
       }
       RefreshItemWindows(&g_windowMgr);
@@ -25743,11 +25743,13 @@ void CGameMode::ProcessIncomingPackets() {
       while (it != this->spriteMirrorActorIds.end() && *it != aid) {
         ++it;
       }
-      if (it == this->spriteMirrorActorIds.end()) {
+      if (it != this->spriteMirrorActorIds.end()) {
+        if (this->scene->RemoveItem(aid) == true) {
+          this->SendMsg(MM_DELETEREGISTERPOS, aid, 0, 0, 0);
+          this->spriteMirrorActorIds.erase(it);
+        }
+      } else {
         this->scene->RemoveSkill(aid);
-      } else if (this->scene->RemoveItem(aid) == true) {
-        this->SendMsg(MM_DELETEREGISTERPOS, aid, 0, 0, 0);
-        this->spriteMirrorActorIds.erase(it);
       }
       break;
     }
@@ -25992,9 +25994,12 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_OPENSTORE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_OPENSTORE*>(g_gameModePacketBuffer);
       CGameMode *mode = g_modeMgr.GetGameMode();
-      if (mode && mode->drag.source != DRAG_NONE) {
-        this->SendMsg(MM_REQ_CLOSESTORE, 0, 0, 0, 0);
-        break;
+      if (mode) {
+        const ModeDragState* drag = &mode->drag;
+        if (drag && drag->source) {
+          this->SendMsg(MM_REQ_CLOSESTORE, 0, 0, 0, 0);
+          break;
+        }
       }
 
       const int slots = packet->slots;
@@ -26872,7 +26877,20 @@ void CGameMode::ProcessIncomingPackets() {
       auto* packet = reinterpret_cast<PACKET_ZC_PROPERTY_PET*>(g_gameModePacketBuffer);
       g_session.petJob = packet->job;
       std::int16_t &value = packet->level;
-      if (value >= 10000) {
+      if (value < 10000) {
+        sprintf(g_session.petName, packet->name);
+        g_session.petPreviousHunger = g_session.petHunger;
+        g_session.petHunger = packet->fullness;
+        g_session.m_petFriendly = packet->relationship;
+        g_session.petAccessory = packet->itemId;
+        if (UIPetInfoWnd *window = g_windowMgr.petInfoWnd) {
+          window->UpdateFriendlyGauge();
+          window->nameEdit->SetText(g_session.petName);
+          window->Invalidate();
+        }
+        g_session.m_petNameModified = packet->modified;
+        g_session.petLevel = value;
+      } else {
         value -= 10000;
         if (UIItemCollectionWnd *window = static_cast<UIItemCollectionWnd *>(g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND))) {
           window->m_petLevel = value;
@@ -26883,21 +26901,7 @@ void CGameMode::ProcessIncomingPackets() {
           sprintf(reinterpret_cast<char *>(window->m_petName), packet->name);
           window->SendMsg(nullptr, UM_SETTEXT, 0, 0, 0, 0);
         }
-        break;
       }
-
-      sprintf(g_session.petName, packet->name);
-      g_session.petPreviousHunger = g_session.petHunger;
-      g_session.petHunger = packet->fullness;
-      g_session.m_petFriendly = packet->relationship;
-      g_session.petAccessory = packet->itemId;
-      if (UIPetInfoWnd *window = g_windowMgr.petInfoWnd) {
-        window->UpdateFriendlyGauge();
-        window->nameEdit->SetText(g_session.petName);
-        window->Invalidate();
-      }
-      g_session.m_petNameModified = packet->modified;
-      g_session.petLevel = value;
       break;
     }
     case ID_ZC_FEED_PET:
