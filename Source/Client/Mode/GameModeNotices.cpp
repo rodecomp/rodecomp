@@ -3669,7 +3669,6 @@ void CGameMode::ReceiveFeedConfig4(volatile unsigned char state, bool option, bo
 // FUNCTION: fn_22133
 void CGameMode::ReceiveLongParChange(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const LongParChangePacket*>(data);
-  bool refresh = true;
   switch (packet->type) {
   case SP_BASEEXP:
     if (g_session.IsAdminSubMode(ADMIN_SUBMODE_EXP_DEBUG)) {
@@ -3685,9 +3684,11 @@ void CGameMode::ReceiveLongParChange(const unsigned char* data) {
       }
     }
     g_session.m_exp = packet->value;
+    g_session.InvalidateWindowFrames();
     break;
   case SP_JOBEXP:
     g_session.m_jobExp = packet->value;
+    g_session.InvalidateWindowFrames();
     break;
   case SP_ZENY:
     if (this->isWaitingCancelExchangeItem) {
@@ -3696,19 +3697,16 @@ void CGameMode::ReceiveLongParChange(const unsigned char* data) {
     }
     g_session.m_zeny = static_cast<int>(packet->value);
     g_session.RefreshHpSpWindows();
+    g_session.InvalidateWindowFrames();
     break;
   case SP_NEXTBASEEXP:
     g_session.m_nextExp = packet->value;
+    g_session.InvalidateWindowFrames();
     break;
   case SP_NEXTJOBEXP:
     g_session.m_nextJobExp = packet->value;
-    break;
-  default:
-    refresh = false;
-    break;
-  }
-  if (refresh) {
     g_session.InvalidateWindowFrames();
+    break;
   }
 
   static_cast<UIINT64BarGraph*>(g_windowMgr.basicInfoWnd->baseExpBar)->SetValues(g_session.m_exp, g_session.m_nextExp);
