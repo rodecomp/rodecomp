@@ -2436,7 +2436,8 @@ void CGameMode::ReceiveAchievementUpdate(
   int score, short achievementLevel, int completed, int total, int id, unsigned char achieved, const std::uint32_t* objectives,
   __time32_t completedAt, unsigned char rewarded
 ) {
-  if (g_session.FindAchievementRecord(id).completed == 0 && achieved == 1) {
+  const bool isNew = g_session.FindAchievementRecord(id).completed == 0 && achieved == 1;
+  if (isNew) {
     this->achievementBalloonTick = timeGetTime();
     if (!this->achievementBalloon) {
       UIAchBalloonText* balloon =
