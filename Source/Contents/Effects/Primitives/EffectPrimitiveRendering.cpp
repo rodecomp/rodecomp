@@ -2435,10 +2435,11 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
       vec3.z += dz;
 
       if (point != 0) {
+        const short alpha = this->state.slots[ec].alphaB;
         if (this->state.slots[ec].flag1[0] == 13) {
-          this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else {
-          this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         }
       }
 
@@ -4129,11 +4130,11 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
 // OFFSET: 0x00BD2FC0
 // FUNCTION: fn_19877
 void CEffectPrim::RenderGroundBar(matrix& wtm) {
-  int rpCnt = 0;
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
   vector3d vec4 = {0.0f, 0.0f, 0.0f};
+  int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
@@ -4145,7 +4146,10 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
     const float baseX = this->state.slots[ec].height[0] * g_cosTable[side];
     const float baseZ = this->state.slots[ec].height[0] * g_sinTable[side];
     const float width = this->state.slots[ec].maxHeight;
-    const int back = angle + (angle >= 90 ? -90 : 270);
+    int back = angle - 90;
+    if (back < 0) {
+      back += 360;
+    }
     const float farX = width * g_cosTable[back] + baseX;
     const float farZ = width * g_sinTable[back] + baseZ;
 
@@ -8038,7 +8042,7 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
 
   for (int seg = 0; seg < this->state.numSegment; ++seg) {
     const vector3d& position = this->state.records[seg].position;
-    const float depth = position.y * wtm.values[5] + position.x * wtm.values[2] + position.z * wtm.values[8] + wtm.values[11];
+    const float depth = position.y * wtm.values[5] + wtm.values[2] * position.x + wtm.values[8] * position.z + wtm.values[11];
     float screenX;
     float screenY;
     float reciprocalDepth;
@@ -8067,19 +8071,15 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       if ((cell.mirrored & 1) != 0) {
         left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
         right = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
-        if (right >= static_cast<float>(g_renderer->viewport.width)) {
+        if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
           continue;
         }
       } else {
         left = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
         right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
-        if (left >= static_cast<float>(g_renderer->viewport.width)) {
+        if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
           continue;
         }
-      }
-
-      if ((cell.mirrored & 1) == 0 ? right <= 0.0f : left <= 0.0f) {
-        continue;
       }
 
       SpriteQuad quad;
@@ -8087,6 +8087,7 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       quad.left = left;
       quad.bottom = bottom;
       quad.right = right;
+      quad.image = image;
       quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
       quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
       if ((this->state.pattern & 0x200) != 0) {
@@ -8095,7 +8096,6 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
         quad.color = record.color;
       }
       quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-      quad.image = image;
       this->DrawQuad(quad, sprite->palette, this->state.renderFlag, 0.0f, 0.0f, 0);
     }
   }
