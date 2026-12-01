@@ -14145,7 +14145,8 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
   entry.shieldAppearance = packet->shield;
-  entry.aid = packet->aid;
+  const std::uint32_t aid = packet->aid;
+  entry.aid = aid;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
@@ -14153,7 +14154,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
   entry.headDirection = packet->headDir;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
-  CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
+  CGameActor* actor = this->scene->GetGameActorByAID(aid);
   if (actor) {
     const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
     actor->SendMsg(nullptr, AM_STANDENTRY, value, 0, 0, 0, 0, 0);
@@ -14178,8 +14179,13 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
         static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
-      const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
-      SetNpcGuild(actor, guildId, packet->shield);
+      const int accessory2 = packet->accessory2;
+      const int accessory3 = packet->accessory3;
+      const int guildVersion = packet->shield;
+      const std::uint32_t guildId = (accessory2 << 16) | accessory3;
+      if (guildId > 0) {
+        actor->SetGuildInfo(guildId, guildVersion);
+      }
     }
     actor->characterLevel = packet->actorFlags;
   }
