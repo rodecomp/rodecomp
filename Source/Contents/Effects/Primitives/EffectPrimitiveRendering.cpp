@@ -6488,7 +6488,9 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     MatrixMult(rotVec[i][1], vec[i][1], this->state.rotTransform.values);
     MatrixMult(rotVec[i][2], vec[i][2], this->state.rotTransform.values);
 
-    point0 = this->render.position + rotVec[i][0];
+    point0.x = rotVec[i][0].x + this->render.position.x;
+    point0.y = rotVec[i][0].y + this->render.position.y;
+    point0.z = rotVec[i][0].z + this->render.position.z;
     RenderVertex projected{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point0.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
@@ -6496,7 +6498,9 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[0].u = uVal;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
 
-    point1 = this->render.position + rotVec[i][1];
+    point1.x = rotVec[i][1].x + this->render.position.x;
+    point1.y = rotVec[i][1].y + this->render.position.y;
+    point1.z = rotVec[i][1].z + this->render.position.z;
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point1.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[1] = projected;
@@ -6504,7 +6508,9 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[1].u = uVal;
     this->state.triangles[rpCnt].vertices[1].v = 0.0f;
 
-    point2 = this->render.position + rotVec[i][2];
+    point2.x = rotVec[i][2].x + this->render.position.x;
+    point2.y = rotVec[i][2].y + this->render.position.y;
+    point2.z = rotVec[i][2].z + this->render.position.z;
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point2.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[2] = projected;
