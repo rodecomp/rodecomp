@@ -1950,19 +1950,20 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
     ++row;
 
     int extent = 0;
+    int step = 0;
     int count = 0;
     const char* begin = text + offset;
     const char* end = begin + std::strlen(begin);
     const char* current = begin;
     bool newline = false;
 
-    for (int step = 0; current < end;) {
+    for (; current < end;) {
+      newline = false;
+      const int previous = count;
       if (step > 1000) {
         break;
       }
       ++step;
-
-      const int previous = count;
       const char* next = g_serverLanguage->NextChar(current, static_cast<int>(end - current));
       const int length = static_cast<int>(next - current);
 
