@@ -282,8 +282,8 @@ void UINewSkillListWnd::DrawCharacter() {
 // OFFSET: 0x009AF300
 // FUNCTION: fn_13802
 void UINewSkillListWnd::DrawSkillList() {
-  int index = 0;
   int drawn = 0;
+  int index = 0;
 
   std::list<CSkillInfo>& skills = this->SkillList(this->m_tab, false);
   for (auto it = skills.begin(); it != skills.end(); ++it) {
@@ -321,8 +321,8 @@ void UINewSkillListWnd::DrawSkillList() {
       }
 
       const int current = this->SkillAt(index, true).level;
+      const int green = it->level > current ? 0 : shade;
       const int red = it->level > current ? 255 : shade;
-      const int green = it->level <= current ? shade : 0;
       const int textX = x + 112;
       const int textY = y + 47;
       const bool usesLevel = CSkillInfo::UsesLevel(static_cast<int>(it->id));
@@ -334,8 +334,11 @@ void UINewSkillListWnd::DrawSkillList() {
         int levelX;
         if (usesLevel) {
           int useLevel = g_session.UseLevel(static_cast<int>(it->id));
-          if (useLevel <= 0 || useLevel > it->level) {
-            useLevel = it->level;
+          if (useLevel > level) {
+            useLevel = level;
+          }
+          if (useLevel <= 0) {
+            useLevel = level;
           }
           levelX = (this->m_locked == 0 ? 37 : 25) + textX;
           std::sprintf(text, "%2d", useLevel);
