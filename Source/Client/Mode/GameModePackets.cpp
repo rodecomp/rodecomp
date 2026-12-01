@@ -11557,7 +11557,7 @@ void CGameMode::ReceiveGuildBanList2(const unsigned char* data) {
 
       GuildInfo::Unknown00ECEntry entry;
       entry.characterId = record->characterId;
-      entry.name = LookupPlayerName(entry.characterId);
+      entry.name = LookupPlayerName(record->characterId);
       entry.reason = reason;
       if (entry.name.size() == 0) {
         entry.name = LookupMessage(MSI_NAMELESS_USER) + g_gameModeNamelessTag;
