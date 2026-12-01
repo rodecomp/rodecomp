@@ -2054,61 +2054,61 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     return HOTKEY_ASSIGN_IGNORE;
   }
 
-  if (key == VK_PROCESSKEY && keyData == 0x100001) {
+  if (key == VK_PROCESSKEY && keyData == KEYDOWN_Q) {
     this->keyCode = 'Q';
-  } else if (key == VK_PROCESSKEY && keyData == 0x110001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_W) {
     this->keyCode = 'W';
-  } else if (key == VK_PROCESSKEY && keyData == 0x120001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_E) {
     this->keyCode = 'E';
-  } else if (key == VK_PROCESSKEY && keyData == 0x130001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_R) {
     this->keyCode = 'R';
-  } else if (key == VK_PROCESSKEY && keyData == 0x140001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_T) {
     this->keyCode = 'T';
-  } else if (key == VK_PROCESSKEY && keyData == 0x150001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_Y) {
     this->keyCode = 'Y';
-  } else if (key == VK_PROCESSKEY && keyData == 0x160001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_U) {
     this->keyCode = 'U';
-  } else if (key == VK_PROCESSKEY && keyData == 0x170001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_I) {
     this->keyCode = 'I';
-  } else if (key == VK_PROCESSKEY && keyData == 0x180001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_O) {
     this->keyCode = 'O';
-  } else if (key == VK_PROCESSKEY && keyData == 0x190001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_P) {
     this->keyCode = 'P';
-  } else if (key == VK_PROCESSKEY && keyData == 0x1E0001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_A) {
     this->keyCode = 'A';
-  } else if (key == VK_PROCESSKEY && keyData == 0x1F0001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_S) {
     this->keyCode = 'S';
-  } else if (key == VK_PROCESSKEY && keyData == 0x200001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_D) {
     this->keyCode = 'D';
-  } else if (key == VK_PROCESSKEY && keyData == 0x210001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_F) {
     this->keyCode = 'F';
-  } else if (key == VK_PROCESSKEY && keyData == 0x220001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_G) {
     this->keyCode = 'G';
-  } else if (key == VK_PROCESSKEY && keyData == 0x230001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_H) {
     this->keyCode = 'H';
-  } else if (key == VK_PROCESSKEY && keyData == 0x240001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_J) {
     this->keyCode = 'J';
-  } else if (key == VK_PROCESSKEY && keyData == 0x250001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_K) {
     this->keyCode = 'K';
-  } else if (key == VK_PROCESSKEY && keyData == 0x260001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_L) {
     this->keyCode = 'L';
-  } else if (key == VK_PROCESSKEY && keyData == 0x2C0001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_Z) {
     this->keyCode = 'Z';
-  } else if (key == VK_PROCESSKEY && keyData == 0x2D0001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_X) {
     this->keyCode = 'X';
-  } else if (key == VK_PROCESSKEY && keyData == 0x2E0001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_C) {
     this->keyCode = 'C';
-  } else if (key == VK_PROCESSKEY && keyData == 0x2F0001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_V) {
     this->keyCode = 'V';
-  } else if (key == VK_PROCESSKEY && keyData == 0x300001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_B) {
     this->keyCode = 'B';
-  } else if (key == VK_PROCESSKEY && keyData == 0x310001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_N) {
     this->keyCode = 'N';
-  } else if (key == VK_PROCESSKEY && keyData == 0x320001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_M) {
     this->keyCode = 'M';
-  } else if (key == VK_PROCESSKEY && keyData == 0x330001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_COMMA) {
     this->keyCode = VK_OEM_COMMA;
-  } else if (key == VK_PROCESSKEY && keyData == 0x340001) {
+  } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_PERIOD) {
     this->keyCode = VK_OEM_PERIOD;
   } else {
     this->keyCode = key;
