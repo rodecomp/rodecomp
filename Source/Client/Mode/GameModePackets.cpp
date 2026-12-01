@@ -224,9 +224,6 @@ std::uint32_t g_playTimeNoticeHours;
 // GLOBAL: gl_26232
 float g_cameraYawLimit270 = 270.0f;
 
-// GLOBAL: gl_13426
-float g_effectScaleSeventyPercent = 0.7f;
-
 // GLOBAL: gl_25976
 float g_effectIconMidRadius = 1.2f;
 
@@ -20426,7 +20423,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       if (effectLevel == 1 || effectLevel == 2) {
         scale = g_depthAverageHalf;
       } else if (effectLevel == 3 || effectLevel == 4) {
-        scale = g_effectScaleSeventyPercent;
+        scale = 0.7f;
       } else if (effectLevel == 5) {
         scale = g_earthDriveScaleLevel5;
       }
@@ -21005,7 +21002,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case MT_AXE_STOMP: {
     float scale = g_projectionDepthNumerator;
     if (level == 1 || level == 2) {
-      scale = g_effectScaleSeventyPercent;
+      scale = 0.7f;
     } else if (level == 5) {
       scale = g_effectIconMidRadius;
     }
