@@ -10594,6 +10594,11 @@ namespace {
     /* 0004 */ char name[24];
   };
 
+  struct ChatRoomMember {
+    std::string name;
+    int role;
+  };
+
   struct ChatRoomMemberListPacket {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::int16_t length;
@@ -11059,16 +11064,16 @@ void CGameMode::ReceiveChatRoomMemberList(const unsigned char* data) {
   }
 
   const int count = static_cast<unsigned>(packet->length - sizeof(ChatRoomMemberListPacket)) / sizeof(ChatRoomMemberRecord);
-  std::list<std::pair<std::string, int>> members;
+  std::list<ChatRoomMember> members;
   const ChatRoomMemberRecord* records = reinterpret_cast<const ChatRoomMemberRecord*>(data + sizeof(ChatRoomMemberListPacket));
   for (int i = 0; i < count; ++i) {
     const ChatRoomMemberRecord* record = &records[i];
-    std::pair<std::string, int> member;
+    ChatRoomMember member;
     char name[25];
     name[24] = '\0';
     std::memcpy(name, record->name, sizeof(record->name));
-    member.first = name;
-    member.second = record->role;
+    member.name = name;
+    member.role = record->role;
     members.push_back(member);
   }
 
@@ -11076,8 +11081,8 @@ void CGameMode::ReceiveChatRoomMemberList(const unsigned char* data) {
   window->SendMsg(nullptr, UM_CLEARMEMBER, 0, 0, 0, 0);
   info.memberCount = static_cast<int>(members.size());
   window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&info), 0, 0, 0);
-  for (const std::pair<std::string, int>& member : members) {
-    window->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(member.first.c_str()), member.second, 0, 0);
+  for (const ChatRoomMember& member : members) {
+    window->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(member.name.c_str()), member.role, 0, 0);
   }
 
   this->chatRoom = info;
