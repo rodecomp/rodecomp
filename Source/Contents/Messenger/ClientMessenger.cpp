@@ -522,12 +522,12 @@ EquipmentProperties::CEquipment::~CEquipment() {
 }
 
 struct CEquipmentDestroy47495 {
-  void Destroy();
+  void Destroy() noexcept;
 };
 
 // OFFSET: 0x0068B1F0
 // FUNCTION: fn_47495
-void CEquipmentDestroy47495::Destroy() {
+void CEquipmentDestroy47495::Destroy() noexcept {
   reinterpret_cast<EquipmentProperties::CEquipment*>(this)->CEquipment::~CEquipment();
 }
 
