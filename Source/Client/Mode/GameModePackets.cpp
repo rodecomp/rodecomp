@@ -221,18 +221,6 @@ char g_pendingWhisperCount;
 // GLOBAL: gl_25467
 std::uint32_t g_playTimeNoticeHours;
 
-// GLOBAL: gl_26232
-float g_cameraYawLimit270 = 270.0f;
-
-// GLOBAL: gl_25976
-float g_effectIconMidRadius = 1.2f;
-
-// GLOBAL: gl_28463
-float g_earthDriveScaleLevel5 = 0.9f;
-
-// GLOBAL: gl_26243
-float g_fogAlphaPeak = 150.0f;
-
 namespace {
 #pragma pack(push, 1)
   struct SimulationPacketHeader {
@@ -12575,7 +12563,7 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
       const float speed = target->render.speed;
       EffectLists* effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      delay += static_cast<int>(speed * g_fogAlphaPeak + 200.0f);
+      delay += static_cast<int>(speed * 150.0f + 200.0f);
       if (effect) {
         effect->SetLifeTime(delay);
       }
@@ -17635,7 +17623,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       id = EF_NEW_ARMSCANNON_05_UP;
     } else if (angle >= g_cameraYawOffset && angle < g_angleDivisor) {
       id = EF_NEW_ARMSCANNON_01_UP;
-    } else if (angle >= g_angleDivisor && angle < g_cameraYawLimit270) {
+    } else if (angle >= g_angleDivisor && angle < 270.0f) {
       id = EF_NEW_ARMSCANNON_11_UP;
     } else {
       id = EF_NEW_ARMSCANNON_07_UP;
@@ -19806,7 +19794,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         effectId = EF_NEW_WINDCUTTER_BOTTOM_05;
       } else if (angle >= g_cameraYawOffset && angle < g_angleDivisor) {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_01;
-      } else if (angle >= g_angleDivisor && angle < g_cameraYawLimit270) {
+      } else if (angle >= g_angleDivisor && angle < 270.0f) {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_05;
       } else {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_01;
@@ -20425,7 +20413,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       } else if (effectLevel == 3 || effectLevel == 4) {
         scale = 0.7f;
       } else if (effectLevel == 5) {
-        scale = g_earthDriveScaleLevel5;
+        scale = 0.9f;
       }
       CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHDRIVE, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
       if (effect) {
@@ -21004,7 +20992,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (level == 1 || level == 2) {
       scale = 0.7f;
     } else if (level == 5) {
-      scale = g_effectIconMidRadius;
+      scale = 1.2f;
     }
     if (source != nullptr) {
       CEffect* effect = g_effectMgr->Spawn(source->render.accountId, EF_NEW_AXE_STOMP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
