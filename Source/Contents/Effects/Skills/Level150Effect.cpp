@@ -480,7 +480,7 @@ __forceinline void CLevel150SubEffect::UpdateParticleTransform(CParticle* partic
 
 // OFFSET: 0x00B47D90
 // FUNCTION: fn_45957
-__forceinline void CLevel150SubEffect::UpdateParticle(CParticle* particle) {
+void CLevel150SubEffect::UpdateParticle(CParticle* particle) {
   if (particle && particle->elapsedFrames > 0) {
     float size = particle->animationParameter * 1.02;
     if (size > 20.0f) {
@@ -491,8 +491,10 @@ __forceinline void CLevel150SubEffect::UpdateParticle(CParticle* particle) {
         particle->angle = static_cast<float>(std::ranges::max(rand() % 360, 0));
       }
       particle->alpha = alpha;
+      particle->animationParameter = size;
+    } else {
+      particle->animationParameter = size;
     }
-    particle->animationParameter = size;
 
     this->UpdateParticleTransform(particle);
   }
@@ -507,7 +509,22 @@ void CLevel150SubEffect::OnProcess() {
     position.x = this->position[0];
     position.y = this->position[1];
     position.z = this->position[2];
-    this->UpdateParticle(particle);
+
+    if (particle && particle->elapsedFrames > 0) {
+      float size = particle->animationParameter * 1.02;
+      if (size > 20.0f) {
+        int alpha = particle->alpha - 3;
+        if (alpha <= 0) {
+          alpha = 200;
+          size = 10.0f;
+          particle->angle = static_cast<float>(std::ranges::max(rand() % 360, 0));
+        }
+        particle->alpha = alpha;
+      }
+      particle->animationParameter = size;
+
+      this->UpdateParticleTransform(particle);
+    }
 
     ++particle->elapsedFrames;
   }
