@@ -27,6 +27,7 @@
 #include "UI/Window/InputFocus.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIEditCtrl_Currency.h"
+#include "UI/Text/UITextViewer.h"
 #include "Render/Text/TextContext.h"
 #include "UI/Buttons/UIBitmapButton2.h"
 #include "UI/Buttons/UINaviLinkButton.h"
@@ -1314,18 +1315,21 @@ int UITreeView::LayoutNodes(std::list<UITreeNode*>& nodes, int x, int y) {
         label->highlighted = 0;
         label->m_highlightColor = 0;
         label->Invalidate();
-        if (this->mouseInside && this->dragNode && this->dropNode && this->highlightColor) {
-          if (this->dropNode == *it) {
-            label = (*it)->labelButton;
-            label->m_highlightColor = this->highlightColor;
-            label->highlighted = 1;
-            label->Invalidate();
-          }
-          if ((*it)->parent && (*it)->parent->labelButton && (*it)->parent->labelButton->highlighted) {
-            label = (*it)->labelButton;
-            label->m_highlightColor = this->highlightColor;
-            label->highlighted = 1;
-            label->Invalidate();
+        if (this->mouseInside && this->dragNode && this->dropNode) {
+          const auto highlightColor = this->highlightColor;
+          if (highlightColor) {
+            if (this->dropNode == *it) {
+              label = (*it)->labelButton;
+              label->highlighted = 1;
+              label->m_highlightColor = highlightColor;
+              label->Invalidate();
+            }
+            if ((*it)->parent && (*it)->parent->labelButton && (*it)->parent->labelButton->highlighted) {
+              label = (*it)->labelButton;
+              label->m_highlightColor = this->highlightColor;
+              label->highlighted = 1;
+              label->Invalidate();
+            }
           }
         }
 
@@ -1337,7 +1341,7 @@ int UITreeView::LayoutNodes(std::list<UITreeNode*>& nodes, int x, int y) {
         (*it)->labelButton->Move(labelX, y + 2);
         label = (*it)->labelButton;
         const int height = label->geometry.height;
-        if (maxWidth != label->geometry.width && std::strcmp(label->label.c_str(), "") != 0) {
+        if (maxWidth != label->geometry.width && std::strcmp(label->label.c_str(), g_emptyText) != 0) {
           label->displayText = label->label;
           int width;
           if (label->geometry.width > maxWidth) {
