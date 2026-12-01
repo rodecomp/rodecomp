@@ -6,22 +6,13 @@
 #include <cstdint>
 #include <string>
 #include <unordered_map>
+#include <tuple>
 #include <utility>
 #include <vector>
 
-struct FrameTextKeyView {
-  /* 0000 */ std::uint32_t word0;
-  /* 0004 */ std::uint32_t word1;
-  /* 0008 */ const char* text;
-};
+using FrameTextKeyView = std::tuple<const char*, std::uint32_t, std::uint32_t>;
+using FrameTextKey = std::tuple<std::string, std::uint32_t, std::uint32_t>;
 
-struct FrameTextKey {
-  /* 0000 */ std::uint32_t word0;
-  /* 0004 */ std::uint32_t word1;
-  /* 0008 */ std::string text;
-  FrameTextKey(const FrameTextKeyView& key) : word0(key.word0), word1(key.word1) { text = key.text; }
-  bool operator==(const FrameTextKey& other) const;
-};
 struct FrameTextHash {
   std::size_t operator()(const FrameTextKey& key) const;
 };
@@ -30,9 +21,6 @@ using FrameTextCache = std::unordered_map<FrameTextKey, FrameTextLines, FrameTex
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(FrameTextKey) == 32);
-static_assert(offsetof(FrameTextKey, word0) == 0x0000);
-static_assert(offsetof(FrameTextKey, word1) == 0x0004);
-static_assert(offsetof(FrameTextKey, text) == 0x0008);
 static_assert(sizeof(FrameTextCache) == 32);
 #endif
 

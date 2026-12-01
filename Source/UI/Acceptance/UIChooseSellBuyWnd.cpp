@@ -12633,7 +12633,7 @@ void UIFrameWnd::DrawItemNameText(
   };
   const ItemNameTextInfo* position = static_cast<const ItemNameTextInfo*>(info);
 
-  const FrameTextKeyView keyView{color, static_cast<std::uint32_t>(width), text};
+  const FrameTextKeyView keyView{text, static_cast<std::uint32_t>(width), color};
   const auto cached = this->m_textCache.find(keyView);
   if (cached != this->m_textCache.end()) {
     this->DrawTextLines(position->x, position->y, position->family, position->height, cached->second);
