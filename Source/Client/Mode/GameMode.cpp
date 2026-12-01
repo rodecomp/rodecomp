@@ -1963,7 +1963,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const std::uint16_t header[2] = {ID_CZ_NPC_BARTER_MARKET_PURCHASE, static_cast<std::uint16_t>(size)};
       std::memcpy(packet, header, sizeof(header));
       unsigned char* output = packet + sizeof(header);
-      for (const BarterMarketItem& item : *g_barterMarketItemMgr->GetAllItems()) {
+      for (const BarterMarketItem item : *g_barterMarketItemMgr->GetAllItems()) {
         const int id = std::atoi(item.name.c_str());
         const std::uint16_t index = static_cast<std::uint16_t>(g_session.FindInventoryIndexByItemId(item.currencyItemId));
         std::memcpy(output, &id, 4);
@@ -1994,7 +1994,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::memcpy(packet, &packetId, sizeof(packetId));
       std::memcpy(packet + 2, &packetLength, sizeof(packetLength));
       unsigned char* output = packet + 4;
-      for (const BarterMarketEntry& entry : *g_expandedBarterMarketItemMgr->GetEntries()) {
+      for (const BarterMarketEntry entry : *g_expandedBarterMarketItemMgr->GetEntries()) {
         const int name = std::atoi(entry.name.c_str());
         std::memcpy(output, &name, sizeof(name));
         std::memcpy(output + 4, &entry.id, sizeof(entry.id));
@@ -2132,6 +2132,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       }
       const int action = this->actorMenuIds[argument1];
       switch (action) {
+        case MENUID_DISCONNECT_CHARACTER:
+          this->SendMsg(MM_DISCONNECT_CHARACTER, this->menuTargetAid, 0, 0, 0);
+          return 0;
         case MENUID_DEAL:
           if (this->isOnQuest == 1 || g_windowMgr.sayDialogWnd || g_windowMgr.choose3Wnd || g_windowMgr.sayDialogOverlayWnd) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUSY)), 0xFFFFFF, 0, 0, 0);
@@ -2139,24 +2142,26 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             this->SendMsg(MM_REQ_EXCHANGE_ITEM, this->menuTargetAid, 0, 0, 0);
           }
           return 0;
-        case MENUID_INVITE_IN_PARTY:
-        case MENUID_WRITE_RODEX: {
+        case MENUID_INVITE_IN_GUILD:
+          this->SendMsg(MM_REQ_JOIN_GUILD, this->menuTargetAid, 0, 0, 0);
+          return 0;
+        case MENUID_ALLY_GUILD:
+          this->SendMsg(MM_REQ_ALLY_GUILD, this->menuTargetAid, 0, 0, 0);
+          return 0;
+        case MENUID_HOSTILE_GUILD:
+          this->SendMsg(MM_REQ_HOSTILE_GUILD, this->menuTargetAid, 0, 0, 0);
+          return 0;
+        case MENUID_INVITE_IN_PARTY: {
           const std::string name = this->ActorName(this->menuTargetAid);
-          this->SendMsg(action == MENUID_INVITE_IN_PARTY ? MM_REQ_JOIN_GROUP : MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
+          this->SendMsg(MM_REQ_JOIN_GROUP, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
           return 0;
         }
+        case MENUID_INVITE_IN_BABY:
+          this->SendMsg(MM_REQ_JOIN_BABY, this->menuTargetAid, 0, 0, 0);
+          return 0;
         case MENUID_ADD_TO_FRIEND_CHAR_LIST:
           g_windowMgr.RequestAddFriend(this->ActorName(this->menuTargetAid).c_str());
           return 0;
-        case MENUID_WRITE_CHAT_TO_FILE:
-          g_windowMgr.SendMsgToNamedWindow(this->lastWhisperMenuCharacterName.c_str());
-          return 0;
-        case MENUID_REQ_EX_LIST:
-        case MENUID_REQ_IN: {
-          std::string name = this->ActorName(this->menuTargetAid);
-          this->ExecuteTalkType(action == MENUID_REQ_EX_LIST ? TT_REQ_WHISPER_PC_EX : TT_REQ_WHISPER_PC_IN, &name);
-          return 0;
-        }
         case MENUID_MAKE_WHISPER_WINDOW: {
           const std::string name = this->ActorName(this->menuTargetAid);
           const char* category = g_windowMgr.IsFriend(name.c_str()) ? LookupMessage(MSI_FRIEND) :
@@ -2169,15 +2174,24 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0);
           return 0;
         }
+        case MENUID_REQ_EX_LIST: {
+          std::string name = this->ActorName(this->menuTargetAid);
+          this->ExecuteTalkType(TT_REQ_WHISPER_PC_EX, &name);
+          return 0;
+        }
+        case MENUID_REQ_IN: {
+          std::string name = this->ActorName(this->menuTargetAid);
+          this->ExecuteTalkType(TT_REQ_WHISPER_PC_IN, &name);
+          return 0;
+        }
+        case MENUID_WRITE_CHAT_TO_FILE:
+          g_windowMgr.SendMsgToNamedWindow(this->lastWhisperMenuCharacterName.c_str());
+          return 0;
         case MENUID_ADD_TO_FRIEND_CHAR_LIST_FROM_WINDOW:
           g_windowMgr.RequestAddFriend(this->lastWhisperMenuCharacterName.c_str());
           return 0;
-        case MENUID_INVITE_IN_GUILD:
-          this->SendMsg(MM_REQ_JOIN_GUILD, this->menuTargetAid, 0, 0, 0);
-          return 0;
-        case MENUID_REQ_MANNER_POINT_PLUS:
-        case MENUID_REQ_MANNER_POINT_MINUS: {
-          if (!(action == MENUID_REQ_MANNER_POINT_PLUS ? IsMonsterJob(g_session.m_aid) : IsAdminAccount(g_session.m_aid))) {
+        case MENUID_REQ_MANNER_POINT_PLUS: {
+          if (!IsMonsterJob(g_session.m_aid)) {
             return 0;
           }
           auto* window = new UICntWnd;
@@ -2185,32 +2199,37 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           const int y = ScaleByScreenHeight(200);
           window->Move(UIWindowMgr::CenterOnViewportX(200), y);
           g_windowMgr.AddRendered(window);
-          window->SendMsg(nullptr, UM_SET_TARGET,
-            action == MENUID_REQ_MANNER_POINT_PLUS ? MM_REQ_GIVE_MANNER_POINT_PLUS : MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
-          window->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(
-            action == MENUID_REQ_MANNER_POINT_PLUS ? MSI_GIVE_PLUS_MANNER_POINT : MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
+          window->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_PLUS, 0, 0, 0);
+          window->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_PLUS_MANNER_POINT)), 0, 0, 0);
           window->SendMsg(nullptr, UM_SET_COUNT, 1, 0, 0, 0);
           return 0;
         }
-        case MENUID_ALLY_GUILD:
-          this->SendMsg(MM_REQ_ALLY_GUILD, this->menuTargetAid, 0, 0, 0);
+        case MENUID_REQ_MANNER_POINT_MINUS: {
+          if (!IsAdminAccount(g_session.m_aid)) {
+            return 0;
+          }
+          auto* window = new UICntWnd;
+          window->SetSize(0xB6, 0x2E);
+          const int y = ScaleByScreenHeight(200);
+          window->Move(UIWindowMgr::CenterOnViewportX(200), y);
+          g_windowMgr.AddRendered(window);
+          window->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
+          window->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
+          window->SendMsg(nullptr, UM_SET_COUNT, 1, 0, 0, 0);
           return 0;
-        case MENUID_HOSTILE_GUILD:
-          this->SendMsg(MM_REQ_HOSTILE_GUILD, this->menuTargetAid, 0, 0, 0);
+        }
+        case MENUID_SHOW_CHAT_PROHIBIT_LOG:
+          g_windowMgr.EnsureWindow(WID_PROHIBITLISTWND)->SendMsg(nullptr, UM_SETINFO, this->menuTargetAid, 0, 0, 0);
           return 0;
-        case MENUID_DISCONNECT_CHARACTER:
-          this->SendMsg(MM_DISCONNECT_CHARACTER, this->menuTargetAid, 0, 0, 0);
-          return 0;
-        case MENUID_PET_FEEDING:
-        case MENUID_HOMUN_FEEDING: {
-          if (action == MENUID_PET_FEEDING && g_windowMgr.rodexComposeWnd) {
+        case MENUID_PET_FEEDING: {
+          if (g_windowMgr.rodexComposeWnd) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_PET_AUTO_FEEDING_CLOSE_RODEX)), 0xFF, 0, 0, 0);
             return 0;
           }
           auto* window = new UINormalMB;
           window->Create(nullptr, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
           g_windowMgr.AddRendered(window);
-          window->SetAction(ID_YES, reinterpret_cast<void (*)()>(action == MENUID_PET_FEEDING ? ConfirmGameModeAction96 : ConfirmGameModeActionB8));
+          window->SetAction(ID_YES, reinterpret_cast<void (*)()>(ConfirmGameModeAction96));
           return 0;
         }
         case MENUID_PET_PERFORMANCE:
@@ -2232,18 +2251,19 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           language->Insert(text);
           return 0;
         }
-        case MENUID_SHOW_CHAT_PROHIBIT_LOG:
-          g_windowMgr.EnsureWindow(WID_PROHIBITLISTWND)->SendMsg(nullptr, UM_SETINFO, this->menuTargetAid, 0, 0, 0);
-          return 0;
-        case MENUID_INVITE_IN_BABY:
-          this->SendMsg(MM_REQ_JOIN_BABY, this->menuTargetAid, 0, 0, 0);
-          return 0;
         case MENUID_HOMUN_SHOWINFO:
           this->SendMsg(MM_COMMAND_HOMUN, 0, 0, 0, 0);
           if (!g_windowMgr.CloseWindow(WID_HOMUNINFOWND)) {
             g_windowMgr.EnsureWindow(WID_HOMUNINFOWND);
           }
           return 0;
+        case MENUID_HOMUN_FEEDING: {
+          auto* window = new UINormalMB;
+          window->Create(nullptr, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
+          g_windowMgr.AddRendered(window);
+          window->SetAction(ID_YES, reinterpret_cast<void (*)()>(ConfirmGameModeActionB8));
+          return 0;
+        }
         case MENUID_HOMUN_FOLLOW: {
           auto* actor = this->scene->GetGameActorByAID(g_session.m_homunAid);
           if (actor && actor->HasActiveHomunculusAI()) {
@@ -2268,16 +2288,16 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           }
           return 0;
         }
-        case MENUID_VIEW_OTHERUSER_EQUIPWND:
-        case MENUID_GM_FULLSTRIP:
-        case MENUID_KICK_STORE_ASSISTANT: {
-          if (action == MENUID_GM_FULLSTRIP && !IsAdminAccount(g_session.m_aid)) {
+        case MENUID_VIEW_OTHERUSER_EQUIPWND: {
+          const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{ID_CZ_EQUIPWIN_MICROSCOPE, static_cast<std::uint32_t>(this->menuTargetAid)};
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+          return 0;
+        }
+        case MENUID_GM_FULLSTRIP: {
+          if (!IsAdminAccount(g_session.m_aid)) {
             return 0;
           }
-          const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{
-            action == MENUID_VIEW_OTHERUSER_EQUIPWND ? ID_CZ_EQUIPWIN_MICROSCOPE :
-            action == MENUID_GM_FULLSTRIP ? ID_CZ_GM_FULLSTRIP : ID_CZ_KICK_STORE_ASSISTANT,
-            static_cast<std::uint32_t>(this->menuTargetAid)};
+          const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{ID_CZ_GM_FULLSTRIP, static_cast<std::uint32_t>(this->menuTargetAid)};
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
           return 0;
         }
@@ -2298,6 +2318,16 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("C-Code copied to clipboard"), 0x64FFFF, 0, 0, 0);
           }
+          return 0;
+        }
+        case MENUID_WRITE_RODEX: {
+          const std::string name = this->ActorName(this->menuTargetAid);
+          this->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
+          return 0;
+        }
+        case MENUID_KICK_STORE_ASSISTANT: {
+          const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{ID_CZ_KICK_STORE_ASSISTANT, static_cast<std::uint32_t>(this->menuTargetAid)};
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
           return 0;
         }
         case MENUID_MACRO_REPORT:
@@ -2684,8 +2714,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        std::string masked("");
-        g_forbiddenWords.Mask(text, &masked);
+        {
+          std::string masked("");
+          g_forbiddenWords.Mask(text, &masked);
+        }
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
@@ -2718,8 +2750,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        std::string replacement("");
-        g_forbiddenWords.Mask(text, &replacement);
+        {
+          std::string replacement("");
+          g_forbiddenWords.Mask(text, &replacement);
+        }
         g_windowMgr.chatInputText.assign(text);
       }
       if (this->lastChat == text) {
@@ -2875,8 +2909,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char filtered[0x16A];
       strncpy_s(filtered, sizeof(filtered), g_windowMgr.ChatInputText(), static_cast<std::size_t>(-1));
       if (g_forbiddenWords.Contains(filtered)) {
-        std::string masked("");
-        g_forbiddenWords.Mask(filtered, &masked);
+        {
+          std::string masked("");
+          g_forbiddenWords.Mask(filtered, &masked);
+        }
         g_windowMgr.chatInputText.assign(filtered, std::strlen(filtered));
         return 0;
       }
@@ -2923,8 +2959,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        std::string masked("");
-        g_forbiddenWords.Mask(text, &masked);
+        {
+          std::string masked("");
+          g_forbiddenWords.Mask(text, &masked);
+        }
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
@@ -2959,8 +2997,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        std::string masked("");
-        g_forbiddenWords.Mask(text, &masked);
+        {
+          std::string masked("");
+          g_forbiddenWords.Mask(text, &masked);
+        }
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
@@ -2997,8 +3037,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::strncpy(text, g_windowMgr.ChatInputText(), 0x151);
       text[0x151] = 0;
       if (g_forbiddenWords.Contains(text)) {
-        std::string replacement("");
-        g_forbiddenWords.Mask(text, &replacement);
+        {
+          std::string replacement("");
+          g_forbiddenWords.Mask(text, &replacement);
+        }
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (g_pendingWhisperCount == 0) {
@@ -4036,11 +4078,17 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     case MM_REQ_MAKE_GUILD: {
       const char* name = reinterpret_cast<const char*>(argument1);
-      const std::size_t length = std::strlen(name);
       char text[256];
-      if ((static_cast<unsigned char>(name[0]) == 0xA1 && static_cast<unsigned char>(name[1]) == 0xA1) ||
-          (static_cast<unsigned char>(name[length - 2]) == 0xA1 && static_cast<unsigned char>(name[length - 1]) == 0xA1) ||
-          std::strchr(name, ' ')) {
+      char edge[3];
+      edge[2] = 0;
+      std::memcpy(edge, name, 2);
+      bool invalid = std::strcmp(edge, "\xA1\xA1") == 0;
+      std::memcpy(edge, name + std::strlen(name) - 2, 2);
+      if (std::strcmp(edge, "\xA1\xA1") == 0) {
+        invalid = true;
+      }
+      const std::size_t length = std::strlen(name);
+      if (invalid || std::strchr(name, ' ')) {
         std::sprintf(text, LookupMessage(MSI_GUILDNAME_CHECK));
         if (std::strstr(text, "NO MSG")) {
           std::sprintf(text, "Can NOT use space in Guild Name !!");
@@ -4848,90 +4896,27 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::sprintf(message, LookupMessage(MSI_REPLAY_RECORDSTART));
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x62B0FF, 0, 0, 0);
       Replay::Instance().SetState(REPLAY_STATE_RECORDING);
-      {
-        auto records = g_navigationManager.WriteReplayState();
-        Replay::Instance().WriteSection(0x18, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildCharacterReplayRecords();
-        Replay::Instance().WriteSection(3, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildStatsReplayRecords();
-        Replay::Instance().WriteSection(4, records, 0xE);
-      }
-      {
-        auto records = BuildRenewQuestReplayRecords();
-        Replay::Instance().WriteSection(6, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildMessengerReplayRecords();
-        Replay::Instance().WriteSection(7, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildItemReplayRecords();
-        Replay::Instance().WriteSection(8, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildCompanionReplayRecords();
-        Replay::Instance().WriteSection(9, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildExtraReplayRecords();
-        Replay::Instance().WriteSection(0xA, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildReservedReplayRecords();
-        Replay::Instance().WriteSection(0xB, records, 0xE);
-      }
-      {
-        auto records = BuildEntryQueueReplayRecords();
-        Replay::Instance().WriteSection(0xC, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildShortcutReplayRecords();
-        Replay::Instance().WriteSection(0xD, records, 0xE);
-      }
-      {
-        auto records = g_session.BuildShopReplayRecords();
-        Replay::Instance().WriteSection(0xE, records, 0xE);
-      }
-      {
-        auto records = this->SaveNameCardState();
-        Replay::Instance().WriteSection(0x16, records, 0xE);
-      }
-      {
-        auto records = this->SaveActiveSkillEffects();
-        Replay::Instance().WriteSection(0x12, records, 0xE);
-      }
-      {
-        auto records = this->SaveActorStates();
-        Replay::Instance().WriteSection(0xF, records, 0xE);
-      }
-      {
-        auto records = this->SaveGroundItems();
-        Replay::Instance().WriteSection(0x10, records, 0xE);
-      }
-      {
-        auto records = this->WriteReplaySkillState();
-        Replay::Instance().WriteSection(0x11, records, 0xE);
-      }
-      {
-        auto records = this->SaveQuestState();
-        Replay::Instance().WriteSection(0x17, records, 0xE);
-      }
-      {
-        auto records = g_windowMgr.SaveReplaySettings();
-        Replay::Instance().WriteSection(0x14, records, 0xE);
-      }
-      {
-        auto records = g_windowMgr.SaveReplayWindows();
-        Replay::Instance().WriteSection(0x13, records, 0xE);
-      }
-      {
-        auto records = g_windowMgr.SaveReplayReserved();
-        Replay::Instance().WriteSection(0x15, records, 0xE);
-      }
+      Replay::Instance().WriteSection(0x18, g_navigationManager.WriteReplayState(), 0xE);
+      Replay::Instance().WriteSection(3, g_session.BuildCharacterReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(4, g_session.BuildStatsReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(6, BuildRenewQuestReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(7, g_session.BuildMessengerReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(8, g_session.BuildItemReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(9, g_session.BuildCompanionReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(0xA, g_session.BuildExtraReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(0xB, g_session.BuildReservedReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(0xC, BuildEntryQueueReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(0xD, g_session.BuildShortcutReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(0xE, g_session.BuildShopReplayRecords(), 0xE);
+      Replay::Instance().WriteSection(0x16, this->SaveNameCardState(), 0xE);
+      Replay::Instance().WriteSection(0x12, this->SaveActiveSkillEffects(), 0xE);
+      Replay::Instance().WriteSection(0xF, this->SaveActorStates(), 0xE);
+      Replay::Instance().WriteSection(0x10, this->SaveGroundItems(), 0xE);
+      Replay::Instance().WriteSection(0x11, this->WriteReplaySkillState(), 0xE);
+      Replay::Instance().WriteSection(0x17, this->SaveQuestState(), 0xE);
+      Replay::Instance().WriteSection(0x14, g_windowMgr.SaveReplaySettings(), 0xE);
+      Replay::Instance().WriteSection(0x13, g_windowMgr.SaveReplayWindows(), 0xE);
+      Replay::Instance().WriteSection(0x15, g_windowMgr.SaveReplayReserved(), 0xE);
       Replay::Instance().WriteHeader(0xB);
       Replay::Instance().WriteFinalSection();
       Replay::Instance().RecordCachedPackets();
@@ -4993,8 +4978,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char text[0x16A];
       strcpy_s(text, sizeof(text), g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        std::string replacement("");
-        g_forbiddenWords.Mask(text, &replacement);
+        {
+          std::string replacement("");
+          g_forbiddenWords.Mask(text, &replacement);
+        }
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {

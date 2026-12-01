@@ -20419,18 +20419,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (source != nullptr) {
       vector3d position = source->render.position;
       float scale = g_projectionDepthNumerator;
-      switch (effectLevel) {
-      case 1:
-      case 2:
+      if (effectLevel == 1 || effectLevel == 2) {
         scale = g_depthAverageHalf;
-        break;
-      case 3:
-      case 4:
+      } else if (effectLevel == 3 || effectLevel == 4) {
         scale = dword_1115448;
-        break;
-      case 5:
+      } else if (effectLevel == 5) {
         scale = g_earthDriveScaleLevel5;
-        break;
       }
       CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHDRIVE, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
       if (effect) {
@@ -23849,17 +23843,17 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_CHANGE_DIRECTION: {
       const ActorDirectionPacket *packet = reinterpret_cast<const ActorDirectionPacket *>(g_gameModePacketBuffer);
-      CRenderObject *actor;
       if (packet->aid == g_session.m_aid) {
-        actor = this->scene->player;
+        CPlayer *player = this->scene->player;
+        player->render.angle = static_cast<float>(45 * (packet->direction + 4));
+        player->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
       } else {
-        actor = this->scene->GetGameActorByAID(packet->aid);
-        if (!actor) {
-          break;
+        CGameActor *actor = this->scene->GetGameActorByAID(packet->aid);
+        if (actor) {
+          actor->render.angle = static_cast<float>(45 * (packet->direction + 4));
+          actor->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
         }
       }
-      actor->render.angle = static_cast<float>(45 * (packet->direction + 4));
-      actor->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
       break;
     }
     case ID_ZC_REASSEMBLY_AUTH73: {
@@ -25770,17 +25764,14 @@ void CGameMode::ProcessIncomingPackets() {
       act.damage2 = 0;
       act.attackMT = 432;
       act.attackedMT = 288;
-      CRenderObject *actor;
       if (packet->sourceAid == g_session.m_aid) {
-        actor = this->scene->player;
+        this->scene->player->SendMsg(nullptr, AM_ACTION, reinterpret_cast<int>(&act), 0, 0, 0, 0, 0);
       } else {
-        actor = this->scene->GetGameActorByAID(packet->sourceAid);
-        if (!actor) {
-          break;
+        CGameActor *actor = this->scene->GetGameActorByAID(packet->sourceAid);
+        if (actor) {
+          actor->SendMsg(nullptr, AM_ACTION, reinterpret_cast<int>(&act), 0, 0, 0, 0, 0);
         }
       }
-      const int actAddress = reinterpret_cast<int>(&act);
-      actor->SendMsg(nullptr, AM_ACTION, actAddress, 0, 0, 0, 0, 0);
       break;
     }
     case ID_ZC_NOTIFY_SKILL_POSITION:
