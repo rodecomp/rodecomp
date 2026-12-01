@@ -7393,9 +7393,8 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     return it != this->items.end() ? *it : ITEM_INFO(0);
   }
 
-  int index = 0;
-  int row = 0;
-  for (; row < 4; ++row) {
+  int index = this->m_selected;
+  for (int row = 0; row < 4; ++row) {
     if (y >= top && y <= top + this->m_rowHeight) {
       index = this->m_firstOther + row;
       this->m_selected = index;
@@ -7405,9 +7404,6 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
       break;
     }
     top += this->m_rowHeight;
-  }
-  if (row == 4) {
-    index = this->m_selected;
   }
 
   std::list<ITEM_INFO>::iterator it = this->m_otherItems.begin();
