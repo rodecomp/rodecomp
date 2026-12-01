@@ -13,12 +13,19 @@
 #include <cstdlib>
 
 namespace {
-struct ZeroVector3d : vector3d {
+struct CornerVector : vector3d {
   // INLINED
-  ZeroVector3d() {
+  CornerVector() {
     this->x = 0.0f;
     this->y = 0.0f;
     this->z = 0.0f;
+  }
+
+  // INLINED
+  CornerVector(float x, float y, float z) {
+    this->x = x;
+    this->y = y;
+    this->z = z;
   }
 };
 
@@ -138,8 +145,16 @@ void CPokJukEffect::OnProcess() {
 }
 
 // INLINED
-static void Shift(EffectPoint& point, float x, float z) {
+static void Copy(EffectPoint& target, const EffectPoint& source) {
+  target.x = source.x;
+  target.y = source.y;
+  target.z = source.z;
+}
+
+// INLINED
+static void Shift(EffectPoint& point, float x, float y, float z) {
   point.x += x;
+  point.y += y;
   point.z += z;
 }
 
@@ -152,16 +167,9 @@ __forceinline void CPokJukEffect::UpdateParticle(CParticle* particle) {
 
     if (age > 0) {
       if (age % 3 == 0) {
-        EffectPoint& oldest = this->trails[index][3];
-        oldest.x = this->trails[index][2].x;
-        oldest.y = this->trails[index][2].y;
-        oldest.z = this->trails[index][2].z;
-        this->trails[index][2].x = this->trails[index][1].x;
-        this->trails[index][2].y = this->trails[index][1].y;
-        this->trails[index][2].z = this->trails[index][1].z;
-        this->trails[index][1].x = this->trails[index][0].x;
-        this->trails[index][1].y = this->trails[index][0].y;
-        this->trails[index][1].z = this->trails[index][0].z;
+        Copy(this->trails[index][3], this->trails[index][2]);
+        Copy(this->trails[index][2], this->trails[index][1]);
+        Copy(this->trails[index][1], this->trails[index][0]);
       }
 
       const int delay = this->delays[index];
@@ -198,19 +206,11 @@ __forceinline void CPokJukEffect::UpdateParticle(CParticle* particle) {
         this->trails[index][0].y += speed * g_sinTable[heading];
         const float offsetX = flat * g_cosTable[phase];
         const float sine = g_sinTable[phase];
-        Shift(this->trails[index][0], offsetX, sine * flat);
-        this->trails[index][0].y += 0.02f;
+        Shift(this->trails[index][0], offsetX, 0.02f, sine * flat);
         particle->scale = speed * 0.98f;
 
-        int alpha = particle->alpha;
-        if (ClampedRandom(2) == 0) {
-          const int faded = alpha - 2;
-          alpha = faded >= 0 ? faded : 0;
-        } else {
-          const int faded = alpha - 1;
-          alpha = faded >= 0 ? faded : 0;
-        }
-        particle->alpha = alpha;
+        const int alpha = particle->alpha;
+        particle->alpha = ClampedRandom(2) == 0 ? (alpha - 2 < 0 ? 0 : alpha - 2) : (alpha - 1 < 0 ? 0 : alpha - 1);
       }
 
       if (age > 2000) {
@@ -234,16 +234,14 @@ __forceinline void CPokJukEffect::RenderParticle(CParticle* particle) {
     float shrink = 0.0f;
 
     for (int layer = 0; layer < 2; ++layer) {
-      ZeroVector3d corners[4];
+      CornerVector corners[4];
       const float rotation = particle->angle;
       const float radius = particle->speedParameter - shrink;
       vector3d* corner = corners;
       for (int offset = 0; offset < 360; offset += 90) {
-        corner->y = 0.0f;
         int angle = static_cast<int>(static_cast<float>(offset) + rotation);
         angle = angle % 360;
-        corner->x = radius * g_cosTable[angle];
-        corner->z = radius * g_sinTable[angle];
+        *corner = CornerVector(radius * g_cosTable[angle], 0.0f, radius * g_sinTable[angle]);
         ++corner;
       }
 
@@ -278,21 +276,15 @@ __forceinline void CPokJukEffect::RenderParticle(CParticle* particle) {
       particle->vertices[3].z = corners[1].z;
 
       const int beat = this->beats[index];
-      const char* texture = nullptr;
       if (beat == 0) {
-        texture = "effect\\pok1.tga";
+        particle->SetTexture("effect\\pok1.tga");
       } else if (beat == 1) {
-        texture = "effect\\pok3.tga";
+        particle->SetTexture("effect\\pok3.tga");
       } else if (beat == 2) {
-        texture = "effect\\pok2.tga";
-      }
-      if (texture) {
-        particle->SetTexture(texture);
+        particle->SetTexture("effect\\pok2.tga");
       }
 
       const int alpha = particle->alpha;
-      particle->destinationBlend = 2;
-      particle->sourceBlend = 5;
       int shown = alpha / (layer + 1);
 
       if (this->beats[index] != 0) {
@@ -300,6 +292,8 @@ __forceinline void CPokJukEffect::RenderParticle(CParticle* particle) {
       }
 
       particle->alpha = shown;
+      particle->destinationBlend = 2;
+      particle->sourceBlend = 5;
       particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
       particle->alpha = alpha;
       shrink += layer == 0 ? g_depthAverageHalf : 0.25f;
