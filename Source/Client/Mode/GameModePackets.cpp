@@ -12565,58 +12565,52 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
 
   CEffect* effect;
   if (skillId == CD_FRAMEN) {
-    effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_PRAMEN_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    if (effect) {
-      effect->SetLifeTime(delay);
+    effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_PRAMEN_CAST, vector3d{}, 0, -1, 0, 0);
+  } else {
+    const int delayFrames = delay / 16;
+    target->SendMsg(nullptr, AM_MAKE_MAGIC_TARGET, 0x3C, delayFrames, 0, 0, 0, 0);
+
+    switch (skillId) {
+    case CR_ACIDDEMONSTRATION:
+      mode->LaunchTargetEffect(EF_THROWITEM4, source, target, -1);
+      return;
+    case WL_SOULEXPANSION: {
+      const float speed = target->render.speed;
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      delay += static_cast<int>(speed * g_fogAlphaPeak + 200.0f);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
+      effects = g_effectMgr;
+      effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      break;
     }
-    return;
+    case WL_JACKFROST:
+      target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
+      target->SendMsg(nullptr, AM_MAKE_MAGIC_TARGET, 0x5A8, delayFrames, 0, 0, 0, 0);
+      return;
+    case WL_CHAINLIGHTNING:
+      target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_NEW_CHAINLIGHTNING_LOCKON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      return;
+    case RA_AIMEDBOLT:
+      target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
+      effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_TARGET_LOOP, vector3d{}, 0, -1, 0, 0);
+      break;
+    case NC_FLAMELAUNCHER:
+      if (CRagEffect* ragEffect = source->LaunchEffect(EF_FIRETHROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
+        vector3d position = target->render.position;
+        ragEffect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+      }
+      return;
+    default:
+      return;
+    }
   }
 
-  const int delayFrames = delay / 16;
-  target->SendMsg(nullptr, AM_MAKE_MAGIC_TARGET, 0x3C, delayFrames, 0, 0, 0, 0);
-
-  switch (skillId) {
-  case CR_ACIDDEMONSTRATION:
-    mode->LaunchTargetEffect(EF_THROWITEM4, source, target, -1);
-    return;
-  case WL_SOULEXPANSION: {
-    const float speed = target->render.speed;
-    EffectLists* effects = g_effectMgr;
-    effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    const int duration = static_cast<int>(speed * g_fogAlphaPeak + 200.0f) + delay;
-    if (effect) {
-      effect->SetLifeTime(duration);
-    }
-    effects = g_effectMgr;
-    effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    if (effect) {
-      effect->SetLifeTime(duration);
-    }
-    return;
-  }
-  case WL_JACKFROST:
-    target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
-    target->SendMsg(nullptr, AM_MAKE_MAGIC_TARGET, 0x5A8, delayFrames, 0, 0, 0, 0);
-    return;
-  case WL_CHAINLIGHTNING:
-    target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
-    g_effectMgr->Spawn(target->render.accountId, EF_NEW_CHAINLIGHTNING_LOCKON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    return;
-  case RA_AIMEDBOLT:
-    target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
-    effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_TARGET_LOOP, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    if (effect) {
-      effect->SetLifeTime(delay);
-    }
-    return;
-  case NC_FLAMELAUNCHER:
-    if (CRagEffect* ragEffect = source->LaunchEffect(EF_FIRETHROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-      vector3d position = target->render.position;
-      ragEffect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
-    }
-    return;
-  default:
-    return;
+  if (effect) {
+    effect->SetLifeTime(delay);
   }
 }
 
