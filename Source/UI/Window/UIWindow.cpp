@@ -1944,8 +1944,9 @@ void UIWindow::WrapTextWithBreaks(const char* text, std::vector<std::string>* li
       const int previous = bytes;
       const char* next = g_serverLanguage->NextChar(current, static_cast<int>(end - current));
       const int characterBytes = static_cast<int>(next - current);
+      const int characterWidth = this->TextWidth(current, characterBytes, 0, 12, 0, 0);
       bytes += characterBytes;
-      lineWidth += this->TextWidth(current, characterBytes, 0, 12, 0, 0);
+      lineWidth += characterWidth;
       if (characterBytes == 1 && *current == '\r') {
         newline = true;
         ++bytes;
