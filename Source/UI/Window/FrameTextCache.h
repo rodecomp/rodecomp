@@ -19,7 +19,7 @@ struct FrameTextKey {
   /* 0000 */ std::uint32_t word0;
   /* 0004 */ std::uint32_t word1;
   /* 0008 */ std::string text;
-  FrameTextKey(const FrameTextKeyView& key) : word0(key.word0), word1(key.word1), text(key.text, std::strlen(key.text)) {}
+  FrameTextKey(const FrameTextKeyView& key) : word0(key.word0), word1(key.word1) { text = key.text; }
   bool operator==(const FrameTextKey& other) const;
 };
 struct FrameTextHash {

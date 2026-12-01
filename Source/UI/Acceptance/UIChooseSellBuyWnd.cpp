@@ -12601,7 +12601,7 @@ void UIFrameWnd::WrapTextSegments(
 ) {
   int lineCount = 1;
   int lineWidth = 0;
-  auto* line = &lines[0];
+  auto line = lines.begin();
   for (const auto& segment : segments) {
     const char* begin = segment.second.c_str();
     const char* lineStart = begin;
@@ -12655,8 +12655,7 @@ void UIFrameWnd::DrawItemNameText(
   const ItemNameTextInfo* position = static_cast<const ItemNameTextInfo*>(info);
 
   const FrameTextKeyView keyView{color, static_cast<std::uint32_t>(width), text};
-  const FrameTextKey key{keyView};
-  const auto cached = this->m_textCache.find(key);
+  const auto cached = this->m_textCache.find(keyView);
   if (cached != this->m_textCache.end()) {
     this->DrawTextLines(position->x, position->y, position->family, position->height, cached->second);
     return;
