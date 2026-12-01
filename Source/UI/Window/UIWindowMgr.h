@@ -831,7 +831,6 @@ extern UIWindowMgr g_windowMgr;
 extern volatile int g_renderDiagnosticLine;
 extern const char* volatile g_renderDiagnosticFile;
 extern const int* g_windowCloseValue;
-extern float g_loginSidePanelMaxXScale;
 extern const int* g_savedWindowCloseValue;
 
 void __fastcall RefreshItemWindows(UIWindowMgr* mgr);
