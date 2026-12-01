@@ -20,7 +20,7 @@ namespace {
 
   // INLINED
   float Radians(float degrees) {
-    return (degrees / g_angleDivisor) * g_piApprox;
+    return (degrees / g_angleDivisor) * 3.141592f;
   }
 
   // INLINED

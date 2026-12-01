@@ -402,7 +402,7 @@ void CLightSphereEffect::UpdateSphere(CParticle* particle) {
 
     matrix rotation;
     rotation.Identity();
-    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * g_piApprox);
+    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f);
 
     matrix scaling;
     scaling.Identity();

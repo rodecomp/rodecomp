@@ -51,8 +51,8 @@ static void DrawPreviewCharacter(
 // FUNCTION: fn_09881
 void UIPreviewEquipWnd::DrawCharacter() {
   matrix view;
-  view.MakeXRotation(this->m_render->cameraPitch / g_angleDivisor * g_piApprox);
-  view.AppendYRotation(this->m_render->cameraYaw / g_angleDivisor * g_piApprox);
+  view.MakeXRotation(this->m_render->cameraPitch / g_angleDivisor * 3.141592f);
+  view.AppendYRotation(this->m_render->cameraYaw / g_angleDivisor * 3.141592f);
 
   vector3d offset;
   offset.y = 0.0f;

@@ -4210,7 +4210,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       for (int degrees = 0; degrees < 1080; degrees += 72) {
         const float radius = static_cast<float>(std::max(std::rand() % 20, 0)) + g_fireflyModeFive;
         matrix rotation;
-        rotation.MakeYRotation(static_cast<float>(degrees) / g_angleDivisor * g_piApprox);
+        rotation.MakeYRotation(static_cast<float>(degrees) / g_angleDivisor * 3.141592f);
         vector3d position;
         position.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + center.x;
         position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;

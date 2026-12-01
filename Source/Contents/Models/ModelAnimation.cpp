@@ -5,9 +5,6 @@
 #include <cmath>
 #include <cstring>
 
-// GLOBAL: gl_26030
-float g_piApprox = 3.141592f;
-
 // OFFSET: 0x00554340
 // FUNCTION: fn_02022
 __declspec(noinline) ModelRotationKey matrix::GetRotation() const {
@@ -317,8 +314,8 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
       b.rotation[2] = -aw;
       bw = az;
       by = ax;
-      firstWeight = ClientSin((g_depthAverageHalf - amount) * g_piApprox);
-      secondWeight = ClientSin(amount * g_piApprox);
+      firstWeight = ClientSin((g_depthAverageHalf - amount) * 3.141592f);
+      secondWeight = ClientSin(amount * 3.141592f);
     }
 
     auto& rotationRef = result.rotation;
