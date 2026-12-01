@@ -3026,7 +3026,7 @@ static __forceinline void SpinDown(float& angle) {
 }
 
 // INLINED
-static __forceinline void WaveSlotHeights(EffectPrimitiveSlot& slot, int index, float amplitude, int steps) {
+static __forceinline void WaveSlotHeights(EffectPrimitiveSlot& slot, int index, float amplitude, const int& steps) {
   for (int value = 0; value < 21; ++value) {
     const int phase = index * 45 < 90 ? slot.process + index * 90 : (slot.process + index * 45) * 2;
     const float base = slot.maxHeight;
@@ -7024,11 +7024,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        for (int sample = 0; sample < 21; ++sample) {
-          const int angle = index * 45 < 90 ? slot.process + index * 90 : (slot.process + index * 45) * 2;
-          slot.height[sample] = slot.maxHeight;
-          slot.height[sample] = slot.maxHeight * g_sinTable[sample * 9] * 0.3f * g_sinTable[angle % 360] + slot.height[sample];
-        }
+        WaveSlotHeightsFixed(slot, index, 0.3f);
       }
     } break;
     case PP_GI_5: {
