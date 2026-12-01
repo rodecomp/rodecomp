@@ -1592,15 +1592,16 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_OPEN_1ON1_WINDOW)).c_str(), 7));
         this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEND_RODEX)).c_str(), 0x3A));
         this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_DELETE)).c_str(), 0x13));
-        const MessengerMember& member = this->MemberAtIndex(this->selected);
-        if (member.valid && !member.offline && g_session.partyLeader
-            && !g_session.PartyByName(member.name.c_str()).valid) {
-          char text[200];
-          sprintf(text, LookupMessage(MSI_REQ_JOIN_PARTY3), member.name.c_str());
-          this->menuItems.push_back(MiniPartyInfoEntry(text, 5));
+        MessengerMember member = this->MemberAtIndex(this->selected);
+        if (member.valid && !member.offline) {
+          if (g_session.partyLeader && !g_session.PartyByName(member.name.c_str()).valid) {
+            char text[200];
+            sprintf(text, LookupMessage(MSI_REQ_JOIN_PARTY3), member.name.c_str());
+            this->menuItems.push_back(MiniPartyInfoEntry(text, 5));
+          }
         }
       } else {
-        const MessengerMember& member = this->MemberAtIndex(this->selected);
+        MessengerMember member = this->MemberAtIndex(this->selected);
         if (member.valid) {
           this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEND_RODEX)).c_str(), 0x3A));
           if (member.name == g_session.DecodePlayerName()) {
@@ -1630,10 +1631,10 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       int y = g_mouse.y + 1;
       x = std::max(x, 1);
       const int maxX = g_renderer->viewport.width - menu->geometry.width;
-      x = std::min(maxX, x);
+      x = std::min(x, maxX);
       y = std::max(y, 1);
       const int maxY = g_renderer->viewport.height - menu->geometry.height;
-      y = std::min(maxY, y);
+      y = std::min(y, maxY);
       menu->Move(x, y);
     }
     break;
@@ -1686,7 +1687,8 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           }
         } else {
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_YIELD_PARTYMASTER)), 0xFF, 3, 0, 0);
+          const char* message = LookupMessage(MSI_CANNOT_YIELD_PARTYMASTER);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 3, 0, 0);
         }
       }
       break;
@@ -1702,7 +1704,8 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       if (target.valid) {
         SessionRecord0734 record = g_session.FindMiniPartyRecord(target.accountId);
         if (record.active != 1) {
-          this->OpenMiniPartyWnd(g_windowMgr.FindMiniPartyCell(), target);
+          const int cell = g_windowMgr.FindMiniPartyCell();
+          this->OpenMiniPartyWnd(cell, target);
         }
       }
       break;
@@ -1815,11 +1818,12 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       const int previous = this->mode;
       for (int index = 0; index < 2; ++index) {
         this->tabs[index]->Invalidate();
-        const bool selected = clicked == this->tabs[index];
-        if (selected) {
+        if (clicked == this->tabs[index]) {
           this->mode = index;
+          this->tabs[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+        } else {
+          this->tabs[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
         }
-        this->tabs[index]->SendMsg(this, UM_SETSTATE, selected, 0, 0, 0);
       }
       int secondTip;
       int firstTip;
@@ -1880,21 +1884,17 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         g_windowMgr.EnsureWindow(WID_ADVENPARTYBOARDWND);
       }
       break;
-    case ID_TOGGLE_PARTY_MOUSE_LOCK: {
-      UIBitmapButton* other;
+    case ID_TOGGLE_PARTY_MOUSE_LOCK:
       if (sender == this->buttons[5]) {
         g_session.m_lockMouse = false;
-        other = this->buttons[6];
+        this->buttons[6]->Move(sender->geometry.x, sender->geometry.y);
+        sender->Move(-100, -100);
       } else if (sender == this->buttons[6]) {
         g_session.m_lockMouse = true;
-        other = this->buttons[5];
-      } else {
-        break;
+        this->buttons[5]->Move(sender->geometry.x, sender->geometry.y);
+        sender->Move(-100, -100);
       }
-      other->Move(sender->geometry.x, sender->geometry.y);
-      sender->Move(-100, -100);
       break;
-    }
     case ID_OPEN_PARTY_SETTINGS:
       if (!g_session.m_lockMouse) {
         if (g_windowMgr.friendOptionWnd) {
