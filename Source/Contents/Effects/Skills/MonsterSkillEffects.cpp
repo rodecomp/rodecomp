@@ -3365,79 +3365,54 @@ void CNewCloudKillEffect::Open() {
   this->circleResetTime = static_cast<int>(timeGetTime());
   this->cloudResetTime = static_cast<int>(timeGetTime());
 
-  CParticle* circle = CreateParticle(&this->positionVector, 5);
-  CParticle* circleEmitter = circle;
-  if (circle) {
+  if (CParticle* circle = CreateParticle(&this->positionVector, 5)) {
     circle->SetTexture("effect\\new_cloud_kill\\ef_cloud_circle.tga");
-    circle->effectId = this->id;
-    circle->columnIndex = 1;
-    circle->rowIndex = 0;
-    circle->groupIndex = 1;
+    SetIndices(circle, this->id, 1, 1, 0);
     circle->scale = 20.0f;
     circle->alpha = 0xFF;
-    circle->angle = 0;
+    circle->angle = 0.0f;
     circle->elapsedFrames = 60;
     circle->animationState = 0;
     circle->InitParticleQuad(circle->vertices);
-    this->circleEmitters.push_back(circleEmitter);
+    this->circleEmitters.push_back(circle);
   }
 
   for (int i = 0; i < 100; ++i) {
-    CParticle* particle = CreateParticle(&this->positionVector, 5);
-    CParticle* emitter = particle;
-    if (particle) {
-      particle->effectId = this->id;
-      particle->columnIndex = i;
-      particle->rowIndex = 0;
-      particle->groupIndex = 1;
+    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
+      SetIndices(particle, this->id, 1, i, 0);
       particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
       ResetCloudParticle(particle);
-      this->cloudEmitters.push_back(emitter);
+      this->cloudEmitters.push_back(particle);
     }
   }
 
   for (int i = 0; i < 30; ++i) {
-    CParticle* particle = CreateParticle(&this->positionVector, 5);
-    CParticle* emitter = particle;
-    if (particle) {
-      particle->effectId = this->id;
-      particle->columnIndex = i;
-      particle->rowIndex = 0;
-      particle->groupIndex = 1;
+    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
+      SetIndices(particle, this->id, 1, i, 0);
       particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
       ResetSmokeParticle(particle);
       particle->elapsedFrames = -ClampedRandom(71);
-      this->smokeEmitters.push_back(emitter);
+      this->smokeEmitters.push_back(particle);
     }
   }
 
-  CParticle* lightning = CreateParticle(&this->positionVector, 5);
-  CParticle* lightningEmitter = lightning;
-  if (lightning) {
-    lightning->effectId = this->id;
-    lightning->columnIndex = 1;
-    lightning->rowIndex = 0;
-    lightning->groupIndex = 1;
+  if (CParticle* lightning = CreateParticle(&this->positionVector, 5)) {
+    SetIndices(lightning, this->id, 1, 1, 0);
     lightning->SetTexture("effect\\new_cloud_kill\\ef_comm_lightning_cloud.tga");
     lightning->alpha = 0xFF;
     lightning->depthOffset = 0.035f;
     ResetLightning(lightning);
     lightning->phaseParameter = 50;
-    this->lightningEmitters.push_back(lightningEmitter);
+    this->lightningEmitters.push_back(lightning);
   }
 
   for (int i = 0; i < 30; ++i) {
-    CParticle* particle = CreateParticle(&this->positionVector, 5);
-    CParticle* emitter = particle;
-    if (particle) {
-      particle->effectId = this->id;
-      particle->columnIndex = i;
-      particle->rowIndex = 0;
-      particle->groupIndex = 1;
+    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
+      SetIndices(particle, this->id, 1, i, 0);
       particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
       ResetMistParticle(particle);
       particle->elapsedFrames = -ClampedRandom(80);
-      this->mistEmitters.push_back(emitter);
+      this->mistEmitters.push_back(particle);
     }
   }
 }
