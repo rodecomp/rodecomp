@@ -12311,7 +12311,7 @@ void CGameMode::ReceiveGuildMemberList3(const unsigned char* data) {
     if (member.characterId == g_session.m_gid) {
       member.name = g_session.DecodePlayerName();
     } else {
-      member.name = LookupPlayerName(member.characterId);
+      member.name = LookupPlayerName(record->characterId);
       if (member.name.size() == 0) {
         member.name = LookupMessage(MSI_NAMELESS_USER) + g_gameModeNamelessTag;
       }
