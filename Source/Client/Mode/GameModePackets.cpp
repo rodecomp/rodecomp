@@ -13209,9 +13209,14 @@ namespace {
 // FUNCTION: fn_22210
 void CGameMode::ReceiveEquipItemResult(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ACK_ADD_SWAP_EQUIPITEM*>(packet);
-  const std::uint16_t result = p->result;
-  if (result != ADD_SWAP_EQUIPITEM_SUCCESS) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(result == ADD_SWAP_EQUIPITEM_NO_ITEM ? MSI_SWAP_EQUIPITEM_FAIL_NO_ITEM : MSI_SWAP_EQUIPITEM_CANNOT_ADD_ITEM)), 0xFF, 0, 0, 0);
+  switch (p->result) {
+  case ADD_SWAP_EQUIPITEM_SUCCESS:
+    break;
+  case ADD_SWAP_EQUIPITEM_NO_ITEM:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_NO_ITEM)), 0xFF, 0, 0, 0);
+    return;
+  default:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_CANNOT_ADD_ITEM)), 0xFF, 0, 0, 0);
     return;
   }
 
@@ -15375,6 +15380,7 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   entry.effectState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
+  entry.aid = packet->aid;
   entry.pkMode = packet->pkMode;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
@@ -15385,7 +15391,6 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   entry.honor = packet->honor;
   entry.shield = static_cast<int>(weapon >> 32);
   entry.virtue = packet->virtue;
-  entry.aid = packet->aid;
   entry.guildVersion = packet->guildVersion;
   entry.robe = packet->robe;
   if (packet->objectType == PC_TYPE) {
