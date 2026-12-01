@@ -58,6 +58,11 @@ UIWaitDBSaveWnd::UIWaitDBSaveWnd(const char* sprite, const char* action)
 UIWaitDBSaveWnd::UIWaitDBSaveWnd() : UIWaitDBSaveWnd(WaitSpriteName(), WaitActionName()) {
 }
 
+// OFFSET: 0x00AB4C20
+// FUNCTION: fn_47688
+UIWaitDBSaveWnd::~UIWaitDBSaveWnd() {
+}
+
 // OFFSET: 0x00AB4CE0
 // FUNCTION: fn_17448
 void UIWaitDBSaveWnd::OnCreate(int width, int height) {

@@ -12,6 +12,7 @@ class UIWaitDBSaveWnd : public UIWindow {
 public:
   UIWaitDBSaveWnd();
   UIWaitDBSaveWnd(const char* sprite, const char* action);
+  ~UIWaitDBSaveWnd() override;
   void OnCreate(int width, int height) override;
   void OnDestroy() override;
   void OnProcess() override;
