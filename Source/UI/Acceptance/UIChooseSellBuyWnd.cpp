@@ -12578,8 +12578,8 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 void UIFrameWnd::WrapTextSegments(
   int width, int maxLines, const std::vector<std::pair<int, std::string>>& segments, FrameTextLines& lines
 ) {
-  int lineCount = 1;
   int lineWidth = 0;
+  int lineCount = 1;
   auto line = lines.begin();
   for (const auto& segment : segments) {
     const char* begin = segment.second.c_str();
