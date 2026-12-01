@@ -18461,7 +18461,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   if (level < 1) {
     effectLevel = 1;
   } else if (level > 10) {
-    effectLevel = MG_SRECOVERY == skillId ? level : 10;
+    effectLevel = skillId != MG_SRECOVERY ? 10 : level;
   }
 
   switch (skillId) {
@@ -23469,8 +23469,8 @@ void CGameMode::ProcessIncomingPackets() {
           std::string text = FormatOwnedString(OBFUSCATE_TEXT("%d 시간이 경과했습니다.", 0xD97D5DBDBB2F2709ULL), elapsedHours);
           message.lines.emplace_back(text, color);
         }
-        const char* warning = OBFUSCATE_TEXT("과도한 게임이용은 정상적인 일상생활에 지장을 줄 수 있습니다.", 0xBF2B4B31397FF5A7ULL);
-        message.lines.emplace_back(warning, color);
+        OBFUSCATE_DECLARE("과도한 게임이용은 정상적인 일상생활에 지장을 줄 수 있습니다.", 0xBF2B4B31397FF5A7ULL, warning);
+        message.lines.emplace_back(warning.Text(), color);
         balloon->AddMessage(0, message);
       }
       g_playTimeNoticeHours = elapsedHours;
