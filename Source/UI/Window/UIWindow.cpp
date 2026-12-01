@@ -2285,7 +2285,7 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
   }
 
   *scale = fit;
-  if (fit == 1.0) {
+  if (1.0 == *scale) {
     *x = originX - static_cast<int>(static_cast<float>(width - spanX) * -0.5f);
     *y = originY - static_cast<int>(static_cast<float>(height - spanY) * -0.5f);
     return true;
@@ -3698,12 +3698,17 @@ void UIWindow::DrawActionSprite(
   }
 
   const int count = static_cast<int>(frames->size());
-  int index = 0;
+  int index;
   if (interval > 0) {
     const float elapsed = static_cast<float>(timeGetTime() % static_cast<unsigned>(interval));
     const int scaledFrame = static_cast<int>(elapsed * (static_cast<float>(count) / static_cast<float>(interval)));
-    const int frame = scaledFrame > 0 ? scaledFrame : 0;
-    index = count > frame ? frame : count - 1;
+    const int frame = scaledFrame >= 0 ? scaledFrame : 0;
+    index = count - 1;
+    if (count > frame) {
+      index = frame;
+    }
+  } else {
+    index = 0;
   }
 
   if (frames->size() > static_cast<unsigned>(index)) {
