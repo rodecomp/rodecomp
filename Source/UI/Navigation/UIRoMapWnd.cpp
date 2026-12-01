@@ -431,29 +431,25 @@ void UIRoMapWnd::DrawMarks() {
       }
     }
 
-    if (count - 1 != index) {
-      continue;
-    }
-
-    const WorldViewRecord* mark = g_worldViewMgr.MarkAt(count - 1, true);
-    if (mark == nullptr) {
-      continue;
-    }
-
-    std::string destination = g_navigationManager.GetDestinationInfo()->GetName();
-    destination += ".rsw";
-    if (destination == mark->name) {
-      CTexture* texture = g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_End.bmp", 0, false, true, false);
-      if (texture != nullptr) {
-        const std::uint32_t textureHeight = texture->Height();
-        const std::uint32_t textureWidth = texture->Width();
-        const int drawY = static_cast<int>(
-          static_cast<float>(height) * g_depthAverageHalf + static_cast<float>(y) - static_cast<float>(texture->Height())
-        );
-        const int drawX = static_cast<int>(
-          static_cast<float>(width) * g_depthAverageHalf + static_cast<float>(x) - static_cast<float>(texture->Width())
-        );
-        DrawTexturedRectangle(drawX, drawY, textureWidth, textureHeight, 0xCCFFFFFF, texture);
+    if (index == count - 1) {
+      const WorldViewRecord* mark = g_worldViewMgr.MarkAt(index, true);
+      if (mark != nullptr) {
+        std::string destination = g_navigationManager.GetDestinationInfo()->GetName();
+        destination += ".rsw";
+        if (destination == mark->name) {
+          CTexture* texture = g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_End.bmp", 0, false, true, false);
+          if (texture != nullptr) {
+            const std::uint32_t textureHeight = texture->Height();
+            const std::uint32_t textureWidth = texture->Width();
+            const int drawY = static_cast<int>(
+              static_cast<float>(height) * g_depthAverageHalf + static_cast<float>(y) - static_cast<float>(texture->Height())
+            );
+            const int drawX = static_cast<int>(
+              static_cast<float>(width) * g_depthAverageHalf + static_cast<float>(x) - static_cast<float>(texture->Width())
+            );
+            DrawTexturedRectangle(drawX, drawY, textureWidth, textureHeight, 0xCCFFFFFF, texture);
+          }
+        }
       }
     }
   }
