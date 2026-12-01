@@ -5,6 +5,7 @@
 #include "Contents/UserData/AccountUserData.h"
 #include "Contents/Async/AsyncWorkMgr.h"
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Network/TextEncoding.h"
 #include "Utility/Async/AsyncDiagnostic.h"
@@ -175,6 +176,53 @@ void CAccountLinkedUserDataMgr::Reset() {
   g_session.m_savedEmotionHotkeys.clear();
   g_userHotkeyMgr->Reset();
   this->RefreshUrls();
+}
+
+// OFFSET: 0x005BD2C0
+// FUNCTION: fn_03471
+void CAccountLinkedUserDataMgr::ExportUserHotkey(Json::Value& data) {
+  g_userHotkeyMgr->Capture();
+  Json::Value version2;
+  const std::list<CUserHotkeyMgr::Hotkey> snapshot = g_userHotkeyMgr->m_original;
+  auto it = snapshot.begin();
+  Json::Value skillBar1;
+  Json::Value skillBar2;
+  Json::Value interfaceTab;
+  Json::Value emotionTab;
+
+  while (it != snapshot.end()) {
+    const CUserHotkeyMgr::Hotkey& hotkey = *it;
+    Json::Value value;
+    value["index"] = hotkey.index;
+    value["key1"] = hotkey.key1;
+    value["key2"] = hotkey.key2;
+    value["desc"] = ToUtf8(hotkey.description, g_textCodePage);
+
+    switch (hotkey.tab) {
+    case HOTKEY_TAB_SKILL_BAR_1:
+      skillBar1.append(value);
+      break;
+    case HOTKEY_TAB_SKILL_BAR_2:
+      skillBar2.append(value);
+      break;
+    case HOTKEY_TAB_INTERFACE:
+      interfaceTab.append(value);
+      break;
+    case HOTKEY_TAB_EMOTION:
+      emotionTab.append(value);
+      break;
+    }
+
+    ++it;
+  }
+
+  version2["SkillBar_1Tab"] = skillBar1;
+  version2["SkillBar_2Tab"] = skillBar2;
+  version2["InterfaceTab"] = interfaceTab;
+  version2["EmotionTab"] = emotionTab;
+  data["UserHotkey_V2"] = version2;
+  Json::Value empty;
+  data["UserHotkey"] = empty;
 }
 
 // OFFSET: 0x005BD650
