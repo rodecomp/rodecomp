@@ -6798,7 +6798,7 @@ bool EquipmentProperties::CEquipmentPropertiesMgr::InitializeLua() {
 }
 
 // INLINED
-static int ReadIntArray(const CLuaInstance& script, std::vector<int>& values, const char* name) {
+static int ReadIntArray(const CLuaInstance& script, std::vector<EquipmentValueC>& values, const char* name) {
   if (lua_type(script.GetState(), -1) != LUA_TTABLE) {
     return 3;
   }
@@ -6815,7 +6815,7 @@ static int ReadIntArray(const CLuaInstance& script, std::vector<int>& values, co
       if (valueType != LUA_TNUMBER) {
         break;
       }
-      values.push_back(static_cast<int>(lua_tonumber(script.GetState(), -1)));
+      values.push_back(EquipmentValueC{static_cast<int>(lua_tonumber(script.GetState(), -1))});
       lua_settop(script.GetState(), -2);
     }
   } else {
@@ -6856,7 +6856,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
         continue;
       }
 
-      std::vector<int> stats;
+      std::vector<EquipmentValueC> stats;
       result = ReadIntArray(this->script, stats, "Stat");
       bool valid = result == 0 || result == 1;
       this->loadValid &= valid;
@@ -6917,10 +6917,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
       switch (hash) {
       case HASH_ARMOR:
         for (int index = 0; index < count; ++index) {
-          if (stats[index] == 0) {
+          if (stats[index].value == 0) {
             continue;
           }
-          int variable;
+          unsigned int variable;
           switch (index) {
           case 0:
             variable = SP_DEF1;
@@ -6971,7 +6971,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
             variable = SP_CRT;
             break;
           case 10:
-            info.values.try_emplace(2, stats[index]);
+            info.values.try_emplace(2, stats[index].value);
             continue;
           default:
             continue;
@@ -6980,16 +6980,16 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (this->statVariables.end() == found) {
             ShowErrorDialog(fmt::format("Not available stat type: {0}", variable), 0);
           } else {
-            info.statProperties.try_emplace(found->second, EquipmentValueC{stats[index]});
+            info.statProperties.try_emplace(std::move(reinterpret_cast<int&>(found->second)), std::move(stats[index]));
           }
         }
         break;
       case HASH_MWEAPON:
         for (int index = 0; index < count; ++index) {
-          if (stats[index] == 0) {
+          if (stats[index].value == 0) {
             continue;
           }
-          int variable;
+          unsigned int variable;
           switch (index) {
           case 2:
             variable = SP_ATK1;
@@ -7034,13 +7034,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
             variable = SP_CRT;
             break;
           case 0:
-            info.values.try_emplace(0, stats[index]);
+            info.values.try_emplace(0, stats[index].value);
             continue;
           case 1:
-            info.values.try_emplace(1, stats[index]);
+            info.values.try_emplace(1, stats[index].value);
             continue;
           case 10:
-            info.values.try_emplace(2, stats[index]);
+            info.values.try_emplace(2, stats[index].value);
             continue;
           default:
             continue;
@@ -7049,16 +7049,16 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (this->statVariables.end() == found) {
             ShowErrorDialog(fmt::format("Not available stat type: {0}", variable), 0);
           } else {
-            info.statProperties.try_emplace(found->second, EquipmentValueC{stats[index]});
+            info.statProperties.try_emplace(std::move(reinterpret_cast<int&>(found->second)), std::move(stats[index]));
           }
         }
         break;
       case HASH_RWEAPON:
         for (int index = 0; index < count; ++index) {
-          if (stats[index] == 0) {
+          if (stats[index].value == 0) {
             continue;
           }
-          int variable;
+          unsigned int variable;
           switch (index) {
           case 1:
             variable = SP_ATK1;
@@ -7100,10 +7100,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
             variable = SP_CRT;
             break;
           case 0:
-            info.values.try_emplace(1, stats[index]);
+            info.values.try_emplace(1, stats[index].value);
             continue;
           case 8:
-            info.values.try_emplace(2, stats[index]);
+            info.values.try_emplace(2, stats[index].value);
             continue;
           default:
             continue;
@@ -7112,18 +7112,18 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (this->statVariables.end() == found) {
             ShowErrorDialog(fmt::format("Not available stat type: {0}", variable), 0);
           } else {
-            info.statProperties.try_emplace(found->second, EquipmentValueC{stats[index]});
+            info.statProperties.try_emplace(std::move(reinterpret_cast<int&>(found->second)), std::move(stats[index]));
           }
         }
         break;
       case HASH_AMMO:
         for (int index = 0; index < count; ++index) {
-          if (stats[index] == 0) {
+          if (stats[index].value == 0) {
             continue;
           }
           switch (index) {
           case 0:
-            info.values.try_emplace(0, stats[index]);
+            info.values.try_emplace(0, stats[index].value);
             break;
           case 1: {
             const int variable = SP_ATK1;
@@ -7131,7 +7131,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
             if (this->statVariables.end() == found) {
               ShowErrorDialog(fmt::format("Not available stat type: {0}", static_cast<int>(variable)), 0);
             } else {
-              info.statProperties.try_emplace(found->second, EquipmentValueC{stats[index]});
+              info.statProperties.try_emplace(std::move(reinterpret_cast<int&>(found->second)), std::move(stats[index]));
             }
             break;
           }
