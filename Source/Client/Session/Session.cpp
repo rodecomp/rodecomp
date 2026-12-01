@@ -1118,7 +1118,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     if (tokenizer.TokenCount() < 2) {
       char volume[36];
       _itoa(g_soundMgr->sampleVolume, volume, 10);
-      parts[0].assign(volume, std::strlen(volume));
+      parts[0] = volume;
     } else {
       parts[0] = tokenizer[1];
     }
@@ -1128,7 +1128,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     if (tokenizer.TokenCount() < 2) {
       char volume[36];
       _itoa(g_soundMgr->Volume(), volume, 10);
-      parts[0].assign(volume, std::strlen(volume));
+      parts[0] = volume;
     } else {
       parts[0] = tokenizer[1];
     }
