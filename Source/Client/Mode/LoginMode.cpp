@@ -2282,8 +2282,7 @@ void CLoginMode::ReceiveAcceptLogin(const AcceptLoginPacket* packet, int version
   CNProtectGameGuardMgr* gameGuard = g_nProtectGameGuardMgr;
   const std::uint32_t aid = packet->aid;
   constexpr std::array<std::uint8_t, 3> source = OBFUSCATE_SOURCE("%d", 0x637B959D55771F69ULL);
-  thread_local EncryptedName<sizeof(source), 0x637B959D55771F69ULL> format(source);
-  gameGuard->Send(FormatString(format.Text(), aid));
+  gameGuard->Send(FormatString(OBFUSCATE_DECRYPT(0x637B959D55771F69ULL, source), aid));
   GetRagConnection().Close();
   g_loginFailCount = 0;
   this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
