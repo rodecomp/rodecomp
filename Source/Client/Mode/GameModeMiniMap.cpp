@@ -72,17 +72,8 @@ __forceinline const char* TimeFontSpriteName() {
 // GLOBAL: gl_25107
 CFile g_whisperFile;
 
-// GLOBAL: gl_26022
-float g_shadedColorScale = 128.0f;
 // GLOBAL: gl_26029
 float g_angleDivisor = 180.0f;
-// GLOBAL: gl_26040
-double g_miniMapTop = 16.0;
-// GLOBAL: gl_26041
-double g_miniMapCenterOffset = 64.0;
-// GLOBAL: gl_26042
-double g_miniMapBottom = 144.0;
-
 namespace {
 struct PrimitivePoolAccess : RenderPrimitivePool {
   // INLINED
@@ -422,11 +413,11 @@ void CGameMode::DrawMiniMapMarker(
   // GLOBAL: gl_24933
   static int s_lastPlayerY;
 
-  const float scale = g_shadedColorScale;
+  const float scale = 128.0f;
   const float xF = static_cast<float>(x);
   const int width = this->scene->terrain->width;
   const int height = this->scene->terrain->height;
-  const double originX = static_cast<double>(g_renderer->viewport.width - 144) + g_miniMapCenterOffset;
+  const double originX = static_cast<double>(g_renderer->viewport.width - 144) + 64.0;
   const float widthF = static_cast<float>(width);
   const float heightF = static_cast<float>(height);
   const int longest = width >= height ? width : height;
@@ -446,26 +437,26 @@ void CGameMode::DrawMiniMapMarker(
   const float viewHeight = view.bottom - view.top;
   const float viewTop = view.top * scale / viewHeight;
   const double offsetY = (mapHeight - static_cast<double>(yF * static_cast<float>(mapHeight) / heightF) + marginY) / viewHeight;
-  const double left = originX - g_miniMapCenterOffset;
+  const double left = originX - 64.0;
   double drawX = (left - viewLeft) + offsetX;
-  double drawY = (g_miniMapTop - viewTop) + offsetY;
+  double drawY = (16.0 - viewTop) + offsetY;
 
   if (clamp) {
     int direction = 0;
     if (drawX - size < left) {
       direction = 1;
       drawX = size + left;
-    } else if (drawX + size > originX + g_miniMapCenterOffset) {
+    } else if (drawX + size > originX + 64.0) {
       direction = 2;
-      drawX = originX + g_miniMapCenterOffset - size;
+      drawX = originX + 64.0 - size;
     }
-    if (drawY - size < g_miniMapTop) {
-      drawY = size + g_miniMapTop;
+    if (drawY - size < 16.0) {
+      drawY = size + 16.0;
       if (direction == 0) {
         direction = 3;
       }
-    } else if (drawY + size > g_miniMapBottom) {
-      drawY = g_miniMapBottom - size;
+    } else if (drawY + size > 144.0) {
+      drawY = 144.0 - size;
       if (direction == 0) {
         direction = 4;
       }
@@ -475,7 +466,7 @@ void CGameMode::DrawMiniMapMarker(
       texture = arrow;
     }
   } else if (kind != MINIMAP_MARKER_PLAYER) {
-    if (drawX - size < left || drawX + size > originX + g_miniMapCenterOffset || drawY - size < g_miniMapTop || drawY + size > g_miniMapBottom) {
+    if (drawX - size < left || drawX + size > originX + 64.0 || drawY - size < 16.0 || drawY + size > 144.0) {
       return;
     }
   }
