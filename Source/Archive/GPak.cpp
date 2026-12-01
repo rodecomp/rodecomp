@@ -2515,20 +2515,38 @@ namespace {
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00C.Id()), &s_crypter00C);
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00D.Id()), &s_crypter00D);
     g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00E.Id()), &s_crypter00E);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00F.Id()), &s_crypter00F);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter080.Id()), &s_crypter080);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter081.Id()), &s_crypter081);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter082.Id()), &s_crypter082);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter100.Id()), &s_crypter100);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter101.Id()), &s_crypter101);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter102.Id()), &s_crypter102);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter103.Id()), &s_crypter103);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter104.Id()), &s_crypter104);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter105.Id()), &s_crypter105);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter106.Id()), &s_crypter106);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter107.Id()), &s_crypter107);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter108.Id()), &s_crypter108);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter109.Id()), &s_crypter109);
+
+    const auto registerCrypter = [](std::uint32_t id, auto& crypter, std::uint32_t key, std::uint32_t mask) {
+      volatile std::uint32_t encoded = id ^ key ^ mask;
+      volatile std::uint32_t decoded = encoded ^ key;
+      decoded = decoded ^ mask;
+      std::uint16_t decodedId = static_cast<std::uint16_t>(decoded);
+      g_pakCrypters.emplace(decodedId, &crypter);
+    };
+
+    registerCrypter(0x00F, s_crypter00F, 0x3821881D, Triple32Hash(0x842316C1));
+
+    const std::uint32_t aesIdHash = Triple32Hash(0x83491382);
+    const std::uint32_t aesIdKey = aesIdHash * 0x5A17445D;
+    const std::uint32_t aesIdMask = Triple32Hash(aesIdHash);
+    registerCrypter(0x080, s_crypter080, aesIdKey, aesIdMask);
+
+    const std::uint32_t blockIdHash = Triple32Hash(0x43E932EB);
+    const std::uint32_t blockIdKey = blockIdHash * 0x5A17445D;
+    const std::uint32_t blockIdMask = Triple32Hash(blockIdHash);
+    registerCrypter(0x081, s_crypter081, blockIdKey, blockIdMask);
+    registerCrypter(0x082, s_crypter082, blockIdKey, blockIdMask);
+    registerCrypter(0x100, s_crypter100, blockIdKey, blockIdMask);
+    registerCrypter(0x101, s_crypter101, blockIdKey, blockIdMask);
+    registerCrypter(0x102, s_crypter102, blockIdKey, blockIdMask);
+    registerCrypter(0x103, s_crypter103, blockIdKey, blockIdMask);
+    registerCrypter(0x104, s_crypter104, blockIdKey, blockIdMask);
+    registerCrypter(0x105, s_crypter105, blockIdKey, blockIdMask);
+    registerCrypter(0x106, s_crypter106, blockIdKey, blockIdMask);
+    registerCrypter(0x107, s_crypter107, blockIdKey, blockIdMask);
+    registerCrypter(0x108, s_crypter108, blockIdKey, blockIdMask);
+    registerCrypter(0x109, s_crypter109, blockIdKey, blockIdMask);
+
     {
       auto* crypter = &s_crypter10A;
       auto id = static_cast<std::uint16_t>(crypter->Id());
