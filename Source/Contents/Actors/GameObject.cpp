@@ -956,8 +956,9 @@ void CRenderObject::DrawQuad(const SpriteQuad& quad, const std::uint32_t* palett
 
   primitive->sourceBlend = 5;
   primitive->destinationBlend = blend != 5 ? 6 : 2;
-  primitive->depthFlags = g_renderer->twoPass != 1;
-  g_renderer->Submit(primitive, static_cast<std::uint16_t>(blend | this->render.blendFlags));
+  const int flags = blend | this->render.blendFlags;
+  *reinterpret_cast<unsigned char*>(&primitive->depthFlags) = g_renderer->twoPass != 1;
+  g_renderer->Submit(primitive, flags);
 }
 
 // OFFSET: 0x00CB3F40
