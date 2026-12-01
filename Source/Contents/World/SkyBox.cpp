@@ -429,10 +429,8 @@ __declspec(noinline) void CLensFlare::Update(float unused, vector3d eye, vector3
 
   for (int i = 0; i < 12; ++i) {
     FlareElement& element = this->m_elements[i];
-    auto& position = element.position;
-    position.y = element.distance * light.y + center.y;
-    position.z = element.distance * light.z + center.z;
-    position.x = element.distance * light.x + center.x;
+    const float distance = element.distance;
+    element.position = vector3d{distance * light.x + center.x, distance * light.y + center.y, distance * light.z + center.z};
     element.scaledSize = scale * element.size;
   }
 }
