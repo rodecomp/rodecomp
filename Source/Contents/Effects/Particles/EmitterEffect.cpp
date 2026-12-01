@@ -170,12 +170,12 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
   particle->position.y = this->position[1];
   particle->position.z = this->position[2];
 
-  if (this->pool.IsActive(particle) == true) {
-    const int age = particle->elapsedFrames;
-
+  ParticlePool* pool = &this->pool;
+  if (pool->IsActive(particle) == true) {
     if (IsParticleAlive(particle) != true && (!this->fixedAlpha || this->emissionStopped)) {
-      this->pool.Release(particle);
+      pool->Release(particle);
     } else {
+      const int age = particle->elapsedFrames;
       particle->SetColor(static_cast<short>(this->red), static_cast<short>(this->green), static_cast<short>(this->blue));
 
       if (!this->fixedAlpha) {
@@ -193,10 +193,9 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         particle->alpha = alpha;
       }
 
-      auto& speedParameterRef = particle->speedParameter;
-      const vector3d travel{particle->motionVelocity.x * speedParameterRef * this->timeScale,
-                            particle->motionVelocity.y * speedParameterRef * this->timeScale,
-                            particle->motionVelocity.z * speedParameterRef * this->timeScale};
+      const vector3d travel{particle->motionVelocity.x * particle->speedParameter * this->timeScale,
+                            particle->motionVelocity.y * particle->speedParameter * this->timeScale,
+                            particle->motionVelocity.z * particle->speedParameter * this->timeScale};
       particle->offset += travel;
       particle->position += particle->offset;
       particle->motionVelocity += this->acceleration * this->timeScale;
