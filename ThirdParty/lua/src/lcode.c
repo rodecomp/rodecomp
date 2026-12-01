@@ -764,7 +764,7 @@ __declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc 
   e1->k = VJMP;
 }
 
-#pragma optimize("s", on)
+#pragma inline_depth(0)
 // INLINED
 static __forceinline void codearith_unm (FuncState *fs, expdesc *e) {
   if (isnumeral(e)) {
@@ -803,7 +803,7 @@ void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
     default: lua_assert(0);
   }
 }
-#pragma optimize("", on)
+#pragma inline_depth()
 
 
 void luaK_infix (FuncState *fs, BinOpr op, expdesc *v) {
