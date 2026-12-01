@@ -7539,9 +7539,8 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
       vec2 += slot.vecBNow;
 
       this->RenderTeiRect(
-        &rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, static_cast<unsigned char>(static_cast<int>(slot.height[0])),
-        static_cast<unsigned char>(static_cast<int>(slot.height[1])), static_cast<unsigned char>(static_cast<int>(slot.height[2])), 0.0f, 1.0f, 0.0f,
-        1.0f, 0
+        &rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, static_cast<unsigned char>(slot.height[0]),
+        static_cast<unsigned char>(slot.height[1]), static_cast<unsigned char>(slot.height[2]), 0.0f, 1.0f, 0.0f, 1.0f, 0
       );
     }
   }
