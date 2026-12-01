@@ -2377,9 +2377,9 @@ void UIWindowMgr::DrawLoginOverlay() {
         this->loginDragRegion = 5;
       }
 
-      if (static_cast<float>(g_mouse.y) > static_cast<float>(third) * 2.7f + this->loginBottomPanelOffset.x &&
-          static_cast<float>(g_mouse.y) < static_cast<float>(third) * g_masterReachDistance + this->loginBottomPanelOffset.x) {
-        this->loginDragRegion = 4;
+      if (static_cast<float>(g_mouse.y) > static_cast<float>(third) * 2.7f + this->loginBottomPanelOffset.x) {
+        this->loginDragRegion = static_cast<float>(g_mouse.y) < static_cast<float>(third) * g_masterReachDistance + this->loginBottomPanelOffset.x
+                                  ? 4 : this->loginDragRegion;
       }
     }
   }
