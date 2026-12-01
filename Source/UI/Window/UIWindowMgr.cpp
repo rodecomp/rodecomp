@@ -4607,15 +4607,19 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     break;
   case HK_SHORTCUTWND_ROTATE + 100: {
     if (UIWindow* window = this->shortCutWnd) {
-      window->SendMsg(nullptr, UM_ROTATE_SHORTCUT_ROWS, 1, g_session.GetOption(10), 0, 0);
+      const int option = g_session.GetOption(10);
+      window->SendMsg(nullptr, UM_ROTATE_SHORTCUT_ROWS, 1, option, 0, 0);
     }
     ShortcutRotatePacket packet;
     packet.id = ID_CZ_SHORTCUTKEYBAR_ROTATE_V2;
     packet.option = static_cast<std::uint16_t>(g_session.GetOption(10));
-    if (packet.option == 0) {
+    switch (packet.option) {
+    case 0:
       packet.state = static_cast<unsigned char>(g_session.mainShortcutRow);
-    } else if (packet.option == 1) {
+      break;
+    case 1:
       packet.state = static_cast<unsigned char>(g_session.alternateShortcutRow);
+      break;
     }
     CRagConnection& connection = GetRagConnection();
     const int size = GetRagConnection().GetPacketSize(packet.id);
