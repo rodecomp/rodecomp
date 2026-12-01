@@ -4916,7 +4916,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->AddRendered(window);
     }
     g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
-    g_session.m_requestTimers.clear();
+    g_session.m_requestTimers.erase(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end());
     if (g_session.m_passwordWndMode == PASSWORDWND_MODE_PASSED) {
       this->newSelectCharWnd->EnableButtonById(418);
     } else {
