@@ -131,7 +131,7 @@ namespace {
 }
 
 // INLINED
-static __forceinline void MarkQuadRay(const float* ray, GroundCell* cells, unsigned index, GroundQuad* GroundCell::* member, float limit) {
+static __forceinline void MarkQuadRay(const float* ray, GroundCell* cells, unsigned index, GroundQuad* GroundCell::* member, float limit, float& u, float& v, float& distance) {
   if (!(cells[index].*member)) {
     return;
   }
@@ -143,10 +143,6 @@ static __forceinline void MarkQuadRay(const float* ray, GroundCell* cells, unsig
     vertices[corner].y = (cells[index].*member)->vertices[corner].position[1];
     vertices[corner].z = (cells[index].*member)->vertices[corner].position[2];
   }
-
-  float u;
-  float v;
-  float distance;
 
   if (IntersectRayTriangle(ray, &vertices[0].x, &vertices[1].x, &vertices[2].x, u, v, distance) && limit > distance) {
     (cells[index].*member)->selected = 1;
@@ -166,9 +162,12 @@ void GroundGeometry::MarkRay(const float* ray, int column, int row, float limit)
 
   GroundCell* const cells = this->cells.data();
   const unsigned index = static_cast<unsigned>(column) + static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
-  MarkQuadRay(ray, cells, index, &GroundCell::top, limit);
-  MarkQuadRay(ray, cells, index, &GroundCell::side2, limit);
-  MarkQuadRay(ray, cells, index, &GroundCell::side1, limit);
+  float u;
+  float v;
+  float distance;
+  MarkQuadRay(ray, cells, index, &GroundCell::top, limit, u, v, distance);
+  MarkQuadRay(ray, cells, index, &GroundCell::side2, limit, u, v, distance);
+  MarkQuadRay(ray, cells, index, &GroundCell::side1, limit, u, v, distance);
 }
 
 // OFFSET: 0x00AC0170
