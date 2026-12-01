@@ -2473,8 +2473,9 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
         } else {
           extra[1] = 1.0f;
         }
-        const std::int64_t extraAddress = reinterpret_cast<int>(extra);
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), static_cast<int>(extraAddress), reinterpret_cast<const int*>(&extraAddress)[1], 0, 0);
+        LARGE_INTEGER extraAddress;
+        extraAddress.QuadPart = reinterpret_cast<int>(extra);
+        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), static_cast<int>(extraAddress.LowPart), extraAddress.HighPart, 0, 0);
       }
     }
   } else if (slot.flag1[0] == 1) {
@@ -2498,8 +2499,9 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
         } else {
           extra[1] = 1.0f;
         }
-        const std::int64_t extraAddress = reinterpret_cast<int>(extra);
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), static_cast<int>(extraAddress), reinterpret_cast<const int*>(&extraAddress)[1], 0, 0);
+        LARGE_INTEGER extraAddress;
+        extraAddress.QuadPart = reinterpret_cast<int>(extra);
+        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), static_cast<int>(extraAddress.LowPart), extraAddress.HighPart, 0, 0);
       }
     }
   }
