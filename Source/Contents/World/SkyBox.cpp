@@ -60,9 +60,6 @@ struct SkyVertex : RenderVertex {
 };
 }
 
-// GLOBAL: gl_25991
-float g_skyBoxHeight = 1200.0f;
-
 // OFFSET: 0x0075DC00
 // FUNCTION: fn_08044
 CLensFlare::CLensFlare() : m_position{0.0f, 0.0f, 0.0f} {
@@ -191,7 +188,7 @@ static __forceinline void DrawSkyFace(const char* textureName, const SkyCubeVert
 // FUNCTION: fn_45842
 void CSkyBox::Render(const matrix& camera, const vector3d& position, float rotation, float, vector3d eye, vector3d target) {
   vector3d actorPosition = position;
-  actorPosition.y += g_skyBoxHeight;
+  actorPosition.y += 1200.0f;
   this->m_actor->SetPosition(actorPosition);
   this->m_actor->Update();
   this->m_actor->Draw(camera.values, true);
