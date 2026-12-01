@@ -346,8 +346,8 @@ __forceinline void UIShortCutWnd::RestoreLayout(NormalItemSlotWindow* value) {
 
   int height = this->m_saved->height;
   if (g_session.ItemSlotActive()) {
-    this->Resize(this->geometry.width, height);
     height -= 43;
+    this->Resize(this->geometry.width, this->m_saved->height);
     this->m_showItems->Move(247, this->m_saved->height - 10);
     this->m_hideItems->Move(247, this->m_saved->height - 10);
     this->m_showItems->Enable(0);
@@ -363,7 +363,7 @@ __forceinline void UIShortCutWnd::RestoreLayout(NormalItemSlotWindow* value) {
       button->Invalidate();
     }
   } else {
-    this->Resize(this->geometry.width, height);
+    this->Resize(this->geometry.width, this->m_saved->height);
     this->m_showItems->Move(247, height - 10);
     this->m_hideItems->Move(247, height - 10);
     this->m_showItems->Enable(1);
@@ -480,7 +480,7 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
       CSkillInfo skill = g_session.m_skillBundle.Lookup(slot->itemId);
       if (skill.available == 0) {
-        const auto record = std::find_if(cooldowns.begin(), cooldowns.end(), [slot](const ShortcutCooldownRecord& value) {
+        const auto record = std::find_if(cooldowns.begin(), cooldowns.end(), [&](const ShortcutCooldownRecord& value) {
           return value.id == slot->itemId;
         });
         if (record != cooldowns.end()) {
