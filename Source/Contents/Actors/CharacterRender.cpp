@@ -168,7 +168,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     if (!headSeen) {
       headSeen = order == SPRITE_LAYER_HEAD;
     }
-    if (headSeen && type == SPRITE_LAYER_BODY) {
+    if (headSeen == true && type == SPRITE_LAYER_BODY) {
       ++swapCount;
       type = SPRITE_LAYER_HEAD_LOW;
     }
@@ -277,7 +277,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         }
 
         offsetX += g_headAnchorOffsetX;
-        if (IsIgnoredRidingState(this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, this->riding) == true) {
+        if (IsIgnoredRidingState(this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, reinterpret_cast<const bool&>(this->riding)) == true) {
           offsetY += SpriteRidingOffset(&bodyFrame, this->actionIndex, this->frameIndex, this->job, this->appearance[0], this->bodyCostume);
         } else {
           offsetY += g_headAnchorOffsetY;
@@ -296,9 +296,9 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     float bottomDepth = 0.0f;
     float topDepth = 0.0f;
-    SpriteColor color = {};
     SpriteCellBounds rect;
     SpriteQuad quad{};
+    SpriteColor color = {};
     if (!this->ProjectCell(
           index, layer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
           quad, rect, color, offsetX, offsetY, 0
