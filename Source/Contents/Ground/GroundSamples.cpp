@@ -79,8 +79,8 @@ static __forceinline unsigned char ReadLightmapSample(const GroundCell& cell, un
 void GroundGeometry::LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const {
   const GroundCell* cell;
   bool lit = false;
-  const int cellColumn = column >> 1;
-  const int cellRow = row >> 1;
+  const int cellColumn = static_cast<unsigned>(column) / 2;
+  const int cellRow = static_cast<unsigned>(row) / 2;
   if (column >= 0 && cellColumn < this->width && row >= 0 && cellRow < this->height && !this->cells.empty()) {
     cell = &this->cells[static_cast<unsigned>(cellColumn) + static_cast<unsigned>(cellRow) * static_cast<unsigned>(this->width)];
     lit = cell->top && cell->top->lightmap;
@@ -88,14 +88,14 @@ void GroundGeometry::LightmapSample(int column, int row, unsigned char& alpha, u
 
   unsigned char value;
   if (lit) {
-    if (column % 2 == 0) {
-      if (row % 2 == 0) {
+    if ((column & 1) == 0) {
+      if ((row & 1) == 0) {
         value = ReadLightmapSample(*cell, 0, alpha, red, green);
       } else {
         value = ReadLightmapSample(*cell, 2, alpha, red, green);
       }
     } else {
-      if (row % 2 == 0) {
+      if ((row & 1) == 0) {
         value = ReadLightmapSample(*cell, 1, alpha, red, green);
       } else {
         value = ReadLightmapSample(*cell, 3, alpha, red, green);
