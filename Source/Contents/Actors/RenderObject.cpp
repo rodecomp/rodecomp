@@ -5359,11 +5359,9 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   const int cellY = info->cellY;
   const int attackSpeed = info->attackSpeed;
   const int motionSpeed = info->motionSpeed;
-  if (hitCount > 0) {
-    if (hitCount > 36) {
-      hitCount = 1;
-    }
-  } else {
+  if (hitCount <= 0) {
+    hitCount = 1;
+  } else if (hitCount > 36) {
     hitCount = 1;
   }
 
@@ -5396,6 +5394,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   } else {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
     targetPos.x = this->render.position.x - (player->render.position.x - this->render.position.x);
+    targetPos.y = this->render.position.y - (player->render.position.y - this->render.position.y);
     targetPos.z = this->render.position.z - (player->render.position.z - this->render.position.z);
   }
 
@@ -5745,6 +5744,10 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   message.blueDamage = 0;
   message.skillId = skillId;
   message.skillTarget = 0;
+  if (skillId == PR_TURNUNDEAD) {
+    message.time += 500;
+  }
+
   switch (skillId) {
   case MO_COMBOFINISH:
   case CH_TIGERFIST:
@@ -5783,9 +5786,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   case SJ_FLASHKICK:
     target->SendMsg(this, AM_WILL_BE_ATTACKED2, address, damage, 0, 0, 0, 0);
     break;
-  case PR_TURNUNDEAD:
-    message.time += 500;
-    [[fallthrough]];
   default:
     if (hitCount == 1) {
       target->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
