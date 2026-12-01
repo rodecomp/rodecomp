@@ -120,7 +120,7 @@ void UIPlayerGage::Paint() {
       if (this->m_thirdCurrent && this->m_thirdMaximum) {
         maxVal = MaxIntAndInt64(1, this->m_thirdMaximum());
         curVal = this->m_thirdCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(maxVal, curVal);
         num = static_cast<double>(this->m_thirdCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
@@ -133,7 +133,7 @@ void UIPlayerGage::Paint() {
       if (this->m_firstCurrent && this->m_firstMaximum && this->m_secondCurrent && this->m_secondMaximum) {
         maxVal = MaxIntAndInt64(1, this->m_firstMaximum());
         curVal = this->m_firstCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(maxVal, curVal);
         num = static_cast<double>(this->m_firstCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
@@ -142,7 +142,7 @@ void UIPlayerGage::Paint() {
 
         maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
         curVal = this->m_secondCurrent();
-        denInt = static_cast<int>((std::max)(curVal, maxVal));
+        denInt = static_cast<int>((std::max)(maxVal, curVal));
         num = static_cast<double>(this->m_secondCurrent());
         ratio = static_cast<float>(num / static_cast<double>(denInt));
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
@@ -168,7 +168,7 @@ void UIPlayerGage::Paint() {
           this->m_thirdCurrent && this->m_thirdMaximum) {
         maxVal = MaxIntAndInt64(1, this->m_firstMaximum());
         curVal = this->m_firstCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(maxVal, curVal);
         num = static_cast<double>(this->m_firstCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
@@ -177,7 +177,7 @@ void UIPlayerGage::Paint() {
 
         maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
         curVal = this->m_secondCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(maxVal, curVal);
         num = static_cast<double>(this->m_secondCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
@@ -186,7 +186,7 @@ void UIPlayerGage::Paint() {
 
         maxVal = MaxIntAndInt64(1, this->m_thirdMaximum());
         curVal = this->m_thirdCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(maxVal, curVal);
         num = static_cast<double>(this->m_thirdCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
@@ -217,7 +217,7 @@ void UIPlayerGage::Paint() {
         if (this->m_fourthCurrent && this->m_fourthMaximum) {
           maxVal = MaxIntAndInt64(1, this->m_fourthMaximum());
           curVal = this->m_fourthCurrent();
-          den = (std::max)(curVal, maxVal);
+          den = (std::max)(maxVal, curVal);
           num = static_cast<double>(this->m_fourthCurrent());
           ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(den)));
           this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
