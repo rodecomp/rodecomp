@@ -9008,9 +9008,9 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
       g_session.attackMercenaryEnemy = 0;
     } else {
       this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
+      g_session.mercenaryEnemyGid = actor->render.accountId;
       g_session.mercenaryEnemyX = 0;
       g_session.mercenaryEnemyY = 0;
-      g_session.mercenaryEnemyGid = actor->render.accountId;
       g_session.moveMercenaryEnemy = 0;
       g_session.attackMercenaryEnemy = 1;
     }
@@ -10889,39 +10889,41 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
   }
   case TT_PROBABILITY_TEST: {
     this->recordItemPickups = this->recordItemPickups == 0;
-    std::string server("Dev");
-    if (g_serviceMode != ServerPrimary || server.compare(g_launchServerName) == 0) {
-      SYSTEMTIME time;
-      GetLocalTime(&time);
-      if (this->recordItemPickups == 1) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("확률 로그 시작"), 0x64FFFF, 0, 0, 0);
-        std::string name(FormatString("ProbabilityLog(%02d-%02d-%02d).txt", time.wYear, time.wMonth, time.wDay));
-        FILE* file = std::fopen(name.c_str(), "a");
-        if (file) {
-          std::fprintf(file, "시작 : %02d-%02d-%02d %02d:%02d:%02d \n", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute,
-                       time.wSecond);
-        }
-        std::fclose(file);
-      } else {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("확률 로그 끝"), 0x64FFFF, 0, 0, 0);
-        std::string name(FormatString("ProbabilityLog(%02d-%02d-%02d).txt", time.wYear, time.wMonth, time.wDay));
-        FILE* file = std::fopen(name.c_str(), "a");
-        if (file) {
-          for (const auto& entry : this->itemPickupCounts) {
-            int itemId = entry.first;
-            int count = entry.second;
-            ITEM_INFO item;
-            item.SetItemId(itemId);
-            item.identified = 1;
-            std::string line = std::format("ID : {}, {}, {}개 \n", itemId, item.DisplayName(0).c_str(), count);
-            std::fprintf(file, line.c_str());
-          }
-          std::fprintf(file, "끝 : %02d-%02d-%02d %02d:%02d:%02d \n\n", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute,
-                       time.wSecond);
-          std::fclose(file);
-        }
-        this->itemPickupCounts.clear();
+    const std::string server("Dev");
+    if (g_serviceMode == ServerPrimary && server.compare(g_launchServerName) != 0) {
+      break;
+    }
+
+    SYSTEMTIME time;
+    GetLocalTime(&time);
+    if (this->recordItemPickups == 1) {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("확률 로그 시작"), 0x64FFFF, 0, 0, 0);
+      std::string name(FormatString("ProbabilityLog(%02d-%02d-%02d).txt", time.wYear, time.wMonth, time.wDay));
+      FILE* file = std::fopen(name.c_str(), "a");
+      if (file) {
+        std::fprintf(file, "시작 : %02d-%02d-%02d %02d:%02d:%02d \n", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute,
+                     time.wSecond);
       }
+      std::fclose(file);
+    } else {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("확률 로그 끝"), 0x64FFFF, 0, 0, 0);
+      std::string name(FormatString("ProbabilityLog(%02d-%02d-%02d).txt", time.wYear, time.wMonth, time.wDay));
+      FILE* file = std::fopen(name.c_str(), "a");
+      if (file) {
+        for (const auto& entry : this->itemPickupCounts) {
+          int itemId = entry.first;
+          int count = entry.second;
+          ITEM_INFO item;
+          item.SetItemId(itemId);
+          item.identified = 1;
+          std::string line = std::format("ID : {}, {}, {}개 \n", itemId, item.DisplayName(0).c_str(), count);
+          std::fprintf(file, line.c_str());
+        }
+        std::fprintf(file, "끝 : %02d-%02d-%02d %02d:%02d:%02d \n\n", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute,
+                     time.wSecond);
+        std::fclose(file);
+      }
+      this->itemPickupCounts.clear();
     }
     break;
   }
