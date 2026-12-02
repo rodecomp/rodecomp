@@ -117,6 +117,7 @@
 #include <mbstring.h>
 #include <map>
 #include <string>
+#include <string_view>
 #include <windows.h>
 #include <timeapi.h>
 #include "Contents/Items/ItemLink.h"
@@ -1488,7 +1489,7 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
 // OFFSET: 0x00859220
 // FUNCTION: fn_10775
 bool UIEditCtrl3::LinkDisplayName(const std::string& encoded, std::string& output) {
-  const bool isTag = encoded.substr(0, 6) == "00000T";
+  const bool isTag = std::string_view(encoded.substr(0, 6)).starts_with("00000T");
   if (isTag) {
     const int id = g_navigationLinkParser->ItemLinkMessageId(encoded);
     if (g_itemTagOwner->maxTipId >= id) {
