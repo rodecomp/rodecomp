@@ -440,8 +440,8 @@ void UIPurchaseButton::OnMouseHover(int x, int y) {
     if (it == totals.end()) {
       text += FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, amount);
     } else {
-      const std::string line = FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, amount);
-      text += line + "\n";
+      text += static_cast<const std::string&>(
+        FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, amount)) + "\n";
     }
   }
   int tooltipX = 0;
