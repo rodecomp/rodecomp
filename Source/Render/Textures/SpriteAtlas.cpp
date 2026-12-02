@@ -218,12 +218,12 @@ CTexture* SpriteAtlas::Insert(const SpriteRleImage* image, const std::uint32_t* 
     record.u1 = u1;
     record.v1 = static_cast<float>(record.y + image->height) / height;
   } else {
-    if (64 < image->width) {
+    if (image->width > 64) {
       u1 -= 0.005f;
     }
 
-    record.u1 = u1;
     float v1 = static_cast<float>(record.y + image->height) / height;
+    record.u1 = u1;
     if (image->height > 64) {
       v1 -= 0.005f;
     }
