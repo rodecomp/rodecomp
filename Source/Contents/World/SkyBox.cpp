@@ -420,17 +420,16 @@ __declspec(noinline) void CLensFlare::Update(float unused, vector3d eye, vector3
   center.y = view.y * 1.01f + origin.y;
   center.z = view.z * 1.01f + origin.z;
 
-  inverse = 1.0f / SquareRoot(view.y * view.y + view.x * view.x + view.z * view.z);
-  const float viewX = view.x * inverse;
-  const float viewY = view.y * inverse;
+  const float viewInverse = 1.0f / SquareRoot(view.y * view.y + view.x * view.x + view.z * view.z);
+  const float viewX = view.x * viewInverse;
+  const float viewY = view.y * viewInverse;
   const float difference = viewX - viewY;
   const float sum = viewY + viewX;
   const float scale = SquareRoot(sum * sum + difference * difference);
 
   for (int i = 0; i < 12; ++i) {
     FlareElement& element = this->m_elements[i];
-    const float distance = element.distance;
-    element.position = vector3d{distance * light.x + center.x, distance * light.y + center.y, distance * light.z + center.z};
+    element.position = vector3d{element.distance * light.x + center.x, element.distance * light.y + center.y, element.distance * light.z + center.z};
     element.scaledSize = scale * element.size;
   }
 }
