@@ -2016,7 +2016,7 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
     int step = 0;
     int count = 0;
     const char* begin = text + offset;
-    const char* end = begin + std::strlen(begin);
+    const char* end = text + std::strlen(begin) + offset;
     const char* current = begin;
     bool newline = false;
 
@@ -2045,10 +2045,10 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
       }
 
       if (*current == '^') {
-        const unsigned char red = static_cast<unsigned char>(g_hexDigits[current[1]] * 16 + g_hexDigits[current[2]]);
         const unsigned char blue = static_cast<unsigned char>(g_hexDigits[current[5]] * 16 + g_hexDigits[current[6]]);
         const unsigned char green = static_cast<unsigned char>(g_hexDigits[current[3]] * 16 + g_hexDigits[current[4]]);
-        const std::uint32_t color = red | (green << 8) | (blue << 16);
+        const unsigned char red = static_cast<unsigned char>(g_hexDigits[current[1]] * 16 + g_hexDigits[current[2]]);
+        const std::uint32_t color = (((blue << 8) | green) << 8) | red;
 
         if (color != 0) {
           extent = (extent - this->TextWidth("^000000", 7, 0, 12, 0, 0));
