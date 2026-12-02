@@ -4614,18 +4614,19 @@ void CGameMode::ReceiveItem1748List(const unsigned char* packet) {
 // OFFSET: 0x00D5F5C0
 // FUNCTION: fn_21970
 void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int64_t amount) {
+  const volatile std::uint32_t& actorId = aid;
   CGameActor* actor;
-  if (aid == g_session.m_aid) {
+  if (actorId == g_session.m_aid) {
     actor = this->scene->player;
   } else {
-    actor = this->scene->GetGameActorByAID(aid);
+    actor = this->scene->GetGameActorByAID(actorId);
   }
   if (actor == nullptr) {
     return;
   }
 
   if (status == EF_HPTIME) {
-    if (aid == g_session.m_aid) {
+    if (actorId == g_session.m_aid) {
       g_session.UpdateRandomStats();
       const int hp = g_session.hp + static_cast<int>(amount);
       if (g_session.hp != hp) {
@@ -4635,7 +4636,7 @@ void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int6
     }
     actor->SendMsg(nullptr, AM_MAKE_NUMBER, amount, 0xFF00FF00, MET_NUMBER_HEAL, 0, 0, 0);
   } else if (status == EF_SPTIME) {
-    if (aid == g_session.m_aid) {
+    if (actorId == g_session.m_aid) {
       g_session.UpdateRandomStats();
       int& sp = g_session.m_sp;
       const int value = sp + static_cast<int>(amount);
