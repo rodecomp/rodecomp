@@ -1703,7 +1703,7 @@ bool CEffectPrim::PrimWanderingFlames() {
       }
     }
 
-    MoveWanderingSlot(slot);
+    MoveWanderingSlot(slots[index]);
   }
 
   return true;
@@ -1757,7 +1757,7 @@ bool CEffectPrim::PrimWanderingFlames2() {
       }
     }
 
-    MoveWanderingSlot(slot);
+    MoveWanderingSlot(slots[index]);
   }
 
   return true;
