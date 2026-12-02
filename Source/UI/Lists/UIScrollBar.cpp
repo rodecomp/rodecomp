@@ -2299,20 +2299,18 @@ UIListBoxID::UIListBoxID()
 void UIString::SetText(int width, int height, std::string text) {
   this->SetSize(width, height);
   if (text == "\n") {
-    std::string& label = this->text;
     this->Resize(5, 5);
-    label = text;
+    this->text = text;
     return;
   }
 
-  std::string& label = this->text;
   this->ParseTags(text);
   if (this->image.size() != 0) {
-    this->Resize(this->TextWidth(label.c_str(), static_cast<unsigned>(this->text.size()), 0, 12, 0, 0) + 24, 24);
+    this->Resize(this->TextWidth(this->text.c_str(), this->text.size(), 0, 12, 0, 0) + 24, 24);
   } else {
     this->Resize(
-      this->TextWidth(this->text.c_str(), static_cast<unsigned>(this->text.size()), 0, 12, 0, 0),
-      this->TextHeight(label.c_str(), static_cast<unsigned>(this->text.size()), 0, 12, 0, 0)
+      this->TextWidth(this->text.c_str(), this->text.size(), 0, 12, 0, 0),
+      this->TextHeight(this->text.c_str(), this->text.size(), 0, 12, 0, 0)
     );
   }
 }
