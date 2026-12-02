@@ -1263,7 +1263,7 @@ public:
   bool IsMonsterClass(int job);
   int IsPetEgg(int itemId) const;
   const ActionFrame* GetSyncedFrame(CActRes* baseAct, CActRes* act, unsigned action, int baseFrame, std::uint32_t startTime, int* frame);
-  float GetNpcLocationRadius(int job, bool riding);
+  float GetNpcLocationRadius(int job, unsigned char riding);
   void ClearStoreSearchResults();
   int GetRidingJob(int job);
   int GetJobMountType(int job);

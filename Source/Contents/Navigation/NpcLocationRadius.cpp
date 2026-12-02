@@ -4,9 +4,9 @@
 
 // OFFSET: 0x00DE0A70
 // FUNCTION: fn_23467
-float CSession::GetNpcLocationRadius(int job, bool riding) {
+float CSession::GetNpcLocationRadius(int job, unsigned char riding) {
   int key = job;
-  if (riding == true) {
+  if (riding == 1) {
     key = this->GetRidingJob(job);
   }
 
