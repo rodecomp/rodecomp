@@ -4,6 +4,6 @@
 #include <cstdint>
 #include <span>
 
-std::uint64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data);
+std::int64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data);
 
 #endif

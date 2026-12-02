@@ -48,7 +48,7 @@ __declspec(noinline) PakUniformRandom::PakUniformRandom(int minimum, int maximum
 
 // OFFSET: 0x00658FC0
 // FUNCTION: fn_05116
-std::uint64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data) {
+std::int64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data) {
   if (data.size() != 0) {
     PakAuxiliaryFile header;
     std::memcpy(&header, data.data(), 16);
@@ -57,5 +57,5 @@ std::uint64_t ReadAuxiliaryIdentifier(std::span<const std::uint8_t> data) {
     }
   }
 
-  return UINT64_MAX;
+  return -1;
 }
