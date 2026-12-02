@@ -1342,8 +1342,9 @@ void UIWindow::DrawShadowedText(
 // FUNCTION: fn_17023
 void UIWindow::DrawFormattedText(int x, int y, const std::string& text, int width, int align, int family, int height, std::uint32_t color, unsigned char bold) {
   const int textWidth = this->FormattedTextWidth(text, family, height, bold);
-  if (!width) {
-    width = textWidth;
+  int drawWidth = width;
+  if (!drawWidth) {
+    drawWidth = textWidth;
   }
 
   int drawX = x;
@@ -1352,12 +1353,12 @@ void UIWindow::DrawFormattedText(int x, int y, const std::string& text, int widt
     drawX -= textWidth;
     break;
   case TA_CENTER:
-    drawX = static_cast<int>((width - textWidth) * g_depthAverageHalf + drawX);
+    drawX = static_cast<int>((drawWidth - textWidth) * g_depthAverageHalf + drawX);
     break;
   }
 
-  unsigned char currentBold = bold;
   int offset = 0;
+  unsigned char currentBold = bold;
   const char* current = text.c_str();
   const char* const end = current + std::strlen(current);
 
@@ -1400,7 +1401,7 @@ void UIWindow::DrawFormattedText(int x, int y, const std::string& text, int widt
     }
 
     offset += advance;
-    if (offset > width) {
+    if (offset > drawWidth) {
       break;
     }
 
