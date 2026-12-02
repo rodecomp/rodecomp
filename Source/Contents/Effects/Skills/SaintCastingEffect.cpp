@@ -232,18 +232,20 @@ void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
     static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) +
                      particle->angle) %
     360;
-  const float cosine = g_cosTable[angle];
-  const float sine = g_sinTable[angle];
   const float spread = radius * g_cosTable[tilt];
   const float height = radius * g_sinTable[tilt];
+  const float cosine = g_cosTable[angle];
+  const float sine = g_sinTable[angle];
+  const float offsetX = spread * cosine;
+  const float offsetZ = spread * sine;
 
   EffectPoint points[2];
   points[0].x = cosine * particle->scale;
   points[0].y = 0.0f;
   points[0].z = sine * particle->scale;
-  points[1].x = points[0].x + spread * cosine;
+  points[1].x = points[0].x + offsetX;
   points[1].y = points[0].y - height;
-  points[1].z = points[0].z + spread * sine;
+  points[1].z = points[0].z + offsetZ;
 
   particle->vertices[3].x = points[0].x;
   particle->vertices[3].y = points[0].y;
