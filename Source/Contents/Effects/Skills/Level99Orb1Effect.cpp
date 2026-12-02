@@ -14,6 +14,14 @@
 
 namespace {
   // INLINED
+  void SetIndices(CParticle* particle, int effectId, int column, int row, int group) {
+    particle->effectId = effectId;
+    particle->columnIndex = column;
+    particle->rowIndex = row;
+    particle->groupIndex = group;
+  }
+
+  // INLINED
   __forceinline int Random(int range) {
     if (range == 0) {
       return 0;
@@ -52,10 +60,7 @@ void CLevel99Orb1Effect::Open() {
       CParticle* particle = CreateParticle(&this->positionVector, 5);
       if (particle) {
         particle->SetTexture("effect\\whitelight.tga");
-        particle->effectId = this->id;
-        particle->columnIndex = column;
-        particle->rowIndex = row;
-        particle->groupIndex = 2;
+        SetIndices(particle, this->id, column, row, 2);
         particle->speedParameter = 0.15f;
         particle->scale = 1.8f;
         particle->SetColor(80, 80, 255);
