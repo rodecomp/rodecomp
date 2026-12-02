@@ -1525,7 +1525,7 @@ struct PakHeaderDecryptor {
 
 // OFFSET: 0x00655BA0
 // FUNCTION: fn_46751
-static std::shared_ptr<AES> CreateHeaderCipher(const PakObfuscated<PakKeyMaterial>& key, std::shared_ptr<AES> cipher) {
+static std::shared_ptr<AES> __stdcall CreateHeaderCipher(const PakObfuscated<PakKeyMaterial>& key, std::shared_ptr<AES> cipher) {
   PakKeyMaterial material = key.Unmask();
   cipher->Initialize(material.key, AES::CBC);
   SecureZeroMemory(&material, sizeof(material));
