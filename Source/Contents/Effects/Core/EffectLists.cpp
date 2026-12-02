@@ -391,9 +391,7 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
   if (effect) {
     effect->SetActor(actor);
     effect->SetSourceActor(sourceActor);
-    effect->position[0] = position.x;
-    effect->position[1] = position.y;
-    effect->position[2] = position.z;
+    effect->positionVector = position;
     effect->SetId(id);
     if (frame != -1) {
       effect->effectLevel = frame;
