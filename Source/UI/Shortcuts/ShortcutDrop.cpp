@@ -54,6 +54,14 @@ namespace {
     }
   };
 
+  struct GroupMatches {
+    const int& group;
+
+    bool operator()(const ShortcutCooldownRecord& record) const {
+      return record.id == group;
+    }
+  };
+
   struct SlotMatches {
     const int& slot;
 
@@ -69,6 +77,7 @@ namespace {
 }
 
 template __declspec(noinline) std::list<ShortcutCooldownRecord>::iterator std::find_if<std::list<ShortcutCooldownRecord>::iterator, CooldownIdMatches>(std::list<ShortcutCooldownRecord>::iterator, std::list<ShortcutCooldownRecord>::iterator, CooldownIdMatches);
+template __declspec(noinline) std::list<ShortcutCooldownRecord>::iterator std::find_if<std::list<ShortcutCooldownRecord>::iterator, GroupMatches>(std::list<ShortcutCooldownRecord>::iterator, std::list<ShortcutCooldownRecord>::iterator, GroupMatches);
 template __declspec(noinline) std::list<CooldownState>::iterator std::find_if<std::list<CooldownState>::iterator, SlotMatches>(std::list<CooldownState>::iterator, std::list<CooldownState>::iterator, SlotMatches);
 template __declspec(noinline) std::list<CooldownState>::iterator std::list<CooldownState>::erase(std::list<CooldownState>::const_iterator) noexcept;
 
@@ -139,10 +148,10 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
               previous->slot = index;
               previous->x = targetX;
             } else {
-              record->main.push_back({index, targetX, targetY, record->duration, record->end - record->duration, 0, 0});
+              record->main.push_back(CooldownState(index, targetX, targetY, record->duration, record->end - record->duration, 0, 0));
             }
           } else {
-            record->main.push_back({index, targetX, targetY, record->duration, record->end - record->duration, 0, 0});
+            record->main.push_back(CooldownState(index, targetX, targetY, record->duration, record->end - record->duration, 0, 0));
           }
         }
 
@@ -156,7 +165,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
         record = std::find_if(records.begin(), records.end(), CooldownIdMatches{skill.id});
       } else {
         const int group = 9999;
-        record = std::find_if(records.begin(), records.end(), [&group](const ShortcutCooldownRecord& entry) { return entry.id == group; });
+        record = std::find_if(records.begin(), records.end(), GroupMatches{group});
       }
 
       if (record != records.end()) {
