@@ -6381,8 +6381,9 @@ void UIItemCollectionWnd::SetHeight(int height) {
   UIItemMoveInfo* moveInfo = this->m_moveInfo;
   const unsigned char comparing = this->m_compare;
   const int bottom = viewer->geometry.y + viewer->geometry.height;
+  const int moveY = comparing != 0 ? bottom - 29 : bottom;
   if (moveInfoId != 0) {
-    moveInfo->Move(viewer->geometry.x, comparing != 0 ? bottom - 29 : bottom);
+    moveInfo->Move(viewer->geometry.x, moveY);
   } else {
     moveInfo->Move(-1000, -1000);
   }
