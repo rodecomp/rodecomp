@@ -93,10 +93,10 @@ __forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle
   const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
   const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
   const float cosAngle = g_cosTable[angle];
-  const float sinAngle = g_sinTable[angle];
-  const float flat = width * g_cosTable[particle->phaseParameter];
   const float rise = width * g_sinTable[particle->phaseParameter];
+  const float flat = width * g_cosTable[particle->phaseParameter];
   float outerX = flat * cosAngle;
+  const float sinAngle = g_sinTable[angle];
   float outerZ = flat * sinAngle;
 
   EffectPoint points[2];
@@ -217,7 +217,7 @@ __declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* parti
 
 // OFFSET: 0x00B71BF0
 // FUNCTION: fn_46052
-__forceinline void CRedLineEffect::UpdateSegment(CParticle* particle) {
+void CRedLineEffect::UpdateSegment(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -240,6 +240,96 @@ __forceinline void CRedLineEffect::UpdateSegment(CParticle* particle) {
   }
 
   this->UpdateSegmentVerticesCore(particle);
+}
+
+// INLINED
+static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  float spin = particle->angle + 1.0f;
+  const int age = particle->elapsedFrames;
+  if (spin >= 360.0f) {
+    spin -= 360.0f;
+  }
+  particle->angle = spin;
+
+  if (age >= 125) {
+    const int alpha = particle->alpha - 15;
+    if (alpha < 0) {
+      particle->alpha = 0;
+    } else {
+      particle->alpha = alpha;
+    }
+    particle->speedParameter = std::max(particle->speedParameter - 5.0f, 0.0f);
+  }
+
+  const int segment = particle->columnIndex;
+  float width;
+
+  if (age < 100) {
+    width = 0.0f;
+  } else if (age <= 115) {
+    width = g_sinTable[(age - 100) * 6] * particle->speedParameter;
+  } else {
+    width = particle->speedParameter;
+  }
+
+  width = std::max(width, 0.0f);
+
+  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
+  const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  const float cosAngle = g_cosTable[angle];
+  const float sinAngle = g_sinTable[angle];
+  const float flat = width * g_cosTable[particle->phaseParameter];
+  const float rise = width * g_sinTable[particle->phaseParameter];
+  float outerX = flat * cosAngle;
+  float outerZ = flat * sinAngle;
+
+  EffectPoint points[2];
+  float innerX = particle->scale * cosAngle;
+  float innerY = 0.0f;
+  float innerZ = particle->scale * sinAngle;
+
+  if (1.0f == particle->animationParameter) {
+    innerX *= 1.5f;
+    innerZ *= 1.5f;
+  }
+
+  outerX += innerX;
+  float outerY = innerY - rise;
+  outerZ += innerZ;
+
+  innerX += particle->offsetX;
+  innerY += particle->offsetY;
+  innerZ += particle->offsetZ;
+  outerX += particle->offsetX;
+  outerY += particle->offsetY;
+  outerZ += particle->offsetZ;
+
+  particle->vertices[3].y = innerY;
+  particle->vertices[3].x = innerX;
+  particle->vertices[1].y = outerY;
+  particle->vertices[1].z = outerZ;
+  particle->vertices[3].z = innerZ;
+  particle->vertices[1].x = outerX;
+
+  if (segment != 0) {
+    particle->vertices[0].x = self->previousPoints[1].x;
+    particle->vertices[0].y = self->previousPoints[1].y;
+    particle->vertices[0].z = self->previousPoints[1].z;
+    particle->vertices[2].x = self->previousPoints[0].x;
+    particle->vertices[2].y = self->previousPoints[0].y;
+    particle->vertices[2].z = self->previousPoints[0].z;
+  }
+
+  self->previousPoints[0].x = innerX;
+  self->previousPoints[0].y = innerY;
+  self->previousPoints[0].z = innerZ;
+  self->previousPoints[1].x = outerX;
+  self->previousPoints[1].y = outerY;
+  self->previousPoints[1].z = outerZ;
 }
 
 // OFFSET: 0x00B71B80
@@ -276,7 +366,7 @@ void CRedLineEffect::OnProcess() {
     position.y = this->position[1];
     position.z = this->position[2];
 
-    this->UpdateSegment(particle);
+    UpdateSegmentInlined(this, particle);
 
     ++particle->elapsedFrames;
   }
