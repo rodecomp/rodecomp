@@ -386,9 +386,10 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         quad.left = left;
         quad.bottom = bottom;
         quad.right = right;
-        short alpha = static_cast<short>((cell.color >> 24) * 0.85f);
-        quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
-        quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+        quad.image = image;
+        short alpha = static_cast<short>(cell.colorChannels.alpha * 0.85f);
+        quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+        quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + 0.0001f;
         if ((this->state.pattern & 0x200) != 0) {
           if (this->state.slots[ec].flag1[0] == 0) {
             quad.color = (((((alpha << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
@@ -398,17 +399,16 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         } else {
           quad.color = record.color;
         }
-        quad.image = image;
         quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
         this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
-        quad.top -= 4.0f;
-        quad.bottom += 4.0f;
-        quad.left -= 4.0f;
-        quad.right += 4.0f;
-        alpha = static_cast<short>((cell.color >> 24) * g_depthAverageHalf);
-        quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
-        quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+        quad.top -= g_effectIconRadius;
+        quad.bottom += g_effectIconRadius;
+        quad.left -= g_effectIconRadius;
+        quad.right += g_effectIconRadius;
+        alpha = static_cast<short>(cell.colorChannels.alpha * g_depthAverageHalf);
+        quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+        quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + 0.0002f;
         if ((this->state.pattern & 0x200) != 0) {
           if (this->state.slots[ec].flag1[0] == 0) {
             quad.color = (((alpha << 8) + cell.colorChannels.red) << 16) + 0x3737;
