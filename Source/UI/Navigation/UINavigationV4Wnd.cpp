@@ -1288,8 +1288,7 @@ std::string UINavigationV4Wnd::ObjectLabel(int type, void* object) {
 void UINavigationV4Wnd::SelectRoute(int route) {
   this->searchList->Invalidate();
   this->searchList->Clear();
-  const auto& paths = g_navigationManager.nodePaths;
-  if (paths.empty()) {
+  if (g_navigationManager.nodePaths.empty()) {
     return;
   }
 
@@ -1298,10 +1297,10 @@ void UINavigationV4Wnd::SelectRoute(int route) {
     return;
   }
 
-  const int count = static_cast<int>(paths[route].size());
+  const int count = static_cast<int>(g_navigationManager.nodePaths[route].size());
   std::string text;
   for (int index = 0; index < count; ++index) {
-    const int node = paths[route][index];
+    const int node = g_navigationManager.nodePaths[route][index];
     NavigationTarget target = g_navigationManager.GetState(node);
     const bool cellUnset = target.cell.first == -1000 && target.cell.second == -1000;
     if (cellUnset) {
