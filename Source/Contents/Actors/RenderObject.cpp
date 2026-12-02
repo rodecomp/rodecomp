@@ -687,35 +687,33 @@ void CGameActor::SetAction(unsigned animation, int motion, int repeat) {
 // OFFSET: 0x00CC15F0
 // FUNCTION: fn_21121
 int CRenderObject::HoverHeight() {
-  const int frozen = this->render.flags & 0x40000;
   this->render.hoverAngle += 2;
-  short angle = this->render.hoverAngle;
-  if (angle >= 360) {
+  if (this->render.hoverAngle >= 360) {
     this->render.hoverAngle -= 360;
-    angle = this->render.hoverAngle;
   }
+  const bool frozen = (this->render.flags & 0x40000) != 0;
   const int state = this->render.state;
-  if (state == ST_STAND || state == ST_MOVE || frozen != 0) {
+  if (state == ST_STAND || state == ST_MOVE || frozen) {
     if (this->render.hoverHeight < 20) {
-      if (angle % 30 == 0) {
+      if (this->render.hoverAngle % 30 == 0) {
         ++this->render.hoverHeight;
       }
-    } else if (this->render.hoverHeight > 20 && angle % 30 == 0) {
+    } else if (this->render.hoverHeight > 20 && this->render.hoverAngle % 30 == 0) {
       --this->render.hoverHeight;
     }
   } else if (state == ST_SIT) {
     if (this->render.hoverHeight < 100) {
-      if (angle % 30 == 0) {
+      if (this->render.hoverAngle % 30 == 0) {
         ++this->render.hoverHeight;
       }
-    } else if (this->render.hoverHeight > 100 && angle % 30 == 0) {
+    } else if (this->render.hoverHeight > 100 && this->render.hoverAngle % 30 == 0) {
       --this->render.hoverHeight;
     }
   } else if (this->render.hoverHeight != 0) {
     --this->render.hoverHeight;
   }
 
-  const short height = static_cast<short>(g_sinTable[angle] * g_effectIconRadius + this->render.hoverHeight);
+  const short height = static_cast<short>(g_sinTable[this->render.hoverAngle] * g_effectIconRadius + this->render.hoverHeight);
   CGameMode* mode = g_modeMgr.GetGameMode();
   const unsigned short scaled = static_cast<short>(400.0f / mode->camera->camera.desiredDistance * height);
   return static_cast<short>(scaled) < 0 ? 0 : scaled;
