@@ -6187,8 +6187,7 @@ void CSession::InitClientData() {
 // FUNCTION: fn_06203
 void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& mask) {
   this->m_dirty = true;
-  const int key = GetEquipLocationIndex(mask);
-  auto found = this->properties1.find(key);
+  auto found = this->properties1.find(GetEquipLocationIndex(mask));
   if (this->properties1.end() != found) {
     for (CEquipmentAttachable& attachable : found->second->GetAttachables()) {
       this->UnequipItem(attachable.GetId(), true);
