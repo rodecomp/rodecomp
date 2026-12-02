@@ -63,7 +63,7 @@ namespace {
       unsigned char* pixel = rgb + image.width * y * 3;
 
       for (int x = 0; x < image.width; ++x) {
-        const unsigned char index = row[x];
+        const int index = row[x];
         pixel[0] = palette[index].rgbBlue;
         pixel[1] = palette[index].rgbGreen;
         pixel[2] = palette[index].rgbRed;
