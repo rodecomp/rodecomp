@@ -3261,8 +3261,10 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_EQUIPWND, 0, 0, 0);
         menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
         static_cast<UIMenuWnd*>(menu)->m_menuFlags = 1;
-        const int x = std::min(std::max(g_mouse.x + 1, 1), g_renderer->viewport.width - menu->geometry.width);
-        const int y = std::min(std::max(g_mouse.y + 1, 1), g_renderer->viewport.height - menu->geometry.height);
+        int x = std::max(g_mouse.x + 1, 1);
+        x = std::min(x, g_renderer->viewport.width - menu->geometry.width);
+        int y = std::max(g_mouse.y + 1, 1);
+        y = std::min(y, g_renderer->viewport.height - menu->geometry.height);
         menu->Move(x, y);
       } else {
         this->UpdateCharacterView(0);
