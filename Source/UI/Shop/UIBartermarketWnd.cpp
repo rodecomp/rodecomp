@@ -1022,3 +1022,15 @@ UIBarterItemPurchaseWnd::UIBarterItemPurchaseWnd() : UIItemPurchaseWnd() {
 // FUNCTION: fn_10539
 UIBartermarketWnd::UIBartermarketWnd() : UIItemShopWnd() {
 }
+
+struct PairStringIntDtor {
+  /* 0000 */ std::string first;
+  /* 0018 */ int second;
+
+  ~PairStringIntDtor();
+};
+
+// OFFSET: 0x008402A0
+// FUNCTION: fn_47698
+PairStringIntDtor::~PairStringIntDtor() {
+}
