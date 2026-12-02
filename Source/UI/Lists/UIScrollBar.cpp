@@ -2298,8 +2298,7 @@ UIListBoxID::UIListBoxID()
 // FUNCTION: fn_11252
 void UIString::SetText(int width, int height, std::string text) {
   this->SetSize(width, height);
-  const char* chars = text.c_str();
-  if (text.size() == 1 && chars[0] == '\n') {
+  if (text == "\n") {
     std::string& label = this->text;
     this->Resize(5, 5);
     label = text;
