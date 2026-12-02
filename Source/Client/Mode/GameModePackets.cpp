@@ -11571,9 +11571,8 @@ void CGameMode::ReceiveGuildBanList3(const unsigned char* data) {
   const std::int64_t count = (packet->length - static_cast<std::int64_t>(sizeof(PacketLengthHeader))) / static_cast<std::int64_t>(sizeof(GuildBanNamedRecord));
   guildInfo->bannedMembers.clear();
 
-  const GuildBanNamedRecord* records = reinterpret_cast<const GuildBanNamedRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
-    const GuildBanNamedRecord* record = &records[i];
+    const GuildBanNamedRecord* record = reinterpret_cast<const GuildBanNamedRecord*>(packet + 1) + i;
     char reason[41];
     std::memcpy(reason, record->reason, sizeof(record->reason));
     reason[40] = '\0';
@@ -12557,7 +12556,7 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
 
   CEffect* effect;
   if (skillId == CD_FRAMEN) {
-    effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_PRAMEN_CAST, vector3d{}, 0, -1, 0, 0);
+    effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_PRAMEN_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   } else {
     const int delayFrames = delay / 16;
     target->SendMsg(nullptr, AM_MAKE_MAGIC_TARGET, 0x3C, delayFrames, 0, 0, 0, 0);
@@ -12570,12 +12569,13 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
       const float speed = target->render.speed;
       EffectLists* effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      delay += static_cast<int>(speed * 150.0f + 200.0f);
+      const int lifeTime = static_cast<int>(speed * 150.0f + 200.0f) + delay;
       if (effect) {
-        effect->SetLifeTime(delay);
+        effect->SetLifeTime(lifeTime);
       }
       effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      delay = lifeTime;
       break;
     }
     case WL_JACKFROST:
@@ -12588,7 +12588,7 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
       return;
     case RA_AIMEDBOLT:
       target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
-      effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_TARGET_LOOP, vector3d{}, 0, -1, 0, 0);
+      effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_TARGET_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       break;
     case NC_FLAMELAUNCHER:
       if (CRagEffect* ragEffect = source->LaunchEffect(EF_FIRETHROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
@@ -13839,10 +13839,10 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
+    const int job = packet->job;
     CGameActor* created;
-    if ((JT_WARPNPC <= job && JT_MON_BEGIN > job) || (JT_MON_BEGIN < job && JT_MONSTER_LAST > job) ||
-        static_cast<std::uint16_t>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
+    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || (JT_MON_BEGIN < packet->job && JT_MONSTER_LAST > packet->job) ||
+        static_cast<std::uint16_t>(packet->job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
         g_session.IsCompanionJob(job)) {
       if (g_session.IsHomunAid(packet->aid)) {
         g_session.homunAlive = 1;
@@ -13945,10 +13945,10 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
+    const int job = packet->job;
     CGameActor* created;
-    if ((JT_WARPNPC <= job && JT_MON_BEGIN > job) || (JT_MON_BEGIN < job && JT_MONSTER_LAST > job) ||
-        static_cast<std::uint16_t>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
+    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || (JT_MON_BEGIN < packet->job && JT_MONSTER_LAST > packet->job) ||
+        static_cast<std::uint16_t>(packet->job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
         g_session.IsCompanionJob(job)) {
       if (g_session.IsHomunAid(packet->aid)) {
         g_session.homunAlive = 1;
@@ -14075,10 +14075,10 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
+    const int job = packet->job;
     CGameActor* created;
-    if ((JT_WARPNPC <= job && JT_MON_BEGIN > job) || (JT_MON_BEGIN < job && JT_MONSTER_LAST > job) ||
-        static_cast<std::uint16_t>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
+    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || (JT_MON_BEGIN < packet->job && JT_MONSTER_LAST > packet->job) ||
+        static_cast<std::uint16_t>(packet->job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
         g_session.IsCompanionJob(job) || packet->objectType == NPC_MERSOL_TYPE) {
       if (g_session.IsHomunAid(packet->aid)) {
         g_session.homunAlive = 1;
@@ -14704,9 +14704,9 @@ void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       actor = new CPc;
     } else {
@@ -14850,9 +14850,9 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job) &&
         packet->objectType != NPC_MERSOL_TYPE) {
       actor = new CPc;
