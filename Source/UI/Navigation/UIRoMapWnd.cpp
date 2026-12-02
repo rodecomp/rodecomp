@@ -431,8 +431,9 @@ void UIRoMapWnd::DrawMarks() {
       }
     }
 
-    if (index == count - 1) {
-      const WorldViewRecord* mark = g_worldViewMgr.MarkAt(index, true);
+    const int lastIndex = count - 1;
+    if (index == lastIndex) {
+      const WorldViewRecord* mark = g_worldViewMgr.MarkAt(lastIndex, true);
       if (mark != nullptr) {
         std::string destination = g_navigationManager.GetDestinationInfo()->GetName();
         destination += ".rsw";
