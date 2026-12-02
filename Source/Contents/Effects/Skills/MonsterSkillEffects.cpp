@@ -1554,8 +1554,9 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
   case ABYSS_PARTICLE_DIE:
     if (IsEmitterAlive(emitter) != true) {
       FreeParticle(emitter);
-      this->particles[id].kind = ABYSS_PARTICLE_INACTIVE;
-      this->particles[id].emitter = nullptr;
+      AbyssParticle& entry = this->particles[id];
+      entry.kind = ABYSS_PARTICLE_INACTIVE;
+      entry.emitter = nullptr;
       return;
     }
     FollowAbyssOwner(this, emitter);
