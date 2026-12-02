@@ -6377,15 +6377,12 @@ void UIItemCollectionWnd::SetHeight(int height) {
   }
   this->m_resizer->Move(geometryRef.width - 17, resizerY);
 
-  const UITextViewer* viewer = this->m_viewer;
-  UIItemMoveInfo* moveInfo = this->m_moveInfo;
-  const unsigned char comparing = this->m_compare;
-  const int bottom = viewer->geometry.y + viewer->geometry.height;
-  const int moveY = comparing != 0 ? bottom - 29 : bottom;
+  const int bottom = this->m_viewer->geometry.y + this->m_viewer->geometry.height;
+  const int moveY = this->m_compare != 0 ? bottom - 29 : bottom;
   if (moveInfoId != 0) {
-    moveInfo->Move(viewer->geometry.x, moveY);
+    this->m_moveInfo->Move(this->m_viewer->geometry.x, moveY);
   } else {
-    moveInfo->Move(-1000, -1000);
+    this->m_moveInfo->Move(-1000, -1000);
   }
   this->m_viewer->SendMsg(nullptr, UM_SCROLLVERT, 0, 0, 0, 0);
 }
