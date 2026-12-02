@@ -891,9 +891,7 @@ void ShutdownManagers() {
 // FUNCTION: fn_24370
 std::pair<bool, std::string> InitializeManagers() {
   if (!CConfigMgr::Create()) {
-    const std::array<char, 29> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CConfigMgr::CreateInstance()", 0xAFA5617F178B6185ULL);
-    EncryptedName<sizeof(nameSource), 0xAFA5617F178B6185ULL>& name = OBFUSCATE_DECRYPT_NAME(0xAFA5617F178B6185ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xAFA5617F178B6185ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CConfigMgr::CreateInstance()", 0xAFA5617F178B6185ULL)).Text()));
   }
 
   if (std::strstr(g_commandLine, "/stove_sandbox") || std::strstr(g_commandLine, "/stove_live")) {
@@ -907,46 +905,32 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   if (!CThemidaMgr::Create()) {
-    const std::array<char, 30> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CThemidaMgr::CreateInstance()", 0x17FFC98B398FAF61ULL);
-    EncryptedName<sizeof(nameSource), 0x17FFC98B398FAF61ULL>& name = OBFUSCATE_DECRYPT_NAME(0x17FFC98B398FAF61ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x17FFC98B398FAF61ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CThemidaMgr::CreateInstance()", 0x17FFC98B398FAF61ULL)).Text()));
   }
 
   if (!CReassemblyPacketMgr::CreateInstance()) {
-    const std::array<char, 39> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CReassemblyPacketMgr::CreateInstance()", 0x33832D4D3FDFBDBFULL);
-    EncryptedName<sizeof(nameSource), 0x33832D4D3FDFBDBFULL>& name = OBFUSCATE_DECRYPT_NAME(0x33832D4D3FDFBDBFULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x33832D4D3FDFBDBFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CReassemblyPacketMgr::CreateInstance()", 0x33832D4D3FDFBDBFULL)).Text()));
   }
 
   Singleton<CEZ2STREffectMgr>::GetInstance()->Load();
   if (!CreateEffectMgr()) {
-    const std::array<char, 29> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CEffectMgr::CreateInstance()", 0x7D750DADBDE9C3F1ULL);
-    EncryptedName<sizeof(nameSource), 0x7D750DADBDE9C3F1ULL>& name = OBFUSCATE_DECRYPT_NAME(0x7D750DADBDE9C3F1ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x7D750DADBDE9C3F1ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CEffectMgr::CreateInstance()", 0x7D750DADBDE9C3F1ULL)).Text()));
   }
 
   if (!CreateEffectMemoryMgr()) {
-    const std::array<char, 35> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CEffectMemoryMgr::CreateInstance()", 0xE50B2935073DD3E9ULL);
-    EncryptedName<sizeof(nameSource), 0xE50B2935073DD3E9ULL>& name = OBFUSCATE_DECRYPT_NAME(0xE50B2935073DD3E9ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xE50B2935073DD3E9ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CEffectMemoryMgr::CreateInstance()", 0xE50B2935073DD3E9ULL)).Text()));
   }
 
   if (!CreateEntryQueueMgr()) {
-    const std::array<char, 33> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CEntryQueueMgr::CreateInstance()", 0x3F5315DFE32B4FAFULL);
-    EncryptedName<sizeof(nameSource), 0x3F5315DFE32B4FAFULL>& name = OBFUSCATE_DECRYPT_NAME(0x3F5315DFE32B4FAFULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x3F5315DFE32B4FAFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CEntryQueueMgr::CreateInstance()", 0x3F5315DFE32B4FAFULL)).Text()));
   }
 
   if (!CTimeScheduler::Create()) {
-    const std::array<char, 33> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CTimeScheduler::CreateInstance()", 0x31956551B311FD95ULL);
-    EncryptedName<sizeof(nameSource), 0x31956551B311FD95ULL>& name = OBFUSCATE_DECRYPT_NAME(0x31956551B311FD95ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x31956551B311FD95ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CTimeScheduler::CreateInstance()", 0x31956551B311FD95ULL)).Text()));
   }
 
   if (!EquipmentResourceMgr::Create()) {
-    const std::array<char, 33> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CUIResourceMgr::CreateInstance()", 0x393D916561BDC391ULL);
-    EncryptedName<sizeof(nameSource), 0x393D916561BDC391ULL>& name = OBFUSCATE_DECRYPT_NAME(0x393D916561BDC391ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x393D916561BDC391ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CUIResourceMgr::CreateInstance()", 0x393D916561BDC391ULL)).Text()));
   }
 
   CTownInfoMgr::Create();
@@ -960,22 +944,16 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   if (!CreateCooldownOwner()) {
-    const std::array<char, 32> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CCooltimerMgr::CreateInstance()", 0xB739073FE921AD6FULL);
-    EncryptedName<sizeof(nameSource), 0xB739073FE921AD6FULL>& name = OBFUSCATE_DECRYPT_NAME(0xB739073FE921AD6FULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xB739073FE921AD6FULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CCooltimerMgr::CreateInstance()", 0xB739073FE921AD6FULL)).Text()));
   }
 
   if (!CRenewQuestMgr::Create()) {
-    const std::array<char, 33> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CRenewQuestMgr::CreateInstance()", 0xC399B7091589B50BULL);
-    EncryptedName<sizeof(nameSource), 0xC399B7091589B50BULL>& name = OBFUSCATE_DECRYPT_NAME(0xC399B7091589B50BULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xC399B7091589B50BULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CRenewQuestMgr::CreateInstance()", 0xC399B7091589B50BULL)).Text()));
   }
 
   g_renewQuestMgr->LoadQuestInfo();
   if (!CClanInfo::Create()) {
-    const std::array<char, 31> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CClanInfoMgr::CreateInstance()", 0x955D4DF94DE9BB07ULL);
-    EncryptedName<sizeof(nameSource), 0x955D4DF94DE9BB07ULL>& name = OBFUSCATE_DECRYPT_NAME(0x955D4DF94DE9BB07ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x955D4DF94DE9BB07ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CClanInfoMgr::CreateInstance()", 0x955D4DF94DE9BB07ULL)).Text()));
   }
 
   CChampionMonsterMgr::Create();
@@ -989,94 +967,64 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   if (!CMapPropertyMgr::Create()) {
-    const std::array<char, 34> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CMapPropertyMgr::CreateInstance()", 0x2D33791F67AD47DFULL);
-    EncryptedName<sizeof(nameSource), 0x2D33791F67AD47DFULL>& name = OBFUSCATE_DECRYPT_NAME(0x2D33791F67AD47DFULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x2D33791F67AD47DFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CMapPropertyMgr::CreateInstance()", 0x2D33791F67AD47DFULL)).Text()));
   }
 
   g_session.InitMapTypeInfoTable();
   if (!RodexMailStore::Create()) {
-    const std::array<char, 34> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CRodexSystemMgr::CreateInstance()", 0x07112F85A39F4FABULL);
-    EncryptedName<sizeof(nameSource), 0x07112F85A39F4FABULL>& name = OBFUSCATE_DECRYPT_NAME(0x07112F85A39F4FABULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x07112F85A39F4FABULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CRodexSystemMgr::CreateInstance()", 0x07112F85A39F4FABULL)).Text()));
   }
 
   if (!RouletteMgr::Create()) {
-    const std::array<char, 32> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CRoulletteMgr::CreateInstance()", 0x45E3F103CBB5F157ULL);
-    EncryptedName<sizeof(nameSource), 0x45E3F103CBB5F157ULL>& name = OBFUSCATE_DECRYPT_NAME(0x45E3F103CBB5F157ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x45E3F103CBB5F157ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CRoulletteMgr::CreateInstance()", 0x45E3F103CBB5F157ULL)).Text()));
   }
 
   if (!CCURLMgr::Initialize()) {
-    const std::array<char, 27> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CCURLMgr::CreateInstance()", 0xC39FB559A17D3963ULL);
-    EncryptedName<sizeof(nameSource), 0xC39FB559A17D3963ULL>& name = OBFUSCATE_DECRYPT_NAME(0xC39FB559A17D3963ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xC39FB559A17D3963ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CCURLMgr::CreateInstance()", 0xC39FB559A17D3963ULL)).Text()));
   }
 
   if (!CAccountLinkedUserDataMgr::Initialize()) {
-    const std::array<char, 44> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CAccountLinkedUserDataMgr::CreateInstance()", 0x71B7691737C5A1AFULL);
-    EncryptedName<sizeof(nameSource), 0x71B7691737C5A1AFULL>& name = OBFUSCATE_DECRYPT_NAME(0x71B7691737C5A1AFULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x71B7691737C5A1AFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CAccountLinkedUserDataMgr::CreateInstance()", 0x71B7691737C5A1AFULL)).Text()));
   }
 
   if (!CCharacterLinkedUserDataMgr::Initialize()) {
-    const std::array<char, 46> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CCharacterLinkedUserDataMgr::CreateInstance()", 0x6B3301E1A3079125ULL);
-    EncryptedName<sizeof(nameSource), 0x6B3301E1A3079125ULL>& name = OBFUSCATE_DECRYPT_NAME(0x6B3301E1A3079125ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x6B3301E1A3079125ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CCharacterLinkedUserDataMgr::CreateInstance()", 0x6B3301E1A3079125ULL)).Text()));
   }
 
   if (!NMessageMgr::Initialize()) {
-    const std::array<char, 30> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("NMessageMgr::CreateInstance()", 0x2F2701A7E56D3D89ULL);
-    EncryptedName<sizeof(nameSource), 0x2F2701A7E56D3D89ULL>& name = OBFUSCATE_DECRYPT_NAME(0x2F2701A7E56D3D89ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x2F2701A7E56D3D89ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("NMessageMgr::CreateInstance()", 0x2F2701A7E56D3D89ULL)).Text()));
   }
 
   if (!CAsyncWorkMgr::Initialize(2)) {
-    const std::array<char, 32> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CAsyncWorkMgr::CreateInstance()", 0x7989830DE73B9DBDULL);
-    EncryptedName<sizeof(nameSource), 0x7989830DE73B9DBDULL>& name = OBFUSCATE_DECRYPT_NAME(0x7989830DE73B9DBDULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x7989830DE73B9DBDULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CAsyncWorkMgr::CreateInstance()", 0x7989830DE73B9DBDULL)).Text()));
   }
 
   if (!g_asyncWorkMgr->Start()) {
-    const std::array<char, 33> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("InstanceCAsyncWorkMgr()->Start()", 0xBDADDD87C5A50B6BULL);
-    EncryptedName<sizeof(nameSource), 0xBDADDD87C5A50B6BULL>& name = OBFUSCATE_DECRYPT_NAME(0xBDADDD87C5A50B6BULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xBDADDD87C5A50B6BULL, OBFUSCATE_SOURCE_ARRAY_CHAR("InstanceCAsyncWorkMgr()->Start()", 0xBDADDD87C5A50B6BULL)).Text()));
   }
 
   if (!CWhisperBlockMgr::Initialize()) {
-    const std::array<char, 35> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CWhisperBlockMgr::CreateInstance()", 0x899D11BB83695B0DULL);
-    EncryptedName<sizeof(nameSource), 0x899D11BB83695B0DULL>& name = OBFUSCATE_DECRYPT_NAME(0x899D11BB83695B0DULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x899D11BB83695B0DULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CWhisperBlockMgr::CreateInstance()", 0x899D11BB83695B0DULL)).Text()));
   }
 
   if (!CreatePlayerNameDictionary()) {
-    const std::array<char, 40> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CPlayerNameDictionary::CreateInstance()", 0x2B8725D7E95325F5ULL);
-    EncryptedName<sizeof(nameSource), 0x2B8725D7E95325F5ULL>& name = OBFUSCATE_DECRYPT_NAME(0x2B8725D7E95325F5ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x2B8725D7E95325F5ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CPlayerNameDictionary::CreateInstance()", 0x2B8725D7E95325F5ULL)).Text()));
   }
 
   if (!CGuildMgr::Create()) {
-    const std::array<char, 28> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CGuildMgr::CreateInstance()", 0xD3E5516F89F161D1ULL);
-    EncryptedName<sizeof(nameSource), 0xD3E5516F89F161D1ULL>& name = OBFUSCATE_DECRYPT_NAME(0xD3E5516F89F161D1ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xD3E5516F89F161D1ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CGuildMgr::CreateInstance()", 0xD3E5516F89F161D1ULL)).Text()));
   }
 
   if (!CEmblemDataMgr::Initialize()) {
-    const std::array<char, 33> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CEmblemDataMgr::CreateInstance()", 0xF535E561137F138DULL);
-    EncryptedName<sizeof(nameSource), 0xF535E561137F138DULL>& name = OBFUSCATE_DECRYPT_NAME(0xF535E561137F138DULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xF535E561137F138DULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CEmblemDataMgr::CreateInstance()", 0xF535E561137F138DULL)).Text()));
   }
 
   if (!CreateNavigationLinkParser()) {
-    const std::array<char, 26> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CTagMgr::CreateInstance()", 0xA7471985F93F9BDFULL);
-    EncryptedName<sizeof(nameSource), 0xA7471985F93F9BDFULL>& name = OBFUSCATE_DECRYPT_NAME(0xA7471985F93F9BDFULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0xA7471985F93F9BDFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CTagMgr::CreateInstance()", 0xA7471985F93F9BDFULL)).Text()));
   }
 
   if (!CreateSignBoardMgr()) {
-    const std::array<char, 32> nameSource = OBFUSCATE_SOURCE_ARRAY_CHAR("CSignBoardMgr::CreateInstance()", 0x5FFD7FABB5D1EF57ULL);
-    EncryptedName<sizeof(nameSource), 0x5FFD7FABB5D1EF57ULL>& name = OBFUSCATE_DECRYPT_NAME(0x5FFD7FABB5D1EF57ULL, nameSource);
-    return std::pair<bool, std::string>(false, std::string(name.Text()));
+    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT_NAME(0x5FFD7FABB5D1EF57ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CSignBoardMgr::CreateInstance()", 0x5FFD7FABB5D1EF57ULL)).Text()));
   }
 
   InitializeSignBoardManager(s_signBoardMgr);
