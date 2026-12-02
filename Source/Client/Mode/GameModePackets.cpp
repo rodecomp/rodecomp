@@ -13411,7 +13411,8 @@ static_assert(sizeof(MirrorSkillSpawnData) == 0x1C);
 // OFFSET: 0x00D60D70
 // FUNCTION: fn_21975
 void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y) {
-  if (owner == g_session.m_aid) {
+  volatile std::uint32_t& ownerRef = owner;
+  if (ownerRef == g_session.m_aid) {
     CGameActor* actor = this->scene->GetGameActorByAID(aid);
     if (!actor) {
       ActorStandEntry entry;
@@ -13455,7 +13456,7 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
 
   MirrorSkillSpawnData data;
   data.aid = aid;
-  data.owner = owner;
+  data.owner = ownerRef;
   data.type = UNT_SHINKIROU;
   data.x = x;
   data.y = y;
