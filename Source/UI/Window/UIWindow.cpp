@@ -1844,17 +1844,32 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
 // FUNCTION: fn_16978
 std::string UIWindow::FitVerticalDisplayText(int height, const char* text, int family, int fontHeight, unsigned char bold) {
   std::string display = DisplayUrlTextTag(text);
-  display = DisplayNavigationTextTag(display);
-  display = DisplayTipBoxTextTag(display);
-  display = DisplayItemTextTag(display);
-  display = RemoveTextLinkInfo(display);
+  {
+    const std::string label = DisplayNavigationTextTag(display);
+    display = label;
+  }
+  {
+    const std::string label = DisplayTipBoxTextTag(display);
+    display = label;
+  }
+  {
+    const std::string label = DisplayItemTextTag(display);
+    display = label;
+  }
+  {
+    const std::string label = RemoveTextLinkInfo(display);
+    display = label;
+  }
 
   if (g_windowMgr.chatWnd) {
     display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
   display = g_navigationLinkParser->DisplayNavigationLink(display);
-  display = DisplayQuestTextTag(display);
+  {
+    const std::string label = DisplayQuestTextTag(display);
+    display = label;
+  }
 
   if (height >= this->VerticalTextHeight(display.c_str(), display.size(), family, fontHeight, bold)) {
     return display;
