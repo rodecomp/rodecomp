@@ -1811,9 +1811,7 @@ CHawkVumerangEffect::CHawkVumerangEffect()
       countLow(10),
       countHigh(0),
       angularRange(6.283184051513672),
-      orbitOffsetX(0),
-      orbitOffsetY(-17.0f),
-      orbitOffsetZ(0),
+      orbitOffset({0.0f, -17.0f, 0.0f}),
       targetPosition({0.0f, 0.0f, 0.0f}),
       originPosition({0.0f, 0.0f, 0.0f}),
       orbitCenter({0.0f, 0.0f, 0.0f}) {
@@ -1865,7 +1863,7 @@ void CHawkVumerangEffect::OnProcess() {
     const float sine = static_cast<float>(ClientSin(static_cast<float>(angle)) * this->orbitRadius);
     const float cosine = static_cast<float>(ClientCos(static_cast<float>(angle)) * this->orbitRadius);
     const vector3d orbit = Add(this->orbitCenter, vector3d{cosine, 0.0f, sine});
-    particle->position = Add(orbit, vector3d{this->orbitOffsetX, this->orbitOffsetY, this->orbitOffsetZ});
+    particle->position = Add(orbit, this->orbitOffset);
     this->emitters.push_front(particle);
   } else {
     this->finishedEmitters.push_back(particle);
@@ -3360,6 +3358,15 @@ void CNewCloudKillEffect::ResetMistParticle(CParticle* particle) {
   particle->speedParameter = static_cast<float>(ClampedRandom(30)) * 0.01f + 0.05f;
 }
 
+// INLINED
+static void ResetCircleParticle(CParticle* particle) {
+  particle->alpha = 0xFF;
+  particle->angle = 0.0f;
+  particle->elapsedFrames = 60;
+  particle->animationState = 0;
+  particle->InitParticleQuad(particle->vertices);
+}
+
 // OFFSET: 0x0071D760
 // FUNCTION: fn_07335
 void CNewCloudKillEffect::Open() {
@@ -3370,11 +3377,7 @@ void CNewCloudKillEffect::Open() {
     circle->SetTexture("effect\\new_cloud_kill\\ef_cloud_circle.tga");
     SetIndices(circle, this->id, 1, 1, 0);
     circle->scale = 20.0f;
-    circle->alpha = 0xFF;
-    circle->angle = 0.0f;
-    circle->elapsedFrames = 60;
-    circle->animationState = 0;
-    circle->InitParticleQuad(circle->vertices);
+    ResetCircleParticle(circle);
     this->circleEmitters.push_back(circle);
   }
 
