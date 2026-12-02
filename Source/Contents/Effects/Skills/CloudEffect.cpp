@@ -178,11 +178,9 @@ void CCloud::Drift() {
   vector3d offset = particle->offset;
   offset.x = g_sinTable[this->driftX] * 0.05f + offset.x;
   offset.z = g_sinTable[this->driftZ] * 0.05f + offset.z;
-  particle->offsetX = offset.x;
-  particle->offsetY = offset.y;
-  particle->offsetZ = offset.z;
+  particle->offset = offset;
 
-  this->particle->position = Sum(this->positionVector, offset);
+  this->particle->position = Sum(offset, this->positionVector);
 }
 
 // OFFSET: 0x006FC300
