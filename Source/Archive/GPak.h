@@ -165,7 +165,7 @@ public:
   __declspec(noinline) void Reset();
   bool Find(const myGPack::PakName& name, myGPack::PakEntry* entry) const;
   bool Extract(const myGPack::PakEntry* entry, void* buffer);
-  void ReadAuxiliary(std::vector<std::uint8_t>& output, std::uint64_t* identifier = nullptr);
+  void ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* identifier = nullptr);
   bool ApplyAuxiliary(std::span<const std::uint8_t> data);
   void ApplyAuxiliary(const void* data, std::uint32_t size, std::span<const std::uint8_t> auxiliary);
 

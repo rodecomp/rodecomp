@@ -100,7 +100,7 @@ void PakRegistry::ApplyAuxiliary(const void* data, std::uint32_t size) {
   for (const auto& archive : this->m_archives) {
     std::vector<std::uint8_t> auxiliary;
     std::int64_t identifier = 0;
-    archive.second->ReadAuxiliary(auxiliary, reinterpret_cast<std::uint64_t*>(&identifier));
+    archive.second->ReadAuxiliary(auxiliary, &identifier);
     if (bestIdentifier < identifier) {
       best = auxiliary;
       bestIdentifier = identifier;

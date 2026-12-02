@@ -380,9 +380,9 @@ bool CGPak::Find(const myGPack::PakName& name, myGPack::PakEntry* entry) const {
 
 // OFFSET: 0x00AEBAE0
 // FUNCTION: fn_18129
-void CGPak::ReadAuxiliary(std::vector<std::uint8_t>& output, std::uint64_t* identifier) {
+void CGPak::ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* identifier) {
   if (identifier) {
-    *identifier = UINT64_MAX;
+    *identifier = -1;
   }
 
   output.resize(0);
@@ -1816,10 +1816,10 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
 // FUNCTION: fn_18136
 bool CGPak::ApplyAuxiliary(std::span<const std::uint8_t> data) {
   std::vector<std::uint8_t> auxiliary;
-  std::uint64_t identifier;
+  std::int64_t identifier;
   this->ReadAuxiliary(auxiliary, &identifier);
 
-  if (auxiliary.empty() || static_cast<std::int64_t>(identifier) <= 0) {
+  if (auxiliary.empty() || identifier <= 0) {
     return false;
   }
 
