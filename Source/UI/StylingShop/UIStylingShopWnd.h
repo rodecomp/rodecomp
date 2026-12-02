@@ -146,8 +146,6 @@ public:
 
 class UIStylingShopButton;
 
-void __stdcall ToggleStylingAccessory(int itemId, int slot);
-
 class UIStylingShopWnd : public UIFrameWnd {
 public:
   UIStylingShopWnd();
@@ -203,6 +201,7 @@ public:
   }
   void LoadAccessories(int width, int height);
   void AddAccessories(int& loaded, int& skipped, const char* table, const int& count, const int& slot);
+  void ToggleStylingAccessory(int itemId, int slot);
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
