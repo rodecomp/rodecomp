@@ -7955,9 +7955,12 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   }
   case UM_COMBOBOX_SELECTED:
     if (sender == this->sortCombo) {
-      g_session.m_itemDefaultSort = a == 0;
-      g_session.m_itemAscendingOrder = a == 1;
-      g_session.m_itemDescendingOrder = a == 2;
+      bool* sortModes = &g_session.m_itemDefaultSort;
+      int index = 0;
+      do {
+        sortModes[index] = index == a;
+        ++index;
+      } while (index < 3);
       if (a == 0) {
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         return 0;
