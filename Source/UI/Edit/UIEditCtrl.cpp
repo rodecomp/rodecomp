@@ -1489,8 +1489,10 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
 // OFFSET: 0x00859220
 // FUNCTION: fn_10775
 bool UIEditCtrl3::LinkDisplayName(const std::string& encoded, std::string& output) {
-  const bool isTag = std::string_view(encoded.substr(0, 6)).starts_with("00000T");
-  if (isTag) {
+  const auto isTipTag = [](std::string_view prefix) {
+    return prefix.size() == 6 && std::memcmp(prefix.data(), "00000T", 6) == 0;
+  };
+  if (isTipTag(encoded.substr(0, 6))) {
     const int id = g_navigationLinkParser->ItemLinkMessageId(encoded);
     if (g_itemTagOwner->maxTipId >= id) {
       g_itemTagOwner->Title(id, &output, 17);
