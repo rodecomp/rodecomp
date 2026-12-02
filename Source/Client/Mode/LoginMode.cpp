@@ -3336,17 +3336,32 @@ static_assert(sizeof(MakeCharacterPacket) == 0x24);
 static_assert(sizeof(DeleteCharacterEmailPacket) == 0x38);
 static_assert(sizeof(ZoneEnterPacket) == 0x17);
 
+namespace {
+  struct RandomKeySource {
+    /* 0000 */ std::mt19937 m_engine;
+    /* 1388 */ std::uniform_int_distribution<int> m_distribution;
+
+    // INLINED
+    explicit RandomKeySource(unsigned int seed) : m_engine(seed), m_distribution(0, 61) {
+    }
+
+    // INLINED
+    int Next() {
+      return this->m_distribution(this->m_engine);
+    }
+  };
+}
+
 // OFFSET: 0x00D8C020
 // FUNCTION: fn_22254
 std::string GenerateRandomKey(unsigned int length, unsigned int seed) {
   // STRING: st_16858
   static const char characters[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-  std::mt19937 engine(seed);
-  std::uniform_int_distribution<int> distribution(0, 61);
+  RandomKeySource source(seed);
   std::string key;
   key.reserve(length);
   for (unsigned int index = 0; index < length; ++index) {
-    key.push_back(characters[distribution(engine)]);
+    key.push_back(characters[source.Next()]);
   }
   return key;
 }
