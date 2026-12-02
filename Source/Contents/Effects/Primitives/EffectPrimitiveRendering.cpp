@@ -5477,6 +5477,7 @@ void CEffectPrim::RenderRectUp(matrix& wtm) {
 
     const float cs1 = g_cosTable[slot.rotStart];
     const float sn1 = g_sinTable[slot.rotStart];
+    const float negHeight1 = -slot.height[1];
     float rx = slot.height[0];
     float rz = slot.height[1];
     slot.vecBPre.x = cs1 * rx - sn1 * rz;
@@ -5484,13 +5485,13 @@ void CEffectPrim::RenderRectUp(matrix& wtm) {
     slot.vecBPre.y = -1.0f;
 
     rx = slot.height[0];
-    rz = -slot.height[1];
+    rz = negHeight1;
     slot.vecBNow.x = cs1 * rx - sn1 * rz;
     slot.vecBNow.z = sn1 * rx + cs1 * rz;
     slot.vecBNow.y = -1.0f;
 
     rx = -slot.height[0];
-    rz = -slot.height[1];
+    rz = negHeight1;
     slot.vecTNow.x = cs1 * rx - sn1 * rz;
     slot.vecTNow.z = sn1 * rx + cs1 * rz;
     slot.vecTNow.y = -1.0f;
