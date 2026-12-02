@@ -11256,8 +11256,7 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
       {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
         if (item.identity[1] > 0) {
-          const std::string& formatted = FormatOwnedString("%s : %d", item.DisplayName(0).c_str(), item.quantity);
-          extra = formatted;
+          extra = static_cast<const std::string&>(FormatOwnedString("%s : %d", item.DisplayName(0).c_str(), item.quantity));
           color = 0xFABEBE;
         }
       }
