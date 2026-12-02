@@ -23469,6 +23469,11 @@ void CGameMode::ReceiveNotifyHpToGroupmR2(const unsigned char* packet) {
 }
 
 // OFFSET: 0x00D080E0
+// FUNCTION: fn_47705
+void __stdcall ProcessVendingSalePacket(const unsigned char* packet) {
+  const PACKET_ZC_DELETEITEM_FROM_MCSTORE2& p = *reinterpret_cast<const PACKET_ZC_DELETEITEM_FROM_MCSTORE2*>(packet);
+  ProcessVendingSale(p.time, p.index, p.amount, p.totalPrice, p.price);
+}
 
 // OFFSET: 0x00D08910
 // FUNCTION: fn_21595
