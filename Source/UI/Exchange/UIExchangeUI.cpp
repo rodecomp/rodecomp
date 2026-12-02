@@ -607,7 +607,7 @@ void ExchangeUI::CUIItem::OnCreate(int width, int height) {
 
 // INLINED
 static void SetSubmitHandler(CUIEditBoxEx* edit, std::function<void()> handler) {
-  edit->onSubmit.swap(handler);
+  edit->onSubmit = handler;
 }
 
 // OFFSET: 0x00A103F0
