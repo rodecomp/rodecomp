@@ -328,8 +328,7 @@ void CGifRes::CreateBlank(int width, int height) {
 // FUNCTION: fn_07870
 bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
   // STRING: st_03266
-  static constexpr char signature[] = {'G', 'I', 'F'};
-  if (std::memcmp(data, signature, sizeof(signature)) != 0) {
+  if (std::memcmp(data, "GIF", 3) != 0) {
     return false;
   }
 
@@ -394,9 +393,7 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
         identifier.assign(cursor, cursor + blockSize);
         cursor += blockSize;
 
-        // GLOBAL: gl_25984
-        static constexpr char netscape[] = {'N', 'E', 'T', 'S', 'C', 'A', 'P', 'E'};
-        if (identifier.find(netscape, 0, sizeof(netscape)) != std::string::npos) {
+        if (identifier.find("NETSCAPE", 0, 8) != std::string::npos) {
           std::uint16_t subBlock;
           memcpy_s(&subBlock, sizeof(subBlock), cursor, sizeof(subBlock));
           cursor += sizeof(subBlock);
