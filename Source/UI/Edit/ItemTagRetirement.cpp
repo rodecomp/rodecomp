@@ -392,7 +392,7 @@ void UIItemTagCtrl::UpdateItemTags() {
             break;
           }
 
-          if (static_cast<std::size_t>(firstVisible) <= prefix.size()) {
+          if (prefix.size() >= static_cast<std::size_t>(firstVisible)) {
             visible = prefix.substr(firstVisible);
           }
 
@@ -414,10 +414,8 @@ void UIItemTagCtrl::UpdateItemTags() {
         if (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) {
           const int cursor = g_serverLanguage->cursor;
           if (cursor > static_cast<int>(prefix.size()) && cursor < static_cast<int>(prefix.size()) + bytes + 2) {
-            int position;
-            if (cursor < static_cast<int>(prefix.size()) + bytes / 2 + 1) {
-              position = static_cast<int>(prefix.size()) + bytes + 2;
-            } else {
+            int position = static_cast<int>(prefix.size()) + bytes + 2;
+            if (cursor >= static_cast<int>(prefix.size()) + bytes / 2 + 1) {
               position = static_cast<int>(prefix.size());
             }
             g_serverLanguage->Select(position, position);
