@@ -2580,13 +2580,14 @@ std::vector<unsigned char> UIChatRoomWnd::SerializeReplayData() {
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_MEMBER_LIMIT, &this->info.memberLimit, 4));
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_ID, &this->info.id, 4));
 
-  for (auto it = this->memberRoles.begin(); it != this->memberRoles.end(); ++it) {
+  const auto end = this->memberRoles.end();
+  for (auto it = this->memberRoles.begin(); it != end; ++it) {
     if (it->second == CHAT_ROOM_ROLE_OWNER) {
       AppendRecord(records, MakeChatRoomRecord(0x501E, it->first.data(), static_cast<std::uint32_t>(it->first.size())));
     }
   }
 
-  for (auto it = this->memberRoles.begin(); it != this->memberRoles.end(); ++it) {
+  for (auto it = this->memberRoles.begin(); it != end; ++it) {
     if (it->second != CHAT_ROOM_ROLE_OWNER) {
       AppendRecord(records, MakeChatRoomRecord(0x501F, it->first.data(), static_cast<std::uint32_t>(it->first.size())));
     }
