@@ -278,12 +278,12 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
       amount = (frame - static_cast<float>(a.frame)) / static_cast<float>((b.frame - a.frame));
     }
 
-    volatile float ax = a.rotation[0];
-    volatile float ay = a.rotation[1];
-    volatile float az = a.rotation[2];
-    volatile float aw = a.rotation[3];
-    volatile float by = b.rotation[1];
-    volatile float bw = b.rotation[3];
+    float ax = a.rotation[0];
+    float ay = a.rotation[1];
+    float az = a.rotation[2];
+    float aw = a.rotation[3];
+    float by = b.rotation[1];
+    float bw = b.rotation[3];
     float dot = ((b.rotation[0] * ax + by * ay) + b.rotation[2] * az) + bw * aw;
 
     if (dot < 0.0f) {
