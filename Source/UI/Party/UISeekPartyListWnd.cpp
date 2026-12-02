@@ -310,9 +310,9 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       if (packet.level > 0) {
         const int level = packet.level;
         if (level > 135) {
-          title = title + " Level: " + IntToString(level, 0);
+          title = title + " Level: " + IntToString(packet.level, 0);
         } else {
-          title = title + " Level: " + IntToString(level, 0);
+          title = title + " Level: " + IntToString(packet.level, 0);
         }
       }
 
