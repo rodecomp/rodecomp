@@ -1284,7 +1284,7 @@ int UIWindowMgr::RunEmailAddress() {
 
   this->inputWindow = nullptr;
   this->modalResponse = 0;
-  this->modalWindows.push_back(window);
+  this->modalWindows.emplace_back(window);
   int response;
 
   for (;;) {
@@ -1329,7 +1329,7 @@ int UIWindowMgr::RunEmailAddress() {
       this->activeWindowId = 0;
       this->modalResponse = 0;
 
-      while (!this->modalWindows.empty()) {
+      while (this->modalWindows.size() != 0) {
         this->Schedule(this->modalWindows.back());
         this->modalWindows.pop_back();
       }
