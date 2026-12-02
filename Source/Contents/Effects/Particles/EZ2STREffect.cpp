@@ -5476,10 +5476,9 @@ void CEZ2STRScreenEffect::OnProcess() {
     CEZ2STRParticle* particle = this->particle;
     float extent[2];
     const float* shift = actor->GetExtent(extent);
-    float shiftX = factor * shift[0];
-    float shiftY = factor * shift[1];
-    particle->m_shiftY = shiftY;
-    particle->m_shiftX = shiftX;
+    const float extentY = shift[1];
+    particle->m_shiftX = factor * shift[0];
+    particle->m_shiftY = factor * extentY;
   }
 
   this->particle->m_lift = actor->render.hoverOffset;
