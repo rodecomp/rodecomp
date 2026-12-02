@@ -122,10 +122,8 @@ bool ResourceMgr::Exists(const char* name) {
   strncpy_s(normalized, sizeof(normalized), name, _TRUNCATE);
 
   char* current = normalized;
-  char character = *current++;
-  while (character) {
+  while (char character = *current++) {
     current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
-    character = *current++;
   }
 
   const char* dot = ReverseFindChar(normalized, '.');
@@ -155,11 +153,11 @@ __forceinline CRes* ResourceMgr::LoadNamed(const char* name) {
     char normalized[260] = {};
     StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
 
-    char* c = normalized;
-    char ch = *c++;
-    while (ch) {
-      c[-1] = g_lowercaseTable[static_cast<unsigned char>(ch)];
-      ch = *c++;
+    char* current = normalized;
+    int character = *current++;
+    while (character) {
+      current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
+      character = *current++;
     }
 
     const char* dot = ReverseFindChar(normalized, '.');
@@ -195,10 +193,11 @@ __forceinline CRes* ResourceMgr::LoadNamed(const char* name) {
     delete resource;
   }
 
-  if (resolved.find("\\map\\") == std::string::npos) {
-    g_resourceFailures.Report(name, resolved);
+  if (resolved.find("\\map\\") != std::string::npos) {
+    return nullptr;
   }
 
+  g_resourceFailures.Report(name, resolved);
   return nullptr;
 }
 
