@@ -65,7 +65,8 @@ BOOL CSession::LoadMapPosTable() {
         const int id = std::atoi(std::string(start, cursor).c_str());
         if (currentId != id && bounds.valid != 0) {
           this->m_mapPosBounds[currentId] = bounds;
-          bounds = {};
+          bounds.rect = {};
+          bounds.valid = 0;
           currentId = id;
         }
       } else if (name.size() == 0) {
