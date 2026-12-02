@@ -5150,9 +5150,8 @@ void CGameMode::ReceiveOngoingQuestList2(const unsigned char* data) {
     info.m_month = time.tm_mon + 1;
     info.m_day = time.tm_mday;
     info.m_hour = rawEndTime != 0 ? time.tm_hour : 0;
-    const short minute = rawEndTime != 0 ? time.tm_min : 0;
+    info.m_minute = rawEndTime != 0 ? time.tm_min : 0;
     info.m_huntCount = static_cast<char>(entry->huntCount);
-    info.m_minute = minute;
 
     for (int i = 0; i < entry->huntCount; ++i) {
       const auto* hunt = reinterpret_cast<const OngoingQuestHunt2*>(cursor);
