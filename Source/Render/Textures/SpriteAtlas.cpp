@@ -8,6 +8,7 @@
 
 #include <bit>
 #include <utility>
+#include <list>
 #include <windows.h>
 #include <timeapi.h>
 
@@ -72,6 +73,36 @@ template __declspec(noinline) std::unordered_map<SpriteAtlasKeyDtor, SpriteAtlas
 // FUNCTION: fn_47690
 SpriteAtlasLookupDtor::~SpriteAtlasLookupDtor() {
 }
+
+struct AtlasKey {
+  /* 0000 */ const SpriteRleImage* image;
+  /* 0004 */ const std::uint32_t* palette;
+  bool operator==(const AtlasKey&) const = default;
+};
+
+struct AtlasHash {
+  std::size_t operator()(const AtlasKey& key) const;
+};
+
+struct AtlasPages {
+  /* 0000 */ std::forward_list<SpriteAtlasPage> pages[25];
+  ~AtlasPages();
+};
+
+struct AtlasMapStorage {
+  /* 0000 */ std::unordered_map<AtlasKey, SpriteAtlasRecord*, AtlasHash> lookup;
+  ~AtlasMapStorage();
+};
+
+struct AtlasLookup {
+  /* 0000 */ AtlasMapStorage storage;
+  ~AtlasLookup();
+};
+
+struct AtlasList {
+  /* 0000 */ std::list<std::pair<const AtlasKey, SpriteAtlasRecord*>> entries;
+  ~AtlasList();
+};
 
 // OFFSET: 0x0056F280
 // FUNCTION: fn_02403
@@ -296,4 +327,20 @@ void SpriteAtlas::ClearExpired() {
       }
     }
   }
+}
+
+// OFFSET: 0x00561850
+// FUNCTION: fn_47689
+AtlasPages::~AtlasPages() {
+}
+
+// INLINED
+__declspec(noinline) AtlasMapStorage::~AtlasMapStorage() {
+}
+
+// OFFSET: 0x00561C60
+
+// OFFSET: 0x00561CD0
+// FUNCTION: fn_47690
+AtlasLookup::~AtlasLookup() {
 }
