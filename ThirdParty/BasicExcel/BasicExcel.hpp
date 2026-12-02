@@ -764,7 +764,7 @@ public:
        size_t firstUsedRowIndex_;
        size_t firstUnusedRowIndex_;
        int unused2_;
-       std::vector<size_t> DBCellPos_;
+       std::vector<unsigned long> DBCellPos_;
 
    };
    struct CalculationSettings
