@@ -202,8 +202,8 @@ bool CGifRes::Load(const char* name) {
 // FUNCTION: fn_07854
 bool CGifRes::Decode(const char* name, const void* data, int bytes, bool iconOnly) {
   CGifRes* volatile self = this;
-  const char* header = static_cast<const char*>(data);
-  if (*reinterpret_cast<const unsigned short*>(header) == 0x4947 && header[2] == 'F') {
+  // STRING: st_03266
+  if (std::memcmp(data, "GIF", 3) == 0) {
     return this->DecodeGif(data, bytes, iconOnly);
   }
 
