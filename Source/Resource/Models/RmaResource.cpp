@@ -14,12 +14,6 @@ struct RmaNameTag {
   std::uint32_t second;
 };
 
-struct RmaActionTag {
-  std::uint32_t first;
-  std::uint16_t second;
-  std::uint8_t third;
-};
-
 // OFFSET: 0x007461C0
 // FUNCTION: fn_07770
 CRmaRes::CRmaRes() {
@@ -67,12 +61,7 @@ bool CRmaRes::Load(const char* name) {
       ++model;
       this->models.resize(model + 1);
       this->models[model] = tokenizer[1];
-    } else if (const auto& actionToken = tokenizer[0];
-               [](const std::string& token) {
-                 const auto* tag = reinterpret_cast<const RmaActionTag*>(token.data());
-                 const auto size = token.size();
-                 return size == 7 && tag->first == 0x74636123u && tag->second == 0x6f69 && tag->third == 0x6e;
-               }(actionToken)) {
+    } else if (tokenizer[0] == "#action") {
       const unsigned int action = std::atoi(tokenizer[1].c_str());
       if (action >= this->actions.size()) {
         this->actions.resize(action + 1);
