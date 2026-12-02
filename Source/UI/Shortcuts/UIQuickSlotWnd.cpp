@@ -244,7 +244,7 @@ int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
           std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
           const auto record = std::find_if(records.begin(), records.end(), [&](const ShortcutCooldownRecord& value) { return value.id == itemId; });
           if (record != records.end()) {
-            const auto state = std::find_if(record->alternate.begin(), record->alternate.end(), [&](const CooldownState& value) { return value.slot == index; });
+            const auto state = std::find_if(record->alternate.begin(), record->alternate.end(), [index](const CooldownState& value) { return value.slot == index; });
             if (state != record->alternate.end()) {
               record->alternate.erase(state);
             }
