@@ -56,6 +56,8 @@ public:
   explicit SpriteLayerRenderer(CPc* pc) : pc(pc), position{0.0f, 0.0f, 0.0f}, depthScale(1.0f), depthBias(0.0f) {
   }
 
+  ~SpriteLayerRenderer();
+
   void Render(const float* matrix, int padding_0030, char blendVariant);
   void QueueQuad(int layer, const SpriteQuad* quad, const std::uint32_t* palette, int blend);
   void DrawLayerOutlines(std::uint32_t color);

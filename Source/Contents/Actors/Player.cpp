@@ -158,6 +158,10 @@ CPc::~CPc() {
   }
 }
 
+// OFFSET: 0x00DA7CA0
+// FUNCTION: fn_47695
+SpriteLayerRenderer::~SpriteLayerRenderer() = default;
+
 // OFFSET: 0x00DAFE50
 // FUNCTION: fn_22606
 void CGrannyPc::SetAction(unsigned animation, int, int repeat) {
