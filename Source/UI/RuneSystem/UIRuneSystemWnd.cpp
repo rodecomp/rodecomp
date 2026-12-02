@@ -499,7 +499,14 @@ void UIRuneSystemWnd::OnProcess() {
 // OFFSET: 0x0081CF10
 // FUNCTION: fn_10217
 void UIRuneSetList::OnWheel(int delta) {
-  this->ScrollBy(2 * (0 > delta) - 1);
+  const int previous = this->position;
+  const int step = 2 * (0 > delta) - 1;
+  const int lower = std::max(0, previous + step);
+  const int next = lower > this->maximum ? this->maximum : lower;
+  this->position = next;
+  if (previous != next) {
+    this->Invalidate();
+  }
 }
 
 // OFFSET: 0x0081D460
