@@ -751,13 +751,13 @@ void UINewSkillListWnd::InitTabs() {
       if (!name) {
         name = defaultTabs[i];
       }
-      this->m_tabs->AddTab(name, g_emptyText);
+      this->m_tabs->AddTab(name, "");
       this->m_tab = i;
     }
   }
 
   if (noInitialTabs) {
-    this->m_tabs->AddTab(LookupMessage(MSI_ETC), g_emptyText);
+    this->m_tabs->AddTab(LookupMessage(MSI_ETC), "");
   }
   this->m_tabs->activeTabIndex = this->m_tab;
 }

@@ -3514,7 +3514,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_otherButton->SetSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
     this->m_otherButton->Move(x, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
     this->m_otherButton->SetId(ID_EQUIP_OPTION_OPEN);
-    this->m_otherButton->SetTooltip(g_session.replayPacketMode > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : g_emptyText);
+    this->m_otherButton->SetTooltip(g_session.replayPacketMode > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : "");
     this->AddChild(this->m_otherButton);
   }
 

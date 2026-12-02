@@ -1341,7 +1341,7 @@ int UITreeView::LayoutNodes(std::list<UITreeNode*>& nodes, int x, int y) {
         (*it)->labelButton->Move(labelX, y + 2);
         label = (*it)->labelButton;
         const int height = label->geometry.height;
-        if (maxWidth != label->geometry.width && std::strcmp(label->label.c_str(), g_emptyText) != 0) {
+        if (maxWidth != label->geometry.width && std::strcmp(label->label.c_str(), "") != 0) {
           label->displayText = label->label;
           int width;
           if (label->geometry.width > maxWidth) {

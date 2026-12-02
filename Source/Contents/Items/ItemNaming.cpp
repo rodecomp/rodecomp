@@ -334,25 +334,25 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
   if (this->identified == 1) {
     const int id = std::atoi(this->itemId.c_str());
     if ((static_cast<unsigned>(id) - 9001u <= 498 || static_cast<unsigned>(id) - 10000u <= 999) && CardId(*this, 3) == 1) {
-      AppendText(result, this->Apprentice(text, capacity, 0) <= 0 ? g_emptyText : text);
-      AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text);
+      AppendText(result, this->Apprentice(text, capacity, 0) <= 0 ? "" : text);
+      AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
     } else if (CardId(*this, 0) == 254 && CardId(*this, 1) == 0) {
       if (this->refiningLevel > 0) {
-        AppendText(result, this->Refine(text, capacity, 0) <= 0 ? g_emptyText : text);
+        AppendText(result, this->Refine(text, capacity, 0) <= 0 ? "" : text);
       }
 
       if (0 < this->grade) {
-        AppendText(result, this->Grade(text, capacity, 0) > 0 ? text : g_emptyText);
+        AppendText(result, this->Grade(text, capacity, 0) > 0 ? text : "");
       }
 
       if (g_serviceType != ServiceBrazil && g_serviceType != ServiceRussia) {
-        result += this->Creator(text, capacity, 0) > 0 ? text : g_emptyText;
-        result += this->Element(text, capacity, 0) <= 0 ? g_emptyText : text;
-        result += IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text;
+        result += this->Creator(text, capacity, 0) > 0 ? text : "";
+        result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+        result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
       } else {
-        AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text);
-        AppendText(result, this->Element(text, capacity, 0) <= 0 ? g_emptyText : text);
-        AppendText(result, this->Creator(text, capacity, 0) > 0 ? text : g_emptyText);
+        AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
+        AppendText(result, this->Element(text, capacity, 0) <= 0 ? "" : text);
+        AppendText(result, this->Creator(text, capacity, 0) > 0 ? text : "");
       }
     } else {
       bool equipment = true;
@@ -373,44 +373,44 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         break;
       }
       if (detailed == 0 && !equipment) {
-        AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text);
+        AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
       } else {
         if (this->refiningLevel > 0) {
-          AppendText(result, this->Refine(text, capacity, 0) <= 0 ? g_emptyText : text);
+          AppendText(result, this->Refine(text, capacity, 0) <= 0 ? "" : text);
         }
 
         if (0 < this->grade) {
-          AppendText(result, this->Grade(text, capacity, 0) > 0 ? text : g_emptyText);
+          AppendText(result, this->Grade(text, capacity, 0) > 0 ? text : "");
         }
 
         if (this->HasCards() == true) {
-          AppendText(result, this->Prefixes(text, capacity, 0) > 0 ? text : g_emptyText);
-          AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text);
-          AppendText(result, this->Suffixes(text, capacity, 0) > 0 ? text : g_emptyText);
-          AppendText(result, this->Slots(text, capacity, 0) <= 0 ? g_emptyText : text);
+          AppendText(result, this->Prefixes(text, capacity, 0) > 0 ? text : "");
+          AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
+          AppendText(result, this->Suffixes(text, capacity, 0) > 0 ? text : "");
+          AppendText(result, this->Slots(text, capacity, 0) <= 0 ? "" : text);
         } else if (CardId(*this, 0) != 254 && CardId(*this, 0) != 255) {
-          AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text);
-          AppendText(result, this->Slots(text, capacity, 0) > 0 ? text : g_emptyText);
+          AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
+          AppendText(result, this->Slots(text, capacity, 0) > 0 ? text : "");
         } else if (g_serviceType == ServiceBrazil) {
-          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += this->Element(text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += this->Star(text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += this->Creator(text, capacity, 0) > 0 ? text : g_emptyText;
+          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
+          result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+          result += this->Star(text, capacity, 0) <= 0 ? "" : text;
+          result += this->Creator(text, capacity, 0) > 0 ? text : "";
         } else if (g_serviceType == ServiceRussia) {
-          result += this->Star(text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += this->Element(text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += this->Creator(text, capacity, 0) > 0 ? text : g_emptyText;
+          result += this->Star(text, capacity, 0) <= 0 ? "" : text;
+          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
+          result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+          result += this->Creator(text, capacity, 0) > 0 ? text : "";
         } else {
-          result += this->Star(text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += this->Creator(text, capacity, 0) > 0 ? text : g_emptyText;
-          result += this->Element(text, capacity, 0) <= 0 ? g_emptyText : text;
-          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? g_emptyText : text;
+          result += this->Star(text, capacity, 0) <= 0 ? "" : text;
+          result += this->Creator(text, capacity, 0) > 0 ? text : "";
+          result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
         }
       }
     }
   } else {
-    AppendText(result, this->UnidentifiedName(text, capacity, 0) <= 0 ? g_emptyText : text);
+    AppendText(result, this->UnidentifiedName(text, capacity, 0) <= 0 ? "" : text);
   }
 
   return result;
