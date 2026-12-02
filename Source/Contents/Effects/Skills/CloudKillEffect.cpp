@@ -87,10 +87,10 @@ void CCloudKillEffect::AddSprites() {
       const float scale = static_cast<float>(ClampedRandom(50) + 40) / 170.0f;
       particle->frameDelay = speed;
       particle->acceleration = acceleration;
-      particle->scale = scale;
+      created->scale = scale;
       particle->spin = 3.0f;
-      particle->animationParameter = 25.4f;
       particle->alpha = 0;
+      particle->animationParameter = 25.4f;
       particle->animationParameters[0] = 32.0f;
       particle->SetSprite("이팩트\\particle3.spr");
       particle->SetAction("이팩트\\particle3.act");
