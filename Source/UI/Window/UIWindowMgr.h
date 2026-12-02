@@ -219,6 +219,8 @@ struct SavedWindowRectangle {
   /* 000C */ int height;
 };
 
+struct ModalWindowStack : std::deque<UIWindow*> {};
+
 struct WindowPolicyEntry {
   /* 0000 */ int actions[8];
 };
@@ -339,7 +341,7 @@ public:
   /* 0194 */ std::map<UIWindow*, SnapRectangle> snapRectangles;
   /* 019C */ UIWindow* inputWindow;
   /* 01A0 */ UIWindow* hoverWindow;
-  /* 01A4 */ std::deque<UIWindow*> modalWindows;
+  /* 01A4 */ ModalWindowStack modalWindows;
   /* 01B8 */ UIWindow* previousMouseWnd;
   /* 01BC */ UILoadingWnd* loadingWnd;
   /* 01C0 */ UIMinimapZoomWnd* minimapZoomWnd;

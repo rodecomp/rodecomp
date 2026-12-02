@@ -883,15 +883,16 @@ UIWindowMgr::UIWindowMgr()
   this->unknown_04F8 = 0;
   this->unknown_04F4 = 0;
   this->framesInvalidated = 0;
+  this->compactCompositionLayout = g_language == LANGUAGE_JAPANESE;
   this->chatWndStickOn = 1;
   this->onStSubChat = 0;
   this->battleSubChatEnabled = 0;
-  this->loginGridX = 0;
-  this->compactCompositionLayout = g_language == LANGUAGE_JAPANESE;
   this->skillDescriptionVisible = 0;
   if (g_serviceType == ServiceKorea) {
+    this->loginGridX = 0;
     this->loginGridY = -25;
   } else {
+    this->loginGridX = 0;
     this->loginGridY = 0;
   }
   this->loginSidePanelOffset = {};
@@ -1323,7 +1324,7 @@ void UIWindowMgr::RequestAddFriend(const char* name) {
 // OFFSET: 0x00A8AE20
 // FUNCTION: fn_17118
 void UIWindowMgr::AddOverlay(int id, UIFrameWnd* window) {
-  this->overlays.emplace(id, window);
+  this->overlays.insert({id, window});
 }
 
 // OFFSET: 0x00A8B9F0
