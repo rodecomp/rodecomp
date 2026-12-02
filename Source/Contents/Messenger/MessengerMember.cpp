@@ -1047,9 +1047,11 @@ void UIMessengerGroupWnd::Paint() {
         if (gauge->geometry.x != -100) {
           char hpText[128];
           sprintf(hpText, "%d/%d", gauge->current, gauge->maximum);
-          this->DrawTextAt(this->gauges[index]->geometry.x + 66, this->gauges[index]->geometry.y - 2, hpText,
-            static_cast<int>(strlen(hpText)), 0, 10, 0, 0, 0
-          );
+          const int length = static_cast<int>(strlen(hpText));
+          gauge = this->gauges[index];
+          const int hpY = gauge->geometry.y - 2;
+          const int hpX = gauge->geometry.x + 66;
+          this->DrawTextAt(hpX, hpY, hpText, length, 0, 10, 0, 0, 0);
         }
       }
       color = it->offline;
