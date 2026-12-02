@@ -210,8 +210,9 @@ CharacterInfo* UISelCharForUServerWnd::GetCharacterInfoAt(int x, int y) {
 // FUNCTION: fn_12777
 void UISelCharForUServerWnd::UpdateCharInfoBalloon(int x, int y, std::uint32_t color) {
   const int red = (color >> 16) & 0xFF;
-  const volatile int green = (color >> 8) & 0xFF;
+  const int green = (color >> 8) & 0xFF;
   const int blue = color & 0xFF;
+  const std::uint32_t textColor = RGB(red, green, blue);
   if (!this->characterInfoBalloon) {
     this->characterInfoBalloon = new UICharInfoBalloonText();
     this->characterInfoBalloon->SetSize(140, 200);
@@ -257,7 +258,7 @@ void UISelCharForUServerWnd::UpdateCharInfoBalloon(int x, int y, std::uint32_t c
     }
 
     this->characterInfoBalloon->Resize(width, 200);
-    this->characterInfoBalloon->SetColors(RGB(red, green, blue), 0);
+    this->characterInfoBalloon->SetColors(textColor, 0);
     this->characterInfoBalloon->SetBackground(0x88000000);
     this->characterInfoBalloon->m_lines = this->characterInfoLines;
 
