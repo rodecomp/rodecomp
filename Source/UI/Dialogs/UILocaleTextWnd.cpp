@@ -36,7 +36,7 @@ void CUISubTab::OnCreate(int width, int height) {
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
   this->labelText->SetAlign(6, 6);
-  this->labelText->SetFont(OBFUSCATE_TEXT_NAMED("Gulim", 0xB127A19D775BF751ULL, fontName));
+  this->labelText->SetFont(OBFUSCATE_SOURCE_TEXT_NAMED("Gulim", 0xB127A19D775BF751ULL, fontName));
   this->labelText->SetFontHeight(12);
   this->labelText->SetBold(1);
   this->labelText->SetColor(0x5F3C2C);
