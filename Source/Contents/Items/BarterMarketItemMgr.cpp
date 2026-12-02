@@ -248,8 +248,7 @@ __declspec(noinline) BarterTree::~BarterTree()
   std::allocator<BarterTreeNode>().deallocate(this->head, 1);
 }
 
-// OFFSET: 0x005D7530
-// FUNCTION: fn_47476
+// FOLDED: fn_47476
 BarterTotalsMap::~BarterTotalsMap() noexcept
 {
 }
