@@ -1,6 +1,8 @@
 #include "Contents/Messenger/WhisperBlockMgr.h"
+#include "Contents/Sprites/SpriteLayerDrawing.h"
 #include "Network/TextEncoding.h"
 
+#include <map>
 #include <new>
 
 // STATIC: 0x01389940
@@ -90,4 +92,70 @@ void CWhisperBlockMgr::Reset() {
   this->m_tracking = false;
   this->m_changes = 0;
 }
+
+struct SpriteLayerResourcesMapDtor {
+  /* 0000 */ std::map<int, SpriteLayerResources> m_layers;
+  ~SpriteLayerResourcesMapDtor();
+};
+
+template __declspec(noinline) std::map<int, SpriteLayerResources>::~map();
+
+// OFFSET: 0x007D46A0
+// FUNCTION: fn_47693
+SpriteLayerResourcesMapDtor::~SpriteLayerResourcesMapDtor() {
+}
+
+struct TreeStringIntDtor {
+  /* 0000 */ std::map<std::string, int>::_Mybase m_tree;
+  ~TreeStringIntDtor();
+};
+
+template __declspec(noinline) std::map<std::string, int>::_Mybase::~_Tree();
+
+// OFFSET: 0x00518F90
+// FUNCTION: fn_47696
+TreeStringIntDtor::~TreeStringIntDtor() {
+}
+
+struct MapStringIntDtor {
+  /* 0000 */ std::map<std::string, int> m_map;
+  ~MapStringIntDtor();
+};
+
+template __declspec(noinline) std::map<std::string, int>::~map();
+
+// OFFSET: 0x00519F30
+// FUNCTION: fn_47697
+MapStringIntDtor::~MapStringIntDtor() {
+}
+
+using TreeNodeStringInt = std::_Tree_node<std::pair<const std::string, int>, void*>;
+using AllocTreeNodeStringInt = std::allocator<TreeNodeStringInt>;
+
+struct AllocConstructPtrDtor {
+  /* 0000 */ std::_Alloc_construct_ptr<AllocTreeNodeStringInt> m_ptr;
+  ~AllocConstructPtrDtor();
+};
+
+template __declspec(noinline) std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr();
+
+// OFFSET: 0x00518BB0
+
+struct TreeTempNodeAllocDtor {
+  /* 0000 */ std::_Tree_temp_node_alloc<AllocTreeNodeStringInt> m_node;
+  ~TreeTempNodeAllocDtor();
+};
+
+template __declspec(noinline) std::_Tree_temp_node_alloc<AllocTreeNodeStringInt>::~_Tree_temp_node_alloc();
+
+// OFFSET: 0x00519A50
+
+struct TreeTempNodeDtor {
+  /* 0000 */ std::_Tree_temp_node<AllocTreeNodeStringInt> m_node;
+  ~TreeTempNodeDtor();
+};
+
+template __declspec(noinline) std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node();
+
+// OFFSET: 0x00519440
 
