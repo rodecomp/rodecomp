@@ -887,6 +887,7 @@ public:
   void ReceiveVendingItemSoldNow(const unsigned char* data);
   void ProcessBuyingStorePurchase(int updateTime, int itemId, int amount, int zeny, int zenyLimit, int charId);
   void ReceiveBuyingStorePurchase(const unsigned char* packet);
+  void ReceiveNotifyHpToGroupmR2(const unsigned char* packet);
   void ReceiveFriendAddResult(const unsigned char* data);
   void ReceiveNavigation(const unsigned char* packet);
   void ReceiveNotifyGroundSkill(const unsigned char* packet);

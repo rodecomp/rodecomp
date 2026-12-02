@@ -23456,6 +23456,20 @@ static_assert(sizeof(PACKET_ZC_AUTOSPELLLIST) == 0x1E);
 #endif
 }
 
+// OFFSET: 0x00D08080
+// FUNCTION: fn_47704
+void CGameMode::ReceiveNotifyHpToGroupmR2(const unsigned char* packet) {
+  const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_HP_TO_GROUPM_R2*>(packet);
+  if (g_session.IsCompanionAid(p->aid)) {
+    return;
+  }
+  if (CRenderObject* actor = this->scene->GetGameActorByAID(p->aid)) {
+    actor->SendMsg(nullptr, AM_UPDATEGAGE, p->hp, p->maxHp, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D080E0
+
 // OFFSET: 0x00D08910
 // FUNCTION: fn_21595
 void CGameMode::ProcessIncomingPackets() {
