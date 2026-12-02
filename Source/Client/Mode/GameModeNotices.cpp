@@ -4421,12 +4421,20 @@ struct RodexMailListEntry {
 };
 #pragma pack(pop)
 
+#pragma pack(push, 1)
+struct RodexMailListHeader {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ std::uint8_t pageComplete;
+};
+#pragma pack(pop)
+
 // OFFSET: 0x00D68730
 // FUNCTION: fn_22043
 void CGameMode::ReceiveRodexMailList(const unsigned char* packet) {
-  const std::int16_t packetLength = *reinterpret_cast<const std::int16_t*>(packet + 2);
+  const RodexMailListHeader* header = reinterpret_cast<const RodexMailListHeader*>(packet);
   int offset = 5;
-  while (offset < packetLength) {
+  while (header->length > offset) {
     const RodexMailListEntry* entry = reinterpret_cast<const RodexMailListEntry*>(packet + offset);
     RodexMailMap* mails = nullptr;
     switch (entry->openType) {
@@ -4446,7 +4454,7 @@ void CGameMode::ReceiveRodexMailList(const unsigned char* packet) {
       mail.isRead = entry->isRead;
       mail.type = entry->type;
       mail.title.assign(entry->title, entry->titleLength);
-      mail.sender.assign(entry->sender, std::min<std::size_t>(24, std::strlen(entry->sender)));
+      mail.sender.assign(entry->sender, (std::min)(static_cast<std::size_t>(24), std::strlen(entry->sender)));
       const __time32_t now = _time32(nullptr);
       mail.expiresAt = entry->expireTime + now;
       if (entry->openType == MAIL_INBOX_NORMAL && !(mail.type & MAIL_TYPE_NPC) && !g_session.HasCharacterName(mail.sender)) {
