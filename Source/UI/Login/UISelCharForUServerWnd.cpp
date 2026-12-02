@@ -18,6 +18,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Render/Renderer.h"
 #include "UI/Text/UICharInfoBalloonText.h"
+#include "UI/Text/UITextViewer.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <cstdint>
@@ -74,7 +75,7 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
   for (int index = 0; index < g_session.characterCount; ++index) {
     this->m_checkBoxes[index] = new UICheckBox();
     this->m_checkBoxes[index]->SetSize(10, 10);
-    static_cast<UICheckBox*>(this->m_checkBoxes[index])->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", "");
+    static_cast<UICheckBox*>(this->m_checkBoxes[index])->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", g_emptyText);
     this->m_checkBoxes[index]->Move(-100, -100);
     this->AddChild(this->m_checkBoxes[index]);
   }
