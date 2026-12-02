@@ -142,7 +142,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->m_background = new CUIStaticImage();
   this->m_background->SetSize(231, 172);
   this->m_background->Move(0, 17);
-  this->m_background->SetImage(OBFUSCATE_TEXT("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL));
+  this->m_background->SetImage(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL));
   this->AddChild(this->m_background);
 
   this->m_titleBar = new CUITitleBar();
@@ -178,7 +178,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x17A9E5BF39AD4737ULL),
+    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x17A9E5BF39AD4737ULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x9949BFD527532943ULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xCD8F077123FB7D6FULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xD97D5DBDBB2F2709ULL)
