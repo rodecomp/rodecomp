@@ -5152,7 +5152,10 @@ void UIMerchantShopMakeWnd::UpdateLayout() {
     this->scrollBar->Resize(1, this->geometry.height - 58);
   }
 
-  this->visibleRows = std::max((this->geometry.height - top) / 42, this->minimumRows);
+  this->visibleRows = (this->geometry.height - top) / 42;
+  if (this->visibleRows < this->minimumRows) {
+    this->visibleRows = this->minimumRows;
+  }
   this->scrollBar->Invalidate();
 }
 
