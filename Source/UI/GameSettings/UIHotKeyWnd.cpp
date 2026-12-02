@@ -559,11 +559,7 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
     return false;
   }
 
-  if (this->m_tab != HOTKEY_TAB_INTERFACE || g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 != 131) {
-    if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT) {
-      mode = this->CheckHotkeyConflict();
-    }
-  } else {
+  if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == 131) {
     const int key = g_windowMgr.keyCode;
     if (key == 0x12 || g_windowMgr.modifierKey == 0x12 || key == 0x11 || g_windowMgr.modifierKey == 0x11 || key == 0x10 || g_windowMgr.modifierKey == 0x10) {
       mode = HOTKEY_ASSIGN_INVALID;
@@ -571,17 +567,17 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
       if (g_windowMgr.modifierKey == 0) {
         mode = HOTKEY_ASSIGN_INCOMPLETE;
       } else {
-        mode = this->CheckHotkeyConflict();
+        mode = HOTKEY_ASSIGN_CHECK_CONFLICT;
       }
     } else if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT) {
-      if (key == 0x14) {
-        mode = HOTKEY_ASSIGN_INVALID;
-      } else if (g_windowMgr.modifierKey != 0 || g_windowMgr.IsSharedWindowId(key)) {
-        mode = this->CheckHotkeyConflict();
-      } else {
+      if (key == 0x14 || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key))) {
         mode = HOTKEY_ASSIGN_INVALID;
       }
     }
+  }
+
+  if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT) {
+    mode = this->CheckHotkeyConflict();
   }
 
   switch (mode) {
@@ -599,10 +595,10 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
         info.text = "";
         this->SetHotkey(this->m_tab, entry.index, info);
       } else {
-        info.key2 = g_windowMgr.modifierKey;
         info.key1 = g_windowMgr.keyCode;
+        info.key2 = g_windowMgr.modifierKey;
         const char* text = nullptr;
-        if (g_session.m_hotkeyScript->Call("GetKeyDes", "dd>s", g_windowMgr.keyCode, g_windowMgr.modifierKey, &text) && text) {
+        if (g_session.m_hotkeyScript->Call("GetKeyDes", "dd>s", info.key1, info.key2, &text) && text) {
           info.text = text;
         }
         this->SetHotkey(this->m_tab, entry.index, info);
