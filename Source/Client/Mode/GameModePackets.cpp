@@ -4933,8 +4933,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_REBELLION:
   case JT_REBELLION_B:
   case JT_NIGHT_WATCH: {
-    CEffect* coins = g_effectMgr->Spawn(actor->render.accountId, EF_RL_B_TRAP, actor->render.position.x, actor->render.position.y,
-                                        actor->render.position.z, 0, -1, 0, 0);
+    CEffect* coins = g_effectMgr->Spawn(actor->render.accountId, EF_RL_B_TRAP, actor->render.position, 0, -1, 0, 0);
     if (!coins) {
       return;
     }
@@ -4951,14 +4950,17 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
       return;
     }
     const int current = static_cast<int>(weapons->emitters.size());
-    if (current < countRef) {
-      for (int remaining = countRef - current; remaining != 0; --remaining) {
+    const int wanted = countRef;
+    if (current < wanted) {
+      int remaining = wanted - current;
+      do {
         weapons->AddWeapon();
-      }
-    } else if (current > countRef) {
-      for (int remaining = current - countRef; remaining != 0; --remaining) {
+      } while (--remaining != 0);
+    } else if (current > wanted) {
+      int remaining = current - wanted;
+      do {
         weapons->Shoot(5202);
-      }
+      } while (--remaining != 0);
     }
     return;
   }
@@ -4967,12 +4969,13 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     if (!abyss) {
       abyss = g_effectMgr->Spawn(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     }
+    const std::int16_t level = countRef;
     if (abyss) {
-      static_cast<CFromTheAbyssEffect*>(abyss)->SetLevel(countRef);
+      static_cast<CFromTheAbyssEffect*>(abyss)->SetLevel(level);
     }
     auto it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) { return effect.id == EFST_ABYSSFORCEWEAPON; });
     if (it != g_activeSkillEffects.end()) {
-      it->value1 = countRef;
+      it->value1 = level;
     }
     return;
   }
