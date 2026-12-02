@@ -743,12 +743,14 @@ void UIShowInfoWnd::CheckColoringGoods(bool* coloring) {
 // OFFSET: 0x00826E50
 // FUNCTION: fn_10325
 void UIDisplayCharacter::LoadCostumes() {
+  int costume = g_session.m_bodyCostume;
   const int job = g_session.m_job;
-  if (g_session.m_bodyCostume == 0 || g_session.m_bodyCostume == 1) {
-    g_session.m_bodyCostume = job;
+  if (costume == 0 || costume == 1) {
+    costume = job;
+    g_session.m_bodyCostume = costume;
   }
 
-  this->job = g_session.m_bodyCostume;
+  this->job = costume;
   int count = 0;
   if (g_session.m_hotkeyScript->Call("StylingShop_GetCostumeSize", "d>d", job, &count) == true) {
     int value = 0;
