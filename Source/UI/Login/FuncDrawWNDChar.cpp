@@ -417,7 +417,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
       case WNDCHAR_LAYER_ROBE_FRONT:
         if (this->m_shield == 0) {
           sprName = g_session.GetRobeSprName(this->m_job, this->m_hairColor, this->m_sex, this->m_robe, this->m_flags, this->m_body);
-          actName = static_cast<const std::string&>(g_session.GetRobeActName(this->m_job, this->m_hairColor, this->m_sex, this->m_robe, this->m_flags, this->m_body));
+          actName = g_session.GetRobeActName(this->m_job, this->m_hairColor, this->m_sex, this->m_robe, this->m_flags, this->m_body);
         }
         break;
     }
