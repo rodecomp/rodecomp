@@ -157,46 +157,31 @@ void CStarEmperorEffect::UpdateRing(CParticle* particle) {
 
   float inner = 0.0f;
   const float acceleration = -(1.75f / static_cast<float>(this->effectLifetime));
-  const float outer = acceleration * g_depthAverageHalf * static_cast<float>((step + 1) * step / 2) + static_cast<float>(step) * 1.75f;
+  const float outer = acceleration * 0.5f * static_cast<float>((step + 1) * step / 2) + static_cast<float>(step) * 1.75f;
   if (outer > 12.0f) {
     inner = outer - 12.0f;
   }
 
   EffectPoint corners[4];
-  const float outerStartX = g_cosTable[startAngle] * outer;
-  const float outerStartY = g_sinTable[startAngle] * outer;
-  const float outerEndX = g_cosTable[endAngle] * outer;
-  const float outerEndY = g_sinTable[endAngle] * outer;
-  const float innerStartX = g_cosTable[startAngle] * inner;
-  const float innerStartY = g_sinTable[startAngle] * inner;
-  const float innerEndX = g_cosTable[endAngle] * inner;
-  const float innerEndY = g_sinTable[endAngle] * inner;
-
-  particle->vertices[0].x = outerStartX;
-  particle->vertices[0].y = outerStartY;
-  particle->vertices[0].z = 0.0f;
-  particle->vertices[1].y = outerEndY;
-  particle->vertices[1].x = outerEndX;
-  particle->vertices[1].z = 0.0f;
-  particle->vertices[2].x = innerStartX;
-  particle->vertices[2].y = innerStartY;
-  particle->vertices[2].z = 0.0f;
-  particle->vertices[3].x = innerEndX;
-  particle->vertices[3].y = innerEndY;
-  particle->vertices[3].z = 0.0f;
-
-  corners[0].x = outerStartX;
-  corners[0].y = outerStartY;
+  corners[0].x = g_cosTable[startAngle] * outer;
+  corners[0].y = g_sinTable[startAngle] * outer;
   corners[0].z = 0.0f;
-  corners[1].x = outerEndX;
-  corners[1].y = outerEndY;
+  corners[1].x = g_cosTable[endAngle] * outer;
+  corners[1].y = g_sinTable[endAngle] * outer;
   corners[1].z = 0.0f;
-  corners[2].x = innerStartX;
-  corners[2].y = innerStartY;
+  corners[2].x = g_cosTable[startAngle] * inner;
+  corners[2].y = g_sinTable[startAngle] * inner;
   corners[2].z = 0.0f;
-  corners[3].x = innerEndX;
-  corners[3].y = innerEndY;
+  corners[3].x = g_cosTable[endAngle] * inner;
+  corners[3].y = g_sinTable[endAngle] * inner;
   corners[3].z = 0.0f;
+
+  for (int i = 0; i < 4; ++i) {
+    RenderVertex& vertex = particle->vertices[i];
+    vertex.x = corners[i].x;
+    vertex.y = corners[i].y;
+    vertex.z = corners[i].z;
+  }
 
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
@@ -218,7 +203,9 @@ void CStarEmperorEffect::UpdateRing(CParticle* particle) {
     }
   }
 
-  particle->position = vector3d{this->position[0], this->position[1], this->position[2]};
+  particle->position.x = this->position[0];
+  particle->position.y = this->position[1];
+  particle->position.z = this->position[2];
 }
 
 // OFFSET: 0x0072C830
