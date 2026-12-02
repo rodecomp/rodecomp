@@ -36,20 +36,20 @@ void UIEditCtrl::Synchronize() {
     this->firstVisible = 0;
   }
 
-  const auto measure = [&](const char* text, unsigned bytes) { return this->TextWidth(text, bytes, 0, 12, 0, 0); };
+  const auto textRight = [&](const char* text, unsigned bytes) { return this->TextWidth(text, bytes, 0, 12, 0, 0) + 3; };
 
   if (this->cursor > previousCursor || clamped) {
     int before = 0;
     if (this->firstVisible != 0) {
-      before = measure(this->text.c_str(), static_cast<unsigned>(this->firstVisible));
+      before = this->TextWidth(this->text.c_str(), static_cast<unsigned>(this->firstVisible), 0, 12, 0, 0);
     }
-    const int position = measure(this->text.c_str(), static_cast<unsigned>(this->cursor)) + 3 - before;
+    const int position = textRight(this->text.c_str(), static_cast<unsigned>(this->cursor)) - before;
 
     if (position > this->geometry.width - 7) {
       const char* end = this->text.c_str() + this->text.size();
       const char* next = CharNextExA(static_cast<WORD>(g_textCodePage), this->text.c_str(), 0);
 
-      while (measure(next, 0) + 3 > this->geometry.width - 7 && next < end) {
+      while (textRight(next, 0) > this->geometry.width - 7 && next < end) {
         next = CharNextExA(static_cast<WORD>(g_textCodePage), next, 0);
       }
 
@@ -59,7 +59,7 @@ void UIEditCtrl::Synchronize() {
       );
     }
   } else if (this->cursor < previousCursor) {
-    if (measure(this->text.c_str(), static_cast<unsigned>(this->cursor)) + 3 < this->geometry.width - 7 && this->firstVisible > this->cursor) {
+    if (textRight(this->text.c_str(), static_cast<unsigned>(this->cursor)) < this->geometry.width - 7 && this->firstVisible > this->cursor) {
       this->firstVisible += this->cursor - previousCursor;
     }
 
