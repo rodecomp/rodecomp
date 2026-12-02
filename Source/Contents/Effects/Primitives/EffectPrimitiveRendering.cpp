@@ -7952,9 +7952,11 @@ void CEffectPrim::Render2DPrimitive() {
   g_renderer->SubmitTriangle(this->state.triangles[1], this->state.useRenderFlag[0] ? this->state.renderFlag : 1);
 
   if (this->state.slots[0].life == 'b') {
-    for (const ActiveSkillEffect& effect : g_activeSkillEffects) {
+    for (auto it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end(); ++it) {
+      const ActiveSkillEffect& effect = *it;
       if (effect.id == static_cast<std::uint32_t>(this->state.slots[0].rotStart)) {
-        if ((timeGetTime() < effect.expiration && effect.expiration != 999999 && effect.expiration != 0) ||
+        const std::uint32_t expiration = effect.expiration;
+        if ((timeGetTime() < expiration && expiration != 999999 && expiration != 0) ||
             (g_replayAnimationScaling != 0 && Replay::Instance().elapsed < effect.expiration && effect.expiration != 999999 && effect.expiration != 0)) {
           CooldownState* cdState = g_cooldownOwner->Find(effect.id);
           if (cdState) {
