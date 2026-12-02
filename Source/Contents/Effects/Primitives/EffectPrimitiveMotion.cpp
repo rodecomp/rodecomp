@@ -4740,7 +4740,10 @@ bool CEffectPrim::PrimFieldFireflies() {
           }
           this->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
           this->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
-        } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD) || this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
+        } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD)) {
+          offset.x = static_cast<float>(ClampedRandom(300) - 150);
+          offset.z = static_cast<float>(ClampedRandom(300) - 150);
+        } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_LOW_SLOW_DARK_RED_CLOUD)) {
           offset.x = static_cast<float>(ClampedRandom(300) - 150);
           offset.z = static_cast<float>(ClampedRandom(300) - 150);
         } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
