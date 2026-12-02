@@ -1567,15 +1567,15 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     case MM_SHOW_IMAGE: {
       const std::string text(reinterpret_cast<const char*>(argument1));
-      this->miniMapTooltipId = argument2;
-      this->miniMapTooltipText = text;
+      this->miniMapIllustration.id = argument2;
+      this->miniMapIllustration.text = text;
       if (text.empty() && argument2 == ILLUSTRATION_CLEAR && argument3 == 0) {
-        this->miniMapTooltipId = ILLUSTRATION_MULTI_RESTORE;
+        this->miniMapIllustration.id = ILLUSTRATION_MULTI_RESTORE;
       }
-      LowercaseText(this->miniMapTooltipText);
-      if (this->miniMapTooltipText.find(".bmp") == std::string::npos &&
-          this->miniMapTooltipText.find(".png") == std::string::npos) {
-        this->miniMapTooltipText.append(".bmp", 4);
+      LowercaseText(this->miniMapIllustration.text);
+      if (this->miniMapIllustration.text.find(".bmp") == std::string::npos &&
+          this->miniMapIllustration.text.find(".png") == std::string::npos) {
+        this->miniMapIllustration.text.append(".bmp", 4);
       }
       this->UpdateMiniMapTooltip();
       return 0;
@@ -8067,7 +8067,7 @@ void CGameMode::InitializeState() {
   this->skillId = SKILLID_NONE;
   g_pickInvert = 0;
   this->cardItemIndex = 0;
-  this->miniMapTooltipId = ILLUSTRATION_CLEAR;
+  this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
   this->shownSkillId = -1;
 
   char subKey[512];

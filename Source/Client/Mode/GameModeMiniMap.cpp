@@ -845,19 +845,19 @@ char g_miniMapTooltipText[256];
 // OFFSET: 0x00CD1690
 // FUNCTION: fn_21257
 void CGameMode::RefreshMiniMapTooltips() {
-  if (this->miniMapTooltipId == ILLUSTRATION_CLEAR) {
+  if (this->miniMapIllustration.id == ILLUSTRATION_CLEAR) {
     if (this->miniMapTooltipWindows.size() == 0) {
       return;
     }
 
-    if (this->miniMapTooltipText.size() == 0) {
+    if (this->miniMapIllustration.text.size() == 0) {
       for (auto it = this->miniMapTooltipWindows.begin(), end = this->miniMapTooltipWindows.end(); it != end; ++it) {
         g_windowMgr.CloseWindow(it->first);
       }
       this->miniMapTooltipWindows.clear();
     } else {
       for (auto it = this->miniMapTooltipWindows.begin(), end = this->miniMapTooltipWindows.end(); it != end; ++it) {
-        if (it->second.text == this->miniMapTooltipText) {
+        if (it->second.text == this->miniMapIllustration.text) {
           g_windowMgr.CloseWindow(it->first);
           this->miniMapTooltipWindows.erase(it);
           return;
@@ -867,14 +867,14 @@ void CGameMode::RefreshMiniMapTooltips() {
     return;
   }
 
-  int id = this->miniMapTooltipId;
-  if (id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapTooltipText.c_str()) == 0) {
+  int id = this->miniMapIllustration.id;
+  if (id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapIllustration.text.c_str()) == 0) {
     return;
   }
 
   g_miniMapTooltipId = id;
-  std::sprintf(g_miniMapTooltipText, this->miniMapTooltipText.c_str());
-  if (this->miniMapTooltipText.size() == 0) {
+  std::sprintf(g_miniMapTooltipText, this->miniMapIllustration.text.c_str());
+  if (this->miniMapIllustration.text.size() == 0) {
     return;
   }
 
@@ -883,7 +883,7 @@ void CGameMode::RefreshMiniMapTooltips() {
     if (this->miniMapTooltipWindows.find(static_cast<int>(windowId)) == this->miniMapTooltipWindows.end()) {
       window = g_windowMgr.EnsureWindow(windowId);
       MiniMapTooltip tooltip;
-      tooltip.text = this->miniMapTooltipText;
+      tooltip.text = this->miniMapIllustration.text;
       tooltip.windowId = windowId;
       this->miniMapTooltipWindows.insert(std::make_pair(windowId, tooltip));
       break;
@@ -892,10 +892,10 @@ void CGameMode::RefreshMiniMapTooltips() {
 
   int x;
   int y = 0;
-  switch (this->miniMapTooltipId) {
+  switch (this->miniMapIllustration.id) {
     case ILLUSTRATION_MULTI_CENTER:
       g_windowMgr.CycleWindowVisibilityTwice();
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       window->SendMsg(nullptr, UM_SETINFO, ILLUSTRATION_MULTI_CENTER, 0, 0, 0);
       x = g_renderer->viewport.centerX - window->geometry.width / 2;
       y = g_renderer->viewport.centerY - window->geometry.height / 2;
@@ -904,22 +904,22 @@ void CGameMode::RefreshMiniMapTooltips() {
     case ILLUSTRATION_MULTI_RESTORE:
       g_windowMgr.RestoreHiddenWindows();
       this->miniMapTooltipWindows.clear();
-      this->miniMapTooltipId = ILLUSTRATION_CLEAR;
+      this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
     default:
       x = 160;
       break;
     case ILLUSTRATION_MULTI_BOTTOM_LEFT:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       x = 0;
       y = g_renderer->viewport.height - window->geometry.height;
       break;
     case ILLUSTRATION_MULTI_BOTTOM_CENTER:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       x = g_renderer->viewport.centerX - window->geometry.width / 2;
       y = g_renderer->viewport.height - window->geometry.height;
       break;
     case ILLUSTRATION_MULTI_BOTTOM_RIGHT:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       x = g_renderer->viewport.width - window->geometry.width;
       y = g_renderer->viewport.height - window->geometry.height;
       break;
@@ -931,10 +931,10 @@ void CGameMode::RefreshMiniMapTooltips() {
 // OFFSET: 0x00CD0B30
 // FUNCTION: fn_21254
 void CGameMode::UpdateMiniMapTooltip() {
-  int id = this->miniMapTooltipId;
+  int id = this->miniMapIllustration.id;
   if (id > ILLUSTRATION_MULTI_CENTER - 1) {
     this->RefreshMiniMapTooltips();
-    id = this->miniMapTooltipId;
+    id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
     }
@@ -943,56 +943,56 @@ void CGameMode::UpdateMiniMapTooltip() {
 
   if (id == ILLUSTRATION_CLEAR) {
     this->RefreshMiniMapTooltips();
-    id = this->miniMapTooltipId;
+    id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
     }
     return;
   }
 
-  if (this->miniMapTooltipText.size() != 0) {
+  if (this->miniMapIllustration.text.size() != 0) {
     UIWindow* window = g_windowMgr.illustWnd;
     if (window == nullptr) {
       window = g_windowMgr.EnsureWindow(WID_ILLUSTWND);
-      g_miniMapTooltipId = this->miniMapTooltipId;
-      std::sprintf(g_miniMapTooltipText, this->miniMapTooltipText.c_str());
+      g_miniMapTooltipId = this->miniMapIllustration.id;
+      std::sprintf(g_miniMapTooltipText, this->miniMapIllustration.text.c_str());
     } else {
-      if (id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapTooltipText.c_str()) == 0) {
+      if (id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapIllustration.text.c_str()) == 0) {
         return;
       }
       g_miniMapTooltipId = id;
-      std::sprintf(g_miniMapTooltipText, this->miniMapTooltipText.c_str());
+      std::sprintf(g_miniMapTooltipText, this->miniMapIllustration.text.c_str());
     }
 
     int x = 160;
     int y = 0;
     window->SendMsg(nullptr, UM_SETINFO, ILLUSTRATION_CLEAR, 0, 0, 0);
 
-    switch (this->miniMapTooltipId) {
+    switch (this->miniMapIllustration.id) {
     case ILLUSTRATION_BOTTOM_LEFT_INSET:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       x = 200;
       y = g_renderer->viewport.height - window->geometry.height;
       break;
     case ILLUSTRATION_BOTTOM_CENTER:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       x = g_renderer->viewport.centerX;
       y = g_renderer->viewport.height - window->geometry.height;
       break;
     case ILLUSTRATION_BOTTOM_RIGHT_INSET:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       x = g_renderer->viewport.width - 200;
       y = g_renderer->viewport.height - window->geometry.height;
       break;
     case ILLUSTRATION_CENTER_TITLED:
       window->SendMsg(nullptr, UM_SETINFO, ILLUSTRATION_INFO_ENABLE_TITLE, 0, 0, 0);
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       window->SendMsg(nullptr, UM_SETINFO, ILLUSTRATION_CENTER_TITLED, 0, 0, 0);
       x = g_renderer->viewport.centerX;
       y = g_renderer->viewport.centerY - window->geometry.height / 2;
       break;
     case ILLUSTRATION_CENTER_CLOSABLE:
-      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapTooltipText.c_str()), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_BITMAP, reinterpret_cast<std::intptr_t>(this->miniMapIllustration.text.c_str()), 0, 0, 0);
       window->SendMsg(nullptr, UM_SETINFO, ILLUSTRATION_CENTER_CLOSABLE, 0, 0, 0);
       x = g_renderer->viewport.centerX;
       y = g_renderer->viewport.centerY - window->geometry.height / 2;

@@ -24484,8 +24484,8 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_CLOSE_DIALOG2:
       this->ReceiveNpcDialogEnd(g_gameModePacketBuffer);
-      this->miniMapTooltipId = ILLUSTRATION_CLEAR;
-      this->miniMapTooltipText.assign("", 0);
+      this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
+      this->miniMapIllustration.text.assign("", 0);
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
       g_windowMgr.RestoreHiddenWindows();
       this->miniMapTooltipWindows.clear();

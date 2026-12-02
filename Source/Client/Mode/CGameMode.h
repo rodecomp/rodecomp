@@ -108,6 +108,11 @@ struct MiniMapTooltip {
   /* 0018 */ int windowId;
 };
 
+struct MiniMapIllustration {
+  /* 0000 */ int id;
+  /* 0004 */ std::string text;
+};
+
 struct MinimapMarker {
   /* 0000 */ std::int16_t x;
   /* 0002 */ std::int16_t y;
@@ -208,8 +213,7 @@ public:
   /* 0410 */ int skillAttackRange;
   /* 0414 */ int skillUseLevel;
   /* 0418 */ unsigned char ignoreSkillInterval;
-  /* 041C */ int miniMapTooltipId;
-  /* 0420 */ std::string miniMapTooltipText;
+  /* 041C */ MiniMapIllustration miniMapIllustration;
   /* 0438 */ std::string lastChat;
   /* 0450 */ int sameChatRepeatCount;
   /* 0454 */ int serverTimeSyncCount;
