@@ -152,6 +152,9 @@ struct TreeTempNodeAllocDtor {
 template __declspec(noinline) std::_Tree_temp_node_alloc<AllocTreeNodeStringInt>::~_Tree_temp_node_alloc();
 
 // OFFSET: 0x00519A50
+// FUNCTION: fn_47700
+TreeTempNodeAllocDtor::~TreeTempNodeAllocDtor() {
+}
 
 struct TreeTempNodeDtor {
   /* 0000 */ std::_Tree_temp_node<AllocTreeNodeStringInt> m_node;
@@ -161,4 +164,7 @@ struct TreeTempNodeDtor {
 template __declspec(noinline) std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node();
 
 // OFFSET: 0x00519440
+// FUNCTION: fn_47701
+TreeTempNodeDtor::~TreeTempNodeDtor() {
+}
 
