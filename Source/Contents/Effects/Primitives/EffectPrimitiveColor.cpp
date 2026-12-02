@@ -24,6 +24,8 @@ static __forceinline void LimitAlpha(CEffectPrim& primitive) {
 // OFFSET: 0x00BC5E00
 // FUNCTION: fn_19849
 void CEffectPrim::ProcessAlpha() {
+  std::uint32_t pattern;
+
   if (this->state.alphaCycle != 0) {
     int index = this->state.colorCycleIndex;
 
@@ -39,6 +41,7 @@ void CEffectPrim::ProcessAlpha() {
     }
 
     LimitAlpha(*this);
+    pattern = this->state.pattern;
   } else {
     if (this->state.alphaSpeedCycle != 0) {
       int index = this->state.colorCycleIndex;
@@ -55,10 +58,11 @@ void CEffectPrim::ProcessAlpha() {
     }
 
     LimitAlpha(*this);
+    pattern = this->state.pattern;
   }
 
   if (this->state.stateCnt == this->state.fadeOutCnt) {
-    this->state.pattern &= ~0x80u;
+    this->state.pattern = pattern & ~0x80u;
     this->state.alphaSpeed = -(this->state.alpha / static_cast<float>(this->state.duration - this->state.stateCnt)) * this->state.alphaDelta;
   }
 
