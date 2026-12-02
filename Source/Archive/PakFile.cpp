@@ -647,8 +647,7 @@ namespace myGPack {
         return false;
       }
 
-      ++copied;
-      notifier->Notify(copied, total);
+      notifier->Notify(++copied, total);
     }
 
     this->m_entries.insert(this->m_entries.end(), this->m_added.begin(), this->m_added.end());
@@ -658,8 +657,8 @@ namespace myGPack {
     table.reserve(this->m_entries.size() * 101);
 
     for (const PakEntry& entry : this->m_entries) {
-      const char* name = entry.name.m_name;
-      table.insert(table.end(), name, name + std::strlen(name) + 1);
+      const auto* name = reinterpret_cast<const std::uint8_t*>(entry.name.m_name);
+      table.insert(table.end(), name, name + std::strlen(entry.name.m_name) + 1);
 
       PakEntryRecord record;
       record.alignedSize = entry.alignedSize;
