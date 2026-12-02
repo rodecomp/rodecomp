@@ -108,3 +108,4 @@ template __declspec(noinline) std::string fmt::format<unsigned int&, int>(fmt::f
 // OFFSET: 0x006962D0
 // FUNCTION: fn_47477
 template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr();
+template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
