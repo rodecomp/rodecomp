@@ -328,7 +328,10 @@ void UINewSkillListWnd::DrawSkillList() {
       const bool usesLevel = CSkillInfo::UsesLevel(static_cast<int>(it->id));
       if (level != 0) {
         std::sprintf(text, g_serviceType == ServiceBrazil ? "Nv :" : "Lv :");
-        const int labelX = this->m_locked != 0 || !usesLevel ? textX + 1 : textX + 12;
+        int labelX = textX + 12;
+        if (this->m_locked != 0 || !usesLevel) {
+          labelX = textX + 1;
+        }
         this->DrawTextAt(labelX, textY, text, 0, 0, 12, (shade << 8 | shade) << 8 | shade, 0, 0);
 
         int levelX;
