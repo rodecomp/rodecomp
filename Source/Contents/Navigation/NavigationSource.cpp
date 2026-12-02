@@ -875,11 +875,12 @@ int CNavigationManager::RouteFromPlayer() {
     }
 
     this->drawRoute = false;
-    if (this->nodes[0]->GetType() != NAVIGATION_OBJECT_SCROLL) {
+    if (this->nodes[0]->GetType() == NAVIGATION_OBJECT_SCROLL) {
+      this->selectedNode = 0;
+      this->SelectTarget(0);
+    } else {
       return result;
     }
-    this->selectedNode = 0;
-    this->SelectTarget(0);
   }
 
 selected:
