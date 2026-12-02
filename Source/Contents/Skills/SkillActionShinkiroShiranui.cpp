@@ -20,6 +20,7 @@
 #include "Utility/Text/FormatString.h"
 
 #include <algorithm>
+#include <array>
 #include <cstdlib>
 #include <random>
 #include <string>
@@ -31,6 +32,19 @@ struct ShuffledSequence {
   std::vector<int> operator()(int count) const;
 };
 
+}
+
+struct SkillEffectNameArray {
+  /* 0000 */ std::array<std::string, 4> values;
+
+  ~SkillEffectNameArray();
+};
+
+template __declspec(noinline) std::array<std::string, 4>::~array();
+
+// OFFSET: 0x00796EA0
+// FUNCTION: fn_47692
+SkillEffectNameArray::~SkillEffectNameArray() {
 }
 
 class CSkillAction_SS_REIKETSUHOU : public CSkillAction {
