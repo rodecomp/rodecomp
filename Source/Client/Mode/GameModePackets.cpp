@@ -4856,6 +4856,7 @@ void CGameMode::Zc_Spirits2(const unsigned char* data) {
 // OFFSET: 0x00D7A920
 // FUNCTION: fn_22192
 void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
+  volatile std::int16_t& countRef = count;
   if (!aid) {
     return;
   }
@@ -4872,7 +4873,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_DRAGON_KNIGHT_CHICKEN:
     break;
   case JT_ABYSS_CHASER:
-    if (0 == count) {
+    if (0 == countRef) {
       g_effectMgr->Retire(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT);
       return;
     }
@@ -4880,13 +4881,13 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_GUNSLINGER:
   case JT_GUNSLINGER_B:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI3, 0, 0, 0, 0, 0);
-    if (count == 0) {
+    if (countRef == 0) {
       return;
     }
     break;
   case JT_MONK_B:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI2, 0, 0, 0, 0, 0);
-    if (count == 0) {
+    if (countRef == 0) {
       return;
     }
     break;
@@ -4894,13 +4895,13 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_REBELLION_B:
   case JT_NIGHT_WATCH:
     g_effectMgr->Retire(actor->render.accountId, EF_RL_B_TRAP);
-    if (count == 0) {
+    if (countRef == 0) {
       return;
     }
     break;
   default:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI, 0, 0, 0, 0, 0);
-    if (count == 0) {
+    if (countRef == 0) {
       return;
     }
     break;
@@ -4936,7 +4937,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     if (!coins) {
       return;
     }
-    static_cast<CRichsCoinEffect*>(coins)->coinCount = count;
+    static_cast<CRichsCoinEffect*>(coins)->coinCount = countRef;
     coins->Open();
     return;
   }
@@ -4949,12 +4950,12 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
       return;
     }
     const int current = static_cast<int>(weapons->emitters.size());
-    if (current < count) {
-      for (int remaining = count - current; remaining != 0; --remaining) {
+    if (current < countRef) {
+      for (int remaining = countRef - current; remaining != 0; --remaining) {
         weapons->AddWeapon();
       }
-    } else if (current > count) {
-      for (int remaining = current - count; remaining != 0; --remaining) {
+    } else if (current > countRef) {
+      for (int remaining = current - countRef; remaining != 0; --remaining) {
         weapons->Shoot(5202);
       }
     }
@@ -4966,11 +4967,11 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
       abyss = g_effectMgr->Spawn(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     }
     if (abyss) {
-      static_cast<CFromTheAbyssEffect*>(abyss)->SetLevel(count);
+      static_cast<CFromTheAbyssEffect*>(abyss)->SetLevel(countRef);
     }
     auto it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) { return effect.id == EFST_ABYSSFORCEWEAPON; });
     if (it != g_activeSkillEffects.end()) {
-      it->value1 = count;
+      it->value1 = countRef;
     }
     return;
   }
@@ -4984,7 +4985,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     case EF_CHOOKGI:
     case EF_CHOOKGI2:
     case EF_CHOOKGI3: {
-      vector3d value{static_cast<float>(count), 0.0f, 0.0f};
+      vector3d value{static_cast<float>(countRef), 0.0f, 0.0f};
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&value), 0, 0, 0, 0);
       break;
     }
