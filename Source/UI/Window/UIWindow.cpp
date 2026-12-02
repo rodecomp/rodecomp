@@ -2027,34 +2027,35 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
         break;
       }
       ++step;
-      const char* next = g_serverLanguage->NextChar(current, static_cast<int>(end - current));
-      const int length = static_cast<int>(next - current);
+      const char* glyphStart = current;
+      current = g_serverLanguage->NextChar(glyphStart, static_cast<int>(end - glyphStart));
+      const int length = static_cast<int>(current - glyphStart);
 
-      extent = (extent + this->TextWidth(current, length, 0, 12, 0, 0));
+      extent = (extent + this->TextWidth(glyphStart, length, 0, 12, 0, 0));
       count = (count + length);
 
-      if (length == 1 && (*current == '\r' || *current == '\n')) {
+      if (length == 1 && (*glyphStart == '\r' || *glyphStart == '\n')) {
         this->TextWidth("\n", 1, 0, 12, 0, 0);
         newline = true;
 
-        if (current + 1 < end && current[1] == '\n') {
+        if (glyphStart + 1 < end && glyphStart[1] == '\n') {
           ++count;
         }
 
         break;
       }
 
-      if (*current == '^') {
-        const unsigned char blue = static_cast<unsigned char>(g_hexDigits[current[5]] * 16 + g_hexDigits[current[6]]);
-        const unsigned char green = static_cast<unsigned char>(g_hexDigits[current[3]] * 16 + g_hexDigits[current[4]]);
-        const unsigned char red = static_cast<unsigned char>(g_hexDigits[current[1]] * 16 + g_hexDigits[current[2]]);
+      if (*glyphStart == '^') {
+        const unsigned char blue = static_cast<unsigned char>(g_hexDigits[glyphStart[5]] * 16 + g_hexDigits[glyphStart[6]]);
+        const unsigned char green = static_cast<unsigned char>(g_hexDigits[glyphStart[3]] * 16 + g_hexDigits[glyphStart[4]]);
+        const unsigned char red = static_cast<unsigned char>(g_hexDigits[glyphStart[1]] * 16 + g_hexDigits[glyphStart[2]]);
         const std::uint32_t color = (((blue << 8) | green) << 8) | red;
 
         if (color != 0) {
           extent = (extent - this->TextWidth("^000000", 7, 0, 12, 0, 0));
         } else {
           char* code = new char[8];
-          std::memcpy(code, current, 7);
+          std::memcpy(code, glyphStart, 7);
           code[7] = '\0';
 
           if (std::strcmp(code, "^000000") == 0) {
@@ -2065,13 +2066,13 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
         }
       }
 
-      if (*current == '[') {
-        const auto* close = _mbsstr(reinterpret_cast<const unsigned char*>(current), reinterpret_cast<const unsigned char*>("]"));
+      if (*glyphStart == '[') {
+        const auto* close = _mbsstr(reinterpret_cast<const unsigned char*>(glyphStart), reinterpret_cast<const unsigned char*>("]"));
 
         if (close) {
-          const int bracketBytes = static_cast<int>(reinterpret_cast<const char*>(close) - current) + 1;
-          const int bracketWidth = this->TextWidth(current, bracketBytes, 0, 12, 0, 0);
-          const int characterWidth = this->TextWidth(current, length, 0, 12, 0, 0);
+          const int bracketBytes = static_cast<int>(reinterpret_cast<const char*>(close) - glyphStart) + 1;
+          const int bracketWidth = this->TextWidth(glyphStart, bracketBytes, 0, 12, 0, 0);
+          const int characterWidth = this->TextWidth(glyphStart, length, 0, 12, 0, 0);
 
           if (((extent + bracketWidth) - characterWidth) > width && bracketWidth <= width) {
             count = previous;
@@ -2084,8 +2085,6 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
         count = previous;
         break;
       }
-
-      current = next;
     }
 
     if (count <= 0) {
