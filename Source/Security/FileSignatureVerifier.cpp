@@ -87,8 +87,8 @@ bool FileSignatureVerifier::VerifyBuffer(const WCHAR* fileName, const BYTE* data
     const DWORD blockSize = footer.signatureSize + footer.fileNameSize + sizeof(footer);
     contentSize = dataSize - blockSize;
     hasSignature = true;
-    fileNameSize = footer.fileNameSize;
     signatureBlockSize = blockSize;
+    fileNameSize = footer.fileNameSize;
   } else {
     footer = FileSignatureFooter();
     hasSignature = false;
@@ -117,7 +117,7 @@ bool FileSignatureVerifier::VerifyBuffer(const WCHAR* fileName, const BYTE* data
     error = 7;
     return false;
   }
-  std::memcpy(signature, data + contentSize + fileNameSize, signatureSize);
+  std::memcpy(signature, data + fileNameSize + contentSize, signatureSize);
   if (provider == 0 && !CryptAcquireContextW(&provider, NULL, aMicrosoftBaseC, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT)) {
     error = 8;
     return false;
@@ -150,7 +150,7 @@ bool FileSignatureVerifier::VerifyBuffer(const WCHAR* fileName, const BYTE* data
     error = 10;
     return false;
   }
-  if (!CryptHashData(hash, data, contentSize + fileNameSize, 0)) {
+  if (!CryptHashData(hash, data, fileNameSize + contentSize, 0)) {
     error = 11;
     return false;
   }
