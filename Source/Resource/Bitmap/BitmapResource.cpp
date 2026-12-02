@@ -201,7 +201,6 @@ bool CGifRes::Load(const char* name) {
 // OFFSET: 0x00749B60
 // FUNCTION: fn_07854
 bool CGifRes::Decode(const char* name, const void* data, int bytes, bool iconOnly) {
-  CGifRes* volatile self = this;
   // STRING: st_03266
   if (std::memcmp(data, "GIF", 3) == 0) {
     return this->DecodeGif(data, bytes, iconOnly);
@@ -213,19 +212,19 @@ bool CGifRes::Decode(const char* name, const void* data, int bytes, bool iconOnl
   }
 
   if (lstrcmpiA(extension, ".bmp") == 0) {
-    return self->DecodeBitmap(data, bytes, iconOnly);
+    return this->DecodeBitmap(data, bytes, iconOnly);
   }
 
   if (lstrcmpiA(extension, ".tga") == 0) {
-    return self->DecodeTga(data, bytes);
+    return this->DecodeTga(data, bytes);
   }
 
   if (lstrcmpiA(extension, ".jpg") == 0) {
-    return self->DecodeJpeg(data, bytes);
+    return this->DecodeJpeg(data, bytes);
   }
 
   if (lstrcmpiA(extension, ".png") == 0) {
-    return self->DecodePng(data, bytes, name);
+    return this->DecodePng(data, bytes, name);
   }
 
   ShowErrorDialog("Unsupport fileformat!", 0);
