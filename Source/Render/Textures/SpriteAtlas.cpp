@@ -7,6 +7,7 @@
 #include "Resource/ResourceMgr.h"
 
 #include <bit>
+#include <utility>
 #include <windows.h>
 #include <timeapi.h>
 
@@ -47,6 +48,29 @@ namespace {
 
     return 4;
   }
+}
+
+struct SpriteAtlasKeyDtor {
+  /* 0000 */ const SpriteRleImage* image;
+  /* 0004 */ const std::uint32_t* palette;
+  bool operator==(const SpriteAtlasKeyDtor&) const = default;
+};
+
+struct SpriteAtlasHashDtor {
+  std::size_t operator()(const SpriteAtlasKeyDtor& key) const;
+};
+
+struct SpriteAtlasLookupDtor {
+  /* 0000 */ std::unordered_map<SpriteAtlasKeyDtor, SpriteAtlasRecord*, SpriteAtlasHashDtor> m_lookup;
+
+  ~SpriteAtlasLookupDtor();
+};
+
+template __declspec(noinline) std::unordered_map<SpriteAtlasKeyDtor, SpriteAtlasRecord*, SpriteAtlasHashDtor>::~unordered_map();
+
+// OFFSET: 0x00561CD0
+// FUNCTION: fn_47690
+SpriteAtlasLookupDtor::~SpriteAtlasLookupDtor() {
 }
 
 // OFFSET: 0x0056F280
