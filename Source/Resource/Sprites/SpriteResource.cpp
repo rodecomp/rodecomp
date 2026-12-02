@@ -75,6 +75,7 @@ bool CSprRes::Load(const char* name) {
 
   std::uint16_t trueColorCount;
   std::uint16_t dimensions[2];
+  std::uint16_t encodedBytes;
 
   if (header.version >= 0x0200) {
     file.Read(&trueColorCount, sizeof(trueColorCount));
@@ -88,7 +89,6 @@ bool CSprRes::Load(const char* name) {
     image->height = static_cast<std::int16_t>(dimensions[1]);
     image->doubleWidth = 0;
     image->doubleHeight = 0;
-    std::uint16_t encodedBytes;
     int value;
 
     if (g_spriteHalfWidth == 0 && g_spriteHalfHeight == 0) {
