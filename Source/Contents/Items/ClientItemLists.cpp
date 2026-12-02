@@ -755,9 +755,9 @@ __declspec(noinline) EquipSlots EquipSlotDecoder::Decode(int mask) const {
   int remaining = mask;
   std::vector<int> slots;
 
-  for (mask = 0; mask < 10; ++mask) {
+  for (int index = 0; index < 10; ++index) {
     if (remaining & 1) {
-      slots.push_back(mask);
+      slots.push_back(index);
     }
     remaining >>= 1;
   }
