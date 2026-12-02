@@ -51,10 +51,10 @@ public:
   /* 0002 */ unsigned char lightning;
   /* 0004 */ std::vector<std::pair<std::string, std::string>> mapWeathers;
   /* 0010 */ void* actor;
-  /* 0014 */ float color[3];
-  /* 0020 */ float targetColor[3];
-  /* 002C */ float fog[3];
-  /* 0038 */ float lightColor[3];
+  /* 0014 */ float color[3] = {0.0f};
+  /* 0020 */ float targetColor[3] = {0.0f, 0.0f, 0.0f};
+  /* 002C */ float fog[3] = {0.0f};
+  /* 0038 */ float lightColor[3] = {0.0f};
   /* 0044 */ CRagEffect* effect;
   /* 0048 */ unsigned char padding_0048[0x10];
   /* 0058 */ int counter;
