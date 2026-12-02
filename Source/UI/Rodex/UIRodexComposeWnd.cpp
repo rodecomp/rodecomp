@@ -349,7 +349,7 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       if (this->m_recipientEdit->Length() != 0 && this->m_recipientEdit->Length() < 24) {
         if (GetNavigationLinkParser()->HasLink(this->m_recipientEdit->Text())) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0x64FFFF, 0, 0, 0);
-          return 0;
+          break;
         }
 
         RodexCheckRecipientPacket packet;
@@ -362,7 +362,7 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           packet.known = g_session.IsKnownName(packet.name);
         }
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        return 0;
+        break;
       }
 
       if (this->m_recipientEdit->Length() >= 24) {
@@ -370,38 +370,38 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       }
       if (GetNavigationLinkParser()->HasLink(this->m_recipientEdit->Text())) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0x64FFFF, 0, 0, 0);
-        return 0;
+        break;
       }
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INVALID_MAIL_RECIEVER_INFO)), 0x64FFFF, 0, 0, 0);
-      return 0;
+      break;
     case ID_SEND: {
       if (this->m_recipientEdit->Length() == 0 && this->m_confirmedRecipientEdit->Length() == 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INVALID_MAIL_RECIEVER_INFO)), 0x64FFFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->m_titleEdit->Length() < 4 || this->m_titleEdit->Length() >= 51) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INVALID_MAIL_TITLE_INFO)), 0x64FFFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->m_contents->Length() >= 1001) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INVALID_MAIL_CONTENTS_INFO)), 0x64FFFF, 0, 0, 0);
-        return 0;
+        break;
       }
 
       const std::int64_t zeny = this->GetZeny();
       if (zeny > 0) {
         if (zeny > g_session.m_zeny) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_SEND_MAIL_ZENY)), 0x64FFFF, 0, 0, 0);
-          return 0;
+          break;
         }
         if (zeny + this->m_tax > g_session.m_zeny) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_SEND_MAIL_ITEMS)), 0x64FFFF, 0, 0, 0);
-          return 0;
+          break;
         }
       }
       if (this->m_tax > 0 && this->m_tax > g_session.m_zeny) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_SEND_MAIL_ITEMS)), 0x64FFFF, 0, 0, 0);
-        return 0;
+        break;
       }
 
       if (this->m_recipientIdText->GetText().length() > 0) {
@@ -410,7 +410,7 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           this->m_contents->SetText("");
           body.clear();
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
 
         if (this->m_contents->links.size() != 0) {
@@ -430,25 +430,25 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         mail.body = body;
         mail.zeny = static_cast<int>(zeny);
         g_modeMgr.GetGameMode()->SendMsg(MM_SEND_MAIL, reinterpret_cast<int>(&mail), 0, 0, 0);
-        return 0;
+        break;
       }
 
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INVALID_CCODE_INFO)), 0x64FFFF, 0, 0, 0);
-      return 0;
+      break;
     }
     }
-    return 0;
+    break;
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
     g_modeMgr.GetGameMode()->SendMsg(MM_ADD_MAIL_ITEM, mode->drag.id, mode->drag.quantity, 0, 0);
     g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-    return 0;
+    break;
   }
   case UM_DECITEM: {
     CGameMode* mode = g_modeMgr.GetGameMode();
     g_modeMgr.GetGameMode()->SendMsg(MM_REMOVE_RODEX_ITEM, mode->drag.id, mode->drag.quantity, 0, 0);
     g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-    return 0;
+    break;
   }
   case UM_REFRESHITEM:
     this->m_items.clear();
@@ -459,7 +459,7 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       }
     }
     this->Invalidate();
-    return 0;
+    break;
   case UM_TEXT_LBTN_UP:
     if (argument3 > 0) {
       UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
@@ -467,10 +467,11 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         window->SendMsg(nullptr, UM_ITEMEXPLANATION, argument3, 0, 0, 0);
       }
     }
-    return 0;
+    break;
   default:
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
+  return 0;
 }
 
 // OFFSET: 0x00800530
