@@ -124,7 +124,6 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
 // FUNCTION: fn_20989
 CGameObject::CGameObject() : identity(++s_nextIdentity) {
 }
-
 // OFFSET: 0x00CA8730
 // FUNCTION: fn_20991
 CRenderObject::CRenderObject() {
@@ -145,7 +144,6 @@ CGameObjectIDGenerator::~CGameObjectIDGenerator() {
 // OFFSET: 0x00CA8EE0
 // FUNCTION: fn_20997
 CInstantVar::~CInstantVar() = default;
-
 // OFFSET: 0x00CA8F90
 // FUNCTION: fn_20998
 __declspec(noinline) CRenderObject::~CRenderObject() {
