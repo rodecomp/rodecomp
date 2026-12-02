@@ -139,8 +139,6 @@ struct ColoredTextSegment {
   std::vector<unsigned char> text;
 };
 
-template __declspec(noinline) void std::allocator<ColoredTextSegment>::deallocate(ColoredTextSegment* const, const std::size_t);
-
 // OFFSET: 0x00A850E0
 // FUNCTION: fn_45733
 void UIWindow::DrawRightColoredText(

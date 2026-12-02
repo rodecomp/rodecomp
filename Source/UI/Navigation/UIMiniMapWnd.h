@@ -13,6 +13,13 @@ class UIHeadsprButton;
 struct MiniMapWndInfo;
 
 struct MiniMapMark {
+  // INLINED
+  MiniMapMark& operator=(const MiniMapMark& other) {
+    this->x = other.x;
+    this->y = other.y;
+    return *this;
+  }
+
   /* 0000 */ int x;
   /* 0004 */ int y;
 };
