@@ -140,6 +140,9 @@ struct AllocConstructPtrDtor {
 template __declspec(noinline) std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr();
 
 // OFFSET: 0x00518BB0
+// FUNCTION: fn_47699
+AllocConstructPtrDtor::~AllocConstructPtrDtor() {
+}
 
 struct TreeTempNodeAllocDtor {
   /* 0000 */ std::_Tree_temp_node_alloc<AllocTreeNodeStringInt> m_node;
