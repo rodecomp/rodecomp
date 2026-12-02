@@ -1170,7 +1170,6 @@ void CPc::ApplyLayerEffects(
       factor = g_session.GetSkillFactor(this->GetEffectiveJob(-1)) * factor * (static_cast<float>(step) * 0.01f + 1.0f);
       const float shift =
         g_renderer->UiScaleX() * (static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) * this->render.scale) * factor;
-      const int boxTop = box->top;
       const float top = static_cast<float>(static_cast<double>(cell->y + offsetY) * factor * cell->scaleY * scale + screenY);
       const float bottom = static_cast<float>(
         static_cast<double>((static_cast<short>(image->doubleHeight) + 1) * image->height + cell->y + offsetY) * factor * cell->scaleY *
@@ -1180,14 +1179,15 @@ void CPc::ApplyLayerEffects(
 
       double left;
       double right;
+      const int boxTop = box->top;
       if ((cell->mirrored & 1) != 0) {
         right = static_cast<double>(offsetX + cell->x) * factor * cell->scaleX;
         left = static_cast<double>((static_cast<short>(image->doubleWidth) + 1) * image->width + cell->x + offsetX) * factor * cell->scaleX;
-        if (boxTop >= g_renderer->viewport.height || boxTop <= 0 || g_renderer->viewport.width <= box->right || box->left <= 0) {
+        if (boxTop >= g_renderer->viewport.height || boxTop <= 0 || box->right >= g_renderer->viewport.width || box->left <= 0) {
           continue;
         }
       } else {
-        if (boxTop >= g_renderer->viewport.height || box->bottom <= 0 || g_renderer->viewport.width <= box->left || box->right <= 0) {
+        if (boxTop >= g_renderer->viewport.height || box->bottom <= 0 || box->left >= g_renderer->viewport.width || box->right <= 0) {
           continue;
         }
         left = static_cast<double>(cell->x + offsetX) * factor * cell->scaleX;
