@@ -10,6 +10,9 @@ float g_effectHoverUpperY = -0.5f;
 // GLOBAL: gl_26019
 float g_effectHoverAlphaScale = -100.0f;
 
+// GLOBAL: gl_26164
+float g_standingPanelHalfWidthNegative = -0.47f;
+
 // OFFSET: 0x00BF4630
 // FUNCTION: fn_19995
 void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
@@ -187,9 +190,9 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     vec1.x = cs * dist * 0.47f - sn * g_heightSpeedSign;
     vec1.y = dist * -0.0f;
     vec1.z = sn * dist * 0.47f + cs * g_heightSpeedSign;
-    vec2.x = cs * dist * -0.47f - sn * g_heightSpeedSign;
+    vec2.x = cs * dist * g_standingPanelHalfWidthNegative - sn * g_heightSpeedSign;
     vec2.y = vec1.y;
-    vec2.z = sn * dist * -0.47f + cs * g_heightSpeedSign;
+    vec2.z = sn * dist * g_standingPanelHalfWidthNegative + cs * g_heightSpeedSign;
     vec3.x = vec2.x;
     vec3.y = dist * -0.6f;
     vec3.z = vec2.z;
