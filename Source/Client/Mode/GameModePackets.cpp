@@ -21993,7 +21993,7 @@ struct PACKET_ZC_USE_SKILL {
   /* 0004 */ std::int16_t level;
   /* 0006 */ std::uint32_t targetId;
   /* 000A */ std::uint32_t sourceId;
-  /* 000E */ unsigned char result;
+  /* 000E */ bool result;
 };
 
 struct PACKET_ZC_WARPLIST {
@@ -22575,7 +22575,7 @@ struct PACKET_ZC_OPEN_UI_ASSISTANT_BUYING {
 struct PACKET_ZC_CONFIG_NOTIFY2 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char type;
-  /* 0003 */ unsigned char flag;
+  /* 0003 */ bool flag;
 };
 
 struct PACKET_ZC_ACK_RANDOM_UPGRADE_ITEM {
@@ -22597,7 +22597,7 @@ struct PACKET_ZC_SET_CLAIRVOYANCE {
 struct PACKET_ZC_SPLIT_SEND_ITEMLIST_RESULT {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char type;
-  /* 0003 */ unsigned char result;
+  /* 0003 */ bool result;
 };
 
 struct PACKET_ZC_CHANGE_AGIT_OWNER {
@@ -22788,14 +22788,14 @@ struct PACKET_ZC_OPEN_UI_ASSISTANT_VENDING {
 struct PACKET_ZC_CONFIG_NOTIFY3 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char type;
-  /* 0003 */ unsigned char flag;
-  /* 0004 */ unsigned char value;
+  /* 0003 */ bool flag;
+  /* 0004 */ bool value;
 };
 
 struct PACKET_ZC_REPUTE_INFO {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::int16_t length;
-  /* 0004 */ unsigned char success;
+  /* 0004 */ bool success;
 };
 
 struct PACKET_ZC_ADVANCED_STATUS_CHANGE_ACK {
@@ -22818,7 +22818,7 @@ struct PACKET_ZC_BROADCAST_ITEMREFINING_RESULT {
   /* 0002 */ char name[24];
   /* 001A */ int itemId;
   /* 001E */ unsigned char refine;
-  /* 001F */ unsigned char result;
+  /* 001F */ bool result;
 };
 
 struct PACKET_ZC_RODEX_BLOCK_RECEIVE {
@@ -22860,9 +22860,9 @@ struct PACKET_ZC_RUNE_REWARD_RESULT {
 struct PACKET_ZC_CONFIG_NOTIFY4 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char type;
-  /* 0003 */ unsigned char flag;
-  /* 0004 */ unsigned char value;
-  /* 0005 */ unsigned char option;
+  /* 0003 */ bool flag;
+  /* 0004 */ bool value;
+  /* 0005 */ bool option;
 };
 
 struct PACKET_ZC_USE_SKILL2 {
@@ -22871,7 +22871,7 @@ struct PACKET_ZC_USE_SKILL2 {
   /* 0004 */ int level;
   /* 0008 */ std::uint32_t targetId;
   /* 000C */ std::uint32_t sourceId;
-  /* 0010 */ unsigned char result;
+  /* 0010 */ bool result;
 };
 
 struct PACKET_ZC_ACH_LIST {
@@ -22913,9 +22913,9 @@ struct PACKET_ZC_BROADCAST_ITEMREFINING_RESULT2 {
 struct PACKET_ZC_CONFIG_NOTIFY5 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char type;
-  /* 0003 */ unsigned char flag;
-  /* 0004 */ unsigned char value;
-  /* 0005 */ unsigned char option;
+  /* 0003 */ bool flag;
+  /* 0004 */ bool value;
+  /* 0005 */ bool option;
   /* 0006 */ int remaining;
 };
 
