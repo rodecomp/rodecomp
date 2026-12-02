@@ -136,7 +136,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->background->Move(0, 0);
   {
     CUIStaticImage* background = this->background;
-    background->SetImage(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\AdventureGuide\\bg_guide.bmp", 0xB3CF9BEB7963DB89ULL)));
+    background->SetImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\bg_guide.bmp", 0xB3CF9BEB7963DB89ULL)));
   }
   this->AddChild(this->background);
 
@@ -156,7 +156,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   title->SetFitText(0);
   title->SetAlign(0, 6);
   {
-    title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x732B390D63FD47D7ULL)));
+    title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x732B390D63FD47D7ULL)));
   }
   title->SetFontHeight(12);
   title->SetBold(0);
