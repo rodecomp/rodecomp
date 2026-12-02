@@ -219,8 +219,7 @@ void CReputeMgr::InfoInserter::operator()(const std::pair<int, ReputeInfoRecord>
   info.maxPointNegative = entry.second.maxPointNegative;
   const std::string invisible = FromUtf8(entry.second.invisible, g_textCodePage);
   ReputeVisibility visibility;
-  const uint32_t* words = reinterpret_cast<const uint32_t*>(invisible.data());
-  if (invisible.size() == 12 && words[0] == 0x49534956 && words[1] == 0x5f454c42 && words[2] == 0x45555254) {
+  if (invisible == "VISIBLE_TRUE") {
     visibility = REPUTE_VISIBLE;
   } else if (invisible == "VISIBLE_FALSE") {
     visibility = REPUTE_HIDDEN;
