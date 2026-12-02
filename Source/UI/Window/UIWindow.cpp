@@ -1958,12 +1958,13 @@ void UIWindow::WrapTextWithBreaks(const char* text, std::vector<std::string>* li
     const char* current = start;
     do {
       const int previous = bytes;
-      const char* next = g_serverLanguage->NextChar(current, static_cast<int>(end - current));
-      const int characterBytes = static_cast<int>(next - current);
-      const int characterWidth = this->TextWidth(current, characterBytes, 0, 12, 0, 0);
+      const char* last = current;
+      current = g_serverLanguage->NextChar(last, static_cast<int>(end - last));
+      const int characterBytes = static_cast<int>(current - last);
+      const int characterWidth = this->TextWidth(last, characterBytes, 0, 12, 0, 0);
       bytes += characterBytes;
       lineWidth += characterWidth;
-      if (characterBytes == 1 && *current == '\r') {
+      if (characterBytes == 1 && *last == '\r') {
         newline = true;
         ++bytes;
         break;
@@ -1972,7 +1973,6 @@ void UIWindow::WrapTextWithBreaks(const char* text, std::vector<std::string>* li
         bytes = previous;
         break;
       }
-      current = next;
     } while (current < end);
 
     if (bytes > 0) {
