@@ -520,7 +520,7 @@ std::list<CSkillInfo>& UINewSkillListWnd::SkillList(int tab, bool live) {
 // OFFSET: 0x009B0820
 // FUNCTION: fn_13810
 void UINewSkillListWnd::InitTabs() {
-  const bool noInitialTabs = this->m_tabs->labels.empty();
+  const bool noInitialTabs = this->m_tabs->labels.size() == 0;
   const char* func = OBFUSCATE_BYTES_TEXT("JobSkillTab_GetTabName", 0x03772763F96D9DA5ULL);
 
   const char* defaultTabs[4] = {};
