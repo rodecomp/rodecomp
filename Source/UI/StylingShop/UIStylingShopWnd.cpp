@@ -419,15 +419,13 @@ int UIMyStyleWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       }
 
       for (int i = 0; i < 2; ++i) {
-        UISlotOfMyStyleWnd* slot = this->m_slots[i];
-        if (slot) {
-          UIDisplayCharacter* display = slot->m_display;
+        if (this->m_slots[i]) {
           if (i == this->m_selectedSlot) {
-            if (display) {
+            if (UIDisplayCharacter* display = this->m_slots[i]->m_display) {
               display->shadowBitmapName = "유저인터페이스\\styleshop\\shadow_chr_on.bmp";
               display->Invalidate();
             }
-          } else if (display) {
+          } else if (UIDisplayCharacter* display = this->m_slots[i]->m_display) {
             display->shadowBitmapName = "유저인터페이스\\styleshop\\shadow_chr_off.bmp";
             display->Invalidate();
           }
@@ -757,13 +755,14 @@ void UIDisplayCharacter::LoadCostumes() {
     int key = 0;
     for (int i = 0; i < count; ++i) {
       if (g_session.m_hotkeyScript->Call("StylingShop_GetChangeCostume", "dd>dd", job, value, &key, &value) == true) {
-        this->m_jobs.emplace(key, value);
+        this->m_jobs.try_emplace(key, value);
       }
     }
   }
 }
 
 #include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
 
 // OFFSET: 0x0082E0B0
 // FUNCTION: fn_10377
@@ -2036,7 +2035,7 @@ void UIAccessoryShowCase::AddAccessories(int& loaded, int& skipped, const char* 
     button->SetId(ID_BUTTON1);
     button->SetArgument(index);
 
-    ITEM_DESC description = FindItemDescription(itemId);
+    ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(itemId));
     button->SetTooltip(description.identifiedName);
     button->m_itemId = itemId;
     button->m_slot = slot;
