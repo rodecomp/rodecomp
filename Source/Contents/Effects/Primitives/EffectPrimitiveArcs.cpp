@@ -764,12 +764,12 @@ void CEffectPrim::RenderFanSlice(matrix& wtm) {
     left.z = dist * g_sinTable[leftAngle];
     const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
     const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
-    left.x = leftSpread * rotCos;
     left.y = leftSpread * rotSin + base;
+    left.x = leftSpread * rotCos;
     const float rightSpread = dist * g_cosTable[rightAngle];
     right.z = dist * g_sinTable[rightAngle];
-    right.x = rightSpread * rotCos;
     right.y = rightSpread * rotSin + base;
+    right.x = rightSpread * rotCos;
     center.x = 0.0f;
     center.y = base;
     center.z = 0.0f;
