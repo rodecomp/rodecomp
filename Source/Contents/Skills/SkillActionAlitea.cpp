@@ -1758,8 +1758,10 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
     return;
   }
 
+  const vector3d& targetPosition = target->render.position;
+  const vector3d& sourcePosition = source->render.position;
   const float angle = ScreenAngle(
-    &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+    &sourcePosition.x, &targetPosition.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
   const int direction = this->GetDirection(angle);
   if (!this->IsValidDirection(direction)) {
@@ -1769,9 +1771,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("attack_02", 0xC52FB5FBB94FF917ULL));
   const bool flipped = direction == 1 || direction == 2;
 
-  const float deltaY = target->render.position.y - source->render.position.y;
-  const float deltaX = target->render.position.x - source->render.position.x;
-  const float deltaZ = target->render.position.z - source->render.position.z;
+  const float deltaY = targetPosition.y - sourcePosition.y;
+  const float deltaX = targetPosition.x - sourcePosition.x;
+  const float deltaZ = targetPosition.z - sourcePosition.z;
   const float inverseLength = 1.0f / SquareRoot(deltaY * deltaY + deltaX * deltaX + deltaZ * deltaZ);
   const float forwardY = inverseLength * deltaY * 35.0f;
   const float forwardX = inverseLength * deltaX * 35.0f;
@@ -1790,9 +1792,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   for (int alpha = 150; alpha < 525; alpha += 125) {
     const float advance = static_cast<float>(row + 1) / 3.0f;
     const float shift = static_cast<float>(row);
-    const float baseZ = (forwardZ * advance + source->render.position.z) - rightZ * shift;
     const float baseX = (forwardX * advance + source->render.position.x) - rightX * shift;
     const float baseY = (forwardY * advance + source->render.position.y) - rightY * shift;
+    const float baseZ = (forwardZ * advance + source->render.position.z) - rightZ * shift;
 
     for (int column = 0; column < count; ++column) {
       const int skip = std::rand() % 2;
