@@ -40,8 +40,7 @@ struct BarterIntMap : BarterTree {
   __declspec(noinline) ~BarterIntMap();
 };
 
-// OFFSET: 0x005D7530
-// FUNCTION: fn_47476
+// FOLDED: fn_47476
 __declspec(noinline) BarterIntMap::~BarterIntMap() {}
 
 struct BarterTotalsMap : BarterTree {

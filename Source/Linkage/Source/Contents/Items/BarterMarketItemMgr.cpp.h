@@ -22,3 +22,6 @@ template __declspec(noinline) std::multimap<int, ITEM_INFO>::iterator std::multi
 template __forceinline std::_Tree_node<std::pair<const int, ITEM_INFO>, void*>* std::multimap<int, ITEM_INFO>::_Mybase::_Erase_unchecked(
   std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, ITEM_INFO>>>, std::_Iterator_base0>
 ) noexcept;
+// OFFSET: 0x005D7530
+// FUNCTION: fn_47476
+template std::map<int, int>::~map() noexcept;
