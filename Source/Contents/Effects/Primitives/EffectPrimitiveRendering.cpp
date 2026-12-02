@@ -4241,6 +4241,8 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
 void CEffectPrim::RenderLightningArc(matrix& wtm) {
   vector3d prevStart{};
   vector3d prevEnd{};
+  ZeroVector3d ringStart;
+  ZeroVector3d ringEnd;
   int rpCnt = 0;
   float jitterZ[21];
   float jitterX[21];
@@ -4272,14 +4274,15 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
       const float sn = g_sinTable[this->state.slots[ec].riseAngle];
       const float a0 = this->state.slots[ec].height[segment];
       const float r0 = a0 > 0.0f ? a0 / 90.0f * this->state.slots[ec].distance + 0.0f : 0.0f;
+      const float negDistance = -this->state.slots[ec].distance;
       const float c0 = cs * r0 + jitterX[segment];
-      const float y0 = -this->state.slots[ec].distance * g_sinTable[static_cast<short>(static_cast<int>(a0))] * this->state.slots[ec].vecTNow.x + (jitterY[segment] - 2.0f);
+      const float y0 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a0))] * this->state.slots[ec].vecTNow.x + (jitterY[segment] - 2.0f);
       const float s0 = sn * r0 + jitterZ[segment];
       const float a1 = this->state.slots[ec].height[segment + 1];
       const float r1 = a1 > 0.0f ? a1 / 90.0f * this->state.slots[ec].distance + 0.0f : 0.0f;
       const float c1 = cs * r1 + jitterX[segment + 1];
       const float s1 = sn * r1 + jitterZ[segment + 1];
-      const float y1 = -this->state.slots[ec].distance * g_sinTable[static_cast<short>(static_cast<int>(a1))] * this->state.slots[ec].vecTNow.x + (jitterY[segment + 1] - 2.0f);
+      const float y1 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a1))] * this->state.slots[ec].vecTNow.x + (jitterY[segment + 1] - 2.0f);
       const float deltaS = s0 - s1;
       const float deltaC = c0 - c1;
       const float length = SquareRoot(deltaC * deltaC + deltaS * deltaS);
@@ -4311,8 +4314,8 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
           const float up = this->state.slots[ec].maxHeight * g_sinTable[angle];
           const float offsetX = across * g_cosTable[side];
           const float offsetZ = across * g_sinTable[side];
-          const vector3d ringStart{offsetX + start.x, up + start.y, offsetZ + start.z};
-          const vector3d ringEnd{offsetX + end.x, up + end.y, offsetZ + end.z};
+          ringStart.Set(offsetX + start.x, up + start.y, offsetZ + start.z);
+          ringEnd.Set(offsetX + end.x, up + end.y, offsetZ + end.z);
 
           if (ring > 0) {
             const int alpha = this->state.slots[ec].alphaB - fade;
