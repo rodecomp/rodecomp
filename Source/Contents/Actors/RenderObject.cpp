@@ -4389,8 +4389,9 @@ void CGameActor::SetCharm(int type, int count) {
     return;
   }
 
+  volatile int& countRef = count;
   this->charmType = type;
-  this->charmCount = count;
+  this->charmCount = countRef;
   if (g_effectMgr->HasAllocator(EF_CHOOKGI)) {
     CEffect* effect;
     if (type == ACTOR_CHARM_WATER) {
@@ -4418,7 +4419,7 @@ void CGameActor::SetCharm(int type, int count) {
     }
 
     if (effect != nullptr) {
-      static_cast<CEnergyOrbEffect*>(effect)->SetCount(count);
+      static_cast<CEnergyOrbEffect*>(effect)->SetCount(countRef);
     }
   } else {
     CRagEffect* effect;
@@ -4434,7 +4435,7 @@ void CGameActor::SetCharm(int type, int count) {
       effect = this->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
 
-    vector3d position{static_cast<float>(count), 0.0f, 0.0f};
+    vector3d position{static_cast<float>(countRef), 0.0f, 0.0f};
     if (effect != nullptr) {
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
