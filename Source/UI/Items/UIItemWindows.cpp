@@ -5812,7 +5812,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
       break;
     }
     }
-    return 0;
+    break;
   }
   case UM_RESIZE:
     if (a == 3) {
@@ -5839,7 +5839,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
       }
       g_windowMgr.StoreSnapRectangle(this);
     }
-    return 0;
+    break;
   case UM_REFRESHITEM: {
     int sum = 0;
     this->items.erase(this->items.begin(), this->items.end());
@@ -9941,26 +9941,27 @@ int UIItemSellWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     ItemListChunkHeader header;
     header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_SELL_BEGIN == header.type) {
-      bool scanning = true;
-      while (scanning && static_cast<unsigned>(b) > offset) {
-        header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
-        offset += 6;
-        if (header.type == REPLAY_CHUNK_ITEM_SELL_END) {
-          UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);
-          if (window) {
-            window->SendMsg(nullptr, UM_SETTITLE, 1, 0, 0, 0);
-            window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          }
-
-          this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          scanning = false;
-        } else {
-          offset += header.size;
+    if (REPLAY_CHUNK_ITEM_SELL_BEGIN != header.type) {
+      break;
+    }
+    bool scanning = true;
+    while (scanning && static_cast<unsigned>(b) > offset) {
+      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      offset += 6;
+      if (header.type == REPLAY_CHUNK_ITEM_SELL_END) {
+        UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);
+        if (window) {
+          window->SendMsg(nullptr, UM_SETTITLE, 1, 0, 0, 0);
+          window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
+
+        this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+        scanning = false;
+      } else {
+        offset += header.size;
       }
     }
-    return 0;
+    break;
   }
   default:
     return UIItemBaseWnd::SendMsg(sender, message, a, b, c, d);
