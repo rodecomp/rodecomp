@@ -339,6 +339,9 @@ __declspec(noinline) AtlasMapStorage::~AtlasMapStorage() {
 }
 
 // OFFSET: 0x00561C60
+// FUNCTION: fn_47691
+AtlasList::~AtlasList() {
+}
 
 // OFFSET: 0x00561CD0
 // FUNCTION: fn_47690
