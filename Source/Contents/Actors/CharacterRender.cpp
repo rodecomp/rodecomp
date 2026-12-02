@@ -65,6 +65,17 @@ CCharacterRender::CCharacterRender(int width, int renderHeight)
 // FUNCTION: fn_10101
 CCharacterRender::~CCharacterRender() = default;
 
+struct SpriteLayerQuadMapDtor {
+  /* 0000 */ std::map<int, SpriteLayerQuad>::_Mybase tree;
+
+  ~SpriteLayerQuadMapDtor();
+};
+
+// OFFSET: 0x0080D680
+// FUNCTION: fn_47694
+SpriteLayerQuadMapDtor::~SpriteLayerQuadMapDtor() {
+}
+
 // OFFSET: 0x008105A0
 // FUNCTION: fn_10108
 std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char trackBounds, char* boundsUpdated) {
