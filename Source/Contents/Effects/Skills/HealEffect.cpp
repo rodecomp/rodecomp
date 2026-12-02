@@ -464,15 +464,14 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   EffectPoint points[2];
   const float bottomZ = particle->scale * sine;
   const float bottomX = particle->scale * cosine;
-  particle->vertices[3].x = bottomX;
-  particle->vertices[3].y = 0.0f;
-  particle->vertices[3].z = bottomZ;
-
-  const float topX = bottomX + reachX;
-  const float topY = 0.0f - rise;
   const float topZ = bottomZ + reachZ;
-  particle->vertices[1].x = topX;
+  const float topY = 0.0f - rise;
+  const float topX = reachX + bottomX;
+  particle->vertices[3].y = 0.0f;
   particle->vertices[1].y = topY;
+  particle->vertices[3].x = bottomX;
+  particle->vertices[3].z = bottomZ;
+  particle->vertices[1].x = topX;
   particle->vertices[1].z = topZ;
 
   if (segment != 0) {
