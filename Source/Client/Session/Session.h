@@ -215,6 +215,11 @@ struct SessionEntry00A4 {
   /* 0024 */ std::vector<int> values;
 };
 
+struct PendingActorNames {
+  /* 0000 */ std::set<std::uint32_t> ids;
+};
+static_assert(sizeof(PendingActorNames) == 0x8);
+
 struct SessionTraits {
   SessionTraits();
 
@@ -785,7 +790,7 @@ public:
   /* 7F88 */ bool m_loginModeFlag;
   /* 7F8C */ int m_priorityClass;
   /* 7F90 */ int m_showRankingSchedule;
-  /* 7F94 */ std::set<std::uint32_t> pendingActorNames;
+  /* 7F94 */ PendingActorNames pendingActorNames;
   /* 7F9C */ int m_pingLiveSchedule;
   /* 7FA0 */ std::uint32_t m_lastReceiveTick;
   /* 7FA4 */ std::uint32_t m_lastSendTick;

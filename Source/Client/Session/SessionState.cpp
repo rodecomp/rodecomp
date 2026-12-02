@@ -342,13 +342,13 @@ void CSession::ResolvePendingActorName(std::uint32_t id, const char* name) {
   }
 
   std::uint32_t key = id;
-  if (this->pendingActorNames.end() == this->pendingActorNames.find(key)) {
+  if (this->pendingActorNames.ids.end() == this->pendingActorNames.ids.find(key)) {
     return;
   }
 
   chat->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(name), 0, 0, 0);
   g_windowMgr.SendNotice(UIM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(name), 0, 0, 0, 0);
-  this->pendingActorNames.erase(static_cast<std::uint32_t>(id));
+  this->pendingActorNames.ids.erase(static_cast<std::uint32_t>(id));
 }
 
 // OFFSET: 0x00E1A5E0
