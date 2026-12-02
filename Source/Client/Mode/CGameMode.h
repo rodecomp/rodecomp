@@ -671,6 +671,7 @@ public:
   void SpawnArrowEffect(const vector3d* source, std::uint32_t target, float speed, int job);
   void SpawnArrowEffectToPosition(const vector3d* source, const vector3d* target, float speed);
   void UnusedArrowStub(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
+  void LaunchBulletSpriteEffect(const vector3d* position, int actorId, float scale, int job);
   bool UpdateReplayPause(bool resume);
   void SendSyncRequest(bool force);
   void ReceiveCharacterRenameResult(const unsigned char* packet);
@@ -1037,7 +1038,6 @@ bool LaunchLuaSkillEffect(int skillId, int level, CGameActor* source, CGameActor
 void LaunchRollingCutterEffect(CGameActor* actor);
 void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* target, std::uint32_t targetAid, std::uint16_t skillId, short x, short y, int delay);
 void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t skillId, int delay, int effectId);
-void __stdcall LaunchBulletSpriteEffect(const vector3d* position, int actorId, float scale, int job);
 void DecodeSrcDst(const unsigned char* packed, int* srcX, int* srcY, int* dstX, int* dstY, int* subX, int* subY);
 
 #if defined(_WIN32) && !defined(_WIN64)

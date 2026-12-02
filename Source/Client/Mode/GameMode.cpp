@@ -5647,7 +5647,7 @@ void CGameMode::RefreshStatusStateEffect(int actorId) {
 
 // OFFSET: 0x00CDBC30
 // FUNCTION: fn_21312
-void __stdcall LaunchBulletSpriteEffect(const vector3d* position, int actorId, float scale, int job) {
+void CGameMode::LaunchBulletSpriteEffect(const vector3d* position, int actorId, float scale, int job) {
   if (actorId == 0) {
     return;
   }

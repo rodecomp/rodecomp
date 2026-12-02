@@ -2512,7 +2512,7 @@ void CGameActor::LaunchAttackProjectile(int target, float scale) {
   case JT_CH1_MI:
   case JT_CH1_RA_1:
   case JT_CH1_MI_1:
-    LaunchBulletSpriteEffect(&this->render.position, target, scale, this->GetEffectiveJob(-1));
+    mode->LaunchBulletSpriteEffect(&this->render.position, target, scale, this->GetEffectiveJob(-1));
     return;
   default:
     return;
