@@ -15117,9 +15117,9 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       actor = new CPc;
     } else {
@@ -15706,9 +15706,9 @@ void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
     }
   } else {
     int isPc = 0;
-    const short job = packet->job;
-    if ((job < JT_WARPNPC || job >= JT_MON_BEGIN) && (job <= JT_MON_BEGIN || job >= JT_MONSTER_LAST) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((packet->job < JT_WARPNPC || packet->job >= JT_MON_BEGIN) && (packet->job <= JT_MON_BEGIN || packet->job >= JT_MONSTER_LAST) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
@@ -15831,9 +15831,9 @@ void CGameMode::ReceiveActorStandEntryOld2(const unsigned char* data) {
     }
   } else {
     int isPc = 0;
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
@@ -15959,9 +15959,9 @@ void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
     }
   } else {
     int isPc = 0;
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
@@ -16092,9 +16092,9 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
     actor->SendMsg(nullptr, AM_STANDENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   } else {
     int isPc = 0;
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
@@ -16334,9 +16334,9 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
+    const int job = packet->job;
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
+        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
         !g_session.IsCompanionJob(job)) {
       actor = new CPc;
     } else {
