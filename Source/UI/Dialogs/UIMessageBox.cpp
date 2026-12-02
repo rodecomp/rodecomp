@@ -1239,7 +1239,8 @@ void UIReplayRECControlWnd::ApplyMode() {
     this->tabs[0]->Move(6, 5);
   } else if (this->mode == REPLAY_RECORDING_WINDOW_MODE_RECORDING) {
     this->recordStart = timeGetTime();
-    this->recordStartButton->Move(-100, -100);
+    UIWindow* const* button = &this->recordStartButton;
+    (*button)->Move(-100, -100);
 
     for (int index = 0; index < 4; ++index) {
       this->tabs[index]->Move(-100, -100);
