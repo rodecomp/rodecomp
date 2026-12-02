@@ -933,7 +933,7 @@ float CGameActor::GetNameOffset() {
   if (0 != (this->render.flags & 0x10)) {
     int index = this->render.shrinkPhase * 4 + 90;
     if (index > 270) {
-      scale = g_depthAverageHalf;
+      scale = 0.5f;
     } else {
       if (index < 90) {
         index = 90;
