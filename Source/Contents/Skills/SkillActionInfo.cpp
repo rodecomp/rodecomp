@@ -1407,6 +1407,23 @@ void CSession::GetSkillActionInfo2(int skillId, int& effectId, int& motion) {
   case SR_CURSEDCIRCLE:
     motion = 0;
     return;
+  case NJ_SYURIKEN:
+  case NJ_KUNAI:
+  case NJ_HUUMA:
+  case NJ_ZENYNAGE:
+  case NJ_UTSUSEMI:
+  case NJ_KOUENKA:
+  case NJ_HYOUSYOURAKU:
+  case NJ_HUUJIN:
+  case NJ_RAIGEKISAI:
+  case NJ_KAMAITACHI:
+  case NJ_NEN:
+  case KO_BAKURETSU:
+  case KO_HAPPOKUNAI:
+  case KO_MUCHANAGE:
+    motion = 36;
+    effectId = EF_NONE;
+    return;
   case HW_SOULDRAIN:
     motion = 1;
     effectId = EF_NONE;
@@ -1648,23 +1665,6 @@ void CSession::GetSkillActionInfo2(int skillId, int& effectId, int& motion) {
     return;
   case SJ_FLASHKICK:
     motion = ST_SJ_FLASHKICK;
-    effectId = EF_NONE;
-    return;
-  case NJ_SYURIKEN:
-  case NJ_KUNAI:
-  case NJ_HUUMA:
-  case NJ_ZENYNAGE:
-  case NJ_UTSUSEMI:
-  case NJ_KOUENKA:
-  case NJ_HYOUSYOURAKU:
-  case NJ_HUUJIN:
-  case NJ_RAIGEKISAI:
-  case NJ_KAMAITACHI:
-  case NJ_NEN:
-  case KO_BAKURETSU:
-  case KO_HAPPOKUNAI:
-  case KO_MUCHANAGE:
-    motion = 36;
     effectId = EF_NONE;
     return;
   case TF_HIDING:
