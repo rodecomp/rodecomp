@@ -13,6 +13,7 @@
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/RagEffect.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"
@@ -1771,30 +1772,23 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("attack_02", 0xC52FB5FBB94FF917ULL));
   const bool flipped = direction == 1 || direction == 2;
 
-  const float deltaY = targetPosition.y - sourcePosition.y;
-  const float deltaX = targetPosition.x - sourcePosition.x;
-  const float deltaZ = targetPosition.z - sourcePosition.z;
-  const float inverseLength = 1.0f / SquareRoot(deltaY * deltaY + deltaX * deltaX + deltaZ * deltaZ);
-  const float forwardY = inverseLength * deltaY * 35.0f;
-  const float forwardX = inverseLength * deltaX * 35.0f;
-  const float forwardZ = inverseLength * deltaZ * 35.0f;
+  vector3d forward = targetPosition;
+  forward -= sourcePosition;
+  forward *= 1.0f / SquareRoot(forward.y * forward.y + forward.x * forward.x + forward.z * forward.z);
+  forward *= 35.0f;
 
-  const float sideX = forwardY * 0.0f - forwardZ;
-  const float sideY = forwardZ * 0.0f - forwardX * 0.0f;
-  const float sideZ = forwardX - forwardY * 0.0f;
-  const float inverseSide = 1.0f / SquareRoot(sideY * sideY + sideX * sideX + sideZ * sideZ);
-  const float rightX = inverseSide * sideX * 7.5f;
-  const float rightY = inverseSide * sideY * 7.5f;
-  const float rightZ = inverseSide * sideZ * 7.5f;
+  vector3d right = {forward.y * 0.0f - forward.z, forward.z * 0.0f - forward.x * 0.0f, forward.x - forward.y * 0.0f};
+  right *= 1.0f / SquareRoot(right.y * right.y + right.x * right.x + right.z * right.z);
+  right *= 7.5f;
 
   int count = 1;
   int row = 0;
   for (int alpha = 150; alpha < 525; alpha += 125) {
-    const float advance = static_cast<float>(row + 1) / 3.0f;
+    const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
     const float shift = static_cast<float>(row);
-    const float baseX = (forwardX * advance + source->render.position.x) - rightX * shift;
-    const float baseY = (forwardY * advance + source->render.position.y) - rightY * shift;
-    const float baseZ = (forwardZ * advance + source->render.position.z) - rightZ * shift;
+    const float baseX = (forward.x * advance + source->render.position.x) - right.x * shift;
+    const float baseY = (forward.y * advance + source->render.position.y) - right.y * shift;
+    const float baseZ = (forward.z * advance + source->render.position.z) - right.z * shift;
 
     for (int column = 0; column < count; ++column) {
       const int skip = std::rand() % 2;
@@ -1805,7 +1799,7 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       const int pick = std::rand() % 3;
       const float offset = g_featherOffsets[pick >= 0 ? pick : 0];
       const float step = static_cast<float>(column);
-      const vector3d position = {rightX * step + baseX + offset * forwardX, rightY * step + baseY + offset * forwardY, rightZ * step + baseZ + offset * forwardZ};
+      const vector3d position = {right.x * step + baseX + offset * forward.x, right.y * step + baseY + offset * forward.y, right.z * step + baseZ + offset * forward.z};
       const int jitter = std::rand() % 101;
       const int fade = (jitter > -1 ? jitter : 0) + alpha;
       const int scale = std::max(std::rand() % 11, 7);
