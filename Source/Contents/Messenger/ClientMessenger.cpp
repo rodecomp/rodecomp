@@ -6313,15 +6313,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
               definition->formatText = orderName;
               const bool hasSeparator = ContainsText(definition->formatText, "{sep}");
               const bool hasValue = ContainsText(definition->formatText, "{val}");
-              std::string_view symbol;
               if (hasValue == true) {
                 ReplaceAll(definition->formatText, "{val}", "{0}");
                 ReplaceAll(definition->formatText, "{sep}", "{1}");
-                symbol = hasSeparator ? "{2}" : "{1}";
+                ReplaceAll(definition->formatText, "{sym}", hasSeparator ? "{2}" : "{1}");
               } else {
-                symbol = "{0}";
+                ReplaceAll(definition->formatText, "{sym}", "{0}");
               }
-              ReplaceAll(definition->formatText, "{sym}", symbol);
 
               result = script->GetFieldStringArray(definition->functions, "func");
               this->loadValid &= result == 0;
