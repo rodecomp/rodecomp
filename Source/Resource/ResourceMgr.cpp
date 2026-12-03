@@ -214,8 +214,12 @@ CRes* ResourceMgr::Load(const char* name) {
     char normalized[260] = {};
     StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
 
-    for (char* c = normalized; *c; ++c) {
-      *c = g_lowercaseTable[static_cast<unsigned char>(*c)];
+    char* current = normalized;
+    char character = *current;
+    while (character) {
+      ++current;
+      current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
+      character = *current;
     }
 
     const char* dot = ReverseFindChar(normalized, '.');
