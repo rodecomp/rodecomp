@@ -91,22 +91,14 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[3].z = g_sinTable[bend] * (rest * g_fogDepthOffset) + vec[2].z;
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
-    float mid1x = vec[0].x;
-    float mid1y = vec[0].y;
-    float mid1z = vec[0].z;
-    float mid2x = vec[3].x;
-    float mid2y = vec[3].y;
-    float mid2z = vec[3].z;
+    vector3d mid1 = vec[0];
+    vector3d mid2 = vec[3];
     vec[0].x = g_cosTable[bend] * g_foldingRibbonHalfWidth + vec[1].x;
     vec[0].z = g_sinTable[bend] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[3].x = g_cosTable[bend] * g_fogDepthOffset + vec[2].x;
     vec[3].z = g_sinTable[bend] * g_fogDepthOffset + vec[2].z;
-    vec[1].x = mid1x;
-    vec[1].y = mid1y;
-    vec[1].z = mid1z;
-    vec[2].x = mid2x;
-    vec[2].y = mid2y;
-    vec[2].z = mid2z;
+    vec[1] = mid1;
+    vec[2] = mid2;
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
 
     bend += (bend - 20 < 0 ? 360 : 0);
@@ -120,22 +112,14 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[3].z = g_sinTable[bend - 20] * (rest * g_fogDepthOffset) + vec[2].z;
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
-    mid1x = vec[0].x;
-    mid1y = vec[0].y;
-    mid1z = vec[0].z;
-    mid2x = vec[3].x;
-    mid2y = vec[3].y;
-    mid2z = vec[3].z;
+    mid1 = vec[0];
+    mid2 = vec[3];
     vec[0].x = g_cosTable[bend - 20] * g_foldingRibbonHalfWidth + vec[1].x;
     vec[0].z = g_sinTable[bend - 20] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[3].x = g_cosTable[bend - 20] * g_fogDepthOffset + vec[2].x;
     vec[3].z = g_sinTable[bend - 20] * g_fogDepthOffset + vec[2].z;
-    vec[1].x = mid1x;
-    vec[1].y = mid1y;
-    vec[1].z = mid1z;
-    vec[2].x = mid2x;
-    vec[2].y = mid2y;
-    vec[2].z = mid2z;
+    vec[1] = mid1;
+    vec[2] = mid2;
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
   }
 }
