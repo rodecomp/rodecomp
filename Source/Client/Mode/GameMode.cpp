@@ -11314,11 +11314,11 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
     if (this->statusIconTooltip->GetLine(0) != " ") {
       this->statusIconTooltip->Show(WINDOW_VISIBLE);
       const UITransBalloonText* tooltip = this->statusIconTooltip;
-      const int windowHeight = tooltip->geometry.height;
-      const int left = right - 30 + (slot / rows) * -45 - tooltip->geometry.width;
+      const int left = (slot / rows) * -45 - tooltip->geometry.width + (right - 30);
       const int top = (slot % rows) * 35 + 171;
+      const int windowHeight = tooltip->geometry.height;
       const int viewportHeight = g_renderer->viewport.height;
-      const int windowY = top + windowHeight > viewportHeight ? viewportHeight - windowHeight : top;
+      const int windowY = top + windowHeight <= viewportHeight ? top : viewportHeight - windowHeight;
       this->statusIconTooltip->Move(left, windowY);
     }
 
