@@ -2311,7 +2311,7 @@ void CNewCloudKillEffect::OnProcess() {
     if (particle->animationState == 0) {
       alpha = std::min(alpha + 2, maximum);
       particle->alpha = alpha;
-      if (alpha == maximum) {
+      if (maximum == alpha) {
         particle->animationState = 1;
       }
     } else if (particle->animationState == 1) {
@@ -2352,8 +2352,8 @@ void CNewCloudKillEffect::OnProcess() {
       ResetLightning(particle);
     } else {
       int state = std::max(particle->animationState - 1, 0);
-      particle->animationState = static_cast<signed char>(state);
       particle->alpha = state * 25;
+      particle->animationState = static_cast<signed char>(state);
 
       matrix scale;
       scale.SetScale(particle->scale, particle->scale, 1.0f);
@@ -2399,7 +2399,7 @@ void CNewCloudKillEffect::OnProcess() {
     if (particle->animationState == 0) {
       alpha = std::min(alpha + 5, maximum);
       particle->alpha = alpha;
-      if (alpha == maximum) {
+      if (maximum == alpha) {
         particle->animationState = 1;
       }
     } else if (particle->animationState == 1) {
