@@ -53,7 +53,7 @@ void CSteal::SpawnParticles() {
     rotation.AppendXRotation(GetRadian(static_cast<int>(static_cast<float>(pitch))));
 
     const int distanceRoll = rand() % 4;
-    const float distance = static_cast<float>((distanceRoll >= 0 ? distanceRoll : 0) + 4);
+    const int distance = (distanceRoll >= 0 ? distanceRoll : 0) + 4;
 
     EffectPoint& offset = this->offsets[i];
     offset.x = 0.0f;
