@@ -256,7 +256,11 @@ int CPaidPackageItemMgr::LuaAddItemSold(lua_State* L) {
   }
 
   const int itemId = static_cast<int>(lua_tonumber(L, -1));
-  CPaidPackageItemMgr::GetInstance()->AddItem(itemId);
+  if (!CPaidPackageItemMgr::s_instance) {
+    [[msvc::forceinline_calls]] CPaidPackageItemMgr::s_instance = new (std::nothrow) CPaidPackageItemMgr;
+  }
+
+  CPaidPackageItemMgr::s_instance->AddItem(itemId);
   return 2;
 }
 
