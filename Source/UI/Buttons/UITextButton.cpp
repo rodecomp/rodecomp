@@ -2871,7 +2871,7 @@ void UIScrollBar_Custom::SetThumbBitmaps(std::string top, std::string middle, st
 
 // OFFSET: 0x00884720
 // FUNCTION: fn_11310
-void UIItemTagOnChat::PlaceTagButton(UIWindow* button, const std::string& name, const int& x, int) {
+void UIItemTagOnChat::PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int&) {
   UIEditCtrl* edit = static_cast<UIEditCtrl*>(g_windowMgr.GetHoverWindow());
   if (!edit) {
     return;
@@ -2888,7 +2888,7 @@ void UIItemTagOnChat::PlaceTagButton(UIWindow* button, const std::string& name, 
 
 // OFFSET: 0x00884870
 // FUNCTION: fn_11311
-void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, const int&, int) {
+void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, const int&, const int&) {
   if (!g_windowMgr.rodexComposeWnd) {
     return;
   }
@@ -2926,7 +2926,7 @@ void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, 
 
 // OFFSET: 0x00884C40
 // FUNCTION: fn_11312
-void UIItemTagOnMegaPhone::PlaceTagButton(UIWindow* button, const std::string& name, const int& x, int) {
+void UIItemTagOnMegaPhone::PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int&) {
   if (!g_windowMgr.npcTextEditDialogWnd || g_windowMgr.npcTextEditDialogWnd->edit->geometry.id != 492) {
     return;
   }

@@ -408,7 +408,8 @@ void UIItemTagCtrl::UpdateItemTags() {
           x = 0;
         }
 
-        this->PlaceTagButton(current->child, visible, x, 0);
+        const int y = 0;
+        this->PlaceTagButton(current->child, visible, x, y);
 
         const int bytes = static_cast<int>(std::strlen(fitted.c_str()));
         if (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) {
