@@ -7,6 +7,7 @@
 #include <bit>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <functional>
 #include <memory>
 #include <span>
@@ -78,6 +79,14 @@ struct PakObfuscated {
   /* 0005 */ std::uint8_t m_data[sizeof(T)];
 
   PakObfuscated() = default;
+
+  struct Zeroed {
+  };
+
+  // INLINED
+  explicit PakObfuscated(Zeroed) {
+    std::memset(this, 0, sizeof(*this));
+  }
 
   // INLINED
   explicit PakObfuscated(const T& value) : m_mask{}, m_data{} {
