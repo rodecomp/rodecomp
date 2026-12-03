@@ -2047,6 +2047,10 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     return;
   }
 
+  const auto clampedRandom = [](int range) {
+    const int value = std::rand() % range;
+    return value >= 0 ? value : 0;
+  };
   CRagEffect* effect;
 
   switch (skillId) {
@@ -2779,11 +2783,11 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       vector3d spot = target->render.position;
       const float radius = static_cast<float>(std::max(std::rand() % 15, 2));
       matrix rotation;
-      rotation.MakeYRotation(static_cast<float>(std::max(std::rand() % 36, 0)) * 10.0f);
+      rotation.MakeYRotation(static_cast<float>(clampedRandom(36)) * 10.0f);
       spot.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + spot.x;
       spot.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + spot.y;
       spot.z = rotation.values[2] * radius + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + spot.z;
-      const int delay = std::max(0, std::rand() % 10) * 50;
+      const int delay = clampedRandom(10) * 50;
       CEffect* spawned = g_effectMgr->Spawn(0, EF_NEW_JUDEX_LIGHT, spot, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(delay);
@@ -3119,7 +3123,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (spawned) {
-      spawned->SetAngle(static_cast<float>(std::max(std::rand() % 36, 0)) * 10.0f);
+      spawned->SetAngle(static_cast<float>(clampedRandom(36)) * 10.0f);
     }
     source->LaunchEffect(EF_VULCANWAV, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
