@@ -41,7 +41,18 @@ private:
   };
 
   struct Block : std::vector<Vertex> {
-    RenderVertex* Append(unsigned count);
+    // OFFSET: 0x00AB77A0
+    // FUNCTION: fn_17486
+    RenderVertex* Append(unsigned count) {
+      const unsigned first = static_cast<unsigned>(this->size());
+      if (first + count > this->capacity()) {
+        return nullptr;
+      }
+
+      this->resize(first + count);
+
+      return this->data() + (this->size() - count);
+    }
   };
 
   /* 0000 */ unsigned m_minimum;
