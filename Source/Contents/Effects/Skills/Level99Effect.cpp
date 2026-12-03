@@ -118,18 +118,20 @@ __forceinline void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
     const float height = radius * g_sinTable[ringTilt];
+    const float offsetX = spread * cosine;
+    const float offsetZ = spread * sine;
 
     EffectPoint points[2];
-    points[0].y = 0.0f;
     points[1].y = 0.0f - height;
-    points[0].x = particle->scale * cosine;
-    points[0].z = particle->scale * sine;
-    points[1].x = points[0].x + spread * cosine;
-    points[1].z = spread * sine + points[0].z;
-
     particle->vertices[3].y = points[0].y;
+
+    const float scale = particle->scale;
+    points[0].x = scale * cosine;
+    points[0].z = scale * sine;
     particle->vertices[1].y = points[1].y;
+    points[1].x = points[0].x + offsetX;
     particle->vertices[3].x = points[0].x;
+    points[1].z = offsetZ + points[0].z;
     particle->vertices[3].z = points[0].z;
     particle->vertices[1].x = points[1].x;
     particle->vertices[1].z = points[1].z;
