@@ -63,7 +63,10 @@ void GroundGeometry::InitializeLighting() {
 
       if (!this->lighting.empty()) {
         const auto index = static_cast<unsigned>(column) + 2u * static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
-        this->lighting[index] = {red, green, blue};
+        auto& color = this->lighting[index];
+        color[0] = red;
+        color[1] = green;
+        color[2] = blue;
       }
     }
   }
