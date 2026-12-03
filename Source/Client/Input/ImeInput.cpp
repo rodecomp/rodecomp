@@ -55,7 +55,9 @@ LRESULT CLanguageBase::Message(HWND, UINT message, WPARAM value, LPARAM flags, s
 
         converted[size] = 0;
         ImmReleaseContext(hWnd, context);
-        this->Insert(converted);
+
+        this->DeleteSelection();
+        this->AppendInput(converted);
       }
     }
     break;

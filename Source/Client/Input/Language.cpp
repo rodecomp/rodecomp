@@ -63,11 +63,7 @@ void CLanguageBase::DeleteSelection() {
 // FUNCTION: fn_17760
 void CLanguageBase::Insert(const char* value) {
   this->DeleteSelection();
-  this->text.insert(static_cast<std::size_t>(this->cursor), value, std::strlen(value));
-  this->anchor = this->cursor + static_cast<int>(std::strlen(value));
-  this->cursor = this->anchor;
-
-  this->SuggestChatCommand(this->text.c_str());
+  this->AppendInput(value);
 }
 
 
@@ -372,15 +368,6 @@ void CLanguageBase::KeyDown(unsigned key, LPARAM) {
     this->cursor = static_cast<int>(this->text.size());
     this->anchor = this->cursor;
     break;
-  }
-}
-
-// OFFSET: 0x00ACEEB0
-// FUNCTION: fn_45450
-void CLanguageBase::SuggestChatCommand(const char* text) {
-  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit &&
-      g_windowMgr.GetHoverWindow() == ChatWindow()->m_chatEdit) {
-    g_cashEmotionMgr->ProcessChatCommand(text);
   }
 }
 

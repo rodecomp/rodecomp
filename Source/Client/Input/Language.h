@@ -2,12 +2,16 @@
 #define RAGNAROK_SOURCE_CLIENT_INPUT_LANGUAGE_H
 
 #include <cstdint>
+#include <cstring>
 #include <deque>
 #include <string>
 #include <vector>
 #include <windows.h>
 
 class UIWindow;
+#include "Contents/CashEmotion/CashEmotionMgr.h"
+#include "UI/Chat/UINewChatWnd.h"
+#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Window/WindowManagerWindows.h"
 
 // VTABLE: vt_01604
@@ -70,11 +74,28 @@ struct CLanguageBase {
   void KeyDown(unsigned key, LPARAM unused);
   void SuggestChatCommand(const char* text);
   // INLINED
+  __forceinline void AppendInput(const char* value) {
+    this->text.insert(static_cast<std::size_t>(this->cursor), value, std::strlen(value));
+    this->anchor = this->cursor + static_cast<int>(std::strlen(value));
+    this->cursor = this->anchor;
+
+    this->SuggestChatCommand(this->text.c_str());
+  }
+  // INLINED
   void ReplaceInput(const char* value) {
     ResetInput();
     Insert(value);
   }
 };
+
+// OFFSET: 0x00ACEEB0
+// FUNCTION: fn_45450
+inline void CLanguageBase::SuggestChatCommand(const char* text) {
+  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit &&
+      g_windowMgr.GetHoverWindow() == ChatWindow()->m_chatEdit) {
+    g_cashEmotionMgr->ProcessChatCommand(text);
+  }
+}
 
 // VTABLE: vt_01607
 struct CLanguageArabic : CLanguageBase {
