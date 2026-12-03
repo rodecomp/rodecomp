@@ -58,7 +58,7 @@ public:
   /* 012C */ UIWindow* bossButton;
   /* 0130 */ std::map<int, UIBitmapButton*> townButtons;
   /* 0138 */ std::map<int, UIBitmapButton*> questButtons;
-  /* 0140 */ std::map<int, MiniMapMark> questMarks;
+  /* 0140 */ std::map<int, std::pair<int, int>> questMarks;
   /* 0148 */ std::vector<MiniMapMark> marks[3];
 };
 
