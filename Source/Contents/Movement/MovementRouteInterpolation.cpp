@@ -23,9 +23,10 @@ int MovementRouteInterpolation::Sample(std::uint32_t tick, float* x, float* y, i
       float deltaX;
       float deltaY;
       if (index == 0) {
-        deltaY = static_cast<float>(this->points[1].y) - this->startY;
+        const PathCell& next = this->points[index + 1];
         originX = this->startX;
-        deltaX = static_cast<float>(this->points[1].x) - originX;
+        deltaX = static_cast<float>(next.x) - originX;
+        deltaY = static_cast<float>(next.y) - this->startY;
       } else {
         deltaY = static_cast<float>(this->points[index + 1].y - this->points[index].y);
         originX = static_cast<float>(this->points[index].x);
