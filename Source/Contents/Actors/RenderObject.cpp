@@ -1945,14 +1945,13 @@ void CRenderObject::RenderAura(
     return;
   }
 
-  unsigned char& phaseTick = this->render.trailPhase;
-  ++phaseTick;
+  const unsigned char phaseTick = ++this->render.trailPhase;
   if (phaseTick >= 200) {
-    phaseTick -= 200;
+    this->render.trailPhase = phaseTick - 200;
   }
 
   for (int step = 5; step < 25; step += 5) {
-    float phase = static_cast<float>(phaseTick) * 0.1f + static_cast<float>(step);
+    float phase = static_cast<float>(this->render.trailPhase) * 0.1f + static_cast<float>(step);
     if (phase >= 20.0f) {
       phase -= 20.0f;
     }
