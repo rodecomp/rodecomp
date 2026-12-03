@@ -963,9 +963,10 @@ static inline bool IsSecondJobId(int job) {
 // OFFSET: 0x00E488C0
 // FUNCTION: fn_24221
 void CSession::UpdateBodyStyle(int job, int style, int renderJob) {
+  const bool isHighJob = job >= JT_NOVICE_H && job <= JT_CHICKEN2_H;
   if (style >= 2 || IsSecondJobId(renderJob)) {
     this->m_bodyStyle = style;
-  } else if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
+  } else if (isHighJob) {
     this->m_bodyStyle = job <= JT_THIEF_H;
   } else {
     const int bodyJob = g_session.GetBodyStyleJob(job);
