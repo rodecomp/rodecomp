@@ -155,7 +155,7 @@ int UIPetEvolutionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PET_EVOLUTION_FAIL_RECIPE)), 255, 0, 0, 0);
           return 0;
         }
-        materials.push_back(static_cast<std::uint16_t>(item.identity[1]));
+        materials.push_back(static_cast<std::uint16_t>(item.itemIndex));
         materials.push_back(static_cast<std::uint16_t>(it->second));
       }
 
