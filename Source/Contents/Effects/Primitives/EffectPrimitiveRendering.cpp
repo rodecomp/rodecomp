@@ -36,6 +36,9 @@
 #include <windows.h>
 #include <timeapi.h>
 
+// GLOBAL: gl_25986
+float g_zeroValue = 0.0f;
+
 // GLOBAL: gl_24499
 int g_overrideColor = 0;
 
@@ -2771,12 +2774,11 @@ void CEffectPrim::RenderFloorSquare2(matrix& wtm) {
 
     const float dist = slot.distance;
     const vector3d& center = slot.vecBNow;
-    const float y = center.y + 0.0f;
     int angle = slot.riseAngle;
     angle += angle < 270 ? 90 : -270;
 
     for (int index = 0; index < 4; ++index) {
-      corners[index] = {dist * g_cosTable[angle] + center.x, y, dist * g_sinTable[angle] + center.z};
+      corners[index] = {dist * g_cosTable[angle] + center.x, center.y + g_zeroValue, dist * g_sinTable[angle] + center.z};
       angle += 90;
       if (angle >= 360) {
         angle -= 360;
