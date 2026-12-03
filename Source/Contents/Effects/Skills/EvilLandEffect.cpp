@@ -42,8 +42,8 @@ void CEvilLandEffect::Open() {
   const float alphaStepU = static_cast<float>(alpha->ImageWidth()) / static_cast<float>(alpha->TextureWidth()) / alphaEffectLevel;
   const float alphaStepV = static_cast<float>(alpha->ImageHeight()) / static_cast<float>(alpha->TextureHeight()) / alphaEffectLevel;
 
-  for (int row = 0; row < effectLevel; ++row) {
-    for (int column = 0; column < effectLevel; ++column) {
+  for (int row = 0; row < this->effectLevel; ++row) {
+    for (int column = 0; column < this->effectLevel; ++column) {
       CMultiTexParticle* particle = static_cast<CMultiTexParticle*>(CreateMultiTexParticle(&this->positionVector, -1));
       if (!particle) {
         continue;
