@@ -22306,7 +22306,7 @@ bool CRagEffect::OnProcess3() {
     if (this->state.stateCnt == 0) {
       const vector3d offset = {0.0f, 0.0f, 0.0f};
       for (int angle = 0; angle < 1440; angle += 360) {
-        this->state.lastPrim = this->LaunchEffectPrim(PP_GLOW_DISC, vector3d{offset.x, offset.y, offset.z});
+        this->state.lastPrim = this->LaunchEffectPrim(PP_GLOW_DISC, offset);
         this->state.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
         this->state.lastPrim->state.duration = this->state.duration;
         this->state.lastPrim->state.slots[0].life = 1;
@@ -22601,7 +22601,7 @@ bool CRagEffect::OnProcess3() {
         }
       }
       if (this->state.stateCnt == 0) {
-        this->state.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{offset.x, offset.y, offset.z});
+        this->state.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, offset);
         this->state.lastPrim->state.duration = this->state.duration;
         this->state.lastPrim->state.pattern |= 0x800;
         this->state.lastPrim->state.longitude = 0.0f;
