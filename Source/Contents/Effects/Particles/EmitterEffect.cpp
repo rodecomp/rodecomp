@@ -5,10 +5,9 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/ClientAngles.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
-
-#include <cstring>
 
 namespace {
 // INLINED
@@ -193,11 +192,12 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         particle->alpha = alpha;
       }
 
-      const vector3d travel{particle->motionVelocity.x * particle->speedParameter * this->timeScale,
-                            particle->motionVelocity.y * particle->speedParameter * this->timeScale,
-                            particle->motionVelocity.z * particle->speedParameter * this->timeScale};
-      particle->offset += travel;
-      particle->position += particle->offset;
+      vector3d nextOffset = particle->motionVelocity * particle->speedParameter * this->timeScale;
+      nextOffset += particle->offset;
+      particle->offset = nextOffset;
+      vector3d nextPosition = nextOffset;
+      nextPosition += particle->position;
+      particle->position = nextPosition;
       particle->motionVelocity += this->acceleration * this->timeScale;
 
       if (this->billboard == 1) {
@@ -210,11 +210,11 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         particle->transform = transform;
       } else {
         matrix rotation;
-        std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+        rotation.Identity();
         const CView* view = g_modeMgr.GetGameMode()->camera;
-        rotation.MakeXRotation(view->camera.pitch / 180.0f * 3.141592f);
+        rotation.MakeXRotation(view->camera.pitch / g_angleDivisor * 3.141592f);
         matrix scale;
-        std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+        scale.Identity();
         scale.SetScale(particle->scale * this->width, particle->scale * this->height, 1.0f);
         matrix result;
         result.Compose(scale, rotation);
