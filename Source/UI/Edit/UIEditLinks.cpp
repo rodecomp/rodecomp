@@ -99,7 +99,7 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
       ++position;
     }
 
-    remaining += current.substr(position + bytes);
+    remaining.append(current.substr(position + bytes));
     g_serverLanguage->ResetInput();
     g_serverLanguage->Insert(remaining.c_str());
     this->RemoveChild(*entry, 1);
