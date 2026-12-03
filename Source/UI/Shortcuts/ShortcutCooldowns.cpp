@@ -307,8 +307,7 @@ void UISeekPartyListWnd::Paint() {
       if (it->second.isEnd) {
         this->FillRegion(20, y, 510, 40, 0xCECECE);
         this->FillRegion(21, y + 1, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
-        auto* more = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp")));
-        this->DrawBitmap(22, y + 2, more, false);
+        this->DrawBitmap(22, y + 2, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
       } else {
         this->FillRegion(20, y, 510, 40, 0xCECECE);
         this->FillRegion(21, y + 1, 508, (row != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
