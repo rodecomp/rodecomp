@@ -2582,7 +2582,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_SITDOWN)), 0xFF, 0, 0, 0);
         return 0;
       }
-      if (Singleton<CSelectPackageItemMgr>::GetInstance()->OpenItem(argument1)) {
+      if (!CSelectPackageItemMgr::s_instance) {
+        CSelectPackageItemMgr::s_instance = new (std::nothrow) CSelectPackageItemMgr;
+      }
+
+      if (CSelectPackageItemMgr::s_instance->OpenItem(argument1)) {
         return 0;
       }
       if (item.GetItemId() == ITEMID_CHANGE_GENDER_CARD) {
