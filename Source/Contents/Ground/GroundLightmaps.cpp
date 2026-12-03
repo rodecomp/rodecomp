@@ -63,13 +63,14 @@ void GroundLightmapSet::Build(CGndRes& resource) {
       map.color[1] = decoded[173];
       map.color[2] = decoded[174];
       const unsigned samples[4] = {9, 13, 41, 45};
+      GroundCornerColor* const corners = map.cornerColors;
 
       for (unsigned corner = 0; corner < 4; ++corner) {
         const unsigned pixel = samples[corner];
-        map.cornerColors[corner].a = decoded[pixel];
-        map.cornerColors[corner].r = decoded[64 + pixel * 3];
-        map.cornerColors[corner].g = decoded[65 + pixel * 3];
-        map.cornerColors[corner].b = decoded[66 + pixel * 3];
+        corners[corner].a = decoded[pixel];
+        corners[corner].r = decoded[64 + pixel * 3];
+        corners[corner].g = decoded[65 + pixel * 3];
+        corners[corner].b = decoded[66 + pixel * 3];
       }
     }
 
