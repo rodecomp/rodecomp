@@ -991,15 +991,16 @@ void UIBartermarketWnd::Paint() {
       this->FillRegion(x + 72, y + 19, this->geometry.width - 0x58, 0x1C, RGB(hoverRed, hoverGreen, hoverBlue));
     }
 
+    const int iconY = y + 21;
     if (it->flag_38 == true) {
-      this->DrawItemIcon(x + 44, y + 21, it->ToItemInfo(), 0);
+      this->DrawItemIcon(x + 44, iconY, it->ToItemInfo(), 0);
     } else {
-      this->DrawItemAndQuantity(x + 44, y + 21, it->ToItemInfo(), 0, 0);
+      this->DrawItemAndQuantity(x + 44, iconY, it->ToItemInfo(), 0, 0);
     }
     DrawEntryItemName(this, x + 76, y + 29, 120, it->ToItemInfo());
     char iconId[64];
     StringFormat(iconId, sizeof(iconId), static_cast<std::size_t>(-1), "%d", it->currencyItemId);
-    this->DrawItemIconFromId(this->geometry.width - 70, y + 21, iconId, 1);
+    this->DrawItemIconFromId(this->geometry.width - 70, iconY, iconId, 1);
     if (it->currencyAmount > 0) {
       char amount[64];
       const int bytes = StringFormat(amount, sizeof(amount), static_cast<std::size_t>(-1), "%d", it->currencyAmount);
