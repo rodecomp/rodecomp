@@ -1014,7 +1014,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   int motion;
   int dummyEffect;
   int dummyLifetime;
-  vector3d dummyPosition;
+  vector3d position;
   g_session.GetSkillActionInfo2(skillId, effectId, motion);
   float x;
   float z;
@@ -1058,22 +1058,22 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
 
   switch (skillId) {
   case PR_MAGNUS: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_MAGNUS, EffectLifetime(EF_MAGNUS) + 10, 0);
     return;
   }
   case PR_SANCTUARY: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_SANCTUARY, EffectLifetime(EF_SANCTUARY) + 10, 0);
     return;
   }
   case WZ_HEAVENDRIVE: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_HEAVENSDRIVE, EffectLifetime(EF_HEAVENSDRIVE) + 10, 0);
     return;
   }
   case WZ_QUAGMIRE: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       g_effectMgr->Spawn(0, EF_QUAGMIRE_VISUAL, position, 0, -1, 0, 0);
     } else {
@@ -1082,7 +1082,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
   case WZ_VERMILION: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       g_effectMgr->Spawn(0, EF_LORD_OF_VERMILLION_VISUAL, position, 0, -1, 0, 0);
     } else {
@@ -1091,7 +1091,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
   case WZ_METEOR: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       g_effectMgr->Spawn(0, EF_METEOR_STORM_VISUAL, position, 0, -1, 0, 0);
     } else {
@@ -1100,12 +1100,12 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
   case HT_SKIDTRAP: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_SKIDTRAP, EffectLifetime(EF_SKIDTRAP) + 10, 0);
     return;
   }
   case HT_DETECTING: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_DETECTING, EffectLifetime(EF_DETECTING) + 10, 0);
     if (this->statusEffects[0] != 0) {
       const std::int64_t address = reinterpret_cast<int>(&position);
@@ -1114,34 +1114,34 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
   case AS_VENOMDUST: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_VENOMDUST, EffectLifetime(EF_VENOMDUST) + 10, 0);
     return;
   }
   case BS_HAMMERFALL: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_CRASHEARTH, EffectLifetime(EF_CRASHEARTH) + 10, 0);
     return;
   }
   case WZ_ICEWALL: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_ICEWALL, EffectLifetime(EF_ICEWALL) + 10, 0);
     return;
   }
   case MG_THUNDERSTORM: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_THUNDERSTORM, EffectLifetime(EF_THUNDERSTORM) + 10, 0);
     return;
   }
   case PR_BENEDICTIO:
   case ALL_ANGEL_PROTECT: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_BENEDICTIO, EffectLifetime(EF_BENEDICTIO) + 10, 0);
     return;
   }
   case WZ_STORMGUST:
   case NPC_STORMGUST2: {
-    dummyPosition = vector3d{x, height, z};
+    position = vector3d{x, height, z};
     dummyEffect = 0x2C4;
     dummyLifetime = 0x59;
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) == false) {
@@ -1151,33 +1151,33 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   }
   case BS_ADRENALINE:
   case BS_ADRENALINE2: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_HASTEUP, EffectLifetime(EF_HASTEUP) + 10, 0);
     return;
   }
   case SA_VOLCANO: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_VOLCANO, EffectLifetime(EF_VOLCANO) + 10, 0);
     return;
   }
   case SA_DELUGE: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_DELUGE, EffectLifetime(EF_DELUGE) + 10, 0);
     return;
   }
   case SA_VIOLENTGALE: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_VIOLENTGALE, EffectLifetime(EF_VIOLENTGALE) + 10, 0);
     return;
   }
   case SA_LANDPROTECTOR: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_LANDPROTECTOR, EffectLifetime(EF_LANDPROTECTOR) + 10, 0);
     return;
   }
   case CR_SLIMPITCHER: {
     g_soundMgr->PlayWave("assulter_attack.wav", 0.0f, -150.0f, 0.0f, 250, 40, 1.0f, 0);
-    dummyPosition = vector3d{x, height, z};
+    position = vector3d{x, height, z};
     if (level < 6) {
       dummyEffect = EF_SLIM;
       dummyLifetime = EF_SLIM;
@@ -1192,12 +1192,12 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   }
   case HW_GANBANTEIN: {
     g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_GANBANTEIN, EffectLifetime(EF_GANBANTEIN) + 10, 0);
     return;
   }
   case HW_GRAVITATION: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     mode->LaunchDummyEffect(&position, EF_GRAVITATION, 0x104, 0);
     g_soundMgr->PlayWave("effect\\wizard_earthspike.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     return;
@@ -1220,7 +1220,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   case NPC_RAYOFGENESIS:
   case LG_RAYOFGENESIS: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     g_effectMgr->Spawn(0, EF_NEW_RAYOFGENESIS, position, 0, -1, 0, 0);
     g_soundMgr->PlayWave("effect\\LG_RAYOFGENESIS.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     return;
@@ -1233,13 +1233,13 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
   case NPC_GROUNDDRIVE: {
-    dummyPosition = vector3d{x, height, z};
+    position = vector3d{x, height, z};
     dummyEffect = 0x577;
     dummyLifetime = 0x577;
     break;
   }
   case NPC_LOCKON_LASER_ATK: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     CEffect* effect = g_effectMgr->Spawn(0, EF_HAMMER_OF_GOD, position, 0, -1, 0, 0);
     if (effect != nullptr) {
       effect->AdvanceFrame(0.4f);
@@ -1249,14 +1249,14 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   case NC_COLDSLOWER: {
     CRagEffect* effect = this->LaunchEffect(EF_COLDTHROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect != nullptr) {
-      vector3d position{x, height, z};
+      position = vector3d{x, height, z};
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     return;
   }
   case SO_DIAMONDDUST: {
     g_soundMgr->PlayWave("effect\\wl_jackfrost.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       g_effectMgr->Spawn(0, EF_MINEFFECT_DIAMONDDUST, position, 0, level, 0, 0);
       g_effectMgr->Spawn(0, EF_MINEFFECT_DIAMONDDUST_BOTTOM, position, 0, level, 0, 0);
@@ -1268,28 +1268,28 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   }
   case NPC_MAGMA_ERUPTION:
   case NC_MAGMA_ERUPTION: {
-    dummyPosition = vector3d{x, height, z};
+    position = vector3d{x, height, z};
     dummyEffect = 0x66;
     dummyLifetime = 0x66;
     break;
   }
   case RL_HAMMER_OF_GOD: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     g_effectMgr->Spawn(0, EF_HAMMER_OF_GOD, position, 0, -1, 0, 0);
     return;
   }
   case SU_CN_METEOR: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     g_effectMgr->Spawn(0, EF_SU_CN_METEOR_FALL, position, 0, -1, 0, 0);
     return;
   }
   case SU_CN_METEOR2: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     g_effectMgr->Spawn(0, EF_SU_CN_METEOR_FALL2, position, 0, -1, 0, 0);
     return;
   }
   case AG_VIOLENT_QUAKE_ATK: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     g_effectMgr->Spawn(0, EF_VIOLENTQUAKE, position, 0, -1, 0, 0);
     return;
   }
@@ -1299,7 +1299,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     this->SetFrameSequence(0x60, 1, 3, 0x60, 3, 1, 500, 0);
     return;
   case AG_ALL_BLOOM_ATK: {
-    vector3d position{x, height, z};
+    position = vector3d{x, height, z};
     g_effectMgr->Spawn(0, EF_ALL_BLOOM_GROUND, position, 0, -1, 0, 0);
     return;
   }
@@ -1329,7 +1329,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     return;
   }
 
-  mode->LaunchDummyEffect(&dummyPosition, dummyEffect, EffectLifetime(dummyLifetime) + 10, 0);
+  mode->LaunchDummyEffect(&position, dummyEffect, EffectLifetime(dummyLifetime) + 10, 0);
 }
 // OFFSET: 0x00CC2D50
 // FUNCTION: fn_21145
