@@ -149,7 +149,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   matrix scale;
   std::memcpy(scale.values, g_identityMatrix, sizeof(g_identityMatrix));
   ModelRotationKey first{0, {1, 1, 1, 1}};
-  ModelRotationKey second{0, {1, 1, 1, 1}};
+  ModelRotationKey second = first;
 
   for (unsigned next = 0; next < count; ++next) {
     if (static_cast<float>(keys[next].frame) > frame) {
@@ -170,9 +170,11 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
     amount = (frame - static_cast<float>(first.frame)) / static_cast<float>((second.frame - first.frame));
   }
 
+  const float previous = 1.0f - amount;
   scale.SetScale(
-    (1.0f - amount) * first.rotation[0] + second.rotation[0] * amount, (1.0f - amount) * first.rotation[1] + second.rotation[1] * amount,
-    first.rotation[2] * (1.0f - amount) + second.rotation[2] * amount
+    previous * first.rotation[0] + second.rotation[0] * amount,
+    previous * first.rotation[1] + second.rotation[1] * amount,
+    first.rotation[2] * previous + second.rotation[2] * amount
   );
   output = scale;
 }
