@@ -3857,7 +3857,8 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       int column;
       int row;
       mode->WorldCell(player->render.position.x, player->render.position.y, column, row);
-      if (this->render.accountId == info->targetAid) {
+      const auto attackerAid = this->render.accountId;
+      if (attackerAid == info->targetAid) {
         effectId = -2;
       }
 
@@ -3865,7 +3866,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       message.motionSpeed = static_cast<float>(motionSpeed) / 288.0f;
       message.targetAid = this->hitTargetAid;
       message.time = timeGetTime() + delay;
-      message.attackerAid = this->render.accountId;
+      message.attackerAid = attackerAid;
       message.cellX = cellX;
       message.cellY = cellY;
       message.hitEffect = flag;
