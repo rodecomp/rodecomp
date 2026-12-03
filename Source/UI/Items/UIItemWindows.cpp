@@ -2266,9 +2266,9 @@ void UISkillListWnd::Paint() {
       shade = 120;
     }
 
-    x += 112;
-    std::string name = this->FitDisplayText(this->geometry.width - x - 20, it->DisplayName(), 0, 12, 0);
-    this->DrawTextAt(x, top + 22, name.c_str(), 0, 0, 12, RGB(shade, shade, shade), 0, 0);
+    const int nameX = x + 112;
+    std::string name = this->FitDisplayText(this->geometry.width - nameX - 20, it->DisplayName(), 0, 12, 0);
+    this->DrawTextAt(nameX, top + 22, name.c_str(), 0, 0, 12, RGB(shade, shade, shade), 0, 0);
     if (++drawn == this->visibleRows * this->columns) {
       break;
     }
