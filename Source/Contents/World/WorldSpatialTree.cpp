@@ -340,10 +340,7 @@ void WorldSpatialTree::RefreshModelBounds(int depth) {
     float& minimum = this->minimum[1];
     float& maximum = this->maximum[1];
     maximum = terrainMaximum > groundMaximum ? terrainMaximum : groundMaximum;
-    minimum = groundMinimum;
-    if (terrainMinimum < groundMinimum) {
-      minimum = terrainMinimum;
-    }
+    minimum = terrainMinimum < groundMinimum ? terrainMinimum : groundMinimum;
     const auto expand = [&minimum, &maximum](C3dActor* const& object) {
       if (minimum > object->minimum[1]) {
         minimum = object->minimum[1];
@@ -381,9 +378,9 @@ void WorldSpatialTree::RefreshModelBounds(int depth) {
       node = node->parent;
     } while (node);
   } else {
-    for (int index = 0; index < 4; ++index) {
-      if (this->children[index]->dirty) {
-        this->children[index]->RefreshModelBounds(depth + 1);
+    for (WorldSpatialTree* child : this->children) {
+      if (child->dirty) {
+        child->RefreshModelBounds(depth + 1);
       }
     }
   }
