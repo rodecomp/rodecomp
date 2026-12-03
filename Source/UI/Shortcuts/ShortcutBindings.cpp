@@ -49,7 +49,11 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
 
     if (bank == 0) {
       this->m_shortcutSlots[destination] = {};
-    } else if (bank == 1) {
+      modeEvents->SendMsg(MM_SHORTCUT_KEY_CHANGE, destination, bank, 0, 0);
+      return;
+    }
+
+    if (bank == 1) {
       this->m_secondaryShortcutSlots[destination] = {};
     }
 
