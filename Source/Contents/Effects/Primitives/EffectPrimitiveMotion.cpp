@@ -6186,26 +6186,28 @@ bool CEffectPrim::OnProcess() {
       this->render.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
       this->render.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
 
+      float heightSpeed = this->state.heightSpeed;
       if ((this->state.pattern & 1u) != 0 && this->state.heightSize <= 0.0f) {
-        this->state.heightSpeed = 0;
+        heightSpeed = 0.0f;
         this->state.heightAccel = 0;
       }
 
       if (this->state.stateCnt == this->state.changePoint) {
-        this->state.heightSpeed = this->state.changeHeightSpeed;
+        heightSpeed = this->state.changeHeightSpeed;
         this->state.longSpeed = this->state.changeSpeed;
         this->state.longAccel = this->state.changeAccel;
       }
 
-      if (this->state.heightSize < 0.0f) {
-        this->state.heightSpeed *= -1.0f;
-        this->state.heightSize = 0;
+      float height = this->state.heightSize;
+      if (height < 0.0f) {
+        heightSpeed *= -1.0f;
+        height = 0.0f;
       }
 
       this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
-      this->state.heightSpeed = this->state.heightSpeed + this->state.heightAccel;
+      this->state.heightSpeed = heightSpeed + this->state.heightAccel;
       this->state.longitude = this->state.longSpeed + this->state.longitude;
-      this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
+      this->state.heightSize = this->state.heightSpeed + height;
       this->state.arcAngle = this->state.widthSpeed + this->state.arcAngle;
       this->ProcessAlpha();
     } break;
