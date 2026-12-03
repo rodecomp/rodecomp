@@ -4249,8 +4249,9 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
   float jitterY[21];
 
   for (int ec = 0; ec < 4; ++ec) {
+    const EffectPrimitiveSlot& slot = this->state.slots[ec];
 
-    if (this->state.slots[ec].vecTNow.y > 0.0f) {
+    if (slot.vecTNow.y > 0.0f) {
       int i = 0;
       do {
         const int y = std::rand() % 7;
@@ -4260,29 +4261,29 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
         const int z = std::rand() % 7;
         jitterZ[i] = static_cast<float>(z >= 0 ? z : 0) * 0.1f - 0.3f;
         ++i;
-      } while (this->state.slots[ec].vecTNow.y > static_cast<float>(i));
+      } while (slot.vecTNow.y > static_cast<float>(i));
     }
 
-    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0 || this->state.slots[ec].process <= 0 || !(this->state.slots[ec].vecTNow.y > 0.0f)) {
+    if (slot.life != 1 || slot.alphaB <= 0 || slot.process <= 0 || !(slot.vecTNow.y > 0.0f)) {
       continue;
     }
 
     int fade = 0;
     int segment = 0;
     do {
-      const float cs = g_cosTable[this->state.slots[ec].riseAngle];
-      const float sn = g_sinTable[this->state.slots[ec].riseAngle];
-      const float a0 = this->state.slots[ec].height[segment];
-      const float r0 = a0 > 0.0f ? a0 / 90.0f * this->state.slots[ec].distance + 0.0f : 0.0f;
-      const float negDistance = -this->state.slots[ec].distance;
+      const float cs = g_cosTable[slot.riseAngle];
+      const float sn = g_sinTable[slot.riseAngle];
+      const float a0 = slot.height[segment];
+      const float r0 = a0 > 0.0f ? a0 / 90.0f * slot.distance + 0.0f : 0.0f;
+      const float negDistance = -slot.distance;
       const float c0 = cs * r0 + jitterX[segment];
-      const float y0 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a0))] * this->state.slots[ec].vecTNow.x + (jitterY[segment] - 2.0f);
+      const float y0 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a0))] * slot.vecTNow.x + (jitterY[segment] - 2.0f);
       const float s0 = sn * r0 + jitterZ[segment];
-      const float a1 = this->state.slots[ec].height[segment + 1];
-      const float r1 = a1 > 0.0f ? a1 / 90.0f * this->state.slots[ec].distance + 0.0f : 0.0f;
+      const float a1 = slot.height[segment + 1];
+      const float r1 = a1 > 0.0f ? a1 / 90.0f * slot.distance + 0.0f : 0.0f;
       const float c1 = cs * r1 + jitterX[segment + 1];
       const float s1 = sn * r1 + jitterZ[segment + 1];
-      const float y1 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a1))] * this->state.slots[ec].vecTNow.x + (jitterY[segment + 1] - 2.0f);
+      const float y1 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a1))] * slot.vecTNow.x + (jitterY[segment + 1] - 2.0f);
       const float deltaS = s0 - s1;
       const float deltaC = c0 - c1;
       const float length = SquareRoot(deltaC * deltaC + deltaS * deltaS);
@@ -4304,25 +4305,25 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
         side = static_cast<short>(side - 360);
       }
 
-      const vector3d start{this->state.slots[ec].vecBNow.x + c0, y0 + this->state.slots[ec].vecBNow.y, s0 + this->state.slots[ec].vecBNow.z};
-      const vector3d end{this->state.slots[ec].vecBNow.x + c1, y1 + this->state.slots[ec].vecBNow.y, s1 + this->state.slots[ec].vecBNow.z};
+      const vector3d start{slot.vecBNow.x + c0, y0 + slot.vecBNow.y, s0 + slot.vecBNow.z};
+      const vector3d end{slot.vecBNow.x + c1, y1 + slot.vecBNow.y, s1 + slot.vecBNow.z};
 
       if (segment > 0 && segment < 19) {
         int ring = 0;
         for (int angle = 0; angle <= 360; angle += 120) {
-          const float across = this->state.slots[ec].maxHeight * g_cosTable[angle];
-          const float up = this->state.slots[ec].maxHeight * g_sinTable[angle];
+          const float across = slot.maxHeight * g_cosTable[angle];
+          const float up = slot.maxHeight * g_sinTable[angle];
           const float offsetX = across * g_cosTable[side];
           const float offsetZ = across * g_sinTable[side];
           ringStart.Set(offsetX + start.x, up + start.y, offsetZ + start.z);
           ringEnd.Set(offsetX + end.x, up + end.y, offsetZ + end.z);
 
           if (ring > 0) {
-            const int alpha = this->state.slots[ec].alphaB - fade;
+            const int alpha = slot.alphaB - fade;
             if (alpha > 0) {
               unsigned char red;
               unsigned char green;
-              if (this->state.slots[ec].fullDisplayAngle == 3) {
+              if (slot.fullDisplayAngle == 3) {
                 const int first = std::rand() % 100;
                 const int second = std::rand() % 50;
                 green = static_cast<unsigned char>(first >= 0 ? first : 0);
@@ -4343,7 +4344,7 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
 
       ++segment;
       fade += 5;
-    } while (this->state.slots[ec].vecTNow.y > static_cast<float>(segment));
+    } while (slot.vecTNow.y > static_cast<float>(segment));
   }
 }
 
