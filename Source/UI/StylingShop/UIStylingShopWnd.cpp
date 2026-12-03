@@ -2106,7 +2106,7 @@ void UIMyStyleWnd::LoadLikeList() {
           g_session.m_hotkeyScript->Call(std::string("StylingShop_GetSizeInTable", 26), "s>d", "BottomAccessory", &count);
           for (int index = 1; index < count + 1; ++index) {
             g_session.m_hotkeyScript->Call(std::string("StylingShop_GetGoods", 20), "sd>d", "BottomAccessory", index, &goods);
-            ITEM_DESC description = FindItemDescription(goods);
+            ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(goods));
             if (style.bottomAccNum == description.viewId) {
               display->bottomAccessoryItemId = goods;
               break;
