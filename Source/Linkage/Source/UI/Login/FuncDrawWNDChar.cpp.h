@@ -22,6 +22,8 @@
 
 template __declspec(noinline) std::string::~basic_string() noexcept;
 template __declspec(noinline) std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*>>::operator[](const int&);
+template __forceinline std::pair<std::_Tree_node<std::pair<const int, std::pair<CSprRes*, CActRes*>>, void*>*, bool>
+std::map<int, std::pair<CSprRes*, CActRes*>>::_Try_emplace<const int&>(const int&);
 template __forceinline std::_Tree<std::_Tmap_traits<int, std::pair<CSprRes*, CActRes*>, std::less<int>, std::allocator<std::pair<const int, std::pair<CSprRes*, CActRes*>>>, false>>::~_Tree() noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<CSprRes*, CActRes*>>>>::_Erase_head(
   std::allocator<std::_Tree_node<std::pair<const int, std::pair<CSprRes*, CActRes*>>, void*>>&
