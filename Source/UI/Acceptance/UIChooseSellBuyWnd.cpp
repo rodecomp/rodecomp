@@ -3475,26 +3475,28 @@ void UIEquipWnd::OnCreate(int width, int height) {
       this->m_viewButton->Move(x, IsEquipViewHidden() * 230 + bottom - 40);
       this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
 
-      const char* tooltip = nullptr;
+      UIBitmapButton* const viewButton = this->m_viewButton;
+      int tooltipId = 0;
       if (HasFalcon(g_session.m_jobFlags)) {
-        tooltip = LookupMessage(MSI_BIRDOFF);
+        tooltipId = MSI_BIRDOFF;
       } else if (IsRidingPeco(g_session.m_jobFlags)) {
         switch (g_session.GetDisplayJob()) {
         case JT_ROYAL_CHICKEN:
         case JT_ROYAL_CHICKEN_H:
         case JT_ROYAL_CHICKEN_B:
         case JT_IMPERIAL_GUARD_CHICKEN:
-          tooltip = LookupMessage(MSI_ROYAL_CHIKENOFF);
+          tooltipId = MSI_ROYAL_CHIKENOFF;
           break;
         default:
-          tooltip = LookupMessage(MSI_CHIKENOFF);
+          tooltipId = MSI_CHIKENOFF;
           break;
         }
       } else if (IsRidingMadogear(g_session.m_jobFlags)) {
-        tooltip = LookupMessage(MSI_MADOOFF);
+        tooltipId = MSI_MADOOFF;
       } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
-        tooltip = LookupMessage(MSI_DRAGONOFF);
+        tooltipId = MSI_DRAGONOFF;
       }
+      const char* tooltip = tooltipId != 0 ? LookupMessage(tooltipId) : nullptr;
       if (g_session.replayPacketMode > 0) {
         if (tooltip) {
           tooltip = LookupMessage(MSI_TOOLTIP_OF_OPTIONOFF_BTN);
@@ -3502,7 +3504,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
           tooltip = LookupMessage(MSI_CARTOFF);
         }
       }
-      this->m_viewButton->SetTooltip(tooltip);
+      viewButton->SetTooltip(tooltip);
       this->AddChild(this->m_viewButton);
     }
 
