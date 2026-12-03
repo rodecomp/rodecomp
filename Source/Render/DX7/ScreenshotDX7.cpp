@@ -253,9 +253,12 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
   properties.jpegWidth = this->viewport.width;
   properties.jpegHeight = this->viewport.height;
 
-  const bool saved = ijlWrite(&properties, 8) == 0;
+  if (ijlWrite(&properties, 8) == 0) {
+    delete[] pixels;
+    return 1;
+  }
   delete[] pixels;
-  return saved;
+  return 0;
 }
 
 // OFFSET: 0x0055E340
