@@ -273,5 +273,7 @@ extern float g_heightSpeedSign;
 extern float g_fireflyGroundOffset;
 extern float g_masterReachDistance;
 extern float g_unshadedColorScale;
+extern float g_fogDepthOffset;
+extern float g_foldingRibbonHalfWidth;
 
 #endif
