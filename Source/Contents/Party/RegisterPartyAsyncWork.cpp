@@ -26,7 +26,7 @@ const char* g_registerPartyPoolName = OBFUSCATE_BYTES_TEXT("Register_Party", 0x0
 // OFFSET: 0x005D3600
 // FUNCTION: fn_03704
 CRegisterPartyAsyncWork::CRegisterPartyAsyncWork()
-    : NAsyncWork(g_registerPartyPoolName), m_accountId(0), m_characterId(0),
+    : NAsyncWork(g_registerPartyPoolName), m_accountId(0), m_characterId(0), m_info(CAdvenPartyInfo::Default{}),
       m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x2D33791F67AD47DFULL)), sourceFile, 26) {
 }
 
