@@ -16329,10 +16329,7 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job)) {
       actor = new CPc;
     } else {
       if (g_session.IsHomunAid(packet->aid)) {
