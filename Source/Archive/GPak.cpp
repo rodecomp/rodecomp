@@ -432,7 +432,6 @@ __declspec(noinline) myGPack::CGPakUpdate::~CGPakUpdate() {
   this->Close();
 }
 
-
 namespace {
 
   // INLINED
@@ -1075,9 +1074,6 @@ template <class CIPHER, GPakEx::CipherDir DIR, class BLOCKCIPHER, class MODE> bo
 GPakEx::CBC_Decryption::CBC_Decryption() {
 }
 
-
-
-
 // OFFSET: 0x00658FA0
 // FUNCTION: fn_05114
 unsigned int GPakEx::GOST::Base::BlockSize() const {
@@ -1394,22 +1390,6 @@ void GPakEx::ThreeWay::Base::SetKey(std::span<const std::uint8_t> key) {
     this->m_k[2] = _byteswap_ulong(this->m_k[2]);
   }
 }
-
-template class GPakEx::CipherModeFinal<GPakEx::RC6, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::RC6::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::RC6, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::RC6::Enc>, GPakEx::OFB_Base>;
-template class GPakEx::CipherModeFinal<GPakEx::TEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::TEA::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::TEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::TEA::Enc>, GPakEx::OFB_Base>;
-template class GPakEx::CipherModeFinal<GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::ThreeWay::Dec>, GPakEx::CBC_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::ThreeWay::Enc>, GPakEx::OFB_Base>;
-template class GPakEx::CipherModeFinal<GPakEx::RC5, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::RC5::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::RC5, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::RC5::Enc>, GPakEx::OFB_Base>;
-template class GPakEx::CipherModeFinal<GPakEx::XTEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::XTEA::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::XTEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::XTEA::Enc>, GPakEx::OFB_Base>;
-template class GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Encryption>;
-template class GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::GOST::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::ThreeWay::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 
 struct PakAuxiliaryHeader {
   /* 0000 */ std::uint8_t version;
@@ -2208,43 +2188,6 @@ template void DataHashKeyTransform<GPakEx::IDEA, 0x34>(std::span<const std::uint
 template void DataHashKeyTransform<GPakEx::IDEA, 0x32>(std::span<const std::uint8_t>, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<std::uint8_t, 16>);
 template void DataHashKeyTransform<GPakEx::IDEA, 0x31>(std::span<const std::uint8_t>, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<std::uint8_t, 16>);
 template void DataHashKeyTransform<GPakEx::IDEA, 0x30>(std::span<const std::uint8_t>, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<std::uint8_t, 16>);
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x00F, 2, 16, 0, GPakEx::IDEA, true, 0x31, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x00E, 2, 44, 0, GPakEx::IDEA, false, 0x34, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x00D, 2, 16, 32, GPakEx::IDEA, false, 0x30, 2048, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x00C, 1, 44, 16, GPakEx::IDEA, false, 0x31, 2048, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x00B, 2, 44, 24, GPakEx::IDEA, true, 0x30, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x080, 2, 20, 36, GPakEx::IDEA, false, 0x32, 1024, 2048>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x00A, 2, 44, 28, GPakEx::IDEA, true, 0x34, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x009, 1, 16, 32, GPakEx::IDEA, false, 0x30, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x008, 1, 0, 16, GPakEx::IDEA, true, 0x32, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x007, 1, 44, 28, GPakEx::IDEA, true, 0x34, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x006, 2, 16, 32, GPakEx::IDEA, true, 0x31, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_AES_A<0x005, 1, 0, 16, GPakEx::IDEA, true, 0x30, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x082, GPakEx::ThreeWay, GPakEx::CBC_Mode, 0, 44, GPakEx::IDEA, false, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x081, GPakEx::ThreeWay, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, true, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x203, GPakEx::ThreeWay, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x202, GPakEx::ThreeWay, GPakEx::CBC_Mode, 16, 44, GPakEx::IDEA, false, 0x30, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x113, GPakEx::RC6, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, false, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x112, GPakEx::RC6, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, true, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x111, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 0, GPakEx::IDEA, false, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x110, GPakEx::RC6, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, true, 0x30, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10F, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 16, GPakEx::IDEA, false, 0x30, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10E, GPakEx::XTEA, GPakEx::OFB_Mode, 44, 24, GPakEx::IDEA, true, 0x31, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10D, GPakEx::RC5, GPakEx::OFB_Mode, 0, 16, GPakEx::IDEA, true, 0x32, 2048, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10C, GPakEx::RC6, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x32, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10B, GPakEx::TEA, GPakEx::CFB_Mode, 16, 32, GPakEx::IDEA, false, 0x34, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10A, GPakEx::TEA, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, true, 0x31, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x109, GPakEx::RC5, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x108, GPakEx::RC5, GPakEx::CFB_Mode, 44, 0, GPakEx::IDEA, false, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x107, GPakEx::RC5, GPakEx::CFB_Mode, 44, 16, GPakEx::IDEA, true, 0x30, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x106, GPakEx::TEA, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, true, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x105, GPakEx::TEA, GPakEx::OFB_Mode, 16, 32, GPakEx::IDEA, true, 0x33, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x104, GPakEx::XTEA, GPakEx::OFB_Mode, 16, 32, GPakEx::IDEA, true, 0x32, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x103, GPakEx::TEA, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, false, 0x30, 2048, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x102, GPakEx::RC5, GPakEx::CFB_Mode, 44, 28, GPakEx::IDEA, false, 0x32, 1024, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x101, GPakEx::RC5, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, false, 0x31, 0, 1024>;
-template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x100, GPakEx::TEA, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x31, 1024, 1024>;
 
 // OFFSET: 0x0064DC60
 // FUNCTION: fn_46740
