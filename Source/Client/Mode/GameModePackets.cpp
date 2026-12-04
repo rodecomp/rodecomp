@@ -11060,9 +11060,8 @@ void CGameMode::ReceiveChatRoomMemberList(const unsigned char* data) {
 
   const int count = static_cast<unsigned>(packet->length - sizeof(ChatRoomMemberListPacket)) / sizeof(ChatRoomMemberRecord);
   std::list<ChatRoomMember> members;
-  const ChatRoomMemberRecord* records = reinterpret_cast<const ChatRoomMemberRecord*>(data + sizeof(ChatRoomMemberListPacket));
   for (int i = 0; i < count; ++i) {
-    const ChatRoomMemberRecord* record = &records[i];
+    const ChatRoomMemberRecord* record = &reinterpret_cast<const ChatRoomMemberRecord*>(data + sizeof(ChatRoomMemberListPacket))[i];
     ChatRoomMember member;
     char name[25];
     name[24] = '\0';
@@ -11076,7 +11075,8 @@ void CGameMode::ReceiveChatRoomMemberList(const unsigned char* data) {
   window->SendMsg(nullptr, UM_CLEARMEMBER, 0, 0, 0, 0);
   info.memberCount = static_cast<int>(members.size());
   window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&info), 0, 0, 0);
-  for (const ChatRoomMember& member : members) {
+  for (std::list<ChatRoomMember>::iterator it = members.begin(); it != members.end(); ++it) {
+    const ChatRoomMember& member = *it;
     window->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(member.name.c_str()), member.role, 0, 0);
   }
 
