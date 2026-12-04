@@ -10979,9 +10979,9 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     }
   } else {
     skillMode = 0;
-    support = 0;
     shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
     attack = shiftHeld;
+    support = 0;
     optionalSelf = false;
   }
 
