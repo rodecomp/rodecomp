@@ -13,6 +13,14 @@ static int Random(int range) {
   return value >= 0 ? value : 0;
 }
 
+// INLINED
+static void SetBladeCorner(vector3d& corner, int angle, float distance, float height, float cosRot, float sinRot) {
+  const float radial = distance * g_cosTable[angle];
+  corner.x = radial * cosRot;
+  corner.y = radial * sinRot + height;
+  corner.z = distance * g_sinTable[angle];
+}
+
 // OFFSET: 0x00BF1F00
 // FUNCTION: fn_19988
 __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
@@ -265,22 +273,14 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
       const float cosRot = g_cosTable[slot.rotStart];
       const float sinRot = g_sinTable[slot.rotStart];
 
-      vec1.x = distance * g_cosTable[angle1] * cosRot;
-      vec1.y = distance * g_cosTable[angle1] * sinRot + height;
-      vec1.z = distance * g_sinTable[angle1];
-      vec2.x = distance * g_cosTable[angle2] * cosRot;
-      vec2.y = distance * g_cosTable[angle2] * sinRot + height;
-      vec2.z = distance * g_sinTable[angle2];
-      vec3.x = distance * g_cosTable[angle3] * cosRot;
-      vec3.y = distance * g_cosTable[angle3] * sinRot + height;
-      vec3.z = distance * g_sinTable[angle3];
+      SetBladeCorner(vec1, angle1, distance, height, cosRot, sinRot);
+      SetBladeCorner(vec2, angle2, distance, height, cosRot, sinRot);
+      SetBladeCorner(vec3, angle3, distance, height, cosRot, sinRot);
       int angle4 = slot.riseAngle + 182;
       if (angle4 >= 360) {
         angle4 -= 360;
       }
-      vec4.x = distance * g_cosTable[angle4] * cosRot;
-      vec4.y = distance * g_cosTable[angle4] * sinRot + height;
-      vec4.z = distance * g_sinTable[angle4];
+      SetBladeCorner(vec4, angle4, distance, height, cosRot, sinRot);
 
       vec1 += slot.vecBNow;
       vec2 += slot.vecBNow;
@@ -311,26 +311,18 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
       const float cosRotB = g_cosTable[slot.rotStart];
       const float sinRotB = g_sinTable[slot.rotStart];
 
-      vec1.x = distanceB * g_cosTable[angleB1] * cosRotB;
-      vec1.y = distanceB * g_cosTable[angleB1] * sinRotB + heightB;
-      vec1.z = distanceB * g_sinTable[angleB1];
-      vec2.x = distanceB * g_cosTable[angleB2] * cosRotB;
-      vec2.y = distanceB * g_cosTable[angleB2] * sinRotB + heightB;
-      vec2.z = distanceB * g_sinTable[angleB2];
+      SetBladeCorner(vec1, angleB1, distanceB, heightB, cosRotB, sinRotB);
+      SetBladeCorner(vec2, angleB2, distanceB, heightB, cosRotB, sinRotB);
       int angleB3 = slot.riseAngle - 188;
       if (angleB3 < 0) {
         angleB3 += 360;
       }
-      vec3.x = distanceB * g_cosTable[angleB3] * cosRotB;
-      vec3.y = distanceB * g_cosTable[angleB3] * sinRotB + heightB;
-      vec3.z = distanceB * g_sinTable[angleB3];
+      SetBladeCorner(vec3, angleB3, distanceB, heightB, cosRotB, sinRotB);
       int angleB4 = angleB + 188;
       if (angleB4 >= 360) {
         angleB4 -= 360;
       }
-      vec4.x = distanceB * g_cosTable[angleB4] * cosRotB;
-      vec4.y = distanceB * g_cosTable[angleB4] * sinRotB + heightB;
-      vec4.z = distanceB * g_sinTable[angleB4];
+      SetBladeCorner(vec4, angleB4, distanceB, heightB, cosRotB, sinRotB);
 
       vec1 += slot.vecBNow;
       vec2 += slot.vecBNow;
