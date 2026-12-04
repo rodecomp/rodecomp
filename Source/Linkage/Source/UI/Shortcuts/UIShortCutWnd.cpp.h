@@ -83,7 +83,7 @@ template __declspec(noinline) std::map<int, SubChatWndInfo>::iterator std::map<i
 template __declspec(noinline) std::map<int, SubChatWndInfo>::iterator std::map<int, SubChatWndInfo>::_Mybase::erase(std::map<int, SubChatWndInfo>::iterator) noexcept;
 template __declspec(noinline) std::map<int, SubChatWndInfo>::map(const std::map<int, SubChatWndInfo>&);
 template __declspec(noinline) void std::map<int, SubChatWndInfo>::_Mybase::clear() noexcept;
-template __declspec(noinline) std::map<int, SubChatWndInfo>::_Mybase::~_Tree() noexcept;
+template __declspec(noinline) std::map<int, SubChatWndInfo>::~map() noexcept;
 template __declspec(noinline) SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](const int&);
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>, std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>, std::_Iterator_base0>::operator++() noexcept;
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
