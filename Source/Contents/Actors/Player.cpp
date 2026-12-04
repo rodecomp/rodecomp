@@ -2972,8 +2972,8 @@ void CPlayer::UpdatePendingAction() {
       }
     }
 
-    const float targetDistance = target->CalcDist(this->render.position.x, this->render.position.y, this->render.position.z);
-    const float distance = this->AdjustFollowDistance(target, targetDistance);
+    float distance = target->CalcDist(this->render.position.x, this->render.position.y, this->render.position.z);
+    distance = this->AdjustFollowDistance(target, distance);
     const bool inRange = static_cast<float>(g_session.storeItemLimit * 5) + 5.5f >= distance;
     if ((this->destCellX != column || this->destCellZ != row) && !inRange) {
       const std::uint32_t delay = this->proceedType != PT_ATTACK_2 ? 450 : 1200;
