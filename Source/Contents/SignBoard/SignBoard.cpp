@@ -71,7 +71,7 @@ void CSignBoardMgr::Initialize() {
     mapName = std::string(g_modeMgr.GetGameMode()->mapName);
   }
   const char* extension = std::strstr(mapName.c_str(), ".rsw");
-  mapName = mapName.substr(0, extension != nullptr ? static_cast<std::size_t>(extension - mapName.c_str()) : std::string::npos);
+  mapName.resize(extension != nullptr ? static_cast<std::size_t>(extension - mapName.c_str()) : mapName.size());
 
   for (std::vector<SignBoardInfo>::iterator it = this->m_entries.begin(); it != this->m_entries.end(); ++it) {
     std::string entryMap(it->map);
