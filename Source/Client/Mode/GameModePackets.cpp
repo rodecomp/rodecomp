@@ -19500,10 +19500,10 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case NPC_LEASH:
   case NPC_WIDELEASH:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_HEAL_PURPLE, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_HEAL_PURPLE, target->render.position, 0, -1, 0, 0);
     }
     if (source != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_HEAL_PURPLE, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_HEAL_PURPLE, source->render.position, 0, -1, 0, 0);
     }
     break;
   case NPC_RELIEVE_ON:
@@ -20028,7 +20028,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case GN_CARTCANNON:
     if (source != nullptr && target != nullptr) {
       const std::uint32_t accountId = target->render.accountId;
-      CEffect* effect = g_effectMgr->Spawn(accountId, EF_NEW_CART_CANNON, source->render.position.x, source->render.position.y, source->render.position.z, accountId, -1, 0, 0);
+      CEffect* effect = g_effectMgr->Spawn(accountId, EF_NEW_CART_CANNON, source->render.position, accountId, -1, 0, 0);
       if (effect) {
         effect->SetDelay(200);
       }
@@ -20432,7 +20432,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       } else if (effectLevel == 5) {
         scale = 0.9f;
       }
-      CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHDRIVE, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHDRIVE, source->render.position, 0, -1, 0, 0);
       if (effect) {
         effect->SetScale(scale);
       }
@@ -20451,9 +20451,9 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         );
       }
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-        g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_SECRAMENT, target->render.position.x, target->render.position.y, target->render.position.z, target->render.accountId, effectLevel, 0, 0);
+        g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_SECRAMENT, target->render.position, target->render.accountId, effectLevel, 0, 0);
       } else {
-        g_effectMgr->Spawn(target->render.accountId, EF_NEW_SECRAMENT, target->render.position.x, target->render.position.y, target->render.position.z, target->render.accountId, effectLevel, 0, 0);
+        g_effectMgr->Spawn(target->render.accountId, EF_NEW_SECRAMENT, target->render.position, target->render.accountId, effectLevel, 0, 0);
       }
     }
     break;
@@ -20466,12 +20466,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case RL_MASS_SPIRAL:
     if (target != nullptr) {
-      g_effectMgr->Spawn(0, EF_MASS_SPIRAL, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_MASS_SPIRAL, target->render.position, 0, -1, 0, 0);
     }
     break;
   case RL_QD_SHOT:
     if (target != nullptr) {
-      g_effectMgr->Spawn(0, EF_QD_SHOT, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_QD_SHOT, target->render.position, 0, -1, 0, 0);
     }
     break;
   case RL_FALLEN_ANGEL:
@@ -20485,12 +20485,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case RL_R_TRIP:
     if (source != nullptr) {
       source->LaunchEffect(EF_DESPERADO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      g_effectMgr->Spawn(0, EF_STORMKICK, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_STORMKICK, source->render.position, 0, -1, 0, 0);
     }
     break;
   case RL_B_FLICKER_ATK:
     if (CRenderObject* skill = this->scene->GetSkillByAID(targetAid)) {
-      g_effectMgr->Spawn(0, EF_RL_EXPLOSION, skill->render.position.x, skill->render.position.y, skill->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_RL_EXPLOSION, skill->render.position, 0, -1, 0, 0);
     }
     break;
   case RL_P_ALTER:
@@ -20642,47 +20642,47 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case SU_FRESHSHRIMP:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_FRESHSHRIMP, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_FRESHSHRIMP, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_TUNABELLY:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_TUNABELLY, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_TUNABELLY, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_SCRATCH:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_SCRATCH, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_SCRATCH, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_BITE:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_BITE, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_BITE, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_SCAROFTAROU:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_SCAROFTAROU, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_SCAROFTAROU, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_ARCLOUSEDASH:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_ARCLOUSEDASH, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_ARCLOUSEDASH, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_PICKYPECK:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_PICKYPECK, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_PICKYPECK, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_LUNATICCARROTBEAT:
     if (target != nullptr) {
-      g_effectMgr->Spawn(0, EF_SU_LUNATIC_CARROT_BEAT_METEOR_SHOWER, target->render.position.x, target->render.position.y, target->render.position.z, 0, level, 0, 0);
+      g_effectMgr->Spawn(0, EF_SU_LUNATIC_CARROT_BEAT_METEOR_SHOWER, target->render.position, 0, level, 0, 0);
     }
     break;
   case SU_LUNATICCARROTBEAT2:
     if (target != nullptr) {
-      g_effectMgr->Spawn(0, EF_SU_LUNATIC_CARROT_BEAT_METEOR_SHOWER2, target->render.position.x, target->render.position.y, target->render.position.z, 0, level, 0, 0);
+      g_effectMgr->Spawn(0, EF_SU_LUNATIC_CARROT_BEAT_METEOR_SHOWER2, target->render.position, 0, level, 0, 0);
     }
     break;
   case SU_LOPE:
@@ -20696,36 +20696,36 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case SU_BUNCHOFSHRIMP:
     if (source != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_SU_BUNCHOFSHRIMP, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_SU_BUNCHOFSHRIMP, source->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_GROOMING:
   case SU_PURRING:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_GROOMING, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_GROOMING, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_CHATTERING:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_CHATTERING, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_CHATTERING, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_HISS:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_HISS, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_HISS, target->render.position, 0, -1, 0, 0);
     }
     break;
   case SU_POWEROFFLOCK:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_SU_POWEROFFLOCK, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_SU_POWEROFFLOCK, target->render.position, 0, -1, 0, 0);
     }
     break;
   case WE_ONEFOREVER:
     if (target != nullptr) {
-      g_effectMgr->Spawn(target->render.accountId, EF_WE_ONEFOREVER, target->render.position.x, target->render.position.y, target->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(target->render.accountId, EF_WE_ONEFOREVER, target->render.position, 0, -1, 0, 0);
     }
     if (source != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_WE_ONEFOREVER, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_WE_ONEFOREVER, source->render.position, 0, -1, 0, 0);
     }
     break;
   case WE_CHEERUP:
@@ -20733,7 +20733,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       target->LaunchEffect(EF_BABY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
     if (source != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_WE_CHEERUP, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_WE_CHEERUP, source->render.position, 0, -1, 0, 0);
     }
     break;
   case BD_ADAPTATION:
@@ -20856,7 +20856,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case IQ_MASSIVE_F_BLASTER:
     if (source != nullptr) {
-      g_effectMgr->Spawn(0, EF_MASSIVE_FLAME_BLASTER, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_MASSIVE_FLAME_BLASTER, source->render.position, 0, -1, 0, 0);
       source->SetSequenceInterval(5);
       source->SetFrameSequence(0x60, 1, 2, 0x60, 2, 1, 1100, 0);
     }
@@ -20932,7 +20932,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case AG_STORM_CANNON:
     if (source != nullptr && target != nullptr) {
       g_effectMgr->Spawn(
-        0, EF_STORM_CANNON, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0
+        0, EF_STORM_CANNON, source->render.position, target->render.accountId, -1, 0, 0
       );
     }
     break;
@@ -20940,11 +20940,11 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (source != nullptr) {
       source->SetFrameSequence(0x60, 1, 3, 0x60, 3, 1, 500, 0);
       g_effectMgr->Spawn(
-        source->render.accountId, EF_FROZEN_SLASH, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0
+        source->render.accountId, EF_FROZEN_SLASH, source->render.position, 0, -1, 0, 0
       );
       for (int i = 0; i < 8; ++i) {
         g_effectMgr->Spawn(
-          source->render.accountId, i + EF_FROZEN_SLASH_ICE_01, source->render.position.x, source->render.position.y, source->render.position.z, 0, -1, 0, 0
+          source->render.accountId, i + EF_FROZEN_SLASH_ICE_01, source->render.position, 0, -1, 0, 0
         );
       }
     }
@@ -20955,7 +20955,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case AG_CRIMSON_ARROW:
     if (source != nullptr && target != nullptr) {
       g_effectMgr->Spawn(
-        source->render.accountId, EF_CRIMSONARROW, source->render.position.x, source->render.position.y, source->render.position.z,
+        source->render.accountId, EF_CRIMSONARROW, source->render.position,
         target->render.accountId, -1, 0, 0
       );
     }
@@ -21021,7 +21021,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         effect->SetScale(scale);
       }
       g_effectMgr->Spawn(
-        source->render.accountId, source->render.previousAnimation - source->render.animation + EF_NEW_AXE_STOMP_12, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0
+        source->render.accountId, source->render.previousAnimation - source->render.animation + EF_NEW_AXE_STOMP_12, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
       );
     }
     break;
@@ -21090,7 +21090,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case SHC_SAVAGE_IMPACT:
     if (source != nullptr && target != nullptr) {
       g_effectMgr->Spawn(
-        source->render.accountId, EF_SAVAGE_IMPACT, source->render.position.x, source->render.position.y, source->render.position.z,
+        source->render.accountId, EF_SAVAGE_IMPACT, source->render.position,
         target->render.accountId, -1, 0, 0
       );
     }
@@ -21155,7 +21155,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case WH_HAWKBOOMERANG:
     if (source != nullptr && target != nullptr) {
       g_effectMgr->Spawn(
-        0, EF_HAWK_BOOMERANG_START, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0
+        0, EF_HAWK_BOOMERANG_START, source->render.position, target->render.accountId, -1, 0, 0
       );
     }
     break;
@@ -21173,7 +21173,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (target != nullptr) {
       if (source != nullptr) {
         g_effectMgr->Spawn(
-          source->render.accountId, EF_CHAIN_REACTION_SHOT, source->render.position.x, source->render.position.y, source->render.position.z,
+          source->render.accountId, EF_CHAIN_REACTION_SHOT, source->render.position,
           target->render.accountId, -1, 0, 0
         );
       }
@@ -21202,7 +21202,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case ABC_FRENZY_SHOT:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_FRENZY_SHOT, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_FRENZY_SHOT, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case EM_ELEMENTAL_BUSTER_FIRE:
@@ -21253,17 +21253,17 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case BO_ACIDIFIED_ZONE_FIRE:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_FIRE, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_FIRE, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case NPC_BO_THROWROCK:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_WOODEN_WARRIOR_THROWROCK, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_WOODEN_WARRIOR_THROWROCK, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case NPC_BO_WOODEN_ATTACK:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_WOODEN_WARRIOR_ATTACK, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_WOODEN_WARRIOR_ATTACK, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case NPC_BO_FAIRY_DUSTY:
@@ -21273,17 +21273,17 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case BO_ACIDIFIED_ZONE_WATER:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_WATER, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_WATER, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case BO_ACIDIFIED_ZONE_WIND:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_WIND, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_WIND, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case BO_ACIDIFIED_ZONE_GROUND:
     if (source != nullptr && target != nullptr) {
-      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_GROUND, source->render.position.x, source->render.position.y, source->render.position.z, target->render.accountId, -1, 0, 0);
+      g_effectMgr->Spawn(source->render.accountId, EF_ACIDIFIED_ZONE_GROUND, source->render.position, target->render.accountId, -1, 0, 0);
     }
     break;
   case BO_RESEARCHREPORT:
