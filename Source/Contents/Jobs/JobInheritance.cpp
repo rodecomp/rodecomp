@@ -3669,9 +3669,7 @@ void CSession::InitJobSpriteNames() {
   jobSpriteNames[157] = OBFUSCATE_ARRAY("제네릭\\제네릭", 0x9B9D51AD3515F779ULL, char).Text();
   jobSpriteNames[158] = OBFUSCATE_ARRAY("로그\\로그", 0xB5D7B5AF4FEDFF57ULL, char).Text();
   jobSpriteNames[240] = OBFUSCATE_ARRAY("초보자\\초보자", 0x67DD5BAB1919D9D1ULL, char).Text();
-  {
-    jobSpriteNames[241] = OBFUSCATE_ARRAY_TEXT("초보자\\초보자", 0xB5F3F779237315F3ULL, char);
-  }
+  jobSpriteNames[241] = OBFUSCATE_TEXT("초보자\\초보자", 0xB5F3F779237315F3ULL);
   jobSpriteNames[242] = PoringSuperNovice2SpriteName().Text();
   jobSpriteNames[243] = PoringSuperNovice2BabySpriteName().Text();
   jobSpriteNames[244] = SheepPriestBabySpriteName().Text();
@@ -3713,9 +3711,9 @@ void CSession::InitJobSpriteNames() {
   jobSpriteNames[284] = PoringStarGladiatorBabySpriteName().Text();
   jobSpriteNames[277] = SoulLinkerBabySpriteName().Text();
   jobSpriteNames[285] = FrogSoulLinkerBabySpriteName().Text();
-  jobSpriteNames[278] = OBFUSCATE_ARRAY("건너\\건너", 0x0789EBC9F5C1C59FULL, char).Text();
-  jobSpriteNames[286] = OBFUSCATE_ARRAY("건너\\건너", 0x451FD72783630709ULL, char).Text();
-  jobSpriteNames[279] = OBFUSCATE_ARRAY("rebellion\\rebellion", 0x3B6D9BFD27A7C7F7ULL, char).Text();
+  jobSpriteNames[278] = GunslingerBabySpriteName().Text();
+  jobSpriteNames[286] = GunslingerBabySpriteName2().Text();
+  jobSpriteNames[279] = RebellionBabySpriteName().Text();
   jobSpriteNames[287] = OBFUSCATE_ARRAY("rebellion\\rebellion", 0xA15B555BE9CD2B81ULL, char).Text();
   jobSpriteNames[289] = OBFUSCATE_ARRAY("성제\\성제", 0x73C32959FDFFA51BULL, char).Text();
   jobSpriteNames[290] = OBFUSCATE_ARRAY("소울리퍼\\소울리퍼", 0xB3F1A10745C1F105ULL, char).Text();
