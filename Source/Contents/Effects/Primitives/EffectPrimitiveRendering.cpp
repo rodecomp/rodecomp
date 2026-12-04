@@ -7896,7 +7896,7 @@ void CEffectPrim::Render2DPrimitive() {
   const float height = this->state.heightSize;
   float negHeight = -height;
   float extra = 0.0f;
-  if (0 != (this->state.pattern & 1)) {
+  if ((this->state.pattern & 1u) != 0) {
     negHeight += negHeight;
   } else {
     extra = height;
