@@ -30,8 +30,8 @@ void CreateTrigonometricTable() {
     const float angle = static_cast<float>(index) / angleDivisor * piApprox;
     g_radTable[index] = angle;
     g_sinTable[index] = ClientSin(angle);
-    g_cosTable[index] = ClientCos(angle);
     g_radTable[index + 361] = -g_radTable[index];
+    g_cosTable[index] = ClientCos(angle);
     g_sinTable[index + 361] = -g_sinTable[index];
     g_cosTable[index + 361] = -g_cosTable[index];
   }
