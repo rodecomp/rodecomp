@@ -1,4 +1,5 @@
 #include "Contents/Effects/Skills/JupitelThunderStormEffect.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Camera/Camera.h"

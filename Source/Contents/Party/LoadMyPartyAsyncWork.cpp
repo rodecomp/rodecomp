@@ -81,4 +81,3 @@ void CLoadMyPartyAsyncWork::Complete() {
   manager->CompleteMyParty(this->m_diagnostic, this->m_response);
 }
 
-template void std::deque<CLoadMyPartyAsyncWork*>::push_back(CLoadMyPartyAsyncWork*&&);

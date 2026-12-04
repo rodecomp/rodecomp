@@ -99,4 +99,3 @@ void CChangePartyMasterAsyncWork::Complete() {
   manager->CompleteChangeMaster(this->m_diagnostic, this->m_response);
 }
 
-template void std::deque<CChangePartyMasterAsyncWork*>::push_back(CChangePartyMasterAsyncWork*&&);

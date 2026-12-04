@@ -60,3 +60,6 @@ template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::O
 template __forceinline void std::vector<std::string>::_Buy_nonzero(const std::size_t);
 template __forceinline void std::vector<std::string>::_Buy_raw(const std::size_t);
 template __forceinline std::_List_node<AdventureGuide::CUITab*, void*>* std::allocator<std::_List_node<AdventureGuide::CUITab*, void*>>::allocate(const std::size_t);
+
+template bool CUIListBox<AdventureGuide::CUISubTab>::SelectFirstItem();
+template bool CUIListBox<AdventureGuide::CUITab>::SelectFirstItem();

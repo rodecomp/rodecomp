@@ -81,4 +81,3 @@ void CAccountLinkedUserDataLoadAsyncWork::Complete() {
   );
 }
 
-template void std::deque<CAccountLinkedUserDataLoadAsyncWork*>::push_back(CAccountLinkedUserDataLoadAsyncWork*&&);

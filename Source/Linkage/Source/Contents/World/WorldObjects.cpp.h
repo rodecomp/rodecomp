@@ -63,3 +63,5 @@
 #include "Resource/MSGSTRINGID.h"
 
 template __declspec(noinline) void std::list<std::uint32_t>::push_back(const std::uint32_t&);
+
+template __declspec(noinline) std::string std::operator+(std::string&&, std::string&&);

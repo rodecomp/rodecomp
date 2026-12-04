@@ -89,4 +89,3 @@ void CCharacterLinkedUserDataLoadAsyncWork::Complete() {
   );
 }
 
-template void std::deque<CCharacterLinkedUserDataLoadAsyncWork*>::push_back(CCharacterLinkedUserDataLoadAsyncWork*&&);

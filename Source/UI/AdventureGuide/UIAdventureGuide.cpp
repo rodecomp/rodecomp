@@ -782,9 +782,6 @@ template <class T> __forceinline bool CUIListBox<T>::SelectFirstItem() {
   return SelectListItem(this, this->items.front());
 }
 
-template bool CUIListBox<AdventureGuide::CUISubTab>::SelectFirstItem();
-template bool CUIListBox<AdventureGuide::CUITab>::SelectFirstItem();
-
 // OFFSET: 0x009DC950
 // FUNCTION: fn_14329
 void CUIAdventureGuide::OnInit() {

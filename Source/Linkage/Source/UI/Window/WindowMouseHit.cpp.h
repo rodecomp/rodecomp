@@ -33,3 +33,5 @@ template __declspec(noinline) std::_List_node<UIWindow*, void*>* std::list<UIWin
 
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND const, CWebBrowser*>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<HWND const, CWebBrowser*>>>, std::_Iterator_base0>::operator++() noexcept;
+
+template __declspec(noinline) void std::fill<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow*>>>*, std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow*>>>>(std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow*>>>* const, std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow*>>>* const, const std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow*>>>&);

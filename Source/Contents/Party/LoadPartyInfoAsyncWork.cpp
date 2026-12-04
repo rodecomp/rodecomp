@@ -85,4 +85,3 @@ void CLoadPartyInfoAsyncWork::Complete() {
   manager->CompletePartyInfo(this->m_diagnostic, this->m_response);
 }
 
-template void std::deque<CLoadPartyInfoAsyncWork*>::push_back(CLoadPartyInfoAsyncWork*&&);

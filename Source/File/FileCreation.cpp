@@ -66,8 +66,6 @@ static __forceinline bool GetDoubleValue(JsonCppLoader* loader, const jsoncons::
   return true;
 }
 
-template __declspec(noinline) jsoncons::json::object_iterator jsoncons::json::find(const jsoncons::json::string_view_type&);
-
 // OFFSET: 0x0050C2A0
 // FUNCTION: fn_00896
 bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* out) {

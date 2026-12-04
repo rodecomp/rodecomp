@@ -92,4 +92,3 @@ void CEmblemDataUploadAsyncWork::Complete() {
   emblems->CompleteUpload(this->m_diagnostic, this->m_response, this->m_guildId);
 }
 
-template void std::deque<CEmblemDataUploadAsyncWork*>::push_back(CEmblemDataUploadAsyncWork*&&);
