@@ -1095,7 +1095,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
       const int newWidth = (width - 280) / 32 * 32 + 280;
       const int newHeight = (height - 120) / 32 * 32 + 120;
-      if (newWidth != this->geometry.width || newHeight != this->geometry.height) {
+      int windowHeight = this->geometry.height;
+      if (newWidth != this->geometry.width || newHeight != windowHeight) {
         this->Resize(newWidth, newHeight);
         this->columns = 1;
         const int contentHeight = this->geometry.height - 58;
@@ -1104,9 +1105,10 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         this->scrollBar->Move(this->geometry.width - 15, 14);
         this->scrollBar->Resize(this->scrollBar->geometry.width, contentHeight);
         this->UpdateScrollBar();
+        windowHeight = this->geometry.height;
       }
 
-      this->title->Move(12, this->geometry.height - 20);
+      this->title->Move(12, windowHeight - 20);
       if (this->cashShopMode) {
         this->quantityEdit->Move(110, this->geometry.height - 50);
       } else {
