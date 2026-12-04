@@ -5085,45 +5085,45 @@ void CGameMode::ReceiveOngoingQuestList(const unsigned char* data) {
     if (g_renewQuestMgr->SetOngoingQuestState(entry->questId, QuestState(entry))) {
       cursor += entry->huntCount * sizeof(OngoingQuestHunt);
       continue;
-    }
+    } else {
+      RenewQuestOngoingInfo info;
+      info.m_state = entry->state;
+      __time32_t endTime = std::max<__time32_t>(0, entry->endTime);
+      const tm time = *_localtime32(&endTime);
+      const int rawEndTime = entry->endTime;
+      info.m_year = time.tm_year + 1900;
+      info.m_month = time.tm_mon + 1;
+      info.m_day = time.tm_mday;
+      info.m_hour = rawEndTime != 0 ? time.tm_hour : 0;
+      info.m_minute = rawEndTime != 0 ? time.tm_min : 0;
+      info.m_huntCount = static_cast<char>(entry->huntCount);
 
-    RenewQuestOngoingInfo info;
-    info.m_state = entry->state;
-    __time32_t endTime = std::max<__time32_t>(0, entry->endTime);
-    const tm time = *_localtime32(&endTime);
-    const int rawEndTime = entry->endTime;
-    info.m_year = time.tm_year + 1900;
-    info.m_month = time.tm_mon + 1;
-    info.m_day = time.tm_mday;
-    info.m_hour = rawEndTime != 0 ? time.tm_hour : 0;
-    info.m_minute = rawEndTime != 0 ? time.tm_min : 0;
-    info.m_huntCount = static_cast<char>(entry->huntCount);
-
-    for (int i = 0; i < entry->huntCount; ++i) {
-      const auto* hunt = reinterpret_cast<const OngoingQuestHunt*>(cursor);
-      cursor += sizeof(OngoingQuestHunt);
-      info.m_huntId[i] = hunt->huntId;
-      info.m_huntConditionFlags[i] = hunt->conditionFlags;
-      const int mobId = hunt->mobId;
-      info.m_huntMobId[i] = mobId;
-      info.m_huntKillCount[i] = hunt->count;
-      info.m_huntMaxCount[i] = hunt->maxCount;
-      info.m_huntMinLevel[i] = hunt->minLevel;
-      info.m_huntMaxLevel[i] = hunt->maxLevel;
-      if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", hunt->name);
-      } else if (mobId == QUEST_HUNT_DEATH) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_DEAD));
-      } else if (mobId == QUEST_HUNT_PVP) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_PVP));
-      } else if (mobId == QUEST_HUNT_MAP_VISIT) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str()));
-      } else {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetJobName(mobId, 99));
+      for (int i = 0; i < entry->huntCount; ++i) {
+        const auto* hunt = reinterpret_cast<const OngoingQuestHunt*>(cursor);
+        cursor += sizeof(OngoingQuestHunt);
+        info.m_huntId[i] = hunt->huntId;
+        info.m_huntConditionFlags[i] = hunt->conditionFlags;
+        const int mobId = hunt->mobId;
+        info.m_huntMobId[i] = mobId;
+        info.m_huntKillCount[i] = hunt->count;
+        info.m_huntMaxCount[i] = hunt->maxCount;
+        info.m_huntMinLevel[i] = hunt->minLevel;
+        info.m_huntMaxLevel[i] = hunt->maxLevel;
+        if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", hunt->name);
+        } else if (mobId == QUEST_HUNT_DEATH) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_DEAD));
+        } else if (mobId == QUEST_HUNT_PVP) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_PVP));
+        } else if (mobId == QUEST_HUNT_MAP_VISIT) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str()));
+        } else {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetJobName(mobId, 99));
+        }
       }
-    }
 
-    g_renewQuestMgr->AddOngoingQuest(entry->questId, info);
+      g_renewQuestMgr->AddOngoingQuest(entry->questId, info);
+    }
   }
 
   g_renewQuestMgr->UpdateQuestWindows();
@@ -5140,45 +5140,45 @@ void CGameMode::ReceiveOngoingQuestList2(const unsigned char* data) {
     if (g_renewQuestMgr->SetOngoingQuestState(entry->questId, QuestState(entry))) {
       cursor += entry->huntCount * sizeof(OngoingQuestHunt2);
       continue;
-    }
+    } else {
+      RenewQuestOngoingInfo info;
+      info.m_state = entry->state;
+      __time32_t endTime = std::max<__time32_t>(0, entry->endTime);
+      const tm time = *_localtime32(&endTime);
+      const int rawEndTime = entry->endTime;
+      info.m_year = time.tm_year + 1900;
+      info.m_month = time.tm_mon + 1;
+      info.m_day = time.tm_mday;
+      info.m_hour = rawEndTime != 0 ? time.tm_hour : 0;
+      info.m_minute = rawEndTime != 0 ? time.tm_min : 0;
+      info.m_huntCount = static_cast<char>(entry->huntCount);
 
-    RenewQuestOngoingInfo info;
-    info.m_state = entry->state;
-    __time32_t endTime = std::max<__time32_t>(0, entry->endTime);
-    const tm time = *_localtime32(&endTime);
-    const int rawEndTime = entry->endTime;
-    info.m_year = time.tm_year + 1900;
-    info.m_month = time.tm_mon + 1;
-    info.m_day = time.tm_mday;
-    info.m_hour = rawEndTime != 0 ? time.tm_hour : 0;
-    info.m_minute = rawEndTime != 0 ? time.tm_min : 0;
-    info.m_huntCount = static_cast<char>(entry->huntCount);
-
-    for (int i = 0; i < entry->huntCount; ++i) {
-      const auto* hunt = reinterpret_cast<const OngoingQuestHunt2*>(cursor);
-      cursor += sizeof(OngoingQuestHunt2);
-      info.m_huntId[i] = hunt->huntId;
-      info.m_huntConditionFlags[i] = hunt->conditionFlags;
-      const int mobId = hunt->mobId;
-      info.m_huntMobId[i] = mobId;
-      info.m_huntKillCount[i] = hunt->count;
-      info.m_huntMaxCount[i] = hunt->maxCount;
-      info.m_huntMinLevel[i] = hunt->minLevel;
-      info.m_huntMaxLevel[i] = hunt->maxLevel;
-      if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", hunt->name);
-      } else if (mobId == QUEST_HUNT_DEATH) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_DEAD));
-      } else if (mobId == QUEST_HUNT_PVP) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_PVP));
-      } else if (mobId == QUEST_HUNT_MAP_VISIT) {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str()));
-      } else {
-        StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetJobName(mobId, 99));
+      for (int i = 0; i < entry->huntCount; ++i) {
+        const auto* hunt = reinterpret_cast<const OngoingQuestHunt2*>(cursor);
+        cursor += sizeof(OngoingQuestHunt2);
+        info.m_huntId[i] = hunt->huntId;
+        info.m_huntConditionFlags[i] = hunt->conditionFlags;
+        const int mobId = hunt->mobId;
+        info.m_huntMobId[i] = mobId;
+        info.m_huntKillCount[i] = hunt->count;
+        info.m_huntMaxCount[i] = hunt->maxCount;
+        info.m_huntMinLevel[i] = hunt->minLevel;
+        info.m_huntMaxLevel[i] = hunt->maxLevel;
+        if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", hunt->name);
+        } else if (mobId == QUEST_HUNT_DEATH) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_DEAD));
+        } else if (mobId == QUEST_HUNT_PVP) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_PVP));
+        } else if (mobId == QUEST_HUNT_MAP_VISIT) {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str()));
+        } else {
+          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetJobName(mobId, 99));
+        }
       }
-    }
 
-    g_renewQuestMgr->AddOngoingQuest(entry->questId, info);
+      g_renewQuestMgr->AddOngoingQuest(entry->questId, info);
+    }
   }
 
   g_renewQuestMgr->UpdateQuestWindows();
