@@ -2564,215 +2564,214 @@ bool CEffectPrim::Prim3DParticleGravity() {
 // OFFSET: 0x00BB9610
 // FUNCTION: fn_19786
 bool CEffectPrim::Prim3DTextureNoMaster() {
-  EffectPrimitiveState& particle = this->state;
-  vector3d origin = particle.orgPos + particle.deltaPos2;
+  vector3d origin = this->state.orgPos + this->state.deltaPos2;
 
-  if (particle.changePoint == particle.stateCnt) {
-    if (particle.changeWidthSpeed != 0.0001f) {
-      particle.widthSpeed = particle.changeWidthSpeed;
+  if (this->state.changePoint == this->state.stateCnt) {
+    if (this->state.changeWidthSpeed != 0.0001f) {
+      this->state.widthSpeed = this->state.changeWidthSpeed;
     }
 
-    if (particle.changeHeightSpeed != 0.0001f) {
-      particle.heightSpeed = particle.changeHeightSpeed;
+    if (this->state.changeHeightSpeed != 0.0001f) {
+      this->state.heightSpeed = this->state.changeHeightSpeed;
     }
 
-    if (particle.changeSpeed != 0.0001f) {
-      particle.speed = particle.changeSpeed;
+    if (this->state.changeSpeed != 0.0001f) {
+      this->state.speed = this->state.changeSpeed;
     }
 
-    if (particle.changeWidthAccel != 0.0001f) {
-      particle.widthAccel = particle.changeWidthAccel;
+    if (this->state.changeWidthAccel != 0.0001f) {
+      this->state.widthAccel = this->state.changeWidthAccel;
     }
 
-    if (particle.changeHeightAccel != 0.0001f) {
-      particle.heightAccel = particle.changeHeightAccel;
+    if (this->state.changeHeightAccel != 0.0001f) {
+      this->state.heightAccel = this->state.changeHeightAccel;
     }
 
-    if (particle.changeAccel != 0.0001f) {
-      particle.accel = particle.changeAccel;
+    if (this->state.changeAccel != 0.0001f) {
+      this->state.accel = this->state.changeAccel;
     }
 
-    if (particle.changeSpeed3d.x != 0.0001f) {
-      particle.speed3d.x = particle.changeSpeed3d.x;
+    if (this->state.changeSpeed3d.x != 0.0001f) {
+      this->state.speed3d.x = this->state.changeSpeed3d.x;
     }
 
-    if (particle.changeSpeed3d.y != 0.0001f) {
-      particle.speed3d.y = particle.changeSpeed3d.y;
+    if (this->state.changeSpeed3d.y != 0.0001f) {
+      this->state.speed3d.y = this->state.changeSpeed3d.y;
     }
 
-    if (particle.changeSpeed3d.z != 0.0001f) {
-      particle.speed3d.z = particle.changeSpeed3d.z;
+    if (this->state.changeSpeed3d.z != 0.0001f) {
+      this->state.speed3d.z = this->state.changeSpeed3d.z;
     }
 
-    if (particle.changeAccel3d.x != 0.0001f) {
-      particle.deltaPosAccel.x = particle.changeAccel3d.x;
+    if (this->state.changeAccel3d.x != 0.0001f) {
+      this->state.deltaPosAccel.x = this->state.changeAccel3d.x;
     }
 
-    if (particle.changeAccel3d.y != 0.0001f) {
-      particle.deltaPosAccel.y = particle.changeAccel3d.y;
+    if (this->state.changeAccel3d.y != 0.0001f) {
+      this->state.deltaPosAccel.y = this->state.changeAccel3d.y;
     }
 
-    if (particle.changeAccel3d.z != 0.0001f) {
-      particle.deltaPosAccel.z = particle.changeAccel3d.z;
+    if (this->state.changeAccel3d.z != 0.0001f) {
+      this->state.deltaPosAccel.z = this->state.changeAccel3d.z;
     }
   }
 
-  particle.speed3d += particle.deltaPosAccel;
+  this->state.speed3d += this->state.deltaPosAccel;
 
-  particle.widthSpeed += particle.widthAccel;
-  particle.heightSpeed += particle.heightAccel;
-  particle.longSpeed += particle.longAccel;
-  particle.latiSpeed += particle.latiAccel;
+  this->state.widthSpeed += this->state.widthAccel;
+  this->state.heightSpeed += this->state.heightAccel;
+  this->state.longSpeed += this->state.longAccel;
+  this->state.latiSpeed += this->state.latiAccel;
 
-  particle.speed += particle.accel;
+  this->state.speed += this->state.accel;
 
-  if ((particle.pattern & 0x400u) != 0) {
-    particle.speed3d = {0.0f, 0.0f, 0.0f};
-    Forward(particle.speed3d, particle.speed, particle.transform.values);
-    particle.deltaPos += particle.speed3d;
-  } else if ((particle.pattern & 0x100u) != 0) {
-    particle.deltaPos += particle.speed3d;
+  if ((this->state.pattern & 0x400u) != 0) {
+    this->state.speed3d = {0.0f, 0.0f, 0.0f};
+    Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
+    this->state.deltaPos += this->state.speed3d;
+  } else if ((this->state.pattern & 0x100u) != 0) {
+    this->state.deltaPos += this->state.speed3d;
   } else {
-    Forward(particle.speed3d, particle.speed, particle.transform.values);
-    particle.deltaPos += particle.speed3d;
+    Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
+    this->state.deltaPos += this->state.speed3d;
   }
 
-  if ((particle.pattern & 0x400u) != 0) {
-    if (g_masterReachDistance >= this->CalcDist(particle.master->state.deltaPos.x, particle.master->state.deltaPos.z)) {
-      particle.masterReached = 1;
+  if ((this->state.pattern & 0x400u) != 0) {
+    if (g_masterReachDistance >= this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z)) {
+      this->state.masterReached = 1;
       return false;
     }
 
-    particle.longitude = this->render.angle;
+    this->state.longitude = this->render.angle;
   }
 
-  this->render.position = origin + particle.deltaPos;
-  particle.widthSize += particle.widthSpeed;
-  particle.heightSize += particle.heightSpeed;
-  particle.longitude += particle.longSpeed;
-  particle.latitude += particle.latiSpeed;
+  this->render.position = origin + this->state.deltaPos;
+  this->state.widthSize += this->state.widthSpeed;
+  this->state.heightSize += this->state.heightSpeed;
+  this->state.longitude += this->state.longSpeed;
+  this->state.latitude += this->state.latiSpeed;
 
-  if (particle.heightSize > particle.maxHeightSize) {
-    particle.heightAccel = 0;
-    particle.heightSpeed = 0;
+  if (this->state.heightSize > this->state.maxHeightSize) {
+    this->state.heightAccel = 0;
+    this->state.heightSpeed = 0;
   }
 
-  auto& rotation = particle.rotTransform;
+  auto& rotation = this->state.rotTransform;
   float angle;
 
-  if ((particle.pattern & 0x200u) != 0) {
+  if ((this->state.pattern & 0x200u) != 0) {
     const CView* view = g_modeMgr.GetGameMode()->camera;
     rotation.MakeZRotation(view->camera.pitch);
     angle = this->render.angle;
   } else {
-    if ((particle.pattern & 0x40u) != 0) {
+    if ((this->state.pattern & 0x40u) != 0) {
       const CGameMode* mode = g_modeMgr.GetGameMode();
-      particle.longitude = mode->camera->camera.yaw + g_cameraYawOffset;
-      particle.roll = mode->camera->camera.pitch;
-      rotation.MakeXRotation(GetRadian(static_cast<int>(particle.latitude)));
-      rotation.AppendZRotation(GetRadian(static_cast<int>(particle.roll)));
+      this->state.longitude = mode->camera->camera.yaw + g_cameraYawOffset;
+      this->state.roll = mode->camera->camera.pitch;
+      rotation.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));
+      rotation.AppendZRotation(GetRadian(static_cast<int>(this->state.roll)));
     } else {
-      rotation.MakeZRotation(GetRadian(static_cast<int>(particle.roll)));
-      rotation.AppendXRotation(GetRadian(static_cast<int>(particle.latitude)));
+      rotation.MakeZRotation(GetRadian(static_cast<int>(this->state.roll)));
+      rotation.AppendXRotation(GetRadian(static_cast<int>(this->state.latitude)));
     }
 
-    angle = particle.longitude;
+    angle = this->state.longitude;
   }
 
   const float yaw = GetRadian(static_cast<int>(angle));
   rotation.AppendYRotation(yaw);
 
-  if ((particle.pattern & 2u) != 0) {
-    particle.v1 = static_cast<float>(static_cast<int>(particle.chCnt)) / 10.0f;
-    particle.v2 = particle.v1 + 1.0f;
+  if ((this->state.pattern & 2u) != 0) {
+    this->state.v1 = static_cast<float>(static_cast<int>(this->state.chCnt)) / 10.0f;
+    this->state.v2 = this->state.v1 + 1.0f;
 
-    if (++particle.chCnt == 10) {
-      particle.chCnt = 0;
+    if (++this->state.chCnt == 10) {
+      this->state.chCnt = 0;
     }
   }
 
-  if ((particle.pattern & 0x10u) != 0) {
-    particle.master->state.deltaPos = particle.deltaPos2 + particle.deltaPos;
+  if ((this->state.pattern & 0x10u) != 0) {
+    this->state.master->state.deltaPos = this->state.deltaPos2 + this->state.deltaPos;
   }
 
-  if ((particle.pattern & 4u) != 0) {
+  if ((this->state.pattern & 4u) != 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
 
     if (this->render.position.y > mode->scene->terrain->Height(this->render.position.x, this->render.position.z)) {
-      particle.pattern &= ~4u;
-      particle.stateCnt = particle.duration - 25;
-      particle.speed = 0;
-      particle.master->state.flag = 1;
+      this->state.pattern &= ~4u;
+      this->state.stateCnt = this->state.duration - 25;
+      this->state.speed = 0;
+      this->state.master->state.flag = 1;
     }
   }
 
-  if ((particle.pattern & 0x20u) != 0 && particle.stateCnt % static_cast<int>(particle.type) == 0) {
-    particle.heightSpeed *= g_heightSpeedSign;
+  if ((this->state.pattern & 0x20u) != 0 && this->state.stateCnt % static_cast<int>(this->state.type) == 0) {
+    this->state.heightSpeed *= g_heightSpeedSign;
   }
 
-  if ((particle.pattern & 0x800u) != 0 && (particle.red == 254 || particle.blue == 254 || particle.green == 254)) {
-    if (particle.RGBCycleDelay != 0) {
-      ++particle.RGBCycleCnt;
+  if ((this->state.pattern & 0x800u) != 0 && (this->state.red == 254 || this->state.blue == 254 || this->state.green == 254)) {
+    if (this->state.RGBCycleDelay != 0) {
+      ++this->state.RGBCycleCnt;
     }
 
-    if (particle.RGBCycleDelay == particle.RGBCycleCnt) {
-      particle.red += particle.redSpeed;
-      particle.green += particle.greenSpeed;
-      particle.blue += particle.blueSpeed;
-      particle.RGBCycleCnt = 0;
+    if (this->state.RGBCycleDelay == this->state.RGBCycleCnt) {
+      this->state.red += this->state.redSpeed;
+      this->state.green += this->state.greenSpeed;
+      this->state.blue += this->state.blueSpeed;
+      this->state.RGBCycleCnt = 0;
     }
   } else {
-    particle.red += particle.redSpeed;
-    particle.green += particle.greenSpeed;
-    particle.blue += particle.blueSpeed;
+    this->state.red += this->state.redSpeed;
+    this->state.green += this->state.greenSpeed;
+    this->state.blue += this->state.blueSpeed;
   }
 
-  if ((particle.pattern & 0x800u) != 0) {
-    if (particle.red > 254) {
-      particle.red = 0;
-    } else if (particle.red < 0) {
-      particle.red = 254;
+  if ((this->state.pattern & 0x800u) != 0) {
+    if (this->state.red > 254) {
+      this->state.red = 0;
+    } else if (this->state.red < 0) {
+      this->state.red = 254;
     }
 
-    if (particle.green > 254) {
-      particle.green = 0;
-    } else if (particle.green < 0) {
-      particle.green = 254;
+    if (this->state.green > 254) {
+      this->state.green = 0;
+    } else if (this->state.green < 0) {
+      this->state.green = 254;
     }
 
-    if (particle.blue > 254) {
-      particle.blue = 0;
-    } else if (particle.blue < 0) {
-      particle.blue = 254;
+    if (this->state.blue > 254) {
+      this->state.blue = 0;
+    } else if (this->state.blue < 0) {
+      this->state.blue = 254;
     }
   } else {
-    if (particle.red > 255) {
-      particle.red = 0;
-    } else if (particle.red < 0) {
-      particle.red = 255;
+    if (this->state.red > 255) {
+      this->state.red = 0;
+    } else if (this->state.red < 0) {
+      this->state.red = 255;
     }
 
-    if (particle.green > 255) {
-      particle.green = 255;
-    } else if (particle.green < 0) {
-      particle.green = 0;
+    if (this->state.green > 255) {
+      this->state.green = 255;
+    } else if (this->state.green < 0) {
+      this->state.green = 0;
     }
 
-    if (particle.blue > 255) {
-      particle.blue = 255;
-    } else if (particle.blue < 0) {
-      particle.blue = 0;
+    if (this->state.blue > 255) {
+      this->state.blue = 255;
+    } else if (this->state.blue < 0) {
+      this->state.blue = 0;
     }
   }
 
   this->ProcessAlpha();
 
-  if (particle.stateCnt % particle.animSpeed == 0) {
-    const auto totalTexture = particle.totalTexture;
+  if (this->state.stateCnt % this->state.animSpeed == 0) {
+    const auto totalTexture = this->state.totalTexture;
     const auto next = this->render.curMotion + 1u;
     this->render.curMotion = next;
 
-    if (particle.repeatAnim == 0) {
+    if (this->state.repeatAnim == 0) {
       if (next == totalTexture) {
         return false;
       }
