@@ -2669,7 +2669,7 @@ void CEffectPrim::RenderFloorRect(matrix& wtm) {
     }
     vec4.Set(this->state.slots[ec].distance * g_cosTable[angle] + baseX, 0.0f, this->state.slots[ec].distance * g_sinTable[angle] + baseZ);
 
-    angle = rot - 180;
+    angle = this->state.slots[ec].riseAngle - 180;
     if (angle < 0) {
       angle += 360;
     }
@@ -2689,7 +2689,7 @@ void CEffectPrim::RenderFloorRect(matrix& wtm) {
     }
     vec1.Set(this->state.slots[ec].distance * g_cosTable[angle] + sideX, 0.0f, this->state.slots[ec].distance * g_sinTable[angle] + sideZ);
 
-    angle = rot - 180;
+    angle = this->state.slots[ec].riseAngle - 180;
     if (angle < 0) {
       angle += 360;
     }
