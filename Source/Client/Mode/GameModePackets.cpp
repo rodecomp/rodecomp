@@ -17532,58 +17532,52 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
   case WL_RECOGNIZEDSPELL:
     actor->LaunchEffect(EF_RECOGNIZED, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     return;
-  case WL_TETRAVORTEX: {
-    int castEffectId;
+  case WL_TETRAVORTEX:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_TETRA_CORE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
-      castEffectId = EF_MINEFFECT_TETRA_CORE;
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_TETRA_CORE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_TETRA_VORTEX_CORE_GROUND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
-      castEffectId = EF_TETRA_VORTEX_CORE;
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_TETRA_VORTEX_CORE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     }
-    effect = g_effectMgr->Spawn(actor->render.accountId, castEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
     return;
-  }
-  case WL_COMET: {
-    int castEffectId;
+  case WL_COMET:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_COMET_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
-      castEffectId = EF_MINEFFECT_COMET_CAST;
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_COMET_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_COMET_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
-      castEffectId = EF_NEW_COMET_CAST;
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_COMET_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     }
-    effect = g_effectMgr->Spawn(actor->render.accountId, castEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
     return;
-  }
-  case WL_JACKFROST: {
-    const int castEffectId = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)
-      ? EF_MINEFFECT_JACKFROST_CAST
-      : EF_NEW_JACKFROST_CAST;
-    effect = g_effectMgr->Spawn(actor->render.accountId, castEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  case WL_JACKFROST:
+    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_JACKFROST_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    } else {
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_JACKFROST_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    }
     if (effect) {
       effect->SetLifeTime(delay);
     }
     return;
-  }
   case WL_HELLINFERNO:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_HELLINFERNO_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (effect) {
@@ -17707,27 +17701,24 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     }
     return;
   }
-  case GN_CARTCANNON: {
-    int castEffectId;
+  case GN_CARTCANNON:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_CART_CANNON_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
-      castEffectId = EF_MINEFFECT_CART_CANNON_CAST_BOTTOM;
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_CART_CANNON_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_CART_CANNON_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
-      castEffectId = EF_NEW_CART_CANNON_CAST_BOTTOM;
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_CART_CANNON_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     }
-    effect = g_effectMgr->Spawn(actor->render.accountId, castEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
     return;
-  }
   case NPC_RAYOFGENESIS:
   case LG_RAYOFGENESIS:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_RAYOFGENESIS_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
