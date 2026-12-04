@@ -2934,7 +2934,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER4) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER4, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         const vector3d effectPosition{0.0f, 0.0f, 0.0f};
         this->LaunchEffect(EF_CIRCLEPOWER4, effectPosition, 0.0f);
       }
@@ -2946,7 +2946,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER3) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -2956,7 +2956,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER7, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -2965,7 +2965,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER2) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER2, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -2975,7 +2975,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_ENERVATION7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_ENERVATION7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -2985,7 +2985,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER6) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER6, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -2995,7 +2995,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER5) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER5, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3004,7 +3004,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_DECAGILITY) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DECAGILITY, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_DECAGILITY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3013,7 +3013,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER8) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER8, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3286,7 +3286,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_CIRCLEPOWER3) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3294,7 +3294,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_LEXDIVINA) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LEXDIVINA, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_LEXDIVINA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3302,7 +3302,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_STASIS) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STASIS, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_STASIS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3310,7 +3310,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (this->HasId(EF_ENERVATION7) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_ENERVATION7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3588,7 +3588,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_ANTI_M_BLAST:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->render.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST);
@@ -3598,7 +3598,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       g_effectMgr->Spawn(0, EF_QD_SHOT, this->render.position, 0, -1, 0, 0);
       break;
     case EFST_H_MINE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_H_MINE, this->render.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_H_MINE);
@@ -3726,12 +3726,12 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_SPRITEMABLE:
       g_effectMgr->Retire(this->render.accountId, EF_SPRITEMABLE);
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->render.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SUHIDE:
-      if (on == true) {
+      if (on) {
         this->SetState(ST_SU_HIDE, 1);
         this->render.isMotionFreezed = true;
         this->render.specialMotionLocked = 1;
@@ -3745,14 +3745,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_SU_STOOP:
-      if (on == true) {
+      if (on) {
         this->SetState(ST_SU_STOOP, 1);
       } else if (this->render.specialMotionLocked == 0) {
         this->SetState(ST_STAND, 1);
       }
       break;
     case EFST_TUNAPARTY:
-      if (on == true) {
+      if (on) {
         if (!g_effectMgr->Has(this->render.accountId, EF_TUNAPARTY)) {
           g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->render.position, 0, -1, 0, 0);
         }
@@ -3761,14 +3761,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_SV_ROOTTWIST:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SU_SV_ROOTTWIST, this->render.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_SU_SV_ROOTTWIST);
       }
       break;
     case EFST_BITESCAR:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_BITE_SCAR, this->render.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_BITE_SCAR);
@@ -3790,7 +3790,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_IMMUNE_PROPERTY_TELEKINESIS:
     case EFST_IMMUNE_PROPERTY_UNDEAD: {
       const int effectId = static_cast<int>(b) + 0x87;
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else if (g_effectMgr->Has(this->render.accountId, effectId) == true) {
         g_effectMgr->Retire(this->render.accountId, effectId);
@@ -3801,7 +3801,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_GRAVITY_CONTROL) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_GRAVITY_CONTROL);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_GRAVITY_CONTROL, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         const vector3d& player =
           static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
@@ -3816,7 +3816,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_SUN_STANCE) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_SUN_STANCE);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SUN_STANCE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -3824,7 +3824,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_LUNAR_STANCE) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_LUNAR_STANCE);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_LUNAR_STANCE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -3832,7 +3832,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_STAR_STANCE) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_STAR_STANCE);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_STAR_STANCE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -3840,7 +3840,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_UNIVERSE_STANCE) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_UNIVERSE_STANCE);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_UNIVERSE_STANCE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -3848,7 +3848,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_FLASH_KICK) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_FLASH_KICK);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_FLASH_KICK, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -3856,7 +3856,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (g_effectMgr->Has(this->render.accountId, EF_SOUL_UNITY) == true) {
         g_effectMgr->Retire(this->render.accountId, EF_SOUL_UNITY);
       }
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SOUL_UNITY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         const vector3d& player =
           static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
@@ -3900,7 +3900,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         break;
       }
       g_effectMgr->Retire(actor->render.accountId, EF_NEW_SOUNDOFDESTRUCTION_TARGET);
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SOUNDOFDESTRUCTION_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -3913,7 +3913,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (actor->HasId(EF_EARTHSHAKER_BODY)) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_EARTHSHAKER_BODY, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         actor->LaunchEffect(EF_EARTHSHAKER_BODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3926,7 +3926,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (actor->HasId(EF_PINKBODY)) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PINKBODY, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         actor->LaunchEffect(EF_PINKBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3939,7 +3939,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (actor->HasId(EF_NEW_GRANDCROSS)) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NEW_GRANDCROSS, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         actor->LaunchEffect(EF_NEW_GRANDCROSS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3952,7 +3952,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (actor->HasId(EF_WHITEIMPRISON_STATE)) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_WHITEIMPRISON_STATE, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         actor->LaunchEffect(EF_WHITEIMPRISON_STATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -3996,7 +3996,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         break;
       }
       g_effectMgr->Retire(actor->render.accountId, EF_TETRA_VORTEX_CORE_REUSE);
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(actor->render.accountId, EF_TETRA_VORTEX_CORE_REUSE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
@@ -4012,7 +4012,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (actor->HasId(EF_MAGIC_CIRCLE_1)) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAGIC_CIRCLE_1, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         actor->LaunchEffect(EF_MAGIC_CIRCLE_1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -4028,7 +4028,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (actor->HasId(EF_POK_MAGIC)) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_POK_MAGIC, 0, 0, 0, 0, 0);
       }
-      if (on == true) {
+      if (on) {
         actor->LaunchEffect(EF_POK_MAGIC, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
@@ -4081,14 +4081,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_HANDICAPSTATE_FROSTBITE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_FROSTBITE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else if (g_effectMgr->Has(this->render.accountId, EF_STATE_FROSTBITE)) {
         g_effectMgr->Retire(this->render.accountId, EF_STATE_FROSTBITE);
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_FROSTBITE_FINISH, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       if (this->render.accountId == g_session.m_aid) {
-        if (on == true) {
+        if (on) {
           g_effectMgr->Spawn(this->render.accountId, EF_FROSTBITE_SCREEN, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         } else {
           g_effectMgr->Retire(this->render.accountId, EF_FROSTBITE_SCREEN);
@@ -4097,19 +4097,19 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_HANDICAPSTATE_LIGHTNINGSTRIKE:
       g_effectMgr->Retire(this->render.accountId, EF_STATE_LIGHTNINGSTRIKE);
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_LIGHTNINGSTRIKE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
     case EFST_HANDICAPSTATE_CRYSTALLIZATION:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_CRYSTALLIZATION, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_STATE_CRYSTALLIZATION);
       }
       break;
     case EFST_HANDICAPSTATE_HOLYFLAME:
-      if (on == true) {
+      if (on) {
         this->SendMsg(nullptr, AM_CHANGE_COLOR, 0xFF, 0, 0, 0, 0, 0);
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_HOLYFLAME, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
@@ -4118,7 +4118,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->SetInstantValue(0xC, on);
       break;
     case EFST_HANDICAPSTATE_CONFLAGRATION:
-      if (on == true) {
+      if (on) {
         this->SendMsg(nullptr, AM_CHANGE_COLOR, 0xFF, 0, 0, 0, 0, 0);
         g_effectMgr->Retire(this->render.accountId, EF_STATE_CONFLAGRATION);
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_CONFLAGRATION, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -4129,14 +4129,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->SetInstantValue(0xD, on);
       break;
     case EFST_HANDICAPSTATE_MISFORTUNE:
-      if (on == true) {
+      if (on) {
         this->SendMsg(nullptr, AM_MAKE_MISFORTUNE_EFFECT, 0, 0, 0, 0, 0, 0);
       } else {
         this->SendMsg(nullptr, AM_DELETE_MISFORTUNE_EFFECT, 0, 0, 0, 0, 0, 0);
       }
       break;
     case EFST_HANDICAPSTATE_DEADLYPOISON:
-      if (on == true) {
+      if (on) {
         this->SendMsg(nullptr, AM_CHANGE_COLOR, 0xAA, 0, 0xAA, 0, 0, 0);
         g_effectMgr->Spawn(this->render.accountId, EF_STATE_DEADLYPOISON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
@@ -4146,7 +4146,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->SetInstantValue(0xE, on);
       break;
     case EFST_HANDICAPSTATE_DEPRESSION:
-      if (on == true) {
+      if (on) {
         this->SendMsg(nullptr, AM_CHANGE_COLOR, 0, 0, 0xFF, 0, 0, 0);
       } else {
         this->SendMsg(nullptr, AM_RETURN_COLOR, 0, 0, 0, 0, 0, 0);
@@ -4163,14 +4163,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       g_effectMgr->Retire(actor->render.accountId, EF_DRAGONIC_AURA_BUFF);
       g_effectMgr->Retire(actor->render.accountId, EF_DRAGONIC_AURA_BUFF_BOTTOM);
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(actor->render.accountId, EF_DRAGONIC_AURA_BUFF, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         g_effectMgr->Spawn(actor->render.accountId, EF_DRAGONIC_AURA_BUFF_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
     }
     case EFST_FIRST_BRAND: {
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_FIRST_BRAND_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         CEffect* const second = g_effectMgr->Spawn(this->render.accountId, EF_FIRST_BRAND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         CEffect* const third = g_effectMgr->Spawn(this->render.accountId, EF_FIRST_BRAND_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -4187,7 +4187,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     }
     case EFST_SECOND_BRAND: {
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SECOND_FAITH_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         CEffect* const second = g_effectMgr->Spawn(this->render.accountId, EF_SECOND_FAITH, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         CEffect* const third = g_effectMgr->Spawn(this->render.accountId, EF_SECOND_FAITH_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -4205,14 +4205,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     }
     case EFST_HOLY_OIL:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_OLEUM_SANCTUM_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_OLEUM_SANCTUM_LOOP);
       }
       break;
     case EFST_MEDIALE:
-      if (on == true) {
+      if (on) {
         if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) && !g_effectMgr->Find(this->render.accountId, EF_MEDIALE_VOTUM_LOOP)) {
           g_effectMgr->Spawn(this->render.accountId, EF_MEDIALE_VOTUM_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         }
@@ -4221,7 +4221,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_DEADLY_DEFEASANCE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_DEADLY_PROJECTION, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else if (CEffect* const effect = g_effectMgr->Find(this->render.accountId, EF_DEADLY_PROJECTION)) {
         g_effectMgr->Retire(effect, 1);
@@ -4229,19 +4229,19 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_CLIMAX:
       g_effectMgr->Retire(this->render.accountId, EF_CLIMAX);
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_CLIMAX, this->render.position, 0, static_cast<int>(d), 0, 0);
       }
       break;
     case EFST_FIRST_FAITH_POWER:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_FIRST_FAITH_POWER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_FIRST_FAITH_POWER);
       }
       break;
     case EFST_SECOND_JUDGE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_JUDGE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         g_effectMgr->Spawn(this->render.accountId, EF_JUDGE_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
@@ -4250,7 +4250,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_THIRD_EXOR_FLAME:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_THIRD_EXOR_FLAME, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         g_effectMgr->Spawn(this->render.accountId, EF_THIRD_EXOR_FLAME_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
@@ -4259,14 +4259,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_ABYSS_SLAYER:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_ABYSS_SLAYER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_ABYSS_SLAYER);
       }
       break;
     case EFST_D_MACHINE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_NEW_D_MACHINE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         this->LaunchEffect(EF_STATUS_RES_UP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else if (CEffect* const effect = g_effectMgr->Find(this->render.accountId, EF_NEW_D_MACHINE)) {
@@ -4274,14 +4274,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_A_MACHINE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_A_MACHINE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_A_MACHINE);
       }
       break;
     case EFST_COMPETENTIA:
-      if (on == true) {
+      if (on) {
         if (!g_effectMgr->Find(this->render.accountId, EF_COMPETENTIA_LOOP_BOTTOM)) {
           g_effectMgr->Spawn(this->render.accountId, EF_COMPETENTIA_LOOP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         }
@@ -4301,7 +4301,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_CLIMAX_CRYIMP:
-      if (on == true) {
+      if (on) {
         if (!g_effectMgr->Find(this->render.accountId, EF_CRYSTAL_IMPACT_BUFF)) {
           g_effectMgr->Spawn(this->render.accountId, EF_CRYSTAL_IMPACT_BUFF, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         }
@@ -4310,47 +4310,47 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_SOUNDBLEND:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SOUND_BLEND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else if (CEffect* const effect = g_effectMgr->Find(this->render.accountId, EF_SOUND_BLEND)) {
         g_effectMgr->Retire(effect, 1);
       }
       break;
     case EFST_WINDSIGN:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_WIND_SIGN_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_WIND_SIGN_LOOP);
       }
       break;
     case EFST_E_SLASH_COUNT:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_ETERNAL_SLASH_COUNT, this->render.position, 0, static_cast<int>(d), 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_ETERNAL_SLASH_COUNT);
       }
       break;
     case EFST_ELEMENTAL_VEIL:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CLOAKING2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else if (this->HasId(EF_CLOAKING2) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOAKING2, 0, 0, 0, 0, 0);
       }
       break;
     case EFST_BO_HELL_DUSTY:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_HELLTREE_DUSTY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       break;
     case EFST_CLOUD_POISON:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_CLOUD_POISON_BODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else if (this->HasId(EF_CLOUD_POISON_BODY) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CLOUD_POISON_BODY, 0, 0, 0, 0, 0);
       }
       break;
     case EFST_SPORE_EXPLOSION_DEBUFF:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_SPORE_EXPLOSION_DEBUFF_BODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else if (this->HasId(EF_SPORE_EXPLOSION_DEBUFF_BODY) == true) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SPORE_EXPLOSION_DEBUFF_BODY, 0, 0, 0, 0, 0);
@@ -4358,27 +4358,27 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_FIRM_FAITH:
     case EFST_MUSICAL_INTERLUDE:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_STATUS_RES_UP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
     case EFST_POWERFUL_FAITH:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_STATUS_PATK_UP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
     case EFST_SPELL_ENCHANTING:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_STATUS_SMATK_UP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
     case EFST_PRE_ACIES:
-      if (on == true) {
+      if (on) {
         this->LaunchEffect(EF_STATUS_CRATE_UP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
       break;
     case EFST_KILLING_AURA:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_NPC_KILLING_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_NPC_KILLING_AURA);
@@ -4386,21 +4386,21 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       break;
     case EFST_CURSE_R_CUBE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_NPC_CURSE_OF_RED_CUBE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else if (CEffect* const effect = g_effectMgr->Find(this->render.accountId, EF_NPC_CURSE_OF_RED_CUBE)) {
         static_cast<CCurseOfCubeEffect*>(effect)->Restart();
       }
       break;
     case EFST_CURSE_B_CUBE:
-      if (on == true) {
+      if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_NPC_CURSE_OF_BLUE_CUBE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       } else if (CEffect* const effect = g_effectMgr->Find(this->render.accountId, EF_NPC_CURSE_OF_BLUE_CUBE)) {
         static_cast<CCurseOfCubeEffect*>(effect)->Restart();
       }
       break;
     case EFST_BLOCK:
-      if (on == true) {
+      if (on) {
         g_windowMgr.EnsureWindow(WID_DEBUFFREMOVEWND);
       } else {
         g_windowMgr.CloseWindow(WID_DEBUFFREMOVEWND);
@@ -4408,7 +4408,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     default: {
       CSkillActionMgr* const skillActionMgr = CSkillActionMgr::GetInstance();
-      if (on == true) {
+      if (on) {
         skillActionMgr->OnEfstBegin(static_cast<int>(b), static_cast<int>(d), static_cast<int>(e), static_cast<int>(g), this, f != 0);
       } else {
         skillActionMgr->OnEfstEnd(static_cast<int>(b), static_cast<int>(d), static_cast<int>(e), static_cast<int>(g), this);
