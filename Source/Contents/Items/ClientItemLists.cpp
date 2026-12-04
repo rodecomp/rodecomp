@@ -19,6 +19,7 @@
 #include "Contents/Skills/ClientSkills.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Tables/MessageTable.h"
+#include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Messenger/ClientMessenger.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Messenger/MessengerMember.h"
@@ -380,11 +381,6 @@ void CGameMode::ReceiveItemSlotOptions(const unsigned char* data) {
                         packet->options);
 }
 
-// INLINED
-static __declspec(noinline) MessengerMember MakeMessengerMember() {
-  return MessengerMember();
-}
-
 // OFFSET: 0x00D1FBA0
 // FUNCTION: fn_21643
 void CGameMode::ReceiveFriendAddResult(const unsigned char* data) {
@@ -405,7 +401,7 @@ void CGameMode::ReceiveFriendAddResult(const unsigned char* data) {
       std::sprintf(buffer, LookupMessage(MSI_FRIEND_ADD_SUCCEED), name);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 0xFFFF00, 0, 0, 0);
 
-      MessengerMember member = MakeMessengerMember();
+      MessengerMember member;
       member.name = name;
       member.accountId = packet->accountId;
       member.characterId = packet->characterId;
@@ -652,6 +648,74 @@ namespace {
     }
     g_session.AddMerchantShopItem(item);
   }
+}
+
+
+namespace {
+#pragma pack(push, 1)
+struct PartyMemberInfoPacket {
+  /* 0000 */ std::uint16_t id;
+  /* 0002 */ std::uint32_t accountId;
+  /* 0006 */ std::int32_t leader;
+  /* 000A */ unsigned char position[4];
+  /* 000E */ unsigned char offline;
+  /* 000F */ char partyName[24];
+  /* 0027 */ char memberName[24];
+  /* 003F */ char mapName[16];
+};
+#pragma pack(pop)
+
+static_assert(sizeof(PartyMemberInfoPacket) == 0x4F);
+}
+
+// OFFSET: 0x00D20900
+// FUNCTION: fn_21650
+void CGameMode::ReceivePartyMemberInfo(const unsigned char* data) {
+  const PartyMemberInfoPacket* packet = reinterpret_cast<const PartyMemberInfoPacket*>(data);
+  char name[25];
+  name[24] = '\0';
+  std::memcpy(name, packet->memberName, sizeof(packet->memberName));
+  char partyName[25];
+  std::strncpy(partyName, packet->partyName, sizeof(packet->partyName));
+  partyName[24] = '\0';
+  if (g_forbiddenWords.Contains(partyName)) {
+    std::string masked("");
+    g_forbiddenWords.Mask(partyName, &masked);
+  }
+  g_session.partyName = partyName;
+
+  char map[17];
+  map[16] = '\0';
+  std::memcpy(map, packet->mapName, sizeof(packet->mapName));
+  MessengerMember member;
+  member.name = name;
+  member.accountId = packet->accountId;
+  member.map = map;
+  member.leader = packet->leader;
+  member.offline = packet->offline;
+
+  if (member.accountId == g_session.m_aid) {
+    if (member.leader == 0) {
+      g_session.partyLeader = 1;
+    }
+  } else if (member.offline == 1) {
+    this->SendMsg(MM_DELETEPARTYPOS, packet->accountId, 0, 0, 0);
+  } else {
+    std::string memberMap = member.map;
+    std::string currentMap = this->mapName;
+    if (memberMap.size() > 4) {
+      memberMap.resize(memberMap.size() - 3);
+    }
+    if (currentMap.size() > 4) {
+      currentMap.resize(currentMap.size() - 3);
+    }
+    if (memberMap != currentMap) {
+      this->SendMsg(MM_DELETEPARTYPOS, packet->accountId, 0, 0, 0);
+    }
+  }
+
+  g_session.AddPartyMember(member);
+  RefreshPartyWindows(&g_session);
 }
 
 // OFFSET: 0x00D43940
