@@ -214,7 +214,7 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
   this->listBox->scrollBar->Move(this->width, 0);
   SetScrollStep(this->listBox, this->itemHeight);
 
-  this->listBox->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0up.bmp", 0xC5B1BBCD9BC9C997ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0down.bmp", 0xC1BB8111EDD183E1ULL)));
+  this->listBox->SetScrollBarButtonImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll0up.bmp", 0xC5B1BBCD9BC9C997ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll0down.bmp", 0xC1BB8111EDD183E1ULL, char)));
 
   this->listBox->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0mid.bmp", 0x1767DDE18D779D8BULL)));
 
