@@ -7789,14 +7789,15 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       break;
     case ID_FIND: {
       std::string text(this->searchEdit->Text());
-      if (!text.empty()) {
-        UIItemStoreFindWnd* window = static_cast<UIItemStoreFindWnd*>(g_windowMgr.EnsureWindow(WID_ITEMSTOREFINDWND));
-        this->m_searchWindow = window;
-        window->SetSearchText(text);
-        this->m_searchWindow->SendMsg(nullptr, UM_REFRESHITEM, ID_FIND, 0, 0, 0);
-        this->m_searchWindow->SendMsg(nullptr, UM_SEARCH_ITEMS, 0, 0, 0, 0);
-        this->searchEdit->SetText("");
+      if (text.empty()) {
+        break;
       }
+      UIItemStoreFindWnd* window = static_cast<UIItemStoreFindWnd*>(g_windowMgr.EnsureWindow(WID_ITEMSTOREFINDWND));
+      this->m_searchWindow = window;
+      window->SetSearchText(text);
+      this->m_searchWindow->SendMsg(nullptr, UM_REFRESHITEM, ID_FIND, 0, 0, 0);
+      this->m_searchWindow->SendMsg(nullptr, UM_SEARCH_ITEMS, 0, 0, 0, 0);
+      this->searchEdit->SetText("");
       break;
     }
     case WID_ITEMSTORESUBWND_TAB_0:
