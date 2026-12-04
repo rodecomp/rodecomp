@@ -13780,6 +13780,13 @@ static_assert(sizeof(ActorTypedEntryPacket) == 0x37);
 static_assert(sizeof(NpcStandEntryPacket) == 0x2C);
 
 // INLINED
+static __forceinline bool IsMonsterOrCompanionJob(short job) {
+  const int id = job;
+  return (JT_MON_BEGIN < job && JT_MONSTER_LAST > job) ||
+         static_cast<std::uint16_t>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 || g_session.IsCompanionJob(id);
+}
+
+// INLINED
 static void DecodePosDir(const unsigned char* packed, int* x, int* y, int* direction) {
   *x = packed[0];
   *x = (*x << 2) | (packed[1] >> 6);
@@ -13842,11 +13849,8 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
     CGameActor* created;
-    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || (JT_MON_BEGIN < packet->job && JT_MONSTER_LAST > packet->job) ||
-        static_cast<std::uint16_t>(packet->job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
-        g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || IsMonsterOrCompanionJob(packet->job)) {
       if (g_session.IsHomunAid(packet->aid)) {
         g_session.homunAlive = 1;
       }
@@ -13948,11 +13952,8 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
     CGameActor* created;
-    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || (JT_MON_BEGIN < packet->job && JT_MONSTER_LAST > packet->job) ||
-        static_cast<std::uint16_t>(packet->job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
-        g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || IsMonsterOrCompanionJob(packet->job)) {
       if (g_session.IsHomunAid(packet->aid)) {
         g_session.homunAlive = 1;
       }
@@ -14078,11 +14079,8 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
     CGameActor* created;
-    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || (JT_MON_BEGIN < packet->job && JT_MONSTER_LAST > packet->job) ||
-        static_cast<std::uint16_t>(packet->job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
-        g_session.IsCompanionJob(job) || packet->objectType == NPC_MERSOL_TYPE) {
+    if ((JT_WARPNPC <= packet->job && JT_MON_BEGIN > packet->job) || IsMonsterOrCompanionJob(packet->job) || packet->objectType == NPC_MERSOL_TYPE) {
       if (g_session.IsHomunAid(packet->aid)) {
         g_session.homunAlive = 1;
       }
@@ -14707,10 +14705,7 @@ void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job)) {
       actor = new CPc;
     } else {
       if (g_session.IsHomunAid(packet->aid)) {
@@ -15117,10 +15112,7 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job)) {
       actor = new CPc;
     } else {
       if (g_session.IsHomunAid(packet->aid)) {
