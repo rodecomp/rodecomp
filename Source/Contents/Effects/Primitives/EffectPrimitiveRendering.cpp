@@ -5871,11 +5871,6 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulLink(matrix& wtm) {
 static __forceinline void RenderSoulParticleQuad(
   CEffectPrim& prim, int* rpCnt, const EffectPrimitiveSlot& slot, vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, const vector3d& c1, const vector3d& c2, const vector3d& c3, const vector3d& c4, const vector3d& base, float countValue, unsigned char extraShade, matrix& wtm
 ) {
-  vec1 = {base.x + c1.x, base.y + c1.y, base.z + c1.z};
-  vec2 = {base.x + c2.x, base.y + c2.y, base.z + c2.z};
-  vec3 = {base.x + c3.x, base.y + c3.y, base.z + c3.z};
-  vec4 = {base.x + c4.x, base.y + c4.y, base.z + c4.z};
-
   int count = static_cast<int>(countValue);
 
   if (count < 0) {
@@ -5884,11 +5879,16 @@ static __forceinline void RenderSoulParticleQuad(
 
   const short alpha = static_cast<short>(count);
 
+  vec1 = {base.x + c1.x, base.y + c1.y, base.z + c1.z};
+  vec2 = {base.x + c2.x, base.y + c2.y, base.z + c2.z};
+  vec3 = {base.x + c3.x, base.y + c3.y, base.z + c3.z};
+  vec4 = {base.x + c4.x, base.y + c4.y, base.z + c4.z};
+
   if (0.0f < vec1.y) {
     return;
   }
 
-  if (slot.height[15] == 0.0f) {
+  if (slot.height[15] == g_zeroValue) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   } else if (slot.height[15] == g_projectionDepthNumerator) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 200, 200, 0.0f, 1.0f, 0.0f, 1.0f, 0);
