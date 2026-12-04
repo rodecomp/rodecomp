@@ -7174,7 +7174,7 @@ void CGameMode::EnsureNameBalloon(UINameBalloonText*& balloon) {
 
 // OFFSET: 0x00CDD240
 // FUNCTION: fn_21315
-void __stdcall OpenWordDisplay(CGameActor* actor) {
+void CGameMode::OpenWordDisplay(CGameActor* actor) {
   if (actor->actorTitleWindow || IsAdminAccount(actor->render.accountId)) {
     return;
   }

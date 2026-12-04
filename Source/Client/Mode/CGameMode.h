@@ -792,6 +792,9 @@ public:
   void ReceiveDispel(const unsigned char* packet);
   void ReceiveItem1758List(const unsigned char* packet);
   void ReceiveOpenedVendingItemList(const unsigned char* packet);
+  void ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18);
+  void ProcessVendingSalePacket(const unsigned char* packet);
+  void OpenWordDisplay(CGameActor* actor);
   void ReceiveItem1748List(const unsigned char* packet);
   void ReceiveActorStatusValue(std::uint32_t aid, int status, std::int64_t amount);
   void ReceiveActorSkillResult(const unsigned char* packet);
@@ -1115,7 +1118,6 @@ extern char g_pendingWhisperCount;
 extern unsigned char g_gameModePacketBuffer[0x10000];
 extern std::string g_gameModeNamelessTag;
 extern std::uint32_t g_gameTickInterval;
-void __stdcall OpenWordDisplay(CGameActor* actor);
 int CountItemRandomOptions(const ItemOptionRecord* entries);
 void TraceSelection(int selection);
 void TraceSelectionRange(int first, int last);
