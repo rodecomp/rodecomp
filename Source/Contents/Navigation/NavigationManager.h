@@ -433,14 +433,7 @@ struct NavigationTarget {
     this->cell.first = -1;
     this->cell.second = -1;
   }
-  // OFFSET: 0x00B92A70
-  // FUNCTION: fn_19554
-  NavigationTarget(int type, void* object) {
-    this->type = type;
-    this->object = object;
-    this->cell.first = -1;
-    this->cell.second = -1;
-  }
+  NavigationTarget(int type, void* object);
 
   // INLINED
   NavigationTarget(int type, void* object, int x, int y, std::string name) {

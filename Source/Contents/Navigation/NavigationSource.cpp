@@ -235,6 +235,15 @@ CNavigationManager::CNavigationManager() {
   this->drawDestination = false;
 }
 
+// OFFSET: 0x00B92A70
+// FUNCTION: fn_19554
+NavigationTarget::NavigationTarget(int type, void* object) {
+  this->type = type;
+  this->object = object;
+  this->cell.first = -1;
+  this->cell.second = -1;
+}
+
 // OFFSET: 0x00B92CA0
 // FUNCTION: fn_45448
 CNavigationManager::~CNavigationManager() {
@@ -556,6 +565,50 @@ void CNaviInfo::CollectMobsInRange(int minimum, int maximum, std::vector<Navigat
   }
 }
 
+// OFFSET: 0x00B8F560
+// FUNCTION: fn_19504
+void CNaviInfo::SearchMobs(const std::vector<std::string>& keywords, std::vector<NavigationTarget>& out) {
+  NavigationTarget target(NAVIGATION_TARGET_MOB, nullptr);
+  wchar_t buffer[100];
+  std::memset(buffer, 0, sizeof(buffer));
+
+  std::vector<std::wstring> wideKeywords;
+  for (auto keywordIt = keywords.begin(); keywordIt != keywords.end(); ++keywordIt) {
+    const std::string& keyword = *keywordIt;
+    MultiByteToWideChar(CP_ACP, 0, keyword.c_str(), -1, buffer, 100);
+    wideKeywords.push_back(std::wstring(buffer));
+  }
+
+  std::wstring entryText;
+  std::string text = this->name;
+  text.push_back(' ');
+  text += this->title;
+  text.push_back(' ');
+  MultiByteToWideChar(CP_ACP, 0, text.c_str(), -1, buffer, 100);
+  const std::wstring wideText(buffer);
+
+  for (auto mobIt = this->mobs.begin(); mobIt != this->mobs.end(); ++mobIt) {
+    MultiByteToWideChar(CP_ACP, 0, (*mobIt)->GetName(), -1, buffer, 100);
+    entryText = buffer;
+
+    bool matched = true;
+    for (auto keywordIt = wideKeywords.begin(); keywordIt != wideKeywords.end(); ++keywordIt) {
+      matched &= StrStrIW(entryText.c_str(), keywordIt->c_str()) != nullptr;
+    }
+    if (!matched) {
+      continue;
+    }
+
+    NaviCell cell;
+    const NaviCell* position = (*mobIt)->GetCell(&cell);
+    target.cell.first = position->x;
+    target.cell.second = position->y;
+    target.name = (*mobIt)->GetName();
+    target.object = *mobIt;
+    out.push_back(target);
+  }
+}
+
 // OFFSET: 0x00B8FC40
 // FUNCTION: fn_19505
 void CNaviInfo::CollectMobsByTitle(std::string title, std::vector<NavigationTarget>& out) {
@@ -570,6 +623,43 @@ void CNaviInfo::CollectMobsByTitle(std::string title, std::vector<NavigationTarg
       target.object = *it;
       out.push_back(target);
     }
+  }
+}
+
+// OFFSET: 0x00B8FE40
+// FUNCTION: fn_19506
+void CNaviInfo::SearchNpcs(const std::vector<std::string>& keywords, std::vector<NavigationTarget>& out) {
+  NavigationTarget target(NAVIGATION_TARGET_NPC, nullptr);
+  wchar_t buffer[100];
+  std::memset(buffer, 0, sizeof(buffer));
+
+  std::vector<std::wstring> wideKeywords;
+  for (auto keywordIt = keywords.begin(); keywordIt != keywords.end(); ++keywordIt) {
+    const std::string& keyword = *keywordIt;
+    MultiByteToWideChar(CP_ACP, 0, keyword.c_str(), -1, buffer, 100);
+    wideKeywords.push_back(std::wstring(buffer));
+  }
+
+  std::wstring entryText;
+  for (auto npcIt = this->npcs.begin(); npcIt != this->npcs.end(); ++npcIt) {
+    MultiByteToWideChar(CP_ACP, 0, (*npcIt)->GetName(), -1, buffer, 100);
+    entryText = buffer;
+
+    bool matched = true;
+    for (auto keywordIt = wideKeywords.begin(); keywordIt != wideKeywords.end(); ++keywordIt) {
+      matched &= StrStrIW(entryText.c_str(), keywordIt->c_str()) != nullptr;
+    }
+    if (!matched) {
+      continue;
+    }
+
+    NaviCell cell;
+    const NaviCell* position = (*npcIt)->GetCell(&cell);
+    target.cell.first = position->x;
+    target.cell.second = position->y;
+    target.name = (*npcIt)->GetName();
+    target.object = *npcIt;
+    out.push_back(target);
   }
 }
 
