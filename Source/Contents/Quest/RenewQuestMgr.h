@@ -41,6 +41,8 @@ struct RenewQuestInfo {
   /* 00B0 */ int destinationY;
 
   RenewQuestInfo();
+  __declspec(noinline) ~RenewQuestInfo() {
+  }
 };
 
 struct RenewQuestOngoingInfo : RenewQuestInfo {
