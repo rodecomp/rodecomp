@@ -88,7 +88,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
   ModelFace* face = this->mesh->faces;
   ModelFace* const faceEnd = face + this->mesh->faceCount;
-  ModelFaceState* state = this->faceState.empty() ? nullptr : &this->faceState[0];
+  ModelFaceState* state = !this->faceState.empty() ? &this->faceState[0] : nullptr;
 
   while (face != faceEnd) {
     RenderVertex* output = vertices;
@@ -128,7 +128,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
               output[corner].diffuseChannels = color;
             }
           } else if (g_weatherEffect.enabled) {
-            const int faceIndex = static_cast<int>(state - (this->faceState.empty() ? nullptr : &this->faceState[0]));
+            const int faceIndex = static_cast<int>(state - (!this->faceState.empty() ? &this->faceState[0] : nullptr));
 
             for (int corner = 0; corner < 3; ++corner) {
               const int* values = &this->faceValues[faceIndex * 9 + corner * 3];
