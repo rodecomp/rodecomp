@@ -23,6 +23,7 @@ public:
   UIItemCollectionWnd();
   ~UIItemCollectionWnd() override;
   bool MatchesDisplayedItem(const ITEM_INFO& item) const;
+  bool MatchesItemCards(const ITEM_INFO& item) const;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
 

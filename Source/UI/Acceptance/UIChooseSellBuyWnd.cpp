@@ -12854,9 +12854,8 @@ inline NEO_PACKAGEITEM::CPaidPackageItemMgr* PaidPackageItemMgr() {
   return NEO_PACKAGEITEM::CPaidPackageItemMgr::s_instance;
 }
 
-// OFFSET: 0x008DA380
-// FUNCTION: fn_45765
-__forceinline bool UIItemCollectionWnd::MatchesDisplayedItem(const ITEM_INFO& item) const {
+// INLINED
+__forceinline bool UIItemCollectionWnd::MatchesItemCards(const ITEM_INFO& item) const {
   if (item.itemId != this->m_item.itemId || item.refiningLevel != this->m_item.refiningLevel) {
     return false;
   }
@@ -12864,6 +12863,21 @@ __forceinline bool UIItemCollectionWnd::MatchesDisplayedItem(const ITEM_INFO& it
     if (item.cards[i] != this->m_item.cards[i]) {
       return false;
     }
+  }
+  return true;
+}
+
+// OFFSET: 0x008DA380
+// FUNCTION: fn_45765
+bool UIItemCollectionWnd::MatchesDisplayedItem(const ITEM_INFO& item) const {
+  if (item.itemId != this->m_item.itemId || item.refiningLevel != this->m_item.refiningLevel) {
+    return false;
+  }
+  if (item.cards[0] != this->m_item.cards[0] || item.cards[1] != this->m_item.cards[1]) {
+    return false;
+  }
+  if (item.cards[2] != this->m_item.cards[2] || item.cards[3] != this->m_item.cards[3]) {
+    return false;
   }
   return true;
 }
@@ -12932,13 +12946,13 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     return 0;
   case UM_ITEMEXPLANATION: {
     const ITEM_INFO* item = reinterpret_cast<const ITEM_INFO*>(argument1);
-    if (this->MatchesDisplayedItem(*item) && argument2 == 0) {
+    if (this->MatchesItemCards(*item) && argument2 == 0) {
       g_windowMgr.CloseWindow(this->m_kind);
       return 0;
     }
+    this->m_item = *item;
     this->m_petLevel = -1;
     g_session.IsPetEgg(std::atoi(item->itemId.c_str()));
-    this->m_item = *item;
     this->m_helpButton->Enable(PaidPackageItemMgr()->IsPaidItem(std::atoi(this->m_item.itemId.c_str())));
     CUIProbabilityTable* table = static_cast<CUIProbabilityTable*>(g_windowMgr.LookupWindow(WID_PROBABILITYTABLE));
     if (table && table->m_itemId != this->m_item.GetItemId()) {
@@ -12971,7 +12985,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       }
     }
     this->m_item.expireTime = item->expireTime;
-    this->m_compare = this->m_item.identified == 1 && !this->m_item.IsApprenticeItem() && this->m_item.IsEquipment() == true;
+    this->m_compare = this->m_item.IsEquipment() == true && this->m_item.identified == 1 && !this->m_item.IsApprenticeItem();
     this->m_optionCount = this->m_item.optionCount;
     if (this->m_compare) {
       if (this->geometry.height != 144) {
