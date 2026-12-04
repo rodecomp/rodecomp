@@ -1016,8 +1016,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   case UM_ADDCHAT: {
     char* text = reinterpret_cast<char*>(a);
     if (g_forbiddenWords.Contains(text) == true) {
-      std::string masked("");
-      g_forbiddenWords.Mask(text, &masked);
+      g_forbiddenWords.Mask(text, &const_cast<std::string&>(static_cast<const std::string&>(std::string(""))));
     }
 
     std::vector<std::string> lines;
@@ -1061,7 +1060,8 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
     if (_mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
         _mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
-      lines.push_back(std::string(text));
+      std::string line(text);
+      lines.push_back(std::move(line));
     } else {
       WrapPlainText(text, lines, wrapWidth);
     }
