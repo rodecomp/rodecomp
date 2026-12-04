@@ -6470,6 +6470,7 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
   vector3d point0;
   vector3d point1;
   vector3d point2;
+  RenderVertex projected;
 
   vec[0][0].Set(-this->state.size, -this->state.size, 0.0f);
   vec[0][1].Set(0.0f, 0.0f, this->state.heightSize);
@@ -6497,7 +6498,7 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     MatrixMult(rotVec[i][2], vec[i][2], this->state.rotTransform.values);
 
     const vector3d point00 = this->render.position + rotVec[i][0];
-    RenderVertex projected{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
+    projected = RenderVertex{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point00.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
