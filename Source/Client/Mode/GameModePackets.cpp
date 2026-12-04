@@ -16090,6 +16090,10 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
       }
     }
     actor->SendMsg(nullptr, AM_STANDENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
+    if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr &&
+        (g_session.IsPlayerJobId(actor->GetEffectiveJob(-1)) || g_session.IsGuardianJob(actor->GetEffectiveJob(-1)))) {
+      this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+    }
   } else {
     int isPc = 0;
     const int job = packet->job;
@@ -16131,11 +16135,10 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
     if (isPc && !IsAdminAccount(packet->aid) && !IsInvisible(packet->effectState)) {
       actor->LaunchEffect(EF_ENTRY2, ZeroVector3d(), 0.0f);
     }
-  }
-
-  if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr &&
-      (g_session.IsPlayerJobId(actor->GetEffectiveJob(-1)) || g_session.IsGuardianJob(actor->GetEffectiveJob(-1)))) {
-    this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+    if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr &&
+        (g_session.IsPlayerJobId(actor->GetEffectiveJob(-1)) || g_session.IsGuardianJob(actor->GetEffectiveJob(-1)))) {
+      this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+    }
   }
 
   this->ApplyActorStatusEffects(packet->aid, packet->effectState, packet->level, packet->virtue);
