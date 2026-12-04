@@ -685,8 +685,8 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     if (height < 120) {
       height = 120;
     }
-    width = (width - 280) / 32 * 32 + 280;
     height = (height - 120) / 32 * 32 + 120;
+    width = (width - 280) / 32 * 32 + 280;
 
     if (width != this->geometry.width || height != this->geometry.height) {
       this->Resize(width, height);
