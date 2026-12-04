@@ -7,6 +7,7 @@
 #include "Client/Mode/ModeEvents.h"
 #include "Client/Session/Session.h"
 #include "Contents/Skills/ClientSkills.h"
+#include "UI/Shortcuts/ShortcutDropPredicates.h"
 #include "UI/Shortcuts/UIQuickSlotWnd.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Login/UINewSelectCharWnd.h"
@@ -44,42 +45,7 @@ namespace {
     const int group = 9999;
     return std::find_if(records.begin(), records.end(), [&](const ShortcutCooldownRecord& entry) { return entry.id == group; });
   }
-
-  struct CooldownIdMatches {
-    const int& id;
-
-    // INLINED
-    bool operator()(const ShortcutCooldownRecord& record) const {
-      return record.id == id;
-    }
-  };
-
-  struct GroupMatches {
-    const int& group;
-
-    bool operator()(const ShortcutCooldownRecord& record) const {
-      return record.id == group;
-    }
-  };
-
-  struct SlotMatches {
-    const int& slot;
-
-    bool operator()(const CooldownState& state) const {
-      return state.slot == slot;
-    }
-  };
-
-  // INLINED
-  __forceinline std::list<CooldownState>::iterator FindCooldownState(std::list<CooldownState>& states, const int& slot) {
-    return std::find_if(states.begin(), states.end(), SlotMatches{slot});
-  }
 }
-
-template __declspec(noinline) std::list<ShortcutCooldownRecord>::iterator std::find_if<std::list<ShortcutCooldownRecord>::iterator, CooldownIdMatches>(std::list<ShortcutCooldownRecord>::iterator, std::list<ShortcutCooldownRecord>::iterator, CooldownIdMatches);
-template __declspec(noinline) std::list<ShortcutCooldownRecord>::iterator std::find_if<std::list<ShortcutCooldownRecord>::iterator, GroupMatches>(std::list<ShortcutCooldownRecord>::iterator, std::list<ShortcutCooldownRecord>::iterator, GroupMatches);
-template __declspec(noinline) std::list<CooldownState>::iterator std::find_if<std::list<CooldownState>::iterator, SlotMatches>(std::list<CooldownState>::iterator, std::list<CooldownState>::iterator, SlotMatches);
-template __declspec(noinline) std::list<CooldownState>::iterator std::list<CooldownState>::erase(std::list<CooldownState>::const_iterator) noexcept;
 
 // OFFSET: 0x0091C4D0
 // FUNCTION: fn_12614

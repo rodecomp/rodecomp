@@ -1,35 +1,13 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
+#include "Contents/Effects/Core/EffectMemoryPool.h"
 #include "Contents/Effects/Skills/NyanggrassEffect.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
 #include "Utility/Math/Vector3d.h"
 
-#include <deque>
 #include <new>
 #include <vector>
 #include <windows.h>
-
-namespace {
-
-class IEffectMemoryPool {
-  public:
-  virtual ~IEffectMemoryPool() {
-  }
-
-  virtual CParticle* Alloc() = 0;
-  virtual void Free(CParticle* particle) = 0;
-};
-
-template <class T>
-class CEffectMemoryPool : public IEffectMemoryPool {
-  public:
-  /* 0004 */ std::deque<T*> m_free;
-
-  CParticle* Alloc() override;
-  void Free(CParticle* particle) override;
-};
-
-}
 
 class CEffectMemoryMgr {
   public:
@@ -193,11 +171,6 @@ template <class T>
 void CEffectMemoryPool<T>::Free(CParticle* particle) {
   this->m_free.push_back(static_cast<T*>(particle));
 }
-
-template class CEffectMemoryPool<CParticle>;
-template class CEffectMemoryPool<CEZ2STRParticle>;
-template void CEffectMemoryPool<CSpriteParticle>::Free(CParticle* particle);
-template void CEffectMemoryPool<CMultiTexParticle>::Free(CParticle* particle);
 
 }
 

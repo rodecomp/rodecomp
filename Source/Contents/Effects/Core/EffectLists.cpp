@@ -88,6 +88,8 @@
 #include <new>
 #include <string>
 
+#include "Contents/Effects/Core/EffectAllocator.h"
+
 // OFFSET: 0x00B25750
 // FUNCTION: fn_18783
 __declspec(noinline) CEffect* EffectLists::Find(int actor, int id) const {
@@ -456,16 +458,6 @@ void DestroyEffectMgr() {
     delete g_effectMgr;
     g_effectMgr = nullptr;
   }
-}
-
-namespace {
-
-template <class T>
-struct CEffectAllocator : CAllocator {
-  CEffectAllocator() {}
-  CEffect* Create() override;
-};
-
 }
 
 struct ThunderingOrbName {
@@ -1273,108 +1265,6 @@ template <>
 CEffect* CEffectAllocator<EffectResourceSwitcher>::Create() {
   return new (std::nothrow) EffectResourceSwitcher();
 }
-
-template struct CEffectAllocator<CAMachineEffect>;
-template struct CEffectAllocator<CAcidifiedThrow>;
-template struct CEffectAllocator<CAstralStrikeEffect>;
-template struct CEffectAllocator<CAxeBoomerang>;
-template struct CEffectAllocator<CBindTrapEffect>;
-template struct CEffectAllocator<CBlastForge>;
-template struct CEffectAllocator<CCaneOfEvilEyeEffect>;
-template struct CEffectAllocator<CCartCannon>;
-template struct CEffectAllocator<CCellRangeEffect>;
-template struct CEffectAllocator<CChangeSizeEffect>;
-template struct CEffectAllocator<CChargingPierceEffect>;
-template struct CEffectAllocator<CChargingPierceNewEffect>;
-template struct CEffectAllocator<CCherryBlossomEffect>;
-template struct CEffectAllocator<CClimaxEffect>;
-template struct CEffectAllocator<CCloud>;
-template struct CEffectAllocator<CCloudKillEffect>;
-template struct CEffectAllocator<CCommonFloorEffect>;
-template struct CEffectAllocator<CCompetentia>;
-template struct CEffectAllocator<CCresciveBolt>;
-template struct CEffectAllocator<CCrimsonArrowEffect>;
-template struct CEffectAllocator<CCurseOfCubeEffect>;
-template struct CEffectAllocator<CCylinderEffect>;
-template struct CEffectAllocator<CDancingKnifeEffect>;
-template struct CEffectAllocator<CEZ2STRScreenEffect>;
-template struct CEffectAllocator<CEZ2STREffectEx>;
-template struct CEffectAllocator<CEmitterEffect>;
-template struct CEffectAllocator<CEnergyOrbEffect>;
-template struct CEffectAllocator<CEternalSlashAttackEffect>;
-template struct CEffectAllocator<CEternalSlashCountEffect>;
-template struct CEffectAllocator<CEvilLandEffect>;
-template struct CEffectAllocator<CEvilsPawEffect>;
-template struct CEffectAllocator<CFallenAngelEffect>;
-template struct CEffectAllocator<CFloralFlareRoad>;
-template struct CEffectAllocator<CFootprintEffect>;
-template struct CEffectAllocator<CFootprintStrEffect>;
-template struct CEffectAllocator<CFriggSongEffect>;
-template struct CEffectAllocator<CFromTheAbyssEffect>;
-template struct CEffectAllocator<CFullScreenEffect>;
-template struct CEffectAllocator<CFuumaShouakuEffect>;
-template struct CEffectAllocator<CGaleStorm>;
-template struct CEffectAllocator<CHawkVumerangEffect>;
-template struct CEffectAllocator<CHealEffect>;
-template struct CEffectAllocator<CDropItemEffect>;
-template struct CEffectAllocator<CJupitelThunderHit>;
-template struct CEffectAllocator<CJupitelThunderStormEffect>;
-template struct CEffectAllocator<CLevel150Effect>;
-template struct CEffectAllocator<CLevel150SubEffect>;
-template struct CEffectAllocator<CLevel99Effect>;
-template struct CEffectAllocator<CLevel99Orb1Effect>;
-template struct CEffectAllocator<CLevel99Orb2Effect>;
-template struct CEffectAllocator<CLightSphereEffect>;
-template struct CEffectAllocator<CMagicFloorEffect>;
-template struct CEffectAllocator<CMapChainEffect>;
-template struct CEffectAllocator<CNewCloudKillEffect>;
-template struct CEffectAllocator<CNyanggrassEffect>;
-template struct CEffectAllocator<CPetitioEffect>;
-template struct CEffectAllocator<CPneumaticusProcellaEffect>;
-template struct CEffectAllocator<CPowderingEffect>;
-template struct CEffectAllocator<CRandomHitEffect>;
-template struct CEffectAllocator<CRandomOptEffect>;
-template struct CEffectAllocator<CRectUpEffect>;
-template struct CEffectAllocator<CRichsCoinEffect>;
-template struct CEffectAllocator<CRootTwistEffect>;
-template struct CEffectAllocator<CRotateItemEffect>;
-template struct CEffectAllocator<CRotateLineEffect>;
-template struct CEffectAllocator<CSavageImpactEffect>;
-template struct CEffectAllocator<CScatterEffect>;
-template struct CEffectAllocator<CServantWeaponEffect>;
-template struct CEffectAllocator<CServantWeaponNewEffect>;
-template struct CEffectAllocator<CSevereRainStorm>;
-template struct CEffectAllocator<CShadowExceed>;
-template struct CEffectAllocator<CShowEffect>;
-template struct CEffectAllocator<CSmokeEffect>;
-template struct CEffectAllocator<CSoulCollectEffect>;
-template struct CEffectAllocator<CSoulUnityEffect>;
-template struct CEffectAllocator<CSpriteEffect>;
-template struct CEffectAllocator<CSpriteMableEffect>;
-template struct CEffectAllocator<CSquareRangeEffect>;
-template struct CEffectAllocator<CStarEmperorEffect>;
-template struct CEffectAllocator<CStemSpearEffect>;
-template struct CEffectAllocator<CStormCannonEffect>;
-template struct CEffectAllocator<CStormKickEffect>;
-template struct CEffectAllocator<CSunStanceEffect>;
-template struct CEffectAllocator<CSvgSpiritEffect>;
-template struct CEffectAllocator<CTalismanMarkEffect>;
-template struct CEffectAllocator<CTetraBallEffect>;
-template struct CEffectAllocator<CThrowItemEffect>;
-template struct CEffectAllocator<CTriangleShotArrow>;
-template struct CEffectAllocator<CTunaPartyEffect>;
-template struct CEffectAllocator<CViolentQuakeEffect>;
-template struct CEffectAllocator<CWarningPlaneEffect>;
-template struct CEffectAllocator<CWindEffect>;
-template struct CEffectAllocator<EffectResourceSwitcher>;
-template struct CEffectAllocator<CAnimatedEmitterEffect>;
-template struct CEffectAllocator<CChopChopClawMarks>;
-template struct CEffectAllocator<CGravityControlEffect>;
-template struct CEffectAllocator<CMeteorEffect>;
-template struct CEffectAllocator<CShadowExceedNew>;
-template struct CEffectAllocator<CSprArrowEffect>;
-template struct CEffectAllocator<CThunderingOrb>;
-template struct CEffectAllocator<CWindBomb>;
 
 }
 

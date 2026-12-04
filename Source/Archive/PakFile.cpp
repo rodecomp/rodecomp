@@ -1,6 +1,7 @@
 #include "Archive/PakFile.h"
 #include "Archive/GPakUpdate.h"
 #include "Archive/PakCipher.h"
+#include "Archive/PakUsedBlock.h"
 
 #include <algorithm>
 #include <cstring>
@@ -34,13 +35,10 @@ namespace {
     /* 000C */ std::uint32_t version;
   };
 
-  using PakUsedBlock = std::pair<std::uint64_t, std::uint32_t>;
-
   static_assert(sizeof(PakTableHeader) == 12);
   static_assert(sizeof(PakEntryRecord) == 21);
   static_assert(offsetof(PakEntryRecord, dataOffset) == 13);
   static_assert(sizeof(PakHeaderTable) == 16);
-  static_assert(sizeof(PakUsedBlock) == 16);
 
   constexpr std::uint32_t kPakHeaderSize = 46;
   constexpr std::uint64_t kPakHeaderTablePosition = 30;
@@ -86,9 +84,6 @@ CPakFile* PakFileDeleter::Destroy(unsigned int flags) {
   }
   return self;
 }
-
-template __declspec(noinline) std::pair<std::set<PakUsedBlock>::iterator, bool> std::set<PakUsedBlock>::_Mybase::insert<false, 0>(PakUsedBlock&&);
-
 
 namespace myGPack {
   // OFFSET: 0x005F7790
