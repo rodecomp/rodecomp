@@ -1461,10 +1461,10 @@ void CEffectPrim::RenderPentaRing(matrix& wtm) {
         const float offsetZ = across * g_sinTable[direction];
         const float offsetY = radius * g_sinTable[angle] - slot.height[0];
         curB.x = offsetX + slot.vecBNow.x;
-        curT.x = offsetX + slot.vecTNow.x;
         curB.y = offsetY + slot.vecBNow.y;
-        curT.y = offsetY + slot.vecTNow.y;
         curB.z = offsetZ + slot.vecBNow.z;
+        curT.x = offsetX + slot.vecTNow.x;
+        curT.y = offsetY + slot.vecTNow.y;
         curT.z = offsetZ + slot.vecTNow.z;
 
         if (i > 0) {
