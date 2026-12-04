@@ -4232,7 +4232,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
                          ((light.blue + 0x38 + this->brightness) & 0xFF) + (this->alpha << 24);
       }
 
-      this->litPositions.push_back(position);
+      this->litPositions.emplace_back(position);
     }
 
     command->texture = texture;
@@ -4355,7 +4355,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
                  static_cast<float>(static_cast<int>(this->render.position.x) % 5);
     position.z = spin.values[5] * corner.y + spin.values[2] * corner.x + spin.values[8] * corner.z + spin.values[11] +
                  static_cast<float>(static_cast<int>(this->render.position.z) % 5);
-    this->litPositions.push_back(position);
+    this->litPositions.emplace_back(position);
 
     if (mesh == 1) {
       command->texture = this->UpdateEmblemTexture();

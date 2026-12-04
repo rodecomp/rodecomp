@@ -27,6 +27,11 @@ struct GrannyActorLight {
   /* 0018 */ int blue;
 };
 
+struct LitPosition : vector3d {
+  LitPosition() : vector3d{0.0f, 0.0f, 0.0f} {}
+  LitPosition(const vector3d& position) : vector3d(position) {}
+};
+
 class C3dGrannyGameActor : public CGameActor {
 public:
   explicit C3dGrannyGameActor(const char* name);
@@ -71,7 +76,7 @@ public:
   /* 0814 */ matrix meshTransforms[30];
   /* 0DB4 */ unsigned char padding_0DB4[0x04];
   /* 0DB8 */ CTexture* texture;
-  /* 0DBC */ std::vector<vector3d> litPositions;
+  /* 0DBC */ std::vector<LitPosition> litPositions;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
