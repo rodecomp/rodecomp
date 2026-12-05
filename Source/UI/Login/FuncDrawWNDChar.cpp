@@ -170,8 +170,8 @@ void FuncDrawWNDChar::Draw(bool option) {
         }
       }
 
-      int x = this->m_x + cell.x + offset.x;
       int y = cell.y + this->m_y + offset.y;
+      int x = this->m_x + cell.x + offset.x;
       int clip = y;
       int top = 0;
       if (y >= 0) {
