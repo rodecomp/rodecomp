@@ -71,8 +71,8 @@ void UIWindow::AddSpriteCellOverlay(
       startX = static_cast<float>(frame->x) * scale + static_cast<float>(x);
       endX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x);
     }
-    const float halfWidth = (endX - startX + g_projectionDepthNumerator) * g_depthAverageHalf;
     const float halfHeight = (lower - upper + g_projectionDepthNumerator) * g_depthAverageHalf;
+    const float halfWidth = (endX - startX + g_projectionDepthNumerator) * g_depthAverageHalf;
     const float centerX = startX + halfWidth;
     const float centerY = upper + halfHeight;
     x0 = (-halfWidth) * cosine - (-halfHeight) * sine + centerX;
@@ -103,8 +103,8 @@ void UIWindow::AddSpriteCellOverlay(
 
   RenderVertex* vertices = primitive->quad;
   vertices[0].x = x0 + g_depthAverageHalf;
-  vertices[0].y = y0 + g_depthAverageHalf;
   vertices[1].x = x1 + g_depthAverageHalf;
+  vertices[0].y = y0 + g_depthAverageHalf;
   vertices[1].y = y1 + g_depthAverageHalf;
   vertices[2].x = x2 + g_depthAverageHalf;
   vertices[2].y = y2 + g_depthAverageHalf;
