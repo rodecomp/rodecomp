@@ -158,8 +158,8 @@ void UIRPData::DrawNamed(int x, int y, std::string name, std::uint32_t color, in
     primitive->quad[2].v = (static_cast<float>(height) + g_textureOffsetX) / static_cast<float>(textureHeight);
   }
 
-  primitive->quad[3].x = static_cast<float>(x + width);
   primitive->quad[3].y = static_cast<float>(y + height);
+  primitive->quad[3].x = static_cast<float>(x + width);
   if (width > imageWidth) {
     primitive->quad[3].u = (static_cast<float>(imageWidth) + g_textureOffsetX) / static_cast<float>(textureWidth);
   } else {
