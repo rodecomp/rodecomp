@@ -23445,7 +23445,7 @@ void CGameMode::ProcessIncomingPackets() {
   for (;;) {
     bool received;
     if (!g_replayAnimationScaling) {
-      received = GetRagConnection().ReadPacket(g_gameModePacketBuffer, &size, g_packetLengths);
+      received = GetRagConnection().ReadPacket(g_gameModePacketBuffer, &size);
       if (received) {
         type = GetRagConnection().GetPacketType(reinterpret_cast<const char *>(g_gameModePacketBuffer));
         if (replayState == REPLAY_STATE_RECORDING) {
@@ -24703,7 +24703,7 @@ void CGameMode::ProcessIncomingPackets() {
         item.amount = record->weight / 10;
         item.flag_38 = record->amount == -1;
         item.id = record->index;
-        g_barterMarketItemMgr->items.push_back(item);
+        g_barterMarketItemMgr->PushItem(item);
       }
       g_windowMgr.EnsureWindow(WID_BARTERMARKETWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       g_windowMgr.EnsureWindow(WID_BARTERITEMPURCHASEWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
