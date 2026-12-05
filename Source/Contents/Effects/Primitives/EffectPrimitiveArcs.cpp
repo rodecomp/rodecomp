@@ -419,8 +419,8 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
 
         quad.top -= g_effectIconRadius;
         quad.bottom += g_effectIconRadius;
-        quad.left -= g_effectIconRadius;
         quad.right += g_effectIconRadius;
+        quad.left -= g_effectIconRadius;
         alpha = static_cast<short>(cell.colorChannels.alpha * g_depthAverageHalf);
         quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + g_trailGlowBias;
         quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + g_trailGlowBias;
