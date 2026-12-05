@@ -1198,8 +1198,8 @@ void CPc::ApplyLayerEffects(
       jitter.right = static_cast<float>(scale * right + screenX + 1.0) + shift;
       jitter.left = static_cast<float>(scale * left + screenX) + shift;
       jitter.top = top - static_cast<float>(hover);
-      jitter.bottom = (static_cast<float>(boxTop) - top) * g_depthAverageHalf + bottom - static_cast<float>(hover);
       jitter.bottomRhw = static_cast<float>(depth) * 0.000005f + bottomRhw + 0.00001f;
+      jitter.bottom = (static_cast<float>(boxTop) - top) * g_depthAverageHalf + bottom - static_cast<float>(hover);
       jitter.topRhw = static_cast<float>(depth) * 0.000005f + topRhw + 0.00001f;
       if ((this->render.flags & 0x800) != 0) {
         jitter.color = (alpha << 24) + 0x3737FF;
