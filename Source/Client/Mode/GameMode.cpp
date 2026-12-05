@@ -9614,24 +9614,23 @@ int CGameMode::ProcessGroundClick(int result) {
   }
 
   if (g_session.m_showEffects != 0) {
-    g_groundOverlaySkip = 0;
     g_groundOverlayA = column;
     g_groundOverlayB = row;
+    g_groundOverlaySkip = 0;
     int color;
-    const TerrainHeightCell* cell = this->scene->terrain->CellAt(column, row);
+    int skip = 0;
+    const TerrainHeightCell* cell = column >= 0 ? this->scene->terrain->CellAt(column, row) : nullptr;
     if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
       color = 0xFEFF0000;
-      g_groundOverlaySkip = 1;
+      skip = 1;
     } else if (cell->type == TERRAIN_CELL_CLIFF) {
       color = 0xFEFFFF00;
-      g_groundOverlaySkip = 1;
+      skip = 1;
     } else {
       color = 0x6600FFAA;
     }
     g_groundOverlayC = color;
-    if (shopSuspended) {
-      g_groundOverlaySkip = 1;
-    }
+    g_groundOverlaySkip = shopSuspended ? 1 : skip;
   }
 
   std::uint32_t& clickTick = this->leftBtnClickTick;
