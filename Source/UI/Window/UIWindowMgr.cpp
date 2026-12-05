@@ -2387,11 +2387,11 @@ void UIWindowMgr::DrawLoginOverlay() {
 
   if (g_mouse.buttons[0] == 2 && !this->inputWindow) {
     if (this->loginDragRegion == 1) {
-      this->loginGridX += static_cast<short>(g_mouse.deltaX);
       this->loginGridY += static_cast<short>(g_mouse.deltaY);
+      this->loginGridX += static_cast<short>(g_mouse.deltaX);
     } else if (this->loginDragRegion == 2) {
-      this->loginButtonPanelOffset.x += static_cast<short>(g_mouse.deltaX);
       this->loginButtonPanelOffset.y += static_cast<short>(g_mouse.deltaY);
+      this->loginButtonPanelOffset.x += static_cast<short>(g_mouse.deltaX);
     } else if (this->loginDragRegion == 3) {
       this->gradeImageX += g_mouse.deltaX;
       this->gradeImageY += g_mouse.deltaY;
