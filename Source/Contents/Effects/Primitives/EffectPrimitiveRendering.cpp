@@ -7567,6 +7567,10 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
   unsigned char green;
   unsigned char blue;
   float rdist;
+  const float innerRadius = g_projectionDepthNumerator;
+  const float middleRadius = g_effectIconMidRadius;
+  const float outerRadius = g_effectIconOuterRadius;
+  const float length = g_effectIconRadius;
 
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1) {
@@ -7576,59 +7580,58 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
     for (int i = 0; i < 3; ++i) {
       if (this->state.slots[ec].flag1[4] == 0) {
         if (i == 0) {
+          rdist = innerRadius;
           red = 100;
           green = 100;
           blue = 255;
-          rdist = g_projectionDepthNumerator;
         } else if (i == 1) {
+          rdist = middleRadius;
           red = 0;
           green = 0;
           blue = 120;
-          rdist = g_effectIconMidRadius;
         } else if (i == 2) {
+          rdist = outerRadius;
           red = 0;
           green = 0;
           blue = 120;
-          rdist = g_effectIconOuterRadius;
         }
       } else if (this->state.slots[ec].flag1[4] == 1) {
         if (i == 0) {
+          rdist = innerRadius;
           red = 90;
           green = 90;
           blue = 80;
-          rdist = g_projectionDepthNumerator;
         } else if (i == 1) {
+          rdist = middleRadius;
           red = 60;
           green = 60;
           blue = 50;
-          rdist = g_effectIconMidRadius;
         } else if (i == 2) {
+          rdist = outerRadius;
           red = 30;
           green = 30;
           blue = 20;
-          rdist = g_effectIconOuterRadius;
         }
       } else {
         if (i == 0) {
+          rdist = innerRadius;
           red = 255;
           green = 100;
           blue = 100;
-          rdist = g_projectionDepthNumerator;
         } else if (i == 1) {
+          rdist = middleRadius;
           red = 120;
           green = 0;
           blue = 0;
-          rdist = g_effectIconMidRadius;
         } else if (i == 2) {
+          rdist = outerRadius;
           red = 120;
           green = 0;
           blue = 0;
-          rdist = g_effectIconOuterRadius;
         }
       }
 
       const float rx = this->state.slots[ec].distance * rdist;
-      const float length = g_effectIconRadius;
 
       const float angle = this->state.slots[ec].height[3];
       const float bx = g_cosTable[static_cast<int>(angle)] * length;
