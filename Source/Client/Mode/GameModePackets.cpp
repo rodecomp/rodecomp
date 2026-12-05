@@ -17603,11 +17603,8 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     vector3d position{0.0f, 0.0f, 0.0f};
     g_modeMgr.GetGameMode()->CellCenter(x, y, position.x, position.z);
     position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effect = g_effectMgr->Spawn(0, EF_MINEFFECT_DIAMONDDUST_CAST, position, 0, -1, 0, 0);
-    } else {
-      effect = g_effectMgr->Spawn(0, EF_NEW_DIAMONDDUST_CAST, position, 0, -1, 0, 0);
-    }
+    const int castEffect = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? EF_MINEFFECT_DIAMONDDUST_CAST : EF_NEW_DIAMONDDUST_CAST;
+    effect = g_effectMgr->Spawn(0, castEffect, position, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
@@ -17618,11 +17615,8 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     vector3d position{0.0f, 0.0f, 0.0f};
     g_modeMgr.GetGameMode()->CellCenter(x, y, position.x, position.z);
     position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_CAST, position, 0, -1, 0, 0);
-    } else {
-      effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_CAST, position, 0, -1, 0, 0);
-    }
+    const int castEffect = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? EF_MINEFFECT_PSYCHICWAVE_CAST : EF_NEW_PSYCHICWAVE_CAST;
+    effect = g_effectMgr->Spawn(0, castEffect, position, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
