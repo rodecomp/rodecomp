@@ -1897,8 +1897,8 @@ void CRenderObject::RenderBlur(
       quad.right = static_cast<float>(box->right) + offset;
     }
 
-    quad.color = (alpha << 24) + 0xFFFFFF;
     quad.image = image;
+    quad.color = (alpha << 24) + 0xFFFFFF;
     quad.top -= static_cast<float>(shift);
     quad.bottom -= static_cast<float>(shift);
     quad.bottomRhw = bottomRhw;
