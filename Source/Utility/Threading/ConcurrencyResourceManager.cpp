@@ -311,9 +311,15 @@ char* sub_E939D0(char* text) {
 // OFFSET: 0x00E93D70
 // FUNCTION: fn_25557
 __declspec(noinline) char* sub_E93D70(char* text) {
-  ScopedTimerLock guard(sub_E94520());
+  TimerLock* lock = sub_E94520();
+  if (lock->initialized != 0) {
+    EnterCriticalSection(lock);
+  }
   if (text != nullptr && *text == 1) {
     DecodeText(text);
+  }
+  if (lock->initialized != 0) {
+    LeaveCriticalSection(lock);
   }
   return text;
 }
