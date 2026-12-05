@@ -141,10 +141,10 @@ __forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
   EffectPoint points[4];
   const float scale = particle->scale;
   points[0].x += scale * cosine;
-  points[0].y = scale * 0.0f - particle->animationParameter;
   points[0].z += scale * sine;
-  points[1].x = (cosine + 0.0f) * this->width + points[0].x;
+  points[0].y = scale * 0.0f - particle->animationParameter;
   points[1].y = this->width + points[0].y;
+  points[1].x = (cosine + 0.0f) * this->width + points[0].x;
   points[1].z = (sine + 0.0f) * this->width + points[0].z;
 
   matrix transform;
