@@ -1784,8 +1784,8 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   int count = 1;
   int row = 0;
   for (int alpha = 150; alpha < 525; alpha += 125) {
-    const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
     const float shift = static_cast<float>(row);
+    const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
     const float baseX = (forward.x * advance + source->render.position.x) - right.x * shift;
     const float baseY = (forward.y * advance + source->render.position.y) - right.y * shift;
     const float baseZ = (forward.z * advance + source->render.position.z) - right.z * shift;
