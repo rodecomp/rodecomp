@@ -932,10 +932,12 @@ void CEternalSlashAttackEffect::OnProcess() {
       continue;
     }
 
-    const vector3d base = {this->position[0], this->position[1], this->position[2]};
-    emitter->position.x = base.x + emitter->offset.x;
-    emitter->position.y = base.y + emitter->offset.y;
-    emitter->position.z = base.z + emitter->offset.z;
+    const float baseX = this->position[0];
+    const float baseY = this->position[1];
+    const float baseZ = this->position[2];
+    emitter->position.z = baseZ + emitter->offset.z;
+    emitter->position.y = baseY + emitter->offset.y;
+    emitter->position.x = baseX + emitter->offset.x;
     emitter->Process(0.0f, 0.0f, 0.0f);
   }
 }
