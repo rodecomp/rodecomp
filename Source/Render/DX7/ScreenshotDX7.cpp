@@ -54,13 +54,13 @@ int CRendererDX7::SaveBitmap(const char* filename, CBitmapRes* overlay) {
   information.biHeight = this->viewport.height;
   information.biPlanes = 1;
   information.biBitCount = 24;
-  information.biXPelsPerMeter = 0;
   information.biYPelsPerMeter = 0;
+  information.biXPelsPerMeter = 0;
   information.biSize = sizeof(information);
   information.biCompression = 0;
   information.biSizeImage = 0;
-  information.biClrImportant = 0;
   information.biClrUsed = 0;
+  information.biClrImportant = 0;
   std::fwrite(&information, sizeof(information), 1, file);
 
   const DeviceOwnerDX7* owner = g_deviceOwnerDX7;
