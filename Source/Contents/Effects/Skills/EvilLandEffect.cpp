@@ -62,8 +62,8 @@ void CEvilLandEffect::Open() {
       const float top = static_cast<float>(row);
 
       particle->uv1[0][0] = left * textureStepU;
-      particle->uv1[0][1] = top * textureStepV;
       particle->uv2[0][0] = left * alphaStepU;
+      particle->uv1[0][1] = top * textureStepV;
       particle->uv2[0][1] = top * alphaStepV;
 
       particle->uv1[1][0] = right * textureStepU;
