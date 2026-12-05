@@ -672,11 +672,6 @@ void UIJobIconButton::OnRBtnUp(int x, int y) {
   }
 }
 
-// OFFSET: 0x00739BF0
-// FUNCTION: fn_07697
-MiniPartyInfoEntry::MiniPartyInfoEntry(const char* text, int value) : text(text), value(value) {
-}
-
 // OFFSET: 0x00739C80
 // FUNCTION: fn_07698
 UIMessengerGroupWnd::UIMessengerGroupWnd() : UIFrameWnd(0) {

@@ -17,7 +17,10 @@ enum MiniPartySizeMode : int {
 };
 
 struct MiniPartyInfoEntry {
-  MiniPartyInfoEntry(const char* text, int value);
+  // OFFSET: 0x00739BF0
+  // FUNCTION: fn_07697
+  MiniPartyInfoEntry(const char* text, int value) : text(text), value(value) {
+  }
 
   /* 0000 */ std::string text;
   /* 0018 */ int value;
