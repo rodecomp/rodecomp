@@ -322,8 +322,8 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
 
     auto& rotationRef = result.rotation;
     rotationRef[0] = b.rotation[0] * secondWeight + firstWeight * ax;
-    rotationRef[1] = by * secondWeight + firstWeight * ay;
     rotationRef[2] = b.rotation[2] * secondWeight + az * firstWeight;
+    rotationRef[1] = by * secondWeight + firstWeight * ay;
     rotationRef[3] = bw * secondWeight + aw * firstWeight;
 
     rotation.MakeRotation(result);
