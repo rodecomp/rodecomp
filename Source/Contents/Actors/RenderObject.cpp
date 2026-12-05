@@ -3866,8 +3866,8 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       message.targetAid = this->hitTargetAid;
       message.time = timeGetTime() + delay;
       message.attackerAid = attackerAid;
-      message.cellX = cellX;
       message.cellY = cellY;
+      message.cellX = cellX;
       message.hitEffect = flag;
       message.effectId = effectId;
       message.blueDamage = info->blueDamage;
@@ -3889,8 +3889,8 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
         int total = damage;
         if (hitCount > 1) {
           for (int hit = hitCount - 1; hit != 0; --hit) {
-            message.time += g_multiHitInterval / 2;
             total += damage;
+            message.time += g_multiHitInterval / 2;
             message.damage = damage;
             const std::int64_t value = total;
             target->SendMsg(this, AM_WILL_BE_ATTACKED, address, value, 0, 0, 0, 0);
