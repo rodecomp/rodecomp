@@ -5470,10 +5470,10 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
 // OFFSET: 0x00BE0010
 // FUNCTION: fn_19910
 void CEffectPrim::RenderRectUp(matrix& wtm) {
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  vector3d vec1{};
+  vector3d vec2{};
+  vector3d vec3{};
+  vector3d vec4{};
   int rpCnt = 0;
   unsigned char r;
   unsigned char g;
