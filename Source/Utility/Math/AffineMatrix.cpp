@@ -333,8 +333,8 @@ void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQu
     firstWeight = static_cast<double>(firstSine) / sine;
   }
 
-  const float firstScale = static_cast<float>(firstWeight);
   const float secondScale = static_cast<float>(secondWeight);
+  const float firstScale = static_cast<float>(firstWeight);
   float start[4];
   float finish[4];
   std::memcpy(start, &first, sizeof(start));
