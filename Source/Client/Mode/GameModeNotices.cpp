@@ -4171,8 +4171,8 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
           rotation.MakeYRotation(static_cast<float>(degrees) / g_angleDivisor * 3.141592f);
           vector3d position;
           position.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + center.x;
-          position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;
           position.z = rotation.values[2] * radius + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + center.z;
+          position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;
           CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_VISUAL, position.x, position.y, position.z, 0, -1, 0, 0);
           if (effect) {
             effect->SetScale(0.5f);
@@ -5830,8 +5830,8 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
   if (packet->state) {
     if (packet->aid == g_session.m_aid) {
       ActiveSkillEffect effect;
-      effect.id = packet->type;
       effect.expiration = 999999;
+      effect.id = packet->type;
       if (!this->IsExcludedSkillEffectId(packet->type)) {
         for (std::vector<ActiveSkillEffect>::iterator it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end();) {
           if (it->id == packet->type) {
