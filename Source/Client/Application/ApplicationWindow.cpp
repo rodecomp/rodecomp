@@ -57,8 +57,8 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     if (g_serverLanguage->candidateCount != 0) {
       std::string candidates[9];
       int info[4];
-      const int selection = g_serverLanguage->selection;
       const int total = g_serverLanguage->candidateCount;
+      const int selection = g_serverLanguage->selection;
       info[0] = selection % 9;
       const int first = selection - info[0];
       int last = first + 9;
@@ -279,8 +279,8 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     g_mouse.Message(window, message, wParam, lParam);
     break;
   case WM_IME_SETCONTEXT:
-    wParam = 1;
     lParam = 0;
+    wParam = 1;
     break;
   }
   return DefWindowProcA(window, message, wParam, lParam);
