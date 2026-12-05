@@ -70,8 +70,14 @@ void CSignBoardMgr::Initialize() {
   if (g_modeMgr.GetGameMode() != nullptr) {
     mapName = std::string(g_modeMgr.GetGameMode()->mapName);
   }
-  const char* extension = std::strstr(mapName.c_str(), ".rsw");
-  mapName.resize(extension != nullptr ? static_cast<std::size_t>(extension - mapName.c_str()) : mapName.size());
+  std::size_t extension = mapName.find('.');
+  while (extension != std::string::npos) {
+    if (mapName.compare(extension, 4, ".rsw") == 0) {
+      mapName.resize(extension);
+      break;
+    }
+    extension = mapName.find('.', extension + 1);
+  }
 
   for (std::vector<SignBoardInfo>::iterator it = this->m_entries.begin(); it != this->m_entries.end(); ++it) {
     std::string entryMap(it->map);
