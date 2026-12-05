@@ -200,8 +200,8 @@ void UIPlayerGage::Paint() {
         curVal = this->m_firstCurrent();
         den = curVal > maxVal ? curVal : maxVal;
         num = static_cast<double>(this->m_firstCurrent());
-        ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(den)));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
+        ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(den)));
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          ratio < g_gageThreshold ? this->colors[4] : this->colors[2]);
 
