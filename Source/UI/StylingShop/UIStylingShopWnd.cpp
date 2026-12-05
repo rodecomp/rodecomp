@@ -995,9 +995,11 @@ bool UIShowInfoWnd::CheckPayment(const int& index, const int& zeny, const int& i
     if (g_session.m_zeny >= zeny) {
       this->m_checks[index]->SetTooltip("");
       enough = true;
+    } else if (g_session.m_zeny + g_session.m_bankBalance >= zeny) {
+      this->m_checks[index]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_SUGGEST_TO_GO_TO_BANK));
+      enough = false;
     } else {
-      this->m_checks[index]->SetTooltip(
-          LookupMessage(g_session.m_zeny + g_session.m_bankBalance >= zeny ? MSI_STYLING_SHOP_SUGGEST_TO_GO_TO_BANK : MSI_BANK_0_MINI));
+      this->m_checks[index]->SetTooltip(LookupMessage(MSI_BANK_0_MINI));
       enough = false;
     }
     return enough;
