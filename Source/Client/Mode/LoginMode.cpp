@@ -3141,8 +3141,8 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       endpoint.port = servers[this->selectedServer].address.port;
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x2BAD156DE3E1F9D9ULL), servers[this->selectedServer].domain);
       g_charServerEndpoint = endpoint;
-      g_charServerIp = servers[this->selectedServer].address.ip;
       g_session.m_serverName = servers[this->selectedServer].address.name;
+      g_charServerIp = servers[this->selectedServer].address.ip;
       CCheckAttendanceMgr* attendanceMgr = g_checkAttendanceMgr;
       attendanceMgr->LoadLocal(g_session.m_serverName);
       this->pendingCursorType = LOGIN_STATE_CONNECT_CHARACTER_SERVER;
