@@ -358,8 +358,8 @@ void UIRoMapWnd::DrawDungeonLinks() {
       const int mapWidth = map->right - map->left;
       const float startX = static_cast<float>(width) * depthAverageHalf + static_cast<float>(field->left);
       const int mapHeight = map->bottom - map->top;
-      const float startY = static_cast<float>(height) * depthAverageHalf + static_cast<float>(field->top);
       const float endX = static_cast<float>(mapWidth) * depthAverageHalf + static_cast<float>(map->left);
+      const float startY = static_cast<float>(height) * depthAverageHalf + static_cast<float>(field->top);
       const float endY = static_cast<float>(mapHeight) * depthAverageHalf + static_cast<float>(map->top) + 1.0f;
       CTexture* const lineTexture = g_texMgr.Default();
       std::uint32_t color;
