@@ -7761,10 +7761,10 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
 // OFFSET: 0x00BD8B80
 // FUNCTION: fn_19890
 void CEffectPrim::RenderGrandCross2(matrix& wtm) {
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  vector3d vec1{};
+  vector3d vec2{};
+  vector3d vec3{};
+  vector3d vec4{};
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
