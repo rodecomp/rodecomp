@@ -1236,7 +1236,7 @@ void UINewSkillListWnd::UpdateScrollBar() {
     for (auto skillIt = list.begin(); skillIt != list.end(); ++skillIt) {
       const CSkillInfo& skill = *skillIt;
       const int key = static_cast<int>(skill.treePosition);
-      maxKey = key > maxKey ? key : maxKey;
+      maxKey = (std::max)(key, maxKey);
     }
 
     const int count = maxKey + 1;
