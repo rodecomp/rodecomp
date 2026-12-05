@@ -5931,15 +5931,6 @@ bool CEffectPrim::Move2DPrimitive() {
 
 namespace {
   // INLINED
-  __forceinline void ShiftAxis(float& value, float delta, bool subtract) {
-    if (subtract) {
-      value -= delta;
-    } else {
-      value = delta + value;
-    }
-  }
-
-  // INLINED
   __forceinline void MoveFloatingMote(
     EffectPrimitiveSlot& slot, vector3d& point, int angleX, int angleZ, char& counter, bool riseSubtractX, bool riseSubtractZ,
     bool subtractX, bool subtractZ, bool leading
@@ -5953,12 +5944,12 @@ namespace {
         if (riseSubtractX) {
           point.x -= g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f;
         } else {
-          point.x += g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f;
+          point.x = g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f + point.x;
         }
         if (riseSubtractZ) {
           point.z -= g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.1f;
         } else {
-          point.z += g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.1f;
+          point.z = g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.1f + point.z;
         }
       }
 
@@ -5973,8 +5964,8 @@ namespace {
       float height = point.y;
 
       if (height > 0.0f) {
-        point.x = static_cast<float>(ClampedRandom(35) - 17);
         point.z = 0.0f;
+        point.x = static_cast<float>(ClampedRandom(35) - 17);
         height = -40.0f;
       }
 
@@ -5983,12 +5974,12 @@ namespace {
       if (subtractX) {
         point.x -= g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f;
       } else {
-        point.x += g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f;
+        point.x = g_sinTable[static_cast<int>(slot.height[angleX])] * 0.1f + point.x;
       }
       if (subtractZ) {
         point.z -= g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.1f;
       } else {
-        point.z += g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.1f;
+        point.z = g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.1f + point.z;
       }
       std::int16_t distance = static_cast<std::int16_t>(point.x);
 
@@ -6017,8 +6008,16 @@ namespace {
       float height = point.y;
 
       if (height < 0.0f) {
-        ShiftAxis(point.x, g_sinTable[static_cast<int>(slot.height[angleX])] * 0.15f, subtractX);
-        ShiftAxis(point.z, g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.15f, subtractZ);
+        if (subtractX) {
+          point.x -= g_sinTable[static_cast<int>(slot.height[angleX])] * 0.15f;
+        } else {
+          point.x = g_sinTable[static_cast<int>(slot.height[angleX])] * 0.15f + point.x;
+        }
+        if (subtractZ) {
+          point.z -= g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.15f;
+        } else {
+          point.z = g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.15f + point.z;
+        }
 
         if (leading) {
           if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
