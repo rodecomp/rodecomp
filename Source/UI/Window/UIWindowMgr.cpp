@@ -4305,7 +4305,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     }
   }
 
-  if (static_cast<int>(g_session.m_options.Get(5)) > 0) {
+  if (static_cast<int>(g_modalFrameOptions.Get(5)) > 0) {
     return false;
   }
 
