@@ -509,8 +509,8 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   const float baseAngle = particle->angle;
   const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset) * segment) + baseAngle) % 360;
   const float tiltCos = g_cosTable[particle->phaseParameter];
-  const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
+  const float cosine = g_cosTable[angle];
   const float tiltSin = g_sinTable[particle->phaseParameter];
   const float reach = height * tiltCos;
   const float reachX = reach * cosine;
