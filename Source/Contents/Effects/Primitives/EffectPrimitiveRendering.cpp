@@ -8264,7 +8264,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-    const vector3d& base = slot.vecBNow;
+    const vector3d base = slot.vecBNow;
     vec1 += base;
     vec2 += base;
     vec3 += base;
