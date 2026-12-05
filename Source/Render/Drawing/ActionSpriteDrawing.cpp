@@ -88,8 +88,8 @@ void CMode::DrawActionSprite(
       x3 = cosine * scaledLeft - sine * bottom + originX;
       y2 = cosine * bottom + sine * scaledRight + originY;
       x2 = cosine * scaledRight - sine * bottom + originX;
-      x1 = cosine * scaledRight - sine * top + originX;
       y1 = sine * scaledRight + cosine * top + originY;
+      x1 = cosine * scaledRight - sine * top + originX;
       y0 = sine * scaledLeft + cosine * top + originY;
       x0 = cosine * scaledLeft - sine * top + originX;
     } else {
