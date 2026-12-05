@@ -2741,7 +2741,7 @@ __declspec(noinline) void CGameMode::ReceivePartyDead(const unsigned char* packe
 // OFFSET: 0x00D5AB80
 // FUNCTION: fn_21962
 __declspec(safebuffers) void CGameMode::ReceiveShopItemList(
-  const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, unsigned char myShop
+  const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, bool myShop
 ) {
   volatile int unused = unused1;
   CSession* lists = &g_session;

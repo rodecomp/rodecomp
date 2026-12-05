@@ -726,7 +726,7 @@ public:
   void ReceiveItemOptionsRefresh(const unsigned char* data);
   void ReceivePartyJobLevel(const unsigned char* packet);
   void ReceivePartyDead(const unsigned char* packet);
-  void ReceiveShopItemList(const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, unsigned char myShop);
+  void ReceiveShopItemList(const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, bool myShop);
   void ReceiveGuildAgitMoveResult(short result);
   void ReceiveBuyingStoreItemList(const unsigned char* packet);
   void ReceiveBuyingStoreClose(const unsigned char* packet);
