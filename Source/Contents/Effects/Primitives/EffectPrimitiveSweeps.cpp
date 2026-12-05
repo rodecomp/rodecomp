@@ -284,8 +284,8 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
 
       vec1 += slot.vecBNow;
       vec2 += slot.vecBNow;
-      vec3 += slot.vecBNow;
       vec4 += slot.vecBNow;
+      vec3 += slot.vecBNow;
 
       if (slot.flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
         this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -307,8 +307,8 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
         angleB2 -= 360;
       }
       const float distanceB = slot.distance;
-      const float heightB = slot.height[0];
       const float cosRotB = g_cosTable[slot.rotStart];
+      const float heightB = slot.height[0];
       const float sinRotB = g_sinTable[slot.rotStart];
 
       SetBladeCorner(vec1, angleB1, distanceB, heightB, cosRotB, sinRotB);
@@ -326,8 +326,8 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
 
       vec1 += slot.vecBNow;
       vec2 += slot.vecBNow;
-      vec3 += slot.vecBNow;
       vec4 += slot.vecBNow;
+      vec3 += slot.vecBNow;
 
       if (slot.flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
         this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
