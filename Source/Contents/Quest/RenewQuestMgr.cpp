@@ -619,7 +619,7 @@ int CRenewQuestMgr::L_AddQuestFilterInfo(lua_State* state) {
   }
 
   CRenewQuestMgr* manager = g_renewQuestMgr;
-  RenewQuestFilter filter{std::string(name.c_str(), name.size()), std::move(icons)};
+  RenewQuestFilter filter(name.c_str(), name.size(), std::move(icons));
   const int filterId = static_cast<int>(id);
   manager->m_filters.emplace(filterId, std::move(filter));
   return 0;
