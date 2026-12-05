@@ -285,8 +285,8 @@ bool CRendererDX7::SaveLogo(std::string filename) {
 
   for (DWORD y = 0; y < locked.dwHeight; ++y) {
     const unsigned char* source = static_cast<const unsigned char*>(locked.lpSurface) + y * locked.lPitch;
-    int remaining = size - 3 * paddedWidth * y;
     unsigned char* destination = pixels + 3 * paddedWidth * y;
+    int remaining = size - 3 * paddedWidth * y;
     int offset = 0;
 
     for (DWORD x = 0; x < locked.dwWidth && remaining > 0; ++x, destination += 3, remaining -= 3, offset += pixelBytes) {
