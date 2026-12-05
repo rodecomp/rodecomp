@@ -238,7 +238,7 @@ __forceinline void CMagicFloorEffect::UpdateFloor(CParticle* particle) {
 
 // OFFSET: 0x00B49530
 // FUNCTION: fn_45963
-void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
+__forceinline void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
   if (particle) {
     const int direction = static_cast<int>(particle->angle + 5.0f) % 360;
     particle->angle = static_cast<float>(direction);
@@ -263,28 +263,28 @@ void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
                        particle->angle) %
       360;
     const int tilt = particle->phaseParameter;
-    const float cosine = g_cosTable[angle];
-    const float sine = g_sinTable[angle];
     const float spread = radius * g_cosTable[tilt];
     const float height = radius * g_sinTable[tilt];
+    const float cosine = g_cosTable[angle];
+    const float sine = g_sinTable[angle];
     const float offsetX = cosine * spread;
     const float offsetZ = sine * spread;
 
     EffectPoint points[4];
     const float floorRadius = this->scaleParameter;
     points[0].x = floorRadius * cosine;
-    points[0].z = floorRadius * sine;
-    points[1].z = offsetZ + points[0].z;
     points[0].y = -particle->speedParameter;
+    points[0].z = floorRadius * sine;
     points[1].x = points[0].x + offsetX;
     points[1].y = points[0].y - height;
+    points[1].z = points[0].z + offsetZ;
 
     particle->vertices[3].x = points[0].x;
     particle->vertices[3].y = points[0].y;
-    particle->vertices[1].z = points[1].z;
     particle->vertices[3].z = points[0].z;
     particle->vertices[1].x = points[1].x;
     particle->vertices[1].y = points[1].y;
+    particle->vertices[1].z = points[1].z;
 
     if (segment != 0) {
       particle->vertices[0].x = this->lastPoints[1].x;
@@ -301,73 +301,6 @@ void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
     this->lastPoints[1].x = points[1].x;
     this->lastPoints[1].y = points[1].y;
     this->lastPoints[1].z = points[1].z;
-  }
-}
-
-// INLINED
-static __forceinline void UpdateCloudInlined(CMagicFloorEffect* self, CParticle* particle) {
-  if (particle) {
-    const int direction = static_cast<int>(particle->angle + 5.0f) % 360;
-    particle->angle = static_cast<float>(direction);
-    const int sweep = std::min(particle->angleParameter + 3, 180);
-    particle->angleParameter = sweep;
-    int alpha = particle->alpha;
-    const int phase = particle->elapsedFrames % 300;
-    if (phase == 0) {
-      alpha = 50;
-    } else if (phase > 100) {
-      alpha = std::max(alpha - 1, 0);
-    }
-    if (phase < 12) {
-      ++alpha;
-    }
-    particle->alpha = alpha;
-
-    const int segment = particle->columnIndex;
-    const float radius = particle->animationParameter;
-    const int angle =
-      static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(sweep) / 20.0f) * segment) +
-                       particle->angle) %
-      360;
-    const int tilt = particle->phaseParameter;
-    const float spread = radius * g_cosTable[tilt];
-    const float height = radius * g_sinTable[tilt];
-    const float cosine = g_cosTable[angle];
-    const float sine = g_sinTable[angle];
-    const float offsetX = cosine * spread;
-    const float offsetZ = sine * spread;
-
-    EffectPoint points[4];
-    const float floorRadius = self->scaleParameter;
-    points[0].x = floorRadius * cosine;
-    points[0].y = -particle->speedParameter;
-    points[0].z = floorRadius * sine;
-    points[1].x = points[0].x + offsetX;
-    points[1].y = points[0].y - height;
-    points[1].z = points[0].z + offsetZ;
-
-    particle->vertices[3].x = points[0].x;
-    particle->vertices[3].y = points[0].y;
-    particle->vertices[3].z = points[0].z;
-    particle->vertices[1].x = points[1].x;
-    particle->vertices[1].y = points[1].y;
-    particle->vertices[1].z = points[1].z;
-
-    if (segment != 0) {
-      particle->vertices[0].x = self->lastPoints[1].x;
-      particle->vertices[0].y = self->lastPoints[1].y;
-      particle->vertices[0].z = self->lastPoints[1].z;
-      particle->vertices[2].x = self->lastPoints[0].x;
-      particle->vertices[2].y = self->lastPoints[0].y;
-      particle->vertices[2].z = self->lastPoints[0].z;
-    }
-
-    self->lastPoints[0].x = points[0].x;
-    self->lastPoints[0].y = points[0].y;
-    self->lastPoints[0].z = points[0].z;
-    self->lastPoints[1].x = points[1].x;
-    self->lastPoints[1].y = points[1].y;
-    self->lastPoints[1].z = points[1].z;
   }
 }
 
@@ -393,7 +326,7 @@ void CMagicFloorEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
 
-    UpdateCloudInlined(this, particle);
+    this->UpdateCloud(particle);
 
     ++particle->elapsedFrames;
   }
