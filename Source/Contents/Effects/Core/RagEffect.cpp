@@ -22602,8 +22602,8 @@ bool CRagEffect::OnProcess3() {
       }
       if (this->state.stateCnt == 0) {
         this->state.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, offset);
-        this->state.lastPrim->state.duration = this->state.duration;
         this->state.lastPrim->state.pattern |= 0x800;
+        this->state.lastPrim->state.duration = this->state.duration;
         this->state.lastPrim->state.longitude = 0.0f;
         this->state.lastPrim->state.longSpeed = 2.5f;
         this->state.lastPrim->state.roll = 90.0f;
