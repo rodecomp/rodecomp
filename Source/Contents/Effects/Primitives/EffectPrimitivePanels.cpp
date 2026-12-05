@@ -124,8 +124,8 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     mid1 = vec[0];
     mid2 = vec[3];
     vec[0].x = g_cosTable[bend - 20] * g_foldingRibbonHalfWidth + vec[1].x;
-    vec[0].z = g_sinTable[bend - 20] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[3].x = g_cosTable[bend - 20] * g_fogDepthOffset + vec[2].x;
+    vec[0].z = g_sinTable[bend - 20] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[3].z = g_sinTable[bend - 20] * g_fogDepthOffset + vec[2].z;
     vec[1] = mid1;
     vec[2] = mid2;
