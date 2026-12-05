@@ -1022,7 +1022,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     break;
 
   case UM_COMBOBOX_SELECTED:
-    if (sender == this->searchType) {
+    if (this->searchType == sender) {
       g_navigationManager.searchType = static_cast<int>(argument1);
       g_navigationManager.BuildNodePaths();
       this->FillRouteGroups();
