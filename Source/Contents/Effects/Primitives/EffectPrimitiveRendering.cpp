@@ -5723,9 +5723,8 @@ void CEffectPrim::RenderSaintWing(matrix& wtm) {
       SetVector(vec3, vec4.x + this->state.slots[ec].vecBNow.x, vec4.y - ry, vec4.z + this->state.slots[ec].vecBNow.z);
 
       if (ec == 1) {
+        int alpha = this->state.slots[ec].alphaB;
         if (i % 5 < 4) {
-          int alpha = this->state.slots[ec].alphaB;
-
           for (int b = 3; b >= i % 5; --b) {
             alpha = static_cast<int>(static_cast<float>(alpha) * 0.7f);
           }
@@ -5735,9 +5734,8 @@ void CEffectPrim::RenderSaintWing(matrix& wtm) {
           this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 205, 205, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         }
       } else if (ec == 0) {
+        int alpha = this->state.slots[ec].alphaB;
         if (i % 5 < 4) {
-          int alpha = this->state.slots[ec].alphaB;
-
           for (int b = 3; b >= i % 5; --b) {
             alpha = static_cast<int>(static_cast<float>(alpha) * 0.7f);
           }
