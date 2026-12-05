@@ -159,8 +159,8 @@ void CMode::DrawCursor() {
     quad[0].x = x0;
     quad[0].y = y0;
     quad[1].x = x1;
-    quad[1].y = y0;
     quad[0].u = record.u0;
+    quad[1].y = y0;
     quad[2].x = x0;
     quad[2].y = y1;
     quad[3].x = x1;
