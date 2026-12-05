@@ -4774,8 +4774,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->basicInfoWnd->SendMsg(this->basicInfoWnd, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->basicInfoWndInfo), 0, 0, 0);
       g_snapMgr.SetRoot(window);
       if (UIWindow* navigation = g_windowMgr.EnsureWindow(WID_MENUICONWND)) {
-        int x = 0;
         int y = 0;
+        int x = 0;
         window->ToScreen(x, y);
         navigation->Move(x, window->geometry.height + y);
       }
@@ -6391,8 +6391,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_NAVIGATIONRUIDEWND:
     if (this->LookupWindow(WID_NAVIGATIONRUIDEWND) == nullptr) {
-      int x = 200;
       int y = 200;
+      int x = 200;
       if (this->navigationWnd) {
         x = this->navigationWnd->geometry.x;
         y = this->navigationWnd->geometry.y;
@@ -7497,8 +7497,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     this->keyboardCommandRootWnd = findRoot();
   }
 
-  bool notify = false;
   auto transientEntry = std::find(this->rendered.begin(), this->rendered.end(), this->privateAirplaneWnd);
+  bool notify = false;
   if (transientEntry != this->rendered.end()) {
     this->rendered.erase(transientEntry);
     this->rendered.push_back(this->privateAirplaneWnd);
