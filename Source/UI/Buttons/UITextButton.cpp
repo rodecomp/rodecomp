@@ -2893,8 +2893,8 @@ void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, 
     return;
   }
 
-  const int left = g_windowMgr.rodexComposeWnd->m_contents->geometry.x;
   const int top = g_windowMgr.rodexComposeWnd->m_contents->geometry.y;
+  const int left = g_windowMgr.rodexComposeWnd->m_contents->geometry.x;
   const int lineHeight = g_windowMgr.rodexComposeWnd->m_contents->lineHeight;
   unsigned line = 0;
   int consumed = 0;
