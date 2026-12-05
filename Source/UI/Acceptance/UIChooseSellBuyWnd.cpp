@@ -13021,7 +13021,8 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     char text[260];
     if (this->m_item.expireTime != 0) {
       char date[128];
-      std::strftime(date, sizeof(date), LookupMessage(MSI_TIME_TYPE2), _localtime32(&this->m_item.expireTime));
+      const std::tm* expiration = _localtime32(&this->m_item.expireTime);
+      std::strftime(date, sizeof(date), LookupMessage(MSI_TIME_TYPE2), expiration);
       int color = 32;
       std::memset(text, 0, sizeof(text));
       if (g_inlineCharset) {
