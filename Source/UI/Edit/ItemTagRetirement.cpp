@@ -414,8 +414,8 @@ void UIItemTagCtrl::UpdateItemTags() {
         const int bytes = static_cast<int>(std::strlen(fitted.c_str()));
         if (!g_windowMgr.rodexComposeWnd || g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) {
           const int cursor = g_serverLanguage->cursor;
-          if (cursor > static_cast<int>(prefix.size()) && cursor < static_cast<int>(prefix.size()) + bytes + 2) {
-            int position = static_cast<int>(prefix.size()) + bytes + 2;
+          int position = static_cast<int>(prefix.size()) + bytes + 2;
+          if (cursor > static_cast<int>(prefix.size()) && cursor < position) {
             if (cursor >= static_cast<int>(prefix.size()) + bytes / 2 + 1) {
               position = static_cast<int>(prefix.size());
             }
