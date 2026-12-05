@@ -145,8 +145,8 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
   RenderVertex vertex;
   point.x = tvert[0].x + this->render.position.x;
   point.y = tvert[0].y + this->render.position.y;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   point.z = tvert[0].z + this->render.position.z;
+  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[0].vertices[0] = vertex;
   this->state.triangles[0].vertices[0].diffuse = this->state.argb;
@@ -2572,8 +2572,8 @@ void CEffectPrim::RenderCone(matrix& wtm) {
       vec2.z = sn2 * dist;
       vec2.y -= this->state.slots[ec].maxHeight;
       dist = scale * baseDist * 0.1f + baseDist;
-      vec2.x += this->state.slots[ec].vecTNow.x;
       vec2.z += this->state.slots[ec].vecTNow.z;
+      vec2.x += this->state.slots[ec].vecTNow.x;
 
       vec3.y = cs1 * dist;
       dist = sn1 * dist;
@@ -3496,9 +3496,9 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
       vec4.x += g_effectIconRadius;
     }
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-    vec1 = slot.vecBNow + vec1;
     vec2 = slot.vecBNow + vec2;
     vec3 = slot.vecBNow + vec3;
+    vec1 = slot.vecBNow + vec1;
     vec4 = slot.vecBNow + vec4;
 
     switch (this->state.slots[0].flag1[2]) {
@@ -3978,8 +3978,8 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
       const float c0 = cs * t0 + jitterX[segment];
       const float t1 = next > 0 ? static_cast<float>(next) / 5.0f * this->state.slots[ec].distance + 0.0f : 0.0f;
       const float c1 = cs * t1 + jitterX[next];
-      const float s1 = sn * t1 + jitterZ[next];
       const float y1 = jitterY[next] - 8.0f - g_sinTable[static_cast<short>(static_cast<int>(this->state.slots[ec].height[next]))] * 15.0f * this->state.slots[ec].vecTNow.x;
+      const float s1 = sn * t1 + jitterZ[next];
       const float deltaC = c0 - c1;
       const float deltaS = s0 - s1;
       const float length = SquareRoot(deltaC * deltaC + deltaS * deltaS);
@@ -4027,8 +4027,8 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
           }
 
           ++ring;
-          prevEnd = ringEnd;
           prevStart = ringStart;
+          prevEnd = ringEnd;
         }
       }
 
@@ -4293,8 +4293,8 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
       const float a1 = slot.height[segment + 1];
       const float r1 = a1 > 0.0f ? a1 / 90.0f * slot.distance + 0.0f : 0.0f;
       const float c1 = cs * r1 + jitterX[segment + 1];
-      const float s1 = sn * r1 + jitterZ[segment + 1];
       const float y1 = negDistance * g_sinTable[static_cast<short>(static_cast<int>(a1))] * slot.vecTNow.x + (jitterY[segment + 1] - 2.0f);
+      const float s1 = sn * r1 + jitterZ[segment + 1];
       const float deltaS = s0 - s1;
       const float deltaC = c0 - c1;
       const float length = SquareRoot(deltaC * deltaC + deltaS * deltaS);
@@ -4322,8 +4322,8 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
       if (segment > 0 && segment < 19) {
         int ring = 0;
         for (int angle = 0; angle <= 360; angle += 120) {
-          const float across = slot.maxHeight * g_cosTable[angle];
           const float up = slot.maxHeight * g_sinTable[angle];
+          const float across = slot.maxHeight * g_cosTable[angle];
           const float offsetX = across * g_cosTable[side];
           const float offsetZ = across * g_sinTable[side];
           ringStart.Set(offsetX + start.x, up + start.y, offsetZ + start.z);
@@ -4337,8 +4337,8 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
               if (slot.fullDisplayAngle == 3) {
                 const int first = std::rand() % 100;
                 const int second = std::rand() % 50;
-                green = static_cast<unsigned char>(first >= 0 ? first : 0);
                 red = static_cast<unsigned char>((second >= 0 ? second : 0) - 56);
+                green = static_cast<unsigned char>(first >= 0 ? first : 0);
               } else {
                 red = static_cast<unsigned char>(6 * segment);
                 green = red;
@@ -8105,8 +8105,8 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
       mat[3].AppendYRotation(radian[2]);
       Forward(vec4, this->state.radius, mat[3].values);
       vec1 += this->render.position;
-      vec2 += this->render.position;
       vec3 += this->render.position;
+      vec2 += this->render.position;
       vec4 += this->render.position;
 
       projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
