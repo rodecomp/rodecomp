@@ -890,8 +890,8 @@ void CRenderObject::DrawQuad(const SpriteQuad& quad, const std::uint32_t* palett
     const float centerY = quad.top + halfHeight + offsetY;
     const float minY = -halfHeight;
 
-    vertices[0].x = minX * cosine - minY * sine + centerX + 0.5f;
     vertices[0].y = minY * cosine + minX * sine + centerY + 0.5f;
+    vertices[0].x = minX * cosine - minY * sine + centerX + 0.5f;
     vertices[1].x = halfWidth * cosine - minY * sine + centerX + 0.5f;
     vertices[1].y = minY * cosine + halfWidth * sine + centerY + 0.5f;
     vertices[2].x = minX * cosine - halfHeight * sine + centerX + 0.5f;
