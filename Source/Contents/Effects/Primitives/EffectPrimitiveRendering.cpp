@@ -5009,8 +5009,8 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
       vec3.x = g_cosTable[angle + 180] * rx;
       vec3.z = g_sinTable[angle + 180] * rx;
       vec3.y = 0.0f;
-      vec4.x = g_cosTable[angle + 270] * rx;
       vec4.z = g_sinTable[angle + 270] * rx;
+      vec4.x = g_cosTable[angle + 270] * rx;
       vec4.y = 0.0f;
 
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
