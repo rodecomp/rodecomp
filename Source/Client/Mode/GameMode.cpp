@@ -9021,8 +9021,6 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     g_session.selectMercenaryEnemy = 1;
   }
 
-  int& targetAid = this->lastMonGid;
-  int& forced = this->forcedAttack;
   if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
     CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
     if (mercenary && mercenary->HasActiveMercenaryAI()) {
@@ -9038,26 +9036,26 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
 
   if (g_mouse.buttons[0] == 1 && attack != 0 && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
     this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-    this->lastLockOnMonGid = targetAid;
+    this->lastLockOnMonGid = this->lastMonGid;
     this->isAutoMoveClickOn = 0;
     if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
-      this->RequestPlayerAction(targetAid, 0);
-      forced = 1;
+      this->RequestPlayerAction(this->lastMonGid, 0);
+      this->forcedAttack = 1;
     } else {
-      this->RequestPlayerAction(targetAid, 1);
-      forced = 0;
+      this->RequestPlayerAction(this->lastMonGid, 1);
+      this->forcedAttack = 0;
     }
-  } else if (forced == 0 && g_mouse.buttons[0] == 3) {
-    targetAid = 0;
+  } else if (this->forcedAttack == 0 && g_mouse.buttons[0] == 3) {
+    this->lastMonGid = 0;
   }
 
-  if ((this->oldMouseX != g_mouse.x || this->oldMouseY != g_mouse.y) && forced == 0 && g_mouse.buttons[0] == 0) {
-    targetAid = 0;
+  if ((this->oldMouseX != g_mouse.x || this->oldMouseY != g_mouse.y) && this->forcedAttack == 0 && g_mouse.buttons[0] == 0) {
+    this->lastMonGid = 0;
   }
 
-  this->ShowActorNameBalloon(targetAid);
+  this->ShowActorNameBalloon(this->lastMonGid);
   if (actor->render.state == ST_DEAD) {
-    targetAid = 0;
+    this->lastMonGid = 0;
   }
 }
 
