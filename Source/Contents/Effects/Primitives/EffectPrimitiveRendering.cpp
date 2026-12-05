@@ -2401,8 +2401,8 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
       continue;
     }
 
-    const float radius = this->state.slots[ec].maxHeight;
     const float topY = this->state.slots[ec].vecTPre.y;
+    const float radius = this->state.slots[ec].maxHeight;
     const float topX = this->state.slots[ec].vecTPre.x;
     const float topZ = this->state.slots[ec].vecTPre.z;
 
