@@ -716,8 +716,8 @@ void UIMessageBox::Configure(
     break;
   }
   case MESSAGE_BOX_OK: {
-    int x = width - 46;
     auto* button = new UIBitmapButton();
+    int x = width - 46;
     button->SetBitmap((prefix + names[0][0] + ".bmp").c_str(), 0, 0);
     button->SetBitmap((prefix + names[0][1] + ".bmp").c_str(), 1, 0);
     button->SetBitmap((prefix + names[0][2] + ".bmp").c_str(), 2, 0);
