@@ -1591,8 +1591,8 @@ int UICashEmotionMiniWnd::SendMsg(
     return 0;
 
   case UM_CASH_EMOTION_ACTIVATE:
-    entry.first = static_cast<int>(argument1);
     entry.second = static_cast<int>(argument2);
+    entry.first = static_cast<int>(argument1);
     break;
 
   case UM_COMMAND:
@@ -1614,8 +1614,8 @@ int UICashEmotionMiniWnd::SendMsg(
       }
       {
         CashEmotionEntry selected = this->m_selected->Get(this->m_selectedIndex);
-        entry.first = selected.packId;
         entry.second = selected.emotionId;
+        entry.first = selected.packId;
       }
       break;
     case VK_LEFT:
