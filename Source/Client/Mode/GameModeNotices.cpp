@@ -5373,28 +5373,35 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
   g_rodexMailStore->currentMailId = mailId;
   g_rodexMailStore->inboxType = type;
 
+  RodexMailStore* store;
   RodexMailMap* mails;
+  RodexMailMap::iterator found;
   switch (type) {
   case MAIL_INBOX_NORMAL:
-    mails = &g_rodexMailStore->m_mails0;
+    store = g_rodexMailStore;
+    mails = &store->m_mails0;
+    found = mails->find(mailId);
     break;
   case MAIL_INBOX_ACCOUNT:
-    mails = &g_rodexMailStore->m_mails1;
+    store = g_rodexMailStore;
+    mails = &store->m_mails1;
+    found = mails->find(mailId);
     break;
   case MAIL_INBOX_RETURNED:
-    mails = &g_rodexMailStore->m_mails2;
+    store = g_rodexMailStore;
+    mails = &store->m_mails2;
+    found = mails->find(mailId);
     break;
   default:
     return;
   }
 
-  RodexMailMap::iterator found = mails->find(mailId);
   if (found == mails->end()) {
     return;
   }
 
   if (!found->second.isRead) {
-    --g_rodexMailStore->unreadCount;
+    --store->unreadCount;
     if (g_rodexMailStore->unreadCount == 0) {
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
         window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
