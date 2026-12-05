@@ -1581,8 +1581,8 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
       }
 
       AbyssParticle& entry = this->particles[id];
-      entry.kind = ABYSS_PARTICLE_LOOP;
       entry.emitter = dying;
+      entry.kind = ABYSS_PARTICLE_LOOP;
       return;
     }
     FollowAbyssOwner(this, emitter);
