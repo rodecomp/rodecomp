@@ -1989,7 +1989,11 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           height = 0xB3;
         }
       }
-      this->rowHeight = this->mode ? this->iconPositions[this->iconIndex].size : 23;
+      if (this->mode) {
+        this->rowHeight = this->iconPositions[this->iconIndex].size;
+      } else {
+        this->rowHeight = 23;
+      }
       int body = height - 58;
       if (body / this->rowHeight > 12) {
         body = this->rowHeight * 12;
