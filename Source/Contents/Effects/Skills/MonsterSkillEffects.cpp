@@ -2327,8 +2327,8 @@ void CNewCloudKillEffect::OnProcess() {
     }
 
     const float fall = particle->speedParameter * g_projectionDepthNumerator;
-    particle->offsetY -= fall;
     particle->offsetX += 0.0f;
+    particle->offsetY -= fall;
     particle->offsetZ += 0.0f;
 
     particle->position.z = particle->offsetZ + this->position[2];
@@ -2415,8 +2415,8 @@ void CNewCloudKillEffect::OnProcess() {
     }
 
     const float fall = particle->speedParameter * g_projectionDepthNumerator;
-    particle->offsetY -= fall;
     particle->offsetX += 0.0f;
+    particle->offsetY -= fall;
     particle->offsetZ += 0.0f;
 
     particle->position.z = particle->offsetZ + this->position[2];
