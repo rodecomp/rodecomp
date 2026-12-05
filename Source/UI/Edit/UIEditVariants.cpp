@@ -524,8 +524,8 @@ void UIEditCtrl3::PaintText() {
         endX = end != 0 ? this->TextWidth(this->wrappedLines[line].c_str(), end, 0, 12, 0, 0) : 0;
       }
 
-      int left = x + startX;
       int span = endX - startX;
+      int left = x + startX;
       if (left < 3) {
         span += left - 3;
         left = 3;
