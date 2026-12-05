@@ -2014,12 +2014,12 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
     }
     ++row;
 
-    int extent = 0;
     int step = 0;
+    int extent = 0;
     int count = 0;
     const char* begin = text + offset;
-    const char* end = text + std::strlen(begin) + offset;
     const char* current = begin;
+    const char* end = text + std::strlen(begin) + offset;
     bool newline = false;
 
     for (; current < end;) {
