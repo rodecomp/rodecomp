@@ -264,8 +264,8 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
 
     const float x1 = vec1.x;
     const float y1 = vec1.y;
-    const float z1 = vec1.z;
     const float x2 = vec2.x;
+    const float z1 = vec1.z;
     const float y2 = vec2.y;
     const float z2 = vec2.z;
     const float x3 = vec3.x;
@@ -306,8 +306,8 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec2.z = slot.vecBNow.z + z2;
     vec3.x = slot.vecBNow.x + x3;
     vec3.y = slot.vecBNow.y + y3;
-    vec3.z = slot.vecBNow.z + z3;
     vec4.x = slot.vecBNow.x + x4;
+    vec3.z = slot.vecBNow.z + z3;
     vec4.y = slot.vecBNow.y + y4;
     vec4.z = slot.vecBNow.z + z4;
     alpha = 50;
@@ -326,8 +326,8 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec1.z = slot.vecTPre.z + z1;
     vec2.x = slot.vecTPre.x + x2;
     vec2.y = slot.vecTPre.y + y2;
-    vec2.z = slot.vecTPre.z + z2;
     vec3.x = slot.vecTPre.x + x3;
+    vec2.z = slot.vecTPre.z + z2;
     vec3.y = slot.vecTPre.y + y3;
     vec3.z = slot.vecTPre.z + z3;
     vec4.x = slot.vecTPre.x + x4;
