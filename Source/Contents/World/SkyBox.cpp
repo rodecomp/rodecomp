@@ -214,9 +214,9 @@ void CSkyBox::Render(const matrix& camera, const vector3d& position, float rotat
   vector3d point;
   SkyVertex* output = projected;
   for (const SkyVertex& input : points) {
+    point.z = input.z;
     point.x = input.x;
     point.y = input.y;
-    point.z = input.z;
     g_renderer->Project(&point.x, combined.values, *output++);
   }
 
