@@ -623,7 +623,7 @@ public:
   void SetFollowTicks(int updateTick, int lostTick);
   bool IsMenuWindowOpen() const;
   static bool ShowRestrictedNotice(int grade);
-  void RecordWhisper(const void* info, const unsigned char* data);
+  __declspec(noinline) void RecordWhisper(const void* info, const unsigned char* data);
   void AddNotificationWindow(UIWindow* window);
   void RequestAdminStatus();
   void RecordChatRoomSettings();
@@ -763,7 +763,7 @@ public:
   void Zc_Start_Couple(const unsigned char* packet);
   void IgnorePacket();
   void RemovePendingItemPickup(int value);
-  bool RecordReplayMessage(int message, int value, int first, int second);
+  __declspec(noinline) bool RecordReplayMessage(int message, int value, int first, int second);
   void UpdateReplayActionSpeeds();
   __declspec(noinline) std::uint32_t StopReplayRecording();
   void CloseWhisperRecord();
