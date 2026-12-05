@@ -1947,8 +1947,8 @@ void UIWindow::WrapTextWithBreaks(const char* text, std::vector<std::string>* li
   }
 
   for (int offset = 0; offset < length;) {
-    int bytes = 0;
     int lineWidth = 0;
+    int bytes = 0;
     const char* start = text + offset;
     const std::size_t remaining = std::strlen(start);
     const char* end = text + remaining + offset;
