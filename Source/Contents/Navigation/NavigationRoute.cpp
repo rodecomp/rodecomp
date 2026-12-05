@@ -626,7 +626,6 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
     }
   }
 
-  bool succeeded = false;
   NavigationTarget target(type, nullptr);
   std::string text = info->GetName();
   if (type == NAVIGATION_TARGET_MAP) {
@@ -634,7 +633,8 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* npc = info->FindNpcAt(x, y);
     if (!npc) {
-      goto missingObject;
+      this->ShowRouteResult(NAVIGATION_RESULT_NO_DATA, NAVIGATION_RESULT_DISPLAY_CHAT);
+      return false;
     }
     text.push_back(' ');
     text += npc->GetName();
@@ -642,7 +642,8 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   } else if (type == NAVIGATION_TARGET_MOB) {
     CNavi_Object* mob = info->FindMobByIndex(id);
     if (!mob) {
-      goto missingObject;
+      this->ShowRouteResult(NAVIGATION_RESULT_NO_DATA, NAVIGATION_RESULT_DISPLAY_CHAT);
+      return false;
     }
     text.push_back(' ');
     text += mob->GetName();
@@ -650,7 +651,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   } else if (type == NAVIGATION_TARGET_CELL) {
     target.object = info;
   } else {
-    goto cleanup;
+    return false;
   }
 
   this->currentTarget = this->savedTarget = target;
@@ -668,7 +669,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
     const int result = this->Navigate(x, y);
     this->ShowRouteResult(result, NAVIGATION_RESULT_DISPLAY_CHAT);
     if (result < NAVIGATION_RESULT_SUCCESS) {
-      goto cleanup;
+      return false;
     }
   }
 
@@ -709,13 +710,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
       Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, 0x29, 0);
     }
   }
-  succeeded = true;
-  goto cleanup;
-
-missingObject:
-  this->ShowRouteResult(NAVIGATION_RESULT_NO_DATA, NAVIGATION_RESULT_DISPLAY_CHAT);
-cleanup:
-  return succeeded;
+  return true;
 }
 
 // OFFSET: 0x00B995D0
