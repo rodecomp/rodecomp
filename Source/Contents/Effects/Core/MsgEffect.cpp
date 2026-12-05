@@ -1783,8 +1783,8 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           break;
       }
 
-      this->render.curMotion = static_cast<int>(c);
       this->render.visible = 1;
+      this->render.curMotion = static_cast<int>(c);
       if (static_cast<int>(c) < 0 || static_cast<int>(c) > 11) {
         this->render.curMotion = 0;
       }
@@ -1830,8 +1830,8 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->render.position = *position;
           this->render.position.y -= 2.0f;
           this->render.scale = 1.0f;
-          this->m_scale = 1.0f;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->m_scale = 1.0f;
           this->m_baseY = this->render.position.y;
           break;
 
@@ -1840,20 +1840,20 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->m_baseX = this->render.position.x;
           this->render.position.y -= 12.0f;
           this->m_baseY = this->render.position.y;
-          this->render.curMotion = 0;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->render.curMotion = 0;
           this->render.scale = 5.0f;
           this->m_scale = 5.0f;
           break;
 
         case MET_CRITICAL_EFFECT:
         case MET_BLUE_EFFECT:
-          this->render.position = *position;
           this->m_scale = 3.0f;
+          this->render.position = *position;
           this->render.position.y -= 12.0f;
-          this->render.curMotion = 1;
           this->render.scale = 3.0f;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->render.curMotion = 1;
           this->m_baseY = this->render.position.y;
           this->render.color = 0xFFAAAAAA;
           break;
