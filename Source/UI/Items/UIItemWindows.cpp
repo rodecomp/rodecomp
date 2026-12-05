@@ -9007,7 +9007,8 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     height = std::max<int>(height, tabHeight + 38);
     const int rowsHeight = tabHeight + (height - tabHeight - 38) / 32 * 32;
     const int newWidth = (width - 280) / 32 * 32 + 280;
-    if (newWidth != this->geometry.width || rowsHeight + 38 != this->geometry.height) {
+    int expandedHeight = this->geometry.height;
+    if (newWidth != this->geometry.width || rowsHeight + 38 != expandedHeight) {
       this->Resize(newWidth, rowsHeight + 38);
       this->columns = (newWidth - 40) / 32;
       this->visibleRows = rowsHeight / 32;
@@ -9020,8 +9021,9 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
       for (int index = 0; index < 3; ++index) {
         this->titleButtons[index]->Move(positions[index], 3);
       }
+      expandedHeight = this->geometry.height;
     }
-    this->expandedHeight = this->geometry.height;
+    this->expandedHeight = expandedHeight;
     g_windowMgr.StoreSnapRectangle(this);
     this->lockDropBox->Move(79, this->geometry.height - 16);
     this->optionBox->Move(103, this->geometry.height - 17);
