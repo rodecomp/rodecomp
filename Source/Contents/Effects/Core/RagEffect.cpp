@@ -15083,8 +15083,8 @@ void CRagEffect::SendMsg(
   case AM_SETCOUNT:
     if (first == SETCOUNT_EFFECT_COLOR) {
       if (second == EF_TWOHANDQUICKEN) {
-        this->render.position.x = 200.0f;
         this->render.position.y = 200.0f;
+        this->render.position.x = 200.0f;
         this->render.position.z = 0.0f;
       } else if (second == EF_OVERTHRUST) {
         this->render.position.x = 250.0f;
