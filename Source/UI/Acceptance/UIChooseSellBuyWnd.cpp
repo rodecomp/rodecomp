@@ -992,8 +992,8 @@ void UIMonsterDisplayWnd::Paint() {
   const ActionFrame& frame = action->Frame(0, 0);
   const auto* palette = sprite->palette;
   SpriteAtlasRecord record{};
-  int top = 0;
   int offsetX = 0;
+  int top = 0;
   int offsetY = 0;
   int left = 0;
   int index;
