@@ -337,9 +337,9 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
     particle->angle = 330.0f;
     particle->speedParameter = 1.5f;
     particle->alpha = 255;
+    particle->offsetY = this->position[1] - 8.0f;
     particle->offsetX = this->position[0];
     particle->offsetZ = this->position[2];
-    particle->offsetY = this->position[1] - 8.0f;
     particle->destinationBlend = 6;
     if (this->sourceActor == 0) {
       const vector3d source = {this->position[0] - 8.0f, this->position[1], this->position[2]};
