@@ -159,8 +159,8 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
         distance += particle->speedParameter * factor * (turn / 90.0f);
       }
 
-      float height = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       float scale = 1.0f;
+      float height = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
         scale *= 0.7f;
       }
