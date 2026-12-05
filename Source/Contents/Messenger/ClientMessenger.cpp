@@ -6400,7 +6400,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 valid = this->m_definitionsByName.find(nameKey) == this->m_definitionsByName.end();
                 this->loadValid &= valid;
                 if (!valid) {
-                  ShowErrorDialog(fmt::format("string:{0} cause hash collision", text), 0);
+                  ShowErrorDialog(fmt::format("string:{0} cause hash collision", static_cast<const std::string&>(text)), 0);
                 }
                 if (!this->loadValid) {
                   break;
@@ -6535,7 +6535,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
               }
             }
           } else {
-            ShowErrorDialog(fmt::format("Category({0})'s has invaild 'order' table", categoryName), 0);
+            ShowErrorDialog(fmt::format("Category({0})'s has invaild 'order' table", static_cast<const std::string&>(categoryName)), 0);
           }
           lua_settop(state, -2);
         }
