@@ -275,8 +275,8 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
     particle->vertices[3].y = points[1].y;
 
     const float scale = particle->scale;
-    points[1].x = scale * cosine;
     points[1].z = scale * sine;
+    points[1].x = scale * cosine;
     particle->vertices[1].y = points[0].y;
     points[0].x = points[1].x + offsetX;
     particle->vertices[3].x = points[1].x;
