@@ -1242,8 +1242,11 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       std::string text;
-      const fmt::string_view formatView(format);
-      text = free ? fmt::vformat(formatView, fmt::make_format_args(title)) : fmt::vformat(formatView, fmt::make_format_args(title, price));
+      if (free) {
+        text = fmt::format(format, title);
+      } else {
+        text = fmt::format(format, title, price);
+      }
 
       UINormalMB* box = new UINormalMB();
       box->Create(nullptr, text.c_str(), 2, true, nullptr, 280, 128, nullptr);
