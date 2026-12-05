@@ -1434,10 +1434,10 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
   }
 
   CMsgEffect* effect = nullptr;
-  if (CMsgEffect::UsesMsgEffect(type)) {
-    effect = new CSummonActorEffect;
-  } else {
+  if (!CMsgEffect::UsesMsgEffect(type)) {
     effect = new CMsgEffect;
+  } else {
+    effect = new CSummonActorEffect;
   }
 
   if (effect) {
