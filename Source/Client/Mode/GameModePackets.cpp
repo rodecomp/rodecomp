@@ -13430,8 +13430,8 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       entry.headPalette = g_session.m_headPalette;
       entry.bodyPalette = g_session.m_bodyStyle;
       entry.weapon = g_session.m_weapon;
-      entry.shieldAppearance = g_session.m_shield;
       entry.accessory = g_session.m_accessory;
+      entry.shieldAppearance = g_session.m_shield;
       entry.accessory2 = g_session.m_accessory2;
       entry.accessory3 = g_session.m_accessory3;
       entry.robe = g_session.m_robe;
@@ -13459,8 +13459,8 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
   }
 
   MirrorSkillSpawnData data;
-  data.aid = aid;
   data.owner = ownerRef;
+  data.aid = aid;
   data.type = UNT_SHINKIROU;
   data.x = x;
   data.y = y;
