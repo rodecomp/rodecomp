@@ -4082,13 +4082,13 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         }
         vector3d* source = &actor->render.position;
         mode->SpawnArrowEffectToPosition(source, source, 18.0f);
-        const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
         const int cellX = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
         const int cellY = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
-        for (int index = 0; index < 8; ++index) {
+        const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
+        for (const auto& offset : offsets) {
           float x;
           float z;
-          mode->CellCenter(offsets[index][0] + cellX, offsets[index][1] + cellY, x, z);
+          mode->CellCenter(offset[0] + cellX, offset[1] + cellY, x, z);
           const float y = mode->scene->terrain->Height(x, z);
           vector3d target = {x, y, z};
           mode->SpawnArrowEffectToPosition(source, &target, 18.0f);
