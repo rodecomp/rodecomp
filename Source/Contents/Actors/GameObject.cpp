@@ -2509,8 +2509,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     }
     this->levelAuraType = static_cast<unsigned char>(g_session.m_maxBaseLevel);
-    int first = EF_LEVEL185;
     int second = EF_LEVEL185_SUB;
+    int first = EF_LEVEL185;
     if (g_session.m_default185LvAura > 0) {
       first = g_session.m_default185LvAura;
     }
