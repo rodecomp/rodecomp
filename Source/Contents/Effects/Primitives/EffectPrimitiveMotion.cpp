@@ -6162,8 +6162,8 @@ bool CEffectPrim::OnProcess() {
       this->state.heightSpeed = this->state.heightAccel + this->state.heightSpeed;
       this->state.rollSpeed = this->state.rollAccel + this->state.rollSpeed;
       this->state.radius = this->state.radiusSpeed + this->state.radius;
-      this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->state.roll = this->state.rollSpeed + this->state.roll;
+      this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->state.widthSize = this->state.widthSpeed + this->state.widthSize;
       this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
       this->render.position.x = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
@@ -6187,8 +6187,8 @@ bool CEffectPrim::OnProcess() {
 
       float heightSpeed = this->state.heightSpeed;
       if ((this->state.pattern & 1u) != 0 && this->state.heightSize <= 0.0f) {
-        heightSpeed = 0.0f;
         this->state.heightAccel = 0;
+        heightSpeed = 0.0f;
       }
 
       if (this->state.stateCnt == this->state.changePoint) {
@@ -6204,8 +6204,8 @@ bool CEffectPrim::OnProcess() {
       }
 
       this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
-      this->state.heightSpeed = heightSpeed + this->state.heightAccel;
       this->state.longitude = this->state.longSpeed + this->state.longitude;
+      this->state.heightSpeed = heightSpeed + this->state.heightAccel;
       this->state.heightSize = this->state.heightSpeed + height;
       this->state.arcAngle = this->state.widthSpeed + this->state.arcAngle;
       this->ProcessAlpha();
@@ -6290,8 +6290,8 @@ bool CEffectPrim::OnProcess() {
       this->state.orgPos.x = this->state.master->render.position.x + this->state.deltaPos2.x;
       this->state.orgPos.y = this->state.master->render.position.y + this->state.deltaPos2.y;
       this->state.orgPos.z = this->state.master->render.position.z + this->state.deltaPos2.z;
-      this->render.position = this->state.orgPos;
       this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
+      this->render.position = this->state.orgPos;
       this->state.radius = this->state.radiusSpeed + this->state.radius;
       this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->ProcessAlpha();
@@ -6944,8 +6944,8 @@ bool CEffectPrim::OnProcess() {
         --slot.riseAngle;
 
         if (slot.riseAngle < 10) {
-          slot.riseAngle = 10;
           slot.alphaB = 0;
+          slot.riseAngle = 10;
         }
 
         if (slot.distance < 4.0f) {
@@ -7037,8 +7037,8 @@ bool CEffectPrim::OnProcess() {
           slot.alphaT -= 360;
         }
 
-        slot.distance = g_sinTable[slot.alphaT] + 3.0f;
         slot.rotStart += 3;
+        slot.distance = g_sinTable[slot.alphaT] + 3.0f;
 
         if (slot.rotStart >= 360) {
           slot.rotStart -= 360;
