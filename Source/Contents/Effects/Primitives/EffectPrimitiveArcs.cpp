@@ -403,8 +403,8 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         quad.right = right;
         quad.image = image;
         short alpha = static_cast<short>(cell.colorChannels.alpha * g_segmentSpriteAlphaScale);
-        quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + g_changeEpsilon;
-        quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + g_changeEpsilon;
+        quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+        quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + 0.0001f;
         if ((this->state.pattern & 0x200) != 0) {
           if (this->state.slots[ec].flag1[0] == 0) {
             quad.color = (((((alpha << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
