@@ -116,7 +116,14 @@ public:
   CSkillObjectActionRegistration(int skillId, std::function<CSkillObjectAction*()> factory);
 };
 
-// INLINED
+// OFFSET: 0x007A6F00
+// FUNCTION: fn_47710
+// OFFSET: 0x007A6F20
+// FUNCTION: fn_47711
+// OFFSET: 0x007A6F40
+// FUNCTION: fn_47712
+// OFFSET: 0x007A6F60
+// FUNCTION: fn_47713
 template <class Action, class Base>
 Base* NewAction() {
   return new Action;
