@@ -134,6 +134,7 @@ std::allocator<std::_Tree_node<std::pair<const int, SessionShop>, void*>>::alloc
 template __declspec(noinline) std::_List_node<int, void*>*
 std::allocator<std::_List_node<int, void*>>::allocate(const std::size_t);
 template __declspec(noinline) std::map<std::string, MapPosEntry>::map();
+template __declspec(noinline) const char* EncryptedName<14, 0x875FCDF1E7A1795FULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0x072D2D872D259D5BULL>::Text();
 template __declspec(noinline) const char* EncryptedName<18, 0x9BE3EF737387AD79ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0xB96B77B7255F8569ULL>::Text();
