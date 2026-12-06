@@ -5243,9 +5243,11 @@ void CPc::SendMsg(
       break;
     case JT_RANGER:
     case JT_RANGER_H:
-    case JT_RANGER_2ND:
     case JT_WOLF_RANGER:
     case JT_WOLF_RANGER_H:
+      effectId = MAKETYPE_WARG_EFFECT;
+      break;
+    case JT_RANGER_2ND:
       if (g_session.IsBabyJob(this->GetEffectiveJob(-1)) == true) {
         effectId = MAKETYPE_BABY_WARG_EFFECT;
       } else {
