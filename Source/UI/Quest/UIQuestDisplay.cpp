@@ -74,7 +74,7 @@ void UIQuestDisplay::Paint() {
     description = static_cast<const std::string&>(DisplayItemTextTag(description));
     description = static_cast<const std::string&>(RemoveTextLinkInfo(description));
     if (g_windowMgr.chatWnd) {
-      description = g_windowMgr.chatWnd->ConvertChat(std::move(description));
+      description = g_windowMgr.chatWnd->ConvertChat(description);
     }
     NavigationLinkParser* parser = g_navigationLinkParser;
     description = parser->DisplayNavigationLink(description);
@@ -117,7 +117,7 @@ void UIQuestDisplay::Paint() {
         description = static_cast<const std::string&>(DisplayItemTextTag(description));
         description = static_cast<const std::string&>(RemoveTextLinkInfo(description));
         if (g_windowMgr.chatWnd) {
-          description = g_windowMgr.chatWnd->ConvertChat(std::move(description));
+          description = g_windowMgr.chatWnd->ConvertChat(description);
         }
         NavigationLinkParser* linkParser = g_navigationLinkParser;
         description = linkParser->DisplayNavigationLink(description);
