@@ -140,11 +140,11 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
   outer.y = 0.0f - height;
   outer.z = inner.z + offsetZ;
 
-  particle->vertices[3].x = inner.x;
   particle->vertices[3].y = inner.y;
+  particle->vertices[1].y = outer.y;
+  particle->vertices[3].x = inner.x;
   particle->vertices[3].z = inner.z;
   particle->vertices[1].x = outer.x;
-  particle->vertices[1].y = outer.y;
   particle->vertices[1].z = outer.z;
 
   if (segment != 0) {
