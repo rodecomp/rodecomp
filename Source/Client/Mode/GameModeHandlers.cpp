@@ -3165,6 +3165,55 @@ void CGameMode::ReceiveSpriteChange2Mirrored(const unsigned char* packet) {
   }
 }
 
+namespace {
+  enum TradeItemFilterType : int {
+    TRADE_ITEM_FILTER_CHANGE_MATERIAL = 0,
+    TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 = 1,
+    TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 = 2,
+  };
+}
+
+#pragma pack(push, 1)
+struct TradeItemFilterPacket {
+  /* 0000 */ std::uint16_t opcode;
+  /* 0002 */ int type;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D198F0
+// FUNCTION: fn_21612
+void CGameMode::ReceiveTradeItemFilter(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const TradeItemFilterPacket*>(data);
+  g_session.ClearTradeItems();
+  const int count = g_session.GetNumInventoryItems();
+  for (int i = 0; i < count; ++i) {
+    ITEM_INFO item = g_session.GetInventoryItemAt(i);
+    if (item.identity[1] > 0) {
+      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 && !this->IsEffectId994Group(std::atoi(item.itemId.c_str()))) {
+        continue;
+      }
+      if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 && !this->IsEffectId990Group(std::atoi(item.itemId.c_str()))) {
+        continue;
+      }
+      if (item.identity[1] == g_session.equippedArrowIndex) {
+        continue;
+      }
+      RawItemBasic raw = {};
+      raw.id = item.identity[1];
+      strcpy_s(raw.itemId, sizeof(raw.itemId), item.itemId.c_str());
+      raw.type = item.identity[0];
+      raw.identified = item.identified;
+      raw.price = 1;
+      raw.realPrice = 2;
+      g_session.AddShopItem(raw, 1);
+    }
+  }
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND2);
+  window->SendMsg(nullptr, UM_SETTITLE, 1, 0, 0, 0);
+  window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  g_windowMgr.EnsureWindow(WID_ITEMSELLWND2)->SendMsg(nullptr, UM_REFRESHITEM, packet->type, 0, 0, 0);
+}
+
 #pragma pack(push, 1)
 struct Item1718PendingRecord {
   /* 0000 */ std::uint32_t price;
