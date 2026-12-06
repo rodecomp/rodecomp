@@ -913,7 +913,6 @@
   "Source/Resource/Models/AnimatedModelResource.cpp": 3,
   "Source/Resource/Models/ModelMesh.cpp": 3,
   "Source/Resource/Models/ModelResource.cpp": 3,
-  "Source/Resource/Models/ModelResourceV2.cpp": 3,
   "Source/Resource/Models/RmaResource.cpp": 3,
   "Source/Resource/Resource.cpp": 3,
   "Source/Resource/ResourceAliases.cpp": 3,
