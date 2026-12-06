@@ -4482,7 +4482,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->render.curMotion = 7;
     this->render.isMotionFreezed = true;
     break;
-  case AM_UPDATE_MONSTER_GAGE:
+  case AM_UPDATE_MONSTER_GAGE: {
     if (b == -1 ||
         c == -1) {
       if (this->hpGaugeWindow == nullptr) {
@@ -4503,11 +4503,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       g_windowMgr.AddRenderedFront(this->hpGaugeWindow);
     }
     this->hpGaugeWindow->SetValues(static_cast<int>(b), static_cast<int>(c));
-    this->hpGaugeWindow->Move(
-      this->render.screenX - this->hpGaugeWindow->geometry.width / 2,
-      static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * this->render.distanceScale + static_cast<float>(this->render.screenY))
-    );
+    const int screenOffset = ScaleByScreenHeight(12);
+    const int top = static_cast<int>(screenOffset * this->render.distanceScale + this->render.screenY);
+    UIMonsterGage* const gage = this->hpGaugeWindow;
+    const int left = this->render.screenX - gage->geometry.width / 2;
+    gage->Move(left, top);
     break;
+  }
   case AM_MAKE_MISFORTUNE_EFFECT:
     if (this->firstFollowerEffect == nullptr) {
       effect = mode->SpawnMsgEffect(MAKETYPE_MISFORTUNE_EFFECT, &this->render.position, this->render.accountId, true);
