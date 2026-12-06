@@ -7,36 +7,11 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Render/DX7/RendererDX7.h"
+#include "Utility/Math/AffineMatrix.h"
 
 #include <bit>
 #include <cmath>
 #include <xmmintrin.h>
-
-namespace crt {
-extern "C" float sinf(float);
-extern "C" float cosf(float);
-}
-
-// OFFSET: 0x00556E50
-// FUNCTION: fn_02039
-__declspec(noinline) float ClientSin(volatile float angle) {
-  angle = crt::sinf(angle);
-  return angle;
-}
-
-// OFFSET: 0x00556E40
-// FUNCTION: fn_02038
-__declspec(noinline) float ClientCos(volatile float angle) {
-  angle = crt::cosf(angle);
-  return angle;
-}
-
-// OFFSET: 0x00556E60
-// FUNCTION: fn_02040
-float SquareRoot(volatile float value) {
-  value = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(value)));
-  return value;
-}
 
 // OFFSET: 0x00548C30
 // FUNCTION: fn_01863
