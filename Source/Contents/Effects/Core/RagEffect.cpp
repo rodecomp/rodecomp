@@ -23754,9 +23754,7 @@ bool CRagEffect::OnProcess() {
     case EF_CARTBOOST:
     case EF_SOULBURN:
     case EF_SOULCHANGE:
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        return false;
-      }
+      this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
       break;
     case EF_DECAGILITY:
       this->DecAgility();

@@ -69,23 +69,9 @@ struct AtlasKey {
   bool operator==(const AtlasKey&) const = default;
 };
 
-struct AtlasHash {
-  std::size_t operator()(const AtlasKey& key) const;
-};
-
 struct AtlasPages {
   /* 0000 */ std::forward_list<SpriteAtlasPage> pages[25];
   ~AtlasPages();
-};
-
-struct AtlasMapStorage {
-  /* 0000 */ std::unordered_map<AtlasKey, SpriteAtlasRecord*, AtlasHash> lookup;
-  ~AtlasMapStorage();
-};
-
-struct AtlasLookup {
-  /* 0000 */ AtlasMapStorage storage;
-  ~AtlasLookup();
 };
 
 struct AtlasList {
@@ -323,16 +309,7 @@ void SpriteAtlas::ClearExpired() {
 AtlasPages::~AtlasPages() {
 }
 
-// INLINED
-__declspec(noinline) AtlasMapStorage::~AtlasMapStorage() {
-}
-
 // OFFSET: 0x00561C60
 // FUNCTION: fn_47691
 AtlasList::~AtlasList() {
-}
-
-// OFFSET: 0x00561CD0
-// FUNCTION: fn_47690
-AtlasLookup::~AtlasLookup() {
 }
