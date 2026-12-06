@@ -1114,9 +1114,15 @@ static SkillActionRegistrar s_skillActionKrThunderingOrb{KR_THUNDERING_ORB, NewA
 // FUNCTION: fn_47932
 // GLOBAL: gl_25680
 static SkillActionRegistrar s_skillActionKrThunderingOrbS{KR_THUNDERING_ORB_S, NewAction<CSkillAction_KR_THUNDERING_ORB_S, CSkillAction>};
+// OFFSET: 0x0040F240
+// FUNCTION: fn_47957
 // GLOBAL: gl_25681
 static SkillActionRegistrar s_skillActionKrTyphoonWing{KR_TYPHOON_WING, NewAction<CSkillAction_KR_TYPHOON_WING, CSkillAction>};
+// OFFSET: 0x0040F2C0
+// FUNCTION: fn_47958
 // GLOBAL: gl_25682
 static SkillActionRegistrar s_skillActionKrWindVeil{KR_WIND_VEIL, NewAction<CSkillAction_KR_WIND_VEIL, CSkillAction>};
+// OFFSET: 0x0040F340
+// FUNCTION: fn_47959
 // GLOBAL: gl_25683
 static SkillActionRegistrar s_skillActionKrChopChop{KR_CHOP_CHOP, NewAction<CSkillAction_SKID_KR_CHOP_CHOP, CSkillAction>};

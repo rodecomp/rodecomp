@@ -843,16 +843,28 @@ int CSkillAction_NW_MIDNIGHT_FALLEN::GetSkillScopeType() {
   return 7;
 }
 
+// OFFSET: 0x0045C3F0
+// FUNCTION: fn_47974
 // GLOBAL: gl_25822
 static EfstActionRegistrar s_efstActionHiddenCard{EFST_HIDDEN_CARD, NewAction<CEfstAction_HIDDEN_CARD, CEfstAction>};
+// OFFSET: 0x0045C470
+// FUNCTION: fn_47975
 // GLOBAL: gl_25823
 static EfstActionRegistrar s_efstActionIntensiveAim{EFST_INTENSIVE_AIM, NewAction<CEfstAction_INTENSIVE_AIM, CEfstAction>};
+// OFFSET: 0x0045C4F0
+// FUNCTION: fn_47976
 // GLOBAL: gl_25824
 static EfstActionRegistrar s_efstActionIntensiveAimCount{EFST_INTENSIVE_AIM_COUNT, NewAction<CEfstAction_INTENSIVE_AIM_COUNT, CEfstAction>};
+// OFFSET: 0x0045C570
+// FUNCTION: fn_47977
 // GLOBAL: gl_25825
 static CSkillObjectActionRegistration s_skillObjectAction288(288, NewAction<CSkillObjectAction_NW_GRENADES_DROPPING, CSkillObjectAction>);
+// OFFSET: 0x0045C5F0
+// FUNCTION: fn_47978
 // GLOBAL: gl_25826
 static CSkillObjectActionRegistration s_skillObjectAction291(291, NewAction<CSkillObjectAction_NW_MISSION_BOMBARD, CSkillObjectAction>);
+// OFFSET: 0x0045C670
+// FUNCTION: fn_47979
 // GLOBAL: gl_25827
 static SkillActionRegistrar s_skillActionNwAutoFiringLauncher{NW_AUTO_FIRING_LAUNCHER, NewAction<CSkillAction_NW_AUTO_FIRING_LAUNCHER, CSkillAction>};
 // GLOBAL: gl_25828
