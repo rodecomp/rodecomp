@@ -2080,12 +2080,12 @@ void UIMyStyleWnd::LoadLikeList() {
         display->middleAccessory = style.midAccNum;
         display->bottomAccessory = style.bottomAccNum;
 
-        int goods = 0;
         int count = 0;
+        int goods = 0;
         if (style.topAccNum != 0) {
-          g_session.m_hotkeyScript->Call(std::string("StylingShop_GetSizeInTable", 26), "s>d", "TopAccessory", &count);
+          g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "TopAccessory", &count);
           for (int index = 1; index < count + 1; ++index) {
-            g_session.m_hotkeyScript->Call(std::string("StylingShop_GetGoods", 20), "sd>d", "TopAccessory", index, &goods);
+            g_session.m_hotkeyScript->Call("StylingShop_GetGoods", "sd>d", "TopAccessory", index, &goods);
             ITEM_DESC description = FindItemDescription(goods);
             if (style.topAccNum == description.viewId) {
               display->topAccessoryItemId = goods;
@@ -2094,9 +2094,9 @@ void UIMyStyleWnd::LoadLikeList() {
           }
         }
         if (style.midAccNum != 0) {
-          g_session.m_hotkeyScript->Call(std::string("StylingShop_GetSizeInTable", 26), "s>d", "MidAccessory", &count);
+          g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "MidAccessory", &count);
           for (int index = 1; index < count + 1; ++index) {
-            g_session.m_hotkeyScript->Call(std::string("StylingShop_GetGoods", 20), "sd>d", "MidAccessory", index, &goods);
+            g_session.m_hotkeyScript->Call("StylingShop_GetGoods", "sd>d", "MidAccessory", index, &goods);
             ITEM_DESC description = FindItemDescription(goods);
             if (style.midAccNum == description.viewId) {
               display->middleAccessoryItemId = goods;
@@ -2105,9 +2105,9 @@ void UIMyStyleWnd::LoadLikeList() {
           }
         }
         if (style.bottomAccNum != 0) {
-          g_session.m_hotkeyScript->Call(std::string("StylingShop_GetSizeInTable", 26), "s>d", "BottomAccessory", &count);
+          g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "BottomAccessory", &count);
           for (int index = 1; index < count + 1; ++index) {
-            g_session.m_hotkeyScript->Call(std::string("StylingShop_GetGoods", 20), "sd>d", "BottomAccessory", index, &goods);
+            g_session.m_hotkeyScript->Call("StylingShop_GetGoods", "sd>d", "BottomAccessory", index, &goods);
             ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(goods));
             if (style.bottomAccNum == description.viewId) {
               display->bottomAccessoryItemId = goods;
