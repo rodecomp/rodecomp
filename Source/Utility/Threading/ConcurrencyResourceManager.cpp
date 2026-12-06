@@ -262,7 +262,10 @@ static __forceinline void DecodeText(char* text) {
 // OFFSET: 0x00E939D0
 // FUNCTION: fn_25555
 char* sub_E939D0(char* text) {
-  ScopedTimerLock guard(sub_E94520());
+  TimerLock* lock = sub_E94520();
+  if (lock->initialized != 0) {
+    EnterCriticalSection(lock);
+  }
 
   if (text != nullptr && *text == 1) {
     DecodeText(text);
@@ -311,6 +314,9 @@ char* sub_E939D0(char* text) {
         previous[3] = static_cast<char>(written ^ lowKey);
       }
     }
+  }
+  if (lock->initialized != 0) {
+    LeaveCriticalSection(lock);
   }
   return text;
 }
