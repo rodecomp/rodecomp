@@ -189,14 +189,12 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
         cell.heights[corner] = record.heights[corner];
       }
 
-      SetPoint(cell.corners[0], static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f,
-               static_cast<float>(row - this->height / 2) * this->cellSize);
-      SetPoint(cell.corners[1], static_cast<float>(column - this->width / 2 + 1) * this->cellSize, 0.0f,
-               static_cast<float>(row - this->height / 2) * this->cellSize);
-      SetPoint(cell.corners[2], static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f,
-               static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
-      SetPoint(cell.corners[3], static_cast<float>(column - this->width / 2 + 1) * this->cellSize, 0.0f,
-               static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
+      const float columnPosition = static_cast<float>(column - this->width / 2) * this->cellSize;
+      const float rowPosition = static_cast<float>(row - this->height / 2) * this->cellSize;
+      SetPoint(cell.corners[0], columnPosition, 0.0f, rowPosition);
+      SetPoint(cell.corners[1], columnPosition + this->cellSize, 0.0f, rowPosition);
+      SetPoint(cell.corners[2], columnPosition, 0.0f, rowPosition + this->cellSize);
+      SetPoint(cell.corners[3], columnPosition + this->cellSize, 0.0f, rowPosition + this->cellSize);
 
       const int topIndex = record.tiles[0];
 
