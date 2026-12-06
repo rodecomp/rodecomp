@@ -221,12 +221,23 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
 // OFFSET: 0x00BF7960
 // FUNCTION: fn_20003
 void CEffectPrim::RenderHoverSquares(matrix& wtm) {
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  vector3d vec1;
+  vector3d vec2;
+  vector3d vec3;
+  vector3d vec4;
+  vec1.x = 0.0f;
+  vec1.y = 0.0f;
+  vec1.z = 0.0f;
+  vec2.x = 0.0f;
+  vec2.y = 0.0f;
+  vec2.z = 0.0f;
+  vec3.x = 0.0f;
+  vec3.y = 0.0f;
+  vec3.z = 0.0f;
+  vec4.x = 0.0f;
+  vec4.y = 0.0f;
+  vec4.z = 0.0f;
   int rpCnt = 0;
-  float colorScale = g_effectHoverColorScale;
 
   for (int ec = 0; ec < 4; ++ec) {
     EffectPrimitiveSlot& slot = this->state.slots[ec];
@@ -238,18 +249,17 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec2.y = 0.0f;
     vec3.y = 0.0f;
     vec4.y = 0.0f;
-    const unsigned short red = static_cast<int>(slot.flag1[10] * colorScale);
-    const unsigned short green = static_cast<int>(slot.flag1[11] * colorScale);
-    const unsigned short blue = static_cast<int>(slot.flag1[12] * colorScale);
-    const float distance = slot.distance;
-    vec1.x = distance * g_cosTable[45];
-    vec1.z = distance * g_sinTable[45];
-    vec2.x = distance * g_cosTable[135];
-    vec2.z = distance * g_sinTable[135];
-    vec3.x = distance * g_cosTable[225];
-    vec3.z = distance * g_sinTable[225];
-    vec4.x = distance * g_cosTable[315];
-    vec4.z = distance * g_sinTable[315];
+    const unsigned short red = static_cast<unsigned short>(slot.flag1[10] * 2.57f);
+    const unsigned short green = static_cast<unsigned short>(slot.flag1[11] * 2.57f);
+    const unsigned short blue = static_cast<unsigned short>(slot.flag1[12] * 2.57f);
+    vec1.x = slot.distance * g_cosTable[45];
+    vec1.z = slot.distance * g_sinTable[45];
+    vec2.x = slot.distance * g_cosTable[135];
+    vec2.z = slot.distance * g_sinTable[135];
+    vec3.x = slot.distance * g_cosTable[225];
+    vec3.z = slot.distance * g_sinTable[225];
+    vec4.x = slot.distance * g_cosTable[315];
+    vec4.z = slot.distance * g_sinTable[315];
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
     const float x1 = vec1.x;
@@ -279,13 +289,13 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec4.z = slot.vecBPre.z + z4;
     int alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
     }
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha >= 0 ? alpha : 0), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
     vec1.x = slot.vecBNow.x + x1;
@@ -302,13 +312,13 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec4.z = slot.vecBNow.z + z4;
     alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
     }
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha >= 0 ? alpha : 0), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
     vec1.x = slot.vecTPre.x + x1;
@@ -325,13 +335,13 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec4.z = slot.vecTPre.z + z4;
     alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
     }
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha >= 0 ? alpha : 0), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
     vec1.x = slot.vecTNow.x + x1;
@@ -348,14 +358,13 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec4.z = slot.vecTNow.z + z4;
     alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
     }
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha >= 0 ? alpha : 0), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
-    colorScale = g_effectHoverColorScale;
   }
 }
