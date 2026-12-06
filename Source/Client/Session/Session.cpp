@@ -1137,7 +1137,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if ((tokenizer[0] == "/" "gc" || tokenizer[0] == "/" "g" "u" "i" "l" "d" "c" "h" "a" "t") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_GUILD_CHAT;
-    parts[0] = text + (tokenizer[0] == "/" "gc" ? 4 : 11);
+    parts[0] = text + (tokenizer[0] != "/" "gc" ? 11 : 4);
     offset = -1;
   } else if ((tokenizer[0] == "/ex" || tokenizer[0] == "/\xC2\xF7\xB4\xDC") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_EX;
@@ -1353,7 +1353,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if ((tokenizer[0] == "/cl" || tokenizer[0] == "/clanchat") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_CLAN_CHAT;
-    parts[0] = text + (tokenizer[0] == "/cl" ? 4 : 10);
+    parts[0] = text + (tokenizer[0] != "/cl" ? 10 : 4);
     offset = -1;
   } else if (tokenizer[0] == LookupMessage(MSI_BARGAINSALE_TOOLWND_CALL)) {
     *talkType = TT_REQ_BARGAINSALE;
