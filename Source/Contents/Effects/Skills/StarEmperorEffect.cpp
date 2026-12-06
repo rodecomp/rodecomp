@@ -63,16 +63,80 @@ void CStarEmperorEffect::BuildSphere() {
 
       float leftYaw = static_cast<float>(column);
       const float left = leftYaw * 0.083333336f;
-      particle->vertices[0].u = left < 0.0f ? 0.0f : (left > 1.0f ? 1.0f : left);
-      particle->vertices[0].v = top < 0.0f ? 0.0f : (top > 1.0f ? 1.0f : top);
+      float u0 = left;
+      if (u0 < 0.0f) {
+        u0 = 0.0f;
+      } else if (u0 > 1.0f) {
+        u0 = 1.0f;
+      } else {
+        u0 = left;
+      }
+      particle->vertices[0].u = u0;
+      float v0 = top;
+      if (v0 < 0.0f) {
+        v0 = 0.0f;
+      } else if (v0 > 1.0f) {
+        v0 = 1.0f;
+      } else {
+        v0 = top;
+      }
+      particle->vertices[0].v = v0;
       float rightYaw = static_cast<float>(column + 1);
       const float right = rightYaw * 0.083333336f;
-      particle->vertices[1].u = right < 0.0f ? 0.0f : (right > 1.0f ? 1.0f : right);
-      particle->vertices[1].v = top < 0.0f ? 0.0f : (top > 1.0f ? 1.0f : top);
-      particle->vertices[2].u = left < 0.0f ? 0.0f : (left > 1.0f ? 1.0f : left);
-      particle->vertices[2].v = bottom < 0.0f ? 0.0f : (bottom > 1.0f ? 1.0f : bottom);
-      particle->vertices[3].u = right < 0.0f ? 0.0f : (right > 1.0f ? 1.0f : right);
-      particle->vertices[3].v = bottom < 0.0f ? 0.0f : (bottom > 1.0f ? 1.0f : bottom);
+      float u1 = right;
+      if (u1 < 0.0f) {
+        u1 = 0.0f;
+      } else if (u1 > 1.0f) {
+        u1 = 1.0f;
+      } else {
+        u1 = right;
+      }
+      particle->vertices[1].u = u1;
+      float v1 = top;
+      if (v1 < 0.0f) {
+        v1 = 0.0f;
+      } else if (v1 > 1.0f) {
+        v1 = 1.0f;
+      } else {
+        v1 = top;
+      }
+      particle->vertices[1].v = v1;
+      float u2 = left;
+      if (u2 < 0.0f) {
+        u2 = 0.0f;
+      } else if (u2 > 1.0f) {
+        u2 = 1.0f;
+      } else {
+        u2 = left;
+      }
+      particle->vertices[2].u = u2;
+      float v2 = bottom;
+      if (v2 < 0.0f) {
+        v2 = 0.0f;
+      } else if (v2 > 1.0f) {
+        v2 = 1.0f;
+      } else {
+        v2 = bottom;
+      }
+      particle->vertices[2].v = v2;
+      float u3 = right;
+      if (u3 < 0.0f) {
+        u3 = 0.0f;
+      } else if (u3 > 1.0f) {
+        u3 = 1.0f;
+      } else {
+        u3 = right;
+      }
+      particle->vertices[3].u = u3;
+      float v3 = bottom;
+      if (v3 < 0.0f) {
+        v3 = 0.0f;
+      } else if (v3 > 1.0f) {
+        v3 = 1.0f;
+      } else {
+        v3 = bottom;
+      }
+      particle->vertices[3].v = v3;
 
       matrix corners[4];
       corners[0].MakeXRotation(topPitch);
