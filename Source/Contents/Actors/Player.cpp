@@ -102,6 +102,12 @@ static std::uint32_t g_groundShadowPixels[35 * 35];
 // GLOBAL: gl_24556
 float terrainSubcellFraction = 0.0625f;
 
+// GLOBAL: gl_28505
+float g_jitterDistanceScale = 400.0f;
+
+// GLOBAL: gl_28682
+float g_layerDepth = 0.00005f;
+
 // OFFSET: 0x00DA7700
 // FUNCTION: fn_22558
 CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
@@ -1115,7 +1121,7 @@ void CPc::ApplyLayerEffects(
 
     float wave = g_sinTable[this->render.wavePhase] + g_masterReachDistance;
     CGameMode* mode = g_modeMgr.GetGameMode();
-    float spread = 400.0f / mode->camera->camera.desiredDistance * wave;
+    float spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * wave;
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
     float left = static_cast<float>(box->left) + shiftX;
@@ -1129,8 +1135,8 @@ void CPc::ApplyLayerEffects(
     }
     jitter.left = left;
     jitter.right = right;
-    const float jitterBottomRhw = bottomRhw - 0.00005f;
-    const float jitterTopRhw = topRhw - 0.00005f;
+    const float jitterBottomRhw = bottomRhw - g_layerDepth;
+    const float jitterTopRhw = topRhw - g_layerDepth;
     jitter.bottomRhw = jitterBottomRhw;
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x64FFFFFF;
@@ -1140,7 +1146,7 @@ void CPc::ApplyLayerEffects(
 
     wave = g_sinTable[this->render.wavePhase];
     mode = g_modeMgr.GetGameMode();
-    spread = 400.0f / mode->camera->camera.desiredDistance * (wave + wave + g_fireflyModeFive);
+    spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * (wave + wave + g_fireflyModeFive);
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
     left = static_cast<float>(box->left) + shiftX;
@@ -1219,10 +1225,10 @@ void CPc::ApplyLayerEffects(
   this->ApplySpriteJitter(quad, box, shiftX, 11, 5);
 
   if ((this->render.flags & 0x10000) != 0) {
-    const short level = this->render.effectPhase;
-    const short alpha = static_cast<short>(255 - level * 20);
+    const int units = this->render.effectPhase * 20;
+    const short alpha = static_cast<short>(255 - units);
     CGameMode* mode = g_modeMgr.GetGameMode();
-    const float rise = 400.0f / mode->camera->camera.desiredDistance * static_cast<float>(level * 20);
+    const float rise = g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(units);
     quad->bottom = static_cast<float>(box->bottom) - rise;
     quad->top = static_cast<float>(box->top) - rise;
     quad->color = (std::max<short>(alpha, 0) << 24) + 0xFFFFFF;
@@ -1238,7 +1244,7 @@ void CPc::ApplyLayerEffects(
     if (alpha < 0) {
       alpha = 0;
     }
-    const float rise = std::max(400.0f / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
+    const float rise = std::max(g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
     quad->color = (alpha << 24) + 0xFFFFFF;
     quad->top = static_cast<float>(box->top) - rise;
     quad->bottom = static_cast<float>(box->bottom) - rise;
