@@ -304,8 +304,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   case UM_ADDCHAT:
   case UM_ADDCHAT2:
     if (message != UM_ADDCHAT2) {
-      std::vector<std::string> lines;
       char name[25] = {};
+      std::vector<std::string> lines;
       if (d != 0) {
         std::strcpy(name, reinterpret_cast<const char*>(d));
       }
@@ -426,8 +426,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       menu->SendMsg(nullptr, UM_SETCURITEM, g_session.m_chatTarget, 0, 0, 0);
       menu->Resize(0x70, 0x30);
       menu->SendMsg(nullptr, UM_SET_CALLER_WID, 1, 0, 0, 0);
-      int x = this->geometry.width - 0x73;
       int y = this->geometry.height - this->m_inputAreaHeight;
+      int x = this->geometry.width - 0x73;
       this->ToScreen(x, y);
       menu->Move(x + 1, y - 0x2F);
       return 0;
