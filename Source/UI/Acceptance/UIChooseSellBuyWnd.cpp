@@ -6757,6 +6757,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         GetRagConnection().Send(static_cast<short>(length), buffer);
         return 0;
       }
+      return 0;
     }
 
     case ID_CLOSE: {
