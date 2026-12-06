@@ -1503,3 +1503,5 @@ std::vector<unsigned char> CSession::BuildMessengerReplayRecords() {
 ReplayCachedPacket::~ReplayCachedPacket() {
   this->bytes.clear();
 }
+
+template __declspec(noinline) void std::vector<unsigned char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);
