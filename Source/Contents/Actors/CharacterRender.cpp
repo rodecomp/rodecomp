@@ -196,8 +196,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       continue;
     }
 
-    const int cellIndex = GetSlotLayer(g_session.IsSpecialMonsterJob(this->layerViews[type]) ? SPRITE_LAYER_HEAD : type);
     const int frameIndex = this->frameIndex;
+    const int cellIndex = GetSlotLayer(g_session.IsSpecialMonsterJob(this->layerViews[type]) ? SPRITE_LAYER_HEAD : type);
     if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
     }
