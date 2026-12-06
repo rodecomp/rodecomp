@@ -384,8 +384,8 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->m_charSlotInfos[slot].robe = character->robe;
     const int action = character->deleteDate > 0 ? 0x10 : 0;
     this->m_charSlotInfos[slot].actionBase = action;
-    this->m_charSlotInfos[slot].action = action;
     this->m_charSlotInfos[slot].frame = 0;
+    this->m_charSlotInfos[slot].action = action;
 
     this->m_charSlotInfos[slot].actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(character->job, character->sex, character->bodyCostume, 0));
     this->m_charSlotInfos[slot].spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(character->job, character->sex, character->bodyCostume, 0));
