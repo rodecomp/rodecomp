@@ -8199,8 +8199,8 @@ bool CEffectPrim::OnProcess() {
       slot.vecBNow.x = g_sinTable[static_cast<int>(slot.height[0])];
       slot.vecBNow.z = g_sinTable[static_cast<int>(slot.height[2])];
       slot.vecBNow.y = g_sinTable[static_cast<int>(slot.height[4])];
-      slot.vecBNow.x = g_sinTable[static_cast<int>(slot.height[6])] * 15.0f + slot.vecBNow.x;
-      slot.vecBNow.z = g_cosTable[static_cast<int>(slot.height[6])] * 15.0f + slot.vecBNow.z;
+      slot.vecBNow.x = g_sinTable[static_cast<int>(slot.height[6])] * g_jupitelThunderStormHeightOffset + slot.vecBNow.x;
+      slot.vecBNow.z = g_cosTable[static_cast<int>(slot.height[6])] * g_jupitelThunderStormHeightOffset + slot.vecBNow.z;
       slot.vecBNow.y = slot.vecBNow.y + slot.height[7];
     } break;
     default: {
