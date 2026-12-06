@@ -207,7 +207,10 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
     ++writer->lineCount;
   }
 
-  ScopedTimerLock guard(&writer->lock);
+  TimerLock* lock = &writer->lock;
+  if (lock->initialized != 0) {
+    EnterCriticalSection(lock);
+  }
 
   va_list arguments;
   va_start(arguments, format);
@@ -230,6 +233,10 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
 
   DWORD written;
   WriteFile(writer->file, writer->buffer, length, &written, nullptr);
+
+  if (lock->initialized != 0) {
+    LeaveCriticalSection(lock);
+  }
   return true;
 }
 
