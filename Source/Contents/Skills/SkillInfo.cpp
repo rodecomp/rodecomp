@@ -3645,20 +3645,36 @@ static SkillActionRegistrar s_skillActionShcImpactCrater{SHC_IMPACT_CRATER, NewA
 // FUNCTION: fn_48306
 // GLOBAL: gl_25735
 static SkillActionRegistrar s_skillActionShcShadowExceed{SHC_SHADOW_EXCEED, NewAction<CSkillAction_SHC_SHADOW_EXCEED, CSkillAction>};
+// OFFSET: 0x00455670
+// FUNCTION: fn_48307
 // GLOBAL: gl_25736
 static SkillActionRegistrar s_skillActionShcShadowStab{SHC_SHADOW_STAB, NewAction<CSkillAction_SHC_SHADOW_STAB, CSkillAction>};
+// OFFSET: 0x00455C40
+// FUNCTION: fn_48308
 // GLOBAL: gl_25738
 static SkillActionRegistrar s_skillActionAbcAbyssFlame{ABC_ABYSS_FLAME, NewAction<CSkillAction_ABC_ABYSS_FLAME, CSkillAction>};
+// OFFSET: 0x00455CC0
+// FUNCTION: fn_48309
 // GLOBAL: gl_25739
 static SkillActionRegistrar s_skillActionAbcAbyssFlameAtk{ABC_ABYSS_FLAME_ATK, NewAction<CSkillAction_ABC_ABYSS_FLAME_ATK, CSkillAction>};
+// OFFSET: 0x00455D40
+// FUNCTION: fn_48310
 // GLOBAL: gl_25740
 static SkillActionRegistrar s_skillActionAbcChasingBreak{ABC_CHASING_BREAK, NewAction<CSkillAction_ABC_CHASING_BREAK, CSkillAction>};
+// OFFSET: 0x00455DC0
+// FUNCTION: fn_48311
 // GLOBAL: gl_25741
 static SkillActionRegistrar s_skillActionAbcChasingShot{ABC_CHASING_SHOT, NewAction<CSkillAction_ABC_CHASING_SHOT, CSkillAction>};
+// OFFSET: 0x00455E40
+// FUNCTION: fn_48312
 // GLOBAL: gl_25742
 static SkillActionRegistrar s_skillActionAbcHitAndSliding{ABC_HIT_AND_SLIDING, NewAction<CSkillAction_ABC_HIT_AND_SLIDING, CSkillAction>};
+// OFFSET: 0x00456410
+// FUNCTION: fn_48313
 // GLOBAL: gl_25743
 static SkillActionRegistrar s_skillActionEmPsychicStream{EM_PSYCHIC_STREAM, NewAction<CSkillAction_EM_PSYCHIC_STREAM, CSkillAction>};
+// OFFSET: 0x004569E0
+// FUNCTION: fn_48314
 // GLOBAL: gl_25744
 static SkillActionRegistrar s_skillActionIqBlazingFlameBlast{IQ_BLAZING_FLAME_BLAST, NewAction<CSkillAction_IQ_BLAZING_FLAME_BLAST, CSkillAction>};
 
@@ -3666,18 +3682,32 @@ static SkillActionRegistrar s_skillActionIqBlazingFlameBlast{IQ_BLAZING_FLAME_BL
 // FUNCTION: fn_45564
 static EfstActionRegistration s_efstActionRegistered1665(EFST_MYSTERY_POWDER, NewAction<CEfstAction_MYSTERY_POWDER, CEfstAction>);
 
+// OFFSET: 0x004575D0
+// FUNCTION: fn_48315
 // GLOBAL: gl_25745
 static SkillActionRegistrar s_skillActionBoDustExplosion{BO_DUST_EXPLOSION, NewAction<CSkillAction_BO_DUST_EXPLOSION, CSkillAction>};
+// OFFSET: 0x00457650
+// FUNCTION: fn_48316
 // GLOBAL: gl_25746
 static SkillActionRegistrar s_skillActionBoExplosivePowder{BO_EXPLOSIVE_POWDER, NewAction<CSkillAction_BO_EXPLOSIVE_POWDER, CSkillAction>};
+// OFFSET: 0x004576D0
+// FUNCTION: fn_48317
 // GLOBAL: gl_25747
 static SkillActionRegistrar s_skillActionBoMayhemicThorns{BO_MAYHEMIC_THORNS, NewAction<CSkillAction_BO_MAYHEMIC_THORNS, CSkillAction>};
+// OFFSET: 0x00457750
+// FUNCTION: fn_48318
 // GLOBAL: gl_25748
 static SkillActionRegistrar s_skillActionBoMysteryPowder{BO_MYSTERY_POWDER, NewAction<CSkillAction_BO_MYSTERY_POWDER, CSkillAction>};
+// OFFSET: 0x00457D20
+// FUNCTION: fn_48319
 // GLOBAL: gl_25749
 static EfstActionRegistrar s_efstActionChargingpierce{EFST_CHARGINGPIERCE, NewAction<CEfstAction_CHARGINGPIERCE, CEfstAction>};
+// OFFSET: 0x00457DA0
+// FUNCTION: fn_48320
 // GLOBAL: gl_25750
 static EfstActionRegistrar s_efstActionChargingpierceCount{EFST_CHARGINGPIERCE_COUNT, NewAction<CEfstAction_CHARGINGPIERCE_COUNT, CEfstAction>};
+// OFFSET: 0x00457E20
+// FUNCTION: fn_48321
 // GLOBAL: gl_25751
 static EfstActionRegistrar s_efstActionServantweapon{EFST_SERVANTWEAPON, NewAction<CEfstAction_SERVANTWEAPON, CEfstAction>};
 // GLOBAL: gl_25752
