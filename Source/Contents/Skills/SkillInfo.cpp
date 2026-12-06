@@ -2877,6 +2877,105 @@ public:
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
+// OFFSET: 0x007868D0
+// FUNCTION: fn_48322
+template <>
+CSkillAction* NewAction<CSkillAction_HN_DOUBLEBOWLINGBASH, CSkillAction>() {
+  return new CSkillAction_HN_DOUBLEBOWLINGBASH;
+}
+
+// OFFSET: 0x007868F0
+// FUNCTION: fn_48323
+template <>
+CSkillAction* NewAction<CSkillAction_HN_GROUND_GRAVITATION, CSkillAction>() {
+  return new CSkillAction_HN_GROUND_GRAVITATION;
+}
+
+// OFFSET: 0x00786910
+// FUNCTION: fn_48324
+template <>
+CSkillAction* NewAction<CSkillAction_HN_HELLS_DRIVE, CSkillAction>() {
+  return new CSkillAction_HN_HELLS_DRIVE;
+}
+
+// OFFSET: 0x00786930
+// FUNCTION: fn_48325
+template <>
+CSkillAction* NewAction<CSkillAction_HN_JACK_FROST_NOVA, CSkillAction>() {
+  return new CSkillAction_HN_JACK_FROST_NOVA;
+}
+
+// OFFSET: 0x00786950
+// FUNCTION: fn_48326
+template <>
+CSkillAction* NewAction<CSkillAction_HN_JUPITEL_THUNDER_STORM, CSkillAction>() {
+  return new CSkillAction_HN_JUPITEL_THUNDER_STORM;
+}
+
+// OFFSET: 0x00786970
+// FUNCTION: fn_48327
+template <>
+CSkillAction* NewAction<CSkillAction_HN_MEGA_SONIC_BLOW, CSkillAction>() {
+  return new CSkillAction_HN_MEGA_SONIC_BLOW;
+}
+
+// OFFSET: 0x00786990
+// FUNCTION: fn_48328
+template <>
+CSkillAction* NewAction<CSkillAction_HN_METEOR_STORM_BUSTER, CSkillAction>() {
+  return new CSkillAction_HN_METEOR_STORM_BUSTER;
+}
+
+// OFFSET: 0x007869B0
+// FUNCTION: fn_48329
+template <>
+CSkillAction* NewAction<CSkillAction_HN_NAPALM_VULCAN_STRIKE, CSkillAction>() {
+  return new CSkillAction_HN_NAPALM_VULCAN_STRIKE;
+}
+
+// OFFSET: 0x007869D0
+// FUNCTION: fn_48330
+template <>
+CSkillAction* NewAction<CSkillAction_HN_OVERCOMING_CRISIS, CSkillAction>() {
+  return new CSkillAction_HN_OVERCOMING_CRISIS;
+}
+
+// OFFSET: 0x007869F0
+// FUNCTION: fn_48331
+template <>
+CSkillAction* NewAction<CSkillAction_HN_RULEBREAK, CSkillAction>() {
+  return new CSkillAction_HN_RULEBREAK;
+}
+
+// OFFSET: 0x00786A10
+// FUNCTION: fn_48332
+template <>
+CSkillAction* NewAction<CSkillAction_HN_SHIELD_CHAIN_RUSH, CSkillAction>() {
+  return new CSkillAction_HN_SHIELD_CHAIN_RUSH;
+}
+
+// OFFSET: 0x00786A30
+// FUNCTION: fn_48333
+template <>
+CSkillAction* NewAction<CSkillAction_HN_SPIRAL_PIERCE_MAX, CSkillAction>() {
+  return new CSkillAction_HN_SPIRAL_PIERCE_MAX;
+}
+
+// OFFSET: 0x00786A50
+// FUNCTION: fn_48334
+template <>
+CSkillObjectAction* NewAction<CSkillObjectAction_HN_GROUND_GRAVITATION, CSkillObjectAction>() {
+  return new CSkillObjectAction_HN_GROUND_GRAVITATION;
+}
+
+// OFFSET: 0x00786A70
+// FUNCTION: fn_48335
+template <>
+CSkillObjectAction* NewAction<CSkillObjectAction_HN_JACK_FROST_NOVA, CSkillObjectAction>() {
+  return new CSkillObjectAction_HN_JACK_FROST_NOVA;
+}
+
+
 // OFFSET: 0x00782850
 // FUNCTION: fn_08515
 int CSkillAction_NPC_AIMED_SHOWER::GetSkillAttackMotion() {
