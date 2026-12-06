@@ -1855,10 +1855,7 @@ std::string UIWindow::FitVerticalDisplayText(int height, const char* text, int f
     const std::string label = DisplayItemTextTag(display);
     display = label;
   }
-  {
-    const std::string label = RemoveTextLinkInfo(display);
-    display = label;
-  }
+  display = RemoveTextLinkInfo(display);
 
   if (g_windowMgr.chatWnd) {
     display = g_windowMgr.chatWnd->ConvertChat(display);
