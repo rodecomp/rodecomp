@@ -272,6 +272,34 @@ annotation is removed from main. IDs remain reserved; unrelated symbols must not
 - Virtual calls, `this` in `ecx`: match the class layout first (headers).
 - Inlined helpers often explain "extra" code; look for small header functions.
 
+### Inlining differs: check the translation unit, not hints
+
+Under `/O2 /Ob2` MSVC decides inlining from the call graph of the whole translation unit: a
+function called from one place in the unit is usually inlined there, one called from several
+places often is not. When a call is inlined in the original but not in ours (or the reverse),
+the cause is almost always that our `.cpp` holds a different set of functions than the original
+unit did. Never reach for `[[msvc::forceinline_calls]]`, `#pragma inline_depth` and the like
+(they are banned); find the original unit split instead.
+
+1. Ask the compiler why. `/d2inlinelogfull:<decorated name>` prints every inlining decision for
+   that function, `(callgraph decision)` = inlined, `(rejected)` = not inlined; `/d2inlinelog`
+   prints all functions of the unit. Build the unit by hand with its flags from
+   `data/compile.json` (`.shapes[.units["<file>"]]`, `${SRC}` = repo root, `INCLUDE` from `.env`)
+   and add the switch, e.g.
+   `cl.exe <shape flags> /d2inlinelogfull:?LuaInsertPackage@CNeoPackageItemMgr@NEO_PACKAGEITEM@@SAHPAUlua_State@@@Z /Fo<tmp>.obj <file>.cpp`
+   (`td toolchain env` prints the toolchain root).
+2. Count the callee's callers in the original: scan the target's `.text` for `E8` calls to its
+   address and map each call site to its function and unit. Out-of-line calls tell you which
+   functions shared a unit with several callers; addresses give the original unit order.
+3. Move functions between units (or into a new unit) until the log gives the original decision,
+   then `td check` every affected unit. Submit unit moves as a maintenance batch.
+
+Examples: `CPaidPackageItemMgr` living in `NeoPackageItemMgr.cpp` made the
+`CNeoPackageItemMgr` constructor multi-caller there, so it was not inlined into
+`LuaInsertPackage`; `GroundGeometry::TerrainCellCorners` alone in `GroundSamples.cpp` was the
+only `C3dAttr::CellAt` caller, so CellAt got inlined, unlike in the original where it shares
+`GroundDecals.cpp` with the other callers.
+
 ## Ragnarok target
 
 Use only this workspace’s configured server and clank-together MCP. The project is rodecomp, version 2026-02-19. Preserve existing stable IDs and permitted OFFSET/STATIC provenance comments, except OFFSET annotations attached to inline-only functions. Missing original evidence is a blocker to a verdict, not permission to invent behavior. The source contains subsystem libraries, not a completed standalone game. Clank compiles individual units from data/compile.json; it does not run CTest during checks.
