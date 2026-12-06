@@ -4633,7 +4633,11 @@ void CPc::SetState(int state, int resetPosition) {
       this->render.isMotionFreezed = false;
     }
     const bool weaponAllowed = g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->weaponPair);
-    CGameActor::SetState(weaponAllowed ? ST_ATTACK2 : ST_ATTACK, resetPosition);
+    int attackState = ST_ATTACK;
+    if (weaponAllowed) {
+      attackState = ST_ATTACK2;
+    }
+    CGameActor::SetState(attackState, resetPosition);
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
