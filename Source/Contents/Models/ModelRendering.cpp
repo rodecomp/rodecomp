@@ -87,8 +87,8 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
   RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
   ModelFace* face = this->mesh->faces;
-  ModelFace* const faceEnd = face + this->mesh->faceCount;
   ModelFaceState* state = !this->faceState.empty() ? &this->faceState[0] : nullptr;
+  ModelFace* const faceEnd = face + this->mesh->faceCount;
 
   while (face != faceEnd) {
     RenderVertex* output = vertices;
