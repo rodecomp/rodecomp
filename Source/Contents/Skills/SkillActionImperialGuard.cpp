@@ -946,18 +946,32 @@ EfstActionMessage CEfstAction_IG_GUARD_STANCE::GetEfstEndMessage() {
   return {LookupMessage(MSI_IG_GUARD_STANCE_OFF), 0xFF};
 }
 
+// OFFSET: 0x0045A460
+// FUNCTION: fn_47870
 // GLOBAL: gl_25794
 static EfstActionRegistrar s_efstActionIgAttackStance{EFST_ATTACK_STANCE, NewAction<CEfstAction_IG_ATTACK_STANCE, CEfstAction>};
+// OFFSET: 0x0045A4E0
+// FUNCTION: fn_47871
 // GLOBAL: gl_25795
 static EfstActionRegistrar s_efstActionIgGrandJudgement{EFST_SPEAR_SCAR, NewAction<CEfstAction_IG_GRAND_JUDGEMENT, CEfstAction>};
+// OFFSET: 0x0045A560
+// FUNCTION: fn_47872
 // GLOBAL: gl_25796
 static EfstActionRegistrar s_efstActionIgGuardianShield{EFST_GUARDIAN_S, NewAction<CEfstAction_IG_GUARDIAN_SHIELD, CEfstAction>};
+// OFFSET: 0x0045A5E0
+// FUNCTION: fn_47873
 // GLOBAL: gl_25797
 static EfstActionRegistrar s_efstActionIgGuardStance{EFST_GUARD_STANCE, NewAction<CEfstAction_IG_GUARD_STANCE, CEfstAction>};
+// OFFSET: 0x0045A660
+// FUNCTION: fn_47874
 // GLOBAL: gl_25798
 static EfstActionRegistrar s_efstActionIgHolyShield{EFST_HOLY_S, NewAction<CEfstAction_IG_HOLY_SHIELD, CEfstAction>};
+// OFFSET: 0x0045A6E0
+// FUNCTION: fn_47875
 // GLOBAL: gl_25799
 static EfstActionRegistrar s_efstActionIgUltimateSacrifice{EFST_ULTIMATE_S, NewAction<CEfstAction_IG_ULTIMATE_SACRIFICE, CEfstAction>};
+// OFFSET: 0x0045A760
+// FUNCTION: fn_47876
 // GLOBAL: gl_25800
 static EfstActionRegistrar s_efstActionReboundS{EFST_REBOUND_S, NewAction<CEfstAction_REBOUND_S, CEfstAction>};
 
@@ -972,22 +986,40 @@ struct SkillObjectActionRegistration {
 // FUNCTION: fn_45565
 static SkillObjectActionRegistration s_skillObjectActionRegistered275(275, NewAction<CSkillObjectAction_IG_CROSS_RAIN, CSkillObjectAction>);
 
+// OFFSET: 0x0045A8B0
+// FUNCTION: fn_47877
 // GLOBAL: gl_25801
 static SkillActionRegistrar s_skillActionIgAttackStance{IG_ATTACK_STANCE, NewAction<CSkillAction_IG_ATTACK_STANCE, CSkillAction>};
+// OFFSET: 0x0045A930
+// FUNCTION: fn_47878
 // GLOBAL: gl_25802
 static SkillActionRegistrar s_skillActionIgCrossRain{IG_CROSS_RAIN, NewAction<CSkillAction_IG_CROSS_RAIN, CSkillAction>};
+// OFFSET: 0x0045A9B0
+// FUNCTION: fn_47879
 // GLOBAL: gl_25803
 static SkillActionRegistrar s_skillActionIgGrandJudgement{IG_GRAND_JUDGEMENT, NewAction<CSkillAction_IG_GRAND_JUDGEMENT, CSkillAction>};
+// OFFSET: 0x0045AA30
+// FUNCTION: fn_47880
 // GLOBAL: gl_25804
 static SkillActionRegistrar s_skillActionIgGuardianShield{IG_GUARDIAN_SHIELD, NewAction<CSkillAction_IG_GUARDIAN_SHIELD, CSkillAction>};
+// OFFSET: 0x0045AAB0
+// FUNCTION: fn_47881
 // GLOBAL: gl_25805
 static SkillActionRegistrar s_skillActionIgGuardStance{IG_GUARD_STANCE, NewAction<CSkillAction_IG_GUARD_STANCE, CSkillAction>};
+// OFFSET: 0x0045AB30
+// FUNCTION: fn_47882
 // GLOBAL: gl_25806
 static SkillActionRegistrar s_skillActionIgHolyShield{IG_HOLY_SHIELD, NewAction<CSkillAction_IG_HOLY_SHIELD, CSkillAction>};
+// OFFSET: 0x0045ABB0
+// FUNCTION: fn_47883
 // GLOBAL: gl_25807
 static SkillActionRegistrar s_skillActionIgImperialCross{IG_IMPERIAL_CROSS, NewAction<CSkillAction_IG_IMPERIAL_CROSS, CSkillAction>};
+// OFFSET: 0x0045AC30
+// FUNCTION: fn_47884
 // GLOBAL: gl_25808
 static SkillActionRegistrar s_skillActionIgImperialPressure{IG_IMPERIAL_PRESSURE, NewAction<CSkillAction_IG_IMPERIAL_PRESSURE, CSkillAction>};
+// OFFSET: 0x0045ACB0
+// FUNCTION: fn_47885
 // GLOBAL: gl_25809
 static SkillActionRegistrar s_skillActionIgJudgementCross{IG_JUDGEMENT_CROSS, NewAction<CSkillAction_IG_JUDGEMENT_CROSS, CSkillAction>};
 // GLOBAL: gl_25810
