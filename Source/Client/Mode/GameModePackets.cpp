@@ -14848,11 +14848,7 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
       }
     }
   } else {
-    const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job) &&
-        packet->objectType != NPC_MERSOL_TYPE) {
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job) && packet->objectType != NPC_MERSOL_TYPE) {
       actor = new CPc;
     } else {
       if (g_session.IsHomunAid(packet->aid)) {
@@ -14970,11 +14966,7 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
       }
     }
   } else {
-    const short job = packet->job;
-    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && (JT_MON_BEGIN >= job || JT_MONSTER_LAST <= job) &&
-        static_cast<unsigned short>(job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job) &&
-        packet->objectType != NPC_MERSOL_TYPE) {
+    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job) && packet->objectType != NPC_MERSOL_TYPE) {
       actor = new CPc;
     } else {
       if (g_session.IsHomunAid(packet->aid)) {
