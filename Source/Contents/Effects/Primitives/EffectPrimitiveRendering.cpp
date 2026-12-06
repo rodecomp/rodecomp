@@ -674,8 +674,8 @@ void CEffectPrim::Render(int argument) {
         corners[1].z = -200.0f;
         corners[2].x = 200.0f;
         corners[2].y = -10.0f;
-        corners[2].z = 200.0f;
         corners[3].x = -200.0f;
+        corners[2].z = 200.0f;
         corners[3].y = -10.0f;
         corners[3].z = 200.0f;
         this->Tei_TowardScreen(corners[0], corners[1], corners[2], corners[3], slot.alphaT, this->state.slots[1].alphaT);
