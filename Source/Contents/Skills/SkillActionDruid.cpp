@@ -1174,26 +1174,48 @@ void CEfstAction_WERERAPTOR::OnEfstBegin(int efstId, int value, int argument3, i
   }
 }
 
+// OFFSET: 0x0041EB40
+// FUNCTION: fn_47798
 // GLOBAL: gl_25684
 static EfstActionRegistrar s_efstActionBloodHowling{EFST_BLOOD_HOWLING, NewAction<CEfstAction_BLOOD_HOWLING, CEfstAction>};
+// OFFSET: 0x0041EBC0
+// FUNCTION: fn_47799
 // GLOBAL: gl_25685
 static EfstActionRegistrar s_efstActionEnrageRaptor{EFST_ENRAGE_RAPTOR, NewAction<CEfstAction_ENRAGE_RAPTOR, CEfstAction>};
+// OFFSET: 0x0041EC40
+// FUNCTION: fn_47800
 // GLOBAL: gl_25686
 static EfstActionRegistrar s_efstActionEnrageWolf{EFST_ENRAGE_WOLF, NewAction<CEfstAction_ENRAGE_WOLF, CEfstAction>};
+// OFFSET: 0x0041ECC0
+// FUNCTION: fn_47801
 // GLOBAL: gl_25687
 static EfstActionRegistrar s_efstActionGroundGrow{EFST_GROUND_GROW, NewAction<CEfstAction_GROUND_GROW, CEfstAction>};
+// OFFSET: 0x0041ED40
+// FUNCTION: fn_47802
 // GLOBAL: gl_25688
 static EfstActionRegistrar s_efstActionNatureProtection{EFST_NATURE_PROTECTION, NewAction<CEfstAction_NATURE_PROTECTION, CEfstAction>};
+// OFFSET: 0x0041EDC0
+// FUNCTION: fn_47803
 // GLOBAL: gl_25689
 static EfstActionRegistrar s_efstActionNatureShield{EFST_NATURE_SHIELD, NewAction<CEfstAction_NATURE_SHIELD, CEfstAction>};
+// OFFSET: 0x0041EE40
+// FUNCTION: fn_47804
 // GLOBAL: gl_25690
 static EfstActionRegistrar s_efstActionPreening{EFST_PREENING, NewAction<CEfstAction_PREENING, CEfstAction>};
+// OFFSET: 0x0041EEC0
+// FUNCTION: fn_47805
 // GLOBAL: gl_25691
 static EfstActionRegistrar s_efstActionThunderingRod{EFST_THUNDERING_ROD, NewAction<CEfstAction_THUNDERING_ROD, CEfstAction>};
+// OFFSET: 0x0041EF40
+// FUNCTION: fn_47806
 // GLOBAL: gl_25692
 static EfstActionRegistrar s_efstActionThunderingRodMax{EFST_THUNDERING_ROD_MAX, NewAction<CEfstAction_THUNDERING_ROD_MAX, CEfstAction>};
+// OFFSET: 0x0041EFC0
+// FUNCTION: fn_47807
 // GLOBAL: gl_25693
 static EfstActionRegistrar s_efstActionTruthOfEarth{EFST_TRUTH_OF_EARTH, NewAction<CEfstAction_TRUTH_OF_EARTH, CEfstAction>};
+// OFFSET: 0x0041F040
+// FUNCTION: fn_47808
 // GLOBAL: gl_25694
 static EfstActionRegistrar s_efstActionTruthOfIce{EFST_TRUTH_OF_ICE, NewAction<CEfstAction_TRUTH_OF_ICE, CEfstAction>};
 // GLOBAL: gl_25695
