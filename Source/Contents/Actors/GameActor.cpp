@@ -121,7 +121,6 @@ void CGameActor::RegisterPos() {
 
 // OFFSET: 0x00CB0FD0
 // FUNCTION: fn_21097
-#pragma auto_inline(off)
 bool CGameActor::ProcessState() {
   if (static_cast<std::uint32_t>(this->freezeEndTick) > 0 && timeGetTime() > static_cast<std::uint32_t>(this->freezeEndTick)) {
     this->render.isMotionFreezed = false;
@@ -413,7 +412,6 @@ bool CGameActor::ProcessState() {
   }
   return true;
 }
-#pragma auto_inline(on)
 
 // OFFSET: 0x00CA82E0
 // FUNCTION: fn_20987
