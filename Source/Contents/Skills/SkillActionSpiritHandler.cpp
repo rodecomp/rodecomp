@@ -137,6 +137,133 @@ public:
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
+// OFFSET: 0x007A1E90
+// FUNCTION: fn_48174
+template <>
+CEfstAction* NewAction<CEfstAction_HOGOGONG, CEfstAction>() {
+  return new CEfstAction_HOGOGONG;
+}
+
+// OFFSET: 0x007A1EB0
+// FUNCTION: fn_48175
+template <>
+CEfstAction* NewAction<CEfstAction_MARINE_FESTIVAL, CEfstAction>() {
+  return new CEfstAction_MARINE_FESTIVAL;
+}
+
+// OFFSET: 0x007A1ED0
+// FUNCTION: fn_48176
+template <>
+CEfstAction* NewAction<CEfstAction_SANDY_FESTIVAL, CEfstAction>() {
+  return new CEfstAction_SANDY_FESTIVAL;
+}
+
+// OFFSET: 0x007A1EF0
+// FUNCTION: fn_48177
+template <>
+CEfstAction* NewAction<CEfstAction_TEMPORARY_COMMUNION, CEfstAction>() {
+  return new CEfstAction_TEMPORARY_COMMUNION;
+}
+
+// OFFSET: 0x007A1F10
+// FUNCTION: fn_48178
+template <>
+CSkillAction* NewAction<CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES, CSkillAction>() {
+  return new CSkillAction_SH_BLESSING_OF_MYSTICAL_CREATURES;
+}
+
+// OFFSET: 0x007A1F30
+// FUNCTION: fn_48179
+template <>
+CSkillAction* NewAction<CSkillAction_SH_CHUL_HO_BATTERING, CSkillAction>() {
+  return new CSkillAction_SH_CHUL_HO_BATTERING;
+}
+
+// OFFSET: 0x007A1F50
+// FUNCTION: fn_48181
+template <>
+CSkillAction* NewAction<CSkillAction_SH_CHUL_HO_SONIC_CLAW, CSkillAction>() {
+  return new CSkillAction_SH_CHUL_HO_SONIC_CLAW;
+}
+
+// OFFSET: 0x007A1F70
+// FUNCTION: fn_48182
+template <>
+CSkillAction* NewAction<CSkillAction_SH_COLORS_OF_HYUN_ROK, CSkillAction>() {
+  return new CSkillAction_SH_COLORS_OF_HYUN_ROK;
+}
+
+// OFFSET: 0x007A1F90
+// FUNCTION: fn_48183
+template <>
+CSkillAction* NewAction<CSkillAction_SH_HOGOGONG_STRIKE, CSkillAction>() {
+  return new CSkillAction_SH_HOGOGONG_STRIKE;
+}
+
+// OFFSET: 0x007A1FB0
+// FUNCTION: fn_48184
+template <>
+CSkillAction* NewAction<CSkillAction_SH_HOWLING_OF_CHUL_HO, CSkillAction>() {
+  return new CSkillAction_SH_HOWLING_OF_CHUL_HO;
+}
+
+// OFFSET: 0x007A1FD0
+// FUNCTION: fn_48185
+template <>
+CSkillAction* NewAction<CSkillAction_SH_HYUN_ROKS_BREEZE, CSkillAction>() {
+  return new CSkillAction_SH_HYUN_ROKS_BREEZE;
+}
+
+// OFFSET: 0x007A1FF0
+// FUNCTION: fn_48186
+template <>
+CSkillAction* NewAction<CSkillAction_SH_HYUN_ROK_CANNON, CSkillAction>() {
+  return new CSkillAction_SH_HYUN_ROK_CANNON;
+}
+
+// OFFSET: 0x007A2010
+// FUNCTION: fn_48187
+template <>
+CSkillAction* NewAction<CSkillAction_SH_HYUN_ROK_SPIRIT_POWER, CSkillAction>() {
+  return new CSkillAction_SH_HYUN_ROK_SPIRIT_POWER;
+}
+
+// OFFSET: 0x007A2030
+// FUNCTION: fn_48188
+template <>
+CSkillAction* NewAction<CSkillAction_SH_KI_SUL_RAMPAGE, CSkillAction>() {
+  return new CSkillAction_SH_KI_SUL_RAMPAGE;
+}
+
+// OFFSET: 0x007A2050
+// FUNCTION: fn_48189
+template <>
+CSkillAction* NewAction<CSkillAction_SH_KI_SUL_WATER_SPRAYING, CSkillAction>() {
+  return new CSkillAction_SH_KI_SUL_WATER_SPRAYING;
+}
+
+// OFFSET: 0x007A2070
+// FUNCTION: fn_48191
+template <>
+CSkillAction* NewAction<CSkillAction_SH_MARINE_FESTIVAL_OF_KI_SUL, CSkillAction>() {
+  return new CSkillAction_SH_MARINE_FESTIVAL_OF_KI_SUL;
+}
+
+// OFFSET: 0x007A2090
+// FUNCTION: fn_48192
+template <>
+CSkillAction* NewAction<CSkillAction_SH_SANDY_FESTIVAL_OF_KI_SUL, CSkillAction>() {
+  return new CSkillAction_SH_SANDY_FESTIVAL_OF_KI_SUL;
+}
+
+// OFFSET: 0x007A20B0
+// FUNCTION: fn_48193
+template <>
+CSkillAction* NewAction<CSkillAction_SH_TEMPORARY_COMMUNION, CSkillAction>() {
+  return new CSkillAction_SH_TEMPORARY_COMMUNION;
+}
+
+
 // OFFSET: 0x0079EB70
 // FUNCTION: fn_08931
 int CSkillAction_SH_CHUL_HO_SONIC_CLAW::GetSkillAttackMotion() {
@@ -588,6 +715,8 @@ void CSkillAction_SH_HYUN_ROK_SPIRIT_POWER::OnSkillDamage(CGameActor* source, CG
   }
 }
 
+// OFFSET: 0x004614C0
+// FUNCTION: fn_48160
 // GLOBAL: gl_25915
 static EfstActionRegistrar s_efstActionHogogong{EFST_HOGOGONG, NewAction<CEfstAction_HOGOGONG, CEfstAction>};
 // OFFSET: 0x00461540
