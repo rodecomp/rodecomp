@@ -15921,8 +15921,8 @@ void CRagEffect::TexturedMagicRing(char type) {
 // FUNCTION: fn_20137
 void CRagEffect::TexturedRisingRing(const char* name) {
   const RenderObjectState& parent = this->state.parent->render;
-  this->render.position.y = parent.position.y;
   this->render.position.x = parent.position.x;
+  this->render.position.y = parent.position.y;
   this->render.position.z = parent.position.z;
 
   if (this->state.stateCnt == 1) {
