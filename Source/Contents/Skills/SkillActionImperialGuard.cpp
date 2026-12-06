@@ -1038,5 +1038,7 @@ static SkillActionRegistrar s_skillActionIgReboundShield{IG_REBOUND_SHIELD, NewA
 // FUNCTION: fn_47905
 // GLOBAL: gl_25813
 static SkillActionRegistrar s_skillActionIgShieldShooting{IG_SHIELD_SHOOTING, NewAction<CSkillAction_IG_SHIELD_SHOOTING, CSkillAction>};
+// OFFSET: 0x0045AF30
+// FUNCTION: fn_47910
 // GLOBAL: gl_25814
 static SkillActionRegistrar s_skillActionIgUltimateSacrifice{IG_ULTIMATE_SACRIFICE, NewAction<CSkillAction_IG_ULTIMATE_SACRIFICE, CSkillAction>};
