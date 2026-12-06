@@ -712,38 +712,72 @@ void CSkillAction_SKE_STAR_CANNON::OnSkillCast(int level, CGameActor* source) {
   }
 }
 
+// OFFSET: 0x0045F2D0
+// FUNCTION: fn_48070
 // GLOBAL: gl_25870
 static EfstActionRegistrar s_efstActionDawnMoon{EFST_DAWN_MOON, NewAction<CEfstAction_DAWN_MOON, CEfstAction>};
+// OFFSET: 0x0045F350
+// FUNCTION: fn_48071
 // GLOBAL: gl_25871
 static EfstActionRegistrar s_efstActionMidnightMoon{EFST_MIDNIGHT_MOON, NewAction<CEfstAction_MIDNIGHT_MOON, CEfstAction>};
+// OFFSET: 0x0045F3D0
+// FUNCTION: fn_48072
 // GLOBAL: gl_25872
 static EfstActionRegistrar s_efstActionNoonSun{EFST_NOON_SUN, NewAction<CEfstAction_NOON_SUN, CEfstAction>};
+// OFFSET: 0x0045F450
+// FUNCTION: fn_48073
 // GLOBAL: gl_25873
 static EfstActionRegistrar s_efstActionRisingMoon{EFST_RISING_MOON, NewAction<CEfstAction_RISING_MOON, CEfstAction>};
+// OFFSET: 0x0045F4D0
+// FUNCTION: fn_48074
 // GLOBAL: gl_25874
 static EfstActionRegistrar s_efstActionRisingSun{EFST_RISING_SUN, NewAction<CEfstAction_RISING_SUN, CEfstAction>};
+// OFFSET: 0x0045F550
+// FUNCTION: fn_48075
 // GLOBAL: gl_25875
 static EfstActionRegistrar s_efstActionSkyEnchant{EFST_SKY_ENCHANT, NewAction<CEfstAction_SKY_ENCHANT, CEfstAction>};
+// OFFSET: 0x0045F5D0
+// FUNCTION: fn_48076
 // GLOBAL: gl_25876
 static EfstActionRegistrar s_efstActionStarBurst{EFST_STAR_BURST, NewAction<CEfstAction_STAR_BURST, CEfstAction>};
+// OFFSET: 0x0045F650
+// FUNCTION: fn_48077
 // GLOBAL: gl_25877
 static EfstActionRegistrar s_efstActionSunsetSun{EFST_SUNSET_SUN, NewAction<CEfstAction_SUNSET_SUN, CEfstAction>};
+// OFFSET: 0x0045F6D0
+// FUNCTION: fn_48078
 // GLOBAL: gl_25878
 static CSkillObjectActionRegistration s_skillObjectAction287(287, NewAction<CSkillObjectAction_SKE_STAR_CANNON, CSkillObjectAction>);
+// OFFSET: 0x0045F750
+// FUNCTION: fn_48079
 // GLOBAL: gl_25879
 static CSkillObjectActionRegistration s_skillObjectAction286(286, NewAction<CSkillObjectAction_SKE_TWINKLING_GALAXY, CSkillObjectAction>);
+// OFFSET: 0x0045F7D0
+// FUNCTION: fn_48080
 // GLOBAL: gl_25880
 static SkillActionRegistrar s_skillActionSkeAllInTheSky{SKE_ALL_IN_THE_SKY, NewAction<CSkillAction_SKE_ALL_IN_THE_SKY, CSkillAction>};
+// OFFSET: 0x0045F850
+// FUNCTION: fn_48081
 // GLOBAL: gl_25881
 static SkillActionRegistrar s_skillActionSkeDawnBreak{SKE_DAWN_BREAK, NewAction<CSkillAction_SKE_DAWN_BREAK, CSkillAction>};
+// OFFSET: 0x0045F8D0
+// FUNCTION: fn_48082
 // GLOBAL: gl_25882
 static SkillActionRegistrar s_skillActionSkeEnchantingSky{SKE_ENCHANTING_SKY, NewAction<CSkillAction_SKE_ENCHANTING_SKY, CSkillAction>};
+// OFFSET: 0x0045F950
+// FUNCTION: fn_48083
 // GLOBAL: gl_25883
 static SkillActionRegistrar s_skillActionSkeMidnightKick{SKE_MIDNIGHT_KICK, NewAction<CSkillAction_SKE_MIDNIGHT_KICK, CSkillAction>};
+// OFFSET: 0x0045F9D0
+// FUNCTION: fn_48084
 // GLOBAL: gl_25884
 static SkillActionRegistrar s_skillActionSkeNoonBlast{SKE_NOON_BLAST, NewAction<CSkillAction_SKE_NOON_BLAST, CSkillAction>};
+// OFFSET: 0x0045FA50
+// FUNCTION: fn_48085
 // GLOBAL: gl_25885
 static SkillActionRegistrar s_skillActionSkeRisingMoon{SKE_RISING_MOON, NewAction<CSkillAction_SKE_RISING_MOON, CSkillAction>};
+// OFFSET: 0x0045FAD0
+// FUNCTION: fn_48086
 // GLOBAL: gl_25886
 static SkillActionRegistrar s_skillActionSkeRisingSun{SKE_RISING_SUN, NewAction<CSkillAction_SKE_RISING_SUN, CSkillAction>};
 // GLOBAL: gl_25887

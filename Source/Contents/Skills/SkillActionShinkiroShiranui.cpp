@@ -1059,7 +1059,11 @@ static SkillActionRegistrar s_skillActionSsReiketsuhou{SS_REIKETSUHOU, NewAction
 // FUNCTION: fn_48044
 // GLOBAL: gl_25867
 static SkillActionRegistrar s_skillActionSsSekienhou{SS_SEKIENHOU, NewAction<CSkillAction_SS_SEKIENHOU, CSkillAction>};
+// OFFSET: 0x0045EBB0
+// FUNCTION: fn_48066
 // GLOBAL: gl_25868
 static SkillActionRegistrar s_skillActionSsShinkirou{SS_SHINKIROU, NewAction<CSkillAction_SS_SHINKIROU, CSkillAction>};
+// OFFSET: 0x0045EC30
+// FUNCTION: fn_48067
 // GLOBAL: gl_25869
 static SkillActionRegistrar s_skillActionSsTokedasu{SS_TOKEDASU, NewAction<CSkillAction_SS_TOKEDASU, CSkillAction>};
