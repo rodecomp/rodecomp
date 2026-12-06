@@ -112,7 +112,7 @@ std::size_t CActorNameCardHolder::Load(const std::vector<unsigned char>& input) 
       offset += length;
     }
 
-    std::memcpy(&length, input.data() + offset, sizeof(length));
+    std::memcpy(&length, &*(input.begin() + offset), sizeof(length));
     offset += 4;
     if (length > 0) {
       this->cards[id].guildName.assign(reinterpret_cast<const char*>(&input[offset]), length);
