@@ -1815,28 +1815,52 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   }
 }
 
+// OFFSET: 0x0040CBD0
+// FUNCTION: fn_47714
 // GLOBAL: gl_25618
 static EfstActionRegistrar s_efstActionAlphaPhase{EFST_ALPHA_PHASE, NewAction<CEfstAction_ALPHA_PHASE, CEfstAction>};
+// OFFSET: 0x0040CC50
+// FUNCTION: fn_47715
 // GLOBAL: gl_25619
 static EfstActionRegistrar s_efstActionAtApexPhase{EFST_APEX_PHASE, NewAction<CEfstAction_AT_APEX_PHASE, CEfstAction>};
+// OFFSET: 0x0040CCD0
+// FUNCTION: fn_47716
 // GLOBAL: gl_25620
 static EfstActionRegistrar s_efstActionFlipFlap{EFST_FLIP_FLAP, NewAction<CEfstAction_FLIP_FLAP, CEfstAction>};
+// OFFSET: 0x0040CD50
+// FUNCTION: fn_47717
 // GLOBAL: gl_25621
 static EfstActionRegistrar s_efstActionFlipFlapTarget{EFST_FLIP_FLAP_TARGET, NewAction<CEfstAction_FLIP_FLAP_TARGET, CEfstAction>};
+// OFFSET: 0x0040CDD0
+// FUNCTION: fn_47718
 // GLOBAL: gl_25622
 static EfstActionRegistrar s_efstActionFuriosStorm{EFST_TASK_FURIOS_STORM, NewAction<CEfstAction_FURIOS_STORM, CEfstAction>};
+// OFFSET: 0x0040CE50
+// FUNCTION: fn_47719
 // GLOBAL: gl_25623
 static EfstActionRegistrar s_efstActionInsane2{EFST_INSANE2, NewAction<CEfstAction_INSANE2, CEfstAction>};
+// OFFSET: 0x0040CED0
+// FUNCTION: fn_47720
 // GLOBAL: gl_25624
 static EfstActionRegistrar s_efstActionInsane3{EFST_INSANE3, NewAction<CEfstAction_INSANE3, CEfstAction>};
+// OFFSET: 0x0040CF50
+// FUNCTION: fn_47721
 // GLOBAL: gl_25625
 static EfstActionRegistrar s_efstActionInsane{EFST_INSANE, NewAction<CEfstAction_INSANE, CEfstAction>};
+// OFFSET: 0x0040CFD0
+// FUNCTION: fn_47722
 // GLOBAL: gl_25626
 static EfstActionRegistrar s_efstActionNatureHarmony{EFST_NATURE_HARMONY, NewAction<CEfstAction_NATURE_HARMONY, CEfstAction>};
+// OFFSET: 0x0040D050
+// FUNCTION: fn_47723
 // GLOBAL: gl_25627
 static EfstActionRegistrar s_efstActionPulseOfMadness{EFST_PULSE_OF_MADNESS, NewAction<CEfstAction_PULSE_OF_MADNESS, CEfstAction>};
+// OFFSET: 0x0040D0D0
+// FUNCTION: fn_47724
 // GLOBAL: gl_25628
 static EfstActionRegistrar s_efstActionSolidStomp{EFST_SOLID_STOMP, NewAction<CEfstAction_SOLID_STOMP, CEfstAction>};
+// OFFSET: 0x0040D150
+// FUNCTION: fn_47725
 // GLOBAL: gl_25629
 static EfstActionRegistrar s_efstActionZephyrLink{EFST_ZEPHYR_LINK, NewAction<CEfstAction_ZEPHYR_LINK, CEfstAction>};
 
@@ -1858,63 +1882,123 @@ CSkillObjectAction* NewAction<CSkillObjectAction_AT_GLACIER_MONOLITH, CSkillObje
 // FUNCTION: fn_45560
 static SkillObjectActionRegistration s_skillObjectActionRegistered314(314, NewAction<CSkillObjectAction_AT_GLACIER_MONOLITH, CSkillObjectAction>);
 
+// OFFSET: 0x0040D2A0
+// FUNCTION: fn_47726
 // GLOBAL: gl_25630
 static SkillActionRegistrar s_skillActionAtAeroSync{AT_AERO_SYNC, NewAction<CSkillAction_AT_AERO_SYNC, CSkillAction>};
+// OFFSET: 0x0040D320
+// FUNCTION: fn_47727
 // GLOBAL: gl_25631
 static SkillActionRegistrar s_skillActionAtAlphaClaw{AT_ALPHA_CLAW, NewAction<CSkillAction_AT_ALPHA_CLAW, CSkillAction>};
+// OFFSET: 0x0040D3A0
+// FUNCTION: fn_47728
 // GLOBAL: gl_25632
 static SkillActionRegistrar s_skillActionAtAlphaPhase{AT_ALPHA_PHASE, NewAction<CSkillAction_AT_ALPHA_PHASE, CSkillAction>};
+// OFFSET: 0x0040D420
+// FUNCTION: fn_47729
 // GLOBAL: gl_25633
 static SkillActionRegistrar s_skillActionAtApexPhase{AT_APEX_PHASE, NewAction<CSkillAction_AT_APEX_PHASE, CSkillAction>};
+// OFFSET: 0x0040D4A0
+// FUNCTION: fn_47730
 // GLOBAL: gl_25634
 static SkillActionRegistrar s_skillActionAtChillingBlast{AT_CHILLING_BLAST, NewAction<CSkillAction_AT_CHILLING_BLAST, CSkillAction>};
+// OFFSET: 0x0040D520
+// FUNCTION: fn_47731
 // GLOBAL: gl_25635
 static SkillActionRegistrar s_skillActionAtFeralClaw{AT_FERAL_CLAW, NewAction<CSkillAction_AT_FERAL_CLAW, CSkillAction>};
+// OFFSET: 0x0040D5A0
+// FUNCTION: fn_47732
 // GLOBAL: gl_25636
 static SkillActionRegistrar s_skillActionAtFlipFlap{AT_FLIP_FLAP, NewAction<CSkillAction_AT_FLIP_FLAP, CSkillAction>};
+// OFFSET: 0x0040D620
+// FUNCTION: fn_47733
 // GLOBAL: gl_25637
 static SkillActionRegistrar s_skillActionAtFrenzyFang{AT_FRENZY_FANG, NewAction<CSkillAction_AT_FRENZY_FANG, CSkillAction>};
+// OFFSET: 0x0040D6A0
+// FUNCTION: fn_47734
 // GLOBAL: gl_25638
 static SkillActionRegistrar s_skillActionAtFuriosStorm{AT_FURIOS_STORM, NewAction<CSkillAction_AT_FURIOS_STORM, CSkillAction>};
+// OFFSET: 0x0040D720
+// FUNCTION: fn_47735
 // GLOBAL: gl_25639
 static SkillActionRegistrar s_skillActionAtGlacierMonolith{AT_GLACIER_MONOLITH, NewAction<CSkillAction_AT_GLACIER_MONOLITH, CSkillAction>};
+// OFFSET: 0x0040D7A0
+// FUNCTION: fn_47736
 // GLOBAL: gl_25640
 static SkillActionRegistrar s_skillActionAtGlacierNova{AT_GLACIER_NOVA, NewAction<CSkillAction_AT_GLACIER_NOVA, CSkillAction>};
+// OFFSET: 0x0040D820
+// FUNCTION: fn_47737
 // GLOBAL: gl_25641
 static SkillActionRegistrar s_skillActionAtGlacierShard{AT_GLACIER_SHARD, NewAction<CSkillAction_AT_GLACIER_SHARD, CSkillAction>};
+// OFFSET: 0x0040D8A0
+// FUNCTION: fn_47738
 // GLOBAL: gl_25642
 static SkillActionRegistrar s_skillActionAtGlacierStomp{AT_GLACIER_STOMP, NewAction<CSkillAction_AT_GLACIER_STOMP, CSkillAction>};
+// OFFSET: 0x0040D920
+// FUNCTION: fn_47739
 // GLOBAL: gl_25643
 static SkillActionRegistrar s_skillActionAtGravityHole{AT_GRAVITY_HOLE, NewAction<CSkillAction_AT_GRAVITY_HOLE, CSkillAction>};
+// OFFSET: 0x0040D9A0
+// FUNCTION: fn_47740
 // GLOBAL: gl_25644
 static SkillActionRegistrar s_skillActionAtNatureHarmony{AT_NATURE_HARMONY, NewAction<CSkillAction_AT_NATURE_HARMONY, CSkillAction>};
+// OFFSET: 0x0040DA20
+// FUNCTION: fn_47741
 // GLOBAL: gl_25645
 static SkillActionRegistrar s_skillActionAtPinionShot{AT_PINION_SHOT, NewAction<CSkillAction_AT_PINION_SHOT, CSkillAction>};
+// OFFSET: 0x0040DAA0
+// FUNCTION: fn_47742
 // GLOBAL: gl_25646
 static SkillActionRegistrar s_skillActionAtPrimalClaw{AT_PRIMAL_CLAW, NewAction<CSkillAction_AT_PRIMAL_CLAW, CSkillAction>};
+// OFFSET: 0x0040DB20
+// FUNCTION: fn_47743
 // GLOBAL: gl_25647
 static SkillActionRegistrar s_skillActionAtPulseOfMadness{AT_PULSE_OF_MADNESS, NewAction<CSkillAction_AT_PULSE_OF_MADNESS, CSkillAction>};
+// OFFSET: 0x0040DBA0
+// FUNCTION: fn_47744
 // GLOBAL: gl_25648
 static SkillActionRegistrar s_skillActionAtQuillSpear{AT_QUILL_SPEAR, NewAction<CSkillAction_AT_QUILL_SPEAR, CSkillAction>};
+// OFFSET: 0x0040DC20
+// FUNCTION: fn_47745
 // GLOBAL: gl_25649
 static SkillActionRegistrar s_skillActionAtQuillSpearS{AT_QUILL_SPEAR_S, NewAction<CSkillAction_AT_QUILL_SPEAR_S, CSkillAction>};
+// OFFSET: 0x0040DCA0
+// FUNCTION: fn_47746
 // GLOBAL: gl_25650
 static SkillActionRegistrar s_skillActionAtRoaringCharge{AT_ROARING_CHARGE, NewAction<CSkillAction_AT_ROARING_CHARGE, CSkillAction>};
+// OFFSET: 0x0040DD20
+// FUNCTION: fn_47747
 // GLOBAL: gl_25651
 static SkillActionRegistrar s_skillActionAtRoaringChargeS{AT_ROARING_CHARGE_S, NewAction<CSkillAction_AT_ROARING_CHARGE_S, CSkillAction>};
+// OFFSET: 0x0040DDA0
+// FUNCTION: fn_47748
 // GLOBAL: gl_25652
 static SkillActionRegistrar s_skillActionAtRoaringPiercer{AT_ROARING_PIERCER, NewAction<CSkillAction_AT_ROARING_PIERCER, CSkillAction>};
+// OFFSET: 0x0040DE20
+// FUNCTION: fn_47749
 // GLOBAL: gl_25653
 static SkillActionRegistrar s_skillActionAtRoaringPiercerS{AT_ROARING_PIERCER_S, NewAction<CSkillAction_AT_ROARING_PIERCER_S, CSkillAction>};
+// OFFSET: 0x0040DEA0
+// FUNCTION: fn_47750
 // GLOBAL: gl_25654
 static SkillActionRegistrar s_skillActionAtSavageLunge{AT_SAVAGE_LUNGE, NewAction<CSkillAction_AT_SAVAGE_LUNGE, CSkillAction>};
+// OFFSET: 0x0040DF20
+// FUNCTION: fn_47751
 // GLOBAL: gl_25655
 static SkillActionRegistrar s_skillActionAtSolidStomp{AT_SOLID_STOMP, NewAction<CSkillAction_AT_SOLID_STOMP, CSkillAction>};
+// OFFSET: 0x0040DFA0
+// FUNCTION: fn_47752
 // GLOBAL: gl_25656
 static SkillActionRegistrar s_skillActionAtTempestFlap{AT_TEMPEST_FLAP, NewAction<CSkillAction_AT_TEMPEST_FLAP, CSkillAction>};
+// OFFSET: 0x0040E020
+// FUNCTION: fn_47753
 // GLOBAL: gl_25657
 static SkillActionRegistrar s_skillActionAtTerraHarvest{AT_TERRA_HARVEST, NewAction<CSkillAction_AT_TERRA_HARVEST, CSkillAction>};
+// OFFSET: 0x0040E0A0
+// FUNCTION: fn_47754
 // GLOBAL: gl_25658
 static SkillActionRegistrar s_skillActionAtTerraWave{AT_TERRA_WAVE, NewAction<CSkillAction_AT_TERRA_WAVE, CSkillAction>};
+// OFFSET: 0x0040E120
+// FUNCTION: fn_47755
 // GLOBAL: gl_25659
 static SkillActionRegistrar s_skillActionAtZephyrLink{AT_ZEPHYR_LINK, NewAction<CSkillAction_AT_ZEPHYR_LINK, CSkillAction>};
