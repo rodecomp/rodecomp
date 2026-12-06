@@ -633,6 +633,7 @@
   "Source/Contents/Items/ItemResources.cpp": 4,
   "Source/Contents/Items/JobCodeForItem.cpp": 4,
   "Source/Contents/Items/NeoPackageItemMgr.cpp": 4,
+  "Source/Contents/Items/PaidPackageItemMgr.cpp": 4,
   "Source/Contents/Items/SelectPackageItemMgr.cpp": 4,
   "Source/Contents/Jobs/JobInheritance.cpp": 4,
   "Source/Contents/Jobs/JobNameInitialization.cpp": 4,
