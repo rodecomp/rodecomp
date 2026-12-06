@@ -3710,87 +3710,171 @@ static EfstActionRegistrar s_efstActionChargingpierceCount{EFST_CHARGINGPIERCE_C
 // FUNCTION: fn_48321
 // GLOBAL: gl_25751
 static EfstActionRegistrar s_efstActionServantweapon{EFST_SERVANTWEAPON, NewAction<CEfstAction_SERVANTWEAPON, CEfstAction>};
+// OFFSET: 0x00457EA0
+// FUNCTION: fn_48336
 // GLOBAL: gl_25752
 static EfstActionRegistrar s_efstActionServantSign{EFST_SERVANT_SIGN, NewAction<CEfstAction_SERVANT_SIGN, CEfstAction>};
+// OFFSET: 0x00457F20
+// FUNCTION: fn_48337
 // GLOBAL: gl_25753
 static EfstActionRegistrar s_efstActionVigor{EFST_VIGOR, NewAction<CEfstAction_VIGOR, CEfstAction>};
+// OFFSET: 0x00457FA0
+// FUNCTION: fn_48338
 // GLOBAL: gl_25754
 static SkillActionRegistrar s_skillActionDkChargingpierce{DK_CHARGINGPIERCE, NewAction<CSkillAction_DK_CHARGINGPIERCE, CSkillAction>};
+// OFFSET: 0x00458020
+// FUNCTION: fn_48339
 // GLOBAL: gl_25755
 static SkillActionRegistrar s_skillActionDkDragonicBreath{DK_DRAGONIC_BREATH, NewAction<CSkillAction_DK_DRAGONIC_BREATH, CSkillAction>};
+// OFFSET: 0x004580A0
+// FUNCTION: fn_48340
 // GLOBAL: gl_25756
 static SkillActionRegistrar s_skillActionDkDragonicPierce{DK_DRAGONIC_PIERCE, NewAction<CSkillAction_DK_DRAGONIC_PIERCE, CSkillAction>};
+// OFFSET: 0x00458120
+// FUNCTION: fn_48341
 // GLOBAL: gl_25757
 static SkillActionRegistrar s_skillActionDkHackandslasher{DK_HACKANDSLASHER, NewAction<CSkillAction_DK_HACKANDSLASHER, CSkillAction>};
+// OFFSET: 0x004581A0
+// FUNCTION: fn_48342
 // GLOBAL: gl_25758
 static SkillActionRegistrar s_skillActionDkHackandslasherAtk{DK_HACKANDSLASHER_ATK, NewAction<CSkillAction_DK_HACKANDSLASHER_ATK, CSkillAction>};
+// OFFSET: 0x00458220
+// FUNCTION: fn_48343
 // GLOBAL: gl_25759
 static SkillActionRegistrar s_skillActionDkMadnessCrusher{DK_MADNESS_CRUSHER, NewAction<CSkillAction_DK_MADNESS_CRUSHER, CSkillAction>};
+// OFFSET: 0x004582A0
+// FUNCTION: fn_48344
 // GLOBAL: gl_25760
 static SkillActionRegistrar s_skillActionDkServantweaponAtk{DK_SERVANTWEAPON_ATK, NewAction<CSkillAction_DK_SERVANTWEAPON_ATK, CSkillAction>};
+// OFFSET: 0x00458320
+// FUNCTION: fn_48345
 // GLOBAL: gl_25761
 static SkillActionRegistrar s_skillActionDkServantWDemol{DK_SERVANT_W_DEMOL, NewAction<CSkillAction_DK_SERVANT_W_DEMOL, CSkillAction>};
+// OFFSET: 0x004583A0
+// FUNCTION: fn_48346
 // GLOBAL: gl_25762
 static SkillActionRegistrar s_skillActionDkServantWPhantom{DK_SERVANT_W_PHANTOM, NewAction<CSkillAction_DK_SERVANT_W_PHANTOM, CSkillAction>};
+// OFFSET: 0x00458420
+// FUNCTION: fn_48347
 // GLOBAL: gl_25763
 static SkillActionRegistrar s_skillActionDkServantWSign{DK_SERVANT_W_SIGN, NewAction<CSkillAction_DK_SERVANT_W_SIGN, CSkillAction>};
+// OFFSET: 0x004584A0
+// FUNCTION: fn_48348
 // GLOBAL: gl_25764
 static SkillActionRegistrar s_skillActionDkStormslash{DK_STORMSLASH, NewAction<CSkillAction_DK_STORMSLASH, CSkillAction>};
+// OFFSET: 0x00458520
+// FUNCTION: fn_48349
 // GLOBAL: gl_25765
 static SkillActionRegistrar s_skillActionDkVigor{DK_VIGOR, NewAction<CSkillAction_DK_VIGOR, CSkillAction>};
+// OFFSET: 0x00458AF0
+// FUNCTION: fn_48350
 // GLOBAL: gl_25766
 static EfstActionRegistrar s_efstActionBlockSeal{EFST_BLOCK_SEAL, NewAction<CEfstAction_BLOCK_SEAL, CEfstAction>};
+// OFFSET: 0x00458B70
+// FUNCTION: fn_48351
 // GLOBAL: gl_25767
 static EfstActionRegistrar s_efstActionFrostStorm{EFST_FROST_STORM, NewAction<CEfstAction_FROST_STORM, CEfstAction>};
+// OFFSET: 0x00458BF0
+// FUNCTION: fn_48352
 // GLOBAL: gl_25768
 static EfstActionRegistrar s_efstActionGroggy{EFST_GROGGY, NewAction<CEfstAction_GROGGY, CEfstAction>};
+// OFFSET: 0x00458C70
+// FUNCTION: fn_48353
 // GLOBAL: gl_25769
 static EfstActionRegistrar s_efstActionTargetMarker{EFST_TARGET_MARKER, NewAction<CEfstAction_TARGET_MARKER, CEfstAction>};
+// OFFSET: 0x00458CF0
+// FUNCTION: fn_48354
 // GLOBAL: gl_25770
 static SkillActionRegistrar s_skillActionNpcAimedShower{NPC_AIMED_SHOWER, NewAction<CSkillAction_NPC_AIMED_SHOWER, CSkillAction>};
+// OFFSET: 0x00458D70
+// FUNCTION: fn_48355
 // GLOBAL: gl_25771
 static SkillActionRegistrar s_skillActionNpcBlazingEruption{NPC_BLAZING_ERUPTION, NewAction<CSkillAction_NPC_BLAZING_ERUPTION, CSkillAction>};
+// OFFSET: 0x00458DF0
+// FUNCTION: fn_48356
 // GLOBAL: gl_25772
 static SkillActionRegistrar s_skillActionNpcBlockExplosion{NPC_BLOCK_EXPLOSION, NewAction<CSkillAction_NPC_BLOCK_EXPLOSION, CSkillAction>};
+// OFFSET: 0x00458E70
+// FUNCTION: fn_48357
 // GLOBAL: gl_25773
 static SkillActionRegistrar s_skillActionNpcBlockSeal{NPC_BLOCK_SEAL, NewAction<CSkillAction_NPC_BLOCK_SEAL, CSkillAction>};
+// OFFSET: 0x00458EF0
+// FUNCTION: fn_48358
 // GLOBAL: gl_25774
 static SkillActionRegistrar s_skillActionNpcFrostField{NPC_FROST_FIELD, NewAction<CSkillAction_NPC_FROST_FIELD, CSkillAction>};
+// OFFSET: 0x00458F70
+// FUNCTION: fn_48359
 // GLOBAL: gl_25775
 static SkillActionRegistrar s_skillActionNpcLightningJudgement{NPC_LIGHTNING_JUDGEMENT, NewAction<CSkillAction_NPC_LIGHTNING_JUDGEMENT, CSkillAction>};
+// OFFSET: 0x00458FF0
+// FUNCTION: fn_48360
 // GLOBAL: gl_25776
 static SkillActionRegistrar s_skillActionNpcResetEfst{NPC_RESET_EFST, NewAction<CSkillAction_NPC_RESET_EFST, CSkillAction>};
+// OFFSET: 0x004595C0
+// FUNCTION: fn_48361
 // GLOBAL: gl_25777
 static EfstActionRegistrar s_efstActionBreakinglimit{EFST_BREAKINGLIMIT, NewAction<CEfstAction_BREAKINGLIMIT, CEfstAction>};
+// OFFSET: 0x00459640
+// FUNCTION: fn_48362
 // GLOBAL: gl_25778
 static EfstActionRegistrar s_efstActionRulebreak{EFST_RULEBREAK, NewAction<CEfstAction_RULEBREAK, CEfstAction>};
+// OFFSET: 0x004596C0
+// FUNCTION: fn_48363
 // GLOBAL: gl_25779
 static CSkillObjectActionRegistration s_skillObjectAction296(296, NewAction<CSkillObjectAction_HN_GROUND_GRAVITATION, CSkillObjectAction>);
+// OFFSET: 0x00459740
+// FUNCTION: fn_48364
 // GLOBAL: gl_25780
 static CSkillObjectActionRegistration s_skillObjectAction295(295, NewAction<CSkillObjectAction_HN_JACK_FROST_NOVA, CSkillObjectAction>);
+// OFFSET: 0x004597C0
+// FUNCTION: fn_48365
 // GLOBAL: gl_25781
 static SkillActionRegistrar s_skillActionHnBreakinglimit{HN_BREAKINGLIMIT, NewAction<CSkillAction_HN_BREAKINGLIMIT, CSkillAction>};
+// OFFSET: 0x00459840
+// FUNCTION: fn_48366
 // GLOBAL: gl_25782
 static SkillActionRegistrar s_skillActionHnDoublebowlingbash{HN_DOUBLEBOWLINGBASH, NewAction<CSkillAction_HN_DOUBLEBOWLINGBASH, CSkillAction>};
+// OFFSET: 0x004598C0
+// FUNCTION: fn_48367
 // GLOBAL: gl_25783
 static SkillActionRegistrar s_skillActionHnGroundGravitation{HN_GROUND_GRAVITATION, NewAction<CSkillAction_HN_GROUND_GRAVITATION, CSkillAction>};
+// OFFSET: 0x00459940
+// FUNCTION: fn_48368
 // GLOBAL: gl_25784
 static SkillActionRegistrar s_skillActionHnHellsDrive{HN_HELLS_DRIVE, NewAction<CSkillAction_HN_HELLS_DRIVE, CSkillAction>};
+// OFFSET: 0x004599C0
+// FUNCTION: fn_48369
 // GLOBAL: gl_25785
 static SkillActionRegistrar s_skillActionHnJackFrostNova{HN_JACK_FROST_NOVA, NewAction<CSkillAction_HN_JACK_FROST_NOVA, CSkillAction>};
+// OFFSET: 0x00459A40
+// FUNCTION: fn_48370
 // GLOBAL: gl_25786
 static SkillActionRegistrar s_skillActionHnJupitelThunderStorm{HN_JUPITEL_THUNDER_STORM, NewAction<CSkillAction_HN_JUPITEL_THUNDER_STORM, CSkillAction>};
+// OFFSET: 0x00459AC0
+// FUNCTION: fn_48371
 // GLOBAL: gl_25787
 static SkillActionRegistrar s_skillActionHnMegaSonicBlow{HN_MEGA_SONIC_BLOW, NewAction<CSkillAction_HN_MEGA_SONIC_BLOW, CSkillAction>};
+// OFFSET: 0x00459B40
+// FUNCTION: fn_48372
 // GLOBAL: gl_25788
 static SkillActionRegistrar s_skillActionHnMeteorStormBuster{HN_METEOR_STORM_BUSTER, NewAction<CSkillAction_HN_METEOR_STORM_BUSTER, CSkillAction>};
+// OFFSET: 0x00459BC0
+// FUNCTION: fn_48373
 // GLOBAL: gl_25789
 static SkillActionRegistrar s_skillActionHnNapalmVulcanStrike{HN_NAPALM_VULCAN_STRIKE, NewAction<CSkillAction_HN_NAPALM_VULCAN_STRIKE, CSkillAction>};
+// OFFSET: 0x00459C40
+// FUNCTION: fn_48374
 // GLOBAL: gl_25790
 static SkillActionRegistrar s_skillActionHnOvercomingCrisis{HN_OVERCOMING_CRISIS, NewAction<CSkillAction_HN_OVERCOMING_CRISIS, CSkillAction>};
+// OFFSET: 0x00459CC0
+// FUNCTION: fn_48375
 // GLOBAL: gl_25791
 static SkillActionRegistrar s_skillActionHnRulebreak{HN_RULEBREAK, NewAction<CSkillAction_HN_RULEBREAK, CSkillAction>};
+// OFFSET: 0x00459D40
+// FUNCTION: fn_48376
 // GLOBAL: gl_25792
 static SkillActionRegistrar s_skillActionHnShieldChainRush{HN_SHIELD_CHAIN_RUSH, NewAction<CSkillAction_HN_SHIELD_CHAIN_RUSH, CSkillAction>};
+// OFFSET: 0x00459DC0
+// FUNCTION: fn_48377
 // GLOBAL: gl_25793
 static SkillActionRegistrar s_skillActionHnSpiralPierceMax{HN_SPIRAL_PIERCE_MAX, NewAction<CSkillAction_HN_SPIRAL_PIERCE_MAX, CSkillAction>};
