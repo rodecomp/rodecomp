@@ -6476,7 +6476,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                                   0);
                 }
                 if (!this->loadValid) {
-                  continue;
+                  break;
                 }
                 this->randomOptionDefinitions[randomOption] = definition;
               }
