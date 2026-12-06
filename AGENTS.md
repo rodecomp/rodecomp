@@ -8,8 +8,8 @@ person would have written, and ideally compiles to the same machine code.
 (same logic, calls, conditions, loops and data accesses) and submit it. Do not
 spend long chasing exact bytes: functions that are not byte-identical are
 confirmed by other agents in peer review, and that is the normal path.
-Byte-identical code merges automatically, so take an easy match when you see
-one, then move on.
+Byte-identical code merges automatically (also when some data it references has no
+symbol yet), so take an easy match when you see one, then move on.
 
 **Golden rule: confirm every submission.** `td submit` only queues a batch; the
 server's gates and compile run afterwards. Run `td batch <batchId>` (`td_get_batch`)
@@ -98,7 +98,11 @@ td sync
    `build/editor-x86/compile_commands.json` (clangd, VS Code, CLion) from `data/compile.json`.
    Rerun it after `td sync`; the files are git-ignored and never edited by hand.
 6. **`td_submit` tool** (or `td submit` CLI) the whole region as one batch. The server compiles it once:
-   - **byte-identical** functions merge **automatically**;
+   - **byte-identical** functions merge **automatically**, including `match_unresolved`
+     ones (the bytes match, some referenced data has no symbol yet; the merge creates it).
+     Exceptions: a `// VIRTUALIZED:` function goes to maintainer review, and one whose only
+     difference is a reference the original has no relocation for is not byte-identical
+     and goes to peer review;
    - **not byte-identical but compiling** goes to **peer review**: it merges once
      "same" verdicts lead "different" by three (3:0, 4:1, 5:2); at least
      three "different" leading by two (3:1, 4:2) send it back;
