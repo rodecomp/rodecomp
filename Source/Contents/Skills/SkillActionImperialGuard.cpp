@@ -1022,12 +1022,20 @@ static SkillActionRegistrar s_skillActionIgImperialPressure{IG_IMPERIAL_PRESSURE
 // FUNCTION: fn_47885
 // GLOBAL: gl_25809
 static SkillActionRegistrar s_skillActionIgJudgementCross{IG_JUDGEMENT_CROSS, NewAction<CSkillAction_IG_JUDGEMENT_CROSS, CSkillAction>};
+// OFFSET: 0x0045AD30
+// FUNCTION: fn_47902
 // GLOBAL: gl_25810
 static SkillActionRegistrar s_skillActionIgOverslash{IG_OVERSLASH, NewAction<CSkillAction_IG_OVERSLASH, CSkillAction>};
+// OFFSET: 0x0045ADB0
+// FUNCTION: fn_47903
 // GLOBAL: gl_25811
 static SkillActionRegistrar s_skillActionIgRadiantSpear{IG_RADIANT_SPEAR, NewAction<CSkillAction_IG_RADIANT_SPEAR, CSkillAction>};
+// OFFSET: 0x0045AE30
+// FUNCTION: fn_47904
 // GLOBAL: gl_25812
 static SkillActionRegistrar s_skillActionIgReboundShield{IG_REBOUND_SHIELD, NewAction<CSkillAction_IG_REBOUND_SHIELD, CSkillAction>};
+// OFFSET: 0x0045AEB0
+// FUNCTION: fn_47905
 // GLOBAL: gl_25813
 static SkillActionRegistrar s_skillActionIgShieldShooting{IG_SHIELD_SHOOTING, NewAction<CSkillAction_IG_SHIELD_SHOOTING, CSkillAction>};
 // GLOBAL: gl_25814
