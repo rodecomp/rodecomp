@@ -780,17 +780,31 @@ static SkillActionRegistrar s_skillActionSkeRisingMoon{SKE_RISING_MOON, NewActio
 // FUNCTION: fn_48086
 // GLOBAL: gl_25886
 static SkillActionRegistrar s_skillActionSkeRisingSun{SKE_RISING_SUN, NewAction<CSkillAction_SKE_RISING_SUN, CSkillAction>};
+// OFFSET: 0x0045FB50
+// FUNCTION: fn_48111
 // GLOBAL: gl_25887
 static SkillActionRegistrar s_skillActionSkeSkyMoon{SKE_SKY_MOON, NewAction<CSkillAction_SKE_SKY_MOON, CSkillAction>};
+// OFFSET: 0x0045FBD0
+// FUNCTION: fn_48112
 // GLOBAL: gl_25888
 static SkillActionRegistrar s_skillActionSkeSkySun{SKE_SKY_SUN, NewAction<CSkillAction_SKE_SKY_SUN, CSkillAction>};
+// OFFSET: 0x0045FC50
+// FUNCTION: fn_48113
 // GLOBAL: gl_25889
 static SkillActionRegistrar s_skillActionSkeStarBurst{SKE_STAR_BURST, NewAction<CSkillAction_SKE_STAR_BURST, CSkillAction>};
+// OFFSET: 0x0045FCD0
+// FUNCTION: fn_48114
 // GLOBAL: gl_25890
 static SkillActionRegistrar s_skillActionSkeStarCannon{SKE_STAR_CANNON, NewAction<CSkillAction_SKE_STAR_CANNON, CSkillAction>};
+// OFFSET: 0x0045FD50
+// FUNCTION: fn_48115
 // GLOBAL: gl_25891
 static SkillActionRegistrar s_skillActionSkeStarLightKick{SKE_STAR_LIGHT_KICK, NewAction<CSkillAction_SKE_STAR_LIGHT_KICK, CSkillAction>};
+// OFFSET: 0x0045FDD0
+// FUNCTION: fn_48116
 // GLOBAL: gl_25892
 static SkillActionRegistrar s_skillActionSkeSunsetBlast{SKE_SUNSET_BLAST, NewAction<CSkillAction_SKE_SUNSET_BLAST, CSkillAction>};
+// OFFSET: 0x0045FE50
+// FUNCTION: fn_48117
 // GLOBAL: gl_25893
 static SkillActionRegistrar s_skillActionSkeTwinklingGalaxy{SKE_TWINKLING_GALAXY, NewAction<CSkillAction_SKE_TWINKLING_GALAXY, CSkillAction>};
