@@ -431,6 +431,7 @@ void UIPurchaseButton::OnMouseHover(int x, int y) {
   for (std::map<int, int>::iterator it = totals.begin(); it != totals.end();) {
     const int amount = it->second;
     ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(it->first));
+    const char* name = description.identifiedName;
     ++it;
     ++count;
     if (count == 30) {
@@ -438,10 +439,10 @@ void UIPurchaseButton::OnMouseHover(int x, int y) {
       break;
     }
     if (it == totals.end()) {
-      text += FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, amount);
+      text += FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), name, amount);
     } else {
       text += static_cast<const std::string&>(
-        FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, amount)) + "\n";
+        FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), name, amount)) + "\n";
     }
   }
   int tooltipX = 0;
