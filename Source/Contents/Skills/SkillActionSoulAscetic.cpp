@@ -736,11 +736,19 @@ static SkillActionRegistrar s_skillActionSoaTalismanOfProtection{SOA_TALISMAN_OF
 // FUNCTION: fn_48134
 // GLOBAL: gl_25910
 static SkillActionRegistrar s_skillActionSoaTalismanOfRedPhoenix{SOA_TALISMAN_OF_RED_PHOENIX, NewAction<CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX, CSkillAction>};
+// OFFSET: 0x00460D70
+// FUNCTION: fn_48156
 // GLOBAL: gl_25911
 static SkillActionRegistrar s_skillActionSoaTalismanOfSoulStealing{SOA_TALISMAN_OF_SOUL_STEALING, NewAction<CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING, CSkillAction>};
+// OFFSET: 0x00460DF0
+// FUNCTION: fn_48157
 // GLOBAL: gl_25912
 static SkillActionRegistrar s_skillActionSoaTalismanOfWarrior{SOA_TALISMAN_OF_WARRIOR, NewAction<CSkillAction_SOA_TALISMAN_OF_WARRIOR, CSkillAction>};
+// OFFSET: 0x00460E70
+// FUNCTION: fn_48158
 // GLOBAL: gl_25913
 static SkillActionRegistrar s_skillActionSoaTalismanOfWhiteTiger{SOA_TALISMAN_OF_WHITE_TIGER, NewAction<CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER, CSkillAction>};
+// OFFSET: 0x00460EF0
+// FUNCTION: fn_48159
 // GLOBAL: gl_25914
 static SkillActionRegistrar s_skillActionSoaTotemOfTutelary{SOA_TOTEM_OF_TUTELARY, NewAction<CSkillAction_SOA_TOTEM_OF_TUTELARY, CSkillAction>};
