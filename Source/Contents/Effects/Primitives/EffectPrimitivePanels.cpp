@@ -221,22 +221,10 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
 // OFFSET: 0x00BF7960
 // FUNCTION: fn_20003
 void CEffectPrim::RenderHoverSquares(matrix& wtm) {
-  vector3d vec1;
-  vector3d vec2;
-  vector3d vec3;
-  vector3d vec4;
-  vec1.x = 0.0f;
-  vec1.y = 0.0f;
-  vec1.z = 0.0f;
-  vec2.x = 0.0f;
-  vec2.y = 0.0f;
-  vec2.z = 0.0f;
-  vec3.x = 0.0f;
-  vec3.y = 0.0f;
-  vec3.z = 0.0f;
-  vec4.x = 0.0f;
-  vec4.y = 0.0f;
-  vec4.z = 0.0f;
+  ZeroVector3d vec1;
+  ZeroVector3d vec2;
+  ZeroVector3d vec3;
+  ZeroVector3d vec4;
   int rpCnt = 0;
   float colorScale = g_effectHoverColorScale;
 
@@ -266,8 +254,8 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
 
     const float x1 = vec1.x;
     const float y1 = vec1.y;
-    const float x2 = vec2.x;
     const float z1 = vec1.z;
+    const float x2 = vec2.x;
     const float y2 = vec2.y;
     const float z2 = vec2.z;
     const float x3 = vec3.x;
@@ -308,8 +296,8 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec2.z = slot.vecBNow.z + z2;
     vec3.x = slot.vecBNow.x + x3;
     vec3.y = slot.vecBNow.y + y3;
-    vec4.x = slot.vecBNow.x + x4;
     vec3.z = slot.vecBNow.z + z3;
+    vec4.x = slot.vecBNow.x + x4;
     vec4.y = slot.vecBNow.y + y4;
     vec4.z = slot.vecBNow.z + z4;
     alpha = 50;
@@ -328,8 +316,8 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec1.z = slot.vecTPre.z + z1;
     vec2.x = slot.vecTPre.x + x2;
     vec2.y = slot.vecTPre.y + y2;
-    vec3.x = slot.vecTPre.x + x3;
     vec2.z = slot.vecTPre.z + z2;
+    vec3.x = slot.vecTPre.x + x3;
     vec3.y = slot.vecTPre.y + y3;
     vec3.z = slot.vecTPre.z + z3;
     vec4.x = slot.vecTPre.x + x4;
