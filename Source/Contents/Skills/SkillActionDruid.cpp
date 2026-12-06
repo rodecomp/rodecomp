@@ -1218,53 +1218,103 @@ static EfstActionRegistrar s_efstActionTruthOfEarth{EFST_TRUTH_OF_EARTH, NewActi
 // FUNCTION: fn_47808
 // GLOBAL: gl_25694
 static EfstActionRegistrar s_efstActionTruthOfIce{EFST_TRUTH_OF_ICE, NewAction<CEfstAction_TRUTH_OF_ICE, CEfstAction>};
+// OFFSET: 0x0041F0C0
+// FUNCTION: fn_47820
 // GLOBAL: gl_25695
 static EfstActionRegistrar s_efstActionTruthOfWind{EFST_TRUTH_OF_WIND, NewAction<CEfstAction_TRUTH_OF_WIND, CEfstAction>};
+// OFFSET: 0x0041F140
+// FUNCTION: fn_47821
 // GLOBAL: gl_25696
 static EfstActionRegistrar s_efstActionWereraptor{EFST_WERERAPTOR, NewAction<CEfstAction_WERERAPTOR, CEfstAction>};
+// OFFSET: 0x0041F1C0
+// FUNCTION: fn_47822
 // GLOBAL: gl_25697
 static EfstActionRegistrar s_efstActionWerewolf{EFST_WEREWOLF, NewAction<CEfstAction_WEREWOLF, CEfstAction>};
+// OFFSET: 0x0041F240
+// FUNCTION: fn_47823
 // GLOBAL: gl_25698
 static SkillActionRegistrar s_skillActionDrAroundFlower{DR_AROUND_FLOWER, NewAction<CSkillAction_DR_AROUND_FLOWER, CSkillAction>};
+// OFFSET: 0x0041F2C0
+// FUNCTION: fn_47824
 // GLOBAL: gl_25699
 static SkillActionRegistrar s_skillActionDrBloodHowling{DR_BLOOD_HOWLING, NewAction<CSkillAction_DR_BLOOD_HOWLING, CSkillAction>};
+// OFFSET: 0x0041F340
+// FUNCTION: fn_47825
 // GLOBAL: gl_25700
 static SkillActionRegistrar s_skillActionDrCruelBite{DR_CRUEL_BITE, NewAction<CSkillAction_DR_CRUEL_BITE, CSkillAction>};
+// OFFSET: 0x0041F3C0
+// FUNCTION: fn_47826
 // GLOBAL: gl_25701
 static SkillActionRegistrar s_skillActionDrCuttingWind{DR_CUTTING_WIND, NewAction<CSkillAction_DR_CUTTING_WIND, CSkillAction>};
+// OFFSET: 0x0041F440
+// FUNCTION: fn_47827
 // GLOBAL: gl_25702
 static SkillActionRegistrar s_skillActionDrEarthFlower{DR_EARTH_FLOWER, NewAction<CSkillAction_DR_EARTH_FLOWER, CSkillAction>};
+// OFFSET: 0x0041F4C0
+// FUNCTION: fn_47828
 // GLOBAL: gl_25703
 static SkillActionRegistrar s_skillActionDrEnrageRaptor{DR_ENRAGE_RAPTOR, NewAction<CSkillAction_DR_ENRAGE_RAPTOR, CSkillAction>};
+// OFFSET: 0x0041F540
+// FUNCTION: fn_47829
 // GLOBAL: gl_25704
 static SkillActionRegistrar s_skillActionDrEnrageWolf{DR_ENRAGE_WOLF, NewAction<CSkillAction_DR_ENRAGE_WOLF, CSkillAction>};
+// OFFSET: 0x0041F5C0
+// FUNCTION: fn_47830
 // GLOBAL: gl_25705
 static SkillActionRegistrar s_skillActionDrFlickingTonado{DR_FLICKING_TONADO, NewAction<CSkillAction_DR_FLICKING_TONADO, CSkillAction>};
+// OFFSET: 0x0041F640
+// FUNCTION: fn_47831
 // GLOBAL: gl_25706
 static SkillActionRegistrar s_skillActionDrHunger{DR_HUNGER, NewAction<CSkillAction_DR_HUNGER, CSkillAction>};
+// OFFSET: 0x0041F6C0
+// FUNCTION: fn_47832
 // GLOBAL: gl_25707
 static SkillActionRegistrar s_skillActionDrIceCloud{DR_ICE_CLOUD, NewAction<CSkillAction_DR_ICE_CLOUD, CSkillAction>};
+// OFFSET: 0x0041F740
+// FUNCTION: fn_47833
 // GLOBAL: gl_25708
 static SkillActionRegistrar s_skillActionDrIceTotem{DR_ICE_TOTEM, NewAction<CSkillAction_DR_ICE_TOTEM, CSkillAction>};
+// OFFSET: 0x0041F7C0
+// FUNCTION: fn_47834
 // GLOBAL: gl_25709
 static SkillActionRegistrar s_skillActionDrLowFlight{DR_LOW_FLIGHT, NewAction<CSkillAction_DR_LOW_FLIGHT, CSkillAction>};
+// OFFSET: 0x0041F840
+// FUNCTION: fn_47835
 // GLOBAL: gl_25710
 static SkillActionRegistrar s_skillActionDrNatureShield{DR_NATURE_SHIELD, NewAction<CSkillAction_DR_NATURE_SHIELD, CSkillAction>};
+// OFFSET: 0x0041F8C0
+// FUNCTION: fn_47836
 // GLOBAL: gl_25711
 static SkillActionRegistrar s_skillActionDrNomercyClaw{DR_NOMERCY_CLAW, NewAction<CSkillAction_DR_NOMERCY_CLAW, CSkillAction>};
+// OFFSET: 0x0041F940
+// FUNCTION: fn_47837
 // GLOBAL: gl_25712
 static SkillActionRegistrar s_skillActionDrPreening{DR_PREENING, NewAction<CSkillAction_DR_PREENING, CSkillAction>};
+// OFFSET: 0x0041F9C0
+// FUNCTION: fn_47838
 // GLOBAL: gl_25713
 static SkillActionRegistrar s_skillActionDrShootingFeather{DR_SHOOTING_FEATHER, NewAction<CSkillAction_DR_SHOOTING_FEATHER, CSkillAction>};
+// OFFSET: 0x0041FA40
+// FUNCTION: fn_47839
 // GLOBAL: gl_25714
 static SkillActionRegistrar s_skillActionDrTruthOfEarth{DR_TRUTH_OF_EARTH, NewAction<CSkillAction_DR_TRUTH_OF_EARTH, CSkillAction>};
+// OFFSET: 0x0041FAC0
+// FUNCTION: fn_47840
 // GLOBAL: gl_25715
 static SkillActionRegistrar s_skillActionDrTruthOfIce{DR_TRUTH_OF_ICE, NewAction<CSkillAction_DR_TRUTH_OF_ICE, CSkillAction>};
+// OFFSET: 0x0041FB40
+// FUNCTION: fn_47841
 // GLOBAL: gl_25716
 static SkillActionRegistrar s_skillActionDrTruthOfWind{DR_TRUTH_OF_WIND, NewAction<CSkillAction_DR_TRUTH_OF_WIND, CSkillAction>};
+// OFFSET: 0x0041FBC0
+// FUNCTION: fn_47842
 // GLOBAL: gl_25717
 static SkillActionRegistrar s_skillActionDrWereraptor{DR_WERERAPTOR, NewAction<CSkillAction_DR_WERERAPTOR, CSkillAction>};
+// OFFSET: 0x0041FC40
+// FUNCTION: fn_47843
 // GLOBAL: gl_25718
 static SkillActionRegistrar s_skillActionDrWerewolf{DR_WEREWOLF, NewAction<CSkillAction_DR_WEREWOLF, CSkillAction>};
+// OFFSET: 0x0041FCC0
+// FUNCTION: fn_47844
 // GLOBAL: gl_25719
 static SkillActionRegistrar s_skillActionDrWindBomb{DR_WIND_BOMB, NewAction<CSkillAction_DR_WIND_BOMB, CSkillAction>};
