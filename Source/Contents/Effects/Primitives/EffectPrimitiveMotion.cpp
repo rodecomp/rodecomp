@@ -1382,8 +1382,8 @@ bool CEffectPrim::PrimLineLink() {
   }
 
   if (target == nullptr) {
-    this->state.slots[0].life = 0;
     this->state.slots[0].alphaB = 0;
+    this->state.slots[0].life = 0;
   } else {
     this->state.slots[0].vecTPre = target->render.position;
     this->state.slots[0].vecTPre.y -= 8.0f;
