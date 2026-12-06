@@ -616,39 +616,75 @@ void CSkillAction_TR_ROSEBLOSSOM::OnSkillEffect(int level, CGameActor* source, C
   }
 }
 
+// OFFSET: 0x004623E0
+// FUNCTION: fn_48201
 // GLOBAL: gl_25933
 static EfstActionRegistrar s_efstActionAinRhapsody{EFST_AIN_RHAPSODY, NewAction<CEfstAction_AIN_RHAPSODY, CEfstAction>};
+// OFFSET: 0x00462460
+// FUNCTION: fn_48202
 // GLOBAL: gl_25934
 static EfstActionRegistrar s_efstActionGefNocturn{EFST_GEF_NOCTURN, NewAction<CEfstAction_GEF_NOCTURN, CEfstAction>};
+// OFFSET: 0x004624E0
+// FUNCTION: fn_48203
 // GLOBAL: gl_25935
 static EfstActionRegistrar s_efstActionJawaiiSerenade{EFST_JAWAII_SERENADE, NewAction<CEfstAction_JAWAII_SERENADE, CEfstAction>};
+// OFFSET: 0x00462560
+// FUNCTION: fn_48204
 // GLOBAL: gl_25936
 static EfstActionRegistrar s_efstActionKvasirSonata{EFST_KVASIR_SONATA, NewAction<CEfstAction_KVASIR_SONATA, CEfstAction>};
+// OFFSET: 0x004625E0
+// FUNCTION: fn_48205
 // GLOBAL: gl_25937
 static EfstActionRegistrar s_efstActionMysticSymphony{EFST_MYSTIC_SYMPHONY, NewAction<CEfstAction_MYSTIC_SYMPHONY, CEfstAction>};
+// OFFSET: 0x00462660
+// FUNCTION: fn_48206
 // GLOBAL: gl_25938
 static EfstActionRegistrar s_efstActionPronMarch{EFST_PRON_MARCH, NewAction<CEfstAction_PRON_MARCH, CEfstAction>};
+// OFFSET: 0x004626E0
+// FUNCTION: fn_48207
 // GLOBAL: gl_25939
 static SkillActionRegistrar s_skillActionTrAinRhapsody{TR_AIN_RHAPSODY, NewAction<CSkillAction_TR_AIN_RHAPSODY, CSkillAction>};
+// OFFSET: 0x00462760
+// FUNCTION: fn_48208
 // GLOBAL: gl_25940
 static SkillActionRegistrar s_skillActionTrGefNocturn{TR_GEF_NOCTURN, NewAction<CSkillAction_TR_GEF_NOCTURN, CSkillAction>};
+// OFFSET: 0x004627E0
+// FUNCTION: fn_48209
 // GLOBAL: gl_25941
 static SkillActionRegistrar s_skillActionTrJawaiiSerenade{TR_JAWAII_SERENADE, NewAction<CSkillAction_TR_JAWAII_SERENADE, CSkillAction>};
+// OFFSET: 0x00462860
+// FUNCTION: fn_48210
 // GLOBAL: gl_25942
 static SkillActionRegistrar s_skillActionTrKvasirSonata{TR_KVASIR_SONATA, NewAction<CSkillAction_TR_KVASIR_SONATA, CSkillAction>};
+// OFFSET: 0x004628E0
+// FUNCTION: fn_48211
 // GLOBAL: gl_25943
 static SkillActionRegistrar s_skillActionTrMetalicFury{TR_METALIC_FURY, NewAction<CSkillAction_TR_METALIC_FURY, CSkillAction>};
+// OFFSET: 0x00462960
+// FUNCTION: fn_48212
 // GLOBAL: gl_25944
 static SkillActionRegistrar s_skillActionTrMysticSymphony{TR_MYSTIC_SYMPHONY, NewAction<CSkillAction_TR_MYSTIC_SYMPHONY, CSkillAction>};
+// OFFSET: 0x004629E0
+// FUNCTION: fn_48213
 // GLOBAL: gl_25945
 static SkillActionRegistrar s_skillActionTrPronMarch{TR_PRON_MARCH, NewAction<CSkillAction_TR_PRON_MARCH, CSkillAction>};
+// OFFSET: 0x00462A60
+// FUNCTION: fn_48214
 // GLOBAL: gl_25946
 static SkillActionRegistrar s_skillActionTrRhythmicalWave{TR_RHYTHMICAL_WAVE, NewAction<CSkillAction_TR_RHYTHMICAL_WAVE, CSkillAction>};
+// OFFSET: 0x00462AE0
+// FUNCTION: fn_48215
 // GLOBAL: gl_25947
 static SkillActionRegistrar s_skillActionTrRhythmshooting{TR_RHYTHMSHOOTING, NewAction<CSkillAction_TR_RHYTHMSHOOTING, CSkillAction>};
+// OFFSET: 0x00462B60
+// FUNCTION: fn_48216
 // GLOBAL: gl_25948
 static SkillActionRegistrar s_skillActionTrRokiCapriccio{TR_ROKI_CAPRICCIO, NewAction<CSkillAction_TR_ROKI_CAPRICCIO, CSkillAction>};
+// OFFSET: 0x00462BE0
+// FUNCTION: fn_48217
 // GLOBAL: gl_25949
 static SkillActionRegistrar s_skillActionTrRoseblossom{TR_ROSEBLOSSOM, NewAction<CSkillAction_TR_ROSEBLOSSOM, CSkillAction>};
+// OFFSET: 0x00462C60
+// FUNCTION: fn_48218
 // GLOBAL: gl_25950
 static SkillActionRegistrar s_skillActionTrRoseblossomAtk{TR_ROSEBLOSSOM_ATK, NewAction<CSkillAction_TR_ROSEBLOSSOM_ATK, CSkillAction>};
