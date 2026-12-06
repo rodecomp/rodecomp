@@ -5964,8 +5964,8 @@ namespace {
       float height = point.y;
 
       if (height > 0.0f) {
-        point.z = 0.0f;
         point.x = static_cast<float>(ClampedRandom(35) - 17);
+        point.z = 0.0f;
         height = -40.0f;
       }
 
@@ -6005,9 +6005,7 @@ namespace {
         }
       }
     } else {
-      float height = point.y;
-
-      if (height < 0.0f) {
+      if (point.y < 0.0f) {
         if (subtractX) {
           point.x -= g_sinTable[static_cast<int>(slot.height[angleX])] * 0.15f;
         } else {
@@ -6021,30 +6019,30 @@ namespace {
 
         if (leading) {
           if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
-            if (height < -50.0f) {
-              point.x = static_cast<float>(ClampedRandom(15)) - 8.0f;
-              point.z = static_cast<float>(ClampedRandom(15)) - 8.0f;
-              height = static_cast<float>(ClampedRandom(100));
+            if (point.y < -50.0f) {
+              point.x = static_cast<float>(ClampedRandom(15) - 8);
+              point.z = static_cast<float>(ClampedRandom(15) - 8);
+              point.y = static_cast<float>(ClampedRandom(100));
             }
-          } else if (height < -30.0f) {
+          } else if (point.y < -30.0f) {
             point.x = 0.0f;
             point.z = 0.0f;
-            height = static_cast<float>(ClampedRandom(100));
+            point.y = static_cast<float>(ClampedRandom(100));
           }
-        } else if (height < -30.0f) {
+        } else if (point.y < -30.0f) {
           if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
-            point.x = static_cast<float>(ClampedRandom(15)) - 8.0f;
-            point.z = static_cast<float>(ClampedRandom(15)) - 8.0f;
+            point.x = static_cast<float>(ClampedRandom(15) - 8);
+            point.z = static_cast<float>(ClampedRandom(15) - 8);
           } else {
             point.x = 0.0f;
             point.z = 0.0f;
           }
 
-          height = static_cast<float>(ClampedRandom(100));
+          point.y = static_cast<float>(ClampedRandom(100));
         }
       }
 
-      point.y = height - slot.maxHeight;
+      point.y -= slot.maxHeight;
     }
   }
 }
