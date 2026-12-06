@@ -867,35 +867,67 @@ static CSkillObjectActionRegistration s_skillObjectAction291(291, NewAction<CSki
 // FUNCTION: fn_47979
 // GLOBAL: gl_25827
 static SkillActionRegistrar s_skillActionNwAutoFiringLauncher{NW_AUTO_FIRING_LAUNCHER, NewAction<CSkillAction_NW_AUTO_FIRING_LAUNCHER, CSkillAction>};
+// OFFSET: 0x0045C6F0
+// FUNCTION: fn_48002
 // GLOBAL: gl_25828
 static SkillActionRegistrar s_skillActionNwBasicGrenade{NW_BASIC_GRENADE, NewAction<CSkillAction_NW_BASIC_GRENADE, CSkillAction>};
+// OFFSET: 0x0045C770
+// FUNCTION: fn_48003
 // GLOBAL: gl_25829
 static SkillActionRegistrar s_skillActionNwGrenadesDropping{NW_GRENADES_DROPPING, NewAction<CSkillAction_NW_GRENADES_DROPPING, CSkillAction>};
+// OFFSET: 0x0045C7F0
+// FUNCTION: fn_48004
 // GLOBAL: gl_25830
 static SkillActionRegistrar s_skillActionNwGrenadeFragment{NW_GRENADE_FRAGMENT, NewAction<CSkillAction_NW_GRENADE_FRAGMENT, CSkillAction>};
+// OFFSET: 0x0045C870
+// FUNCTION: fn_48005
 // GLOBAL: gl_25831
 static SkillActionRegistrar s_skillActionNwHastyFireInTheHole{NW_HASTY_FIRE_IN_THE_HOLE, NewAction<CSkillAction_NW_HASTY_FIRE_IN_THE_HOLE, CSkillAction>};
+// OFFSET: 0x0045C8F0
+// FUNCTION: fn_48006
 // GLOBAL: gl_25832
 static SkillActionRegistrar s_skillActionNwHiddenCard{NW_HIDDEN_CARD, NewAction<CSkillAction_NW_HIDDEN_CARD, CSkillAction>};
+// OFFSET: 0x0045C970
+// FUNCTION: fn_48007
 // GLOBAL: gl_25833
 static SkillActionRegistrar s_skillActionNwIntensiveAim{NW_INTENSIVE_AIM, NewAction<CSkillAction_NW_INTENSIVE_AIM, CSkillAction>};
+// OFFSET: 0x0045C9F0
+// FUNCTION: fn_48008
 // GLOBAL: gl_25834
 static SkillActionRegistrar s_skillActionNwMagazineForOne{NW_MAGAZINE_FOR_ONE, NewAction<CSkillAction_NW_MAGAZINE_FOR_ONE, CSkillAction>};
+// OFFSET: 0x0045CA70
+// FUNCTION: fn_48009
 // GLOBAL: gl_25835
 static SkillActionRegistrar s_skillActionNwMidnightFallen{NW_MIDNIGHT_FALLEN, NewAction<CSkillAction_NW_MIDNIGHT_FALLEN, CSkillAction>};
+// OFFSET: 0x0045CAF0
+// FUNCTION: fn_48010
 // GLOBAL: gl_25836
 static SkillActionRegistrar s_skillActionNwMissionBombard{NW_MISSION_BOMBARD, NewAction<CSkillAction_NW_MISSION_BOMBARD, CSkillAction>};
+// OFFSET: 0x0045CB70
+// FUNCTION: fn_48011
 // GLOBAL: gl_25837
 static SkillActionRegistrar s_skillActionNwOnlyOneBullet{NW_ONLY_ONE_BULLET, NewAction<CSkillAction_NW_ONLY_ONE_BULLET, CSkillAction>};
+// OFFSET: 0x0045CBF0
+// FUNCTION: fn_48012
 // GLOBAL: gl_25838
 static SkillActionRegistrar s_skillActionNwSpiralShooting{NW_SPIRAL_SHOOTING, NewAction<CSkillAction_NW_SPIRAL_SHOOTING, CSkillAction>};
+// OFFSET: 0x0045CC70
+// FUNCTION: fn_48013
 // GLOBAL: gl_25839
 static SkillActionRegistrar s_skillActionNwTheVigilanteAtNight{NW_THE_VIGILANTE_AT_NIGHT, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT, CSkillAction>};
+// OFFSET: 0x0045CCF0
+// FUNCTION: fn_48014
 // GLOBAL: gl_25840
 static SkillActionRegistrar s_skillActionNwTheVigilanteAtNightGunGatling{NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING, CSkillAction>};
+// OFFSET: 0x0045CD70
+// FUNCTION: fn_48015
 // GLOBAL: gl_25841
 static SkillActionRegistrar s_skillActionNwTheVigilanteAtNightGunShotgun{NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN, CSkillAction>};
+// OFFSET: 0x0045CDF0
+// FUNCTION: fn_48016
 // GLOBAL: gl_25842
 static SkillActionRegistrar s_skillActionNwWildFire{NW_WILD_FIRE, NewAction<CSkillAction_NW_WILD_FIRE, CSkillAction>};
+// OFFSET: 0x0045CE70
+// FUNCTION: fn_48017
 // GLOBAL: gl_25843
 static SkillActionRegistrar s_skillActionNwWildShot{NW_WILD_SHOT, NewAction<CSkillAction_NW_WILD_SHOT, CSkillAction>};

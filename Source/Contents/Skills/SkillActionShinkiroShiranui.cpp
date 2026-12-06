@@ -963,10 +963,16 @@ void CSkillAction_SS_REIKETSUHOU::OnSkillCast(int level, CGameActor* source) {
   }
 }
 
+// OFFSET: 0x0045DFB0
+// FUNCTION: fn_48018
 // GLOBAL: gl_25844
 static EfstActionRegistrar s_efstActionNightmare{EFST_NIGHTMARE, NewAction<CEfstAction_NIGHTMARE, CEfstAction>};
+// OFFSET: 0x0045E030
+// FUNCTION: fn_48019
 // GLOBAL: gl_25845
 static EfstActionRegistrar s_efstActionShadowClock{EFST_SHADOW_CLOCK, NewAction<CEfstAction_SHADOW_CLOCK, CEfstAction>};
+// OFFSET: 0x0045E0B0
+// FUNCTION: fn_48020
 // GLOBAL: gl_25846
 static CSkillObjectActionRegistration s_skillObjectAction290(290, NewAction<CSkillObjectAction_NPC_FUUMA, CSkillObjectAction>);
 // GLOBAL: gl_25847
