@@ -4292,8 +4292,9 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
   world.Compose(rotation, view);
 
   vector3d position{0.0f, 0.0f, 0.0f};
+  auto* camera = mode->camera;
   vector3d light{0.0f, 0.0f, 0.0f};
-  mode->camera->Forward(&light.x);
+  camera->Forward(&light.x);
   const vector3d direction = light;
   light.x = direction.y * view.values[3] + direction.x * view.values[0] + direction.z * view.values[6] + view.values[9];
   light.y = direction.y * view.values[4] + direction.x * view.values[1] + direction.z * view.values[7] + view.values[10];
