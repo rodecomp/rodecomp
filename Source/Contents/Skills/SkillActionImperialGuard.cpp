@@ -766,12 +766,160 @@ public:
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
+
 class CEfstAction_IG_GRAND_JUDGEMENT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
   void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
+
+// OFFSET: 0x0078C980
+// FUNCTION: fn_47886
+template <>
+CEfstAction* NewAction<CEfstAction_IG_ATTACK_STANCE, CEfstAction>() {
+  return new CEfstAction_IG_ATTACK_STANCE;
+}
+
+// OFFSET: 0x0078C9A0
+// FUNCTION: fn_47887
+template <>
+CEfstAction* NewAction<CEfstAction_IG_GRAND_JUDGEMENT, CEfstAction>() {
+  return new CEfstAction_IG_GRAND_JUDGEMENT;
+}
+
+// OFFSET: 0x0078C9C0
+// FUNCTION: fn_47888
+template <>
+CEfstAction* NewAction<CEfstAction_IG_GUARDIAN_SHIELD, CEfstAction>() {
+  return new CEfstAction_IG_GUARDIAN_SHIELD;
+}
+
+// OFFSET: 0x0078C9E0
+// FUNCTION: fn_47889
+template <>
+CEfstAction* NewAction<CEfstAction_IG_GUARD_STANCE, CEfstAction>() {
+  return new CEfstAction_IG_GUARD_STANCE;
+}
+
+// OFFSET: 0x0078CA00
+// FUNCTION: fn_47890
+template <>
+CEfstAction* NewAction<CEfstAction_IG_HOLY_SHIELD, CEfstAction>() {
+  return new CEfstAction_IG_HOLY_SHIELD;
+}
+
+// OFFSET: 0x0078CA20
+// FUNCTION: fn_47891
+template <>
+CEfstAction* NewAction<CEfstAction_IG_ULTIMATE_SACRIFICE, CEfstAction>() {
+  return new CEfstAction_IG_ULTIMATE_SACRIFICE;
+}
+
+// OFFSET: 0x0078CA40
+// FUNCTION: fn_47892
+template <>
+CEfstAction* NewAction<CEfstAction_REBOUND_S, CEfstAction>() {
+  return new CEfstAction_REBOUND_S;
+}
+
+// OFFSET: 0x0078CA60
+// FUNCTION: fn_47893
+template <>
+CSkillAction* NewAction<CSkillAction_IG_ATTACK_STANCE, CSkillAction>() {
+  return new CSkillAction_IG_ATTACK_STANCE;
+}
+
+// OFFSET: 0x0078CA80
+// FUNCTION: fn_47894
+template <>
+CSkillAction* NewAction<CSkillAction_IG_CROSS_RAIN, CSkillAction>() {
+  return new CSkillAction_IG_CROSS_RAIN;
+}
+
+// OFFSET: 0x0078CAA0
+// FUNCTION: fn_47895
+template <>
+CSkillAction* NewAction<CSkillAction_IG_GRAND_JUDGEMENT, CSkillAction>() {
+  return new CSkillAction_IG_GRAND_JUDGEMENT;
+}
+
+// OFFSET: 0x0078CAC0
+// FUNCTION: fn_47896
+template <>
+CSkillAction* NewAction<CSkillAction_IG_GUARDIAN_SHIELD, CSkillAction>() {
+  return new CSkillAction_IG_GUARDIAN_SHIELD;
+}
+
+// OFFSET: 0x0078CAE0
+// FUNCTION: fn_47897
+template <>
+CSkillAction* NewAction<CSkillAction_IG_GUARD_STANCE, CSkillAction>() {
+  return new CSkillAction_IG_GUARD_STANCE;
+}
+
+// OFFSET: 0x0078CB00
+// FUNCTION: fn_47898
+template <>
+CSkillAction* NewAction<CSkillAction_IG_HOLY_SHIELD, CSkillAction>() {
+  return new CSkillAction_IG_HOLY_SHIELD;
+}
+
+// OFFSET: 0x0078CB20
+// FUNCTION: fn_47899
+template <>
+CSkillAction* NewAction<CSkillAction_IG_IMPERIAL_CROSS, CSkillAction>() {
+  return new CSkillAction_IG_IMPERIAL_CROSS;
+}
+
+// OFFSET: 0x0078CB40
+// FUNCTION: fn_47900
+template <>
+CSkillAction* NewAction<CSkillAction_IG_IMPERIAL_PRESSURE, CSkillAction>() {
+  return new CSkillAction_IG_IMPERIAL_PRESSURE;
+}
+
+// OFFSET: 0x0078CB60
+// FUNCTION: fn_47901
+template <>
+CSkillAction* NewAction<CSkillAction_IG_JUDGEMENT_CROSS, CSkillAction>() {
+  return new CSkillAction_IG_JUDGEMENT_CROSS;
+}
+
+// OFFSET: 0x0078CB80
+// FUNCTION: fn_47906
+template <>
+CSkillAction* NewAction<CSkillAction_IG_OVERSLASH, CSkillAction>() {
+  return new CSkillAction_IG_OVERSLASH;
+}
+
+// OFFSET: 0x0078CBA0
+// FUNCTION: fn_47907
+template <>
+CSkillAction* NewAction<CSkillAction_IG_RADIANT_SPEAR, CSkillAction>() {
+  return new CSkillAction_IG_RADIANT_SPEAR;
+}
+
+// OFFSET: 0x0078CBC0
+// FUNCTION: fn_47908
+template <>
+CSkillAction* NewAction<CSkillAction_IG_REBOUND_SHIELD, CSkillAction>() {
+  return new CSkillAction_IG_REBOUND_SHIELD;
+}
+
+// OFFSET: 0x0078CBE0
+// FUNCTION: fn_47909
+template <>
+CSkillAction* NewAction<CSkillAction_IG_SHIELD_SHOOTING, CSkillAction>() {
+  return new CSkillAction_IG_SHIELD_SHOOTING;
+}
+
+// OFFSET: 0x0078CC00
+// FUNCTION: fn_47911
+template <>
+CSkillAction* NewAction<CSkillAction_IG_ULTIMATE_SACRIFICE, CSkillAction>() {
+  return new CSkillAction_IG_ULTIMATE_SACRIFICE;
+}
 
 // OFFSET: 0x00786F20
 // FUNCTION: fn_08582
