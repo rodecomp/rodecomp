@@ -975,46 +975,88 @@ static EfstActionRegistrar s_efstActionShadowClock{EFST_SHADOW_CLOCK, NewAction<
 // FUNCTION: fn_48020
 // GLOBAL: gl_25846
 static CSkillObjectActionRegistration s_skillObjectAction290(290, NewAction<CSkillObjectAction_NPC_FUUMA, CSkillObjectAction>);
+// OFFSET: 0x0045E130
+// FUNCTION: fn_48024
 // GLOBAL: gl_25847
 static CSkillObjectActionRegistration s_skillObjectAction298(298, NewAction<CSkillObjectAction_SS_KUNAITRAP, CSkillObjectAction>);
+// OFFSET: 0x0045E1B0
+// FUNCTION: fn_48025
 // GLOBAL: gl_25848
 static CSkillObjectActionRegistration s_skillObjectAction294(294, NewAction<CSkillObjectAction_SS_SBUNSHIN, CSkillObjectAction>);
+// OFFSET: 0x0045E230
+// FUNCTION: fn_48026
 // GLOBAL: gl_25849
 static SkillActionRegistrar s_skillActionSsAkumukesu{SS_AKUMUKESU, NewAction<CSkillAction_SS_AKUMUKESU, CSkillAction>};
+// OFFSET: 0x0045E2B0
+// FUNCTION: fn_48027
 // GLOBAL: gl_25850
 static SkillActionRegistrar s_skillActionSsAnkokuryuuakumu{SS_ANKOKURYUUAKUMU, NewAction<CSkillAction_SS_ANKOKURYUUAKUMU, CSkillAction>};
+// OFFSET: 0x0045E330
+// FUNCTION: fn_48028
 // GLOBAL: gl_25851
 static SkillActionRegistrar s_skillActionSsAntenpou{SS_ANTENPOU, NewAction<CSkillAction_SS_ANTENPOU, CSkillAction>};
+// OFFSET: 0x0045E3B0
+// FUNCTION: fn_48029
 // GLOBAL: gl_25852
 static SkillActionRegistrar s_skillActionSsFourCharm{SS_FOUR_CHARM, NewAction<CSkillAction_SS_FOUR_CHARM, CSkillAction>};
+// OFFSET: 0x0045E430
+// FUNCTION: fn_48030
 // GLOBAL: gl_25853
 static SkillActionRegistrar s_skillActionSsFuumakouchiku{SS_FUUMAKOUCHIKU, NewAction<CSkillAction_SS_FUUMAKOUCHIKU, CSkillAction>};
+// OFFSET: 0x0045E4B0
+// FUNCTION: fn_48031
 // GLOBAL: gl_25854
 static SkillActionRegistrar s_skillActionSsFuumashouaku{SS_FUUMASHOUAKU, NewAction<CSkillAction_SS_FUUMASHOUAKU, CSkillAction>};
+// OFFSET: 0x0045E530
+// FUNCTION: fn_48032
 // GLOBAL: gl_25855
 static SkillActionRegistrar s_skillActionSsFuumashouakuHit(5498, NewAction<CSkillAction_SS_FUUMASHOUAKU_HIT, CSkillAction>);
+// OFFSET: 0x0045E5B0
+// FUNCTION: fn_48033
 // GLOBAL: gl_25856
 static SkillActionRegistrar s_skillActionSsHitouakumu{SS_HITOUAKUMU, NewAction<CSkillAction_SS_HITOUAKUMU, CSkillAction>};
+// OFFSET: 0x0045E630
+// FUNCTION: fn_48034
 // GLOBAL: gl_25857
 static SkillActionRegistrar s_skillActionSsKageakumu{SS_KAGEAKUMU, NewAction<CSkillAction_SS_KAGEAKUMU, CSkillAction>};
+// OFFSET: 0x0045E6B0
+// FUNCTION: fn_48035
 // GLOBAL: gl_25858
 static SkillActionRegistrar s_skillActionSsKagegari{SS_KAGEGARI, NewAction<CSkillAction_SS_KAGEGARI, CSkillAction>};
+// OFFSET: 0x0045E730
+// FUNCTION: fn_48036
 // GLOBAL: gl_25859
 static SkillActionRegistrar s_skillActionSsKagegissen{SS_KAGEGISSEN, NewAction<CSkillAction_SS_KAGEGISSEN, CSkillAction>};
+// OFFSET: 0x0045E7B0
+// FUNCTION: fn_48037
 // GLOBAL: gl_25860
 static SkillActionRegistrar s_skillActionSsKagenomai{SS_KAGENOMAI, NewAction<CSkillAction_SS_KAGENOMAI, CSkillAction>};
+// OFFSET: 0x0045E830
+// FUNCTION: fn_48038
 // GLOBAL: gl_25861
 static SkillActionRegistrar s_skillActionSsKinryuuhou{SS_KINRYUUHOU, NewAction<CSkillAction_SS_KINRYUUHOU, CSkillAction>};
+// OFFSET: 0x0045E8B0
+// FUNCTION: fn_48039
 // GLOBAL: gl_25862
 static SkillActionRegistrar s_skillActionSsKunaikaiten{SS_KUNAIKAITEN, NewAction<CSkillAction_SS_KUNAIKAITEN, CSkillAction>};
+// OFFSET: 0x0045E930
+// FUNCTION: fn_48040
 // GLOBAL: gl_25863
 static SkillActionRegistrar s_skillActionSsKunaikussetsu{SS_KUNAIKUSSETSU, NewAction<CSkillAction_SS_KUNAIKUSSETSU, CSkillAction>};
+// OFFSET: 0x0045E9B0
+// FUNCTION: fn_48041
 // GLOBAL: gl_25864
 static SkillActionRegistrar s_skillActionSsKunaiwaikyoku{SS_KUNAIWAIKYOKU, NewAction<CSkillAction_SS_KUNAIWAIKYOKU, CSkillAction>};
+// OFFSET: 0x0045EA30
+// FUNCTION: fn_48042
 // GLOBAL: gl_25865
 static SkillActionRegistrar s_skillActionSsRaidenpou{SS_RAIDENPOU, NewAction<CSkillAction_SS_RAIDENPOU, CSkillAction>};
+// OFFSET: 0x0045EAB0
+// FUNCTION: fn_48043
 // GLOBAL: gl_25866
 static SkillActionRegistrar s_skillActionSsReiketsuhou{SS_REIKETSUHOU, NewAction<CSkillAction_SS_REIKETSUHOU, CSkillAction>};
+// OFFSET: 0x0045EB30
+// FUNCTION: fn_48044
 // GLOBAL: gl_25867
 static SkillActionRegistrar s_skillActionSsSekienhou{SS_SEKIENHOU, NewAction<CSkillAction_SS_SEKIENHOU, CSkillAction>};
 // GLOBAL: gl_25868
