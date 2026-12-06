@@ -5386,9 +5386,9 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
       continue;
     }
 
-    unsigned char r = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 250 : 200;
-    unsigned char g = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 100 : 250;
-    unsigned char b = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 100 : 200;
+    unsigned char r = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 50 : 150;
+    unsigned char g = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 50 : 250;
+    unsigned char b = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 250 : 150;
 
     this->state.slots[ec].vecBPre = {this->state.slots[ec].height[0], -1.0f, this->state.slots[ec].height[1]};
     this->state.slots[ec].vecBNow = {this->state.slots[ec].height[0], -1.0f, -this->state.slots[ec].height[1]};
