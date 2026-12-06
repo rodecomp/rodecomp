@@ -1165,8 +1165,8 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if ((tokenizer[0] == "/" "\xC7\xD8" "\xC3\xBC" || tokenizer[0] == "/gocp" || tokenizer[0] == "/breakguild") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_BREAK_GUILD;
-    parts[0] = tokenizer[1];
     offset = -1;
+    parts[0] = tokenizer[1];
   } else if ((tokenizer[0] == "/결성" || tokenizer[0] == "/ruftjd" || tokenizer[0] == "/organize") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_MAKE_GROUP;
     parts[0] = tokenizer[1];
@@ -1430,8 +1430,8 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if ((tokenizer[0] == "/MacroChecker" || tokenizer[0] == "/macrochecker") && tokenizer.TokenCount() > 1) {
     *talkType = TT_MACRO_CHECKER_MAP;
-    parts[0] = tokenizer[1];
     offset = -1;
+    parts[0] = tokenizer[1];
   } else if (tokenizer[0] == "/ProbabilityTest" || tokenizer[0] == "/확률테스트") {
     *talkType = TT_PROBABILITY_TEST;
     offset = -1;
