@@ -362,6 +362,84 @@ public:
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
+// OFFSET: 0x00781890
+// FUNCTION: fn_48260
+template <>
+CEfstAction* NewAction<CEfstAction_CHARGINGPIERCE, CEfstAction>() {
+  return new CEfstAction_CHARGINGPIERCE;
+}
+
+// OFFSET: 0x007818B0
+// FUNCTION: fn_48261
+template <>
+CEfstAction* NewAction<CEfstAction_CHARGINGPIERCE_COUNT, CEfstAction>() {
+  return new CEfstAction_CHARGINGPIERCE_COUNT;
+}
+
+// OFFSET: 0x007818D0
+// FUNCTION: fn_48262
+template <>
+CEfstAction* NewAction<CEfstAction_SERVANTWEAPON, CEfstAction>() {
+  return new CEfstAction_SERVANTWEAPON;
+}
+
+// OFFSET: 0x007818F0
+// FUNCTION: fn_48263
+template <>
+CEfstAction* NewAction<CEfstAction_SERVANT_SIGN, CEfstAction>() {
+  return new CEfstAction_SERVANT_SIGN;
+}
+
+// OFFSET: 0x00781910
+// FUNCTION: fn_48264
+template <>
+CEfstAction* NewAction<CEfstAction_VIGOR, CEfstAction>() {
+  return new CEfstAction_VIGOR;
+}
+
+// OFFSET: 0x00781930
+// FUNCTION: fn_48265
+template <>
+CSkillAction* NewAction<CSkillAction_DK_CHARGINGPIERCE, CSkillAction>() {
+  return new CSkillAction_DK_CHARGINGPIERCE;
+}
+
+// OFFSET: 0x00781950
+// FUNCTION: fn_48266
+template <>
+CSkillAction* NewAction<CSkillAction_DK_DRAGONIC_BREATH, CSkillAction>() {
+  return new CSkillAction_DK_DRAGONIC_BREATH;
+}
+
+// OFFSET: 0x00781970
+// FUNCTION: fn_48267
+template <>
+CSkillAction* NewAction<CSkillAction_DK_DRAGONIC_PIERCE, CSkillAction>() {
+  return new CSkillAction_DK_DRAGONIC_PIERCE;
+}
+
+// OFFSET: 0x00781990
+// FUNCTION: fn_48268
+template <>
+CSkillAction* NewAction<CSkillAction_DK_HACKANDSLASHER, CSkillAction>() {
+  return new CSkillAction_DK_HACKANDSLASHER;
+}
+
+// OFFSET: 0x007819B0
+// FUNCTION: fn_48269
+template <>
+CSkillAction* NewAction<CSkillAction_DK_HACKANDSLASHER_ATK, CSkillAction>() {
+  return new CSkillAction_DK_HACKANDSLASHER_ATK;
+}
+
+// OFFSET: 0x007819D0
+// FUNCTION: fn_48270
+template <>
+CSkillAction* NewAction<CSkillAction_DK_MADNESS_CRUSHER, CSkillAction>() {
+  return new CSkillAction_DK_MADNESS_CRUSHER;
+}
+
+
 class CSkillAction_NPC_BLOCK_EXPLOSION : public CSkillAction {
 public:
   void OnSkillCast(int level, CGameActor* source) override;
@@ -3481,16 +3559,28 @@ CSkillObjectActionRegistration::CSkillObjectActionRegistration(int skillId, std:
   CSkillActionMgr::GetInstance()->RegisterSkillObjectAction(skillId, factory);
 }
 
+// OFFSET: 0x00452C20
+// FUNCTION: fn_48291
 // GLOBAL: gl_25720
 static EfstActionRegistrar s_efstActionChangeSizeMonster{EFST_CHANGE_SIZE_MONSTER, NewAction<CEfstAction_ChangeSizeMonster, CEfstAction>};
+// OFFSET: 0x00452CA0
+// FUNCTION: fn_48292
 // GLOBAL: gl_25721
 static EfstActionRegistrar s_efstActionChangeSizeNPC{EFST_CHANGE_SIZE, NewAction<CEfstAction_ChangeSizeNPC, CEfstAction>};
+// OFFSET: 0x00453270
+// FUNCTION: fn_48293
 // GLOBAL: gl_25722
 static EfstActionRegistrar s_efstActionGenderChange(1559, NewAction<CEfstAction_GenderChange, CEfstAction>);
+// OFFSET: 0x00453840
+// FUNCTION: fn_48294
 // GLOBAL: gl_25723
 static EfstActionRegistrar s_efstActionShowEffect1{EFST_SHOW_EFFECT1, NewAction<CEfstAction_ShowEffect1, CEfstAction>};
+// OFFSET: 0x004538C0
+// FUNCTION: fn_48295
 // GLOBAL: gl_25724
 static EfstActionRegistrar s_efstActionShowEffect2{EFST_SHOW_EFFECT2, NewAction<CEfstAction_ShowEffect2, CEfstAction>};
+// OFFSET: 0x00453940
+// FUNCTION: fn_48296
 // GLOBAL: gl_25725
 static EfstActionRegistrar s_efstActionShowEffect3{EFST_SHOW_EFFECT3, NewAction<CEfstAction_ShowEffect3, CEfstAction>};
 
@@ -3515,24 +3605,44 @@ static EfstActionRegistration s_efstActionRegistered722(EFST_UNLIMIT, NewAction<
 // FUNCTION: fn_45563
 static SkillActionRegistration s_skillActionRegistered5002(5002, NewAction<CSkillAction_RA_UNLIMIT, CSkillAction>);
 
+// OFFSET: 0x004546D0
+// FUNCTION: fn_48297
 // GLOBAL: gl_25726
 static SkillActionRegistrar s_skillActionAgEnergyConversion{AG_ENERGY_CONVERSION, NewAction<CSkillAction_AG_ENERGY_CONVERSION, CSkillAction>};
+// OFFSET: 0x00454CA0
+// FUNCTION: fn_48298
 // GLOBAL: gl_25727
 static SkillActionRegistrar s_skillActionCdDivinusFlos{CD_DIVINUS_FLOS, NewAction<CSkillAction_CD_DIVINUS_FLOS, CSkillAction>};
+// OFFSET: 0x00455270
+// FUNCTION: fn_48299
 // GLOBAL: gl_25728
 static EfstActionRegistrar s_efstActionDancingKnife{EFST_DANCING_KNIFE, NewAction<CEfstAction_DANCING_KNIFE, CEfstAction>};
+// OFFSET: 0x004552F0
+// FUNCTION: fn_48300
 // GLOBAL: gl_25729
 static EfstActionRegistrar s_efstActionShadowExceed{EFST_SHADOW_EXCEED, NewAction<CEfstAction_SHADOW_EXCEED, CEfstAction>};
+// OFFSET: 0x00455370
+// FUNCTION: fn_48301
 // GLOBAL: gl_25730
 static EfstActionRegistrar s_efstActionShadowWeapon{EFST_SHADOW_WEAPON, NewAction<CEfstAction_SHADOW_WEAPON, CEfstAction>};
+// OFFSET: 0x004553F0
+// FUNCTION: fn_48302
 // GLOBAL: gl_25731
 static SkillActionRegistrar s_skillActionShcCrossSlash{SHC_CROSS_SLASH, NewAction<CSkillAction_SHC_CROSS_SLASH, CSkillAction>};
+// OFFSET: 0x00455470
+// FUNCTION: fn_48303
 // GLOBAL: gl_25732
 static SkillActionRegistrar s_skillActionShcDancingKnife{SHC_DANCING_KNIFE, NewAction<CSkillAction_SHC_DANCING_KNIFE, CSkillAction>};
+// OFFSET: 0x004554F0
+// FUNCTION: fn_48304
 // GLOBAL: gl_25733
 static SkillActionRegistrar s_skillActionShcEnchantingShadow{SHC_ENCHANTING_SHADOW, NewAction<CSkillAction_SHC_ENCHANTING_SHADOW, CSkillAction>};
+// OFFSET: 0x00455570
+// FUNCTION: fn_48305
 // GLOBAL: gl_25734
 static SkillActionRegistrar s_skillActionShcImpactCrater{SHC_IMPACT_CRATER, NewAction<CSkillAction_SHC_IMPACT_CRATER, CSkillAction>};
+// OFFSET: 0x004555F0
+// FUNCTION: fn_48306
 // GLOBAL: gl_25735
 static SkillActionRegistrar s_skillActionShcShadowExceed{SHC_SHADOW_EXCEED, NewAction<CSkillAction_SHC_SHADOW_EXCEED, CSkillAction>};
 // GLOBAL: gl_25736
