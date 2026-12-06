@@ -540,6 +540,182 @@ public:
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
+// OFFSET: 0x00797280
+// FUNCTION: fn_48022
+template <>
+CEfstAction* NewAction<CEfstAction_SHADOW_CLOCK, CEfstAction>() {
+  return new CEfstAction_SHADOW_CLOCK;
+}
+
+// OFFSET: 0x007972A0
+// FUNCTION: fn_48047
+template <>
+CSkillAction* NewAction<CSkillAction_SS_AKUMUKESU, CSkillAction>() {
+  return new CSkillAction_SS_AKUMUKESU;
+}
+
+// OFFSET: 0x007972C0
+// FUNCTION: fn_48048
+template <>
+CSkillAction* NewAction<CSkillAction_SS_ANKOKURYUUAKUMU, CSkillAction>() {
+  return new CSkillAction_SS_ANKOKURYUUAKUMU;
+}
+
+// OFFSET: 0x007972E0
+// FUNCTION: fn_48049
+template <>
+CSkillAction* NewAction<CSkillAction_SS_ANTENPOU, CSkillAction>() {
+  return new CSkillAction_SS_ANTENPOU;
+}
+
+// OFFSET: 0x00797300
+// FUNCTION: fn_48050
+template <>
+CSkillAction* NewAction<CSkillAction_SS_FOUR_CHARM, CSkillAction>() {
+  return new CSkillAction_SS_FOUR_CHARM;
+}
+
+// OFFSET: 0x00797320
+// FUNCTION: fn_48051
+template <>
+CSkillAction* NewAction<CSkillAction_SS_FUUMAKOUCHIKU, CSkillAction>() {
+  return new CSkillAction_SS_FUUMAKOUCHIKU;
+}
+
+// OFFSET: 0x00797340
+// FUNCTION: fn_48052
+template <>
+CSkillAction* NewAction<CSkillAction_SS_FUUMASHOUAKU, CSkillAction>() {
+  return new CSkillAction_SS_FUUMASHOUAKU;
+}
+
+// OFFSET: 0x00797360
+// FUNCTION: fn_48053
+template <>
+CSkillAction* NewAction<CSkillAction_SS_FUUMASHOUAKU_HIT, CSkillAction>() {
+  return new CSkillAction_SS_FUUMASHOUAKU_HIT;
+}
+
+// OFFSET: 0x00797380
+// FUNCTION: fn_48054
+template <>
+CSkillAction* NewAction<CSkillAction_SS_HITOUAKUMU, CSkillAction>() {
+  return new CSkillAction_SS_HITOUAKUMU;
+}
+
+// OFFSET: 0x007973A0
+// FUNCTION: fn_48055
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KAGEAKUMU, CSkillAction>() {
+  return new CSkillAction_SS_KAGEAKUMU;
+}
+
+// OFFSET: 0x007973C0
+// FUNCTION: fn_48056
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KAGEGARI, CSkillAction>() {
+  return new CSkillAction_SS_KAGEGARI;
+}
+
+// OFFSET: 0x007973E0
+// FUNCTION: fn_48057
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KAGEGISSEN, CSkillAction>() {
+  return new CSkillAction_SS_KAGEGISSEN;
+}
+
+// OFFSET: 0x00797400
+// FUNCTION: fn_48058
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KAGENOMAI, CSkillAction>() {
+  return new CSkillAction_SS_KAGENOMAI;
+}
+
+// OFFSET: 0x00797420
+// FUNCTION: fn_48059
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KINRYUUHOU, CSkillAction>() {
+  return new CSkillAction_SS_KINRYUUHOU;
+}
+
+// OFFSET: 0x00797440
+// FUNCTION: fn_48060
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KUNAIKAITEN, CSkillAction>() {
+  return new CSkillAction_SS_KUNAIKAITEN;
+}
+
+// OFFSET: 0x00797460
+// FUNCTION: fn_48061
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KUNAIKUSSETSU, CSkillAction>() {
+  return new CSkillAction_SS_KUNAIKUSSETSU;
+}
+
+// OFFSET: 0x00797480
+// FUNCTION: fn_48062
+template <>
+CSkillAction* NewAction<CSkillAction_SS_KUNAIWAIKYOKU, CSkillAction>() {
+  return new CSkillAction_SS_KUNAIWAIKYOKU;
+}
+
+// OFFSET: 0x007974A0
+// FUNCTION: fn_48063
+template <>
+CSkillAction* NewAction<CSkillAction_SS_RAIDENPOU, CSkillAction>() {
+  return new CSkillAction_SS_RAIDENPOU;
+}
+
+// OFFSET: 0x007974C0
+// FUNCTION: fn_48064
+template <>
+CSkillAction* NewAction<CSkillAction_SS_REIKETSUHOU, CSkillAction>() {
+  return new CSkillAction_SS_REIKETSUHOU;
+}
+
+// OFFSET: 0x007974E0
+// FUNCTION: fn_48065
+template <>
+CSkillAction* NewAction<CSkillAction_SS_SEKIENHOU, CSkillAction>() {
+  return new CSkillAction_SS_SEKIENHOU;
+}
+
+// OFFSET: 0x00797500
+// FUNCTION: fn_48068
+template <>
+CSkillAction* NewAction<CSkillAction_SS_SHINKIROU, CSkillAction>() {
+  return new CSkillAction_SS_SHINKIROU;
+}
+
+// OFFSET: 0x00797520
+// FUNCTION: fn_48069
+template <>
+CSkillAction* NewAction<CSkillAction_SS_TOKEDASU, CSkillAction>() {
+  return new CSkillAction_SS_TOKEDASU;
+}
+
+// OFFSET: 0x00797540
+// FUNCTION: fn_48023
+template <>
+CSkillObjectAction* NewAction<CSkillObjectAction_NPC_FUUMA, CSkillObjectAction>() {
+  return new CSkillObjectAction_NPC_FUUMA;
+}
+
+// OFFSET: 0x00797560
+// FUNCTION: fn_48045
+template <>
+CSkillObjectAction* NewAction<CSkillObjectAction_SS_KUNAITRAP, CSkillObjectAction>() {
+  return new CSkillObjectAction_SS_KUNAITRAP;
+}
+
+// OFFSET: 0x00797580
+// FUNCTION: fn_48046
+template <>
+CSkillObjectAction* NewAction<CSkillObjectAction_SS_SBUNSHIN, CSkillObjectAction>() {
+  return new CSkillObjectAction_SS_SBUNSHIN;
+}
+
+
 // OFFSET: 0x00793A40
 // FUNCTION: fn_08757
 int CSkillAction_SS_KAGENOMAI::GetSkillAttackMotion() {
