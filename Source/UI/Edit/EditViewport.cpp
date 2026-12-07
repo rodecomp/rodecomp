@@ -43,9 +43,8 @@ void UIEditCtrl::Synchronize() {
     if (this->firstVisible != 0) {
       before = this->TextWidth(this->text.c_str(), static_cast<unsigned>(this->firstVisible), 0, 12, 0, 0);
     }
-    const int position = textRight(this->text.c_str(), static_cast<unsigned>(this->cursor)) - before;
 
-    if (position > this->geometry.width - 7) {
+    if (this->TextWidth(this->text.c_str(), static_cast<unsigned>(this->cursor), 0, 12, 0, 0) + 3 - before > this->geometry.width - 7) {
       const char* end = this->text.c_str() + this->text.size();
       const char* next = CharNextExA(static_cast<WORD>(g_textCodePage), this->text.c_str(), 0);
 
