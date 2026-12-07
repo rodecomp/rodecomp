@@ -21232,17 +21232,15 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case AB_HIGHNESSHEAL:
   case HLIF_HEAL:
     if (target != nullptr) {
-      int effectId;
       if (level >= 4000) {
-        effectId = EF_HEAL4;
+        target->LaunchEffect(EF_HEAL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else if (level >= 2000) {
-        effectId = EF_HEAL2;
+        target->LaunchEffect(EF_HEAL2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else if (level >= 200) {
-        effectId = EF_HEAL;
+        target->LaunchEffect(EF_HEAL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       } else {
-        effectId = EF_EXIT;
+        target->LaunchEffect(EF_EXIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
-      target->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       target->SendMsg(nullptr, AM_MAKE_NUMBER, level, 0xFF00FF00u, MET_NUMBER_HEAL, 0, 0, 0);
     }
     break;
