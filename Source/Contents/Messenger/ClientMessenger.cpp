@@ -4261,9 +4261,11 @@ int CLuaInstance::GetFieldStringMap(std::map<unsigned int, std::string>& values,
   lua_pushstring(this->m_state, name);
   lua_gettable(this->m_state, -2);
   int type = lua_type(this->m_state, -1);
-  int result = 0;
+  int result;
   if (type == LUA_TTABLE) {
-    for (lua_pushnil(this->m_state); lua_next(this->m_state, -2) != 0; lua_settop(this->m_state, -2)) {
+    lua_pushnil(this->m_state);
+    result = 0;
+    for (; lua_next(this->m_state, -2) != 0; lua_settop(this->m_state, -2)) {
       type = lua_type(this->m_state, -2);
       if (type != LUA_TNUMBER) {
         result = (type != LUA_TNIL) + 1;
