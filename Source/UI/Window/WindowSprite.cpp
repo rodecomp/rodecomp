@@ -91,9 +91,9 @@ void UIWindow::AddSpriteCellOverlay(
       x0 = right;
       x1 = left;
     }
+    y0 = static_cast<float>(y) + top;
     x0 += static_cast<float>(x);
     x1 += static_cast<float>(x);
-    y0 = static_cast<float>(y) + top;
     y2 = static_cast<float>(y) + bottom;
     y1 = y0;
     x2 = x0;
@@ -106,8 +106,8 @@ void UIWindow::AddSpriteCellOverlay(
   vertices[1].x = x1 + g_depthAverageHalf;
   vertices[0].y = y0 + g_depthAverageHalf;
   vertices[1].y = y1 + g_depthAverageHalf;
-  vertices[2].x = x2 + g_depthAverageHalf;
   vertices[2].y = y2 + g_depthAverageHalf;
+  vertices[2].x = x2 + g_depthAverageHalf;
   vertices[3].x = x3 + g_depthAverageHalf;
   vertices[3].y = y3 + g_depthAverageHalf;
 
