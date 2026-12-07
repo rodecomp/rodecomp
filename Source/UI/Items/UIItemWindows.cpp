@@ -10748,7 +10748,13 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           g_windowMgr.Confirm(LookupMessage(MSI_CAN_INPUT_NUMBER_ONLY), 0, true, false, 0, "메시지", 280, 120, 0);
           return 0;
         }
-        const std::int64_t price = std::max(std::min(_atoi64(text), static_cast<std::int64_t>(0x7FFFFFFF)), static_cast<std::int64_t>(0));
+        std::int64_t price = _atoi64(text);
+        if (price > 0x7FFFFFFF) {
+          price = 0x7FFFFFFF;
+        }
+        if (price < 0) {
+          price = 0;
+        }
         if (this->mode != MERCHANT_SHOP_VENDING) {
           if (static_cast<unsigned>(i) >= this->items.size()) {
             break;
@@ -10810,7 +10816,10 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           if (static_cast<unsigned>(i) >= this->items.size()) {
             break;
           }
-          const int quantity = std::max(std::atoi(text), 0);
+          int quantity = std::atoi(text);
+          if (quantity < 0) {
+            quantity = 0;
+          }
           if (quantity == 0) {
             const std::string& name = current->DisplayName(0);
             const std::string message = FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_MAKEWND_INPUTNUM), name.c_str());
