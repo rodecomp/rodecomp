@@ -18,7 +18,7 @@ struct ShadeVector {
 static_assert(sizeof(ShadeVector) == 12);
 
 struct ModelFace {
-  ModelFace();
+  ModelFace() noexcept;
   ~ModelFace();
 
   /* 0000 */ std::uint16_t vertices[3];

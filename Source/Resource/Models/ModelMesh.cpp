@@ -18,7 +18,7 @@ namespace {
 
 // OFFSET: 0x00755880
 // FUNCTION: fn_07988
-ModelFace::ModelFace() = default;
+ModelFace::ModelFace() noexcept = default;
 
 // OFFSET: 0x00551BA0
 // FUNCTION: fn_02007
