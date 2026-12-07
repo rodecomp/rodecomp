@@ -16,13 +16,6 @@
 #include <vector>
 #include "Resource/MSGSTRINGID.h"
 
-#pragma pack(push, 1)
-struct ReplayTaggedRecordHeader {
-  /* 0000 */ std::uint16_t id;
-  /* 0002 */ std::uint32_t bytes;
-};
-#pragma pack(pop)
-
 static_assert(sizeof(ReplayTaggedRecordHeader) == 6);
 
 // GLOBAL: gl_24725

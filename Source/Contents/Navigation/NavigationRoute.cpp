@@ -767,13 +767,10 @@ void CNavigationManager::SaveSettings() {
   }
 }
 
+__forceinline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes);
+
 namespace {
 #pragma pack(push, 1)
-struct ReplayTaggedRecordHeader {
-  /* 0000 */ std::uint16_t id;
-  /* 0002 */ std::uint32_t bytes;
-};
-
 struct NaviStateListRecord {
   /* 0000 */ int count;
 };
@@ -788,18 +785,6 @@ struct NaviStateDataRecord {
 
 static_assert(sizeof(NaviStateListRecord) == 4);
 static_assert(sizeof(NaviStateDataRecord) == 0x20);
-
-// INLINED
-__forceinline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
-  std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
-  header->id = id;
-  header->bytes = bytes;
-  if (bytes != 0) {
-    std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
-  }
-  return record;
-}
 
 // INLINED
 __forceinline std::vector<char> WriteLink(CNavi_Link* link) {

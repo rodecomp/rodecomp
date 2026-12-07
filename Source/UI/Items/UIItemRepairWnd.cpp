@@ -45,25 +45,6 @@ struct UIItemRepairRecordHeader {
 };
 #pragma pack(pop)
 
-namespace {
-#pragma pack(push, 1)
-struct ReplayTaggedRecordHeader {
-  /* 0000 */ std::uint16_t id;
-  /* 0002 */ std::uint32_t bytes;
-};
-#pragma pack(pop)
-}
-
-// INLINED
-static std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
-  std::vector<unsigned char> record(bytes + 6, 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
-  header->id = id;
-  header->bytes = bytes;
-  std::memcpy(record.data() + 6, data, bytes);
-  return record;
-}
-
 // INLINED
 static void AppendReplayRecord(std::vector<unsigned char>& records, const std::vector<unsigned char>& record) {
   records.insert(records.end(), record.begin(), record.end());

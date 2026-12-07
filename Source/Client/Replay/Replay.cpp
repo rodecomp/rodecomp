@@ -36,11 +36,6 @@ static const char g_replayHeaderText[] = "<< Ragnarok Replay File Version 0.%02d
 static const char g_replayHeaderPrefix[] = "\r\n";
 
 #pragma pack(push, 1)
-struct ReplayTaggedRecordHeader {
-  /* 0000 */ std::uint16_t id;
-  /* 0002 */ std::uint32_t bytes;
-};
-
 struct ReplayRecordHeader {
   /* 0000 */ std::uint32_t frame;
   /* 0004 */ std::uint32_t tick;
@@ -119,29 +114,17 @@ std::vector<unsigned char> BuildReplayTaggedRecord(std::uint16_t id, const void*
   return record;
 }
 
-// INLINED
-static std::vector<unsigned char> MakeReplayRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
-  std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
-  header->id = id;
-  header->bytes = bytes;
-  if (bytes != 0) {
-    std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
-  }
-  return record;
-}
-
 // OFFSET: 0x00E3DBA0
 // FUNCTION: fn_24195
 std::vector<unsigned char> CSession::BuildEntryQueueReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_BEGIN, nullptr, 0));
   if (g_entryQueueMgr->current != nullptr) {
     const int id = g_entryQueueMgr->current->id;
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_ID, &id, sizeof(id)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_ID, &id, sizeof(id)));
   }
   const unsigned char ready = g_entryQueueMgr->ready;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_READY, &ready, sizeof(ready)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_READY, &ready, sizeof(ready)));
   std::string text = g_entryQueueMgr->queueName.text;
   if (text.size() != 0) {
     AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_NAME, text.c_str(), text.size()));
@@ -152,14 +135,14 @@ std::vector<unsigned char> CSession::BuildEntryQueueReplayRecords() {
   }
   if (UIEntryQueueWnd* window = dynamic_cast<UIEntryQueueWnd*>(g_windowMgr.LookupWindow(WID_JOINTO_BATTLEFIELDWND))) {
     const int selected = window->SelectedIndex();
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_SELECTION, &selected, sizeof(selected)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_SELECTION, &selected, sizeof(selected)));
   }
   if (UIEntryQueueStandByWnd* window = dynamic_cast<UIEntryQueueStandByWnd*>(g_windowMgr.LookupWindow(WID_ENTRYQUEUESTANDBYWND))) {
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_WAITING, &window->m_waiting, sizeof(window->m_waiting)));
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_RANKING, &window->m_ranking, sizeof(window->m_ranking)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_WAITING, &window->m_waiting, sizeof(window->m_waiting)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_RANKING, &window->m_ranking, sizeof(window->m_ranking)));
     AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_STAND_BY_NAME, window->m_queueName.c_str(), window->m_queueName.size()));
   }
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ENTRY_QUEUE_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ENTRY_QUEUE_END, nullptr, 0));
   return records;
 }
 
@@ -320,14 +303,14 @@ __declspec(noinline) int Replay::WriteHeader(int event) {
 // FUNCTION: fn_19328
 std::vector<unsigned char> Replay::BuildMetadata() {
   std::vector<unsigned char> metadata;
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_BEGIN, nullptr, 0));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_SERVICE, &this->header.service, sizeof(this->header.service)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_SERVICE_TYPE, &this->header.serviceType, sizeof(this->header.serviceType)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_SESSION_SYNC_VALUE, &this->header.sessionSyncValue, sizeof(this->header.sessionSyncValue)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_CHARACTER_NAME, this->header.characterName, sizeof(this->header.characterName)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_MAP_NAME, this->header.mapName, sizeof(this->header.mapName)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_ACCOUNT_ID, &this->header.accountId, sizeof(this->header.accountId)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_CELL_X, &this->header.cellX, sizeof(this->header.cellX)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_BEGIN, nullptr, 0));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SERVICE, &this->header.service, sizeof(this->header.service)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SERVICE_TYPE, &this->header.serviceType, sizeof(this->header.serviceType)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SESSION_SYNC_VALUE, &this->header.sessionSyncValue, sizeof(this->header.sessionSyncValue)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_CHARACTER_NAME, this->header.characterName, sizeof(this->header.characterName)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_MAP_NAME, this->header.mapName, sizeof(this->header.mapName)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_ACCOUNT_ID, &this->header.accountId, sizeof(this->header.accountId)));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_CELL_X, &this->header.cellX, sizeof(this->header.cellX)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_CELL_Y, &this->header.cellY, sizeof(this->header.cellY)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_PLAYER_DIRECTION, &this->header.playerDirection, sizeof(this->header.playerDirection)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_DURATION, &this->header.duration, sizeof(this->header.duration)));
@@ -335,7 +318,7 @@ std::vector<unsigned char> Replay::BuildMetadata() {
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_FILE_OFFSET, &this->header.fileOffset, sizeof(this->header.fileOffset)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_OPTIONS, &this->header.options, sizeof(this->header.options)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_CLOSING_SIGNATURE, &this->header.closingSignature, sizeof(this->header.closingSignature)));
-  AppendBytes(metadata, MakeReplayRecord(REPLAY_CHUNK_METADATA_END, nullptr, 0));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_END, nullptr, 0));
   return metadata;
 }
 
@@ -1069,10 +1052,10 @@ std::vector<unsigned char> BuildSkillInfoListPacket(std::uint16_t id, const std:
 // FUNCTION: fn_24205
 std::vector<unsigned char> CSession::BuildRenewQuestReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_QUESTS_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_QUESTS_BEGIN, nullptr, 0));
   {
     const int version = 51;
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_QUESTS_PARAMETER, &version, sizeof(version)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_QUESTS_PARAMETER, &version, sizeof(version)));
   }
   const int size = g_renewQuestMgr->GetOngoingQuestsSize();
   char* buffer = new char[size];
@@ -1081,7 +1064,7 @@ std::vector<unsigned char> CSession::BuildRenewQuestReplayRecords() {
   if (buffer != nullptr) {
     delete buffer;
   }
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_QUESTS_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_QUESTS_END, nullptr, 0));
   return records;
 }
 
@@ -1089,10 +1072,10 @@ std::vector<unsigned char> CSession::BuildRenewQuestReplayRecords() {
 // FUNCTION: fn_24206
 std::vector<unsigned char> CSession::BuildShortcutReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHORTCUTS_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHORTCUTS_SLOTS, this->m_shortcutSlots, sizeof(this->m_shortcutSlots)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHORTCUTS_QUICK_SLOT, &this->quickSlot, sizeof(this->quickSlot) + sizeof(this->alternateQuickSlot)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHORTCUTS_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHORTCUTS_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHORTCUTS_SLOTS, this->m_shortcutSlots, sizeof(this->m_shortcutSlots)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHORTCUTS_QUICK_SLOT, &this->quickSlot, sizeof(this->quickSlot) + sizeof(this->alternateQuickSlot)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHORTCUTS_END, nullptr, 0));
   return records;
 }
 
@@ -1133,9 +1116,9 @@ std::vector<unsigned char> CSession::BuildReservedReplayRecords() {
 // FUNCTION: fn_24200
 std::vector<unsigned char> CSession::BuildItemReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ITEMS_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ITEMS_EXCHANGE_MONEY, &this->exchangeMoney, sizeof(this->exchangeMoney)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ITEMS_OTHER_EXCHANGE_MONEY, &this->otherExchangeMoney, sizeof(this->otherExchangeMoney)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_EXCHANGE_MONEY, &this->exchangeMoney, sizeof(this->exchangeMoney)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_OTHER_EXCHANGE_MONEY, &this->otherExchangeMoney, sizeof(this->otherExchangeMoney)));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_INVENTORY, SerializeItems(this->m_inventoryItems)));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_SHOP, SerializeItems(this->m_shopItems)));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_PURCHASE, SerializeItems(this->m_purchaseItems)));
@@ -1159,7 +1142,7 @@ std::vector<unsigned char> CSession::BuildItemReplayRecords() {
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_ALTERNATE_COSTUME, SerializeItems(std::list<ITEM_INFO>(std::begin(alternateCostumeItemsRef), std::end(alternateCostumeItemsRef)))));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_EXCHANGE, SerializeItems(std::list<ITEM_INFO>(std::begin(this->m_exchangeItems), std::end(this->m_exchangeItems)))));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_ITEMS_SLOTS, SerializeItems(std::list<ITEM_INFO>(std::begin(this->m_itemSlots), std::end(this->m_itemSlots)))));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_ITEMS_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEMS_END, nullptr, 0));
   return records;
 }
 
@@ -1167,13 +1150,13 @@ std::vector<unsigned char> CSession::BuildItemReplayRecords() {
 // FUNCTION: fn_24204
 std::vector<unsigned char> CSession::BuildCompanionReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_AID, &this->m_homunAid, sizeof(this->m_homunAid)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_NAME, this->m_homunName, sizeof(this->m_homunName)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_0, &this->m_homunStats[0], sizeof(this->m_homunStats[0])));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_1, &this->m_homunStats[1], sizeof(this->m_homunStats[1])));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_2, &this->m_homunStats[2], sizeof(this->m_homunStats[2])));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_3, &this->m_homunStats[3], sizeof(this->m_homunStats[3])));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_AID, &this->m_homunAid, sizeof(this->m_homunAid)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_NAME, this->m_homunName, sizeof(this->m_homunName)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_0, &this->m_homunStats[0], sizeof(this->m_homunStats[0])));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_1, &this->m_homunStats[1], sizeof(this->m_homunStats[1])));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_2, &this->m_homunStats[2], sizeof(this->m_homunStats[2])));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_3, &this->m_homunStats[3], sizeof(this->m_homunStats[3])));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_4, &this->m_homunStats[4], sizeof(this->m_homunStats[4])));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_5, &this->m_homunStats[5], sizeof(this->m_homunStats[5])));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_COMPANIONS_HOMUN_STAT_6, &this->m_homunStats[6], sizeof(this->m_homunStats[6])));
@@ -1281,16 +1264,16 @@ struct ReplayShopFlagRecord {
 // FUNCTION: fn_24171
 std::vector<unsigned char> MessengerMember::Serialize() const {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_VALID, &this->valid, sizeof(this->valid)));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_ACCOUNT_ID, &this->accountId, sizeof(this->accountId)));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_CHARACTER_ID, &this->characterId, sizeof(this->characterId)));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_LEADER, &this->leader, sizeof(this->leader)));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_OFFLINE, &this->offline, sizeof(this->offline)));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_COLOR, &this->color, sizeof(this->color)));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_VALID, &this->valid, sizeof(this->valid)));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_ACCOUNT_ID, &this->accountId, sizeof(this->accountId)));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_CHARACTER_ID, &this->characterId, sizeof(this->characterId)));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_LEADER, &this->leader, sizeof(this->leader)));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_OFFLINE, &this->offline, sizeof(this->offline)));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_COLOR, &this->color, sizeof(this->color)));
   AppendBytes(records, BuildReplayTaggedRecord(MESSENGER_MEMBER_RECORD_NAME, this->name.c_str(), this->name.size()));
   AppendBytes(records, BuildReplayTaggedRecord(MESSENGER_MEMBER_RECORD_MAP, this->map.c_str(), this->map.size()));
-  AppendBytes(records, MakeReplayRecord(MESSENGER_MEMBER_RECORD_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_END, nullptr, 0));
   return records;
 }
 
@@ -1298,13 +1281,13 @@ std::vector<unsigned char> MessengerMember::Serialize() const {
 // FUNCTION: fn_24197
 std::vector<unsigned char> CSession::BuildCharacterReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_CHARACTER_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_CHARACTER_AID, &this->m_aid, sizeof(this->m_aid)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_CHARACTER_GID, &this->m_gid, sizeof(this->m_gid)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_UNKNOWN_1012, &this->unknown_1620[0], sizeof(this->unknown_1620[0])));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_UNKNOWN_1013, &this->unknown_1620[1], sizeof(this->unknown_1620[1])));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_CHARACTER_JOB, &this->m_job, sizeof(this->m_job)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_CHARACTER_EXP, &this->m_exp, 8));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_AID, &this->m_aid, sizeof(this->m_aid)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_GID, &this->m_gid, sizeof(this->m_gid)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_1012, &this->unknown_1620[0], sizeof(this->unknown_1620[0])));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_1013, &this->unknown_1620[1], sizeof(this->unknown_1620[1])));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_JOB, &this->m_job, sizeof(this->m_job)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_EXP, &this->m_exp, 8));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_LEVEL, &this->m_level, sizeof(this->m_level)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_STATUS_POINT, &this->m_statusPoint, sizeof(this->m_statusPoint)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_NEXT_EXP, &this->m_nextExp, 8));
@@ -1400,28 +1383,28 @@ std::vector<unsigned char> CSession::BuildCharacterReplayRecords() {
 // FUNCTION: fn_24201
 std::vector<unsigned char> CSession::BuildShopReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHOPS_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_BEGIN, nullptr, 0));
   for (auto it = this->m_nameToId.begin(); it != this->m_nameToId.end(); ++it) {
     ReplayShopNameRecord value = {0};
     value.shopId = it->second;
     const std::size_t length = (std::min)(it->first.size(), sizeof(value.name));
     std::memcpy(value.name, it->first.c_str(), length);
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHOPS_NAME, &value, sizeof(value)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_NAME, &value, sizeof(value)));
   }
   for (const auto& shop : this->m_shops) {
     for (unsigned int index = 0; index < shop.second.items.size(); ++index) {
       const std::map<int, std::pair<int, int>>& items = shop.second.items[index];
       for (const auto& item : items) {
         const ReplayShopItemRecord value(shop.first, index, item.first, item.second.first, item.second.second);
-        AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHOPS_ITEM, &value, sizeof(value)));
+        AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_ITEM, &value, sizeof(value)));
       }
     }
     ReplayShopFlagRecord value;
     value.shopId = shop.first;
     value.flag = shop.second.flag;
-    AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHOPS_FLAG, &value, sizeof(value)));
+    AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_FLAG, &value, sizeof(value)));
   }
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_SHOPS_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_END, nullptr, 0));
   return records;
 }
 
@@ -1429,17 +1412,17 @@ std::vector<unsigned char> CSession::BuildShopReplayRecords() {
 // FUNCTION: fn_24202
 std::vector<unsigned char> CSession::BuildExtraReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_OPEN, &this->memorialWindowOpen, sizeof(this->memorialWindowOpen)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_X, &this->memorialWindowX, sizeof(this->memorialWindowX)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_Y, &this->memorialWindowY, sizeof(this->memorialWindowY)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_DUNGEON_STATE, &this->memorialDungeonState, sizeof(this->memorialDungeonState)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_UNKNOWN_5514, &this->memorialReplayValue, sizeof(this->memorialReplayValue)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_OPEN, &this->memorialWindowOpen, sizeof(this->memorialWindowOpen)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_X, &this->memorialWindowX, sizeof(this->memorialWindowX)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_Y, &this->memorialWindowY, sizeof(this->memorialWindowY)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_DUNGEON_STATE, &this->memorialDungeonState, sizeof(this->memorialDungeonState)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_5514, &this->memorialReplayValue, sizeof(this->memorialReplayValue)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_DUNGEON_NAME, this->memorialDungeonName.c_str(), this->memorialDungeonName.size()));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_QUEUE_POSITION, &this->memorialQueuePosition, sizeof(this->memorialQueuePosition)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_CREATION_TIME, &this->memorialCreationTime, sizeof(this->memorialCreationTime)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_QUEUE_POSITION, &this->memorialQueuePosition, sizeof(this->memorialQueuePosition)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_CREATION_TIME, &this->memorialCreationTime, sizeof(this->memorialCreationTime)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_EXPIRATION_TIME, &this->memorialExpirationTime, sizeof(this->memorialExpirationTime)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MEMORIAL_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_END, nullptr, 0));
   return records;
 }
 
@@ -1447,13 +1430,13 @@ std::vector<unsigned char> CSession::BuildExtraReplayRecords() {
 // FUNCTION: fn_24198
 std::vector<unsigned char> CSession::BuildStatsReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_STRENGTH_BONUS, &this->strengthBonus, sizeof(this->strengthBonus)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_AGILITY_BONUS, &this->agilityBonus, sizeof(this->agilityBonus)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_VITALITY_BONUS, &this->vitalityBonus, sizeof(this->vitalityBonus)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_INTELLIGENCE_BONUS, &this->intelligenceBonus, sizeof(this->intelligenceBonus)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_DEXTERITY_BONUS, &this->dexterityBonus, sizeof(this->dexterityBonus)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_LUCK_BONUS, &this->luckBonus, sizeof(this->luckBonus)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_STRENGTH_BONUS, &this->strengthBonus, sizeof(this->strengthBonus)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_AGILITY_BONUS, &this->agilityBonus, sizeof(this->agilityBonus)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_VITALITY_BONUS, &this->vitalityBonus, sizeof(this->vitalityBonus)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_INTELLIGENCE_BONUS, &this->intelligenceBonus, sizeof(this->intelligenceBonus)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_DEXTERITY_BONUS, &this->dexterityBonus, sizeof(this->dexterityBonus)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_LUCK_BONUS, &this->luckBonus, sizeof(this->luckBonus)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_STORE_ITEM_LIMIT, &this->storeItemLimit, sizeof(this->storeItemLimit)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_WEIGHT, &this->m_weight, sizeof(this->m_weight)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_MAX_WEIGHT, &this->m_maxWeight, sizeof(this->m_maxWeight)));
@@ -1478,7 +1461,7 @@ std::vector<unsigned char> CSession::BuildStatsReplayRecords() {
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_SESSION_FLAG, &this->sessionFlag, sizeof(this->sessionFlag)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_ACCOUNT_NAME, this->m_accountName.c_str(), this->m_accountName.size()));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_MADOGEAR_TYPE, &this->madogearType, sizeof(this->madogearType)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_STATS_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_END, nullptr, 0));
   return records;
 }
 
@@ -1486,15 +1469,15 @@ std::vector<unsigned char> CSession::BuildStatsReplayRecords() {
 // FUNCTION: fn_24199
 std::vector<unsigned char> CSession::BuildMessengerReplayRecords() {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MESSENGER_BEGIN, nullptr, 0));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MESSENGER_SESSION_FLAG, &this->replaySessionFlag, 1));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MESSENGER_PARTY_BLOCKED, &this->partyBlocked, sizeof(this->partyBlocked)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MESSENGER_PARTY_LEADER, &this->partyLeader, sizeof(this->partyLeader)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_BEGIN, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_SESSION_FLAG, &this->replaySessionFlag, 1));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_BLOCKED, &this->partyBlocked, sizeof(this->partyBlocked)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_LEADER, &this->partyLeader, sizeof(this->partyLeader)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_REQUEST_NAME, this->partyRequestName.c_str(), this->partyRequestName.size()));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_PARTY_NAME, this->partyName.c_str(), this->partyName.size()));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_MESSENGER_PARTY_MEMBERS, SerializeMessengerMembers(this->m_partyMembers)));
   AppendBytes(records, MakeFramedMessage(REPLAY_CHUNK_MESSENGER_FRIENDS, SerializeMessengerMembers(this->m_friends)));
-  AppendBytes(records, MakeReplayRecord(REPLAY_CHUNK_MESSENGER_END, nullptr, 0));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MESSENGER_END, nullptr, 0));
   return records;
 }
 
