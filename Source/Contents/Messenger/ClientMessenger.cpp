@@ -5846,7 +5846,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (stats[index].value == 0) {
             continue;
           }
-          unsigned int variable;
+          int variable;
           switch (index) {
           case 2:
             variable = SP_ATK1;
@@ -5915,7 +5915,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (stats[index].value == 0) {
             continue;
           }
-          unsigned int variable;
+          int variable;
           switch (index) {
           case 1:
             variable = SP_ATK1;
