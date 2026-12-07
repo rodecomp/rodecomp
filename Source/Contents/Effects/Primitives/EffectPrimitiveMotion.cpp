@@ -4685,9 +4685,7 @@ void CEffectPrim::PrimWaveSpin() {
 // FUNCTION: fn_19799
 bool CEffectPrim::PrimFieldFireflies() {
   FaceCamera(this->state.slots);
-  this->render.position.x = this->state.master->render.position.x;
-  this->render.position.z = this->state.master->render.position.z;
-  this->render.position.y = this->state.master->render.position.y;
+  this->render.position = this->state.master->render.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life != 1) {
