@@ -28,7 +28,7 @@
 
 
 // INLINED
-static __forceinline int isnumeral(expdesc *e) {
+static int isnumeral(expdesc *e) {
   return (e->k == VKNUM && e->t == NO_JUMP && e->f == NO_JUMP);
 }
 
@@ -156,9 +156,9 @@ static int patchtestreg (FuncState *fs, int node, int reg) {
 
 // OFFSET: 0x005294D0
 // FUNCTION: fn_01322
-__declspec(noinline) void removevalues (FuncState *fs, int list) {
+static void removevalues (FuncState *fs, int list) {
   for (; list != NO_JUMP; list = getjump(fs, list))
-    patchtestreg(fs, list, NO_REG);
+      patchtestreg(fs, list, NO_REG);
 }
 
 
@@ -240,7 +240,7 @@ void luaK_reserveregs (FuncState *fs, int n) {
 
 
 // INLINED
-static __forceinline void freereg (FuncState *fs, int reg) {
+static void freereg (FuncState *fs, int reg) {
   if (!ISK(reg) && reg >= fs->nactvar) {
     fs->freereg--;
     lua_assert(reg == fs->freereg);
@@ -258,7 +258,7 @@ static void freeexp (FuncState *fs, expdesc *e) {
 
 // OFFSET: 0x00526740
 // FUNCTION: fn_01279
-__declspec(noinline) int addk (FuncState *fs, TValue *k, TValue *v) {
+static int addk (FuncState *fs, TValue *k, TValue *v) {
   lua_State *L = fs->L;
   TValue *idx = luaH_set(L, fs->h, k);
   Proto *f = fs->f;
@@ -435,7 +435,7 @@ static void discharge2anyreg (FuncState *fs, expdesc *e) {
 
 // OFFSET: 0x00526DF0
 // FUNCTION: fn_01285
-__declspec(noinline) void exp2reg (FuncState *fs, expdesc *e, int reg) {
+static void exp2reg (FuncState *fs, expdesc *e, int reg) {
   discharge2reg(fs, e, reg);
   if (e->k == VJMP)
     luaK_concat(fs, &e->t, e->u.s.info);
@@ -656,7 +656,7 @@ static void luaK_goiffalse (FuncState *fs, expdesc *e) {
 
 
 // INLINED
-static __forceinline void codenot (FuncState *fs, expdesc *e) {
+static void codenot (FuncState *fs, expdesc *e) {
   luaK_dischargevars(fs, e);
   switch (e->k) {
     case VNIL: case VFALSE: {
@@ -727,7 +727,7 @@ static int constfolding (OpCode op, expdesc *e1, expdesc *e2) {
 
 // OFFSET: 0x00526830
 // FUNCTION: fn_01280
-void codearith (FuncState *fs, OpCode op, expdesc *e1, expdesc *e2) {
+static void codearith (FuncState *fs, OpCode op, expdesc *e1, expdesc *e2) {
   if (constfolding(op, e1, e2))
     return;
   else {
@@ -749,7 +749,7 @@ void codearith (FuncState *fs, OpCode op, expdesc *e1, expdesc *e2) {
 
 // OFFSET: 0x00526A40
 // FUNCTION: fn_01281
-__declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc *e1,
+static void codecomp (FuncState *fs, OpCode op, int cond, expdesc *e1,
                                                           expdesc *e2) {
   int o1 = luaK_exp2RK(fs, e1);
   int o2 = luaK_exp2RK(fs, e2);
@@ -764,21 +764,6 @@ __declspec(noinline) void codecomp (FuncState *fs, OpCode op, int cond, expdesc 
   e1->k = VJMP;
 }
 
-#pragma inline_depth(0)
-// INLINED
-static __forceinline void codearith_unm (FuncState *fs, expdesc *e) {
-  if (isnumeral(e)) {
-    lua_Number value = luai_numunm(e->u.nval);
-    if (!luai_numisnan(value)) {
-      e->u.nval = value;
-      return;
-    }
-  }
-  int o1 = luaK_exp2RK(fs, e);
-  freeexp(fs, e);
-  e->u.s.info = luaK_codeABC(fs, OP_UNM, 0, o1, 0);
-  e->k = VRELOCABLE;
-}
 
 // OFFSET: 0x00528D10
 // FUNCTION: fn_01310
@@ -786,24 +771,21 @@ void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
   expdesc e2;
   e2.t = e2.f = NO_JUMP; e2.k = VKNUM; e2.u.nval = 0;
   switch (op) {
-    case OPR_LEN: {
-      luaK_exp2anyreg(fs, e);  /* cannot operate on constants */
-      codearith(fs, OP_LEN, e, &e2);
-      return;
-    }
-    case OPR_NOT:
-      codenot(fs, e);
-      return;
     case OPR_MINUS: {
       if (!isnumeral(e))
         luaK_exp2anyreg(fs, e);  /* cannot operate on non-numeric constants */
-      codearith_unm(fs, e);
-      return;
+      codearith(fs, OP_UNM, e, &e2);
+      break;
+    }
+    case OPR_NOT: codenot(fs, e); break;
+    case OPR_LEN: {
+      luaK_exp2anyreg(fs, e);
+      codearith(fs, OP_LEN, e, &e2);
+      break;
     }
     default: lua_assert(0);
   }
 }
-#pragma inline_depth()
 
 
 void luaK_infix (FuncState *fs, BinOpr op, expdesc *v) {
