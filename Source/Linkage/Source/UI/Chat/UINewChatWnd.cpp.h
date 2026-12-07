@@ -42,3 +42,4 @@ template __declspec(noinline) std::string* std::_Move_unchecked<std::string*, st
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
 template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>& std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>::operator++() noexcept;
+template __declspec(noinline) std::string::size_type std::string::find(const char, const std::string::size_type) const noexcept;

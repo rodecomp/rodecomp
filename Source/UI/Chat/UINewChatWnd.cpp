@@ -484,7 +484,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       UIItemTagOnChat* tags = this->m_chatEdit->itemTags;
       if (tags != nullptr && tags->linkedText.size() != 0) {
         text = std::string(tags->linkedText);
-        this->m_chatEdit->itemTags->linkedText = "";
+        this->m_chatEdit->itemTags->linkedText.clear();
         this->m_chatEdit->itemTags->ClearTags();
         if (this->m_chatEdit->LinkedText().size() != 0) {
           this->m_chatEdit->SetText("");
@@ -508,7 +508,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       this->m_chatEdit->PushHistory();
       this->m_inputEdit = this->m_chatEdit;
       g_windowMgr.SetFocus(this->m_chatEdit);
-      this->m_chatEdit->linkedText = "";
+      this->m_chatEdit->linkedText.erase();
       if (std::strlen(buffer) == 0) {
         return 0;
       }
