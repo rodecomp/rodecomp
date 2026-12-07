@@ -38,20 +38,6 @@ __declspec(noinline) void TraceSelection(int selection) {
   WriteSelectionTrace(trace);
 }
 
-// OFFSET: 0x00DDC6F0
-// FUNCTION: fn_23368
-ITEM_INFO CSession::GetEquippedItemAt(int index) const {
-  if (index == EQUIP_SLOT_AMMO) {
-    return this->LookupClientItemByIdentity(this->equippedArrowIndex);
-  }
-
-  if (static_cast<unsigned int>(index) <= 9) {
-    return this->equippedItems[index];
-  }
-
-  return ITEM_INFO(0);
-}
-
 // OFFSET: 0x00E3D290
 // FUNCTION: fn_24184
 __declspec(noinline) unsigned char CSession::IsAllyActor(std::uint32_t aid, int job) {

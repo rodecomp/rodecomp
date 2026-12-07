@@ -901,6 +901,20 @@ ITEM_INFO CSession::FindCostumeItem(std::uint32_t id, int* index) const {
   return ITEM_INFO(0);
 }
 
+// OFFSET: 0x00DDC6F0
+// FUNCTION: fn_23368
+ITEM_INFO CSession::GetEquippedItemAt(int index) const {
+  if (index == EQUIP_SLOT_AMMO) {
+    return this->LookupClientItemByIdentity(this->equippedArrowIndex);
+  }
+
+  if (static_cast<unsigned int>(index) <= 9) {
+    return this->equippedItems[index];
+  }
+
+  return ITEM_INFO(0);
+}
+
 // OFFSET: 0x00DDC7A0
 // FUNCTION: fn_23369
 ITEM_INFO CSession::FindEquippedItem(std::uint32_t id, int* index) const {
