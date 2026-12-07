@@ -68,6 +68,8 @@ UIRoulletteWnd::UIRoulletteWnd()
   this->m_bronzeText = nullptr;
 }
 
+// OFFSET: 0x0080BA50
+// FUNCTION: fn_48393
 // OFFSET: 0x0080BAF0
 // FUNCTION: fn_10084
 UIRoulletteWnd::~UIRoulletteWnd() = default;

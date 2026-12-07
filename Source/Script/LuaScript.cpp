@@ -68,9 +68,13 @@ struct MiniMapPosition {
   /* 0004 */ float y;
 };
 
+// OFFSET: 0x0047F5D0
+// FUNCTION: fn_48390
 // GLOBAL: gl_24913
 std::map<std::string, MiniMapPosition> g_exceptionMiniMapPosList;
 
+// OFFSET: 0x0047F630
+// FUNCTION: fn_48391
 // GLOBAL: gl_24914
 std::map<std::string, std::vector<std::string>> g_kafraServiceMapList;
 

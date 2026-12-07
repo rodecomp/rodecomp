@@ -20,6 +20,8 @@ namespace {
   // INLINED
   }
 
+// OFFSET: 0x00413130
+// FUNCTION: fn_48388
 // GLOBAL: gl_25605
 const char* g_registerPartyPoolName = OBFUSCATE_BYTES_TEXT("Register_Party", 0x07112F85A39F4FABULL);
 

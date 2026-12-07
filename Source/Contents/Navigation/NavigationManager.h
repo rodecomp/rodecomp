@@ -318,6 +318,8 @@ public:
   CNavi_Link* FindLinkTo(int x, int y) override;
 };
 
+// OFFSET: 0x00B8CB90
+// FUNCTION: fn_48383
 // OFFSET: 0x00B8D8D0
 // FUNCTION: fn_19436
 __forceinline CNavi_Link::~CNavi_Link() {

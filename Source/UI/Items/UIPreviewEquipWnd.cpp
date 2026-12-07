@@ -30,6 +30,8 @@ UIPreviewEquipWnd::UIPreviewEquipWnd()
     : UIFrameWnd(1), saved(nullptr), m_render(nullptr), m_leftButton(nullptr), m_rightButton(nullptr), m_actionButton(0) {
 }
 
+// OFFSET: 0x007F3020
+// FUNCTION: fn_48396
 // OFFSET: 0x007F3090
 // FUNCTION: fn_09880
 UIPreviewEquipWnd::~UIPreviewEquipWnd() {

@@ -7,6 +7,8 @@
 #include <cstdlib>
 #include <cstring>
 
+// OFFSET: 0x0042BB60
+// FUNCTION: fn_48382
 // GLOBAL: gl_24500
 std::map<int, ITEM_DESC> g_itemDescriptions;
 

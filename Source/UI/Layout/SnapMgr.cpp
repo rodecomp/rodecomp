@@ -15,6 +15,8 @@ bool g_snapEnabled = true;
 // STATIC: 0x013346A4
 // GLOBAL: gl_21917
 int g_snapDirection = 1;
+// OFFSET: 0x0046FAD0
+// FUNCTION: fn_48397
 // GLOBAL: gl_24655
 CSnapMgr g_snapMgr;
 

@@ -17,6 +17,8 @@ namespace {
   constexpr char sourceFile[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Contents\\AdventurerAgency\\CLoadPartyLIstAsyncWork.cpp";
 }
 
+// OFFSET: 0x00412F20
+// FUNCTION: fn_48387
 // GLOBAL: gl_25604
 const char* g_loadPartyListPoolName = OBFUSCATE_BYTES_TEXT("PartyList_Load", 0x07112F85A39F4FABULL);
 

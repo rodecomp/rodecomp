@@ -67,6 +67,8 @@ int g_textureFiltering;
 // GLOBAL: gl_24964
 int g_textureDetailLevel;
 
+// OFFSET: 0x00495460
+// FUNCTION: fn_48394
 // GLOBAL: gl_25086
 std::map<TALKTYPE, int> g_optionHotkeys = {{TT_HIDE_PLAYER_ON_OFF, 59}, {TT_HIDE_SUMMON_ON_OFF, 63}};
 

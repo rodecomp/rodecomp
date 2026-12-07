@@ -22,6 +22,8 @@ UIVideoWnd::UIVideoWnd()
   this->m_movie = new BinkMovie();
 }
 
+// OFFSET: 0x00AB41B0
+// FUNCTION: fn_48392
 // OFFSET: 0x00AB42C0
 // FUNCTION: fn_17439
 UIVideoWnd::~UIVideoWnd() {

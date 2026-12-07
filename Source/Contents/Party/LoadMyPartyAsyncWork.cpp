@@ -19,6 +19,8 @@ namespace {
   // INLINED
   }
 
+// OFFSET: 0x00412660
+// FUNCTION: fn_48384
 // GLOBAL: gl_25599
 const char* g_loadMyPartyPoolName = OBFUSCATE_BYTES_TEXT("MyParty_Load", 0x93E7A3A1F587CDC5ULL);
 

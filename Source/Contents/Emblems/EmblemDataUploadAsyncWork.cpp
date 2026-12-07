@@ -20,6 +20,8 @@ namespace {
   // INLINED
   }
 
+// OFFSET: 0x00416B90
+// FUNCTION: fn_48381
 // GLOBAL: gl_25610
 const char* g_emblemDataUploadPoolName = OBFUSCATE_BYTES_TEXT("Emblem_Upload", 0x2FF3C5036D070127ULL);
 

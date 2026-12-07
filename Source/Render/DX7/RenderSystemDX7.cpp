@@ -35,6 +35,8 @@ CRenderSystemDX7::CRenderSystemDX7() {
   g_deviceOwnerDX7 = this->m_device;
 }
 
+// OFFSET: 0x0056B2E0
+// FUNCTION: fn_48389
 // OFFSET: 0x0056B500
 // FUNCTION: fn_02315
 CRenderSystemDX7::~CRenderSystemDX7() {

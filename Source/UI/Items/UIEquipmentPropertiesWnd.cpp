@@ -843,6 +843,8 @@ __declspec(noinline) CUIEquipmentPropertiesWnd::CUIEquipmentPropertiesWnd()
     : titleBar(nullptr), list(nullptr), tabs(nullptr), resizer(nullptr), currentTab(-1) {
 }
 
+// OFFSET: 0x00A0EC70
+// FUNCTION: fn_48395
 // OFFSET: 0x00A0ED60
 // FUNCTION: fn_15153
 CUIEquipmentPropertiesWnd::~CUIEquipmentPropertiesWnd() {

@@ -781,6 +781,8 @@ __declspec(noinline) bool CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long
   return false;
 }
 
+// OFFSET: 0x00A65DB0
+// FUNCTION: fn_48398
 // OFFSET: 0x00A65F20
 // FUNCTION: fn_16603
 CUIRenewQuestUI::~CUIRenewQuestUI() {
