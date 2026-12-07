@@ -15,10 +15,10 @@ static int Random(int range) {
 
 // INLINED
 static void SetBladeCorner(vector3d& corner, int angle, float distance, float height, float cosRot, float sinRot) {
+  corner.z = distance * g_sinTable[angle];
   const float radial = distance * g_cosTable[angle];
   corner.x = radial * cosRot;
   corner.y = radial * sinRot + height;
-  corner.z = distance * g_sinTable[angle];
 }
 
 // OFFSET: 0x00BF1F00
