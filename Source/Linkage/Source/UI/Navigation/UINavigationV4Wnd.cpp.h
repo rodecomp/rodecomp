@@ -95,11 +95,11 @@
 #include <windows.h>
 #include <timeapi.h>
 
-extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+extern template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 extern template std::vector<std::string>::~vector();
 template std::_Tree_find_result<std::_Tree_node<UIWindow*, void*>*>
 std::_Tree<std::_Tset_traits<UIWindow*, std::less<UIWindow*>, std::allocator<UIWindow*>, false>>::_Find_lower_bound<UIWindow*>(
   UIWindow* const&
 ) const;
 template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;

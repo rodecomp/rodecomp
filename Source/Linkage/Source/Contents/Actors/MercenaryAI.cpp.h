@@ -5,7 +5,7 @@
 #include <map>
 #include <string>
 
-extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+extern template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 using InstantValueTree = std::_Tree<std::_Tmap_traits<
   int, std::int64_t, std::less<int>, std::allocator<std::pair<const int, std::int64_t>>, false>>;

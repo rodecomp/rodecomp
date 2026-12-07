@@ -72,7 +72,7 @@ extern "C" {
 #include <fmt/format.h>
 #include <fmt/xchar.h>
 
-extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+extern template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 using SessionShopTree = std::_Tree<std::_Tmap_traits<
   int, SessionShop, std::less<int>, std::allocator<std::pair<const int, SessionShop>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, SessionShop>, void*>*>
@@ -82,7 +82,7 @@ using NameToIdTree = std::_Tree<std::_Tmap_traits<
   std::string, int, std::less<std::string>, std::allocator<std::pair<const std::string, int>>, false>>;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*>
 NameToIdTree::_Find_lower_bound<std::string>(const std::string&) const;
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 template __declspec(noinline) std::unordered_map<int, EquipmentValueC>::unordered_map();
 template __declspec(noinline) std::unordered_map<int, int>::unordered_map();
 template __declspec(noinline) std::unordered_map<unsigned int, int>::unordered_map();
