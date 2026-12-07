@@ -25,6 +25,14 @@ enum WeatherEffectKind : char {
   WEATHER_EFFECT_HAMMER_OF_GOD = 15,
 };
 
+struct WeatherColor {
+  float r = 0.0f;
+  float g;
+  float b;
+
+  operator float*() { return &this->r; }
+};
+
 class CWeatherEffect {
 public:
   CWeatherEffect();
@@ -51,10 +59,10 @@ public:
   /* 0002 */ unsigned char lightning;
   /* 0004 */ std::vector<std::pair<std::string, std::string>> mapWeathers;
   /* 0010 */ void* actor;
-  /* 0014 */ float color[3] = {0.0f};
+  /* 0014 */ WeatherColor color;
   /* 0020 */ float targetColor[3] = {0.0f, 0.0f, 0.0f};
-  /* 002C */ float fog[3] = {0.0f};
-  /* 0038 */ float lightColor[3] = {0.0f};
+  /* 002C */ WeatherColor fog;
+  /* 0038 */ WeatherColor lightColor;
   /* 0044 */ CRagEffect* effect;
   /* 0048 */ unsigned char padding_0048[0x10];
   /* 0058 */ int counter;
