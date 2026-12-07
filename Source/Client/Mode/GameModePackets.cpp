@@ -10160,6 +10160,7 @@ void CGameMode::ReceiveEquipItemDamaged(const unsigned char* packet) {
   }
 
   std::string text;
+  EquipSlots slots;
   const std::uint32_t aid = p->gid;
   if (aid != g_session.m_aid) {
     MessengerMember member = g_session.PartyByAccount(aid);
@@ -10180,7 +10181,7 @@ void CGameMode::ReceiveEquipItemDamaged(const unsigned char* packet) {
       }
     }
   } else {
-    const EquipSlots slots = g_session.GetEquipSlots(p->equipLocation);
+    slots = g_session.GetEquipSlots(p->equipLocation);
     ITEM_INFO item = g_session.GetEquippedItemAt(std::get<0>(slots));
     if (item.identity[1] > 0) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_DAMAGED_EQUIP), item.DisplayName(0).c_str()));
