@@ -160,12 +160,14 @@ const std::string UIWindow::RemoveTextLinkInfo(const std::string& source) {
       result += text.substr(0, position);
     }
 
-    const int close = static_cast<int>(text.find(g_infoTagEnd.data(), 0, g_infoTagEnd.size()));
+    const int close = static_cast<int>(std::_Traits_find<std::char_traits<char>>(text.data(), text.size(), 0, g_infoTagEnd.data(), g_infoTagEnd.size()));
 
-    if (close != -1) {
-      text = text.substr(close + g_infoTagEnd.size());
-      position = static_cast<int>(text.find(g_infoTagBegin.data(), 0, g_infoTagBegin.size()));
+    if (close == -1) {
+      continue;
     }
+
+    text = text.substr(g_infoTagEnd.size() + close);
+    position = static_cast<int>(std::_Traits_find<std::char_traits<char>>(text.data(), text.size(), 0, g_infoTagBegin.data(), g_infoTagBegin.size()));
   } while (position != -1);
 
   return result + text;
