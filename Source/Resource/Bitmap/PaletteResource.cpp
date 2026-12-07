@@ -45,11 +45,10 @@ void CPaletteRes::Unload() {
 // OFFSET: 0x0075DBD0
 // FUNCTION: fn_45834
 void CPaletteRes::Save(std::uint32_t* output) {
-  const auto* source = this->sourcePalette;
-  output[0] = 0x204C4150;
-  output[1] = 0x61746164;
+  const std::uint32_t header[2] = {0x204C4150, 0x61746164};
+  std::memcpy(output, header, sizeof(header));
   output[0] = 0x01000300;
-  std::memcpy(output, source, sizeof(this->sourcePalette));
+  std::memcpy(output, this->sourcePalette, sizeof(this->sourcePalette));
 }
 
 // INLINED
