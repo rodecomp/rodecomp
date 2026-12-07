@@ -7269,7 +7269,7 @@ void CRagEffect::TexturedSpreadFlat(const char* name, char kind) {
     this->scene.lastPrim->state.slots[index].alphaT = 0;
     this->scene.lastPrim->state.slots[index].riseAngle = 90;
 
-    for (int step = 0; step < 21; ++step) {
+    for (unsigned int step = 0; step < 21; ++step) {
       this->scene.lastPrim->state.slots[index].height[step] = 0.0f;
       this->scene.lastPrim->state.slots[index].flag1[step] = 0;
     }
@@ -9048,7 +9048,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
     slot.height[8] = 180.0f;
     slot.height[9] = 180.0f;
     slot.height[7] = static_cast<float>(spin);
-    for (int j = 0; j < 10; ++j) {
+    for (unsigned int j = 0; j < 10; ++j) {
       if (slot.height[j] < 0.0f) {
         slot.height[j] += 360.0f;
       }
