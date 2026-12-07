@@ -18861,16 +18861,15 @@ void CRagEffect::TorchDust(char kind) {
     stored()->state.slots[0].fullDisplayAngle = 120;
     stored()->state.slots[0].height[10] = 1.0f;
     stored()->state.slots[0].height[8] = 0.0f;
-    stored()->state.slots[0].alphaB = 130;
   } else {
     stored()->state.slots[0].fullDisplayAngle = 135;
     stored()->state.slots[0].height[10] = 0.0f;
     stored()->state.slots[0].height[8] = 0.0f;
-    if (kind != 0) {
-      stored()->state.slots[0].alphaB = 130;
-    } else {
-      stored()->state.slots[0].alphaB = 100;
-    }
+  }
+  if (kind == 0) {
+    stored()->state.slots[0].alphaB = 100;
+  } else {
+    stored()->state.slots[0].alphaB = 130;
   }
 
   stored()->state.slots[0].vecBNow.x = this->render.position.x;
