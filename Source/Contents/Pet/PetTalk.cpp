@@ -40,6 +40,7 @@ const char* CSession::GetPetTalkActionName(int action) {
 // OFFSET: 0x00E12470
 // FUNCTION: fn_23815
 void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) {
+  const int petJob = job;
   *text = '\0';
   char name[256];
   std::strcpy(name, "monster_talk_table");
@@ -48,7 +49,7 @@ void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) 
     return;
   }
 
-  std::strcpy(name, g_session.GetPetTalkName(job));
+  std::strcpy(name, g_session.GetPetTalkName(petJob));
   node = node->FindChild(DecodeMessageRot(name));
   if (node == nullptr) {
     return;
@@ -97,5 +98,6 @@ void CSession::GetPetTalkText(int job, int hungerState, int action, char* text) 
   if (count != 0) {
     std::strcpy(text, talks[std::rand() % count]);
     DecodeMessageRot(text);
+    talks.clear();
   }
 }
