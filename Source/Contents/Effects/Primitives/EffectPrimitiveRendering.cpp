@@ -5396,10 +5396,12 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
     unsigned char g = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 50 : 250;
     unsigned char b = g_projectionDepthOffset <= this->state.slots[ec].height[4] ? 250 : 150;
 
-    this->state.slots[ec].vecBPre = {this->state.slots[ec].height[0], -1.0f, this->state.slots[ec].height[1]};
-    this->state.slots[ec].vecBNow = {this->state.slots[ec].height[0], -1.0f, -this->state.slots[ec].height[1]};
-    this->state.slots[ec].vecTNow = {-this->state.slots[ec].height[0], -1.0f, -this->state.slots[ec].height[1]};
-    this->state.slots[ec].vecTPre = {-this->state.slots[ec].height[0], -1.0f, this->state.slots[ec].height[1]};
+    const float halfX = this->state.slots[ec].height[0];
+    const float halfZ = this->state.slots[ec].height[1];
+    this->state.slots[ec].vecBPre = {halfX, -1.0f, halfZ};
+    this->state.slots[ec].vecBNow = {halfX, -1.0f, -halfZ};
+    this->state.slots[ec].vecTNow = {-halfX, -1.0f, -halfZ};
+    this->state.slots[ec].vecTPre = {-halfX, -1.0f, halfZ};
 
     if (this->state.slots[ec].distance < this->state.slots[ec].height[0] * 2.0f) {
       this->state.slots[ec].vecBPre.z = this->state.slots[ec].height[1] - this->state.slots[ec].distance;
