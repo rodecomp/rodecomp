@@ -68,40 +68,6 @@ namespace {
 
 }
 
-  // OFFSET: 0x0056FCE0
-  // FUNCTION: fn_02410
-  void DecodeSprite(const SpriteRleImage& image, const std::uint32_t* palette, void* pixels, int pitch) {
-    const auto* input = image.runs;
-    auto* output = static_cast<unsigned char*>(pixels);
-    int remaining = 0;
-
-    for (int y = 0; y < image.height; ++y) {
-      auto* row = output;
-
-      for (int x = 0; x < image.width; ++x) {
-        if (remaining) {
-          const std::uint16_t value = 0;
-          std::memcpy(row + x * sizeof(value), &value, sizeof(value));
-          --remaining;
-        } else {
-          if (*input) {
-            const std::uint16_t value = palette[*input];
-            std::memcpy(row + x * sizeof(value), &value, sizeof(value));
-          } else {
-            ++input;
-            const std::uint16_t value = 0;
-            std::memcpy(row + x * sizeof(value), &value, sizeof(value));
-            remaining = static_cast<unsigned>(*input) - 1;
-          }
-
-          ++input;
-        }
-      }
-
-      output += pitch;
-    }
-  }
-
 // OFFSET: 0x00543FC0
 // FUNCTION: fn_45883
 bool MatchesTextureFormatDX7(const DDPIXELFORMAT& format, TextureFormat requested) {
