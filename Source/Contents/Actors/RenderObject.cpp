@@ -2057,10 +2057,10 @@ void CRenderObject::DrawSpriteEffects(
     short step = 1;
     for (int distance = 3; distance <= 30; distance += 3, ++step) {
       short alpha;
-      if (this->render.effectPhase > 130) {
-        alpha = 245 - step * 10 - this->render.effectPhase;
-      } else {
+      if (this->render.effectPhase <= 130) {
         alpha = this->render.effectPhase - (step * 5 + 50);
+      } else {
+        alpha = 245 - step * 10 - this->render.effectPhase;
       }
       if (alpha > 200) {
         alpha = 200;
