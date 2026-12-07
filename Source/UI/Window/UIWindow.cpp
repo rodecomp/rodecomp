@@ -655,12 +655,13 @@ bool UIWindow::Update(int redraw) {
     }
 
     if (this->m_clip != 0) {
-      const int x = this->geometry.x >= 0 ? this->geometry.x : 0;
+      int x = this->geometry.x;
       int width = this->geometry.width;
       int sourceX;
-      if (this->geometry.x < 0) {
-        width += this->geometry.x;
-        sourceX = -this->geometry.x;
+      if (x < 0) {
+        width += x;
+        sourceX = -x;
+        x = 0;
       } else {
         sourceX = 0;
       }
@@ -669,7 +670,7 @@ bool UIWindow::Update(int redraw) {
         width = (parentWindow->geometry.width - x);
       }
 
-      const int y = this->geometry.y >= 0 ? this->geometry.y : 0;
+      const int y = this->geometry.y < 0 ? 0 : this->geometry.y;
       int height = this->geometry.height;
       int sourceY;
       if (this->geometry.y < 0) {
@@ -683,7 +684,7 @@ bool UIWindow::Update(int redraw) {
         height = (parentWindow->geometry.height - y);
       }
 
-      if (width >= 1 && height > 0) {
+      if (width > 0 && height > 0) {
         parentWindow->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *static_cast<CDCBitmap*>(this->geometry.surface));
       }
     } else {
