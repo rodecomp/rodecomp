@@ -23,9 +23,7 @@ public:
   /* 018C */ std::vector<CParticle*> particles;
 
 private:
-  __declspec(noinline) void UpdateParticle(CParticle* particle);
-  // INLINED
-  __forceinline void UpdateParticleForProcess(CParticle* particle);
+  __forceinline void UpdateParticle(CParticle* particle);
   __forceinline void RenderParticle(CParticle* particle);
 };
 
