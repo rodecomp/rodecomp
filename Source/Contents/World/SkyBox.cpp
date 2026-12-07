@@ -45,7 +45,10 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
   }
 };
 
-struct SkyVertex : RenderVertex {
+struct SkyVertex {
+  float x, y, z, rhw;
+  std::uint32_t diffuse, specular;
+  float u, v;
   // INLINED
   SkyVertex() {
     this->x = 0.0f;
@@ -187,7 +190,8 @@ static __forceinline void DrawSkyFace(const char* textureName, const SkyCubeVert
 // OFFSET: 0x0075FA20
 // FUNCTION: fn_45842
 void CSkyBox::Render(const matrix& camera, const vector3d& position, float rotation, float, vector3d eye, vector3d target) {
-  const vector3d actorPosition{position.x, position.y + 1200.0f, position.z};
+  vector3d actorPosition = position;
+  actorPosition.y += 1200.0f;
   this->m_actor->SetPosition(actorPosition);
   this->m_actor->Update();
   this->m_actor->Draw(camera.values, true);
@@ -210,9 +214,12 @@ void CSkyBox::Render(const matrix& camera, const vector3d& position, float rotat
   points[1].y = 100.0f;
   points[1].z = 1250.0f;
 
+  vector3d point;
   for (int i = 0; i < 2; ++i) {
-    const vector3d point{points[i].x, points[i].y, points[i].z};
-    g_renderer->Project(&point.x, combined.values, projected[i]);
+    point.x = points[i].x;
+    point.y = points[i].y;
+    point.z = points[i].z;
+    g_renderer->Project(&point.x, combined.values, reinterpret_cast<RenderVertex&>(projected[i]));
   }
 
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
