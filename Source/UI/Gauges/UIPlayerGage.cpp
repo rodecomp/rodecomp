@@ -116,9 +116,7 @@ void UIPlayerGage::Paint() {
   switch (this->actorKind) {
     case NPC_PET_TYPE:
       if (this->m_thirdCurrent && this->m_thirdMaximum) {
-        std::int64_t maxVal = MaxIntAndInt64(1, this->m_thirdMaximum());
-        std::int64_t curVal = this->m_thirdCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(this->m_thirdCurrent(), MaxIntAndInt64(1, this->m_thirdMaximum()));
         num = static_cast<double>(this->m_thirdCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
@@ -169,9 +167,7 @@ void UIPlayerGage::Paint() {
                          this->colors[3]);
 
         if (this->m_fourthCurrent && this->m_fourthMaximum) {
-          std::int64_t maxVal = MaxIntAndInt64(1, this->m_fourthMaximum());
-          curVal = this->m_fourthCurrent();
-          den = (std::max)(curVal, maxVal);
+          den = (std::max)(this->m_fourthCurrent(), MaxIntAndInt64(1, this->m_fourthMaximum()));
           num = static_cast<double>(this->m_fourthCurrent());
           ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(den)));
           this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
