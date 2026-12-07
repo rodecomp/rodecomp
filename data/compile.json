@@ -335,6 +335,29 @@
    "-c",
    "/arch:IA32",
    "/fp:fast"
+  ],
+  [
+   "/nologo",
+   "/TP",
+   "-DNOMINMAX",
+   "-DWIN32_LEAN_AND_MEAN",
+   "-D_ITERATOR_DEBUG_LEVEL=0",
+   "-I${SRC}/Source",
+   "-I${SRC}/ThirdParty/fmt/include",
+   "-I${SRC}/ThirdParty/jsoncons/include",
+   "/DWIN32",
+   "/D_WINDOWS",
+   "/EHs",
+   "/O2",
+   "/Ob2",
+   "/Oy-",
+   "/DNDEBUG",
+   "-std:c++20",
+   "-MD",
+   "/FS",
+   "/source-charset:utf-8",
+   "/execution-charset:.949",
+   "-c"
   ]
  ],
  "units": {
@@ -1251,7 +1274,7 @@
   "Source/Utility/Text/TextEscapes.cpp": 0,
   "Source/Utility/Text/TextTokens.cpp": 0,
   "Source/Utility/Text/Tokenizer.cpp": 0,
-  "Source/Utility/Threading/ConcurrencyResourceManager.cpp": 0,
+  "Source/Utility/Threading/ConcurrencyResourceManager.cpp": 15,
   "Source/Utility/Threading/NSyncObject.cpp": 0,
   "Source/Utility/Threading/NThread.cpp": 0,
   "Source/Utility/Timestamp.cpp": 0,
