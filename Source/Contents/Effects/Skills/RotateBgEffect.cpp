@@ -179,16 +179,15 @@ __forceinline void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
 
     const float sine = g_sinTable[angle];
     const float cosine = g_cosTable[angle];
-    const int tilt = particle->phaseParameter;
-    const float tiltX = g_cosTable[tilt] * cosine;
-    const float tiltZ = g_cosTable[tilt] * sine;
+    const float tiltX = g_cosTable[particle->phaseParameter] * cosine;
+    const float tiltZ = g_cosTable[particle->phaseParameter] * sine;
     EffectPoint edge[2];
     const float scale = particle->scale;
     edge[0].x = scale * cosine;
     edge[0].y = -particle->animationParameter;
     edge[0].z = scale * sine;
     edge[1].x = edge[0].x + tiltX;
-    edge[1].y = edge[0].y - g_sinTable[tilt];
+    edge[1].y = edge[0].y - g_sinTable[particle->phaseParameter];
     edge[1].z = edge[0].z + tiltZ;
     particle->vertices[3].x = edge[0].x;
     particle->vertices[3].y = edge[0].y;
