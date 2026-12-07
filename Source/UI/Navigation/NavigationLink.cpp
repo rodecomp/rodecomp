@@ -853,14 +853,16 @@ int CCreateLineInfo::LayoutEmotion(int x, const std::string& text) {
           emotion->Invalidate();
           emotion->m_maxLoops = loops;
           emotion->m_loops = 1;
-          if (emotion->geometry.width + x > this->m_width) {
+          int position = x;
+          if (emotion->geometry.width + position > this->m_width) {
             this->NewLine();
             this->AddWindow(emotion);
-            x = emotion->geometry.width;
+            position = emotion->geometry.width;
           } else {
             this->AddWindow(emotion);
-            x += emotion->geometry.width;
+            position += emotion->geometry.width;
           }
+          x = position;
         }
       }
     }
