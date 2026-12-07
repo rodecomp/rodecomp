@@ -119,6 +119,8 @@ void CooldownState::UpdateSegment(std::uint32_t progress) {
     }
 
     this->vertexCount = this->reverse != 0 ? forwardCount : backwardCount;
+  }
+  if (this->duration != 0) {
     this->angle = 90.0f - (this->angle - static_cast<float>(this->segment) * 45.0f);
   }
 }
