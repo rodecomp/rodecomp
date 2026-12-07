@@ -32,10 +32,10 @@ void GroundLightmapSet::Build(CGndRes& resource) {
   for (int first = 0; first < this->lightmapCount; first += 1024) {
     const int atlas = first / 1024;
     for (int index = 0; index < 1024 && first + index < this->lightmapCount; ++index) {
-      const int tile = index + first - atlas * 1024;
       std::array<unsigned char, 256> decoded;
       resource.Lightmap(first + index, decoded.data());
       GroundLightmap& map = this->lightmaps[first + index];
+      const int tile = index + first - atlas * 1024;
       const unsigned column = tile % 32;
       const unsigned row = tile / 32;
 
