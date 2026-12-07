@@ -472,6 +472,7 @@ void CGameMode::DrawMiniMapMarker(
   }
 
   RECT rect;
+  RECT vertical;
   rect.left = static_cast<int>(drawX - size);
   rect.top = static_cast<int>(drawY - size);
   rect.right = static_cast<int>(size + drawX);
@@ -511,7 +512,6 @@ void CGameMode::DrawMiniMapMarker(
     horizontal.top = rect.top;
     horizontal.right = static_cast<int>(arm + drawX);
     horizontal.bottom = rect.bottom;
-    RECT vertical;
     vertical.left = rect.left;
     vertical.top = static_cast<int>(drawY - arm);
     vertical.right = rect.right;
