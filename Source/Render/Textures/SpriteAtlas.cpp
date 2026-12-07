@@ -275,13 +275,3 @@ void SpriteAtlas::ClearExpired() {
     }
   }
 }
-
-struct AtlasPages {
-  /* 0000 */ std::forward_list<SpriteAtlasPage> pages[25];
-  ~AtlasPages();
-};
-
-// OFFSET: 0x00561850
-// FUNCTION: fn_47689
-AtlasPages::~AtlasPages() {
-}
