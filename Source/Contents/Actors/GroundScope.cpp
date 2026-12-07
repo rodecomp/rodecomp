@@ -156,8 +156,8 @@ void CGroundScope::Render(int argument) {
       uv[2] = (row0 * sine + column1 * cosine + center) / size;
       uv[3] = (row0 * cosine - column1 * sine + center) / size;
       uv[4] = (row1 * sine + column0 * cosine + center) / size;
-      uv[5] = (row1 * cosine - column0 * sine + center) / size;
       uv[6] = (row1 * sine + column1 * cosine + center) / size;
+      uv[5] = (row1 * cosine - column0 * sine + center) / size;
       uv[7] = (row1 * cosine - column1 * sine + center) / size;
 
       const char* name;

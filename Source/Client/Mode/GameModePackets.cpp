@@ -13423,8 +13423,8 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       entry.aid = aid;
       entry.cellY = y;
       entry.job = g_session.GetDisplayJob();
-      entry.appearanceVariant = g_session.GetCurrentSex();
       entry.head = g_session.m_head;
+      entry.appearanceVariant = g_session.GetCurrentSex();
       entry.bodyCostume = g_session.m_bodyCostume;
       entry.headPalette = g_session.m_headPalette;
       entry.bodyPalette = g_session.m_bodyStyle;
