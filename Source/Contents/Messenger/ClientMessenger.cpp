@@ -5472,14 +5472,14 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipWearable(const ITEM_INFO
   }
   CEquipmentWearable* wearable = this->properties1.insert({key, new CEquipmentWearable(item)}).first->second;
   wearable->UpdateActive();
-  if (wearable->IsActive()) {
+  if (!wearable->IsActive()) {
+    wearable->Load(false);
+  } else {
     wearable->Load(notify);
     this->EquipItem(wearable->GetId(), notify);
     for (CEquipmentAttachable& attachable : wearable->GetAttachables()) {
       this->EquipItem(attachable.GetId(), notify);
     }
-  } else {
-    wearable->Load(false);
   }
   if (this->notifyWindow != nullptr) {
     this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
