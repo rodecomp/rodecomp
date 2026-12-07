@@ -40,8 +40,7 @@ void CPaidPackageItemMgr::AddItem(int itemId) {
     return;
   }
 
-  std::optional<std::map<int, PackageGroup>*> package = CNeoPackageItemMgr::GetInstance()->FindPackage(itemId);
-  if (package) {
+  if (std::optional<std::map<int, PackageGroup>*> package = CNeoPackageItemMgr::GetInstance()->FindPackage(itemId)) {
     this->m_items.insert(itemId);
     for (std::pair<const int, PackageGroup>& group : **package) {
       for (PackageEntry& entry : group.second.items) {
