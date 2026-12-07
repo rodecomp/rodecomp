@@ -174,7 +174,7 @@ namespace {
   }
 
   // INLINED
-  void CountSameNameChar(const char* left, short leftIndex, const char* right, short rightIndex, short& matched) {
+  void CountSameNameChar(const char* left, int leftIndex, const char* right, short rightIndex, short& matched) {
     if (left[leftIndex] == 'I' || left[leftIndex] == 'l') {
       if (right[rightIndex] == 'I' || right[rightIndex] == 'l') {
         ++matched;
@@ -1525,7 +1525,7 @@ __declspec(noinline) int CSession::IsDifferentName(const char* name, const char*
 
   if (firstLength >= secondLength + 2 && firstLength <= secondLength + 4) {
     short matched = 0;
-    for (short index = 0; index < length; ++index) {
+    for (unsigned short index = 0; static_cast<short>(index) < length; ++index) {
       CountSameNameChar(first + 2, index, second, index, matched);
     }
 
@@ -1536,7 +1536,7 @@ __declspec(noinline) int CSession::IsDifferentName(const char* name, const char*
 
   if (firstLength >= secondLength + 1 && firstLength <= secondLength + 4) {
     short matched = 0;
-    for (short index = 0; index < length; ++index) {
+    for (unsigned short index = 0; static_cast<short>(index) < length; ++index) {
       CountSameNameChar(first + 1, index, second, index, matched);
     }
 
