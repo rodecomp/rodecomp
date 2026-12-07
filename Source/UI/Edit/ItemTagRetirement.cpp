@@ -416,10 +416,11 @@ void UIItemTagCtrl::UpdateItemTags() {
           const int cursor = g_serverLanguage->cursor;
           int position = static_cast<int>(prefix.size()) + bytes + 2;
           if (cursor > static_cast<int>(prefix.size()) && cursor < position) {
-            if (cursor >= static_cast<int>(prefix.size()) + bytes / 2 + 1) {
-              position = static_cast<int>(prefix.size());
+            if (static_cast<int>(prefix.size()) + bytes / 2 + 1 > cursor) {
+              g_serverLanguage->Select(position, position);
+            } else {
+              g_serverLanguage->Select(static_cast<int>(prefix.size()), static_cast<int>(prefix.size()));
             }
-            g_serverLanguage->Select(position, position);
           }
         }
 
