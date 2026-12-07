@@ -13933,9 +13933,10 @@ void CRagEffect::TripleRingStack(const char* name, char large) {
   this->state.lastPrim->state.slots[0].riseAngle = 55;
   this->state.lastPrim->state.slots[0].vecBNow.y = 0.0f;
 
+  int slot0 = 0;
   for (int height = 0; height < 21; ++height) {
-    this->state.lastPrim->state.slots[0].height[height] = 0.0f;
-    this->state.lastPrim->state.slots[0].flag1[height] = 0;
+    this->state.lastPrim->state.slots[slot0].height[height] = 0.0f;
+    this->state.lastPrim->state.slots[slot0].flag1[height] = 0;
   }
 
   this->state.lastPrim->state.slots[1].life = 1;
@@ -16081,45 +16082,48 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
     stored()->state.slots[0].process = 0;
     stored()->state.slots[0].fullDisplayAngle = 360;
     stored()->state.slots[0].maxHeight = 13.0f;
-    stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
     stored()->state.slots[0].alphaB = 0;
     stored()->state.slots[0].distance = 3.6f;
     stored()->state.slots[0].riseAngle = 25;
     stored()->state.slots[0].alphaT = 3080;
     stored()->state.slots[0].vecBNow.y = 0.0f;
+    int slot0 = 0;
     for (int i = 0; i < 21; ++i) {
-      stored()->state.slots[0].height[i] = 0.0f;
-      stored()->state.slots[0].flag1[i] = 0;
+      stored()->state.slots[slot0].height[i] = 0.0f;
+      stored()->state.slots[slot0].flag1[i] = 0;
     }
 
     stored()->state.slots[1].life = 1;
     stored()->state.slots[1].process = 0;
     stored()->state.slots[1].fullDisplayAngle = 360;
     stored()->state.slots[1].maxHeight = 14.0f;
-    stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
     stored()->state.slots[1].alphaB = 0;
     stored()->state.slots[1].distance = 3.3f;
     stored()->state.slots[1].riseAngle = 25;
     stored()->state.slots[1].alphaT = 3080;
     stored()->state.slots[1].vecBNow.y = 0.0f;
+    int slot1 = 1;
     for (int i = 0; i < 21; ++i) {
-      stored()->state.slots[1].height[i] = 0.0f;
-      stored()->state.slots[1].flag1[i] = 0;
+      stored()->state.slots[slot1].height[i] = 0.0f;
+      stored()->state.slots[slot1].flag1[i] = 0;
     }
 
     stored()->state.slots[2].life = 1;
     stored()->state.slots[2].process = 0;
     stored()->state.slots[2].fullDisplayAngle = 360;
     stored()->state.slots[2].maxHeight = 15.0f;
-    stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
     stored()->state.slots[2].alphaB = 0;
     stored()->state.slots[2].distance = 3.0f;
     stored()->state.slots[2].riseAngle = 25;
     stored()->state.slots[2].alphaT = 3080;
     stored()->state.slots[2].vecBNow.y = 0.0f;
+    int slot2 = 2;
     for (int i = 0; i < 21; ++i) {
-      stored()->state.slots[2].height[i] = 0.0f;
-      stored()->state.slots[2].flag1[i] = 0;
+      stored()->state.slots[slot2].height[i] = 0.0f;
+      stored()->state.slots[slot2].flag1[i] = 0;
     }
 
     stored()->state.slots[3].life = 0;
@@ -16139,7 +16143,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[0].process = 0;
       stored()->state.slots[0].fullDisplayAngle = 360;
       stored()->state.slots[0].maxHeight = 24.0f;
-      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[0].alphaB = 0;
       stored()->state.slots[0].distance = 3.6f;
       stored()->state.slots[0].riseAngle = 90;
@@ -16154,7 +16158,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[1].process = 0;
       stored()->state.slots[1].fullDisplayAngle = 360;
       stored()->state.slots[1].maxHeight = 27.0f;
-      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[1].alphaB = 0;
       stored()->state.slots[1].distance = 3.3f;
       stored()->state.slots[1].riseAngle = 90;
@@ -16169,7 +16173,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[2].process = 0;
       stored()->state.slots[2].fullDisplayAngle = 360;
       stored()->state.slots[2].maxHeight = 30.0f;
-      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[2].alphaB = 0;
       stored()->state.slots[2].distance = 3.0f;
       stored()->state.slots[2].riseAngle = 90;
@@ -16196,7 +16200,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[0].process = 0;
       stored()->state.slots[0].fullDisplayAngle = 360;
       stored()->state.slots[0].maxHeight = 34.0f;
-      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[0].alphaB = 0;
       stored()->state.slots[0].distance = 3.6f;
       stored()->state.slots[0].riseAngle = 90;
@@ -16211,7 +16215,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[1].process = 0;
       stored()->state.slots[1].fullDisplayAngle = 360;
       stored()->state.slots[1].maxHeight = 37.0f;
-      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[1].alphaB = 0;
       stored()->state.slots[1].distance = 3.3f;
       stored()->state.slots[1].riseAngle = 90;
@@ -16226,7 +16230,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[2].process = 0;
       stored()->state.slots[2].fullDisplayAngle = 360;
       stored()->state.slots[2].maxHeight = 40.0f;
-      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[2].alphaB = 0;
       stored()->state.slots[2].distance = 3.0f;
       stored()->state.slots[2].riseAngle = 90;
@@ -16252,7 +16256,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[0].process = 0;
       stored()->state.slots[0].fullDisplayAngle = 360;
       stored()->state.slots[0].maxHeight = 74.0f;
-      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[0].alphaB = 0;
       stored()->state.slots[0].distance = 1.3f;
       stored()->state.slots[0].riseAngle = 90;
@@ -16267,7 +16271,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[1].process = 0;
       stored()->state.slots[1].fullDisplayAngle = 360;
       stored()->state.slots[1].maxHeight = 77.0f;
-      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[1].alphaB = 0;
       stored()->state.slots[1].distance = 1.0f;
       stored()->state.slots[1].riseAngle = 90;
@@ -16282,7 +16286,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[2].process = 0;
       stored()->state.slots[2].fullDisplayAngle = 360;
       stored()->state.slots[2].maxHeight = 80.0f;
-      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
       stored()->state.slots[2].alphaB = 0;
       stored()->state.slots[2].distance = 0.7f;
       stored()->state.slots[2].riseAngle = 90;
