@@ -19,16 +19,6 @@ UITreeView::UITreeView() : UIWindow(0) {
   this->highlightColor = 0;
 }
 
-// OFFSET: 0x00871F00
-// FUNCTION: fn_45813
-UITreeView::~UITreeView() {
-  this->DeleteChildNodes(this->root);
-  if (this->root) {
-    this->root->~UITreeNode();
-    ::operator delete(this->root, sizeof(UITreeNode));
-  }
-}
-
 // OFFSET: 0x00879D90
 // FUNCTION: fn_45604
 void UITreeView::ResetTree() {

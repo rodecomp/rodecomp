@@ -1644,6 +1644,13 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
   return 0;
 }
 
+// OFFSET: 0x00871F00
+// FUNCTION: fn_45813
+UITreeView::~UITreeView() {
+  this->DeleteChildNodes(this->root);
+  delete this->root;
+}
+
 // OFFSET: 0x0089E570
 // FUNCTION: fn_11602
 bool UITreeView::DeleteChildNodes(UITreeNode* node) {
