@@ -33,9 +33,10 @@ __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* 
   const GGHashEntry* base = table;
 
   while (remaining != 0) {
-    const GGHashEntry* mid = base + (remaining >> 1);
-    const DWORD midNameHash = mid->nameHash;
-    const DWORD midFileHash = mid->fileHash;
+    const DWORD half = remaining >> 1;
+    const DWORD midNameHash = base[half].nameHash;
+    const DWORD midFileHash = base[half].fileHash;
+    const GGHashEntry* mid = &base[half];
     if (nameHash == midNameHash && fileHash == midFileHash) {
       return mid;
     }
