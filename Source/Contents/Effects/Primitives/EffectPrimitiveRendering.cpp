@@ -176,12 +176,12 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
   this->state.triangles[0].vertices[2].diffuse = this->state.argb;
   this->state.triangles[0].vertices[2].u = 0.0f;
   this->state.triangles[0].vertices[2].v = this->state.v2;
+  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   this->state.triangles[0].texture = this->state.textures[this->render.curMotion];
 
   point.x = tvert[3].x + this->placement.position.x;
   point.y = tvert[3].y + this->placement.position.y;
   point.z = tvert[3].z + this->placement.position.z;
-  vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[1].vertices[0] = vertex;
   this->state.triangles[1].vertices[0].diffuse = this->state.argb;
