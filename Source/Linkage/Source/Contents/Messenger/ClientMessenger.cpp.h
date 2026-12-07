@@ -93,6 +93,7 @@ template __forceinline void std::_Tree_val<std::_Tree_simple_types<unsigned int>
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>&) noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
 template __forceinline std::set<unsigned int>::~set() noexcept;
+template __declspec(noinline) int& std::map<int, int>::operator[](const int&);
 template __forceinline std::map<int, int>::~map() noexcept;
 template __declspec(noinline) std::string fmt::format<const char*&, int&>(fmt::format_string<const char*&, int&>, const char*&, int&);
 template __declspec(noinline) std::string fmt::format<int&, const char*&>(fmt::format_string<int&, const char*&>, int&, const char*&);
