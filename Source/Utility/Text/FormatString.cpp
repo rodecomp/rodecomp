@@ -91,8 +91,9 @@ std::string FormatOwnedString(const char* format, ...) {
 // FUNCTION: fn_17181
 std::string IntToString(int value, unsigned int digits) {
   if (digits == 0) {
-    _itoa(value, s_numberBuffer, 10);
-    return std::string(s_numberBuffer);
+    char* buffers[1] = {s_numberBuffer};
+    _itoa(value, buffers[0], 10);
+    return std::string(buffers[0]);
   }
 
   std::sprintf(s_numberBuffer, "%.10d", value);
