@@ -487,7 +487,10 @@ void CGrannyPc::SetState(int state, int resetPosition) {
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
-    const int attackState = weaponAllowed ? ST_ATTACK2 : ST_ATTACK;
+    int attackState = ST_ATTACK;
+    if (weaponAllowed) {
+      attackState = ST_ATTACK2;
+    }
     CGameActor::SetState(attackState, resetPosition);
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     bool usesArrow = false;
@@ -508,7 +511,10 @@ void CGrannyPc::SetState(int state, int resetPosition) {
       this->GetEffectiveJob(-1), this->sex,
       this->weaponPair
     );
-    const int attackState = weaponAllowed ? ST_ATTACK2 : ST_ATTACK;
+    int attackState = ST_ATTACK;
+    if (weaponAllowed) {
+      attackState = ST_ATTACK2;
+    }
     CGameActor::SetState(attackState, resetPosition);
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
