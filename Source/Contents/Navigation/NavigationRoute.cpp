@@ -58,6 +58,18 @@ namespace {
   DWORD g_locationTick;
 }
 
+// OFFSET: 0x00B89940
+// FUNCTION: fn_19387
+__declspec(noinline) bool CNaviData::SetDestination(CNaviInfo* info, int cellX, int cellY) {
+  if (info == nullptr) {
+    return false;
+  }
+  this->info = info;
+  this->cellX = cellX;
+  this->cellY = cellY;
+  return true;
+}
+
 // OFFSET: 0x00B99890
 // FUNCTION: fn_19614
 void CNavigationManager::DrawRoute(const float* matrix) {
