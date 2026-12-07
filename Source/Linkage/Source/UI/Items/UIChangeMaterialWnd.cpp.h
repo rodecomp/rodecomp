@@ -38,5 +38,5 @@
 #include <malloc.h>
 #include <string>
 
-template __declspec(noinline) std::vector<ChangeMaterialEntry>::vector(const std::vector<ChangeMaterialEntry>&);
-template __declspec(noinline) std::vector<ChangeMaterialProduct>::vector(const std::vector<ChangeMaterialProduct>&);
+template std::vector<ChangeMaterialEntry>::vector(const std::vector<ChangeMaterialEntry>&);
+template std::vector<ChangeMaterialProduct>::vector(const std::vector<ChangeMaterialProduct>&);

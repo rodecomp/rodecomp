@@ -57,5 +57,5 @@
 #include "Resource/MSGSTRINGID.h"
 
 template __declspec(noinline) std::string std::operator+(const char* const, const std::string&);
-template __declspec(noinline) std::_List_node<UITreeNode*, void*>* std::list<UITreeNode*>::_Emplace<UITreeNode* const&>(std::_List_node<UITreeNode*, void*>* const, UITreeNode* const&);
+template std::_List_node<UITreeNode*, void*>* std::list<UITreeNode*>::_Emplace<UITreeNode* const&>(std::_List_node<UITreeNode*, void*>* const, UITreeNode* const&);
 template __declspec(noinline) std::_List_node<std::vector<UINaviLinkButton*>, void*>* std::allocator<std::_List_node<std::vector<UINaviLinkButton*>, void*>>::allocate(const std::size_t);

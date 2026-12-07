@@ -39,8 +39,8 @@ extern template std::string::basic_string(std::_String_constructor_concat_tag, c
 
 extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
-template __declspec(noinline) std::map<int, int>::map(const std::map<int, int>&);
-template __declspec(noinline) std::vector<int>::~vector() noexcept;
-template __declspec(noinline) std::vector<const char*>::~vector() noexcept;
-template __forceinline std::pair<bool, BarterMarketItem> std::make_pair<bool, BarterMarketItem&>(bool&&, BarterMarketItem&);
+template std::map<int, int>::map(const std::map<int, int>&);
+template std::vector<int>::~vector() noexcept;
+template std::vector<const char*>::~vector() noexcept;
+template std::pair<bool, BarterMarketItem> std::make_pair<bool, BarterMarketItem&>(bool&&, BarterMarketItem&);
 template __forceinline std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEntry&>(bool&&, BarterMarketEntry&);

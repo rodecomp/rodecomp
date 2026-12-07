@@ -29,5 +29,5 @@ template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<c
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) void std::list<int>::push_back(const int&);
-template __declspec(noinline) std::vector<int>::~vector() noexcept;
+template std::vector<int>::~vector() noexcept;
 template std::list<ITEM_INFO>::iterator std::list<ITEM_INFO>::erase(std::list<ITEM_INFO>::const_iterator) noexcept;

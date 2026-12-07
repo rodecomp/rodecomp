@@ -47,7 +47,7 @@ StatusRequestTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 template __declspec(noinline) std::string std::sub_match<std::string::const_iterator>::str() const;
 template __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::UpdateScrollBar();
 template __declspec(noinline) void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::UpdateScrollBar();
-template __declspec(noinline) std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
+template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::UpdateScrollBar();
 template void CUIListBox<AdventureGuide::CUITab>::UpdateScrollBar();
 template void CUIListBox<AdventureGuide::CUISubTab>::UpdateScrollBar();
@@ -57,7 +57,7 @@ template void CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemDat
 template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::OnCreate(int, int);
 template void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::OnCreate(int, int);
 template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::OnCreate(int, int);
-template __forceinline void std::vector<std::string>::_Buy_nonzero(const std::size_t);
+template void std::vector<std::string>::_Buy_nonzero(const std::size_t);
 template __forceinline void std::vector<std::string>::_Buy_raw(const std::size_t);
 template __forceinline std::_List_node<AdventureGuide::CUITab*, void*>* std::allocator<std::_List_node<AdventureGuide::CUITab*, void*>>::allocate(const std::size_t);
 

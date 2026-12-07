@@ -101,5 +101,5 @@ template std::_Tree_find_result<std::_Tree_node<UIWindow*, void*>*>
 std::_Tree<std::_Tset_traits<UIWindow*, std::less<UIWindow*>, std::allocator<UIWindow*>, false>>::_Find_lower_bound<UIWindow*>(
   UIWindow* const&
 ) const;
-template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
+template void std::vector<bool>::push_back(const bool&);
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;

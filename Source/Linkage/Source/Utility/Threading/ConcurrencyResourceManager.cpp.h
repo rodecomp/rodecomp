@@ -13,7 +13,7 @@ using ResourceMapVal = std::_Tree_val<std::_Tree_simple_types<ResourceMap::value
 template __declspec(noinline) Concurrency::details::Resource*& ResourceMap::operator[](const unsigned int&);
 // OFFSET: 0x00E91CE0
 // FUNCTION: fn_25527
-template __declspec(noinline) ResourceMapNode* ResourceMapVal::_Insert_node(const std::_Tree_id<ResourceMapNode*>, ResourceMapNode* const) noexcept;
+template ResourceMapNode* ResourceMapVal::_Insert_node(const std::_Tree_id<ResourceMapNode*>, ResourceMapNode* const) noexcept;
 // OFFSET: 0x00E88210
 // FUNCTION: fn_25447
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<ResourceMapVal, std::_Iterator_base0>&

@@ -80,31 +80,31 @@ SessionShopTree::_Find_lower_bound<int>(const int&) const;
 extern template void std::list<CSkillInfo>::clear() noexcept;
 using NameToIdTree = std::_Tree<std::_Tmap_traits<
   std::string, int, std::less<std::string>, std::allocator<std::pair<const std::string, int>>, false>>;
-template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*>
+template std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*>
 NameToIdTree::_Find_lower_bound<std::string>(const std::string&) const;
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
-template __declspec(noinline) std::unordered_map<int, EquipmentValueC>::unordered_map();
-template __declspec(noinline) std::unordered_map<int, int>::unordered_map();
-template __declspec(noinline) std::unordered_map<unsigned int, int>::unordered_map();
-template __declspec(noinline) std::unordered_map<int, int>::~unordered_map();
+template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+template std::unordered_map<int, EquipmentValueC>::unordered_map();
+template std::unordered_map<int, int>::unordered_map();
+template std::unordered_map<unsigned int, int>::unordered_map();
+template std::unordered_map<int, int>::~unordered_map();
 template __forceinline std::set<unsigned int>::_Mybase::~_Tree() noexcept;
 template __forceinline std::map<int, int>::_Mybase::~_Tree() noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Erase_head(std::allocator<std::_Tree_node<unsigned int, void*>>&) noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>&) noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
 template __forceinline std::set<unsigned int>::~set() noexcept;
 template __forceinline std::map<int, int>::~map() noexcept;
-template __declspec(noinline) std::string fmt::format<const char*&, int&>(fmt::format_string<const char*&, int&>, const char*&, int&);
-template __declspec(noinline) std::string fmt::format<int&, const char*&>(fmt::format_string<int&, const char*&>, int&, const char*&);
-template __declspec(noinline) std::wstring fmt::format<std::wstring, std::wstring>(fmt::wformat_string<std::wstring, std::wstring>, std::wstring&&, std::wstring&&);
-template __declspec(noinline) std::_Hash<std::_Umap_traits<int, int, std::_Uhash_compare<int, EquipmentProperties::CEquipmentValueHash, std::equal_to<int>>, std::allocator<std::pair<const int, int>>, false>>::~_Hash();
+template std::string fmt::format<const char*&, int&>(fmt::format_string<const char*&, int&>, const char*&, int&);
+template std::string fmt::format<int&, const char*&>(fmt::format_string<int&, const char*&>, int&, const char*&);
+template std::wstring fmt::format<std::wstring, std::wstring>(fmt::wformat_string<std::wstring, std::wstring>, std::wstring&&, std::wstring&&);
+template std::_Hash<std::_Umap_traits<int, int, std::_Uhash_compare<int, EquipmentProperties::CEquipmentValueHash, std::equal_to<int>>, std::allocator<std::pair<const int, int>>, false>>::~_Hash();
 template __forceinline void std::_Hash<std::_Umap_traits<std::string, std::string, std::_Uhash_compare<std::string, std::hash<std::string>, std::equal_to<std::string>>, std::allocator<std::pair<const std::string, std::string>>, false>>::clear() noexcept;
-template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, int>, void*>*> std::_Hash<std::_Umap_traits<int, int, std::_Uhash_compare<int, EquipmentProperties::CEquipmentValueHash, std::equal_to<int>>, std::allocator<std::pair<const int, int>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
-template __forceinline void std::_Tree<std::_Tset_traits<unsigned int, std::less<unsigned int>, std::allocator<unsigned int>, true>>::clear() noexcept;
-template __declspec(noinline) std::string fmt::format<int, const char*&>(fmt::format_string<int, const char*&>, int&&, const char*&);
-template __declspec(noinline) std::string fmt::format<int, const char*&, std::string&>(fmt::format_string<int, const char*&, std::string&>, int&&, const char*&, std::string&);
-template __declspec(noinline) std::string fmt::format<const char*&, int>(fmt::format_string<const char*&, int>, const char*&, int&&);
-template __declspec(noinline) std::string fmt::format<unsigned int&, int>(fmt::format_string<unsigned int&, int>, unsigned int&, int&&);
+template std::_Hash_find_last_result<std::_List_node<std::pair<const int, int>, void*>*> std::_Hash<std::_Umap_traits<int, int, std::_Uhash_compare<int, EquipmentProperties::CEquipmentValueHash, std::equal_to<int>>, std::allocator<std::pair<const int, int>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
+template void std::_Tree<std::_Tset_traits<unsigned int, std::less<unsigned int>, std::allocator<unsigned int>, true>>::clear() noexcept;
+template std::string fmt::format<int, const char*&>(fmt::format_string<int, const char*&>, int&&, const char*&);
+template std::string fmt::format<int, const char*&, std::string&>(fmt::format_string<int, const char*&, std::string&>, int&&, const char*&, std::string&);
+template std::string fmt::format<const char*&, int>(fmt::format_string<const char*&, int>, const char*&, int&&);
+template std::string fmt::format<unsigned int&, int>(fmt::format_string<unsigned int&, int>, unsigned int&, int&&);
 // OFFSET: 0x006962D0
 // FUNCTION: fn_47477
 template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr();

@@ -4,4 +4,4 @@
 
 class UIButton;
 
-template __declspec(noinline) void std::vector<UIButton*>::push_back(UIButton* const&);
+template void std::vector<UIButton*>::push_back(UIButton* const&);

@@ -13,6 +13,6 @@ template __declspec(noinline) std::string::basic_string(std::_String_constructor
 template __declspec(noinline) std::vector<std::string>::~vector() noexcept;
 template __forceinline std::vector<std::vector<std::string>>::~vector() noexcept;
 template __forceinline void std::vector<std::vector<std::string>>::_Tidy() noexcept;
-template __forceinline void std::vector<std::vector<std::string>>::_Destroy(std::vector<std::string>*, std::vector<std::string>*);
-template __forceinline void std::_Destroy_range<std::allocator<std::vector<std::string>>>(
+template void std::vector<std::vector<std::string>>::_Destroy(std::vector<std::string>*, std::vector<std::string>*);
+template void std::_Destroy_range<std::allocator<std::vector<std::string>>>(
   std::vector<std::string>*, std::vector<std::string>* const, std::allocator<std::vector<std::string>>&) noexcept;

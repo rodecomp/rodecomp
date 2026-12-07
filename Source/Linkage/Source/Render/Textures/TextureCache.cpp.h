@@ -18,4 +18,4 @@
 
 template __declspec(noinline) std::string::basic_string(const char* const);
 using TextureMap = std::map<const char*, CTexture*, TextureNameLess>;
-template __declspec(noinline) TextureMap::iterator TextureMap::_Mybase::find(const char* const&);
+template TextureMap::iterator TextureMap::_Mybase::find(const char* const&);

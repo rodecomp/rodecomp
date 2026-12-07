@@ -21,6 +21,6 @@ extern "C" {
 #include <windows.h>
 
 template std::vector<int>::~vector();
-template __forceinline void std::vector<int>::_Tidy() noexcept;
+template void std::vector<int>::_Tidy() noexcept;
 
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);

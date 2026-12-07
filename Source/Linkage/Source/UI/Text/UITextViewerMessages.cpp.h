@@ -28,6 +28,6 @@
 #include <shellapi.h>
 
 template __declspec(noinline) std::string::basic_string(const char* const);
-template __declspec(noinline) std::string::basic_string(const std::string&);
+template std::string::basic_string(const std::string&);
 template __declspec(noinline) std::string& std::string::operator=(const std::string&);
 template __declspec(noinline) std::string& std::string::operator=(std::string&&) noexcept;

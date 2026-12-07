@@ -102,4 +102,4 @@ std::_Tree<std::_Tset_traits<UIWindow*, std::less<UIWindow*>, std::allocator<UIW
   UIWindow* const&
 ) const;
 template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;

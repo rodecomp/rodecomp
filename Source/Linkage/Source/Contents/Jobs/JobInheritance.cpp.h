@@ -2,9 +2,9 @@
 
 #include "Utility/Cipher/EncryptedName.h"
 
-template __declspec(noinline) const char* EncryptedName<14, 0xB5F3F779237315F3ULL>::Text();
-template __declspec(noinline) const char* EncryptedName<14, 0x6BC977B3B5993503ULL>::Text();
-template __declspec(noinline) const char* EncryptedName<14, 0x91493751EF33B5FDULL>::Text();
+template const char* EncryptedName<14, 0xB5F3F779237315F3ULL>::Text();
+template const char* EncryptedName<14, 0x6BC977B3B5993503ULL>::Text();
+template const char* EncryptedName<14, 0x91493751EF33B5FDULL>::Text();
 template __declspec(noinline) const char* EncryptedName<18, 0x0DF5B33D9F21EB79ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0x01E7898D9D235DDFULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0x6961FF056999A303ULL>::Text();
@@ -41,6 +41,6 @@ template __declspec(noinline) const char* EncryptedName<18, 0xABED6971354375C3UL
 template __declspec(noinline) const char* EncryptedName<18, 0x01C9FBA7819FFBD7ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<10, 0xFBAD074BDB2B77A1ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<10, 0x6BA557130BDFE997ULL>::Text();
-template __declspec(noinline) const char* EncryptedName<10, 0x050DF16FC75B25B9ULL>::Text();
-template __declspec(noinline) const char* EncryptedName<18, 0x6D05D5271B5D65C3ULL>::Text();
-template __declspec(noinline) const char* EncryptedName<18, 0x3D8387EF97A37DCFULL>::Text();
+template const char* EncryptedName<10, 0x050DF16FC75B25B9ULL>::Text();
+template const char* EncryptedName<18, 0x6D05D5271B5D65C3ULL>::Text();
+template const char* EncryptedName<18, 0x3D8387EF97A37DCFULL>::Text();
