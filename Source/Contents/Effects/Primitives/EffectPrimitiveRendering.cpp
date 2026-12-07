@@ -3944,8 +3944,10 @@ void CEffectPrim::RenderStackedRings(matrix& wtm) {
 // OFFSET: 0x00BD71B0
 // FUNCTION: fn_19885
 void CEffectPrim::RenderLightningTube(matrix& wtm) {
-  vector3d prevStart{};
-  vector3d prevEnd{};
+  ZeroVector3d prevStart;
+  ZeroVector3d prevEnd;
+  ZeroVector3d ringStart;
+  ZeroVector3d ringEnd;
   int rpCnt = 0;
   float jitterZ[21];
   float jitterX[21];
@@ -4017,8 +4019,8 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
           const float up = this->state.slots[ec].maxHeight * g_sinTable[angle];
           const float offsetZ = across * g_sinTable[side];
           const float offsetX = across * g_cosTable[side];
-          const vector3d ringEnd{offsetX + end.x, end.y + up, offsetZ + end.z};
-          const vector3d ringStart{offsetX + start.x, up + start.y, offsetZ + start.z};
+          ringEnd.Set(offsetX + end.x, end.y + up, offsetZ + end.z);
+          ringStart.Set(offsetX + start.x, up + start.y, offsetZ + start.z);
 
           if (ring > 0) {
             const int alpha = (fade > 0 ? rise - 135 : fade) + this->state.slots[ec].alphaB;
