@@ -4945,8 +4945,7 @@ bool CEffectPrim::PrimPulsingColumns() {
       continue;
     }
 
-    volatile int* process = &this->state.slots[index].process;
-    ++*process;
+    ++this->state.slots[index].process;
 
     if (this->state.slots[index].flag1[0] == PULSING_COLUMN_FAST_SPIN) {
       this->state.slots[index].rotStart += index + 8;
@@ -4960,8 +4959,8 @@ bool CEffectPrim::PrimPulsingColumns() {
       this->state.slots[index].rotStart -= 360;
     }
 
-    if (*process < this->state.slots[index].alphaT || this->state.slots[index].alphaT < 0) {
-      if (*process < 16) {
+    if (this->state.slots[index].process < this->state.slots[index].alphaT || this->state.slots[index].alphaT < 0) {
+      if (this->state.slots[index].process < 16) {
         if (this->state.slots[index].flag1[0] == PULSING_COLUMN_SHORT_PULSE) {
           this->state.slots[index].alphaB += 3;
         } else if (this->state.slots[index].flag1[0] == PULSING_COLUMN_SLOWER_SPIN) {

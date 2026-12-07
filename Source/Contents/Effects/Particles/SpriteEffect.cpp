@@ -442,10 +442,10 @@ static void SetOffsetPosition(vector3d& position, const float* origin, const vec
 }
 
 // GLOBAL: gl_28281
-const volatile float g_spritePoenitentiaLift = 17.0f;
+const float g_spritePoenitentiaLift = 17.0f;
 
 // GLOBAL: gl_28280
-const volatile float g_spritePoenitentiaDoramLift = 13.7f;
+const float g_spritePoenitentiaDoramLift = 13.7f;
 
 // OFFSET: 0x00B79780
 // FUNCTION: fn_19200

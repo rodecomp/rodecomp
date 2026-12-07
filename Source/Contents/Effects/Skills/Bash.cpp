@@ -126,8 +126,7 @@ void CBash::UpdateRay(CParticle* particle) {
   float step = values[0];
   const int limit = static_cast<int>(values[2]);
   if (this->frame == fadeFrame) {
-    const volatile int& current = particle->alpha;
-    step = static_cast<float>(-(current / (this->effectLifetime - this->frame)));
+    step = static_cast<float>(-(particle->alpha / (this->effectLifetime - this->frame)));
   }
 
   int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);
@@ -154,8 +153,7 @@ void CBash::UpdateSpark(CParticle* particle) {
   const float radius = values[5] + values[4];
   float step = values[7];
   if (this->frame == fadeFrame) {
-    const volatile int& current = particle->alpha;
-    step = static_cast<float>(-(current / (this->effectLifetime - this->frame)));
+    step = static_cast<float>(-(particle->alpha / (this->effectLifetime - this->frame)));
   }
 
   int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);

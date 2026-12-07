@@ -16,7 +16,7 @@
 #include <string>
 
 // GLOBAL: gl_26012
-const volatile float g_jupitelThunderStormHeightOffset = 15.0f;
+const float g_jupitelThunderStormHeightOffset = 15.0f;
 
 // INLINED
 static __forceinline bool ParticleAlive(const CParticle* particle) {

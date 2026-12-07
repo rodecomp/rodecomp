@@ -271,7 +271,7 @@ extern float g_effectIconRadius;
 extern float g_effectHoverColorScale;
 extern float g_effectHoverLowerY;
 extern float g_effectHoverBaseAlpha;
-extern const volatile float g_jupitelThunderStormHeightOffset;
+extern const float g_jupitelThunderStormHeightOffset;
 extern float g_effectHoverUpperY;
 extern float g_effectHoverAlphaScale;
 extern float g_heightSpeedSign;
