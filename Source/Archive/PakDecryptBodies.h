@@ -160,6 +160,7 @@ bool DecryptSubXorBlockCipherBody(
   std::string_view name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
   std::span<std::uint8_t> output
 ) {
+  const std::span<std::uint8_t> destination = output;
   std::array<std::uint8_t, 16> mask = {};
   DataHashTransform<MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET>(
     std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), parameters, hash, mask
@@ -177,29 +178,29 @@ bool DecryptSubXorBlockCipherBody(
 
   const std::size_t encryptedSize = cipher.CiphertextLength(GPakEx::Obfuscated<0x588A4B2C, 0xC5BD051C, std::size_t>(BLOCK_SIZE), true);
   if (input.size() <= GPakEx::Obfuscated<0xF261E719, 0x44AC41ED, std::size_t>(PLAIN_SIZE)) {
-    XorWithKey16(mask, input, output);
+    XorWithKey16(mask, input, destination);
   } else if (input.size() <= GPakEx::Obfuscated<0x31E5270B, 0x85FEE287, std::size_t>(PLAIN_SIZE) + encryptedSize) {
     const std::span<const std::uint8_t> plain = input.subspan(0, GPakEx::Obfuscated<0xE9F8CC60, 0xFED137E0, std::size_t>(PLAIN_SIZE));
-    const std::span<std::uint8_t> plainOutput = output.subspan(0, GPakEx::Obfuscated<0x0BEAF6FA, 0xC6B34342, std::size_t>(PLAIN_SIZE));
+    const std::span<std::uint8_t> plainOutput = destination.subspan(0, GPakEx::Obfuscated<0x0BEAF6FA, 0xC6B34342, std::size_t>(PLAIN_SIZE));
     XorWithKey16(mask, plain, plainOutput);
     const std::span<const std::uint8_t> encrypted = input.subspan(GPakEx::Obfuscated<0xC2A91B0E, 0x25557666, std::size_t>(PLAIN_SIZE));
-    const std::span<std::uint8_t> tail = output.subspan(GPakEx::Obfuscated<0x8A3747F3, 0x3116F88F, std::size_t>(PLAIN_SIZE));
+    const std::span<std::uint8_t> tail = destination.subspan(GPakEx::Obfuscated<0x8A3747F3, 0x3116F88F, std::size_t>(PLAIN_SIZE));
     if (cipher.Process(encrypted, tail, true) != tail.size()) {
       return false;
     }
   } else {
     const std::span<const std::uint8_t> plain = input.subspan(0, GPakEx::Obfuscated<0xCF2A3959, 0x809CB92D, std::size_t>(PLAIN_SIZE));
-    const std::span<std::uint8_t> plainOutput = output.subspan(0, GPakEx::Obfuscated<0xD8D14CE1, 0xF3DC6255, std::size_t>(PLAIN_SIZE));
+    const std::span<std::uint8_t> plainOutput = destination.subspan(0, GPakEx::Obfuscated<0xD8D14CE1, 0xF3DC6255, std::size_t>(PLAIN_SIZE));
     XorWithKey16(mask, plain, plainOutput);
     const std::span<const std::uint8_t> encrypted = input.subspan(GPakEx::Obfuscated<0x4BDCE5E1, 0xFB8CCF55, std::size_t>(PLAIN_SIZE), encryptedSize);
-    const std::span<std::uint8_t> block = output.subspan(
+    const std::span<std::uint8_t> block = destination.subspan(
       GPakEx::Obfuscated<0x277A64D7, 0x13117AC3, std::size_t>(PLAIN_SIZE), GPakEx::Obfuscated<0x277A64D7, 0x13117AC3, std::size_t>(BLOCK_SIZE)
     );
     if (cipher.Process(encrypted, block, true) != block.size()) {
       return false;
     }
     const std::span<const std::uint8_t> rest = input.subspan(GPakEx::Obfuscated<0x1FA9A208, 0x431B89A8, std::size_t>(PLAIN_SIZE) + encryptedSize);
-    const std::span<std::uint8_t> restOutput = output.subspan(GPakEx::Obfuscated<0x2C321ED5, 0x6F0B1CD9, std::size_t>(PLAIN_SIZE + BLOCK_SIZE));
+    const std::span<std::uint8_t> restOutput = destination.subspan(GPakEx::Obfuscated<0x2C321ED5, 0x6F0B1CD9, std::size_t>(PLAIN_SIZE + BLOCK_SIZE));
     XorWithKey16(mask, rest, restOutput);
   }
   return true;
