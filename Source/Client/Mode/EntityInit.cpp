@@ -322,8 +322,7 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
     float x = 0.0f;
     float y = 0.0f;
     int metadata = 0;
-    const DWORD now = timeGetTime();
-    actor->route.Sample(now, &x, &y, &metadata);
+    actor->route.Sample(timeGetTime(), &x, &y, &metadata);
 
     int cellX, cellY, subX, subY;
     SplitMovementCoordinate(x, cellX, subX);
