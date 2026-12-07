@@ -643,6 +643,70 @@ void UIFrameWnd::DrawBorder(int x, int y, int width, int height) {
   }
 }
 
+// OFFSET: 0x008A9480
+// FUNCTION: fn_48386
+void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int height, std::uint32_t color, bool customColor) {
+  std::string prefix("유저인터페이스\\sysbox_");
+  if (name) {
+    prefix = name;
+  }
+  if (width == 0) {
+    width = this->geometry.width;
+  }
+  if (height == 0) {
+    height = this->geometry.height;
+  }
+
+  const int innerWidth = width - 28;
+  const int columns = TileCount(innerWidth, 14);
+  std::string path = prefix + "mu.bmp";
+  for (int i = 0; i < columns; ++i) {
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+    this->DrawBitmap(x + 14 + i * 14, y, bitmap, false);
+  }
+
+  path = prefix + "lu.bmp";
+  auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  this->DrawBitmap(x, y, bitmap, false);
+  path = prefix + "ru.bmp";
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  this->DrawBitmap(x - bitmap->image.width + width, y, bitmap, false);
+
+  path = prefix + "lm.bmp";
+  const int innerHeight = height - 28;
+  const int rows = TileCount(innerHeight, 14);
+  for (int i = 0; i < rows; ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+    this->DrawBitmap(x, y + 14 + i * 14, bitmap, false);
+  }
+  path = prefix + "rm.bmp";
+  for (int i = 0; i < rows; ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+    this->DrawBitmap(x - bitmap->image.width + width, y + 14 + i * 14, bitmap, false);
+  }
+  path = prefix + "md.bmp";
+  for (int i = 0; i < columns; ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+    this->DrawBitmap(x + 14 + i * 14, y - bitmap->image.height + height, bitmap, false);
+  }
+
+  path = prefix + "ld.bmp";
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  this->DrawBitmap(x, y - bitmap->image.height + height, bitmap, false);
+  path = prefix + "rd.bmp";
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
+  this->DrawBitmap(x - bitmap->image.width + width, y - bitmap->image.height + height, bitmap, false);
+
+  this->FillRegion(x + 14, y + 14, innerWidth, innerHeight, bitmap->Pixel(1, 1));
+  if (customColor) {
+    this->FillRegion(x + 14, y + 14, innerWidth, innerHeight, color);
+  } else {
+    unsigned red, green, blue;
+    g_skinInfo.PaletteChannels(2, 2, red, green, blue);
+    this->FillRegion(x + 14, y + 14, innerWidth, innerHeight, RGB(red, green, blue));
+  }
+}
+
 // INLINED
 __forceinline void UIMessageBox::FormatCountdown() {
   char text[512];
