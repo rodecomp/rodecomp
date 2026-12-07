@@ -808,27 +808,13 @@ void CWarningPlaneEffect::Render() {
 // FUNCTION: fn_07196
 void CCylinderEffect::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (!particle) {
-      continue;
-    }
-
-    const int texPart = particle->columnIndex;
-    ParticleQuad quad;
-    quad.billboard = false;
-    quad.unused = false;
-    quad.depth = true;
-    quad.top = 0.0f;
-    quad.bottom = 1.0f;
-    quad.left = static_cast<float>(texPart / 21.0);
-    quad.right = static_cast<float>((texPart + 1) / 21.0);
-    particle->Render(quad);
+    this->RenderParticle(*it);
   }
 }
 
 // OFFSET: 0x00710050
 // FUNCTION: fn_46303
-void CCylinderEffect::RenderParticle(CParticle* particle) {
+__forceinline void CCylinderEffect::RenderParticle(CParticle* particle) {
   if (!particle) {
     return;
   }

@@ -149,37 +149,14 @@ void CCommonFloorEffect::OnProcess() {
     position.x = this->position[0];
     position.y = this->position[1];
     position.z = this->position[2];
-    if (particle) {
-      int angle = static_cast<int>(particle->speedParameter + particle->angle);
-      if (angle >= 360) {
-        angle -= 360;
-      } else if (angle < 0) {
-        angle += 360;
-      }
-
-      const float degrees = static_cast<float>(angle);
-      particle->angle = degrees;
-
-      matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
-      rotation.MakeZRotation(degrees / 180.0f * 3.141592f);
-      rotation.AppendXRotation(1.570796f);
-
-      matrix scale;
-      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
-      scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-      matrix result;
-      result.Compose(scale, rotation);
-      particle->transform = result;
-    }
+    this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
 }
 
 // OFFSET: 0x006FDF20
 // FUNCTION: fn_46140
-void CCommonFloorEffect::UpdateParticle(CParticle* particle) {
+__forceinline void CCommonFloorEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     int angle = static_cast<int>(particle->speedParameter + particle->angle);
     if (angle >= 360) {

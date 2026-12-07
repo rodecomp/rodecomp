@@ -28,7 +28,7 @@ public:
 private:
   void SpawnParticles();
   void ResetParticle(CParticle* particle);
-  void UpdateParticle(CParticle* particle);
+  __forceinline void UpdateParticle(CParticle* particle);
   __declspec(noinline) void RenderParticle(CParticle* particle);
 };
 

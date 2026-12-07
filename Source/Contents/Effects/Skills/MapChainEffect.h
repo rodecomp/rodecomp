@@ -30,7 +30,7 @@ public:
 
   void CreateChainParticles(int param);
   void UpdateParticleGeometry(CParticle* particle);
-  void ResetParticle(CParticle* particle);
+  __forceinline void ResetParticle(CParticle* particle);
   void UpdateParticle(CParticle* particle);
   static void __stdcall RenderParticle(CParticle* particle);
 

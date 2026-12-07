@@ -12467,12 +12467,7 @@ __forceinline void UITipboxWnd::SetPageButtonEnabled(PageButton pageButton, int 
 // OFFSET: 0x0090B3E0
 // FUNCTION: fn_45760
 __forceinline void UITipboxWnd::SaveStartupPreference() const {
-  HKEY key;
-  DWORD disposition = 0;
-  if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
-    RegSetValueExA(key, "SHOWTIPSATSTARTUP", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->showAtStartup), sizeof(this->showAtStartup));
-    RegCloseKey(key);
-  }
+  WriteShowTipsAtStartup(this->showAtStartup);
 }
 
 // OFFSET: 0x00907050

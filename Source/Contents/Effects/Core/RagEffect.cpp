@@ -169,9 +169,9 @@ static void PlayEffectWave(const CRagEffect& effect, const char* name) {
 }
 
 // INLINED
-static __forceinline void PlayEffectWaveInline(const CRagEffect& effect, const char* name) {
+static __forceinline void PlayEffectWaveAt(const CRagEffect& effect, const char* name, float height) {
   const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
-  g_soundMgr->PlayWave(name, effect.placement.position.x - player.x, 0.0f, effect.placement.position.z - player.z, 250, 40, 1.0f, 0);
+  g_soundMgr->PlayWave(name, effect.placement.position.x - player.x, height, effect.placement.position.z - player.z, 250, 40, 1.0f, 0);
 }
 
 // INLINED
@@ -247,7 +247,7 @@ __declspec(safebuffers) void CRagEffect::Endure() {
   this->state.tlvertY = screen.y;
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_Endure.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_Endure.wav", 0.0f);
 
     this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.duration = this->state.duration;
@@ -347,7 +347,7 @@ void CRagEffect::FireBall() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_FireBall.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_FireBall.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.duration = 20;
   this->scene.lastPrim->state.pattern |= 0x120u;
@@ -434,7 +434,7 @@ void CRagEffect::FrostDiver2() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_FrostDiver2.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_FrostDiver2.wav", 0.0f);
 
   vector3d origin{0.0f, 0.0f, 0.0f};
   for (int index = 0; index < 8; ++index) {
@@ -542,7 +542,7 @@ void CRagEffect::FrostDiver(char type) {
 // FUNCTION: fn_20058
 void CRagEffect::GrimTooth() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_FrostDiver.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_FrostDiver.wav", 0.0f);
     this->Face(this->state.deltaPos.x, this->state.deltaPos.z);
     matrix rotation;
     rotation.MakeYRotation(GetRadian(static_cast<int>(-this->render.angle)));
@@ -601,7 +601,7 @@ void CRagEffect::IceWall() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\wizard_icewall.wav");
+  PlayEffectWaveAt(*this, "effect\\wizard_icewall.wav", 0.0f);
   this->state.duration = 9999;
 
   vector3d origin{0.0f, 0.0f, 0.0f};
@@ -645,7 +645,7 @@ __declspec(safebuffers) void CRagEffect::IncAgiDex() {
   CopyVector(this->placement.position, this->state.parent->placement.position);
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_IncAgiDex.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_IncAgiDex.wav", 0.0f);
     this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.duration = this->state.duration;
     this->scene.lastPrim->state.longitude = 0.0f;
@@ -697,7 +697,7 @@ __declspec(safebuffers) void CRagEffect::IncAgility() {
   CopyVector(this->placement.position, this->state.parent->placement.position);
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_IncAgility.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_IncAgility.wav", 0.0f);
     this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.duration = this->state.duration;
     this->scene.lastPrim->state.longitude = 0.0f;
@@ -827,7 +827,7 @@ __declspec(safebuffers) void CRagEffect::Hit2(int option) {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
 
   int index = 0;
 
@@ -877,7 +877,7 @@ void CRagEffect::Hit3() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_hit3.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_hit3.wav", 0.0f);
 
   int facing = static_cast<int>(180.0f - this->state.parent->render.angle);
 
@@ -959,7 +959,7 @@ __declspec(safebuffers) void CRagEffect::Hit4() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_hit4.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_hit4.wav", 0.0f);
   int direction = static_cast<int>(180.0f - this->state.parent->render.angle);
   if (direction < 0) {
     direction += 360;
@@ -1064,7 +1064,7 @@ void CRagEffect::SoulStrike(char F1) {
   }
 
   const int angle = base + (this->state.stateCnt + delay) / dist * step;
-  PlayEffectWaveInline(*this, "effect\\EF_SoulStrike.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_SoulStrike.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLESPLINE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.duration = 40;
   this->scene.lastPrim->state.deltaPos2 = {0.0f, -10.0f, 0.0f};
@@ -1107,7 +1107,7 @@ void CRagEffect::SpearBmr() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_FireBall.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_FireBall.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.duration = 15;
   this->scene.lastPrim->state.pattern |= 0x120u;
@@ -1204,7 +1204,7 @@ void CRagEffect::WaterBall2() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\wizard_waterball_chulung.wav");
+  PlayEffectWaveAt(*this, "effect\\wizard_waterball_chulung.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLESPLINE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->SetSpriteName("이팩트\\Waterball.spr");
   this->scene.lastPrim->SetActionName("이팩트\\Waterball.act");
@@ -1235,7 +1235,7 @@ void CRagEffect::WaterBall2() {
 // FUNCTION: fn_20124
 void CRagEffect::Yufitel(char F1) {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_shockwavetrap.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_shockwavetrap.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 0) {
@@ -1579,7 +1579,7 @@ bool CRagEffect::ShieldCharge() {
 // FUNCTION: fn_46634
 inline bool CRagEffect::Offertorium() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\ab_offertorium.wav");
+    PlayEffectWaveAt(*this, "effect\\ab_offertorium.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1588,7 +1588,7 @@ inline bool CRagEffect::Offertorium() {
 // FUNCTION: fn_46635
 inline bool CRagEffect::FullThrottle() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\all_full_throttle.wav");
+    PlayEffectWaveAt(*this, "effect\\all_full_throttle.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1597,7 +1597,7 @@ inline bool CRagEffect::FullThrottle() {
 // FUNCTION: fn_46636
 inline bool CRagEffect::Angelus() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_Angelus.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_Angelus.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1606,7 +1606,7 @@ inline bool CRagEffect::Angelus() {
 // FUNCTION: fn_46637
 inline bool CRagEffect::AutoCounter() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\knight_autocounter.wav");
+    PlayEffectWaveAt(*this, "effect\\knight_autocounter.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1615,7 +1615,7 @@ inline bool CRagEffect::AutoCounter() {
 // FUNCTION: fn_46638
 inline bool CRagEffect::ClaymoreTrap() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_claymoretrap.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_claymoretrap.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1624,7 +1624,7 @@ inline bool CRagEffect::ClaymoreTrap() {
 // FUNCTION: fn_46639
 inline bool CRagEffect::Cure() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\Acolyte_cure.wav");
+    PlayEffectWaveAt(*this, "effect\\Acolyte_cure.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1633,7 +1633,7 @@ inline bool CRagEffect::Cure() {
 // FUNCTION: fn_46640
 inline bool CRagEffect::FreezingTrap() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_freezingtrap.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_freezingtrap.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1642,7 +1642,7 @@ inline bool CRagEffect::FreezingTrap() {
 // FUNCTION: fn_46641
 inline bool CRagEffect::IllusionDoping() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\gn_illusiondoping.wav");
+    PlayEffectWaveAt(*this, "effect\\gn_illusiondoping.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1651,7 +1651,7 @@ inline bool CRagEffect::IllusionDoping() {
 // FUNCTION: fn_46642
 inline bool CRagEffect::Magnificat() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_magnificat.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_magnificat.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1660,7 +1660,7 @@ inline bool CRagEffect::Magnificat() {
 // FUNCTION: fn_46643
 inline bool CRagEffect::Mvp() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\st_mvp.wav");
+    PlayEffectWaveAt(*this, "effect\\st_mvp.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1669,7 +1669,7 @@ inline bool CRagEffect::Mvp() {
 // FUNCTION: fn_46644
 inline bool CRagEffect::WeaponPerfection() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\black_weapon_perfection.wav");
+    PlayEffectWaveAt(*this, "effect\\black_weapon_perfection.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1678,7 +1678,7 @@ inline bool CRagEffect::WeaponPerfection() {
 // FUNCTION: fn_46645
 bool CRagEffect::PoisonReact2() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\assasin_poisonreact.wav");
+    PlayEffectWaveAt(*this, "effect\\assasin_poisonreact.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1687,7 +1687,7 @@ bool CRagEffect::PoisonReact2() {
 // FUNCTION: fn_46646
 inline bool CRagEffect::Recovery() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_recovery.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_recovery.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1696,7 +1696,7 @@ inline bool CRagEffect::Recovery() {
 // FUNCTION: fn_46647
 inline bool CRagEffect::Resurrection() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_resurrection.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_resurrection.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1705,7 +1705,7 @@ inline bool CRagEffect::Resurrection() {
 // FUNCTION: fn_46648
 inline bool CRagEffect::LuxAnima() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\rk_luxanima.wav");
+    PlayEffectWaveAt(*this, "effect\\rk_luxanima.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1714,7 +1714,7 @@ inline bool CRagEffect::LuxAnima() {
 // FUNCTION: fn_46649
 inline bool CRagEffect::Sanctuary() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_sanctuary.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_sanctuary.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1723,7 +1723,7 @@ inline bool CRagEffect::Sanctuary() {
 // FUNCTION: fn_46650
 inline bool CRagEffect::ElementalShield() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\so_elemental_shield.wav");
+    PlayEffectWaveAt(*this, "effect\\so_elemental_shield.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1732,7 +1732,7 @@ inline bool CRagEffect::ElementalShield() {
 // FUNCTION: fn_46651
 inline bool CRagEffect::SpringTrap() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_springtrap.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_springtrap.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1741,7 +1741,7 @@ inline bool CRagEffect::SpringTrap() {
 // FUNCTION: fn_46652
 inline bool CRagEffect::FlashCombo() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\sr_flashcombo.wav");
+    PlayEffectWaveAt(*this, "effect\\sr_flashcombo.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1750,7 +1750,7 @@ inline bool CRagEffect::FlashCombo() {
 // FUNCTION: fn_46653
 inline bool CRagEffect::Thunderstorm() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\magician_thunderstorm.wav");
+    PlayEffectWaveAt(*this, "effect\\magician_thunderstorm.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -1759,7 +1759,7 @@ inline bool CRagEffect::Thunderstorm() {
 // FUNCTION: fn_20016
 bool CRagEffect::Aspersio() {
   if (this->state.stateCnt == 70) {
-    PlayEffectWaveInline(*this, "effect\\priest_aspersio.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_aspersio.wav", 0.0f);
   }
 
   if (this->state.stateCnt % 5 == 0 && this->state.stateCnt > 60 && this->state.stateCnt < 140) {
@@ -1804,7 +1804,7 @@ void CRagEffect::Bash() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_Bash.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_Bash.wav", 0.0f);
 
   this->scene.lastPrim = this->LaunchEffectPrim(PP_2DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.duration = 40;
@@ -1855,7 +1855,7 @@ void CRagEffect::Blessing() {
   this->placement.position = parent.placement.position;
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_Blessing.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_Blessing.wav", 0.0f);
     this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.duration = this->state.duration;
     this->scene.lastPrim->state.pattern |= 1u;
@@ -2029,7 +2029,7 @@ void CRagEffect::Steal() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_Steal.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_Steal.wav", 0.0f);
 
   for (int count = 0; count < 10; ++count) {
     this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLEGRAVITY, vector3d{0.0f, 0.0f, 0.0f});
@@ -2151,23 +2151,23 @@ void CRagEffect::AttackEnergy2(const char* name) {
 // FUNCTION: fn_20077
 bool CRagEffect::LexDivina() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_lexdivina.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_lexdivina.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "effect\\priest_lexdivina.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_lexdivina.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 35) {
-    PlayEffectWaveInline(*this, "effect\\priest_lexdivina.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_lexdivina.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 60) {
-    PlayEffectWaveInline(*this, "effect\\priest_lexdivina.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_lexdivina.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 70) {
-    PlayEffectWaveInline(*this, "effect\\priest_lexdivina.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_lexdivina.wav", 0.0f);
   }
 
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
@@ -2177,7 +2177,7 @@ bool CRagEffect::LexDivina() {
 // FUNCTION: fn_20096
 void CRagEffect::RemoveTrap() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_removetrap.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_removetrap.wav", 0.0f);
   }
 
   if (this->state.stateCnt != 0 && this->state.stateCnt != 7) {
@@ -2425,7 +2425,7 @@ void CRagEffect::Entry() {
 // FUNCTION: fn_20025
 bool CRagEffect::CartRevolution() {
   if (this->state.stateCnt == 7 || this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "effect\\EF_MagnumBreak.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_MagnumBreak.wav", 0.0f);
     this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.duration = 20;
     this->scene.lastPrim->state.renderFlag |= 0x200u;
@@ -2516,7 +2516,7 @@ void CRagEffect::BowlingBash() {
 void CRagEffect::SonicBlowHit() {
   switch (this->state.stateCnt) {
   case 0:
-    PlayEffectWaveInline(*this, "effect\\assasin_sonicblow.wav");
+    PlayEffectWaveAt(*this, "effect\\assasin_sonicblow.wav", 0.0f);
     break;
   }
 
@@ -2573,7 +2573,7 @@ void CRagEffect::Exit() {
     this->scene.lastPrim->state.fadeOutCnt = this->scene.lastPrim->state.duration - 20;
     this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_down.tga", 0, false, true, false);
-    PlayEffectWaveInline(*this, "_heal_effect.wav");
+    PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
   }
 
   if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) != 0) {
@@ -3650,7 +3650,7 @@ void CRagEffect::BlackMaximize(const char* name) {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\black_maximize_power_sword_bic.wav");
+  PlayEffectWaveAt(*this, "effect\\black_maximize_power_sword_bic.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_GUARD, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->scene.lastPrim->state.duration = this->state.duration;
@@ -3729,7 +3729,7 @@ void CRagEffect::WaterBallBurst() {
 void CRagEffect::WaterBall() {
   switch (this->state.stateCnt) {
   case 0:
-    PlayEffectWaveInline(*this, "effect\\wizard_waterball_chulung.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_waterball_chulung.wav", 0.0f);
     break;
   }
 
@@ -4701,7 +4701,7 @@ void CRagEffect::KyrieGuard(const char* name, char kind) {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\kyrie_guard.wav");
+  PlayEffectWaveAt(*this, "effect\\kyrie_guard.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_GUARD, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->scene.lastPrim->state.duration = this->state.duration;
@@ -5398,9 +5398,9 @@ void CRagEffect::Magnum2(const char* name) {
   }
 
   if (this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "permeter_attack.wav");
+    PlayEffectWaveAt(*this, "permeter_attack.wav", 0.0f);
   } else if (this->state.stateCnt == 30) {
-    PlayEffectWaveInline(*this, "effect\\EF_MagnumBreak.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_MagnumBreak.wav", 0.0f);
   }
 
   if (this->state.stateCnt >= 25 && this->state.stateCnt <= 55 && this->state.stateCnt % 3 == 0) {
@@ -5892,7 +5892,7 @@ void CRagEffect::TexturedShieldThrow(const char* name) {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\cru_shield boomerang.wav");
+  PlayEffectWaveAt(*this, "effect\\cru_shield boomerang.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_SHIELDBOOMERANG, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->scene.lastPrim->state.duration = this->state.duration;
@@ -6371,7 +6371,7 @@ void CRagEffect::WeddingBurst(const char* name, char silent) {
   }
 
   if (silent == 0) {
-    PlayEffectWaveInline(*this, "effect\\wedding.wav");
+    PlayEffectWaveAt(*this, "effect\\wedding.wav", 0.0f);
   }
 
   this->scene.lastPrim = this->LaunchEffectPrim(PP_COLORPAPER, vector3d{0.0f, 0.0f, 0.0f});
@@ -7986,11 +7986,11 @@ void CRagEffect::CloudBurst() {
   }
 
   if (this->state.stateCnt == 10) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit4.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit4.wav", 0.0f);
   }
 }
 
@@ -8034,11 +8034,11 @@ void CRagEffect::CloudSpread() {
   }
 
   if (this->state.stateCnt == 10) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit4.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit4.wav", 0.0f);
   }
 }
 
@@ -8176,7 +8176,7 @@ void CRagEffect::FrostSplash(int, int) {
 // FUNCTION: fn_20313
 void CRagEffect::AssassinCloakingClear() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\assasin_cloaking.wav");
+    PlayEffectWaveAt(*this, "effect\\assasin_cloaking.wav", 0.0f);
   }
 
   this->state.parent->SetColor(50, 0, 0, 0);
@@ -8723,7 +8723,7 @@ void CRagEffect::TeleportRings(const char* name, std::int16_t level) {
   }
 
   CopyVector(this->placement.position, this->state.parent->placement.position);
-  PlayEffectWaveInline(*this, "effect\\EF_Teleportation.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_Teleportation.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_TELEPORTATION2, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->scene.lastPrim->state.duration = this->state.duration;
@@ -8865,15 +8865,15 @@ void CRagEffect::CloudDrift() {
   }
 
   if (this->state.stateCnt == 10) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit4.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit4.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 30) {
-    PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
   }
 }
 
@@ -8957,7 +8957,7 @@ void CRagEffect::Vallentine(char kind) {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\vallentine.wav");
+  PlayEffectWaveAt(*this, "effect\\vallentine.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
   stored()->state.pattern |= 0x200u;
   stored()->state.duration = this->state.duration;
@@ -9141,7 +9141,7 @@ void CRagEffect::HealCloudRings() {
   }
 
   this->scene.lastPrim->state.slots[3].alphaT = 0;
-  PlayEffectWaveInline(*this, "_heal_effect.wav");
+  PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
 }
 
 // OFFSET: 0x00C6BF40
@@ -9559,7 +9559,7 @@ __declspec(safebuffers) void CRagEffect::ColdHit() {
 // FUNCTION: fn_20029
 bool CRagEffect::Concentration() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\ac_concentration.wav");
+    PlayEffectWaveAt(*this, "effect\\ac_concentration.wav", 0.0f);
   }
 
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
@@ -9569,7 +9569,7 @@ bool CRagEffect::Concentration() {
 // FUNCTION: fn_20030
 bool CRagEffect::FirePillarBomb() {
   if (this->state.stateCnt == 30) {
-    PlayEffectWaveInline(*this, "effect\\wizard_fire_pillar_b.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_fire_pillar_b.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 35) {
@@ -9600,7 +9600,7 @@ bool CRagEffect::ProcessEZ2STRAtTarget() {
 // FUNCTION: fn_20116
 __declspec(safebuffers) void CRagEffect::TurnUndead() {
   if (this->state.stateCnt == 37) {
-    PlayEffectWaveInline(*this, "effect\\EF_Bash.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_Bash.wav", 0.0f);
   }
 
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
@@ -9692,7 +9692,7 @@ __declspec(safebuffers) void CRagEffect::TurnUndead() {
 bool CRagEffect::TwoHandQuicken() {
   if (this->state.stateCnt == 0) {
     this->state.duration = 9999;
-    PlayEffectWaveInline(*this, "effect\\knight_twohandquicken.wav");
+    PlayEffectWaveAt(*this, "effect\\knight_twohandquicken.wav", 0.0f);
   }
 
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
@@ -9704,7 +9704,7 @@ void CRagEffect::SageMagicRod() {
   if (this->state.stateCnt == 0) {
     const CRenderObject& parent = *this->state.parent;
     this->placement.position = parent.placement.position;
-    PlayEffectWaveInline(*this, "effect\\sage_magic rod.wav");
+    PlayEffectWaveAt(*this, "effect\\sage_magic rod.wav", 0.0f);
   }
 }
 
@@ -9717,7 +9717,7 @@ void CRagEffect::SakuraFireArrow() {
   if (this->state.stateCnt >= 12 && this->state.stateCnt <= 15) {
     char waveName[52];
     std::sprintf(waveName, "effect\\EF_FireArrow%d.wav", ClampedRandom(3) + 1);
-    PlayEffectWaveInline(*this, waveName);
+    PlayEffectWaveAt(*this, waveName, 0.0f);
   }
 
   if (this->state.stateCnt >= 20) {
@@ -9926,7 +9926,7 @@ void CRagEffect::SevereRainstormCylinder(int, const char*, char alpha, float dis
 // FUNCTION: fn_20026
 void CRagEffect::AssassinCloaking() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\assasin_cloaking.wav");
+    PlayEffectWaveAt(*this, "effect\\assasin_cloaking.wav", 0.0f);
   }
 
   this->state.parent->SetColor(50, -1, -1, -1);
@@ -10005,7 +10005,7 @@ void CRagEffect::MagnumBreak() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_MagnumBreak.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_MagnumBreak.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.duration = this->state.duration;
   this->scene.lastPrim->state.renderFlag |= 0x200u;
@@ -10226,7 +10226,7 @@ void CRagEffect::NapalmFragments() {
   }
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_NapalmBeat.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_NapalmBeat.wav", 0.0f);
   }
 
   this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
@@ -10460,7 +10460,7 @@ bool CRagEffect::OnProcess2() {
   case EF_HEARTCASTING:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
 
       const float cell = 0.27f;
       this->RingRedPulse("effect\\ring_red.tga", 0 * cell, 37 * cell);
@@ -10519,7 +10519,7 @@ bool CRagEffect::OnProcess2() {
   case EF_SOULBREAKER:
     if (this->state.stateCnt == 20) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\기공포.wav");
+      PlayEffectWaveAt(*this, "effect\\기공포.wav", 0.0f);
     }
     if (this->state.stateCnt >= 0 && this->state.stateCnt <= 10) {
       if ((this->state.parent->render.flags & 1) == 0) {
@@ -10541,7 +10541,7 @@ bool CRagEffect::OnProcess2() {
   case EF_PRESSURE:
     if (this->state.stateCnt == 3) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\프레셔.wav");
+      PlayEffectWaveAt(*this, "effect\\프레셔.wav", 0.0f);
     }
     this->TexturedRain("effect\\cross_old.bmp", 0);
     this->TexturedLevelRing("effect\\explosive_1_128.bmp", -28, 0);
@@ -10549,7 +10549,7 @@ bool CRagEffect::OnProcess2() {
   case EF_BASH3D:
     if (this->state.stateCnt == 22) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\세크리파이스.wav");
+      PlayEffectWaveAt(*this, "effect\\세크리파이스.wav", 0.0f);
     }
     for (int phase = 0; phase < 5; ++phase) {
       this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 0);
@@ -10575,7 +10575,7 @@ bool CRagEffect::OnProcess2() {
     break;
   case EF_LKCONCENTRATION:
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\knight_twohandquicken.wav");
+      PlayEffectWaveAt(*this, "effect\\knight_twohandquicken.wav", 0.0f);
     }
     this->state.parent->SetColor(-1, 255, 255, 160);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
@@ -10610,7 +10610,7 @@ bool CRagEffect::OnProcess2() {
   case EF_CHEMICALPROTECTION:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "apocalips_attack.wav");
+      PlayEffectWaveAt(*this, "apocalips_attack.wav", 0.0f);
     }
     this->ShockwaveRing(30);
     this->ShockwaveRing(60);
@@ -10621,7 +10621,7 @@ bool CRagEffect::OnProcess2() {
     if (this->state.stateCnt == 44) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\연주붕격.wav");
+      PlayEffectWaveAt(*this, "effect\\연주붕격.wav", 0.0f);
     }
     if (this->state.stateCnt >= 20 && this->state.stateCnt <= 120) {
       if ((this->state.parent->render.flags & 8) == 0) {
@@ -10639,7 +10639,7 @@ bool CRagEffect::OnProcess2() {
 // FUNCTION: fn_20089
 __declspec(safebuffers) void CRagEffect::StoneCurseRing() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\black_overthrust.wav");
+    PlayEffectWaveAt(*this, "effect\\black_overthrust.wav", 0.0f);
   }
 
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
@@ -10653,7 +10653,7 @@ __declspec(safebuffers) void CRagEffect::StoneCurseRing() {
   }
 
   this->state.duration = 9999;
-  PlayEffectWaveInline(*this, "effect\\EF_StoneCurse.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_StoneCurse.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_2DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.duration = 40;
   this->scene.lastPrim->state.deltaPos2.y = -20.0f;
@@ -11159,7 +11159,7 @@ void CRagEffect::Waterfall(const char* name, char flag, char tall, char variant)
 // FUNCTION: fn_20057
 bool CRagEffect::GlassWall() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_GlassWall.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_GlassWall.wav", 0.0f);
     int angle = static_cast<int>(180.0f - this->state.parent->render.angle);
     matrix rotation;
 
@@ -11410,12 +11410,12 @@ void CRagEffect::EarthSpike(char type) {
 
   const char* textureName = nullptr;
   if (type == 0) {
-    PlayEffectWaveInline(*this, "effect\\wizard_earthspike.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_earthspike.wav", 0.0f);
     textureName = "effect\\stone.bmp";
   } else if (type == 2) {
     char waveName[52];
     std::sprintf(waveName, "effect\\EF_IceArrow%d.wav", ClampedRandom(3) + 1);
-    PlayEffectWaveInline(*this, waveName);
+    PlayEffectWaveAt(*this, waveName, 0.0f);
     textureName = "effect\\ice.tga";
   }
 
@@ -11504,7 +11504,7 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
 
   if (this->state.stateCnt == 0) {
     this->state.parent->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SIGHT, 0, 0, 0, 0, 0);
-    PlayEffectWaveInline(*this, "effect\\wizard_sightrasher.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_sightrasher.wav", 0.0f);
   }
 
   if (this->state.stateCnt % 5 == 0 && this->state.stateCnt < 20) {
@@ -11730,7 +11730,7 @@ void CRagEffect::FireArrow() {
   if (this->state.stateCnt == 12) {
     char waveName[52];
     std::sprintf(waveName, "effect\\EF_FireArrow%d.wav", ClampedRandom(3) + 1);
-    PlayEffectWaveInline(*this, waveName);
+    PlayEffectWaveAt(*this, waveName, 0.0f);
     this->state.count *= 10;
   }
 
@@ -11823,11 +11823,11 @@ static int g_blitzBeatCount;
 // FUNCTION: fn_20020
 void CRagEffect::BlitzBeat() {
   if (this->state.stateCnt == 5) {
-    PlayEffectWaveInline(*this, "effect\\hunter_blitzbeat_1st.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_blitzbeat_1st.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 30) {
-    PlayEffectWaveInline(*this, "effect\\hunter_blitzbeat.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_blitzbeat.wav", 0.0f);
   }
 
   const CRenderObject& parent = *this->state.parent;
@@ -12275,7 +12275,7 @@ void CRagEffect::ShieldBoomerang3(const char* name) {
       return;
     }
   } else {
-    PlayEffectWaveInline(*this, "effect\\cru_shield boomerang.wav");
+    PlayEffectWaveAt(*this, "effect\\cru_shield boomerang.wav", 0.0f);
   }
 
   this->scene.lastPrim = this->LaunchEffectPrim(PP_SHIELDBOOMERANG3, vector3d{0.0f, 0.0f, 0.0f});
@@ -12669,7 +12669,7 @@ void CRagEffect::IceArrow() {
   if (this->state.stateCnt == 12) {
     char soundBuffer[52];
     sprintf(soundBuffer, "effect\\EF_IceArrow%d.wav", ClampedRandom(3) + 1);
-    PlayEffectWaveInline(*this, soundBuffer);
+    PlayEffectWaveAt(*this, soundBuffer, 0.0f);
     this->state.count *= 10;
   }
 
@@ -12741,7 +12741,7 @@ void CRagEffect::IceArrow() {
 // FUNCTION: fn_20050
 __declspec(safebuffers) void CRagEffect::Flasher() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_flasher.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_flasher.wav", 0.0f);
   }
 
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
@@ -13036,11 +13036,11 @@ void CRagEffect::Enhance() {
 __declspec(safebuffers) void CRagEffect::HasteUp() {
   if (this->state.stateCnt == 0) {
     this->state.duration = 300;
-    PlayEffectWaveInline(*this, "effect\\black_adrenalinerush_a.wav");
+    PlayEffectWaveAt(*this, "effect\\black_adrenalinerush_a.wav", 0.0f);
   }
 
   if (this->state.stateCnt == 30) {
-    PlayEffectWaveInline(*this, "effect\\black_adrenalinerush_b.wav");
+    PlayEffectWaveAt(*this, "effect\\black_adrenalinerush_b.wav", 0.0f);
   }
 
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
@@ -13143,7 +13143,7 @@ void CRagEffect::HealSP() {
     this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_down.tga", 0, false, true, false);
 
-    PlayEffectWaveInline(*this, "_heal_effect.wav");
+    PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
   }
 
   if ((this->state.stateCnt & 1) == 0) {
@@ -13217,7 +13217,7 @@ __declspec(safebuffers) void CRagEffect::Hit5() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_hit5.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_hit5.wav", 0.0f);
   const int angle = ClampedRandom(360);
   const int angles[2] = {angle, angle + 90};
 
@@ -13255,7 +13255,7 @@ __declspec(safebuffers) void CRagEffect::Hit6() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\EF_hit6.wav");
+  PlayEffectWaveAt(*this, "effect\\EF_hit6.wav", 0.0f);
   const int angle = ClampedRandom(360);
   const int angles[2] = {angle, angle + 90};
 
@@ -13287,7 +13287,7 @@ void CRagEffect::StoneWall() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\wizard_icewall.wav");
+  PlayEffectWaveAt(*this, "effect\\wizard_icewall.wav", 0.0f);
   this->state.duration = 9999;
 
   vector3d origin{0.0f, 0.0f, 0.0f};
@@ -13385,7 +13385,7 @@ void CRagEffect::Detoxication() {
   if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) == 0) {
     if (this->state.stateCnt % 5 == 0) {
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_Detoxication.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_Detoxication.wav", 0.0f);
       }
 
       this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
@@ -13409,7 +13409,7 @@ void CRagEffect::Detoxication() {
   } else {
     if (this->state.stateCnt % 15 == 0) {
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_Detoxication.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_Detoxication.wav", 0.0f);
       }
 
       this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
@@ -13439,7 +13439,7 @@ void CRagEffect::EnchantPoison2() {
   const int frame = this->state.stateCnt;
 
   if (frame == 0 || frame == 5 || frame == 11 || frame == 18 || frame == 26 || frame == 40) {
-    PlayEffectWaveInline(*this, "effect\\assasin_enchantpoison.wav");
+    PlayEffectWaveAt(*this, "effect\\assasin_enchantpoison.wav", 0.0f);
   }
 
   if (this->state.stateCnt % 3 != 0) {
@@ -13543,7 +13543,7 @@ void CRagEffect::StoneSpike() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\wizard_earthspike.wav");
+  PlayEffectWaveAt(*this, "effect\\wizard_earthspike.wav", 0.0f);
   g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
   this->state.duration += 50;
 
@@ -14233,7 +14233,7 @@ void CRagEffect::WhiteSparkStreak(char kind) {
 void CRagEffect::BlueRingWave() {
   if (this->state.stateCnt % 14 == 0) {
     CopyVector(this->placement.position, this->state.parent->placement.position);
-    PlayEffectWaveInline(*this, "effect\\EF_ReadyPortal.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_ReadyPortal.wav", 0.0f);
   }
 
   if (this->state.stateCnt != 0) {
@@ -14389,7 +14389,7 @@ void CRagEffect::BeginAsura(char kind) {
       this->state.duration = 350;
     }
 
-    PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 2);
     this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 2);
   }
@@ -14621,7 +14621,7 @@ void CRagEffect::CHIMTO(char flag) {
   }
 
   if (flag == 0) {
-    PlayEffectWaveInline(*this, "effect\\mon_\uce68\ud22c\uacbd.wav");
+    PlayEffectWaveAt(*this, "effect\\mon_\uce68\ud22c\uacbd.wav", 0.0f);
   }
 
   this->scene.lastPrim = this->LaunchEffectPrim(PP_CHIMTO, vector3d{0.0f, 0.0f, 0.0f});
@@ -14702,7 +14702,7 @@ void CRagEffect::TANJI() {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\mon_\ud0c4\uc9c0\uc2e0\ud1b5.wav");
+  PlayEffectWaveAt(*this, "effect\\mon_\ud0c4\uc9c0\uc2e0\ud1b5.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_SHIELDBOOMERANG, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->scene.lastPrim->state.duration = this->state.duration;
@@ -15381,7 +15381,7 @@ void CRagEffect::StatusIconColumn() {
 // FUNCTION: fn_20113
 bool CRagEffect::StormGust() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\wizard_stormgust.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_stormgust.wav", 0.0f);
   }
 
   if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) == 0 && this->state.stateCnt % 29 == 0 && this->state.stateCnt > 30 &&
@@ -15434,7 +15434,7 @@ __declspec(safebuffers) void CRagEffect::DecAgility() {
   CopyVector(this->placement.position, this->state.parent->placement.position);
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_DecAgility.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_DecAgility.wav", 0.0f);
 
     this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.duration = this->state.duration;
@@ -16127,7 +16127,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
 
   if (level == 1) {
     if (this->state.stateCnt == 30) {
-      PlayEffectWaveInline(*this, "effect\\EF_GlassWall.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_GlassWall.wav", 0.0f);
       this->scene.lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
       stored()->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
       stored()->state.duration = this->state.duration;
@@ -16184,7 +16184,7 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
     }
   } else {
     if (this->state.stateCnt == 30) {
-      PlayEffectWaveInline(*this, "effect\\EF_GlassWall.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_GlassWall.wav", 0.0f);
       this->scene.lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
       stored()->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
       stored()->state.duration = this->state.duration;
@@ -16412,7 +16412,7 @@ void CRagEffect::GrandCrossRings(short angle, char kind) {
     return;
   }
 
-  PlayEffectWaveInline(*this, "effect\\cru_grand cross.wav");
+  PlayEffectWaveAt(*this, "effect\\cru_grand cross.wav", 0.0f);
   this->scene.lastPrim = this->LaunchEffectPrim(PP_GI_3, vector3d{0.0f, 0.0f, 0.0f});
   this->scene.lastPrim->state.renderFlag = 0;
   this->scene.lastPrim->state.renderFlag |= RSF_ALPHA;
@@ -18303,7 +18303,7 @@ void CRagEffect::HealRingSparkle(const char* name, char type) {
     }
 
     if (type < 2) {
-      PlayEffectWaveInline(*this, "_heal_effect.wav");
+      PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
     }
   } else if (this->state.stateCnt <= 50 && this->state.stateCnt % 6 == 0 && type < 2) {
     this->scene.lastPrim = this->LaunchEffectPrim(PP_PARTICLE_UP, vector3d{0.0f, 0.0f, 0.0f});
@@ -18518,7 +18518,7 @@ void CRagEffect::HealBurst(const char* name, char flag) {
     this->scene.lastPrim->state.slots[2].life = 0;
     this->scene.lastPrim->state.slots[3].life = 0;
 
-    PlayEffectWaveInline(*this, "_heal_effect.wav");
+    PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
     return;
   }
 
@@ -18939,7 +18939,7 @@ void CRagEffect::TexturedSpellRings(const char* name) {
   CopyVector(this->placement.position, this->state.parent->placement.position);
 
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     this->TexturedQuadRingSized(45, name, 3);
     this->TexturedQuadRingSized(25, name, 3);
   }
@@ -18992,7 +18992,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->scene.lastPrim->SetActionName("이팩트\\캐슬링.act");
     break;
   case TCC_HAMIBLOOD:
-    PlayEffectWaveInline(*this, "effect\\h_blood_lust.wav");
+    PlayEffectWaveAt(*this, "effect\\h_blood_lust.wav", 0.0f);
     this->scene.lastPrim->SetSpriteName("이팩트\\블러드러스트.spr");
     this->scene.lastPrim->SetActionName("이팩트\\블러드러스트.act");
     break;
@@ -19017,7 +19017,7 @@ void CRagEffect::TexturedClassChange(char kind) {
     this->scene.lastPrim->SetActionName("이팩트\\item_rain.act");
     break;
   case TCC_M01:
-    PlayEffectWaveInline(*this, "effect\\ef_firehit.wav");
+    PlayEffectWaveAt(*this, "effect\\ef_firehit.wav", 0.0f);
     this->scene.lastPrim->state.animSpeed = 3;
     this->scene.lastPrim->state.pattern = 0;
     this->scene.lastPrim->state.alpha = 220.0f;
@@ -19701,7 +19701,7 @@ bool CRagEffect::OnProcess3() {
   case EF_RG_COIN7:
     if (this->state.stateCnt == 26) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\LG_PINPOINTATTACK.wav");
+      PlayEffectWaveAt(*this, "effect\\LG_PINPOINTATTACK.wav", 0.0f);
     }
     if (this->state.stateCnt % 4 <= 1) {
       if ((this->state.parent->render.flags & 2) == 0) {
@@ -19716,11 +19716,11 @@ bool CRagEffect::OnProcess3() {
   case EF_PRESSURE2:
     if (this->state.stateCnt == 3) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\프레셔.wav");
+      PlayEffectWaveAt(*this, "effect\\프레셔.wav", 0.0f);
     }
     if (this->state.stateCnt == 25) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\LG_SHIELDPRESS.wav");
+      PlayEffectWaveAt(*this, "effect\\LG_SHIELDPRESS.wav", 0.0f);
     }
     this->TexturedRain("effect\\shield.bmp", 0);
     this->TexturedLevelRing("effect\\explosive_1_128.bmp", -28, 0);
@@ -19728,11 +19728,11 @@ bool CRagEffect::OnProcess3() {
   case EF_PRESSURE3:
     if (this->state.stateCnt == 3) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\프레셔.wav");
+      PlayEffectWaveAt(*this, "effect\\프레셔.wav", 0.0f);
     }
     if (this->state.stateCnt == 22) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\S바레티르스피어.wav");
+      PlayEffectWaveAt(*this, "effect\\S바레티르스피어.wav", 0.0f);
     }
     this->TexturedRain("유저인터페이스\\item\\스피어.bmp", 4);
     this->TexturedRain("유저인터페이스\\item\\파이크.bmp", 4);
@@ -19810,7 +19810,7 @@ bool CRagEffect::OnProcess3() {
   case EF_TEIHIT1T:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\mon_맹룡과강.wav");
+      PlayEffectWaveAt(*this, "effect\\mon_맹룡과강.wav", 0.0f);
     }
     {
       const int count = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? 6 : 20;
@@ -19904,7 +19904,7 @@ bool CRagEffect::OnProcess3() {
   case EF_BASH3D6:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\mon_맹룡과강.wav");
+      PlayEffectWaveAt(*this, "effect\\mon_맹룡과강.wav", 0.0f);
     }
     for (int index = 0; index < 8; ++index) {
       this->TexturedQuadSpin("effect\\alpha_center.tga", index, 6);
@@ -19913,7 +19913,7 @@ bool CRagEffect::OnProcess3() {
   case EF_PRIMECHARGE:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\LG_EXEEDBREAK.wav");
+      PlayEffectWaveAt(*this, "effect\\LG_EXEEDBREAK.wav", 0.0f);
     }
     for (int index = 0; index < 40; ++index) {
       this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_CYAN_AND_RED, 0);
@@ -19930,7 +19930,7 @@ bool CRagEffect::OnProcess3() {
   case EF_PRIMECHARGE3:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\LG_BANDING.wav");
+      PlayEffectWaveAt(*this, "effect\\LG_BANDING.wav", 0.0f);
     }
     for (int index = 0; index < 40; ++index) {
       this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_RED_AND_PINK, 0);
@@ -19939,7 +19939,7 @@ bool CRagEffect::OnProcess3() {
   case EF_PRIMECHARGE4:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\LG_INSPIRATION.wav");
+      PlayEffectWaveAt(*this, "effect\\LG_INSPIRATION.wav", 0.0f);
     }
     for (int index = 0; index < 40; ++index) {
       this->TexturedScatterSphere("effect\\alpha_center.tga", BLADE_QUAD_PALE_BLUE_AND_BLUE, 0);
@@ -20242,19 +20242,19 @@ bool CRagEffect::OnProcess3() {
         if (this->state.stateCnt != 21) {
           if (this->state.stateCnt == 31) {
             this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveInline(*this, "effect\\복호격.wav");
+            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
           }
         } else {
           this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveInline(*this, "effect\\복호격.wav");
+          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
         }
       } else {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
     } else {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\복호격.wav");
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
     this->TexturedSprayKind("유저인터페이스\\item\\갈색반지.bmp", 5.0f, 1);
     this->TexturedSprayKind("유저인터페이스\\item\\금반지.bmp", 5.0f, 1);
@@ -20271,19 +20271,19 @@ bool CRagEffect::OnProcess3() {
         if (this->state.stateCnt != 21) {
           if (this->state.stateCnt == 31) {
             this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveInline(*this, "effect\\복호격.wav");
+            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
           }
         } else {
           this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveInline(*this, "effect\\복호격.wav");
+          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
         }
       } else {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
     } else {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\복호격.wav");
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 2; ++index) {
       this->TexturedSprayKind("effect\\melody_a.bmp", 6.0f, 1);
@@ -20383,7 +20383,7 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_INTIMIDATE4:
     if (this->state.stateCnt == 25) {
-      PlayEffectWaveInline(*this, "effect\\triangle.wav");
+      PlayEffectWaveAt(*this, "effect\\triangle.wav", 0.0f);
     }
     for (int index = 0; index < 10; ++index) {
       this->WhiteSpray(4);
@@ -20392,10 +20392,10 @@ bool CRagEffect::OnProcess3() {
   case EF_INTIMIDATE3:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_Bash.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_Bash.wav", 0.0f);
     }
     if (this->state.stateCnt == 35) {
-      PlayEffectWaveInline(*this, "effect\\rog_intimidate.wav");
+      PlayEffectWaveAt(*this, "effect\\rog_intimidate.wav", 0.0f);
     }
     for (int index = 0; index < 20; ++index) {
       this->WhiteSpray(3);
@@ -20620,7 +20620,7 @@ bool CRagEffect::OnProcess3() {
   case EF_ELECTRIC3:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\MAGNETICFIELD.wav");
+      PlayEffectWaveAt(*this, "effect\\MAGNETICFIELD.wav", 0.0f);
     }
     this->ElectricRingEarly(0, 0);
     this->ElectricRingEarly(0, 180);
@@ -20666,7 +20666,7 @@ bool CRagEffect::OnProcess3() {
   case EF_CASTSPIN2:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     }
     if (this->state.parent->render.state == ST_STAND || this->state.parent->render.state == ST_ATTACK) {
       if (this->state.stateCnt <= 15) {
@@ -20719,19 +20719,19 @@ bool CRagEffect::OnProcess3() {
         if (this->state.stateCnt != 21) {
           if (this->state.stateCnt == 31) {
             this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveInline(*this, "effect\\복호격.wav");
+            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
           }
         } else {
           this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveInline(*this, "effect\\복호격.wav");
+          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
         }
       } else {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
     } else {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\복호격.wav");
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
     this->TexturedSprayKind("유저인터페이스\\item\\루드라의활.bmp", 5.0f, 0);
     this->TexturedSprayKind("유저인터페이스\\item\\아트로스의흉기.bmp", 5.0f, 0);
@@ -20820,7 +20820,7 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_CLEARTIME:
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "effect\\샤프슈팅.wav");
+      PlayEffectWaveAt(*this, "effect\\샤프슈팅.wav", 0.0f);
     }
     this->TexturedRisingOrbs("effect\\white02.bmp", 1);
     this->TexturedMark("effect\\storm2.tga", STACKED_RING_FAINT_PALE_BLUE);
@@ -20844,14 +20844,14 @@ bool CRagEffect::OnProcess3() {
   case EF_AIMED_STR:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "aimed.wav");
+      PlayEffectWaveAt(*this, "aimed.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_ARROWSTORM_STR:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "arrowstorm.wav");
+      PlayEffectWaveAt(*this, "arrowstorm.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
@@ -20859,7 +20859,7 @@ bool CRagEffect::OnProcess3() {
   case EF_LAUAGNUS_STR:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "lauagnus.wav");
+      PlayEffectWaveAt(*this, "lauagnus.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
@@ -20906,7 +20906,7 @@ bool CRagEffect::OnProcess3() {
   case EF_SOULBREAKER4:
     if (this->state.stateCnt == 20) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\기공포.wav");
+      PlayEffectWaveAt(*this, "effect\\기공포.wav", 0.0f);
     }
     if (this->state.stateCnt >= 0 && this->state.stateCnt <= 10) {
       if ((this->state.parent->render.flags & 1) == 0) {
@@ -20931,7 +20931,7 @@ bool CRagEffect::OnProcess3() {
   case EF_FROSTMYSTY:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\t_에너지방출.wav");
+      PlayEffectWaveAt(*this, "effect\\t_에너지방출.wav", 0.0f);
     }
     this->SaintWing("effect\\freeze_a.bmp");
     this->SnowFall("", 1);
@@ -20942,7 +20942,7 @@ bool CRagEffect::OnProcess3() {
   case EF_WINDCUTTER:
     if (this->state.stateCnt == 1) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\wl_siennaexecrate.wav");
+      PlayEffectWaveAt(*this, "effect\\wl_siennaexecrate.wav", 0.0f);
     }
     this->TexturedSkillAura(8);
     break;
@@ -20953,28 +20953,28 @@ bool CRagEffect::OnProcess3() {
   case EF_CRIMSON_STR:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "crimson_r.wav");
+      PlayEffectWaveAt(*this, "crimson_r.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_HELL_STR:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "hell_in.wav");
+      PlayEffectWaveAt(*this, "hell_in.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_CHAINL_STR:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 1) {
-      PlayEffectWaveInline(*this, "chainlight.wav");
+      PlayEffectWaveAt(*this, "chainlight.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_SOULBREAKER3:
     if (this->state.stateCnt == 20) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\기공포.wav");
+      PlayEffectWaveAt(*this, "effect\\기공포.wav", 0.0f);
     }
     if (this->state.stateCnt >= 0 && this->state.stateCnt <= 10) {
       if ((this->state.parent->render.flags & 1) == 0) {
@@ -21027,7 +21027,7 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_STORM_MIN:
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\wizard_stormgust.wav");
+      PlayEffectWaveAt(*this, "effect\\wizard_stormgust.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
@@ -21143,7 +21143,7 @@ bool CRagEffect::OnProcess3() {
   case EF_CRITICALWOUND:
     if (this->state.stateCnt == 1) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\wideb.wav");
+      PlayEffectWaveAt(*this, "effect\\wideb.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
@@ -21151,7 +21151,7 @@ bool CRagEffect::OnProcess3() {
     this->TexturedAura("effect\\blast_mine##clock.bmp", 4);
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_DecAgility.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_DecAgility.wav", 0.0f);
     }
     break;
   case EF_GUARD3:
@@ -21179,7 +21179,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NPC_EARTHQUAKE:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\earth_quake.wav");
+      PlayEffectWaveAt(*this, "effect\\earth_quake.wav", 0.0f);
     }
     this->TexturedClassChange(31);
     if (this->state.stateCnt == 0 || this->state.stateCnt == 35 || this->state.stateCnt == 70) {
@@ -21210,28 +21210,28 @@ bool CRagEffect::OnProcess3() {
   case EF_ISSEN:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\일섬.wav");
+      PlayEffectWaveAt(*this, "effect\\일섬.wav", 0.0f);
     }
     this->TexturedClassChange(18);
     break;
   case EF_KASUMIKIRI:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\안개베기.wav");
+      PlayEffectWaveAt(*this, "effect\\안개베기.wav", 0.0f);
     }
     this->TexturedClassChange(17);
     break;
   case EF_KIRIKAGE:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\그림자베기.wav");
+      PlayEffectWaveAt(*this, "effect\\그림자베기.wav", 0.0f);
     }
     this->TexturedClassChange(15);
     break;
   case EF_DAMAGE1:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
       this->state.parent->SendMsg(nullptr, AM_MAKE_NUMBER, 1, 0xFFFF0000, MET_NUMBER_HEAL, 0, 0, 0);
     }
     break;
@@ -21251,14 +21251,14 @@ bool CRagEffect::OnProcess3() {
   case EF_RAPIDSHOWER:
     if (this->state.stateCnt == 20) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\래피드샤워.wav");
+      PlayEffectWaveAt(*this, "effect\\래피드샤워.wav", 0.0f);
     }
     this->TexturedClassChange(26);
     break;
   case EF_MAGICALBULLET:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\매지컬블릿.wav");
+      PlayEffectWaveAt(*this, "effect\\매지컬블릿.wav", 0.0f);
     }
     this->TexturedClassChange(27);
     break;
@@ -21316,14 +21316,14 @@ bool CRagEffect::OnProcess3() {
   case EF_BAKU:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\폭염룡.wav");
+      PlayEffectWaveAt(*this, "effect\\폭염룡.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
   case EF_HYOUSYOURAKU:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\빙정락.wav");
+      PlayEffectWaveAt(*this, "effect\\빙정락.wav", 0.0f);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
     break;
@@ -21333,7 +21333,7 @@ bool CRagEffect::OnProcess3() {
   case EF_DESPERADO:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\데스페라도.wav");
+      PlayEffectWaveAt(*this, "effect\\데스페라도.wav", 0.0f);
     }
     this->TexturedClassChange(20);
     break;
@@ -21343,7 +21343,7 @@ bool CRagEffect::OnProcess3() {
   case EF_BASH3D5:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\더스트샷.wav");
+      PlayEffectWaveAt(*this, "effect\\더스트샷.wav", 0.0f);
     }
     for (int index = 0; index < 6; ++index) {
       this->TexturedQuadSpin("effect\\alpha_center.tga", index, 5);
@@ -21352,7 +21352,7 @@ bool CRagEffect::OnProcess3() {
   case EF_RG_COIN3:
     if (this->state.stateCnt == 21) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\디스암.wav");
+      PlayEffectWaveAt(*this, "effect\\디스암.wav", 0.0f);
     }
     this->TexturedSprayKind("유저인터페이스\\item\\골드룩스.bmp", 5.0f, 0);
     this->TexturedSprayKind("유저인터페이스\\item\\더개리슨.bmp", 5.0f, 0);
@@ -21362,14 +21362,14 @@ bool CRagEffect::OnProcess3() {
   case EF_STIN5:
     if (this->state.stateCnt == 1) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\t_바람방출.wav");
+      PlayEffectWaveAt(*this, "effect\\t_바람방출.wav", 0.0f);
     }
     this->TexturedSlashCross("effect\\270바람.tga");
     break;
   case EF_CHEMICAL4:
     if (this->state.stateCnt == 28) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\피어싱샷.wav");
+      PlayEffectWaveAt(*this, "effect\\피어싱샷.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
       this->LineStreakLayered(20);
@@ -21379,7 +21379,7 @@ bool CRagEffect::OnProcess3() {
   case EF_THUNDERSTORM2:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_ThunderStorm.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_ThunderStorm.wav", 0.0f);
       this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
       this->scene.lastPrim->state.duration = this->state.duration;
       this->scene.lastPrim->state.renderFlag |= RSF_NO_DEPTH;
@@ -21395,7 +21395,7 @@ bool CRagEffect::OnProcess3() {
   case EF_STIN4:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\풍인.wav");
+      PlayEffectWaveAt(*this, "effect\\풍인.wav", 0.0f);
     }
     for (int index = 0; index < static_cast<int>(this->state.count); ++index) {
       this->TexturedSlashWave("effect\\270바람.tga", index % 2);
@@ -21437,7 +21437,7 @@ bool CRagEffect::OnProcess3() {
   case EF_COOKING_OK:
     if (this->state.stateCnt == 45) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "_heal_effect.wav");
+      PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -21467,7 +21467,7 @@ bool CRagEffect::OnProcess3() {
   case EF_COOKING_FAIL:
     if (this->state.stateCnt == 50) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "caramel_die.wav");
+      PlayEffectWaveAt(*this, "caramel_die.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -21476,14 +21476,14 @@ bool CRagEffect::OnProcess3() {
   case EF_TEMP_OK:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "_heal_effect.wav");
+      PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
     }
     this->TexturedAura("effect\\success.bmp", 3);
     break;
   case EF_TEMP_FAIL:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "caramel_die.wav");
+      PlayEffectWaveAt(*this, "caramel_die.wav", 0.0f);
     }
     this->TexturedAura("effect\\failed.bmp", 3);
     break;
@@ -21592,7 +21592,7 @@ bool CRagEffect::OnProcess3() {
   case EF_HATED2:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\T_따듯한마법.wav");
+      PlayEffectWaveAt(*this, "effect\\T_따듯한마법.wav", 0.0f);
     }
     this->ParticleTime("effect\\white02.bmp", 3);
     break;
@@ -21723,7 +21723,7 @@ bool CRagEffect::OnProcess3() {
   case EF_CARTTER:
     if (this->state.stateCnt == 30) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\wizard_fire_pillar_b.wav");
+      PlayEffectWaveAt(*this, "effect\\wizard_fire_pillar_b.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
       this->TexturedTumble("effect\\whitelight.tga", 0);
@@ -21740,7 +21740,7 @@ bool CRagEffect::OnProcess3() {
     if (this->state.stateCnt == 44) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\연주붕격.wav");
+      PlayEffectWaveAt(*this, "effect\\연주붕격.wav", 0.0f);
     }
     if (this->state.stateCnt >= 20 && this->state.stateCnt <= 100) {
       if ((this->state.parent->render.flags & 8) == 0) {
@@ -21766,7 +21766,7 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_MEMORIZE:
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\priest_suffragium.wav");
+      PlayEffectWaveAt(*this, "effect\\priest_suffragium.wav", 0.0f);
     }
     if (this->state.stateCnt >= 10 && this->state.stateCnt <= 35) {
       if (this->state.stateCnt % 2 == 0) {
@@ -21781,7 +21781,7 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_SHRINK:
     if (this->state.stateCnt == 5) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     }
     if (this->state.stateCnt >= 5 && this->state.stateCnt <= 25) {
       if (this->state.stateCnt % 2 == 0) {
@@ -21833,7 +21833,7 @@ bool CRagEffect::OnProcess3() {
   case EF_AUTOSHADOWSPELL_ACTIVE:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     }
     if (this->state.parent->render.enabled != 0 && this->state.parent->render.state == ST_STAND) {
       if (this->state.stateCnt <= 15) {
@@ -21853,7 +21853,7 @@ bool CRagEffect::OnProcess3() {
   case EF_CASTSPIN:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     }
     if (this->state.parent->render.state == ST_STAND) {
       if (this->state.stateCnt <= 15) {
@@ -21882,7 +21882,7 @@ bool CRagEffect::OnProcess3() {
   case EF_PIERCEBODY:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
     }
     if (this->state.stateCnt >= 0 && this->state.stateCnt <= 140) {
       if ((this->state.parent->render.flags & 8) == 0) {
@@ -21917,19 +21917,19 @@ bool CRagEffect::OnProcess3() {
         if (this->state.stateCnt != 21) {
           if (this->state.stateCnt == 31) {
             this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveInline(*this, "effect\\복호격.wav");
+            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
           }
         } else {
           this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveInline(*this, "effect\\복호격.wav");
+          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
         }
       } else {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
     } else {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\복호격.wav");
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
       this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 0);
@@ -21999,7 +21999,7 @@ bool CRagEffect::OnProcess3() {
   case EF_STIN3:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\T_에너지방출.wav");
+      PlayEffectWaveAt(*this, "effect\\T_에너지방출.wav", 0.0f);
     }
     this->SMA(1);
     break;
@@ -22021,7 +22021,7 @@ bool CRagEffect::OnProcess3() {
   case EF_QUAKEBODY4:
     if (this->state.stateCnt == 20) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\ef_hit6.wav");
+      PlayEffectWaveAt(*this, "effect\\ef_hit6.wav", 0.0f);
     }
     if (this->state.stateCnt > 20) {
       this->state.parent->render.flags |= 0x2000;
@@ -22065,7 +22065,7 @@ bool CRagEffect::OnProcess3() {
   case EF_STIN:
     if (this->state.stateCnt == 10) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\T_바람마법.wav");
+      PlayEffectWaveAt(*this, "effect\\T_바람마법.wav", 0.0f);
     }
     this->TexturedSlashFan("effect\\270바람.tga");
     break;
@@ -22086,7 +22086,7 @@ bool CRagEffect::OnProcess3() {
   case EF_HFLIMOON1:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\h_moonlight_1.wav");
+      PlayEffectWaveAt(*this, "effect\\h_moonlight_1.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22095,7 +22095,7 @@ bool CRagEffect::OnProcess3() {
   case EF_HFLIMOON2:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\h_moonlight_2.wav");
+      PlayEffectWaveAt(*this, "effect\\h_moonlight_2.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22104,7 +22104,7 @@ bool CRagEffect::OnProcess3() {
   case EF_HFLIMOON3:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\h_moonlight_3.wav");
+      PlayEffectWaveAt(*this, "effect\\h_moonlight_3.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22113,7 +22113,7 @@ bool CRagEffect::OnProcess3() {
   case EF_HO_UP:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "levelup.wav");
+      PlayEffectWaveAt(*this, "levelup.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22130,7 +22130,7 @@ bool CRagEffect::OnProcess3() {
   case EF_FOOD06:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "_heal_effect.wav");
+      PlayEffectWaveAt(*this, "_heal_effect.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22166,7 +22166,7 @@ bool CRagEffect::OnProcess3() {
   case EF_M02:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\풀버스터.wav");
+      PlayEffectWaveAt(*this, "effect\\풀버스터.wav", 0.0f);
     }
     this->TexturedClassChange(8);
     break;
@@ -22192,7 +22192,7 @@ bool CRagEffect::OnProcess3() {
   case EF_DRAGONFEAR:
     if (this->state.stateCnt == 1) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\dragonfear.wav");
+      PlayEffectWaveAt(*this, "effect\\dragonfear.wav", 0.0f);
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
     }
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
@@ -22219,7 +22219,7 @@ bool CRagEffect::OnProcess3() {
   case EF_BLEEDING:
     if (this->state.stateCnt == 1) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\wideb.wav");
+      PlayEffectWaveAt(*this, "effect\\wideb.wav", 0.0f);
     }
     this->ColoredFlash(1, 255, 0, 0);
     this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
@@ -22228,7 +22228,7 @@ bool CRagEffect::OnProcess3() {
   case EF_MIRESULT_MAKE_OK:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\p_success.wav");
+      PlayEffectWaveAt(*this, "effect\\p_success.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22238,7 +22238,7 @@ bool CRagEffect::OnProcess3() {
   case EF_MIRESULT_MAKE_FAIL:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\p_failed.wav");
+      PlayEffectWaveAt(*this, "effect\\p_failed.wav", 0.0f);
     }
     if (!this->EZ2STROnlyEffect()) {
       return false;
@@ -22365,7 +22365,7 @@ bool CRagEffect::OnProcess3() {
   case EF_JUMPBODY1:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\T_회피2.wav");
+      PlayEffectWaveAt(*this, "effect\\T_회피2.wav", 0.0f);
     }
     if ((this->state.parent->render.flags & 0x10000) == 0 && this->state.stateCnt > 10) {
       this->state.parent->render.flags += 0x10000;
@@ -22397,7 +22397,7 @@ bool CRagEffect::OnProcess3() {
   case EF_XENO_SLASHER:
     if (this->state.stateCnt == 20) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\기공포.wav");
+      PlayEffectWaveAt(*this, "effect\\기공포.wav", 0.0f);
     }
     if (this->state.stateCnt >= 0 && this->state.stateCnt <= 10) {
       if ((this->state.parent->render.flags & 1) == 0) {
@@ -22437,7 +22437,7 @@ bool CRagEffect::OnProcess3() {
   case EF_SU_STOOP:
     if (this->state.stateCnt == 0) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\mon_금강불괴.wav");
+      PlayEffectWaveAt(*this, "effect\\mon_금강불괴.wav", 0.0f);
     }
     break;
   case EF_RL_B_TRAP:
@@ -22525,7 +22525,7 @@ bool CRagEffect::OnProcess3() {
   case EF_SOLAR_EXPLOSION:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\mon_침투경.wav");
+      PlayEffectWaveAt(*this, "effect\\mon_침투경.wav", 0.0f);
     }
     if ((this->state.parent->render.flags & 0x40) == 0 && this->state.stateCnt >= 14 && this->GetDuration() > this->state.stateCnt) {
       this->state.parent->render.flags += 0x40;
@@ -22548,7 +22548,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_CART_TORNADO:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\T_회오리차기.wav");
+      PlayEffectWaveAt(*this, "effect\\T_회오리차기.wav", 0.0f);
     }
     if (this->state.stateCnt <= 47) {
       this->state.parent->render.angle += 30.0f;
@@ -22569,7 +22569,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_MOON_SLASH:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\new_comet\\new_comet_cast_ring\\ring_rainbow.tga", 20);
     }
     break;
@@ -22586,7 +22586,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_FROSTMISTY:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->QuadRingStackSized("effect\\new_jackfrost\\ring_ice.tga", 2);
     }
     break;
@@ -22696,7 +22696,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_HEAL_WHITE:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 22);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 22);
     }
@@ -22704,7 +22704,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_HEAL_YELLOW:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 23);
       this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 23);
     }
@@ -22842,7 +22842,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_SANCTUARY:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->QuadRingStackSized("effect\\ring_yellow.tga", 33);
     }
     break;
@@ -22866,7 +22866,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_EARTHDRIVE_CAST:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
         this->QuadRingStackSized("effect\\mineffect\\new_earthdrive\\ring_brown.tga", 33);
       } else {
@@ -22877,7 +22877,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_PNEUMA:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 42);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 42);
     }
@@ -22885,7 +22885,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_SW_CAST:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 43);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 43);
     }
@@ -22894,7 +22894,7 @@ bool CRagEffect::OnProcess3() {
     if (this->state.parent != nullptr) {
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->TexturedQuadRingSized(45, "effect\\new_abr_infinity\\ring_infinty.tga", 0);
         this->TexturedQuadRingSized(25, "effect\\new_abr_infinity\\ring_infinty.tga", 0);
       }
@@ -22903,7 +22903,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_BATTLE_W_ENTITY:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\new_battle_w\\ABR_BATTLE_WARIOR.tga", 0);
       this->TexturedQuadRingSized(25, "effect\\new_battle_w\\ABR_BATTLE_WARIOR.tga", 0);
     }
@@ -22911,7 +22911,7 @@ bool CRagEffect::OnProcess3() {
   case EF_NEW_D_CANNON_ENTITY:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\new_d_cannon\\ABR_DUAL_CANNON.tga", 0);
       this->TexturedQuadRingSized(25, "effect\\new_d_cannon\\ABR_DUAL_CANNON.tga", 0);
     }
@@ -22919,7 +22919,7 @@ bool CRagEffect::OnProcess3() {
   case EF_PNEUMATICUS_PROCELLA_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\pneumaticusprocella\\pneumaticusprocella_cast\\ring_yellow.tga", 0);
       this->TexturedQuadRingSized(25, "effect\\pneumaticusprocella\\pneumaticusprocella_cast\\ring_yellow.tga", 0);
     }
@@ -22927,7 +22927,7 @@ bool CRagEffect::OnProcess3() {
   case EF_ABR_MOTHER:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\new_abr_mother\\abr_mother.tga", 0);
       this->TexturedQuadRingSized(25, "effect\\new_abr_mother\\abr_mother.tga", 0);
     }
@@ -22935,7 +22935,7 @@ bool CRagEffect::OnProcess3() {
   case EF_SINCERE_FAITH_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 45);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 45);
     }
@@ -22943,7 +22943,7 @@ bool CRagEffect::OnProcess3() {
   case EF_POWERFUL_FAITH_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 46);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 46);
     }
@@ -22951,7 +22951,7 @@ bool CRagEffect::OnProcess3() {
   case EF_FIRM_FAITH_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 47);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 47);
     }
@@ -22959,7 +22959,7 @@ bool CRagEffect::OnProcess3() {
   case EF_RESEARCH_REPORT_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 48);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 48);
     }
@@ -22967,7 +22967,7 @@ bool CRagEffect::OnProcess3() {
   case EF_WOODEN_WARRIOR_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 49);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 49);
     }
@@ -22975,7 +22975,7 @@ bool CRagEffect::OnProcess3() {
   case EF_WOODEN_FAIRY_RING:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 50);
       this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 50);
     }
@@ -23057,7 +23057,7 @@ bool CRagEffect::OnProcess3() {
   case EF_BEGINSPELL_RING_YELLOW:
     this->placement.position = this->state.parent->placement.position;
     if (this->state.stateCnt == 0) {
-      PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
       this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 0);
       this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 0);
     }
@@ -23159,19 +23159,19 @@ bool CRagEffect::OnProcess3() {
         if (this->state.stateCnt != 21) {
           if (this->state.stateCnt == 31) {
             this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveInline(*this, "effect\\복호격.wav");
+            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
           }
         } else {
           this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveInline(*this, "effect\\복호격.wav");
+          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
         }
       } else {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
     } else {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\복호격.wav");
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
       this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 8);
@@ -23184,19 +23184,19 @@ bool CRagEffect::OnProcess3() {
         if (this->state.stateCnt != 21) {
           if (this->state.stateCnt == 31) {
             this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveInline(*this, "effect\\복호격.wav");
+            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
           }
         } else {
           this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveInline(*this, "effect\\복호격.wav");
+          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
         }
       } else {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
     } else {
       this->placement.position = this->state.parent->placement.position;
-      PlayEffectWaveInline(*this, "effect\\복호격.wav");
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
     for (int index = 0; index < 4; ++index) {
       this->TexturedSprayKind("effect\\shield.bmp", 5.0f, 9);
@@ -23208,17 +23208,11 @@ bool CRagEffect::OnProcess3() {
   return true;
 }
 
-// INLINED
-static __forceinline void PlayEffectWaveAt(const CRagEffect& effect, const char* name, float height) {
-  const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
-  g_soundMgr->PlayWave(name, effect.placement.position.x - player.x, height, effect.placement.position.z - player.z, 250, 40, 1.0f, 0);
-}
-
 // OFFSET: 0x00C0C400
 // FUNCTION: fn_46666
 inline bool CRagEffect::Benedictio() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_benedictio.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_benedictio.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23227,7 +23221,7 @@ inline bool CRagEffect::Benedictio() {
 // FUNCTION: fn_46667
 inline bool CRagEffect::BlastMineExplosion() {
   if (this->state.stateCnt == 20) {
-    PlayEffectWaveInline(*this, "effect\\hunter_blastmine.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_blastmine.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23236,7 +23230,7 @@ inline bool CRagEffect::BlastMineExplosion() {
 // FUNCTION: fn_46668
 inline bool CRagEffect::FirePillar() {
   if (this->state.stateCnt == 75) {
-    PlayEffectWaveInline(*this, "effect\\wizard_fire_pillar_a.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_fire_pillar_a.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23245,7 +23239,7 @@ inline bool CRagEffect::FirePillar() {
 // FUNCTION: fn_46669
 inline bool CRagEffect::FirePillarImpact() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\wizard_fire_pillar_b.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_fire_pillar_b.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23263,7 +23257,7 @@ inline bool CRagEffect::Gloria() {
 // FUNCTION: fn_46671
 inline bool CRagEffect::Impositio() {
   if (this->state.stateCnt == 60) {
-    PlayEffectWaveInline(*this, "effect\\priest_impositio.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_impositio.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23272,7 +23266,7 @@ inline bool CRagEffect::Impositio() {
 // FUNCTION: fn_46673
 inline bool CRagEffect::Envenom() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\thief_invenom.wav");
+    PlayEffectWaveAt(*this, "effect\\thief_invenom.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23281,10 +23275,10 @@ inline bool CRagEffect::Envenom() {
 // FUNCTION: fn_46676
 inline bool CRagEffect::KyrieEleison() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_kyrie_eleison_b.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_kyrie_eleison_b.wav", 0.0f);
   }
   if (this->state.stateCnt == 15) {
-    PlayEffectWaveInline(*this, "effect\\priest_kyrie_eleison_a.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_kyrie_eleison_a.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23293,7 +23287,7 @@ inline bool CRagEffect::KyrieEleison() {
 // FUNCTION: fn_46677
 inline bool CRagEffect::LexAeterna() {
   if (this->state.stateCnt == 15) {
-    PlayEffectWaveInline(*this, "effect\\priest_lexaeterna.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_lexaeterna.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23311,16 +23305,16 @@ inline bool CRagEffect::Magnus() {
 // FUNCTION: fn_46680
 inline bool CRagEffect::MaximizePower() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\black_maximize_power_circle.wav");
+    PlayEffectWaveAt(*this, "effect\\black_maximize_power_circle.wav", 0.0f);
   }
   if (this->state.stateCnt == 40) {
-    PlayEffectWaveInline(*this, "effect\\black_maximize_power_sword.wav");
+    PlayEffectWaveAt(*this, "effect\\black_maximize_power_sword.wav", 0.0f);
   }
   if (this->state.stateCnt == 47) {
-    PlayEffectWaveInline(*this, "effect\\black_maximize_power_sword.wav");
+    PlayEffectWaveAt(*this, "effect\\black_maximize_power_sword.wav", 0.0f);
   }
   if (this->state.stateCnt == 65) {
-    PlayEffectWaveInline(*this, "effect\\black_maximize_power_sword_bic.wav");
+    PlayEffectWaveAt(*this, "effect\\black_maximize_power_sword_bic.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23329,7 +23323,7 @@ inline bool CRagEffect::MaximizePower() {
 // FUNCTION: fn_46681
 inline bool CRagEffect::MeteorStorm() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\wizard_meteor.wav");
+    PlayEffectWaveAt(*this, "effect\\wizard_meteor.wav", 0.0f);
   }
   if (this->state.stateCnt == 40) {
     g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
@@ -23341,10 +23335,10 @@ inline bool CRagEffect::MeteorStorm() {
 // FUNCTION: fn_46682
 inline bool CRagEffect::Provoke() {
   if (this->state.stateCnt == 5) {
-    PlayEffectWaveInline(*this, "effect\\swordman_provoke.wav");
+    PlayEffectWaveAt(*this, "effect\\swordman_provoke.wav", 0.0f);
   }
   if (this->state.stateCnt == 30) {
-    PlayEffectWaveInline(*this, "effect\\swordman_provoke.wav");
+    PlayEffectWaveAt(*this, "effect\\swordman_provoke.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23353,7 +23347,7 @@ inline bool CRagEffect::Provoke() {
 // FUNCTION: fn_46683
 inline bool CRagEffect::RefineFailed() {
   if (this->state.stateCnt == 5) {
-    PlayEffectWaveInline(*this, "effect\\bs_refinefailed.wav");
+    PlayEffectWaveAt(*this, "effect\\bs_refinefailed.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23362,7 +23356,7 @@ inline bool CRagEffect::RefineFailed() {
 // FUNCTION: fn_46684
 inline bool CRagEffect::RefineSuccess() {
   if (this->state.stateCnt == 15) {
-    PlayEffectWaveInline(*this, "effect\\bs_refinesuccess.wav");
+    PlayEffectWaveAt(*this, "effect\\bs_refinesuccess.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23371,7 +23365,7 @@ inline bool CRagEffect::RefineSuccess() {
 // FUNCTION: fn_46685
 inline bool CRagEffect::SkidTrap() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\hunter_skidtrap.wav");
+    PlayEffectWaveAt(*this, "effect\\hunter_skidtrap.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23380,7 +23374,7 @@ inline bool CRagEffect::SkidTrap() {
 // FUNCTION: fn_46686
 inline bool CRagEffect::Suffragium() {
   if (this->state.stateCnt == 0) {
-    PlayEffectWaveInline(*this, "effect\\priest_suffragium.wav");
+    PlayEffectWaveAt(*this, "effect\\priest_suffragium.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
@@ -23545,7 +23539,7 @@ bool CRagEffect::OnProcess() {
     case EF_ATTACKENERGY2:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_마법반사.wav");
+        PlayEffectWaveAt(*this, "effect\\T_마법반사.wav", 0.0f);
       }
       this->AttackEnergy2("effect\\cloud11.tga");
       break;
@@ -23566,7 +23560,7 @@ bool CRagEffect::OnProcess() {
     case EF_BEGINSPELL:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 1);
         this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 1);
       }
@@ -23644,7 +23638,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_TELEPORTATION:
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_Teleportation.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_Teleportation.wav", 0.0f);
         this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCYLINDER, vector3d{0.0f, 0.0f, 0.0f});
         this->scene.lastPrim->state.duration = 60;
         this->scene.lastPrim->state.pattern |= 1;
@@ -23660,7 +23654,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_READYPORTAL:
       if (this->state.stateCnt % 14 == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_ReadyPortal.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_ReadyPortal.wav", 0.0f);
         this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
         this->scene.lastPrim->state.duration = 30;
         this->scene.lastPrim->state.deltaPos2.y = -1.0f;
@@ -23704,7 +23698,7 @@ bool CRagEffect::OnProcess() {
     case EF_NAPALMVALCAN:
       if (this->state.stateCnt == 20 || this->state.stateCnt == 30 || this->state.stateCnt == 40 || this->state.stateCnt == 50 || this->state.stateCnt == 60) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\EF_NapalmBeat.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_NapalmBeat.wav", 0.0f);
         this->Hit2(0);
       }
       break;
@@ -23712,7 +23706,7 @@ bool CRagEffect::OnProcess() {
       this->Cloud11Burst(0);
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\윈드워크.wav");
+        PlayEffectWaveAt(*this, "effect\\윈드워크.wav", 0.0f);
       }
       if (this->state.stateCnt >= 5 && this->state.stateCnt <= 25) {
         if ((this->state.parent->render.flags & 1) == 0) {
@@ -23736,7 +23730,7 @@ bool CRagEffect::OnProcess() {
     case EF_BABY:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\EF_Blessing.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_Blessing.wav", 0.0f);
       }
       for (int angle = 0; angle < 45; angle += 9) {
         this->FeatherBurst("effect\\fire_ivy.bmp", static_cast<std::int16_t>(angle), 0);
@@ -23748,7 +23742,7 @@ bool CRagEffect::OnProcess() {
     case EF_REJECTSWORD:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\kyrie_guard.wav");
+        PlayEffectWaveAt(*this, "effect\\kyrie_guard.wav", 0.0f);
       }
       if (this->state.stateCnt >= 0 && this->state.stateCnt < 30) {
         if ((this->state.parent->render.flags & 8) == 0) {
@@ -23772,7 +23766,7 @@ bool CRagEffect::OnProcess() {
     case EF_AQUA:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_Aqua.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_Aqua.wav", 0.0f);
         this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
         this->scene.lastPrim->state.duration = this->state.duration;
         this->scene.lastPrim->state.deltaPos2.y = -20.0f;
@@ -23966,35 +23960,35 @@ bool CRagEffect::OnProcess() {
     case EF_BEGINSPELL2:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->QuadRingStackSized("effect\\ring_blue.tga", 2);
       }
       break;
     case EF_BEGINSPELL3:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->QuadRingStackSized("effect\\ring_yellow.tga", 1);
       }
       break;
     case EF_BEGINSPELL4:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->QuadRingStackSized("effect\\Magic_Green.tga", 33);
       }
       break;
     case EF_BEGINSPELL5:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->QuadRingStackSized("effect\\ring_yellow.tga", 0);
       }
       break;
     case EF_BEGINSPELL6:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 0);
         this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 0);
       }
@@ -24002,7 +23996,7 @@ bool CRagEffect::OnProcess() {
     case EF_BEGINSPELL7:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_BeginSpell.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
         this->QuadRingStackSized("effect\\Magic_Violet.tga", 33);
       }
       break;
@@ -24015,7 +24009,7 @@ bool CRagEffect::OnProcess() {
     case EF_FLOWERCAST:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_안락한마법.wav");
+        PlayEffectWaveAt(*this, "effect\\T_안락한마법.wav", 0.0f);
       }
       if ((this->state.parent->render.flags & 0x800) == 0) {
         this->state.parent->render.flags += 0x800;
@@ -24073,7 +24067,7 @@ bool CRagEffect::OnProcess() {
     case EF_STORMKICK:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_회오리차기.wav");
+        PlayEffectWaveAt(*this, "effect\\T_회오리차기.wav", 0.0f);
       }
       this->TexturedMark("effect\\storm2.tga", STACKED_RING_BLUE_ADDITIVE);
       this->Cloud11Burst(2);
@@ -24099,7 +24093,7 @@ bool CRagEffect::OnProcess() {
     case EF_STORMKICK2:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "ice_titan_attack.wav");
+        PlayEffectWaveAt(*this, "ice_titan_attack.wav", 0.0f);
       }
       this->TexturedMark("effect\\storm2.tga", STACKED_RING_WHITE);
       this->Cloud11Burst(2);
@@ -24113,7 +24107,7 @@ bool CRagEffect::OnProcess() {
     case EF_STORMKICK4:
       if (this->state.stateCnt == 15) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_회피.wav");
+        PlayEffectWaveAt(*this, "effect\\T_회피.wav", 0.0f);
       }
       for (int index = 0; index < 30; ++index) {
         this->WhiteLightTrail("effect\\whitelight.tga", 1);
@@ -24122,7 +24116,7 @@ bool CRagEffect::OnProcess() {
     case EF_STORMKICK5:
       if (this->state.stateCnt == 15) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_회피.wav");
+        PlayEffectWaveAt(*this, "effect\\T_회피.wav", 0.0f);
         this->state.parent->render.state = ST_NINJAREADY;
         this->state.parent->SetFrameSequence(0x60, 2, 2, 0x60, 2, 1, 25, 0);
       }
@@ -24133,7 +24127,7 @@ bool CRagEffect::OnProcess() {
     case EF_STORMKICK6:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\REVERBERATION.wav");
+        PlayEffectWaveAt(*this, "effect\\REVERBERATION.wav", 0.0f);
       }
       this->TexturedMark("effect\\storm2.tga", STACKED_RING_RED_WITH_WHITE_GLOW);
       this->Cloud11Burst(2);
@@ -24147,7 +24141,7 @@ bool CRagEffect::OnProcess() {
     case EF_ELECTRIC:
       if (this->state.stateCnt == 25) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_전기.wav");
+        PlayEffectWaveAt(*this, "effect\\T_전기.wav", 0.0f);
       }
       this->ElectricRingLate(0, 0);
       this->ElectricRingLate(0, 180);
@@ -24168,7 +24162,7 @@ bool CRagEffect::OnProcess() {
     case EF_MAGICCRASHER:
       if (this->state.stateCnt == 25) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\매직 크래쉬.wav");
+        PlayEffectWaveAt(*this, "effect\\매직 크래쉬.wav", 0.0f);
       }
       if (this->state.stateCnt == 30) {
         g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
@@ -24183,7 +24177,7 @@ bool CRagEffect::OnProcess() {
     case EF_MAGICCRASHER2:
       if (this->state.stateCnt == 25) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\swordman_provoke.wav");
+        PlayEffectWaveAt(*this, "effect\\swordman_provoke.wav", 0.0f);
       }
       if (this->state.stateCnt >= 0 && this->state.stateCnt <= 60) {
         this->state.parent->SetColor(-1, ClampedRandom(255), ClampedRandom(255), ClampedRandom(255));
@@ -24216,7 +24210,7 @@ bool CRagEffect::OnProcess() {
       this->state.tlvertX = vertex.x;
       this->state.tlvertY = vertex.y;
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\EF_StoneCurse.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_StoneCurse.wav", 0.0f);
         this->scene.lastPrim = this->LaunchEffectPrim(PP_2DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
         this->scene.lastPrim->state.duration = this->state.duration;
         this->scene.lastPrim->state.fadeOutCnt = 0;
@@ -24343,7 +24337,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_FIREIVY:
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\wizard_fire_ivy.wav");
+        PlayEffectWaveAt(*this, "effect\\wizard_fire_ivy.wav", 0.0f);
       }
       if (this->state.stateCnt == 0) {
         this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
@@ -24366,7 +24360,7 @@ bool CRagEffect::OnProcess() {
     case EF_MELTDOWN:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\black_overthrust.wav");
+        PlayEffectWaveAt(*this, "effect\\black_overthrust.wav", 0.0f);
       }
       this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
       break;
@@ -24615,10 +24609,10 @@ bool CRagEffect::OnProcess() {
     case EF_INTIMIDATE:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\EF_Bash.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_Bash.wav", 0.0f);
       }
       if (this->state.stateCnt == 35) {
-        PlayEffectWaveInline(*this, "effect\\rog_intimidate.wav");
+        PlayEffectWaveAt(*this, "effect\\rog_intimidate.wav", 0.0f);
       }
       for (int index = 0; index < 20; ++index) {
         this->WhiteSpray(0);
@@ -24651,7 +24645,7 @@ bool CRagEffect::OnProcess() {
     case EF_BACKSTAP:
       if (this->state.stateCnt == 20) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\rog_back stap.wav");
+        PlayEffectWaveAt(*this, "effect\\rog_back stap.wav", 0.0f);
       }
       for (int index = 0; index < 20; ++index) {
         this->TEIHIT2();
@@ -24660,7 +24654,7 @@ bool CRagEffect::OnProcess() {
     case EF_BASH3D3:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\헤드 크러쉬.wav");
+        PlayEffectWaveAt(*this, "effect\\헤드 크러쉬.wav", 0.0f);
       }
       for (int phase = 0; phase < 6; ++phase) {
         this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 4);
@@ -24675,7 +24669,7 @@ bool CRagEffect::OnProcess() {
     case EF_BASH3D4:
       if (this->state.stateCnt == 22) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\비트 조인트.wav");
+        PlayEffectWaveAt(*this, "effect\\비트 조인트.wav", 0.0f);
       }
       for (int phase = 0; phase < 6; ++phase) {
         this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 5);
@@ -24690,7 +24684,7 @@ bool CRagEffect::OnProcess() {
     case EF_TRUESIGHT:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\hunter_detecting.wav");
+        PlayEffectWaveAt(*this, "effect\\hunter_detecting.wav", 0.0f);
       }
       for (int phase = 0; phase < 12; ++phase) {
         this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 3);
@@ -24711,7 +24705,7 @@ bool CRagEffect::OnProcess() {
     case EF_BASH3D2:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\mon_맹룡과강.wav");
+        PlayEffectWaveAt(*this, "effect\\mon_맹룡과강.wav", 0.0f);
       }
       for (int phase = 0; phase < 8; ++phase) {
         this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 2);
@@ -24730,14 +24724,14 @@ bool CRagEffect::OnProcess() {
     case EF_ASSUMPTIO2:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\아숨프티오.wav");
+        PlayEffectWaveAt(*this, "effect\\아숨프티오.wav", 0.0f);
       }
       this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
       break;
     case EF_SOULBREAKER2:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\메테오 어썰트.wav");
+        PlayEffectWaveAt(*this, "effect\\메테오 어썰트.wav", 0.0f);
       }
       if (this->state.stateCnt >= 0 && this->state.stateCnt <= 10) {
         if ((this->state.parent->render.flags & 1) == 0) {
@@ -24757,14 +24751,14 @@ bool CRagEffect::OnProcess() {
     case EF_TRIPLEATTACK2:
       if (this->state.stateCnt == 30) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\샤프슈팅.wav");
+        PlayEffectWaveAt(*this, "effect\\샤프슈팅.wav", 0.0f);
       }
       this->AlphaCenterTrail();
       break;
     case EF_TRIPLEATTACK3:
       if (this->state.stateCnt == 30) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\애로우 발칸.wav");
+        PlayEffectWaveAt(*this, "effect\\애로우 발칸.wav", 0.0f);
       }
       this->AlphaCenterStream();
       break;
@@ -24810,7 +24804,7 @@ bool CRagEffect::OnProcess() {
     case EF_CHAINCOMBO:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\mon_연환.wav");
+        PlayEffectWaveAt(*this, "effect\\mon_연환.wav", 0.0f);
       }
       if (!this->EZ2STROnlyEffect()) {
         return false;
@@ -24825,14 +24819,14 @@ bool CRagEffect::OnProcess() {
     case EF_LINELINK2:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\소울 체인지.wav");
+        PlayEffectWaveAt(*this, "effect\\소울 체인지.wav", 0.0f);
       }
       this->TrackTarget();
       break;
     case EF_LINELINK3:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\소울 체인지.wav");
+        PlayEffectWaveAt(*this, "effect\\소울 체인지.wav", 0.0f);
       }
       this->TrackTargetWide();
       break;
@@ -24856,7 +24850,7 @@ bool CRagEffect::OnProcess() {
     case EF_PRESSEDBODY:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_내려찍기.wav");
+        PlayEffectWaveAt(*this, "effect\\T_내려찍기.wav", 0.0f);
       }
       if ((this->state.parent->render.flags & 0x20) == 0 && this->state.stateCnt >= 17 && this->state.stateCnt <= 50) {
         this->state.parent->render.flags += 0x20;
@@ -24949,7 +24943,7 @@ bool CRagEffect::OnProcess() {
     case EF_JUMPBODY:
       if (this->state.stateCnt == 30) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_회피2.wav");
+        PlayEffectWaveAt(*this, "effect\\T_회피2.wav", 0.0f);
       }
       if ((this->state.parent->render.flags & 0x10000) == 0 && this->state.stateCnt > 35) {
         this->state.parent->render.flags += 0x10000;
@@ -24969,7 +24963,7 @@ bool CRagEffect::OnProcess() {
     case EF_SPINEDBODY2:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_돌려차기.wav");
+        PlayEffectWaveAt(*this, "effect\\T_돌려차기.wav", 0.0f);
       }
       if ((this->state.parent->render.flags & 0x40) == 0 && this->state.stateCnt >= 14 && this->state.stateCnt <= 49) {
         this->state.parent->render.flags += 0x40;
@@ -24985,11 +24979,11 @@ bool CRagEffect::OnProcess() {
     case EF_KICKEDBODY:
       if (this->state.stateCnt == 17) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\EF_hit2.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_hit2.wav", 0.0f);
       }
       if (this->state.stateCnt == 25) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\EF_hit4.wav");
+        PlayEffectWaveAt(*this, "effect\\EF_hit4.wav", 0.0f);
       }
       if ((this->state.parent->render.flags & 0x80) == 0 && this->state.stateCnt >= 30) {
         this->state.parent->render.flags += 0x80;
@@ -24999,7 +24993,7 @@ bool CRagEffect::OnProcess() {
     case EF_JUMPKICK:
       if (this->state.stateCnt == 5) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_날라차기.wav");
+        PlayEffectWaveAt(*this, "effect\\T_날라차기.wav", 0.0f);
       }
       if (this->state.stateCnt == 5) {
         this->state.parent->render.state = ST_A_JUMPKICK;
@@ -25332,10 +25326,10 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_REPAIRWEAPON:
       if (this->state.stateCnt == 20) {
-        PlayEffectWaveInline(*this, "effect\\black_weapon_repair_a.wav");
+        PlayEffectWaveAt(*this, "effect\\black_weapon_repair_a.wav", 0.0f);
       }
       if (this->state.stateCnt == 55) {
-        PlayEffectWaveInline(*this, "effect\\black_weapon_repair_a.wav");
+        PlayEffectWaveAt(*this, "effect\\black_weapon_repair_a.wav", 0.0f);
       }
       if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
         return false;
@@ -25394,7 +25388,7 @@ bool CRagEffect::OnProcess() {
     case EF_VENOMDUST:
     case EF_POISONREACT2:
       if (this->state.stateCnt == 0) {
-        PlayEffectWaveInline(*this, "effect\\assasin_poisonreact.wav");
+        PlayEffectWaveAt(*this, "effect\\assasin_poisonreact.wav", 0.0f);
       }
       if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
         return false;
@@ -25402,7 +25396,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_SPLASHER:
       if (this->state.stateCnt == 10) {
-        PlayEffectWaveInline(*this, "effect\\assasin_venomsplasher.wav");
+        PlayEffectWaveAt(*this, "effect\\assasin_venomsplasher.wav", 0.0f);
       }
       if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
         return false;
@@ -25450,7 +25444,7 @@ bool CRagEffect::OnProcess() {
     case EF_STOPEFFECT:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\T_효과음1.wav");
+        PlayEffectWaveAt(*this, "effect\\T_효과음1.wav", 0.0f);
       }
       this->RunStop(0);
       this->RunStop(45);
@@ -25555,7 +25549,7 @@ bool CRagEffect::OnProcess() {
     case EF_SPELLBREAKER:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\sage_spell breake.wav");
+        PlayEffectWaveAt(*this, "effect\\sage_spell breake.wav", 0.0f);
       }
       if (!this->EZ2STROnlyEffect()) {
         return false;
@@ -25626,7 +25620,7 @@ bool CRagEffect::OnProcess() {
     case EF_STRIPHELM:
       if (this->state.stateCnt == 6) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\복호격.wav");
+        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
       }
       if (!this->EZ2STROnlyEffect()) {
         return false;
@@ -25635,7 +25629,7 @@ bool CRagEffect::OnProcess() {
     case EF_RG_COIN:
       if (this->state.stateCnt == 0) {
         this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveInline(*this, "effect\\rog_steal coin.wav");
+        PlayEffectWaveAt(*this, "effect\\rog_steal coin.wav", 0.0f);
       }
       for (int index = 0; index < 30; ++index) {
         this->TexturedSpray("effect\\coin_a.bmp");

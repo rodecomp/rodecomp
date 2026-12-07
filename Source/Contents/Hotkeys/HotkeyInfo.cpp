@@ -24,20 +24,6 @@ HotkeyInfo CSession::GetHotkeyInfo(int tab, int index) const {
   return value;
 }
 
-// INLINED
-HotkeyInfo GetHotkeyInfo(LuaScript& script, int tab, int index) {
-  HotkeyInfo value;
-  const char* text = nullptr;
-  const char* description = nullptr;
-
-  if (script.Call("GetHotKey", "dd>ddss", tab + 1, index, &value.key1, &value.key2, &text, &description)) {
-    value.text = text;
-    value.description = description;
-  }
-
-  return value;
-}
-
 // OFFSET: 0x00E1DFD0
 // FUNCTION: fn_23890
 bool CSession::SkillUsesPercentSp(int id) const {

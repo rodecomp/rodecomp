@@ -2616,18 +2616,7 @@ static std::uint32_t FindListedPrice(const std::list<ITEM_INFO>& items, int item
 // OFFSET: 0x00DFC330
 // FUNCTION: fn_23597
 void CSession::RefreshMerchantMyShopItems() {
-  this->m_merchantMyShopItems.erase(this->m_merchantMyShopItems.begin(), this->m_merchantMyShopItems.end());
-
-  const int count = static_cast<int>(this->m_inventoryItems.size());
-  for (int i = 0; i < count; ++i) {
-    ITEM_INFO item = this->GetInventoryItemAt(i);
-    if (item.identity[1] > 0) {
-      const int itemId = std::atoi(item.itemId.c_str());
-      if (std::find(this->inventoryFilterIds.begin(), this->inventoryFilterIds.end(), itemId) != this->inventoryFilterIds.end()) {
-        this->m_merchantMyShopItems.push_back(item);
-      }
-    }
-  }
+  this->CollectFilteredMerchantMyShopItems();
 
   for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end();) {
     const int itemId = std::atoi(it->itemId.c_str());

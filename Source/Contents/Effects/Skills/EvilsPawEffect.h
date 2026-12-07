@@ -22,7 +22,7 @@ public:
   bool IsAlive() override;
   void ResetParticles() override;
   void AddParticle();
-  void InitializeParticle(CParticle* particle);
+  __forceinline void InitializeParticle(CParticle* particle);
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 

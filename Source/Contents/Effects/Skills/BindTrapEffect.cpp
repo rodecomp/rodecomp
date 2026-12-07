@@ -83,20 +83,7 @@ void CBindTrapEffect::OnProcess() {
     position.x = this->position[0];
     position.y = this->position[1];
     position.z = this->position[2];
-    if (particle) {
-      matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
-      rotation.MakeXRotation(1.570796f);
-      rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
-
-      matrix scale;
-      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
-      scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-      matrix composed;
-      composed.Compose(scale, rotation);
-      particle->transform = composed;
-    }
+    this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;
   }
@@ -104,7 +91,7 @@ void CBindTrapEffect::OnProcess() {
 
 // OFFSET: 0x006FB790
 // FUNCTION: fn_46168
-void CBindTrapEffect::UpdateParticle(CParticle* particle) {
+__forceinline void CBindTrapEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }

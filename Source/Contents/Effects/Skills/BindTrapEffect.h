@@ -22,7 +22,7 @@ public:
   /* 00CC */ std::vector<CParticle*> particles;
 
 private:
-  void UpdateParticle(CParticle* particle);
+  __forceinline void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 };
 

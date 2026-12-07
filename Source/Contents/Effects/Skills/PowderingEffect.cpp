@@ -43,7 +43,7 @@ __declspec(noinline) CPowderingEffect::~CPowderingEffect() {
 
 // OFFSET: 0x007090B0
 // FUNCTION: fn_46154
-void CPowderingEffect::CreateSpriteParticles() {
+__forceinline void CPowderingEffect::CreateSpriteParticles() {
   for (int i = 0; i < this->particleGridSize * this->particleGridSize; ++i) {
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(
       CreateSpriteParticle(&this->positionVector, 1)
@@ -66,7 +66,7 @@ void CPowderingEffect::CreateSpriteParticles() {
 
 // OFFSET: 0x00709170
 // FUNCTION: fn_46155
-void CPowderingEffect::CreateSmokeParticles() {
+__forceinline void CPowderingEffect::CreateSmokeParticles() {
   for (int i = 0; i < this->particleGridSize * this->particleGridSize; ++i) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     if (!particle) {
@@ -157,54 +157,8 @@ void CPowderingEffect::Open() {
     this->particleGridSize = 7;
   }
 
-  for (int i = 0; i < this->particleGridSize * this->particleGridSize; ++i) {
-    CParticle* particle = CreateParticle(&this->positionVector, 5);
-    if (!particle) {
-      continue;
-    }
-
-    particle->effectId = this->id;
-    int* indices = &particle->groupIndex;
-    indices[1] = i;
-    indices[2] = 0;
-    indices[0] = 1;
-
-    particle->SetTexture("smoke2.bmp");
-
-    const int offsetX = RandomSpan(this->particleGridSize * 5) - this->particleGridSize * 5 / 2 + 1;
-    const int offsetZ = RandomSpan(this->particleGridSize * 5) - this->particleGridSize * 5 / 2 + 1;
-
-    const vector3d offset = {static_cast<float>(offsetX), 0.0f, static_cast<float>(offsetZ)};
-    particle->offsetY = offset.y;
-    particle->offsetX = offset.x;
-    particle->offsetZ = offset.z;
-
-    this->InitSmokeParticle(particle);
-    particle->InitParticleQuad(particle->vertices);
-    this->smokeParticles.push_back(particle);
-  }
-
-  for (int i = 0; i < this->particleGridSize * this->particleGridSize; ++i) {
-    CSpriteParticle* particle = static_cast<CSpriteParticle*>(
-      CreateSpriteParticle(&this->positionVector, 1)
-    );
-    if (!particle) {
-      continue;
-    }
-
-    particle->effectId = this->id;
-    int* indices2 = &particle->groupIndex;
-    indices2[1] = i;
-    indices2[2] = 0;
-    indices2[0] = 1;
-
-    particle->SetSprite("이팩트\\particle2.spr");
-    particle->SetAction("이팩트\\particle2.act");
-
-    this->InitSpriteParticle(particle);
-    particle->InitParticleQuad(particle->vertices);
-    this->spriteParticles.push_back(particle);
-  }
+  this->CreateSmokeParticles();
+  this->CreateSpriteParticles();
 }
 
 // OFFSET: 0x00709570

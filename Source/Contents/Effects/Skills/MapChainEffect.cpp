@@ -157,7 +157,7 @@ void CMapChainEffect::Open() {
 
 // OFFSET: 0x00B4B020
 // FUNCTION: fn_46233
-void CMapChainEffect::ResetParticle(CParticle* particle) {
+__forceinline void CMapChainEffect::ResetParticle(CParticle* particle) {
   particle->flags = 5;
   particle->position.x = this->position[0];
   particle->position.y = this->position[1];
@@ -177,20 +177,7 @@ void CMapChainEffect::ResetParticle(CParticle* particle) {
 // FUNCTION: fn_18950
 void CMapChainEffect::ResetParticles() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CParticle* particle = *it;
-    particle->flags = 5;
-    particle->position.x = this->position[0];
-    particle->position.y = this->position[1];
-    particle->position.z = this->position[2];
-    particle->speedParameter = this->areaSize;
-    particle->scale = this->scaleParameter;
-    particle->alpha = this->baseAlpha;
-    particle->animationParameter = this->heights[0];
-    particle->animationParameters[0] = this->heights[1];
-    particle->sourceBlend = 5;
-    particle->destinationBlend = 7;
-    particle->InitParticleQuad(particle->vertices);
-    particle->elapsedFrames = 0;
+    this->ResetParticle(*it);
   }
 }
 

@@ -337,46 +337,6 @@ void UIBartermarketWnd::OnRBtnDown(int x, int y) {
   }
 }
 
-// INLINED
-__forceinline int UIExpandedBarterItemPurchaseWnd::GetEntryIndexAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
-    return -1;
-  }
-
-  const int row = (y - 17) / 64;
-  int index = 0;
-  int visible = 0;
-  for (std::list<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it, ++index) {
-    if (index >= this->firstRow) {
-      if (visible == row) {
-        return index;
-      }
-      ++visible;
-    }
-  }
-  return -1;
-}
-
-// INLINED
-__forceinline int UIExpandedBartermarketWnd::GetEntryIndexAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
-    return -1;
-  }
-
-  const int row = (y - 17) / 64;
-  int index = 0;
-  int visible = 0;
-  for (std::list<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it, ++index) {
-    if (index >= this->firstRow) {
-      if (visible == row) {
-        return index;
-      }
-      ++visible;
-    }
-  }
-  return -1;
-}
-
 // OFFSET: 0x00843420
 // FUNCTION: fn_10558
 void UIBarterItemPurchaseWnd::OnMouseHover(int x, int y) {
@@ -835,18 +795,6 @@ void UIBartermarketWnd::OnCreate(int width, int height) {
   this->visibleRows = (height - this->bottomPadding - 17) / 32;
 
   this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-}
-
-// INLINED
-static int CountInventoryItem(int itemId) {
-  const int count = g_session.GetNumInventoryItems();
-  for (int i = 0; i < count; ++i) {
-    ITEM_INFO item = g_session.GetInventoryItemAt(i);
-    if (std::atoi(item.itemId.c_str()) == itemId) {
-      return item.quantity;
-    }
-  }
-  return 0;
 }
 
 // OFFSET: 0x008426E0

@@ -30,12 +30,7 @@ __forceinline void CEvilsPawEffect::AddParticle() {
     return;
   }
 
-  particle->SetColor(255, 255, 255);
-  particle->alpha = 255;
-  particle->scale = static_cast<float>(this->size);
-  particle->offsetX = this->offset.x;
-  particle->offsetY = this->offset.y;
-  particle->offsetZ = this->offset.z;
+  this->InitializeParticle(particle);
   particle->sourceBlend = 5;
   particle->destinationBlend = 6;
   particle->InitParticleQuad(particle->vertices);

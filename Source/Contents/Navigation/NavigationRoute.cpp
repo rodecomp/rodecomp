@@ -2034,15 +2034,7 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         offset += header.size;
         break;
       case NAVIGATION_REPLAY_END:
-        if (this->viewMode == NAVIGATION_VIEW_SEARCH) {
-          this->LoadTargetPreview();
-          g_windowMgr.EnsureWindow(WID_NAVIGATIONV4WND);
-        } else if (this->viewMode == NAVIGATION_VIEW_ROUTE) {
-          this->ShowRouteResult(this->RouteFromPlayer(), NAVIGATION_RESULT_DISPLAY_CHAT);
-          if (!this->hideWindow) {
-            g_windowMgr.EnsureWindow(WID_NAVIGATIONV4WND);
-          }
-        }
+        this->ResumeRoute();
         return static_cast<int>(offset);
       default:
         offset += header.size;
