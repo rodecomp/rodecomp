@@ -428,7 +428,8 @@ void UIPurchaseButton::OnMouseHover(int x, int y) {
   std::string text;
   std::map<int, int> totals = *g_barterMarketItemMgr->GetTotals();
   int count = 0;
-  for (std::map<int, int>::iterator it = totals.begin(); it != totals.end();) {
+  std::map<int, int>::iterator it = totals.begin();
+  while (it != totals.end()) {
     const int amount = it->second;
     ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(it->first));
     const char* name = description.identifiedName;
