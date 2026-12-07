@@ -7038,7 +7038,7 @@ bool CEffectPrim::OnProcess() {
           slot.rotStart -= 360;
         }
 
-        for (int value = 0; value < 21; ++value) {
+        for (unsigned int value = 0; value < 21; ++value) {
           const int phase = index * 45;
           const int angle = phase < 90 ? slot.process + index * 90 : (slot.process + phase) * 2;
           slot.height[value] = g_sinTable[value * 9] * slot.maxHeight;
@@ -7121,7 +7121,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        for (int value = 0; value < 21; ++value) {
+        for (unsigned int value = 0; value < 21; ++value) {
           if (slot.process < 200) {
             this->state.slots[index].height[value] = 0.0f;
           } else if (slot.process <= 290) {
@@ -7227,7 +7227,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        for (int value = 0; value < 21; ++value) {
+        for (unsigned int value = 0; value < 21; ++value) {
           const int phase = index * 90;
           const int angle = phase < 180 ? slot.process + phase : (slot.process + index * 30) * 3;
           slot.height[value] = slot.maxHeight;
@@ -7605,7 +7605,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        for (int value = 0; value < 21; ++value) {
+        for (unsigned int value = 0; value < 21; ++value) {
           if (slot.flag1[value] != 0) {
             continue;
           }
@@ -8026,7 +8026,7 @@ bool CEffectPrim::OnProcess() {
 
         slot.distance -= 0.2f;
 
-        for (int value = 0; value < 21; ++value) {
+        for (unsigned int value = 0; value < 21; ++value) {
           if (slot.flag1[value] != 0) {
             continue;
           }
