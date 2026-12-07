@@ -4419,7 +4419,7 @@ void CGameActor::SetCharm(int type, int count) {
     }
 
     if (effect != nullptr) {
-      static_cast<CEnergyOrbEffect*>(effect)->SetCount(countRef);
+      static_cast<CEnergyOrbEffect*>(effect)->SetCount(count);
     }
   } else {
     CRagEffect* effect;
