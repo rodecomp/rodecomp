@@ -2,7 +2,6 @@
 #include "Client/Session/Session.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Connection/ConnectionRuntime.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/PacketId.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Security/ReassemblyPacketMgr.h"
@@ -122,11 +121,6 @@ bool CRagConnection::CheckConnectionRuntime() {
 void Cleanup() {
   WSACleanup();
   FreeLibrary(ws2Module);
-}
-
-// INLINED
-bool CConnection::ReadPacket(void* output, unsigned short* bytes, const PacketLengths& lengths) {
-  return this->ReadPacket(output, bytes);
 }
 
 // OFFSET: 0x00C7C4D0

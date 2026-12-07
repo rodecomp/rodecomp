@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <string>
 
-class LuaScript;
 #include "Utility/Async/AsyncDiagnostic.h"
 namespace Json {
   class Value;
@@ -29,10 +28,6 @@ public:
   void ExportNormalItemSlots(Json::Value& data);
   void RefreshUrls();
   void Reset();
-  // INLINED
-  __declspec(noinline) void Reset(LuaScript&, const char*, const char*, const char*) {
-    this->Reset();
-  }
 
 protected:
   /* 0004 */ bool m_enabled;

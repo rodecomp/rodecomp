@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <string>
 
-class LuaScript;
 class CConnection;
 class CAsyncWorkMgr;
 #include "Utility/Async/AsyncDiagnostic.h"
@@ -16,10 +15,6 @@ public:
   static bool Initialize();
   static void Shutdown();
   void RefreshUrls();
-  // INLINED
-  __declspec(noinline) void RefreshUrls(LuaScript&, LuaScript&, const char*, const char*, const char*) {
-    this->RefreshUrls();
-  }
   void Download(std::uint32_t guildId, std::uint32_t version);
   bool Upload(std::uint32_t guildId, std::string path);
   void CompleteUpload(AsyncDiagnostic diagnostic, std::string response, std::uint32_t guildId);

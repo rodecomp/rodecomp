@@ -5,7 +5,6 @@
 
 #include <vector>
 
-class LuaScript;
 class CAsyncWorkMgr;
 #include "Utility/Async/AsyncDiagnostic.h"
 namespace Json {
@@ -22,10 +21,6 @@ public:
   std::string LoadUrl() const;
   std::string SaveUrl() const;
   void Reset();
-  // INLINED
-  __declspec(noinline) void Reset(LuaScript&, LuaScript&, const char*, const char*, const char*) {
-    this->Reset();
-  }
   void CompleteLoad(
     AsyncDiagnostic diagnostic, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string response
   );

@@ -5,7 +5,6 @@
 #include <string>
 
 #include "Utility/Async/AsyncDiagnostic.h"
-class LuaScript;
 class CRenderSystemBase;
 class CAsyncWorkMgr;
 
@@ -31,10 +30,6 @@ public:
   );
   void Load(std::uint32_t accountId, std::string accountName);
   void Reset();
-  // INLINED
-  __declspec(noinline) void Reset(LuaScript&, const char*, const char*, const char*) {
-    this->Reset();
-  }
   void CompleteSave();
   void Save();
   void ExportUserHotkey(Json::Value& data);

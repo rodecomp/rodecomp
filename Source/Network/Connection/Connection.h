@@ -6,7 +6,6 @@
 #include <cstddef>
 #include <winsock2.h>
 
-class PacketLengths;
 
 struct ConnectionEndpoint {
   /* 0000 */ char address[16];
@@ -28,7 +27,6 @@ public:
   bool Send(int bytes, const void* data);
   int Read(void* output, int bytes, unsigned char exact);
   bool ReadPacket(void* output, unsigned short* bytes);
-  bool ReadPacket(void* output, unsigned short* bytes, const PacketLengths& lengths);
   void Prepend(int bytes, const void* data);
   void ResetDeferred();
   void ResetQueue();

@@ -23,7 +23,6 @@ enum SkillElementSelection : int {
 
 class CGameActor;
 class CRenderObject;
-class LuaScript;
 struct NormalItemSlot;
 
 struct EfstActionMessage {
@@ -734,36 +733,12 @@ public:
   }
   bool MatchesShortcut(const NormalItemSlot* slot) const;
   int UseApAmount(int skillLevel) const;
-  // INLINED
-  __declspec(noinline) int UseApAmount(LuaScript&, int skillLevel) const {
-    return this->UseApAmount(skillLevel);
-  }
   int UseSpAmount(int skillLevel) const;
-  // INLINED
-  __declspec(noinline) int UseSpAmount(LuaScript&, int skillLevel) const {
-    return this->UseSpAmount(skillLevel);
-  }
   const char* DisplayName() const;
   const char* IdName() const;
-  // INLINED
-  __declspec(noinline) const char* IdName(LuaScript&) const {
-    return this->IdName();
-  }
   static const char* DisplayName(int skillId);
-  // INLINED
-  __declspec(noinline) static const char* DisplayName(LuaScript&, int skillId) {
-    return CSkillInfo::DisplayName(skillId);
-  }
   static const char* IdName(int skillId);
-  // INLINED
-  __declspec(noinline) static const char* IdName(LuaScript&, int skillId) {
-    return CSkillInfo::IdName(skillId);
-  }
   static bool UsesLevel(int skillId);
-  // INLINED
-  __declspec(noinline) static bool UsesLevel(LuaScript&, int skillId) {
-    return CSkillInfo::UsesLevel(skillId);
-  }
 
   /* 0004 */ std::int32_t available;
   /* 0008 */ std::int32_t id;
