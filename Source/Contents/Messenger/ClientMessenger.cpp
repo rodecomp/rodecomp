@@ -2800,8 +2800,8 @@ int __stdcall AddDamage_Size(lua_State* state) {
 void EquipmentProperties::CEquipmentPropertiesMgr::ApplyProperty(const char* name, lua_State* state, const int& count, const int& valuePosition,
                                                                const int& indexPosition, const int& keyPosition) {
   int value = 0x7FFFFFFF;
-  int key = -1;
   int index = -1;
+  int key = -1;
   std::string text = fmt::format("{0}", name);
   for (int argument = 0; argument < count; ++argument) {
     const int position = argument + 1;
