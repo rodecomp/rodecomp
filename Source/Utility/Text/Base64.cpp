@@ -13,27 +13,12 @@ namespace {
   // OFFSET: 0x0061AD10
   // FUNCTION: fn_04416
   unsigned Position(unsigned char value) {
-    if (value >= 'A' && value <= 'Z') {
-      return value - 'A';
-    }
-
-    if (value >= 'a' && value <= 'z') {
-      return value - 'a' + 26;
-    }
-
-    if (value >= '0' && value <= '9') {
-      return value - '0' + 52;
-    }
-
-    if (value == '+' || value == '-') {
-      return 62;
-    }
-
-    if (value == '/' || value == '_') {
-      return 63;
-    }
-
-    return value;
+    if (value >= 'A' && value <= 'Z') return value - 'A';
+    else if (value >= 'a' && value <= 'z') return value - 'a' + ('Z' - 'A') + 1;
+    else if (value >= '0' && value <= '9') return value - '0' + ('Z' - 'A') + ('z' - 'a') + 2;
+    else if (value == '+' || value == '-') return 62;
+    else if (value == '/' || value == '_') return 63;
+    else return value;
   }
 }
 
@@ -54,35 +39,34 @@ std::string InsertLinebreaks(std::string text, unsigned int distance) {
 // OFFSET: 0x006195C0
 // FUNCTION: fn_04411
 std::string DecodeBase64(std::string encoded, bool removeLinebreaks) {
-  const std::size_t length = encoded.size();
-  if (length == 0) {
-    return {};
-  }
+  if (encoded.empty()) return std::string();
 
   if (removeLinebreaks) {
-    std::string stripped = encoded;
-    stripped.erase(std::remove(stripped.begin(), stripped.end(), '\n'), stripped.end());
-    return Base64Decode(stripped, false);
+    std::string copy(encoded);
+    copy.erase(std::remove(copy.begin(), copy.end(), '\n'), copy.end());
+    return Base64Decode(copy, false);
   }
 
-  const std::size_t capacity = length / 4 * 3;
-  std::size_t pos = 0;
-  std::string decoded;
-  decoded.reserve(capacity);
+  size_t length = encoded.length();
+  size_t pos = 0;
+  size_t approxLength = length / 4 * 3;
+  std::string ret;
+  ret.reserve(approxLength);
 
-  for (; pos < length; pos += 4) {
-    unsigned second = Position(encoded[pos + 1]);
-    decoded.push_back(static_cast<char>((Position(encoded[pos]) << 2) + ((second >> 4) & 3)));
-    if (pos + 2 < length && encoded[pos + 2] != '=' && encoded[pos + 2] != '.') {
-      unsigned third = Position(encoded[pos + 2]);
-      decoded.push_back(static_cast<char>((second << 4) ^ ((third >> 2) & 15)));
-      if (pos + 3 < length && encoded[pos + 3] != '=' && encoded[pos + 3] != '.') {
-        decoded.push_back(static_cast<char>((third << 6) + Position(encoded[pos + 3])));
+  while (pos < length) {
+    size_t posOfChar1 = Position(encoded[pos + 1]);
+    ret.push_back(static_cast<std::string::value_type>(((Position(encoded[pos + 0])) << 2) + ((posOfChar1 & 0x30) >> 4)));
+    if ((pos + 2 < length) && encoded[pos + 2] != '=' && encoded[pos + 2] != '.') {
+      unsigned int posOfChar2 = Position(encoded[pos + 2]);
+      ret.push_back(static_cast<std::string::value_type>(((posOfChar1 & 0x0f) << 4) + ((posOfChar2 & 0x3c) >> 2)));
+      if ((pos + 3 < length) && encoded[pos + 3] != '=' && encoded[pos + 3] != '.') {
+        ret.push_back(static_cast<std::string::value_type>(((posOfChar2 & 0x03) << 6) + Position(encoded[pos + 3])));
       }
     }
+    pos += 4;
   }
 
-  return decoded;
+  return ret;
 }
 
 // OFFSET: 0x00619CF0
