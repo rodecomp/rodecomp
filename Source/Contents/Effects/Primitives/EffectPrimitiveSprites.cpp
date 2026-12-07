@@ -264,21 +264,24 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           }
         }
 
-        const std::uint32_t green = cell.colorChannels.green;
         const std::uint32_t red = cell.colorChannels.red;
+        const std::uint32_t green = cell.colorChannels.green;
         const std::uint32_t blue = cell.colorChannels.blue;
-        const std::uint8_t alphaByte = static_cast<unsigned char>(alpha);
-        const std::uint32_t color = (((((alphaByte << 8) + red) << 8) + green) << 8) + blue;
+        const std::uint32_t color = (((((static_cast<unsigned char>(alpha) << 8) + red) << 8) + green) << 8) + blue;
+        const std::uint32_t paleGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x64FF64;
+        const std::uint32_t brightGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x0AFF0A;
+        std::uint32_t glowColor = brightGlow;
+        if (this->state.slots[ec].flag1[0] != 2) {
+          glowColor = paleGlow;
+        }
         DrawTrailSpriteQuad(
           *this, this->state.slots[ec].vecBPre, top, left, bottom, right, screenY, depth, 0.0001f, static_cast<float>(cell.rotation) + this->state.roll, color, image,
           sprite->palette, 0x101
         );
 
-        const std::uint32_t paleGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x64FF64;
-        const std::uint32_t brightGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x0AFF0A;
         DrawTrailSpriteGlowQuad(
           *this, this->state.slots[ec].vecBPre, top, left, bottom, right, screenY, depth, 0.0002f, static_cast<float>(cell.rotation) + this->state.roll,
-          this->state.slots[ec].flag1[0] == 2 ? brightGlow : paleGlow, image, sprite->palette, 5, g_effectIconOuterRadius
+          glowColor, image, sprite->palette, 5, g_effectIconOuterRadius
         );
 
         const short signedAlpha = static_cast<short>(alpha);
@@ -290,7 +293,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
         );
         DrawTrailSpriteGlowQuad(
           *this, this->state.slots[ec].vecBNow, top, left, bottom, right, screenY, depth, 0.0002f, static_cast<float>(cell.rotation) + this->state.roll,
-          this->state.slots[ec].flag1[0] == 2 ? brightGlow : paleGlow, image, sprite->palette, 5, g_effectIconOuterRadius
+          glowColor, image, sprite->palette, 5, g_effectIconOuterRadius
         );
 
         DrawTrailSpriteQuad(
@@ -299,7 +302,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
         );
         DrawTrailSpriteGlowQuad(
           *this, this->state.slots[ec].vecTPre, top, left, bottom, right, screenY, depth, 0.0002f, static_cast<float>(cell.rotation) + this->state.roll,
-          this->state.slots[ec].flag1[0] == 2 ? brightGlow : paleGlow, image, sprite->palette, 5, g_effectIconOuterRadius
+          glowColor, image, sprite->palette, 5, g_effectIconOuterRadius
         );
       }
     }
