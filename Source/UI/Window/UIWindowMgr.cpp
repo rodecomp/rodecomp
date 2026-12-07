@@ -895,10 +895,14 @@ UIWindowMgr::UIWindowMgr()
     this->loginGridX = 0;
     this->loginGridY = 0;
   }
-  this->loginSidePanelOffset = {};
-  this->loginBottomPanelOffset = {};
-  this->loginButtonPanelOffset = {};
-  this->loginExtraPanelOffset = {};
+  this->loginSidePanelOffset.x = 0;
+  this->loginSidePanelOffset.y = 0;
+  this->loginBottomPanelOffset.x = 0;
+  this->loginBottomPanelOffset.y = 0;
+  this->loginButtonPanelOffset.x = 0;
+  this->loginButtonPanelOffset.y = 0;
+  this->loginExtraPanelOffset.x = 0;
+  this->loginExtraPanelOffset.y = 0;
   this->loginDragRegion = 0;
   this->gradeImageWidth = 203;
   this->gradeImageHeight = 115;
