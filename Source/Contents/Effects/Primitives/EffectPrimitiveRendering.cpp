@@ -69,6 +69,12 @@ float g_masterReachDistance = 3.0f;
 // GLOBAL: gl_26023
 float g_unshadedColorScale = 255.0f;
 
+// GLOBAL: gl_28584
+float g_fireflyNormalDrift = 0.05f;
+
+// GLOBAL: gl_28681
+float g_teiRectDepthBias = 0.000045f;
+
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
   v.x = 0.0f;
