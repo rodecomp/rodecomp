@@ -39,13 +39,13 @@ void UISeekPartyMBWnd::LoadSubTypeOptions(int type) {
 
   const auto& subTypes = this->m_subTypes;
   auto found = subTypes.find(type);
-  if (found != subTypes.end()) {
-    const std::vector<SeekPartyMapEntry> entries = found->second;
-    for (auto it = entries.begin(), end = entries.end(); it != end; ++it) {
-      SeekPartyMapEntry entry = *it;
-      const unsigned int color = entry.color;
-      this->m_subTypeCombo->AddOption(entry.name.c_str(), color);
-    }
+  if (found == subTypes.end()) {
+    return;
+  }
+  const std::vector<SeekPartyMapEntry> entries = found->second;
+  for (auto it = entries.begin(), end = entries.end(); it != end; ++it) {
+    SeekPartyMapEntry entry = *it;
+    this->m_subTypeCombo->AddOption(entry.name.c_str(), entry.color);
   }
 }
 
