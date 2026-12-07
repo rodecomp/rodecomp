@@ -833,18 +833,17 @@ void CGameMode::ReceiveNamedResult(std::uint32_t, std::string name, int result) 
 // OFFSET: 0x00D6BBC0
 // FUNCTION: fn_22073
 void CGameMode::ReceiveBasicInfoResult(unsigned char result) {
-  auto* volatile& equipWnd = g_windowMgr.equipWnd;
   switch (result) {
   case TAKEOFF_EQUIP_ALL_FAILED:
   case TAKEOFF_EQUIP_ALL_UNKNOWN_2:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_BUSY)), 0xFF, 0, 0, 0);
-    if (auto* window = equipWnd) {
+    if (auto* window = g_windowMgr.equipWnd) {
       window->SendMsg(nullptr, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
     }
     break;
   }
 
-  if (auto* window = equipWnd) {
+  if (auto* window = g_windowMgr.equipWnd) {
     window->SendMsg(nullptr, UM_SET_DISABLE, ID_TAKEOFF_ALL, 0, 0, 0);
   }
 }
@@ -3556,7 +3555,7 @@ void CGameMode::ReceiveItemUpgrade(std::uint16_t index, std::uint16_t refine, It
 
 // OFFSET: 0x00D6E640
 // FUNCTION: fn_22103
-void CGameMode::ReceiveFeedConfig(volatile unsigned char state, bool option) {
+void CGameMode::ReceiveFeedConfig(unsigned char state, bool option) {
   g_session.m_allowEquipView = state;
   const char* message = LookupMessage(state + MSI_OPEN_EQUIPEDITEM_REFUSE);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x64FFFF, 0, 0, 0);
@@ -3570,7 +3569,7 @@ void CGameMode::ReceiveFeedConfig(volatile unsigned char state, bool option) {
 
 // OFFSET: 0x00D6E6F0
 // FUNCTION: fn_22104
-void CGameMode::ReceiveFeedConfig2(volatile unsigned char state, bool option, bool petAutoFeed) {
+void CGameMode::ReceiveFeedConfig2(unsigned char state, bool option, bool petAutoFeed) {
   g_session.m_allowEquipView = state;
   const char* message = LookupMessage(state + MSI_OPEN_EQUIPEDITEM_REFUSE);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x64FFFF, 0, 0, 0);
@@ -3585,7 +3584,7 @@ void CGameMode::ReceiveFeedConfig2(volatile unsigned char state, bool option, bo
 
 // OFFSET: 0x00D6E7A0
 // FUNCTION: fn_22105
-void CGameMode::ReceiveFeedConfig3(volatile unsigned char state, bool option, bool petAutoFeed, bool homunculusAutoFeed) {
+void CGameMode::ReceiveFeedConfig3(unsigned char state, bool option, bool petAutoFeed, bool homunculusAutoFeed) {
   g_session.m_allowEquipView = state;
   const char* message = LookupMessage(state + MSI_OPEN_EQUIPEDITEM_REFUSE);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x64FFFF, 0, 0, 0);
@@ -3601,7 +3600,7 @@ void CGameMode::ReceiveFeedConfig3(volatile unsigned char state, bool option, bo
 
 // OFFSET: 0x00D6E860
 // FUNCTION: fn_22106
-void CGameMode::ReceiveFeedConfig4(volatile unsigned char state, bool option, bool petAutoFeed, bool homunculusAutoFeed, int value) {
+void CGameMode::ReceiveFeedConfig4(unsigned char state, bool option, bool petAutoFeed, bool homunculusAutoFeed, int value) {
   g_session.m_allowEquipView = state;
   const char* message = LookupMessage(state + MSI_OPEN_EQUIPEDITEM_REFUSE);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x64FFFF, 0, 0, 0);

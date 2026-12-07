@@ -479,7 +479,6 @@ EncryptedName<15, 0x0F0F8B6B8F9D19D1ULL>& SaktestexeProcessName::operator()() co
 // OFFSET: 0x00E57B50
 // FUNCTION: fn_24359
 int RemovePath(std::string path, int depth, bool file) {
-  int d = *(volatile int*)&depth;
   std::string pattern = path;
 
   if (file == true) {
@@ -494,7 +493,7 @@ int RemovePath(std::string path, int depth, bool file) {
   WIN32_FIND_DATAA data;
   HANDLE find = FindFirstFileA(pattern.c_str(), &data);
   if (find == INVALID_HANDLE_VALUE) {
-    if (d > 0) {
+    if (depth > 0) {
       RemoveDirectoryA(path.c_str());
     }
 
@@ -511,7 +510,7 @@ int RemovePath(std::string path, int depth, bool file) {
 
     if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
       if (std::strcmp(data.cFileName, ".") != 0 && std::strcmp(data.cFileName, "..") != 0) {
-        RemovePath(child, d + 1, false);
+        RemovePath(child, depth + 1, false);
       }
     } else {
       DeleteFileA(child.c_str());
@@ -522,7 +521,7 @@ int RemovePath(std::string path, int depth, bool file) {
 
   FindClose(find);
 
-  if (d > 0) {
+  if (depth > 0) {
     RemoveDirectoryA(path.c_str());
   }
 
