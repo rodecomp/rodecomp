@@ -15670,8 +15670,8 @@ void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
   entry.virtue = packet->virtue;
   entry.shield = static_cast<int>(weapon >> 32);
   entry.aid = packet->aid;
-  DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
   entry.state = 0;
+  DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
   CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
   if (actor) {
