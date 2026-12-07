@@ -1784,8 +1784,8 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   int count = 1;
   int row = 0;
   for (int alpha = 150; alpha < 525; alpha += 125) {
-    const float shift = static_cast<float>(row);
     const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
+    const float shift = static_cast<float>(row);
     const float baseX = (forward.x * advance + source->render.position.x) - right.x * shift;
     const float baseY = (forward.y * advance + source->render.position.y) - right.y * shift;
     const float baseZ = (forward.z * advance + source->render.position.z) - right.z * shift;
@@ -1800,9 +1800,15 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       const float offset = g_featherOffsets[pick >= 0 ? pick : 0];
       const float step = static_cast<float>(column);
       const vector3d position = {right.x * step + baseX + offset * forward.x, right.y * step + baseY + offset * forward.y, right.z * step + baseZ + offset * forward.z};
-      const int jitter = std::rand() % 101;
-      const int fade = (jitter > -1 ? jitter : 0) + alpha;
-      const int scale = std::max(std::rand() % 11, 7);
+      int jitter = std::rand() % 101;
+      if (jitter < 0) {
+        jitter = 0;
+      }
+      const int fade = jitter + alpha;
+      int scale = std::rand() % 11;
+      if (scale < 7) {
+        scale = 7;
+      }
       if (CEffect* effect = g_effectMgr->Spawn(0, effectId, position, 0, -1, 0, 0)) {
         effect->SetFlipX(flipped);
         effect->SetDelay(fade);
