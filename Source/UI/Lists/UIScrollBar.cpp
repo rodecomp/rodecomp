@@ -63,6 +63,11 @@ UIListBoxTitle::UIListBoxTitle() {
   this->titleColor = 0x92C0FA;
 }
 
+// OFFSET: 0x0086DF60
+// FUNCTION: fn_11062
+UINaviLinkButton::UINaviLinkButton() : UITextButton() {
+}
+
 // OFFSET: 0x0086E550
 // FUNCTION: fn_11073
 UIScrollBar::UIScrollBar() : UIWindow(0), arrowLength(13) {
