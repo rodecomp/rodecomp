@@ -1812,12 +1812,11 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
   if (width >= extent) {
     return display;
   } else {
-    std::string fitted(display);
     std::wstring remaining(ATL::CA2WEX<128>(display.c_str(), CP_THREAD_ACP));
 
     while (width < extent) {
       if (remaining.size() <= 1) {
-        fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
+        display = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
         break;
       }
 
@@ -1832,11 +1831,11 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
         remaining.resize(length);
       }
 
-      fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
-      extent = this->TextWidth(fitted.c_str(), 0, family, height, bold, 0);
+      display = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
+      extent = this->TextWidth(display.c_str(), 0, family, height, bold, 0);
     }
 
-    return fitted;
+    return display;
   }
 }
 
