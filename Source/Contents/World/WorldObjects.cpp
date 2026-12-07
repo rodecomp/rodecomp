@@ -1178,8 +1178,7 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
     type = MET_SILENCE_EFFECT;
     break;
   case MAKETYPE_ANGELUS_EFFECT: {
-    names.sprite = static_cast<const std::string&>(FormatOwnedString("%s.spr", g_session.GetDamageSpriteName()));
-    names.action = static_cast<const std::string&>(FormatOwnedString("%s.act", g_session.GetDamageSpriteName()));
+    names.sprite = static_cast<const std::string&>(FormatOwnedString("%s.spr", g_session.GetDamageSpriteName())), names.action = static_cast<const std::string&>(FormatOwnedString("%s.act", g_session.GetDamageSpriteName()));
     animation = 1;
     type = MET_ANGELUS_EFFECT;
     break;
@@ -1199,9 +1198,7 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
     break;
   }
   case MAKETYPE_BLUE_EFFECT: {
-    std::string formatted = FormatOwnedString("%s.spr", g_session.GetDamageSkinAuxiliaryName());
-
-    names.sprite = formatted;
+    names.sprite = static_cast<const std::string&>(FormatOwnedString("%s.spr", g_session.GetDamageSkinAuxiliaryName()));
     if (g_session.m_damageSkinIndex == 0) {
       names.action = "이팩트\\msg.act";
     } else {
@@ -1434,10 +1431,10 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
   }
 
   CMsgEffect* effect = nullptr;
-  if (!CMsgEffect::UsesMsgEffect(type)) {
-    effect = new CMsgEffect;
-  } else {
+  if (CMsgEffect::UsesMsgEffect(type)) {
     effect = new CSummonActorEffect;
+  } else {
+    effect = new CMsgEffect;
   }
 
   if (effect) {
