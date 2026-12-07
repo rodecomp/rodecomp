@@ -612,12 +612,7 @@ void CSession::UpdateAchievementRecord(const AchievementRecordPacket& packet) {
     return;
   }
 
-  SessionRecord6144 record;
-  std::memcpy(record.objectives, packet.objectives, sizeof(record.objectives));
-  record.registered = 1;
-  record.completed = packet.completed;
-  record.completedAt = packet.completedAt;
-  record.rewarded = packet.rewarded;
+  SessionRecord6144 record(packet);
   ::SplitDate(packet.completedAt, record.year, record.month, record.day);
   this->achievements.insert(std::make_pair(packet.id, record));
 }

@@ -88,6 +88,8 @@ struct SessionRecord6144 {
     std::memset(this->objectives, 0, sizeof(this->objectives));
   }
 
+  SessionRecord6144(const struct AchievementRecordPacket& packet);
+
   /* 0000 */ unsigned char registered;
   /* 0001 */ unsigned char completed;
   /* 0004 */ std::uint32_t objectives[10];
@@ -110,6 +112,15 @@ struct AchievementRecordPacket {
   /* 0031 */ unsigned char rewarded;
 };
 #pragma pack(pop)
+
+// INLINED
+inline SessionRecord6144::SessionRecord6144(const AchievementRecordPacket& packet) {
+  std::memcpy(this->objectives, packet.objectives, sizeof(this->objectives));
+  this->registered = 1;
+  this->completed = packet.completed;
+  this->completedAt = packet.completedAt;
+  this->rewarded = packet.rewarded;
+}
 
 struct MapPosRect {
   /* 0000 */ int left;
