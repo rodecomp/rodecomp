@@ -152,13 +152,15 @@ int UIWindow::RecordData(std::uint16_t type, std::vector<unsigned char> data) {
     return 0;
   }
 
+  std::uint16_t header[6];
   std::vector<unsigned char> record(data.size() + 6);
   std::memcpy(record.data() + 6, data.data(), data.size());
 
-  const std::uint16_t header[2] = {ID_CC_REPLAYPACKET, type};
+  header[0] = ID_CC_REPLAYPACKET;
+  header[1] = type;
   const std::size_t bytes = record.size();
   unsigned char* buffer = record.data();
-  std::memcpy(buffer, header, sizeof(header));
+  std::memcpy(buffer, header, 4);
   *reinterpret_cast<std::uint16_t*>(buffer + 4) = static_cast<std::uint16_t>(bytes);
 
   Replay::Instance().RecordPacket(record, 41, 0);
