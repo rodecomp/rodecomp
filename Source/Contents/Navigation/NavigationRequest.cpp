@@ -170,6 +170,7 @@ void CNavigationManager::BuildGridLabels() {
 // OFFSET: 0x00B97200
 // FUNCTION: fn_19598
 int CNavigationManager::RequestRoute(int cellX, int cellY) {
+  const NaviCell requested = {cellX, cellY};
   this->selectedNode = -1;
   CNaviInfo* info = this->FindObject(g_session.m_navigationPlayerMap);
   if (info == nullptr) {
@@ -182,8 +183,8 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
 
   CNaviInfo* target = nullptr;
   const int type = this->savedTarget.type;
-  int destX = cellX;
-  int destY = cellY;
+  NaviCell cell;
+  const NaviCell* dest = &requested;
   if (type == NAVIGATION_TARGET_MOB) {
     if (info == static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo()) {
       return NAVIGATION_RESULT_MOB_TARGET_MAP;
@@ -197,17 +198,14 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
     return NAVIGATION_RESULT_NOT_SAME_MAP;
   }
   if (type == NAVIGATION_TARGET_CELL) {
-    if (cellX < 0 || cellY < 0) {
+    if (requested.x < 0 || requested.y < 0) {
       return NAVIGATION_RESULT_FAIL_TARGET;
     }
     target = static_cast<CNaviInfo*>(this->savedTarget.object);
   } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     target = object->GetInfo();
-    NaviCell cell;
-    const NaviCell* result = object->GetCell(&cell);
-    destX = result->x;
-    destY = result->y;
+    dest = object->GetCell(&cell);
   }
   if (info != target) {
     return NAVIGATION_RESULT_NOT_SAME_MAP;
@@ -219,10 +217,10 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   if (mode != nullptr) {
     mode->PlayerCell(&startX, &startY);
     this->UpdateGround();
-    if (!this->BuildRoute(startX, startY, destX, destY, false)) {
+    if (!this->BuildRoute(startX, startY, dest->x, dest->y, false)) {
       return NAVIGATION_RESULT_NOT_SAME_MAP;
     }
-    this->data.SetDestination(target, destX, destY);
+    this->data.SetDestination(target, dest->x, dest->y);
     this->drawRoute = true;
     this->routeFlag = true;
     this->drawDestination = true;
