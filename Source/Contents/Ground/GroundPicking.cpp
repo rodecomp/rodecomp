@@ -144,11 +144,14 @@ static __forceinline void MarkQuadRay(const float* ray, GroundCell& cell, Ground
     vertices[corner].z = (cell.*member)->vertices[corner].position[2];
   }
 
-  if (IntersectRayTriangle(ray, &vertices[0].x, &vertices[1].x, &vertices[2].x, u, v, distance) && limit > distance) {
+  const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
+  const vector3d* corners = reinterpret_cast<const vector3d*>(vertices);
+
+  if (IntersectRayTriangle(line, corners[0], corners[1], corners[2], u, v, distance) && limit > distance) {
     (cell.*member)->selected = 1;
   }
 
-  if ((cell.*member)->selected == 0 && IntersectRayTriangle(ray, &vertices[1].x, &vertices[3].x, &vertices[2].x, u, v, distance) && limit > distance) {
+  if ((cell.*member)->selected == 0 && IntersectRayTriangle(line, corners[1], corners[3], corners[2], u, v, distance) && limit > distance) {
     (cell.*member)->selected = 1;
   }
 }

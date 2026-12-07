@@ -3,37 +3,37 @@
 #include "Render/Projection/RenderProjection.h"
 
 // INLINED
-static void Subtract(float (&out)[3], const float* left, const float* right) {
-  out[0] = left[0] - right[0];
-  out[1] = left[1] - right[1];
-  out[2] = left[2] - right[2];
+static void Subtract(vector3d& out, const vector3d& left, const vector3d& right) {
+  out.x = left.x - right.x;
+  out.y = left.y - right.y;
+  out.z = left.z - right.z;
 }
 
 // INLINED
-static void Cross(float (&out)[3], const float* left, const float* right) {
-  out[0] = left[1] * right[2] - left[2] * right[1];
-  out[1] = left[2] * right[0] - left[0] * right[2];
-  out[2] = left[0] * right[1] - left[1] * right[0];
+static void Cross(vector3d& out, const vector3d& left, const vector3d& right) {
+  out.x = left.y * right.z - left.z * right.y;
+  out.y = left.z * right.x - left.x * right.z;
+  out.z = left.x * right.y - left.y * right.x;
 }
 
 // INLINED
-static float Dot(const float* left, const float* right) {
-  return left[0] * right[0] + left[1] * right[1] + left[2] * right[2];
+static float Dot(const vector3d& left, const vector3d& right) {
+  return left.x * right.x + left.y * right.y + left.z * right.z;
 }
 
 // OFFSET: 0x00554060
 // FUNCTION: fn_02020
-int IntersectRayTriangle(const float* ray, const float* first, const float* second, const float* third, float& u, float& v, float& distance) {
-  float edge1[3];
-  float edge2[3];
-  float pvec[3];
-  float tvec[3];
-  float qvec[3];
+int IntersectRayTriangle(const ray3d& ray, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance) {
+  vector3d edge1;
+  vector3d edge2;
+  vector3d pvec;
+  vector3d tvec;
+  vector3d qvec;
 
   Subtract(edge1, second, first);
   Subtract(edge2, third, first);
 
-  Cross(pvec, ray + 3, edge2);
+  Cross(pvec, ray.direction, edge2);
 
   const float determinant = Dot(pvec, edge1);
   if (determinant > -0.00001f && determinant < 0.00001f) {
@@ -42,17 +42,16 @@ int IntersectRayTriangle(const float* ray, const float* first, const float* seco
 
   const float unit = g_projectionDepthNumerator;
   const float inverse = unit / determinant;
-  Subtract(tvec, ray, first);
+  Subtract(tvec, ray.origin, first);
 
-  const float barycentricU = Dot(tvec, pvec) * inverse;
-  u = barycentricU;
-  if (barycentricU < 0.0f || barycentricU > unit) {
+  u = Dot(tvec, pvec) * inverse;
+  if (u < 0.0f || u > unit) {
     return false;
   }
 
   Cross(qvec, tvec, edge1);
 
-  v = Dot(qvec, ray + 3) * inverse;
+  v = Dot(qvec, ray.direction) * inverse;
   if (v < 0.0f || v + u > unit) {
     return false;
   }

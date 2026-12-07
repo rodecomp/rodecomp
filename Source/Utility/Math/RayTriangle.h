@@ -1,6 +1,13 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_MATH_RAYTRIANGLE_H
 #define RAGNAROK_SOURCE_UTILITY_MATH_RAYTRIANGLE_H
 
-int IntersectRayTriangle(const float* ray, const float* first, const float* second, const float* third, float& u, float& v, float& distance);
+#include "Utility/Math/Vector3d.h"
+
+struct ray3d {
+  vector3d origin;
+  vector3d direction;
+};
+
+int IntersectRayTriangle(const ray3d& ray, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance);
 
 #endif

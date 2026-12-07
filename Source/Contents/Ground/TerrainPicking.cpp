@@ -41,12 +41,14 @@ float C3dAttr::RayDistance(const float* ray, int column, int row) const {
   float u;
   float v;
   float distance;
+  const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
+  const vector3d* points = reinterpret_cast<const vector3d*>(corners);
 
-  if (IntersectRayTriangle(ray, &corners[0].x, &corners[1].x, &corners[2].x, u, v, distance)) {
+  if (IntersectRayTriangle(line, points[0], points[1], points[2], u, v, distance)) {
     nearest = std::min(nearest, distance);
   }
 
-  if (IntersectRayTriangle(ray, &corners[1].x, &corners[3].x, &corners[2].x, u, v, distance)) {
+  if (IntersectRayTriangle(line, points[1], points[3], points[2], u, v, distance)) {
     nearest = std::min(nearest, distance);
   }
 
