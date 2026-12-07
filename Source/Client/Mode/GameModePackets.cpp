@@ -2742,7 +2742,6 @@ __declspec(noinline) void CGameMode::ReceivePartyDead(const unsigned char* packe
 __declspec(safebuffers) void CGameMode::ReceiveShopItemList(
   const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, bool myShop
 ) {
-  volatile int unused = unused1;
   CSession* lists = &g_session;
   if (myShop == 1) {
     lists->ClearMerchantPurchaseItems();
@@ -4613,19 +4612,18 @@ void CGameMode::ReceiveItem1748List(const unsigned char* packet) {
 // OFFSET: 0x00D5F5C0
 // FUNCTION: fn_21970
 void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int64_t amount) {
-  const volatile std::uint32_t& actorId = aid;
   CGameActor* actor;
-  if (actorId == g_session.m_aid) {
+  if (aid == g_session.m_aid) {
     actor = this->scene->player;
   } else {
-    actor = this->scene->GetGameActorByAID(actorId);
+    actor = this->scene->GetGameActorByAID(aid);
   }
   if (actor == nullptr) {
     return;
   }
 
   if (status == EF_HPTIME) {
-    if (actorId == g_session.m_aid) {
+    if (aid == g_session.m_aid) {
       g_session.UpdateRandomStats();
       const int hp = g_session.hp + static_cast<int>(amount);
       if (g_session.hp != hp) {
@@ -4635,7 +4633,7 @@ void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int6
     }
     actor->SendMsg(nullptr, AM_MAKE_NUMBER, amount, 0xFF00FF00, MET_NUMBER_HEAL, 0, 0, 0);
   } else if (status == EF_SPTIME) {
-    if (actorId == g_session.m_aid) {
+    if (aid == g_session.m_aid) {
       g_session.UpdateRandomStats();
       int& sp = g_session.m_sp;
       const int value = sp + static_cast<int>(amount);
@@ -4711,7 +4709,7 @@ void CGameMode::ReceiveItem1718List(const unsigned char* packet) {
 void CGameMode::ReceiveTradeItems(int count, const TradeItemRecord* records) {
   g_session.ClearTradeItems();
 
-  for (int i = 0; i < *static_cast<const volatile int*>(&count); ++i) {
+  for (int i = 0; i < count; ++i) {
     const TradeItemRecord& record = records[i];
     ITEM_INFO item;
     item.SetItemId(record.itemId);
@@ -4856,7 +4854,6 @@ void CGameMode::Zc_Spirits2(const unsigned char* data) {
 // OFFSET: 0x00D7A920
 // FUNCTION: fn_22192
 void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
-  volatile std::int16_t& countRef = count;
   if (!aid) {
     return;
   }
@@ -4873,7 +4870,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_DRAGON_KNIGHT_CHICKEN:
     break;
   case JT_ABYSS_CHASER:
-    if (0 == countRef) {
+    if (0 == count) {
       g_effectMgr->Retire(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT);
       return;
     }
@@ -4881,13 +4878,13 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_GUNSLINGER:
   case JT_GUNSLINGER_B:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI3, 0, 0, 0, 0, 0);
-    if (countRef == 0) {
+    if (count == 0) {
       return;
     }
     break;
   case JT_MONK_B:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI2, 0, 0, 0, 0, 0);
-    if (countRef == 0) {
+    if (count == 0) {
       return;
     }
     break;
@@ -4895,13 +4892,13 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_REBELLION_B:
   case JT_NIGHT_WATCH:
     g_effectMgr->Retire(actor->render.accountId, EF_RL_B_TRAP);
-    if (countRef == 0) {
+    if (count == 0) {
       return;
     }
     break;
   default:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI, 0, 0, 0, 0, 0);
-    if (countRef == 0) {
+    if (count == 0) {
       return;
     }
     break;
@@ -4936,7 +4933,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     if (!coins) {
       return;
     }
-    static_cast<CRichsCoinEffect*>(coins)->coinCount = countRef;
+    static_cast<CRichsCoinEffect*>(coins)->coinCount = count;
     coins->Open();
     return;
   }
@@ -4949,7 +4946,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
       return;
     }
     const int current = static_cast<int>(weapons->emitters.size());
-    const int wanted = countRef;
+    const int wanted = count;
     if (current < wanted) {
       int remaining = wanted - current;
       do {
@@ -4968,7 +4965,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     if (!abyss) {
       abyss = g_effectMgr->Spawn(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     }
-    const std::int16_t level = countRef;
+    const std::int16_t level = count;
     if (abyss) {
       static_cast<CFromTheAbyssEffect*>(abyss)->SetLevel(level);
     }
@@ -4988,7 +4985,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     case EF_CHOOKGI:
     case EF_CHOOKGI2:
     case EF_CHOOKGI3: {
-      vector3d value{static_cast<float>(countRef), 0.0f, 0.0f};
+      vector3d value{static_cast<float>(count), 0.0f, 0.0f};
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&value), 0, 0, 0, 0);
       break;
     }
@@ -13414,8 +13411,7 @@ static_assert(sizeof(MirrorSkillSpawnData) == 0x1C);
 // OFFSET: 0x00D60D70
 // FUNCTION: fn_21975
 void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y) {
-  volatile std::uint32_t& ownerRef = owner;
-  if (ownerRef == g_session.m_aid) {
+  if (owner == g_session.m_aid) {
     CGameActor* actor = this->scene->GetGameActorByAID(aid);
     if (!actor) {
       ActorStandEntry entry;
@@ -13458,7 +13454,7 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
   }
 
   MirrorSkillSpawnData data;
-  data.owner = ownerRef;
+  data.owner = owner;
   data.aid = aid;
   data.type = UNT_SHINKIROU;
   data.x = x;
