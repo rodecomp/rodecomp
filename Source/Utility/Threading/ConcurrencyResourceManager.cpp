@@ -362,16 +362,57 @@ void sub_E97C60(Rc4State* key, unsigned int length, const unsigned char* input, 
   unsigned int x = key->x;
   unsigned int y = key->y;
 
-  for (unsigned int blocks = length >> 3; blocks != 0; --blocks) {
-    for (int index = 0; index < 8; ++index) {
-      output[index] = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[index]);
+  unsigned int blocks = length >> 3;
+  if (blocks != 0) {
+    for (;;) {
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[0]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[1]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[2]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[3]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[4]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[5]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[6]);
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[7]);
+      input += 8;
+      if (--blocks == 0) {
+        break;
+      }
     }
-    input += 8;
-    output += 8;
   }
 
-  for (unsigned int remaining = length & 7; remaining != 0; --remaining) {
-    *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ *input++);
+  length &= 7;
+  if (length != 0) {
+    for (;;) {
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[0]);
+      if (--length == 0) {
+        break;
+      }
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[1]);
+      if (--length == 0) {
+        break;
+      }
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[2]);
+      if (--length == 0) {
+        break;
+      }
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[3]);
+      if (--length == 0) {
+        break;
+      }
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[4]);
+      if (--length == 0) {
+        break;
+      }
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[5]);
+      if (--length == 0) {
+        break;
+      }
+      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[6]);
+      if (--length == 0) {
+        break;
+      }
+      input += 7;
+    }
   }
 
   key->y = y;
