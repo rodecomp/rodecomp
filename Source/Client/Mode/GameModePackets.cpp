@@ -26719,21 +26719,17 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_NOTIFY_MAPPROPERTY: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MAPPROPERTY*>(g_gameModePacketBuffer);
       g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
-      switch (packet->property) {
-      case MAPPROPERTY_FREEPVPZONE:
-      case MAPPROPERTY_PVPSERVERZONE:
+      if (packet->property == MAPPROPERTY_FREEPVPZONE) {
         this->scene->isPKZone = 1;
-        break;
-      case MAPPROPERTY_EVENTPVPZONE:
+      } else if (packet->property == MAPPROPERTY_EVENTPVPZONE) {
         this->scene->isEventPVPMode = 1;
-        break;
-      case MAPPROPERTY_AGITZONE:
+      } else if (packet->property == MAPPROPERTY_PKSERVERZONE) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PKZONE)), 0x9B9BFF, 0, 0, 0);
+      } else if (packet->property == MAPPROPERTY_PVPSERVERZONE) {
+        this->scene->isPKZone = 1;
+      } else if (packet->property == MAPPROPERTY_AGITZONE) {
         this->scene->isSiegeMode = 1;
         g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
-        break;
-      case MAPPROPERTY_PKSERVERZONE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PKZONE)), 0x9B9BFF, 0, 0, 0);
-        break;
       }
       if (g_session.GetMapProperty0F()) {
         g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
