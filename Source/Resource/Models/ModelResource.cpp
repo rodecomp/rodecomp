@@ -56,7 +56,7 @@ struct ModelFaceRecordV1 {
 };
 
 struct ModelFaceRecord : ModelFaceRecordV1 {
-  /* 0014 */ std::uint32_t smoothGroup;
+  /* 0014 */ int smoothGroup;
 };
 
 struct ModelVolumeRecordV1 {

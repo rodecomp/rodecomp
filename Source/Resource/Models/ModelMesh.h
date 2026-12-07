@@ -26,7 +26,7 @@ struct ModelFace {
   /* 000C */ std::uint16_t texture;
   /* 000E */ std::uint16_t padding_000E;
   /* 0010 */ std::uint32_t twoSided;
-  /* 0014 */ std::vector<std::uint32_t> smoothing;
+  /* 0014 */ std::vector<int> smoothing;
 };
 
 // INLINED
