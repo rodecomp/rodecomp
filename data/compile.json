@@ -478,6 +478,7 @@
   "Source/Contents/Camera/CameraQueries.cpp": 3,
   "Source/Contents/Camera/CameraShake.cpp": 3,
   "Source/Contents/Camera/CameraSmoothing.cpp": 3,
+  "Source/Contents/CashEmotion/CashEmotionActions.cpp": 4,
   "Source/Contents/CashEmotion/CashEmotionMgr.cpp": 4,
   "Source/Contents/Clan/ClanInfo.cpp": 4,
   "Source/Contents/ClientState.cpp": 4,
