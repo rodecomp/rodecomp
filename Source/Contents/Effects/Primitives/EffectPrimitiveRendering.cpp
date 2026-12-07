@@ -4416,8 +4416,8 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
                          mode == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || mode == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW ? 40.0f : 30.0f;
       vec1.y -= lift;
       vec2.y -= lift;
-      vec4.y -= lift;
       vec3.y -= lift;
+      vec4.y -= lift;
 
       const int alpha = static_cast<int>(this->state.slots[ec].height[i]);
       if (alpha > 0) {
@@ -7929,9 +7929,9 @@ void CEffectPrim::Render2DPrimitive() {
   this->state.triangles[0].vertices[1].u = 0.0f;
   this->state.triangles[0].vertices[1].v = 0.0f;
 
+  this->state.triangles[0].vertices[2].z = 0.000001f;
   this->state.triangles[0].vertices[2].x = (p3_y + this->render.position.x) - 0.5f;
   this->state.triangles[0].vertices[2].y = (this->render.position.y + p3_x) - 0.5f;
-  this->state.triangles[0].vertices[2].z = 0.000001f;
   this->state.triangles[0].vertices[2].rhw = 0.999999f;
   this->state.triangles[0].vertices[2].diffuse = this->state.argb;
   this->state.triangles[0].vertices[2].u = 1.0f;
