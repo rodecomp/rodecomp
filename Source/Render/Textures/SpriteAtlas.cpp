@@ -2,7 +2,6 @@
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Render/RenderSystemBase.h"
 #include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/SpriteAtlasDtorTypes.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
@@ -51,35 +50,6 @@ namespace {
     return 4;
   }
 }
-
-struct SpriteAtlasLookupDtor {
-  /* 0000 */ std::unordered_map<SpriteAtlasKeyDtor, SpriteAtlasRecord*, SpriteAtlasHashDtor> m_lookup;
-
-  ~SpriteAtlasLookupDtor();
-};
-
-// OFFSET: 0x00561CD0
-// FUNCTION: fn_47690
-SpriteAtlasLookupDtor::~SpriteAtlasLookupDtor() {
-}
-
-struct AtlasKey {
-  /* 0000 */ const SpriteRleImage* image;
-  /* 0004 */ const std::uint32_t* palette;
-  bool operator==(const AtlasKey&) const = default;
-};
-
-struct AtlasPages {
-  /* 0000 */ std::forward_list<SpriteAtlasPage> pages[25];
-  ~AtlasPages();
-};
-
-struct AtlasList {
-  union {
-    /* 0000 */ std::list<std::pair<const AtlasKey, SpriteAtlasRecord*>> entries;
-  };
-  ~AtlasList();
-};
 
 // OFFSET: 0x0056F280
 // FUNCTION: fn_02403
@@ -306,13 +276,12 @@ void SpriteAtlas::ClearExpired() {
   }
 }
 
+struct AtlasPages {
+  /* 0000 */ std::forward_list<SpriteAtlasPage> pages[25];
+  ~AtlasPages();
+};
+
 // OFFSET: 0x00561850
 // FUNCTION: fn_47689
 AtlasPages::~AtlasPages() {
-}
-
-// OFFSET: 0x00561C60
-// FUNCTION: fn_47691
-AtlasList::~AtlasList() {
-  this->entries.~list();
 }
