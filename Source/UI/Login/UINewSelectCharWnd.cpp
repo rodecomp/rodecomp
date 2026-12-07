@@ -419,12 +419,13 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
       continue;
     }
 
-    const int column = this->m_page != 0 ? index % (this->m_page * this->m_slotsPerPage) : index;
+    int column = index;
+    if (this->m_page != 0) {
+      column = index % (this->m_page * this->m_slotsPerPage);
+    }
     UIStaticText* name = new UIStaticText();
     name->SetSize(100, 0x14);
-    const int x = (column % 5) * 0x9D;
-    const int y = (column / 5) * 0xC3;
-    name->Move(x + 0x58, y + 0x15);
+    name->Move((column % 5) * 0x9D + 0x58, (column / 5) * 0xC3 + 0x15);
     name->SetFont(0, 0xB, 1, 0);
     name->SetColor(0x37, 0x41, 0x77);
     this->AddChild(name);
@@ -433,7 +434,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     const CharacterInfo* character = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
     if (character != nullptr) {
       name->SetTextFitted(character->name);
-      name->Move(x + 0x58 - this->TextWidth(name->GetText().c_str(), 0, 0, 0xC, 0, 0) / 2, y + 0xBD);
+      name->Move((column % 5) * 0x9D + 0x58 - this->TextWidth(name->GetText().c_str(), 0, 0, 0xC, 0, 0) / 2, (column / 5) * 0xC3 + 0xBD);
     }
   }
 
