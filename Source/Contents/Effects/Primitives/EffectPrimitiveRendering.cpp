@@ -1373,18 +1373,19 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   this->state.triangles[*rpCnt].destinationBlend = destBlend;
   g_renderer->Project(&vec1.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[0] = vertex;
+  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].vertices[0].diffuse = color;
   this->state.triangles[*rpCnt].vertices[0].u = 1.0f;
   this->state.triangles[*rpCnt].vertices[0].v = top;
-  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec2.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[1] = vertex;
+  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].vertices[1].diffuse = color;
   this->state.triangles[*rpCnt].vertices[1].u = 1.0f;
   this->state.triangles[*rpCnt].vertices[1].v = bottom;
-  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec3.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[2] = vertex;
+  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].vertices[2].diffuse = color;
   this->state.triangles[*rpCnt].vertices[2].u = 0.0f;
   this->state.triangles[*rpCnt].vertices[2].v = bottom;
@@ -1395,21 +1396,20 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     ++*rpCnt;
   }
 
-  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].sourceBlend = 5;
   this->state.triangles[*rpCnt].destinationBlend = destBlend;
   g_renderer->Project(&vec4.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[0] = vertex;
+  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].vertices[0].diffuse = color;
   this->state.triangles[*rpCnt].vertices[0].u = 0.0f;
   this->state.triangles[*rpCnt].vertices[0].v = top;
-  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec3.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[1] = vertex;
+  vertex = RenderTriangleVertex{};
   this->state.triangles[*rpCnt].vertices[1].diffuse = color;
   this->state.triangles[*rpCnt].vertices[1].u = 0.0f;
   this->state.triangles[*rpCnt].vertices[1].v = bottom;
-  vertex = RenderTriangleVertex{};
   g_renderer->Project(&vec1.x, wtm.values, vertex);
   this->state.triangles[*rpCnt].vertices[2] = vertex;
   this->state.triangles[*rpCnt].vertices[2].diffuse = color;
@@ -2747,9 +2747,7 @@ void CEffectPrim::RenderFloorSquare(matrix& wtm) {
     const vector3d& center = slot.vecBNow;
     const float y = center.y + 0.0f;
     int angle = slot.rotStart + 45;
-    if (angle >= 360) {
-      angle -= 360;
-    }
+    angle += angle < 360 ? 0 : -360;
 
     for (int index = 0; index < 4; ++index) {
       corners[index] = {dist * g_cosTable[angle] + center.x, y, dist * g_sinTable[angle] + center.z};
