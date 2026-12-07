@@ -170,8 +170,6 @@ void CNavigationManager::BuildGridLabels() {
 // OFFSET: 0x00B97200
 // FUNCTION: fn_19598
 int CNavigationManager::RequestRoute(int cellX, int cellY) {
-  volatile int requestedX = cellX;
-  volatile int requestedY = cellY;
   this->selectedNode = -1;
   CNaviInfo* info = this->FindObject(g_session.m_navigationPlayerMap);
   if (info == nullptr) {
@@ -184,8 +182,8 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
 
   CNaviInfo* target = nullptr;
   const int type = this->savedTarget.type;
-  volatile int destX = cellX;
-  volatile int destY = cellY;
+  int destX = cellX;
+  int destY = cellY;
   if (type == NAVIGATION_TARGET_MOB) {
     if (info == static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo()) {
       return NAVIGATION_RESULT_MOB_TARGET_MAP;
@@ -199,7 +197,7 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
     return NAVIGATION_RESULT_NOT_SAME_MAP;
   }
   if (type == NAVIGATION_TARGET_CELL) {
-    if (requestedX < 0 || requestedY < 0) {
+    if (cellX < 0 || cellY < 0) {
       return NAVIGATION_RESULT_FAIL_TARGET;
     }
     target = static_cast<CNaviInfo*>(this->savedTarget.object);
@@ -221,11 +219,10 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   if (mode != nullptr) {
     mode->PlayerCell(&startX, &startY);
     this->UpdateGround();
-    const int destinationX = destX;
-    if (!this->BuildRoute(startX, startY, destinationX, destY, false)) {
+    if (!this->BuildRoute(startX, startY, destX, destY, false)) {
       return NAVIGATION_RESULT_NOT_SAME_MAP;
     }
-    this->data.SetDestination(target, destinationX, destY);
+    this->data.SetDestination(target, destX, destY);
     this->drawRoute = true;
     this->routeFlag = true;
     this->drawDestination = true;

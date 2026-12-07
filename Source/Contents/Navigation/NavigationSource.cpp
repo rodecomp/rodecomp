@@ -756,7 +756,7 @@ void CNaviInfo::SearchMap(const std::vector<std::string>& keywords, std::vector<
 // FUNCTION: fn_19566
 CNavi_Link* CNavigationManager::ReadObject(const char* record) {
   const NaviObjectRecord* header = reinterpret_cast<const NaviObjectRecord*>(record);
-  volatile int type = header->type;
+  const int type = header->type;
   if (static_cast<unsigned int>(type - NAVIGATION_OBJECT_LINK_RECORD_MIN) > 100) {
     return nullptr;
   }

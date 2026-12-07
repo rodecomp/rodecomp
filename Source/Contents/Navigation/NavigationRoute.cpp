@@ -1679,8 +1679,8 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
   std::vector<NaviLink>& endLinks = this->data.endLinks;
   endLinks.clear();
   const int type = this->savedTarget.type;
-  volatile int x = -1;
-  volatile int y = -1;
+  int x = -1;
+  int y = -1;
   CNaviInfo* info;
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
