@@ -816,6 +816,7 @@
   "Source/Contents/World/WorldSpatialTree.cpp": 3,
   "Source/Contents/World/WorldTerrainPicking.cpp": 4,
   "Source/Contents/World/WorldViewData.cpp": 4,
+  "Source/Contents/World/WorldViewMgr.cpp": 3,
   "Source/Contents/World/WorldViewSpatial.cpp": 3,
   "Source/File/CommonObject.cpp": 1,
   "Source/File/DirectoryRemoval.cpp": 1,
