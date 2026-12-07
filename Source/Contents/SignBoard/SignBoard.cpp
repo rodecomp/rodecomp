@@ -78,7 +78,7 @@ void CSignBoardMgr::Initialize() {
     LowercaseText(mapName);
     if (entryMap == mapName) {
       switch (it->type) {
-      case SIGNBOARD_BITMAP: {
+      case SIGNBOARD_TEXT: {
         C3DCooRendering* object = new C3DCooRendering();
         object->type = it->type;
         object->Create();
@@ -88,6 +88,7 @@ void CSignBoardMgr::Initialize() {
         }
         image += it->image;
         object->SetWindowImage(image);
+        object->SetBoard(std::string(it->text), std::string(it->color));
 
         vector3d position = {0.0f, 0.0f, 0.0f};
         g_modeMgr.GetGameMode()->CellCenter(it->column, it->row, position.x, position.z);
@@ -112,7 +113,7 @@ void CSignBoardMgr::Initialize() {
         g_modeMgr.GetGameMode()->scene->objects.push_back(icon);
         break;
       }
-      case SIGNBOARD_TEXT: {
+      case SIGNBOARD_BITMAP: {
         C3DCooRendering* object = new C3DCooRendering();
         object->type = it->type;
         object->Create();
@@ -122,7 +123,6 @@ void CSignBoardMgr::Initialize() {
         }
         image += it->image;
         object->SetWindowImage(image);
-        object->SetBoard(std::string(it->text), std::string(it->color));
 
         vector3d position = {0.0f, 0.0f, 0.0f};
         g_modeMgr.GetGameMode()->CellCenter(it->column, it->row, position.x, position.z);
