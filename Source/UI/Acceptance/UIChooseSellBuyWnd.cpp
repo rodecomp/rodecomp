@@ -3313,30 +3313,6 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         g_windowMgr.EnsureWindow(WID_MERCHANTITEMWND);
       }
       break;
-    case ID_APPLY: {
-      if (this->m_hoverSlot >= 0) {
-        g_session.m_damageSkinIndex = this->m_hoverSlot;
-      }
-      g_session.m_damageSkinMode = this->damageSkinMode;
-      const char* resourceName = nullptr;
-      const char* damageSpriteName = nullptr;
-      const char* damageSkinAuxiliaryName = nullptr;
-      g_session.m_hotkeyScript->Call("GetDamageResourceName", "d>sss", this->m_hoverSlot, &resourceName, &damageSpriteName, &damageSkinAuxiliaryName);
-      g_session.m_damageResourceName = resourceName;
-      g_session.damageSpriteName = damageSpriteName;
-      g_session.damageSkinAuxiliaryName = damageSkinAuxiliaryName;
-      int millionUnit = 0;
-      g_session.m_hotkeyScript->Call("GetDamageMillionUnit", "d>d", this->m_hoverSlot, &millionUnit);
-      g_session.m_damageMillionUnit = millionUnit;
-      break;
-    }
-    case ID_TITLE_LIST: {
-      ChangeTitlePacket packet;
-      packet.packetType = ID_CZ_REQ_CHANGE_TITLE;
-      packet.titleId = b;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      break;
-    }
     case ID_SWAP_EQUIPMENT: {
       const int height = this->contentOffset + 167;
       this->Resize(this->geometry.width, height + 158);
@@ -3363,6 +3339,30 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       swap->Move(-1000, -1000);
       this->swapWindow->geometry.state = 0;
       this->Resize(this->geometry.width, height);
+      break;
+    }
+    case ID_APPLY: {
+      if (this->m_hoverSlot >= 0) {
+        g_session.m_damageSkinIndex = this->m_hoverSlot;
+      }
+      g_session.m_damageSkinMode = this->damageSkinMode;
+      const char* resourceName = nullptr;
+      const char* damageSpriteName = nullptr;
+      const char* damageSkinAuxiliaryName = nullptr;
+      g_session.m_hotkeyScript->Call("GetDamageResourceName", "d>sss", this->m_hoverSlot, &resourceName, &damageSpriteName, &damageSkinAuxiliaryName);
+      g_session.m_damageResourceName = resourceName;
+      g_session.damageSpriteName = damageSpriteName;
+      g_session.damageSkinAuxiliaryName = damageSkinAuxiliaryName;
+      int millionUnit = 0;
+      g_session.m_hotkeyScript->Call("GetDamageMillionUnit", "d>d", this->m_hoverSlot, &millionUnit);
+      g_session.m_damageMillionUnit = millionUnit;
+      break;
+    }
+    case ID_TITLE_LIST: {
+      ChangeTitlePacket packet;
+      packet.packetType = ID_CZ_REQ_CHANGE_TITLE;
+      packet.titleId = b;
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       break;
     }
     case ID_TAKEOFF_ALL: {
