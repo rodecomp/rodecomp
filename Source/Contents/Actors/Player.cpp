@@ -4255,13 +4255,13 @@ void CGrannyPc::RenderModel(
   const float lightY = scale * direction.y;
   const float lightZ = scale * direction.z;
 
-  float bounds[5];
+  RenderBounds bounds;
   auto& viewport = g_renderer->viewport;
-  bounds[0] = static_cast<float>(viewport.width);
-  bounds[1] = static_cast<float>(viewport.height);
-  bounds[2] = 0.0f;
-  bounds[3] = 0.0f;
-  bounds[4] = reciprocalDepth;
+  bounds.left = static_cast<float>(viewport.width);
+  bounds.top = static_cast<float>(viewport.height);
+  bounds.right = 0.0f;
+  bounds.bottom = 0.0f;
+  bounds.offset = reciprocalDepth;
 
   for (int mesh = 0; mesh < model->instance->meshCount; ++mesh) {
     if (layer == 0) {
@@ -4338,8 +4338,8 @@ void CGrannyPc::RenderModel(
 
   if (model == this->model) {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    if (this->model->ProjectBounds(bounds, view, rotation, &mode->camera->frame.eye.x)) {
-      this->SetRenderInfo(bounds, screenX, screenY);
+    if (this->model->ProjectBounds(&bounds.left, view, rotation, &mode->camera->frame.eye.x)) {
+      this->SetRenderInfo(&bounds.left, screenX, screenY);
     } else {
       this->SetTlvert(screenX, screenY);
     }
