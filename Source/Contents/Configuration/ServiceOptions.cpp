@@ -1478,8 +1478,8 @@ void CSession::LoadOptionInfo() {
   }
 
   g_viewportWidth = g_configuredScreenWidth;
-  g_viewportHeight = g_configuredScreenHeight;
   g_configuredBitsPerPixel = this->GetOptionInteger("BITPERPIXEL", 16);
+  g_viewportHeight = g_configuredScreenHeight;
 
   OSVERSIONINFOA version = {};
   version.dwOSVersionInfoSize = sizeof(version);
