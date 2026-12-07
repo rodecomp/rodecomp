@@ -171,7 +171,7 @@ static __forceinline int ClassifyViewPlanes(const OrientedBounds& bounds, const 
     const float third = Absolute(((bounds.axes[2][0] * x + bounds.axes[2][1] * y) + bounds.axes[2][2] * z) * bounds.halfSize[2]);
     const float radius = (second + first) + third;
     const float distance =
-      ((bounds.center[0] * x + bounds.center[1] * y) + bounds.center[2] * z) + planes.planes[plane][3];
+      ((bounds.center[0] * normal.x + bounds.center[1] * normal.y) + bounds.center[2] * normal.z) + planes.planes[plane][3];
 
     if (!(distance > radius)) {
       const float negative = -radius;
