@@ -261,11 +261,11 @@ HRESULT DeviceOwnerDX7::CreateSurfaces(const DDSURFACEDESC2* mode, DWORD flags) 
 
   SurfaceDescription(&this->primaryDescription, DDSD_CAPS, 0);
   this->primary->GetSurfaceDesc(&this->primaryDescription);
-  this->redMask = this->primaryDescription.ddpfPixelFormat.dwRBitMask;
-  this->bitDepth = this->primaryDescription.ddpfPixelFormat.dwRGBBitCount;
+  const DWORD alphaBits = this->primaryDescription.ddpfPixelFormat.dwRGBAlphaBitMask;
   const DWORD greenBits = this->primaryDescription.ddpfPixelFormat.dwGBitMask;
   const DWORD blueBits = this->primaryDescription.ddpfPixelFormat.dwBBitMask;
-  const DWORD alphaBits = this->primaryDescription.ddpfPixelFormat.dwRGBAlphaBitMask;
+  this->bitDepth = this->primaryDescription.ddpfPixelFormat.dwRGBBitCount;
+  this->redMask = this->primaryDescription.ddpfPixelFormat.dwRBitMask;
   this->red = {0, 8};
   this->green = {0, 8};
   this->blue = {0, 8};
