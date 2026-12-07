@@ -9775,7 +9775,8 @@ void CGameMode::Update() {
             int y = actor->destCellY;
             int cellX = x;
             int cellY = y;
-            if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
+            if (g_windowMgr.chatRoomWnd == nullptr) {
+             if (this->scene->player->render.state != ST_SIT) {
               bool reachable = true;
               if (!this->IsValidCell(x, y)) {
                 reachable = this->GetClosestValidCell(&cellX, &cellY);
@@ -9790,6 +9791,9 @@ void CGameMode::Update() {
                 }
                 this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, x, y, 0, 0, 0, 0);
               }
+             } else {
+              this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, x, y, 0, 0, 0, 0);
+             }
             } else {
               this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, x, y, 0, 0, 0, 0);
             }
