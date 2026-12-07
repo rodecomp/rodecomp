@@ -1033,8 +1033,14 @@ void UIMonsterDisplayWnd::Paint() {
       texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
     }
 
-    const int x = std::max(0, left + cell.x + offsetX);
-    const int y = std::max(0, cell.y + offsetY + top);
+    int x = cell.x + offsetX + left;
+    if (x < 0) {
+      x = 0;
+    }
+    int y = cell.y + offsetY + top;
+    if (y < 0) {
+      y = 0;
+    }
     const int drawHeight = y + image->height <= 125 ? image->height : 125 - y;
     const int drawWidth = x + image->width <= 75 ? image->width : 75 - x;
     this->geometry.surface->DrawSurface(
