@@ -12,3 +12,4 @@ template std::list<std::pair<const SpriteAtlas::Key, SpriteAtlasRecord*>>::~list
 // OFFSET: 0x00561CD0
 // FUNCTION: fn_47690
 template std::unordered_map<SpriteAtlas::Key, SpriteAtlasRecord*, SpriteAtlas::Hash>::~unordered_map();
+template __declspec(noinline) std::vector<RenderVertexPool::Vertex>::~vector();
