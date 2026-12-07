@@ -1539,18 +1539,19 @@ bool UIEditCtrl3::ExtractItemLink(std::string& text, std::string& link, int& pos
     close = text.find(g_itemLinkClose);
     if (open != std::string::npos) {
       do {
+        const std::size_t openLength = g_itemLinkOpen.size();
         position += open;
-        text = text.substr(open + g_itemLinkOpen.size());
+        text = text.substr(open + openLength);
         open = text.find(g_itemLinkOpen);
         close = text.find(g_itemLinkClose);
         if (open != std::string::npos) {
-          position += g_itemLinkOpen.size();
+          position += openLength;
         }
       } while (open != std::string::npos);
 
       link = text;
       text = source;
-      std::string name(g_itemLinkClose.c_str(), 0);
+      std::string name("");
       if (!this->LinkDisplayName(link, name)) {
         position += link.size() + g_itemLinkClose.size() + g_itemLinkOpen.size();
         text = text.substr(position);
