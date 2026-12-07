@@ -537,8 +537,9 @@ void CSession::RefreshTrackedAchievement(int id) {
   }
 
   const SessionRecord6144 progress = [](int key) -> SessionRecord6144 {
+    const auto end = g_session.achievements.end();
     const auto foundRecord = g_session.achievements.find(key);
-    if (foundRecord != g_session.achievements.end()) {
+    if (foundRecord != end) {
       return foundRecord->second;
     }
 
