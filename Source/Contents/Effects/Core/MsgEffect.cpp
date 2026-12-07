@@ -1799,8 +1799,8 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
 
     case AM_SETPOS: {
-      this->render.visible = 1;
       this->render.motionStartTime = timeGetTime();
+      this->render.visible = 1;
       if (c != 0) {
         const std::string* names = reinterpret_cast<const std::string*>(static_cast<std::intptr_t>(c));
         this->SetSpriteName(names[0].c_str());
@@ -1836,6 +1836,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           break;
 
         case MET_MISS:
+          this->m_scale = 5.0f;
           this->render.position = *position;
           this->m_baseX = this->render.position.x;
           this->render.position.y -= 12.0f;
@@ -1843,7 +1844,6 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
           this->render.curMotion = 0;
           this->render.scale = 5.0f;
-          this->m_scale = 5.0f;
           break;
 
         case MET_CRITICAL_EFFECT:
