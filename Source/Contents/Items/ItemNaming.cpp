@@ -286,15 +286,15 @@ int ITEM_INFO::Slots(char* output, int& capacity, unsigned char consume) const {
   }
 
   const int bytes = StringFormat(output, capacity, _TRUNCATE, " [%d]", slots);
-  if (bytes <= 0) {
-    return 0;
+  if (bytes > 0) {
+    if (consume) {
+      capacity -= bytes;
+    }
+
+    return bytes;
   }
 
-  if (consume) {
-    capacity -= bytes;
-  }
-
-  return bytes;
+  return 0;
 }
 
 namespace {
