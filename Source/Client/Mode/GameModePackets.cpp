@@ -18369,7 +18369,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     effectLevel = skillId != MG_SRECOVERY ? 10 : level;
   }
 
-  switch (skillId) {
+  switch (skill) {
   case PR_GLORIA:
     if (source != nullptr) {
       source->LaunchEffect(EF_GLORIA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
