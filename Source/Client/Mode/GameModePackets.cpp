@@ -4985,7 +4985,8 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     case EF_CHOOKGI:
     case EF_CHOOKGI2:
     case EF_CHOOKGI3: {
-      vector3d value{static_cast<float>(count), 0.0f, 0.0f};
+      const std::int16_t& spirits = count;
+      vector3d value{static_cast<float>(spirits), 0.0f, 0.0f};
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&value), 0, 0, 0, 0);
       break;
     }
