@@ -411,6 +411,7 @@
   "Source/Client/Mode/EntityInit.cpp": 4,
   "Source/Client/Mode/GameMode.cpp": 0,
   "Source/Client/Mode/GameModeActorEffects.cpp": 0,
+  "Source/Client/Mode/GameModeActorPick.cpp": 0,
   "Source/Client/Mode/GameModeEquipWindow.cpp": 0,
   "Source/Client/Mode/GameModeHandlers.cpp": 0,
   "Source/Client/Mode/GameModeItemLists.cpp": 0,

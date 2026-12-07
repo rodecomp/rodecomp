@@ -1118,6 +1118,7 @@ extern char g_pendingWhisperCount;
 extern unsigned char g_gameModePacketBuffer[0x10000];
 extern std::string g_gameModeNamelessTag;
 extern std::uint32_t g_gameTickInterval;
+extern int g_hoverActorGid;
 int CountItemRandomOptions(const ItemOptionRecord* entries);
 void TraceSelection(int selection);
 void TraceSelectionRange(int first, int last);
