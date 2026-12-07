@@ -1526,8 +1526,7 @@ __declspec(noinline) int CSession::IsDifferentName(const char* name, const char*
   if (firstLength >= secondLength + 2 && firstLength <= secondLength + 4) {
     short matched = 0;
     for (short index = 0; index < length; ++index) {
-      volatile short indexCopy = index;
-      CountSameNameChar(first + 2, indexCopy, second, indexCopy, matched);
+      CountSameNameChar(first + 2, index, second, index, matched);
     }
 
     if (matched == length) {
@@ -1538,8 +1537,7 @@ __declspec(noinline) int CSession::IsDifferentName(const char* name, const char*
   if (firstLength >= secondLength + 1 && firstLength <= secondLength + 4) {
     short matched = 0;
     for (short index = 0; index < length; ++index) {
-      volatile short indexCopy = index;
-      CountSameNameChar(first + 1, indexCopy, second, indexCopy, matched);
+      CountSameNameChar(first + 1, index, second, index, matched);
     }
 
     if (matched == length) {
@@ -1564,10 +1562,9 @@ __declspec(noinline) int CSession::IsDifferentName(const char* name, const char*
   char skip = 1;
   short position = 0;
   for (unsigned short index = 0; static_cast<short>(index) < length; ++index) {
-    volatile int indexCopy = index;
-    CountSameNameChar(first, indexCopy, second, position, matched);
+    CountSameNameChar(first, index, second, position, matched);
 
-    if (matched != indexCopy + 1 && skip == 1) {
+    if (matched != index + 1 && skip == 1) {
       skip = 2;
       --position;
     }
