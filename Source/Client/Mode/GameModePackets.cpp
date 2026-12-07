@@ -14334,13 +14334,14 @@ void CGameMode::ReceiveActorMoveEntry(const unsigned char* data) {
 // FUNCTION: fn_21983
 void CGameMode::ReceiveActorMoveEntryBody(const unsigned char* data) {
   const ActorMoveEntryBodyPacket* packet = reinterpret_cast<const ActorMoveEntryBodyPacket*>(data);
+  const short body = packet->body;
   const char* nameBegin = reinterpret_cast<const char*>(packet + 1);
   const std::string name(nameBegin, reinterpret_cast<const char*>(packet) + packet->packetLength);
   this->SpawnMovingActor(
     packet->objectType, packet->aid, packet->gid, packet->speed, packet->bodyState, packet->healthState, packet->effectState, packet->job, packet->head,
     packet->weapon, packet->accessory, packet->moveStartTime, packet->accessory2, packet->accessory3, packet->headPalette,
     packet->bodyPalette, packet->headDir, packet->robe, packet->guildId, packet->guildVersion, packet->honor, packet->virtue, packet->pkMode, packet->sex,
-    packet->moveData, packet->xSize, packet->ySize, packet->level, packet->font, packet->maxHp, packet->hp, packet->isBoss, name, packet->body
+    packet->moveData, packet->xSize, packet->ySize, packet->level, packet->font, packet->maxHp, packet->hp, packet->isBoss, name, body
   );
 }
 
