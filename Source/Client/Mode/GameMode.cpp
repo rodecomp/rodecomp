@@ -9823,7 +9823,7 @@ void CGameMode::Update() {
       this->SendSyncRequest(false);
       if (timeGetTime() > g_spriteAtlasClearTick) {
         g_spriteAtlasClearTick = timeGetTime() + 15000;
-        g_renderer->atlas.ClearExpired(g_resourceReuseDelay);
+        g_renderer->atlas.ClearExpired();
       }
     }
 
@@ -9877,7 +9877,7 @@ void CGameMode::Update() {
     this->DrawMiniMapNumber();
     this->DrawFadeIn();
     if (g_renderer->Draw()) {
-      g_renderer->DrawOverlays(*GetRenderSystemHolder()->system);
+      g_renderer->DrawOverlays();
     }
     g_renderer->Present(1);
   }

@@ -62,7 +62,6 @@ public:
   void DrawBattleFieldIcon();
   void DrawHourlyBanner();
   void DrawOverlays();
-  void DrawOverlays(CRenderSystemBase& system);
   __declspec(noinline) void ClearFrame();
   void ReserveQueues(unsigned count);
   void ClearQueues();
