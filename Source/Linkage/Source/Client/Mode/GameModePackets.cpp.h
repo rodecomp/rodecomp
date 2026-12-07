@@ -183,3 +183,7 @@ template __declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::lis
 template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;
 template __declspec(noinline) void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
 template __forceinline bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
+// OFFSET: 0x00D01A90
+template __declspec(noinline) std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Emplace_reallocate<const SkillListEntry&>(const pointer, const SkillListEntry&);
+// OFFSET: 0x00D05150
+template std::vector<SkillListEntry>::~vector() noexcept;

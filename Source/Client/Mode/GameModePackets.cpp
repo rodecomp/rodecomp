@@ -21682,21 +21682,6 @@ struct ItemSlotOptions {
 };
 #pragma pack(pop)
 
-struct ChatRoomMemberUpdateInfo {
-  /* 0000 */ std::string title;
-  /* 0018 */ std::string padding_0018;
-  /* 0030 */ int type;
-  /* 0034 */ int memberCount;
-  /* 0038 */ int memberLimit;
-  /* 003C */ int id;
-};
-
-#if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(ChatRoomMemberUpdateInfo) == 0x40);
-static_assert(offsetof(ChatRoomMemberUpdateInfo, padding_0018) == 0x18);
-static_assert(offsetof(ChatRoomMemberUpdateInfo, type) == 0x30);
-#endif
-
 namespace {
 #pragma pack(push, 1)
 struct PACKET_ZC_ACCEPT_ENTER {
@@ -24801,8 +24786,7 @@ void CGameMode::ProcessIncomingPackets() {
       name[24] = '\0';
       g_session.DecodePlayerName();
       UIChatRoomWnd *window = static_cast<UIChatRoomWnd *>(g_windowMgr.EnsureWindow(WID_CHATROOMWND));
-      ChatRoomMemberUpdateInfo info{window->info.title, window->info.password, window->info.type, window->info.memberCount,
-                             window->info.memberLimit, window->info.id};
+      ChatRoomTitleInfo info = window->info;
       info.memberCount = packet->count;
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&info), 0, 0, 0);
       window->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(name), CHAT_ROOM_ROLE_MEMBER, 0, 0);
@@ -24823,8 +24807,7 @@ void CGameMode::ProcessIncomingPackets() {
       }
 
       UIChatRoomWnd *window = static_cast<UIChatRoomWnd *>(g_windowMgr.EnsureWindow(WID_CHATROOMWND));
-      ChatRoomMemberUpdateInfo info{window->info.title, window->info.password, window->info.type, window->info.memberCount,
-                             window->info.memberLimit, window->info.id};
+      ChatRoomTitleInfo info = window->info;
       info.memberCount = packet->count;
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&info), 0, 0, 0);
       window->SendMsg(nullptr, UM_MEMBER_EXIT, reinterpret_cast<std::intptr_t>(name), 0, 0, 0);
