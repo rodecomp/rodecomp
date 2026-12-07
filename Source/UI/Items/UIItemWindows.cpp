@@ -1037,9 +1037,11 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         std::string confirm;
         const int price = g_session.GetPurchaseItemTotalPrice();
         if (amount > 0) {
-          confirm = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM2_2019), price - amount, amount);
+          const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM2_2019), price - amount, amount);
+          confirm = text;
         } else {
-          confirm = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM1_2019), price);
+          const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM1_2019), price);
+          confirm = text;
         }
 
         if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
