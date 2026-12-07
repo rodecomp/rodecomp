@@ -2493,11 +2493,10 @@ void CGameMode::ReceiveChangeZoneServerWithHost(const unsigned char* packet) {
 // OFFSET: 0x00D08110
 // FUNCTION: fn_21585
 void CGameMode::ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18) {
-  const int quantity = static_cast<short>(quantityWord);
-  const int itemId = static_cast<short>(itemIdWord);
+  const short itemId = static_cast<short>(itemIdWord);
   ITEM_INFO item = g_session.FindMerchantPurchaseItem(static_cast<unsigned int>(itemId));
   item.identity[1] = static_cast<std::uint32_t>(itemId);
-  item.quantity = quantity;
+  item.quantity = static_cast<short>(quantityWord);
   item.prices[0] = static_cast<std::uint32_t>(field14);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_0);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), field18, field8, 0);
