@@ -24,9 +24,10 @@ void CWorld::InitializeSpatial() {
   for (auto it = this->models.begin(); it != this->models.end(); ++it) {
     C3dActor* model = *it;
 
+    WorldSpatialTree** children = this->spatial.children;
     for (int i = 0; i < 4; ++i) {
-      if (IntersectsBounds(model->oriented, this->spatial.children[i]->minimum)) {
-        this->spatial.children[i]->InsertModel(model, 1);
+      if (IntersectsBounds(model->oriented, children[i]->minimum)) {
+        children[i]->InsertModel(model, 1);
       }
     }
   }
