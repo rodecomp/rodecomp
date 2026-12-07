@@ -68,7 +68,7 @@ std::pair<bool, std::vector<int>> CPetEvolutionMgr::GetEvolutionTargets(int petE
   std::vector<int> targets;
   const auto found = this->m_recipes.find(petEgg);
   if (found == this->m_recipes.end()) {
-    return std::make_pair(false, targets);
+    return std::make_pair(false, std::vector<int>());
   }
 
   const auto recipeEnd = found->second.end();
@@ -85,7 +85,7 @@ std::pair<bool, std::vector<std::pair<int, int>>> CPetEvolutionMgr::GetMaterials
   std::vector<std::pair<int, int>> materials;
   const auto found = this->m_recipes.find(petEgg);
   if (found == this->m_recipes.end()) {
-    return std::make_pair(false, materials);
+    return std::make_pair(false, std::vector<std::pair<int, int>>());
   }
 
   auto recipe = found->second.begin();
@@ -96,7 +96,7 @@ std::pair<bool, std::vector<std::pair<int, int>>> CPetEvolutionMgr::GetMaterials
   }
 
   if (recipe == found->second.end()) {
-    return std::make_pair(false, materials);
+    return std::make_pair(false, std::vector<std::pair<int, int>>());
   }
 
   const auto materialEnd = recipe->materials.end();
