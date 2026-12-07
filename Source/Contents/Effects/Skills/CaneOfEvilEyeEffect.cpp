@@ -17,10 +17,10 @@
 namespace {
 // INLINED
 __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
-  if (0.0f == particle->life) {
+  if (particle->life == 0.0f) {
     return true;
   }
-  return 60.0f * particle->life > static_cast<float>(particle->elapsedFrames);
+  return particle->life * 60.0f > particle->elapsedFrames;
 }
 
 // INLINED
