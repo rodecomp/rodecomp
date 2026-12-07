@@ -7917,6 +7917,8 @@ void CEffectPrim::Render2DPrimitive() {
   const float y0 = negWidth * sinRoll;
   const float p1_y = y0 + negHeight * cosRoll;
   const float p1_x = x0 - negHeight * sinRoll;
+  const float p2_x = width * cosRoll - negHeight * sinRoll;
+  const float p2_y = width * sinRoll + negHeight * cosRoll;
 
   const float p3_y = width * cosRoll - extra * sinRoll;
   const float p3_x = width * sinRoll + extra * cosRoll;
@@ -7965,8 +7967,8 @@ void CEffectPrim::Render2DPrimitive() {
   this->state.triangles[1].vertices[1].u = 0.0f;
   this->state.triangles[1].vertices[1].v = 0.0f;
 
-  this->state.triangles[1].vertices[2].x = (this->placement.position.x + (width * cosRoll - negHeight * sinRoll)) - 0.5f;
-  this->state.triangles[1].vertices[2].y = (this->placement.position.y + width * sinRoll + negHeight * cosRoll) - 0.5f;
+  this->state.triangles[1].vertices[2].x = (this->placement.position.x + p2_x) - 0.5f;
+  this->state.triangles[1].vertices[2].y = (this->placement.position.y + p2_y) - 0.5f;
   this->state.triangles[1].vertices[2].z = 0.000001f;
   this->state.triangles[1].vertices[2].rhw = 0.999999f;
   this->state.triangles[1].vertices[2].diffuse = this->state.argb;
