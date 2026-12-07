@@ -107,9 +107,14 @@ __forceinline void CLevel99Orb2Effect::UpdateParticle(CParticle* particle) {
     const float speed = particle->speedParameter;
     if (this->offsets[index].y < 0.0f) {
       if (this->offsets[index].y < -30.0f) {
-        this->offsets[index].x = 0.0f;
-        this->offsets[index].y = static_cast<float>(Random(100));
-        this->offsets[index].z = 0.0f;
+        EffectPoint offset;
+        offset.x = 0.0f;
+        offset.y = static_cast<float>(Random(100));
+        offset.z = 0.0f;
+        EffectPoint& target = this->offsets[index];
+        target.x = offset.x;
+        target.y = offset.y;
+        target.z = offset.z;
 
         for (int i = 0; i < 4; ++i) {
           particle->animationValues[i] = static_cast<float>(Random(360));
@@ -152,7 +157,8 @@ __forceinline void CLevel99Orb2Effect::UpdateParticle(CParticle* particle) {
 
     matrix translation;
     std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
-    translation.MakeTranslate(this->offsets[index].x, this->offsets[index].y, this->offsets[index].z);
+    const EffectPoint& position = this->offsets[index];
+    translation.MakeTranslate(position.x, position.y, position.z);
 
     matrix scale;
     std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
