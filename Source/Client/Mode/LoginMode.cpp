@@ -3133,7 +3133,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
 
     ServerAddress2* servers = this->serverList;
     if (servers[argument1].address.state != SERVER_ACCESS_PAY) {
-      g_session.m_accountName = servers[argument1].address.name;
+      g_session.m_accountName.assign(servers[argument1].address.name, std::strlen(servers[argument1].address.name));
       const int selected = this->selectedServer;
       ConnectionEndpoint endpoint;
       wsprintfA(endpoint.address, OBFUSCATE_BYTES_TEXT("%d.%d.%d.%d", 0xF161095D0DE18F95ULL), servers[selected].address.ip & 0xFF, (servers[selected].address.ip >> 8) & 0xFF,
