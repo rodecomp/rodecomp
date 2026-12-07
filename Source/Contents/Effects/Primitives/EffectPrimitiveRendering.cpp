@@ -8204,7 +8204,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
     const float shape = slot.height[10];
 
     int angle = slot.fullDisplayAngle;
-    vec1 = {dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]};
+    vec1.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
 
     if (shape == static_cast<float>(TEI_QUAD_SQUARE)) {
       angle -= 90;
@@ -8222,7 +8222,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
         angle += 360;
       }
     }
-    vec2 = {dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]};
+    vec2.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
 
     if (shape == static_cast<float>(TEI_QUAD_SQUARE)) {
       angle -= 90;
@@ -8240,7 +8240,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
         angle += 360;
       }
     }
-    vec3 = {dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]};
+    vec3.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
 
     if (shape == static_cast<float>(TEI_QUAD_SQUARE)) {
       angle -= 90;
@@ -8258,7 +8258,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
         angle += 360;
       }
     }
-    vec4 = {dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]};
+    vec4.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
 
     const char kind = slot.flag1[2];
     if (kind == TEI_FACING_OFFSET_WHITE_ALPHA_BLEND) {
