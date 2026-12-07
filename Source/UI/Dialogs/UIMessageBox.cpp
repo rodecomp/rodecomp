@@ -795,12 +795,13 @@ void UIMessageBox::Configure(
     int x = width - 91;
 
     for (int index = 1; index < 3; ++index) {
+      positions[index][0] = x;
       auto* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
       button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
       button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-      button->Move(x, positions[index][1]);
+      button->Move(positions[index][0], positions[index][1]);
       button->SetId(ids[index]);
       this->AddChild(button);
       x += 45;
