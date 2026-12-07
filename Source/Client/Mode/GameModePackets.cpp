@@ -4711,20 +4711,20 @@ void CGameMode::ReceiveItem1718List(const unsigned char* packet) {
 void CGameMode::ReceiveTradeItems(int count, const TradeItemRecord* records) {
   g_session.ClearTradeItems();
 
-  for (int i = 0; i < count; ++i) {
+  for (int i = 0; i < *static_cast<const volatile int*>(&count); ++i) {
     const TradeItemRecord& record = records[i];
     ITEM_INFO item;
     item.SetItemId(record.itemId);
-    item.quantity = record.quantity;
+    item.identity[0] = record.type;
     item.prices[0] = record.price;
     item.prices[1] = record.price;
-    item.identity[0] = record.type;
     item.priceFactor = record.weight / 10;
     item.refiningLevel = record.refine;
     item.cards[0] = record.card0;
     item.cards[1] = record.card1;
     item.cards[2] = record.card2;
     item.cards[3] = record.card3;
+    item.quantity = record.quantity;
     item.identity[1] = record.index;
     item.identified = 1;
     item.uniqueItem = 1;
