@@ -521,7 +521,7 @@ int RemovePath(std::string path, int depth, bool file) {
 
   FindClose(find);
 
-  if (depth > 0) {
+  if (depth >= 1) {
     RemoveDirectoryA(path.c_str());
   }
 
