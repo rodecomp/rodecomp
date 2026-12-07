@@ -84,7 +84,7 @@ void CSignBoardMgr::Initialize() {
         object->Create();
         std::string image;
         if (_mbsstr(reinterpret_cast<const unsigned char*>(it->image), reinterpret_cast<const unsigned char*>("유저인터페이스")) == nullptr) {
-          image.assign(g_uiTexturePathPrefix, 15);
+          image.assign(g_uiTexturePathPrefix);
         }
         image += it->image;
         object->SetWindowImage(image);
@@ -119,7 +119,7 @@ void CSignBoardMgr::Initialize() {
         object->Create();
         std::string image;
         if (_mbsstr(reinterpret_cast<const unsigned char*>(it->image), reinterpret_cast<const unsigned char*>("유저인터페이스")) == nullptr) {
-          image.assign(g_uiTexturePathPrefix, 15);
+          image.assign(g_uiTexturePathPrefix);
         }
         image += it->image;
         object->SetWindowImage(image);
