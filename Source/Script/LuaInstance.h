@@ -29,6 +29,7 @@ public:
   int GetFieldUIntArray(std::vector<unsigned int>& values, const char* name);
   int GetFieldString(std::string& value, const char* name);
   int GetFieldStringArray(std::vector<std::string>& values, const char* name);
+  int GetFieldIntMap(std::map<int, int>& values, const char* name);
   int GetFieldUIntMap(std::map<unsigned int, unsigned int>& values, const char* name);
   int GetFieldStringMap(std::map<unsigned int, std::string>& values, const char* name);
   int GetInt(int& value, int index);
