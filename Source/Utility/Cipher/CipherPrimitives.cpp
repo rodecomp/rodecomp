@@ -690,65 +690,45 @@ unsigned int MistyFO(const unsigned int* ek, unsigned int input, unsigned char k
 
 // OFFSET: 0x00B11650
 // FUNCTION: fn_18410
-int ShaTransform(const unsigned char* state, unsigned int word, unsigned int* digest) {
+int ShaTransform(const unsigned char* state, int i, unsigned int* digest) {
+  unsigned int h0, h1, h2, h3, h4, a, b, c, d, e, temp;
+  const unsigned char* kp;
   unsigned int w[80];
-  unsigned int h0 = ((((static_cast<unsigned int>(state[0]) << 8) | state[1]) << 8 | state[2]) << 8) | state[3];
-  unsigned int h1 = ((((static_cast<unsigned int>(state[4]) << 8) | state[5]) << 8 | state[6]) << 8) | state[7];
-  unsigned int h2 = ((((static_cast<unsigned int>(state[8]) << 8) | state[9]) << 8 | state[10]) << 8) | state[11];
-  unsigned int h3 = ((((static_cast<unsigned int>(state[12]) << 8) | state[13]) << 8 | state[14]) << 8) | state[15];
-  unsigned int h4 = ((((static_cast<unsigned int>(state[16]) << 8) | state[17]) << 8 | state[18]) << 8) | state[19];
-  int i;
 
-  w[0] = word;
-  std::memset(w + 1, 0, 15 * sizeof(unsigned int));
-  for (i = 16; i < 80; ++i) {
-    w[i] = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
-  }
+  kp = state;
+  h0 = (kp[0] << 24) | (kp[1] << 16) | (kp[2] << 8) | kp[3]; kp += 4;
+  h1 = (kp[0] << 24) | (kp[1] << 16) | (kp[2] << 8) | kp[3]; kp += 4;
+  h2 = (kp[0] << 24) | (kp[1] << 16) | (kp[2] << 8) | kp[3]; kp += 4;
+  h3 = (kp[0] << 24) | (kp[1] << 16) | (kp[2] << 8) | kp[3]; kp += 4;
+  h4 = (kp[0] << 24) | (kp[1] << 16) | (kp[2] << 8) | kp[3]; kp += 4;
 
-  unsigned int a = h0;
-  unsigned int b = h1;
-  unsigned int c = h2;
-  unsigned int d = h3;
-  unsigned int e = h4;
-  unsigned int temp;
-  for (i = 0; i < 20; ++i) {
-    temp = ((a << 5) | (a >> 27)) + ((b & c) | (~b & d)) + e + w[i] + 0x5A827998;
-    e = d;
-    d = c;
-    c = (b << 30) | (b >> 2);
-    b = a;
-    a = temp;
-  }
-  for (i = 20; i < 40; ++i) {
-    temp = ((a << 5) | (a >> 27)) + (b ^ c ^ d) + e + w[i] + 0x6EF9EBA1;
-    e = d;
-    d = c;
-    c = (b << 30) | (b >> 2);
-    b = a;
-    a = temp;
-  }
-  for (i = 40; i < 60; ++i) {
-    temp = ((a << 5) | (a >> 27)) + (((b | c) & d) | (b & c)) + e + w[i] + 0x7F1CBCDC;
-    e = d;
-    d = c;
-    c = (b << 30) | (b >> 2);
-    b = a;
-    a = temp;
-  }
-  for (i = 60; i < 80; ++i) {
-    temp = ((a << 5) | (a >> 27)) + (b ^ c ^ d) + e + w[i] + 0xAA62D1D6;
-    e = d;
-    d = c;
-    c = (b << 30) | (b >> 2);
-    b = a;
-    a = temp;
+  w[0] = i;
+  for (i = 1; i < 16; i++) w[i] = 0;
+
+  for (i = 16; i < 80; i++) w[i] = w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16];
+
+  a = h0; b = h1; c = h2; d = h3; e = h4;
+
+  for (i = 0; i < 20; i++) {
+    temp = ((a >> 27) | (a << 5)) + ((b & c) | (~b & d)) + e + w[i] + 0x5a827998;
+    e = d; d = c; c = (b >> 2) | (b << 30); b = a; a = temp;
   }
 
-  digest[0] = h0 + a;
-  digest[1] = h1 + b;
-  digest[2] = h2 + c;
-  digest[3] = h3 + d;
-  digest[4] = h4 + e;
+  for (i = 20; i < 40; i++) {
+    temp = ((a >> 27) | (a << 5)) + (b ^ c ^ d) + e + w[i] + 0x6ef9eba1;
+    e = d; d = c; c = (b >> 2) | (b << 30); b = a; a = temp;
+  }
+  for (i = 40; i < 60; i++) {
+    temp = ((a >> 27) | (a << 5)) + ((b & c) | (b & d) | (c & d)) + e + w[i] + 0x7f1cbcdc;
+    e = d; d = c; c = (b >> 2) | (b << 30); b = a; a = temp;
+  }
+  for (i = 60; i < 80; i++) {
+    temp = ((a >> 27) | (a << 5)) + (b ^ c ^ d) + e + w[i] + 0xaa62d1d6;
+    e = d; d = c; c = (b >> 2) | (b << 30); b = a; a = temp;
+  }
+
+  digest[0] = h0 + a; digest[1] = h1 + b; digest[2] = h2 + c; digest[3] = h3 + d; digest[4] = h4 + e;
+
   return 0;
 }
 
@@ -832,17 +812,20 @@ void SboxEncryptBlock(unsigned char* block, const unsigned short* key) {
   block[7] = static_cast<unsigned char>(x3 >> 8);
 }
 
-#define SBOX_INDEX(value, box)                                           ((((((((value) >> g_sboxBitSelect[box][5]) & 1) * 2 |                       (((value) >> g_sboxBitSelect[box][4]) & 1)) * 2 |                     (((value) >> g_sboxBitSelect[box][3]) & 1)) * 2 |                     (((value) >> g_sboxBitSelect[box][2]) & 1)) * 2 |                     (((value) >> g_sboxBitSelect[box][1]) & 1)) * 2 |                     (((value) >> g_sboxBitSelect[box][0]) & 1))
-
 // OFFSET: 0x00B124F0
 // FUNCTION: fn_18413
 void BuildSboxLookup() {
-  for (unsigned int value = 0; value < 0x10000; ++value) {
-    unsigned short result = 0;
-    for (int box = 0; box < 8; ++box) {
-      result |= g_sboxEntries[box][SBOX_INDEX(value, box)];
-    }
-    g_sboxLookup[value] = result;
+  unsigned int i, j;
+  for (i = 0; i < 0x10000; i++) {
+    g_sboxLookup[i] = 0;
+    for (j = 0; j < 8; j++)
+      g_sboxLookup[i] |=
+        g_sboxEntries[j][((i >> g_sboxBitSelect[j][0]) & 1)
+                         | (((i >> g_sboxBitSelect[j][1]) & 1) << 1)
+                         | (((i >> g_sboxBitSelect[j][2]) & 1) << 2)
+                         | (((i >> g_sboxBitSelect[j][3]) & 1) << 3)
+                         | (((i >> g_sboxBitSelect[j][4]) & 1) << 4)
+                         | (((i >> g_sboxBitSelect[j][5]) & 1) << 5)];
   }
 }
 
