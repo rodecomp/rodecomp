@@ -8115,10 +8115,10 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
       mat[3].MakeXRotation(radian[3]);
       mat[3].AppendYRotation(radian[2]);
       Forward(vec4, this->state.radius, mat[3].values);
-      vec1 += this->placement.position;
-      vec3 += this->placement.position;
-      vec2 += this->placement.position;
       vec4 += this->placement.position;
+      vec1 += this->placement.position;
+      vec2 += this->placement.position;
+      vec3 += this->placement.position;
 
       projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
       g_renderer->Project(&vec1.x, wtm.values, projected);
