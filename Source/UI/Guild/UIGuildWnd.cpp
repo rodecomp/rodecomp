@@ -39,6 +39,8 @@
 #include <cstdio>
 #include <cstring>
 #include <cwchar>
+#include <cstdlib>
+#include <zlib.h>
 #include "Contents/Guild/GuildInfo.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -305,7 +307,7 @@ UIGuildBanishedMemberWnd::UIGuildBanishedMemberWnd()
 // OFFSET: 0x009539C0
 // FUNCTION: fn_12997
 UIGuildInfoManageWnd::UIGuildInfoManageWnd()
-    : UIGuildWnd(), emblemFiles(), emblemMenuEntries(), unknown_00EC(0), unknown_00F0(0), m_guildId(g_guildInfo.m_guildId) {
+    : UIGuildWnd(), emblemFiles(), emblemMenuEntries(), m_emblemData(0), m_emblemSize(0), m_guildId(g_guildInfo.m_guildId) {
 }
 
 // OFFSET: 0x00953B00
@@ -3046,6 +3048,29 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
   this->UpdateScroll();
 }
 
+// OFFSET: 0x00960F90
+// FUNCTION: fn_48378
+void UIGuildInfoManageWnd::CompressEmblem(const char* name) {
+  if (this->m_emblemData) {
+    delete[] this->m_emblemData;
+    this->m_emblemData = 0;
+    this->m_emblemSize = 0;
+  }
+
+  char path[128];
+  std::sprintf(path, "..\\emblem\\%s", name);
+  CFile file;
+  if (file.Open(path, 0, true, false)) {
+    CBitmapRes bitmap;
+    const std::uint32_t size = file.GetSize();
+    if (bitmap.Decode(name, file.GetData(), size, false) && bitmap.image.width == 24 && bitmap.image.height == 24) {
+      this->m_emblemSize = compressBound(size);
+      this->m_emblemData = new unsigned char[this->m_emblemSize];
+      compress(this->m_emblemData, &this->m_emblemSize, static_cast<const Bytef*>(file.GetData()), size);
+    }
+  }
+}
+
 // OFFSET: 0x009611B0
 // FUNCTION: fn_45692
 void UIGuildInfoManageWnd::RefreshEmblemFiles() {
@@ -3195,19 +3220,19 @@ int UIGuildInfoManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
       if (!bitmap) {
         g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_REGIST_FAILED_INCORRECT_SIZE), 0, true, false, 0, "메시지", 280, 120, 0);
-        break;
+        return 0;
       }
 
       if (bitmap->image.width == 24 && bitmap->image.height == 24) {
         CFile file;
         if (file.Open(FormatOwnedString("..\\emblem\\%s", name.c_str()).c_str(), 0, true, false) == true) {
-          if (g_guildMgr->m_timeout >= file.GetSize()) {
+          if (g_guildMgr->m_timeout < file.GetSize()) {
+            g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_REGIST_FAILED_INCORRECT_SIZE), 0, true, false, 0, "메시지", 280, 120, 0);
+          } else {
             std::string uploadPath = FormatOwnedString("emblem\\%s", name.c_str());
             if (!g_emblemDataMgr->Upload(this->m_guildId, uploadPath)) {
               g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_UPLOAD_FAILED_BUSY), 0, true, false, 0, "메시지", 280, 120, 0);
             }
-          } else {
-            g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_REGIST_FAILED_INCORRECT_SIZE), 0, true, false, 0, "메시지", 280, 120, 0);
           }
         }
       } else {
