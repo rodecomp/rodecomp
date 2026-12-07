@@ -3222,9 +3222,9 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   const vector3d p3{slot.vecBNow.x + vec3.x, slot.vecBNow.y + vec3.y, slot.vecBNow.z + vec3.z};
   const vector3d p4{slot.vecBNow.x + vec4.x, slot.vecBNow.y + vec4.y, slot.vecBNow.z + vec4.z};
   this->state.renderFlag = 5;
-  const float offset[3] = {0.0f, 0.0f, 0.01f};
+  const vector3d offset{0.0f, 0.0f, 0.01f};
   matrix glowTm = wtm;
-  glowTm.AppendTranslate(offset);
+  glowTm.AppendTranslate(&offset.x);
   this->RenderTeiRect(&rpCnt, slot.alphaB, p1, p2, p3, p4, glowTm, 0, 0, 0, 180, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
   rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
