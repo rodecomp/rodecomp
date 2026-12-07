@@ -216,7 +216,7 @@ struct SubChatWndInfo {
   /* 003C */ int width;
   /* 0040 */ int height;
 
-  SubChatWndInfo();
+  SubChatWndInfo() noexcept;
   SubChatWndInfo& operator=(const SubChatWndInfo& other);
 };
 
