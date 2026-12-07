@@ -2,6 +2,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Skills/SkillId.h"
 #include "Script/LuaScript.h"
+#include "UI/Window/UIBasicCtrl.h"
 
 // OFFSET: 0x009109E0
 // FUNCTION: fn_12506
@@ -61,6 +62,26 @@ std::string SkillTooltipFlat(const char* hotkey, const char* name, int level, in
   }
 
   return FormatOwnedString("%s %s Use Lv %d (Sp : %d)", hotkey, name, level, sp);
+}
+
+// OFFSET: 0x00822660
+// FUNCTION: fn_10280
+std::string SkillUseTextPercent(const char* name, int level, int sp, int ap) {
+  if (ap != 0) {
+    return FormatOwnedString("%s Use Lv %d (Sp : %d%%, Ap : %d)", name, level, sp, ap);
+  }
+
+  return FormatOwnedString("%s Use Lv %d (Sp : %d%%)", name, level, sp);
+}
+
+// OFFSET: 0x008226F0
+// FUNCTION: fn_10281
+std::string SkillUseTextFlat(const char* name, int level, int sp, int ap) {
+  if (ap != 0) {
+    return FormatOwnedString("%s Use Lv %d (Sp : %d, Ap : %d)", name, level, sp, ap);
+  }
+
+  return FormatOwnedString("%s Use Lv %d (Sp : %d)", name, level, sp);
 }
 
 // INLINED
