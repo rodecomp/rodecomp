@@ -1070,18 +1070,18 @@ void UIWindowMgr::ClearMapWindows() {
     }
 
     UISubChatHisWnd* savedSubChatHistoryWnd = nullptr;
+    UISubChatHisWnd* savedSecondSubChatHistoryWnd = nullptr;
+    UISubChatMiniWnd* savedSubChatMiniWnd = nullptr;
+    UINewChatWnd* savedChatWnd = nullptr;
     if (this->subChatHistoryWnd) {
       savedSubChatHistoryWnd = this->subChatHistoryWnd;
     }
-    UISubChatHisWnd* savedSecondSubChatHistoryWnd = nullptr;
     if (this->secondSubChatHistoryWnd) {
       savedSecondSubChatHistoryWnd = this->secondSubChatHistoryWnd;
     }
-    UISubChatMiniWnd* savedSubChatMiniWnd = nullptr;
     if (this->subChatMiniWnd) {
       savedSubChatMiniWnd = this->subChatMiniWnd;
     }
-    UINewChatWnd* savedChatWnd = nullptr;
     if (this->chatWnd) {
       savedChatWnd = this->chatWnd;
     }
