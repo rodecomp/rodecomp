@@ -31,6 +31,7 @@
 #include "Utility/Math/ClientAngles.h"
 #include "Utility/Text/FormatString.h"
 #include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Particles/EZ2STREffectEx.h"
 #include "Resource/World/TerrainResource.h"
 #include "Script/LuaScript.h"
@@ -1381,7 +1382,7 @@ void CFootprintStrEffect::SpawnFootprint() {
   direction.x = this->position[0] - this->lastPosition.x;
   direction.y = 0.0f;
   direction.z = this->position[2] - this->lastPosition.z;
-  const float inverse = 1.0f / SquareRoot(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
+  const float inverse = 1.0f / SquareRoot(direction.x * direction.x + g_zeroValue + direction.z * direction.z);
   direction.x = inverse * direction.x;
   direction.y = inverse * direction.y;
   direction.z = inverse * direction.z;
