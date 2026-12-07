@@ -62,7 +62,6 @@ struct RagEffectFace {
 
 struct RagEffectState {
   RagEffectState();
-  ~RagEffectState();
 
   /* 00000 */ EffectActor* parent;
   /* 00004 */ float param[4];
@@ -82,38 +81,39 @@ struct RagEffectState {
   /* 00048 */ vector3d deltaPos;
   /* 00054 */ vector3d deltaPos2;
   /* 00060 */ vector3d deltaPos3;
-  /* 0006C */ std::list<CEffectPrim*> primList;
-  /* 00074 */ RagEffectSegment objSeg[20];
-  /* 006B4 */ CRes* resource;
-  /* 006B8 */ EZeffectData* resourceData;
-  /* 006BC */ EZeffectTransform transforms[128];
-  /* 040BC */ RagEffectFace vertices[512];
-  /* 118BC */ int currentLayer;
-  /* 118C0 */ int endLayer;
-  /* 118C4 */ bool layerDrawn[128];
-  /* 11944 */ int currentKey[128];
-  /* 11B44 */ int loopCount;
-  /* 11B48 */ int loopLimit;
+};
+
+struct RagEffectScene {
+  /* 00000 */ RagEffectSegment objSeg[20];
+  /* 00640 */ CRes* resource;
+  /* 00644 */ EZeffectData* resourceData;
+  /* 00648 */ EZeffectTransform transforms[128];
+  /* 04048 */ RagEffectFace vertices[512];
+  /* 11848 */ int currentLayer;
+  /* 1184C */ int endLayer;
+  /* 11850 */ bool layerDrawn[128];
+  /* 118D0 */ int currentKey[128];
+  /* 11AD0 */ int loopCount;
+  /* 11AD4 */ int loopLimit;
   union {
-    /* 11B4C */ EffectPrimitiveState* currentPrimitive;
-    /* 11B4C */ CEffectPrim* lastPrim;
+    /* 11AD8 */ EffectPrimitiveState* currentPrimitive;
+    /* 11AD8 */ CEffectPrim* lastPrim;
   };
-  /* 11B50 */ std::int32_t colorChannels[4];
-  /* 11B60 */ unsigned char forceRender;
-  /* 11B61 */ unsigned char padding_11B61[3];
-  /* 11B64 */ std::uint32_t tag;
-  /* 11B68 */ unsigned char visibilityFlags;
-  /* 11B69 */ unsigned char padding_11B69[7];
+  /* 11ADC */ std::int32_t colorChannels[4];
+  /* 11AEC */ unsigned char forceRender;
+  /* 11AED */ unsigned char padding_11AED[3];
+  /* 11AF0 */ std::uint32_t tag;
+  /* 11AF4 */ unsigned char visibilityFlags;
+  /* 11AF5 */ unsigned char padding_11AF5[7];
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RagEffectSegment) == 0x50);
 static_assert(sizeof(RagEffectFace) == 0x6C);
-static_assert(sizeof(RagEffectState) == 0x11B70);
-static_assert(offsetof(RagEffectState, transforms) == 0x6BC);
-static_assert(offsetof(RagEffectState, currentLayer) == 0x118BC);
-static_assert(offsetof(RagEffectState, currentKey) == 0x11944);
-static_assert(offsetof(RagEffectState, loopLimit) == 0x11B48);
+static_assert(sizeof(RagEffectState) == 0x6C);
+static_assert(sizeof(RagEffectScene) == 0x11AFC);
+static_assert(offsetof(RagEffectScene, transforms) == 0x648);
+static_assert(offsetof(RagEffectScene, loopLimit) == 0x11AD4);
 #endif
 
 #endif

@@ -637,7 +637,7 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
     break;
   case EF_DUSTSTORM:
     std::sprintf(name, "dust.str");
-    this->state.loopLimit = 10;
+    this->scene.loopLimit = 10;
     break;
   case EF_DANCE_BLADE_ATK:
     std::sprintf(name, "dancingblade.str");
@@ -651,7 +651,7 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
     break;
   case EF_GC_DARKCROW:
     std::sprintf(name, "gc_darkcrow.str");
-    this->state.loopLimit = 9999;
+    this->scene.loopLimit = 9999;
     break;
   case EF_ALL_FULL_THROTTLE:
     std::sprintf(name, "all_full_throttle.str");
@@ -670,39 +670,39 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
     break;
   case EF_AB_OFFERTORIUM_RING:
     std::sprintf(name, "AB_OFFERTORIUM_ring.str");
-    this->state.loopLimit = 9999;
+    this->scene.loopLimit = 9999;
     break;
   case EF_WL_TELEKINESIS_INTENSE:
     std::sprintf(name, "WL_TELEKINESIS_INTENSE.str");
-    this->state.loopLimit = 9999;
+    this->scene.loopLimit = 9999;
     break;
   case EF_GN_ILLUSIONDOPING:
     std::sprintf(name, "GN_ILLUSIONDOPING.str");
     break;
   case EF_NC_MAGMA_ERUPTION:
     std::sprintf(name, "NC_MAGMA_ERUPTION.str");
-    this->state.loopLimit = 9999;
+    this->scene.loopLimit = 9999;
     break;
   case EF_NPC_CHILL:
     std::sprintf(name, "chill.str");
-    this->state.loopLimit = 9999;
+    this->scene.loopLimit = 9999;
     break;
   default:
     break;
   }
 
   if (std::strlen(name) != 0) {
-    this->state.resource = ResourceMgr::Instance().Load(name);
+    this->scene.resource = ResourceMgr::Instance().Load(name);
 
-    if (this->state.resource) {
-      this->state.resource->Lock();
+    if (this->scene.resource) {
+      this->scene.resource->Lock();
 
-      auto* resource = static_cast<CEZeffectRes*>(this->state.resource);
-      this->state.resourceData = &resource->data;
-      this->state.endLayer = this->state.resourceData->clipCount;
+      auto* resource = static_cast<CEZeffectRes*>(this->scene.resource);
+      this->scene.resourceData = &resource->data;
+      this->scene.endLayer = this->scene.resourceData->clipCount;
 
-      if (this->state.resourceData->clips[0].frameCount == 0) {
-        --this->state.endLayer;
+      if (this->scene.resourceData->clips[0].frameCount == 0) {
+        --this->scene.endLayer;
       }
     }
   }

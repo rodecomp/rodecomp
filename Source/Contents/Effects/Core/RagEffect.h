@@ -482,12 +482,16 @@ struct CRagEffect : CRenderObject {
   virtual void SetStateDuration(int duration);
 
   /* 0138 */ RagEffectState state;
+  /* 01A4 */ std::list<CEffectPrim*> primList;
+  /* 01AC */ RagEffectScene scene;
 };
 
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CRagEffect) == 0x11CA8);
 static_assert(offsetof(CRagEffect, state) == 0x138);
+static_assert(offsetof(CRagEffect, primList) == 0x1A4);
+static_assert(offsetof(CRagEffect, scene) == 0x1AC);
 #endif
 
 #endif

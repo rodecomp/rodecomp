@@ -833,7 +833,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   int* rpCnt, short alpha, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, short pw, char tn, char f1, unsigned char r,
   unsigned char g, unsigned char b, float ty1, float ty2, float tx, float tx2, char extra
 ) {
-  const RagEffectState& master = this->state.master->state;
+  const RagEffectScene& master = this->state.master->scene;
   const int blend = pw != 0 ? 6 : 2;
   const int red = master.colorChannels[0] != -1 ? static_cast<unsigned char>(master.colorChannels[0]) : r;
   const int green = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : g;
@@ -1241,7 +1241,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     break;
   }
 
-  const RagEffectState& master = this->state.master->state;
+  const RagEffectScene& master = this->state.master->scene;
   const unsigned char finalRed = master.colorChannels[0] != -1 ? static_cast<unsigned char>(master.colorChannels[0]) : red;
   const unsigned char finalGreen = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : green;
   const unsigned char finalBlue = master.colorChannels[2] != -1 ? static_cast<unsigned char>(master.colorChannels[2]) : blue;
@@ -1348,7 +1348,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char pw, unsigned char r,
   unsigned char g, unsigned char b
 ) {
-  const RagEffectState& master = this->state.master->state;
+  const RagEffectScene& master = this->state.master->scene;
   const int blend = pw != 0 ? 6 : 2;
   const int red = master.colorChannels[0] != -1 ? static_cast<unsigned char>(master.colorChannels[0]) : r;
   const int green = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : g;

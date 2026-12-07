@@ -3274,7 +3274,7 @@ void CGameActor::SetHatEffect(int effectId, bool on) {
   if (effect) {
     effect->headAttached = 1;
   } else if (CRagEffect* ragEffect = this->LaunchEffect(hatEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    ragEffect->state.visibilityFlags = 1;
+    ragEffect->scene.visibilityFlags = 1;
   }
 }
 

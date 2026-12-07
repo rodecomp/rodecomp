@@ -1190,9 +1190,9 @@ bool CSkill::OnProcess() {
       CRagEffect* effect = this->LaunchEffect(EF_DEMONICFIRE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       if (effect) {
-        effect->state.colorChannels[0] = 20;
-        effect->state.colorChannels[1] = 20;
-        effect->state.colorChannels[2] = 180;
+        effect->scene.colorChannels[0] = 20;
+        effect->scene.colorChannels[1] = 20;
+        effect->scene.colorChannels[2] = 180;
       }
     }
     break;
@@ -1203,9 +1203,9 @@ bool CSkill::OnProcess() {
       CRagEffect* effect = this->LaunchEffect(EF_DEMONICFIRE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       if (effect) {
-        effect->state.colorChannels[0] = 20;
-        effect->state.colorChannels[1] = 180;
-        effect->state.colorChannels[2] = 20;
+        effect->scene.colorChannels[0] = 20;
+        effect->scene.colorChannels[1] = 180;
+        effect->scene.colorChannels[2] = 20;
       }
     }
     break;
@@ -1216,9 +1216,9 @@ bool CSkill::OnProcess() {
       CRagEffect* effect = this->LaunchEffect(EF_DEMONICFIRE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       if (effect) {
-        effect->state.colorChannels[0] = 40;
-        effect->state.colorChannels[1] = 40;
-        effect->state.colorChannels[2] = 40;
+        effect->scene.colorChannels[0] = 40;
+        effect->scene.colorChannels[1] = 40;
+        effect->scene.colorChannels[2] = 40;
       }
     }
     break;

@@ -130,7 +130,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rot
   }
 
   g_session.m_hotkeyScript->Call("IsForceRenderEffect", "d>b", effectId, &force);
-  effect->state.forceRender = force;
+  effect->scene.forceRender = force;
 
   const int degrees = static_cast<int>(rotation);
   const float sine = ClientSine(degrees);
@@ -171,7 +171,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, int duration) {
 CRagEffect* EffectActor::LaunchTaggedEffect(int effectId, std::uint32_t tag) {
   CRagEffect* effect = this->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   if (effect) {
-    effect->state.tag = tag;
+    effect->scene.tag = tag;
   }
 
   return effect;

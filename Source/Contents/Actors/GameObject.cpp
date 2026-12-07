@@ -1118,7 +1118,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         CRagEffect* const effect = *it;
         if (!effect) {
           this->effectList.erase(it);
-        } else if (static_cast<int>(effect->state.tag) == b &&
+        } else if (static_cast<int>(effect->scene.tag) == b &&
                    effect->state.type == c) {
           effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
           this->effectList.erase(it);
@@ -3395,9 +3395,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_SPHEREWIND2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->state.colorChannels[0] = 180;
-          effect->state.colorChannels[1] = 180;
-          effect->state.colorChannels[2] = -1;
+          effect->scene.colorChannels[0] = 180;
+          effect->scene.colorChannels[1] = 180;
+          effect->scene.colorChannels[2] = -1;
         }
       }
       break;
