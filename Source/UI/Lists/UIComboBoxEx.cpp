@@ -333,39 +333,3 @@ void UIComboBoxEx2::Resize(int width, int height) {
     this->verticalBar->Move((width - 6), 0);
   }
 }
-
-// OFFSET: 0x00889E50
-// FUNCTION: fn_11353
-void UIComboBoxEx2::Paint() {
-  this->ClearSurface(0xC59582u);
-  auto& geometryRef = this->geometry;
-  this->FillRegion(1, 1, (geometryRef.width - 2), (geometryRef.height - 2), 0xFCF4F0u);
-
-  const int top = this->topLine;
-  const int end = static_cast<int>(std::min(
-    static_cast<unsigned>((top + (geometryRef.height / this->lineHeight - this->bottomMargin))), static_cast<unsigned>(this->lines.size())
-  ));
-
-  int visibleRow = 0;
-  for (int row = top; row < end; ++row, ++visibleRow) {
-    if (row == this->selected) {
-      this->FillRegion(3, this->lineHeight * visibleRow + 1, geometryRef.width - 6, this->lineHeight - 2, 0xF8D5C4u);
-    }
-  }
-
-  for (int row = top; row < end; ++row) {
-    if (this->alignment == 0) {
-      this->DrawTextAt(3 - this->horizontalOffset, this->lineHeight * (row - top) + 2, lines[row].text.c_str(), 0, 0, 12, lines[row].color, 0, 0);
-    } else if (this->alignment == 1) {
-      const int x = static_cast<int>(
-        static_cast<float>(geometryRef.width) * 0.5f -
-        static_cast<float>(this->TextWidth(lines[row].text.c_str(), 0, 0, 12, 0, 0)) * 0.5f
-      );
-      this->DrawTextAt(x, this->lineHeight * (row - top) + 2, lines[row].text.c_str(), 0, 0, 12, lines[static_cast<int>(row)].color, 0, 0);
-    }
-  }
-
-  if (this->parent) {
-    this->parent->Invalidate();
-  }
-}
