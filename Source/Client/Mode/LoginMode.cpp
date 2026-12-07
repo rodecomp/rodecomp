@@ -3879,7 +3879,7 @@ void CLoginMode::OnChangeState(int value) {
     break;
   }
   case LOGIN_STATE_PLAY_REPLAY: {
-    std::string key = GenerateRandomKey(47, std::_Random_device());
+    std::string key = GenerateRandomKey(47, std::random_device{}());
     unsigned char digest[16] = {};
     ComputeLoginDigest(digest, std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(key.data()), key.size()));
     g_pakRegistry.ApplyAuxiliary(digest, sizeof(digest));
