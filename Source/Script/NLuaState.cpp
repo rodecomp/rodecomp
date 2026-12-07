@@ -4,6 +4,7 @@ extern "C" {
 #include <lauxlib.h>
 #include <lua.h>
 }
+#include <memory>
 #include <utility>
 
 // GLOBAL: gl_24849
@@ -15,6 +16,8 @@ struct TreeSubNode {
   TreeSubNode* right;
   char color;
   char isnil;
+  int key;
+  int value;
 };
 
 struct TreeSubMap {
@@ -22,15 +25,15 @@ struct TreeSubMap {
   unsigned int size;
 
   void Clear() noexcept;
-  __declspec(noinline) void EraseSubtree(TreeSubMap& al, TreeSubNode* node);
+  __declspec(noinline) void EraseSubtree(TreeSubMap& al, TreeSubNode* node) noexcept;
 };
 
 // OFFSET: 0x00BA1A20
 // FUNCTION: fn_19656
-void TreeSubMap::EraseSubtree(TreeSubMap& al, TreeSubNode* node) {
+void TreeSubMap::EraseSubtree(TreeSubMap& al, TreeSubNode* node) noexcept {
   while (node->isnil == 0) {
     this->EraseSubtree(al, node->right);
-    ::operator delete(std::exchange(node, node->left), 0x18);
+    std::allocator<TreeSubNode>().deallocate(std::exchange(node, node->left), 1);
   }
 }
 
@@ -41,7 +44,7 @@ void TreeSubMap::Clear() noexcept {
   TreeSubNode* cur = head->parent;
   while (cur->isnil == 0) {
     this->EraseSubtree(*this, cur->right);
-    ::operator delete(std::exchange(cur, cur->left), 0x18);
+    std::allocator<TreeSubNode>().deallocate(std::exchange(cur, cur->left), 1);
   }
   head->parent = head;
   head->left = head;
