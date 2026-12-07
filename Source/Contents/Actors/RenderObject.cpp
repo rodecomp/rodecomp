@@ -4158,10 +4158,11 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
   matrix rotation;
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
+  const vector3d& renderPosition = this->render.position;
   vector3d position;
-  position.y = this->render.position.y;
-  position.x = this->render.position.x - 2.0f;
-  position.z = this->render.position.z - 2.0f;
+  position.y = renderPosition.y;
+  position.x = renderPosition.x - 2.0f;
+  position.z = renderPosition.z - 2.0f;
   rotation.AppendTranslate(&position.x);
 
   float screenX;
