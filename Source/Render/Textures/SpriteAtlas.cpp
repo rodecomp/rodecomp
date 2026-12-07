@@ -75,7 +75,9 @@ struct AtlasPages {
 };
 
 struct AtlasList {
-  /* 0000 */ std::list<std::pair<const AtlasKey, SpriteAtlasRecord*>> entries;
+  union {
+    /* 0000 */ std::list<std::pair<const AtlasKey, SpriteAtlasRecord*>> entries;
+  };
   ~AtlasList();
 };
 
@@ -312,4 +314,5 @@ AtlasPages::~AtlasPages() {
 // OFFSET: 0x00561C60
 // FUNCTION: fn_47691
 AtlasList::~AtlasList() {
+  this->entries.~list();
 }
