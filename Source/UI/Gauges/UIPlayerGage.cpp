@@ -216,7 +216,7 @@ void UIPlayerGage::Paint() {
 
         maxVal = MaxIntAndInt64(1, this->m_thirdMaximum());
         curVal = this->m_thirdCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(maxVal, curVal);
         num = static_cast<double>(this->m_thirdCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
