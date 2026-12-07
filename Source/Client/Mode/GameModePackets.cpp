@@ -16052,8 +16052,8 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
   entry.aid = packet->aid;
-  DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
   entry.state = 0;
+  DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
   CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
   if (actor) {
@@ -16061,12 +16061,13 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
         static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
+      const int shield = packet->shield;
       if (emblem > 0 && !actor->GetGdid()) {
-        actor->SetGuildInfo(emblem, packet->shield);
+        actor->SetGuildInfo(emblem, shield);
       }
     }
     if (entry.head == 0x2E) {
-      if (packet->aid == g_session.petGid) {
+      if (g_session.petGid == packet->aid) {
         g_session.petAccessory = entry.accessory;
       }
       if (entry.accessory) {
