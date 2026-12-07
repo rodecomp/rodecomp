@@ -6025,3 +6025,12 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
     ShowErrorDialog(fmt::format("Check error in '{0}' table and restart game ", name), 0);
   }
 }
+
+template <>
+// OFFSET: 0x006962B0
+// FUNCTION: fn_48402
+std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<unsigned int, void*>>, std::_Tree_val<std::_Tree_simple_types<unsigned int>>>::~_Tree_head_scoped_ptr() {
+  if (this->_Mycont) {
+    this->_Mycont->_Erase_head(this->_Al);
+  }
+}
