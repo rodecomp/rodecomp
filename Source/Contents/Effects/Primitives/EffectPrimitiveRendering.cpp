@@ -7566,7 +7566,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
   unsigned char red;
   unsigned char green;
   unsigned char blue;
-  float rdist;
+  float rdist = 0.0f;
   const float innerRadius = g_projectionDepthNumerator;
   const float middleRadius = g_effectIconMidRadius;
   const float outerRadius = g_effectIconOuterRadius;
