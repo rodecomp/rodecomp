@@ -119,9 +119,7 @@ void CooldownState::UpdateSegment(std::uint32_t progress) {
     }
 
     this->vertexCount = this->reverse != 0 ? forwardCount : backwardCount;
-    volatile unsigned* segmentPtr = &this->segment;
-    volatile float* anglePtr = &this->angle;
-    this->angle = 90.0f - (*anglePtr - static_cast<float>(*segmentPtr) * 45.0f);
+    this->angle = 90.0f - (this->angle - static_cast<float>(this->segment) * 45.0f);
   }
 }
 

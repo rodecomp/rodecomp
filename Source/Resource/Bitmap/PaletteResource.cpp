@@ -46,10 +46,9 @@ void CPaletteRes::Unload() {
 // FUNCTION: fn_45834
 void CPaletteRes::Save(std::uint32_t* output) {
   const auto* source = this->sourcePalette;
-  volatile auto* header = output;
-  header[0] = 0x204C4150;
-  header[1] = 0x61746164;
-  header[0] = 0x01000300;
+  output[0] = 0x204C4150;
+  output[1] = 0x61746164;
+  output[0] = 0x01000300;
   std::memcpy(output, source, sizeof(this->sourcePalette));
 }
 
