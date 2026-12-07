@@ -35,7 +35,7 @@ struct ShuffledSequence {
 }
 
 struct SkillEffectNameArray {
-  /* 0000 */ std::array<std::string, 4> values;
+  /* 0000 */ std::string values[4];
 
   ~SkillEffectNameArray();
 };
