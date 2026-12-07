@@ -4880,7 +4880,7 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
           ++upgradable;
         }
         if (CSkillInfo::UsesLevel(skill.id) && skill.level != 0) {
-          int current = 0;
+          int current;
           if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
             current = g_session.HomunSkillLevel(skill.id);
           } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
@@ -4910,7 +4910,7 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     break;
   }
   case UM_MAKEMENU:
-    this->contextMenuEntries.clear();
+    this->contextMenuEntries.erase(this->contextMenuEntries.begin(), this->contextMenuEntries.end());
     if (g_windowMgr.menuWnd) {
       g_windowMgr.CloseWindow(WID_MENUWND);
     }
@@ -4933,8 +4933,18 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
       int x = g_mouse.x + 1;
       int y = g_mouse.y + 1;
-      x = std::min(std::max(x, 1), g_renderer->viewport.width - menu->geometry.width);
-      y = std::min(std::max(y, 1), g_renderer->viewport.height - menu->geometry.height);
+      if (x < 1) {
+        x = 1;
+      }
+      if (x > g_renderer->viewport.width - menu->geometry.width) {
+        x = g_renderer->viewport.width - menu->geometry.width;
+      }
+      if (y < 1) {
+        y = 1;
+      }
+      if (y > g_renderer->viewport.height - menu->geometry.height) {
+        y = g_renderer->viewport.height - menu->geometry.height;
+      }
       menu->Move(x, y);
     }
     break;
@@ -4942,11 +4952,13 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     if (this->hovered != -1) {
       CSkillInfo skill = this->GetSkillByIndex(this->hovered);
       if (skill.available != 0) {
-        const int kind = this->contextMenuEntries[a].value;
-        if (kind == MENUID_QUERYINFO) {
+        switch (this->contextMenuEntries[a].value) {
+        case MENUID_QUERYINFO:
           g_windowMgr.EnsureWindow(WID_SKILLDESCRIBEWND)->SendMsg(nullptr, UM_SKILLDESCRIBE, skill.id, 0, 0, 0);
-        } else if (kind == MENUID_CHANGE_SKILL_NAME) {
+          break;
+        case MENUID_CHANGE_SKILL_NAME:
           g_windowMgr.EnsureWindow(WID_SKILLNAMECHANGEWND)->SendMsg(nullptr, UM_SET_SKILL_INFO, skill.id, 0, 0, 0);
+          break;
         }
       }
     }
