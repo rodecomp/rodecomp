@@ -1287,10 +1287,10 @@ void ShowPlayerLocation() {
     return;
   }
 
-  const float z = player->render.position.z;
+  const float z = player->placement.position.z;
   int column = 0;
   int row = 0;
-  mode->WorldCell(player->render.position.x, z, column, row);
+  mode->WorldCell(player->placement.position.x, z, column, row);
 
   std::string name = mode->MapName();
   if (name.size() > 4) {

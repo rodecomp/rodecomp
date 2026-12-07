@@ -264,8 +264,8 @@ void CGameMode::DrawMiniMap() {
     const int width = this->scene->terrain->width;
     const int height = this->scene->terrain->height;
     const CPlayer* player = this->scene->player;
-    const float worldX = player->render.position.x;
-    const float worldZ = player->render.position.z;
+    const float worldX = player->placement.position.x;
+    const float worldZ = player->placement.position.z;
     int row;
     int column;
     this->WorldCell(worldX, worldZ, column, row);

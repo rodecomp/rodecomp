@@ -380,7 +380,7 @@ void CSkillAction_KR_GROUND_BLOOM::OnSkillDamage(CGameActor* source, CGameActor*
   }
 
   if (CRagEffect* effect = target->LaunchEffect(EF_HIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
   }
 }
 
@@ -670,9 +670,9 @@ void CSkillAction_KR_SHARPEN_HAIL::OnSkillEffect(int level, CGameActor* source, 
 
   const auto aroundTarget = [&](int offsetX, int offsetY) {
     return vector3d{
-      target->render.position.x + static_cast<float>(offsetX * 4),
-      target->render.position.y + static_cast<float>(offsetY * 4),
-      target->render.position.z + 0.0f,
+      target->placement.position.x + static_cast<float>(offsetX * 4),
+      target->placement.position.y + static_cast<float>(offsetY * 4),
+      target->placement.position.z + 0.0f,
     };
   };
 
@@ -893,7 +893,7 @@ void CEfstAction_CHOP_CHOP::OnEfstEnd(int efstId, int argument2, int argument3, 
 void CWhirlwindEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
   if (parent && !parent->HasId(EF_KR_CHOP_CHOP_WHIRLWIND)) {
     const std::int64_t angle = static_cast<std::int64_t>(parent->render.angle * 1000.0f);
-    parent->render.instant.Values()[25] = angle;
+    parent->instant.Values()[25] = angle;
   }
 
   this->CRagEffect::Init(parent, id, deltaPos);
@@ -906,7 +906,7 @@ bool CWhirlwindEffect::OnProcess() {
     return false;
   }
 
-  this->render.position = this->state.parent->render.position;
+  this->placement.position = this->state.parent->placement.position;
 
   const std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
   const int remaining = std::max(std::chrono::duration_cast<std::chrono::duration<int, std::milli>>(this->endTime - now).count(), 0);
@@ -916,7 +916,7 @@ bool CWhirlwindEffect::OnProcess() {
   }
 
   EffectActor* parent = this->state.parent;
-  const std::map<int, std::int64_t>& values = parent->render.instant.Values();
+  const std::map<int, std::int64_t>& values = parent->instant.Values();
   const auto entry = values.find(25);
   const std::int64_t angle = entry == values.end() ? 0 : entry->second;
   parent->render.angle = static_cast<float>(static_cast<int>(angle)) / 1000.0f;
@@ -942,7 +942,7 @@ void CSkillAction_KR_NASTY_SLASH::OnSkillEffect(int level, CGameActor* source, C
     return;
   }
 
-  const float angle = ScreenAngle(&source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
+  const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
   EffectLists* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("nasty_slash", 0x2FF3C5036D070127ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     effect->SetAngle(angle);
@@ -971,7 +971,7 @@ void CSkillAction_KR_SHARPEN_GUST::OnSkillEffect(int level, CGameActor* source, 
     return;
   }
 
-  const float angle = ScreenAngle(&source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
+  const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
   EffectLists* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("sharpen_gust", 0x3F557BE333F95F6DULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     effect->SetAngle(angle);

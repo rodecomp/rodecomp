@@ -5458,7 +5458,7 @@ void CEZ2STRScreenEffect::OnProcess() {
     if (frame >= 0 && frame % 64 == 0) {
       CRenderObject* player = g_modeMgr.GetGameMode()->scene->player;
       g_soundMgr->PlayWave(
-        "effect\\ABC_ABYSS_SQUARE.wav", player->render.position.x - this->position[0], 0.0f, player->render.position.z - this->position[2], 250, 40, 1.0f, 0
+        "effect\\ABC_ABYSS_SQUARE.wav", player->placement.position.x - this->position[0], 0.0f, player->placement.position.z - this->position[2], 250, 40, 1.0f, 0
       );
     }
   }
@@ -5481,7 +5481,7 @@ void CEZ2STRScreenEffect::OnProcess() {
     particle->m_shiftY = factor * extentY;
   }
 
-  this->particle->m_lift = actor->render.hoverOffset;
+  this->particle->m_lift = actor->hover.offset;
 }
 
 // OFFSET: 0x00B662C0

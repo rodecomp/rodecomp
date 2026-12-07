@@ -80,8 +80,8 @@ namespace {
 // FUNCTION: fn_19785
 bool CEffectPrim::MoveEffectPrimitive() {
   this->state.orgPos = {
-    this->state.master->render.position.x + this->state.deltaPos2.x, this->state.master->render.position.y + this->state.deltaPos2.y,
-    this->state.master->render.position.z + this->state.deltaPos2.z
+    this->state.master->placement.position.x + this->state.deltaPos2.x, this->state.master->placement.position.y + this->state.deltaPos2.y,
+    this->state.master->placement.position.z + this->state.deltaPos2.z
   };
 
   if (this->state.changePoint == this->state.stateCnt) {
@@ -160,7 +160,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->state.longitude = this->render.angle;
   }
 
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
   this->state.widthSize += this->state.widthSpeed;
   this->state.heightSize += this->state.heightSpeed;
   this->state.longitude += this->state.longSpeed;
@@ -208,7 +208,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->state.master->state.deltaPos = this->state.deltaPos2 + this->state.deltaPos;
   }
 
-  if ((this->state.pattern & 4u) != 0 && this->render.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->render.position.x, this->render.position.z)) {
+  if ((this->state.pattern & 4u) != 0 && this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
     this->state.pattern &= ~4u;
     this->state.stateCnt = this->state.duration - 25;
     this->state.speed = 0;
@@ -298,7 +298,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
 // OFFSET: 0x00BB6180
 // FUNCTION: fn_19773
 bool CEffectPrim::Prim3DCasting4() {
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life == 1) {
@@ -340,7 +340,7 @@ bool CEffectPrim::Prim3DCasting4() {
 // OFFSET: 0x00BB62A0
 // FUNCTION: fn_19774
 bool CEffectPrim::Prim3DCasting5() {
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life == 1) {
@@ -387,7 +387,7 @@ bool CEffectPrim::Prim3DCasting5() {
 // OFFSET: 0x00BB6820
 // FUNCTION: fn_19777
 bool CEffectPrim::Prim3DCylinder() {
-  this->state.orgPos = this->state.master->render.position + this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   this->state.speed += this->state.accel;
   this->state.heightSpeed += this->state.heightAccel;
@@ -404,7 +404,7 @@ bool CEffectPrim::Prim3DCylinder() {
   Upward(this->state.speed3d, this->state.speed, this->state.transform.values);
   this->state.deltaPos += this->state.speed3d;
 
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
 
   this->state.longitude += this->state.longSpeed;
   this->state.outerSize += this->state.outerSpeed;
@@ -442,7 +442,7 @@ bool CEffectPrim::Prim3DCylinder() {
 // OFFSET: 0x00BB6B30
 // FUNCTION: fn_19778
 bool CEffectPrim::Prim3DCylinderHalf() {
-  this->state.orgPos = this->state.master->render.position + this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   this->state.speed += this->state.accel;
   this->state.outerSpeed += this->state.outerAccel;
@@ -455,7 +455,7 @@ bool CEffectPrim::Prim3DCylinderHalf() {
   Upward(this->state.speed3d, this->state.speed, this->state.transform.values);
   this->state.deltaPos += this->state.speed3d;
 
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
 
   this->state.longitude += this->state.longSpeed;
   this->state.outerSize += this->state.outerSpeed;
@@ -494,8 +494,8 @@ bool CEffectPrim::Prim3DCylinderHalf() {
 // FUNCTION: fn_19784
 __declspec(noinline) void CEffectPrim::AdvanceEffectPrimitive() {
   this->state.orgPos = {
-    this->state.master->render.position.x + this->state.deltaPos2.x, this->state.master->render.position.y + this->state.deltaPos2.y,
-    this->state.master->render.position.z + this->state.deltaPos2.z
+    this->state.master->placement.position.x + this->state.deltaPos2.x, this->state.master->placement.position.y + this->state.deltaPos2.y,
+    this->state.master->placement.position.z + this->state.deltaPos2.z
   };
 
   if (this->state.stateCnt == this->state.changePoint) {
@@ -506,7 +506,7 @@ __declspec(noinline) void CEffectPrim::AdvanceEffectPrimitive() {
   this->state.speed = this->state.accel + this->state.speed;
   Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
   this->state.deltaPos += this->state.speed3d;
-  this->render.position = this->state.deltaPos + this->state.orgPos;
+  this->placement.position = this->state.deltaPos + this->state.orgPos;
 
   if ((this->state.pattern & 1u) != 0 && this->state.stateCnt == static_cast<int>(this->state.chCnt)) {
     this->state.accel = 0;
@@ -555,7 +555,7 @@ unsigned char CEffectPrim::AnimMotion() {
 // OFFSET: 0x00BB5E80
 // FUNCTION: fn_19772
 bool CEffectPrim::UpdateFireWall() {
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.size == 3.0f && index < 3) {
@@ -665,7 +665,7 @@ bool CEffectPrim::UpdateFireWall() {
 // FUNCTION: fn_19775
 bool CEffectPrim::UpdateStoneCurse() {
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.size == 3.0f && index < 3) {
@@ -742,7 +742,7 @@ bool CEffectPrim::UpdateStoneCurse() {
 // OFFSET: 0x00BB65C0
 // FUNCTION: fn_19776
 void CEffectPrim::Prim3DCircle() {
-  this->state.orgPos = this->state.master->render.position + this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   if (this->state.changePoint == this->state.stateCnt) {
     this->state.radiusAccel = this->state.changeAccel;
@@ -762,7 +762,7 @@ void CEffectPrim::Prim3DCircle() {
 
   Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
   this->state.deltaPos += this->state.speed3d;
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
 
   if ((this->state.pattern & 1u) != 0 || this->state.radius < this->state.innerSize) {
     this->state.size = this->state.radius;
@@ -778,7 +778,7 @@ void CEffectPrim::Prim3DCircle() {
 // FUNCTION: fn_19790
 void CEffectPrim::PrimBottom2() {
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -813,7 +813,7 @@ void CEffectPrim::PrimBottom() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -852,9 +852,9 @@ void CEffectPrim::PrimBottom() {
         this->state.slots[ec].rotStart -= 360;
       }
 
-      this->state.slots[ec].vecBNow.x = this->render.position.x;
-      this->state.slots[ec].vecBNow.z = this->render.position.z;
-      this->state.slots[ec].vecBPre.y = this->render.position.y - 6.0f;
+      this->state.slots[ec].vecBNow.x = this->placement.position.x;
+      this->state.slots[ec].vecBNow.z = this->placement.position.z;
+      this->state.slots[ec].vecBPre.y = this->placement.position.y - 6.0f;
       this->state.slots[ec].vecBNow.y = this->state.slots[ec].vecBPre.y + 3.0f * g_sinTable[this->state.slots[ec].rotStart];
 
       if (this->state.slots[ec].flag1[2] == FIELD_PANEL_REVERSED_WHITE) {
@@ -874,7 +874,7 @@ void CEffectPrim::PrimBottomOut() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -894,9 +894,9 @@ void CEffectPrim::PrimBottomOut() {
         slot.alphaB = 0;
         slot.process = 0;
         if (slot.flag1[1] == 0) {
-          slot.vecBNow.y = this->render.position.y;
+          slot.vecBNow.y = this->placement.position.y;
         } else {
-          slot.vecBNow.y = this->render.position.y - 5.0f;
+          slot.vecBNow.y = this->placement.position.y - 5.0f;
         }
       }
 
@@ -925,7 +925,7 @@ void CEffectPrim::PrimBubbleDrop() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -992,7 +992,7 @@ void CEffectPrim::PrimBubbleDrop() {
           }
 
           this->state.slots[ec].vecBPre.y += this->state.slots[ec].height[1];
-          this->state.slots[ec].vecBNow = this->render.position + this->state.slots[ec].vecBPre;
+          this->state.slots[ec].vecBNow = this->placement.position + this->state.slots[ec].vecBPre;
         } else {
           this->state.slots[ec].alphaB -= 10;
 
@@ -1011,7 +1011,7 @@ void CEffectPrim::PrimChemical2() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -1139,10 +1139,10 @@ void CEffectPrim::PrimEffectTexture2() {
 void CEffectPrim::PrimEffectTexture_Ani() {
   FaceCamera(this->state.slots);
 
-  const float x = this->state.master->render.position.x;
-  this->render.position.x = this->state.master->render.position.x;
-  this->render.position.y = this->state.master->render.position.y;
-  this->render.position.z = this->state.master->render.position.z;
+  const float x = this->state.master->placement.position.x;
+  this->placement.position.x = this->state.master->placement.position.x;
+  this->placement.position.y = this->state.master->placement.position.y;
+  this->placement.position.z = this->state.master->placement.position.z;
 
   EffectPrimitiveSlot& slot = this->state.slots[0];
 
@@ -1170,7 +1170,7 @@ void CEffectPrim::PrimEffectTexture_Ani() {
 
   slot.vecBNow.y = slot.vecBPre.y;
   slot.vecBNow.x = x;
-  slot.vecBNow.z = this->render.position.z;
+  slot.vecBNow.z = this->placement.position.z;
 }
 
 // OFFSET: 0x00BBD480
@@ -1263,7 +1263,7 @@ __declspec(noinline) void CEffectPrim::PrimPoison() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -1297,7 +1297,7 @@ __declspec(noinline) void CEffectPrim::PrimPoison() {
 // OFFSET: 0x00BBEA00
 // FUNCTION: fn_19813
 void CEffectPrim::PrimGuard() {
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life == 1) {
@@ -1342,11 +1342,11 @@ bool CEffectPrim::PrimLineLink() {
   CGameMode* gameMode = g_modeMgr.GetGameMode();
   const CRenderObject* target = nullptr;
 
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   ++this->state.slots[0].process;
 
-  this->state.slots[0].vecTNow = this->render.position;
+  this->state.slots[0].vecTNow = this->placement.position;
   this->state.slots[0].vecTNow.y -= 8.0f;
 
   if (this->state.slots[0].height[4] == g_effectIconOuterRadius) {
@@ -1385,7 +1385,7 @@ bool CEffectPrim::PrimLineLink() {
     this->state.slots[0].alphaB = 0;
     this->state.slots[0].life = 0;
   } else {
-    this->state.slots[0].vecTPre = target->render.position;
+    this->state.slots[0].vecTPre = target->placement.position;
     this->state.slots[0].vecTPre.y -= 8.0f;
   }
 
@@ -1407,8 +1407,8 @@ void CEffectPrim::PrimSMA() {
     }
 
     if (this->state.slots[index].process == 1) {
-      const float x = this->state.deltaPos.x - this->render.position.x;
-      const float z = this->state.deltaPos.z - this->render.position.z;
+      const float x = this->state.deltaPos.x - this->placement.position.x;
+      const float z = this->state.deltaPos.z - this->placement.position.z;
       this->Get_Angle(x, z, &this->state.slots[index].rotStart);
     }
 
@@ -1425,7 +1425,7 @@ void CEffectPrim::PrimShieldBoomerang3() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -1633,8 +1633,8 @@ void CEffectPrim::PrimShieldBoomerang() {
 
           this->state.slots[ec].vecBNow.y += this->state.slots[ec].height[2];
         } else if (this->state.slots[ec].flag1[1] == 1) {
-          rx = this->render.position.x - this->state.slots[ec].vecBNow.x;
-          rz = this->render.position.z - this->state.slots[ec].vecBNow.z;
+          rx = this->placement.position.x - this->state.slots[ec].vecBNow.x;
+          rz = this->placement.position.z - this->state.slots[ec].vecBNow.z;
           this->Get_Angle(rx, rz, &angle);
 
           if (this->state.slots[ec].rotStart < angle - 4 || this->state.slots[ec].rotStart > angle + 4) {
@@ -1708,7 +1708,7 @@ bool CEffectPrim::PrimKouenka() {
     }
   }
 
-  this->render.position = this->state.deltaPos;
+  this->placement.position = this->state.deltaPos;
 
   if ((this->state.pattern & 0x20) != 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
@@ -1729,9 +1729,9 @@ bool CEffectPrim::PrimKouenka() {
 // OFFSET: 0x00BC27B0
 // FUNCTION: fn_19834
 bool CEffectPrim::PrimSakura() {
-  this->render.position.x = this->state.master->render.position.x;
-  this->render.position.y = this->state.master->render.position.y;
-  this->render.position.z = this->state.master->render.position.z;
+  this->placement.position.x = this->state.master->placement.position.x;
+  this->placement.position.y = this->state.master->placement.position.y;
+  this->placement.position.z = this->state.master->placement.position.z;
 
   EffectPrimitiveSlot& slot = this->state.slots[0];
 
@@ -1770,16 +1770,16 @@ bool CEffectPrim::PrimSakura() {
       slot.vecBPre.z += 0.15f * g_sinTable[static_cast<int>(slot.height[2])];
     }
 
-    if (slot.vecBPre.y > this->render.position.y) {
-      slot.vecBPre.x = this->render.position.x + Random(300) - 150;
-      slot.vecBPre.y = this->render.position.y - 200;
-      slot.vecBPre.z = this->render.position.z + Random(300) - 150;
+    if (slot.vecBPre.y > this->placement.position.y) {
+      slot.vecBPre.x = this->placement.position.x + Random(300) - 150;
+      slot.vecBPre.y = this->placement.position.y - 200;
+      slot.vecBPre.z = this->placement.position.z + Random(300) - 150;
     }
 
     this->state.deltaPos = slot.vecBPre;
   }
 
-  this->render.position = this->state.deltaPos;
+  this->placement.position = this->state.deltaPos;
 
   if ((this->state.pattern & 0x20) != 0) {
     this->state.roll = this->render.angle - g_modeMgr.GetGameMode()->camera->camera.yaw;
@@ -1794,7 +1794,7 @@ bool CEffectPrim::PrimSakura() {
 // FUNCTION: fn_19843
 void CEffectPrim::PrimTeiHit2() {
   FaceCamera(this->state.slots);
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1) {
@@ -1814,8 +1814,8 @@ void CEffectPrim::PrimTeiHit2() {
     }
 
     if (this->state.slots[ec].process == 1) {
-      const float rx = this->state.deltaPos.x - this->render.position.x;
-      const float rz = this->state.deltaPos.z - this->render.position.z;
+      const float rx = this->state.deltaPos.x - this->placement.position.x;
+      const float rz = this->state.deltaPos.z - this->placement.position.z;
       this->Get_Angle(rx, rz, &this->state.slots[ec].rotStart);
       this->state.slots[ec].rotStart += Random(60) - 30;
 
@@ -1846,9 +1846,9 @@ void CEffectPrim::PrimTeiHit2() {
 // OFFSET: 0x00BC3C70
 // FUNCTION: fn_19840
 __declspec(noinline) bool CEffectPrim::PrimSuperAngel() {
-  this->render.position.x = this->state.master->render.position.x;
-  this->render.position.y = this->state.master->render.position.y;
-  this->render.position.z = this->state.master->render.position.z;
+  this->placement.position.x = this->state.master->placement.position.x;
+  this->placement.position.y = this->state.master->placement.position.y;
+  this->placement.position.z = this->state.master->placement.position.z;
 
   if (this->state.slots[0].life == 1) {
     ++this->state.slots[0].process;
@@ -1979,9 +1979,9 @@ __declspec(noinline) bool CEffectPrim::PrimSuperAngel() {
     }
   }
 
-  this->render.position.x = this->state.deltaPos.x;
-  this->render.position.y = this->state.deltaPos.y;
-  this->render.position.z = this->state.deltaPos.z;
+  this->placement.position.x = this->state.deltaPos.x;
+  this->placement.position.y = this->state.deltaPos.y;
+  this->placement.position.z = this->state.deltaPos.z;
   this->ShiftSegment();
   return true;
 }
@@ -1996,7 +1996,7 @@ void CEffectPrim::PrimTanji2() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -2211,7 +2211,7 @@ bool CEffectPrim::PrimGhost() {
     }
   }
 
-  this->render.position = this->state.deltaPos;
+  this->placement.position = this->state.deltaPos;
 
   this->ProcessAlpha();
   this->ShiftSegment();
@@ -2232,7 +2232,7 @@ void CEffectPrim::PrimThrowItem() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -2429,7 +2429,7 @@ void CEffectPrim::PrimGI3() {
 // OFFSET: 0x00BB6F30
 // FUNCTION: fn_19779
 bool CEffectPrim::Prim3DParticle() {
-  this->state.orgPos = this->state.master->render.position + this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   const int frame = this->state.stateCnt;
 
@@ -2496,7 +2496,7 @@ bool CEffectPrim::Prim3DParticle() {
     }
   }
 
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
 
   if ((this->state.pattern & 0x100u) != 0) {
     if (this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z) <= 3.0f) {
@@ -2524,7 +2524,7 @@ bool CEffectPrim::Prim3DParticle() {
 bool CEffectPrim::Prim3DParticleGravity() {
   CGameMode* mode = g_modeMgr.GetGameMode();
 
-  this->state.orgPos = this->state.master->render.position + this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   this->state.speed += this->state.accel;
   this->state.gravSpeed += this->state.gravAccel;
@@ -2535,10 +2535,10 @@ bool CEffectPrim::Prim3DParticleGravity() {
   this->state.deltaPos.y += this->state.gravSpeed;
   this->state.deltaPos.z += this->state.speed3d.z;
 
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
   this->state.size += this->state.sizeSpeed;
 
-  if (this->state.gravSpeed > 0.0f && this->render.position.y > mode->scene->terrain->Height(this->render.position.x, this->render.position.z)) {
+  if (this->state.gravSpeed > 0.0f && this->placement.position.y > mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
     this->state.gravSpeed /= -1.5f;
 
     if (this->state.playWaveType == 1) {
@@ -2546,7 +2546,7 @@ bool CEffectPrim::Prim3DParticleGravity() {
       std::sprintf(name, "effect\\EF_Coin%d.wav", ClampedRandom(3) + 1);
       const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
       g_soundMgr->PlayWave(
-        name, this->render.position.x - player->render.position.x, 0.0f, this->render.position.z - player->render.position.z, 250, 40, 1.0f, 0
+        name, this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
       );
     }
   }
@@ -2645,7 +2645,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
     this->state.longitude = this->render.angle;
   }
 
-  this->render.position = origin + this->state.deltaPos;
+  this->placement.position = origin + this->state.deltaPos;
   this->state.widthSize += this->state.widthSpeed;
   this->state.heightSize += this->state.heightSpeed;
   this->state.longitude += this->state.longSpeed;
@@ -2697,7 +2697,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   if ((this->state.pattern & 4u) != 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
 
-    if (this->render.position.y > mode->scene->terrain->Height(this->render.position.x, this->render.position.z)) {
+    if (this->placement.position.y > mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
       this->state.pattern &= ~4u;
       this->state.stateCnt = this->state.duration - 25;
       this->state.speed = 0;
@@ -2853,7 +2853,7 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
     }
   }
 
-  this->render.position = orgPos + this->state.deltaPos;
+  this->placement.position = orgPos + this->state.deltaPos;
 
   if ((this->state.pattern & 0x20u) != 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
@@ -2873,7 +2873,7 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
 // OFFSET: 0x00BB7EC0
 // FUNCTION: fn_19782
 bool CEffectPrim::Prim3DParticleOrbit() {
-  this->state.orgPos = this->state.master->render.position;
+  this->state.orgPos = this->state.master->placement.position;
 
   this->state.radiusSpeed += this->state.radiusAccel;
   this->state.gravSpeed += this->state.gravAccel;
@@ -2908,7 +2908,7 @@ bool CEffectPrim::Prim3DParticleOrbit() {
 
   this->state.transform.MakeYRotation(GetRadian(static_cast<int>(this->state.longitude)));
   Forward(this->state.deltaPos, this->state.radius, this->state.transform.values);
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
   this->state.size += this->state.sizeSpeed;
 
   this->state.latitude += this->state.latiSpeed;
@@ -2928,7 +2928,7 @@ bool CEffectPrim::Prim3DParticleOrbit() {
 // FUNCTION: fn_19783
 bool CEffectPrim::Prim3DParticleSpline() {
   auto& stateRef = this->state;
-  stateRef.orgPos = stateRef.master->render.position + stateRef.deltaPos2;
+  stateRef.orgPos = stateRef.master->placement.position + stateRef.deltaPos2;
 
   stateRef.speed += stateRef.accel;
   stateRef.latitude += stateRef.latiSpeed;
@@ -2941,7 +2941,7 @@ bool CEffectPrim::Prim3DParticleSpline() {
 
   stateRef.size += stateRef.sizeSpeed;
   stateRef.deltaPos -= stateRef.speed3d;
-  this->render.position = stateRef.orgPos + stateRef.deltaPos + stateRef.deltaPos3;
+  this->placement.position = stateRef.orgPos + stateRef.deltaPos + stateRef.deltaPos3;
 
   this->ProcessAlpha();
   this->ShiftSegment();
@@ -2976,7 +2976,7 @@ void CEffectPrim::ShiftSegment() {
     this->state.records[index].scale = this->state.size - static_cast<float>(index) * level / 2.0f;
   }
 
-  this->state.records[0].position = this->render.position;
+  this->state.records[0].position = this->placement.position;
   this->state.records[0].corners[0] = this->state.segPos[0];
   this->state.records[0].corners[1] = this->state.segPos[1];
   this->state.records[0].corners[2] = this->state.segPos[2];
@@ -3030,7 +3030,7 @@ static __forceinline void WaveSlotHeightsFixed(EffectPrimitiveSlot& slot, int in
 // OFFSET: 0x00BB9FA0
 // FUNCTION: fn_19787
 bool CEffectPrim::PrimAcidDemon() {
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   const int middle = (21 - 1) / 2;
   const int m2 = 90 / middle;
@@ -3732,7 +3732,7 @@ void CEffectPrim::PrimPokJuk() {
           this->state.slots[index].process = 0;
           this->state.slots[index].flag1[1] = 0;
           this->state.slots[index].riseAngle = static_cast<std::int16_t>(ClampedRandom(360));
-          this->state.slots[index].vecBNow = this->render.position;
+          this->state.slots[index].vecBNow = this->placement.position;
           this->state.slots[index].vecBNow.x -= 15.0f;
           this->state.slots[index].distance = 0.4f + static_cast<float>(ClampedRandom(100)) * 0.004f;
         }
@@ -3777,7 +3777,7 @@ void CEffectPrim::PrimSTIN4() {
     }
 
     if (slot.process == 1) {
-      this->Get_Angle(target->render.position.x - this->render.position.x, target->render.position.z - this->render.position.z, &slot.rotStart);
+      this->Get_Angle(target->placement.position.x - this->placement.position.x, target->placement.position.z - this->placement.position.z, &slot.rotStart);
       if (slot.flag1[2] == 0) {
         slot.rotStart += ClampedRandom(21) + 25;
 
@@ -3804,7 +3804,7 @@ void CEffectPrim::PrimSTIN4() {
     if (slot.process > 5) {
       if (slot.flag1[1] == 0) {
         std::int16_t heading;
-        this->Get_Angle(target->render.position.x - slot.vecBNow.x, target->render.position.z - slot.vecBNow.z, &heading);
+        this->Get_Angle(target->placement.position.x - slot.vecBNow.x, target->placement.position.z - slot.vecBNow.z, &heading);
 
         if (slot.rotStart >= heading - 3 && slot.rotStart <= heading + 3) {
           slot.flag1[1] = 10;
@@ -4160,7 +4160,7 @@ __declspec(noinline) bool CEffectPrim::PrimWind() {
 bool CEffectPrim::PrimDriftingSquares() {
   FaceCamera(this->state.slots);
 
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int ec = 0; ec < 4; ++ec) {
     float speed = 0.05f;
@@ -4374,7 +4374,7 @@ bool CEffectPrim::PrimDriftingSquares() {
 // FUNCTION: fn_19789
 void CEffectPrim::PrimFadeInFollow() {
   FaceCamera(this->state.slots);
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life == 1) {
@@ -4456,7 +4456,7 @@ void CEffectPrim::PrimBobbing() {
 // FUNCTION: fn_19812
 void CEffectPrim::PrimGrowFollow() {
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -4685,7 +4685,7 @@ void CEffectPrim::PrimWaveSpin() {
 // FUNCTION: fn_19799
 bool CEffectPrim::PrimFieldFireflies() {
   FaceCamera(this->state.slots);
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life != 1) {
@@ -4702,7 +4702,7 @@ bool CEffectPrim::PrimFieldFireflies() {
       }
 
       if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
-        if (this->state.slots[index].process < 80 && this->render.position.y < this->state.slots[index].height[6]) {
+        if (this->state.slots[index].process < 80 && this->placement.position.y < this->state.slots[index].height[6]) {
           this->state.slots[index].alphaB += 2;
         }
       } else if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_GROUND_LEVEL_CLOUD)) {
@@ -4732,7 +4732,7 @@ bool CEffectPrim::PrimFieldFireflies() {
 
         vector3d& offset = this->state.slots[index].vecBNow;
         if (this->state.slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_ALTITUDE_GATED_CLOUD)) {
-          if (this->render.position.y > this->state.slots[index].height[6]) {
+          if (this->placement.position.y > this->state.slots[index].height[6]) {
             this->state.slots[index].process = 300;
           }
           this->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
@@ -4748,7 +4748,7 @@ bool CEffectPrim::PrimFieldFireflies() {
           offset.z = static_cast<float>(ClampedRandom(300) - 150);
           const C3dAttr* grid = g_modeMgr.GetGameMode()->scene->terrain;
           const int sink = ClampedRandom(5);
-          offset.y = grid->Height(this->render.position.x + offset.x, this->render.position.z + offset.z) - 20.0f - static_cast<float>(sink);
+          offset.y = grid->Height(this->placement.position.x + offset.x, this->placement.position.z + offset.z) - 20.0f - static_cast<float>(sink);
         } else {
           offset.x = static_cast<float>(ClampedRandom(200) + 25);
           offset.z = static_cast<float>(ClampedRandom(200) + 25);
@@ -4764,8 +4764,8 @@ bool CEffectPrim::PrimFieldFireflies() {
           }
         }
 
-        offset.x = this->render.position.x + offset.x;
-        offset.z = this->render.position.z + offset.z;
+        offset.x = this->placement.position.x + offset.x;
+        offset.z = this->placement.position.z + offset.z;
       }
 
       for (int axis = 0; axis < 4; axis += 2) {
@@ -4827,7 +4827,7 @@ bool CEffectPrim::PrimRisingFan2() {
 
   if (this->state.slots[0].flag1[4] == RIPPLE_FOLLOW_MASTER) {
     const CRagEffect* master = this->state.master;
-    this->render.position = master->render.position;
+    this->placement.position = master->placement.position;
   }
 
   for (int index = 0; index < 4; ++index) {
@@ -4885,7 +4885,7 @@ bool CEffectPrim::PrimFloatingBubbles() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life != 1) {
@@ -4938,7 +4938,7 @@ bool CEffectPrim::PrimPulsingColumns() {
     this->state.slots[2].alphaT = static_cast<std::int16_t>(360 - static_cast<int>(view->camera.yaw));
   }
 
-  this->render.position = this->state.master->render.position;
+  this->placement.position = this->state.master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life != 1) {
@@ -5030,7 +5030,7 @@ bool CEffectPrim::PrimPulsingColumns() {
 // FUNCTION: fn_19826
 bool CEffectPrim::PrimRippleRings() {
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 3; ++index) {
     if (this->state.slots[index].life != 1) {
@@ -5141,7 +5141,7 @@ namespace {
     const float kind = slot.height[4];
 
     if (kind >= static_cast<float>(FADING_COLUMN_MOVE_SENSITIVE_BLUE) && slot.process > 200u &&
-        (prim.render.position.x != prim.state.master->render.position.x || prim.render.position.z != prim.state.master->render.position.z) &&
+        (prim.placement.position.x != prim.state.master->placement.position.x || prim.placement.position.z != prim.state.master->placement.position.z) &&
         slot.alphaT > 2000) {
       slot.alphaT = static_cast<std::int16_t>(slot.process);
     }
@@ -5218,7 +5218,7 @@ void CEffectPrim::PrimFadingColumns() {
   }
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 }
 
 // OFFSET: 0x00BBCC20
@@ -5339,9 +5339,9 @@ void CEffectPrim::PrimAuraGlow() {
       slot.height[8] -= 360.0f;
     }
 
-    slot.vecBNow.y = this->render.position.y - slot.height[15];
-    slot.vecBNow.x = this->render.position.x;
-    slot.vecBNow.z = this->render.position.z;
+    slot.vecBNow.y = this->placement.position.y - slot.height[15];
+    slot.vecBNow.x = this->placement.position.x;
+    slot.vecBNow.z = this->placement.position.z;
   }
 }
 
@@ -5351,8 +5351,8 @@ void CEffectPrim::PrimBubbleSwirl() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  auto& render = this->render;
-  render.position = master->render.position;
+  RenderPlacement& placement = this->placement;
+  placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -5419,7 +5419,7 @@ void CEffectPrim::PrimBubbleSwirl() {
           }
 
           this->state.slots[ec].vecBPre.y += this->state.slots[ec].height[1];
-          this->state.slots[ec].vecBNow = render.position + this->state.slots[ec].vecBPre;
+          this->state.slots[ec].vecBNow = placement.position + this->state.slots[ec].vecBPre;
 
           if (this->state.slots[ec].vecBPre.y >= -60.0f && this->state.slots[ec].fullDisplayAngle >= 250 && this->state.slots[ec].fullDisplayAngle <= 280) {
             this->state.slots[ec].flag1[4] = 0;
@@ -5437,7 +5437,7 @@ void CEffectPrim::PrimBubbleSwirl() {
             this->state.slots[ec].vecBPre.y += this->state.slots[ec].height[1];
           }
 
-          this->state.slots[ec].vecBNow = render.position + this->state.slots[ec].vecBPre;
+          this->state.slots[ec].vecBNow = placement.position + this->state.slots[ec].vecBPre;
         } else {
           if (this->state.slots[ec].flag1[4] == 0 && this->state.slots[ec].process == 33) {
             CGameMode* mode = g_modeMgr.GetGameMode();
@@ -5491,7 +5491,7 @@ void CEffectPrim::PrimSTIN3() {
     }
 
     if (slot.process == 1) {
-      this->Get_Angle(target->render.position.x - this->render.position.x, target->render.position.z - this->render.position.z, &slot.rotStart);
+      this->Get_Angle(target->placement.position.x - this->placement.position.x, target->placement.position.z - this->placement.position.z, &slot.rotStart);
 
       if (slot.flag1[2] == 0) {
         slot.rotStart += 90;
@@ -5519,7 +5519,7 @@ void CEffectPrim::PrimSTIN3() {
     if (slot.process > 5) {
       if (slot.flag1[1] == 0) {
         std::int16_t heading;
-        this->Get_Angle(target->render.position.x - slot.vecBNow.x, target->render.position.z - slot.vecBNow.z, &heading);
+        this->Get_Angle(target->placement.position.x - slot.vecBNow.x, target->placement.position.z - slot.vecBNow.z, &heading);
 
         if (slot.rotStart < heading - 3 || slot.rotStart > heading + 3) {
           if (slot.flag1[2] == 0) {
@@ -5561,7 +5561,7 @@ void CEffectPrim::PrimSTIN3() {
         }
       } else if (slot.flag1[1] == 20) {
         std::int16_t heading;
-        this->Get_Angle(this->render.position.x - slot.vecBNow.x, this->render.position.z - slot.vecBNow.z, &heading);
+        this->Get_Angle(this->placement.position.x - slot.vecBNow.x, this->placement.position.z - slot.vecBNow.z, &heading);
 
         if (slot.rotStart < heading - 3 || slot.rotStart > heading + 3) {
           if (slot.flag1[2] == 0) {
@@ -5839,11 +5839,11 @@ bool CEffectPrim::Move2DPrimitive() {
   }
 
   if ((this->state.pattern & 4u) != 0) {
-    this->render.position.x = this->state.deltaPos2.x;
-    this->render.position.y = this->state.deltaPos2.y;
+    this->placement.position.x = this->state.deltaPos2.x;
+    this->placement.position.y = this->state.deltaPos2.y;
   } else {
-    this->render.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
-    this->render.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+    this->placement.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
+    this->placement.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
   }
 
   particle.speed = particle.accel + particle.speed;
@@ -5878,11 +5878,11 @@ bool CEffectPrim::Move2DPrimitive() {
   const float stepY = ClientCosine(direction) * this->state.speed;
   const float nextY = this->state.deltaPos.y - stepY;
   this->state.red += static_cast<unsigned>(this->state.redSpeed);
-  this->render.position.x = this->state.deltaPos.x + this->render.position.x;
+  this->placement.position.x = this->state.deltaPos.x + this->placement.position.x;
   this->state.green += static_cast<unsigned>(this->state.greenSpeed);
   this->state.blue += static_cast<unsigned>(this->state.blueSpeed);
   this->state.deltaPos.y = nextY;
-  this->render.position.y = nextY + this->render.position.y;
+  this->placement.position.y = nextY + this->placement.position.y;
 
   if (this->state.red > 255) {
     this->state.red = 0;
@@ -6050,7 +6050,7 @@ bool CEffectPrim::PrimFloatingMotes() {
   FaceCamera(this->state.slots);
 
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life != 1) {
@@ -6127,7 +6127,7 @@ bool CEffectPrim::OnProcess() {
     case PP_TWIN_SPIN:
     case PP_GLOW_DISC:
     case PP_WAVE_HEIGHTS_SLOW:
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
       [[fallthrough]];
     default:
       if (g_updateTick == 0) {
@@ -6160,8 +6160,8 @@ bool CEffectPrim::OnProcess() {
       this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->state.widthSize = this->state.widthSpeed + this->state.widthSize;
       this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
-      this->render.position.x = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
-      this->render.position.y = this->state.orgPos.y - ClientCosine(static_cast<int>(this->state.longitude)) * this->state.radius;
+      this->placement.position.x = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
+      this->placement.position.y = this->state.orgPos.y - ClientCosine(static_cast<int>(this->state.longitude)) * this->state.radius;
       this->ProcessAlpha();
 
       if (this->state.stateCnt % this->state.animSpeed == 0) {
@@ -6176,8 +6176,8 @@ bool CEffectPrim::OnProcess() {
       }
     } break;
     case PP_2DFLASH: {
-      this->render.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
-      this->render.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
+      this->placement.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
+      this->placement.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
 
       float heightSpeed = this->state.heightSpeed;
       if ((this->state.pattern & 1u) != 0 && this->state.heightSize <= 0.0f) {
@@ -6205,8 +6205,8 @@ bool CEffectPrim::OnProcess() {
       this->ProcessAlpha();
     } break;
     case PP_2DCIRCLE: {
-      this->render.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
-      this->render.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
+      this->placement.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
+      this->placement.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
       this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
       this->state.radius = this->state.radiusSpeed + this->state.radius;
 
@@ -6245,9 +6245,9 @@ bool CEffectPrim::OnProcess() {
       this->AdvanceEffectPrimitive();
       break;
     case PP_3DQUADHORN2: {
-      this->state.orgPos.x = this->state.master->render.position.x + this->state.deltaPos2.x;
-      this->state.orgPos.y = this->state.master->render.position.y + this->state.deltaPos2.y;
-      this->state.orgPos.z = this->state.master->render.position.z + this->state.deltaPos2.z;
+      this->state.orgPos.x = this->state.master->placement.position.x + this->state.deltaPos2.x;
+      this->state.orgPos.y = this->state.master->placement.position.y + this->state.deltaPos2.y;
+      this->state.orgPos.z = this->state.master->placement.position.z + this->state.deltaPos2.z;
 
       const int frame = this->state.stateCnt;
 
@@ -6269,9 +6269,9 @@ bool CEffectPrim::OnProcess() {
       this->state.deltaPos.x = this->state.speed3d.x + this->state.deltaPos.x;
       this->state.deltaPos.y = this->state.speed3d.y + this->state.deltaPos.y;
       this->state.deltaPos.z = this->state.speed3d.z + this->state.deltaPos.z;
-      this->render.position.x = this->state.orgPos.x + this->state.deltaPos.x;
-      this->render.position.y = this->state.deltaPos.y + this->state.orgPos.y;
-      this->render.position.z = this->state.deltaPos.z + this->state.orgPos.z;
+      this->placement.position.x = this->state.orgPos.x + this->state.deltaPos.x;
+      this->placement.position.y = this->state.deltaPos.y + this->state.orgPos.y;
+      this->placement.position.z = this->state.deltaPos.z + this->state.orgPos.z;
       this->ProcessAlpha();
     } break;
     case PP_3DCIRCLE:
@@ -6281,11 +6281,11 @@ bool CEffectPrim::OnProcess() {
       this->Prim3DCylinder();
       break;
     case PP_3DSPHERE: {
-      this->state.orgPos.x = this->state.master->render.position.x + this->state.deltaPos2.x;
-      this->state.orgPos.y = this->state.master->render.position.y + this->state.deltaPos2.y;
-      this->state.orgPos.z = this->state.master->render.position.z + this->state.deltaPos2.z;
+      this->state.orgPos.x = this->state.master->placement.position.x + this->state.deltaPos2.x;
+      this->state.orgPos.y = this->state.master->placement.position.y + this->state.deltaPos2.y;
+      this->state.orgPos.z = this->state.master->placement.position.z + this->state.deltaPos2.z;
       this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
-      this->render.position = this->state.orgPos;
+      this->placement.position = this->state.orgPos;
       this->state.radius = this->state.radiusSpeed + this->state.radius;
       this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->ProcessAlpha();
@@ -6294,8 +6294,8 @@ bool CEffectPrim::OnProcess() {
       this->Prim3DCylinderHalf();
       break;
     case PP_3DFLASH: {
-      this->render.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
-      this->render.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
+      this->placement.position.y = this->state.deltaPos2.y + this->state.master->state.tlvertY;
+      this->placement.position.x = this->state.deltaPos2.x + this->state.master->state.tlvertX;
 
       if ((this->state.pattern & 1u) != 0 && this->state.heightSize <= 0.0f) {
         this->state.heightSpeed = 0;
@@ -6322,9 +6322,9 @@ bool CEffectPrim::OnProcess() {
     } break;
     case PP_3DSPLINE:
     case PP_3DSPIRAL: {
-      this->state.orgPos.x = this->state.master->render.position.x + this->state.deltaPos2.x;
-      this->state.orgPos.y = this->state.master->render.position.y + this->state.deltaPos2.y;
-      this->state.orgPos.z = this->state.master->render.position.z + this->state.deltaPos2.z;
+      this->state.orgPos.x = this->state.master->placement.position.x + this->state.deltaPos2.x;
+      this->state.orgPos.y = this->state.master->placement.position.y + this->state.deltaPos2.y;
+      this->state.orgPos.z = this->state.master->placement.position.z + this->state.deltaPos2.z;
 
       const float x0 = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
       const float y0 = this->state.orgPos.y;
@@ -6345,7 +6345,7 @@ bool CEffectPrim::OnProcess() {
       this->state.deltaPos2.y = this->state.deltaPos2.y + this->state.heightSpeed;
     } break;
     case PP_3DLINE:
-      this->render.position.y = this->render.position.y + g_fireflyModeFive;
+      this->placement.position.y = this->placement.position.y + g_fireflyModeFive;
       break;
     case PP_3DPARTICLE_NOMASTER:
       if (!this->Prim3DParticleNoMaster()) {
@@ -6373,7 +6373,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimWaveHeightsSlow();
       break;
     case PP_3DCASTING_2: {
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -6433,8 +6433,8 @@ bool CEffectPrim::OnProcess() {
       this->PrimAcidDemon();
       break;
     case PP_MAGNUM2: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -6536,7 +6536,7 @@ bool CEffectPrim::OnProcess() {
               this->state.slots[index].flag1[value] = this->state.slots[index].flag1[value - 1];
             }
 
-            this->state.slots[index].vecBNow = this->state.master->render.position;
+            this->state.slots[index].vecBNow = this->state.master->placement.position;
           }
         }
       }
@@ -6713,8 +6713,8 @@ bool CEffectPrim::OnProcess() {
       this->PrimSaintWing();
       break;
     case PP_SPHEREWIND: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -6785,7 +6785,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimRippleRings();
       break;
     case PP_3DAURA: {
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
       this->state.slots[0].riseAngle += 3;
 
       if (this->state.slots[0].riseAngle >= 360) {
@@ -6811,7 +6811,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimTwinSpin();
       break;
     case PP_MAPMAGICZONE: {
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       if (this->state.slots[0].height[4] == 14.0f) {
         --this->state.slots[0].rotStart;
@@ -6919,7 +6919,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimFallingPetals2();
       break;
     case PP_GI_1: {
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -6980,7 +6980,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimGI3();
       break;
     case PP_GI_4: {
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7014,8 +7014,8 @@ bool CEffectPrim::OnProcess() {
       }
     } break;
     case PP_GI_5: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7047,7 +7047,7 @@ bool CEffectPrim::OnProcess() {
       }
     } break;
     case PP_GROUND_RING:
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7088,8 +7088,8 @@ bool CEffectPrim::OnProcess() {
       this->PrimBreathingWave();
       break;
     case PP_MAPPILLAR: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7265,8 +7265,8 @@ bool CEffectPrim::OnProcess() {
       }
     } break;
     case PP_SLASH1: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7314,7 +7314,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimPulseRing();
       break;
     case PP_COLOR_PANEL:
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7381,7 +7381,7 @@ bool CEffectPrim::OnProcess() {
         }
 
         if (process == 0) {
-          this->Get_Angle(this->state.deltaPos.x - this->render.position.x, this->state.deltaPos.z - this->render.position.z, &slot.rotStart);
+          this->Get_Angle(this->state.deltaPos.x - this->placement.position.x, this->state.deltaPos.z - this->placement.position.z, &slot.rotStart);
           std::int16_t turn;
 
           if (slot.flag1[1] == 1) {
@@ -7472,7 +7472,7 @@ bool CEffectPrim::OnProcess() {
       }
 
       if (slot.process == 1) {
-        this->Get_Angle(this->state.deltaPos.x - this->render.position.x, this->state.deltaPos.z - this->render.position.z, &slot.rotStart);
+        this->Get_Angle(this->state.deltaPos.x - this->placement.position.x, this->state.deltaPos.z - this->placement.position.z, &slot.rotStart);
       } else if (slot.process < 11) {
         slot.alphaB += 25;
 
@@ -7529,7 +7529,7 @@ bool CEffectPrim::OnProcess() {
       }
 
       if (slot.process == 1) {
-        this->Get_Angle(this->state.deltaPos.x - this->render.position.x, this->state.deltaPos.z - this->render.position.z, &slot.rotStart);
+        this->Get_Angle(this->state.deltaPos.x - this->placement.position.x, this->state.deltaPos.z - this->placement.position.z, &slot.rotStart);
       } else if (slot.process < 11) {
         slot.alphaB += 6;
 
@@ -7703,7 +7703,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimFloatingBubbles();
       break;
     case PP_LANDPROTECTOR: {
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 2; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -7751,7 +7751,7 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_HERMODE: {
       EffectPrimitiveSlot& slot = this->state.slots[0];
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       if (slot.alphaB < 140) {
         slot.alphaB += 2;
@@ -7770,8 +7770,8 @@ bool CEffectPrim::OnProcess() {
       }
     } break;
     case PP_FOOT: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       EffectPrimitiveSlot& slot = this->state.slots[0];
       ++slot.process;
@@ -7793,14 +7793,14 @@ bool CEffectPrim::OnProcess() {
       this->PrimKouenka();
       break;
     case PP_CHIMTO: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       if (this->state.slots[0].life == 1) {
         this->state.deltaPos = this->state.slots[0].vecBPre;
       }
 
-      this->render.position = this->state.deltaPos;
+      this->placement.position = this->state.deltaPos;
 
       if ((this->state.pattern & 0x20u) != 0) {
         CGameMode* mode = g_modeMgr.GetGameMode();
@@ -8000,7 +8000,7 @@ bool CEffectPrim::OnProcess() {
       }
       break;
     case PP_GI_EXPLOSION:
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -8047,8 +8047,8 @@ bool CEffectPrim::OnProcess() {
       }
       break;
     case PP_CALLZONE: {
-      const vector3d& parent = this->state.master->render.position;
-      this->render.position = parent;
+      const vector3d& parent = this->state.master->placement.position;
+      this->placement.position = parent;
 
       for (int index = 0; index < 4; ++index) {
         EffectPrimitiveSlot& slot = this->state.slots[index];
@@ -8143,15 +8143,15 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_BOTTOMSPR: {
       EffectPrimitiveSlot& slot = this->state.slots[0];
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
 
       if (slot.life == 1) {
         ++slot.process;
 
         if (slot.flag1[4] == 1) {
-          this->render.position = this->state.master->render.position;
+          this->placement.position = this->state.master->placement.position;
         } else {
-          this->render.position = slot.vecBPre;
+          this->placement.position = slot.vecBPre;
         }
       }
 
@@ -8172,7 +8172,7 @@ bool CEffectPrim::OnProcess() {
       }
 
       FaceCamera(this->state.slots);
-      this->render.position = this->state.master->render.position;
+      this->placement.position = this->state.master->placement.position;
       ++slot.process;
 
       if (slot.height[9] == 0.0f) {

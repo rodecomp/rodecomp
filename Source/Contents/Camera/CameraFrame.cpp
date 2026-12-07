@@ -50,7 +50,7 @@ void CView::Refresh() {
 // OFFSET: 0x00ADBF60
 // FUNCTION: fn_17927
 void CView::Update() {
-  const vector3d& position = this->scene->player->render.position;
+  const vector3d& position = this->scene->player->placement.position;
   this->camera.desiredTarget = position;
   this->Smooth();
   this->Apply();

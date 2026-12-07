@@ -1234,7 +1234,7 @@ std::string CGameMode::LocationText() {
   int column;
   int row;
   const auto* player = static_cast<const CRenderObject*>(this->scene->player);
-  this->WorldCell(player->render.position.x, player->render.position.z, column, row);
+  this->WorldCell(player->placement.position.x, player->placement.position.z, column, row);
 
   std::string name = this->mapName;
   if (name.size() > 4) {
@@ -5056,7 +5056,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
                                  (static_cast<std::uint32_t>(static_cast<std::uint8_t>(time.wSecond)) << 24);
       int column;
       int row;
-      this->WorldCell(this->scene->player->render.position.x, this->scene->player->render.position.z, column, row);
+      this->WorldCell(this->scene->player->placement.position.x, this->scene->player->placement.position.z, column, row);
       g_windowMgr.InitializeWindowPolicy();
       char characterName[64]{};
       std::sprintf(characterName, "%s", g_session.DecodePlayerName());
@@ -5702,8 +5702,8 @@ void CGameMode::UpdateLoopSounds() {
       CRenderObject* actor = this->scene->GetGameActorByAID(it->npcId);
       if (actor) {
         CPlayer* player = this->scene->player;
-        g_soundMgr->PlayWave(it->name.c_str(), player->render.position.x - actor->render.position.x, 0.0f,
-          player->render.position.z - actor->render.position.z, 250, 40, 1.0f, 0);
+        g_soundMgr->PlayWave(it->name.c_str(), player->placement.position.x - actor->placement.position.x, 0.0f,
+          player->placement.position.z - actor->placement.position.z, 250, 40, 1.0f, 0);
       }
     } else {
       g_soundMgr->PlayWave(it->name.c_str(), 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -6353,18 +6353,18 @@ float g_outdoorCameraDistance = 300.0f;
 // FUNCTION: fn_21359
 void CGameMode::InitializeCamera() {
   {
-    const float z = this->scene->player->render.position.z;
-    const float y = this->scene->player->render.position.y;
-    const float x = this->scene->player->render.position.x;
+    const float z = this->scene->player->placement.position.z;
+    const float y = this->scene->player->placement.position.y;
+    const float x = this->scene->player->placement.position.x;
     CView* view = this->camera;
     view->camera.target.x = x;
     view->camera.target.y = y;
     view->camera.target.z = z;
   }
   {
-    const float z = this->scene->player->render.position.z;
-    const float y = this->scene->player->render.position.y;
-    const float x = this->scene->player->render.position.x;
+    const float z = this->scene->player->placement.position.z;
+    const float y = this->scene->player->placement.position.y;
+    const float x = this->scene->player->placement.position.x;
     CView* view = this->camera;
     view->camera.desiredTarget.x = x;
     view->camera.desiredTarget.y = y;
@@ -6635,8 +6635,8 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     packet.isVisible = 1;
 
     const C3dAttr* terrain = this->scene->terrain;
-    const float column = static_cast<float>(std::floor(static_cast<float>(terrain->width / 2) + skill->render.position.x / static_cast<float>(terrain->cellSize)));
-    const float row = static_cast<float>(std::floor(static_cast<float>(terrain->height / 2) + skill->render.position.z / static_cast<float>(terrain->cellSize)));
+    const float column = static_cast<float>(std::floor(static_cast<float>(terrain->width / 2) + skill->placement.position.x / static_cast<float>(terrain->cellSize)));
+    const float row = static_cast<float>(std::floor(static_cast<float>(terrain->height / 2) + skill->placement.position.z / static_cast<float>(terrain->cellSize)));
     const int x = static_cast<int>(column);
     const int y = static_cast<int>(row);
     packet.x = static_cast<std::int16_t>(x);
@@ -7268,8 +7268,8 @@ std::vector<unsigned char> CGameMode::SaveGroundItems() {
       int row;
       int subColumn;
       int subRow;
-      const float x = item->render.position.x;
-      const float z = item->render.position.z;
+      const float x = item->placement.position.x;
+      const float z = item->placement.position.z;
       this->WorldSubcell(x, z, column, row, subColumn, subRow);
       packet.x = static_cast<std::int16_t>(column);
       packet.y = static_cast<std::int16_t>(row);
@@ -7662,9 +7662,9 @@ void CGameMode::ReloadScene() {
   g_weatherEffect.ResetEffect();
   this->mousePointer = new CMousePointer();
   this->scene->objects.push_back(this->mousePointer);
-  const float z = this->scene->player->render.position.z;
-  const float y = this->scene->player->render.position.y;
-  const float x = this->scene->player->render.position.x;
+  const float z = this->scene->player->placement.position.z;
+  const float y = this->scene->player->placement.position.y;
+  const float x = this->scene->player->placement.position.x;
   CView* view = this->camera;
   view->camera.target.x = x;
   view->camera.target.y = y;
@@ -9667,7 +9667,7 @@ int CGameMode::ProcessGroundClick(int result) {
     int startRow;
     int startSubColumn;
     int startSubRow;
-    this->WorldSubcell(player->render.position.x, player->render.position.z, startColumn, startRow, startSubColumn, startSubRow);
+    this->WorldSubcell(player->placement.position.x, player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
     if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, column, row) && !this->IsRegisterCell(column, row)) {
       findClosest = false;
     }
@@ -10081,7 +10081,7 @@ void CGameMode::UpdateHoverNameBalloon() {
 
   if (actor->GetEffectiveJob(-1) != JT_WARPNPC &&
       (actor->objectType || (actor->render.visible == 1 && actor->render.enabled == 1 && !IsCloaking(actor->GetStateFlags())))) {
-    this->SendMsg(MM_SHOWMOUSEPOINTER, static_cast<int>(actor->render.position.x), static_cast<int>(actor->render.position.z), 0, 0);
+    this->SendMsg(MM_SHOWMOUSEPOINTER, static_cast<int>(actor->placement.position.x), static_cast<int>(actor->placement.position.z), 0, 0);
     return;
   }
 
@@ -11834,7 +11834,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
       int column;
       int row;
-      this->WorldCell(actor->render.position.x, actor->render.position.z, column, row);
+      this->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
       this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
       if (g_windowMgr.HasPendingDialog() == true) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);

@@ -109,7 +109,12 @@ public:
   );
   void PlayFrameSounds();
 
-  /* 0010 */ RenderObjectState render;
+  /* 0010 */ RenderPlacement placement;
+  /* 001C */ std::string objectName;
+  /* 0034 */ RenderObjectState render;
+  /* 0118 */ CInstantVar instant;
+  /* 0124 */ std::uint32_t blendFlags;
+  /* 0128 */ RenderHover hover;
 };
 
 extern int g_pickInvert;
@@ -118,7 +123,7 @@ extern int g_pickModifierKey;
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RenderBounds) == 0x14);
 static_assert(sizeof(CRenderObject) == 0x138);
-static_assert(offsetof(CRenderObject, render) == 0x0010);
+static_assert(offsetof(CRenderObject, render) == 0x0034);
 #endif
 
 #endif

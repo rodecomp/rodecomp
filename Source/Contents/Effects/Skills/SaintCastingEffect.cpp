@@ -120,7 +120,7 @@ void CSaintCastingEffect::Close() {
 // FUNCTION: fn_19163
 void CSaintCastingEffect::Open() {
   CWorld* world = g_modeMgr.GetGameMode()->scene;
-  const vector3d& player = world->player->render.position;
+  const vector3d& player = world->player->placement.position;
 
   switch (this->id) {
   case EF_BEGINSPELL:

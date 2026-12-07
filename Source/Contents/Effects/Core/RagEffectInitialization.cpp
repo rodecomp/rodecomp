@@ -19,7 +19,7 @@
 void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
   this->state.type = id;
   this->state.parent = parent;
-  this->render.position = parent->render.position;
+  this->placement.position = parent->placement.position;
   this->state.longitude = parent->render.angle;
   this->SetStateDuration(EffectLifetime(this->state.type));
   this->state.deltaPos = deltaPos;

@@ -255,7 +255,7 @@ void CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON::OnSkillEffect(int level, CGameAct
 void CEfstAction_T_FIRST_GOD::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     g_effectMgr->Retire(actor->render.accountId, EF_TALISMAN_MARK);
-    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->render.position, 0, 1, 0, 0);
+    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->placement.position, 0, 1, 0, 0);
   }
 }
 
@@ -297,7 +297,7 @@ void CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER::OnSkillEffect(int level, CGameAct
 void CEfstAction_T_SECOND_GOD::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     g_effectMgr->Retire(actor->render.accountId, EF_TALISMAN_MARK);
-    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->render.position, 0, 2, 0, 0);
+    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->placement.position, 0, 2, 0, 0);
   }
 }
 
@@ -341,7 +341,7 @@ void CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX::OnSkillEffect(int level, CGameAct
 void CEfstAction_T_THIRD_GOD::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     g_effectMgr->Retire(actor->render.accountId, EF_TALISMAN_MARK);
-    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->render.position, 0, 3, 0, 0);
+    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->placement.position, 0, 3, 0, 0);
   }
 }
 
@@ -399,7 +399,7 @@ int CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::GetSkillScopeType() {
 void CEfstAction_T_FOURTH_GOD::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     g_effectMgr->Retire(actor->render.accountId, EF_TALISMAN_MARK);
-    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->render.position, 0, 4, 0, 0);
+    g_effectMgr->Spawn(actor->render.accountId, EF_TALISMAN_MARK, actor->placement.position, 0, 4, 0, 0);
   }
 }
 
@@ -648,11 +648,11 @@ void CSkillObjectAction_SOA_TOTEM_OF_TUTELARY::OnSkillObjectRemove(CRenderObject
     EffectLists* effects = g_effectMgr;
     effects->Retire(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_loop"));
     effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_end"), object->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_end"), object->placement.position, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Retire(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_loop"));
     effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_end"), object->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_end"), object->placement.position, 0, -1, 0, 0);
   }
 }
 

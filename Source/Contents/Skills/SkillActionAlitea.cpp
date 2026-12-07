@@ -437,7 +437,7 @@ void CSkillAction_ThunderingExpand::PlayThunderEffect(CGameActor* source) {
 // FUNCTION: fn_03160
 void CSkillAction_DamageWereRaptorForm::SpawnDirectionalEffect(CGameActor* source, CGameActor* target, std::string_view name) {
   const float angle = ScreenAngle(
-    &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+    &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
   const int direction = this->GetDirection(angle);
   if (!this->IsValidDirection(direction)) {
@@ -545,7 +545,7 @@ void CSkillAction_Earthing::OnSkillDamage(CGameActor* source, CGameActor* target
   }
 
   if (CRagEffect* effect = target->LaunchEffect(EF_HIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
   }
 }
 
@@ -748,7 +748,7 @@ void CSkillAction_AT_FRENZY_FANG::OnSkillEffect(int level, CGameActor* source, C
   EffectLists* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("frenzy_fang", 0x17359BF953C367B3ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
-      &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+      &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
     bool flip;
     if (angle >= 90.0f && angle <= 270.0f) {
@@ -794,7 +794,7 @@ void CSkillAction_AT_PINION_SHOT::OnSkillEffect(int level, CGameActor* source, C
   EffectLists* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("pinion_shot", 0xC52FB5FBB94FF917ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
-      &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+      &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
     effect->SetAngle(angle);
   }
@@ -836,11 +836,11 @@ void CSkillAction_AT_QUILL_SPEAR::OnSkillEffect(int level, CGameActor* source, C
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_ARRAY_TEXT("quill_spear_3x7", 0x93E7A3A1F587CDC5ULL, char));
   if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
-      &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+      &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
     effect->SetAngle(angle);
     if (CRagEffect* ragEffect = source->LaunchEffect(EF_QUILL_SPEAR_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-      ragEffect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+      ragEffect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
     }
   }
 }
@@ -855,11 +855,11 @@ void CSkillAction_AT_QUILL_SPEAR_S::OnSkillEffect(int level, CGameActor* source,
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_ARRAY_TEXT("quill_spear_5x7", 0x3FAF85D995034FD7ULL, char));
   if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
-      &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+      &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
     effect->SetAngle(angle);
     if (CRagEffect* ragEffect = source->LaunchEffect(EF_QUILL_SPEAR_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-      ragEffect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+      ragEffect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
     }
   }
 }
@@ -930,7 +930,7 @@ void CSkillAction_AT_GRAVITY_HOLE::OnSkillCast(int level, CGameActor* source) {
 void CSkillAction_AT_GRAVITY_HOLE::OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
   if (target) {
     if (CRagEffect* effect = target->LaunchEffect(EF_HIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-      effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
     }
   }
 }
@@ -1010,9 +1010,9 @@ void CSkillObjectAction_AT_GLACIER_MONOLITH::OnSkillObjectRemove(CRenderObject* 
   effects->Retire(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("glacier_monolith_loop_bottom", 0x2D3B15774149D5DDULL)));
 
   effects = g_effectMgr;
-  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("glacier_monolith_end", 0x61FF87ED7BF39BE1ULL)), object->render.position, 0, -1, 0, 0);
+  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("glacier_monolith_end", 0x61FF87ED7BF39BE1ULL)), object->placement.position, 0, -1, 0, 0);
   effects = g_effectMgr;
-  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("glacier_monolith_end_bottom", 0x7D993F650D2785FFULL)), object->render.position, 0, -1, 0, 0);
+  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("glacier_monolith_end_bottom", 0x7D993F650D2785FFULL)), object->placement.position, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x005A8FC0
@@ -1114,7 +1114,7 @@ void CSkillAction_AT_ROARING_PIERCER::OnSkillEffect(int level, CGameActor* sourc
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("roaring_piercer_g", 0x078333BB9725B7C9ULL));
   if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
-      &target->render.position.x, &source->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+      &target->placement.position.x, &source->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
     effect->SetAngle(angle);
   }
@@ -1134,7 +1134,7 @@ void CSkillAction_AT_ROARING_PIERCER_S::OnSkillEffect(int level, CGameActor* sou
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("roaring_piercer_y", 0x8F1B5BFD5F6175B5ULL));
   if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
-      &target->render.position.x, &source->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+      &target->placement.position.x, &source->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
     effect->SetAngle(angle);
   }
@@ -1315,9 +1315,9 @@ void CSkillAction_AT_AERO_SYNC::OnSkillEffect(int level, CGameActor* source, CGa
     EffectLists* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("aero_sync_sync", 0x01FF9313695DD9DFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("aero_sync_main", 0x6DED3DD1CF75AD9BULL)), source->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("aero_sync_main", 0x6DED3DD1CF75AD9BULL)), source->placement.position, 0, -1, 0, 0);
     effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("aero_sync_main_bottom", 0x49C3759B77DBD3C1ULL)), source->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("aero_sync_main_bottom", 0x49C3759B77DBD3C1ULL)), source->placement.position, 0, -1, 0, 0);
   }
 }
 
@@ -1552,12 +1552,12 @@ void CSkillAction_AT_SAVAGE_LUNGE::OnSkillEffect(int level, CGameActor* source, 
   }
 
   if (CRagEffect* effect = source->LaunchEffect(EF_CRUEL_BITE_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
   }
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("savage_lunge", 0xE50B2935073DD3E9ULL)), target->render.position, 0, -1, 0, 0);
+  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("savage_lunge", 0xE50B2935073DD3E9ULL)), target->placement.position, 0, -1, 0, 0);
   effects = g_effectMgr;
-  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("savage_lunge_bottom", 0x7D750DADBDE9C3F1ULL)), target->render.position, 0, -1, 0, 0);
+  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("savage_lunge_bottom", 0x7D750DADBDE9C3F1ULL)), target->placement.position, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x005AC990
@@ -1759,8 +1759,8 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
     return;
   }
 
-  const vector3d& targetPosition = target->render.position;
-  const vector3d& sourcePosition = source->render.position;
+  const vector3d& targetPosition = target->placement.position;
+  const vector3d& sourcePosition = source->placement.position;
   const float angle = ScreenAngle(
     &sourcePosition.x, &targetPosition.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
@@ -1786,9 +1786,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   for (int alpha = 150; alpha < 525; alpha += 125) {
     const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
     const float shift = static_cast<float>(row);
-    const float baseX = (forward.x * advance + source->render.position.x) - right.x * shift;
-    const float baseY = (forward.y * advance + source->render.position.y) - right.y * shift;
-    const float baseZ = (forward.z * advance + source->render.position.z) - right.z * shift;
+    const float baseX = (forward.x * advance + source->placement.position.x) - right.x * shift;
+    const float baseY = (forward.y * advance + source->placement.position.y) - right.y * shift;
+    const float baseZ = (forward.z * advance + source->placement.position.z) - right.z * shift;
 
     for (int column = 0; column < count; ++column) {
       const int skip = std::rand() % 2;

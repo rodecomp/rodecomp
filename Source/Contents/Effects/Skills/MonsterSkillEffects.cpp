@@ -4736,14 +4736,14 @@ void CGravityControlEffect::Close() {
     return;
   }
 
-  actor->render.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(actor->render.position.x, actor->render.position.z);
+  actor->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(actor->placement.position.x, actor->placement.position.z);
   actor->positionDelta.x = 0.0f;
   actor->positionDelta.y = 0.0f;
   actor->positionDelta.z = 0.0f;
 
   if (this->id == EF_GRAVITY_CONTROL) {
     CRenderObject* player = g_modeMgr.GetGameMode()->scene->player;
-    const vector3d playerPosition = player->render.position;
+    const vector3d playerPosition = player->placement.position;
     g_soundMgr->PlayWave("effect\\t_공격력.wav", this->position[0] - playerPosition.x, 0.0f, this->position[2] - playerPosition.z, 250, 40, 1.0f, 0);
   }
 }
@@ -4759,15 +4759,15 @@ void CGravityControlEffect::OnProcess() {
   this->heightOffset = std::max(this->heightOffset - g_depthAverageHalf, this->minimumHeightOffset);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
-  const float z = actor->render.position.z;
-  const float x = actor->render.position.x;
+  const float z = actor->placement.position.z;
+  const float x = actor->placement.position.x;
   const float height = mode->scene->terrain->Height(x, z);
   const int offset = static_cast<int>(this->heightOffset);
   const vector3d vectorValue = {0.0f, static_cast<float>(offset), 0.0f};
   actor->positionDelta.x = vectorValue.x;
   actor->positionDelta.z = vectorValue.z;
   actor->positionDelta.y = vectorValue.y;
-  actor->render.position.y = height + this->heightOffset;
+  actor->placement.position.y = height + this->heightOffset;
 
   if (this->target) {
     this->target->Process(0.0f, 0.0f, 0.0f);

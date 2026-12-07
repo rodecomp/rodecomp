@@ -406,7 +406,7 @@ int AiHomunGetV(lua_State* state) {
     }
 
     int cellX, cellY;
-    mode->WorldCell(actor->render.position.x, actor->render.position.z, cellX, cellY);
+    mode->WorldCell(actor->placement.position.x, actor->placement.position.z, cellX, cellY);
 
     int skillId = 0;
     int skillLevel = 0;
@@ -420,7 +420,7 @@ int AiHomunGetV(lua_State* state) {
       int targetX, targetY;
       CGameActor* targetActor = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(homunAid);
       if (targetActor) {
-        g_modeMgr.GetGameMode()->WorldCell(targetActor->render.position.x, targetActor->render.position.z, targetX, targetY);
+        g_modeMgr.GetGameMode()->WorldCell(targetActor->placement.position.x, targetActor->placement.position.z, targetX, targetY);
 
         int range = 0;
         if (skillId != 0) {
@@ -593,7 +593,7 @@ int AiMercenaryGetV(lua_State* state) {
     }
 
     int cellX, cellY;
-    mode->WorldCell(actor->render.position.x, actor->render.position.z, cellX, cellY);
+    mode->WorldCell(actor->placement.position.x, actor->placement.position.z, cellX, cellY);
 
     int skillId = 0;
     int skillLevel = 0;
@@ -607,7 +607,7 @@ int AiMercenaryGetV(lua_State* state) {
       int targetX, targetY;
       CGameActor* targetActor = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(mercAid);
       if (targetActor) {
-        g_modeMgr.GetGameMode()->WorldCell(targetActor->render.position.x, targetActor->render.position.z, targetX, targetY);
+        g_modeMgr.GetGameMode()->WorldCell(targetActor->placement.position.x, targetActor->placement.position.z, targetX, targetY);
 
         int range = 0;
         if (skillId != 0) {
@@ -1046,7 +1046,7 @@ int AiMove(lua_State* state) {
 
   int actorX, actorY;
   MoveNpcPacket packet;
-  mode->WorldCell(actor->render.position.x, actor->render.position.z, actorX, actorY);
+  mode->WorldCell(actor->placement.position.x, actor->placement.position.z, actorX, actorY);
 
   if (std::abs(x - actorX) + std::abs(y - actorY) > 24) {
     return 0;

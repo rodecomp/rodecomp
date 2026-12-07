@@ -47,8 +47,8 @@ void SpriteLayerRenderer::Render(const float* matrix, int blendMode, char blendV
   this->blendVariant = blendVariant;
   this->PrepareLayers();
 
-  TransformPoint(this->position, this->pc->render.position, matrix);
-  g_renderer->ProjectViewport(&this->pc->render.position.x, matrix, &this->x, &this->y, &this->rhw);
+  TransformPoint(this->position, this->pc->placement.position, matrix);
+  g_renderer->ProjectViewport(&this->pc->placement.position.x, matrix, &this->x, &this->y, &this->rhw);
   this->distanceScale = g_renderer->ScaleDistance(this->rhw);
   this->pc->render.distanceScale = this->distanceScale / g_heightScale;
   this->pc->ScaleByPulse(this->distanceScale);
@@ -304,7 +304,7 @@ void SpriteLayerRenderer::DrawRobe(bool drawOnTop) {
       this->layerShift, this->layerShift, this->distanceScale, cell, this->x, this->y, &this->position.x, this->scale, &bottomRhw, &topRhw,
       image, &quad, &box, &quadColor, 0, 0, !drawOnTop
     );
-    if (this->pc->render.translucentOther[0] == 1) {
+    if (this->pc->hover.translucentOther[0] == 1) {
       quad.color = static_cast<std::uint32_t>(static_cast<unsigned char>(static_cast<int>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)))) << 24 |
                    (quad.color & 0xFFFFFF);
     }
@@ -462,7 +462,7 @@ const std::uint32_t* SpriteLayerRenderer::GetPalette(int layer, CSprRes* sprite,
   switch (layer) {
     case SPRITE_LAYER_BODY:
       if (static_cast<int>(this->pc->render.bodyPalette) > 0) {
-        return static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->pc->render.name))->palette;
+        return static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->pc->objectName))->palette;
       }
       break;
     case SPRITE_LAYER_HEAD:
@@ -558,7 +558,7 @@ void SpriteLayerRenderer::DrawLayer(
       this->depthBias = ((quad.topRhw + quad.bottomRhw) - (quad.top + quad.bottom) * depthScale) * g_depthAverageHalf;
     }
 
-    if (pcRef->render.translucentOther[0] == 1) {
+    if (pcRef->hover.translucentOther[0] == 1) {
       quad.color = static_cast<std::uint32_t>(static_cast<unsigned char>(static_cast<int>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)))) << 24 |
                    (quad.color & 0xFFFFFF);
     }

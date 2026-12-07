@@ -64,7 +64,7 @@ void CEffectPrim::Initialize(CRagEffect& master, int type, vector3d deltaPos) {
   this->state.deltaPos.x = deltaPos.x + this->state.deltaPos.x;
   this->state.deltaPos.y = deltaPos.y + this->state.deltaPos.y;
   this->state.deltaPos.z = deltaPos.z + this->state.deltaPos.z;
-  this->state.orgPos = master.render.position;
-  this->render.position = this->state.orgPos;
+  this->state.orgPos = master.placement.position;
+  this->placement.position = this->state.orgPos;
   this->state.isChangeProcessed = 0;
 }

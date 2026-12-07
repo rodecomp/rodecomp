@@ -20,7 +20,7 @@ CArrowEffect::CArrowEffect() : startPos({0.0f, 0.0f, 0.0f}), velocity({0.0f, 0.0
 // FUNCTION: fn_24277
 void CArrowEffect::Reset() {
   this->render.animation = 0;
-  this->startPos = this->render.position;
+  this->startPos = this->placement.position;
   this->startFrame = 0.0f;
   this->velocity.x = 0.0f;
   this->velocity.y = 0.0f;
@@ -51,9 +51,9 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
     }
 
     target.y -= 10.0f;
-    this->velocity.z = target.z - this->render.position.z;
-    this->velocity.y = target.y - this->render.position.y;
-    this->velocity.x = target.x - this->render.position.x;
+    this->velocity.z = target.z - this->placement.position.z;
+    this->velocity.y = target.y - this->placement.position.y;
+    this->velocity.x = target.x - this->placement.position.x;
     this->velocity *= 0.125f;
 
     float distance = this->CalcDist(target.x, target.y, target.z);
@@ -64,11 +64,11 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
 
     this->Face(target.x, target.z);
 
-    const vector3d direction{target.x - this->render.position.x, target.y - this->render.position.y, target.z - this->render.position.z};
+    const vector3d direction{target.x - this->placement.position.x, target.y - this->placement.position.y, target.z - this->placement.position.z};
     float inverse = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
-    this->render.position.x += inverse * direction.x * 2.5f;
-    this->render.position.y += inverse * direction.y * 2.5f;
-    this->render.position.z += inverse * direction.z * 2.5f;
+    this->placement.position.x += inverse * direction.x * 2.5f;
+    this->placement.position.y += inverse * direction.y * 2.5f;
+    this->placement.position.z += inverse * direction.z * 2.5f;
   }
 
   frame -= this->startFrame;
@@ -83,9 +83,9 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
 
   this->render.spriteAngle = this->GetDir(this->render.angle);
   g_modeMgr.GetGameMode();
-  this->render.position.x = frame * this->velocity.x + this->startPos.x;
-  this->render.position.y = frame * this->velocity.y + this->startPos.y;
-  this->render.position.z = frame * this->velocity.z + this->startPos.z;
+  this->placement.position.x = frame * this->velocity.x + this->startPos.x;
+  this->placement.position.y = frame * this->velocity.y + this->startPos.y;
+  this->placement.position.z = frame * this->velocity.z + this->startPos.z;
   if (frame > 8.0f / this->speedScale) {
     return false;
   }
@@ -241,9 +241,9 @@ void CArrowEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->SetSpriteName(sprite);
     this->SetActionName(action);
     this->speedScale = 1.0f;
-    this->render.position = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
-    this->render.position.y -= 10.0f;
-    this->startPos = this->render.position;
+    this->placement.position = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
+    this->placement.position.y -= 10.0f;
+    this->startPos = this->placement.position;
     this->targetAid = static_cast<std::uint32_t>(c);
     this->render.visible = 0;
     this->GetTargetPos(static_cast<std::uint32_t>(c), this->targetPos);
@@ -252,9 +252,9 @@ void CArrowEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->SetSpriteName("몬스터\\skel_archer_arrow.spr");
     this->SetActionName("몬스터\\skel_archer_arrow.act");
     this->speedScale = 1.0f;
-    this->render.position = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
-    this->render.position.y -= 10.0f;
-    this->startPos = this->render.position;
+    this->placement.position = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
+    this->placement.position.y -= 10.0f;
+    this->startPos = this->placement.position;
     this->targetPos = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(c));
     this->targetPos.y -= 10.0f;
     this->render.visible = 0;

@@ -120,7 +120,7 @@ void BinkMovies::Update() {
 
     CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
     if (player) {
-      const float* playerPosition = &player->render.position.x;
+      const float* playerPosition = &player->placement.position.x;
       float nearest = 250.0f;
 
       for (std::list<MoviePosition>::const_iterator position = movie->positions.begin(); position != movie->positions.end(); ++position) {

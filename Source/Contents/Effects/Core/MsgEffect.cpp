@@ -201,7 +201,7 @@ __forceinline static float MsgEffectDriftDirection(CMsgEffect* effect) {
 // INLINED
 __forceinline static void MsgEffectDriftHeight(CMsgEffect* effect, float elapsed) {
   float height = effect->m_baseY + 8.0f - (2.0f - elapsed / 30.0f) * elapsed + effect->m_drift.y;
-  effect->render.position.y = height;
+  effect->placement.position.y = height;
   if (height > 0.0f) {
     effect->m_drift.y = height / (height * 3.0f * 0.25f);
   } else if (height < 0.0f) {
@@ -213,8 +213,8 @@ __forceinline static void MsgEffectDriftHeight(CMsgEffect* effect, float elapsed
 // INLINED
 __forceinline static void MsgEffectDrift(CMsgEffect* effect, float elapsed) {
   const float dirX = MsgEffectDriftDirection(effect);
-  effect->render.position.x = dirX * (elapsed / 3.0f) + effect->m_velocity.x + dirX * 3.0f;
-  effect->render.position.z = effect->m_drift.z * (elapsed / 3.0f) + effect->m_velocity.z + effect->m_drift.z * 3.0f;
+  effect->placement.position.x = dirX * (elapsed / 3.0f) + effect->m_velocity.x + dirX * 3.0f;
+  effect->placement.position.z = effect->m_drift.z * (elapsed / 3.0f) + effect->m_velocity.z + effect->m_drift.z * 3.0f;
   MsgEffectDriftHeight(effect, elapsed);
 }
 
@@ -222,8 +222,8 @@ __forceinline static void MsgEffectDrift(CMsgEffect* effect, float elapsed) {
 __forceinline static void MsgEffectDriftStepped(CMsgEffect* effect, float elapsed) {
   const float dirX = MsgEffectDriftDirection(effect);
   const float step = elapsed / 3.0f;
-  effect->render.position.x = dirX * step + effect->m_velocity.x + dirX * 3.0f;
-  effect->render.position.z = effect->m_drift.z * step + effect->m_velocity.z + effect->m_drift.z * 3.0f;
+  effect->placement.position.x = dirX * step + effect->m_velocity.x + dirX * 3.0f;
+  effect->placement.position.z = effect->m_drift.z * step + effect->m_velocity.z + effect->m_drift.z * 3.0f;
   MsgEffectDriftHeight(effect, elapsed);
 }
 
@@ -298,9 +298,9 @@ bool CMsgEffect::OnProcess() {
           this->activeMotion = 0;
         }
         if (tick < 8) {
-          this->render.position.x = this->m_velocity.x + this->render.position.x;
-          this->render.position.y = this->m_velocity.y + this->render.position.y;
-          this->render.position.z = this->m_velocity.z + this->render.position.z;
+          this->placement.position.x = this->m_velocity.x + this->placement.position.x;
+          this->placement.position.y = this->m_velocity.y + this->placement.position.y;
+          this->placement.position.z = this->m_velocity.z + this->placement.position.z;
         }
       }
       this->processTick = tick + 1;
@@ -328,8 +328,8 @@ bool CMsgEffect::OnProcess() {
       this->render.previousAnimation = this->render.animation;
       if (this->render.curMotion == 0) {
         CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-        g_soundMgr->PlayWave("effect\\kyrie_guard.wav", this->render.position.x - player->render.position.x, 0.0f,
-                             this->render.position.z - player->render.position.z, 250, 40, 1.0f, 0);
+        g_soundMgr->PlayWave("effect\\kyrie_guard.wav", this->placement.position.x - player->placement.position.x, 0.0f,
+                             this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0);
       }
       ++this->render.curMotion;
       if (this->render.curMotion >= static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation))) {
@@ -347,7 +347,7 @@ bool CMsgEffect::OnProcess() {
     case MET_MISS:
       elapsed = MsgEffectElapsedFrames(this);
       this->render.previousAnimation = this->render.animation;
-      this->render.position.y = this->m_baseY - elapsed * 0.54f;
+      this->placement.position.y = this->m_baseY - elapsed * 0.54f;
       this->SetColor(static_cast<int>(250.0f - elapsed * 3.0f), -1, -1, -1);
       this->render.scale = 1.0f;
       this->GetActRes();
@@ -359,7 +359,7 @@ bool CMsgEffect::OnProcess() {
     case MET_NUMBER_TOTAL: {
       elapsed = MsgEffectElapsedFrames(this);
       this->render.previousAnimation = this->render.animation;
-      this->render.position.y = this->m_baseY - elapsed * 0.1f;
+      this->placement.position.y = this->m_baseY - elapsed * 0.1f;
       int fade = 0;
       if (elapsed > 90.0f) {
         fade = static_cast<int>((elapsed - 90.0f) * 8.0f);
@@ -381,7 +381,7 @@ bool CMsgEffect::OnProcess() {
       this->render.previousAnimation = this->render.animation;
       int fade = 0;
       this->render.curMotion = 0;
-      this->render.position.y = this->m_baseY - elapsed * 0.1f - 15.0f;
+      this->placement.position.y = this->m_baseY - elapsed * 0.1f - 15.0f;
       if (elapsed > 90.0f) {
         fade = static_cast<int>((elapsed - 90.0f) * 8.0f);
       }
@@ -515,18 +515,18 @@ bool CMsgEffect::OnProcess() {
     case MET_BIRD:
       if (this->activeMotion != 0 && this->m_owner != nullptr) {
         CRenderObject* owner = this->m_owner;
-        this->Face(owner->render.position.x, owner->render.position.z);
+        this->Face(owner->placement.position.x, owner->placement.position.z);
         this->render.angle -= 180.0f;
         if (this->render.angle < 0.0f) {
           this->render.angle += 360.0f;
         }
         this->render.previousAnimation = this->Get8Dir2(this->render.angle, 1) + 8;
-        this->render.position.x = this->m_velocity.x + this->render.position.x;
+        this->placement.position.x = this->m_velocity.x + this->placement.position.x;
         if (this->processTick <= 10 || this->processTick >= 25) {
-          this->render.position.y = this->m_velocity.y + this->render.position.y;
+          this->placement.position.y = this->m_velocity.y + this->placement.position.y;
         }
         this->initialVelocityX = this->m_velocity.x;
-        this->render.position.z = this->m_velocity.z + this->render.position.z;
+        this->placement.position.z = this->m_velocity.z + this->placement.position.z;
         if (this->processTick >= 25) {
           this->m_finished = 1;
           this->m_velocity.y = this->m_velocity.y * -1.9f;
@@ -564,7 +564,7 @@ bool CMsgEffect::OnProcess() {
       }
       elapsed = MsgEffectElapsedFrames(this);
       this->render.previousAnimation = this->render.animation;
-      this->render.position.y = this->m_baseY - elapsed * 0.18f;
+      this->placement.position.y = this->m_baseY - elapsed * 0.18f;
       this->SetColor(static_cast<int>(250.0f - elapsed * 2.0f), -1, -1, -1);
       if (this->render.scale > 1.0f) {
         this->render.scale = this->m_scale - elapsed * 0.24f;
@@ -793,7 +793,7 @@ bool CSkill::OnProcess() {
   case UNT_EVILLAND:
     if (!this->m_hasEffect) {
       EffectLists* effects = g_effectMgr;
-      if (effects->Spawn(this->skillAid, EF_EVILLAND, this->render.position, 0, this->range * 2, 0, 0)) {
+      if (effects->Spawn(this->skillAid, EF_EVILLAND, this->placement.position, 0, this->range * 2, 0, 0)) {
         this->m_hasEffect = true;
       }
     }
@@ -832,7 +832,7 @@ bool CSkill::OnProcess() {
   case UNT_CLOUD_KILL:
     if (!this->m_hasEffect) {
       EffectLists* effects = g_effectMgr;
-      if (effects->Spawn(this->skillAid, EF_CLOUD_KILL, this->render.position, 0, -1, 0, 0)) {
+      if (effects->Spawn(this->skillAid, EF_CLOUD_KILL, this->placement.position, 0, -1, 0, 0)) {
         this->m_hasEffect = true;
         this->m_effectId = EF_CLOUD_KILL;
       }
@@ -886,7 +886,7 @@ bool CSkill::OnProcess() {
     if (this->m_effectTimer >= interval) {
       this->m_effectTimer = 0;
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-        g_effectMgr->Spawn(0, EF_QUAGMIRE_VISUAL, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(0, EF_QUAGMIRE_VISUAL, this->placement.position, 0, -1, 0, 0);
       } else {
         this->LaunchEffect(EF_QUAGMIRE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
@@ -963,7 +963,7 @@ bool CSkill::OnProcess() {
     const unsigned interval = EffectLifetime(EF_RAIN_PARTICLE) - 8;
     if (this->m_effectTimer >= interval) {
       this->m_effectTimer = 0;
-      g_effectMgr->Spawn(0, EF_NEW_SEVERERAINSTORM, this->render.position, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_NEW_SEVERERAINSTORM, this->placement.position, 0, -1, 0, 0);
       g_soundMgr->PlayWave("effect\\rainstorm.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
     break;
@@ -1303,14 +1303,14 @@ bool CSkill::OnProcess() {
   case UNT_FIRE_RAIN:
     if (this->m_effectTimer >= EffectLifetime(EF_FIRE_RAIN) - 1u) {
       this->m_effectTimer = 0;
-      g_effectMgr->Spawn(0, EF_FIRE_RAIN, this->render.position, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_FIRE_RAIN, this->placement.position, 0, -1, 0, 0);
     }
     break;
 
   case UNT_GLITTERING_GREED:
     if (!this->m_hasEffect) {
       this->m_hasEffect = true;
-      g_effectMgr->Spawn(0, EF_TETRA_VORTEX_FIRE_SUB, this->render.position, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_TETRA_VORTEX_FIRE_SUB, this->placement.position, 0, -1, 0, 0);
     }
     break;
 
@@ -1344,37 +1344,37 @@ void CMsgEffect::FollowOwner() {
     case MET_BLUE_EFFECT:
       if (this->m_owner != nullptr) {
         CRenderObject* owner = this->m_owner;
-        const float x = owner->render.position.x;
-        this->render.position.x = x;
+        const float x = owner->placement.position.x;
+        this->placement.position.x = x;
         this->m_velocity.x = x;
-        const float z = owner->render.position.z;
-        this->render.position.z = z;
+        const float z = owner->placement.position.z;
+        this->placement.position.z = z;
         this->m_velocity.z = z;
       }
-      this->render.blendFlags = 0x200;
+      this->blendFlags = 0x200;
       break;
 
     case MET_PKEFFECT:
     case MET_ANGELUS_EFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
-        this->render.position.y -= 15.0f;
+        this->placement.position = owner->placement.position;
+        this->placement.position.y -= 15.0f;
       }
       break;
 
     case MET_CRUSIS_EFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
-        this->render.position.y -= 20.0f;
+        this->placement.position = owner->placement.position;
+        this->placement.position.y -= 20.0f;
       }
       break;
 
     case MET_ICEEFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
+        this->placement.position = owner->placement.position;
       }
       break;
 
@@ -1386,29 +1386,29 @@ void CMsgEffect::FollowOwner() {
     case MET_QUEST_MARKER_10:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
+        this->placement.position = owner->placement.position;
         if (this->render.state == MSGEFFECT_STATE_RED_EMOTION) {
-          this->render.position.y -= 10.0f;
+          this->placement.position.y -= 10.0f;
         } else {
-          this->render.position.y -= 20.0f;
+          this->placement.position.y -= 20.0f;
         }
-        this->render.position.x -= 3.0f;
+        this->placement.position.x -= 3.0f;
       }
       break;
 
     case MET_COSTUME_BODY_EFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
-        this->render.position.y = this->render.position.y - static_cast<float>(this->m_owner->transformPriority) - 10.0f;
+        this->placement.position = owner->placement.position;
+        this->placement.position.y = this->placement.position.y - static_cast<float>(this->m_owner->transformPriority) - 10.0f;
       }
       break;
 
     case MET_SHIELD_EFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
-        this->render.position.y -= 25.0f;
+        this->placement.position = owner->placement.position;
+        this->placement.position.y -= 25.0f;
       }
       break;
 
@@ -1421,11 +1421,11 @@ void CMsgEffect::FollowOwner() {
     case MET_MISFORTUNE_EFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
+        this->placement.position = owner->placement.position;
         if (this->render.state == MSGEFFECT_STATE_RED_EMOTION) {
-          this->render.position.y -= 10.0f;
+          this->placement.position.y -= 10.0f;
         } else {
-          this->render.position.y -= 20.0f;
+          this->placement.position.y -= 20.0f;
         }
       }
       break;
@@ -1433,8 +1433,8 @@ void CMsgEffect::FollowOwner() {
     case MET_CURSE_EFFECT:
       if (this->m_owner != nullptr) {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
-        this->render.position.y -= 15.0f;
+        this->placement.position = owner->placement.position;
+        this->placement.position.y -= 15.0f;
         this->render.angle = this->m_owner->render.angle;
         const int dir = this->Get8Dir(this->render.angle);
         this->render.previousAnimation = this->render.animation + dir;
@@ -1456,16 +1456,16 @@ void CMsgEffect::FollowOwner() {
     case MET_BABY_WARG:
       if (this->m_owner != nullptr) {
         CWorld* scene = g_modeMgr.GetGameMode()->scene;
-        const float dist = this->m_owner->CalcDist(this->render.position.x, this->render.position.z);
+        const float dist = this->m_owner->CalcDist(this->placement.position.x, this->placement.position.z);
         const int dir = this->Get8Dir2(this->render.angle, 1);
         CRenderObject* owner = this->m_owner;
         if (this->activeMotion == 1) {
           this->render.previousAnimation = this->render.animation + dir + 12 + ((dir + 4 < 8) ? 8 : 0);
         } else if (dist > 15.0f) {
-          const vector3d oldPosition = this->render.position;
+          const vector3d oldPosition = this->placement.position;
           vector2d direction;
-          direction.x = this->render.position.x - owner->render.position.x;
-          direction.y = this->render.position.z - owner->render.position.z;
+          direction.x = this->placement.position.x - owner->placement.position.x;
+          direction.y = this->placement.position.z - owner->placement.position.z;
           this->render.previousAnimation = this->render.animation + 8 + dir;
           direction.Normalize();
           const float radius = dist - 0.7f;
@@ -1476,10 +1476,10 @@ void CMsgEffect::FollowOwner() {
             direction.x *= radius;
             direction.y *= radius;
           }
-          this->render.position.x = direction.x + owner->render.position.x;
-          this->render.position.z = direction.y + owner->render.position.z;
-          const float movedX = this->render.position.x - oldPosition.x;
-          const float movedZ = this->render.position.z - oldPosition.z;
+          this->placement.position.x = direction.x + owner->placement.position.x;
+          this->placement.position.z = direction.y + owner->placement.position.z;
+          const float movedX = this->placement.position.x - oldPosition.x;
+          const float movedZ = this->placement.position.z - oldPosition.z;
           this->travelDistance += SquareRoot(movedZ * movedZ + movedX * movedX);
           if (this->m_owner->render.state == ST_STAND && dist < 16.0f) {
             this->render.previousAnimation = this->render.animation + dir;
@@ -1491,42 +1491,42 @@ void CMsgEffect::FollowOwner() {
         } else if (owner->render.state == ST_STAND || dist <= 14.0f) {
           this->render.previousAnimation = this->render.animation + dir;
         }
-        this->Face(owner->render.position.x, owner->render.position.z);
-        this->render.position.y = scene->terrain->Height(this->render.position.x, this->render.position.z);
+        this->Face(owner->placement.position.x, owner->placement.position.z);
+        this->placement.position.y = scene->terrain->Height(this->placement.position.x, this->placement.position.z);
       }
       break;
 
     case MET_CART:
       if (this->m_owner != nullptr) {
         CWorld* scene = g_modeMgr.GetGameMode()->scene;
-        const float dist = this->m_owner->CalcDist(this->render.position.x, this->render.position.z);
+        const float dist = this->m_owner->CalcDist(this->placement.position.x, this->placement.position.z);
         const int dir = this->Get8Dir2(this->render.angle, 1);
         CRenderObject* owner = this->m_owner;
         this->render.previousAnimation = this->render.animation + dir;
         if (dist > 5.0f) {
-          const vector3d oldPosition = this->render.position;
+          const vector3d oldPosition = this->placement.position;
           vector2d direction;
-          direction.x = this->render.position.x - owner->render.position.x;
-          direction.y = this->render.position.z - owner->render.position.z;
+          direction.x = this->placement.position.x - owner->placement.position.x;
+          direction.y = this->placement.position.z - owner->placement.position.z;
           direction.Normalize();
-          this->render.position.x = direction.x * 5.0f + owner->render.position.x;
-          this->render.position.z = direction.y * 5.0f + owner->render.position.z;
-          const float movedX = this->render.position.x - oldPosition.x;
-          const float movedZ = this->render.position.z - oldPosition.z;
+          this->placement.position.x = direction.x * 5.0f + owner->placement.position.x;
+          this->placement.position.z = direction.y * 5.0f + owner->placement.position.z;
+          const float movedX = this->placement.position.x - oldPosition.x;
+          const float movedZ = this->placement.position.z - oldPosition.z;
           this->travelDistance += SquareRoot(movedZ * movedZ + movedX * movedX);
           CActRes* action = this->GetActRes();
           const unsigned frames = action->FrameCount(this->render.previousAnimation);
           this->render.curMotion = static_cast<int>(this->travelDistance * 0.23f * 4.0f / this->render.speed) % static_cast<int>(frames);
         }
-        this->Face(owner->render.position.x, owner->render.position.z);
-        this->render.position.y = scene->terrain->Height(this->render.position.x, this->render.position.z);
+        this->Face(owner->placement.position.x, owner->placement.position.z);
+        this->placement.position.y = scene->terrain->Height(this->placement.position.x, this->placement.position.z);
       }
       break;
 
     case MET_BIRD:
       if (this->m_owner != nullptr && this->activeMotion == 0) {
         CWorld* scene = g_modeMgr.GetGameMode()->scene;
-        const float dist = this->m_owner->CalcDist(this->render.position.x, this->render.position.z);
+        const float dist = this->m_owner->CalcDist(this->placement.position.x, this->placement.position.z);
         const int dir = this->Get8Dir2(this->render.angle, 1);
         CRenderObject* owner = this->m_owner;
         this->render.previousAnimation = this->render.animation + dir;
@@ -1540,45 +1540,45 @@ void CMsgEffect::FollowOwner() {
           approach = true;
         }
         if (approach) {
-          const vector3d oldPosition = this->render.position;
+          const vector3d oldPosition = this->placement.position;
           vector2d direction;
-          direction.x = this->render.position.x - owner->render.position.x;
-          direction.y = this->render.position.z - owner->render.position.z;
+          direction.x = this->placement.position.x - owner->placement.position.x;
+          direction.y = this->placement.position.z - owner->placement.position.z;
           direction.Normalize();
-          this->render.position.x += (owner->render.position.x - this->render.position.x) / 25.0f;
-          this->render.position.z += (owner->render.position.z - this->render.position.z) / 25.0f;
+          this->placement.position.x += (owner->placement.position.x - this->placement.position.x) / 25.0f;
+          this->placement.position.z += (owner->placement.position.z - this->placement.position.z) / 25.0f;
           this->render.curMotion = 8;
-          movedX = this->render.position.x - oldPosition.x;
-          movedZ = this->render.position.z - oldPosition.z;
+          movedX = this->placement.position.x - oldPosition.x;
+          movedZ = this->placement.position.z - oldPosition.z;
           const float moved = SquareRoot(movedZ * movedZ + movedX * movedX);
           this->travelDistance += moved;
         } else if (dist > 12.0f && this->activeMotion == 0) {
-          const vector3d oldPosition = this->render.position;
+          const vector3d oldPosition = this->placement.position;
           vector2d direction;
-          direction.x = this->render.position.x - owner->render.position.x;
-          direction.y = this->render.position.z - owner->render.position.z;
+          direction.x = this->placement.position.x - owner->placement.position.x;
+          direction.y = this->placement.position.z - owner->placement.position.z;
           direction.Normalize();
-          this->render.position.x += (owner->render.position.x - this->render.position.x) / dist;
-          this->render.position.z += (owner->render.position.z - this->render.position.z) / dist;
-          movedX = this->render.position.x - oldPosition.x;
-          movedZ = this->render.position.z - oldPosition.z;
+          this->placement.position.x += (owner->placement.position.x - this->placement.position.x) / dist;
+          this->placement.position.z += (owner->placement.position.z - this->placement.position.z) / dist;
+          movedX = this->placement.position.x - oldPosition.x;
+          movedZ = this->placement.position.z - oldPosition.z;
           const float moved = SquareRoot(movedZ * movedZ + movedX * movedX);
           this->travelDistance += moved;
         } else if (dist > 3.0f) {
-          const vector3d oldPosition = this->render.position;
+          const vector3d oldPosition = this->placement.position;
           vector2d direction;
-          direction.x = this->render.position.x - owner->render.position.x;
-          direction.y = this->render.position.z - owner->render.position.z;
+          direction.x = this->placement.position.x - owner->placement.position.x;
+          direction.y = this->placement.position.z - owner->placement.position.z;
           direction.Normalize();
-          this->render.position.x += (owner->render.position.x - this->render.position.x) / 20.0f;
-          this->render.position.z += (owner->render.position.z - this->render.position.z) / 20.0f;
-          movedX = this->render.position.x - oldPosition.x;
-          movedZ = this->render.position.z - oldPosition.z;
+          this->placement.position.x += (owner->placement.position.x - this->placement.position.x) / 20.0f;
+          this->placement.position.z += (owner->placement.position.z - this->placement.position.z) / 20.0f;
+          movedX = this->placement.position.x - oldPosition.x;
+          movedZ = this->placement.position.z - oldPosition.z;
           const float moved = SquareRoot(movedZ * movedZ + movedX * movedX);
           this->travelDistance += moved;
         }
-        this->Face(owner->render.position.x, owner->render.position.z);
-        this->render.position.y = scene->terrain->Height(this->render.position.x, this->render.position.z) - 25.0f;
+        this->Face(owner->placement.position.x, owner->placement.position.z);
+        this->placement.position.y = scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 25.0f;
       }
       break;
 
@@ -1588,13 +1588,13 @@ void CMsgEffect::FollowOwner() {
       }
       {
         const CRenderObject* owner = this->m_owner;
-        this->render.position = owner->render.position;
-        this->render.position.y -= 20.0f;
+        this->placement.position = owner->placement.position;
+        this->placement.position.y -= 20.0f;
       }
     default:
       if (this->m_type == MET_NUMBER_HEAL) {
-        this->render.position.x = this->m_owner->render.position.x;
-        this->render.position.z = this->m_owner->render.position.z;
+        this->placement.position.x = this->m_owner->placement.position.x;
+        this->placement.position.z = this->m_owner->placement.position.z;
       }
       break;
 
@@ -1641,15 +1641,15 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   switch (message) {
     case AM_REQ_ATTACK:
       if (this->m_type == MET_BIRD) {
-        this->m_velocity.x = (position->x - this->render.position.x) / 10.0f;
-        this->m_velocity.y = (position->y - this->render.position.y) / 10.0f;
-        this->m_velocity.z = (position->z - this->render.position.z) / 10.0f;
+        this->m_velocity.x = (position->x - this->placement.position.x) / 10.0f;
+        this->m_velocity.y = (position->y - this->placement.position.y) / 10.0f;
+        this->m_velocity.z = (position->z - this->placement.position.z) / 10.0f;
         this->activeMotion = 1;
         this->motionInitialized = 0;
       } else if (this->m_type == MET_WARG || this->m_type == MET_BABY_WARG) {
-        this->m_velocity.x = (position->x - this->render.position.x) / 10.0f;
-        this->m_velocity.y = (position->y - this->render.position.y) / 10.0f;
-        this->m_velocity.z = (position->z - this->render.position.z) / 10.0f;
+        this->m_velocity.x = (position->x - this->placement.position.x) / 10.0f;
+        this->m_velocity.y = (position->y - this->placement.position.y) / 10.0f;
+        this->m_velocity.z = (position->z - this->placement.position.z) / 10.0f;
         this->activeMotion = 1;
         this->processTick = 0;
       } else {
@@ -1690,15 +1690,15 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         case MET_BABY_WARG:
           if (sender != nullptr) {
             const CRenderObject* owner = static_cast<const CRenderObject*>(sender);
-            this->render.position.x = owner->render.position.x - ClientSine(static_cast<int>(owner->render.angle)) * 5.0f;
-            this->render.position.z = ClientCosine(static_cast<int>(this->m_owner->render.angle)) * 5.0f + this->m_owner->render.position.z;
+            this->placement.position.x = owner->placement.position.x - ClientSine(static_cast<int>(owner->render.angle)) * 5.0f;
+            this->placement.position.z = ClientCosine(static_cast<int>(this->m_owner->render.angle)) * 5.0f + this->m_owner->placement.position.z;
           }
           break;
 
         case MET_ICEBREAKEFFECT:
           if (sender != nullptr) {
             const CRenderObject* owner = static_cast<const CRenderObject*>(sender);
-            this->render.position = owner->render.position;
+            this->placement.position = owner->placement.position;
           }
           break;
       }
@@ -1758,13 +1758,13 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->SetActionName(FormatOwnedString("%s.act", g_session.m_damageResourceName.c_str()).c_str());
           this->render.animation = 0;
           this->render.previousAnimation = 0;
-          this->render.position = *position;
-          this->render.position.y -= static_cast<float>(offset + 12);
-          this->m_baseY = this->render.position.y;
+          this->placement.position = *position;
+          this->placement.position.y -= static_cast<float>(offset + 12);
+          this->m_baseY = this->placement.position.y;
           break;
 
         case MET_MISS:
-          this->m_baseX = this->render.position.x;
+          this->m_baseX = this->placement.position.x;
           return;
 
         default:
@@ -1776,9 +1776,9 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->SetActionName(FormatOwnedString("%s.act", g_session.m_damageResourceName.c_str()).c_str());
           this->render.animation = 0;
           this->render.previousAnimation = 0;
-          this->render.position = *position;
-          this->render.position.y -= 12.0f;
-          this->m_baseY = this->render.position.y;
+          this->placement.position = *position;
+          this->placement.position.y -= 12.0f;
+          this->m_baseY = this->placement.position.y;
           this->m_baseX = position->x;
           break;
       }
@@ -1822,25 +1822,25 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           break;
 
         case MET_ICEBREAKEFFECT:
-          this->render.position = *position;
+          this->placement.position = *position;
           break;
 
         case MET_GUARD:
           this->render.curMotion = 0;
-          this->render.position = *position;
-          this->render.position.y -= 2.0f;
+          this->placement.position = *position;
+          this->placement.position.y -= 2.0f;
           this->render.scale = 1.0f;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
           this->m_scale = 1.0f;
-          this->m_baseY = this->render.position.y;
+          this->m_baseY = this->placement.position.y;
           break;
 
         case MET_MISS:
           this->m_scale = 5.0f;
-          this->render.position = *position;
-          this->m_baseX = this->render.position.x;
-          this->render.position.y -= 12.0f;
-          this->m_baseY = this->render.position.y;
+          this->placement.position = *position;
+          this->m_baseX = this->placement.position.x;
+          this->placement.position.y -= 12.0f;
+          this->m_baseY = this->placement.position.y;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
           this->render.curMotion = 0;
           this->render.scale = 5.0f;
@@ -1849,12 +1849,12 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         case MET_CRITICAL_EFFECT:
         case MET_BLUE_EFFECT:
           this->m_scale = 3.0f;
-          this->render.position = *position;
-          this->render.position.y -= 12.0f;
+          this->placement.position = *position;
+          this->placement.position.y -= 12.0f;
           this->render.scale = 3.0f;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
           this->render.curMotion = 1;
-          this->m_baseY = this->render.position.y;
+          this->m_baseY = this->placement.position.y;
           this->render.color = 0xFFAAAAAA;
           break;
 
@@ -1865,16 +1865,16 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           break;
 
         case MET_BIRDEFFECT:
-          this->render.position = *position;
-          this->render.position.y -= 12.0f;
+          this->placement.position = *position;
+          this->placement.position.y -= 12.0f;
           this->render.depthLayer = static_cast<std::uint32_t>(-5);
           this->render.curMotion = 0;
-          this->m_baseY = this->render.position.y;
+          this->m_baseY = this->placement.position.y;
           break;
 
         default:
-          this->render.position = *position;
-          this->render.position.y -= 20.0f;
+          this->placement.position = *position;
+          this->placement.position.y -= 20.0f;
           break;
       }
       return;

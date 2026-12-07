@@ -419,8 +419,8 @@ void CGrannyPc::SetState(int state, int resetPosition) {
   }
 
   if (current == ST_DAMAGE && static_cast<char>(resetPosition) == 1) {
-    this->render.position.x = this->damageDestX;
-    this->render.position.z = this->damageDestZ;
+    this->placement.position.x = this->damageDestX;
+    this->placement.position.z = this->damageDestZ;
   }
 
 
@@ -497,7 +497,7 @@ void CGrannyPc::SetState(int state, int resetPosition) {
     g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", this->weapon, &usesArrow);
     if (usesArrow == true) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
+      mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
       this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
     }
     break;
@@ -519,7 +519,7 @@ void CGrannyPc::SetState(int state, int resetPosition) {
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
+      mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
       this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
     }
     break;
@@ -931,7 +931,7 @@ void CPc::RenderBodyOutline(int layer, const float* position, float x, float y, 
     this->RaiseTransformPriority((box.bottom - box.top) / 4);
     quad.image = image;
     quad.color = color;
-    if (this->render.translucentOther[0] == 1) {
+    if (this->hover.translucentOther[0] == 1) {
       quad.color = color & 0xFFFFFF | 0x46000000;
     }
 
@@ -1117,7 +1117,7 @@ void CPc::ApplyLayerEffects(
   }
 
   const long long hoverOffset = hover;
-  this->render.hoverOffset = hoverOffset;
+  this->hover.offset = hoverOffset;
 
   SpriteQuad jitter;
   if ((this->render.flags & 8) != 0 && layer <= 4 && (this->render.flags & 0x30000) == 0) {
@@ -1945,15 +1945,15 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
   rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   vector3d position;
-  position.y = this->render.position.y;
-  position.x = this->render.position.x - 2.0f;
-  position.z = this->render.position.z - 2.0f;
+  position.y = this->placement.position.y;
+  position.x = this->placement.position.x - 2.0f;
+  position.z = this->placement.position.z - 2.0f;
   rotation.AppendTranslate(&position.x);
 
   float screenX;
   float screenY;
   float reciprocalDepth;
-  g_renderer->ProjectViewport(&this->render.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
+  g_renderer->ProjectViewport(&this->placement.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
 
   float bounds[5];
   bounds[0] = static_cast<float>(g_renderer->viewport.width);
@@ -2090,7 +2090,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
       }
 
       this->RaiseTransformPriority((box.bottom - box.top) / 4);
-      if (this->render.translucentOther[0] == 1) {
+      if (this->hover.translucentOther[0] == 1) {
         quad.color = quad.color & 0xFFFFFF | 0x46000000;
       }
 
@@ -2102,7 +2102,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
       int blend = this->blend;
       const std::uint32_t* palette = sprite->palette;
       if (this->render.bodyPalette != 0 && this->GetMonsterTransformJob() < 0 && this->HasShapeShift() == true) {
-        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->render.name.c_str()))->palette;
+        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->objectName.c_str()))->palette;
       }
 
       this->ApplyLayerEffects(&quad, cell, 0, &box, scale, bottomRhw, bottomRhw, topRhw, x, y, palette, image, &blend, 0, 0);
@@ -2123,7 +2123,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
 // OFFSET: 0x00DAD4D0
 // FUNCTION: fn_22598
 void CPc::RenderOverlaySprite(const float* matrix, int) {
-  const float* origin = &this->render.position.x;
+  const float* origin = &this->placement.position.x;
   vector3d position;
   position.x = origin[0] * matrix[0] + origin[1] * matrix[3] + origin[2] * matrix[6] + matrix[9];
   position.y = origin[0] * matrix[1] + origin[1] * matrix[4] + origin[2] * matrix[7] + matrix[10];
@@ -2198,7 +2198,7 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
 
     const std::uint32_t* palette;
     if (this->render.bodyPalette != 0) {
-      palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->render.name.c_str()))->palette;
+      palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->objectName.c_str()))->palette;
     } else {
       palette = sprite->palette;
     }
@@ -2238,10 +2238,10 @@ bool CGrannyPc::OnProcess() {
 
   if (this->isPlayHitWave != 0) {
     const vector3d& player =
-      static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+      static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
     g_soundMgr->PlayWave(
-      this->hitWaveName, this->render.position.x - player.x, 0.0f,
-      this->render.position.z - player.z, 250, 40, 1.0f, 0
+      this->hitWaveName, this->placement.position.x - player.x, 0.0f,
+      this->placement.position.z - player.z, 250, 40, 1.0f, 0
     );
     this->isPlayHitWave = 0;
   }
@@ -2309,10 +2309,10 @@ bool CPc::OnProcess() {
 
   if (this->isPlayHitWave != 0) {
     const vector3d& player =
-      static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+      static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
     g_soundMgr->PlayWave(
-      this->hitWaveName, this->render.position.x - player.x, 0.0f,
-      this->render.position.z - player.z, 250, 40, 1.0f, 0
+      this->hitWaveName, this->placement.position.x - player.x, 0.0f,
+      this->placement.position.z - player.z, 250, 40, 1.0f, 0
     );
     this->isPlayHitWave = 0;
   }
@@ -2321,7 +2321,7 @@ bool CPc::OnProcess() {
   if (!IsCloaking(this->stateFlags) && !IsInvisible(this->stateFlags) && !IsHiding(this->stateFlags)) {
     if (show) {
       if (!this->msgEffect) {
-        CMsgEffect* effect = g_modeMgr.GetGameMode()->SpawnMsgEffect(MAKETYPE_COSTUME_BODY_EFFECT, &this->render.position, this->render.accountId, true);
+        CMsgEffect* effect = g_modeMgr.GetGameMode()->SpawnMsgEffect(MAKETYPE_COSTUME_BODY_EFFECT, &this->placement.position, this->render.accountId, true);
         this->AddMsgEffect(effect);
         effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
         this->msgEffect = effect;
@@ -2356,9 +2356,9 @@ void CPc::Render(int argument) {
     }
   }
 
-  this->render.translucentOther[0] = 0;
+  this->hover.translucentOther[0] = 0;
   if (g_serviceOptions.Get(TT_HIDE_PLAYER_ON_OFF) && this->render.accountId != g_session.m_aid) {
-    this->render.translucentOther[0] = 1;
+    this->hover.translucentOther[0] = 1;
   }
 
   const float* matrix = reinterpret_cast<const float*>(argument);
@@ -2660,7 +2660,7 @@ __declspec(noinline) void CPlayer::UpdateMsgEffect(bool show) {
 
   if (show) {
     if (!this->msgEffect) {
-      CMsgEffect* effect = g_modeMgr.GetGameMode()->SpawnMsgEffect(MAKETYPE_COSTUME_BODY_EFFECT, &this->render.position, this->render.accountId, true);
+      CMsgEffect* effect = g_modeMgr.GetGameMode()->SpawnMsgEffect(MAKETYPE_COSTUME_BODY_EFFECT, &this->placement.position, this->render.accountId, true);
       this->AddMsgEffect(effect);
       effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
       this->msgEffect = effect;
@@ -2790,7 +2790,7 @@ void CPc::SetBodyPaletteName() {
 
   if (this->GetMonsterTransformJob() < 0 && this->IsShapeShifted()) {
     std::string paletteName;
-    this->render.name = static_cast<const std::string&>(FormatOwnedString("몸\\%s_%d.pal", this->GetShapeShiftName().c_str(), this->render.bodyPalette));
+    this->objectName = static_cast<const std::string&>(FormatOwnedString("몸\\%s_%d.pal", this->GetShapeShiftName().c_str(), this->render.bodyPalette));
     return;
   }
 
@@ -2800,7 +2800,7 @@ void CPc::SetBodyPaletteName() {
     job = g_session.GetRidingJob(job);
   }
 
-  this->render.name = static_cast<const std::string&>(g_session.GetBodyPalName(job, this->sex, this->render.bodyPalette, costumeJob, this->GetMadogearType(), 0));
+  this->objectName = static_cast<const std::string&>(g_session.GetBodyPalName(job, this->sex, this->render.bodyPalette, costumeJob, this->GetMadogearType(), 0));
 }
 
 // OFFSET: 0x00DB2670
@@ -2830,7 +2830,7 @@ void CPlayer::ApplyFollowOffset(CGameActor* target, float x, float z, int* row, 
   }
 
   float angle = static_cast<float>(std::atan2(
-    static_cast<double>(x - this->render.position.x), static_cast<double>(-(z - this->render.position.z))
+    static_cast<double>(x - this->placement.position.x), static_cast<double>(-(z - this->placement.position.z))
   )) / 3.141592f * 180.0f;
   if (angle >= 360.0f) {
     angle -= 360.0f;
@@ -2910,7 +2910,7 @@ bool CPlayer::OnProcess() {
   if (this->preMoveOn != 0 && timeGetTime() > (g_session.m_averagePing >> 1) + this->preMoveStartTick) {
     PlayerMoveRequest request;
     mode->WorldSubcell(
-      this->render.position.x, this->render.position.z, request.column, request.row, request.subColumn, request.subRow
+      this->placement.position.x, this->placement.position.z, request.column, request.row, request.subColumn, request.subRow
     );
     request.serverTime = g_session.GetServerTime();
     request.destinationX = this->destCellX;
@@ -2928,8 +2928,8 @@ bool CPlayer::OnProcess() {
   if (this->isPlayHitWave != 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     g_soundMgr->PlayWave(
-      this->hitWaveName, this->render.position.x - mode->scene->player->render.position.x, 0.0f,
-      this->render.position.z - mode->scene->player->render.position.z, 250, 40, 1.0f, 0
+      this->hitWaveName, this->placement.position.x - mode->scene->player->placement.position.x, 0.0f,
+      this->placement.position.z - mode->scene->player->placement.position.z, 250, 40, 1.0f, 0
     );
     this->isPlayHitWave = 0;
   }
@@ -2963,7 +2963,7 @@ void CPlayer::UpdatePendingAction() {
 
     int column;
     int row;
-    mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+    mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
     if (this->GetEffectiveJob(-1) == JT_SAGE || this->GetEffectiveJob(-1) == JT_SAGE_H || this->GetEffectiveJob(-1) == JT_SAGE_B) {
       const int state = static_cast<int>(this->render.state);
       if (state != ST_MOVE && state != ST_STAND && state != ST_DAMAGE && state != ST_SKILL && state != ST_BEGIN_SKILL) {
@@ -2984,7 +2984,7 @@ void CPlayer::UpdatePendingAction() {
       }
     }
 
-    float distance = target->CalcDist(this->render.position.x, this->render.position.y, this->render.position.z);
+    float distance = target->CalcDist(this->placement.position.x, this->placement.position.y, this->placement.position.z);
     distance = this->AdjustFollowDistance(target, distance);
     const bool inRange = static_cast<float>(g_session.storeItemLimit * 5) + 5.5f >= distance;
     if ((this->destCellX != column || this->destCellZ != row) && !inRange) {
@@ -2996,13 +2996,13 @@ void CPlayer::UpdatePendingAction() {
       float x;
       float z;
       if (this->proceedType == PT_ATTACK_2) {
-        x = target->render.position.x;
-        z = target->render.position.z;
+        x = target->placement.position.x;
+        z = target->placement.position.z;
       } else {
         mode->CellCenter(cellX, cellY, x, z);
       }
       this->ApplyFollowOffset(target, x, z, &cellY, &cellX);
-      mode->FindWalkableCellToward(this->render.position.x, this->render.position.z, x, z, cellX, cellY, g_session.storeItemLimit);
+      mode->FindWalkableCellToward(this->placement.position.x, this->placement.position.z, x, z, cellX, cellY, g_session.storeItemLimit);
       if ((this->destCellX != cellX || this->destCellZ != cellY) && state != ST_ATTACK &&
           this->isAttackRequest == 0 && elapsed) {
         this->destCellX = cellX;
@@ -3040,19 +3040,19 @@ void CPlayer::UpdatePendingAction() {
     } else {
       int column;
       int row;
-      mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+      mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
       int cellX = target->movementState[5];
       int cellY = target->destCellY;
-      const float x = target->render.position.x;
-      const float z = target->render.position.z;
+      const float x = target->placement.position.x;
+      const float z = target->placement.position.z;
       const int range = mode->GetSkillAttackRange(this->skillId, this->skillUseLevel);
-      mode->FindWalkableCellToward(this->render.position.x, this->render.position.z, x, z, cellX, cellY, range);
+      mode->FindWalkableCellToward(this->placement.position.x, this->placement.position.z, x, z, cellX, cellY, range);
       const int state = static_cast<int>(this->render.state);
       if (state != ST_MOVE && state != ST_STAND && state != ST_DAMAGE && state < 16) {
         return;
       }
 
-      const float targetDistance = target->CalcDist(this->render.position.x, this->render.position.y, this->render.position.z);
+      const float targetDistance = target->CalcDist(this->placement.position.x, this->placement.position.y, this->placement.position.z);
       const float distance = this->AdjustFollowDistance(target, targetDistance);
       const bool inRange = distance <= static_cast<float>(range * 5) + 5.5f;
       const bool atDestination = this->destCellX == column && this->destCellZ == row;
@@ -3079,18 +3079,18 @@ void CPlayer::UpdatePendingAction() {
     int groundY = this->gSkillDy;
     int column;
     int row;
-    mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+    mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
     const int range = mode->GetSkillAttackRange(this->skillId, this->skillUseLevel);
     float x;
     float z;
     mode->CellCenter(groundX, groundY, x, z);
-    mode->FindWalkableCellToward(this->render.position.x, this->render.position.z, x, z, groundX, groundY, range);
+    mode->FindWalkableCellToward(this->placement.position.x, this->placement.position.z, x, z, groundX, groundY, range);
     const int state = static_cast<int>(this->render.state);
     if (state != ST_MOVE && state != ST_STAND && state != ST_DAMAGE && state < 16) {
       return;
     }
 
-    const float distance = this->CalcDist(x, this->render.position.y, z);
+    const float distance = this->CalcDist(x, this->placement.position.y, z);
     const bool inRange = distance <= static_cast<float>(range * 5) + 5.5f;
     const bool atDestination = this->destCellX == column && this->destCellZ == row;
     if (inRange || atDestination) {
@@ -3117,10 +3117,10 @@ void CPlayer::UpdatePendingAction() {
 
     int column;
     int row;
-    mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+    mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
     int itemX;
     int itemY;
-    mode->WorldCell(item->render.position.x, item->render.position.z, itemX, itemY);
+    mode->WorldCell(item->placement.position.x, item->placement.position.z, itemX, itemY);
     const int targetX = itemX;
     const int targetY = itemY;
     mode->StepTowardWalkableCell(column, row, itemX, itemY);
@@ -3154,10 +3154,10 @@ void CPlayer::UpdatePendingAction() {
 
     int column;
     int row;
-    mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+    mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
     int cellX;
     int cellY;
-    mode->WorldCell(skill->render.position.x, skill->render.position.z, cellX, cellY);
+    mode->WorldCell(skill->placement.position.x, skill->placement.position.z, cellX, cellY);
     int range = mode->GetSkillAttackRange(this->skillId, this->skillUseLevel);
     if (mode->SendMsg(MM_GET_SKILL_USE_TYPE, 0, 0, 0, 0) == 0 && range < 5 && this->skillId != HT_REMOVETRAP) {
       range = g_session.storeItemLimit > 5 ? g_session.storeItemLimit : 5;
@@ -3165,13 +3165,13 @@ void CPlayer::UpdatePendingAction() {
     float x;
     float z;
     mode->CellCenter(cellX, cellY, x, z);
-    mode->FindWalkableCellToward(this->render.position.x, this->render.position.z, x, z, cellX, cellY, range);
+    mode->FindWalkableCellToward(this->placement.position.x, this->placement.position.z, x, z, cellX, cellY, range);
     const int state = static_cast<int>(this->render.state);
     if (state != ST_MOVE && state != ST_STAND && state != ST_DAMAGE && state < 16) {
       return;
     }
 
-    const float distance = this->CalcDist(x, this->render.position.y, z);
+    const float distance = this->CalcDist(x, this->placement.position.y, z);
     const bool inRange = distance <= static_cast<float>(range * 5) + 5.5f;
     const bool atDestination = this->destCellX == column && this->destCellZ == row;
     if (!inRange && !atDestination) {
@@ -3452,13 +3452,13 @@ void CPlayer::ReapplySkillEffects() {
     case EFST_ANTI_M_BLAST:
       g_effectMgr->Retire(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST);
       if (g_effectMgr->HasAllocator(EF_RL_ANTI_MATERIAL_BLAST) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_FLOWER_LEAF:
       g_effectMgr->Retire(this->render.accountId, EF_CHERRYBLOSSOM);
       if (g_effectMgr->HasAllocator(EF_CHERRYBLOSSOM) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_CHERRYBLOSSOM, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_CHERRYBLOSSOM, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_DARKCROW:
@@ -3472,7 +3472,7 @@ void CPlayer::ReapplySkillEffects() {
     case EFST_SPRITEMABLE:
       g_effectMgr->Retire(this->render.accountId, EF_SPRITEMABLE);
       if (g_effectMgr->HasAllocator(EF_SPRITEMABLE) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SUHIDE:
@@ -3482,19 +3482,19 @@ void CPlayer::ReapplySkillEffects() {
     case EFST_TUNAPARTY:
       g_effectMgr->Retire(this->render.accountId, EF_TUNAPARTY);
       if (g_effectMgr->HasAllocator(EF_TUNAPARTY) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SV_ROOTTWIST:
       g_effectMgr->Retire(this->render.accountId, EF_SU_SV_ROOTTWIST);
       if (g_effectMgr->HasAllocator(EF_SU_SV_ROOTTWIST) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SU_SV_ROOTTWIST, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_SU_SV_ROOTTWIST, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_BITESCAR:
       g_effectMgr->Retire(this->render.accountId, EF_BITE_SCAR);
       if (g_effectMgr->HasAllocator(EF_BITE_SCAR) == true) {
-        g_effectMgr->Spawn(this->render.accountId, EF_BITE_SCAR, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_BITE_SCAR, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SOULATTACK:
@@ -3770,7 +3770,7 @@ void CPlayer::ReapplySkillEffects() {
       break;
     case EFST_CLIMAX:
       if (!g_effectMgr->Has(this->render.accountId, EF_CLIMAX)) {
-        g_effectMgr->Spawn(this->render.accountId, EF_CLIMAX, this->render.position, 0, value, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_CLIMAX, this->placement.position, 0, value, 0, 0);
       }
       break;
     case EFST_MEDIALE:
@@ -3780,7 +3780,7 @@ void CPlayer::ReapplySkillEffects() {
       break;
     case EFST_ABYSS_SLAYER:
       if (!g_effectMgr->Has(this->render.accountId, EF_ABYSS_SLAYER)) {
-        g_effectMgr->Spawn(this->render.accountId, EF_ABYSS_SLAYER, this->render.position, 0, value, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_ABYSS_SLAYER, this->placement.position, 0, value, 0, 0);
       }
       break;
     case EFST_FIRST_FAITH_POWER:
@@ -3796,11 +3796,11 @@ void CPlayer::ReapplySkillEffects() {
       break;
     case EFST_D_MACHINE:
       if (!g_effectMgr->Has(this->render.accountId, EF_NEW_D_MACHINE)) {
-        g_effectMgr->Spawn(this->render.accountId, EF_NEW_D_MACHINE, this->render.position, 0, value, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_NEW_D_MACHINE, this->placement.position, 0, value, 0, 0);
       }
       break;
     case EFST_A_MACHINE:
-      g_effectMgr->Spawn(this->render.accountId, EF_A_MACHINE, this->render.position, 0, value, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_A_MACHINE, this->placement.position, 0, value, 0, 0);
       break;
     case EFST_COMPETENTIA:
       if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) && !g_effectMgr->Has(this->render.accountId, EF_COMPETENTIA_LOOP)) {
@@ -3817,7 +3817,7 @@ void CPlayer::ReapplySkillEffects() {
       break;
     case EFST_E_SLASH_COUNT:
       if (!g_effectMgr->Has(this->render.accountId, EF_ETERNAL_SLASH_COUNT)) {
-        g_effectMgr->Spawn(this->render.accountId, EF_ETERNAL_SLASH_COUNT, this->render.position, 0, value, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_ETERNAL_SLASH_COUNT, this->placement.position, 0, value, 0, 0);
       }
       break;
     case EFST_HELLS_PLANT_ARMOR:
@@ -3931,7 +3931,7 @@ void CPlayer::SendMsg(
       int subColumn = 0;
       int subRow = 0;
       g_modeMgr.GetGameMode()
-        ->WorldSubcell(this->render.position.x, this->render.position.z, column, row, subColumn, subRow);
+        ->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
       MovementRouteInterpolation route;
       if (g_pathFinder.FindPath(timeGetTime(), column, row, subColumn, subRow, this->gSkillDx, this->gSkillDy, 150, route, 15) == true) {
         metadata = route.EndMetadata();
@@ -3994,7 +3994,7 @@ void CPlayer::SendMsg(
     float targetX;
     float targetZ;
     mode->CellCenter(bLow, cLow, targetX, targetZ);
-    const float heading = this->Heading(this->render.position.x, this->render.position.z, targetX, targetZ);
+    const float heading = this->Heading(this->placement.position.x, this->placement.position.z, targetX, targetZ);
     const float facing = static_cast<float>((CPlayer::AngleToDirection(static_cast<float>(heading + 22.5)) + 4) * 45);
     int delta = static_cast<int>(this->render.angle - facing);
     int direction;
@@ -4075,7 +4075,7 @@ void CPlayer::SendMsg(
       int row;
       int subColumn;
       int subRow;
-      mode->WorldSubcell(this->render.position.x, this->render.position.z, column, row, subColumn, subRow);
+      mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
       if (this->FindRoute(column, row, subColumn, subRow, route[5], route[6], g_session.m_moveSpeed)) {
         this->movementState[5] = route[5];
         this->destCellY = route[6];
@@ -4229,7 +4229,7 @@ void CGrannyPc::RenderModel(
   rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   vector3d position;
-  position = this->render.position;
+  position = this->placement.position;
   position.x -= g_effectIconOuterRadius;
   position.z -= g_effectIconOuterRadius;
   rotation.AppendTranslate(&position.x);
@@ -4237,7 +4237,7 @@ void CGrannyPc::RenderModel(
   float screenX;
   float screenY;
   float reciprocalDepth;
-  g_renderer->ProjectViewport(&this->render.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
+  g_renderer->ProjectViewport(&this->placement.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
 
   bool attached = false;
   matrix inverse;
@@ -4356,11 +4356,11 @@ CPlayer::CPlayer() {
 // FUNCTION: fn_22665
 void CPlayer::Initialize() {
   g_modeMgr.GetGameMode()
-    ->CellCenter(g_session.m_playerX, g_session.m_playerY, this->render.position.x, this->render.position.z);
-  this->render.position.y = g_modeMgr.GetGameMode()->scene->terrain
-                              ->Height(this->render.position.x, this->render.position.z);
+    ->CellCenter(g_session.m_playerX, g_session.m_playerY, this->placement.position.x, this->placement.position.z);
+  this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain
+                              ->Height(this->placement.position.x, this->placement.position.z);
   g_modeMgr.GetGameMode()
-    ->WorldCell(this->render.position.x, this->render.position.z, this->destCellX, this->destCellZ);
+    ->WorldCell(this->placement.position.x, this->placement.position.z, this->destCellX, this->destCellZ);
 
   this->gSkillDx = 0;
   this->gSkillDy = 0;
@@ -4452,8 +4452,8 @@ void CPc::SetState(int state, int resetPosition) {
   }
 
   if (current == ST_DAMAGE && static_cast<char>(resetPosition) == 1) {
-    this->render.position.x = this->damageDestX;
-    this->render.position.z = this->damageDestZ;
+    this->placement.position.x = this->damageDestX;
+    this->placement.position.z = this->damageDestZ;
   }
 
   int action;
@@ -4621,14 +4621,14 @@ void CPc::SetState(int state, int resetPosition) {
         this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
       } else {
         CGameMode* mode = g_modeMgr.GetGameMode();
-        mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->render.speed * this->attackMotion, 0);
+        mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->render.speed * this->attackMotion, 0);
         this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
       }
     }
 
     if (g_session.IsDoramJob(this->GetEffectiveJob(-1)) == true && this->alternateDoramAppearance[0] == 1) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, this->GetEffectiveJob(-1));
+      mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, this->GetEffectiveJob(-1));
       this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
     }
     break;
@@ -4647,7 +4647,7 @@ void CPc::SetState(int state, int resetPosition) {
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
     if (this->weaponPair == W_WHIP || this->weaponPair == W_MUSICAL) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      mode->SpawnArrowEffect(&this->render.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
+      mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
       this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
     }
     break;
@@ -4723,12 +4723,12 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
   int subColumn;
   int subRow;
   if (!cached) {
-    mode->WorldSubcell(this->render.position.x, this->render.position.z, column, row, subColumn, subRow);
+    mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
     float centerX;
     float centerZ;
     mode->CellCenter(column, row, centerX, centerZ);
-    const int offsetX = static_cast<int>(this->render.position.x - centerX);
-    const int offsetZ = static_cast<int>(this->render.position.z - centerZ);
+    const int offsetX = static_cast<int>(this->placement.position.x - centerX);
+    const int offsetZ = static_cast<int>(this->placement.position.z - centerZ);
 
     std::memset(g_groundShadowPixels, 0, sizeof(g_groundShadowPixels));
     for (std::vector<vector3d>::iterator point = this->attachmentPositions.begin(); point != this->attachmentPositions.end(); ++point) {
@@ -4747,7 +4747,7 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
     this->shadowTexture->Upload(0, 0, 35, 35, g_groundShadowPixels, 0, 0);
   }
 
-  mode->WorldSubcell(this->render.position.x, this->render.position.z, column, row, subColumn, subRow);
+  mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
   GroundGeometry* ground = mode->scene->ground;
   column -= 2;
   row -= 2;
@@ -4888,9 +4888,9 @@ void CPc::SendMsg(
   }
   case AM_STANDENTRY: {
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
-    mode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
@@ -4926,9 +4926,9 @@ void CPc::SendMsg(
   case AM_STANDENTRY2: {
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
     this->bodyStyle = entry->bodyStyle;
-    mode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
@@ -4983,9 +4983,9 @@ void CPc::SendMsg(
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
-    gameMode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      gameMode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
@@ -5028,9 +5028,9 @@ void CPc::SendMsg(
     this->bodyStyle = entry->bodyStyle;
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
-    gameMode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      gameMode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
@@ -5085,11 +5085,11 @@ void CPc::SendMsg(
     this->SetHealthState(entry->healthState);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
-    mode->CellCenter(entry->startX, entry->startY, this->render.position.x, this->render.position.z);
-    this->render.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
-    this->render.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
@@ -5118,11 +5118,11 @@ void CPc::SendMsg(
     this->SetHealthState(entry->healthState);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
-    mode->CellCenter(entry->startX, entry->startY, this->render.position.x, this->render.position.z);
-    this->render.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
-    this->render.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
@@ -5229,7 +5229,7 @@ void CPc::SendMsg(
       effectId = MAKETYPE_BIRD_EFFECT;
       break;
     }
-    CMsgEffect* effect = mode->SpawnMsgEffect(effectId, &this->render.position, this->render.accountId, true);
+    CMsgEffect* effect = mode->SpawnMsgEffect(effectId, &this->placement.position, this->render.accountId, true);
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     effect->SetAnimationSpeed(6.0f);
     this->AddMsgEffect(effect);
@@ -5267,7 +5267,7 @@ void CPc::SendMsg(
     default:
       return;
     }
-    CMsgEffect* effect = mode->SpawnMsgEffect(effectId, &this->render.position, this->render.accountId, true);
+    CMsgEffect* effect = mode->SpawnMsgEffect(effectId, &this->placement.position, this->render.accountId, true);
     if (!effect) {
       break;
     }
@@ -5317,9 +5317,9 @@ void CGrannyPc::SendMsg(
   }
   case AM_STANDENTRY: {
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
-    mode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
@@ -5354,9 +5354,9 @@ void CGrannyPc::SendMsg(
   }
   case AM_STANDENTRY2: {
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
-    mode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
@@ -5405,9 +5405,9 @@ void CGrannyPc::SendMsg(
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
-    gameMode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      gameMode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->moveSpeed = entry->speed;
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
@@ -5460,11 +5460,11 @@ void CGrannyPc::SendMsg(
     this->SetHealthState(entry->healthState);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
-    mode->CellCenter(entry->startX, entry->startY, this->render.position.x, this->render.position.z);
-    this->render.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
-    this->render.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
@@ -5494,11 +5494,11 @@ void CGrannyPc::SendMsg(
     this->SetHealthState(entry->healthState);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
-    mode->CellCenter(entry->startX, entry->startY, this->render.position.x, this->render.position.z);
-    this->render.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
-    this->render.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
@@ -5571,7 +5571,7 @@ bool CGrannyPc::ProcessState() {
     if (this->hitTargetAid != 0 && frames % 34 == 0) {
       CRenderObject* target = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(this->hitTargetAid);
       if (target) {
-        this->Face(target->render.position.x, target->render.position.z);
+        this->Face(target->placement.position.x, target->placement.position.z);
       }
     }
     break;
@@ -5624,7 +5624,7 @@ bool CPc::ProcessState() {
     if (this->hitTargetAid != 0 && frames % 34 == 0) {
       CRenderObject* target = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(this->hitTargetAid);
       if (target) {
-        this->Face(target->render.position.x, target->render.position.z);
+        this->Face(target->placement.position.x, target->placement.position.z);
       }
     }
     break;
@@ -5710,7 +5710,7 @@ void CPlayer::SetState(int state, int resetPosition) {
   if (state == ST_DEAD) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     mode->SendMsg(MM_HIDEMOUSEPOINTER, 0, 0, 0, 0);
-    mode->LaunchDummyEffect(&this->render.position, EF_DEVIL, 300, 0);
+    mode->LaunchDummyEffect(&this->placement.position, EF_DEVIL, 300, 0);
     g_screenShakeDuration = 0;
   }
 

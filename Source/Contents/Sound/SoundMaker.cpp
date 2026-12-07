@@ -92,7 +92,7 @@ CHalluNPC::CHalluNPC(CGameActor* source) {
   this->SetActorJob(source->GetEffectiveJob(-1));
   this->isRiding = source->isRiding;
   this->SetMonsterTransformJob(source->GetMonsterTransformJob());
-  this->render.position = source->render.position;
+  this->placement.position = source->placement.position;
   this->render.distanceScale = source->render.distanceScale;
   this->render.spriteOffsetX = source->render.spriteOffsetX;
   this->render.scale = source->render.scale;
@@ -126,7 +126,7 @@ CHalluPlant::CHalluPlant() {
   this->SetActorJob(JT_BLUE_PLANT);
   this->isRiding = 0;
   this->SetMonsterTransformJob(-1);
-  this->render.position = vector3d{0.0f, 0.0f, 0.0f};
+  this->placement.position = vector3d{0.0f, 0.0f, 0.0f};
   this->render.distanceScale = 1.0f;
   this->render.spriteOffsetX = 0;
   this->render.scale = 1.0f;
@@ -238,7 +238,7 @@ bool CHalluPlant::OnProcess() {
 bool CNumEffect::OnProcess() {
   const float elapsed = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
   this->render.previousAnimation = this->render.animation;
-  this->render.position.y = this->baseHeight - elapsed * 0.18f;
+  this->placement.position.y = this->baseHeight - elapsed * 0.18f;
   this->SetColor(static_cast<int>(255.0f - (elapsed + elapsed)), -1, -1, -1);
 
   if (this->render.scale > 1.0f) {
@@ -265,13 +265,13 @@ bool CSoundMaker::OnProcess() {
     return true;
   }
 
-  const float distance = this->CalcDist(player->render.position.x, player->render.position.z);
+  const float distance = this->CalcDist(player->placement.position.x, player->placement.position.z);
   if (distance - (this->radius + this->range) > 130.0f) {
     return true;
   }
 
-  const float deltaX = player->render.position.x - this->render.position.x;
-  const float deltaZ = player->render.position.z - this->render.position.z;
+  const float deltaX = player->placement.position.x - this->placement.position.x;
+  const float deltaZ = player->placement.position.z - this->placement.position.z;
   float signZ = 1.0f;
   float signX = 1.0f;
   if (deltaX >= 0.0f && deltaZ >= 0.0f) {
@@ -295,8 +295,8 @@ bool CSoundMaker::OnProcess() {
     offsetX = offsetZ / std::max(0.001f, slope);
   }
 
-  const float x = this->render.position.x + offsetX;
-  const float z = this->render.position.z + offsetZ;
+  const float x = this->placement.position.x + offsetX;
+  const float z = this->placement.position.z + offsetZ;
   const float playerDistance = player->CalcDist(x, z);
   if (playerDistance - this->range > 75.0f || this->file.empty()) {
     return true;
@@ -305,7 +305,7 @@ bool CSoundMaker::OnProcess() {
   if (timeGetTime() > this->lastTick + this->cycle) {
     this->lastTick = timeGetTime();
     g_soundMgr->PlayWave(
-      this->file.c_str(), x - player->render.position.x, 0.0f, z - player->render.position.z, static_cast<int>(this->range),
+      this->file.c_str(), x - player->placement.position.x, 0.0f, z - player->placement.position.z, static_cast<int>(this->range),
       static_cast<int>(this->range / 6.0f), this->volume, 0);
   }
   return true;
@@ -472,7 +472,7 @@ void CNpc::RegisterPos() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   int column;
   int row;
-  mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+  mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
 
   switch (this->GetEffectiveJob(-1)) {
     case JT_WARPNPC:
@@ -559,9 +559,9 @@ void CBlowEffect::SendMsg(
   }
 
   const float* position = reinterpret_cast<const float*>(static_cast<std::intptr_t>(b));
-  this->render.position.x = position[0];
-  this->render.position.y = position[1];
-  this->render.position.z = position[2];
+  this->placement.position.x = position[0];
+  this->placement.position.y = position[1];
+  this->placement.position.z = position[2];
   this->render.visible = 1;
   this->render.color = c ? 0xFFFF0000u : 0xFFFFFFFFu;
   this->render.motionStartTime = timeGetTime();
@@ -610,16 +610,16 @@ void CGndRiser::SendMsg(
 ) {
   if (message == AM_SETPOS) {
     const float* position = reinterpret_cast<const float*>(static_cast<std::intptr_t>(b));
-    this->render.position.x = position[0];
-    this->render.position.y = position[1];
-    this->render.position.z = position[2];
+    this->placement.position.x = position[0];
+    this->placement.position.y = position[1];
+    this->placement.position.z = position[2];
     this->render.visible = 0;
     this->render.motionStartTime = timeGetTime();
     this->lifetime = 30;
 
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode) {
-      mode->WorldCell(this->render.position.x, this->render.position.z, this->screenX, this->screenY);
+      mode->WorldCell(this->placement.position.x, this->placement.position.z, this->screenX, this->screenY);
       this->screenX /= 2;
       this->screenY /= 2;
     }
@@ -879,13 +879,13 @@ void CNumEffect::SendMsg(
 ) {
   if (message == AM_SETPOS) {
     const float* position = reinterpret_cast<const float*>(static_cast<std::intptr_t>(b));
-    float* target = &this->render.position.x;
+    float* target = &this->placement.position.x;
     target[0] = position[0];
     target[1] = position[1];
     target[2] = position[2];
     this->render.visible = 1;
-    this->render.position.y -= 12.0f;
-    this->baseHeight = this->render.position.y;
+    this->placement.position.y -= 12.0f;
+    this->baseHeight = this->placement.position.y;
 
     const int motion = static_cast<int>(c);
     this->render.curMotion = motion;
@@ -923,9 +923,9 @@ void CSoundMaker::SendMsg(
   this->width = sound.width;
   this->height = sound.height;
   this->range = sound.range;
-  this->render.position.x = sound.position[0];
-  this->render.position.y = sound.position[1];
-  this->render.position.z = sound.position[2];
+  this->placement.position.x = sound.position[0];
+  this->placement.position.y = sound.position[1];
+  this->placement.position.z = sound.position[2];
   this->radius = SquareRoot(static_cast<float>(this->width * this->width + this->height * this->height));
   this->cycle = static_cast<std::int64_t>(sound.cycle * 1000.0f);
   this->lastTick = timeGetTime() - this->cycle;
@@ -940,7 +940,7 @@ void CNpc::SetSprAct(int job, int value, int) {
   this->render.bodyPalette = 0;
   if (g_session.IsGuildMemberCharacter(this->GetEffectiveJob(-1), name)) {
     this->render.bodyPalette = 1;
-    this->render.name = name;
+    this->objectName = name;
   }
 }
 
@@ -1072,7 +1072,7 @@ void CNpc::Render(int argument) {
       float x;
       float y;
       float reciprocalDepth;
-      g_renderer->ProjectViewport(&this->render.position.x, matrix, &x, &y, &reciprocalDepth);
+      g_renderer->ProjectViewport(&this->placement.position.x, matrix, &x, &y, &reciprocalDepth);
       CRenderer* renderer = g_renderer;
       const float distance = renderer->ScaleDistance(reciprocalDepth);
       const float scale = distance / g_heightScale;
@@ -1097,7 +1097,7 @@ void CNpc::Render(int argument) {
       float x;
       float y;
       float reciprocalDepth;
-      g_renderer->ProjectViewport(&this->render.position.x, matrix, &x, &y, &reciprocalDepth);
+      g_renderer->ProjectViewport(&this->placement.position.x, matrix, &x, &y, &reciprocalDepth);
       CRenderer* renderer = g_renderer;
       const float distance = renderer->ScaleDistance(reciprocalDepth);
       const float scale = distance / g_heightScale;
@@ -1226,7 +1226,7 @@ CHalluPC2::CHalluPC2(CPc* source) {
   this->SetShapeShift(source->GetShapeShift());
   this->SetRiding(source->isRiding);
   this->SetMonsterTransformJob(source->GetMonsterTransformJob());
-  this->render.position = source->render.position;
+  this->placement.position = source->placement.position;
   this->render.distanceScale = source->render.distanceScale;
   this->render.spriteOffsetX = source->render.spriteOffsetX;
   this->render.scale = source->render.scale;
@@ -1252,7 +1252,7 @@ CHalluPC2::CHalluPC2(CPc* source) {
   this->preMoveOn = 0;
   this->destCellZ = 0x10000000;
   this->render.bodyPalette = source->render.bodyPalette;
-  this->render.name = source->render.name;
+  this->objectName = source->objectName;
   this->robe = 0;
   this->accessory = 0;
   this->accessory2 = 0;
@@ -1271,7 +1271,7 @@ CBlurPC::CBlurPC(CPc* source) {
   this->SetShapeShift(source->GetShapeShift());
   this->SetRiding(source->isRiding);
   this->SetMonsterTransformJob(source->GetMonsterTransformJob());
-  this->render.position = source->render.position;
+  this->placement.position = source->placement.position;
   this->render.distanceScale = source->render.distanceScale;
   this->render.spriteOffsetX = source->render.spriteOffsetX;
   this->render.scale = source->render.scale;
@@ -1296,7 +1296,7 @@ CBlurPC::CBlurPC(CPc* source) {
   this->motionY = 0.0f;
   this->destCellZ = 0x10000000;
   this->render.bodyPalette = source->render.bodyPalette;
-  this->render.name = source->render.name;
+  this->objectName = source->objectName;
   this->robe = 0;
   this->accessory = 0;
   this->accessory2 = 0;
@@ -1315,7 +1315,7 @@ CHalluPC::CHalluPC(CPc* source) {
   this->SetShapeShift(source->GetShapeShift());
   this->SetRiding(source->isRiding);
   this->SetMonsterTransformJob(source->GetMonsterTransformJob());
-  this->render.position = source->render.position;
+  this->placement.position = source->placement.position;
   this->render.distanceScale = source->render.distanceScale;
   this->render.spriteOffsetX = source->render.spriteOffsetX;
   this->render.scale = source->render.scale;
@@ -1341,7 +1341,7 @@ CHalluPC::CHalluPC(CPc* source) {
   this->preMoveOn = 0;
   this->destCellZ = 0x10000000;
   this->render.bodyPalette = source->render.bodyPalette;
-  this->render.name = source->render.name;
+  this->objectName = source->objectName;
   this->modelReady = true;
   this->SetBodyCostume(source->GetBodyCostume(), 1);
   this->robe = 0;
@@ -1371,7 +1371,7 @@ void CNpc::UpdateMinimapMarker() {
 
     CMsgEffect* effect = mode->SpawnMsgEffect(
       (6 > marker->effectType ? MAKETYPE_QUEST_MARKER_0 : MAKETYPE_QUEST_MARKER_6 - 6) + marker->effectType,
-      &this->render.position, this->render.accountId, true);
+      &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(effect);
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->attachedEffect = effect;
@@ -1643,7 +1643,7 @@ void CNpc::SetState(int state, int) {
       this->ySize *= 2;
       break;
     case JT_EFFECTLAUNCHER:
-      this->render.position.y -= static_cast<float>(this->ySize * 5);
+      this->placement.position.y -= static_cast<float>(this->ySize * 5);
       break;
     case JT_WARPNPC: {
       int height = this->ySize;
@@ -1656,8 +1656,8 @@ void CNpc::SetState(int state, int) {
         this->xSize = 10;
         width = 10;
       }
-      const float x = this->render.position.x;
-      const float z = this->render.position.z;
+      const float x = this->placement.position.x;
+      const float z = this->placement.position.z;
       const float halfWidth = static_cast<float>(width / 2);
       const float halfHeight = static_cast<float>(height / 2);
       this->boundsLeft = x - halfWidth;
@@ -1686,8 +1686,8 @@ void CNpc::SetState(int state, int) {
       }
 
       if (this->render.state == ST_DAMAGE) {
-        this->render.position.x = this->damageDestX;
-        this->render.position.z = this->damageDestZ;
+        this->placement.position.x = this->damageDestX;
+        this->placement.position.z = this->damageDestZ;
       }
 
       switch (state) {

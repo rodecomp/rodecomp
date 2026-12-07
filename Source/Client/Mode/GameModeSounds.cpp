@@ -34,7 +34,7 @@ void CGameMode::ReceiveSound(const unsigned char* data) {
     if (actor != nullptr) {
       CPlayer* player = this->scene->player;
       g_soundMgr->PlayWave(
-        packet->name, player->render.position.x - actor->render.position.x, 0.0f, player->render.position.z - actor->render.position.z, 250, 40, 1.0f, 0
+        packet->name, player->placement.position.x - actor->placement.position.x, 0.0f, player->placement.position.z - actor->placement.position.z, 250, 40, 1.0f, 0
       );
     } else {
       g_soundMgr->PlayWave(packet->name, 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);

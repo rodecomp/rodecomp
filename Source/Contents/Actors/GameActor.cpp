@@ -115,7 +115,7 @@ void CGameActor::RegisterPos() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   int column;
   int row;
-  mode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+  mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
   mode->SendMsg(MM_ADDREGISTERPOS, this->render.accountId, column, row, 0);
 }
 
@@ -190,7 +190,7 @@ bool CGameActor::ProcessState() {
     if (this->route.Empty()) {
       break;
     } else {
-      const vector3d old = this->render.position;
+      const vector3d old = this->placement.position;
       const int previousIndex = this->pathStartCell;
       std::uint32_t nextTick;
       float cellX;
@@ -210,16 +210,16 @@ bool CGameActor::ProcessState() {
       if (dtNext > 0 && dtNow > 0) {
         moved = 1;
         const float ratio = static_cast<float>(dtNow) / static_cast<float>(dtNext);
-        this->render.position.x = (destX - old.x) * ratio + old.x;
-        this->render.position.z = (destZ - old.z) * ratio + old.z;
+        this->placement.position.x = (destX - old.x) * ratio + old.x;
+        this->placement.position.z = (destZ - old.z) * ratio + old.z;
       }
       if (this->isNeverAnimation == 0) {
         float angle;
-        if (old.x == this->render.position.x && old.z == this->render.position.z) {
+        if (old.x == this->placement.position.x && old.z == this->placement.position.z) {
           angle = this->render.angle;
         } else {
-          angle = (static_cast<float>(std::atan2(static_cast<double>(this->render.position.x - old.x),
-                                                 static_cast<double>(-(this->render.position.z - old.z)))) /
+          angle = (static_cast<float>(std::atan2(static_cast<double>(this->placement.position.x - old.x),
+                                                 static_cast<double>(-(this->placement.position.z - old.z)))) /
                    3.141592f) *
                   g_angleDivisor;
           if (angle >= 360.0f) {
@@ -232,8 +232,8 @@ bool CGameActor::ProcessState() {
         }
         this->render.previousAnimation = this->Get8Dir(angle) + this->render.animation;
       }
-      float squared = (this->render.position.x - old.x) * (this->render.position.x - old.x);
-      squared += (this->render.position.z - old.z) * (this->render.position.z - old.z);
+      float squared = (this->placement.position.x - old.x) * (this->placement.position.x - old.x);
+      squared += (this->placement.position.z - old.z) * (this->placement.position.z - old.z);
       this->dist += SquareRoot(squared);
       if (this->isNeverAnimation == 0) {
         this->ProcessMotionWithDist();
@@ -251,9 +251,9 @@ bool CGameActor::ProcessState() {
         }
         break;
       }
-      this->render.position.x = destX;
-      this->render.position.z = destZ;
-      this->NotifyCellMove(&this->render.position.x, &this->render.position.z);
+      this->placement.position.x = destX;
+      this->placement.position.z = destZ;
+      this->NotifyCellMove(&this->placement.position.x, &this->placement.position.z);
       this->SetState(ST_STAND, 1);
       this->isNeverAnimation = 0;
       this->render.isMotionFreezed = false;
@@ -294,7 +294,7 @@ bool CGameActor::ProcessState() {
         if (frames % 34 == 0) {
           CRenderObject* target = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(this->hitTargetAid);
           if (target != nullptr) {
-            this->Face(target->render.position.x, target->render.position.z);
+            this->Face(target->placement.position.x, target->placement.position.z);
           }
         }
       }
@@ -319,19 +319,19 @@ bool CGameActor::ProcessState() {
     this->isCounter = 0;
     this->ProcessMotion();
     {
-      const vector3d old = this->render.position;
-      const float deltaX = this->damageDestX - this->render.position.x;
-      const float deltaZ = this->damageDestZ - this->render.position.z;
+      const vector3d old = this->placement.position;
+      const float deltaX = this->damageDestX - this->placement.position.x;
+      const float deltaZ = this->damageDestZ - this->placement.position.z;
       const unsigned int remaining = this->render.motionStartTime - timeGetTime() + 200;
       const unsigned int elapsed = timeGetTime() - this->lastProcessStateTime;
       if (remaining != 0) {
         moved = 1;
-        this->render.position.x = deltaX * static_cast<float>(elapsed) / static_cast<float>(remaining) + old.x;
-        this->render.position.z = deltaZ * static_cast<float>(elapsed) / static_cast<float>(remaining) + old.z;
+        this->placement.position.x = deltaX * static_cast<float>(elapsed) / static_cast<float>(remaining) + old.x;
+        this->placement.position.z = deltaZ * static_cast<float>(elapsed) / static_cast<float>(remaining) + old.z;
       }
       if (this->render.isMotionFinished) {
-        this->render.position.x = this->damageDestX;
-        this->render.position.z = this->damageDestZ;
+        this->placement.position.x = this->damageDestX;
+        this->placement.position.z = this->damageDestZ;
         moved = 1;
         this->SetState(ST_STAND, 1);
       }
@@ -407,8 +407,8 @@ bool CGameActor::ProcessState() {
   this->lastServerTime = serverTime;
   if (moved != 0) {
   applyHeight:
-    this->render.position.y = world->terrain->Height(this->render.position.x, this->render.position.z);
-    this->render.position += this->positionDelta;
+    this->placement.position.y = world->terrain->Height(this->placement.position.x, this->placement.position.z);
+    this->placement.position += this->positionDelta;
   }
   return true;
 }
@@ -421,7 +421,7 @@ EffectActor::EffectActor() {
   this->effectLaunched = 0;
   this->firstEffect = nullptr;
   this->secondEffect = nullptr;
-  this->render.translucentOther[0] = 0;
+  this->hover.translucentOther[0] = 0;
 }
 
 // OFFSET: 0x00CA83A0
@@ -448,7 +448,7 @@ void CGameActor::ResetState() {
   this->statusEffects[8] = 0;
   this->statusEffects[10] = 0;
   this->statusEffects[12] = 0;
-  this->render.position = vector3d{0.0f, 0.0f, 0.0f};
+  this->placement.position = vector3d{0.0f, 0.0f, 0.0f};
   this->render.angle = 0.0f;
   this->render.animation = 0;
   this->render.previousAnimation = 0;
@@ -1218,9 +1218,9 @@ void CGameActor::CreateHallucinationPc(
   pc->SetBodyCostume(bodyPalette, 0);
 
   CHalluPC* hallu = new CHalluPC(pc);
-  hallu->render.position.x = position->x;
-  hallu->render.position.y = position->y;
-  hallu->render.position.z = position->z;
+  hallu->placement.position.x = position->x;
+  hallu->placement.position.y = position->y;
+  hallu->placement.position.z = position->z;
   SpriteColor& argb = hallu->render.colorChannels;
   if (alpha != -1) {
     argb.alpha = static_cast<unsigned char>(alpha);

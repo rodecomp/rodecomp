@@ -115,13 +115,13 @@ __declspec(safebuffers) void CEffectPrim::RenderLaunchEffects(matrix&) {
 // FUNCTION: fn_19998
 void CEffectPrim::RenderGroundSprite(matrix& wtm) {
   if (this->state.master) {
-    this->render.position = this->state.master->render.position;
+    this->placement.position = this->state.master->placement.position;
   }
 
-  const float z = this->render.position.z;
-  const float height = g_modeMgr.GetGameMode()->scene->terrain->Height(this->render.position.x, this->render.position.z);
+  const float z = this->placement.position.z;
+  const float height = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
   vector3d position;
-  position.x = this->render.position.x;
+  position.x = this->placement.position.x;
   position.y = height;
   position.z = z;
   const float depth = position.x * wtm.values[2] + position.y * wtm.values[5] + z * wtm.values[8] + wtm.values[11];

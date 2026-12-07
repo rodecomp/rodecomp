@@ -24,13 +24,16 @@ struct ActorTintColor {
 
 static_assert(sizeof(ActorTintColor) == 4);
 
-struct RenderObjectState {
-  RenderObjectState() : position() {}
-  RenderObjectState(const RenderObjectState&) = delete;
-  RenderObjectState& operator=(const RenderObjectState&) = delete;
+struct RenderPlacement {
+  /* 0000 */ vector3d position;
+};
 
-  /* 0010 */ vector3d position;
-  /* 001C */ std::string name;
+struct RenderHover {
+  /* 0000 */ std::int64_t offset;
+  /* 0008 */ unsigned char translucentOther[8];
+};
+
+struct RenderObjectState {
   /* 0034 */ int animation;
   /* 0038 */ int previousAnimation;
   /* 003C */ int curMotion;
@@ -145,33 +148,29 @@ struct RenderObjectState {
   /* 0110 */ std::uint32_t accountId;
   /* 0114 */ unsigned char specialMotionLocked;
   /* 0115 */ unsigned char padding_0115[3];
-  /* 0118 */ CInstantVar instant;
-  /* 0124 */ std::uint32_t blendFlags;
-  /* 0128 */ std::int64_t hoverOffset;
-  /* 0130 */ unsigned char translucentOther[8];
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(RenderObjectState) == 296);
-static_assert(offsetof(RenderObjectState, savedTintColor) == 0x80);
-static_assert(offsetof(RenderObjectState, savedTintChannels) == 0x80);
-static_assert(offsetof(RenderObjectState, targetTintColor) == 0x84);
-static_assert(offsetof(RenderObjectState, targetTintChannels) == 0x84);
-static_assert(offsetof(RenderObjectState, color) == 0x88);
-static_assert(offsetof(RenderObjectState, colorChannels) == 0x88);
-static_assert(offsetof(RenderObjectState, sequenceAnimation) == 0xA5);
-static_assert(offsetof(RenderObjectState, sequenceAnimations) == 0xA7);
-static_assert(offsetof(RenderObjectState, sequenceFrames) == 0xAC);
-static_assert(offsetof(RenderObjectState, sequenceFinishAnimation) == 0xB3);
-static_assert(offsetof(RenderObjectState, sequenceLoop) == 0xBC);
-static_assert(offsetof(RenderObjectState, sequenceDeadline) == 0xD4);
-static_assert(offsetof(RenderObjectState, shadowVisible) == 0x94);
-static_assert(offsetof(RenderObjectState, trackBounds) == 0x95);
-static_assert(offsetof(RenderObjectState, flagsResetPending) == 0xDC);
-static_assert(offsetof(RenderObjectState, trailPhase) == 0xDF);
-static_assert(offsetof(RenderObjectState, shrinkPhase) == 0xE0);
-static_assert(offsetof(RenderObjectState, growPhase) == 0xE1);
-static_assert(offsetof(RenderObjectState, sequenceReset) == 0xF0);
+static_assert(sizeof(RenderObjectState) == 0xE4);
+static_assert(offsetof(RenderObjectState, savedTintColor) == 0x5C);
+static_assert(offsetof(RenderObjectState, savedTintChannels) == 0x5C);
+static_assert(offsetof(RenderObjectState, targetTintColor) == 0x60);
+static_assert(offsetof(RenderObjectState, targetTintChannels) == 0x60);
+static_assert(offsetof(RenderObjectState, color) == 0x64);
+static_assert(offsetof(RenderObjectState, colorChannels) == 0x64);
+static_assert(offsetof(RenderObjectState, sequenceAnimation) == 0x81);
+static_assert(offsetof(RenderObjectState, sequenceAnimations) == 0x83);
+static_assert(offsetof(RenderObjectState, sequenceFrames) == 0x88);
+static_assert(offsetof(RenderObjectState, sequenceFinishAnimation) == 0x8F);
+static_assert(offsetof(RenderObjectState, sequenceLoop) == 0x98);
+static_assert(offsetof(RenderObjectState, sequenceDeadline) == 0xB0);
+static_assert(offsetof(RenderObjectState, shadowVisible) == 0x70);
+static_assert(offsetof(RenderObjectState, trackBounds) == 0x71);
+static_assert(offsetof(RenderObjectState, flagsResetPending) == 0xB8);
+static_assert(offsetof(RenderObjectState, trailPhase) == 0xBB);
+static_assert(offsetof(RenderObjectState, shrinkPhase) == 0xBC);
+static_assert(offsetof(RenderObjectState, growPhase) == 0xBD);
+static_assert(offsetof(RenderObjectState, sequenceReset) == 0xCC);
 #endif
 
 #endif

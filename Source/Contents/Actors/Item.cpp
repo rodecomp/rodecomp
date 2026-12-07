@@ -120,10 +120,10 @@ bool CItem::OnProcess() {
   }
 
   if (this->isFalling) {
-    this->render.position.y = (elapsed * 0.083f + this->fallVelocity) * elapsed + this->fallOrigin;
+    this->placement.position.y = (elapsed * 0.083f + this->fallVelocity) * elapsed + this->fallOrigin;
     CGameMode* mode = g_modeMgr.GetGameMode();
-    if (this->render.position.y > TerrainHeight(mode, this->render.position.x, this->render.position.z)) {
-      this->render.position.y = TerrainHeight(mode, this->render.position.x, this->render.position.z);
+    if (this->placement.position.y > TerrainHeight(mode, this->placement.position.x, this->placement.position.z)) {
+      this->placement.position.y = TerrainHeight(mode, this->placement.position.x, this->placement.position.z);
       this->isFalling = 0;
     }
   }
@@ -183,16 +183,16 @@ void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, s
   this->itemAid = entry->aid;
   this->name = entry->itemId;
   std::string itemName = this->name;
-  mode->SubcellPosition(entry->column, entry->row, entry->subColumn, entry->subRow, this->render.position.x, this->render.position.z);
-  this->render.position.y = TerrainHeight(mode, this->render.position.x, this->render.position.z);
+  mode->SubcellPosition(entry->column, entry->row, entry->subColumn, entry->subRow, this->placement.position.x, this->placement.position.z);
+  this->placement.position.y = TerrainHeight(mode, this->placement.position.x, this->placement.position.z);
   if (entry->falling) {
     this->fallVelocity = -0.6f;
-    this->render.position.y -= 15.0f;
+    this->placement.position.y -= 15.0f;
     this->isFalling = 1;
   } else {
     this->isFalling = 0;
   }
-  this->fallOrigin = this->render.position.y;
+  this->fallOrigin = this->placement.position.y;
 
   std::string spriteName = g_session.ItemDragResource(this->name.c_str(), entry->identified);
   spriteName += ".spr";
@@ -215,12 +215,12 @@ void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, s
 
   if (entry->showEffect == 1) {
     const vector3d position = DropEffectPosition(
-        this->render.position.x, TerrainHeight(mode, this->render.position.x, this->render.position.z),
-        this->render.position.z);
+        this->placement.position.x, TerrainHeight(mode, this->placement.position.x, this->placement.position.z),
+        this->placement.position.z);
     const int effectId = g_itemInfoMgr->GetEffectId(this->itemIndex);
     if (effectId >= 0 && !g_effectMgr->Spawn(entry->aid, effectId, position, 0, -1, 0, 0)) {
       if (CRagEffect* effect = this->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-        effect->render.position = position;
+        effect->placement.position = position;
       }
     }
 
@@ -229,7 +229,7 @@ void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, s
 
       if (!g_effectMgr->Spawn(entry->aid, gradeEffectId, position, 0, -1, 0, 0)) {
         if (CRagEffect* effect = this->LaunchEffect(gradeEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-          effect->render.position = position;
+          effect->placement.position = position;
         }
       }
     }

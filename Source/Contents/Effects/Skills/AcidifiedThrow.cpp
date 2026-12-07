@@ -134,11 +134,11 @@ void CAcidifiedThrow::OnProcess() {
 
   CRenderObject* sourceActor = FindRenderObject(this->sourceActor);
   if (sourceActor) {
-    this->impactPosition = sourceActor->render.position;
+    this->impactPosition = sourceActor->placement.position;
   }
 
   if (this->projectileEmitter) {
-    const vector3d actorPos = actor->render.position;
+    const vector3d actorPos = actor->placement.position;
     const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
 
     float actorViewX = actorPos.x * view.values[0] + actorPos.y * view.values[3] + actorPos.z * view.values[6] + view.values[9];
@@ -196,8 +196,8 @@ void CAcidifiedThrow::OnProcess() {
     this->projectileEmitter = nullptr;
 
     CRenderObject* player = g_modeMgr.GetGameMode()->scene->player;
-    float soundX = player->render.position.x - this->impactPosition.x;
-    float soundZ = player->render.position.z - this->impactPosition.z;
+    float soundX = player->placement.position.x - this->impactPosition.x;
+    float soundZ = player->placement.position.z - this->impactPosition.z;
 
     g_soundMgr->PlayWave("effect\\BO_ACIDIFIED_ZONE.wav", soundX, 0.0f, soundZ, 250, 40, 1.0f, 0);
 

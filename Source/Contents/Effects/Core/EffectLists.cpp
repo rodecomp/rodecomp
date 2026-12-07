@@ -514,7 +514,7 @@ void EffectLists::SpawnLevel99(CGameActor* actor, unsigned char flag, int extra)
   }
 
   const int aid = static_cast<int>(actor->render.accountId);
-  const vector3d position = actor->render.position;
+  const vector3d position = actor->placement.position;
   CEffect* effect = nullptr;
 
   if (aid) {

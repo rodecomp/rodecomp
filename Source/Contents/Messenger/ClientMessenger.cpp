@@ -4033,7 +4033,7 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
   int row;
   int subColumn;
   int subRow;
-  this->WorldSubcell(player->render.position.x, player->render.position.z, column, row, subColumn, subRow);
+  this->WorldSubcell(player->placement.position.x, player->placement.position.z, column, row, subColumn, subRow);
   const int deltaX = column - *x;
   const int deltaY = row - *y;
   const int offsets[9][2] = {{0, 0}, {1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
@@ -4419,7 +4419,7 @@ bool CGameMode::IsValidCell(int x, int y) {
   int row;
   int subColumn;
   int subRow;
-  this->WorldSubcell(player->render.position.x, player->render.position.z, column, row, subColumn, subRow);
+  this->WorldSubcell(player->placement.position.x, player->placement.position.z, column, row, subColumn, subRow);
   return this->CanFindPath(column, row, subColumn, subRow, x, y) && !this->IsRegisterCell(x, y);
 }
 

@@ -1613,7 +1613,7 @@ bool CSession::PlaySkillTargetEffect(int skillId, int level, CGameActor* source,
 
       if (g_effectMgr->HasAllocator(effectId)) {
         g_effectMgr->Spawn(
-          target->render.accountId, effectId, target->render.position, 0, -1, 0, 0
+          target->render.accountId, effectId, target->placement.position, 0, -1, 0, 0
         );
       } else {
         target->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1914,7 +1914,7 @@ bool CSession::UnequipCostumeItem(int location) {
 // FUNCTION: fn_45483
 bool LaunchLuaSkillEffect(int skillId, int level, CGameActor* source, CGameActor* target) {
   const std::uint32_t sourceId = source != nullptr ? source->render.accountId : 0;
-  const vector3d& position = source != nullptr ? source->render.position : vector3d{0.0f, 0.0f, 0.0f};
+  const vector3d& position = source != nullptr ? source->placement.position : vector3d{0.0f, 0.0f, 0.0f};
   const std::uint32_t targetId = target != nullptr ? target->render.accountId : 0;
 
   bool hasInfo = false;
@@ -1946,7 +1946,7 @@ bool LaunchLuaSkillEffect(int skillId, int level, CGameActor* source, CGameActor
         bool onTarget = false;
         g_session.m_hotkeyScript->Call("IsOnTarget", "d>b", skillId, &onTarget);
         if (onTarget && target != nullptr) {
-          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&target->render.position), 0, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&target->placement.position), 0, 0, 0, 0);
         }
       }
     }
@@ -2058,110 +2058,110 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     effect = source->LaunchEffect(EF_PIERCESELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
       effect->SendMsg(nullptr, AM_SETCOUNT, 0, level, 0, 0, 0, 0);
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case WZ_JUPITEL:
     effect = source->LaunchEffect(EF_YUFITEL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case WZ_EARTHSPIKE:
     effect = target->LaunchEffect(EF_EARTHSPIKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case WZ_WATERBALL:
     effect = source->LaunchEffect(EF_WATERBALL2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case KN_SPEARBOOMERANG:
     effect = source->LaunchEffect(EF_SPEARBMR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     effect = source->LaunchEffect(EF_SPEARBMRSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case KN_BOWLINGBASH:
     effect = source->LaunchEffect(EF_BOWLINGSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case KN_BRANDISHSPEAR:
     effect = target->LaunchEffect(EF_BRANDISHSPEAR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case KN_SPEARSTAB:
     effect = source->LaunchEffect(EF_SPEARSTABSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case AS_GRIMTOOTH:
     effect = source->LaunchEffect(EF_GRIMTOOTH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case AS_SONICBLOW:
     effect = source->LaunchEffect(EF_SONICBLOW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     effect = source->LaunchEffect(EF_SONICBLOW2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case PR_TURNUNDEAD:
     effect = source->LaunchEffect(EF_TURNUNDEAD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case MG_FIREBALL:
     effect = source->LaunchEffect(EF_FIREBALL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case MG_FROSTDIVER:
     effect = source->LaunchEffect(EF_FROSTDIVER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case AC_SHOWER: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    mode->SpawnArrowEffectToPosition(&source->render.position, &target->render.position, 18.0f);
+    mode->SpawnArrowEffectToPosition(&source->placement.position, &target->placement.position, 18.0f);
     int column;
     int row;
-    mode->WorldCell(target->render.position.x, target->render.position.z, column, row);
+    mode->WorldCell(target->placement.position.x, target->placement.position.z, column, row);
     const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
     for (int index = 0; index < 8; ++index) {
       float x;
@@ -2172,7 +2172,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       position.x = x;
       position.y = height;
       position.z = z;
-      mode->SpawnArrowEffectToPosition(&source->render.position, &position, 18.0f);
+      mode->SpawnArrowEffectToPosition(&source->placement.position, &position, 18.0f);
     }
     break;
   }
@@ -2203,7 +2203,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NPC_RANGEATTACK:
     effect = source->LaunchEffect(EF_SPEARBMR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2216,14 +2216,14 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case CR_SHIELDBOOMERANG:
     effect = source->LaunchEffect(EF_SHIELDBOOMERANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case RG_BACKSTAP:
     effect = source->LaunchEffect(EF_BACKSTAP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2243,21 +2243,21 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case RG_INTIMIDATE:
     effect = g_modeMgr.GetGameMode()->scene->player->LaunchEffect(EF_INTIMIDATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case MO_TRIPLEATTACK:
     effect = source->LaunchEffect(EF_TRIPLEATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case MO_FINGEROFFENSIVE:
     effect = source->LaunchEffect(EF_TANJI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
       effect->SendMsg(nullptr, AM_SETCOUNT, 0, level, 0, 0, 0, 0);
     }
@@ -2265,12 +2265,12 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case MO_INVESTIGATE:
     effect = source->LaunchEffect(EF_TEIHIT2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     effect = source->LaunchEffect(EF_CHIMTO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2285,7 +2285,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NPC_DARKTHUNDER:
     effect = source->LaunchEffect(EF_YUFITEL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2308,13 +2308,13 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case ITM_TOMAHAWK:
     effect = source->LaunchEffect(EF_SHIELDBOOMERANG2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case CR_ACIDDEMONSTRATION: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    vector3d position = target->render.position;
+    vector3d position = target->placement.position;
     mode->LaunchDummyEffect(&position, EF_ACIDDEMON, 100, 0);
     break;
   }
@@ -2344,7 +2344,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NJ_HYOUSENSOU:
     effect = target->LaunchEffect(EF_HYOUSENSOU, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2359,7 +2359,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NJ_KAMAITACHI:
     effect = source->LaunchEffect(EF_STIN5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2378,7 +2378,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case GS_PIERCINGSHOT:
     effect = source->LaunchEffect(EF_CHEMICAL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2388,7 +2388,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case GS_FULLBUSTER:
     effect = source->LaunchEffect(EF_M02, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2410,7 +2410,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case GS_SPREADATTACK:
     effect = source->LaunchEffect(EF_SPREADATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2429,7 +2429,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case ASC_BREAKER:
     effect = source->LaunchEffect(EF_SOULBREAKER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2445,14 +2445,14 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case SN_SHARPSHOOTING:
     effect = source->LaunchEffect(EF_TRIPLEATTACK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case CG_ARROWVULCAN:
     effect = source->LaunchEffect(EF_TRIPLEATTACK3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2477,7 +2477,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -2485,7 +2485,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case SL_STIN:
     effect = source->LaunchEffect(EF_STIN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -2493,7 +2493,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case SL_STUN:
     effect = source->LaunchEffect(EF_STIN3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -2526,7 +2526,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NPC_EXPULSION:
     effect = g_modeMgr.GetGameMode()->scene->player->LaunchEffect(EF_INTIMIDATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2568,11 +2568,11 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     CRagEffect* first = target->LaunchEffect(EF_DARKPIERCING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     CRagEffect* second = target->LaunchEffect(EF_DARKPIERCING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (first) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       first->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     if (second) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       second->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     g_soundMgr->PlayWave("effect\\LG_CANNONSPEAR.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -2589,12 +2589,12 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case RK_HUNDREDSPEAR:
     effect = source->LaunchEffect(EF_CHIMTO2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     effect = source->LaunchEffect(EF_CHEMICAL2DASH2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2611,7 +2611,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case GC_WEAPONCRUSH:
     effect = target->LaunchEffect(EF_RG_COIN4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2661,7 +2661,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -2670,7 +2670,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_effectMgr->Spawn(target->render.accountId, EF_NEW_CROSSIMPACT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effect = source->LaunchEffect(EF_NEW_CROSSIMPACT_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2692,7 +2692,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case WL_TETRAVORTEX_FIRE:
     effect = source->LaunchEffect(EF_TETRA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2755,12 +2755,12 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_soundMgr->PlayWave("effect\\기공포.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     effect = source->LaunchEffect(EF_HEAL_N, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     effect = source->LaunchEffect(EF_NEW_SONICWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -2768,7 +2768,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case AB_DUPLELIGHT_MAGIC:
     effect = source->LaunchEffect(EF_TANJI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
       effect->SendMsg(nullptr, AM_SETCOUNT, 0, 3, 0, 0, 0, 0);
     }
@@ -2780,7 +2780,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_effectMgr->Spawn(target->render.accountId, EF_NEW_JUDEX_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     g_effectMgr->Spawn(target->render.accountId, EF_NEW_JUDEX_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     for (int count = 0; count < 12; ++count) {
-      vector3d spot = target->render.position;
+      vector3d spot = target->placement.position;
       const float radius = static_cast<float>(std::max(std::rand() % 15, 2));
       matrix rotation;
       rotation.MakeYRotation(static_cast<float>(clampedRandom(36)) * 10.0f);
@@ -2802,38 +2802,38 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_soundMgr->PlayWave("effect\\AB_adoramus.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       g_effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_ADORAMUS, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_MINEFFECT_ADORAMUS, target->placement.position, target->render.accountId, level, 0, 0
       );
       g_effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_ADORAMUS_BOTTOM, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_MINEFFECT_ADORAMUS_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
       );
     } else {
       g_effectMgr->Spawn(
-        target->render.accountId, EF_NEW_ADORAMUS, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_NEW_ADORAMUS, target->placement.position, target->render.accountId, level, 0, 0
       );
       g_effectMgr->Spawn(
-        target->render.accountId, EF_NEW_ADORAMUS_BOTTOM, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_NEW_ADORAMUS_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
       );
     }
     break;
   case WL_CRIMSONROCK:
     g_soundMgr->PlayWave(
-      "crimson_r.wav", target->render.position.x - source->render.position.x, 0.0f, target->render.position.z - source->render.position.z, 250, 40,
+      "crimson_r.wav", target->placement.position.x - source->placement.position.x, 0.0f, target->placement.position.z - source->placement.position.z, 250, 40,
       1.0f, 0
     );
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       g_effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_CRIMSONROCK, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_MINEFFECT_CRIMSONROCK, target->placement.position, target->render.accountId, level, 0, 0
       );
       g_effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_CRIMSONROCK_BOTTOM, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_MINEFFECT_CRIMSONROCK_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
       );
     } else {
       g_effectMgr->Spawn(
-        target->render.accountId, EF_NEW_CRIMSONROCK, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_NEW_CRIMSONROCK, target->placement.position, target->render.accountId, level, 0, 0
       );
       g_effectMgr->Spawn(
-        target->render.accountId, EF_NEW_CRIMSONROCK_BOTTOM, target->render.position, target->render.accountId, level, 0, 0
+        target->render.accountId, EF_NEW_CRIMSONROCK_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
       );
     }
     break;
@@ -2844,9 +2844,9 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       matrix rotation;
       rotation.MakeYRotation((static_cast<float>(index) * 90.0f + 45.0f) / 180.0f * 3.141592f);
       vector3d spot;
-      spot.x = rotation.values[0] * 15.0f + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + target->render.position.x;
-      spot.y = rotation.values[1] * 15.0f + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + target->render.position.y;
-      spot.z = rotation.values[2] * 15.0f + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + target->render.position.z;
+      spot.x = rotation.values[0] * 15.0f + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + target->placement.position.x;
+      spot.y = rotation.values[1] * 15.0f + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + target->placement.position.y;
+      spot.z = rotation.values[2] * 15.0f + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + target->placement.position.z;
       g_effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB, spot, 0, -1, 0, 0);
       g_effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB_BOTTOM, spot, 0, -1, 0, 0);
     }
@@ -2855,14 +2855,14 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     effect = source->LaunchEffect(EF_FIREBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
   case WM_METALICSOUND:
     effect = source->LaunchEffect(EF_NEW_METALLICSOUND_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
       g_soundMgr->PlayWave("effect\\metalic.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
@@ -2900,7 +2900,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case LG_PINPOINTATTACK:
     effect = source->LaunchEffect(EF_RG_COIN7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -3009,7 +3009,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     }
     effect = source->LaunchEffect(EF_NEW_TRIPLEATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     g_soundMgr->PlayWave("effect\\LG_CANNONSPEAR.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -3019,7 +3019,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_effectMgr->Spawn(target->render.accountId, EF_NEW_GATEOFHELL_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effect = source->LaunchEffect(EF_NEW_GATEOFHELL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     g_soundMgr->PlayWave("effect\\SR_GATEOFHELL.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -3033,7 +3033,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     effect = source->LaunchEffect(EF_CHEMICAL3S, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -3042,7 +3042,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case WM_GREAT_ECHO:
     effect = source->LaunchEffect(EF_CHEMICAL_V3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
     }
@@ -3055,7 +3055,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case WM_SOUND_OF_DESTRUCTION:
     effect = target->LaunchEffect(EF_RG_COIN6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -3101,7 +3101,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       spawned->SetDelay(duration);
     }
     spawned = g_effectMgr->Spawn(
-      0, EF_NEW_TRIANGLESHOT_ARROW, source->render.position, target->render.accountId, -1, 0, 0
+      0, EF_NEW_TRIANGLESHOT_ARROW, source->placement.position, target->render.accountId, -1, 0, 0
     );
     if (spawned) {
       spawned->SetDelay(duration);
@@ -3168,7 +3168,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   }
   case NC_AXEBOOMERANG:
     g_effectMgr->Spawn(
-      source->render.accountId, EF_NEW_AXEBOOMERANG, source->render.position, target->render.accountId, -1, 0, 0
+      source->render.accountId, EF_NEW_AXEBOOMERANG, source->placement.position, target->render.accountId, -1, 0, 0
     );
     g_effectMgr->Spawn(target->render.accountId, EF_NEW_AXEBOOMERANG_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     break;
@@ -3213,7 +3213,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     target->LaunchEffect(EF_KICKEDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     effect = target->LaunchEffect(EF_HITLINE5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = source->render.position;
+      vector3d position = source->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -3237,9 +3237,9 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
   case SU_SV_STEMSPEAR:
-    g_effectMgr->Spawn(0, EF_SU_SV_STEMSPEAR, source->render.position, 0, -1, 0, 0);
+    g_effectMgr->Spawn(0, EF_SU_SV_STEMSPEAR, source->placement.position, 0, -1, 0, 0);
     g_effectMgr->Spawn(
-      source->render.accountId, EF_SU_SV_STEMSPEAR_EFFECT, source->render.position, target->render.accountId, -1, 0, 0
+      source->render.accountId, EF_SU_SV_STEMSPEAR_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
     );
     break;
   case MT_A_MACHINE: {
@@ -3249,17 +3249,17 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     }
     CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
     g_soundMgr->PlayWave(
-      "effect\\MT_A_MACHINE.wav", target->render.position.x - player->render.position.x, 0.0f, target->render.position.z - player->render.position.z,
+      "effect\\MT_A_MACHINE.wav", target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z,
       250, 40, 1.0f, 0
     );
     break;
   }
   case SU_SVG_SPIRIT:
     g_effectMgr->Spawn(
-      source->render.accountId, EF_SU_SVG_SPIRIT_EFFECT, source->render.position, target->render.accountId, -1, 0, 0
+      source->render.accountId, EF_SU_SVG_SPIRIT_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
     );
     g_effectMgr->Spawn(
-      target->render.accountId, EF_SU_SVG_SPIRIT, target->render.position, target->render.accountId, -1, 0, 0
+      target->render.accountId, EF_SU_SVG_SPIRIT, target->placement.position, target->render.accountId, -1, 0, 0
     );
     break;
   case HFLI_MOON:
@@ -3295,7 +3295,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case MH_XENO_SLASHER:
     effect = source->LaunchEffect(EF_XENO_SLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -3316,7 +3316,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_soundMgr->PlayWave("effect\\기공포.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     effect = source->LaunchEffect(EF_HEAL_N2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -3324,7 +3324,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     target->LaunchEffect(EF_WATERBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     return;
@@ -3348,7 +3348,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     effect = source->LaunchEffect(EF_FIREBALL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
       target->LaunchEffect(EF_MAGNUMBREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -3372,7 +3372,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     effect = source->LaunchEffect(EF_FIREBALL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;

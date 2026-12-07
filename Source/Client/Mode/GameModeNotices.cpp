@@ -939,8 +939,8 @@ void CGameMode::ReceiveActorPairFreeze(const unsigned char* data) {
       first->SetFrameSequence(96, 4, 4, 96, 4, 1, 99999999, 0);
       first->render.colorLocked = 1;
       first->SetColor(-1, 64, 64, 64);
-      first->render.instant.Set(3, 1);
-      second->render.instant.Set(3, 1);
+      first->instant.Set(3, 1);
+      second->instant.Set(3, 1);
       second->render.isMotionFreezed = true;
       second->render.colorLocked = 1;
       second->SetColor(-1, 64, 64, 64);
@@ -952,14 +952,14 @@ void CGameMode::ReceiveActorPairFreeze(const unsigned char* data) {
       first->SetFrameSequence(96, 4, 4, 96, 4, 1, 1, 0);
       first->render.colorLocked = 0;
       first->SetColor(-1, 255, 255, 255);
-      first->render.instant.Set(3, 0);
+      first->instant.Set(3, 0);
     }
 
     if (second) {
       second->render.isMotionFreezed = false;
       second->render.colorLocked = 0;
       second->SetColor(-1, 255, 255, 255);
-      second->render.instant.Set(3, 0);
+      second->instant.Set(3, 0);
     }
   }
 }
@@ -3695,7 +3695,7 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* packet) {
   int effectId = *reinterpret_cast<const int*>(packet + 6);
   if (effectId == EF_DUSTSTORM) {
     EffectLists* effects = g_effectMgr;
-    CEmitterEffect* emitter = static_cast<CEmitterEffect*>(effects->Spawn(0, EF_EMITTER, actor->render.position, 0, -1, 0, 0));
+    CEmitterEffect* emitter = static_cast<CEmitterEffect*>(effects->Spawn(0, EF_EMITTER, actor->placement.position, 0, -1, 0, 0));
     emitter->velocityMin.x = -2.0f;
     emitter->velocityMin.y = 2.0f;
     emitter->velocityMin.z = -2.0f;
@@ -3743,7 +3743,7 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* packet) {
 
   CGameActor* gameActor = static_cast<CGameActor*>(actor);
   EffectLists* effects = g_effectMgr;
-  if (!effects->Spawn(actor->render.accountId, effectId, actor->render.position, 0, -1, 0, 0)) {
+  if (!effects->Spawn(actor->render.accountId, effectId, actor->placement.position, 0, -1, 0, 0)) {
     gameActor->LaunchEffect(*reinterpret_cast<const int*>(packet + 6), vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }
 
@@ -4030,7 +4030,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         if (actor == nullptr) {
           return;
         }
-        vector3d* source = &actor->render.position;
+        vector3d* source = &actor->placement.position;
         mode->SpawnArrowEffectToPosition(source, source, 18.0f);
         const int cellX = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
         const int cellY = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
@@ -4239,7 +4239,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         if (actor == nullptr) {
           return;
         }
-        g_effectMgr->Spawn(actor->render.accountId, EF_BOOK_OF_CREATINGSTAR, actor->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_BOOK_OF_CREATINGSTAR, actor->placement.position, 0, -1, 0, 0);
         break;
       case EM_DIAMOND_STORM: {
         vector3d position = {0.0f, 0.0f, 0.0f};

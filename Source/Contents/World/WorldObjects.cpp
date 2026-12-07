@@ -338,9 +338,9 @@ CCorpse* CGameMode::SpawnCorpse(float x, float y, float z, const char* action, c
 
   if (corpse) {
     this->scene->objects.push_back(corpse);
-    corpse->render.position.x = x;
-    corpse->render.position.y = y;
-    corpse->render.position.z = z;
+    corpse->placement.position.x = x;
+    corpse->placement.position.y = y;
+    corpse->placement.position.z = z;
     corpse->SetActionName(action);
     corpse->SetSpriteName(sprite);
     corpse->render.previousAnimation = animation;
@@ -420,7 +420,7 @@ __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameAc
   }
 
   if (g_effectMgr->HasAllocator(effectId)) {
-    CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, source->render.position, target->render.accountId, -1, 0, 0);
+    CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, source->placement.position, target->render.accountId, -1, 0, 0);
     if (!effect) {
       return false;
     }
@@ -430,7 +430,7 @@ __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameAc
     }
 
     if (effectId == EF_THROWITEM4) {
-      g_effectMgr->Spawn(source->render.accountId, EF_THROWITEM4_1, source->render.position,
+      g_effectMgr->Spawn(source->render.accountId, EF_THROWITEM4_1, source->placement.position,
                          target->render.accountId, -1, 0, 0);
     }
     return true;
@@ -438,7 +438,7 @@ __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameAc
 
   CRagEffect* effect = source->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   if (effect) {
-    vector3d position = target->render.position;
+    vector3d position = target->placement.position;
     effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     if (argument != -1) {
       effect->SendMsg(nullptr, AM_SETCOUNT, 0, argument, 0, 0, 0, 0);

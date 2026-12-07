@@ -143,27 +143,27 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
 
   vector3d point;
   RenderVertex vertex;
-  point.x = tvert[0].x + this->render.position.x;
-  point.y = tvert[0].y + this->render.position.y;
-  point.z = tvert[0].z + this->render.position.z;
+  point.x = tvert[0].x + this->placement.position.x;
+  point.y = tvert[0].y + this->placement.position.y;
+  point.z = tvert[0].z + this->placement.position.z;
   vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[0].vertices[0] = vertex;
   this->state.triangles[0].vertices[0].diffuse = this->state.argb;
   this->state.triangles[0].vertices[0].u = 0.0f;
   this->state.triangles[0].vertices[0].v = this->state.v1;
-  point.x = tvert[1].x + this->render.position.x;
-  point.y = tvert[1].y + this->render.position.y;
-  point.z = tvert[1].z + this->render.position.z;
+  point.x = tvert[1].x + this->placement.position.x;
+  point.y = tvert[1].y + this->placement.position.y;
+  point.z = tvert[1].z + this->placement.position.z;
   vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[0].vertices[1] = vertex;
   this->state.triangles[0].vertices[1].diffuse = this->state.argb;
   this->state.triangles[0].vertices[1].u = 1.0f;
   this->state.triangles[0].vertices[1].v = this->state.v1;
-  point.x = tvert[2].x + this->render.position.x;
-  point.y = tvert[2].y + this->render.position.y;
-  point.z = tvert[2].z + this->render.position.z;
+  point.x = tvert[2].x + this->placement.position.x;
+  point.y = tvert[2].y + this->placement.position.y;
+  point.z = tvert[2].z + this->placement.position.z;
   vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[0].vertices[2] = vertex;
@@ -172,28 +172,28 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
   this->state.triangles[0].vertices[2].v = this->state.v2;
   this->state.triangles[0].texture = this->state.textures[this->render.curMotion];
 
-  point.x = tvert[3].x + this->render.position.x;
-  point.y = tvert[3].y + this->render.position.y;
-  point.z = tvert[3].z + this->render.position.z;
+  point.x = tvert[3].x + this->placement.position.x;
+  point.y = tvert[3].y + this->placement.position.y;
+  point.z = tvert[3].z + this->placement.position.z;
   vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[1].vertices[0] = vertex;
   this->state.triangles[1].vertices[0].diffuse = this->state.argb;
   this->state.triangles[1].vertices[0].u = 1.0f;
   this->state.triangles[1].vertices[0].v = this->state.v2;
-  point.x = tvert[2].x + this->render.position.x;
-  point.y = tvert[2].y + this->render.position.y;
-  point.z = tvert[2].z + this->render.position.z;
+  point.x = tvert[2].x + this->placement.position.x;
+  point.y = tvert[2].y + this->placement.position.y;
+  point.z = tvert[2].z + this->placement.position.z;
   vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[1].vertices[1] = vertex;
   this->state.triangles[1].vertices[1].diffuse = this->state.argb;
   this->state.triangles[1].vertices[1].v = this->state.v2;
   this->state.triangles[1].vertices[1].u = 0.0f;
-  point.x = tvert[1].x + this->render.position.x;
-  point.y = tvert[1].y + this->render.position.y;
+  point.x = tvert[1].x + this->placement.position.x;
+  point.y = tvert[1].y + this->placement.position.y;
   vertex = {0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-  point.z = tvert[1].z + this->render.position.z;
+  point.z = tvert[1].z + this->placement.position.z;
   g_renderer->Project(&point.x, wtm.values, vertex);
   this->state.triangles[1].vertices[2] = vertex;
   this->state.triangles[1].vertices[2].diffuse = this->state.argb;
@@ -231,9 +231,9 @@ void CEffectPrim::Render(int argument) {
       const float firstSin = ClientSine(static_cast<int>(this->state.longitude - this->state.arcAngle));
       const float secondCos = ClientCosine(static_cast<int>(this->state.longitude + this->state.arcAngle));
       const float secondSin = ClientSine(static_cast<int>(this->state.longitude + this->state.arcAngle));
-      const float x = this->render.position.x;
+      const float x = this->placement.position.x;
       this->state.triangles[0].vertices[0].x = x;
-      const float y = this->render.position.y;
+      const float y = this->placement.position.y;
       this->state.triangles[0].vertices[0].y = y;
       this->state.triangles[0].vertices[0].z = 0.000001f;
       this->state.triangles[0].vertices[0].rhw = 0.999999f;
@@ -298,7 +298,7 @@ void CEffectPrim::Render(int argument) {
       float x;
       float y;
       float reciprocalDepth;
-      g_renderer->ProjectViewport(&this->render.position.x, wtm.values, &x, &y, &reciprocalDepth);
+      g_renderer->ProjectViewport(&this->placement.position.x, wtm.values, &x, &y, &reciprocalDepth);
       const float scale = g_renderer->ScaleDistance(reciprocalDepth);
       const float bottom = y - scale * this->state.heightSize;
       const float right = scale * this->state.widthSize + x;
@@ -755,9 +755,9 @@ void CEffectPrim::Render(int argument) {
       const float firstSin = ClientSine(static_cast<int>(this->state.longitude - this->state.arcAngle));
       const float secondCos = ClientCosine(static_cast<int>(this->state.longitude + this->state.arcAngle));
       const float secondSin = ClientSine(static_cast<int>(this->state.longitude + this->state.arcAngle));
-      const float x = this->render.position.x;
+      const float x = this->placement.position.x;
       this->state.triangles[0].vertices[0].x = x;
-      const float y = this->render.position.y;
+      const float y = this->placement.position.y;
       this->state.triangles[0].vertices[0].y = y;
       this->state.triangles[0].vertices[0].z = 0.000001f;
       this->state.triangles[0].vertices[0].rhw = 0.999999f;
@@ -784,7 +784,7 @@ void CEffectPrim::Render(int argument) {
       break;
     }
     case PP_3DLINE: {
-      float position[3] = {this->render.position.x, this->render.position.y, this->render.position.z};
+      float position[3] = {this->placement.position.x, this->placement.position.y, this->placement.position.z};
       RenderTriangleVertex top;
       g_renderer->Project(position, wtm.values, top);
       position[1] -= g_projectionDepthOffset;
@@ -845,7 +845,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
                               static_cast<unsigned char>(blue);
 
   if (f1 == 0) {
-    const vector3d& position = this->render.position;
+    const vector3d& position = this->placement.position;
     vec1 += position;
     vec2 += position;
     vec3 += position;
@@ -900,7 +900,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
       this->state.triangles[*rpCnt].vertices[index].z = RhwToDepth(this->state.triangles[*rpCnt].vertices[index].rhw);
     }
   } else if (extra == 3) {
-    alignas(16) RenderVertex vertex = TransformVert(wtm, this->render.position);
+    alignas(16) RenderVertex vertex = TransformVert(wtm, this->placement.position);
     const float width = std::fabs(this->state.triangles[*rpCnt].vertices[0].x - this->state.triangles[*rpCnt].vertices[1].x) * g_depthAverageHalf;
     this->state.triangles[*rpCnt].vertices[0].x = vertex.x + width;
     this->state.triangles[*rpCnt].vertices[1].x = vertex.x - width;
@@ -964,7 +964,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
       this->state.triangles[*rpCnt].vertices[index].z = RhwToDepth(this->state.triangles[*rpCnt].vertices[index].rhw);
     }
   } else if (extra == 3) {
-    alignas(16) RenderVertex vertex = TransformVert(wtm, this->render.position);
+    alignas(16) RenderVertex vertex = TransformVert(wtm, this->placement.position);
     const float width = std::fabs(this->state.triangles[*rpCnt].vertices[0].x - this->state.triangles[*rpCnt].vertices[1].x) * g_depthAverageHalf;
     this->state.triangles[*rpCnt].vertices[0].x = vertex.x + width;
     this->state.triangles[*rpCnt].vertices[1].x = vertex.x - width;
@@ -1263,7 +1263,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     right = static_cast<float>(texPart + 1) / 21.0f;
   }
 
-  const vector3d& position = this->render.position;
+  const vector3d& position = this->placement.position;
   vec1 += position;
   vec2 += position;
   vec3 += position;
@@ -1362,7 +1362,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   }
   const float bottom = static_cast<float>(texPart + 1) / 21.0f;
 
-  const vector3d& position = this->render.position;
+  const vector3d& position = this->placement.position;
   vec1 += position;
   vec2 += position;
   vec3 += position;
@@ -3323,7 +3323,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpiralBlades(matrix& wtm) {
 
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      const vector3d position{this->render.position.x, this->render.position.y, this->render.position.z};
+      const vector3d position{this->placement.position.x, this->placement.position.y, this->placement.position.z};
       const float deltaX = slot.vecBNow.x - position.x;
       const float deltaZ = slot.vecBNow.z - position.z;
       float square = deltaX * deltaX;
@@ -3670,7 +3670,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
     for (int i = 0, trail = 0; i < 10; i += 2, ++trail) {
-      const vector3d position{this->render.position.x, this->render.position.y, this->render.position.z};
+      const vector3d position{this->placement.position.x, this->placement.position.y, this->placement.position.z};
       const float deltaX = slot.vecBNow.x - position.x;
       const float deltaZ = slot.vecBNow.z - position.z;
       const float length = SquareRoot(deltaZ * deltaZ + deltaX * deltaX);
@@ -6005,22 +6005,22 @@ void CEffectPrim::Render2DCircle() {
     const float cs2 = g_cosTable[static_cast<int>(i + this->state.arcAngle)];
     const float sn2 = g_sinTable[static_cast<int>(i + this->state.arcAngle)];
 
-    this->state.triangles[rpCnt].vertices[0].x = this->render.position.x + innerSize * cs1;
-    this->state.triangles[rpCnt].vertices[0].y = this->render.position.y - innerSize * sn1;
+    this->state.triangles[rpCnt].vertices[0].x = this->placement.position.x + innerSize * cs1;
+    this->state.triangles[rpCnt].vertices[0].y = this->placement.position.y - innerSize * sn1;
     this->state.triangles[rpCnt].vertices[0].z = 0.000001f;
     this->state.triangles[rpCnt].vertices[0].rhw = 0.999999f;
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[0].u = uInc;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
-    this->state.triangles[rpCnt].vertices[1].x = this->render.position.x + this->state.radius * cs2;
-    this->state.triangles[rpCnt].vertices[1].y = this->render.position.y - this->state.radius * sn2;
+    this->state.triangles[rpCnt].vertices[1].x = this->placement.position.x + this->state.radius * cs2;
+    this->state.triangles[rpCnt].vertices[1].y = this->placement.position.y - this->state.radius * sn2;
     this->state.triangles[rpCnt].vertices[1].z = 0.000001f;
     this->state.triangles[rpCnt].vertices[1].rhw = 0.999999f;
     this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[1].u = uInc + 0.25f;
     this->state.triangles[rpCnt].vertices[1].v = 0.0f;
-    this->state.triangles[rpCnt].vertices[2].x = this->render.position.x + this->state.radius * cs1;
-    this->state.triangles[rpCnt].vertices[2].y = this->render.position.y - this->state.radius * sn1;
+    this->state.triangles[rpCnt].vertices[2].x = this->placement.position.x + this->state.radius * cs1;
+    this->state.triangles[rpCnt].vertices[2].y = this->placement.position.y - this->state.radius * sn1;
     this->state.triangles[rpCnt].vertices[2].z = 0.000001f;
     this->state.triangles[rpCnt].vertices[2].rhw = 0.999999f;
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
@@ -6030,22 +6030,22 @@ void CEffectPrim::Render2DCircle() {
     g_renderer->SubmitTriangle(this->state.triangles[rpCnt], 1);
     ++rpCnt;
 
-    this->state.triangles[rpCnt].vertices[0].x = this->render.position.x + innerSize * cs1;
-    this->state.triangles[rpCnt].vertices[0].y = this->render.position.y - innerSize * sn1;
+    this->state.triangles[rpCnt].vertices[0].x = this->placement.position.x + innerSize * cs1;
+    this->state.triangles[rpCnt].vertices[0].y = this->placement.position.y - innerSize * sn1;
     this->state.triangles[rpCnt].vertices[0].z = 0.000001f;
     this->state.triangles[rpCnt].vertices[0].rhw = 0.999999f;
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[0].u = uInc;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
-    this->state.triangles[rpCnt].vertices[1].x = this->render.position.x + innerSize * cs2;
-    this->state.triangles[rpCnt].vertices[1].y = this->render.position.y - innerSize * sn2;
+    this->state.triangles[rpCnt].vertices[1].x = this->placement.position.x + innerSize * cs2;
+    this->state.triangles[rpCnt].vertices[1].y = this->placement.position.y - innerSize * sn2;
     this->state.triangles[rpCnt].vertices[1].z = 0.000001f;
     this->state.triangles[rpCnt].vertices[1].rhw = 0.999999f;
     this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[1].u = uInc + 0.25f;
     this->state.triangles[rpCnt].vertices[1].v = 1.0f;
-    this->state.triangles[rpCnt].vertices[2].x = this->render.position.x + this->state.radius * cs2;
-    this->state.triangles[rpCnt].vertices[2].y = this->render.position.y - this->state.radius * sn2;
+    this->state.triangles[rpCnt].vertices[2].x = this->placement.position.x + this->state.radius * cs2;
+    this->state.triangles[rpCnt].vertices[2].y = this->placement.position.y - this->state.radius * sn2;
     this->state.triangles[rpCnt].vertices[2].z = 0.000001f;
     this->state.triangles[rpCnt].vertices[2].rhw = 0.999999f;
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
@@ -6096,8 +6096,8 @@ void CEffectPrim::Render2DDiamond() {
   for (int i = 0; i < 3; ++i) {
     const float x = this->state.triangles[0].vertices[i].x;
     const float y = this->state.triangles[0].vertices[i].y;
-    this->state.triangles[0].vertices[i].x = x * cs - y * sn + this->render.position.x;
-    this->state.triangles[0].vertices[i].y = y * cs + x * sn + this->render.position.y;
+    this->state.triangles[0].vertices[i].x = x * cs - y * sn + this->placement.position.x;
+    this->state.triangles[0].vertices[i].y = y * cs + x * sn + this->placement.position.y;
   }
   g_renderer->SubmitTriangle(this->state.triangles[0], 1);
 
@@ -6126,8 +6126,8 @@ void CEffectPrim::Render2DDiamond() {
   for (int i = 0; i < 3; ++i) {
     const float x = this->state.triangles[1].vertices[i].x;
     const float y = this->state.triangles[1].vertices[i].y;
-    this->state.triangles[1].vertices[i].x = x * cs - y * sn + this->render.position.x;
-    this->state.triangles[1].vertices[i].y = y * cs + x * sn + this->render.position.y;
+    this->state.triangles[1].vertices[i].x = x * cs - y * sn + this->placement.position.x;
+    this->state.triangles[1].vertices[i].y = y * cs + x * sn + this->placement.position.y;
   }
   g_renderer->SubmitTriangle(this->state.triangles[1], 1);
 }
@@ -6403,10 +6403,10 @@ __declspec(safebuffers) void CEffectPrim::RenderArcBand(matrix& wtm) {
     MatrixMult(vec2, vector3d{this->state.innerSize * cs2, 0.0f, this->state.innerSize * sn2}, this->state.transform.values);
     MatrixMult(vec3, vector3d{this->state.outerSize * cs1, -this->state.heightSize, this->state.outerSize * sn1}, this->state.transform.values);
     MatrixMult(vec4, vector3d{this->state.outerSize * cs2, -this->state.heightSize, this->state.outerSize * sn2}, this->state.transform.values);
-    vec1 += this->render.position;
-    vec2 += this->render.position;
-    vec3 += this->render.position;
-    vec4 += this->render.position;
+    vec1 += this->placement.position;
+    vec2 += this->placement.position;
+    vec3 += this->placement.position;
+    vec4 += this->placement.position;
 
     RenderVertex projected{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&vec1.x, wtm.values, projected);
@@ -6504,7 +6504,7 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     MatrixMult(rotVec[i][1], vec[i][1], this->state.rotTransform.values);
     MatrixMult(rotVec[i][2], vec[i][2], this->state.rotTransform.values);
 
-    const vector3d point00 = this->render.position + rotVec[i][0];
+    const vector3d point00 = this->placement.position + rotVec[i][0];
     projected = RenderVertex{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point00.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
@@ -6512,9 +6512,9 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[0].u = uVal;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
 
-    point1.x = rotVec[i][1].x + this->render.position.x;
-    point1.y = rotVec[i][1].y + this->render.position.y;
-    point1.z = rotVec[i][1].z + this->render.position.z;
+    point1.x = rotVec[i][1].x + this->placement.position.x;
+    point1.y = rotVec[i][1].y + this->placement.position.y;
+    point1.z = rotVec[i][1].z + this->placement.position.z;
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point1.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[1] = projected;
@@ -6522,9 +6522,9 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[1].u = uVal;
     this->state.triangles[rpCnt].vertices[1].v = 0.0f;
 
-    point2.x = rotVec[i][2].x + this->render.position.x;
-    point2.y = rotVec[i][2].y + this->render.position.y;
-    point2.z = rotVec[i][2].z + this->render.position.z;
+    point2.x = rotVec[i][2].x + this->placement.position.x;
+    point2.y = rotVec[i][2].y + this->placement.position.y;
+    point2.z = rotVec[i][2].z + this->placement.position.z;
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point2.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[2] = projected;
@@ -6568,7 +6568,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
     MatrixMult(rotVec[2], vec[i][2], this->state.transform.values);
     MatrixMult(rotVec[3], vec[i][3], this->state.transform.values);
 
-    const vector3d point00 = this->render.position + rotVec[0];
+    const vector3d point00 = this->placement.position + rotVec[0];
     RenderVertex projected{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point00.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
@@ -6576,7 +6576,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[0].u = 0.0f;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
 
-    const vector3d point11 = this->render.position + rotVec[1];
+    const vector3d point11 = this->placement.position + rotVec[1];
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point11.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[1] = projected;
@@ -6584,7 +6584,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[1].u = 1.0f;
     this->state.triangles[rpCnt].vertices[1].v = 1.0f;
 
-    const vector3d point22 = this->render.position + rotVec[2];
+    const vector3d point22 = this->placement.position + rotVec[2];
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point22.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[2] = projected;
@@ -6597,7 +6597,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
       g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 1);
     }
 
-    const vector3d point30 = this->render.position + rotVec[3];
+    const vector3d point30 = this->placement.position + rotVec[3];
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point30.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[0] = projected;
@@ -6605,7 +6605,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[0].u = 1.0f;
     this->state.triangles[rpCnt].vertices[0].v = 0.0f;
 
-    const vector3d point21 = this->render.position + rotVec[2];
+    const vector3d point21 = this->placement.position + rotVec[2];
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point21.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[1] = projected;
@@ -6613,7 +6613,7 @@ void CEffectPrim::RenderCrossPlanes(matrix& wtm) {
     this->state.triangles[rpCnt].vertices[1].u = 0.0f;
     this->state.triangles[rpCnt].vertices[1].v = 0.0f;
 
-    const vector3d point12 = this->render.position + rotVec[1];
+    const vector3d point12 = this->placement.position + rotVec[1];
     projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
     g_renderer->Project(&point12.x, wtm.values, projected);
     this->state.triangles[rpCnt].vertices[2] = projected;
@@ -7835,7 +7835,7 @@ void CEffectPrim::RenderMagicTarget(matrix& wtm) {
     const GroundGeometry* ground = g_modeMgr.GetGameMode()->scene->ground;
     int column;
     int row;
-    gameMode->WorldCell(this->render.position.x, this->render.position.z, column, row);
+    gameMode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
     column -= 3;
     row -= 3;
 
@@ -7911,16 +7911,16 @@ void CEffectPrim::Render2DPrimitive() {
   const float p3_y = width * cosRoll - extra * sinRoll;
   const float p3_x = width * sinRoll + extra * cosRoll;
 
-  this->state.triangles[0].vertices[0].x = (x0 - extra * sinRoll) + this->render.position.x - 0.5f;
-  this->state.triangles[0].vertices[0].y = (y0 + extra * cosRoll) + this->render.position.y - 0.5f;
+  this->state.triangles[0].vertices[0].x = (x0 - extra * sinRoll) + this->placement.position.x - 0.5f;
+  this->state.triangles[0].vertices[0].y = (y0 + extra * cosRoll) + this->placement.position.y - 0.5f;
   this->state.triangles[0].vertices[0].z = 0.000001f;
   this->state.triangles[0].vertices[0].rhw = 0.999999f;
   this->state.triangles[0].vertices[0].diffuse = this->state.argb;
   this->state.triangles[0].vertices[0].u = 0.0f;
   this->state.triangles[0].vertices[0].v = 1.0f;
 
-  this->state.triangles[0].vertices[1].x = (p1_x + this->render.position.x) - 0.5f;
-  this->state.triangles[0].vertices[1].y = (this->render.position.y + p1_y) - 0.5f;
+  this->state.triangles[0].vertices[1].x = (p1_x + this->placement.position.x) - 0.5f;
+  this->state.triangles[0].vertices[1].y = (this->placement.position.y + p1_y) - 0.5f;
   this->state.triangles[0].vertices[1].z = 0.000001f;
   this->state.triangles[0].vertices[1].rhw = 0.999999f;
   this->state.triangles[0].vertices[1].diffuse = this->state.argb;
@@ -7928,8 +7928,8 @@ void CEffectPrim::Render2DPrimitive() {
   this->state.triangles[0].vertices[1].v = 0.0f;
 
   this->state.triangles[0].vertices[2].z = 0.000001f;
-  this->state.triangles[0].vertices[2].x = (p3_y + this->render.position.x) - 0.5f;
-  this->state.triangles[0].vertices[2].y = (this->render.position.y + p3_x) - 0.5f;
+  this->state.triangles[0].vertices[2].x = (p3_y + this->placement.position.x) - 0.5f;
+  this->state.triangles[0].vertices[2].y = (this->placement.position.y + p3_x) - 0.5f;
   this->state.triangles[0].vertices[2].rhw = 0.999999f;
   this->state.triangles[0].vertices[2].diffuse = this->state.argb;
   this->state.triangles[0].vertices[2].u = 1.0f;
@@ -7939,24 +7939,24 @@ void CEffectPrim::Render2DPrimitive() {
 
   g_renderer->SubmitTriangle(this->state.triangles[0], this->state.useRenderFlag[0] ? this->state.renderFlag : 1);
 
-  this->state.triangles[1].vertices[0].x = (p3_y + this->render.position.x) - 0.5f;
-  this->state.triangles[1].vertices[0].y = (p3_x + this->render.position.y) - 0.5f;
+  this->state.triangles[1].vertices[0].x = (p3_y + this->placement.position.x) - 0.5f;
+  this->state.triangles[1].vertices[0].y = (p3_x + this->placement.position.y) - 0.5f;
   this->state.triangles[1].vertices[0].z = 0.000001f;
   this->state.triangles[1].vertices[0].rhw = 0.999999f;
   this->state.triangles[1].vertices[0].diffuse = this->state.argb;
   this->state.triangles[1].vertices[0].u = 1.0f;
   this->state.triangles[1].vertices[0].v = 1.0f;
 
-  this->state.triangles[1].vertices[1].x = (this->render.position.x + p1_x) - 0.5f;
-  this->state.triangles[1].vertices[1].y = (this->render.position.y + p1_y) - 0.5f;
+  this->state.triangles[1].vertices[1].x = (this->placement.position.x + p1_x) - 0.5f;
+  this->state.triangles[1].vertices[1].y = (this->placement.position.y + p1_y) - 0.5f;
   this->state.triangles[1].vertices[1].z = 0.000001f;
   this->state.triangles[1].vertices[1].rhw = 0.999999f;
   this->state.triangles[1].vertices[1].diffuse = this->state.argb;
   this->state.triangles[1].vertices[1].u = 0.0f;
   this->state.triangles[1].vertices[1].v = 0.0f;
 
-  this->state.triangles[1].vertices[2].x = (this->render.position.x + (width * cosRoll - negHeight * sinRoll)) - 0.5f;
-  this->state.triangles[1].vertices[2].y = (this->render.position.y + width * sinRoll + negHeight * cosRoll) - 0.5f;
+  this->state.triangles[1].vertices[2].x = (this->placement.position.x + (width * cosRoll - negHeight * sinRoll)) - 0.5f;
+  this->state.triangles[1].vertices[2].y = (this->placement.position.y + width * sinRoll + negHeight * cosRoll) - 0.5f;
   this->state.triangles[1].vertices[2].z = 0.000001f;
   this->state.triangles[1].vertices[2].rhw = 0.999999f;
   this->state.triangles[1].vertices[2].diffuse = this->state.argb;
@@ -7976,8 +7976,8 @@ void CEffectPrim::Render2DPrimitive() {
             (g_replayAnimationScaling != 0 && Replay::Instance().elapsed < effect.expiration && effect.expiration != 999999 && effect.expiration != 0)) {
           CooldownState* cdState = g_cooldownOwner->Find(effect.id);
           if (cdState) {
-            cdState->x = static_cast<int>(this->render.position.x);
-            cdState->y = static_cast<int>(this->render.position.y);
+            cdState->x = static_cast<int>(this->placement.position.x);
+            cdState->y = static_cast<int>(this->placement.position.y);
             g_cooldownOwner->Draw(0, 0, 16, 16, *cdState, 0, 0, 0);
           }
         }
@@ -8105,10 +8105,10 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
       mat[3].MakeXRotation(radian[3]);
       mat[3].AppendYRotation(radian[2]);
       Forward(vec4, this->state.radius, mat[3].values);
-      vec1 += this->render.position;
-      vec3 += this->render.position;
-      vec2 += this->render.position;
-      vec4 += this->render.position;
+      vec1 += this->placement.position;
+      vec3 += this->placement.position;
+      vec2 += this->placement.position;
+      vec4 += this->placement.position;
 
       projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
       g_renderer->Project(&vec1.x, wtm.values, projected);

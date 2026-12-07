@@ -313,7 +313,7 @@ void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillCast(int level, CGameActor* source)
 // FUNCTION: fn_08605
 void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source && target) {
-    const vector3d position = source->render.position;
+    const vector3d position = source->placement.position;
     EffectLists* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_shot"), position,
                    target->render.accountId, -1, 0, 0);
@@ -325,9 +325,9 @@ void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillEffect(int level, CGameActor* sourc
 void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (target) {
     EffectLists* effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_bottom"), target->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_bottom"), target->placement.position, 0, -1, 0, 0);
     effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross"), target->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross"), target->placement.position, 0, -1, 0, 0);
   }
 }
 
@@ -522,12 +522,12 @@ void CSkillAction_IG_RADIANT_SPEAR::OnSkillEffect(int level, CGameActor* source,
     return;
   }
 
-  const float angle = ScreenAngle(&source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
+  const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
   const std::string side = angle > 90.0f && angle < 270.0f ? "right" : "left";
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(std::format("radiant_spear_{}down_bottom", side)), target->render.position, 0, -1, 0, 0);
+  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(std::format("radiant_spear_{}down_bottom", side)), target->placement.position, 0, -1, 0, 0);
   effects = g_effectMgr;
-  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(std::format("radiant_spear_{}down", side)), target->render.position, 0, -1, 0, 0);
+  effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(std::format("radiant_spear_{}down", side)), target->placement.position, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x0078AC80
@@ -598,11 +598,11 @@ void CSkillAction_IG_SHIELD_SHOOTING::OnSkillEffect(int level, CGameActor* sourc
     return;
   }
 
-  const vector3d position = source->render.position;
+  const vector3d position = source->placement.position;
   g_effectMgr->Spawn(source->render.accountId, EF_SHIELD_SHOOTING, position, target->render.accountId, -1, 0, 0);
 
-  const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->render.position;
-  const vector3d soundPosition = {target->render.position.x - listener.x, 0.0f, target->render.position.z - listener.z};
+  const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->placement.position;
+  const vector3d soundPosition = {target->placement.position.x - listener.x, 0.0f, target->placement.position.z - listener.z};
   g_soundMgr->PlayWave("effect\\IG_SHIELD_SHOOTING.wav", soundPosition.x, soundPosition.y, soundPosition.z, 250, 40, 1.0f, 0);
 }
 
@@ -964,7 +964,7 @@ void CSkillObjectAction_IG_CROSS_RAIN::OnSkillObjectCreate(int argument, CRender
   if (object && source) {
     EffectLists* effects = g_effectMgr;
     effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    g_effectMgr->Spawn(object->render.accountId, EF_IG_CROSS_RAIN, object->render.position, 0, argument, 0, 0);
+    g_effectMgr->Spawn(object->render.accountId, EF_IG_CROSS_RAIN, object->placement.position, 0, argument, 0, 0);
   }
 }
 
@@ -1015,7 +1015,7 @@ void CSkillAction_IG_GRAND_JUDGEMENT::OnSkillEffect(int level, CGameActor* sourc
   effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   const int subEffectId = CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_sub");
   for (int index = 0; index < 8; ++index) {
-    vector3d position = {target->render.position.x, target->render.position.y, target->render.position.z};
+    vector3d position = {target->placement.position.x, target->placement.position.y, target->placement.position.z};
     const int quadrant = index & 3;
     if (quadrant == 1) {
       position.x += static_cast<float>(RandomInRange(0, 8));

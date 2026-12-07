@@ -121,7 +121,7 @@ void CEffect::SetActor(std::uint32_t aid) {
 void CEffect::SetSourceActor(std::uint32_t aid) {
   if (CRenderObject* source = FindRenderObject(aid)) {
     this->sourceActor = aid;
-    this->sourcePositionVector = source->render.position;
+    this->sourcePositionVector = source->placement.position;
   }
 }
 
@@ -129,7 +129,7 @@ void CEffect::SetSourceActor(std::uint32_t aid) {
 // FUNCTION: fn_18993
 void CEffect::Update(std::uint32_t aid) {
   if (CRenderObject* actor = FindRenderObject(aid)) {
-    this->positionVector = actor->render.position;
+    this->positionVector = actor->placement.position;
   }
 
   this->CheckRange();
@@ -137,7 +137,7 @@ void CEffect::Update(std::uint32_t aid) {
     return;
   }
 
-  const vector3d player = g_modeMgr.GetGameMode()->scene->player->render.position;
+  const vector3d player = g_modeMgr.GetGameMode()->scene->player->placement.position;
   for (auto event = this->events.begin(); this->events.end() != event; ++event) {
     if (this->frame != event->frame) {
       continue;
@@ -169,7 +169,7 @@ vector3d PlayerPosition() {
   position.y = 0.0f;
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (CPlayer* player = mode->scene->player) {
-    position = player->render.position;
+    position = player->placement.position;
     return position;
   }
 

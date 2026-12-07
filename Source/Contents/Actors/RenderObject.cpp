@@ -378,9 +378,9 @@ void CRenderObject::PlayFrameSounds() {
           std::string sound = action->Sound(actionFrame.sound);
           if (std::string::npos != sound.find(".wav", 0)) {
             CWorld* world = g_modeMgr.GetGameMode()->scene;
-            const vector3d& player = static_cast<const CRenderObject*>(world->player)->render.position;
+            const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
             g_soundMgr->PlayWave(
-              sound.c_str(), this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+              sound.c_str(), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
             );
           }
         }
@@ -398,9 +398,9 @@ void CRenderObject::PlayFrameSounds() {
           std::string sound = action->Sound(actionFrame.sound);
           if (std::string::npos != sound.find(".wav", 0)) {
             CWorld* world = g_modeMgr.GetGameMode()->scene;
-            const vector3d& player = static_cast<const CRenderObject*>(world->player)->render.position;
+            const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
             g_soundMgr->PlayWave(
-              sound.c_str(), this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+              sound.c_str(), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
             );
           }
         }
@@ -411,9 +411,9 @@ void CRenderObject::PlayFrameSounds() {
           std::string sound = action->Sound(actionFrame.sound);
           if (std::string::npos != sound.find(".wav")) {
             CWorld* world = g_modeMgr.GetGameMode()->scene;
-            const vector3d& player = static_cast<const CRenderObject*>(world->player)->render.position;
+            const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
             g_soundMgr->PlayWave(
-              sound.c_str(), this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+              sound.c_str(), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
             );
           }
         }
@@ -851,7 +851,7 @@ __declspec(noinline) void CRenderObject::DrawTintedQuad(SpriteQuad& quad, short 
 // OFFSET: 0x00CC2240
 // FUNCTION: fn_21138
 void CRenderObject::SetInstantValue(int key, std::int64_t value) {
-  this->render.instant.Values()[static_cast<int>(key)] = value;
+  this->instant.Values()[static_cast<int>(key)] = value;
 }
 
 // OFFSET: 0x00CC2060
@@ -1389,9 +1389,9 @@ void CGameActor::SetState(int state, int resetPosition) {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (this->render.state == ST_DAMAGE && static_cast<unsigned char>(resetPosition) == 1) {
-    this->render.position.x = this->damageDestX;
-    this->render.position.z = this->damageDestZ;
-    this->render.position.y = mode->scene->terrain->Height(this->damageDestX, this->damageDestZ);
+    this->placement.position.x = this->damageDestX;
+    this->placement.position.z = this->damageDestZ;
+    this->placement.position.y = mode->scene->terrain->Height(this->damageDestX, this->damageDestZ);
   }
 
   const std::uint32_t aid = this->render.accountId;
@@ -1404,8 +1404,8 @@ void CGameActor::SetState(int state, int resetPosition) {
 
   if (state != this->render.state && this->render.state == ST_MOVE && isPlayer) {
     CellFloatPos pos;
-    pos.x = this->render.position.x;
-    pos.z = this->render.position.z;
+    pos.x = this->placement.position.x;
+    pos.z = this->placement.position.z;
     mode->scene->AddPcPos(aid, pos);
   }
 
@@ -1475,7 +1475,7 @@ void CGameActor::SetState(int state, int resetPosition) {
         target = scene->GetGameActorByAID(this->hitTargetAid);
       }
       if (target) {
-        this->Face(target->render.position.x, target->render.position.z);
+        this->Face(target->placement.position.x, target->placement.position.z);
       }
     }
     if (this->GetEffectiveJob(-1) == JT_ARCHER_GUARDIAN) {
@@ -2336,9 +2336,9 @@ void CGameActor::MakeCorpse() {
   const int animation = this->render.animation;
   const char* sprite = !this->render.sprite ? nullptr : this->render.sprite->GetName();
   const char* action = !this->render.action ? nullptr : this->render.action->GetName();
-  const float x = this->render.position.x;
-  const float y = this->render.position.y;
-  const float z = this->render.position.z;
+  const float x = this->placement.position.x;
+  const float y = this->placement.position.y;
+  const float z = this->placement.position.z;
   CCorpse* corpse = mode->SpawnCorpse(x, y, z, action, sprite, animation, motion, angle);
 
   if (corpse) {
@@ -2432,7 +2432,7 @@ void CGameActor::LaunchAttackProjectile(int target, float scale) {
   case JT_EP20_MELIBE_ICESLUG:
   case JT_EP20_RGAN_WARLOCK:
   case JT_G_EP20_RGAN_WARLOCK: {
-    mode->SpawnArrowEffect(&this->render.position, target, scale, this->GetEffectiveJob(-1));
+    mode->SpawnArrowEffect(&this->placement.position, target, scale, this->GetEffectiveJob(-1));
     return;
   }
   case JT_MANDRAGORA:
@@ -2509,7 +2509,7 @@ void CGameActor::LaunchAttackProjectile(int target, float scale) {
   case JT_CH1_MI:
   case JT_CH1_RA_1:
   case JT_CH1_MI_1:
-    mode->LaunchBulletSpriteEffect(&this->render.position, target, scale, this->GetEffectiveJob(-1));
+    mode->LaunchBulletSpriteEffect(&this->placement.position, target, scale, this->GetEffectiveJob(-1));
     return;
   default:
     return;
@@ -2806,7 +2806,7 @@ static CCharacterRender* NpcCharacterRender(CCharacterNpc* self) {
 static __forceinline void FillCharacterNpcRenderPrimary(CCharacterNpc* self, CharacterNpcViewInfo* info) {
   {
     CCharacterRender* render = NpcCharacterRender(self);
-    render->position = self->render.position;
+    render->position = self->placement.position;
   }
   NpcCharacterRender(self)->job = self->job;
   NpcCharacterRender(self)->appearance[0] = self->sex;
@@ -2824,7 +2824,7 @@ static __forceinline void FillCharacterNpcRenderPrimary(CCharacterNpc* self, Cha
 static __forceinline void FillCharacterNpcRenderSecondary(CCharacterNpc* self, CharacterNpcViewInfo* info) {
   {
     CCharacterRender* render = NpcCharacterRender(self);
-    render->position = self->render.position;
+    render->position = self->placement.position;
   }
   NpcCharacterRender(self)->job = self->job;
   NpcCharacterRender(self)->appearance[0] = self->sex;
@@ -3054,7 +3054,7 @@ void CRenderObject::UpdateTlvertex(const float* matrix) {
   float x;
   float y;
   float reciprocalDepth;
-  g_renderer->ProjectViewport(&this->render.position.x, matrix, &x, &y, &reciprocalDepth);
+  g_renderer->ProjectViewport(&this->placement.position.x, matrix, &x, &y, &reciprocalDepth);
   this->SetTlvert(x, y);
 }
 
@@ -3747,11 +3747,11 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
   float z;
   if (target == nullptr) {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
-    x = this->render.position.x - (player->render.position.x - this->render.position.x);
-    z = this->render.position.z - (player->render.position.z - this->render.position.z);
+    x = this->placement.position.x - (player->placement.position.x - this->placement.position.x);
+    z = this->placement.position.z - (player->placement.position.z - this->placement.position.z);
   } else {
-    x = target->render.position.x;
-    z = target->render.position.z;
+    x = target->placement.position.x;
+    z = target->placement.position.z;
     target->GetEffectiveJob(-1);
   }
 
@@ -3855,7 +3855,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
       int column;
       int row;
-      mode->WorldCell(player->render.position.x, player->render.position.y, column, row);
+      mode->WorldCell(player->placement.position.x, player->placement.position.y, column, row);
       const auto attackerAid = this->render.accountId;
       if (attackerAid == info->targetAid) {
         effectId = -2;
@@ -4147,10 +4147,10 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
   const float sine = ClientSine(static_cast<int>(this->angle));
   const float cosine = ClientCosine(static_cast<int>(this->angle));
   scene->terrain->Height(
-    cosine * 0.0f - sine * -40.0f + this->render.position.x, sine * 0.0f - cosine * 40.0f + this->render.position.z
+    cosine * 0.0f - sine * -40.0f + this->placement.position.x, sine * 0.0f - cosine * 40.0f + this->placement.position.z
   );
   scene->terrain->Height(
-    cosine * 0.0f - sine * 40.0f + this->render.position.x, cosine * 40.0f + sine * 0.0f + this->render.position.z
+    cosine * 0.0f - sine * 40.0f + this->placement.position.x, cosine * 40.0f + sine * 0.0f + this->placement.position.z
   );
 
   matrix transform;
@@ -4158,7 +4158,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
   matrix rotation;
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
-  const vector3d& renderPosition = this->render.position;
+  const vector3d& renderPosition = this->placement.position;
   vector3d position;
   position.y = renderPosition.y;
   position.x = renderPosition.x - 2.0f;
@@ -4168,7 +4168,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
   float screenX;
   float screenY;
   float reciprocalDepth;
-  g_renderer->ProjectViewport(&this->render.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
+  g_renderer->ProjectViewport(&this->placement.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
 
   matrix inverse;
   inverse.MakeInverse(view);
@@ -4286,7 +4286,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
   matrix rotation;
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
-  rotation.AppendTranslate(&this->render.position.x);
+  rotation.AppendTranslate(&this->placement.position.x);
   matrix spin;
   spin.MakeZRotation(this->angle / 180.0f * 3.141592f);
   matrix world;
@@ -4306,7 +4306,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
   float screenX;
   float screenY;
   float reciprocalDepth;
-  g_renderer->ProjectViewport(&this->render.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
+  g_renderer->ProjectViewport(&this->placement.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
 
   float bounds[5];
   bounds[0] = static_cast<float>(g_renderer->viewport.width);
@@ -4354,9 +4354,9 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
     const vector3d corner = position;
     position.y = spin.values[4] * corner.y + spin.values[1] * corner.x + spin.values[7] * corner.z + spin.values[10];
     position.x = spin.values[0] * corner.x + spin.values[3] * corner.y + spin.values[6] * corner.z + spin.values[9] +
-                 static_cast<float>(static_cast<int>(this->render.position.x) % 5);
+                 static_cast<float>(static_cast<int>(this->placement.position.x) % 5);
     position.z = spin.values[5] * corner.y + spin.values[2] * corner.x + spin.values[8] * corner.z + spin.values[11] +
-                 static_cast<float>(static_cast<int>(this->render.position.z) % 5);
+                 static_cast<float>(static_cast<int>(this->placement.position.z) % 5);
     this->litPositions.emplace_back(position);
 
     if (mesh == 1) {
@@ -4395,23 +4395,23 @@ void CGameActor::SetCharm(int type, int count) {
     CEffect* effect;
     if (type == ACTOR_CHARM_WATER) {
       effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_WATER, this->render.position, 0, -1, 0, 0
+        this->render.accountId, EF_CHOOKGI_WATER, this->placement.position, 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_EARTH) {
       effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_GROUND, this->render.position, 0, -1, 0, 0
+        this->render.accountId, EF_CHOOKGI_GROUND, this->placement.position, 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_FIRE) {
       effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_FIRE, this->render.position, 0, -1, 0, 0
+        this->render.accountId, EF_CHOOKGI_FIRE, this->placement.position, 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_WIND) {
       effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_WIND, this->render.position, 0, -1, 0, 0
+        this->render.accountId, EF_CHOOKGI_WIND, this->placement.position, 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_SPIRIT_SPHERE) {
       effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI, this->render.position, 0, -1, 0, 0
+        this->render.accountId, EF_CHOOKGI, this->placement.position, 0, -1, 0, 0
       );
     } else {
       return;
@@ -4678,7 +4678,7 @@ void CGameActor::NotifyCellMove(const float* x, const float* z) {
 // FUNCTION: fn_21177
 void C3dGrannyGameActor::MakeCorpse() {
   g_modeMgr.GetGameMode()->SpawnGrannyCorpse(
-    this->render.position.x, this->render.position.y, this->render.position.z, this->angle, this->name
+    this->placement.position.x, this->placement.position.y, this->placement.position.z, this->angle, this->name
   );
 }
 
@@ -4687,7 +4687,7 @@ void C3dGrannyGameActor::MakeCorpse() {
 __forceinline void CGameActor::RefreshBodyPaletteName() {
   const int costume = this->GetMadogearType();
   const int costumeJob = this->GetBodyCostume();
-  this->render.name = static_cast<const std::string&>(g_session.GetBodyPalName(
+  this->objectName = static_cast<const std::string&>(g_session.GetBodyPalName(
     this->GetEffectiveJob(-1), this->sex, static_cast<int>(this->render.bodyPalette), costumeJob, costume, 0
   ));
 }
@@ -4802,12 +4802,12 @@ void CGameActor::SpawnDamageDigits(int, int damage, std::uint32_t color, int typ
     effect->SendMsg(nullptr, AM_SETMASTERGID, static_cast<std::uint32_t>(this->render.accountId), type, 0, 0, 0, 0);
     if (value >= 100000000 && g_session.m_damageMillionUnit == 2) {
       if (index == 0) {
-        effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->render.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 + 4), 0, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 + 4), 0, 0, 0);
       } else {
-        effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->render.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 - index * 8), 0, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 - index * 8), 0, 0, 0);
       }
     } else {
-      effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->render.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - index * 2) * 4 - 4), 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - index * 2) * 4 - 4), 0, 0, 0);
     }
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     effect->render.useGroundLighting = 0;
@@ -4845,16 +4845,16 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
   SpriteColor& color = this->render.colorChannels;
 
   if (IsSightActiveChanged(this->stateFlags, previousFlags) && IsSightActive(this->stateFlags) && world && world->player) {
-    const vector3d& player = static_cast<const CRenderObject*>(world->player)->render.position;
+    const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
     g_soundMgr->PlayWave(
-      "effect\\EF_Sight.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+      "effect\\EF_Sight.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
     );
   }
 
   if (IsRuwachActiveChanged(this->stateFlags, previousFlags) && IsRuwachActive(this->stateFlags) && world && world->player) {
-    const vector3d& player = static_cast<const CRenderObject*>(world->player)->render.position;
+    const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
     g_soundMgr->PlayWave(
-      "effect\\EF_Sight.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+      "effect\\EF_Sight.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
     );
   }
 
@@ -5114,9 +5114,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     case OPT1_FREEZE: {
       this->SendMsg(nullptr, AM_DELETE_ICEEFFECT, 0, 0, 0, 0, 0, 0);
       this->SendMsg(nullptr, AM_MAKE_ICEBREAKE_FFECT, 0, 0, 0, 0, 0, 0);
-      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_frozen_explosion.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_frozen_explosion.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
       this->render.isMotionFinished = true;
       this->render.isMotionFreezed = false;
@@ -5128,9 +5128,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       break;
     }
     case OPT1_STONE: {
-      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_stone_explosion.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_stone_explosion.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
       g_modeMgr.GetGameMode()->waitingUseItemAck = 0;
       break;
@@ -5165,9 +5165,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       color.red = 0x00;
       color.blue = 0xFF;
       if (notify) {
-        const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+        const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
         g_soundMgr->PlayWave(
-          "_stonecurse.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+          "_stonecurse.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
         );
       }
       break;
@@ -5188,9 +5188,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     case OPT1_STUN:
       this->SendMsg(nullptr, AM_MAKE_STUN_EFFECT, 0, 0, 0, 0, 0, 0);
       if (notify) {
-        const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+        const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
         g_soundMgr->PlayWave(
-          "_stun.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+          "_stun.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
         );
       }
       break;
@@ -5220,9 +5220,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     color.blue = 0xFF;
     if (notify) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      const vector3d& player = static_cast<const CRenderObject*>(mode->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(mode->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_poison.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_poison.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
       if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasId(EF_POISON)) {
         this->LaunchEffect(EF_POISON, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -5240,9 +5240,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     }
     if (notify) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      const vector3d& player = static_cast<const CRenderObject*>(mode->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(mode->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_poison.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_poison.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
       if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasId(EF_POISON)) {
         this->LaunchEffect(EF_POISON, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -5262,9 +5262,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     color.red = 0xC8;
     color.blue = 0x32;
     if (notify) {
-      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_curse.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_curse.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
     }
   } else {
@@ -5273,9 +5273,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
 
   if (this->effectState & OPT2_SILENCE) {
     if (notify) {
-      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_silence.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_silence.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
     }
     this->SendMsg(nullptr, AM_MAKE_SILENCE_EFFECT, 0, 0, 0, 0, 0, 0);
@@ -5290,9 +5290,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
   }
 
   if ((this->effectState & OPT2_CONFUSION) && notify) {
-    const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+    const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
     g_soundMgr->PlayWave(
-      "_confusion.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+      "_confusion.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
     );
   }
 
@@ -5302,16 +5302,16 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     }
     if (notify) {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      const vector3d& player = static_cast<const CRenderObject*>(mode->scene->player)->render.position;
+      const vector3d& player = static_cast<const CRenderObject*>(mode->scene->player)->placement.position;
       g_soundMgr->PlayWave(
-        "_blind.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "_blind.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
       if (this->render.accountId == g_session.m_aid && !mode->scene->player->HasId(EF_BLIND)) {
         this->LaunchEffect(EF_BLIND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
     }
   } else if (this->render.accountId == g_session.m_aid) {
-    if (static_cast<int>(this->render.instant.Get(16)) == 0) {
+    if (static_cast<int>(this->instant.Get(16)) == 0) {
       if (g_overrideColor == 1) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BLIND, 0, 0, 0, 0, 0);
       }
@@ -5386,16 +5386,16 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   vector3d targetPos;
   if (target != nullptr) {
     if (known) {
-      this->SendValueMessage(reinterpret_cast<int>(&target->render.position), this->GetEffectCounter(skillId));
+      this->SendValueMessage(reinterpret_cast<int>(&target->placement.position), this->GetEffectCounter(skillId));
     }
 
-    targetPos = target->render.position;
+    targetPos = target->placement.position;
     static_cast<CGameActor*>(target)->GetEffectiveJob(-1);
   } else {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
-    targetPos.x = this->render.position.x - (player->render.position.x - this->render.position.x);
-    targetPos.y = this->render.position.y - (player->render.position.y - this->render.position.y);
-    targetPos.z = this->render.position.z - (player->render.position.z - this->render.position.z);
+    targetPos.x = this->placement.position.x - (player->placement.position.x - this->placement.position.x);
+    targetPos.y = this->placement.position.y - (player->placement.position.y - this->placement.position.y);
+    targetPos.z = this->placement.position.z - (player->placement.position.z - this->placement.position.z);
   }
 
   if (type != DMG_MULTI_HIT && type != DMG_MULTI_HIT_ENDURE && type != DMG_MULTI_HIT_CRITICAL) {
@@ -5557,23 +5557,23 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     this->Face(targetPos.x, targetPos.z);
   }
 
-  const vector3d player = static_cast<const CRenderObject*>(mode->scene->player)->render.position;
+  const vector3d player = static_cast<const CRenderObject*>(mode->scene->player)->placement.position;
   switch (skillId) {
   case ABR_BATTLE_BUSTER:
     g_soundMgr->PlayWave(
-      "effect\\MT_SUMMON_ABR_BATTLE_WARIOR.wav", this->render.position.x - player.x, this->render.position.y, this->render.position.z - player.z, 250, 40,
+      "effect\\MT_SUMMON_ABR_BATTLE_WARIOR.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40,
       1.0f, 0
     );
     break;
   case ABR_DUAL_CANNON_FIRE:
     g_soundMgr->PlayWave(
-      "effect\\MT_SUMMON_ABR_DUAL_CANNON.wav", this->render.position.x - player.x, this->render.position.y, this->render.position.z - player.z, 250, 40,
+      "effect\\MT_SUMMON_ABR_DUAL_CANNON.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40,
       1.0f, 0
     );
     break;
   case ABR_INFINITY_BUSTER:
     g_soundMgr->PlayWave(
-      "effect\\MT_SUMMON_ABR_INFINITY.wav", this->render.position.x - player.x, this->render.position.y, this->render.position.z - player.z, 250, 40, 1.0f,
+      "effect\\MT_SUMMON_ABR_INFINITY.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40, 1.0f,
       0
     );
     break;
@@ -5859,7 +5859,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     this->LaunchEffect(EF_GUMGANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     CRagEffect* follow = this->LaunchEffect(EF_CHEMICAL2DASH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (follow != nullptr) {
-      vector3d position = target->render.position;
+      vector3d position = target->placement.position;
       follow->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
     break;
@@ -5897,7 +5897,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       static_cast<EffectActor*>(target)->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       CRagEffect* follow = this->LaunchEffect(EF_FIREBALL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (follow != nullptr) {
-        vector3d position = target->render.position;
+        vector3d position = target->placement.position;
         follow->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
       }
     }

@@ -24,13 +24,13 @@ __declspec(safebuffers) void CDummyEffectLauncher::SendMsg(CGameObject* sender, 
   }
 
   const vector3d* position = reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
-  this->render.position.x = position->x;
-  this->render.position.y = position->y;
-  this->render.position.z = position->z;
+  this->placement.position.x = position->x;
+  this->placement.position.y = position->y;
+  this->placement.position.z = position->z;
   this->render.visible = 0;
   this->render.motionStartTime = timeGetTime();
   EffectLists* effects = g_effectMgr;
-  if (effects->Spawn(0, static_cast<int>(c), this->render.position, 0, -1, 0, 0) != nullptr) {
+  if (effects->Spawn(0, static_cast<int>(c), this->placement.position, 0, -1, 0, 0) != nullptr) {
     return;
   }
 

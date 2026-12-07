@@ -221,7 +221,7 @@ void CElectricEffect::UpdateTick() {
 
   if (this->tick == 25) {
     CWorld* world = g_modeMgr.GetGameMode()->scene;
-    const vector3d& player = world->player->render.position;
+    const vector3d& player = world->player->placement.position;
     g_soundMgr->PlayWave("effect\\T_\xC0\xFC\xB1\xE2.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
   }
 
@@ -238,7 +238,7 @@ void CElectricEffect::OnProcess() {
 
   if (this->tick == 25) {
     CWorld* world = g_modeMgr.GetGameMode()->scene;
-    const vector3d& player = world->player->render.position;
+    const vector3d& player = world->player->placement.position;
     g_soundMgr->PlayWave("effect\\T_전기.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
   }
 

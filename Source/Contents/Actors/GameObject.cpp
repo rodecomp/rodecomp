@@ -126,7 +126,7 @@ CGameObject::CGameObject() : identity(++s_nextIdentity) {
 }
 // OFFSET: 0x00CA8730
 // FUNCTION: fn_20991
-CRenderObject::CRenderObject() {
+CRenderObject::CRenderObject() : placement{{0.0f, 0.0f, 0.0f}} {
   this->render.sprite = nullptr;
   this->render.action = nullptr;
   this->Reset();
@@ -316,7 +316,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
 
   const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
 
-  const float* origin = &this->render.position.x;
+  const float* origin = &this->placement.position.x;
   vector3d position;
   position.x = origin[0] * matrix[0] + origin[1] * matrix[3] + origin[2] * matrix[6] + matrix[9];
   position.y = origin[0] * matrix[1] + origin[1] * matrix[4] + origin[2] * matrix[7] + matrix[10];
@@ -391,7 +391,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
 
     const std::uint32_t* palette = sprite->palette;
     if (this->render.bodyPalette != 0) {
-      palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->render.name.c_str()))->palette;
+      palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->objectName.c_str()))->palette;
     }
 
     int blend = RSF_ALPHA | RSF_DEPTH_SORTED;
@@ -448,7 +448,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
 // OFFSET: 0x00CB2830
 // FUNCTION: fn_21104
 void CGameActor::RenderMercenary(const float* matrix, int job) {
-  const float* origin = &this->render.position.x;
+  const float* origin = &this->placement.position.x;
   vector3d position;
   position.x = origin[0] * matrix[0] + origin[1] * matrix[3] + origin[2] * matrix[6] + matrix[9];
   position.y = origin[0] * matrix[1] + origin[1] * matrix[4] + origin[2] * matrix[7] + matrix[10];
@@ -758,7 +758,7 @@ void CGameActor::RenderMercenary(const float* matrix, int job) {
 
       const std::uint32_t* palette = sprite->palette;
       if (this->render.bodyPalette != 0) {
-        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->render.name.c_str()))->palette;
+        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->objectName.c_str()))->palette;
       }
 
       if (layer <= 1) {
@@ -796,9 +796,9 @@ void CRenderObject::DrawShadow(int argument, float scale) {
   }
 
   const float* matrix = reinterpret_cast<const float*>(argument);
-  const float z = this->render.position.z;
-  const float height = g_modeMgr.GetGameMode()->scene->terrain->Height(this->render.position.x, this->render.position.z);
-  vector3d position{this->render.position.x, height, z};
+  const float z = this->placement.position.z;
+  const float height = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
+  vector3d position{this->placement.position.x, height, z};
   float depth = height * matrix[5];
   depth += position.x * matrix[2];
   depth += z * matrix[8];
@@ -936,7 +936,7 @@ void CRenderObject::DrawQuad(const SpriteQuad& quad, const std::uint32_t* palett
 
   primitive->sourceBlend = 5;
   primitive->destinationBlend = blend != 5 ? 6 : 2;
-  const int flags = blend | this->render.blendFlags;
+  const int flags = blend | this->blendFlags;
   *reinterpret_cast<unsigned char*>(&primitive->depthFlags) = g_renderer->twoPass != 1;
   g_renderer->Submit(primitive, flags);
 }
@@ -1342,7 +1342,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (!g_serviceOptions.Get(TT_MISS_EFFECT_ON_OFF)) {
       break;
     }
-    effect = mode->SpawnDamageMsgEffect(&this->render.position, static_cast<int>(b), this->render.accountId);
+    effect = mode->SpawnDamageMsgEffect(&this->placement.position, static_cast<int>(b), this->render.accountId);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     ++this->damageNumberCount;
@@ -1352,7 +1352,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->LaunchEffect(EF_GUARD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
   case AM_MAKE_LUCKY: {
-    effect = mode->SpawnMsgEffect(MAKETYPE_LUCKY_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_LUCKY_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     break;
@@ -1362,7 +1362,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     }
     if (!g_cashEmotionMgr->IsChatProhibitEmotion(static_cast<int>(c))) {
-      effect = mode->SpawnCashEmotion(&this->render.position, static_cast<int>(b), static_cast<int>(c), this->render.accountId);
+      effect = mode->SpawnCashEmotion(&this->placement.position, static_cast<int>(b), static_cast<int>(c), this->render.accountId);
       if (effect != nullptr) {
         this->msgEffectList.push_back(std::move(effect));
         effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
@@ -1373,7 +1373,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         break;
       }
       CGameObject** slot = &this->statusEffects[10];
-      *slot = mode->SpawnCashEmotion(&this->render.position, static_cast<int>(b), static_cast<int>(c), this->render.accountId);
+      *slot = mode->SpawnCashEmotion(&this->placement.position, static_cast<int>(b), static_cast<int>(c), this->render.accountId);
       if (*slot != nullptr) {
         this->msgEffectList.push_back(std::move(*slot));
         (*slot)->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
@@ -1411,7 +1411,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (g_session.IsBabyJob(this->GetEffectiveJob(-1))) {
       baby = 1;
     }
-    effect = mode->SpawnMsgEffect(cartEffectIds[row][baby], &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(cartEffectIds[row][baby], &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[1] = effect;
@@ -1458,7 +1458,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       effectId = MAKETYPE_BIRD_EFFECT;
       break;
     }
-    effect = mode->SpawnMsgEffect(effectId, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(effectId, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     static_cast<CMsgEffect*>(effect)->SetAnimationSpeed(6.0f);
@@ -1495,7 +1495,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     default:
       return;
     }
-    effect = mode->SpawnMsgEffect(effectId, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(effectId, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[1] = effect;
@@ -1505,7 +1505,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[2] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_PK_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_PK_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[2] = effect;
@@ -1521,7 +1521,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[3] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_ICE_EFFECT, &this->render.position, this->render.accountId, visible);
+    effect = mode->SpawnMsgEffect(MAKETYPE_ICE_EFFECT, &this->placement.position, this->render.accountId, visible);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[3] = effect;
@@ -1538,7 +1538,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[4] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_CURSE_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_CURSE_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[4] = effect;
@@ -1554,7 +1554,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[5] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_SLEEP_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_SLEEP_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[5] = effect;
@@ -1572,7 +1572,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[6] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_STUN_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_STUN_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[6] = effect;
@@ -1594,7 +1594,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[7] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_SILENCE_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_SILENCE_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[7] = effect;
@@ -1610,7 +1610,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[8] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_ANGELUS_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_ANGELUS_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[8] = effect;
@@ -1626,7 +1626,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[9] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_CRUSIS_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_CRUSIS_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[9] = effect;
@@ -1639,25 +1639,25 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
     break;
   case AM_MAKE_SMOKE_FFECT: {
-    effect = mode->SpawnMsgEffect(MAKETYPE_SMOKE_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_SMOKE_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     break;
   }
   case AM_MAKE_ICEBREAKE_FFECT: {
-    effect = mode->SpawnMsgEffect(MAKETYPE_ICEBREAK_EFFECT, &this->render.position, this->render.accountId, visible);
+    effect = mode->SpawnMsgEffect(MAKETYPE_ICEBREAK_EFFECT, &this->placement.position, this->render.accountId, visible);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     break;
   }
   case AM_MAKE_CRITICAL_EFFECT: {
-    effect = mode->SpawnMsgEffect(MAKETYPE_CRITICAL_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_CRITICAL_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     break;
   }
   case AM_MAKE_BLUE_EFFECT: {
-    effect = mode->SpawnMsgEffect(MAKETYPE_BLUE_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_BLUE_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     break;
@@ -1697,7 +1697,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[11] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_CURSOR_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_CURSOR_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[11] = effect;
@@ -1713,7 +1713,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->statusEffects[12] != 0) {
       break;
     }
-    effect = mode->SpawnMsgEffect(MAKETYPE_LASSITUDE_EFFECT, &this->render.position, this->render.accountId, true);
+    effect = mode->SpawnMsgEffect(MAKETYPE_LASSITUDE_EFFECT, &this->placement.position, this->render.accountId, true);
     this->msgEffectList.push_back(std::move(effect));
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     this->statusEffects[12] = effect;
@@ -1760,8 +1760,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (damageMessage->cellX != -1 && damageMessage->cellY != -1) {
       mode->CellCenter(damageMessage->cellX, damageMessage->cellY, this->damageDestX, this->damageDestZ);
     } else {
-      this->damageDestX = this->render.position.x;
-      this->damageDestZ = this->render.position.z;
+      this->damageDestX = this->placement.position.x;
+      this->damageDestZ = this->placement.position.z;
     }
 
     int job = this->GetEffectiveJob(-1);
@@ -1799,7 +1799,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->render.isSingleColor = false;
         } else {
           this->render.isSingleColor = true;
-          const vector3d* playerPosition = &mode->scene->player->render.position;
+          const vector3d* playerPosition = &mode->scene->player->placement.position;
           const char* wave;
           if (id == AM_ATTACKED_SKILL || id == AM_ATTACKEDNOMOTION_SKILL) {
             wave = g_session.GetWeaponHitWaveName(-1);
@@ -1845,11 +1845,11 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
             }
             wave = g_session.GetWeaponHitWaveName(view);
           }
-          g_soundMgr->PlayWave(wave, this->render.position.x - playerPosition->x, 0.0f, this->render.position.z - playerPosition->z, 250, 40, 1.0f, 0);
+          g_soundMgr->PlayWave(wave, this->placement.position.x - playerPosition->x, 0.0f, this->placement.position.z - playerPosition->z, 250, 40, 1.0f, 0);
         }
 
         if (hitEffect == EF_NEW_CROSSIMPACT_TARGET) {
-          vector3d position = this->render.position;
+          vector3d position = this->placement.position;
           const int offsetX = std::max(rand() % 10, 0);
           const int offsetY = std::max(rand() % 10, 0);
           const int direction = std::max(rand() % 4, 0);
@@ -1869,8 +1869,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_CROSSIMPACT_TARGET, position, 0, -1, 0, 0);
           effect->SetAngle(static_cast<float>(std::max(rand() % 360, 0)));
         } else if (hitEffect == EF_DEFT_STAB) {
-          const vector3d& playerPosition = g_modeMgr.GetGameMode()->scene->player->render.position;
-          g_soundMgr->PlayWave("effect\\ABC_DEFT_STAB2.wav", playerPosition.x - this->render.position.x, 0.0f, playerPosition.z - this->render.position.z, 250, 40, 1.0f, 0);
+          const vector3d& playerPosition = g_modeMgr.GetGameMode()->scene->player->placement.position;
+          g_soundMgr->PlayWave("effect\\ABC_DEFT_STAB2.wav", playerPosition.x - this->placement.position.x, 0.0f, playerPosition.z - this->placement.position.z, 250, 40, 1.0f, 0);
         } else if (g_effectMgr->Spawn(this->render.accountId, hitEffect, offset, 0, -1, 0, 0) == nullptr) {
           CRagEffect* effect = this->LaunchEffect(hitEffect, offset, 0.0f);
           if (effect != nullptr) {
@@ -1889,7 +1889,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
             if (effect != nullptr) {
               effect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
               if ((skillEffect == 216 || skillEffect == 217) && attacker != nullptr) {
-                effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&attacker->render.position), 0, 0, 0, 0);
+                effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&attacker->placement.position), 0, 0, 0, 0);
               }
             }
           }
@@ -2057,9 +2057,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->emblemVersion = entry->pkState;
       break;
     }
-    mode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
@@ -2085,9 +2085,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->render.accountId = entry->aid;
     entry->job = MountedJob(entry->job, entry->stateFlags);
     this->SetSprAct(entry->job, entry->sex, 0);
-    mode->CellCenter(entry->cellX, entry->cellY, this->render.position.x, this->render.position.z);
-    this->render.position.y =
-      mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->objectType == NPC_MOB_TYPE) {
       const int job = this->job;
       if ((job >= JT_S_DUMMY_100_SMALL && job <= JT_S_DUMMY_100_DORAMP) || (job >= JT_S_DUMMY_SMALL_R10 && job <= JT_S_DUMMY_LARGE_R30)) {
@@ -2152,11 +2152,11 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->moveSpeed = entry->speed;
     this->routeStartTick = entry->moveStartTick;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
-    gameMode->CellCenter(entry->startX, entry->startY, this->render.position.x, this->render.position.z);
-    this->render.position.x += static_cast<float>(gameMode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubX - 8);
-    this->render.position.z += static_cast<float>(gameMode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
-    this->render.position.y =
-      gameMode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    gameMode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.x += static_cast<float>(gameMode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(gameMode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.y =
+      gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
@@ -2320,7 +2320,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     int row;
     int subColumn;
     int subRow;
-    mode->WorldSubcell(this->render.position.x, this->render.position.z, column, row, subColumn, subRow);
+    mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
     bool found;
     if (static_cast<int>(d) == 0) {
       found = this->FindRoute(column, row, subColumn, subRow, static_cast<int>(b), static_cast<int>(c), this->isAsuraAttack != 0 ? 55 : 2);
@@ -2335,13 +2335,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->destCellY = static_cast<int>(c);
     if (found) {
       CGameMode* gameMode = g_modeMgr.GetGameMode();
-      gameMode->CellCenter(static_cast<int>(b), static_cast<int>(c), this->render.position.x, this->render.position.z);
-      this->render.position.y =
-        gameMode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+      gameMode->CellCenter(static_cast<int>(b), static_cast<int>(c), this->placement.position.x, this->placement.position.z);
+      this->placement.position.y =
+        gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
       this->UnRegisterPos();
       if (lying == true) {
-        this->damageDestX = this->render.position.x;
-        this->damageDestZ = this->render.position.z;
+        this->damageDestX = this->placement.position.x;
+        this->damageDestZ = this->placement.position.z;
       }
       this->SetState(ST_MOVE, lying);
       this->pathStartCell = 0;
@@ -2369,7 +2369,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_CORRECT_POS:
     this->movementState[5] = static_cast<int>(b);
     this->destCellY = static_cast<int>(c);
-    mode->CellCenter(static_cast<int>(b), static_cast<int>(c), this->render.position.x, this->render.position.z);
+    mode->CellCenter(static_cast<int>(b), static_cast<int>(c), this->placement.position.x, this->placement.position.z);
     break;
   case AM_RESURRECTION:
     this->render.state = ST_STAND;
@@ -2437,11 +2437,11 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
     const vector3d offset{0.0f, 0.0f, 0.0f};
     if (showFirst != 0) {
-      if (g_effectMgr->Spawn(this->render.accountId, first, this->render.position, 0, -1, 0, 0) == nullptr) {
+      if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
       }
     }
-    if (g_effectMgr->Spawn(this->render.accountId, second, this->render.position, 0, -1, 0, 0) == nullptr) {
+    if (g_effectMgr->Spawn(this->render.accountId, second, this->placement.position, 0, -1, 0, 0) == nullptr) {
       this->LaunchEffect(second, offset, 0.0f);
     }
     break;
@@ -2490,11 +2490,11 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
     const vector3d offset{0.0f, 0.0f, 0.0f};
     if (showFirst != 0) {
-      if (g_effectMgr->Spawn(this->render.accountId, first, this->render.position, 0, -1, 0, 0) == nullptr) {
+      if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
       }
     }
-    if (g_effectMgr->Spawn(this->render.accountId, second, this->render.position, 0, -1, 0, 0) == nullptr) {
+    if (g_effectMgr->Spawn(this->render.accountId, second, this->placement.position, 0, -1, 0, 0) == nullptr) {
       this->LaunchEffect(second, offset, 0.0f);
     }
     break;
@@ -2519,11 +2519,11 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
     const vector3d offset{0.0f, 0.0f, 0.0f};
     if (showFirst != 0) {
-      if (g_effectMgr->Spawn(this->render.accountId, first, this->render.position, 0, -1, 0, 0) == nullptr) {
+      if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
       }
     }
-    if (g_effectMgr->Spawn(this->render.accountId, second, this->render.position, 0, -1, 0, 0) == nullptr) {
+    if (g_effectMgr->Spawn(this->render.accountId, second, this->placement.position, 0, -1, 0, 0) == nullptr) {
       this->LaunchEffect(second, offset, 0.0f);
     }
     break;
@@ -2542,11 +2542,11 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     const int second = g_session.m_maxLevelEffect4thSub;
     const vector3d offset{0.0f, 0.0f, 0.0f};
     if (showFirst != 0) {
-      if (g_effectMgr->Spawn(this->render.accountId, first, this->render.position, 0, -1, 0, 0) == nullptr) {
+      if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
       }
     }
-    if (g_effectMgr->Spawn(this->render.accountId, second, this->render.position, 0, -1, 0, 0) == nullptr) {
+    if (g_effectMgr->Spawn(this->render.accountId, second, this->placement.position, 0, -1, 0, 0) == nullptr) {
       this->LaunchEffect(second, offset, 0.0f);
     }
     break;
@@ -2850,8 +2850,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     }
     case EFST_TING: {
-      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
-      g_soundMgr->PlayWave("effect\\T_벽튕김.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
+      const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
+      g_soundMgr->PlayWave("effect\\T_벽튕김.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       this->LaunchEffect(EF_QUAKEBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (this->HasId(EF_RUN)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_RUN, 0, 0, 0, 0, 0);
@@ -3369,7 +3369,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_KO_JYUMONJIKIRI:
       g_effectMgr->Retire(this->render.accountId, EF_RED_CROSS);
       if (c != 0 && g_effectMgr->HasAllocator(EF_RED_CROSS)) {
-        g_effectMgr->Spawn(this->render.accountId, EF_RED_CROSS, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_RED_CROSS, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_KYOMU:
@@ -3580,26 +3580,26 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->SendMsg(this, AM_DELETE_EFFECT, EF_C_MAKER_1, 0, 0, 0, 0, 0);
       if (on) {
         if (g_miniMapEffectMarkers.find(static_cast<int>(this->render.accountId)) == g_miniMapEffectMarkers.end() && g_effectMgr->HasAllocator(EF_C_MAKER)) {
-          g_effectMgr->Spawn(this->render.accountId, EF_C_MAKER, this->render.position, 0, -1, 0, 0);
+          g_effectMgr->Spawn(this->render.accountId, EF_C_MAKER, this->placement.position, 0, -1, 0, 0);
         }
         if (g_effectMgr->HasAllocator(EF_C_MAKER_1)) {
-          g_effectMgr->Spawn(this->render.accountId, EF_C_MAKER_1, this->render.position, 0, -1, 0, 0);
+          g_effectMgr->Spawn(this->render.accountId, EF_C_MAKER_1, this->placement.position, 0, -1, 0, 0);
         }
       }
       break;
     case EFST_ANTI_M_BLAST:
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST, this->placement.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_RL_ANTI_MATERIAL_BLAST);
       }
       break;
     case EFST_E_QD_SHOT_READY:
-      g_effectMgr->Spawn(0, EF_QD_SHOT, this->render.position, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_QD_SHOT, this->placement.position, 0, -1, 0, 0);
       break;
     case EFST_H_MINE:
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_H_MINE, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_H_MINE, this->placement.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_H_MINE);
       }
@@ -3607,7 +3607,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_H_MINE_SPLASH:
       if (on) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_C_MAKER, 0, 0, 0, 0, 0);
-        g_effectMgr->Spawn(0, EF_RL_EXPLOSION, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(0, EF_RL_EXPLOSION, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_FLOWERSMOKE:
@@ -3695,7 +3695,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_MARKING_USE_CHANGEMONSTER:
       if (c != 0) {
-        g_effectMgr->Spawn(this->render.accountId, EF_MARKING_USE_CHANGEMONSTER, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_MARKING_USE_CHANGEMONSTER, this->placement.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_MARKING_USE_CHANGEMONSTER);
       }
@@ -3727,7 +3727,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_SPRITEMABLE:
       g_effectMgr->Retire(this->render.accountId, EF_SPRITEMABLE);
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_SPRITEMABLE, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case EFST_SUHIDE:
@@ -3754,7 +3754,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_TUNAPARTY:
       if (on) {
         if (!g_effectMgr->Has(this->render.accountId, EF_TUNAPARTY)) {
-          g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->render.position, 0, -1, 0, 0);
+          g_effectMgr->Spawn(this->render.accountId, EF_TUNAPARTY, this->placement.position, 0, -1, 0, 0);
         }
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_TUNAPARTY);
@@ -3762,14 +3762,14 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_SV_ROOTTWIST:
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SU_SV_ROOTTWIST, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_SU_SV_ROOTTWIST, this->placement.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_SU_SV_ROOTTWIST);
       }
       break;
     case EFST_BITESCAR:
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_BITE_SCAR, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_BITE_SCAR, this->placement.position, 0, -1, 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_BITE_SCAR);
       }
@@ -3804,10 +3804,10 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_GRAVITY_CONTROL, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         const vector3d& player =
-          static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+          static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
         g_soundMgr->PlayWave(
-          "effect\\t_캐스팅.wav", this->render.position.x - player.x, 0.0f,
-          this->render.position.z - player.z, 250, 40, 1.0f, 0
+          "effect\\t_캐스팅.wav", this->placement.position.x - player.x, 0.0f,
+          this->placement.position.z - player.z, 250, 40, 1.0f, 0
         );
       }
       break;
@@ -3859,10 +3859,10 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (on) {
         g_effectMgr->Spawn(this->render.accountId, EF_SOUL_UNITY, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
         const vector3d& player =
-          static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->render.position;
+          static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
         g_soundMgr->PlayWave(
-          "effect\\t_바람방출.wav", this->render.position.x - player.x, 0.0f,
-          this->render.position.z - player.z, 250, 40, 1.0f, 0
+          "effect\\t_바람방출.wav", this->placement.position.x - player.x, 0.0f,
+          this->placement.position.z - player.z, 250, 40, 1.0f, 0
         );
       }
       break;
@@ -4230,7 +4230,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_CLIMAX:
       g_effectMgr->Retire(this->render.accountId, EF_CLIMAX);
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_CLIMAX, this->render.position, 0, static_cast<int>(d), 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_CLIMAX, this->placement.position, 0, static_cast<int>(d), 0, 0);
       }
       break;
     case EFST_FIRST_FAITH_POWER:
@@ -4325,7 +4325,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_E_SLASH_COUNT:
       if (on) {
-        g_effectMgr->Spawn(this->render.accountId, EF_ETERNAL_SLASH_COUNT, this->render.position, 0, static_cast<int>(d), 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_ETERNAL_SLASH_COUNT, this->placement.position, 0, static_cast<int>(d), 0, 0);
       } else {
         g_effectMgr->Retire(this->render.accountId, EF_ETERNAL_SLASH_COUNT);
       }
@@ -4473,7 +4473,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (CEffect* fallenAngel = g_effectMgr->Find(this->render.accountId, EF_FALLEN_ANGEL)) {
         vector3d position{0.0f, 0.0f, 0.0f};
         g_modeMgr.GetGameMode()->CellCenter(static_cast<int>(b), static_cast<int>(c), position.x, position.z);
-        position.y = this->render.position.y;
+        position.y = this->placement.position.y;
         static_cast<CFallenAngelEffect*>(fallenAngel)->SetPosition(position);
       }
     }
@@ -4512,7 +4512,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_MAKE_MISFORTUNE_EFFECT:
     if (this->firstFollowerEffect == nullptr) {
-      effect = mode->SpawnMsgEffect(MAKETYPE_MISFORTUNE_EFFECT, &this->render.position, this->render.accountId, true);
+      effect = mode->SpawnMsgEffect(MAKETYPE_MISFORTUNE_EFFECT, &this->placement.position, this->render.accountId, true);
       this->msgEffectList.push_back(std::move(effect));
       effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
       this->firstFollowerEffect = effect;
@@ -4526,7 +4526,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   case AM_MAKE_DEEPSILENCE_EFFECT:
     if (this->secondFollowerEffect == nullptr) {
-      effect = mode->SpawnMsgEffect(MAKETYPE_SILENCE_EFFECT, &this->render.position, this->render.accountId, true);
+      effect = mode->SpawnMsgEffect(MAKETYPE_SILENCE_EFFECT, &this->placement.position, this->render.accountId, true);
       this->msgEffectList.push_back(std::move(effect));
       effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
       this->secondFollowerEffect = effect;

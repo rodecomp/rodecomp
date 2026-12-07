@@ -94,7 +94,7 @@ void CSignBoardMgr::Initialize() {
         float offset = static_cast<float>(it->offset);
         float height = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
         position.y = height - offset;
-        object->render.position = position;
+        object->placement.position = position;
         g_modeMgr.GetGameMode()->scene->objects.push_back(object);
         break;
       }
@@ -106,7 +106,7 @@ void CSignBoardMgr::Initialize() {
         float offset = static_cast<float>(it->offset);
         float height = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
         position.y = height - offset;
-        icon->render.position = position;
+        icon->placement.position = position;
         image = it->image;
         icon->Load(image);
         g_modeMgr.GetGameMode()->scene->objects.push_back(icon);
@@ -129,7 +129,7 @@ void CSignBoardMgr::Initialize() {
         float offset = static_cast<float>(it->offset);
         float height = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
         position.y = height - offset;
-        object->render.position = position;
+        object->placement.position = position;
         g_modeMgr.GetGameMode()->scene->objects.push_back(object);
         break;
       }
@@ -337,7 +337,7 @@ void C3DCooRendering::Render(int argument) {
   float x;
   float y;
   float reciprocalDepth;
-  g_renderer->ProjectViewport(&this->render.position.x, reinterpret_cast<const float*>(argument), &x, &y, &reciprocalDepth);
+  g_renderer->ProjectViewport(&this->placement.position.x, reinterpret_cast<const float*>(argument), &x, &y, &reciprocalDepth);
   const float distance = g_renderer->ScaleDistance(reciprocalDepth);
   this->render.distanceScale = distance / g_heightScale;
   this->SetTlvert(x, y);

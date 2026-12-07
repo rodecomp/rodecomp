@@ -52,7 +52,7 @@ void CEffectMaker::Reset() {
 bool CEffectMaker::OnProcess() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   CPlayer* player = mode->scene->player;
-  if (this->CalcDist(player->render.position.x, player->render.position.z) < 130.0f && this->elapsedFrames >= this->spawnInterval) {
+  if (this->CalcDist(player->placement.position.x, player->placement.position.z) < 130.0f && this->elapsedFrames >= this->spawnInterval) {
     this->elapsedFrames = 0;
     CRagEffect* effect = this->LaunchEffect(this->effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect != nullptr) {
@@ -88,9 +88,9 @@ void CEffectMaker::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->elapsedFrames = RandomBelow(static_cast<int>(record->delay + 1.0f));
   }
 
-  this->render.position.x = record->position.x;
-  this->render.position.y = record->position.y;
-  this->render.position.z = record->position.z;
+  this->placement.position.x = record->position.x;
+  this->placement.position.y = record->position.y;
+  this->placement.position.z = record->position.z;
   this->parameter1 = record->parameters[0];
   this->parameter2 = record->parameters[1];
   this->parameter3 = record->parameters[2];

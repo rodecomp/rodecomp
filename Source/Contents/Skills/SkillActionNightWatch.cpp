@@ -308,7 +308,7 @@ void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING::OnSkillEffect(int level
   }
 
   for (int index = 0; index < 7; ++index) {
-    const vector3d position = target->render.position;
+    const vector3d position = target->placement.position;
     EffectLists* effects = g_effectMgr;
     CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("the_vigilante_at_night_crack"), position, 0, -1, 0, 0);
     if (!effect) {
@@ -317,7 +317,7 @@ void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING::OnSkillEffect(int level
 
     const int first = rand() % 15;
     const int second = rand() % 15;
-    effect->positionVector = vector3d{static_cast<float>(index % 2 * 15 - (second >= 0 ? second : 0)) + target->render.position.x, static_cast<float>(index % 4 / 2 * 15 - (first >= 0 ? first : 0)) + target->render.position.y, target->render.position.z + 0.0f};
+    effect->positionVector = vector3d{static_cast<float>(index % 2 * 15 - (second >= 0 ? second : 0)) + target->placement.position.x, static_cast<float>(index % 4 / 2 * 15 - (first >= 0 ? first : 0)) + target->placement.position.y, target->placement.position.z + 0.0f};
     effect->SetDelay(index * 32);
     effect->SetScale(static_cast<float>(ClampedRandom(51) + 50) * 0.01f);
   }
@@ -342,7 +342,7 @@ void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN::OnSkillEffect(int level
   }
 
   for (int index = 0; index < 4; ++index) {
-    const vector3d position = target->render.position;
+    const vector3d position = target->placement.position;
     EffectLists* effects = g_effectMgr;
     CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("the_vigilante_at_night_crack"), position, 0, -1, 0, 0);
     if (!effect) {
@@ -351,7 +351,7 @@ void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN::OnSkillEffect(int level
 
     const int first = rand() % 10;
     const int second = rand() % 10;
-    effect->positionVector = vector3d{static_cast<float>(index % 2 * 10 - (second >= 0 ? second : 0)) + target->render.position.x, static_cast<float>(index % 4 / 2 * 10 - (first >= 0 ? first : 0)) + target->render.position.y, target->render.position.z + 0.0f};
+    effect->positionVector = vector3d{static_cast<float>(index % 2 * 10 - (second >= 0 ? second : 0)) + target->placement.position.x, static_cast<float>(index % 4 / 2 * 10 - (first >= 0 ? first : 0)) + target->placement.position.y, target->placement.position.z + 0.0f};
     effect->SetDelay(index * 32);
     effect->SetScale(static_cast<float>(ClampedRandom(31) + 70) * 0.01f);
   }
@@ -387,7 +387,7 @@ void CSkillAction_NW_ONLY_ONE_BULLET::OnSkillDamage(CGameActor* source, CGameAct
     return;
   }
 
-  const float angle = ScreenAngle(&source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
+  const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
   EffectLists* effects = g_effectMgr;
   CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("only_one_bullet_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   if (effect) {
@@ -597,7 +597,7 @@ int CSkillAction_NW_GRENADES_DROPPING::GetSkillScopeType() {
 // FUNCTION: fn_08713
 void CSkillObjectAction_NW_GRENADES_DROPPING::OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source) {
   if (object) {
-    g_effectMgr->Spawn(object->render.accountId, EF_NW_GRENADES_DROPPING, object->render.position, 0, argument, 0, 0);
+    g_effectMgr->Spawn(object->render.accountId, EF_NW_GRENADES_DROPPING, object->placement.position, 0, argument, 0, 0);
   }
 }
 
@@ -709,7 +709,7 @@ void CSkillObjectAction_NW_MISSION_BOMBARD::OnSkillObjectCreate(int argument, CR
     effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("mission_bombard_fire"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("mission_bombard_fire_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    g_effectMgr->Spawn(object->render.accountId, EF_NW_MISSION_BOMBARD, object->render.position, 0, -1, 0, 0);
+    g_effectMgr->Spawn(object->render.accountId, EF_NW_MISSION_BOMBARD, object->placement.position, 0, -1, 0, 0);
   }
 }
 
@@ -753,7 +753,7 @@ void CSkillAction_NW_WILD_SHOT::OnSkillEffect(int level, CGameActor* source, CGa
       second = 3;
     }
     const float offsetX = ClientSin(radians) * static_cast<float>(second * 5);
-    const vector3d spawn = Add(vector3d{offsetX, 0.0f, offsetZ}, target->render.position);
+    const vector3d spawn = Add(vector3d{offsetX, 0.0f, offsetZ}, target->placement.position);
     EffectLists* effects = g_effectMgr;
     CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot"), vector3d{spawn.x, spawn.y, spawn.z}, 0, -1, 0, 0);
     if (effect) {

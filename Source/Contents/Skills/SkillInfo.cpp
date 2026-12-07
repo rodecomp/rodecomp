@@ -1450,7 +1450,7 @@ void CSkillAction_ABC_CHASING_BREAK::OnSkillEffect(int level, CGameActor* source
   }
 
   if (CRagEffect* effect = static_cast<EffectActor*>(source)->LaunchEffect(EF_ABC_CHASING_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
   }
 
   for (int index = 0; index < 8; ++index) {
@@ -1488,7 +1488,7 @@ void CSkillAction_ABC_CHASING_SHOT::OnSkillEffect(int level, CGameActor* source,
   }
 
   if (CRagEffect* effect = static_cast<EffectActor*>(source)->LaunchEffect(EF_ABC_CHASING_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->render.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
   }
 
   const vector3d offset{0.0f, 0.0f, 0.0f};
@@ -1737,7 +1737,7 @@ void CSkillAction_SHC_SHADOW_STAB::OnSkillEffect(int level, CGameActor* source, 
   }
 
   const float angle = ScreenAngle(
-    &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+    &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
   EffectLists* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shadow_stab"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
@@ -2084,7 +2084,7 @@ void CSkillAction_BO_DUST_EXPLOSION::OnSkillEffect(int level, CGameActor* source
   }
 
   const DustExplosionSpawner spawnDustExplosion{};
-  const vector3d& position = target->render.position;
+  const vector3d& position = target->placement.position;
   for (int delay = 0; delay < 600; delay += 200) {
     const int quadrant = std::ranges::max(std::rand() % 4, 0);
     if (CEffect* effect = spawnDustExplosion(quadrant, position)) {
@@ -2453,7 +2453,7 @@ void CSkillAction_DK_DRAGONIC_PIERCE::OnSkillEffect(int level, CGameActor* sourc
   }
 
   const float angle = ScreenAngle(
-    &source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+    &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
   const int direction = ScreenDirection(angle);
   if (direction == -1) {
@@ -2528,7 +2528,7 @@ void CSkillAction_DK_DRAGONIC_BREATH::OnSkillHit(CGameActor* source, CGameActor*
   }
 
   for (int i = 0; i < 4; ++i) {
-    const vector3d position = target->render.position;
+    const vector3d position = target->placement.position;
     EffectLists* effects = g_effectMgr;
     CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("dragonic_breath_hit"), position, 0, -1, 0, 0);
     if (!effect) {
@@ -2539,7 +2539,7 @@ void CSkillAction_DK_DRAGONIC_BREATH::OnSkillHit(CGameActor* source, CGameActor*
     const int second = std::rand() % 10;
     const int jitterX = second >= 0 ? second : 0;
     const int jitterY = first >= 0 ? first : 0;
-    effect->positionVector = vector3d{static_cast<float>((i % 2) * 10 - jitterX) + target->render.position.x, static_cast<float>((i % 4) / 2 * 10 - jitterY) + target->render.position.y, target->render.position.z + 0.0f};
+    effect->positionVector = vector3d{static_cast<float>((i % 2) * 10 - jitterX) + target->placement.position.x, static_cast<float>((i % 4) / 2 * 10 - jitterY) + target->placement.position.y, target->placement.position.z + 0.0f};
   }
 }
 
@@ -2579,7 +2579,7 @@ void CEfstAction_CHARGINGPIERCE_COUNT::OnEfstBegin(int efstId, int value, int ar
       effects->Spawn(targetId, CEZ2STREffectMgr::GetInstance()->EffectId("chargingpierce_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       const CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
       g_soundMgr->PlayWave(
-        "effect\\DK_CHARGINGPIERCE3.wav", target->render.position.x - player->render.position.x, 0.0f, target->render.position.z - player->render.position.z, 250, 40, 1.0f,
+        "effect\\DK_CHARGINGPIERCE3.wav", target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z, 250, 40, 1.0f,
         0
       );
     }
@@ -2668,7 +2668,7 @@ void CSkillAction_NPC_FROST_FIELD::OnSkillEffect(int level, CGameActor* source, 
     g_effectMgr->Spawn(source->render.accountId, EF_DESTRUCTIVE_HURRICANE_BOTTOM_REUSE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     g_effectMgr->Spawn(source->render.accountId, EF_CRYSTAL_IMPACT_BOTTOM_REUSE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     const CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-    const vector3d position = {target->render.position.x - player->render.position.x, 0.0f, target->render.position.z - player->render.position.z};
+    const vector3d position = {target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z};
     g_soundMgr->PlayWave("effect\\NPC_FROST_FIELD.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
   }
   if (target) {
@@ -2997,9 +2997,9 @@ void CSkillAction_NPC_LIGHTNING_JUDGEMENT::OnSkillEffect(int level, CGameActor* 
     EffectLists* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("spark_blaster_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     const auto relativePosition = [&](const vector3d& listener) {
-      return vector3d{target->render.position.x - listener.x, 0.0f, target->render.position.z - listener.z};
+      return vector3d{target->placement.position.x - listener.x, 0.0f, target->placement.position.z - listener.z};
     };
-    const vector3d position = relativePosition(g_modeMgr.GetGameMode()->scene->player->render.position);
+    const vector3d position = relativePosition(g_modeMgr.GetGameMode()->scene->player->placement.position);
     g_soundMgr->PlayWave("effect\\NPC_LIGHTNING_JUDGEMENT.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
   }
 }
@@ -3041,8 +3041,8 @@ void CEfstAction_GROGGY::OnEfstUpdate(int efstId, int value, int argument3, int 
 void CSkillAction_NPC_RESET_EFST::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
     g_effectMgr->Spawn(source->render.accountId, EF_NEW_JUDEX_TARGET_REUSE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->render.position;
-    const vector3d position = {target->render.position.x - listener.x, 0.0f, target->render.position.z - listener.z};
+    const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->placement.position;
+    const vector3d position = {target->placement.position.x - listener.x, 0.0f, target->placement.position.z - listener.z};
     g_soundMgr->PlayWave("effect\\NPC_RESET_EFST.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
   }
 }
@@ -3086,8 +3086,8 @@ void CSkillAction_NPC_AIMED_SHOWER::OnSkillCast(int level, CGameActor* source) {
 void CSkillAction_NPC_AIMED_SHOWER::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
     g_effectMgr->Spawn(source->render.accountId, EF_TETRA_VORTEX_WIND_EXP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->render.position;
-    const vector3d position = {target->render.position.x - listener.x, 0.0f, target->render.position.z - listener.z};
+    const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->placement.position;
+    const vector3d position = {target->placement.position.x - listener.x, 0.0f, target->placement.position.z - listener.z};
     g_soundMgr->PlayWave("effect\\NPC_AIMED_SHOWER.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
   }
 }
@@ -3115,8 +3115,8 @@ void CSkillAction_NPC_BLAZING_ERUPTION::OnSkillEffect(int level, CGameActor* sou
     g_effectMgr->Spawn(source->render.accountId, EF_TETRA_VORTEX_FIRE_GROUND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     g_effectMgr->Spawn(source->render.accountId, EF_TETRA_VORTEX_FIRE_EXP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     static_cast<EffectActor*>(source)->LaunchEffect(EF_VOLCANO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->render.position;
-    const vector3d position = {target->render.position.x - listener.x, 0.0f, target->render.position.z - listener.z};
+    const vector3d& listener = g_modeMgr.GetGameMode()->scene->player->placement.position;
+    const vector3d position = {target->placement.position.x - listener.x, 0.0f, target->placement.position.z - listener.z};
     g_soundMgr->PlayWave("effect\\NPC_BLAZING_ERUPTION.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
   }
 }
@@ -3258,8 +3258,8 @@ void CSkillAction_HN_SPIRAL_PIERCE_MAX::OnSkillEffect(int level, CGameActor* sou
   }
   EffectLists* effects = g_effectMgr;
   effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("spiral_pierce_max_aura"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  const float angle = ScreenAngle(&source->render.position.x, &target->render.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
-  const vector3d position = source->render.position;
+  const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
+  const vector3d position = source->placement.position;
   effects = g_effectMgr;
   CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("spiral_pierce_max"), position, 0, -1, 0, 0);
   if (effect) {
@@ -3330,7 +3330,7 @@ void CSkillAction_HN_JUPITEL_THUNDER_STORM::OnSkillCast(int level, CGameActor* s
 void CSkillAction_HN_JUPITEL_THUNDER_STORM::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source && target) {
     static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_effectMgr->Spawn(source->render.accountId, EF_HN_JUPITEL_THUNDER_STORM, source->render.position, target->render.accountId, level, 0, 0);
+    g_effectMgr->Spawn(source->render.accountId, EF_HN_JUPITEL_THUNDER_STORM, source->placement.position, target->render.accountId, level, 0, 0);
   }
 }
 
@@ -3396,7 +3396,7 @@ void CSkillObjectAction_HN_JACK_FROST_NOVA::OnSkillObjectCreate(int argument, CR
 void CSkillObjectAction_HN_JACK_FROST_NOVA::OnSkillObjectRemove(CRenderObject* object) {
   if (object) {
     EffectLists* effects = g_effectMgr;
-    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("jack_frost_nova_end"), object->render.position, 0, -1, 0, 0);
+    effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("jack_frost_nova_end"), object->placement.position, 0, -1, 0, 0);
   }
 }
 
@@ -3454,9 +3454,9 @@ void CSkillAction_HN_HELLS_DRIVE::OnSkillEffect(int level, CGameActor* source, C
 
     EffectLists* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
-          0, CEZ2STREffectMgr::GetInstance()->EffectId("hells_drive_bottom"), source->render.position, 0, -1, 0, 0
+          0, CEZ2STREffectMgr::GetInstance()->EffectId("hells_drive_bottom"), source->placement.position, 0, -1, 0, 0
         )) {
-      const vector3d position = {offsetX + source->render.position.x, source->render.position.y + 0.0f, offsetZ + source->render.position.z};
+      const vector3d position = {offsetX + source->placement.position.x, source->placement.position.y + 0.0f, offsetZ + source->placement.position.z};
       effect->position[0] = position.x;
       effect->position[1] = position.y;
       effect->position[2] = position.z;
@@ -3465,9 +3465,9 @@ void CSkillAction_HN_HELLS_DRIVE::OnSkillEffect(int level, CGameActor* source, C
 
     effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(
-          0, CEZ2STREffectMgr::GetInstance()->EffectId(FormatOwnedString("hells_drive_%02d", RandomInRange(0, 3))), source->render.position, 0, -1, 0, 0
+          0, CEZ2STREffectMgr::GetInstance()->EffectId(FormatOwnedString("hells_drive_%02d", RandomInRange(0, 3))), source->placement.position, 0, -1, 0, 0
         )) {
-      const vector3d position = {offsetX + source->render.position.x, source->render.position.y + 0.0f, offsetZ + source->render.position.z};
+      const vector3d position = {offsetX + source->placement.position.x, source->placement.position.y + 0.0f, offsetZ + source->placement.position.z};
       effect->position[0] = position.x;
       effect->position[1] = position.y;
       effect->position[2] = position.z;

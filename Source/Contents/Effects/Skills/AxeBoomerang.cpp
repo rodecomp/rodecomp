@@ -102,7 +102,7 @@ __forceinline void CAxeBoomerang::UpdateParticle(CEZ2STRParticle* emitter) {
 
   CRenderObject* sourceActor = FindRenderObject(this->sourceActor);
   if (sourceActor) {
-    this->launchPosition = sourceActor->render.position;
+    this->launchPosition = sourceActor->placement.position;
   }
 
   float scale;
@@ -123,9 +123,9 @@ __forceinline void CAxeBoomerang::UpdateParticle(CEZ2STRParticle* emitter) {
   matrix rotation;
   rotation.MakeYRotation(angle);
 
-  const vector3d delta{this->launchPosition.x - actor->render.position.x, this->launchPosition.y - actor->render.position.y, this->launchPosition.z - actor->render.position.z};
+  const vector3d delta{this->launchPosition.x - actor->placement.position.x, this->launchPosition.y - actor->placement.position.y, this->launchPosition.z - actor->placement.position.z};
   const float invDist = 1.0f / SquareRoot(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
-  const vector3d target = actor->render.position;
+  const vector3d target = actor->placement.position;
   const vector3d launch = this->launchPosition;
 
   vector3d offset{invDist * delta.x * scale, invDist * delta.y * scale, invDist * delta.z * scale};

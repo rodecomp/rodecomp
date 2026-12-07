@@ -537,16 +537,6 @@ struct EffectPrimitiveState {
   };
 };
 
-class CActRes;
-
-struct EffectPrimitiveObject {
-  /* 0000 */ RenderObjectState render;
-  /* 0138 */ EffectPrimitiveState state;
-
-  CActRes* ActionResource();
-  bool AdvanceFrame();
-};
-
 static_assert(sizeof(EffectPrimitiveRecord) == 140);
 static_assert(sizeof(EffectPrimitiveSlot) == 0xB4);
 #if defined(_WIN32) && !defined(_WIN64)

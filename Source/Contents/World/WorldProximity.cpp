@@ -150,14 +150,14 @@ bool CWorld::IsExistGuildMasterNearby(const float& x, const float& z) {
       int column = 0;
       int row = 0;
       CGameMode* mode = g_modeMgr.GetGameMode();
-      mode->WorldCell(actor->render.position.x + 0.5f, actor->render.position.z + 0.5f, column, row);
+      mode->WorldCell(actor->placement.position.x + 0.5f, actor->placement.position.z + 0.5f, column, row);
       mode = g_modeMgr.GetGameMode();
       mode->CellCenter(column, row, center[0], center[1]);
       return std::fabs(center[0] - x) <= static_cast<float>(this->nearbyRange) && std::fabs(center[1] - z) <= static_cast<float>(this->nearbyRange);
     }
 
-    return std::fabs(actor->render.position.x - x) <= static_cast<float>(this->nearbyRange) &&
-      std::fabs(actor->render.position.z - z) <= static_cast<float>(this->nearbyRange);
+    return std::fabs(actor->placement.position.x - x) <= static_cast<float>(this->nearbyRange) &&
+      std::fabs(actor->placement.position.z - z) <= static_cast<float>(this->nearbyRange);
   }
 
   return false;
@@ -260,7 +260,7 @@ __declspec(noinline) void CWorld::PcApproachToPlayer(std::uint32_t aid, const Ce
     };
 
     this->UpdateGuildMasterApproach(
-      std::bind(isNearby, pos, CellFloatPos(this->player->render.position.x, this->player->render.position.z), this->nearbyRange)
+      std::bind(isNearby, pos, CellFloatPos(this->player->placement.position.x, this->player->placement.position.z), this->nearbyRange)
     );
   }
 }

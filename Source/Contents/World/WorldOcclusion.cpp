@@ -30,7 +30,7 @@ __declspec(safebuffers) void CGameMode::MarkWorldOcclusion() {
   actorRay[0] = ray[0];
   actorRay[1] = ray[1];
   actorRay[2] = ray[2];
-  actorRay[6] = (this->scene->player->render.position.y + this->camera->camera.distance) - 16.0f;
+  actorRay[6] = (this->scene->player->placement.position.y + this->camera->camera.distance) - 16.0f;
   query.Collect(ray, &this->scene->spatial);
 
   for (auto it = query.nodes.begin(); it != query.nodes.end(); ++it) {

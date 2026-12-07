@@ -503,8 +503,8 @@ void CEffectPrim::PrimRiseFollow() {
     }
 
     this->state.slots[index].vecBNow.y = this->state.slots[index].vecBPre.y;
-    this->state.slots[index].vecBNow.x = this->render.position.x;
-    this->state.slots[index].vecBNow.z = this->render.position.z;
+    this->state.slots[index].vecBNow.x = this->placement.position.x;
+    this->state.slots[index].vecBNow.z = this->placement.position.z;
   }
 }
 
@@ -752,7 +752,7 @@ void CEffectPrim::PrimTrailShift() {
     }
 
     ++this->state.slots[index].process;
-    this->state.slots[index].vecBNow = this->render.position;
+    this->state.slots[index].vecBNow = this->placement.position;
     this->state.slots[index].vecBNow.y -= 10.0f;
 
     if (this->state.slots[index].process <= 0) {
@@ -816,7 +816,7 @@ void CEffectPrim::ScaleByMaster(float& scale) const {
 void CEffectPrim::PrimHoverFollow() {
   auto& stateRef = this->state;
   FaceCamera(stateRef.slots);
-  this->render.position = stateRef.master->render.position;
+  this->placement.position = stateRef.master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
     if (this->state.slots[ec].life == 1) {
@@ -832,9 +832,9 @@ void CEffectPrim::PrimHoverFollow() {
         this->state.slots[ec].rotStart -= 360;
       }
 
-      this->state.slots[ec].vecBNow.x = this->render.position.x;
-      this->state.slots[ec].vecBNow.z = this->render.position.z;
-      this->state.slots[ec].vecBPre.y = this->render.position.y - g_effectPrimitiveOuterSpan;
+      this->state.slots[ec].vecBNow.x = this->placement.position.x;
+      this->state.slots[ec].vecBNow.z = this->placement.position.z;
+      this->state.slots[ec].vecBPre.y = this->placement.position.y - g_effectPrimitiveOuterSpan;
       this->state.slots[ec].vecBNow.y = g_sinTable[this->state.slots[ec].rotStart] * g_masterReachDistance + this->state.slots[ec].vecBPre.y;
     }
   }
@@ -845,7 +845,7 @@ void CEffectPrim::PrimHoverFollow() {
 void CEffectPrim::PrimGlowFollow() {
   auto& stateRef = this->state;
   FaceCamera(stateRef.slots);
-  this->render.position = stateRef.master->render.position;
+  this->placement.position = stateRef.master->placement.position;
 
   if (stateRef.slots[0].life != 1) {
     return;
@@ -876,8 +876,8 @@ void CEffectPrim::PrimGlowFollow() {
   }
 
   stateRef.slots[0].vecBNow.y = stateRef.slots[0].vecBPre.y;
-  stateRef.slots[0].vecBNow.x = this->render.position.x;
-  stateRef.slots[0].vecBNow.z = this->render.position.z;
+  stateRef.slots[0].vecBNow.x = this->placement.position.x;
+  stateRef.slots[0].vecBNow.z = this->placement.position.z;
 }
 
 // OFFSET: 0x00BEA100
@@ -1250,7 +1250,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
     }
   }
 
-  this->state.orgPos = this->state.master->render.position + this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   const int frame = this->state.stateCnt;
 
@@ -1317,7 +1317,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
     }
   }
 
-  this->render.position = this->state.orgPos + this->state.deltaPos;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
 
   if ((this->state.pattern & 0x100u) != 0 && 3.0f >= this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z)) {
     return false;
@@ -1341,7 +1341,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
 // FUNCTION: fn_19959
 void CEffectPrim::PrimSpiralCollapse() {
   const CRagEffect* master = this->state.master;
-  this->render.position = master->render.position;
+  this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
     if (this->state.slots[index].life != 1) {
@@ -1523,7 +1523,7 @@ bool CEffectPrim::PrimRisingFan() {
 
   if (this->state.slots[0].flag1[4] == HALO_LAYER_FOLLOW_MASTER) {
     const CRagEffect* master = this->state.master;
-    this->render.position = master->render.position;
+    this->placement.position = master->placement.position;
   }
 
   for (int index = 0; index < 4; ++index) {

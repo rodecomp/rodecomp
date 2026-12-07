@@ -26,5 +26,5 @@ void EffectActor::ResetEffectState() {
   this->effectLaunched = 0;
   this->firstEffect = nullptr;
   this->secondEffect = nullptr;
-  this->render.translucentOther[0] = 0;
+  this->hover.translucentOther[0] = 0;
 }

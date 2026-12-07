@@ -12,9 +12,9 @@
 // OFFSET: 0x00CAF990
 // FUNCTION: fn_21086
 void CRenderObject::Reset() {
-  this->render.position.x = 0;
-  this->render.position.y = 0;
-  this->render.position.z = 0;
+  this->placement.position.x = 0;
+  this->placement.position.y = 0;
+  this->placement.position.z = 0;
   this->render.animation = 0;
   this->render.previousAnimation = 0;
   this->render.lastSoundAnimation = 0;
@@ -91,7 +91,7 @@ void CRenderObject::Reset() {
   this->render.pulsePhaseState = 0;
   this->render.outlineAlpha = 0;
   this->render.useGroundLighting = 1;
-  this->render.instant.Clear();
-  this->render.blendFlags = 0;
-  this->render.hoverOffset = 0;
+  this->instant.Clear();
+  this->blendFlags = 0;
+  this->hover.offset = 0;
 }

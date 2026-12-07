@@ -200,7 +200,7 @@ void CSkill::Render(int argument) {
     float x;
     float y;
     float reciprocalDepth;
-    g_renderer->ProjectViewport(&this->render.position.x, reinterpret_cast<const float*>(argument), &x, &y, &reciprocalDepth);
+    g_renderer->ProjectViewport(&this->placement.position.x, reinterpret_cast<const float*>(argument), &x, &y, &reciprocalDepth);
     CRenderer* renderer = g_renderer;
     float scale = renderer->ScaleDistance(reciprocalDepth);
     scale /= g_heightScale;
@@ -237,8 +237,8 @@ __declspec(safebuffers) void CSkill::LaunchGroundEffects(int effectId, int, int 
   const int range = this->range < 0 ? 0 : this->range;
   for (int column = -range; column <= range; ++column) {
     for (int row = -range; row <= range; ++row) {
-      const float x = static_cast<float>(column * 6) + this->render.position.x + static_cast<float>(rand() % 11) * 0.2f - 1.0f;
-      const float z = static_cast<float>(row * 6) + this->render.position.z + static_cast<float>(rand() % 11) * 0.2f - 1.0f;
+      const float x = static_cast<float>(column * 6) + this->placement.position.x + static_cast<float>(rand() % 11) * 0.2f - 1.0f;
+      const float z = static_cast<float>(row * 6) + this->placement.position.z + static_cast<float>(rand() % 11) * 0.2f - 1.0f;
       float y = g_modeMgr.GetGameMode()->scene->terrain->Height(x, z);
       if (effectId == EF_POISON_MIST || effectId == EF_VOLCANIC_ASH) {
         y += 20.0f;
@@ -307,7 +307,7 @@ static __forceinline void ShowModelImpl(CSkill* skill, const char* modelName) {
 
   skill->m_model->CopyVolumes(resource->volumes);
   skill->m_model->SetSpeed(1.0f);
-  const vector3d position = skill->render.position;
+  const vector3d position = skill->placement.position;
   skill->m_model->SetPosition(position);
   skill->m_model->Assign(*resource);
   skill->m_model->Animate(3.0);
@@ -463,18 +463,18 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
     this->SetActorJob(static_cast<int>(b));
     switch (this->GetEffectiveJob(-1)) {
     case UNT_WARP_WAITING: {
-      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
+      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
       g_soundMgr->PlayWave(
-        "effect\\EF_Portal.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0
+        "effect\\EF_Portal.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
       );
       break;
     }
     case UNT_USED_TRAPS:
       if (this->m_effectId != -1 &&
-          !g_effectMgr->Spawn(0, this->m_effectId, this->render.position, 0, -1, 0, 0)) {
+          !g_effectMgr->Spawn(0, this->m_effectId, this->placement.position, 0, -1, 0, 0)) {
         CRagEffect* effect = this->LaunchEffect(this->m_effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect != nullptr) {
-          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::int64_t>(this) + offsetof(CRenderObject, render), 0, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::int64_t>(this) + offsetof(CRenderObject, placement.position), 0, 0, 0, 0);
         }
       }
       break;
@@ -503,8 +503,8 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       }
     }
 
-    mode->CellCenter(unit->x, unit->y, this->render.position.x, this->render.position.z);
-    this->render.position.y = mode->scene->terrain->Height(this->render.position.x, this->render.position.z);
+    mode->CellCenter(unit->x, unit->y, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y = mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     this->m_effectId = -1;
 
     switch (this->GetEffectiveJob(-1)) {
@@ -513,8 +513,8 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       break;
     case UNT_FIREWALL:
     case UNT_FIRE_MANTLE: {
-      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
-      g_soundMgr->PlayWave("effect\\EF_FireWall.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
+      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
+      g_soundMgr->PlayWave("effect\\EF_FireWall.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       this->render.trackBounds = 0;
       break;
     }
@@ -580,8 +580,8 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
     case UNT_KAEN: {
       const int roll = rand() % 8;
       if ((roll >= 0 ? roll : 0) == 0) {
-        const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
-        g_soundMgr->PlayWave("effect\\화염진.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
+        const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
+        g_soundMgr->PlayWave("effect\\화염진.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       }
       this->render.trackBounds = 0;
       break;
@@ -644,55 +644,55 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       }
       if (source != nullptr) {
         this->CreateHallucinationPc(
-          source->GetEffectiveJob(-1), source->sex, source->head, &this->render.position, 180, source->render.bodyPalette,
+          source->GetEffectiveJob(-1), source->sex, source->head, &this->placement.position, 180, source->render.bodyPalette,
           source->headPalette, source->GetBodyCostume()
         );
       }
       break;
     }
     case UNT_KINGS_GRACE: {
-      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
-      g_soundMgr->PlayWave("effect\\lg_kings_grace.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
+      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
+      g_soundMgr->PlayWave("effect\\lg_kings_grace.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       this->render.trackBounds = 0;
       break;
     }
     case UNT_MAGMA_ERUPTION: {
-      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
-      g_soundMgr->PlayWave("effect\\NC_MAGMA_ERUPTION.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
+      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
+      g_soundMgr->PlayWave("effect\\NC_MAGMA_ERUPTION.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       this->render.trackBounds = 0;
       break;
     }
     case UNT_PNEUMA:
-      g_effectMgr->Spawn(this->render.accountId, EF_PNEUMA, this->render.position, 0, -1, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_PNEUMA, this->placement.position, 0, -1, 0, 0);
       break;
     case UNT_B_TRAP:
       switch (unit->level) {
       case 1:
-        g_effectMgr->Spawn(this->render.accountId, EF_BIND_TRAP1, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_BIND_TRAP1, this->placement.position, 0, -1, 0, 0);
         break;
       case 2:
       case 3:
-        g_effectMgr->Spawn(this->render.accountId, EF_BIND_TRAP2, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_BIND_TRAP2, this->placement.position, 0, -1, 0, 0);
         break;
       case 4:
       case 5:
-        g_effectMgr->Spawn(this->render.accountId, EF_BIND_TRAP3, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_BIND_TRAP3, this->placement.position, 0, -1, 0, 0);
         break;
       }
       break;
     case UNT_CATNIPPOWDER:
-      g_effectMgr->Spawn(this->render.accountId, EF_SU_CN_POWDERING, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_SU_CN_POWDERING, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_NYANGGRASS: {
-      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
-      g_soundMgr->PlayWave("effect\\su_nyanggrass.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
-      g_effectMgr->Spawn(this->render.accountId, EF_SU_LOPE, this->render.position, 0, unit->level, 0, 0);
+      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
+      g_soundMgr->PlayWave("effect\\su_nyanggrass.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_SU_LOPE, this->placement.position, 0, unit->level, 0, 0);
       break;
     }
     case UNT_CREATINGSTAR: {
-      g_effectMgr->Spawn(this->render.accountId, EF_THUNDER_PLAZMA_BLAST, this->render.position, 0, -1, 0, 0);
-      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->render.position;
-      g_soundMgr->PlayWave("effect\\g카트토네이도.wav", this->render.position.x - player.x, 0.0f, this->render.position.z - player.z, 250, 40, 1.0f, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_THUNDER_PLAZMA_BLAST, this->placement.position, 0, -1, 0, 0);
+      const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
+      g_soundMgr->PlayWave("effect\\g카트토네이도.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
       break;
     }
     case UNT_SEEDTRAP: {
@@ -711,49 +711,49 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       break;
     }
     case UNT_PNEUMATICUS_PROCELLA:
-      g_effectMgr->Spawn(this->render.accountId, EF_PNEUMATICUS_PROCELLA, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_PNEUMATICUS_PROCELLA, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_RAIN_OF_CRYSTAL:
       if (!g_effectMgr->Has(this->render.accountId, EF_RAIN_OF_CRYSTAL_PARTICLES)) {
         g_effectMgr->Retire(this->render.accountId, EF_RAIN_OF_CRYSTAL_PARTICLES);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_RAIN_OF_CRYSTAL_PARTICLES, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_RAIN_OF_CRYSTAL_PARTICLES, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_VIOLENT_QUAKE:
       g_effectMgr->Retire(this->render.accountId, EF_VIOLENT_QUAKE_BOTTOM);
-      g_effectMgr->Spawn(this->render.accountId, EF_VIOLENT_QUAKE_BOTTOM, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_VIOLENT_QUAKE_BOTTOM, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_ASTRAL_STRIKE:
       if (!g_effectMgr->Has(this->render.accountId, EF_ASTRAL_STRIKE)) {
         g_effectMgr->Retire(this->render.accountId, EF_ASTRAL_STRIKE);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_ASTRAL_STRIKE, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_ASTRAL_STRIKE, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_MYSTERY_ILLUSION:
       if (!g_effectMgr->Has(this->render.accountId, EF_MYSTERY_ILLUSION_BOTTOM)) {
         g_effectMgr->Retire(this->render.accountId, EF_MYSTERY_ILLUSION_BOTTOM);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_MYSTERY_ILLUSION_BOTTOM, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_MYSTERY_ILLUSION_BOTTOM, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_TORNADO_STORM:
       if (!g_effectMgr->Has(this->render.accountId, EF_TORNADO_STORM)) {
         g_effectMgr->Retire(this->render.accountId, EF_TORNADO_STORM);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_TORNADO_STORM, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_TORNADO_STORM, this->placement.position, 0, unit->level, 0, 0);
       if (!g_effectMgr->Has(this->render.accountId, EF_TORNADO_STORM_BOTTOM)) {
         g_effectMgr->Retire(this->render.accountId, EF_TORNADO_STORM_BOTTOM);
       }
-      g_effectMgr->Spawn(this->render.accountId, EF_TORNADO_STORM_BOTTOM, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_TORNADO_STORM_BOTTOM, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_ALL_BLOOM:
       g_effectMgr->Retire(this->render.accountId, EF_ALL_BLOOM);
-      g_effectMgr->Spawn(this->render.accountId, EF_ALL_BLOOM, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_ALL_BLOOM, this->placement.position, 0, unit->level, 0, 0);
       g_effectMgr->Retire(this->render.accountId, EF_ALL_BLOOM_BOTTOM);
-      g_effectMgr->Spawn(this->render.accountId, EF_ALL_BLOOM_BOTTOM, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_ALL_BLOOM_BOTTOM, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_FLORAL_FLARE_ROAD:
       g_effectMgr->Retire(this->render.accountId, EF_FLORAL_FLARE_ROAD);
-      g_effectMgr->Spawn(this->render.accountId, EF_FLORAL_FLARE_ROAD, this->render.position, 0, unit->level, 0, 0);
+      g_effectMgr->Spawn(this->render.accountId, EF_FLORAL_FLARE_ROAD, this->placement.position, 0, unit->level, 0, 0);
       break;
     case UNT_STRANTUM_TREMOR:
       for (std::int64_t effectId = EF_STRATUM_TREMOR; effectId <= EF_STRATUM_TREMOR_BOTTOM; ++effectId) {
@@ -761,7 +761,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
           g_effectMgr->Retire(this->render.accountId, static_cast<int>(effectId));
         }
         EffectLists* effects = g_effectMgr;
-        CEZ2STRScreenEffect* effect = static_cast<CEZ2STRScreenEffect*>(effects->Spawn(this->render.accountId, static_cast<int>(effectId), this->render.position, 0, unit->level, 0, 0));
+        CEZ2STRScreenEffect* effect = static_cast<CEZ2STRScreenEffect*>(effects->Spawn(this->render.accountId, static_cast<int>(effectId), this->placement.position, 0, unit->level, 0, 0));
         if (effect != nullptr) {
           effect->SetAngle(90.0f);
           effect->followCamera = 1;
@@ -857,28 +857,28 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       this->render.trackBounds = 1;
       ShowModelImpl(this, this->GetTrapModelName());
       if (this->render.enabled) {
-        g_effectMgr->Spawn(this->render.accountId, EF_DEEP_BLIND_TRAP, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_DEEP_BLIND_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case UNT_SOLIDTRAP:
       this->render.trackBounds = 1;
       ShowModelImpl(this, this->GetTrapModelName());
       if (this->render.enabled) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SOLID_TRAP, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_SOLID_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case UNT_SWIFTTRAP:
       this->render.trackBounds = 1;
       ShowModelImpl(this, this->GetTrapModelName());
       if (this->render.enabled) {
-        g_effectMgr->Spawn(this->render.accountId, EF_SWIFT_TRAP, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_SWIFT_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case UNT_FLAMETRAP:
       this->render.trackBounds = 1;
       ShowModelImpl(this, this->GetTrapModelName());
       if (this->render.enabled) {
-        g_effectMgr->Spawn(this->render.accountId, EF_FLAME_TRAP, this->render.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(this->render.accountId, EF_FLAME_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     default: {

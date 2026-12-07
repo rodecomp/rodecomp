@@ -170,7 +170,7 @@ public:
 // FUNCTION: fn_08815
 void CSkillObjectAction_SKE_STAR_CANNON::OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source) {
   if (object) {
-    g_effectMgr->Spawn(object->render.accountId, EF_SKE_STAR_CANNON, object->render.position, 0, argument, 0, 0);
+    g_effectMgr->Spawn(object->render.accountId, EF_SKE_STAR_CANNON, object->placement.position, 0, argument, 0, 0);
   }
 }
 
@@ -252,7 +252,7 @@ void CSkillAction_SKE_SKY_SUN::OnSkillEffect(int level, CGameActor* source, CGam
 
   for (int index = 0; index < 6; ++index) {
     effects = g_effectMgr;
-    CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("sky_sun_small"), target->render.position, 0, -1, 0, 0);
+    CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("sky_sun_small"), target->placement.position, 0, -1, 0, 0);
     if (!effect) {
       return;
     }
@@ -261,7 +261,7 @@ void CSkillAction_SKE_SKY_SUN::OnSkillEffect(int level, CGameActor* source, CGam
     const int offsetZ = 15 - (rollZ >= 0 ? rollZ : 0);
     const int rollX = std::rand() % 30;
     const int offsetX = 15 - (rollX >= 0 ? rollX : 0);
-    effect->positionVector = vector3d{target->render.position.x + offsetX, target->render.position.y + 0.0f, target->render.position.z + offsetZ};
+    effect->positionVector = vector3d{target->placement.position.x + offsetX, target->placement.position.y + 0.0f, target->placement.position.z + offsetZ};
     effect->SetDelay(index * 32);
   }
 }
@@ -475,7 +475,7 @@ void CSkillAction_SKE_SUNSET_BLAST::OnSkillEffect(int level, CGameActor* source,
 
   for (int index = 0; index < 6; ++index) {
     effects = g_effectMgr;
-    CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("sunset_blast_small"), target->render.position, 0, -1, 0, 0);
+    CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("sunset_blast_small"), target->placement.position, 0, -1, 0, 0);
     if (!effect) {
       return;
     }
@@ -484,7 +484,7 @@ void CSkillAction_SKE_SUNSET_BLAST::OnSkillEffect(int level, CGameActor* source,
     const int offsetZ = 15 - (rollZ >= 0 ? rollZ : 0);
     const int rollX = std::rand() % 30;
     const int offsetX = 15 - (rollX >= 0 ? rollX : 0);
-    effect->positionVector = vector3d{target->render.position.x + offsetX, target->render.position.y + 0.0f, target->render.position.z + offsetZ};
+    effect->positionVector = vector3d{target->placement.position.x + offsetX, target->placement.position.y + 0.0f, target->placement.position.z + offsetZ};
     effect->SetDelay(index * 32);
   }
 }
@@ -652,7 +652,7 @@ void CSkillAction_SKE_TWINKLING_GALAXY::OnSkillCast(int level, CGameActor* sourc
 // FUNCTION: fn_08865
 void CSkillObjectAction_SKE_TWINKLING_GALAXY::OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source) {
   if (object) {
-    g_effectMgr->Spawn(object->render.accountId, EF_SKE_TWINKLING_GALAXY_STAR, object->render.position, 0, argument, 0, 0);
+    g_effectMgr->Spawn(object->render.accountId, EF_SKE_TWINKLING_GALAXY_STAR, object->placement.position, 0, argument, 0, 0);
   }
 }
 

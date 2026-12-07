@@ -47,7 +47,7 @@ namespace {
   // INLINED
   __forceinline void FollowMaster(CEffectPrim& particle) {
     const CRagEffect* master = particle.state.master;
-    particle.render.position = master->render.position;
+    particle.placement.position = master->placement.position;
   }
 
   // INLINED

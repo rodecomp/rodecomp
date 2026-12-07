@@ -277,7 +277,7 @@ void CSpriteParticle::Draw(char mode) {
           offsetY += p[1];
         }
         if (this->applyActorLift != 0) {
-          offsetY -= static_cast<float>(static_cast<double>(renderObject->render.hoverOffset));
+          offsetY -= static_cast<float>(static_cast<double>(renderObject->hover.offset));
         }
       }
       offsetX *= scaleDistance;

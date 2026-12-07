@@ -119,7 +119,7 @@ void CBezierArcThrowEffect::OnProcess() {
     return;
   }
 
-  const vector3d actorPos = actor->render.position;
+  const vector3d actorPos = actor->placement.position;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
   vector3d actorView = TransformToView(view, actorPos);
   float targetViewX = this->m_target.y * view.values[3];

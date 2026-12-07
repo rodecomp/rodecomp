@@ -196,7 +196,7 @@ bool UIWindowMgr::HasTitleAtActorCell(std::uint32_t aid) {
     int actorColumn = 0;
     int actorRow = 0;
     C3dAttr*& terrain = g_modeMgr.GetGameMode()->scene->terrain;
-    terrain->SpatialCell(actor->render.position.x, actor->render.position.z, actorColumn, actorRow);
+    terrain->SpatialCell(actor->placement.position.x, actor->placement.position.z, actorColumn, actorRow);
     for (UIWindow*& window : this->rendered) {
       if (typeid(*window) == typeid(UIMerchantShopTitle)) {
         CRenderObject* owner = g_session.FindGameActor(static_cast<UIMerchantShopTitle*>(window)->ownerAid);
@@ -204,7 +204,7 @@ bool UIWindowMgr::HasTitleAtActorCell(std::uint32_t aid) {
           return true;
         }
 
-        terrain->SpatialCell(owner->render.position.x, owner->render.position.z, titleColumn, titleRow);
+        terrain->SpatialCell(owner->placement.position.x, owner->placement.position.z, titleColumn, titleRow);
         if (actorColumn == titleColumn && actorRow == titleRow) {
           return true;
         }
@@ -224,7 +224,7 @@ bool UIWindowMgr::HasTitleAtActorCell(std::uint32_t aid) {
           return true;
         }
 
-        terrain->SpatialCell(owner->render.position.x, owner->render.position.z, titleColumn, titleRow);
+        terrain->SpatialCell(owner->placement.position.x, owner->placement.position.z, titleColumn, titleRow);
         if (actorColumn == titleColumn && actorRow == titleRow) {
           return true;
         }

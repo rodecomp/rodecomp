@@ -45,8 +45,8 @@ float CRenderObject::Heading(float x, float z, float targetX, float targetZ) {
 // OFFSET: 0x00CA9610
 // FUNCTION: fn_21008
 void CRenderObject::Face(float x, float z) {
-  const float deltaX = x - this->render.position.x;
-  const float deltaZ = z - this->render.position.z;
+  const float deltaX = x - this->placement.position.x;
+  const float deltaZ = z - this->placement.position.z;
   if (0.0f != deltaX || 0.0f != deltaZ) {
     float angle = (static_cast<float>(std::atan2(static_cast<double>(deltaX), static_cast<double>(-deltaZ))) / 3.141592f) * 180.0f;
     this->render.angle = angle;
@@ -64,17 +64,17 @@ void CRenderObject::Face(float x, float z) {
 // OFFSET: 0x00CA96C0
 // FUNCTION: fn_21009
 float CRenderObject::CalcDist(float x, float z) const {
-  const float deltaX = x - this->render.position.x;
-  const float deltaZ = z - this->render.position.z;
+  const float deltaX = x - this->placement.position.x;
+  const float deltaZ = z - this->placement.position.z;
   return SquareRoot(deltaZ * deltaZ + deltaX * deltaX);
 }
 
 // OFFSET: 0x00CA9700
 // FUNCTION: fn_21010
 float CRenderObject::CalcDist(float x, float y, float z) const {
-  const float deltaX = x - this->render.position.x;
-  const float deltaZ = z - this->render.position.z;
-  const float deltaY = y - this->render.position.y;
+  const float deltaX = x - this->placement.position.x;
+  const float deltaZ = z - this->placement.position.z;
+  const float deltaY = y - this->placement.position.y;
   const float horizontal = SquareRoot(deltaZ * deltaZ + deltaX * deltaX);
   return SquareRoot(horizontal * horizontal + deltaY * deltaY);
 }
@@ -189,7 +189,7 @@ bool CRenderObject::PrepareSprite(
   float lightGreen = 1.0f;
   float lightBlue = 1.0f;
   if (this->render.useGroundLighting == 1 && g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF)) {
-    GroundLightAt(this->render.position, lightRed, lightGreen, lightBlue);
+    GroundLightAt(this->placement.position, lightRed, lightGreen, lightBlue);
   }
 
   const float alpha = static_cast<float>(this->render.colorChannels.alpha);
@@ -231,14 +231,14 @@ bool CRenderObject::GetTargetPos(std::uint32_t targetAid, vector3d& targetPos) c
   bool found = true;
 
   if (targetAid == g_session.m_aid) {
-    const vector3d& playerPos = mode->scene->player->render.position;
+    const vector3d& playerPos = mode->scene->player->placement.position;
     targetPos = playerPos;
   } else if (const CRenderObject* actor = mode->scene->GetGameActorByAID(targetAid)) {
-    targetPos = actor->render.position;
+    targetPos = actor->placement.position;
   } else {
     found = false;
-    const vector3d& playerPos = mode->scene->player->render.position;
-    const vector3d& position = this->render.position;
+    const vector3d& playerPos = mode->scene->player->placement.position;
+    const vector3d& position = this->placement.position;
     const vector3d delta = {playerPos.x - position.x, playerPos.y - position.y, playerPos.z - position.z};
     targetPos = vector3d{position.x - delta.x, position.y - delta.y, position.z - delta.z};
   }
