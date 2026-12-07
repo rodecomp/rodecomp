@@ -529,8 +529,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     this->AddChild(button);
     this->questButtons.insert(std::make_pair(id, button));
     this->questMarks.insert({id, std::pair<int, int>{argument3, argument4}});
-    this->Invalidate();
-    return 0;
+    break;
   }
 
   case UM_MINIMAP_CLEAR_QUEST_MARKS:
