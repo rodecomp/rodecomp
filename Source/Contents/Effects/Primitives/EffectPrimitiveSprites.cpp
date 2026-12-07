@@ -9,6 +9,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/World/World.h"
+#include "Render/Projection/RenderProjection.h"
 #include "Render/Projection/RendererViewport.h"
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"
@@ -204,8 +205,8 @@ static __declspec(safebuffers) __forceinline void DrawTrailSpriteGlowQuad(
   quad.left = base.x + (left - border);
   quad.right = base.x + (right + border);
   quad.color = color;
-  quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + depthBias;
-  quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + depthBias;
+  quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + depthBias;
+  quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + depthBias;
   quad.angle = angle;
   prim.DrawQuad(quad, palette, blend, 0.0f, 0.0f, 0);
 }
