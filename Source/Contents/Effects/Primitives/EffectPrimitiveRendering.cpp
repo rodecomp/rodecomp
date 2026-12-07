@@ -123,9 +123,9 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
   vert[3].Set(0.0f, height, -width);
 
   if ((this->state.pattern & 0x80u) != 0) {
-    top = top + top;
     vert[2].y = 0.0f;
     vert[3].y = 0.0f;
+    top = top + top;
   }
   vert[0].y = top;
   vert[1].y = top;
