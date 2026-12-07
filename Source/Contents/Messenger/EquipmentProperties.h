@@ -139,6 +139,7 @@ namespace EquipmentProperties {
     // INLINED
     CEquipmentAttachable(const int& id, int index, CEquipment* owner) : CEquipment(id), m_slotIndex(index), m_owner(owner) {
     }
+    ~CEquipmentAttachable() override {}
 
     void Load(bool force) override;
     int GetType() override;
