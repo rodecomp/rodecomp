@@ -46,18 +46,6 @@ __declspec(noinline) const char* EncryptedName<6, 0xE33F2FF779878559ULL>::Text()
   return reinterpret_cast<const char*>(this->m_text);
 }
 
-// OFFSET: 0x00A5A010
-// FUNCTION: fn_16372
-template <>
-inline const char* EncryptedName<6, 0xC70319B5EB61598FULL>::Text() {
-  if (this->m_encrypted) {
-    utility::XorBytes(this->m_text, 6, 0xC70319B5EB61598FULL);
-    this->m_encrypted = false;
-  }
-
-  return reinterpret_cast<const char*>(this->m_text);
-}
-
 // OFFSET: 0x00A5A040
 // FUNCTION: fn_16373
 template <>
