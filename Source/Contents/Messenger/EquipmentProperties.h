@@ -37,6 +37,7 @@ namespace EquipmentProperties {
   class CEquipmentProperties1Dim : public CEquipmentProperties {
   public:
     explicit CEquipmentProperties1Dim(EquipmentPropertyDefinition* definition);
+    ~CEquipmentProperties1Dim() override {}
     CEquipmentProperties* Accumulate(CEquipmentProperties* other) override;
     CEquipmentProperties* Clone() override;
     std::string Describe(bool detailed, bool negative) override;
