@@ -721,7 +721,7 @@ std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineC
     bytes += length;
     if (bytes > offset) {
       const int prefixLength = length - bytes + offset;
-      const std::string stripped = StripColorTokens(std::string_view(text[index].c_str(), prefixLength));
+      const std::string stripped = StripColorTokens(TextSpan{text[index].c_str(), static_cast<std::size_t>(prefixLength)});
       position.first = index;
       position.second = this->TextWidth(stripped.substr(0, prefixLength).c_str(), 0, 0, 12, 0, 0) + 2;
       break;

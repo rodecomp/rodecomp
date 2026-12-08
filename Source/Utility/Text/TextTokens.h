@@ -11,6 +11,11 @@ extern unsigned char g_inlineCharset;
 __declspec(noinline) bool IsPipeColorToken(const char* text);
 __declspec(noinline) bool IsHexColorToken(const char* text, const char* end);
 int ParseItemIdTag(const char* text, const char* end, int& length, int& itemId);
-std::string __stdcall StripColorTokens(std::string_view text);
+struct TextSpan {
+  const char* data;
+  std::size_t size;
+};
+
+std::string __stdcall StripColorTokens(TextSpan text);
 
 #endif

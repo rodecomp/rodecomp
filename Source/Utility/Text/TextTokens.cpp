@@ -42,16 +42,15 @@ bool IsHexColorToken(const char* text, const char* end) {
 
 // OFFSET: 0x009BA740
 // FUNCTION: fn_13883
-std::string __stdcall StripColorTokens(std::string_view text) {
-  const char* current = text.data();
-  const std::size_t length = text.size();
+std::string __stdcall StripColorTokens(TextSpan text) {
+  const char* current = text.data;
   std::string result;
-  result.reserve(length);
+  result.reserve(text.size);
   if (current == nullptr) {
     return result;
   }
 
-  const char* end = current + length;
+  const char* end = current + text.size;
   while (current < end) {
     if (IsHexColorToken(current, end)) {
       current += 7;
