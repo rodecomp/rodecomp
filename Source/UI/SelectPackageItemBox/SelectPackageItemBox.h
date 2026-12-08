@@ -20,6 +20,14 @@ public:
   CTabInfoData(int packageId, int tabIndex, const std::string& name) : packageId(packageId), tabIndex(tabIndex), name(name) {
   }
 
+  // OFFSET: 0x00A6F6B0
+  // FUNCTION: fn_48625
+  ~CTabInfoData() = default;
+  CTabInfoData(const CTabInfoData&) = default;
+  CTabInfoData(CTabInfoData&&) = default;
+  CTabInfoData& operator=(const CTabInfoData&) = default;
+  CTabInfoData& operator=(CTabInfoData&&) = default;
+
   /* 0000 */ int packageId;
   /* 0004 */ int tabIndex;
   /* 0008 */ std::string name;
