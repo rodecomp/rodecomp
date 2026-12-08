@@ -28,6 +28,11 @@ float g_effectHoverAlphaScale = -100.0f;
 // GLOBAL: gl_26164
 float g_standingPanelHalfWidthNegative = -0.47f;
 
+// INLINED
+static vector3d Sum(const vector3d& left, const vector3d& right) {
+  return vector3d{left.x + right.x, left.y + right.y, left.z + right.z};
+}
+
 // OFFSET: 0x00BF4630
 // FUNCTION: fn_19995
 void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
@@ -261,31 +266,15 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec4.z = slot.distance * g_sinTable[315];
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-    const float x1 = vec1.x;
-    const float y1 = vec1.y;
-    const float z1 = vec1.z;
-    const float x2 = vec2.x;
-    const float y2 = vec2.y;
-    const float z2 = vec2.z;
-    const float x3 = vec3.x;
-    const float y3 = vec3.y;
-    const float z3 = vec3.z;
-    const float x4 = vec4.x;
-    const float y4 = vec4.y;
-    const float z4 = vec4.z;
+    const vector3d corner1{vec1.x, vec1.y, vec1.z};
+    const vector3d corner2{vec2.x, vec2.y, vec2.z};
+    const vector3d corner3{vec3.x, vec3.y, vec3.z};
+    const vector3d corner4{vec4.x, vec4.y, vec4.z};
 
-    vec1.x = slot.vecBPre.x + x1;
-    vec1.y = slot.vecBPre.y + y1;
-    vec1.z = slot.vecBPre.z + z1;
-    vec2.x = slot.vecBPre.x + x2;
-    vec2.y = slot.vecBPre.y + y2;
-    vec2.z = slot.vecBPre.z + z2;
-    vec3.x = slot.vecBPre.x + x3;
-    vec3.y = slot.vecBPre.y + y3;
-    vec3.z = slot.vecBPre.z + z3;
-    vec4.x = slot.vecBPre.x + x4;
-    vec4.y = slot.vecBPre.y + y4;
-    vec4.z = slot.vecBPre.z + z4;
+    vec1 = Sum(slot.vecBPre, corner1);
+    vec2 = Sum(slot.vecBPre, corner2);
+    vec3 = Sum(slot.vecBPre, corner3);
+    vec4 = Sum(slot.vecBPre, corner4);
     int alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
       alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
@@ -293,22 +282,15 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
+    alpha = alpha >= 0 ? alpha : 0;
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
-    vec1.x = slot.vecBNow.x + x1;
-    vec1.y = slot.vecBNow.y + y1;
-    vec1.z = slot.vecBNow.z + z1;
-    vec2.x = slot.vecBNow.x + x2;
-    vec2.y = slot.vecBNow.y + y2;
-    vec2.z = slot.vecBNow.z + z2;
-    vec3.x = slot.vecBNow.x + x3;
-    vec3.y = slot.vecBNow.y + y3;
-    vec3.z = slot.vecBNow.z + z3;
-    vec4.x = slot.vecBNow.x + x4;
-    vec4.y = slot.vecBNow.y + y4;
-    vec4.z = slot.vecBNow.z + z4;
+    vec1 = Sum(slot.vecBNow, corner1);
+    vec2 = Sum(slot.vecBNow, corner2);
+    vec3 = Sum(slot.vecBNow, corner3);
+    vec4 = Sum(slot.vecBNow, corner4);
     alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
       alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
@@ -316,22 +298,15 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
+    alpha = alpha >= 0 ? alpha : 0;
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
-    vec1.x = slot.vecTPre.x + x1;
-    vec1.y = slot.vecTPre.y + y1;
-    vec1.z = slot.vecTPre.z + z1;
-    vec2.x = slot.vecTPre.x + x2;
-    vec2.y = slot.vecTPre.y + y2;
-    vec2.z = slot.vecTPre.z + z2;
-    vec3.x = slot.vecTPre.x + x3;
-    vec3.y = slot.vecTPre.y + y3;
-    vec3.z = slot.vecTPre.z + z3;
-    vec4.x = slot.vecTPre.x + x4;
-    vec4.y = slot.vecTPre.y + y4;
-    vec4.z = slot.vecTPre.z + z4;
+    vec1 = Sum(slot.vecTPre, corner1);
+    vec2 = Sum(slot.vecTPre, corner2);
+    vec3 = Sum(slot.vecTPre, corner3);
+    vec4 = Sum(slot.vecTPre, corner4);
     alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
       alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
@@ -339,22 +314,15 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
+    alpha = alpha >= 0 ? alpha : 0;
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
 
-    vec1.x = slot.vecTNow.x + x1;
-    vec1.y = slot.vecTNow.y + y1;
-    vec1.z = slot.vecTNow.z + z1;
-    vec2.x = slot.vecTNow.x + x2;
-    vec2.y = slot.vecTNow.y + y2;
-    vec2.z = slot.vecTNow.z + z2;
-    vec3.x = slot.vecTNow.x + x3;
-    vec3.y = slot.vecTNow.y + y3;
-    vec3.z = slot.vecTNow.z + z3;
-    vec4.x = slot.vecTNow.x + x4;
-    vec4.y = slot.vecTNow.y + y4;
-    vec4.z = slot.vecTNow.z + z4;
+    vec1 = Sum(slot.vecTNow, corner1);
+    vec2 = Sum(slot.vecTNow, corner2);
+    vec3 = Sum(slot.vecTNow, corner3);
+    vec4 = Sum(slot.vecTNow, corner4);
     alpha = 50;
     if (vec1.y < g_effectHoverLowerY) {
       alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
@@ -362,8 +330,9 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
+    alpha = alpha >= 0 ? alpha : 0;
     if (vec1.y <= 0.0f) {
-      this->RenderTeiRect(&rpCnt, static_cast<short>(alpha < 0 ? 0 : alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
   }
 }
