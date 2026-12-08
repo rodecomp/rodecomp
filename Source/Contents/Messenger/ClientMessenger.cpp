@@ -5105,12 +5105,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& ma
   this->m_dirty = true;
   auto found = this->properties1.find(GetEquipLocationIndex(mask));
   if (this->properties1.end() != found) {
-    for (CEquipmentAttachable& attachable : found->second->GetAttachables()) {
+    CEquipmentWearable* wearable = found->second;
+    for (CEquipmentAttachable& attachable : wearable->GetAttachables()) {
       this->UnequipItem(attachable.GetId(), true);
     }
-    this->UnequipItem(found->second->GetId(), true);
-    found->second->Clear();
-    delete found->second;
+    this->UnequipItem(wearable->GetId(), true);
+    wearable->Clear();
+    delete wearable;
     this->properties1.erase(found);
   }
   if (this->notifyWindow != nullptr) {
