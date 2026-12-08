@@ -11,7 +11,7 @@
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 
-template __declspec(noinline) std::map<int, SpriteLayerResources>::~map();
+template __declspec(noinline) std::map<int, std::pair<CSprRes*, CActRes*>>::~map();
 template __declspec(noinline) std::map<std::string, int>::_Mybase::~_Tree();
 template __declspec(noinline) std::map<std::string, int>::~map();
 template __declspec(noinline) std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr();

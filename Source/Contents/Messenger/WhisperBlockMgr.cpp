@@ -95,7 +95,7 @@ void CWhisperBlockMgr::Reset() {
 }
 
 struct SpriteLayerResourcesMapDtor {
-  /* 0000 */ std::map<int, SpriteLayerResources> m_layers;
+  /* 0000 */ std::map<int, std::pair<CSprRes*, CActRes*>> m_layers;
   ~SpriteLayerResourcesMapDtor();
 };
 
