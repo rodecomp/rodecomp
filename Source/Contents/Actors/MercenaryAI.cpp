@@ -839,7 +839,7 @@ int AiTraceValue(lua_State* state) {
 
 // OFFSET: 0x00DA0D90
 // FUNCTION: fn_22351
-void AiSetTableNumber(lua_State* state, int key, int value) {
+__declspec(noinline) void AiSetTableNumber(lua_State* state, int key, int value) {
   lua_pushnumber(state, key);
   lua_pushnumber(state, value);
   lua_settable(state, -3);
