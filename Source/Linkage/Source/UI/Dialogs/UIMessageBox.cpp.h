@@ -1,5 +1,21 @@
 #pragma once
 
+#include "UI/Window/FrameTextCache.h"
+
+template <>
+// OFFSET: 0x008A47F0
+// FUNCTION: fn_11674
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const FrameTextKey, FrameTextLines>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x008A49B0
+// FUNCTION: fn_11675
+std::list<std::pair<const FrameTextKey, FrameTextLines>>::~list() noexcept {
+  this->_Tidy();
+}
+
 #include <cstddef>
 #include <string>
 #include <vector>

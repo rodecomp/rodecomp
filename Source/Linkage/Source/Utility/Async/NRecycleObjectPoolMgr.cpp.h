@@ -1,5 +1,25 @@
 #pragma once
 
+#include <string>
+#include <list>
+#include <unordered_map>
+
+class NRecycleObjectPoolInter;
+
+template <>
+// OFFSET: 0x00736C60
+// FUNCTION: fn_07633
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, NRecycleObjectPoolInter*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00736D50
+// FUNCTION: fn_07634
+std::list<std::pair<const std::string, NRecycleObjectPoolInter*>>::~list() noexcept {
+  this->_Tidy();
+}
+
 #include "Utility/Async/NRecycleObjectPoolMgr.h"
 
 template <>

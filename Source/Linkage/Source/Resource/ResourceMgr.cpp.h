@@ -1,5 +1,16 @@
 #pragma once
 
+#include <map>
+#include <vector>
+#include "Resource/ResourceMgr.h"
+
+template <>
+// OFFSET: 0x00AEDFB0
+// FUNCTION: fn_18168
+constexpr std::vector<std::map<const ResourceName*, CRes*, ResourceNameLess>>::~vector() noexcept {
+  this->_Tidy();
+}
+
 #include "Resource/ResourceMgr.h"
 #include <map>
 #include <utility>

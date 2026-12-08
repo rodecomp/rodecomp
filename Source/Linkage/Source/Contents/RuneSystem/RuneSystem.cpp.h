@@ -1,5 +1,16 @@
 #pragma once
 
+#include <vector>
+
+class RuneData;
+
+template <>
+// OFFSET: 0x00765680
+// FUNCTION: fn_08102
+constexpr std::vector<RuneData*>::~vector() noexcept {
+  this->_Tidy();
+}
+
 #include "Contents/RuneSystem/RuneSystem.h"
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Session/Session.h"

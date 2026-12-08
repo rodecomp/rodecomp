@@ -1,5 +1,47 @@
 #pragma once
 
+#include <string>
+#include <unordered_map>
+
+struct CashEmotionData;
+struct CashEmotionKeyHash;
+class CashEmotionCommand;
+
+template <>
+// OFFSET: 0x00597160
+// FUNCTION: fn_02920
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::string>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x005971F0
+// FUNCTION: fn_02921
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<int, CashEmotionData, CashEmotionKeyHash>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x005973A0
+// FUNCTION: fn_02924
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, int>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00597430
+// FUNCTION: fn_02925
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, CashEmotionCommand*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x005974C0
+// FUNCTION: fn_02926
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, std::pair<int, int>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
 #include <vector>
 #include "UI/Window/WindowId.h"
 #include "Contents/Skin/SkinMgr.h"

@@ -1,5 +1,30 @@
 #pragma once
 
+#include <string>
+#include <unordered_map>
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+
+template <>
+// OFFSET: 0x0068ABD0
+// FUNCTION: fn_05605
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, std::string>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x006A36D0
+// FUNCTION: fn_06037
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>, EquipmentProperties::CEquipmentValueHash>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x006A3880
+// FUNCTION: fn_06040
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<unsigned int, std::unordered_map<unsigned int, float>>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
 #include "Network/Packets/NoticeEnums.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"

@@ -1,5 +1,16 @@
 #pragma once
 
+#include <cstdint>
+#include <map>
+
+template <>
+// OFFSET: 0x005F94B0
+// FUNCTION: fn_04076
+std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 #include <string>
 #include "Contents/Items/ItemReformMgr.h"
 #include <map>
