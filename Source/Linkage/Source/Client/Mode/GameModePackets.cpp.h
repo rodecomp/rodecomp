@@ -177,15 +177,67 @@ extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 
 template __declspec(noinline) decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
+template <>
 // OFFSET: 0x00D01210
 // FUNCTION: fn_21524
-template __declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Emplace<const char*, std::uint32_t&>(const std::list<BroadcastBalloonLine>::_Nodeptr, const char*&&, std::uint32_t&);
+template <>
+__declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Emplace<const char*, std::uint32_t&>(const _Nodeptr _Where, const char*&& _Val0, std::uint32_t& _Val1) {
+  size_type& _Mysize = _Mypair._Myval2._Mysize;
+  if (_Mysize == max_size()) {
+    std::_Xlength_error("list too long");
+  }
+
+  std::_List_node_emplace_op2<_Alnode> _Op{_Getal(), std::forward<const char*>(_Val0), _Val1};
+  ++_Mysize;
+  return _Op._Transfer_before(_Where);
+}
 template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;
 template void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
 template bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
+template <>
 // OFFSET: 0x00D01A90
 // FUNCTION: fn_21529
-template std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Emplace_reallocate<const SkillListEntry&>(const pointer, const SkillListEntry&);
+template <>
+constexpr std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Emplace_reallocate<const SkillListEntry&>(const pointer _Whereptr, const SkillListEntry& _Val) {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, _Unfancy(_Newvec + _Whereoff), _Val);
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
 template <>
 // OFFSET: 0x00D05150
 // FUNCTION: fn_21562
