@@ -154,10 +154,9 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
     amount = (frame - static_cast<float>(first.frame)) / static_cast<float>((second.frame - first.frame));
   }
 
-  const float previous = 1.0f - amount;
   const vector3d factors{
-    first.rotation[0] * previous + second.rotation[0] * amount, first.rotation[1] * previous + second.rotation[1] * amount,
-    first.rotation[2] * previous + second.rotation[2] * amount
+    first.rotation[0] * (1.0f - amount) + second.rotation[0] * amount, first.rotation[1] * (1.0f - amount) + second.rotation[1] * amount,
+    first.rotation[2] * (1.0f - amount) + second.rotation[2] * amount
   };
   scale.SetScale(factors.x, factors.y, factors.z);
   output = scale;
