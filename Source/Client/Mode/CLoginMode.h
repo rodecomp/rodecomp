@@ -374,6 +374,7 @@ public:
   void ReceiveLoginError(const LoginErrorPacket* packet);
   void ReceiveBillingInfo(const unsigned char* packet);
   void ReceiveNotifyBan(const unsigned char* packet);
+  void ReceiveMobileOtpRequest(const unsigned char* packet);
   void SubD9E170(int);
   void ConnectZoneServer(std::uint32_t gid, std::string mapName, std::uint32_t ip, int port, std::string host);
   void ReceiveNotifyZoneServer(const NotifyZoneServerPacket* packet);

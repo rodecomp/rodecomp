@@ -2290,6 +2290,13 @@ void CLoginMode::ReceiveAcceptLogin(const AcceptLoginPacket* packet, int version
 
 void IgnoreRemovedPacket(const unsigned char* packet);
 
+// OFFSET: 0x00D8CD40
+// FUNCTION: fn_48646
+void CLoginMode::ReceiveMobileOtpRequest(const unsigned char* packet) {
+  this->authChallengeId = reinterpret_cast<const IntValuePacket*>(packet)->value;
+  this->pendingCursorType = LOGIN_STATE_MOBILE_OTP;
+}
+
 // OFFSET: 0x00D98470
 // FUNCTION: fn_22309
 void CLoginMode::PollNetworkStatus() {
@@ -2482,8 +2489,7 @@ void CLoginMode::PollNetworkStatus() {
       break;
     }
     case ID_AC_REQ_MOBILE_OTP:
-      this->authChallengeId = reinterpret_cast<const IntValuePacket*>(g_gameModePacketBuffer)->value;
-      this->pendingCursorType = LOGIN_STATE_MOBILE_OTP;
+      this->ReceiveMobileOtpRequest(g_gameModePacketBuffer);
       break;
     case ID_HC_CHARLIST_NOTIFY:
       for (int i = 1; i <= reinterpret_cast<const IntValuePacket*>(g_gameModePacketBuffer)->value; ++i) {
