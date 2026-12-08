@@ -4821,7 +4821,8 @@ CCharacterNpc::CCharacterNpc() : CNpc() {
   this->characterRender = nullptr;
 }
 
-// INLINED
+// OFFSET: 0x005A1180
+// FUNCTION: fn_48489
 CCharacterNpc::~CCharacterNpc() {
   if (this->characterRender) {
     delete this->characterRender;
