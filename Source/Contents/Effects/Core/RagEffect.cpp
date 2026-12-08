@@ -23754,6 +23754,8 @@ bool CRagEffect::OnProcess() {
           this->state.parent->SetColor(-1, 250, 250, 250);
         }
       }
+      this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
+      break;
     case EF_SLOWPOISON:
     case EF_CARTBOOST:
     case EF_SOULBURN:
