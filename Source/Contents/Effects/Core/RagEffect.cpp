@@ -3938,10 +3938,9 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     }
 
     this->scene.lastPrim->state.slots[index].height[1] = this->scene.lastPrim->state.slots[index].height[0];
+    this->scene.lastPrim->state.slots[index].height[3] = 26.6f;
     if (kind >= 10) {
       this->scene.lastPrim->state.slots[index].height[3] = 18.6f;
-    } else {
-      this->scene.lastPrim->state.slots[index].height[3] = 26.6f;
     }
     this->scene.lastPrim->state.slots[index].alphaB = 15;
     if (kind >= 20) {
@@ -15333,8 +15332,9 @@ void CRagEffect::StatusIconColumn() {
       }
 
       bool known = false;
-      for (int index = 0; index < foundCount; ++index) {
-        if (g_session.m_statusIconIds[index] == id) {
+      const int* ids = g_session.m_statusIconIds;
+      for (int index = 0; index < foundCount; ++index, ++ids) {
+        if (id == *ids) {
           known = true;
           break;
         }
