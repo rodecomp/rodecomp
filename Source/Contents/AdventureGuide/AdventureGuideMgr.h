@@ -23,6 +23,16 @@ enum AdventureGuideCategory : int {
 };
 
 struct AdventureGuideDetail {
+  AdventureGuideDetail() = default;
+  AdventureGuideDetail(const AdventureGuideDetail&) = default;
+  AdventureGuideDetail(AdventureGuideDetail&&) = default;
+  AdventureGuideDetail& operator=(const AdventureGuideDetail&) = default;
+  AdventureGuideDetail& operator=(AdventureGuideDetail&&) = default;
+
+  // OFFSET: 0x00662E90
+  // FUNCTION: fn_48493
+  ~AdventureGuideDetail() = default;
+
   /* 0000 */ int minLevel;
   /* 0004 */ int maxLevel;
   /* 0008 */ int questId;
@@ -43,6 +53,16 @@ struct AdventureGuideIntro {
 
 namespace Guide_Intro {
 struct Contents {
+  Contents() = default;
+  Contents(const Contents&) = default;
+  Contents(Contents&&) = default;
+  Contents& operator=(const Contents&) = default;
+  Contents& operator=(Contents&&) = default;
+
+  // OFFSET: 0x00662C70
+  // FUNCTION: fn_48491
+  ~Contents() = default;
+
   /* 0000 */ std::string first;
   /* 0018 */ std::string second;
 };
@@ -64,6 +84,16 @@ struct AdventureGuideIntroPage {
 };
 
 struct AdventureGuideEpisodeInfo {
+  AdventureGuideEpisodeInfo() = default;
+  AdventureGuideEpisodeInfo(const AdventureGuideEpisodeInfo&) = default;
+  AdventureGuideEpisodeInfo(AdventureGuideEpisodeInfo&&) = default;
+  AdventureGuideEpisodeInfo& operator=(const AdventureGuideEpisodeInfo&) = default;
+  AdventureGuideEpisodeInfo& operator=(AdventureGuideEpisodeInfo&&) = default;
+
+  // OFFSET: 0x00662CD0
+  // FUNCTION: fn_48492
+  ~AdventureGuideEpisodeInfo() = default;
+
   bool IsAvailable() const;
 
   /* 0000 */ int minLevel;
@@ -101,6 +131,16 @@ struct AdventureGuideContents {
 };
 
 struct AdventureGuideEntry {
+  AdventureGuideEntry() = default;
+  AdventureGuideEntry(const AdventureGuideEntry&) = default;
+  AdventureGuideEntry(AdventureGuideEntry&&) = default;
+  AdventureGuideEntry& operator=(const AdventureGuideEntry&) = default;
+  AdventureGuideEntry& operator=(AdventureGuideEntry&&) = default;
+
+  // OFFSET: 0x00662C10
+  // FUNCTION: fn_48490
+  ~AdventureGuideEntry() = default;
+
   bool IsAvailable(int itemId) const;
 
   /* 0000 */ std::uint8_t firstFlag;
