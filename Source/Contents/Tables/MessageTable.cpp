@@ -4822,7 +4822,8 @@ std::vector<std::string> CCommonObject::ReadCsvRow(CFile& file, char) {
       field.clear();
       if (value == '\r') {
         char next;
-        if (file.Peek(&next, 1) && next == '\n') {
+        const bool isLfNext = file.Peek(&next, 1) && next == '\n';
+        if (isLfNext) {
           file.Read(&value, 1);
           break;
         }
