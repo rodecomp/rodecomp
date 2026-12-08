@@ -57,6 +57,7 @@ struct ModelPositionKeysV2 : std::vector<ModelVectorKey> {
 
 struct ModelQuaternionKeys : std::vector<ModelQuaternionKey> {
   void operator=(const ModelQuaternionKeys& other);
+  void Add(int frame, float x, float y, float z, float angle);
 };
 
 struct ModelScaleKeysV2 : std::vector<ModelVectorKey> {
@@ -85,6 +86,20 @@ __declspec(safebuffers) void LegacyRotationTrack::Add(int frame, float x, float 
   angle *= 0.5f;
   const float sine = ClientSin(angle);
   ModelRotationKey key;
+  key.frame = frame;
+  key.rotation[0] = sine * x;
+  key.rotation[1] = sine * y;
+  key.rotation[2] = sine * z;
+  key.rotation[3] = ClientCos(angle);
+  this->push_back(std::move(key));
+}
+
+// OFFSET: 0x00540080
+// FUNCTION: fn_48679
+__declspec(safebuffers) void ModelQuaternionKeys::Add(int frame, float x, float y, float z, float angle) {
+  angle *= 0.5f;
+  const float sine = ClientSin(angle);
+  ModelQuaternionKey key;
   key.frame = frame;
   key.rotation[0] = sine * x;
   key.rotation[1] = sine * y;
