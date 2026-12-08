@@ -28,9 +28,11 @@ void CSession::InitJobNameTable() {
   }
 
   name = nullptr;
+  auto& names = this->m_jobNameTable;
+  auto& womanNames = this->m_jobNameTableWoman;
   for (const int id : jobs) {
     if (this->m_hotkeyScript->Call("ReqPCJobName", "d>s", id, &name) && std::strlen(name) != 0) {
-      this->m_jobNameTable[id] = name;
+      names[id] = name;
     }
 
     if (this->m_hotkeyScript->Call("ReqPCJobNameMan", "d>s", id, &name) && std::strlen(name) != 0) {
@@ -38,59 +40,59 @@ void CSession::InitJobNameTable() {
     }
 
     if (this->m_hotkeyScript->Call("ReqPCJobNameWoman", "d>s", id, &name) && std::strlen(name) != 0) {
-      this->m_jobNameTableWoman[id] = name;
+      womanNames[id] = name;
     }
   }
 
   for (int id = JT_WARPNPC; id <= JT_4_M_TELEPORTER; ++id) {
-    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &this->m_jobNameTable[id]);
+    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &names[id]);
   }
   for (int id = JT_NEW_NPC_START; id < JT_MON_BEGIN; ++id) {
-    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &this->m_jobNameTable[id]);
+    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &names[id]);
   }
   for (int id = JT_SCORPION; id < JT_MONSTER_LAST; ++id) {
-    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &this->m_jobNameTable[id]);
+    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &names[id]);
   }
   for (int id = JT_NPC_START; id < JT_NPC_NAME_END; ++id) {
-    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &this->m_jobNameTable[id]);
+    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &names[id]);
   }
   for (int id = JT_EXTENDED_JOB_NAME_START; id < JT_EXTENDED_JOB_NAME_END; ++id) {
-    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &this->m_jobNameTable[id]);
+    g_session.m_hotkeyScript->Call("ReqJobName", "d>s", id, &names[id]);
   }
 
-  this->m_jobNameTable[JT_MER_LIF + 0] = "LIF";
-  this->m_jobNameTable[JT_MER_LIF + 1] = "AMISTR";
-  this->m_jobNameTable[JT_MER_LIF + 2] = "FILIR";
-  this->m_jobNameTable[JT_MER_LIF + 3] = "VANILMIRTH";
-  this->m_jobNameTable[JT_MER_LIF + 4] = "LIF2";
-  this->m_jobNameTable[JT_MER_LIF + 5] = "AMISTR2";
-  this->m_jobNameTable[JT_MER_LIF + 6] = "FILIR2";
-  this->m_jobNameTable[JT_MER_LIF + 7] = "VANILMIRTH2";
-  this->m_jobNameTable[JT_MER_LIF + 8] = "LIF_H";
-  this->m_jobNameTable[JT_MER_LIF + 9] = "AMISTR_H";
-  this->m_jobNameTable[JT_MER_LIF + 10] = "FILIR_H";
-  this->m_jobNameTable[JT_MER_LIF + 11] = "VANILMIRTH_H";
-  this->m_jobNameTable[JT_MER_LIF + 12] = "LIF_H2";
-  this->m_jobNameTable[JT_MER_LIF + 13] = "AMISTR_H2";
-  this->m_jobNameTable[JT_MER_LIF + 14] = "FILIR_H2";
-  this->m_jobNameTable[JT_MER_LIF + 15] = "VANILMIRTH_H2";
+  names[JT_MER_LIF + 0] = "LIF";
+  names[JT_MER_LIF + 1] = "AMISTR";
+  names[JT_MER_LIF + 2] = "FILIR";
+  names[JT_MER_LIF + 3] = "VANILMIRTH";
+  names[JT_MER_LIF + 4] = "LIF2";
+  names[JT_MER_LIF + 5] = "AMISTR2";
+  names[JT_MER_LIF + 6] = "FILIR2";
+  names[JT_MER_LIF + 7] = "VANILMIRTH2";
+  names[JT_MER_LIF + 8] = "LIF_H";
+  names[JT_MER_LIF + 9] = "AMISTR_H";
+  names[JT_MER_LIF + 10] = "FILIR_H";
+  names[JT_MER_LIF + 11] = "VANILMIRTH_H";
+  names[JT_MER_LIF + 12] = "LIF_H2";
+  names[JT_MER_LIF + 13] = "AMISTR_H2";
+  names[JT_MER_LIF + 14] = "FILIR_H2";
+  names[JT_MER_LIF + 15] = "VANILMIRTH_H2";
 
-  this->m_jobNameTable[JT_MER_EIRA] = "MER_EIRA";
-  this->m_jobNameTable[JT_MER_DIETER] = "MER_DIETER";
-  this->m_jobNameTable[JT_MER_BAYERI] = "MER_BAYERI";
-  this->m_jobNameTable[JT_MER_ELEANOR] = "MER_ELEANOR";
-  this->m_jobNameTable[JT_MER_SERA] = "MER_SERA";
+  names[JT_MER_EIRA] = "MER_EIRA";
+  names[JT_MER_DIETER] = "MER_DIETER";
+  names[JT_MER_BAYERI] = "MER_BAYERI";
+  names[JT_MER_ELEANOR] = "MER_ELEANOR";
+  names[JT_MER_SERA] = "MER_SERA";
 
   for (unsigned id = JT_MER_ARCHER01; id <= JT_MER_ARCHER10; ++id) {
-    this->m_jobNameTable[id] = "여\\활용병";
+    names[id] = "여\\활용병";
   }
 
   for (unsigned id = JT_MER_LANCER01; id <= JT_MER_LANCER10; ++id) {
-    this->m_jobNameTable[id] = "남\\창용병";
+    names[id] = "남\\창용병";
   }
 
   for (unsigned id = JT_MER_SWORDMAN01; id <= JT_MER_SWORDMAN10; ++id) {
-    this->m_jobNameTable[id] = "남\\검용병";
+    names[id] = "남\\검용병";
   }
 
   this->m_sexLabels.resize(2, "F");
