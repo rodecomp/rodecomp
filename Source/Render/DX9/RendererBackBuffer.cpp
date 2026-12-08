@@ -37,6 +37,6 @@ int CRendererDX9::LockBackBuffer() {
 
 // OFFSET: 0x00568ED0
 // FUNCTION: fn_02243
-HRESULT CRendererDX9::UnlockBackBuffer() {
-  return this->device->backBuffer->UnlockRect();
+void CRendererDX9::UnlockBackBuffer() {
+  this->device->backBuffer->UnlockRect();
 }

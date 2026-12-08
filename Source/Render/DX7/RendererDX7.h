@@ -30,7 +30,7 @@ public:
   void SetFog(int enabled) override;
   bool Draw() override;
   int LockBackBuffer() override;
-  HRESULT UnlockBackBuffer() override;
+  void UnlockBackBuffer() override;
 
   void SetTextureFormat(unsigned format);
   void SetLighting(const float* direction, const float* diffuse, const float* ambient);

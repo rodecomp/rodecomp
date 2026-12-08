@@ -58,7 +58,7 @@ int CRendererDX7::LockBackBuffer() {
 
 // OFFSET: 0x0055FBB0
 // FUNCTION: fn_02122
-HRESULT CRendererDX7::UnlockBackBuffer() {
+void CRendererDX7::UnlockBackBuffer() {
   IDirectDrawSurface7* renderTarget = g_deviceOwnerDX7 ? g_deviceOwnerDX7->renderTarget : nullptr;
-  return renderTarget->Unlock(nullptr);
+  renderTarget->Unlock(nullptr);
 }

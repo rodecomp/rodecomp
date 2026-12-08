@@ -32,7 +32,7 @@ public:
   void CleanupTextures() override;
   bool SaveLogo(std::string filename) override;
   int LockBackBuffer() override;
-  HRESULT UnlockBackBuffer() override;
+  void UnlockBackBuffer() override;
 
   void SetTextureMode(int mode);
   void DrawDepthQueue(bool sort, std::vector<DepthPrimitive>& queue);

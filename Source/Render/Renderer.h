@@ -41,7 +41,7 @@ public:
   virtual void CleanupTextures() = 0;
   virtual bool SaveLogo(std::string filename) = 0;
   virtual int LockBackBuffer() = 0;
-  virtual HRESULT UnlockBackBuffer() = 0;
+  virtual void UnlockBackBuffer() = 0;
   void SetSize(int width, int height);
   void Project(const float* position, const float* matrix, RenderVertex& output) const;
   void Project(const float* position, const float* matrix, LightmappedVertex& output) const;
