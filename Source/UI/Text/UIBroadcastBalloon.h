@@ -15,6 +15,8 @@ enum BroadcastBalloonCategory : int {
 };
 
 struct BroadcastBalloonLine {
+  BroadcastBalloonLine(const std::string& text, std::uint32_t color, std::uint32_t outlineColor = 0) : text(text), color(color), outlineColor(outlineColor) {}
+
   /* 0000 */ std::string text;
   /* 0018 */ std::uint32_t color;
   /* 001C */ std::uint32_t outlineColor;
