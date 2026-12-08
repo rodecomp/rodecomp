@@ -20,6 +20,8 @@ float SquareRoot(float value);
 
 struct ModelRotationKey;
 
+struct vector3d;
+
 struct matrix {
   /* 0000 */ float values[12];
 
@@ -41,7 +43,7 @@ struct matrix {
   void MakeInverse(const matrix& source);
   void MakeRotation(const ModelRotationKey& key);
   ModelRotationKey GetRotation() const;
-  void LookAt(const float* origin, const float* target, const float* up);
+  void LookAt(const vector3d& from, const vector3d& at, const vector3d& worldUp);
 };
 
 struct RotationQuaternion {

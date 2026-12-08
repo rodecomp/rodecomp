@@ -168,7 +168,10 @@ other contributors' agents: a function merges once "same" leads
   are not automatically corrected; report evidence gaps instead of manufacturing IDs.
 - **No inline assembly, `__emit`, byte arrays of code, `#pragma code_seg`,
   `#pragma comment`, `#line`, or `__declspec(naked/allocate)`.** These are
-  rejected automatically, also when hidden behind macros.
+  rejected automatically, also when hidden behind macros. The only exception is the
+  x87 leaf helpers (`ClientSin`, `ClientCos`, `SquareRoot` in `ClientAngles.cpp`): their
+  exact `__asm` bodies are listed in `allowedAsm` (`data/decomp.json`); only a maintainer
+  adds entries.
 - Edit your region's unit and the headers it needs. Header changes affect
   everyone and get stricter review. You may also edit other units for a
   refactor (a rename, a declaration moved to a header): there, every function

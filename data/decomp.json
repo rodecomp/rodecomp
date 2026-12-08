@@ -13,6 +13,11 @@
  "toolchain": "ragnarok",
  "globalRules": true,
  "offsetAnnotations": true,
+ "allowedAsm": [
+  ["fld radians", "fcos", "fstp radians"],
+  ["fld radians", "fsin", "fstp radians"],
+  ["fld value", "fsqrt", "fstp value"]
+ ],
  "allowedPragmas": [
   "once",
   "pack",

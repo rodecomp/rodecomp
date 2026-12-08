@@ -42,7 +42,7 @@ void CView::Refresh() {
     this->frame.eye.y = height;
   }
 
-  this->frame.view.LookAt(&this->frame.eye.x, &this->camera.target.x, &this->frame.up.x);
+  this->frame.view.LookAt(this->frame.eye, this->camera.target, this->frame.up);
   this->frame.inverse.MakeInverse(this->frame.view);
   g_renderer->SetCamera(&this->frame.eye.x, &this->camera.target.x, &this->frame.up.x);
 }

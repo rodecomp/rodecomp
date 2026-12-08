@@ -42,6 +42,6 @@ matrix CView::AlternateView(float yaw) const {
   }
 
   matrix output;
-  output.LookAt(&eye.x, &this->camera.target.x, &this->frame.up.x);
+  output.LookAt(eye, this->camera.target, this->frame.up);
   return output;
 }
