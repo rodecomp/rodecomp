@@ -296,6 +296,29 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
 }
 
 // OFFSET: 0x007E4E80
+// FUNCTION: fn_48407
+void FuncDrawWNDChar::DrawLayerOverlay(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset) {
+  const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
+  if (cell.image == -1) {
+    return;
+  }
+
+  SpriteAtlasRecord record{};
+  record.u0 = 0.0f;
+  record.v0 = 0.0f;
+  const SpriteRleImage* image = resource.first->images[cell.imageType][cell.image];
+  if (cell.imageType == 0 && !g_renderer->atlas.Find(image, palette, record)) {
+    g_renderer->atlas.Insert(image, palette, record);
+  }
+
+  float scale = g_session.GetSkillFactor(this->m_job);
+  UIWindow* window = this->m_window;
+  window->AddSpriteCellOverlay(
+    this->m_x + static_cast<int>(static_cast<float>(offset.x) * scale), this->m_y + static_cast<int>(static_cast<float>(offset.y) * scale),
+    reinterpret_cast<int>(resource.second), reinterpret_cast<int>(resource.first), image, &cell, scale, static_cast<float>(cell.rotation), window->Color(),
+    palette, 1.0f
+  );
+}
 
 // OFFSET: 0x007E4FB0
 // FUNCTION: fn_09729
