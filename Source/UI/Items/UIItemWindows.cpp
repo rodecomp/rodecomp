@@ -8946,11 +8946,10 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
         over = "유저인터페이스\\inventory\\bt_itemDeal_lock_on_over.bmp";
         normal = "유저인터페이스\\inventory\\bt_itemDeal_lock_on.bmp";
       }
-      UIBitmapButton* dealLock = this->dealLockButton;
       this->dealLockButton->SetBitmap(normal, 0, 0);
-      dealLock->SetBitmap(over, 1, 0);
+      this->dealLockButton->SetBitmap(over, 1, 0);
       this->dealLockButton->SetBitmap(press, 2, 0);
-      dealLock->Invalidate();
+      this->dealLockButton->Invalidate();
       this->Invalidate();
       break;
     }
@@ -9007,8 +9006,8 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     if (a != 7) {
       break;
     }
-    int width = std::min<int>(b, 320);
-    int height = std::min<int>(c, 240);
+    int width = b <= 320 ? b : 320;
+    int height = c <= 240 ? c : 240;
     if (width < 232) {
       width = 232;
     }
@@ -9016,11 +9015,12 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
       height = 102;
     }
     const int tabHeight = this->tabs->geometry.height;
-    height = std::max<int>(height, tabHeight + 38);
+    if (height < tabHeight + 38) {
+      height = tabHeight + 38;
+    }
     const int rowsHeight = tabHeight + (height - tabHeight - 38) / 32 * 32;
     const int newWidth = (width - 280) / 32 * 32 + 280;
-    int expandedHeight = this->geometry.height;
-    if (newWidth != this->geometry.width || rowsHeight + 38 != expandedHeight) {
+    if (newWidth != this->geometry.width || rowsHeight + 38 != this->geometry.height) {
       this->Resize(newWidth, rowsHeight + 38);
       this->columns = (newWidth - 40) / 32;
       this->visibleRows = rowsHeight / 32;
@@ -9033,9 +9033,8 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
       for (int index = 0; index < 3; ++index) {
         this->titleButtons[index]->Move(positions[index], 3);
       }
-      expandedHeight = this->geometry.height;
     }
-    this->expandedHeight = expandedHeight;
+    this->expandedHeight = this->geometry.height;
     g_windowMgr.StoreSnapRectangle(this);
     this->lockDropBox->Move(79, this->geometry.height - 16);
     this->optionBox->Move(103, this->geometry.height - 17);
@@ -9056,80 +9055,79 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     const int count = g_session.GetNumInventoryItems();
     for (int i = 0; i < count; ++i) {
       ITEM_INFO item = g_session.GetInventoryItemAt(i);
-      if (item.itemIndex <= 0) {
-        continue;
-      }
-      const unsigned type = item.itemType;
-      bool include = false;
-      if (item.placeEtcTab != 0) {
-        include = this->categoryFilter == INVENTORY_ITEM_TAB_PRIVATE;
-      } else {
-        switch (this->categoryFilter) {
-        case INVENTORY_ITEM_TAB_USABLE:
-          if (type == TYPE_HEAL || type == TYPE_SCHANGE || type == TYPE_SPECIAL || type == TYPE_CASH_POINT_ITEM) {
-            switch (this->usableFilter) {
-            case INVENTORY_USABLE_FILTER_HEAL:
-              include = type == TYPE_HEAL;
-              break;
-            case INVENTORY_USABLE_FILTER_OTHER:
-              include = type == TYPE_SCHANGE || type == TYPE_SPECIAL;
-              break;
-            case INVENTORY_USABLE_FILTER_ALL:
-              include = true;
-              break;
-            default:
-              break;
+      if (item.itemIndex > 0) {
+        const unsigned type = item.itemType;
+        bool include = false;
+        if (item.placeEtcTab != 0) {
+          include = this->categoryFilter == INVENTORY_ITEM_TAB_PRIVATE;
+        } else {
+          switch (this->categoryFilter) {
+          case INVENTORY_ITEM_TAB_USABLE:
+            if (type == TYPE_HEAL || type == TYPE_SCHANGE || type == TYPE_SPECIAL || type == TYPE_CASH_POINT_ITEM) {
+              switch (this->usableFilter) {
+              case INVENTORY_USABLE_FILTER_HEAL:
+                include = type == TYPE_HEAL;
+                break;
+              case INVENTORY_USABLE_FILTER_OTHER:
+                include = type == TYPE_SCHANGE || type == TYPE_SPECIAL;
+                break;
+              case INVENTORY_USABLE_FILTER_ALL:
+                include = true;
+                break;
+              default:
+                break;
+              }
             }
-          }
-          break;
-        case INVENTORY_ITEM_TAB_EQUIPMENT:
-          switch (type) {
-          case TYPE_ARMOR:
-          case TYPE_WEAPON:
-          case TYPE_BOW:
-          case TYPE_BOTHHAND:
-          case TYPE_ARMORTM:
-          case TYPE_ARMORTB:
-          case TYPE_ARMORMB:
-          case TYPE_ARMORTMB:
-          case TYPE_GUN:
-            switch (this->equipmentFilter) {
-            case INVENTORY_EQUIPMENT_FILTER_WEAPON:
-              include = type == TYPE_WEAPON || type == TYPE_BOTHHAND || type == TYPE_BOW;
-              break;
-            case INVENTORY_EQUIPMENT_FILTER_ARMOR:
-              switch (type) {
-              case TYPE_ARMOR:
-              case TYPE_ARMORTM:
-              case TYPE_ARMORTB:
-              case TYPE_ARMORMB:
-              case TYPE_ARMORTMB:
+            break;
+          case INVENTORY_ITEM_TAB_EQUIPMENT:
+            switch (type) {
+            case TYPE_ARMOR:
+            case TYPE_WEAPON:
+            case TYPE_BOW:
+            case TYPE_BOTHHAND:
+            case TYPE_ARMORTM:
+            case TYPE_ARMORTB:
+            case TYPE_ARMORMB:
+            case TYPE_ARMORTMB:
+            case TYPE_GUN:
+              switch (this->equipmentFilter) {
+              case INVENTORY_EQUIPMENT_FILTER_WEAPON:
+                include = type == TYPE_WEAPON || type == TYPE_BOTHHAND || type == TYPE_BOW;
+                break;
+              case INVENTORY_EQUIPMENT_FILTER_ARMOR:
+                switch (type) {
+                case TYPE_ARMOR:
+                case TYPE_ARMORTM:
+                case TYPE_ARMORTB:
+                case TYPE_ARMORMB:
+                case TYPE_ARMORTMB:
+                  include = true;
+                  break;
+                default:
+                  break;
+                }
+                break;
+              case INVENTORY_EQUIPMENT_FILTER_ALL:
                 include = true;
                 break;
               default:
                 break;
               }
               break;
-            case INVENTORY_EQUIPMENT_FILTER_ALL:
-              include = true;
-              break;
             default:
               break;
             }
             break;
-          default:
+          case INVENTORY_ITEM_TAB_MISC:
+            if (type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+              include = this->miscFilter == INVENTORY_MISC_FILTER_ALL;
+            }
             break;
           }
-          break;
-        case INVENTORY_ITEM_TAB_MISC:
-          if (type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-            include = this->miscFilter == INVENTORY_MISC_FILTER_ALL;
-          }
-          break;
         }
-      }
-      if (include) {
-        this->items.push_back(item);
+        if (include) {
+          this->items.push_back(item);
+        }
       }
     }
     this->Invalidate();
