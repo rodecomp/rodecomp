@@ -140,25 +140,28 @@ std::string UIMacroReporterWnd::EllipsizeText(int maxWidth, const char* text, in
   if (maxWidth >= width) {
     return text;
   } else {
+    std::string fitted(text);
+    std::wstring wide(ATL::CA2WEX<128>(text, CP_THREAD_ACP));
 
-  std::string fitted(text);
-  std::wstring wide(ATL::CA2WEX<128>(text, CP_THREAD_ACP));
+    do {
+      if (wide.size() <= 1) {
+        fitted = std::string(ATL::CW2AEX<128>(wide.c_str(), CP_THREAD_ACP)) + "...";
+        break;
+      }
 
-  do {
-    if (wide.size() <= 1) {
+      if (wide.size() >= 2) {
+        const std::size_t size = wide.size();
+        if ((wide[size - 2] & 0x80) != 0 && (wide[size - 1] & 0x80) != 0) {
+          wide.resize(size - 2);
+        } else {
+          wide.resize(size - 1);
+        }
+      }
+
       fitted = std::string(ATL::CW2AEX<128>(wide.c_str(), CP_THREAD_ACP)) + "...";
-      break;
-    }
+    } while (maxWidth < this->TextWidth(fitted.c_str(), 0, font, height, bold, 0));
 
-    if (wide.size() >= 2) {
-      const std::size_t size = wide.size();
-      wide.resize((wide[size - 2] & 0x80) != 0 && (wide[size - 1] & 0x80) != 0 ? size - 2 : size - 1);
-    }
-
-    fitted = std::string(ATL::CW2AEX<128>(wide.c_str(), CP_THREAD_ACP)) + "...";
-  } while (maxWidth < this->TextWidth(fitted.c_str(), 0, font, height, bold, 0));
-
-  return std::string(fitted);
+    return std::string(fitted);
   }
 }
 
