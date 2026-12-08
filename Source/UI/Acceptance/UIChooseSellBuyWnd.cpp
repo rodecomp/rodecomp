@@ -1865,6 +1865,7 @@ void UIPetTamingDeceiveWnd::Paint() {
   const auto* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_slotMachineSpr));
   const int frame = this->m_tick / this->m_delay;
   const ActionFrame& current = action->Frame(this->m_state, frame);
+  const std::uint32_t* palette = sprite->palette;
   SpriteAtlasRecord record{};
 
   for (int index = 0; index < current.cellCount; ++index) {
@@ -1874,9 +1875,9 @@ void UIPetTamingDeceiveWnd::Paint() {
     }
 
     const SpriteRleImage* image = sprite->images[0][cell.image];
-    CTexture* texture = g_renderer->atlas.Find(image, sprite->palette, record);
+    CTexture* texture = g_renderer->atlas.Find(image, palette, record);
     if (!texture) {
-      texture = g_renderer->atlas.Insert(image, sprite->palette, record);
+      texture = g_renderer->atlas.Insert(image, palette, record);
     }
     this->geometry.surface->DrawSurface(
       this->geometry.width / 2 + cell.x, this->geometry.height / 2 + cell.y, texture, static_cast<int>(record.u0 * 256.0f),
