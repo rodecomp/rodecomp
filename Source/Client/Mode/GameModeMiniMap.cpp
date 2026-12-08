@@ -1,4 +1,5 @@
 #include "Client/Mode/GameModeEnums.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "UI/Items/UIIllustWnd.h"
 #include <new>
 #include "UI/Window/WindowId.h"

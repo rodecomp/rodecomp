@@ -1,4 +1,5 @@
 #include "UI/Window/WindowId.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Shop/UISerachStoreInfoWnd.h"
