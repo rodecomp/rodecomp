@@ -1,5 +1,6 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DX7/SurfaceDX7.h"
+#include "Resource/Bitmap/IJL15Runtime.h"
 
 #include <algorithm>
 #include <cstring>
@@ -144,6 +145,75 @@ void CSurfaceDX7::ReleaseDC(HDC dc) {
   if (this->m_surface) {
     this->m_surface->ReleaseDC(dc);
   }
+}
+
+// OFFSET: 0x00543420
+// FUNCTION: fn_48482
+bool CSurfaceDX7::SaveJpeg(std::string filename) {
+  const SurfaceLock lock = this->Lock();
+
+  if (!lock.success) {
+    return false;
+  }
+
+  auto* pixels = new unsigned char[this->m_width * this->m_height * 3];
+  const DeviceOwnerDX7* owner = this->m_owner;
+  const DWORD redMask = owner->redMask;
+  const DWORD greenMask = owner->greenMask;
+  const DWORD blueMask = owner->blueMask;
+  const DWORD redShift = owner->red.shift;
+  const DWORD greenShift = owner->green.shift;
+  const DWORD blueShift = owner->blue.shift;
+  const DWORD redExpansion = owner->red.expansion;
+  const DWORD greenExpansion = owner->green.expansion;
+  const DWORD blueExpansion = owner->blue.expansion;
+
+  for (int y = this->m_height - 1; y >= 0; --y) {
+    const unsigned char* source = static_cast<const unsigned char*>(lock.pixels) + lock.pitch * y;
+    unsigned char* destination = &pixels[this->m_width * y * 3];
+
+    if (lock.bitsPerPixel == 16) {
+      for (std::uint32_t x = 0; x < this->m_width; ++x) {
+        const DWORD pixel = reinterpret_cast<const std::uint16_t*>(source)[x];
+        const DWORD red = ((pixel & redMask) >> redShift) << redExpansion;
+        const DWORD green = ((pixel & greenMask) >> greenShift) << greenExpansion;
+        const DWORD blue = ((pixel & blueMask) >> blueShift) << blueExpansion;
+        destination[x * 3 + 2] = static_cast<unsigned char>(red);
+        destination[x * 3 + 0] = static_cast<unsigned char>(blue);
+        destination[x * 3 + 1] = static_cast<unsigned char>(green);
+      }
+    } else {
+      for (std::uint32_t x = 0; x < this->m_width; ++x) {
+        std::memcpy(&destination[x * 3], &source[x * 4], 3);
+      }
+    }
+  }
+
+  this->Unlock();
+  IJL15Properties properties;
+  std::memset(&properties, 0, sizeof(properties));
+
+  if (ijlInit(&properties) != 0) {
+    return false;
+  }
+
+  properties.dibWidth = this->m_width;
+  properties.dibHeight = this->m_height;
+  properties.dibBytes = pixels;
+  properties.dibPadding = ((3 * this->m_width + 3) & ~3) - 3 * this->m_width;
+  properties.dibChannels = 3;
+  properties.dibColor = 2;
+  properties.jpegFile = filename.c_str();
+  properties.jpegWidth = this->m_width;
+  properties.jpegHeight = this->m_height;
+
+  if (ijlWrite(&properties, 8) != 0) {
+    delete[] pixels;
+    return false;
+  }
+
+  delete[] pixels;
+  return true;
 }
 
 // OFFSET: 0x00543730

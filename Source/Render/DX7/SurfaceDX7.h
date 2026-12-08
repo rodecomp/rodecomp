@@ -4,6 +4,7 @@
 #include "Render/Textures/Surface.h"
 
 #include <ddraw.h>
+#include <string>
 
 class DeviceOwnerDX7;
 
@@ -26,6 +27,7 @@ public:
   void Fill(const RECT* rectangle, std::uint32_t color) override;
   void Draw(int x, int y, int width, int height, std::uint32_t color) override;
   void Stretch(int x, int y, int width, int height) override;
+  bool SaveJpeg(std::string filename);
 
 protected:
   /* 0004 */ DeviceOwnerDX7* m_owner;
