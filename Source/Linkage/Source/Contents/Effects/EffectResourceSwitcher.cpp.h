@@ -22,6 +22,8 @@
 #include <map>
 #include <new>
 #include <vector>
+#include "Render/Primitives/RenderQueues.h"
+#include "Contents/Effects/Core/EffectTypes.h"
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
@@ -136,4 +138,15 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   }
 
   return _Result;
+}
+
+template <>
+// OFFSET: 0x0060E880
+// FUNCTION: fn_04300
+constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Buy_nonzero(const size_type _Newcapacity) {
+  if (_Newcapacity > max_size()) {
+    _Xlength();
+  }
+
+  _Buy_raw(_Newcapacity);
 }

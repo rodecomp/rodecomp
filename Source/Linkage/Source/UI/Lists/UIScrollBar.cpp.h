@@ -56,6 +56,16 @@
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "Resource/MSGSTRINGID.h"
 #include <map>
+#include "UI/Lists/ScrollBarState.h"
+#include "UI/Text/UITextViewer.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemLink.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Contents/Tables/TipBoxTitles.h"
+#include "UI/Navigation/NavigationLink.h"
+#include <mbstring.h>
+#include <vector>
 
 template __declspec(noinline) std::string std::operator+(const char* const, const std::string&);
 template std::_List_node<UITreeNode*, void*>* std::list<UITreeNode*>::_Emplace<UITreeNode* const&>(std::_List_node<UITreeNode*, void*>* const, UITreeNode* const&);
@@ -219,4 +229,56 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,ExtendedListLine>>>::
 
   _Head->_Parent->_Color = _Black;
   return _Newnode;
+}
+
+template <>
+// OFFSET: 0x00748090
+// FUNCTION: fn_07824
+constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::resize(const size_type _Newsize) {
+  _Resize(_Newsize, std::_Value_init_tag{});
+}
+
+template <>
+template <>
+// OFFSET: 0x0086B7B0
+// FUNCTION: fn_11007
+constexpr auto std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *> >::_Emplace_reallocate<UINaviLinkButton * const &>(const pointer _Whereptr, UINaviLinkButton * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UINaviLinkButton * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
 }

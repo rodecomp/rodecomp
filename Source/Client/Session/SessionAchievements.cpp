@@ -27,6 +27,36 @@ bool JobTitleLess::operator()(int left, int right) const {
   return leftTitle < rightTitle;
 }
 
+// OFFSET: 0x00E05C10
+// FUNCTION: fn_23726
+template <>
+constexpr void std::_Sort_unchecked<int *, JobTitleLess>(int * _First, int * _Last, std::_Iter_diff_t<int *> _Ideal, JobTitleLess _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
+  }
+}
+
 // OFFSET: 0x00E064C0
 // FUNCTION: fn_23736
 int CSession::AddAchievementJobTitle(int id) {

@@ -66,6 +66,29 @@
 #include "Resource/MSGSTRINGID.h"
 #include <format>
 #include "Contents/Skin/SkinMgr.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Lists/ScrollBarState.h"
+#include "UI/Login/UIDescriptRace.h"
+#include "UI/Window/InputFocus.h"
+#include "UI/Buttons/UINaviLinkButton.h"
+#include "UI/Edit/UIItemTagCtrl.h"
+#include "UI/Rodex/UIRodexComposeWnd.h"
+#include "UI/Dialogs/UINpcEditDialogWnd.h"
+#include "UI/Dialogs/UITipboxWnd.h"
+#include "UI/Lists/UIComboBoxDefWnd.h"
+#include "Client/Mode/CLoginMode.h"
+#include <fmt/core.h>
+#include "Network/TextEncoding.h"
+#include "UI/Gauges/UIPcGage.h"
+#include "Contents/Items/ItemInfo.h"
+#include "UI/Text/UITextViewer.h"
+#include "UI/Dialogs/UIRPImageWnd.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Tables/TipOfTheDay.h"
+#include "UI/Text/TextWrapping.h"
+#include "Utility/Timestamp.h"
+#include <vector>
 
 extern template std::_List_node<UIWindow*, void*>* std::list<UIWindow*>::_Emplace<UIWindow* const&>(std::_List_node<UIWindow*, void*>* const, UIWindow* const&);
 using IntIntTree = std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<const int, int>>, false>>;
@@ -87,3 +110,48 @@ template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<c
 IdListLineTree::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ExtendedListLine>, void*>*>
 ExtendedListLineTree::_Find_lower_bound<int>(const int&) const;
+
+template <>
+template <>
+// OFFSET: 0x0086B2B0
+// FUNCTION: fn_11004
+constexpr auto std::vector<UIBmpRadioBtnText,std::allocator<UIBmpRadioBtnText> >::_Emplace_reallocate<UIBmpRadioBtnText const &>(const pointer _Whereptr, UIBmpRadioBtnText const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UIBmpRadioBtnText const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}

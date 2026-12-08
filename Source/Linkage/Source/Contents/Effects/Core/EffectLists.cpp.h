@@ -69,6 +69,28 @@
 #include "Contents/Effects/Core/EffectAllocator.h"
 
 #include <list>
+#include "Client/Mode/ModeMessage.h"
+#include "Contents/Effects/Core/EffectTypes.h"
+#include "Utility/Cipher/LocalEncryptedName.h"
+#include "Utility/Cipher/CryptName.h"
+#include "Utility/Cipher/Obfuscate.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Session/Session.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Actors/GameActor.h"
+#include "Contents/Actors/RenderObject.h"
+#include "Contents/Camera/Camera.h"
+#include "Render/Renderer.h"
+#include "Utility/Cipher/XorBytes.h"
+#include "Utility/Math/AffineMatrix.h"
+#include "Contents/Effects/Particles/Particle.h"
+#include "Script/LuaScript.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <new>
+#include <string>
+#include <vector>
 
 template <>
 // OFFSET: 0x00B3BDA0
@@ -447,4 +469,49 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::vec
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,std::vector<CEffect *,std::allocator<CEffect *> > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x00B18460
+// FUNCTION: fn_18453
+constexpr auto std::vector<CEffect *,std::allocator<CEffect *> >::_Emplace_reallocate<CEffect * const &>(const pointer _Whereptr, CEffect * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<CEffect * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
 }

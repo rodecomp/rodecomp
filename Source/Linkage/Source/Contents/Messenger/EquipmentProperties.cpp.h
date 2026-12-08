@@ -71,6 +71,8 @@ extern "C" {
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include <fmt/format.h>
 #include <fmt/xchar.h>
+#include "Client/Mode/ModeDragState.h"
+#include "Contents/Messenger/EquipmentProperties.h"
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 using SessionShopTree = std::_Tree<std::_Tmap_traits<
@@ -188,4 +190,63 @@ inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits
 
     _Where = _Where->_Prev;
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x00689480
+// FUNCTION: fn_05586
+constexpr auto std::vector<EquipmentProperties::CEquipmentAttachable,std::allocator<EquipmentProperties::CEquipmentAttachable> >::_Emplace_reallocate<EquipmentProperties::CEquipmentAttachable const &>(const pointer _Whereptr, EquipmentProperties::CEquipmentAttachable const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<EquipmentProperties::CEquipmentAttachable const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x0069B480
+// FUNCTION: fn_05795
+constexpr __declspec(allocator) std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *>* std::allocator<std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x0069B4E0
+// FUNCTION: fn_05796
+constexpr __declspec(allocator) std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *>* std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }

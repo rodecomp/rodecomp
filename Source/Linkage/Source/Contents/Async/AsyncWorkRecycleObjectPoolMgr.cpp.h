@@ -40,3 +40,10 @@ std::deque<NRecycleObject *, std::allocator<NRecycleObject *>>::~deque() noexcep
   _Alproxy_ty _Proxy_allocator(this->_Getal());
   std::_Delete_plain_internal(_Proxy_allocator, std::exchange(this->_Get_data()._Myproxy, nullptr));
 }
+
+template <>
+// OFFSET: 0x0057B5F0
+// FUNCTION: fn_02587
+constexpr __declspec(allocator) std::_List_node<NRecycleObject *,void *>* std::allocator<std::_List_node<NRecycleObject *,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_List_node<NRecycleObject *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}

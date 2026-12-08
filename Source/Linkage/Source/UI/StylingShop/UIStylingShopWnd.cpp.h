@@ -25,6 +25,25 @@
 #include <mbstring.h>
 #include "Resource/MSGSTRINGID.h"
 #include <map>
+#include "UI/Buttons/ButtonState.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
+#include "Contents/Items/ItemInfo.h"
+#include "UI/Buttons/UIStaticBitmap.h"
+#include "Client/Mode/CGameMode.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/World/World.h"
+#include "UI/Text/UIStaticText.h"
+#include "UI/Login/FuncDrawWNDChar.h"
+#include "Utility/Text/GroupedInteger.h"
+#include <new>
+#include <string>
+#include <timeapi.h>
+#include "Render/Text/TextContext.h"
+#include "UI/Text/PixelTextWrapping.h"
+#include "Utility/Text/FormatString.h"
+#include <cstdio>
+#include <vector>
 
 template __declspec(noinline) std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __declspec(noinline) std::string& std::string::operator=(std::string&&) noexcept;
@@ -107,4 +126,94 @@ template <>
 inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,UIStylingshopTabParentWnd *> > > >& std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,UIStylingshopTabParentWnd *> > > >::operator++() noexcept {
   _Mybase::operator++();
   return *this;
+}
+
+template <>
+template <>
+// OFFSET: 0x008227E0
+// FUNCTION: fn_10282
+constexpr auto std::vector<UIStaticBitmap *,std::allocator<UIStaticBitmap *> >::_Emplace_reallocate<UIStaticBitmap * const &>(const pointer _Whereptr, UIStaticBitmap * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UIStaticBitmap * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x008229B0
+// FUNCTION: fn_10283
+constexpr auto std::vector<UIButton *,std::allocator<UIButton *> >::_Emplace_reallocate<UIButton * const &>(const pointer _Whereptr, UIButton * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UIButton * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
 }

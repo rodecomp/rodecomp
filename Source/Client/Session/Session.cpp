@@ -5985,6 +5985,66 @@ struct RswNameLess {
   bool operator()(const char* left, const char* right) const { return std::strcmp(left, right) < 0; }
 };
 
+// OFFSET: 0x00DC0E70
+// FUNCTION: fn_22739
+template <>
+constexpr void std::_Sort_unchecked<std::pair<char const *,char const *> *, BgmFileNameLess>(std::pair<char const *,char const *> * _First, std::pair<char const *,char const *> * _Last, std::_Iter_diff_t<std::pair<char const *,char const *> *> _Ideal, BgmFileNameLess _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
+  }
+}
+
+// OFFSET: 0x00DC0B60
+// FUNCTION: fn_22738
+template <>
+constexpr void std::_Sort_unchecked<char * *, RswNameLess>(char * * _First, char * * _Last, std::_Iter_diff_t<char * *> _Ideal, RswNameLess _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
+  }
+}
+
 // OFFSET: 0x00DF33B0
 // FUNCTION: fn_23506
 void CSession::LoadSessionTables() {

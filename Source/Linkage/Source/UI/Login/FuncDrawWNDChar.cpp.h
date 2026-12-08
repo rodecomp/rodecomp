@@ -28,3 +28,17 @@ template __forceinline std::_Tree<std::_Tmap_traits<int, std::pair<CSprRes*, CAc
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<CSprRes*, CActRes*>>>>::_Erase_head(
   std::allocator<std::_Tree_node<std::pair<const int, std::pair<CSprRes*, CActRes*>>, void*>>&
 ) noexcept;
+
+template <>
+// OFFSET: 0x007E6590
+// FUNCTION: fn_09734
+constexpr __declspec(allocator) std::_List_node<int,void *>* std::allocator<std::_List_node<int,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_List_node<int,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x007E65F0
+// FUNCTION: fn_09735
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,int>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,int>,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,int>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}

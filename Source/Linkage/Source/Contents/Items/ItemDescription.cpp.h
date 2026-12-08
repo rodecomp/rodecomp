@@ -3,6 +3,12 @@
 #include <vector>
 #include "Contents/Items/ItemDescription.h"
 #include <map>
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Client/Session/Session.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 extern template std::vector<int>::~vector();
 template __declspec(noinline) std::vector<int>::vector(const std::vector<int>&);
@@ -221,4 +227,31 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<char const *,std::alloc
   }
 
   return _Result;
+}
+
+template <>
+// OFFSET: 0x006D98E0
+// FUNCTION: fn_06615
+constexpr void std::vector<char const *,std::allocator<char const *> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+
+  _Buy_raw(_Newcapacity);
 }

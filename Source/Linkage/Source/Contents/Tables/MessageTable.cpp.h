@@ -3,6 +3,20 @@
 #include "Contents/Tables/MessageTable.h"
 #include <string>
 #include <unordered_map>
+#include "Client/Input/InputCharset.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "File/CommonObject.h"
+#include "File/File.h"
+#include "Network/TextEncoding.h"
+#include "Utility/Text/Base64.h"
+#include "Utility/Text/FormatString.h"
+#include "Utility/Text/StringUtil.h"
+#include "Utility/Text/TextTokens.h"
+#include <cstdio>
+#include <cstring>
+#include <intrin.h>
+#include <vector>
 
 // OFFSET: 0x00B000C0
 // FUNCTION: fn_18366
@@ -47,5 +61,26 @@ inline auto std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_tr
     }
 
     _Where = _Where->_Prev;
+  }
+}
+
+template <>
+// OFFSET: 0x0058C230
+// FUNCTION: fn_02770
+constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
   }
 }

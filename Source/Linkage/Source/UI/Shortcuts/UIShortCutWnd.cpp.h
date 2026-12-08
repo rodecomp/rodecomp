@@ -76,6 +76,9 @@
 #include "Network/Packets/PacketId.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include <mbstring.h>
+#include "Contents/CombatTypes.h"
+#include "Contents/Items/ItemId.h"
+#include "Client/Session/MemorialDungeonState.h"
 
 extern template std::string* std::_Move_unchecked<std::string*, std::string*>(std::string*, std::string*, std::string*);
 template char* std::allocator<char>::allocate(const std::size_t);
@@ -106,3 +109,48 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
 template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
+
+template <>
+template <>
+// OFFSET: 0x0090E960
+// FUNCTION: fn_12463
+constexpr auto std::vector<UIChatHisBox *,std::allocator<UIChatHisBox *> >::_Emplace_reallocate<UIChatHisBox * const &>(const pointer _Whereptr, UIChatHisBox * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UIChatHisBox * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}

@@ -40,6 +40,9 @@
 #include <map>
 
 #include "UI/Lists/UIListBoxEx.h"
+#include "Contents/Sprites/SpriteLayerOrder.h"
+#include "Contents/Jobs/JobId.h"
+#include <vector>
 
 template <>
 // OFFSET: 0x00872230
@@ -51,3 +54,4 @@ inline ExtendedListLine & std::map<int,ExtendedListLine,std::less<int>,std::allo
 extern template std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __declspec(noinline) std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
+

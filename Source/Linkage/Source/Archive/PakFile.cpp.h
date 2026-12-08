@@ -8,6 +8,11 @@
 #include "Archive/PakUsedBlock.h"
 
 #include <set>
+#include "Archive/PakFile.h"
+#include "Archive/PakCipher.h"
+#include <algorithm>
+#include <cstring>
+#include <zlib.h>
 
 template <>
 // OFFSET: 0x005F7150
@@ -212,4 +217,91 @@ constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry>>:
     _Mylast = nullptr;
     _Myend = nullptr;
   }
+}
+
+template <>
+// OFFSET: 0x0057C380
+// FUNCTION: fn_02602
+constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+
+  _Buy_raw(_Newcapacity);
+}
+
+template <>
+template <>
+// OFFSET: 0x005ED980
+// FUNCTION: fn_03986
+constexpr auto std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry> >::_Emplace_reallocate<myGPack::PakEntry const &>(const pointer _Whereptr, myGPack::PakEntry const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<myGPack::PakEntry const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x005F7660
+// FUNCTION: fn_04043
+constexpr auto std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry> >::erase(const_iterator _Where) noexcept(std::is_nothrow_move_assignable_v<value_type>) -> iterator {
+  const pointer _Whereptr = _Where._Ptr;
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Mylast = _My_data._Mylast;
+
+  _Orphan_range(_Whereptr, _Mylast);
+  std::_Move_unchecked(_Whereptr + 1, _Mylast, _Whereptr);
+  _Alty_traits::destroy(_Getal(), std::_Unfancy(_Mylast - 1));
+  --_Mylast;
+  return iterator(_Whereptr, std::addressof(_My_data));
 }

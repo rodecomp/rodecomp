@@ -55,6 +55,8 @@
 #include <cstdio>
 #include <cstring>
 #include <timeapi.h>
+#include "Client/Mode/ModeDragState.h"
+#include "UI/Buttons/ButtonState.h"
 
 template <>
 
@@ -133,4 +135,12 @@ void std::_List_node<MessengerMember,void *>::_Free_non_head<std::allocator<std:
     _Pnext = _Pnode->_Next;
     _Freenode(_Al, _Pnode);
   }
+}
+
+template <>
+// OFFSET: 0x0073FFA0
+// FUNCTION: fn_07725
+constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::size() const noexcept -> size_type {
+  auto& _My_data = _Mypair._Myval2;
+  return static_cast<size_type>(_My_data._Mylast - _My_data._Myfirst);
 }

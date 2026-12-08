@@ -356,3 +356,25 @@ template <>
 inline std::list<CSkillInfo,std::allocator<CSkillInfo> >::~list() noexcept {
   this->_Tidy();
 }
+
+template <>
+template <>
+// OFFSET: 0x0076F850
+// FUNCTION: fn_08250
+inline auto std::_Hash<std::_Umap_traits<int,CSkillInfo *,std::_Uhash_compare<int,SkillIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CSkillInfo *> >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,CSkillInfo *,std::_Uhash_compare<int,SkillIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CSkillInfo *> >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}

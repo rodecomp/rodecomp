@@ -14,6 +14,16 @@ constexpr std::vector<std::map<const ResourceName*, CRes*, ResourceNameLess>>::~
 #include "Resource/ResourceMgr.h"
 #include <map>
 #include <utility>
+#include "File/ResourcePath.h"
+#include "Resource/ResourceFailures.h"
+#include "Utility/Text/FormatString.h"
+#include "Utility/Text/GroupedInteger.h"
+#include "Utility/Threading/CSyncObject.h"
+#include <algorithm>
+#include <cstdio>
+#include <cstring>
+#include <windows.h>
+#include <timeapi.h>
 
 template __forceinline std::pair<std::map<const ResourceName*, CRes*, ResourceNameLess>::iterator, bool> std::map<const ResourceName*, CRes*, ResourceNameLess>::_Mybase::insert<0, 0>(std::pair<const ResourceName* const, CRes*>&&);
 template __forceinline std::pair<std::map<const ResourceName*, CRes*, ResourceNameLess>::_Mybase::_Nodeptr, bool> std::map<const ResourceName*, CRes*, ResourceNameLess>::_Mybase::_Emplace<std::pair<const ResourceName* const, CRes*>>(std::pair<const ResourceName* const, CRes*>&&);
@@ -202,4 +212,88 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<char const * const,int>>>::_Nod
 
   _Head->_Parent->_Color = _Black;
   return _Newnode;
+}
+
+template <>
+template <>
+// OFFSET: 0x00AED2C0
+// FUNCTION: fn_18156
+constexpr auto std::vector<CRes *,std::allocator<CRes *> >::_Emplace_reallocate<CRes * const &>(const pointer _Whereptr, CRes * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<CRes * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00AED740
+// FUNCTION: fn_18163
+constexpr void std::vector<std::map<ResourceName const *,CRes *,ResourceNameLess,std::allocator<std::pair<ResourceName const * const,CRes *> > >,std::allocator<std::map<ResourceName const *,CRes *,ResourceNameLess,std::allocator<std::pair<ResourceName const * const,CRes *> > > > >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00AF1870
+// FUNCTION: fn_18210
+constexpr void std::vector<CRes *,std::allocator<CRes *> >::push_back(const value_type& _Val) {
+  emplace_back(_Val);
 }

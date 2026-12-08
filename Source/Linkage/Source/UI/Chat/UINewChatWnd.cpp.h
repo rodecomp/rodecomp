@@ -35,6 +35,8 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "UI/Chat/ChatTarget.h"
+#include "UI/Text/UITextViewer.h"
 
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, std::size_t, const char* const, std::size_t) noexcept;
 template __declspec(noinline) std::string std::string::substr(std::string::size_type, std::string::size_type) const;
@@ -43,3 +45,10 @@ template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, 
 template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>& std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>::operator++() noexcept;
 template __declspec(noinline) std::string::size_type std::string::find(const char, const std::string::size_type) const noexcept;
+
+template <>
+// OFFSET: 0x00943800
+// FUNCTION: fn_12828
+constexpr void std::vector<UIChatHisBox *,std::allocator<UIChatHisBox *> >::push_back(const value_type& _Val) {
+  emplace_back(_Val);
+}

@@ -116,6 +116,9 @@ extern "C" {
 #include <new>
 #include <utility>
 #include <windows.h>
+#include "Contents/CashEmotion/CashEmotionActions.h"
+#include "UI/CashEmotion/UICashEmotionListWnd.h"
+#include "UI/CashEmotion/UICashEmotionMiniWnd.h"
 
 template <>
 // OFFSET: 0x0059F1B0
@@ -664,5 +667,143 @@ inline void std::_List_node<std::pair<std::basic_string<char,std::char_traits<ch
   for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
     _Pnext = _Pnode->_Next;
     _Freenode(_Al, _Pnode);
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x005519B0
+// FUNCTION: fn_02004
+constexpr auto std::vector<int,std::allocator<int> >::_Emplace_reallocate<int const &>(const pointer _Whereptr, int const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<int const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x0059FB70
+// FUNCTION: fn_03029
+inline void std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+template <>
+// OFFSET: 0x0059FB00
+// FUNCTION: fn_03028
+inline void std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+template <>
+// OFFSET: 0x0059FBE0
+// FUNCTION: fn_03030
+inline void std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::pair<int,int>,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> > >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::pair<int,int>,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> > >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+// OFFSET: 0x005943D0
+// FUNCTION: fn_02886
+template <>
+constexpr void std::_Sort_unchecked<int *, std::_Ref_fn<CashEmotionPackOrder>>(int * _First, int * _Last, std::_Iter_diff_t<int *> _Ideal, std::_Ref_fn<CashEmotionPackOrder> _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
   }
 }

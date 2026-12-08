@@ -172,6 +172,19 @@
 #include "UI/Skill/UISkillListWnd.h"
 #include "UI/Status/UIPetTamingDeceiveWnd.h"
 #include <new>
+#include "Client/Mode/GameModeEnums.h"
+#include "Client/Mode/GameModeResultEnums.h"
+#include "UI/Items/UINotifyItemObtainWnd.h"
+#include "Client/Mode/ModeDragState.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
+#include "Contents/Items/ItemId.h"
+#include "Utility/Math/ClientAngles.h"
+#include "Network/Packets/ActorEntryPacket.h"
+#include "Client/Session/MemorialDungeonState.h"
+#include "Contents/Items/ItemDescriptionCopy.h"
+#include "Render/Projection/RenderProjection.h"
+#include "UI/Dialogs/AccountLimitedOperation.h"
 
 extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
@@ -380,4 +393,63 @@ inline auto std::_Tree<std::_Tmap_traits<int,MiniMapEffectMarker,std::less<int>,
   }
 
   return _Result;
+}
+
+template <>
+// OFFSET: 0x00D8ADF0
+// FUNCTION: fn_22229
+constexpr void std::vector<ITEM_INFO,std::allocator<ITEM_INFO> >::_Reallocate_exactly(const size_type _Newcapacity) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+
+  _TRY_BEGIN
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Size, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00D8B090
+// FUNCTION: fn_22237
+constexpr __declspec(allocator) std::_List_node<BroadcastBalloonLine,void *>* std::allocator<std::_List_node<BroadcastBalloonLine,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_List_node<BroadcastBalloonLine,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+// OFFSET: 0x00D03230
+// FUNCTION: fn_21539
+template <>
+constexpr void std::_Sort_unchecked<GuildStorageLogEntry *, std::_Ref_fn<GuildStorageLogEntry>>(GuildStorageLogEntry * _First, GuildStorageLogEntry * _Last, std::_Iter_diff_t<GuildStorageLogEntry *> _Ideal, std::_Ref_fn<GuildStorageLogEntry> _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
+  }
 }

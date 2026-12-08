@@ -14,6 +14,28 @@
 #include <set>
 #include <vector>
 #include "Archive/GPakUpdate.h"
+#include "Archive/PakAuxiliary.h"
+#include "Archive/PakCipher.h"
+#include "Security/ThemidaMgr.h"
+#include "Utility/Cipher/AES.h"
+#include "Utility/Hash/SHA3.h"
+#include "Utility/Cipher/XorBytes.h"
+#include "Utility/Compression.h"
+#include "Utility/Hash/XxHash32.h"
+#include "Utility/Random/RandomBytes.h"
+#include "Utility/Hash/XxHash3.h"
+#include "Utility/Cipher/LocalEncryptedName.h"
+#include "Utility/Cipher/CryptName.h"
+#include "Utility/Cipher/Obfuscate.h"
+#include <atomic>
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
+#include <emmintrin.h>
+#include <intrin.h>
+#include <span>
+#include <xhash>
+#include <zlib.h>
 
 using PakDecryptCallable = bool (*)(std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>);
 using PakDecryptImpl = std::_Func_impl_no_alloc<
@@ -1295,3 +1317,40 @@ template bool DecryptSubXorAesBody<1, 28, 44, GPakEx::IDEA, false, 0x34, 0, 1024
 template bool DecryptSubXorAesBody<1, 0, 16, GPakEx::IDEA, true, 0x32, 1024, 1024>(
   std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>
 );
+
+template <>
+// OFFSET: 0x00AECD60
+// FUNCTION: fn_18143
+constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry> >::resize(const size_type _Newsize) {
+  _Resize(_Newsize, std::_Value_init_tag{});
+}
+
+// OFFSET: 0x005EEA30
+// FUNCTION: fn_03999
+template <>
+constexpr void std::_Sort_unchecked<myGPack::PakEntry *, myGPack::PakEntryNameLess>(myGPack::PakEntry * _First, myGPack::PakEntry * _Last, std::_Iter_diff_t<myGPack::PakEntry *> _Ideal, myGPack::PakEntryNameLess _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
+  }
+}

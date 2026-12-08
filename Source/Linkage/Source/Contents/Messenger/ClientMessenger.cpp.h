@@ -1362,3 +1362,262 @@ inline auto std::_Hash<std::_Umap_traits<unsigned int,std::unordered_map<unsigne
   }
 }
 
+template <>
+// OFFSET: 0x006BC5A0
+// FUNCTION: fn_06270
+inline void std::_Hash<std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+template <>
+// OFFSET: 0x006BC660
+// FUNCTION: fn_06271
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+template <>
+// OFFSET: 0x006BC720
+// FUNCTION: fn_06272
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+template <>
+// OFFSET: 0x006BC7E0
+// FUNCTION: fn_06273
+inline void std::_Hash<std::_Umap_traits<int,EquipmentProperties::CEquipmentWearable *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentProperties::CEquipmentWearable *> >,0> >::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<std::_Umap_traits<int,EquipmentProperties::CEquipmentWearable *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentProperties::CEquipmentWearable *> >,0>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+template <>
+template <>
+// OFFSET: 0x0069E6A0
+// FUNCTION: fn_05963
+inline auto std::_Hash<std::_Umap_traits<int,EquipmentPropertyDefinition *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentPropertyDefinition *> >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,EquipmentPropertyDefinition *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentPropertyDefinition *> >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069ED10
+// FUNCTION: fn_05966
+inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > > > >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069EF00
+// FUNCTION: fn_05967
+inline auto std::_Hash<std::_Umap_traits<int,EquipmentEntryB,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentEntryB> >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,EquipmentEntryB,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentEntryB> >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069F0F0
+// FUNCTION: fn_05968
+inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069F2E0
+// FUNCTION: fn_05969
+inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > > > >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069E480
+// FUNCTION: fn_05962
+inline auto std::_Hash<std::_Umap_traits<unsigned int,float,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,float> >,0> >::_Try_emplace<unsigned int const &>(unsigned int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<unsigned int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<unsigned int,float,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,float> >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069E8C0
+// FUNCTION: fn_05964
+inline auto std::_Hash<std::_Umap_traits<unsigned int,std::list<unsigned int,std::allocator<unsigned int> >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::list<unsigned int,std::allocator<unsigned int> > > >,0> >::_Try_emplace<unsigned int const &>(unsigned int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<unsigned int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<unsigned int,std::list<unsigned int,std::allocator<unsigned int> >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::list<unsigned int,std::allocator<unsigned int> > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x0069EAF0
+// FUNCTION: fn_05965
+inline auto std::_Hash<std::_Umap_traits<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > >,0> >::_Try_emplace<unsigned int const &>(unsigned int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<unsigned int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}

@@ -186,3 +186,51 @@ constexpr void std::vector<EnchantUI::CUITargetItem *,std::allocator<EnchantUI::
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+// OFFSET: 0x009F6C80
+// FUNCTION: fn_14764
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUITargetItem *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUITargetItem *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUITargetItem *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUITargetItem *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
+}
+
+// OFFSET: 0x009F6CE0
+// FUNCTION: fn_14765
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUIEnchantItem *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUIEnchantItem *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUIEnchantItem *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::CUIEnchantItem *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
+}

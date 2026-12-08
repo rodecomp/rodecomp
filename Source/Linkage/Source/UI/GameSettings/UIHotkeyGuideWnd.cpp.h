@@ -85,6 +85,26 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,HotkeyGuideLabel>>>::
 }
 
 #include <vector>
+#include "Script/LuaScript.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Window/UIEnums.h"
+#include "Client/Session/Session.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Contents/Hotkeys/HotkeyInfo.h"
+#include "Contents/Map/MapSkyMgr.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Buttons/UIBasicButton.h"
+#include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/UIBmpTextButton.h"
+#include "UI/Buttons/UIButton.h"
+#include "UI/Window/WindowManagerWindows.h"
+#include "Utility/Text/FormatString.h"
+#include "Resource/MSGSTRINGID.h"
+#include <algorithm>
 
 template <>
 // OFFSET: 0x00966880
@@ -125,4 +145,11 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,HotkeyGu
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,HotkeyGuideLabel>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+// OFFSET: 0x0096C890
+// FUNCTION: fn_13176
+constexpr void std::vector<HotkeyGuideEntry,std::allocator<HotkeyGuideEntry> >::push_back(value_type&& _Val) {
+  emplace_back(std::move(_Val));
 }

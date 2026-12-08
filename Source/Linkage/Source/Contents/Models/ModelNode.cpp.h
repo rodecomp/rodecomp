@@ -2,6 +2,10 @@
 
 #include <map>
 #include "Contents/Models/ModelNode.h"
+#include "Utility/Math/ScalarConversion.h"
+#include <cstring>
+#include <memory>
+#include <vector>
 
 template __declspec(noinline) std::_Tree_find_result<std::map<int, ModelTextureTransform>::_Mybase::_Nodeptr>
 std::map<int, ModelTextureTransform>::_Mybase::_Find_lower_bound<int>(const int&) const;
@@ -106,4 +110,97 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ModelTex
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,ModelTextureTransform>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x00AB5590
+// FUNCTION: fn_17458
+constexpr void std::vector<CTexture *,std::allocator<CTexture *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00ABC2B0
+// FUNCTION: fn_17522
+constexpr void std::vector<ModelPositionKey,std::allocator<ModelPositionKey> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+
+  _Buy_raw(_Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00ABC3C0
+// FUNCTION: fn_17523
+constexpr void std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+
+  _Buy_raw(_Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00ABCC20
+// FUNCTION: fn_17540
+constexpr void std::vector<ModelFaceState,std::allocator<ModelFaceState> >::resize(const size_type _Newsize) {
+  _Resize(_Newsize, std::_Value_init_tag{});
 }

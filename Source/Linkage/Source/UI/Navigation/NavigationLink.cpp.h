@@ -12,6 +12,58 @@ template __forceinline std::regex::~basic_regex() noexcept;
 template __forceinline std::smatch::const_reference std::smatch::operator[](std::smatch::size_type) const noexcept;
 
 #include "UI/Text/CreateLineInfo.h"
+#include <atlbase.h>
+#include <statreg.h>
+#include "UI/Window/WindowId.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Navigation/NavigationLink.h"
+#include "Utility/Text/TextTokens.h"
+#include "Client/Mode/CMode.h"
+#include <algorithm>
+#include <cctype>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <mbstring.h>
+#include <new>
+#include <windows.h>
+#include <shellapi.h>
+#include <timeapi.h>
+#include "Client/Application/ApplicationWindow.h"
+#include "Client/Input/InputCharset.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Session/Session.h"
+#include "Contents/CashEmotion/CashEmotionMgr.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemLink.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Navigation/NavigationManager.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Contents/Tables/TipBoxTitles.h"
+#include "Network/TextEncoding.h"
+#include "Render/Text/FontCache.h"
+#include "Render/Text/TextContext.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/UITextButton.h"
+#include "UI/Dialogs/UITipboxWnd.h"
+#include "UI/Text/ColoredText.h"
+#include "UI/Text/TextMarkup.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Utility/Text/StringUtil.h"
+#include "Utility/Text/TextEscapes.h"
+#include "Resource/MSGSTRINGID.h"
 
 template <>
 // OFFSET: 0x00837230
@@ -190,6 +242,103 @@ constexpr auto std::vector<LineFontState,std::allocator<LineFontState> >::_Empla
 
   _TRY_BEGIN
   _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<LineFontState>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x004F1220
+// FUNCTION: fn_00386
+constexpr std::vector<std::sub_match<std::_String_const_iterator<std::_String_val<std::_Simple_types<char> > > >,std::allocator<std::sub_match<std::_String_const_iterator<std::_String_val<std::_Simple_types<char> > > > > >::~vector() noexcept {
+  _Tidy();
+}
+
+template <>
+template <>
+// OFFSET: 0x005B7300
+// FUNCTION: fn_03412
+constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::_Emplace_reallocate<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &>(const pointer _Whereptr, std::basic_string<char,std::char_traits<char>,std::allocator<char> > const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00831EB0
+// FUNCTION: fn_10403
+constexpr auto std::vector<char,std::allocator<char> >::_Emplace_reallocate<char const &>(const pointer _Whereptr, char const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<char const &>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {

@@ -44,6 +44,11 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include "Contents/Items/ItemType.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Layout/SnapMgr.h"
+#include <vector>
 
 template <>
 // OFFSET: 0x009D7470
@@ -709,4 +714,228 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::bas
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x009BCE20
+// FUNCTION: fn_13916
+constexpr void std::vector<AdventureGuide::CUIItemInfo *,std::allocator<AdventureGuide::CUIItemInfo *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+template <>
+// OFFSET: 0x009BCFD0
+// FUNCTION: fn_13917
+constexpr void std::vector<AdventureGuide::CUIMonsterInfo *,std::allocator<AdventureGuide::CUIMonsterInfo *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+template <>
+// OFFSET: 0x009BD180
+// FUNCTION: fn_13918
+constexpr void std::vector<AdventureGuide::CUIQuestInfo *,std::allocator<AdventureGuide::CUIQuestInfo *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+template <>
+// OFFSET: 0x009BD330
+// FUNCTION: fn_13919
+constexpr void std::vector<AdventureGuide::CUITabInfo *,std::allocator<AdventureGuide::CUITabInfo *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+// OFFSET: 0x009BD650
+// FUNCTION: fn_13935
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIItemInfo *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIItemInfo *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIItemInfo *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIItemInfo *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
+}
+
+// OFFSET: 0x009BD6B0
+// FUNCTION: fn_13936
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIMonsterInfo *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIMonsterInfo *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIMonsterInfo *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIMonsterInfo *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
+}
+
+// OFFSET: 0x009BD710
+// FUNCTION: fn_13937
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIQuestInfo *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIQuestInfo *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIQuestInfo *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUIQuestInfo *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
+}
+
+// OFFSET: 0x009BD770
+// FUNCTION: fn_13938
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUITabInfo *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUITabInfo *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUITabInfo *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGuide::CUITabInfo *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
 }

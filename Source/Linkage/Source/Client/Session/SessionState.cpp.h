@@ -37,6 +37,9 @@ extern "C" {
 #include <map>
 #include <string>
 #include <vector>
+#include "Contents/CombatTypes.h"
+#include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Skills/SkillId.h"
 
 using PendingActorNameTree = std::_Tree<std::_Tset_traits<
   std::uint32_t, std::less<std::uint32_t>, std::allocator<std::uint32_t>, false>>;
@@ -112,4 +115,11 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,long>>>::_Nodeptr std
 
   _Head->_Parent->_Color = _Black;
   return _Newnode;
+}
+
+template <>
+// OFFSET: 0x00E4A0B0
+// FUNCTION: fn_24248
+constexpr void std::vector<std::map<int,long,std::less<int>,std::allocator<std::pair<int const ,long> > >,std::allocator<std::map<int,long,std::less<int>,std::allocator<std::pair<int const ,long> > > > >::resize(const size_type _Newsize) {
+  _Resize(_Newsize, std::_Value_init_tag{});
 }

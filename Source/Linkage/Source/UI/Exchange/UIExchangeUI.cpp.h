@@ -40,6 +40,8 @@
 #include <functional>
 #include <string>
 #include <windows.h>
+#include "UI/Edit/ItemDropCountMode.h"
+#include <vector>
 
 template <>
 // OFFSET: 0x00A0FD30
@@ -99,4 +101,60 @@ inline void std::_List_node<ExchangeUI::CItemData,void *>::_Free_non_head<std::a
     _Pnext = _Pnode->_Next;
     _Freenode(_Al, _Pnode);
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x00A0F5E0
+// FUNCTION: fn_15175
+constexpr void std::vector<ExchangeUI::CUIItem *,std::allocator<ExchangeUI::CUIItem *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+// OFFSET: 0x00A0F7E0
+// FUNCTION: fn_15179
+template <>
+constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ExchangeUI::CUIItem *>>> std::rotate(std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ExchangeUI::CUIItem *>>> _First, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ExchangeUI::CUIItem *>>> _Mid, std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ExchangeUI::CUIItem *>>> _Last) {
+  _Adl_verify_range(_First, _Mid);
+  _Adl_verify_range(_Mid, _Last);
+  auto _UFirst = _Get_unwrapped(_First);
+  auto _UMid = _Get_unwrapped(_Mid);
+  const auto _ULast = _Get_unwrapped(_Last);
+  if (_UFirst == _UMid) {
+    return _Last;
+  }
+
+  if (_UMid == _ULast) {
+    return _First;
+  }
+
+  std::reverse(_UFirst, _UMid);
+  std::reverse(_UMid, _ULast);
+  std::reverse(_UFirst, _ULast);
+  _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
+  return _First;
 }

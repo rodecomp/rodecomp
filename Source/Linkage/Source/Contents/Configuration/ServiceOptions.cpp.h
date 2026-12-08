@@ -65,6 +65,8 @@ extern "C" {
 #include <vector>
 #include <windows.h>
 #include <timeapi.h>
+#include "Client/Mode/GameModeEnums.h"
+#include "Contents/Effects/Core/EffectTypes.h"
 
 template <>
 // OFFSET: 0x006C2F90
@@ -74,6 +76,8 @@ constexpr auto std::vector<GameSettingsOption,std::allocator<GameSettingsOption>
 }
 
 template CGameSettingsMgr* Singleton<CGameSettingsMgr>::GetInstance();
+template __forceinline void std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>>&, std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>*) noexcept;
+template __forceinline void std::_List_node<std::pair<const int, std::function<void()>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::function<void()>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::function<void()>>, void*>>&, std::_List_node<std::pair<const int, std::function<void()>>, void*>*) noexcept;
 template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>*> std::_Hash<std::_Umap_traits<int, std::function<void(int, bool, bool, int, int)>, std::_Uhash_compare<int, std::hash<int>, std::equal_to<int>>, std::allocator<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
 template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, std::function<void()>>, void*>*> std::_Hash<std::_Umap_traits<int, std::function<void()>, std::_Uhash_compare<int, std::hash<int>, std::equal_to<int>>, std::allocator<std::pair<const int, std::function<void()>>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
 template __forceinline bool std::operator==(const std::string&, const char* const);
@@ -198,4 +202,87 @@ template <>
 std::function<void()>& std::function<void()>::operator=<void (&)(), 0>(void (&_Func)()) {
   function(std::forward<void (&)()>(_Func)).swap(*this);
   return *this;
+}
+
+template <>
+template <>
+// OFFSET: 0x006BF910
+// FUNCTION: fn_06296
+constexpr void std::vector<GameSettingsOption,std::allocator<GameSettingsOption> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+template <>
+// OFFSET: 0x006C3800
+// FUNCTION: fn_06344
+inline auto std::_Hash<std::_Umap_traits<int,std::function<void __cdecl(void)>,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::function<void __cdecl(void)> > >,0> >::_Try_emplace<int>(int&& _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,std::function<void __cdecl(void)>,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::function<void __cdecl(void)> > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x006BFB10
+// FUNCTION: fn_06297
+inline auto std::_Hash<std::_Umap_traits<int,bool,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,bool> >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,bool,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,bool> >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+// OFFSET: 0x006C3B00
+// FUNCTION: fn_06347
+template <>
+std::string std::format<const char*, const char*, int&, int&>(const std::_Fmt_string<const char*, const char*, int&, int&> _Fmt, const char*&& _Arg0, const char*&& _Arg1, int& _Arg2, int& _Arg3) {
+  return std::vformat(_Fmt._Str, std::make_format_args(_Arg0, _Arg1, _Arg2, _Arg3));
 }

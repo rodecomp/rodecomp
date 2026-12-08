@@ -27,6 +27,7 @@ extern "C" {
 
 #include <memory>
 #include <vector>
+#include "UI/Dialogs/TipBoxImageKind.h"
 
 template <>
 // OFFSET: 0x007AE440
@@ -90,4 +91,31 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,TipBoxEn
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,TipBoxEntry>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+// OFFSET: 0x007AE190
+// FUNCTION: fn_09135
+constexpr void std::vector<TipBoxImage,std::allocator<TipBoxImage> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+
+  _Buy_raw(_Newcapacity);
 }

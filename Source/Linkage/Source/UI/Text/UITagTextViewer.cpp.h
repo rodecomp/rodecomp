@@ -21,6 +21,15 @@ std::map<UIWindow*, TagTextViewer::Position>::_Mybase::~_Tree() noexcept {
 
 #include <map>
 #include "UI/Text/UITagTextViewer.h"
+#include "UI/Window/UIEnums.h"
+#include <algorithm>
+#include "Contents/Map/MapSkyMgr.h"
+#include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/UITextButton.h"
+#include "UI/Dialogs/UISayDialogWnd.h"
+#include "UI/Lists/UIScrollBar.h"
+#include "UI/Text/CreateLineInfo.h"
+#include <vector>
 
 extern template std::string::basic_string(const char*);
 
@@ -109,5 +118,26 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,Ta
   while (!_Rootnode->_Isnil) {
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<UIWindow * const,TagTextViewer::Position>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x005FEBB0
+// FUNCTION: fn_04134
+constexpr void std::vector<LineWindows,std::allocator<LineWindows> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
   }
 }

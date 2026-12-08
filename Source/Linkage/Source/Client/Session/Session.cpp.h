@@ -92,6 +92,10 @@
 #include "UI/Skill/UINewSkillListWnd.h"
 #include "UI/Status/UIHomunInfoWnd.h"
 #include "UI/Status/UIMerInfoWnd.h"
+#include "Client/Session/MemorialDungeonState.h"
+#include "Contents/Items/ItemId.h"
+#include "Client/Mode/GameModeEnums.h"
+#include "Network/Packets/NoticeEnums.h"
 
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 using SessionShopTree = std::_Tree<std::_Tmap_traits<
@@ -380,3 +384,76 @@ template const char* EncryptedName<13, 0x4B670715D543C1C3ULL>::Text();
 template const char* EncryptedName<14, 0x7155E5EF0DFB0D03ULL>::Text();
 template const char* EncryptedName<14, 0x4B1D078937DB892BULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0x5FFD7FABB5D1EF57ULL>::Text();
+
+template <>
+// OFFSET: 0x00E02180
+// FUNCTION: fn_23656
+constexpr void std::vector<SessionRecord6178,std::allocator<SessionRecord6178> >::_Destroy(pointer _First, pointer _Last) {
+  std::_Destroy_range(_First, _Last, _Getal());
+}
+
+template <>
+// OFFSET: 0x00E031A0
+// FUNCTION: fn_23669
+constexpr void std::vector<std::pair<char const *,char const *>,std::allocator<std::pair<char const *,char const *> > >::_Reallocate_exactly(const size_type _Newcapacity) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+
+  _TRY_BEGIN
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Size, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00E03FD0
+// FUNCTION: fn_23709
+constexpr void std::vector<char const *,std::allocator<char const *> >::push_back(value_type&& _Val) {
+  emplace_back(std::move(_Val));
+}
+
+template <>
+// OFFSET: 0x00E04060
+// FUNCTION: fn_23711
+constexpr void std::vector<char const *,std::allocator<char const *> >::resize(const size_type _Newsize, const value_type& _Val) {
+  _Resize(_Newsize, _Val);
+}
+
+// OFFSET: 0x00DC17E0
+// FUNCTION: fn_22742
+template <>
+constexpr void std::_Sort_unchecked<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > *, SessionParameterNameLess>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > * _First, std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > * _Last, std::_Iter_diff_t<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > *> _Ideal, SessionParameterNameLess _Pred) {
+  for (;;) {
+    if (_Last - _First <= _ISORT_MAX) {
+      _Insertion_sort_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    if (_Ideal <= 0) {
+      _Make_heap_unchecked(_First, _Last, _Pred);
+      _Sort_heap_unchecked(_First, _Last, _Pred);
+      return;
+    }
+
+    auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
+
+    _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
+
+    if (_Mid.first - _First < _Last - _Mid.second) {
+      _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
+      _First = _Mid.second;
+    } else {
+      _Sort_unchecked(_Mid.second, _Last, _Ideal, _Pred);
+      _Last = _Mid.first;
+    }
+  }
+}

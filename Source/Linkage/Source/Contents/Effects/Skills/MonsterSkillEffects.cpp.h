@@ -8,6 +8,51 @@
 
 #include <list>
 #include <vector>
+#include "Contents/Jobs/JobId.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/Skills/SkillId.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Session/Session.h"
+#include "Contents/Actors/ActorEnums.h"
+#include "Contents/Actors/GameActor.h"
+#include "Contents/Camera/Camera.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Effects/Core/EffectActor.h"
+#include "Contents/Effects/Core/EffectPoint.h"
+#include "Contents/Effects/Core/EffectMemoryMgr.h"
+#include "Contents/Effects/Skills/GravityControlEffect.h"
+#include "Contents/Effects/Particles/Particle.h"
+#include "Contents/Effects/Skills/SkillEffects.h"
+#include "Contents/Effects/Particles/SpriteParticle.h"
+#include "Contents/Ground/TerrainHeight.h"
+#include "Contents/Map/MapSkyMgr.h"
+#include "Contents/Sound/SoundMgr.h"
+#include "Contents/World/World.h"
+#include "Render/Renderer.h"
+#include "Render/Projection/RenderProjection.h"
+#include "Render/Primitives/TextureQuad.h"
+#include "Render/Textures/Texture.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Utility/Math/AffineMatrix.h"
+#include "Contents/Models/ModelAnimation.h"
+#include "Utility/Math/ClientAngles.h"
+#include "Utility/Text/FormatString.h"
+#include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
+#include "Contents/Effects/Particles/EZ2STREffectEx.h"
+#include "Resource/World/TerrainResource.h"
+#include "Script/LuaScript.h"
+#include "Utility/Text/StringUtil.h"
+#include <windows.h>
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
+#include <timeapi.h>
+#include <format>
+#include <string_view>
+#include <utility>
 
 template <>
 // OFFSET: 0x00714000
@@ -185,4 +230,101 @@ inline auto std::_Tree<std::_Tmap_traits<__int64,CFromTheAbyssEffect::AbyssParti
   }
 
   return _Result;
+}
+
+template <>
+template <>
+// OFFSET: 0x005A2710
+// FUNCTION: fn_03116
+constexpr auto std::vector<CEZ2STRParticle *,std::allocator<CEZ2STRParticle *> >::_Emplace_reallocate<CEZ2STRParticle * const &>(const pointer _Whereptr, CEZ2STRParticle * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<CEZ2STRParticle * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x006FB120
+// FUNCTION: fn_06902
+constexpr auto std::vector<CParticle *,std::allocator<CParticle *> >::_Emplace_reallocate<CParticle * const &>(const pointer _Whereptr, CParticle * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<CParticle * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+// OFFSET: 0x0070C470
+// FUNCTION: fn_07134
+template <>
+std::string std::format<const char*>(const std::_Fmt_string<const char*> _Fmt, const char*&& _Arg0) {
+  return std::vformat(_Fmt._Str, std::make_format_args(_Arg0));
 }

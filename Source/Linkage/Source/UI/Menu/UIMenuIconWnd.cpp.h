@@ -105,3 +105,10 @@ inline auto std::_Tree<std::_Tmap_traits<int,UIButton *,std::less<int>,std::allo
 
   return _Result;
 }
+
+template <>
+// OFFSET: 0x0084CB70
+// FUNCTION: fn_10624
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,UIButton *>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,UIButton *>,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,UIButton *>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}

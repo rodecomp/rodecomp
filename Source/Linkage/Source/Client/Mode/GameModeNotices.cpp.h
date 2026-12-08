@@ -104,6 +104,27 @@
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Rodex/UIRodexInboxWnd.h"
 #include "Network/Packets/PacketId.h"
+#include <atlbase.h>
+#include <statreg.h>
+#include "Client/Mode/GameModeEnums.h"
+#include "Client/Mode/GameModeResultEnums.h"
+#include "Contents/CombatTypes.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/Dialogs/AccountLimitedOperation.h"
+#include "UI/Shop/UInCash_CallWnd.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
+#include "Contents/Models/ModelAnimation.h"
+#include "Utility/Math/ClientAngles.h"
+#include "Contents/Camera/Camera.h"
+#include "UI/Items/UIItemStoreWnd.h"
+#include "UI/Shop/UIMerchantShopMakeWnd.h"
+#include "UI/Text/UIStaticText.h"
+#include "UI/Gauges/UIBarGraph.h"
+#include "UI/Status/UIBasicInfoWnd.h"
+#include "Contents/Effects/Particles/EmitterEffect.h"
+#include "UI/Shop/UIMerchantItemMyShopWnd.h"
+#include "UI/Shop/UIMerchantItemShopWnd.h"
+#include "Contents/Skills/ClientSkills.h"
 
 extern template void std::list<CGameObject*>::push_back(CGameObject*&&);
 template __declspec(noinline) std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
@@ -280,4 +301,17 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::pair<std::pair<char const *,un
   }
 
   return _Result;
+}
+
+template <>
+// OFFSET: 0x00951900
+// FUNCTION: fn_12963
+constexpr void std::vector<GuildStorageLogEntry,std::allocator<GuildStorageLogEntry> >::clear() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  _My_data._Orphan_all();
+  _Destroy(_Myfirst, _Mylast);
+  _Mylast = _Myfirst;
 }
