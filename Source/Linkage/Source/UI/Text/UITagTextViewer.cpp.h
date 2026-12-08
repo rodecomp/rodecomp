@@ -1,5 +1,20 @@
 #pragma once
 
+#include <map>
+
+class UIWindow;
+namespace TagTextViewer {
+  struct Position;
+}
+
+template <>
+// OFFSET: 0x0083E350
+// FUNCTION: fn_10516
+std::map<UIWindow*, TagTextViewer::Position>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 #include <string>
 #include "UI/Text/UITagTextViewer.h"
 #include <map>
