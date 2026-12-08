@@ -50,7 +50,7 @@ std::string __stdcall StripColorTokens(TextSpan text) {
     return result;
   }
 
-  const char* end = current + text.size;
+  const char* end = text.data + text.size;
   while (current < end) {
     if (IsHexColorToken(current, end)) {
       current += 7;
