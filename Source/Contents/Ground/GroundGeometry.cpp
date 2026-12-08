@@ -70,8 +70,8 @@ namespace {
     tile.lightmapTexture = lightmap->texture;
 
     for (int corner = 0; corner < 4; ++corner) {
-      tile.vertices[corner].lightU = lightmap->uv[corner][0];
       tile.vertices[corner].lightV = lightmap->uv[corner][1];
+      tile.vertices[corner].lightU = lightmap->uv[corner][0];
     }
   }
 
