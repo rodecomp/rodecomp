@@ -19,9 +19,9 @@ struct RawItemBasic {
   }
 
   /* 0000 */ std::int32_t id;
-  /* 0004 */ std::uint32_t price;
-  /* 0008 */ std::uint32_t realPrice;
-  /* 000C */ std::uint32_t type;
+  /* 0004 */ std::int32_t price;
+  /* 0008 */ std::int32_t realPrice;
+  /* 000C */ std::int32_t type;
   /* 0010 */ unsigned char identified;
   /* 0011 */ char itemId[33];
   /* 0034 */ std::uint32_t location;
