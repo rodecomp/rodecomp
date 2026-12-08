@@ -23997,6 +23997,114 @@ void CGameMode::ReceiveOpenEditDialog(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D21410
+// FUNCTION: fn_48575
+void CGameMode::ReceiveCloseDialog2(const unsigned char* data) {
+  this->ReceiveNpcDialogEnd(data);
+  this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
+  this->miniMapIllustration.text.assign("", 0);
+  g_windowMgr.CloseWindow(WID_ILLUSTWND);
+  g_windowMgr.RestoreHiddenWindows();
+  this->miniMapTooltipWindows.clear();
+}
+
+// OFFSET: 0x00D21480
+
+// OFFSET: 0x00D243A0
+
+// OFFSET: 0x00D25C90
+
+// OFFSET: 0x00D26DC0
+// FUNCTION: fn_48603
+void CGameMode::ReceiveDestroyRoom(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_DESTROY_ROOM*>(data);
+  if (CRenderObject *actor = this->scene->GetGameActorByAID(this->chatRoomActorIds[packet->chatId])) {
+    actor->SendMsg(nullptr, AM_DELETE_CHAT_TITLE, 0, 0, 0, 0, 0, 0);
+  }
+  if (g_windowMgr.chatRoomWnd && g_windowMgr.chatRoomWnd->info.id == static_cast<int>(packet->chatId)) {
+    g_windowMgr.CloseWindow(WID_CHATROOMWND);
+    g_windowMgr.CloseWindow(WID_CHATROOMCHANGEWND);
+  }
+}
+
+// OFFSET: 0x00D27220
+
+// OFFSET: 0x00D273C0
+
+// OFFSET: 0x00D29990
+// FUNCTION: fn_48611
+void CGameMode::ReceiveExecExchangeItem(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_EXEC_EXCHANGE_ITEM*>(data);
+  this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+  g_windowMgr.CloseWindow(WID_EXCHANGEUI);
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  switch (packet->result) {
+  case EXITEM_EXCHANGE_SUCCEED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_SUCCESS)), 0xFFFF00, 0, 0, 0);
+    break;
+  case EXITEM_EXCHANGE_FAILED:
+    this->isWaitingCancelExchangeItem = 0;
+    g_session.ResetSlots();
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_FAILED)), 0xFF, 0, 0, 0);
+    break;
+  }
+}
+
+// OFFSET: 0x00D29F80
+// FUNCTION: fn_48612
+void CGameMode::ReceiveCashEmotionUseResult(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_USE_RESULT*>(data);
+  switch (packet->result) {
+  case CASH_EMOTION_USE_EXPIRED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_USE_FAIL_DATE")), 0xFF, 0, 0, 0);
+    g_cashEmotionMgr->RemoveOwnedPack(packet->packId, true, true);
+    this->RefreshEmotionPurchaseSchedule();
+    break;
+  case CASH_EMOTION_USE_NOT_PURCHASED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_USE_FAIL_UNPURCHASED")), 0xFF, 0, 0, 0);
+    break;
+  case CASH_EMOTION_USE_SKILL_LEVEL_TOO_LOW:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_USE_FAIL_SKILL_LEVEL")), 0xFF, 0, 0, 0);
+    break;
+  default:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_USE_FAIL_UNKNOWN")), 0xFF, 0, 0, 0);
+    break;
+  }
+  this->isEmotionRequested = 0;
+}
+
+// OFFSET: 0x00D2BFF0
+// FUNCTION: fn_48616
+void CGameMode::ReceiveGuildMemberMapChange(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_GUILD_MEMBER_MAP_CHANGE*>(data);
+  if (strcmp(g_session.m_navigationPlayerMap, packet->mapName)) {
+    this->SendMsg(MM_DELETEGUILDPOS, static_cast<int>(packet->aid), 0, 0, 0);
+    if (CGameActor *actor =
+            static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
+      actor->SetGroupMemberVisible(0);
+    }
+  } else if (CGameActor *actor =
+                 static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
+    actor->SetGroupMemberVisible(1);
+  }
+}
+
+// OFFSET: 0x00D31930
+
+// OFFSET: 0x00D319B0
+
+// OFFSET: 0x00D32980
+// FUNCTION: fn_48621
+void CGameMode::ReceiveMsgSkill(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_MSG_SKILL*>(data);
+  char text[256];
+  sprintf(text, LookupMessage(packet->msgId));
+  char message[256];
+  sprintf(message, "[%s] %s", CSkillInfo::DisplayName(packet->skillId),
+          text);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFCDCD, 11, 0, 0);
+}
+
 // OFFSET: 0x00D4D340
 // FUNCTION: fn_48439
 void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
