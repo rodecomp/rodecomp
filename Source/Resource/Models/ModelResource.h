@@ -6,6 +6,7 @@
 #include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/Vector3d.h"
 
+#include <cstring>
 #include <functional>
 #include <list>
 #include <map>
@@ -30,7 +31,21 @@ struct ModelScaleKey {
   /* 0010 */ float rotation[4];
 };
 
+struct ModelQuaternionKey {
+  /* 0000 */ int frame;
+  /* 0004 */ float rotation[4];
+
+  ModelQuaternionKey();
+};
+
+static_assert(sizeof(ModelQuaternionKey) == 20);
+
 struct ModelRotationKey {
+  ModelRotationKey& operator=(const ModelQuaternionKey& key) {
+    std::memcpy(this, &key, sizeof(*this));
+    return *this;
+  }
+
   void Interpolate(float amount, const ModelRotationKey& first, const ModelRotationKey& second, int spins);
 
   /* 0000 */ int frame;

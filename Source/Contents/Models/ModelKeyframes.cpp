@@ -4,15 +4,6 @@
 
 #include <vector>
 
-struct ModelQuaternionKey {
-  /* 0000 */ int frame;
-  /* 0004 */ float rotation[4];
-
-  ModelQuaternionKey();
-};
-
-static_assert(sizeof(ModelQuaternionKey) == 20);
-
 struct ModelVectorKey {
   /* 0000 */ int frame;
   /* 0004 */ float value[4];

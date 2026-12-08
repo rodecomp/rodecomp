@@ -407,8 +407,8 @@ void CreateTrigonometricTable() {
 
 // OFFSET: 0x00554340
 // FUNCTION: fn_02022
-ModelRotationKey matrix::GetRotation() const {
-  ModelRotationKey result{0, {0, 0, 0, 1}};
+ModelQuaternionKey matrix::GetRotation() const {
+  ModelQuaternionKey result;
   const float trace = ((this->values[0] + g_projectionDepthNumerator) + this->values[4]) + this->values[8];
   const float root = SquareRoot(trace);
   const float w = root * g_depthAverageHalf;

@@ -18,6 +18,7 @@ float ClientSine(int degrees);
 float ClientCosine(int degrees);
 float SquareRoot(float value);
 
+struct ModelQuaternionKey;
 struct ModelRotationKey;
 
 struct vector3d;
@@ -42,7 +43,7 @@ struct matrix {
   void Compose(const matrix& first, const matrix& second);
   void MakeInverse(const matrix& source);
   void MakeRotation(const ModelRotationKey& key);
-  ModelRotationKey GetRotation() const;
+  ModelQuaternionKey GetRotation() const;
   void LookAt(const vector3d& from, const vector3d& at, const vector3d& worldUp);
 };
 
