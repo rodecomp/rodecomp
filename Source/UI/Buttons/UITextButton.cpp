@@ -577,12 +577,13 @@ void UIServerListBox::OnMouseHover(int x, int y) {
 // OFFSET: 0x00891BC0
 // FUNCTION: fn_11456
 void UIMemberListBox::OnMouseHover(int, int y) {
+  const int first = this->topLine;
   const unsigned count = static_cast<unsigned>(this->lines.size());
   auto& lineHeightRef = this->lineHeight;
   const int lineHeight = lineHeightRef;
-  const unsigned end = this->geometry.height / lineHeight - this->bottomMargin + this->topLine;
-  const int line = this->topLine + y / lineHeight;
-  if (line < this->topLine) {
+  const unsigned end = this->geometry.height / lineHeight - this->bottomMargin + first;
+  const int line = y / lineHeight + first;
+  if (line < first) {
     return;
   }
 
