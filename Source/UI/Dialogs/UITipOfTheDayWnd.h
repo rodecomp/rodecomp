@@ -10,6 +10,7 @@ extern int g_window315Enabled;
 class UITipOfTheDayWnd : public UIFrameWnd {
 public:
   UITipOfTheDayWnd();
+  ~UITipOfTheDayWnd() override;
   void SaveStartupPreference() const;
   void OnCreate(int width, int height) override;
   void Paint() override;

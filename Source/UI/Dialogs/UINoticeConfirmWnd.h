@@ -8,6 +8,7 @@ class UITextViewer;
 class UINoticeConfirmWnd : public UIFrameWnd {
 public:
   UINoticeConfirmWnd();
+  ~UINoticeConfirmWnd() override;
   /* 00B4 */ UITextViewer* m_viewer;
   /* 00B8 */ int m_event;
 

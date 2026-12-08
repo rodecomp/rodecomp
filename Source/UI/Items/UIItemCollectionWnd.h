@@ -92,6 +92,7 @@ public:
 class UIItemCollection_ComparisonWnd : public UIItemCollectionWnd {
 public:
   UIItemCollection_ComparisonWnd();
+  ~UIItemCollection_ComparisonWnd() override;
   void OnCreate(int width, int height) override;
   void Move(int x, int y) override;
   void OnLBtnDown(int x, int y) override;
@@ -103,6 +104,7 @@ public:
 class UICombinedCardItemCollection_ComparisonWnd : public UIItemCollectionWnd {
 public:
   UICombinedCardItemCollection_ComparisonWnd();
+  ~UICombinedCardItemCollection_ComparisonWnd() override;
   void OnCreate(int width, int height) override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnUp(int x, int y) override;

@@ -6406,6 +6406,7 @@ void UIItemCollectionWnd::SetHeight(int height) {
 class UIAutoMessageWnd : public UIFrameWnd {
 public:
   UIAutoMessageWnd();
+  ~UIAutoMessageWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
@@ -7461,6 +7462,10 @@ UIAutoMessageWnd::UIAutoMessageWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x008CA3A0
+// FUNCTION: fn_48428
+UIAutoMessageWnd::~UIAutoMessageWnd() = default;
+
 // OFFSET: 0x008C6E80
 // FUNCTION: fn_11924
 UIBabyAcceptWnd2::UIBabyAcceptWnd2()
@@ -7479,11 +7484,19 @@ UIComboBoxIDWnd::UIComboBoxIDWnd()
     : UIFrameWnd(0), m_list(nullptr), m_owner(nullptr) {
 }
 
+// OFFSET: 0x008CA870
+// FUNCTION: fn_48429
+UIComboBoxIDWnd::~UIComboBoxIDWnd() = default;
+
 // OFFSET: 0x008C76A0
 // FUNCTION: fn_11936
 UIComboBoxWnd::UIComboBoxWnd()
     : UIFrameWnd(0), m_list(nullptr), m_owner(nullptr) {
 }
+
+// OFFSET: 0x008CA8C0
+// FUNCTION: fn_48430
+UIComboBoxWnd::~UIComboBoxWnd() = default;
 
 // OFFSET: 0x008C77A0
 // FUNCTION: fn_11938
@@ -7491,11 +7504,27 @@ UIDisconnectedServerMsgWnd::UIDisconnectedServerMsgWnd()
     : UIFrameWnd(0), m_viewer(nullptr) {
 }
 
+// OFFSET: 0x008CA980
+// FUNCTION: fn_48431
+UIDisconnectedServerMsgWnd::~UIDisconnectedServerMsgWnd() = default;
+
+// OFFSET: 0x008CA9D0
+// FUNCTION: fn_48458
+UIEmailAddressWnd::~UIEmailAddressWnd() = default;
+
+// OFFSET: 0x008CABF0
+// FUNCTION: fn_48459
+UIGraffiStrboxWnd::~UIGraffiStrboxWnd() = default;
+
 // OFFSET: 0x008C82D0
 // FUNCTION: fn_11951
 UILoadingWnd::UILoadingWnd()
     : UIFrameWnd(0), m_progressBar(nullptr) {
 }
+
+// OFFSET: 0x008CB040
+// FUNCTION: fn_48432
+UILoadingWnd::~UILoadingWnd() = default;
 
 // OFFSET: 0x008C8650
 // FUNCTION: fn_11957
@@ -7503,17 +7532,29 @@ UINoticeConfirmWnd::UINoticeConfirmWnd()
     : UIFrameWnd(0), m_event(28) {
 }
 
+// OFFSET: 0x008CB2F0
+// FUNCTION: fn_48433
+UINoticeConfirmWnd::~UINoticeConfirmWnd() = default;
+
 // OFFSET: 0x008C8770
 // FUNCTION: fn_11959
 UINotifyLevelUpWnd::UINotifyLevelUpWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x008CB3E0
+// FUNCTION: fn_48434
+UINotifyLevelUpWnd::~UINotifyLevelUpWnd() = default;
+
 // OFFSET: 0x008C87D0
 // FUNCTION: fn_11960
 UINotifyQuestWnd::UINotifyQuestWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x008CB430
+// FUNCTION: fn_48435
+UINotifyQuestWnd::~UINotifyQuestWnd() = default;
 
 // OFFSET: 0x008C8830
 // FUNCTION: fn_11961
@@ -7537,11 +7578,19 @@ UIProhibitListWnd::UIProhibitListWnd()
     : UIFrameWnd(0), m_count(0) {
 }
 
+// OFFSET: 0x008CB730
+// FUNCTION: fn_48437
+UIProhibitListWnd::~UIProhibitListWnd() = default;
+
 // OFFSET: 0x008C8BB0
 // FUNCTION: fn_11969
 UIQuitWnd::UIQuitWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x008CB780
+// FUNCTION: fn_48450
+UIQuitWnd::~UIQuitWnd() = default;
 
 // OFFSET: 0x008C8C10
 // FUNCTION: fn_11970
@@ -7549,11 +7598,19 @@ UIRestartWnd::UIRestartWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x008CB7D0
+// FUNCTION: fn_48451
+UIRestartWnd::~UIRestartWnd() = default;
+
 // OFFSET: 0x008C93D0
 // FUNCTION: fn_11980
 UITipOfTheDayWnd::UITipOfTheDayWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x008CBC10
+// FUNCTION: fn_48452
+UITipOfTheDayWnd::~UITipOfTheDayWnd() = default;
 
 // OFFSET: 0x008C9560
 // FUNCTION: fn_11982
@@ -7561,17 +7618,29 @@ UIToolTipWnd::UIToolTipWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x008CBCD0
+// FUNCTION: fn_48453
+UIToolTipWnd::~UIToolTipWnd() = default;
+
 // OFFSET: 0x008C95C0
 // FUNCTION: fn_11983
 UIWaitWnd::UIWaitWnd()
     : UIFrameWnd(0), m_button(nullptr) {
 }
 
+// OFFSET: 0x008CBD20
+// FUNCTION: fn_48454
+UIWaitWnd::~UIWaitWnd() = default;
+
 // OFFSET: 0x008C9990
 // FUNCTION: fn_11987
 UInCash_CallWnd::UInCash_CallWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x008CBEF0
+// FUNCTION: fn_48455
+UInCash_CallWnd::~UInCash_CallWnd() = default;
 
 // OFFSET: 0x008C8F00
 // FUNCTION: fn_11973
@@ -7671,11 +7740,19 @@ UICombinedCardItemCollection_ComparisonWnd::UICombinedCardItemCollection_Compari
     : UIItemCollectionWnd() {
 }
 
+// OFFSET: 0x008CA820
+// FUNCTION: fn_48457
+UICombinedCardItemCollection_ComparisonWnd::~UICombinedCardItemCollection_ComparisonWnd() = default;
+
 // OFFSET: 0x008C7E40
 // FUNCTION: fn_11944
 UIItemCollection_ComparisonWnd::UIItemCollection_ComparisonWnd()
     : UIItemCollectionWnd() {
 }
+
+// OFFSET: 0x008CAD20
+// FUNCTION: fn_48456
+UIItemCollection_ComparisonWnd::~UIItemCollection_ComparisonWnd() = default;
 
 // OFFSET: 0x008C7070
 // FUNCTION: fn_11927
@@ -7823,6 +7900,10 @@ UIPetTamingDeceiveWnd::UIPetTamingDeceiveWnd()
     : UIFrameWnd(0), m_delay(1), m_state(0), m_tick(0), m_frame(-1), m_maxDelay(10000), m_started(0) {
   this->m_finishTime = 0xFFFFFFFF;
 }
+
+// OFFSET: 0x008CB6E0
+// FUNCTION: fn_48436
+UIPetTamingDeceiveWnd::~UIPetTamingDeceiveWnd() = default;
 
 // OFFSET: 0x008C9060
 // FUNCTION: fn_11975
