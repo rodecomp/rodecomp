@@ -852,8 +852,8 @@ void CGameMode::RefreshMiniMapTooltips() {
     }
 
     if (this->miniMapIllustration.text.size() == 0) {
-      for (auto& entry : this->miniMapTooltipWindows) {
-        g_windowMgr.CloseWindow(entry.first);
+      for (auto it = this->miniMapTooltipWindows.begin(), end = this->miniMapTooltipWindows.end(); it != end; ++it) {
+        g_windowMgr.CloseWindow(it->first);
       }
       this->miniMapTooltipWindows.clear();
     } else {
