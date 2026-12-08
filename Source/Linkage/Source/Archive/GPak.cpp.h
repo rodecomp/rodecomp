@@ -796,18 +796,29 @@ unsigned int PakAuxiliaryRandom::_Get_all_bits() {
 
   return _Ret;
 }
+template <>
 // OFFSET: 0x00658E90
 // FUNCTION: fn_05113
-template PakKeyMaterial PakObfuscated<PakKeyMaterial>::Unmask() const;
+inline PakKeyMaterial PakObfuscated<PakKeyMaterial>::Unmask() const {
+  std::uint8_t bytes[sizeof(PakKeyMaterial)];
+  for (std::size_t i = 0; i < sizeof(PakKeyMaterial); ++i) {
+    bytes[i] = this->m_data[i] ^ this->m_mask[i % 4] ^ this->m_mask[i % 4 + 1];
+  }
+
+  return std::bit_cast<PakKeyMaterial>(bytes);
+}
 
 
 
 // OFFSET: 0x00AE9640
 // FUNCTION: fn_18106
 template std::vector<myGPack::PakEntry>::~vector() noexcept;
+template <>
 // OFFSET: 0x00AECA10
 // FUNCTION: fn_18138
-template myGPack::PakEntry* std::vector<myGPack::PakEntry>::_Ufill(myGPack::PakEntry*, const size_type, std::_Value_init_tag);
+constexpr myGPack::PakEntry* std::vector<myGPack::PakEntry>::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}
 template <>
 // OFFSET: 0x00E55780
 // FUNCTION: fn_24307
@@ -910,45 +921,279 @@ std::_List_node_emplace_op2<PakCrypterMap::_Mybase::_Alnode>::~_List_node_emplac
     _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
   }
 }
+template <>
 // OFFSET: 0x006453A0
 // FUNCTION: fn_04856
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645510
 // FUNCTION: fn_04858
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10A, GPakEx::TEA, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, true, 0x31, 1024, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10A, GPakEx::TEA, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, true, 0x31, 1024, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10A, GPakEx::TEA, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, true, 0x31, 1024, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10A, GPakEx::TEA, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, true, 0x31, 1024, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645680
 // FUNCTION: fn_04860
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10B, GPakEx::TEA, GPakEx::CFB_Mode, 16, 32, GPakEx::IDEA, false, 0x34, 0, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10B, GPakEx::TEA, GPakEx::CFB_Mode, 16, 32, GPakEx::IDEA, false, 0x34, 0, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10B, GPakEx::TEA, GPakEx::CFB_Mode, 16, 32, GPakEx::IDEA, false, 0x34, 0, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10B, GPakEx::TEA, GPakEx::CFB_Mode, 16, 32, GPakEx::IDEA, false, 0x34, 0, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x006457F0
 // FUNCTION: fn_04862
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10C, GPakEx::RC6, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x32, 1024, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10C, GPakEx::RC6, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x32, 1024, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10C, GPakEx::RC6, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x32, 1024, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10C, GPakEx::RC6, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x32, 1024, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645960
 // FUNCTION: fn_04864
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10D, GPakEx::RC5, GPakEx::OFB_Mode, 0, 16, GPakEx::IDEA, true, 0x32, 2048, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10D, GPakEx::RC5, GPakEx::OFB_Mode, 0, 16, GPakEx::IDEA, true, 0x32, 2048, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10D, GPakEx::RC5, GPakEx::OFB_Mode, 0, 16, GPakEx::IDEA, true, 0x32, 2048, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10D, GPakEx::RC5, GPakEx::OFB_Mode, 0, 16, GPakEx::IDEA, true, 0x32, 2048, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645AD0
 // FUNCTION: fn_04866
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10E, GPakEx::XTEA, GPakEx::OFB_Mode, 44, 24, GPakEx::IDEA, true, 0x31, 1024, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10E, GPakEx::XTEA, GPakEx::OFB_Mode, 44, 24, GPakEx::IDEA, true, 0x31, 1024, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10E, GPakEx::XTEA, GPakEx::OFB_Mode, 44, 24, GPakEx::IDEA, true, 0x31, 1024, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10E, GPakEx::XTEA, GPakEx::OFB_Mode, 44, 24, GPakEx::IDEA, true, 0x31, 1024, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645C40
 // FUNCTION: fn_04868
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10F, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 16, GPakEx::IDEA, false, 0x30, 1024, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10F, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 16, GPakEx::IDEA, false, 0x30, 1024, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10F, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 16, GPakEx::IDEA, false, 0x30, 1024, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x10F, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 16, GPakEx::IDEA, false, 0x30, 1024, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645DB0
 // FUNCTION: fn_04870
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x110, GPakEx::RC6, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, true, 0x30, 0, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x110, GPakEx::RC6, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, true, 0x30, 0, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x110, GPakEx::RC6, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, true, 0x30, 0, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x110, GPakEx::RC6, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, true, 0x30, 0, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00645F20
 // FUNCTION: fn_04872
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x111, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 0, GPakEx::IDEA, false, 0x32, 0, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x111, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 0, GPakEx::IDEA, false, 0x32, 0, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x111, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 0, GPakEx::IDEA, false, 0x32, 0, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x111, GPakEx::XTEA, GPakEx::CFB_Mode, 44, 0, GPakEx::IDEA, false, 0x32, 0, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00646090
 // FUNCTION: fn_04874
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x112, GPakEx::RC6, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, true, 0x32, 0, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x112, GPakEx::RC6, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, true, 0x32, 0, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x112, GPakEx::RC6, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, true, 0x32, 0, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x112, GPakEx::RC6, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, true, 0x32, 0, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00646200
 // FUNCTION: fn_04876
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x113, GPakEx::RC6, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, false, 0x32, 0, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x113, GPakEx::RC6, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, false, 0x32, 0, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x113, GPakEx::RC6, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, false, 0x32, 0, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x113, GPakEx::RC6, GPakEx::OFB_Mode, 24, 32, GPakEx::IDEA, false, 0x32, 0, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x00646370
 // FUNCTION: fn_04878
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x202, GPakEx::ThreeWay, GPakEx::CBC_Mode, 16, 44, GPakEx::IDEA, false, 0x30, 1024, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x202, GPakEx::ThreeWay, GPakEx::CBC_Mode, 16, 44, GPakEx::IDEA, false, 0x30, 1024, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x202, GPakEx::ThreeWay, GPakEx::CBC_Mode, 16, 44, GPakEx::IDEA, false, 0x30, 1024, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x202, GPakEx::ThreeWay, GPakEx::CBC_Mode, 16, 44, GPakEx::IDEA, false, 0x30, 1024, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+template <>
 // OFFSET: 0x006464E0
 // FUNCTION: fn_04880
-template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x203, GPakEx::ThreeWay, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x203, GPakEx::ThreeWay, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>*&);
+template <>
+inline std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x203, GPakEx::ThreeWay, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>*&>(std::uint16_t& _Key, GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x203, GPakEx::ThreeWay, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>*& _Crypter) {
+  const std::uint16_t& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, _Crypter);
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(PakTraitsOf<PakCrypterMap>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
 
 template int GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>::Id() const;
 template int
