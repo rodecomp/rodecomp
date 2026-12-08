@@ -761,6 +761,15 @@ void CCylinderEffect::Open() {
 void CWarningPlaneEffect::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
     CParticle* particle = *it;
+    this->ProcessEmitter(particle);
+    ++particle->elapsedFrames;
+  }
+}
+
+// OFFSET: 0x0070F510
+// FUNCTION: fn_48673
+__forceinline void CWarningPlaneEffect::ProcessEmitter(CParticle* particle) {
+  {
     if (this->expireTime != 0 && particle) {
       matrix rotation;
       std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
@@ -789,8 +798,6 @@ void CWarningPlaneEffect::OnProcess() {
       }
       particle->alpha = alpha;
     }
-
-    ++particle->elapsedFrames;
   }
 }
 
@@ -1632,6 +1639,53 @@ __forceinline void CFromTheAbyssEffect::RenderEmitter(CEZ2STRParticle* emitter) 
   }
 }
 
+// OFFSET: 0x00714F70
+// FUNCTION: fn_48676
+__forceinline void CFromTheAbyssEffect::CreateBall(long long index) {
+  auto& particles = this->particles;
+  auto it = particles.find(index);
+  if (it != this->particles.end() && it->second.emitter) {
+    FreeParticle(it->second.emitter);
+  }
+
+  CEZ2STRParticle* emitter =
+      static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  if (emitter) {
+    emitter->Load("from_the_abyss\\from_the_abyss_shadowball_create\\from_the_abyss_shadowball_create.str");
+    emitter->m_scale = this->waves[index].scale;
+    emitter->offset = this->waves[index].offset;
+    AbyssParticle& entry = particles[index];
+    entry.emitter = emitter;
+    entry.kind = ABYSS_PARTICLE_CREATE;
+  }
+}
+
+// OFFSET: 0x00715210
+// FUNCTION: fn_48677
+__forceinline void CFromTheAbyssEffect::KillBall(long long index) {
+  auto& particles = this->particles;
+  auto it = particles.find(index);
+  if (it != this->particles.end() && it->second.emitter) {
+    CEZ2STRParticle* previous = it->second.emitter;
+    const double scale = previous->m_scale;
+    const vector3d offset = previous->offset;
+    FreeParticle(previous);
+    CEZ2STRParticle* emitter =
+        static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+    if (emitter) {
+      emitter->Load("from_the_abyss\\from_the_abyss_shadowball_die\\from_the_abyss_shadowball_die.str");
+      emitter->m_scale = static_cast<float>(scale);
+      emitter->offset.x = offset.x;
+      emitter->offset.y = offset.y;
+      emitter->offset.z = offset.z;
+    }
+
+    AbyssParticle& entry = particles[index];
+    entry.kind = ABYSS_PARTICLE_DIE;
+    entry.emitter = emitter;
+  }
+}
+
 // OFFSET: 0x00715F30
 // FUNCTION: fn_07271
 void CFromTheAbyssEffect::SetLevel(long long level) {
@@ -1640,49 +1694,12 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
   }
 
   if (level > this->level) {
-    auto& particles = this->particles;
     for (long long i = this->level; i < level; ++i) {
-      const long long index = i;
-      auto it = particles.find(index);
-      if (it != this->particles.end() && it->second.emitter) {
-        FreeParticle(it->second.emitter);
-      }
-
-      CEZ2STRParticle* emitter =
-          static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-      if (emitter) {
-        emitter->Load("from_the_abyss\\from_the_abyss_shadowball_create\\from_the_abyss_shadowball_create.str");
-        emitter->m_scale = this->waves[index].scale;
-        emitter->offset = this->waves[index].offset;
-        AbyssParticle& entry = particles[index];
-        entry.emitter = emitter;
-        entry.kind = ABYSS_PARTICLE_CREATE;
-      }
+      this->CreateBall(i);
     }
   } else if (level < this->level) {
-    auto& particles = this->particles;
     for (long long i = this->level - 1; i > level - 1; --i) {
-      const long long index = i;
-      auto it = particles.find(index);
-      if (it != this->particles.end() && it->second.emitter) {
-        CEZ2STRParticle* previous = it->second.emitter;
-        const double scale = previous->m_scale;
-        const vector3d offset = previous->offset;
-        FreeParticle(previous);
-        CEZ2STRParticle* emitter =
-            static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-        if (emitter) {
-          emitter->Load("from_the_abyss\\from_the_abyss_shadowball_die\\from_the_abyss_shadowball_die.str");
-          emitter->m_scale = static_cast<float>(scale);
-          emitter->offset.x = offset.x;
-          emitter->offset.y = offset.y;
-          emitter->offset.z = offset.z;
-        }
-
-        AbyssParticle& entry = particles[index];
-        entry.kind = ABYSS_PARTICLE_DIE;
-        entry.emitter = emitter;
-      }
+      this->KillBall(i);
     }
   }
 
@@ -2192,30 +2209,23 @@ static void ApplyTexture(CParticle* particle, const std::vector<std::string>& te
 void CJupitelThunderHit::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
     ++(*it)->elapsedFrames;
-    if ((*it)->elapsedFrames >= 0 && *it) {
-      CParticle* particle = *it;
-      if (particle->elapsedFrames == 10) {
-        particle->elapsedFrames = -10;
-      } else {
-        const float scale = static_cast<float>(particle->elapsedFrames) * particle->speedParameter;
-        matrix rotation;
-        rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
-        matrix scaling;
-        scaling.SetScale(scale, scale, 1.0f);
-        matrix transform;
-        transform.Compose(scaling, rotation);
-        particle->transform = transform;
-        particle->scale = scale;
-        const vector3d position = {this->position[0] + 0.0f, this->position[1] - 5.0f, this->position[2] + 0.0f};
-        particle->position = position;
-      }
+    if ((*it)->elapsedFrames >= 0) {
+      this->ProcessEmitter(*it);
     }
   }
 
   for (auto it = this->hitEmitters.begin(); it != this->hitEmitters.end(); ++it) {
     ++(*it)->elapsedFrames;
-    if ((*it)->elapsedFrames >= 0 && *it) {
-      CParticle* particle = *it;
+    if ((*it)->elapsedFrames >= 0) {
+      this->ProcessHitEmitter(*it);
+    }
+  }
+}
+
+// OFFSET: 0x0071C890
+// FUNCTION: fn_48674
+__forceinline void CJupitelThunderHit::ProcessHitEmitter(CParticle* particle) {
+  if (particle) {
       const signed char state = particle->animationState;
       const std::size_t nextIndex = state + 1;
       const std::size_t index = nextIndex < this->textures.size() ? nextIndex : 0;
@@ -2231,7 +2241,28 @@ void CJupitelThunderHit::OnProcess() {
       particle->transform = transform;
       const vector3d position = {this->position[0] + 0.0f, this->position[1] - 5.0f, this->position[2] + 0.0f};
       particle->position = position;
-    }
+  }
+}
+
+// OFFSET: 0x0071CA30
+// FUNCTION: fn_48675
+__forceinline void CJupitelThunderHit::ProcessEmitter(CParticle* particle) {
+  if (particle) {
+      if (particle->elapsedFrames == 10) {
+        particle->elapsedFrames = -10;
+      } else {
+        const float scale = static_cast<float>(particle->elapsedFrames) * particle->speedParameter;
+        matrix rotation;
+        rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
+        matrix scaling;
+        scaling.SetScale(scale, scale, 1.0f);
+        matrix transform;
+        transform.Compose(scaling, rotation);
+        particle->transform = transform;
+        particle->scale = scale;
+        const vector3d position = {this->position[0] + 0.0f, this->position[1] - 5.0f, this->position[2] + 0.0f};
+        particle->position = position;
+      }
   }
 }
 
@@ -3134,6 +3165,32 @@ void CServantWeaponNewEffect::AddWeapon() {
   }
 }
 
+// OFFSET: 0x00722C50
+// FUNCTION: fn_48682
+void CServantWeaponEffect::SetLoop(int column) {
+  if (this->emitters[0][column] == nullptr) {
+    CEZ2STRParticle* emitter =
+        static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
+    emitter->Load(std::string("servantweapon\\servantweapon\\servantweapon.str"));
+    emitter->m_loop = true;
+    this->emitters[0][column] = emitter;
+  }
+}
+
+// OFFSET: 0x00722DB0
+// FUNCTION: fn_48683
+void CServantWeaponEffect::AddWeapon() {
+  for (int column = 0; column < 5; ++column) {
+    if (this->emitters[0][column] == nullptr && this->emitters[1][column] == nullptr) {
+      CEZ2STRParticle* emitter =
+          static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
+      emitter->Load(std::string("servantweapon\\servantweapon_cast\\servantweapon_cast.str"));
+      this->emitters[1][column] = emitter;
+      return;
+    }
+  }
+}
+
 // OFFSET: 0x00722F20
 // FUNCTION: fn_07395
 void CServantWeaponEffect::SetShoot(int column) {
@@ -3233,6 +3290,37 @@ bool CServantWeaponEffect::IsAlive() {
 // FUNCTION: fn_07403
 bool CServantWeaponNewEffect::IsAlive() {
   return this->ActorExists();
+}
+
+// OFFSET: 0x00723AC0
+// FUNCTION: fn_48684
+CEZ2STRParticle* CServantWeaponNewEffect::CreateCast(float angle) {
+  CEZ2STRParticle* particle =
+      static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  if (particle) {
+    particle->Load(std::string("DRAGON_KNIGHT\\DK_SERVANTWEAPON\\servantweapon_cast\\servantweapon_cast.str"));
+    particle->m_scale = 0.12f;
+    particle->angle = angle;
+    return particle;
+  }
+
+  return nullptr;
+}
+
+// OFFSET: 0x00723C20
+// FUNCTION: fn_48685
+CEZ2STRParticle* CServantWeaponNewEffect::CreateLoop(float angle) {
+  CEZ2STRParticle* particle =
+      static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  if (particle) {
+    particle->Load(std::string("DRAGON_KNIGHT\\DK_SERVANTWEAPON\\servantweapon\\servantweapon.str"));
+    particle->m_loop = true;
+    particle->m_scale = 0.12f;
+    particle->angle = angle;
+    return particle;
+  }
+
+  return nullptr;
 }
 
 // OFFSET: 0x00723D90

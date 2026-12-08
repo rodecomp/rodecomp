@@ -137,6 +137,7 @@ public:
   bool IsAlive() override;
   void Close() override;
   void AddPlane(vector3d position);
+  void ProcessEmitter(CParticle* particle);
 
   /* 00CC */ std::vector<CParticle*> emitters;
   /* 00D8 */ unsigned char fadingIn;
@@ -310,6 +311,8 @@ public:
   };
 
   CFromTheAbyssEffect();
+  void CreateBall(long long index);
+  void KillBall(long long index);
   void UpdateParticle(std::pair<long long, AbyssParticle> particle);
   void SetLevel(long long level);
   void OnProcess() override;
@@ -447,6 +450,8 @@ public:
   void SetShoot(int column);
   void SetPhantomShot(long long column);
   void SetSignShot(int column);
+  void SetLoop(int column);
+  void AddWeapon();
 
   /* 00CC */ EffectOffset offsets[5];
   /* 0108 */ CEZ2STRParticle* emitters[3][5];
@@ -463,6 +468,8 @@ public:
   void Close() override;
   void AddWeapon();
   CEZ2STRParticle* CreateShot(float angle, int skill);
+  CEZ2STRParticle* CreateCast(float angle);
+  CEZ2STRParticle* CreateLoop(float angle);
   void Shoot(int skill);
 
   /* 00CC */ std::list<CEZ2STRParticle*> emitters;
@@ -527,6 +534,8 @@ public:
   void Close() override;
   void SpawnHit();
   void SpawnSpark();
+  void ProcessEmitter(CParticle* particle);
+  void ProcessHitEmitter(CParticle* particle);
 
   /* 00CC */ std::vector<CParticle*> emitters;
   /* 00D8 */ std::vector<CParticle*> hitEmitters;
