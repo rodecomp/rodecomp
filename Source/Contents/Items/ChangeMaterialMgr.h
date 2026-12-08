@@ -46,6 +46,10 @@ struct ChangeMaterialRecipe {
   /* 0000 */ std::vector<ChangeMaterialEntry> materials;
   /* 000C */ std::vector<ChangeMaterialProduct> products;
   /* 0018 */ int type;
+
+  // OFFSET: 0x005DCAC0
+  // FUNCTION: fn_48566
+  ~ChangeMaterialRecipe() = default;
 };
 
 struct ChangeMaterialResult {
@@ -87,6 +91,9 @@ public:
 class CChangeMaterialMgr {
 public:
   CChangeMaterialMgr();
+  // OFFSET: 0x005DC9B0
+  // FUNCTION: fn_48565
+  ~CChangeMaterialMgr() = default;
 
   static bool CreateInstance();
   static void DestroyInstance();
