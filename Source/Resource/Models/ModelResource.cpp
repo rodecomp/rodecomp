@@ -36,14 +36,12 @@ const char* g_animationNames[5] = {"stand", "move", "attack", "dead", "damage"};
 struct ModelFaceRecordV1 {
   // INLINED
   void CopyTo(ModelFace& face) const {
-    for (int index = 0; index < 3; ++index) {
-      face.vertices[index] = this->vertices[index];
-    }
-
-    for (int index = 0; index < 3; ++index) {
-      face.textureVertices[index] = this->textureVertices[index];
-    }
-
+    face.vertices[0] = this->vertices[0];
+    face.vertices[1] = this->vertices[1];
+    face.vertices[2] = this->vertices[2];
+    face.textureVertices[0] = this->textureVertices[0];
+    face.textureVertices[1] = this->textureVertices[1];
+    face.textureVertices[2] = this->textureVertices[2];
     face.texture = this->texture;
     face.twoSided = this->twoSided;
   }
