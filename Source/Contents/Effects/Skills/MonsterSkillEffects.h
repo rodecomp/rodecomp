@@ -169,6 +169,8 @@ public:
   void Close() override;
   void SpawnFirstStrike();
   void SpawnSecondStrike();
+  void ProcessEmitter(CEZ2STRParticle* emitter);
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::vector<CEZ2STRParticle*> emitters;
   /* 00D8 */ std::vector<CEZ2STRParticle*> secondStrikeEmitters;
@@ -185,6 +187,7 @@ public:
   void Render() override;
   bool IsAlive() override;
   void Close() override;
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::vector<CEZ2STRParticle*> emitters;
 };
@@ -211,6 +214,8 @@ public:
   bool IsAlive() override;
   void Close() override;
   void SetPosition(vector3d position);
+  void ProcessEmitter(CEZ2STRParticle* emitter);
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ CEZ2STRParticle* emitter;
   /* 00D0 */ float startX;
@@ -226,6 +231,8 @@ public:
   void Render() override;
   bool IsAlive() override;
   void Close() override;
+  void ProcessEmitter(CEZ2STRParticle* emitter);
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ CEZ2STRParticle* emitter;
   /* 00D0 */ std::vector<CEZ2STRParticle*> emitters;
@@ -264,6 +271,7 @@ public:
   bool IsVisible() override;
   void Close() override;
   void SpawnFootprint();
+  bool ProcessEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::list<CEZ2STRParticle*> emitters;
   /* 00D4 */ std::list<CEZ2STRParticle*> topEmitters;
@@ -309,6 +317,7 @@ public:
   void Render() override;
   void Close() override;
   bool IsAlive() override;
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ unsigned char padding_00CC[4];
   /* 00D0 */ long long maxLevel;
@@ -347,6 +356,8 @@ public:
   void Render() override;
   void Close() override;
   bool IsAlive() override;
+  void ProcessEmitter(CEZ2STRParticle* emitter);
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::vector<CEZ2STRParticle*> emitters;
 };
@@ -418,6 +429,7 @@ public:
   void Render() override;
   bool IsAlive() override;
   void Close() override;
+  void ProcessEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ CEZ2STRParticle* emitter;
   /* 00D0 */ vector3d offset;
@@ -475,6 +487,7 @@ public:
   __declspec(noinline) void SpawnTwinklingGalaxy(int index);
   void SpawnStarCannon();
   void SpawnGalaxyStar();
+  void ProcessEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::list<CEZ2STRParticle*> emitters;
   /* 00D4 */ int elapsedFrames;
@@ -490,6 +503,8 @@ public:
   void Close() override;
   void SpawnArrow();
   void SpawnStorm();
+  void ProcessEmitter(CEZ2STRParticle* emitter);
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::vector<CEZ2STRParticle*> emitters;
   union {
@@ -570,6 +585,7 @@ public:
   bool IsAlive() override;
   void Close() override;
   void OnProcess() override;
+  void RenderEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::list<CEZ2STRParticle*> emitters;
   /* 00D4 */ std::list<CEZ2STRParticle*> finishedEmitters;

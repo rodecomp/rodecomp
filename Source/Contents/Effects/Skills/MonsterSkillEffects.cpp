@@ -851,15 +851,19 @@ bool CDancingKnifeEffect::IsAlive() {
 // FUNCTION: fn_07205
 void CDancingKnifeEffect::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    if (*it) {
-      (*it)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
   }
 
   for (auto it = this->secondStrikeEmitters.begin(); it != this->secondStrikeEmitters.end(); ++it) {
-    if (*it) {
-      (*it)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x00710AB0
+// FUNCTION: fn_48441
+__forceinline void CDancingKnifeEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -933,9 +937,15 @@ void CEternalSlashAttackEffect::OnProcess() {
 // FUNCTION: fn_07212
 void CEternalSlashAttackEffect::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    if (*it) {
-      (*it)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x007110F0
+// FUNCTION: fn_48443
+__forceinline void CEternalSlashAttackEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -1052,15 +1062,27 @@ void CFallenAngelEffect::OnProcess() {
   CEZ2STRParticle* emitter = this->emitter;
   emitter->position = vector3d{start.x + dx * speed * 0.09f, start.y + speed * 0.0f, start.z + dz * speed * 0.09f};
 
-  emitter->Process(0.0f, -80.0f, 0.0f);
+  this->ProcessEmitter(emitter);
   this->emitter->elapsedFrames++;
+}
+
+// OFFSET: 0x007117C0
+// FUNCTION: fn_48444
+__forceinline void CFallenAngelEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+  emitter->Process(0.0f, -80.0f, 0.0f);
 }
 
 // OFFSET: 0x007117F0
 // FUNCTION: fn_07226
 void CFallenAngelEffect::Render() {
-  if (this->emitter) {
-    this->emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
+  this->RenderEmitter(this->emitter);
+}
+
+// OFFSET: 0x00711820
+// FUNCTION: fn_48445
+__forceinline void CFallenAngelEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -1115,16 +1137,12 @@ bool CFloralFlareRoad::IsAlive() {
 // OFFSET: 0x00711DB0
 // FUNCTION: fn_07233
 void CFloralFlareRoad::OnProcess() {
-  if (this->emitter) {
-    this->emitter->Process(0.0f, -80.0f, 0.0f);
-  }
+  this->ProcessEmitter(this->emitter);
 
   for (auto it = this->emitters.begin(); it != this->emitters.end();) {
     CEZ2STRParticle* emitter = *it;
     if (IsEmitterAlive(emitter) == true) {
-      if (*it) {
-        emitter->Process(0.0f, -80.0f, 0.0f);
-      }
+      this->ProcessEmitter(*it);
       ++it;
     } else {
       FreeParticle(emitter);
@@ -1133,18 +1151,29 @@ void CFloralFlareRoad::OnProcess() {
   }
 }
 
+// OFFSET: 0x00711EA0
+// FUNCTION: fn_48446
+__forceinline void CFloralFlareRoad::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->Process(0.0f, -80.0f, 0.0f);
+  }
+}
+
 // OFFSET: 0x00711ED0
 // FUNCTION: fn_07234
 void CFloralFlareRoad::Render() {
-  if (this->emitter) {
-    this->emitter
-      ->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-  }
+  this->RenderEmitter(this->emitter);
 
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    if (*it) {
-      (*it)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x00711F50
+// FUNCTION: fn_48447
+__forceinline void CFloralFlareRoad::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -1440,24 +1469,30 @@ void CFootprintStrEffect::OnProcess() {
   }
 
   for (auto it = this->emitters.begin(); it != this->emitters.end();) {
-    CEZ2STRParticle* particle = *it;
-    if (particle->Process(0.0f, 0.0f, 0.0f)) {
+    if (this->ProcessEmitter(*it)) {
       ++it;
     } else {
-      FreeParticle(particle);
       it = this->emitters.erase(it);
     }
   }
 
   for (auto it = this->topEmitters.begin(); it != this->topEmitters.end();) {
-    CEZ2STRParticle* particle = *it;
-    if (particle->Process(0.0f, 0.0f, 0.0f)) {
+    if (this->ProcessEmitter(*it)) {
       ++it;
     } else {
-      FreeParticle(particle);
       it = this->topEmitters.erase(it);
     }
   }
+}
+
+// OFFSET: 0x00713F30
+// FUNCTION: fn_48461
+__forceinline bool CFootprintStrEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter->Process(0.0f, 0.0f, 0.0f)) {
+    return true;
+  }
+  FreeParticle(emitter);
+  return false;
 }
 
 // OFFSET: 0x00713F70
@@ -1585,10 +1620,15 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
 // FUNCTION: fn_07270
 void CFromTheAbyssEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CEZ2STRParticle* emitter = it->second.emitter;
-    if (emitter) {
-      emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(it->second.emitter);
+  }
+}
+
+// OFFSET: 0x00715D00
+// FUNCTION: fn_48462
+__forceinline void CFromTheAbyssEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -1776,9 +1816,15 @@ bool CGaleStorm::IsAlive() {
 // FUNCTION: fn_07288
 void CGaleStorm::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    if (*it) {
-      (*it)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x00718090
+// FUNCTION: fn_48449
+__forceinline void CGaleStorm::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -1874,10 +1920,15 @@ void CHawkVumerangEffect::OnProcess() {
 // FUNCTION: fn_07301
 void CHawkVumerangEffect::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    CEZ2STRParticle* particle = *it;
-    if (particle) {
-      particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x00718EC0
+// FUNCTION: fn_48463
+__forceinline void CHawkVumerangEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -2472,15 +2523,17 @@ bool CPetitioEffect::IsAlive() {
 // FUNCTION: fn_07349
 void CPetitioEffect::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    CEZ2STRParticle* emitter = *it;
-    if (!emitter) {
-      continue;
-    }
+    this->ProcessEmitter(*it);
+  }
+}
 
-    CEZ2STRParticle* particle = emitter;
+// OFFSET: 0x0071FB10
+// FUNCTION: fn_48467
+__forceinline void CPetitioEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
     const vector3d position = {this->position[0] + 0.0f, this->position[1] - 12.0f, this->position[2] + 0.0f};
-    particle->position = position;
-    particle->Process(0.0f, 0.0f, 0.0f);
+    emitter->position = position;
+    emitter->Process(0.0f, 0.0f, 0.0f);
   }
 }
 
@@ -2488,9 +2541,15 @@ void CPetitioEffect::OnProcess() {
 // FUNCTION: fn_07350
 void CPetitioEffect::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    if (*it) {
-      (*it)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x0071FBC0
+// FUNCTION: fn_48464
+__forceinline void CPetitioEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -2973,10 +3032,15 @@ bool CSavageImpactEffect::IsAlive() {
 // OFFSET: 0x007224A0
 // FUNCTION: fn_07386
 void CSavageImpactEffect::OnProcess() {
-  CEZ2STRParticle* particle = this->emitter;
+  this->ProcessEmitter(this->emitter);
+}
+
+// OFFSET: 0x00722500
+// FUNCTION: fn_48465
+__forceinline void CSavageImpactEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   const vector3d position = {this->position[0] + 0.0f, this->position[1] - 12.0f, this->position[2] + 0.0f};
-  particle->position = position;
-  particle->Process(0.0f, 0.0f, 0.0f);
+  emitter->position = position;
+  emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
 // OFFSET: 0x00722560
@@ -4080,9 +4144,7 @@ void CSevereRainStorm::OnProcess() {
         FollowGalaxyOwner(this, *it);
       }
 
-      if (*it) {
-        (*it)->Process(0.0f, 0.0f, 0.0f);
-      }
+      this->ProcessEmitter(*it);
       ++it;
     } else {
       FreeParticle(*it);
@@ -4090,6 +4152,14 @@ void CSevereRainStorm::OnProcess() {
     }
   }
   ++this->elapsedFrames;
+}
+
+// OFFSET: 0x00727C40
+// FUNCTION: fn_48466
+__forceinline void CSevereRainStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->Process(0.0f, 0.0f, 0.0f);
+  }
 }
 
 // OFFSET: 0x00727C70
@@ -4442,12 +4512,7 @@ void CDancingKnifeEffect::Open() {
 void CDancingKnifeEffect::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end();) {
     if (IsEmitterAlive(*it) == true) {
-      CEZ2STRParticle* emitter = *it;
-      if (emitter) {
-        const vector3d position = {this->position[0] + 0.0f, this->position[1] - 12.0f, this->position[2] + 0.0f};
-        emitter->position = position;
-        emitter->Process(0.0f, 0.0f, 0.0f);
-      }
+      this->ProcessEmitter(*it);
       ++it;
     } else {
       FreeParticle(*it);
@@ -4460,12 +4525,17 @@ void CDancingKnifeEffect::OnProcess() {
   }
 
   for (auto it = this->secondStrikeEmitters.begin(); it != this->secondStrikeEmitters.end(); ++it) {
-    CEZ2STRParticle* emitter = *it;
-    if (emitter) {
-      const vector3d position = {this->position[0] + 0.0f, this->position[1] - 12.0f, this->position[2] + 0.0f};
-      emitter->position = position;
-      emitter->Process(0.0f, 0.0f, 0.0f);
-    }
+    this->ProcessEmitter(*it);
+  }
+}
+
+// OFFSET: 0x007109C0
+// FUNCTION: fn_48440
+__forceinline void CDancingKnifeEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    const vector3d position = {this->position[0] + 0.0f, this->position[1] - 12.0f, this->position[2] + 0.0f};
+    emitter->position = position;
+    emitter->Process(0.0f, 0.0f, 0.0f);
   }
 }
 
@@ -4822,14 +4892,20 @@ void CGaleStorm::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end();) {
     CEZ2STRParticle* emitter = *it;
     if (IsEmitterAlive(emitter) == true) {
-      if (*it) {
-        emitter->Process(0.0f, 0.0f, 0.0f);
-      }
+      this->ProcessEmitter(*it);
       ++it;
     } else {
       FreeParticle(emitter);
       it = this->emitters.erase(it);
     }
+  }
+}
+
+// OFFSET: 0x00718010
+// FUNCTION: fn_48448
+__forceinline void CGaleStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->Process(0.0f, 0.0f, 0.0f);
   }
 }
 
