@@ -1659,7 +1659,7 @@ CFullScreenEffect::CFullScreenEffect() : CEffect(EF_NONE), loaded(1) {
 void CFullScreenEffect::Open() {
   std::string texture;
   if (this->id == EF_FROSTBITE_SCREEN) {
-    texture = "effect\\state_effect\\frostbite\\frostbite_screen\\frostbite_screen.tga";
+    texture.assign("effect\\state_effect\\frostbite\\frostbite_screen\\frostbite_screen.tga", 67);
     this->retained = 1;
     for (long long i = 0; i < 4; ++i) {
       CParticle* particle = CreateParticle(&this->positionVector, 0x201);
