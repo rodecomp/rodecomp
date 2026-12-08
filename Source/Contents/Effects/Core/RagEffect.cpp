@@ -13915,11 +13915,12 @@ void CRagEffect::TripleRingStack(const char* name, char large) {
 
   if (large == 1) {
     this->scene.lastPrim->state.size = TEI_RECT_SOFT_GREEN;
+    this->scene.lastPrim->state.slots[0].life = 1;
   } else {
     this->scene.lastPrim->state.size = TEI_RECT_SOFT_BLUE;
+    this->scene.lastPrim->state.slots[0].life = 1;
   }
 
-  this->scene.lastPrim->state.slots[0].life = 1;
   this->scene.lastPrim->state.slots[0].process = 0;
   this->scene.lastPrim->state.slots[0].fullDisplayAngle = 315;
   this->scene.lastPrim->state.slots[0].maxHeight = 15.0f;
