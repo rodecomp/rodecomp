@@ -1516,7 +1516,8 @@ AdventureGuideResult CAdventureGuideMgr::InsertMonsterReward(std::string_view na
     return FailedResult(FormatOwnedString("[%s] cannot be find", name));
   }
 
-  episode.info.values.emplace_back(text.data());
+  auto& values = episode.info.values;
+  values.emplace_back(text.data());
   return AdventureGuideResult(true, "good");
 }
 
