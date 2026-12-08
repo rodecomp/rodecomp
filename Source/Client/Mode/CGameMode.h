@@ -794,6 +794,17 @@ public:
   void ReceiveOpenedVendingItemList(const unsigned char* packet);
   void ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18);
   void ProcessVendingSalePacket(const unsigned char* packet);
+  void ReceiveAddSkill(const unsigned char* data);
+  void ReceiveBabyMessage(const unsigned char* data);
+  void ReceiveConcludeExchangeItem(const unsigned char* data);
+  void ReceiveFriendState(const unsigned char* data);
+  void ReceiveItemDisappear(const unsigned char* data);
+  void ReceiveStoreItemCountInfo(const unsigned char* data);
+  void ReceiveOpenEditDialogString(const unsigned char* data);
+  void ReceiveDeleteRelatedGuild(const unsigned char* data);
+  void ReceiveDeleteItemFromMcStore(const unsigned char* data);
+  void ReceiveDisappearEntry(const unsigned char* data);
+  void ReceiveTalkboxChatContents(const unsigned char* data);
   void OpenWordDisplay(CGameActor* actor);
   void ReceiveItem1748List(const unsigned char* packet);
   void ReceiveActorStatusValue(std::uint32_t aid, int status, std::int64_t amount);

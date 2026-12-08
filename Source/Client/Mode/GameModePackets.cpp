@@ -23538,6 +23538,110 @@ void CGameMode::ProcessVendingSalePacket(const unsigned char* packet) {
   this->ProcessVendingSale(p.time, p.index, p.amount, p.totalPrice, p.price);
 }
 
+// OFFSET: 0x00D211E0
+// FUNCTION: fn_48413
+void CGameMode::ReceiveAddSkill(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ADD_SKILL*>(data);
+  this->ReceiveLearnedSkill(packet->id, packet->level, packet->inf, packet->upFlag, packet->sp, packet->range, packet->level);
+}
+
+// OFFSET: 0x00D21540
+// FUNCTION: fn_48410
+void CGameMode::ReceiveBabyMessage(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
+  switch (packet->value) {
+  case ADOPT_REPLY_MORE_CHILDREN:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BABY1)), 0x9B9BFF, 0, 0, 0);
+    break;
+  case ADOPT_REPLY_LEVEL_70:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BABY2)), 0x9B9BFF, 0, 0, 0);
+    break;
+  case ADOPT_REPLY_MARRIED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BABY3)), 0x9B9BFF, 0, 0, 0);
+    break;
+  }
+}
+
+// OFFSET: 0x00D26660
+// FUNCTION: fn_48416
+void CGameMode::ReceiveConcludeExchangeItem(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_CONCLUDE_EXCHANGE_ITEM*>(data);
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
+    switch (packet->who) {
+    case EXI_CONCLUDE_ME:
+      window->SendMsg(nullptr, UM_MYDRAGCLOSED, 0, 0, 0, 0);
+      break;
+    case EXI_CONCLUDE_OTHER:
+      window->SendMsg(nullptr, UM_OTHERDRAGCLOSED, 0, 0, 0, 0);
+      break;
+    }
+  }
+}
+
+// OFFSET: 0x00D2AF50
+// FUNCTION: fn_48408
+void CGameMode::ReceiveFriendState(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_FRIENDS_STATE*>(data);
+  g_session.UpdateFriendName(packet->cid, packet->name);
+  if (g_session.SetFriendOffline(packet->aid, packet->cid, packet->offline)) {
+    g_session.RefreshMessengerGroupWindow();
+  }
+}
+
+// OFFSET: 0x00D2DB50
+// FUNCTION: fn_48409
+void CGameMode::ReceiveItemDisappear(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  this->scene->RemoveGroundItem(packet->aid);
+  this->RemovePendingItemPickup(packet->aid);
+}
+
+// OFFSET: 0x00D393E0
+// FUNCTION: fn_48417
+void CGameMode::ReceiveStoreItemCountInfo(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_STOREITEM_COUNTINFO*>(data);
+  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND)->SendMsg(nullptr, UM_SETCOUNTINFO, packet->amount, packet->maxAmount, 0, 0);
+}
+
+// OFFSET: 0x00D3A720
+// FUNCTION: fn_48418
+void CGameMode::ReceiveOpenEditDialogString(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  if (this->scene->GetGameActorByAID(packet->aid) || packet->aid == 0) {
+    g_windowMgr.EnsureWindow(WID_NPCTEXTEDITDIALOGWND)->SendMsg(nullptr, UM_SETNAID, static_cast<int>(packet->aid), 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D4CEE0
+// FUNCTION: fn_48411
+void CGameMode::ReceiveDeleteRelatedGuild(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_DELETE_RELATED_GUILD*>(data);
+  if (g_guildInfo.infoRequested) {
+    g_guildInfo.RemoveRelatedGuild(packet->relatedGuildId, packet->relation);
+  }
+}
+
+// OFFSET: 0x00D4CF10
+
+// OFFSET: 0x00D4CF50
+// FUNCTION: fn_48414
+void CGameMode::ReceiveDisappearEntry(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->aid)) {
+    actor->SendMsg(nullptr, AM_DELETE_SHOP_TITLE, 0, 0, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D51B10
+// FUNCTION: fn_48415
+void CGameMode::ReceiveTalkboxChatContents(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_TALKBOX_CHATCONTENTS*>(data);
+  if (CRenderObject* skill = this->scene->GetSkillByAID(packet->aid)) {
+    const int textAddress = reinterpret_cast<int>(packet->text);
+    skill->SendMsg(nullptr, AM_CHAT, textAddress, 0, 0, 0, 0, 0);
+  }
+}
+
 // OFFSET: 0x00D08910
 // FUNCTION: fn_21595
 void CGameMode::ProcessIncomingPackets() {
