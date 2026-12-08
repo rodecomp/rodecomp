@@ -185,6 +185,8 @@ std::string valueToQuotedString( const char *value )
 
 // Class Writer
 // //////////////////////////////////////////////////////////////////
+// OFFSET: 0x006E4A60
+// FUNCTION: fn_06763
 Writer::~Writer()
 {
 }
@@ -788,6 +790,8 @@ StyledStreamWriter::writeWithIndent( const std::string &value )
 }
 
 
+// OFFSET: 0x006E4DF0
+// FUNCTION: fn_06768
 void 
 StyledStreamWriter::indent()
 {

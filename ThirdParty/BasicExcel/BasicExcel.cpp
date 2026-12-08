@@ -5846,12 +5846,16 @@ void BasicExcelWorksheet::Print(ostream& os, char delimiter, char textQualifier)
 }
 
 // Total number of rows in current Excel worksheet.
+// OFFSET: 0x00C90DB0
+// FUNCTION: fn_20646
 size_t BasicExcelWorksheet::GetTotalRows()
 {
    return maxRows_;
 }
 
 // Total number of columns in current Excel worksheet.
+// OFFSET: 0x00C90DA0
+// FUNCTION: fn_20645
 size_t BasicExcelWorksheet::GetTotalCols()
 {
    return maxCols_;
@@ -6007,6 +6011,8 @@ BasicExcelCell::BasicExcelCell() : type_(UNDEFINED) {};
 
 // Get type of value stored in current Excel cell.
 // Returns one of the enums.
+// OFFSET: 0x00C998F0
+// FUNCTION: fn_20736
 int BasicExcelCell::Type() const {return type_;}
 
 // Get an integer value.
@@ -6133,6 +6139,8 @@ void BasicExcelCell::Set(const char* str)
 }
 
 // Set content of current Excel cell to an Unicode string.
+// OFFSET: 0x00C992E0
+// FUNCTION: fn_20731
 void BasicExcelCell::Set(const wchar_t* str)
 {
    SetWString(str);
@@ -6146,6 +6154,8 @@ void BasicExcelCell::SetInteger(int val)
 }
 
 // Set content of current Excel cell to a double.
+// OFFSET: 0x00C991E0
+// FUNCTION: fn_20729
 void BasicExcelCell::SetDouble(double val)
 {
    type_ = DOUBLE;
@@ -6153,6 +6163,8 @@ void BasicExcelCell::SetDouble(double val)
 }
 
 // Set content of current Excel cell to an ANSI string.
+// OFFSET: 0x00C99200
+// FUNCTION: fn_20730
 void BasicExcelCell::SetString(const char* str)
 {
    size_t length = strlen(str);
@@ -6167,6 +6179,8 @@ void BasicExcelCell::SetString(const char* str)
 }
 
 // Set content of current Excel cell to an Unicode string.
+// OFFSET: 0x00C99610
+// FUNCTION: fn_20733
 void BasicExcelCell::SetWString(const wchar_t* str)
 {
    size_t length = wcslen(str);

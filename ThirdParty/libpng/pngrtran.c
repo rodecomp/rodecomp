@@ -924,6 +924,8 @@ png_set_expand(png_structrp png_ptr)
  */
 
 /* Expand paletted images to RGB. */
+// OFFSET: 0x00E79A10
+// FUNCTION: fn_25227
 void PNGAPI
 png_set_palette_to_rgb(png_structrp png_ptr)
 {
@@ -950,6 +952,8 @@ png_set_expand_gray_1_2_4_to_8(png_structrp png_ptr)
 }
 
 /* Expand tRNS chunks to alpha channels. */
+// OFFSET: 0x00E7A360
+// FUNCTION: fn_25232
 void PNGAPI
 png_set_tRNS_to_alpha(png_structrp png_ptr)
 {
@@ -1976,6 +1980,8 @@ png_init_read_transformations(png_structrp png_ptr)
  * info should be updated so a PNG file could be written with it,
  * assuming the transformations result in valid PNG data.
  */
+// OFFSET: 0x00E79380
+// FUNCTION: fn_25218
 void /* PRIVATE */
 png_read_transform_info(png_structrp png_ptr, png_inforp info_ptr)
 {

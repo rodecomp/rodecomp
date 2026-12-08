@@ -2968,6 +2968,8 @@ png_cache_unknown_chunk(png_structrp png_ptr, png_uint_32 length)
 #endif /* READ_UNKNOWN_CHUNKS */
 
 /* Handle an unknown, or known but disabled, chunk */
+// OFFSET: 0x00E861D0
+// FUNCTION: fn_25409
 void /* PRIVATE */
 png_handle_unknown(png_structrp png_ptr, png_inforp info_ptr,
     png_uint_32 length, int keep)
@@ -4445,6 +4447,8 @@ png_read_finish_row(png_structrp png_ptr)
 }
 #endif /* SEQUENTIAL_READ */
 
+// OFFSET: 0x00E87160
+// FUNCTION: fn_25427
 void /* PRIVATE */
 png_read_start_row(png_structrp png_ptr)
 {

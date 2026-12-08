@@ -45,6 +45,8 @@ static int pushresult (lua_State *L, int i, const char *filename) {
 }
 
 
+// OFFSET: 0x0052EE70
+// FUNCTION: fn_01440
 static void fileerror (lua_State *L, int arg, const char *filename) {
   lua_pushfstring(L, "%s: %s", filename, strerror(errno));
   luaL_argerror(L, arg, lua_tostring(L, -1));
@@ -359,6 +361,8 @@ static int read_chars (lua_State *L, FILE *f, size_t n) {
 }
 
 
+// OFFSET: 0x0052EFC0
+// FUNCTION: fn_01443
 static int g_read (lua_State *L, FILE *f, int first) {
   int nargs = lua_gettop(L) - 1;
   int success;

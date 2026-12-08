@@ -381,6 +381,8 @@ static const char *findfile (lua_State *L, const char *name,
 }
 
 
+// OFFSET: 0x00531FA0
+// FUNCTION: fn_01511
 static void loaderror (lua_State *L, const char *filename) {
   luaL_error(L, "error loading module " LUA_QS " from file " LUA_QS ":\n\t%s",
                 lua_tostring(L, 1), filename, lua_tostring(L, -1));

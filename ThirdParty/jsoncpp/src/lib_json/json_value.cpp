@@ -146,6 +146,8 @@ Value::CommentInfo::CommentInfo()
 {
 }
 
+// OFFSET: 0x006E09C0
+// FUNCTION: fn_06684
 Value::CommentInfo::~CommentInfo()
 {
    if ( comment_ )
@@ -705,6 +707,8 @@ Value::operator !=( const Value &other ) const
    return !( *this == other );
 }
 
+// OFFSET: 0x006E21D0
+// FUNCTION: fn_06717
 const char *
 Value::asCString() const
 {
@@ -1017,6 +1021,8 @@ Value::resize( UInt newSize )
 }
 
 
+// OFFSET: 0x006E0FD0
+// FUNCTION: fn_06692
 Value &
 Value::operator[]( UInt index )
 {
@@ -1038,6 +1044,8 @@ Value::operator[]( UInt index )
 }
 
 
+// OFFSET: 0x006E1220
+// FUNCTION: fn_06695
 const Value &
 Value::operator[]( UInt index ) const
 {
@@ -1057,6 +1065,8 @@ Value::operator[]( UInt index ) const
 }
 
 
+// OFFSET: 0x006E11E0
+// FUNCTION: fn_06693
 Value &
 Value::operator[]( const char *key )
 {
@@ -1107,6 +1117,8 @@ Value::isValidIndex( UInt index ) const
 
 
 
+// OFFSET: 0x006E12C0
+// FUNCTION: fn_06696
 const Value &
 Value::operator[]( const char *key ) const
 {
@@ -1126,6 +1138,8 @@ Value::operator[]( const char *key ) const
 }
 
 
+// OFFSET: 0x006E0F90
+// FUNCTION: fn_06691
 Value &
 Value::operator[]( const std::string &key )
 {
@@ -1133,6 +1147,8 @@ Value::operator[]( const std::string &key )
 }
 
 
+// OFFSET: 0x006E1200
+// FUNCTION: fn_06694
 const Value &
 Value::operator[]( const std::string &key ) const
 {
@@ -1171,6 +1187,8 @@ Value::append( const Value &value )
 }
 
 
+// OFFSET: 0x006E2BB0
+// FUNCTION: fn_06735
 Value 
 Value::get( const char *key, 
             const Value &defaultValue ) const
@@ -1305,6 +1323,8 @@ Value::getMemberNames() const
 //# endif
 
 
+// OFFSET: 0x006E3280
+// FUNCTION: fn_06744
 bool
 Value::isNull() const
 {
@@ -1363,6 +1383,8 @@ Value::isString() const
 }
 
 
+// OFFSET: 0x006E3020
+// FUNCTION: fn_06742
 bool 
 Value::isArray() const
 {
@@ -1370,6 +1392,8 @@ Value::isArray() const
 }
 
 
+// OFFSET: 0x006E32B0
+// FUNCTION: fn_06745
 bool 
 Value::isObject() const
 {

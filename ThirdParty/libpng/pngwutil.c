@@ -35,6 +35,8 @@ png_save_uint_32(png_bytep buf, png_uint_32 i)
  * The parameter is declared unsigned int, not png_uint_16,
  * just to avoid potential problems on pre-ANSI C compilers.
  */
+// OFFSET: 0x00E7EC30
+// FUNCTION: fn_25310
 void PNGAPI
 png_save_uint_16(png_bytep buf, unsigned int i)
 {

@@ -130,11 +130,15 @@ LUA_API void lua_xmove (lua_State *from, lua_State *to, int n) {
 }
 
 
+// OFFSET: 0x00523AA0
+// FUNCTION: fn_01186
 LUA_API void lua_setlevel (lua_State *from, lua_State *to) {
   to->nCcalls = from->nCcalls;
 }
 
 
+// OFFSET: 0x00522AB0
+// FUNCTION: fn_01139
 LUA_API lua_CFunction lua_atpanic (lua_State *L, lua_CFunction panicf) {
   lua_CFunction old;
   lua_lock(L);
@@ -166,6 +170,8 @@ LUA_API lua_State *lua_newthread (lua_State *L) {
 */
 
 
+// OFFSET: 0x00522FD0
+// FUNCTION: fn_01152
 LUA_API int lua_gettop (lua_State *L) {
   return cast_int(L->top - L->base);
 }
@@ -472,6 +478,8 @@ LUA_API const void *lua_topointer (lua_State *L, int idx) {
 */
 
 
+// OFFSET: 0x00523580
+// FUNCTION: fn_01171
 LUA_API void lua_pushnil (lua_State *L) {
   lua_lock(L);
   setnilvalue(L->top);
@@ -1001,6 +1009,8 @@ LUA_API int lua_dump (lua_State *L, lua_Writer writer, void *data) {
 }
 
 
+// OFFSET: 0x00523CD0
+// FUNCTION: fn_01191
 LUA_API int  lua_status (lua_State *L) {
   return L->status;
 }

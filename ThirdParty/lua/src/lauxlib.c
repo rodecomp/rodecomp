@@ -40,6 +40,8 @@
 */
 
 
+// OFFSET: 0x005242A0
+// FUNCTION: fn_01211
 LUALIB_API int luaL_argerror (lua_State *L, int narg, const char *extramsg) {
   lua_Debug ar;
   if (!lua_getstack(L, 0, &ar))  /* no stack frame? */
@@ -87,6 +89,8 @@ LUALIB_API void luaL_where (lua_State *L, int level) {
 }
 
 
+// OFFSET: 0x00524780
+// FUNCTION: fn_01222
 LUALIB_API int luaL_error (lua_State *L, const char *fmt, ...) {
   va_list argp;
   va_start(argp, fmt);
@@ -129,6 +133,8 @@ LUALIB_API int luaL_newmetatable (lua_State *L, const char *tname) {
 }
 
 
+// OFFSET: 0x005246F0
+// FUNCTION: fn_01221
 LUALIB_API void *luaL_checkudata (lua_State *L, int ud, const char *tname) {
   void *p = lua_touserdata(L, ud);
   if (p != NULL) {  /* value is a userdata? */

@@ -1075,6 +1075,8 @@ unsigned long ZEXPORT crc32_z(crc, buf, len)
 #endif
 
 /* ========================================================================= */
+// OFFSET: 0x00E6BC40
+// FUNCTION: fn_24987
 unsigned long ZEXPORT crc32(crc, buf, len)
     unsigned long crc;
     const unsigned char FAR *buf;

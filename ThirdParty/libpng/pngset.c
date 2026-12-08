@@ -1183,6 +1183,8 @@ png_set_sPLT(png_const_structrp png_ptr,
 #endif /* sPLT */
 
 #ifdef PNG_STORE_UNKNOWN_CHUNKS_SUPPORTED
+// OFFSET: 0x00E812B0
+// FUNCTION: fn_25355
 static png_byte
 check_location(png_const_structrp png_ptr, int location)
 {

@@ -105,6 +105,8 @@ static const char *txtToken (LexState *ls, int token) {
 }
 
 
+// OFFSET: 0x0052FFD0
+// FUNCTION: fn_01456
 void luaX_lexerror (LexState *ls, const char *msg, int token) {
   char buff[MAXSRC];
   luaO_chunkid(buff, getstr(ls->source), MAXSRC);
@@ -345,6 +347,8 @@ static void read_string (LexState *ls, int del, SemInfo *seminfo) {
 }
 
 
+// OFFSET: 0x0052F970
+// FUNCTION: fn_01454
 static int llex (LexState *ls, SemInfo *seminfo) {
   luaZ_resetbuffer(ls->buff);
   for (;;) {

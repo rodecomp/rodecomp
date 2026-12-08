@@ -68,6 +68,8 @@ static void error_expected (LexState *ls, int token) {
 }
 
 
+// OFFSET: 0x00533DE0
+// FUNCTION: fn_01549
 static void errorlimit (FuncState *fs, int limit, const char *what) {
   const char *msg = (fs->f->linedefined == 0) ?
     luaO_pushfstring(fs->L, "main function has more than %d %s", limit, what) :
@@ -103,6 +105,8 @@ static void checknext (LexState *ls, int c) {
 
 
 
+// OFFSET: 0x005337F0
+// FUNCTION: fn_01543
 static void check_match (LexState *ls, int what, int who, int where) {
   if (!testnext(ls, what)) {
     if (where == ls->linenumber)

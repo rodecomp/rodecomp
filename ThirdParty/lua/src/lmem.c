@@ -43,6 +43,8 @@
 #define MINSIZEARRAY	4
 
 
+// OFFSET: 0x00531560
+// FUNCTION: fn_01497
 void *luaM_growaux_ (lua_State *L, void *block, int *size, size_t size_elems,
                      int limit, const char *errormsg) {
   void *newblock;

@@ -304,6 +304,8 @@ extern voidp  calloc OF((uInt items, uInt size));
 extern void   free   OF((voidpf ptr));
 #endif
 
+// OFFSET: 0x00E6C220
+// FUNCTION: fn_24991
 voidpf ZLIB_INTERNAL zcalloc(opaque, items, size)
     voidpf opaque;
     unsigned items;
@@ -314,6 +316,8 @@ voidpf ZLIB_INTERNAL zcalloc(opaque, items, size)
                               (voidpf)calloc(items, size);
 }
 
+// OFFSET: 0x00E6C240
+// FUNCTION: fn_24992
 void ZLIB_INTERNAL zcfree(opaque, ptr)
     voidpf opaque;
     voidpf ptr;

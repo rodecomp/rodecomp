@@ -134,6 +134,8 @@ uLong ZEXPORT adler32_z(adler, buf, len)
 }
 
 /* ========================================================================= */
+// OFFSET: 0x00E6B840
+// FUNCTION: fn_24984
 uLong ZEXPORT adler32(adler, buf, len)
     uLong adler;
     const Bytef *buf;

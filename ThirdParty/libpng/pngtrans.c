@@ -17,6 +17,8 @@
 
 #if defined(PNG_READ_BGR_SUPPORTED) || defined(PNG_WRITE_BGR_SUPPORTED)
 /* Turn on BGR-to-RGB mapping */
+// OFFSET: 0x00E7A9E0
+// FUNCTION: fn_25241
 void PNGAPI
 png_set_bgr(png_structrp png_ptr)
 {
@@ -194,6 +196,8 @@ png_set_add_alpha(png_structrp png_ptr, png_uint_32 filler, int filler_loc)
 
 #if defined(PNG_READ_SWAP_ALPHA_SUPPORTED) || \
     defined(PNG_WRITE_SWAP_ALPHA_SUPPORTED)
+// OFFSET: 0x00E7AB80
+// FUNCTION: fn_25250
 void PNGAPI
 png_set_swap_alpha(png_structrp png_ptr)
 {
@@ -208,6 +212,8 @@ png_set_swap_alpha(png_structrp png_ptr)
 
 #if defined(PNG_READ_INVERT_ALPHA_SUPPORTED) || \
     defined(PNG_WRITE_INVERT_ALPHA_SUPPORTED)
+// OFFSET: 0x00E7AAC0
+// FUNCTION: fn_25244
 void PNGAPI
 png_set_invert_alpha(png_structrp png_ptr)
 {
@@ -221,6 +227,8 @@ png_set_invert_alpha(png_structrp png_ptr)
 #endif
 
 #if defined(PNG_READ_INVERT_SUPPORTED) || defined(PNG_WRITE_INVERT_SUPPORTED)
+// OFFSET: 0x00E7AAE0
+// FUNCTION: fn_25245
 void PNGAPI
 png_set_invert_mono(png_structrp png_ptr)
 {
@@ -233,6 +241,8 @@ png_set_invert_mono(png_structrp png_ptr)
 }
 
 /* Invert monochrome grayscale data */
+// OFFSET: 0x00E7A640
+// FUNCTION: fn_25236
 void /* PRIVATE */
 png_do_invert(png_row_infop row_info, png_bytep row)
 {

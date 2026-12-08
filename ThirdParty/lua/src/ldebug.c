@@ -72,16 +72,22 @@ LUA_API int lua_sethook (lua_State *L, lua_Hook func, int mask, int count) {
 }
 
 
+// OFFSET: 0x0052AC20
+// FUNCTION: fn_01355
 LUA_API lua_Hook lua_gethook (lua_State *L) {
   return L->hook;
 }
 
 
+// OFFSET: 0x0052AC40
+// FUNCTION: fn_01357
 LUA_API int lua_gethookmask (lua_State *L) {
   return L->hookmask;
 }
 
 
+// OFFSET: 0x0052AC30
+// FUNCTION: fn_01356
 LUA_API int lua_gethookcount (lua_State *L) {
   return L->basehookcount;
 }
@@ -592,6 +598,8 @@ static int isinstack (CallInfo *ci, const TValue *o) {
 }
 
 
+// OFFSET: 0x0052AB90
+// FUNCTION: fn_01354
 void luaG_typeerror (lua_State *L, const TValue *o, const char *op) {
   const char *name = NULL;
   const char *t = luaT_typenames[ttype(o)];
@@ -615,6 +623,8 @@ void luaG_concaterror (lua_State *L, StkId p1, StkId p2) {
 }
 
 
+// OFFSET: 0x0052A8C0
+// FUNCTION: fn_01348
 void luaG_aritherror (lua_State *L, const TValue *p1, const TValue *p2) {
   TValue temp;
   if (luaV_tonumber(p1, &temp) == NULL)
@@ -623,6 +633,8 @@ void luaG_aritherror (lua_State *L, const TValue *p1, const TValue *p2) {
 }
 
 
+// OFFSET: 0x0052AA20
+// FUNCTION: fn_01352
 int luaG_ordererror (lua_State *L, const TValue *p1, const TValue *p2) {
   const char *t1 = luaT_typenames[ttype(p1)];
   const char *t2 = luaT_typenames[ttype(p2)];
@@ -658,6 +670,8 @@ void luaG_errormsg (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052AA70
+// FUNCTION: fn_01353
 void luaG_runerror (lua_State *L, const char *fmt, ...) {
   va_list argp;
   va_start(argp, fmt);

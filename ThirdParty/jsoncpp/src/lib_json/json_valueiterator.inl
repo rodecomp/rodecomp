@@ -59,6 +59,8 @@ ValueIteratorBase::deref() const
 }
 
 
+// OFFSET: 0x006E2F40
+// FUNCTION: fn_06739
 void 
 ValueIteratorBase::increment()
 {
@@ -281,6 +283,8 @@ ValueIterator::ValueIterator( const ValueConstIterator &other )
 {
 }
 
+// OFFSET: 0x006E04C0
+// FUNCTION: fn_06681
 ValueIterator::ValueIterator( const ValueIterator &other )
    : ValueIteratorBase( other )
 {

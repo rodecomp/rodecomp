@@ -120,6 +120,8 @@ png_zalloc,(voidpf png_ptr, uInt items, uInt size),PNG_ALLOCATED)
 }
 
 /* Function to free memory for zlib */
+// OFFSET: 0x00E70910
+// FUNCTION: fn_25138
 void /* PRIVATE */
 png_zfree(voidpf png_ptr, voidpf ptr)
 {
@@ -702,6 +704,8 @@ png_free_data(png_const_structrp png_ptr, png_inforp info_ptr, png_uint_32 mask,
  * functions.  The application should free any memory associated with this
  * pointer before png_write_destroy() or png_read_destroy() are called.
  */
+// OFFSET: 0x00E6F970
+// FUNCTION: fn_25114
 png_voidp PNGAPI
 png_get_io_ptr(png_const_structrp png_ptr)
 {
@@ -742,6 +746,8 @@ png_init_io(png_structrp png_ptr, png_FILE_p fp)
  * negative integral value is added the result will be an unsigned value
  * correspnding to the 2's complement representation.
  */
+// OFFSET: 0x00E704D0
+// FUNCTION: fn_25133
 void PNGAPI
 png_save_int_32(png_bytep buf, png_int_32 i)
 {
@@ -4612,6 +4618,8 @@ const png_byte png_sRGB_delta[512] =
 /* SIMPLIFIED READ/WRITE SUPPORT */
 #if defined(PNG_SIMPLIFIED_READ_SUPPORTED) ||\
    defined(PNG_SIMPLIFIED_WRITE_SUPPORTED)
+// OFFSET: 0x00E700B0
+// FUNCTION: fn_25125
 static int
 png_image_free_function(png_voidp argument)
 {
