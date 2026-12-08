@@ -8862,8 +8862,8 @@ void UIMerchantShopMakeWnd::Paint() {
     this->DrawTextAt(5, this->geometry.height - 43, LookupMessage(MSI_WARNING_METCHANT_SHOP_SELL), 0, 0, 12, 0xFF, 0, 0);
   }
 
-  int index = 0;
   int visible = 0;
+  int index = 0;
   for (auto it = this->items.begin(); it != this->items.end(); ++it, ++index) {
     if (index < this->scroll * this->columns) {
       continue;
@@ -8873,14 +8873,15 @@ void UIMerchantShopMakeWnd::Paint() {
       continue;
     }
 
-    const int y = visible / this->columns * 42 + 48;
-    const int x = visible % this->columns * 42 + 7;
-    this->DrawItemAndQuantity(x, y, *it, 0, 0);
-    this->DrawWrappedItemName(x + 32, y + 9, 100, &*it, 0, 0, 12);
+    const int column = visible % this->columns * 42;
+    const int top = visible / this->columns * 42;
+    const int x = column + 7;
+    this->DrawItemAndQuantity(x, top + 48, *it, 0, 0);
+    this->DrawWrappedItemName(column + 39, top + 57, 100, &*it, 0, 0, 12);
 
     if (0 < it->grade) {
       this->DrawBitmap(
-        x, y + 12,
+        x, top + 60,
         static_cast<CBitmapRes*>(
           ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
@@ -10105,13 +10106,14 @@ void UIItemWnd::Paint() {
       continue;
     }
 
-    const int x = visible % this->columns * 32 + 44;
-    const int y = visible / this->columns * 32 + 21;
-    this->DrawItemAndQuantity(x, y, *it, 0, 0);
+    const int column = visible % this->columns * 32;
+    const int top = visible / this->columns * 32;
+    const int x = column + 44;
+    this->DrawItemAndQuantity(x, top + 21, *it, 0, 0);
 
     if (0 < it->grade) {
       this->DrawBitmap(
-        x, y + 12,
+        x, top + 33,
         static_cast<CBitmapRes*>(
           ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
@@ -10123,14 +10125,14 @@ void UIItemWnd::Paint() {
       CTexture* background = g_texMgr.Load("유저인터페이스\\swap_equipment\\bg_change.bmp", 0, false, true, false);
       if (background) {
         this->geometry.surface->DrawScaledSurface(
-          x, y, 24, 24, background, background->Width(), background->Height(), 1.0f, 1.0f, 0x22FFFFFF, false, 0, 0, 0, 0
+          x, top + 21, 24, 24, background, background->Width(), background->Height(), 1.0f, 1.0f, 0x22FFFFFF, false, 0, 0, 0, 0
         );
       }
 
       CTexture* icon = g_texMgr.Load("유저인터페이스\\swap_equipment\\ico_change.bmp", 0, false, true, false);
       if (icon) {
         this->geometry.surface->DrawScaledSurface(
-          x, y, icon->Width(), icon->Height(), icon, icon->Width(), icon->Height(), 1.0f, 1.0f, 0xFFFFFFFF, false, 0, 0, 0, 0
+          x, top + 21, icon->Width(), icon->Height(), icon, icon->Width(), icon->Height(), 1.0f, 1.0f, 0xFFFFFFFF, false, 0, 0, 0, 0
         );
       }
     }
