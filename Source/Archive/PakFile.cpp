@@ -770,6 +770,21 @@ namespace myGPack {
     }
   }
 
+  // OFFSET: 0x005F7830
+  // FUNCTION: fn_48553
+  bool CReadPakFile::Open(const char* filename) {
+    this->m_handle = CreateFileA(filename, GENERIC_READ, 0, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (this->m_handle != INVALID_HANDLE_VALUE) {
+      LARGE_INTEGER size;
+
+      GetFileSizeEx(this->m_handle, &size);
+      this->m_size = static_cast<std::uint64_t>(size.QuadPart);
+      return true;
+    }
+
+    return false;
+  }
+
   // OFFSET: 0x005F7890
   // FUNCTION: fn_04048
   __declspec(noinline) bool CWritePakFile::Open(const char* filename) {

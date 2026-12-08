@@ -26,6 +26,7 @@ namespace myGPack {
 
     std::uint64_t GetSize() const override;
     std::uint8_t* Read(std::uint64_t offset, std::uint32_t length) override;
+    bool Open(const char* filename);
     void Close();
 
   protected:

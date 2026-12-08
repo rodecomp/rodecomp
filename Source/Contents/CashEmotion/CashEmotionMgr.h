@@ -72,6 +72,10 @@ struct CashEmotionData {
   /* 0024 */ int frameIndex;
   /* 0028 */ int actId;
   /* 002C */ int sprId;
+
+  // OFFSET: 0x005984D0
+  // FUNCTION: fn_48494
+  ~CashEmotionData() = default;
 };
 
 struct CashEmotionPack {
@@ -205,6 +209,7 @@ public:
   bool IsChatProhibitEmotion(int emotionId);
   __declspec(noinline) bool IsPackAvailable(unsigned int now, int packId);
   bool IsOwnedPack(int packId);
+  bool IsUnownedPack(int packId);
   void RemoveOwnedPack(int packId, bool refresh, bool clearExpiry);
   CashEmotionPackRefresh RefreshUnownedPacks();
   void SetServerTime(int param);

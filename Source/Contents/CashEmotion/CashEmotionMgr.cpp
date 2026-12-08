@@ -989,6 +989,12 @@ bool CCashEmotionMgr::IsOwnedPack(int packId) {
   return this->m_ownedPacks.end() != std::find(this->m_ownedPacks.begin(), this->m_ownedPacks.end(), packId);
 }
 
+// OFFSET: 0x0059C4C0
+// FUNCTION: fn_48552
+bool CCashEmotionMgr::IsUnownedPack(int packId) {
+  return this->m_unownedPacks.end() != std::find(this->m_unownedPacks.begin(), this->m_unownedPacks.end(), packId);
+}
+
 // OFFSET: 0x0059C5A0
 // FUNCTION: fn_02977
 bool CCashEmotionMgr::RemoveExpiredPacks() {
