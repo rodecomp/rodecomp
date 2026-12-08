@@ -563,6 +563,12 @@ public:
   void ReceiveItem1740AddGrade(const unsigned char* packet);
   void ReceiveItem1740BasicList(const unsigned char* packet);
   void ReceiveItem1740BasicListBind(const unsigned char* packet);
+  void ReceiveItem1740BasicListOld(const unsigned char* data);
+  void ReceiveItem1740EquipFlags(const unsigned char* data);
+  void ReceiveItem1740Flags(const unsigned char* data);
+  void ReceiveItem1740ListCard(const unsigned char* data);
+  void ReceiveItem1740ListCardExpiry(const unsigned char* data);
+  void ReceiveItem1740ListNormal(const unsigned char* data);
   void ReceiveItemInventoryList(const unsigned char* packet);
   void ReceiveBossMonsterInfo(const unsigned char* packet);
   void ReceiveHpSpRecovery(const unsigned char* packet, int variant);

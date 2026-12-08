@@ -284,6 +284,21 @@ namespace {
     /* 001E */ std::uint32_t expireTime;
   };
 
+  struct Item1740LegacyRecord {
+    /* 0000 */ std::int16_t index;
+    /* 0002 */ int itemId;
+    /* 0006 */ unsigned char type;
+    /* 0007 */ unsigned char identified;
+    /* 0008 */ std::uint16_t location;
+    /* 000A */ std::uint16_t wearState;
+    /* 000C */ unsigned char damaged;
+    /* 000D */ unsigned char refine;
+    /* 000E */ std::uint32_t card0;
+    /* 0012 */ std::uint32_t card1;
+    /* 0016 */ std::uint32_t card2;
+    /* 001A */ std::uint32_t card3;
+  };
+
   struct Item1740EquipRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
@@ -21837,6 +21852,67 @@ struct SkillListRecord {
   /* 0024 */ unsigned char upgradable;
 };
 #pragma pack(pop)
+
+// OFFSET: 0x00D24980
+// FUNCTION: fn_48420
+void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
+  const PacketLengthHeader* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(Item1740LegacyRecord);
+  const Item1740LegacyRecord* records = reinterpret_cast<const Item1740LegacyRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740LegacyRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[2] = record->location;
+    item.identity[1] = record->index;
+    item.identity[3] = record->wearState;
+    item.quantity = 1;
+    item.cards[0] = record->card0;
+    item.cards[1] = record->card1;
+    item.cards[2] = record->card2;
+    item.cards[3] = record->card3;
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = record->damaged;
+    item.refiningLevel = record->refine;
+    g_session.AddMerchantShopItem(item);
+  }
+
+  g_session.RefreshItem1740Window();
+}
+
+// OFFSET: 0x00D24AD0
+
+// OFFSET: 0x00D251D0
+
+// OFFSET: 0x00D25460
+
+// OFFSET: 0x00D255B0
+
+// OFFSET: 0x00D25700
+// FUNCTION: fn_48425
+void CGameMode::ReceiveItem1740ListNormal(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(NormalItemRecord);
+  const NormalItemRecord* records = reinterpret_cast<const NormalItemRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    const NormalItemRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[2] = 0;
+    item.identity[1] = record->index;
+    item.identity[3] = record->location;
+    item.quantity = record->amount;
+    std::memset(item.cards, 0, sizeof(item.cards));
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    g_session.AddMerchantShopItem(item);
+  }
+
+  g_session.RefreshItem1740Window();
+}
 
 struct ActorMoveRoute {
   /* 0000 */ std::uint32_t tick;
