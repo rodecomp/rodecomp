@@ -23997,6 +23997,143 @@ void CGameMode::ReceiveOpenEditDialog(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D32B80
+// FUNCTION: fn_48624
+void CGameMode::ReceiveMvp(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  const std::uint32_t aid = packet->aid;
+  if (aid == g_session.m_aid) {
+    this->scene->player->SendMsg(nullptr, AM_MVP, 0, 0, 0, 0, 0, 0);
+  } else if (CRenderObject *actor = this->scene->GetGameActorByAID(aid)) {
+    actor->SendMsg(nullptr, AM_MVP, 0, 0, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D32D70
+// FUNCTION: fn_48626
+void CGameMode::ReceiveMvpGettingSpecialExp(const unsigned char* data) {
+  char text[256];
+  memset(text, 0, sizeof(text));
+  StringFormat(text, 256, static_cast<std::size_t>(-1), "%s%s", LookupMessage(MSI_YOU_RECEIVE_MVP_EXP), LookupMessage(MSI_YOU_RECEIVE_MVP_EXP2));
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 0, 0, 0);
+}
+
+// OFFSET: 0x00D33980
+// FUNCTION: fn_48630
+void CGameMode::ReceiveCartItemCountInfo(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_CARTITEM_COUNTINFO*>(data);
+  g_session.cartCount = packet->curCount;
+  g_session.cartMaxCount = packet->maxCount;
+  g_session.cartWeight = packet->curWeight / 10;
+  g_session.cartMaxWeight = packet->maxWeight / 10;
+  if (g_windowMgr.merchantItemWnd) {
+    g_windowMgr.merchantItemWnd->SendMsg(nullptr, UM_SETCOUNTINFO, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D4CA20
+
+// OFFSET: 0x00D4E510
+// FUNCTION: fn_48635
+void CGameMode::ReceiveMakableItemList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  unsigned int count = static_cast<unsigned int>(packet->length - 4) >> 4;
+  if (count == 0) {
+    g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
+    return;
+  }
+  g_windowMgr.CloseWindow(WID_MAKETARGETLISTWND);
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKETARGETLISTWND);
+  const auto* record = reinterpret_cast<const PACKET_ZC_MAKABLEITEMLIST_sub*>(packet + 1);
+  for (; count != 0; --count, ++record) {
+    window->SendMsg(nullptr, UM_ADDITEM, record->itemId, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D501F0
+// FUNCTION: fn_48636
+void CGameMode::ReceiveMannerPointGiven(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MANNER_POINT_GIVEN*>(data);
+  char name[25];
+  std::memcpy(name, packet->otherCharName, 24);
+  name[24] = 0;
+  if (packet->type == MP_PLUS) {
+    char text[128];
+    sprintf(text, LookupMessage(MSI_RECEIVE_PLUS_MANNER_POINT), name);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D503B0
+// FUNCTION: fn_48639
+void CGameMode::ReceiveWeaponItemList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = static_cast<unsigned int>(packet->length - 4) / 23;
+  if (count == 0) {
+    g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
+    return;
+  }
+  if (g_windowMgr.LookupWindow(WID_WEAPONREFINEWND)) {
+    g_windowMgr.CloseWindow(WID_WEAPONREFINEWND);
+  }
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_WEAPONREFINEWND);
+  const auto* record = reinterpret_cast<const PACKET_ZC_NOTIFY_WEAPONITEMLIST_sub*>(packet + 1);
+  for (int i = 0; i < count; ++i, ++record) {
+    window->SendMsg(nullptr, UM_ADDITEM, record->itemId, record->index, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D51490
+// FUNCTION: fn_48643
+void CGameMode::ReceiveRepairItemList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = static_cast<unsigned int>(packet->length - 4) / 23;
+  if (count == 0) {
+    g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
+    return;
+  }
+  g_windowMgr.CloseWindow(WID_ITEMREPAIRWND);
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_ITEMREPAIRWND);
+  const unsigned char *record = reinterpret_cast<const unsigned char*>(packet + 1);
+  for (int i = 0; i < count; ++i, record += 23) {
+    window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(record), 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D519B0
+// FUNCTION: fn_48647
+void CGameMode::ReceiveShowImage2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SHOW_IMAGE2*>(data);
+  char name[65];
+  strncpy(name, packet->imageName, 64);
+  int position = packet->type;
+  name[64] = 0;
+  if (position == 255) {
+    position = ILLUSTRATION_CLEAR;
+  }
+  this->SendMsg(MM_SHOW_IMAGE, reinterpret_cast<int>(name), position, 0, 0);
+}
+
+// OFFSET: 0x00D51A20
+// FUNCTION: fn_48651
+void CGameMode::ReceiveShowImage(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SHOW_IMAGE*>(data);
+  char name[17];
+  strncpy(name, packet->imageName, 16);
+  int index = packet->type;
+  name[16] = 0;
+  if (index == 0xFF) {
+    index = ILLUSTRATION_CLEAR;
+  }
+  this->SendMsg(MM_SHOW_IMAGE, reinterpret_cast<int>(name), index, 0, 0);
+}
+
+// OFFSET: 0x00D51D10
+
+// OFFSET: 0x00D51DC0
+
+
 // OFFSET: 0x00D21410
 // FUNCTION: fn_48575
 void CGameMode::ReceiveCloseDialog2(const unsigned char* data) {
