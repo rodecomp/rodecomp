@@ -1,4 +1,5 @@
 #include "Contents/AdventureGuide/AdventureGuideMgr.h"
+#include "Resource/Json/JsonCppLoader.h"
 
 #include "Client/Session/Session.h"
 #include "Contents/Items/JobCodeForItem.h"

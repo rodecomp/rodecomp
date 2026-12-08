@@ -1,4 +1,5 @@
 #include "Client/Input/InputCharset.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Client/Input/LanguageTC.h"
 #include "Contents/Configuration/ServiceConfiguration.h"

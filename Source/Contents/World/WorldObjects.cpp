@@ -1,4 +1,5 @@
 #include "Client/Mode/CGameMode.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Jobs/JobId.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "UI/GameSettings/TalkType.h"

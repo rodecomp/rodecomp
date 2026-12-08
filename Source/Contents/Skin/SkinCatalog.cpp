@@ -1,4 +1,5 @@
 #include "Contents/Skin/SkinMgr.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Network/TextEncoding.h"
 #include "Utility/Text/GroupedInteger.h"
 
