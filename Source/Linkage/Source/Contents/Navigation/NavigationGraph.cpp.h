@@ -3,6 +3,7 @@
 #include "Contents/Navigation/NavigationManager.h"
 #include <vector>
 
+template __forceinline NaviDataEntry * std::allocator<NaviDataEntry>::allocate(unsigned int);
 template <>
 template <>
 // OFFSET: 0x00B87DB0

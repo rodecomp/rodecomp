@@ -69,3 +69,5 @@ constexpr auto std::vector<RuneSetInfoLine,std::allocator<RuneSetInfoLine> >::_E
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template __forceinline RuneSetInfoLine * std::_Uninitialized_move<RuneSetInfoLine *,std::allocator<RuneSetInfoLine> >(RuneSetInfoLine * const,RuneSetInfoLine * const,RuneSetInfoLine *,std::allocator<RuneSetInfoLine> &);

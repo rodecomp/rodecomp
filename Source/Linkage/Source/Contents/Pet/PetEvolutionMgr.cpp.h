@@ -177,6 +177,7 @@ constexpr auto std::vector<PetEvolutionRecipe,std::allocator<PetEvolutionRecipe>
   return _Newvec + _Whereoff;
 }
 
+template __forceinline void std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> > >::_Change_array(std::pair<int,int> * const,unsigned int,unsigned int);
 template <>
 template <>
 // OFFSET: 0x00671CF0
