@@ -812,6 +812,9 @@ public:
   void ReceiveDisappearEntry(const unsigned char* data);
   void ReceiveEquipArrow(const unsigned char* data);
   void ReceiveBattlefieldCampInfo(const unsigned char* data);
+  void ReceiveBattlefieldHp(const unsigned char* data);
+  void ReceiveBattlefieldPoint(const unsigned char* data);
+  void ReceiveBattlefieldPosition(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
   void OpenWordDisplay(CGameActor* actor);

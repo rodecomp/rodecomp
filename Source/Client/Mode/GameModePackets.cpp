@@ -23892,6 +23892,38 @@ void CGameMode::ReceiveBattlefieldCampInfo(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D21C50
+// FUNCTION: fn_48483
+void CGameMode::ReceiveBattlefieldHp(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_NOTIFY_HP*>(data);
+  if (g_session.IsCompanionAid(packet->aid)) {
+    return;
+  }
+  if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
+    const int x = packet->hp;
+    const int y = packet->maxHp;
+    actor->SendMsg(nullptr, AM_UPDATEGAGE, x, y, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D21CB0
+// FUNCTION: fn_48484
+void CGameMode::ReceiveBattlefieldPoint(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_NOTIFY_POINT*>(data);
+  g_session.m_score1 = packet->point1;
+  g_session.m_score2 = packet->point2;
+}
+
+// OFFSET: 0x00D21CD0
+// FUNCTION: fn_48485
+void CGameMode::ReceiveBattlefieldPosition(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_NOTIFY_POSITION*>(data);
+  if (packet->aid != g_session.m_aid) {
+    this->SendMsg(MM_ADDPARTYPOS, static_cast<int>(packet->aid), packet->xPos,
+                  packet->yPos, 0);
+  }
+}
+
 // OFFSET: 0x00D4D340
 // FUNCTION: fn_48439
 void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
