@@ -20,6 +20,13 @@ struct ChatRoomSetting {
   /* 0034 */ int memberCount;
   /* 0038 */ int limit;
   /* 003C */ int roomId;
+
+  // OFFSET: 0x008C6DA0
+  // FUNCTION: fn_11922
+  ChatRoomSetting() = default;
+  // OFFSET: 0x00850F80
+  // FUNCTION: fn_10688
+  ~ChatRoomSetting() = default;
 };
 
 class UIChatRoomMakeWnd : public UIFrameWnd {

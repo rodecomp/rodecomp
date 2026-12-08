@@ -51,6 +51,18 @@ public:
     /* 006C */ int exp;
     /* 0070 */ int online;
     /* 0074 */ __time32_t lastOfflineTime;
+
+    // OFFSET: 0x00953710
+    // FUNCTION: fn_12991
+    Member() = default;
+    // OFFSET: 0x00953640
+    // FUNCTION: fn_12990
+    Member(const Member& other) = default;
+    Member(Member&& other) = default;
+    // OFFSET: 0x009553A0
+    // FUNCTION: fn_13014
+    Member& operator=(const Member& other) = default;
+    Member& operator=(Member&& other) = default;
   };
 
   struct RelatedGuild {

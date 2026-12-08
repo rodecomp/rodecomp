@@ -131,6 +131,14 @@ struct WorldViewRecord {
     };
   };
   /* 004C */ std::list<std::string> relatedNames;
+
+  // OFFSET: 0x00615030
+  // FUNCTION: fn_04370
+  WorldViewRecord() = default;
+  WorldViewRecord(const WorldViewRecord& other) = default;
+  WorldViewRecord(WorldViewRecord&& other) = default;
+  WorldViewRecord& operator=(const WorldViewRecord& other) = default;
+  WorldViewRecord& operator=(WorldViewRecord&& other) = default;
 };
 
 class CWorldViewMgr {
