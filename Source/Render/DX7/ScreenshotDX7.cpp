@@ -144,14 +144,14 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
 
   auto* pixels = new unsigned char[3 * this->viewport.width * this->viewport.height];
   const DeviceOwnerDX7* owner = g_deviceOwnerDX7;
-  DWORD redMask, greenMask, blueMask;
+  DWORD masks[3];
   DWORD redShift, greenShift, blueShift;
   DWORD redExpansion, greenExpansion, blueExpansion;
   std::uint16_t transparent;
   if (owner) {
-    redMask = owner->redMask;
-    greenMask = owner->greenMask;
-    blueMask = owner->blueMask;
+    masks[0] = owner->redMask;
+    masks[1] = owner->greenMask;
+    masks[2] = owner->blueMask;
     redShift = owner->red.shift;
     greenShift = owner->green.shift;
     blueShift = owner->blue.shift;
@@ -160,9 +160,9 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
     blueExpansion = owner->blue.expansion;
     transparent = PackedColor(owner, 255, 0, 255);
   } else {
-    redMask = 0;
-    greenMask = 0;
-    blueMask = 0;
+    masks[0] = 0;
+    masks[1] = 0;
+    masks[2] = 0;
     redShift = 0;
     greenShift = 0;
     blueShift = 0;
@@ -172,58 +172,55 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
     transparent = 0;
   }
 
+  unsigned long argb;
+
   for (int y = this->viewport.height - 1; y >= 0; --y) {
     const unsigned char* source = static_cast<const unsigned char*>(this->backBuffer.pixels) + this->backBuffer.pitch * y;
-    unsigned char* destination = pixels + 3 * (this->viewport.width * y);
+    unsigned char* destination = pixels + y * this->viewport.width * 3;
 
     if (this->backBuffer.bitsPerPixel == 16) {
-      for (int x = 0; x < this->viewport.width; ++x, destination += 3) {
+      for (int x = 0; x < this->viewport.width; ++x) {
         if (x >= this->viewport.width - overlay->image.width && y >= this->viewport.height - overlay->image.height) {
-          const int overlayY = y - (this->viewport.height - overlay->image.height);
-          const int overlayX = x - (this->viewport.width - overlay->image.width);
+          const int overlayY = overlay->image.height - this->viewport.height + y;
+          const int overlayX = overlay->image.width - this->viewport.width + x;
 
           if (overlayX >= 0 && overlayX < overlay->image.width && overlayY >= 0 && overlayY < overlay->image.height) {
-            const unsigned color = overlay->image.pixels[overlayX + overlayY * overlay->image.width];
-            const int red = (color >> 16) & 0xFF;
-            const int green = (color >> 8) & 0xFF;
-            const int blue = color & 0xFF;
+            argb = overlay->image.pixels[overlayX + overlayY * overlay->image.width];
+            const int red = (argb >> 16) & 0xFF;
+            const int green = (argb >> 8) & 0xFF;
+            const int blue = argb & 0xFF;
 
             if (transparent != PackedColor(g_deviceOwnerDX7, red, green, blue)) {
-              destination[0] = static_cast<unsigned char>(blue);
-              destination[1] = static_cast<unsigned char>(green);
-              destination[2] = static_cast<unsigned char>(red);
+              destination[x * 3 + 0] = static_cast<unsigned char>(blue);
+              destination[x * 3 + 1] = static_cast<unsigned char>(green);
+              destination[x * 3 + 2] = static_cast<unsigned char>(red);
               continue;
             }
           }
         }
 
-        const std::uint16_t pixel = reinterpret_cast<const std::uint16_t*>(source)[x];
-        const unsigned char red = ExpandedChannel(pixel, redMask, redShift, redExpansion);
-        const unsigned char green = ExpandedChannel(pixel, greenMask, greenShift, greenExpansion);
-        const unsigned char blue = ExpandedChannel(pixel, blueMask, blueShift, blueExpansion);
-        destination[0] = blue;
-        destination[1] = green;
-        destination[2] = red;
+        const DWORD pixel = *reinterpret_cast<const std::uint16_t*>(&source[x * 2]);
+        destination[x * 3 + 0] = ExpandedChannel(pixel, masks[2], blueShift, blueExpansion);
+        destination[x * 3 + 1] = ExpandedChannel(pixel, masks[1], greenShift, greenExpansion);
+        destination[x * 3 + 2] = ExpandedChannel(pixel, masks[0], redShift, redExpansion);
       }
     } else {
-      const unsigned char* pixel = source;
-
-      for (int x = 0; x < this->viewport.width; ++x, pixel += 4, destination += 3) {
+      for (int x = 0; x < this->viewport.width; ++x) {
         if (x >= this->viewport.width - overlay->image.width && y >= this->viewport.height - overlay->image.height) {
-          const int overlayY = y - (this->viewport.height - overlay->image.height);
-          const int overlayX = x - (this->viewport.width - overlay->image.width);
+          const int overlayY = overlay->image.height - this->viewport.height + y;
+          const int overlayX = overlay->image.width - this->viewport.width + x;
 
           if (overlayX >= 0 && overlayX < overlay->image.width && overlayY >= 0 && overlayY < overlay->image.height) {
-            const unsigned color = overlay->image.pixels[overlayX + overlayY * overlay->image.width];
+            argb = overlay->image.pixels[overlayX + overlayY * overlay->image.width];
 
-            if ((color & 0xFFFFFF) != 0xFF00FF) {
-              std::memcpy(destination, &color, 3);
+            if ((argb & 0xFFFFFF) != 0xFF00FF) {
+              std::memcpy(&destination[x * 3], &argb, 3);
               continue;
             }
           }
         }
 
-        std::memcpy(destination, pixel, 3);
+        std::memcpy(&destination[x * 3], &source[x * 4], 3);
       }
     }
   }
@@ -236,8 +233,8 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
   }
 
   properties.dibWidth = this->viewport.width;
-  properties.dibBytes = pixels;
   properties.dibHeight = this->viewport.height;
+  properties.dibBytes = pixels;
   properties.dibPadding = ((3 * this->viewport.width + 3) & ~3) - 3 * this->viewport.width;
   properties.jpegFile = filename;
   properties.dibChannels = 3;
@@ -245,12 +242,12 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
   properties.jpegWidth = this->viewport.width;
   properties.jpegHeight = this->viewport.height;
 
-  if (ijlWrite(&properties, 8) == 0) {
+  if (ijlWrite(&properties, 8) != 0) {
     delete[] pixels;
-    return 1;
+    return 0;
   }
   delete[] pixels;
-  return 0;
+  return 1;
 }
 
 // OFFSET: 0x0055E340
