@@ -1,4 +1,5 @@
 #include "Contents/Items/EnchantMgr.h"
+#include <jsoncons/json.hpp>
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
