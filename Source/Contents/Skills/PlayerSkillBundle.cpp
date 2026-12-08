@@ -336,13 +336,12 @@ void CPlayerSkillBundle::ApplyLevelChange(CSkillInfo& value) {
     }
   }
 
-  const auto removedEnd = this->removals.end();
-  for (auto removedIt = this->removals.begin(); removedIt != removedEnd; ++removedIt) {
+  for (auto removedIt = this->removals.begin(); removedIt != this->removals.end(); ++removedIt) {
     const int removed = *removedIt;
-    const auto change = this->levelChanges.find(static_cast<int>(*removedIt));
+    const auto change = this->levelChanges.find(removed);
     if (change != this->levelChanges.end()) {
       this->levelChanges.erase(change);
-      const auto flag = this->changed.find(static_cast<int>(*removedIt));
+      const auto flag = this->changed.find(removed);
       if (flag != this->changed.end()) {
         this->changed.erase(flag);
       }
