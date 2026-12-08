@@ -516,7 +516,10 @@ std::vector<unsigned char> Replay::ReadSection(int id) {
   }
 
   const int index = this->FindSection(id);
-  if (index != -1 && this->sections[index].fileOffset != 0 && this->sections[index].bytes != 0) {
+  if (index != -1) {
+    if (this->sections[index].fileOffset == 0 || this->sections[index].bytes == 0) {
+      return data;
+    }
     const int bytes = static_cast<int>(this->sections[index].bytes);
     data.resize(bytes, 0);
     std::fseek(this->file, static_cast<long>(this->sections[index].fileOffset), SEEK_SET);
