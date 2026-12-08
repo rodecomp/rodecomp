@@ -157,6 +157,8 @@ constexpr void std::vector<char,std::allocator<char> >::resize(const size_type _
 #include <windows.h>
 #include <shlwapi.h>
 
+template __declspec(noinline) std::vector<int>* std::allocator<std::vector<int>>::allocate(const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x005117A0

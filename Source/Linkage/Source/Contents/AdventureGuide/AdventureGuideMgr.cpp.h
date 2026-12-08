@@ -411,6 +411,8 @@ inline void std::_List_node<AdventureGuideEpisode,void *>::_Free_non_head<std::a
 #include <optional>
 #include <windows.h>
 
+template __declspec(noinline) void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0065F860

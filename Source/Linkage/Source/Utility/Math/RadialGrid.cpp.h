@@ -5,6 +5,9 @@
 #include <cstdint>
 #include <vector>
 
+template __declspec(noinline) void std::vector<RadialGridPoint>::_Umove_if_noexcept(RadialGridPoint*, RadialGridPoint*, RadialGridPoint*);
+template __declspec(noinline) RadialGridPoint* std::vector<RadialGridPoint>::_Umove(RadialGridPoint*, RadialGridPoint*, RadialGridPoint*);
+
 template <>
 template <>
 // OFFSET: 0x00AF1C90

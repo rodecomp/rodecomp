@@ -4,6 +4,7 @@
 
 #include <map>
 
+template __declspec(noinline) std::_Tree_find_result<std::map<unsigned int, CActorNameCard>::_Mybase::_Nodeptr> std::map<unsigned int, CActorNameCard>::_Mybase::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 template <>
 // OFFSET: 0x005BF5E0
 // FUNCTION: fn_03494

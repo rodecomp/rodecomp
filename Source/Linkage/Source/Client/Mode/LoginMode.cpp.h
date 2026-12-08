@@ -126,6 +126,8 @@ constexpr std::vector<LoginStringRecord>::~vector() noexcept {
   this->_Tidy();
 }
 
+template __declspec(noinline) void std::vector<MapStateEntry>::_Umove_if_noexcept(MapStateEntry*, MapStateEntry*, MapStateEntry*);
+
 template <>
 template <>
 // OFFSET: 0x00D8C420

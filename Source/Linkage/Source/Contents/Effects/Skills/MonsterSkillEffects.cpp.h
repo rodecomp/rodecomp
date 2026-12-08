@@ -232,6 +232,8 @@ inline auto std::_Tree<std::_Tmap_traits<__int64,CFromTheAbyssEffect::AbyssParti
   return _Result;
 }
 
+template __forceinline void std::vector<CEZ2STRParticle*>::_Change_array(CEZ2STRParticle** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x005A2710

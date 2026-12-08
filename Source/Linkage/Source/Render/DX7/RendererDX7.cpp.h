@@ -48,6 +48,8 @@ constexpr void std::vector<LightmappedPrimitive *,std::allocator<LightmappedPrim
   _Change_array(_Newvec, _Size, _Newcapacity);
 }
 
+template __declspec(noinline) LightmappedCommand** std::allocator<LightmappedCommand*>::allocate(const std::size_t);
+
 template <>
 // OFFSET: 0x00560290
 // FUNCTION: fn_02137
@@ -69,6 +71,9 @@ constexpr void std::vector<LightmappedCommand *,std::allocator<LightmappedComman
 
   _Change_array(_Newvec, _Size, _Newcapacity);
 }
+
+template __declspec(noinline) DepthPrimitive* std::allocator<DepthPrimitive>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<DepthPrimitive>::_Umove_if_noexcept(DepthPrimitive*, DepthPrimitive*, DepthPrimitive*);
 
 template <>
 // OFFSET: 0x00560380

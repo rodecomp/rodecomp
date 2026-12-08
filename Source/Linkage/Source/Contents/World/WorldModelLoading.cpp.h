@@ -89,6 +89,9 @@ constexpr void std::vector<C3dActor *,std::allocator<C3dActor *> >::_Reallocate_
 #include <timeapi.h>
 #include <windows.h>
 
+template __declspec(noinline) void std::vector<DeferredWorldModel>::_Umove_if_noexcept(DeferredWorldModel*, DeferredWorldModel*, DeferredWorldModel*);
+template __declspec(noinline) DeferredWorldModel* std::vector<DeferredWorldModel>::_Umove(DeferredWorldModel*, DeferredWorldModel*, DeferredWorldModel*);
+
 template <>
 template <>
 // OFFSET: 0x00AC5380

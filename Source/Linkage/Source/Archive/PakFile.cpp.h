@@ -219,6 +219,8 @@ constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry>>:
   }
 }
 
+template __forceinline void std::vector<unsigned char>::_Buy_raw(const std::size_t);
+
 template <>
 // OFFSET: 0x0057C380
 // FUNCTION: fn_02602

@@ -83,6 +83,8 @@ template std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEnt
 #include <new>
 #include <string>
 
+template __declspec(noinline) void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
+
 template <>
 // OFFSET: 0x00844B40
 // FUNCTION: fn_10566

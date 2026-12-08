@@ -50,6 +50,8 @@ constexpr void std::vector<YExcel::Worksheet::CellTable::RowBlock,std::allocator
   }
 }
 
+template __declspec(noinline) void std::_Destroy_range<std::allocator<YExcel::BasicExcelCell>>(YExcel::BasicExcelCell*, YExcel::BasicExcelCell* const, std::allocator<YExcel::BasicExcelCell>&) noexcept;
+
 template <>
 // OFFSET: 0x00CA0EB0
 // FUNCTION: fn_20834

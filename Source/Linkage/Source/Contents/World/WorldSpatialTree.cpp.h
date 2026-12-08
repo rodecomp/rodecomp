@@ -19,6 +19,9 @@ constexpr std::vector<C3dActor *, std::allocator<C3dActor *>>::~vector() noexcep
   this->_Tidy();
 }
 
+template __declspec(noinline) C3dActor** std::allocator<C3dActor*>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<C3dActor*>::_Change_array(C3dActor** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00AC5240

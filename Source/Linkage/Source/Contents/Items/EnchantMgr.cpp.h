@@ -315,6 +315,8 @@ constexpr void std::vector<int,std::allocator<int> >::_Clear_and_reserve_geometr
 #include <cstdint>
 #include <new>
 
+template __forceinline void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0067EE70

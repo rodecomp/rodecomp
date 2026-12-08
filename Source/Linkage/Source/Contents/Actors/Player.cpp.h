@@ -329,6 +329,9 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 #include <timeapi.h>
 #include "Contents/Guild/GuildInfo.h"
 
+template __declspec(noinline) vector3d* std::allocator<vector3d>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<vector3d>::_Change_array(vector3d* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00CC4D40

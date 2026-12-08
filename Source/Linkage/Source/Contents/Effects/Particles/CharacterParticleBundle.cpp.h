@@ -57,6 +57,9 @@ inline auto std::_Hash<std::_Umap_traits<int,std::vector<RadialGridPoint,std::al
   }
 }
 
+template __declspec(noinline) void std::vector<RadialGridPoint>::_Umove_if_noexcept(RadialGridPoint*, RadialGridPoint*, RadialGridPoint*);
+template __declspec(noinline) RadialGridPoint* std::vector<RadialGridPoint>::_Umove(RadialGridPoint*, RadialGridPoint*, RadialGridPoint*);
+
 template <>
 template <>
 // OFFSET: 0x005A28E0

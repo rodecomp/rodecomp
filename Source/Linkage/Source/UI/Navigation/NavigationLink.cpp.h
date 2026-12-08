@@ -216,6 +216,9 @@ constexpr auto std::vector<LineTextSegment,std::allocator<LineTextSegment> >::_E
   return _Newvec + _Whereoff;
 }
 
+template __declspec(noinline) void std::vector<LineFontState>::_Umove_if_noexcept(LineFontState*, LineFontState*, LineFontState*);
+template __declspec(noinline) LineFontState* std::vector<LineFontState>::_Umove(LineFontState*, LineFontState*, LineFontState*);
+
 template <>
 template <>
 // OFFSET: 0x00836380
@@ -268,6 +271,9 @@ constexpr std::vector<std::sub_match<std::_String_const_iterator<std::_String_va
   _Tidy();
 }
 
+template __forceinline std::string* std::allocator<std::string>::allocate(const std::size_t);
+template __forceinline void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x005B7300
@@ -312,6 +318,8 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
 template <>
 template <>

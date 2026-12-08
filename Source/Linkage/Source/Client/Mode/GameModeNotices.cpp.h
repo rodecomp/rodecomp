@@ -444,6 +444,9 @@ constexpr void std::vector<GuildStorageLogEntry,std::allocator<GuildStorageLogEn
 #include "UI/Shop/UIMerchantItemShopWnd.h"
 #include "Contents/Skills/ClientSkills.h"
 
+template __forceinline void std::vector<std::pair<unsigned int, unsigned int>>::_Buy_raw(const std::size_t);
+template __declspec(noinline) std::pair<unsigned int, unsigned int>* std::allocator<std::pair<unsigned int, unsigned int>>::allocate(const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00D00FF0

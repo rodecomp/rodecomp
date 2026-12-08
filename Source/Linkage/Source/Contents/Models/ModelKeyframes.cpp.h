@@ -5,6 +5,11 @@
 #include "Utility/Math/AffineMatrix.h"
 #include <vector>
 
+template __declspec(noinline) ModelPositionKey* std::allocator<ModelPositionKey>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<ModelPositionKey>::_Umove_if_noexcept(ModelPositionKey*, ModelPositionKey*, ModelPositionKey*);
+template __declspec(noinline) ModelPositionKey* std::vector<ModelPositionKey>::_Umove(ModelPositionKey*, ModelPositionKey*, ModelPositionKey*);
+template __declspec(noinline) void std::vector<ModelPositionKey>::_Change_array(ModelPositionKey* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0053F660
@@ -49,6 +54,11 @@ constexpr auto std::vector<ModelPositionKey,std::allocator<ModelPositionKey> >::
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template __declspec(noinline) ModelScaleKey* std::allocator<ModelScaleKey>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<ModelScaleKey>::_Umove_if_noexcept(ModelScaleKey*, ModelScaleKey*, ModelScaleKey*);
+template __declspec(noinline) ModelScaleKey* std::vector<ModelScaleKey>::_Umove(ModelScaleKey*, ModelScaleKey*, ModelScaleKey*);
+template __declspec(noinline) void std::vector<ModelScaleKey>::_Change_array(ModelScaleKey* const, const std::size_t, const std::size_t);
 
 template <>
 template <>
@@ -100,6 +110,10 @@ constexpr auto std::vector<ModelScaleKey,std::allocator<ModelScaleKey> >::_Empla
 #include "Utility/Math/AffineMatrix.h"
 #include <vector>
 
+template __declspec(noinline) ModelRotationKey* std::allocator<ModelRotationKey>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<ModelRotationKey>::_Umove_if_noexcept(ModelRotationKey*, ModelRotationKey*, ModelRotationKey*);
+template __declspec(noinline) void std::vector<ModelRotationKey>::_Change_array(ModelRotationKey* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0053F790
@@ -145,5 +159,3 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
   return _Newvec + _Whereoff;
 }
 
-template __declspec(noinline) ModelRotationKey* std::allocator<ModelRotationKey>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<ModelRotationKey>::_Change_array(ModelRotationKey* const, const std::size_t, const std::size_t);

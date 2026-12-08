@@ -82,6 +82,9 @@ constexpr void std::vector<char,std::allocator<char> >::_Resize_reallocate<char>
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
 
+template __declspec(noinline) CNavi_Link** std::allocator<CNavi_Link*>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<CNavi_Link*>::_Change_array(CNavi_Link** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00B87830
@@ -248,6 +251,9 @@ constexpr void std::vector<NaviRouteLine,std::allocator<NaviRouteLine> >::push_b
 #include "Render/Primitives/TextureQuad.h"
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
+
+template __declspec(noinline) NaviLink* std::allocator<NaviLink>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<NaviLink>::_Change_array(NaviLink* const, const std::size_t, const std::size_t);
 
 template <>
 template <>

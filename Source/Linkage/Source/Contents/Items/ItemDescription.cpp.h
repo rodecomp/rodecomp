@@ -229,6 +229,9 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<char const *,std::alloc
   return _Result;
 }
 
+template __forceinline void std::vector<const char*>::_Buy_raw(const std::size_t);
+template __declspec(noinline) const char** std::allocator<const char*>::allocate(const std::size_t);
+
 template <>
 // OFFSET: 0x006D98E0
 // FUNCTION: fn_06615

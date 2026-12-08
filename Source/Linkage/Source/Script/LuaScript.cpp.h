@@ -185,6 +185,9 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,EntryQueueIn
   return _Newnode;
 }
 
+template __declspec(noinline) std::string* std::allocator<std::string>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0090E7E0

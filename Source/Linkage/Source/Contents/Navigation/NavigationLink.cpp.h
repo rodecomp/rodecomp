@@ -50,6 +50,8 @@ constexpr auto std::vector<CNavi_Object *,std::allocator<CNavi_Object *> >::_Emp
   return _Newvec + _Whereoff;
 }
 
+template __declspec(noinline) NaviLink* std::allocator<NaviLink>::allocate(const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00B8AF20
