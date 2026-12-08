@@ -186,6 +186,9 @@ template bool std::operator==<char, std::char_traits<char>, std::allocator<char>
 // OFFSET: 0x00D01A90
 // FUNCTION: fn_21529
 template std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Emplace_reallocate<const SkillListEntry&>(const pointer, const SkillListEntry&);
+template <>
 // OFFSET: 0x00D05150
 // FUNCTION: fn_21562
-template std::vector<SkillListEntry>::~vector() noexcept;
+constexpr std::vector<SkillListEntry>::~vector() noexcept {
+  this->_Tidy();
+}

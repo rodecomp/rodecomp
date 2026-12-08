@@ -122,14 +122,13 @@ struct MapStringIntDtor {
 MapStringIntDtor::~MapStringIntDtor() {
 }
 
-struct AllocConstructPtrDtor {
-  /* 0000 */ std::_Alloc_construct_ptr<AllocTreeNodeStringInt> m_ptr;
-  ~AllocConstructPtrDtor();
-};
-
+template <>
 // OFFSET: 0x00518BB0
 // FUNCTION: fn_47699
-AllocConstructPtrDtor::~AllocConstructPtrDtor() {
+constexpr std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
 }
 
 struct TreeTempNodeAllocDtor {

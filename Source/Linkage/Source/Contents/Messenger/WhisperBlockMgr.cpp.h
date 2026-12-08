@@ -13,5 +13,4 @@ template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(c
 
 template __declspec(noinline) std::map<int, std::pair<CSprRes*, CActRes*>>::~map();
 template __declspec(noinline) std::map<std::string, int>::~map();
-template __declspec(noinline) std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr();
 template __declspec(noinline) std::_Tree_temp_node_alloc<AllocTreeNodeStringInt>::~_Tree_temp_node_alloc();

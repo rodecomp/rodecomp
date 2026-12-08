@@ -106,21 +106,31 @@ template void std::_Hash_vec<PakCipherAliasMap::_Mybase::_Aliter>::_Tidy() noexc
 // OFFSET: 0x00657200
 // FUNCTION: fn_05085
 template void std::_Hash_vec<PakArchiveKeyMap::_Mybase::_Aliter>::_Tidy() noexcept;
+template <>
 // OFFSET: 0x006572E0
 // FUNCTION: fn_05086
-template std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::~_Ref_count_obj2() noexcept;
+std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::~_Ref_count_obj2() noexcept {
+}
+template <>
 // OFFSET: 0x006572F0
 // FUNCTION: fn_05087
-template std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::~_Ref_count_obj2() noexcept;
+std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::~_Ref_count_obj2() noexcept {
+}
+template <>
 // OFFSET: 0x00657300
 // FUNCTION: fn_05088
-template std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::~_Ref_count_obj2() noexcept;
+std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::~_Ref_count_obj2() noexcept {
+}
+template <>
 // OFFSET: 0x00657310
 // FUNCTION: fn_05089
-template std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::~_Ref_count_obj2() noexcept;
+std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::~_Ref_count_obj2() noexcept {
+}
+template <>
 // OFFSET: 0x00657320
 // FUNCTION: fn_05090
-template std::_Ref_count_obj2<AES>::~_Ref_count_obj2() noexcept;
+std::_Ref_count_obj2<AES>::~_Ref_count_obj2() noexcept {
+}
 // OFFSET: 0x00657A50
 // FUNCTION: fn_05093
 template unsigned int PakAuxiliaryRandom::operator()(unsigned int);
@@ -136,36 +146,66 @@ template void std::_Hash_vec<PakCipherAliasMap::_Mybase::_Aliter>::_Assign_grow(
 // OFFSET: 0x0065A110
 // FUNCTION: fn_05120
 template void std::_Hash_vec<PakArchiveKeyMap::_Mybase::_Aliter>::_Assign_grow(const size_type, const value_type);
+template <>
 // OFFSET: 0x0065A200
 // FUNCTION: fn_05121
-template void std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::_Delete_this() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::_Delete_this() noexcept {
+  delete this;
+}
+template <>
 // OFFSET: 0x0065A210
 // FUNCTION: fn_05122
-template void std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::_Delete_this() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::_Delete_this() noexcept {
+  delete this;
+}
+template <>
 // OFFSET: 0x0065A220
 // FUNCTION: fn_05123
-template void std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::_Delete_this() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::_Delete_this() noexcept {
+  delete this;
+}
+template <>
 // OFFSET: 0x0065A230
 // FUNCTION: fn_05124
-template void std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::_Delete_this() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::_Delete_this() noexcept {
+  delete this;
+}
+template <>
 // OFFSET: 0x0065A240
 // FUNCTION: fn_05125
-template void std::_Ref_count_obj2<AES>::_Delete_this() noexcept;
+void std::_Ref_count_obj2<AES>::_Delete_this() noexcept {
+  delete this;
+}
+template <>
 // OFFSET: 0x0065A250
 // FUNCTION: fn_05126
-template void std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::_Destroy() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::_Destroy() noexcept {
+  std::_Destroy_in_place(this->_Storage._Value);
+}
+template <>
 // OFFSET: 0x0065A260
 // FUNCTION: fn_05127
-template void std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::_Destroy() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::_Destroy() noexcept {
+  std::_Destroy_in_place(this->_Storage._Value);
+}
+template <>
 // OFFSET: 0x0065A270
 // FUNCTION: fn_05128
-template void std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::_Destroy() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::_Destroy() noexcept {
+  std::_Destroy_in_place(this->_Storage._Value);
+}
+template <>
 // OFFSET: 0x0065A280
 // FUNCTION: fn_05129
-template void std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::_Destroy() noexcept;
+void std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::_Destroy() noexcept {
+  std::_Destroy_in_place(this->_Storage._Value);
+}
+template <>
 // OFFSET: 0x0065A290
 // FUNCTION: fn_05130
-template void std::_Ref_count_obj2<AES>::_Destroy() noexcept;
+void std::_Ref_count_obj2<AES>::_Destroy() noexcept {
+  std::_Destroy_in_place(this->_Storage._Value);
+}
 // OFFSET: 0x0065A2A0
 // FUNCTION: fn_05131
 template void PakArchiveKeyMap::_Mybase::_Forced_rehash(size_type);
@@ -184,9 +224,13 @@ template std::vector<myGPack::PakEntry>::~vector() noexcept;
 // OFFSET: 0x00AECA10
 // FUNCTION: fn_18138
 template myGPack::PakEntry* std::vector<myGPack::PakEntry>::_Ufill(myGPack::PakEntry*, const size_type, std::_Value_init_tag);
+template <>
 // OFFSET: 0x00E55780
 // FUNCTION: fn_24307
-template std::set<myGPack::PakFreeBlock>::_Mybase::~_Tree() noexcept;
+std::set<myGPack::PakFreeBlock>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
 // OFFSET: 0x006468C0
 // FUNCTION: fn_04883
 template void std::fill<unsigned int*, unsigned int>(unsigned int* const, unsigned int* const, const unsigned int&);
@@ -207,15 +251,26 @@ PakDecryptFunctionMap::_Mybase::_Find_last<std::uint16_t>(const std::uint16_t&, 
 template void PakDecryptFunctionMap::_Mybase::_Node::_Free_non_head<PakDecryptFunctionMap::_Mybase::_Alnode>(
   PakDecryptFunctionMap::_Mybase::_Alnode&, PakDecryptFunctionMap::_Mybase::_Nodeptr
 ) noexcept;
+template <>
 // OFFSET: 0x0064A400
 // FUNCTION: fn_04905
-template std::_Hash_vec<PakCrypterMap::_Mybase::_Aliter>::~_Hash_vec();
+std::_Hash_vec<PakCrypterMap::_Mybase::_Aliter>::~_Hash_vec() {
+  this->_Tidy();
+}
+template <>
 // OFFSET: 0x0064A490
 // FUNCTION: fn_04906
-template std::_Hash_vec<PakDecryptFunctionMap::_Mybase::_Aliter>::~_Hash_vec();
+std::_Hash_vec<PakDecryptFunctionMap::_Mybase::_Aliter>::~_Hash_vec() {
+  this->_Tidy();
+}
+template <>
 // OFFSET: 0x0064A520
 // FUNCTION: fn_04907
-template std::_List_node_emplace_op2<PakCrypterMap::_Mybase::_Alnode>::~_List_node_emplace_op2();
+std::_List_node_emplace_op2<PakCrypterMap::_Mybase::_Alnode>::~_List_node_emplace_op2() {
+  if (this->_Ptr != pointer{}) {
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
 // OFFSET: 0x006453A0
 // FUNCTION: fn_04856
 template std::pair<PakCrypterMap::iterator, bool> PakCrypterMap::_Mybase::emplace<std::uint16_t&, GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>*&>(std::uint16_t&, GPakEx::Crypter_SUB_XOR_AES_A<0x201, 2, 16, 32, GPakEx::IDEA, true, 0x33, 0, 2048>*&);
