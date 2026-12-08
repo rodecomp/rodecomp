@@ -1062,9 +1062,9 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
   unsigned int attack;
   if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
     skillMode = 1;
-    support = IsSupportSkill(this->skillId);
     shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
     optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
+    support = IsSupportSkill(this->skillId);
     attack = shiftHeld;
     if (support) {
       skillMode = 1;
@@ -1102,14 +1102,14 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
         case NPC_ABR_TYPE:
         case NPC_BIONIC_TYPE: {
           CGameActor* summoner = scene->GetGameActorByAID(actor->emblemVersion);
-          if (!summoner) {
-            if (this->scene->player->render.accountId == static_cast<std::uint32_t>(actor->emblemVersion)) {
+          if (summoner) {
+            if (g_session.IsLocalPlayerAid(summoner->GetGdid()) || guildInfo->HasRelatedGuild(summoner->GetGdid())) {
               friendly = true;
+            } else {
+              attack = 1;
             }
-          } else if (g_session.IsLocalPlayerAid(summoner->GetGdid()) || guildInfo->HasRelatedGuild(summoner->GetGdid())) {
+          } else if (this->scene->player->render.accountId == static_cast<std::uint32_t>(actor->emblemVersion)) {
             friendly = true;
-          } else {
-            attack = 1;
           }
           break;
         }
@@ -1126,7 +1126,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
           attack = 0;
           if (skillMode) {
             attack = support;
-            if ((selfTargetOption || shiftHeld) && optionalSelf) {
+            if ((selfTargetOption || shiftHeld) && optionalSelf == true) {
               attack = 1;
             }
           }
@@ -1152,8 +1152,8 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     this->SetCursorAction(CURSOR_ACTION_DEFAULT);
   }
 
-  const std::uint32_t homunAid = g_session.m_homunAid;
-  const std::uint32_t mercenaryAid = g_session.m_mercenaryAid;
+  const std::uint32_t& homunAid = g_session.m_homunAid;
+  const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
   if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.homunAlive != 0 && g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
@@ -1263,11 +1263,12 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     this->isAutoMoveClickOn = 0;
   }
 
-  int& balloonAid = this->lastPcGid;
+  int balloonAid;
   if (this->oldMouseX == g_mouse.x && this->oldMouseY == g_mouse.y) {
-    this->ShowActorNameBalloon(balloonAid);
-    return;
+    balloonAid = this->lastPcGid;
+  } else {
+    this->lastPcGid = 0;
+    balloonAid = 0;
   }
-  balloonAid = 0;
-  this->ShowActorNameBalloon(0);
+  this->ShowActorNameBalloon(balloonAid);
 }
