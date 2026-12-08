@@ -115,6 +115,7 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>:
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+template __declspec(noinline) std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept;
 
 template <>
 // OFFSET: 0x00BA3710

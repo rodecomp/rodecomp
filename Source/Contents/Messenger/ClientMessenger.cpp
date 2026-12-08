@@ -6034,3 +6034,4 @@ inline std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<unsigned int, v
     this->_Mycont->_Erase_head(this->_Al);
   }
 }
+template __declspec(noinline) std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<unsigned int, void*>>, std::_Tree_val<std::_Tree_simple_types<unsigned int>>>::~_Tree_head_scoped_ptr();

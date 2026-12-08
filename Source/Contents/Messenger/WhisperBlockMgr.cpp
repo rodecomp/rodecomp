@@ -153,4 +153,5 @@ inline std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node() {
     std::allocator_traits<AllocTreeNodeStringInt>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
   }
 }
+template __declspec(noinline) std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node();
 

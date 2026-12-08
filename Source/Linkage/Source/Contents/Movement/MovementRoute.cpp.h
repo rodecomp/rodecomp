@@ -27,6 +27,7 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>::operator++() noexcept;
 
 #include <map>
 #include "Contents/Movement/TerrainPathSearch.h"
@@ -40,6 +41,7 @@ inline std::map<int, PathNode*>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
+template __declspec(noinline) std::map<int, PathNode*>::_Mybase::~_Tree() noexcept;
 
 template <>
 template <>
