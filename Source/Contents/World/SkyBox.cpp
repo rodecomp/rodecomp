@@ -408,10 +408,11 @@ __declspec(noinline) void CLensFlare::Update(float unused, vector3d eye, vector3
   float inverse = 1.0f / SquareRoot(view.y * view.y + view.x * view.x + view.z * view.z);
   view = view * inverse;
 
+  const vector3d& position = this->m_position;
   vector3d light;
-  light.x = this->m_position.x - target.x;
-  light.y = this->m_position.y - target.y;
-  light.z = this->m_position.z - target.z;
+  light.x = position.x - target.x;
+  light.y = position.y - target.y;
+  light.z = position.z - target.z;
   inverse = 1.0f / SquareRoot(light.y * light.y + light.x * light.x + light.z * light.z);
   light.x = inverse * light.x;
   light.y = inverse * light.y;
