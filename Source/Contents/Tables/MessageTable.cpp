@@ -4978,56 +4978,6 @@ const char* LookupMessage(int id) {
   return "NO MSG";
 }
 
-void InsertMessageRow(std::vector<const char*>& row);
-
-bool ImportMessageCsv(std::string_view bytes) {
-  g_messageStrings.clear();
-  if (bytes.size() >= 2 && ((static_cast<unsigned char>(bytes[0]) == 0xFF && static_cast<unsigned char>(bytes[1]) == 0xFE) ||
-                            (static_cast<unsigned char>(bytes[0]) == 0xFE && static_cast<unsigned char>(bytes[1]) == 0xFF))) {
-    return false;
-  }
-
-  if (bytes.substr(0, 3) == "\xEF\xBB\xBF") {
-    bytes.remove_prefix(3);
-  }
-
-  std::size_t cursor = 0;
-
-  while (cursor < bytes.size()) {
-    std::vector<std::string> row;
-    std::string field;
-
-    while (cursor < bytes.size()) {
-      char value = bytes[cursor++];
-      if (value == ',' || value == '\r' || value == '\n') {
-        g_messageTableObject.DecodeField(field, row, false);
-        field.clear();
-        if (value == '\n') {
-          break;
-        }
-
-        if (value == '\r' && cursor < bytes.size() && bytes[cursor] == '\n') {
-          ++cursor;
-          break;
-        }
-      } else {
-        field.push_back(value);
-      }
-    }
-
-    g_messageTableObject.DecodeField(field, row, false);
-    row = TransformFields(row);
-    std::vector<const char*> fields;
-    fields.reserve(row.size());
-    for (const std::string& text : row) {
-      fields.push_back(text.c_str());
-    }
-    InsertMessageRow(fields);
-  }
-
-  return true;
-}
-
 // OFFSET: 0x00B00810
 // FUNCTION: fn_18370
 int FindMessageId(const char* name) {

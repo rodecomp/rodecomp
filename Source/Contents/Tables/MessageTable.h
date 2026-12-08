@@ -21,6 +21,4 @@ void ImportMessageTable();
 bool IsObfuscatedMessage(int id);
 const char* GetMessageString(int id);
 
-bool ImportMessageCsv(std::string_view bytes);
-
 #endif

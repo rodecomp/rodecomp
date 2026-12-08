@@ -270,6 +270,7 @@ public:
     return this->textBackgroundColor;
   }
 
+  // INLINED
   bool IsCached() const {
     return this->m_cached != 0;
   }

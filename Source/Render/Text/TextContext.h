@@ -20,12 +20,12 @@ public:
   void SetColor(COLORREF color);
   void SetBackgroundColor(COLORREF color);
   void SetBackgroundMode(int mode);
-  void SetBackground(COLORREF color, int mode);
   void Measure(const char* text, int bytes, SIZE* size);
   void Draw(int x, int y, const char* text, int bytes);
   void DrawPair(int x, int y, const char* text, int bytes);
   static unsigned CodePage(unsigned charset);
   static unsigned Marker(const char* text, unsigned bytes);
+  // INLINED
   HDC Dc() const { return this->m_dc; }
 
 private:

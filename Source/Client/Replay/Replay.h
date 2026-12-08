@@ -40,10 +40,12 @@ struct ReplayOptions {
     /* 0000 */ unsigned char values[30];
   };
 
+  // INLINED
   unsigned char Get(ReplayRecordOption option) const {
     return this->values[static_cast<std::size_t>(option)];
   }
 
+  // INLINED
   void Set(ReplayRecordOption option, unsigned char value) {
     this->values[static_cast<std::size_t>(option)] = value;
   }

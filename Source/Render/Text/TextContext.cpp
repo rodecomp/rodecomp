@@ -145,11 +145,6 @@ void TextContext::SetBackgroundMode(int mode) {
   SetBkMode(this->m_dc, mode);
 }
 
-void TextContext::SetBackground(COLORREF color, int mode) {
-  this->SetBackgroundColor(color);
-  this->SetBackgroundMode(mode);
-}
-
 // OFFSET: 0x00ACD9B0
 // FUNCTION: fn_17772
 unsigned TextContext::CodePage(unsigned charset) {

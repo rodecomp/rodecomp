@@ -37,18 +37,22 @@
 
 namespace {
 
+// INLINED
 std::int64_t BaseExpCurrent() {
   return g_session.m_exp;
 }
 
+// INLINED
 std::int64_t BaseExpMaximum() {
   return g_session.m_nextExp;
 }
 
+// INLINED
 std::int64_t JobExpCurrent() {
   return g_session.m_jobExp;
 }
 
+// INLINED
 std::int64_t JobExpMaximum() {
   return g_session.m_nextJobExp;
 }

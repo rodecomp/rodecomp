@@ -43,7 +43,9 @@ public:
   void DrawTransBox() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void ApplyButtonLayout();
+  // INLINED
   UIChatHisBox* ChatBox() const { return m_chatBox; }
+  // INLINED
   std::string Name() const { return m_name; }
 
 private:

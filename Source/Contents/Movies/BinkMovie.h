@@ -24,6 +24,7 @@ public:
   BinkHandle* Handle() const {
     return this->m_handle;
   }
+  // INLINED
   int State() const {
     return this->m_state;
   }

@@ -11,6 +11,7 @@
 #include <vector>
 
 struct NodeTotalGreater {
+  // INLINED
   bool operator()(const PathNode* left, const PathNode* right) const {
     return left->estimatedCost > right->estimatedCost;
   }
@@ -18,6 +19,7 @@ struct NodeTotalGreater {
 
 class CPriorityQueue {
 public:
+  // INLINED
   std::vector<PathNode*>& Nodes() {
     return this->nodes;
   }

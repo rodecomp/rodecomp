@@ -145,6 +145,7 @@ namespace {
   };
 #pragma pack(pop)
 
+  // INLINED
   bool IsSameItem(const ITEM_INFO& value, const ITEM_INFO& item) {
     const auto* valueCards = value.cards;
     const auto* itemCards = item.cards;

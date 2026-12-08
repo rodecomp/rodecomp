@@ -1439,14 +1439,17 @@ struct ReplaySettingHeader {
   /* 0000 */ std::int16_t tag;
   /* 0002 */ int size;
 
+  // INLINED
   ReplaySettingHeader() : tag(0), size(0) {
   }
 
+  // INLINED
   ~ReplaySettingHeader() {
     this->tag = 0;
     this->size = 0;
   }
 
+  // INLINED
   void Read(const unsigned char* source) {
     this->tag = 0;
     this->size = 0;

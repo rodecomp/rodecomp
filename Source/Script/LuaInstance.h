@@ -33,6 +33,7 @@ public:
   int GetFieldUIntMap(std::map<unsigned int, unsigned int>& values, const char* name);
   int GetFieldStringMap(std::map<unsigned int, std::string>& values, const char* name);
   int GetInt(int& value, int index);
+  // INLINED
   lua_State* GetState() const { return this->m_state; }
 
 protected:

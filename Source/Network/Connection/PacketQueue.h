@@ -19,9 +19,6 @@ public:
   char* Data() const {
     return this->m_data + this->m_read;
   }
-  unsigned Size() const {
-    return static_cast<unsigned>(this->m_storage.size());
-  }
   // INLINED
   int Pending() const {
     return this->m_write - this->m_read;

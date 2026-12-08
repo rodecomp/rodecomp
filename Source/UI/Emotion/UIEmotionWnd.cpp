@@ -26,24 +26,6 @@
 #include <cstdio>
 #include <cstring>
 
-UIBitmapButton* UIEmotionWnd::AddCloseButton(const char* tooltip, int width) {
-  if (width == 0) {
-    width = this->geometry.width;
-  }
-
-  UIBitmapButton* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 2, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-  button->Move(width - 14, 3);
-  button->SetId(ID_CLOSE);
-  button->SetTooltip(tooltip);
-  this->AddChild(button);
-
-  return button;
-}
-
 // OFFSET: 0x00A8A0C0
 // FUNCTION: fn_45790
 __declspec(noinline) UIEmotionWnd::~UIEmotionWnd() = default;
@@ -76,7 +58,7 @@ void UIEmotionWnd::OnCreate(int, int) {
   }
 
   this->m_labels[9]->SetText("Alt + 0", 0);
-  this->UIFrameWnd::AddCloseButton("Alt+M", 0);
+  this->AddCloseButton("Alt+M", 0);
 
   {
     std::string path = "유저인터페이스\\";

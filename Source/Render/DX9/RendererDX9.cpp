@@ -66,6 +66,7 @@ void CRendererDX9::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
   }
 }
 
+// INLINED
 bool CRendererDX9::SaveBitmapResource(const char* filename, int format, CBitmapRes* bitmap) {
   CTexture* overlay = nullptr;
 
