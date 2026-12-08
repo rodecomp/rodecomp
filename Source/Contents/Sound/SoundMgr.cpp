@@ -65,7 +65,8 @@ namespace {
     AIL_shutdown();
   }
 
-  // INLINED
+  // OFFSET: 0x00401080
+  // FUNCTION: fn_00020
   __declspec(noinline) int RegisterMilesShutdown() {
     std::atexit(&ShutdownMilesAtExit);
     return 0;

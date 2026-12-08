@@ -34,7 +34,8 @@ public:
     other.m_res = nullptr;
   }
 
-  // INLINED
+  // OFFSET: 0x009E1920
+  // FUNCTION: fn_14397
   CResPtr& operator=(CResPtr&& other) {
     CResPtr(std::move(other)).Swap(*this);
     return *this;

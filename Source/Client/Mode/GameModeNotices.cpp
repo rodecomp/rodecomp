@@ -7646,6 +7646,8 @@ void CGameMode::ReceiveGuildStorageLogItems(const unsigned char* data) {
   this->ApplyGuildStorageLog(packet->result, items);
 }
 
+// OFFSET: 0x00D05F40
+// FUNCTION: fn_21574
 static std::map<int, int> BuildStatusFlagEffects() {
   std::map<int, int> effects;
   effects[0x1] = EFST_HEALTHSTATE_POISON;
@@ -7660,6 +7662,8 @@ static std::map<int, int> BuildStatusFlagEffects() {
   return effects;
 }
 
+// OFFSET: 0x00D05A70
+// FUNCTION: fn_21573
 static std::map<int, int> BuildStatusLevelEffects() {
   std::map<int, int> effects;
   effects[0] = 0;

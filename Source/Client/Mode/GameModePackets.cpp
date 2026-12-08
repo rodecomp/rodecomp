@@ -13275,6 +13275,8 @@ void CGameMode::ReceiveGuildMemberAdd4(const unsigned char* data) {
 }
 
 struct ActorStandEntry {
+  // OFFSET: 0x00D042F0
+  // FUNCTION: fn_21558
   ActorStandEntry()
       : job(0), appearanceVariant(0), cellX(0), cellY(0), direction(0), speed(0), xSize(0), ySize(0), weapon(0), shield(0),
         accessory(0), state(0), bodyState(0), effectState(0), stateFlags(0), pkMode(0), shieldAppearance(0), accessory2(0), accessory3(0),
