@@ -1432,7 +1432,7 @@ static void AssignReward(UIToolTipBitmapWnd* reward, const char* name, const cha
 void UIAchViewWnd::UpdateInfo() {
   this->description->Clear();
   this->description->Invalidate();
-  for (int index = 0; index <= 9; ++index) {
+  for (int index = 0; index < 10; ++index) {
     this->conditions[index]->Clear();
     this->conditions[index]->Invalidate();
     this->conditions[index]->Show(WINDOW_HIDDEN);
