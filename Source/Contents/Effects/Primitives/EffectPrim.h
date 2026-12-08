@@ -280,5 +280,8 @@ extern float g_masterReachDistance;
 extern float g_unshadedColorScale;
 extern float g_fogDepthOffset;
 extern float g_foldingRibbonHalfWidth;
+extern float g_fireflyModeTwelve;
+extern float g_ribbonNegativeTwelve;
+extern float g_attackMotionTimeMultiplier;
 
 #endif
