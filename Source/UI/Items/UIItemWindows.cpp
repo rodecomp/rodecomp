@@ -28,6 +28,7 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Tables/MessageTable.h"
+#include "UI/Items/ThreadFormatBuffer.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "Utility/Text/FormatString.h"
 #include "UI/Window/InputFocus.h"
@@ -195,10 +196,6 @@ UIEditCtrlWheel::~UIEditCtrlWheel() = default;
 
 struct ItemTypeNameLess {
   bool operator()(const ITEM_INFO& left, const ITEM_INFO& right) const;
-};
-
-struct ThreadFormatBuffer {
-  char text[0x800];
 };
 
 // INLINED
