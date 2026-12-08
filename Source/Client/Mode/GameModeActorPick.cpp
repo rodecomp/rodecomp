@@ -428,7 +428,8 @@ void CGameMode::UpdateBalloons() {
 
       UITransBalloonText* balloon = skillBalloon;
       balloon->SetText(text.c_str(), 35);
-      balloon->Move((g_renderer->viewport.width - 640) / 2 - balloon->geometry.width / 2 + 320, 46 * g_renderer->viewport.height / 480);
+      const int balloonX = (g_renderer->viewport.width - 640) / 2 - balloon->geometry.width / 2 + 320;
+      balloon->Move(balloonX, 46 * g_renderer->viewport.height / 480);
       balloon->SetColors(0x32FF32, 0);
     }
 
@@ -437,9 +438,10 @@ void CGameMode::UpdateBalloons() {
       hintBalloon = balloon;
       balloon->SetSize(8, 8);
       g_windowMgr.AddRendered(hintBalloon);
-      hintBalloon->SetText(LookupMessage(MSI_SELECTTARGET), 35);
-      hintBalloon->Move((g_renderer->viewport.width - 640) / 2 - hintBalloon->geometry.width / 2 + 320, 400 * g_renderer->viewport.height / 480);
-      hintBalloon->SetColors(0x32FF32, 0);
+      balloon->SetText(LookupMessage(MSI_SELECTTARGET), 35);
+      const int hintX = (g_renderer->viewport.width - 640) / 2 - balloon->geometry.width / 2 + 320;
+      balloon->Move(hintX, 400 * g_renderer->viewport.height / 480);
+      balloon->SetColors(0x32FF32, 0);
     }
   }
 
