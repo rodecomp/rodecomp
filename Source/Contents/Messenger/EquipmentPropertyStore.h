@@ -15,6 +15,10 @@ struct EquipmentPropertyStore {
   /* 0008 */ std::unordered_map<std::string, std::string> names;
 
   EquipmentPropertyStore();
+  // OFFSET: 0x0068A1D0
+  // FUNCTION: fn_05602
+  EquipmentPropertyStore(const EquipmentPropertyStore&) = default;
+  EquipmentPropertyStore& operator=(const EquipmentPropertyStore&) = default;
   ~EquipmentPropertyStore();
   void Clear();
   std::map<unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>& GetProperties();

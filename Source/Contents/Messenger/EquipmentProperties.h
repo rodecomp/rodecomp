@@ -95,6 +95,12 @@ namespace EquipmentProperties {
     // INLINED
     CEquipmentInfo() : kind(EQUIP_INFO_UNCLASSIFIED) {
     }
+    CEquipmentInfo(const CEquipmentInfo&) = default;
+    // OFFSET: 0x006A1FB0
+    // FUNCTION: fn_06014
+    CEquipmentInfo(CEquipmentInfo&&) = default;
+    CEquipmentInfo& operator=(const CEquipmentInfo&) = default;
+    CEquipmentInfo& operator=(CEquipmentInfo&&) = default;
 
     /* 0000 */ int kind;
     /* 0004 */ std::unordered_map<int, int, CEquipmentValueHash> values;
@@ -139,6 +145,10 @@ namespace EquipmentProperties {
     // INLINED
     CEquipmentAttachable(const int& id, int index, CEquipment* owner) : CEquipment(id), m_slotIndex(index), m_owner(owner) {
     }
+    // OFFSET: 0x0068A030
+    // FUNCTION: fn_05599
+    CEquipmentAttachable(const CEquipmentAttachable&) = default;
+    CEquipmentAttachable& operator=(const CEquipmentAttachable&) = default;
     ~CEquipmentAttachable() override {}
 
     void Load(bool force) override;

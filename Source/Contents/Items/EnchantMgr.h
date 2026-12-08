@@ -21,6 +21,14 @@ struct EnchantRandomUpgradeInfo : EnchantPerfectInfo {
 };
 
 struct EnchantOptionInfo {
+  // OFFSET: 0x00680010
+  // FUNCTION: fn_05524
+  EnchantOptionInfo() = default;
+  EnchantOptionInfo(const EnchantOptionInfo&) = default;
+  EnchantOptionInfo(EnchantOptionInfo&&) = default;
+  EnchantOptionInfo& operator=(const EnchantOptionInfo&) = default;
+  EnchantOptionInfo& operator=(EnchantOptionInfo&&) = default;
+
   /* 0000 */ EnchantPerfectInfo require;
   /* 0010 */ uint64_t successRate;
   /* 0018 */ std::map<uint32_t, uint64_t> gradeBonus;

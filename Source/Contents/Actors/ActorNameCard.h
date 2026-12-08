@@ -10,6 +10,12 @@
 class CActorNameCard {
 public:
   CActorNameCard();
+  // OFFSET: 0x00CCD7B0
+  // FUNCTION: fn_21216
+  CActorNameCard(const CActorNameCard&) = default;
+  CActorNameCard(CActorNameCard&&) = default;
+  CActorNameCard& operator=(const CActorNameCard&) = default;
+  CActorNameCard& operator=(CActorNameCard&&) = default;
   virtual ~CActorNameCard();
   void Reset();
   // INLINED
