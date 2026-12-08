@@ -31,8 +31,8 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
 // FUNCTION: fn_10110
 RenderPrimitive* CCharacterRender::BuildSpriteQuad(const SpriteQuad& quad, const std::uint32_t* palette, int blend, float offsetX, float offsetY) const {
   SpriteAtlasRecord record{};
+  CTexture* texture = static_cast<CTexture*>(const_cast<void*>(quad.image->surface));
   const SpriteRleImage* image = quad.image;
-  CTexture* texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
   if (!texture) {
     texture = g_renderer->atlas.Find(image, palette, record);
     if (!texture) {
