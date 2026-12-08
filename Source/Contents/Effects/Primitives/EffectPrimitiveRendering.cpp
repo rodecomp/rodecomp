@@ -3477,21 +3477,21 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
       slot.height[8] = phase;
     }
 
-    const float rx = slot.distance * g_sinTable[static_cast<int>(phase)] * 0.05f + slot.distance;
-    vec1.x = rx * g_cosTable[angle1];
-    vec1.z = rx * g_sinTable[angle1];
-    vec1.y = 0.0f;
+    const float rx = slot.distance * g_sinTable[static_cast<int>(phase)] * g_fireflyNormalDrift + slot.distance;
     const int angle2 = angle1 + (angle1 < 270 ? 90 : -270);
-    vec2.x = rx * g_cosTable[angle2];
-    vec2.z = rx * g_sinTable[angle2];
-    vec2.y = 0.0f;
     const int angle3 = angle2 + (angle2 + 90 < 360 ? 90 : -270);
-    vec3.x = rx * g_cosTable[angle3];
-    vec3.z = rx * g_sinTable[angle3];
-    vec3.y = 0.0f;
     const int angle4 = angle3 + (angle3 + 90 < 360 ? 90 : -270);
-    vec4.x = rx * g_cosTable[angle4];
+    vec1.z = rx * g_sinTable[angle1];
+    vec1.x = rx * g_cosTable[angle1];
+    vec1.y = 0.0f;
+    vec2.z = rx * g_sinTable[angle2];
+    vec2.x = rx * g_cosTable[angle2];
+    vec2.y = 0.0f;
+    vec3.z = rx * g_sinTable[angle3];
+    vec3.x = rx * g_cosTable[angle3];
+    vec3.y = 0.0f;
     vec4.z = rx * g_sinTable[angle4];
+    vec4.x = rx * g_cosTable[angle4];
     vec4.y = 0.0f;
     if (slot.height[9] == g_projectionDepthOffset) {
       vec1.x += g_effectIconRadius;
