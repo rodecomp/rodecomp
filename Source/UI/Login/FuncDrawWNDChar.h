@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_LOGIN_FUNCDRAWWNDCHAR_H
 #define RAGNAROK_SOURCE_UI_LOGIN_FUNCDRAWWNDCHAR_H
 
+#include <cstdint>
 #include <list>
 #include <map>
 #include <string>
@@ -40,6 +41,8 @@ public:
   );
   virtual ~FuncDrawWNDChar();
   void Draw(bool option);
+  void DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset);
+  void DrawLayerOverlay(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset);
   bool DrawOnTop();
   std::list<int> DrawOrder();
   int IsSpecialLayer(int layer);
