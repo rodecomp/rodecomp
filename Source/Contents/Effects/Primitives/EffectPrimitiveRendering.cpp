@@ -72,6 +72,9 @@ float g_unshadedColorScale = 255.0f;
 // GLOBAL: gl_28584
 float g_fireflyNormalDrift = 0.05f;
 
+// GLOBAL: gl_28810
+float g_fireflyWideDrift = 0.2f;
+
 // GLOBAL: gl_28681
 float g_teiRectDepthBias = 0.000045f;
 
@@ -3204,16 +3207,24 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   }
 
   int rpCnt = 0;
-  float rx = (static_cast<float>(slot.alphaB) / g_unshadedColorScale * 0.2f + g_projectionDepthNumerator) * slot.distance
-    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f;
+  float rx = (static_cast<float>(slot.alphaB) / g_unshadedColorScale * g_fireflyWideDrift + g_projectionDepthNumerator) * slot.distance
+    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift;
   ZeroVector3d vec1;
   ZeroVector3d vec2;
   ZeroVector3d vec3;
   ZeroVector3d vec4;
-  vec1.Set(g_cosTable[45] * rx, 0.0f, g_sinTable[45] * rx);
-  vec2.Set(g_cosTable[135] * rx, 0.0f, g_sinTable[135] * rx);
-  vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
-  vec4.Set(g_cosTable[315] * rx, 0.0f, g_sinTable[315] * rx);
+  vec1.y = 0.0f;
+  vec2.y = 0.0f;
+  vec3.y = 0.0f;
+  vec4.y = 0.0f;
+  vec1.x = g_cosTable[45] * rx;
+  vec1.z = g_sinTable[45] * rx;
+  vec2.x = g_cosTable[135] * rx;
+  vec2.z = g_sinTable[135] * rx;
+  vec3.x = g_cosTable[225] * rx;
+  vec3.z = g_sinTable[225] * rx;
+  vec4.x = g_cosTable[315] * rx;
+  vec4.z = g_sinTable[315] * rx;
   this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
   const vector3d p1{slot.vecBNow.x + vec1.x, slot.vecBNow.y + vec1.y, slot.vecBNow.z + vec1.z};
   const vector3d p2{slot.vecBNow.x + vec2.x, slot.vecBNow.y + vec2.y, slot.vecBNow.z + vec2.z};
@@ -3225,11 +3236,19 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   glowTm.AppendTranslate(&offset.x);
   this->RenderTeiRect(&rpCnt, slot.alphaB, p1, p2, p3, p4, glowTm, 0, 0, 0, 180, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
-  rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
-  vec1.Set(g_cosTable[45] * rx, 0.0f, g_sinTable[45] * rx);
-  vec2.Set(g_cosTable[135] * rx, 0.0f, g_sinTable[135] * rx);
-  vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
-  vec4.Set(g_cosTable[315] * rx, 0.0f, g_sinTable[315] * rx);
+  rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
+  vec1.y = 0.0f;
+  vec2.y = 0.0f;
+  vec3.y = 0.0f;
+  vec4.y = 0.0f;
+  vec1.x = g_cosTable[45] * rx;
+  vec1.z = g_sinTable[45] * rx;
+  vec2.x = g_cosTable[135] * rx;
+  vec2.z = g_sinTable[135] * rx;
+  vec3.x = g_cosTable[225] * rx;
+  vec3.z = g_sinTable[225] * rx;
+  vec4.x = g_cosTable[315] * rx;
+  vec4.z = g_sinTable[315] * rx;
   this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
   const vector3d q1{slot.vecBNow.x + vec1.x, slot.vecBNow.y + vec1.y, slot.vecBNow.z + vec1.z};
   const vector3d q2{slot.vecBNow.x + vec2.x, slot.vecBNow.y + vec2.y, slot.vecBNow.z + vec2.z};
