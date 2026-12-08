@@ -249,11 +249,11 @@ void CPlayerSkillBundle::ClearGroups() {
 // OFFSET: 0x00771D50
 // FUNCTION: fn_08290
 CSkillInfo* CPlayerSkillBundle::FindGrouped(std::uint32_t id) {
-  const auto end = this->groups.end();
-  for (auto group = this->groups.begin(); group != end; ++group) {
-    for (CSkillInfo& value : group->second) {
-      if (id == value.id) {
-        return &value;
+  for (auto group = this->groups.begin(); group != this->groups.end(); ++group) {
+    auto& skills = group->second;
+    for (auto skill = skills.begin(); skill != skills.end(); ++skill) {
+      if (id == skill->id) {
+        return &*skill;
       }
     }
   }
