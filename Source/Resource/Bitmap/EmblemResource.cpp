@@ -32,7 +32,8 @@ bool CEmblemRes::Load(const char* name) {
     return false;
   }
 
-  uLongf size = static_cast<uLongf>(static_cast<std::uint32_t>(g_guildMgr->m_timeout) * 1.2);
+  const double scaledTimeout = static_cast<std::uint32_t>(g_guildMgr->m_timeout) * 1.2;
+  uLongf size = static_cast<uLongf>(scaledTimeout);
   Bytef* buffer = new Bytef[size];
   if (uncompress(buffer, &size, static_cast<const Bytef*>(file.GetData()), file.GetSize()) != Z_OK
       || this->gif.Decode("_emblem.bmp", buffer, size, true) != true) {
