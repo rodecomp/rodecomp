@@ -23632,6 +23632,8 @@ void CGameMode::ReceiveDisappearEntry(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D4CFA0
+
 // OFFSET: 0x00D51B10
 // FUNCTION: fn_48415
 void CGameMode::ReceiveTalkboxChatContents(const unsigned char* data) {
