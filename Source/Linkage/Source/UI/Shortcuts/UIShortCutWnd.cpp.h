@@ -85,6 +85,24 @@ template __declspec(noinline) std::map<int, SubChatWndInfo>::map(const std::map<
 template __declspec(noinline) void std::map<int, SubChatWndInfo>::_Mybase::clear() noexcept;
 template __declspec(noinline) std::map<int, SubChatWndInfo>::~map() noexcept;
 template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](const int&);
-template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>, std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>, std::_Iterator_base0>::operator++() noexcept;
+// OFFSET: 0x00915170
+// FUNCTION: fn_12553
+template <>
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>, std::_Iterator_base0>&
+std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>, std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SubChatWndInfo>>>::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
+
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
 template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;

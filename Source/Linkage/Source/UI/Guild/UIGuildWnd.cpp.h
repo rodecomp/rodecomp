@@ -57,7 +57,25 @@ inline unsigned long & std::map<int,unsigned long,std::less<int>,std::allocator<
 }
 
 template __declspec(noinline) std::string& std::string::operator=(const char* const);
-template std::vector<MiniPartyInfoEntry>::iterator std::vector<MiniPartyInfoEntry>::erase(const_iterator, const_iterator) noexcept;
+// OFFSET: 0x00965EC0
+// FUNCTION: fn_13148
+template <>
+constexpr std::vector<MiniPartyInfoEntry>::iterator std::vector<MiniPartyInfoEntry>::erase(const_iterator _First, const_iterator _Last) noexcept {
+  const pointer _Firstptr = _First._Ptr;
+  const pointer _Lastptr = _Last._Ptr;
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Mylast = _My_data._Mylast;
+
+  if (_Firstptr != _Lastptr) {
+    _Orphan_range(_Firstptr, _Mylast);
+
+    const pointer _Newlast = std::_Move_unchecked(_Lastptr, _Mylast, _Firstptr);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+
+  return iterator(_Firstptr, std::addressof(_My_data));
+}
 template void std::vector<MiniPartyInfoEntry>::clear() noexcept;
 template void std::vector<MiniPartyInfoEntry>::_Destroy(MiniPartyInfoEntry*, MiniPartyInfoEntry*);
 template void std::_Destroy_range<std::allocator<MiniPartyInfoEntry>>(MiniPartyInfoEntry*, MiniPartyInfoEntry* const, std::allocator<MiniPartyInfoEntry>&) noexcept;

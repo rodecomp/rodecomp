@@ -6,7 +6,27 @@
 
 extern template std::vector<int>::~vector();
 template __declspec(noinline) std::vector<int>::vector(const std::vector<int>&);
-template std::vector<const char*>::vector(const std::vector<const char*>&);
+
+// OFFSET: 0x006D45E0
+// FUNCTION: fn_06559
+template <>
+constexpr std::vector<const char*>::vector(const vector& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alty_traits::select_on_container_copy_construction(_Right._Getal())) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  auto& _My_data = _Mypair._Myval2;
+  const auto& _Right_data = _Right._Mypair._Myval2;
+  const pointer _Rightfirst = _Right_data._Myfirst;
+  const pointer _Rightlast = _Right_data._Mylast;
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _My_data);
+  if (_Rightfirst != _Rightlast) {
+    _Buy_raw(static_cast<size_type>(_Rightlast - _Rightfirst));
+    std::_Tidy_guard<vector> _Guard{this};
+    _My_data._Mylast = _Ucopy(_Rightfirst, _Rightlast, _My_data._Myfirst);
+    _Guard._Target = nullptr;
+  }
+
+  _Proxy._Release();
+}
 
 template <>
 // OFFSET: 0x006D9DB0
