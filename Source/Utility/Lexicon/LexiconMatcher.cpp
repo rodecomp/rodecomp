@@ -3,69 +3,79 @@
 // OFFSET: 0x00AC48E0
 // FUNCTION: fn_17631
 int __stdcall MatchLexicon(const unsigned char* data, int, const unsigned char* text, const unsigned char* end, int) {
+  const unsigned char* walk;
+  const unsigned char* entry;
   bool failed = false;
-  int matched = 0;
+  union {
+     int offset;
+     struct {
+       unsigned char b0;
+       unsigned char b1;
+       unsigned char b2;
+       unsigned char b3;
+     } offsetBytes;
+  };
+  unsigned char letter;
   int accepted = 0;
+  int count;
+  int matched = 0;
+
   if (*text == 0) {
     return 1000;
   }
 
-  const unsigned char* entry = data;
-  union {
-    /* 0000 */ int offset;
-    /* 0000 */ unsigned char offsetBytes[4];
-  };
+  walk = text;
+  entry = data;
   offset = 0;
-  do {
-    if (text >= end || failed) {
+
+  while (*walk != 0 && walk < end && !failed) {
+    if ((*entry & 0x40) != 0) {
+      accepted = matched;
       break;
     }
 
-    if ((*entry & 0x40) != 0) {
-      return matched;
-    }
+    offsetBytes.b2 = *entry++ & 0x3F;
+    offsetBytes.b1 = *entry++;
+    offsetBytes.b0 = *entry++;
 
-    offsetBytes[2] = entry[0] & 0x3F;
-    offsetBytes[1] = entry[1];
-    offsetBytes[0] = entry[2];
-    entry += 3;
-    const unsigned char* node = data + offset;
-    const int count = *node;
-    if (count < 0x20 && data[offset + 1] == *text) {
+    if ((count = data[offset]) < 0x20 && data[offset + 1] == *walk) {
+      int index;
+
       ++offset;
-      for (int index = 0; index < count; ++index) {
-        if (data[offset++] != *text) {
+
+      for (index = 0; index < count; index++) {
+        if (data[offset++] != *walk) {
           failed = true;
           break;
-        }
+        } else {
+          matched++;
+          walk++;
+          if (data[offset] < 0x20) {
+            if ((data[offset] & 2) != 0) {
+              accepted = matched;
+            }
 
-        ++matched;
-        ++text;
-        node = data + offset;
-        if (*node < 0x20) {
-          if ((*node & 2) != 0) {
-            accepted = matched;
+            if ((data[offset] & 4) != 0) {
+              entry = data + offset + 1;
+              break;
+            }
+            offset++;
           }
-
-          if ((*node & 4) != 0) {
-            entry = node + 1;
-            break;
-          }
-
-          ++offset;
         }
       }
-    } else if (*node >= *text) {
-      if (*node != *text) {
-        break;
-      }
-
+    } else if ((letter = data[offset]) < *walk) {
+    } else if (letter == *walk) {
       ++matched;
-      entry = node + 1;
-      ++text;
-      accepted = (static_cast<signed char>(*entry) >= 0) ? accepted : matched;
+      ++walk;
+      if ((data[offset + 1] & 0x80) != 0) {
+        accepted = matched;
+      }
+      entry = data + offset + 1;
+    } else {
+      failed = true;
+      break;
     }
-  } while (*text != 0);
+  }
 
   return accepted;
 }
