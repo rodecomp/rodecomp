@@ -169,9 +169,11 @@ __declspec(noinline) bool FontEntry::CreatePrivateFont() {
   std::string path;
   if (this->family == 29) {
     if (this->bold == 1) {
-      path = "system\\font\\SCDream6.otf";
+      const char* file = "system\\font\\SCDream6.otf";
+      path = file;
     } else {
-      path = "system\\font\\SCDream4.otf";
+      const char* file = "system\\font\\SCDream4.otf";
+      path = file;
     }
   }
 
@@ -180,7 +182,7 @@ __declspec(noinline) bool FontEntry::CreatePrivateFont() {
     LOGFONTA description = {};
     description.lfHeight = -MulDiv(this->height, 72, 72);
     description.lfWeight = this->bold ? FW_BOLD : FW_NORMAL;
-    description.lfItalic = this->italic != 0;
+    description.lfItalic = this->italic ? TRUE : FALSE;
     description.lfCharSet = static_cast<BYTE>(this->charset);
     strncpy_s(description.lfFaceName, this->PrivateFontFamilyName(path).c_str(), _TRUNCATE);
     this->font = CreateFontIndirectA(&description);
