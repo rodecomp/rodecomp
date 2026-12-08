@@ -102,6 +102,7 @@ struct SpriteLayerResourcesMapDtor {
 // OFFSET: 0x007D46A0
 // FUNCTION: fn_47693
 SpriteLayerResourcesMapDtor::~SpriteLayerResourcesMapDtor() {
+  this->m_layers.clear();
 }
 
 template <>
