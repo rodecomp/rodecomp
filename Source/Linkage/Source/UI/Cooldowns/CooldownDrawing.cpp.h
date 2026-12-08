@@ -8,6 +8,8 @@
 #include "UI/Cooldowns/CooldownOwner.h"
 #include <vector>
 
+template __forceinline void std::vector<RenderCommand*>::_Change_array(RenderCommand** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00CA5A40

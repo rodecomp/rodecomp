@@ -54,6 +54,9 @@ constexpr void std::vector<UIButton*>::push_back(const value_type& _Val) {
   emplace_back(_Val);
 }
 
+template __forceinline UIButton** std::allocator<UIButton*>::allocate(const std::size_t);
+template __forceinline void std::vector<UIButton*>::_Change_array(UIButton** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x007EE0A0

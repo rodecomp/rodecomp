@@ -42,6 +42,9 @@ inline std::function<void __cdecl(EnchantUI::CUITargetItem *,ITEM_INFO const &)>
   return *this;
 }
 
+template __forceinline std::_Tree_find_result<std::_Tree_node<std::pair<const int, EnchantUI::CUISlot*>, void*>*>
+std::_Tree<std::_Tmap_traits<int, EnchantUI::CUISlot*, std::less<int>, std::allocator<std::pair<const int, EnchantUI::CUISlot*>>, false>>::_Find_lower_bound<int>(const int&) const;
+
 template <>
 // OFFSET: 0x009F88E0
 // FUNCTION: fn_14782

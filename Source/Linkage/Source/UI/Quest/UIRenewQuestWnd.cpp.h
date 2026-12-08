@@ -112,6 +112,9 @@ constexpr auto std::vector<UIStaticText *,std::allocator<UIStaticText *> >::_Emp
   return _Newvec + _Whereoff;
 }
 
+template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00637350

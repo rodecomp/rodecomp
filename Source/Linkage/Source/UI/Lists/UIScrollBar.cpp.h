@@ -238,6 +238,9 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
   _Resize(_Newsize, std::_Value_init_tag{});
 }
 
+template __declspec(noinline) UINaviLinkButton** std::allocator<UINaviLinkButton*>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<UINaviLinkButton*>::_Change_array(UINaviLinkButton** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0086B7B0

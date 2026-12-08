@@ -21,6 +21,9 @@
 
 template __declspec(noinline) std::string std::string::substr(std::string::size_type, std::string::size_type) const;
 
+template __declspec(noinline) UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<UITextButton*>::_Change_array(UITextButton** const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x0086B170
