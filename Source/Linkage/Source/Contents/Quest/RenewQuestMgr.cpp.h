@@ -31,6 +31,37 @@ extern "C" {
 #include <new>
 #include <utility>
 
+#include <map>
+#include <vector>
+
+template <>
+// OFFSET: 0x006774C0
+// FUNCTION: fn_05426
+inline RenewQuestOngoingInfo & std::map<unsigned int,RenewQuestOngoingInfo,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,RenewQuestOngoingInfo> > >::operator[](unsigned int && _Keyval) {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x0067DE80
+// FUNCTION: fn_05483
+constexpr void std::vector<std::pair<unsigned int,unsigned int>,std::allocator<std::pair<unsigned int,unsigned int> > >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
 template __declspec(noinline) bool std::string_view::_Equal(const std::string_view) const noexcept;
 template __declspec(noinline) std::list<std::string>::const_iterator std::find<std::list<std::string>::const_iterator, std::string_view>(std::list<std::string>::const_iterator, const std::list<std::string>::const_iterator, const std::string_view&);
 

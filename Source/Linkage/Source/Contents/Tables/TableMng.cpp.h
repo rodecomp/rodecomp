@@ -8,6 +8,69 @@
 #include <vector>
 #include "BasicExcel.hpp"
 
+template <>
+// OFFSET: 0x00CA0670
+// FUNCTION: fn_20822
+constexpr void std::vector<short,std::allocator<short> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x00CA0B30
+// FUNCTION: fn_20829
+constexpr void std::vector<YExcel::Worksheet::CellTable::RowBlock,std::allocator<YExcel::Worksheet::CellTable::RowBlock> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x00CA0EB0
+// FUNCTION: fn_20834
+constexpr void std::vector<YExcel::BasicExcelCell,std::allocator<YExcel::BasicExcelCell> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
 // OFFSET: 0x00C88D20
 // FUNCTION: fn_20549
 template <>

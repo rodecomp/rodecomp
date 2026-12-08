@@ -17,6 +17,27 @@
 #include <utility>
 #include <vector>
 
+template <>
+// OFFSET: 0x005DB050
+// FUNCTION: fn_03782
+constexpr void std::vector<BarterChunk16,std::allocator<BarterChunk16> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) std::multimap<int, ITEM_INFO>::iterator std::multimap<int, ITEM_INFO>::_Mybase::erase(std::multimap<int, ITEM_INFO>::const_iterator) noexcept;
 template __forceinline std::_Tree_node<std::pair<const int, ITEM_INFO>, void*>* std::multimap<int, ITEM_INFO>::_Mybase::_Erase_unchecked(

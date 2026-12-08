@@ -11,6 +11,15 @@
 #include <optional>
 #include <windows.h>
 
+#include <map>
+
+template <>
+// OFFSET: 0x00663030
+// FUNCTION: fn_05228
+inline AdventureGuideContents & std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 extern template bool std::string_view::_Equal(std::string_view) const noexcept;
 
 template <>

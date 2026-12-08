@@ -68,6 +68,15 @@
 #include "Contents/Effects/Skills/WindEffect.h"
 #include "Contents/Effects/Core/EffectAllocator.h"
 
+#include <list>
+
+template <>
+// OFFSET: 0x00B3BDA0
+// FUNCTION: fn_18802
+inline void std::list<CEffect *,std::allocator<CEffect *> >::push_back(const value_type& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
 namespace {
 
 template struct CEffectAllocator<CAMachineEffect>;

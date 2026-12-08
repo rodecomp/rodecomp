@@ -75,6 +75,28 @@ extern "C" {
 #include <utility>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x0059F1B0
+// FUNCTION: fn_03020
+constexpr void std::vector<int,std::allocator<int> >::_Reallocate_exactly(const size_type _Newcapacity) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+
+  _TRY_BEGIN
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Size, _Newcapacity);
+}
+
 template __declspec(noinline) std::back_insert_iterator<std::vector<int>> std::copy(
   std::vector<int>::const_iterator, std::vector<int>::const_iterator, std::back_insert_iterator<std::vector<int>>
 );

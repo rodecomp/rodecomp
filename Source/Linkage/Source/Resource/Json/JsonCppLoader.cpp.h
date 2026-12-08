@@ -2,6 +2,86 @@
 
 #include "Resource/Json/JsonCppLoader.h"
 
+#include <memory>
+#include <vector>
+
+template <>
+// OFFSET: 0x004F9500
+// FUNCTION: fn_00580
+constexpr void std::vector<char,std::allocator<char> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x004F9590
+// FUNCTION: fn_00581
+constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x004F9740
+// FUNCTION: fn_00584
+constexpr void std::vector<jsoncons::basic_json<char,jsoncons::sorted_policy,std::allocator<char> >,std::allocator<jsoncons::basic_json<char,jsoncons::sorted_policy,std::allocator<char> > > >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x004FA050
+// FUNCTION: fn_00620
+constexpr __declspec(allocator) char * std::allocator<char>::allocate(const size_t _Count) {
+  return static_cast<char *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x0051DF70
+// FUNCTION: fn_01056
+constexpr __declspec(allocator) int * std::allocator<int>::allocate(const size_t _Count) {
+  return static_cast<int *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
 template __declspec(noinline) jsoncons::json& jsoncons::json::at(const jsoncons::json::string_view_type&);
 template jsoncons::range<jsoncons::json::object_iterator, jsoncons::json::const_object_iterator> jsoncons::json::object_range();
 

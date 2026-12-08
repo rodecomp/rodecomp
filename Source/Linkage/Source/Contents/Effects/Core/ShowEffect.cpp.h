@@ -29,3 +29,11 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+
+template <>
+// OFFSET: 0x00729650
+// FUNCTION: fn_07443
+inline RagEffectID & std::map<int,RagEffectID,std::less<int>,std::allocator<std::pair<int const ,RagEffectID> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+

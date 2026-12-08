@@ -41,6 +41,100 @@
 #include <format>
 #include <windows.h>
 
+#include <functional>
+#include <map>
+#include <memory>
+
+template <>
+// OFFSET: 0x009D7470
+// FUNCTION: fn_14209
+inline void std::_Func_class<CUIFrameWnd *>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x009D75D0
+// FUNCTION: fn_14210
+inline void std::_Func_class<void,int>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x009E0F00
+// FUNCTION: fn_14388
+constexpr __declspec(allocator) AdventureGuide::CUIQuestInfo * * std::allocator<AdventureGuide::CUIQuestInfo *>::allocate(const size_t _Count) {
+  return static_cast<AdventureGuide::CUIQuestInfo * *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x009E1990
+// FUNCTION: fn_14398
+inline unsigned int & std::map<int,unsigned int,std::less<int>,std::allocator<std::pair<int const ,unsigned int> > >::operator[](int && _Keyval) {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x009E1AA0
+// FUNCTION: fn_14399
+inline CResPtr<CBitmapRes> & std::map<int,CResPtr<CBitmapRes>,std::less<int>,std::allocator<std::pair<int const ,CResPtr<CBitmapRes> > > >::operator[](int && _Keyval) {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x009E1B90
+// FUNCTION: fn_14400
+inline CResPtr<CBitmapRes> & std::map<int,CResPtr<CBitmapRes>,std::less<int>,std::allocator<std::pair<int const ,CResPtr<CBitmapRes> > > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x009E9290
+// FUNCTION: fn_14501
+inline void std::_Func_class<void,CUIRadioButton *>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x009EC850
+// FUNCTION: fn_14560
+inline unsigned int & std::map<int,unsigned int,std::less<int>,std::allocator<std::pair<int const ,unsigned int> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x009F0000
+// FUNCTION: fn_14654
+inline CBitmapRes * & std::map<int,CBitmapRes *,std::less<int>,std::allocator<std::pair<int const ,CBitmapRes *> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 template <>
 template <>
 // OFFSET: 0x009D8400

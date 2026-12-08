@@ -27,6 +27,16 @@
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
+#include <functional>
+
+template <>
+// OFFSET: 0x00A71680
+// FUNCTION: fn_16803
+inline std::function<void __cdecl(SkillDelayInfo::CUIDelayItem *,SkillDelayInfo::CDelayItemData const &)> & std::function<void __cdecl(SkillDelayInfo::CUIDelayItem *,SkillDelayInfo::CDelayItemData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
 extern template std::string std::operator+(std::string&&, const char* const);
 template void std::_List_node<SkillDelayInfo::CDelayItemData, void*>::_Free_non_head(
   std::allocator<std::_List_node<SkillDelayInfo::CDelayItemData, void*>>&, std::_List_node<SkillDelayInfo::CDelayItemData, void*>*) noexcept;

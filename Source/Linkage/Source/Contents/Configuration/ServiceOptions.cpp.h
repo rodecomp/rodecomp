@@ -66,6 +66,13 @@ extern "C" {
 #include <windows.h>
 #include <timeapi.h>
 
+template <>
+// OFFSET: 0x006C2F90
+// FUNCTION: fn_06331
+constexpr auto std::vector<GameSettingsOption,std::allocator<GameSettingsOption> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}
+
 template CGameSettingsMgr* Singleton<CGameSettingsMgr>::GetInstance();
 template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>*> std::_Hash<std::_Umap_traits<int, std::function<void(int, bool, bool, int, int)>, std::_Uhash_compare<int, std::hash<int>, std::equal_to<int>>, std::allocator<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
 template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, std::function<void()>>, void*>*> std::_Hash<std::_Umap_traits<int, std::function<void()>, std::_Uhash_compare<int, std::hash<int>, std::equal_to<int>>, std::allocator<std::pair<const int, std::function<void()>>>, false>>::_Find_last<int>(const int&, const std::size_t) const;

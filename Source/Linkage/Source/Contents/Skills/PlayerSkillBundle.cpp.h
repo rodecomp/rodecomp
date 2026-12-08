@@ -9,6 +9,30 @@
 #include "UI/Window/WindowManagerWindows.h"
 #include <algorithm>
 
+#include <list>
+#include <map>
+
+template <>
+// OFFSET: 0x00770A40
+// FUNCTION: fn_08261
+inline CPlayerSkillBundle::lcEXCInfo & std::map<int,CPlayerSkillBundle::lcEXCInfo,std::less<int>,std::allocator<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00770B40
+// FUNCTION: fn_08262
+inline bool & std::map<int,bool,std::less<int>,std::allocator<std::pair<int const ,bool> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x007732E0
+// FUNCTION: fn_08308
+inline void std::list<CSkillInfo,std::allocator<CSkillInfo> >::push_back(const value_type& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
 using SkillGroupTreeValue = std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::list<CSkillInfo>>>>;
 extern template std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>::operator++() noexcept;

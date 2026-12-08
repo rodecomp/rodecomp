@@ -42,6 +42,15 @@
 #include <cstddef>
 #include <cstring>
 
+#include <map>
+
+template <>
+// OFFSET: 0x007FC1A0
+// FUNCTION: fn_09968
+inline RenewQuestRecommendedInfo & std::map<unsigned int,RenewQuestRecommendedInfo,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,RenewQuestRecommendedInfo> > >::operator[](unsigned int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 extern template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int, RenewQuestOngoingInfo>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int, RenewQuestOngoingInfo>>>, std::_Iterator_base0>::operator++() noexcept;

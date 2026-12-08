@@ -52,6 +52,22 @@
 #include <string>
 #include <vector>
 
+template <>
+// OFFSET: 0x00A1B0E0
+// FUNCTION: fn_15361
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A1B190
+// FUNCTION: fn_15362
+inline std::function<void __cdecl(GameSettingsUI::CUIOptionItem *,TALKTYPE const &)> & std::function<void __cdecl(GameSettingsUI::CUIOptionItem *,TALKTYPE const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
 template __declspec(noinline) std::list<RenderAdapter>::~list() noexcept;
 template __declspec(noinline) std::list<DisplayMode>::~list() noexcept;
 template __declspec(noinline) std::list<RenderBackend>::~list() noexcept;

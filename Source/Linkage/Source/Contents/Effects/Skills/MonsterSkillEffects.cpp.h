@@ -6,6 +6,59 @@
 #include <cstddef>
 #include <string>
 
+#include <list>
+#include <vector>
+
+template <>
+// OFFSET: 0x00714000
+// FUNCTION: fn_07254
+inline void std::list<CEZ2STRParticle *,std::allocator<CEZ2STRParticle *> >::push_back(value_type&& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, std::move(_Val));
+}
+
+template <>
+// OFFSET: 0x00714CC0
+// FUNCTION: fn_07262
+inline CFromTheAbyssEffect::AbyssWave & std::map<__int64,CFromTheAbyssEffect::AbyssWave,std::less<__int64>,std::allocator<std::pair<__int64 const ,CFromTheAbyssEffect::AbyssWave> > >::operator[](__int64 const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00714DD0
+// FUNCTION: fn_07263
+inline CFromTheAbyssEffect::AbyssParticle & std::map<__int64,CFromTheAbyssEffect::AbyssParticle,std::less<__int64>,std::allocator<std::pair<__int64 const ,CFromTheAbyssEffect::AbyssParticle> > >::operator[](__int64 const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x0071B6A0
+// FUNCTION: fn_07314
+constexpr void std::vector<CEZ2STRParticle *,std::allocator<CEZ2STRParticle *> >::_Reallocate_exactly(const size_type _Newcapacity) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+
+  _TRY_BEGIN
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Size, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x0071F540
+// FUNCTION: fn_07343
+inline void std::list<CParticle *,std::allocator<CParticle *> >::push_back(const value_type& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 
 template <>

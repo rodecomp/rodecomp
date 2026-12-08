@@ -32,6 +32,16 @@
 #include <format>
 #include "Utility/Cipher/Obfuscate.h"
 
+#include <functional>
+
+template <>
+// OFFSET: 0x00A59F30
+// FUNCTION: fn_16370
+inline std::function<void __cdecl(RenewQuestUI::CUIQuestItem *,unsigned long const &)> & std::function<void __cdecl(RenewQuestUI::CUIQuestItem *,unsigned long const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
 using RenewQuestOngoingTree = std::_Tree<std::_Tmap_traits<
   unsigned int, RenewQuestOngoingInfo, std::less<unsigned int>, std::allocator<std::pair<const unsigned int, RenewQuestOngoingInfo>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const unsigned int, RenewQuestOngoingInfo>, void*>*>

@@ -55,6 +55,13 @@
 #include <cstring>
 #include <timeapi.h>
 
+template <>
+// OFFSET: 0x0073FEF0
+// FUNCTION: fn_07724
+constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::push_back(value_type&& _Val) {
+  emplace_back(std::move(_Val));
+}
+
 extern template std::string::basic_string(const std::string&);
 extern template std::vector<unsigned char>::vector(std::size_t, const unsigned char&, const std::allocator<unsigned char>&);
 template __declspec(noinline) std::vector<unsigned char>::vector(const std::size_t, const unsigned char&, const std::allocator<unsigned char>&);

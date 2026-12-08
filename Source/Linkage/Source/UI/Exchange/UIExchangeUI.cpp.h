@@ -41,6 +41,30 @@
 #include <string>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x00A0FD30
+// FUNCTION: fn_15184
+inline std::function<void __cdecl(ExchangeUI::CUIItem *,ExchangeUI::CItemData const &)> & std::function<void __cdecl(ExchangeUI::CUIItem *,ExchangeUI::CItemData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A166A0
+// FUNCTION: fn_15264
+inline void std::_Func_class<void,bool>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
 extern template std::function<void()>& std::function<void()>::operator=(const std::function<void()>&);
 template __declspec(noinline) std::list<ExchangeUI::CItemData>::~list() noexcept;
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);

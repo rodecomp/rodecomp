@@ -33,6 +33,15 @@ constexpr std::vector<ReplayCachedPacket>::~vector() noexcept {
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Messenger/MessengerMember.h"
 
+#include <vector>
+
+template <>
+// OFFSET: 0x00B87400
+// FUNCTION: fn_19348
+constexpr auto std::vector<ReplayCachedPacket,std::allocator<ReplayCachedPacket> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
+  return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
+}
+
 template void std::list<ITEM_INFO>::_Construct_range_unchecked<ITEM_INFO*>(ITEM_INFO*, ITEM_INFO*);
 #include "Contents/ClientState.h"
 

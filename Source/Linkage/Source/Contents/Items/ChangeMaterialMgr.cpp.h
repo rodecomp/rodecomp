@@ -15,6 +15,79 @@ extern "C" {
 #include <new>
 #include <windows.h>
 
+#include <memory>
+#include <vector>
+
+template <>
+// OFFSET: 0x005DDBC0
+// FUNCTION: fn_03824
+constexpr void std::vector<ChangeMaterialEntry,std::allocator<ChangeMaterialEntry> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x005DDC50
+// FUNCTION: fn_03825
+constexpr void std::vector<ChangeMaterialProduct,std::allocator<ChangeMaterialProduct> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x005DDCF0
+// FUNCTION: fn_03826
+constexpr void std::vector<ChangeMaterialRecipe,std::allocator<ChangeMaterialRecipe> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x005DDF60
+// FUNCTION: fn_03834
+constexpr __declspec(allocator) ChangeMaterialEntry * std::allocator<ChangeMaterialEntry>::allocate(const size_t _Count) {
+  return static_cast<ChangeMaterialEntry *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
 extern template std::string& std::string::assign(const char*, std::string::size_type);
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
 extern template std::vector<int>::~vector();

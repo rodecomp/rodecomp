@@ -10,6 +10,15 @@
 #include <cstdlib>
 #include <windows.h>
 
+#include <memory>
+
+template <>
+// OFFSET: 0x006D2930
+// FUNCTION: fn_06529
+constexpr __declspec(allocator) std::_List_node<NEO_PACKAGEITEM::PackageEntry,void *> * std::allocator<std::_List_node<NEO_PACKAGEITEM::PackageEntry,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_List_node<NEO_PACKAGEITEM::PackageEntry,void *> *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
 template <>
 // OFFSET: 0x006D2510
 // FUNCTION: fn_06527

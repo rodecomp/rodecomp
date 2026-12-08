@@ -4,6 +4,14 @@
 #include "UI/Menu/UIMenuIconWnd.h"
 #include <map>
 
+class UIButton;
+template <>
+// OFFSET: 0x0084A620
+// FUNCTION: fn_10609
+inline UIButton * & std::map<int,UIButton *,std::less<int>,std::allocator<std::pair<int const ,UIButton *> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 extern template std::string::~basic_string();
 
 template <>

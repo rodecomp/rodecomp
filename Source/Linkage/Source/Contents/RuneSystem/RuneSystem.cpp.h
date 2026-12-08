@@ -23,6 +23,15 @@ extern "C" {
 #include <string>
 #include <windows.h>
 
+#include <vector>
+
+template <>
+// OFFSET: 0x007690F0
+// FUNCTION: fn_08166
+constexpr auto std::vector<int,std::allocator<int> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
+  return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
+}
+
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
 
 template <>

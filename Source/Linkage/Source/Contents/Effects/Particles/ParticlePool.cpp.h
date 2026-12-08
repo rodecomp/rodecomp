@@ -2,6 +2,15 @@
 
 #include "Contents/Effects/Particles/ParticlePool.h"
 
+#include <map>
+
+template <>
+// OFFSET: 0x00B40600
+// FUNCTION: fn_18852
+inline bool & std::map<CParticle *,bool,std::less<CParticle *>,std::allocator<std::pair<CParticle * const,bool> > >::operator[](CParticle * const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 template <>
 template <>
 // OFFSET: 0x00B40230

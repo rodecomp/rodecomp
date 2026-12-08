@@ -2,6 +2,15 @@
 
 #include "Contents/Actors/ActorNameCard.h"
 
+#include <map>
+
+template <>
+// OFFSET: 0x005BF5E0
+// FUNCTION: fn_03494
+inline CActorNameCard & std::map<unsigned int,CActorNameCard,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,CActorNameCard> > >::operator[](unsigned int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 // OFFSET: 0x005BF360
 // FUNCTION: fn_03492
 template <>

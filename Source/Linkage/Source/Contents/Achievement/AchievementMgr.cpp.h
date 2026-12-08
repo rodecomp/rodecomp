@@ -11,6 +11,59 @@
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 
+#include <map>
+#include <memory>
+#include <vector>
+
+template <>
+// OFFSET: 0x0066CF90
+// FUNCTION: fn_05307
+inline AchievementInfo & std::map<int,AchievementInfo,std::less<int>,std::allocator<std::pair<int const ,AchievementInfo> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x0066D090
+// FUNCTION: fn_05308
+inline std::vector<int,std::allocator<int> > & std::map<int,std::vector<int,std::allocator<int> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > > >::operator[](int && _Keyval) {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x0066D190
+// FUNCTION: fn_05309
+inline std::vector<int,std::allocator<int> > & std::map<int,std::vector<int,std::allocator<int> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x0066FD60
+// FUNCTION: fn_05333
+constexpr void std::vector<AchievementReward,std::allocator<AchievementReward> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x0066FE30
+// FUNCTION: fn_05335
+constexpr __declspec(allocator) AchievementReward * std::allocator<AchievementReward>::allocate(const size_t _Count) {
+  return static_cast<AchievementReward *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
 extern template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 

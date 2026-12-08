@@ -38,6 +38,37 @@
 #include <malloc.h>
 #include <string>
 
+#include <memory>
+#include <vector>
+
+template <>
+// OFFSET: 0x005E45B0
+// FUNCTION: fn_03904
+constexpr void std::vector<MaterialListEntry,std::allocator<MaterialListEntry> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x005E4830
+// FUNCTION: fn_03911
+constexpr __declspec(allocator) MaterialListEntry * std::allocator<MaterialListEntry>::allocate(const size_t _Count) {
+  return static_cast<MaterialListEntry *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
 template std::vector<ChangeMaterialEntry>::vector(const std::vector<ChangeMaterialEntry>&);
 template std::vector<ChangeMaterialProduct>::vector(const std::vector<ChangeMaterialProduct>&);
 

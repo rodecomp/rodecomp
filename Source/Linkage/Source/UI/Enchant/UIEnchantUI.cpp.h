@@ -23,6 +23,39 @@
 #include <iterator>
 #include <new>
 
+#include <functional>
+#include <map>
+
+template <>
+// OFFSET: 0x009F8780
+// FUNCTION: fn_14780
+inline std::function<void __cdecl(EnchantUI::CUIEnchantItem *,EnchantUI::CEnchantItemData const &)> & std::function<void __cdecl(EnchantUI::CUIEnchantItem *,EnchantUI::CEnchantItemData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x009F8830
+// FUNCTION: fn_14781
+inline std::function<void __cdecl(EnchantUI::CUITargetItem *,ITEM_INFO const &)> & std::function<void __cdecl(EnchantUI::CUITargetItem *,ITEM_INFO const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x009F88E0
+// FUNCTION: fn_14782
+inline EnchantUI::CUISlot * & std::map<int,EnchantUI::CUISlot *,std::less<int>,std::allocator<std::pair<int const ,EnchantUI::CUISlot *> > >::operator[](int && _Keyval) {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00A04900
+// FUNCTION: fn_14959
+inline EnchantUI::CUISlot * & std::map<int,EnchantUI::CUISlot *,std::less<int>,std::allocator<std::pair<int const ,EnchantUI::CUISlot *> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 extern template char* std::_UIntegral_to_buff<char, unsigned int>(char*, unsigned int);
 extern template std::vector<int>::~vector();
 template __declspec(noinline) std::map<int, EnchantPerfectInfo>::iterator std::map<int, EnchantPerfectInfo>::_Mybase::find(const int&);

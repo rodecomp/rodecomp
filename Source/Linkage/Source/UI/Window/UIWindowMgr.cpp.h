@@ -254,6 +254,13 @@
 #include <cstdlib>
 #include <map>
 
+template <>
+// OFFSET: 0x00A8A710
+// FUNCTION: fn_17101
+inline SavedWindowRectangle * & std::map<int,SavedWindowRectangle *,std::less<int>,std::allocator<std::pair<int const ,SavedWindowRectangle *> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 using SnapRectangleTree = std::_Tree<std::_Tmap_traits<UIWindow*, SnapRectangle, std::less<UIWindow*>, std::allocator<std::pair<UIWindow* const, SnapRectangle>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<UIWindow* const, SnapRectangle>, void*>*>

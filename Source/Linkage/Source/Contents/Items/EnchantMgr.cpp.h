@@ -19,6 +19,36 @@
 #include <cstdint>
 #include <new>
 
+#include <map>
+
+template <>
+// OFFSET: 0x00681C70
+// FUNCTION: fn_05531
+inline EnchantRandomUpgradeInfo & std::map<int,EnchantRandomUpgradeInfo,std::less<int>,std::allocator<std::pair<int const ,EnchantRandomUpgradeInfo> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00681D90
+// FUNCTION: fn_05532
+inline unsigned __int64 & std::map<int,unsigned __int64,std::less<int>,std::allocator<std::pair<int const ,unsigned __int64> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00681EB0
+// FUNCTION: fn_05533
+inline EnchantOptionInfo & std::map<unsigned int,EnchantOptionInfo,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EnchantOptionInfo> > >::operator[](unsigned int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00681FE0
+// FUNCTION: fn_05534
+inline EnchantInfo & std::map<unsigned __int64,EnchantInfo,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,EnchantInfo> > >::operator[](unsigned __int64 const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 template EnchantInfo& std::map<uint64_t, EnchantInfo>::operator[](uint64_t&&);
 template __forceinline std::map<int, EnchantPerfectInfo>& std::map<int, std::map<int, EnchantPerfectInfo>>::operator[](const int&);
 template __forceinline std::map<std::string, int>::~map() noexcept;

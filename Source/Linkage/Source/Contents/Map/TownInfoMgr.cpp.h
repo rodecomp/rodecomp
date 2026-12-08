@@ -16,6 +16,44 @@ extern "C" {
 #include <new>
 #include <utility>
 
+#include <memory>
+#include <vector>
+
+template <>
+// OFFSET: 0x00AE2DB0
+// FUNCTION: fn_18014
+constexpr void std::vector<TownInfo,std::allocator<TownInfo> >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x00AE2E80
+// FUNCTION: fn_18016
+constexpr __declspec(allocator) TownInfo * std::allocator<TownInfo>::allocate(const size_t _Count) {
+  return static_cast<TownInfo *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x00AE32F0
+// FUNCTION: fn_18019
+constexpr void std::vector<TownInfo,std::allocator<TownInfo> >::push_back(const value_type& _Val) {
+  emplace_back(_Val);
+}
+
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
 template __forceinline std::_Tree<std::_Tmap_traits<std::string, std::vector<TownInfo>, std::less<std::string>, std::allocator<std::pair<const std::string, std::vector<TownInfo>>>, false>>::iterator

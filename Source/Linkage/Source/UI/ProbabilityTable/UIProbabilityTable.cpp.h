@@ -26,6 +26,16 @@
 #include <string>
 #include <string_view>
 
+#include <functional>
+
+template <>
+// OFFSET: 0x00A48470
+// FUNCTION: fn_16112
+inline std::function<void __cdecl(ProbabilityTable::CUIItem *,ProbabilityTable::CItemData const &)> & std::function<void __cdecl(ProbabilityTable::CUIItem *,ProbabilityTable::CItemData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 
 // OFFSET: 0x00A48350

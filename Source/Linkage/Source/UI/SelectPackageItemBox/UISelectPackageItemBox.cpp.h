@@ -31,6 +31,24 @@
 #include <iterator>
 #include <new>
 
+#include <functional>
+
+template <>
+// OFFSET: 0x00A68E40
+// FUNCTION: fn_16653
+inline std::function<void __cdecl(SelectPackageItemBox::CUIItemInfo *,ITEM_INFO const &)> & std::function<void __cdecl(SelectPackageItemBox::CUIItemInfo *,ITEM_INFO const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A68EF0
+// FUNCTION: fn_16654
+inline std::function<void __cdecl(SelectPackageItemBox::CUITabInfo *,SelectPackageItemBox::CTabInfoData const &)> & std::function<void __cdecl(SelectPackageItemBox::CUITabInfo *,SelectPackageItemBox::CTabInfoData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
 template __declspec(noinline) std::string::basic_string(const std::string&);
 template std::function<void(CUIListItem*)>&
 std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);

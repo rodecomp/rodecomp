@@ -42,6 +42,20 @@
 #include "Resource/MSGSTRINGID.h"
 #include <map>
 
+template <>
+// OFFSET: 0x009554A0
+// FUNCTION: fn_13016
+inline GuildPositionEntry & std::map<int,GuildPositionEntry,std::less<int>,std::allocator<std::pair<int const ,GuildPositionEntry> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00955710
+// FUNCTION: fn_13018
+inline unsigned long & std::map<int,unsigned long,std::less<int>,std::allocator<std::pair<int const ,unsigned long> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 template __declspec(noinline) std::string& std::string::operator=(const char* const);
 template std::vector<MiniPartyInfoEntry>::iterator std::vector<MiniPartyInfoEntry>::erase(const_iterator, const_iterator) noexcept;
 template void std::vector<MiniPartyInfoEntry>::clear() noexcept;
