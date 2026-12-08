@@ -9179,8 +9179,8 @@ int CGameMode::ProcessGroundClick(int result) {
   if (shop) {
     if (shop->suspended == 1) {
       shopSuspended = true;
-      column = -1;
       row = -1;
+      column = -1;
       this->PickScreenTerrain(column, row);
       const int pickedRow = row;
       this->scene->ground->DrawGrid(this->camera->frame.view.values, column, pickedRow, 0x66FF0000);
@@ -9203,8 +9203,8 @@ int CGameMode::ProcessGroundClick(int result) {
     return result;
   }
 
-  column = -1;
   row = -1;
+  column = -1;
   if (!this->PickScreenTerrain(column, row)) {
     return result;
   }
