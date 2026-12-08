@@ -1934,12 +1934,11 @@ bool UIItemTagCtrl::RemoveInvalidTag(std::list<ItemTagRecord>::iterator& entry) 
       } else {
         remaining = this->taggedText.substr(0, absolute);
       }
-      int end = absolute;
+      int end = bytes;
       if (after.find(">") != std::string::npos) {
-        end += bytes + 1;
-      } else {
-        end += bytes;
+        ++end;
       }
+      end += absolute;
       remaining += this->taggedText.substr(end);
       g_serverLanguage->ReplaceInput(remaining.c_str());
       this->RemoveTagChild(entry->child);
