@@ -18,7 +18,8 @@ const float g_identityMatrix[12] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
 
 namespace {
   // INLINED
-  __forceinline void Rotate(float* values, const float* rotation) {
+  __forceinline void Rotate(float* values, const matrix& transform) {
+    const float* rotation = transform.values;
     float x[4];
     float y[4];
     float z[4];
@@ -83,14 +84,8 @@ void matrix::MakeZRotation(float radians) {
 // FUNCTION: fn_02016
 void matrix::AppendXRotation(float radians) {
   matrix rotation;
-  rotation.Identity();
-  const float sine = ClientSin(radians);
-  const float cosine = ClientCos(radians);
-  rotation.values[4] = cosine;
-  rotation.values[8] = cosine;
-  rotation.values[5] = sine;
-  rotation.values[7] = -sine;
-  Rotate(this->values, rotation.values);
+  rotation.MakeXRotation(radians);
+  Rotate(this->values, rotation);
 }
 
 // OFFSET: 0x00553270
@@ -98,21 +93,15 @@ void matrix::AppendXRotation(float radians) {
 void matrix::AppendYRotation(float radians) {
   matrix rotation;
   rotation.MakeYRotation(radians);
-  Rotate(this->values, rotation.values);
+  Rotate(this->values, rotation);
 }
 
 // OFFSET: 0x00553570
 // FUNCTION: fn_02018
 void matrix::AppendZRotation(float radians) {
   matrix rotation;
-  rotation.Identity();
-  const float sine = ClientSin(radians);
-  const float cosine = ClientCos(radians);
-  rotation.values[0] = cosine;
-  rotation.values[4] = cosine;
-  rotation.values[3] = -sine;
-  rotation.values[1] = sine;
-  Rotate(this->values, rotation.values);
+  rotation.MakeZRotation(radians);
+  Rotate(this->values, rotation);
 }
 
 // OFFSET: 0x005550C0
@@ -161,7 +150,7 @@ void matrix::AppendScale(float x, float y, float z) {
 void matrix::AppendTranslate(const float* position) {
   matrix translation;
   translation.MakeTranslate(position[0], position[1], position[2]);
-  Rotate(this->values, translation.values);
+  Rotate(this->values, translation);
 }
 
 // OFFSET: 0x005554B0
