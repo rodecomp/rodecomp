@@ -84,6 +84,10 @@ public:
 struct UIAchTabGroup {
   /* 0000 */ std::string name;
   /* 0018 */ std::map<int, std::string> subs;
+
+  // OFFSET: 0x007B2FE0
+  // FUNCTION: fn_48592
+  ~UIAchTabGroup() = default;
 };
 
 class UIAchTab : public UIWindow {
@@ -291,6 +295,10 @@ struct AchTracingEntry {
   /* 0004 */ int id;
   /* 0008 */ std::string name;
   /* 0020 */ std::vector<AchTracingCondition> conditions;
+
+  // OFFSET: 0x007BA340
+  // FUNCTION: fn_48595
+  ~AchTracingEntry() = default;
 };
 
 struct AchTracingWndInfo;
