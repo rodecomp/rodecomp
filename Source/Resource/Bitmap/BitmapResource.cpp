@@ -343,10 +343,10 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
     return false;
   }
 
+  this->image.width = screen.width;
+  this->image.height = screen.height;
   const int screenWidth = screen.width;
   const int screenHeight = screen.height;
-  this->image.height = screenHeight;
-  this->image.width = screenWidth;
 
   std::uint16_t globalCount = 256;
   std::uint32_t* globalPalette = nullptr;
