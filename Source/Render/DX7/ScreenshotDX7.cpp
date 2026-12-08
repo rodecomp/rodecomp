@@ -275,15 +275,18 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   for (DWORD y = 0; y < locked.dwHeight; ++y) {
     const unsigned char* source = static_cast<const unsigned char*>(locked.lpSurface) + y * locked.lPitch;
     unsigned char* destination = pixels + 3 * paddedWidth * y;
-    int remaining = size - 3 * paddedWidth * y;
     int offset = 0;
+    int remaining = size - 3 * paddedWidth * y;
 
-    for (DWORD x = 0; x < locked.dwWidth && remaining > 0; ++x, destination += 3, remaining -= 3, offset += pixelBytes) {
+    for (DWORD x = 0; x < locked.dwWidth && remaining > 0; ++x, destination += 3, remaining -= 3) {
       if (x >= locked.dwWidth - image.width && y >= locked.dwHeight - image.height) {
-        const std::uint32_t* color = &image.pixels[(image.height - locked.dwHeight + y) * image.width + (image.width - locked.dwWidth + x)];
+        const int overlayX = image.width - locked.dwWidth + x;
+        const int overlayY = image.height - locked.dwHeight + y;
+        const std::uint32_t* color = &image.pixels[overlayX + overlayY * image.width];
 
         if ((*color & 0xFFFFFF) != 0xFF00FF) {
           memcpy_s(destination, remaining, color, 3);
+          offset += pixelBytes;
           continue;
         }
       }
@@ -307,13 +310,15 @@ bool CRendererDX7::SaveLogo(std::string filename) {
       } else {
         memcpy_s(destination, remaining, pixel, 3);
       }
+
+      offset += pixelBytes;
     }
   }
 
   target = g_deviceOwnerDX7 ? g_deviceOwnerDX7->renderTarget : nullptr;
   target->Unlock(nullptr);
   IJL15Properties properties;
-  SecureZeroMemory(&properties, sizeof(properties));
+  RtlSecureZeroMemory(&properties, sizeof(properties));
 
   if (ijlInit(&properties) != 0) {
     delete[] pixels;
