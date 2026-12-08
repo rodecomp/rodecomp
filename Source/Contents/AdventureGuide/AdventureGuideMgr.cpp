@@ -1161,6 +1161,17 @@ CAdventureGuideMgr::CAdventureGuideMgr() : m_initialized(true) {
 void CAdventureGuideMgr::Init() {
 }
 
+union AdventureGuideEpisodeListDtor {
+  /* 0000 */ std::list<AdventureGuideEpisode> m_list;
+  ~AdventureGuideEpisodeListDtor();
+};
+
+// OFFSET: 0x00662140
+// FUNCTION: fn_48405
+AdventureGuideEpisodeListDtor::~AdventureGuideEpisodeListDtor() {
+  this->m_list.~list();
+}
+
 // OFFSET: 0x006629D0
 // FUNCTION: fn_05227
 CAdventureGuideMgr::~CAdventureGuideMgr() {

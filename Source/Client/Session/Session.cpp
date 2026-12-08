@@ -4131,6 +4131,17 @@ void CSession::InitCommandTables() {
 __declspec(noinline) SessionTraits::SessionTraits() {
 }
 
+union SessionShopMapDtor {
+  /* 0000 */ std::map<int, SessionShop> m_shops;
+  ~SessionShopMapDtor();
+};
+
+// OFFSET: 0x00DC5750
+// FUNCTION: fn_48403
+SessionShopMapDtor::~SessionShopMapDtor() {
+  this->m_shops.~map();
+}
+
 // OFFSET: 0x00DC2B20
 // FUNCTION: fn_22763
 CSession::CSession()

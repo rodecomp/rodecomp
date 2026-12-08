@@ -27,6 +27,11 @@ struct XmlDocument : XmlNode {
   // INLINED
   XmlDocument() : XmlNode("XMLDocument"), buffer(nullptr) {
   }
+  // OFFSET: 0x00DC6F40
+  // FUNCTION: fn_48404
+  ~XmlDocument() {
+    this->Reset();
+  }
   void Reset();
   char* TerminateName(char* begin, char* end);
   char* ParseElements(XmlNode* parent, char* cursor, char* end);
