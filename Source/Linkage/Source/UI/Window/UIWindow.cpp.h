@@ -107,7 +107,7 @@ template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size
 // OFFSET: 0x00A79CC0
 // FUNCTION: fn_16915
 template <>
-std::list<UIWindow *, std::allocator<UIWindow *>>::~list() noexcept {
+inline std::list<UIWindow *, std::allocator<UIWindow *>>::~list() noexcept {
   this->_Tidy();
 }
 

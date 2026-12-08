@@ -76,7 +76,7 @@ template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(c
 template <>
 // OFFSET: 0x0066FB50
 // FUNCTION: fn_05332
-std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInfo>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInfo>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInfo>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInfo>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -151,9 +151,6 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInfo>>>::_
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

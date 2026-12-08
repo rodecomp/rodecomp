@@ -68,7 +68,7 @@ template __declspec(noinline) std::list<std::string>::const_iterator std::find<s
 template <>
 // OFFSET: 0x0067D3C0
 // FUNCTION: fn_05472
-std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -206,7 +206,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,RenewQuestFilter>>>::
 template <>
 // OFFSET: 0x0067D7E0
 // FUNCTION: fn_05474
-std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestOngoingInfo>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestOngoingInfo>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestOngoingInfo>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestOngoingInfo>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -275,7 +275,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestOn
 template <>
 // OFFSET: 0x0067D9F0
 // FUNCTION: fn_05475
-std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestRecommendedInfo>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestRecommendedInfo>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestRecommendedInfo>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,RenewQuestRecommendedInfo>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

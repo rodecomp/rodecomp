@@ -186,6 +186,7 @@
 #include "Render/Projection/RenderProjection.h"
 #include "UI/Dialogs/AccountLimitedOperation.h"
 
+extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 

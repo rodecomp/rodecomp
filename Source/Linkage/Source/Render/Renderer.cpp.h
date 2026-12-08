@@ -29,10 +29,11 @@
 #include <windows.h>
 #include <deque>
 
+extern template std::deque<RenderPrimitive,std::allocator<RenderPrimitive> >::~deque() noexcept;
 template <>
 // OFFSET: 0x00561C60
 // FUNCTION: fn_47691
-std::list<std::pair<const SpriteAtlas::Key, SpriteAtlasRecord*>>::~list() noexcept {
+inline std::list<std::pair<const SpriteAtlas::Key, SpriteAtlasRecord*>>::~list() noexcept {
   this->_Tidy();
 }
 // OFFSET: 0x00561CD0
@@ -43,7 +44,7 @@ template __declspec(noinline) std::vector<RenderVertexPool::Vertex>::~vector();
 template <>
 // OFFSET: 0x00562370
 // FUNCTION: fn_02178
-void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const SpriteAtlas::Key,SpriteAtlasRecord *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+inline void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const SpriteAtlas::Key,SpriteAtlasRecord *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
   const auto _Oldsize = size();
   auto& _Alvec = _Mypair._Get_first();
   if (_Oldsize < _Cells) {

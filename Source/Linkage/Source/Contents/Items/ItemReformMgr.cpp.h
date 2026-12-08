@@ -6,7 +6,7 @@
 template <>
 // OFFSET: 0x005F94B0
 // FUNCTION: fn_04076
-std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
+inline std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
@@ -17,9 +17,6 @@ std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
 #include "Client/Application/ErrorDialog.h"
 #include "Contents/Items/ItemDBToIDMgr.h"
 #include "Utility/Text/FormatString.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 #include <new>
 #include <utility>
 #include <vector>
@@ -98,7 +95,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,std::vector<unsigned 
 template <>
 // OFFSET: 0x005FB860
 // FUNCTION: fn_04089
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned __int64>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned __int64>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned __int64>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned __int64>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

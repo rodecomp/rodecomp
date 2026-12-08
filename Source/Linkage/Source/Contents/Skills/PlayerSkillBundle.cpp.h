@@ -38,7 +38,7 @@ using SkillGroupTreeValue = std::_Tree_val<std::_Tree_simple_types<std::pair<con
 // OFFSET: 0x00770C20
 // FUNCTION: fn_08263
 template <>
-__declspec(noinline) std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>&
+inline __declspec(noinline) std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>::operator++() noexcept {
   if (_Ptr->_Right->_Isnil) {
     _Nodeptr _Pnode;
@@ -126,7 +126,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::list<CSkillInfo,
 template <>
 // OFFSET: 0x00772D70
 // FUNCTION: fn_08302
-std::_Tree_val<std::_Tree_simple_types<std::pair<int const,bool>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,bool>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,bool>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,bool>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

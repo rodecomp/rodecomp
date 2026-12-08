@@ -40,7 +40,7 @@ extern template std::vector<const char*>::vector(const std::vector<const char*>&
 // OFFSET: 0x00840010
 // FUNCTION: fn_10537
 template <>
-std::map<int, int>::map(const map& _Right) : _Mybase(_Right, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {}
+inline std::map<int, int>::map(const map& _Right) : _Mybase(_Right, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {}
 template std::vector<int>::~vector() noexcept;
 template std::vector<const char*>::~vector() noexcept;
 template __forceinline std::pair<bool, BarterMarketItem> std::make_pair<bool, BarterMarketItem&>(bool&&, BarterMarketItem&);

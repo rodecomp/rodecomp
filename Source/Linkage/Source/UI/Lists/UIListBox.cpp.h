@@ -27,6 +27,7 @@
 #include <mbstring.h>
 #include <vector>
 
+extern template std::_Tree_node<std::pair<int const ,IdListLine>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,IdListLine> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,IdListLine>,void *> *>,std::_Tree_node<std::pair<int const ,IdListLine>,void *> * const) noexcept;
 template std::pair<std::map<int, IdListLine>::iterator, bool> std::_Tree<std::_Tmap_traits<int, IdListLine, std::less<int>, std::allocator<std::pair<const int, IdListLine>>, false>>::insert(std::pair<const int, IdListLine>&&);
 template __declspec(noinline) std::_Tree_find_result<std::map<int, int>::_Mybase::_Nodeptr> std::map<int, int>::_Mybase::_Find_lower_bound<int>(const int&) const;
 

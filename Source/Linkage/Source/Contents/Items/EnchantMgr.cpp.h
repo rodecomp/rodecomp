@@ -197,7 +197,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,unsigned __i
 // OFFSET: 0x006804B0
 // FUNCTION: fn_05526
 template <>
-std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<int const, int>>, 0>>::~_Tree() noexcept {
+inline std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<int const, int>>, 0>>::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }

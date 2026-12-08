@@ -7,7 +7,7 @@ struct BroadcastBalloonLine;
 template <>
 // OFFSET: 0x0063AD80
 // FUNCTION: fn_04780
-std::list<BroadcastBalloonLine>::~list() noexcept {
+inline std::list<BroadcastBalloonLine>::~list() noexcept {
   this->_Tidy();
 }
 

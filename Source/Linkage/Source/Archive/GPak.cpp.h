@@ -660,7 +660,7 @@ void std::_Hash_vec<PakHashOf<PakCipherAliasMap>::_Aliter>::_Assign_grow(const s
 template <>
 // OFFSET: 0x0065A110
 // FUNCTION: fn_05120
-__declspec(noinline) void std::_Hash_vec<PakHashOf<PakArchiveKeyMap>::_Aliter>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+inline __declspec(noinline) void std::_Hash_vec<PakHashOf<PakArchiveKeyMap>::_Aliter>::_Assign_grow(const size_type _Cells, const value_type _Val) {
   const auto _Oldsize = size();
   _STL_INTERNAL_CHECK(_Oldsize <= _Cells);
   auto& _Alvec = _Mypair._Get_first();

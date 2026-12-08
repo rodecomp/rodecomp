@@ -320,7 +320,7 @@ template __declspec(noinline) void std::fill(std::_List_unchecked_const_iterator
 template <>
 // OFFSET: 0x00AADBE0
 // FUNCTION: fn_17286
-__declspec(noinline) void std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow *>>,std::_Iterator_base0>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+inline __declspec(noinline) void std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow *>>,std::_Iterator_base0>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
   const auto _Oldsize = size();
   auto& _Alvec = _Mypair._Get_first();
   if (_Oldsize < _Cells) {

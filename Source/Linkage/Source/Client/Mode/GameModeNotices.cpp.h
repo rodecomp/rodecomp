@@ -126,6 +126,7 @@
 #include "UI/Shop/UIMerchantItemShopWnd.h"
 #include "Contents/Skills/ClientSkills.h"
 
+extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 extern template void std::list<CGameObject*>::push_back(CGameObject*&&);
 template __declspec(noinline) std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
 template __declspec(noinline) void std::vector<char>::_Buy_raw(size_type);

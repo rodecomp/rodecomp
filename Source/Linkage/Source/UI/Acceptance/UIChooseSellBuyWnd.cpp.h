@@ -8,6 +8,7 @@
 #include <string>
 #include "UI/Lists/UIListBoxID.h"
 
+extern template std::_Tree_node<std::pair<int const ,IdListLine>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,IdListLine> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,IdListLine>,void *> *>,std::_Tree_node<std::pair<int const ,IdListLine>,void *> * const) noexcept;
 template <>
 // OFFSET: 0x00872120
 // FUNCTION: fn_11114
@@ -231,7 +232,7 @@ FrameTextCache::_Mybase::_Find_last<FrameTextKey>(const FrameTextKey& key, const
 template <>
 // OFFSET: 0x0090B910
 // FUNCTION: fn_12424
-std::_Tree_val<std::_Tree_simple_types<std::pair<int const,UIBitmapButton *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,UIBitmapButton *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,UIBitmapButton *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,UIBitmapButton *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

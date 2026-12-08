@@ -12,7 +12,7 @@ template std::_Tree_find_result<std::_Tree_node<int, void*>*> IntSetTree::_Find_
 template <>
 // OFFSET: 0x006D0CE0
 // FUNCTION: fn_06510
-IntSetTree::_Scary_val::_Nodeptr IntSetTree::_Scary_val::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline IntSetTree::_Scary_val::_Nodeptr IntSetTree::_Scary_val::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -81,7 +81,7 @@ IntSetTree::_Scary_val::_Nodeptr IntSetTree::_Scary_val::_Insert_node(const std:
 template <>
 // OFFSET: 0x006D01D0
 // FUNCTION: fn_06502
-IntSetTree::~_Tree() noexcept {
+inline IntSetTree::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }

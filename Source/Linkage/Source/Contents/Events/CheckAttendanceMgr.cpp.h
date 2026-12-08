@@ -5,9 +5,6 @@
 #include "Contents/Events/CheckAttendanceMgr.h"
 #include "Script/NLuaState.h"
 #include "Utility/Text/FormatString.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 #include <new>
 #include <string>
 #include <utility>

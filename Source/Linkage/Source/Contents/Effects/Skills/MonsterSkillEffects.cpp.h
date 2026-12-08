@@ -327,6 +327,6 @@ constexpr auto std::vector<CParticle *,std::allocator<CParticle *> >::_Emplace_r
 // OFFSET: 0x0070C470
 // FUNCTION: fn_07134
 template <>
-std::string std::format<const char*>(const std::_Fmt_string<const char*> _Fmt, const char*&& _Arg0) {
+inline std::string std::format<const char*>(const std::_Fmt_string<const char*> _Fmt, const char*&& _Arg0) {
   return std::vformat(_Fmt._Str, std::make_format_args(_Arg0));
 }

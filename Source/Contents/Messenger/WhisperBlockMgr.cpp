@@ -108,7 +108,7 @@ SpriteLayerResourcesMapDtor::~SpriteLayerResourcesMapDtor() {
 template <>
 // OFFSET: 0x00518F90
 // FUNCTION: fn_47696
-std::map<std::string, int>::_Mybase::~_Tree() noexcept {
+inline std::map<std::string, int>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
@@ -145,7 +145,7 @@ TreeTempNodeAllocDtor::~TreeTempNodeAllocDtor() {
 template <>
 // OFFSET: 0x00519440
 // FUNCTION: fn_47701
-std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node() {
+inline std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node() {
   if (this->_Ptr) {
     std::_Destroy_in_place(this->_Ptr->_Left);
     std::_Destroy_in_place(this->_Ptr->_Parent);

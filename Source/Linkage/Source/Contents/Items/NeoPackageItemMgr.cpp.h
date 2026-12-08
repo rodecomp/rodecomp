@@ -6,7 +6,6 @@
 #include "Contents/Items/ItemInfoMgr.h"
 #include "Contents/Items/SelectPackageItemMgr.h"
 #include "Script/LuaInstance.h"
-#include <lua.h>
 #include <cstdlib>
 #include <windows.h>
 

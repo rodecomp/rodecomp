@@ -73,6 +73,9 @@ extern "C" {
 #include <fmt/xchar.h>
 #include "Client/Mode/ModeDragState.h"
 #include "Contents/Messenger/EquipmentProperties.h"
+extern template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > > >::~_Hash_vec();
+extern template std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> *>,std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> * const) noexcept;
+extern template std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> *>,std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> * const) noexcept;
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 using SessionShopTree = std::_Tree<std::_Tmap_traits<
@@ -127,7 +130,7 @@ __declspec(noinline) constexpr void std::fill<std::_List_unchecked_iterator<std:
 template <>
 // OFFSET: 0x0068D280
 // FUNCTION: fn_05644
-void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+inline void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
   const auto _Oldsize = size();
   auto& _Alvec = _Mypair._Get_first();
   if (_Oldsize < _Cells) {

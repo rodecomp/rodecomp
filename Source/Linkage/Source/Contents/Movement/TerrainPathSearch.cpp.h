@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cstdlib>
 
+extern template std::_Tree_node<std::pair<int const ,PathNode *>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,PathNode *> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,PathNode *>,void *> *>,std::_Tree_node<std::pair<int const ,PathNode *>,void *> * const) noexcept;
 template <>
 template <>
 // OFFSET: 0x00AD78B0

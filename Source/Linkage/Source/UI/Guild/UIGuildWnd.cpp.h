@@ -42,6 +42,7 @@
 #include "Resource/MSGSTRINGID.h"
 #include <map>
 
+extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>
 // OFFSET: 0x009554A0
 // FUNCTION: fn_13016
@@ -83,7 +84,7 @@ template void std::_Destroy_range<std::allocator<MiniPartyInfoEntry>>(MiniPartyI
 // OFFSET: 0x00954490
 // FUNCTION: fn_13007
 template <>
-std::_Tree<std::_Tmap_traits<int, GuildMemberManageEntry, std::less<int>, std::allocator<std::pair<int const, GuildMemberManageEntry>>, 0>>::~_Tree() noexcept {
+inline std::_Tree<std::_Tmap_traits<int, GuildMemberManageEntry, std::less<int>, std::allocator<std::pair<int const, GuildMemberManageEntry>>, 0>>::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
@@ -91,14 +92,14 @@ std::_Tree<std::_Tmap_traits<int, GuildMemberManageEntry, std::less<int>, std::a
 // OFFSET: 0x009547A0
 // FUNCTION: fn_13009
 template <>
-std::list<GuildInfo::Member, std::allocator<GuildInfo::Member>>::~list() noexcept {
+inline std::list<GuildInfo::Member, std::allocator<GuildInfo::Member>>::~list() noexcept {
   this->_Tidy();
 }
 
 // OFFSET: 0x00954850
 // FUNCTION: fn_13010
 template <>
-std::list<GuildPositionEntry, std::allocator<GuildPositionEntry>>::~list() noexcept {
+inline std::list<GuildPositionEntry, std::allocator<GuildPositionEntry>>::~list() noexcept {
   this->_Tidy();
 }
 

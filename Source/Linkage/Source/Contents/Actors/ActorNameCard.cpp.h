@@ -15,7 +15,7 @@ inline CActorNameCard & std::map<unsigned int,CActorNameCard,std::less<unsigned 
 // OFFSET: 0x005BF360
 // FUNCTION: fn_03492
 template <>
-std::deque<unsigned int, std::allocator<unsigned int>>::~deque() noexcept {
+inline std::deque<unsigned int, std::allocator<unsigned int>>::~deque() noexcept {
   this->_Tidy();
   _Alproxy_ty _Proxy_allocator(this->_Getal());
   std::_Delete_plain_internal(_Proxy_allocator, std::exchange(this->_Get_data()._Myproxy, nullptr));
@@ -24,7 +24,7 @@ std::deque<unsigned int, std::allocator<unsigned int>>::~deque() noexcept {
 template <>
 // OFFSET: 0x005BF6E0
 // FUNCTION: fn_03495
-std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >,std::_Iterator_base0>::operator++() noexcept {
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >,std::_Iterator_base0>::operator++() noexcept {
   if (_Ptr->_Right->_Isnil) {
     _Nodeptr _Pnode;
     while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {

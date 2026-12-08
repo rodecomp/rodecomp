@@ -20,7 +20,7 @@ std::map<int, SIZE>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template <>
 // OFFSET: 0x009E6DD0
 // FUNCTION: fn_14473
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagPOINT>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagPOINT>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagPOINT>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagPOINT>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -89,7 +89,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagPOINT>>>::_Nodeptr
 template <>
 // OFFSET: 0x009E6FE0
 // FUNCTION: fn_14474
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagSIZE>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagSIZE>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagSIZE>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,tagSIZE>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

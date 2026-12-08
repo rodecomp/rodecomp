@@ -40,6 +40,9 @@
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include <vector>
 
+extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
+extern template std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuide::CUIPage *> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> *>,std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> * const) noexcept;
+extern template std::_Tree<std::_Tmap_traits<int,AdventureGuide::CUIPage *,std::less<int>,std::allocator<std::pair<int const ,AdventureGuide::CUIPage *> >,0> >::~_Tree() noexcept;
 template <>
 // OFFSET: 0x009C02D0
 // FUNCTION: fn_13966

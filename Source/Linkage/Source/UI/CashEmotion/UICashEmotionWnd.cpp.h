@@ -66,6 +66,8 @@ constexpr __declspec(allocator) UICashEmotionPiece ** std::allocator<UICashEmoti
 #include <map>
 #include <new>
 #include <utility>
+extern template std::_Tree_node<std::pair<char const ,UIWindow *>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<char const ,UIWindow *> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<char const ,UIWindow *>,void *> *>,std::_Tree_node<std::pair<char const ,UIWindow *>,void *> * const) noexcept;
+extern template std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,tagPOINT> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> *>,std::_Tree_node<std::pair<UIWindow * const,tagPOINT>,void *> * const) noexcept;
 
 template std::string fmt::format<int&, int&, int&, int&, int&>(
   fmt::format_string<int&, int&, int&, int&, int&>, int&, int&, int&, int&, int&

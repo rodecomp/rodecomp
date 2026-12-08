@@ -50,7 +50,7 @@ template __declspec(noinline) MiniMapPosition& std::map<std::string, MiniMapPosi
 template <>
 // OFFSET: 0x00942130
 // FUNCTION: fn_12801
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -119,7 +119,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Nodep
 template <>
 // OFFSET: 0x00BA3710
 // FUNCTION: fn_19676
-std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,EntryQueueInfo *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,EntryQueueInfo *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,EntryQueueInfo *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,EntryQueueInfo *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

@@ -7,6 +7,7 @@
 #include <new>
 #include <utility>
 
+extern template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > > >::~_Hash_vec();
 template <>
 // OFFSET: 0x007AA6A0
 // FUNCTION: fn_09083

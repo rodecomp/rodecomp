@@ -33,7 +33,7 @@
 template <>
 // OFFSET: 0x00642160
 // FUNCTION: fn_04819
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,SpriteLayerQuad>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,SpriteLayerQuad>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,SpriteLayerQuad>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,SpriteLayerQuad>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

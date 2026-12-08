@@ -12,9 +12,6 @@ constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int>>
 #include "Client/Session/Session.h"
 #include "Script/NLuaState.h"
 #include "Utility/Text/FormatString.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 #include <new>
 #include <string>
 #include <utility>
@@ -129,9 +126,6 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::vec
 #include "Client/Session/Session.h"
 #include "Script/NLuaState.h"
 #include "Utility/Text/FormatString.h"
-#include <lauxlib.h>
-#include <lua.h>
-#include <lualib.h>
 #include <new>
 #include <string>
 #include <utility>

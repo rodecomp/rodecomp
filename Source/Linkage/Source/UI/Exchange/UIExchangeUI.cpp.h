@@ -43,6 +43,7 @@
 #include "UI/Edit/ItemDropCountMode.h"
 #include <vector>
 
+extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>
 // OFFSET: 0x00A0FD30
 // FUNCTION: fn_15184
@@ -70,7 +71,7 @@ inline void std::_Func_class<void,bool>::_Swap(_Func_class& _Right) noexcept {
 // OFFSET: 0x00A0FDE0
 // FUNCTION: fn_15185
 template <>
-__declspec(noinline) std::function<void()>& std::function<void()>::operator=(const function& _Right) {
+inline __declspec(noinline) std::function<void()>& std::function<void()>::operator=(const function& _Right) {
   function(_Right).swap(*this);
   return *this;
 }

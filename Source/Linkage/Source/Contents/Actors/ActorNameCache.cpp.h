@@ -19,7 +19,7 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 template <>
 // OFFSET: 0x005C17E0
 // FUNCTION: fn_03517
-std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,CActorNameCard>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,CActorNameCard>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,CActorNameCard>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,CActorNameCard>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

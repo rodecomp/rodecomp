@@ -132,7 +132,7 @@ template <>
 template <>
 // OFFSET: 0x007398E0
 // FUNCTION: fn_07692
-void std::_List_node<MessengerMember,void *>::_Free_non_head<std::allocator<std::_List_node<MessengerMember,void *> > >(std::allocator<std::_List_node<MessengerMember,void *> > & _Al, _Nodeptr _Head) noexcept {
+inline void std::_List_node<MessengerMember,void *>::_Free_non_head<std::allocator<std::_List_node<MessengerMember,void *> > >(std::allocator<std::_List_node<MessengerMember,void *> > & _Al, _Nodeptr _Head) noexcept {
   _Head->_Prev->_Next = nullptr;
 
   auto _Pnode = _Head->_Next;

@@ -554,7 +554,7 @@ std::_Tree_val<std::_Tree_simple_types<unsigned __int64>>::_Nodeptr std::_Tree_v
 template <>
 // OFFSET: 0x006B7810
 // FUNCTION: fn_06212
-void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,EquipmentValueC>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+inline void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,EquipmentValueC>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
   const auto _Oldsize = size();
   auto& _Alvec = _Mypair._Get_first();
   if (_Oldsize < _Cells) {
@@ -807,7 +807,7 @@ std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::
 // OFFSET: 0x006A40C0
 // FUNCTION: fn_06042
 template <>
-std::_Tree<std::_Tmap_traits<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>, 0>>::~_Tree() noexcept {
+inline std::_Tree<std::_Tmap_traits<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>, 0>>::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }

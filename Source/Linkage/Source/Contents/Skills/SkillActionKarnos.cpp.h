@@ -37,7 +37,7 @@
 template <>
 // OFFSET: 0x005B6D60
 // FUNCTION: fn_03407
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,__int64>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,__int64>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,__int64>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,__int64>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;

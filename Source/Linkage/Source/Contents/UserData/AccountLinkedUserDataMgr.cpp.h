@@ -12,7 +12,7 @@ extern template std::vector<std::string>::~vector();
 template <>
 // OFFSET: 0x005BB7C0
 // FUNCTION: fn_48399
-std::deque<Json::Value*>::~deque() noexcept {
+inline std::deque<Json::Value*>::~deque() noexcept {
   this->_Tidy();
   _Alproxy_ty _Proxy_allocator(this->_Getal());
   std::_Delete_plain_internal(_Proxy_allocator, std::exchange(this->_Get_data()._Myproxy, nullptr));
@@ -20,7 +20,7 @@ std::deque<Json::Value*>::~deque() noexcept {
 template <>
 // OFFSET: 0x005BB890
 // FUNCTION: fn_48401
-std::deque<Json::Reader::ErrorInfo>::~deque() noexcept {
+inline std::deque<Json::Reader::ErrorInfo>::~deque() noexcept {
   this->_Tidy();
   _Alproxy_ty _Proxy_allocator(this->_Getal());
   std::_Delete_plain_internal(_Proxy_allocator, std::exchange(this->_Get_data()._Myproxy, nullptr));

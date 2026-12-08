@@ -50,7 +50,7 @@ template std::map<int, int>::~map() noexcept;
 template <>
 // OFFSET: 0x005D82E0
 // FUNCTION: fn_03742
-std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -195,7 +195,7 @@ constexpr BarterChunk16* std::allocator<BarterChunk16>::allocate(const std::size
 // OFFSET: 0x005D74B0
 // FUNCTION: fn_03721
 template <>
-std::list<BarterMarketItem, std::allocator<BarterMarketItem>>::~list() noexcept {
+inline std::list<BarterMarketItem, std::allocator<BarterMarketItem>>::~list() noexcept {
   this->_Tidy();
 }
 

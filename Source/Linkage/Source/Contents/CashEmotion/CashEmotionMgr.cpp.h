@@ -16,7 +16,7 @@ class CashEmotionCommand;
 template <>
 // OFFSET: 0x00597160
 // FUNCTION: fn_02920
-std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::string>>>>>>::~_Hash_vec() {
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::string>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 

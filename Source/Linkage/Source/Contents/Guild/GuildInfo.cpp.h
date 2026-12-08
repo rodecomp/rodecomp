@@ -7,6 +7,7 @@
 
 // OFFSET: 0x00AE3650
 // FUNCTION: fn_18021
+extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>
 template <>
 inline void std::_List_node<GuildInfo::Member,void *>::_Free_non_head<std::allocator<std::_List_node<GuildInfo::Member,void *> >>(std::allocator<std::_List_node<GuildInfo::Member,void *> >& _Al, _Nodeptr _Head) noexcept {
