@@ -11,6 +11,8 @@
 #include <map>
 #include <optional>
 
+void CloseEnchantWindow();
+
 class CUIRadioButton;
 class CUIStaticText;
 class CUITextViewer;
@@ -53,7 +55,6 @@ public:
   void SetEnchantGroup(uint64_t group);
   void OnSelectTarget(EnchantUI::CUITargetItem* item, const ITEM_INFO& info);
   void UpdateTargetItem(EnchantUI::CUITargetItem* item, const ITEM_INFO& info);
-  void OnClickClose();
 };
 
 namespace EnchantUI {

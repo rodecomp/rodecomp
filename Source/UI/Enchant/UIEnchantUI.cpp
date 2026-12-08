@@ -1840,7 +1840,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   CUIImageButton* closeButton = new CUIImageButton;
   closeButton->SetSize(11, 11);
   closeButton->Move(676, 3);
-  closeButton->SetOnClick([this]() { this->OnClickClose(); });
+  closeButton->SetOnClick([this]() { CloseEnchantWindow(); });
   closeButton->disabled = 0;
   closeButton->Invalidate();
   {
@@ -2007,8 +2007,4 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   upgradeButton->page = this->upgradePage;
   resetButton->page = this->resetPage;
   this->tab->Select(normalButton);
-}
-
-void CUIEnchantUI::OnClickClose() {
-  g_windowMgr.CloseWindow(WID_ENCHANTUI);
 }
