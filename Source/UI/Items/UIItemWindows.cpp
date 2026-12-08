@@ -10849,7 +10849,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         return 0;
       }
       if (!g_forbiddenWords.Allows(this->titleEdit->Text())) {
-        g_windowMgr.Confirm(LookupMessage(14), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_BAD_SENTANGE), 0, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
       for (int i = 0; i < this->slotCount; ++i) {
