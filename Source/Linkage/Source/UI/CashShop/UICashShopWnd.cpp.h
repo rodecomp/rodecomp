@@ -88,3 +88,16 @@ template <>
 constexpr std::vector<UICashShopWnd_Item *, std::allocator<UICashShopWnd_Item *>>::~vector() noexcept {
   this->_Tidy();
 }
+
+template <>
+// OFFSET: 0x007D3B90
+// FUNCTION: fn_09569
+inline constexpr void std::vector<ITEM_INFO,std::allocator<ITEM_INFO>>::clear() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  _My_data._Orphan_all();
+  _Destroy(_Myfirst, _Mylast);
+  _Mylast = _Myfirst;
+}

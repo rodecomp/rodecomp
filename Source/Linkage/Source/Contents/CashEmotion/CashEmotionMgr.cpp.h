@@ -437,3 +437,25 @@ template <>
 std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionData>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
+
+template <>
+template <>
+// OFFSET: 0x005944C0
+// FUNCTION: fn_02887
+inline auto std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int>>,std::allocator<std::pair<const int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>,false>>::emplace<int&, const char*>(int& _Key, const char*&& _Str) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _Key;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, std::move(_Str));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(_Newnode._Ptr->_Myval.first, _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
