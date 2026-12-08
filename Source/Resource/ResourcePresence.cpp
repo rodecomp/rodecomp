@@ -18,10 +18,10 @@ bool ResourceMgr::Exists(std::string name) {
     strncpy_s(normalized, sizeof(normalized), text, _TRUNCATE);
 
     char* current = normalized;
-    char character = *current++;
+    char character = *current;
     while (character) {
-      current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
-      character = *current++;
+      *current++ = g_lowercaseTable[static_cast<unsigned char>(character)];
+      character = *current;
     }
 
     const char* dot = ReverseFindChar(normalized, '.');
