@@ -6,6 +6,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Sound/SoundMgr.h"
+#include "Script/LuaScript.h"
 #include "UI/Party/UISeekPartyListWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 
@@ -239,6 +240,58 @@ void PartyBookingMgr::Reset() {
   this->seekWindowOpen = 0;
   this->m_entries.clear();
   this->m_pending.clear();
+}
+
+// OFFSET: 0x00B17CA0
+// FUNCTION: fn_48539
+void PartyBookingMgr::LoadMapList() {
+  struct RegionInfo {
+    int id;
+    const char* name;
+  };
+  struct MapInfo {
+    int x;
+    int y;
+    const char* name;
+    int red;
+    int green;
+    int blue;
+  };
+
+  g_session.m_hotkeyScript->HasTable("map_list");
+  std::string regionName;
+
+  int region = 2;
+  for (;; ++region) {
+    RegionInfo info = {};
+    if (g_session.m_hotkeyScript->Call("queryRegionInfo", "d>ds", region, &info.id, &info.name)) {
+      if (!info.name) {
+        break;
+      }
+
+      this->m_regionNames.push_back(std::string(info.name));
+    }
+  }
+
+  g_session.m_hotkeyScript->HasTable("map_list");
+  for (int current = 2; current < region; ++current) {
+    MapInfo info = {};
+    std::vector<PartyBookingMapInfo> maps;
+    for (int index = 1;; ++index) {
+      if (g_session.m_hotkeyScript->Call("queryMapInfo", "dd>ddsddd", current, index, &info.x, &info.y, &info.name, &info.red, &info.green, &info.blue)) {
+        if (!info.name) {
+          break;
+        }
+
+        PartyBookingMapInfo entry;
+        entry.name = info.name;
+        entry.id = (static_cast<unsigned char>(info.blue) << 16) | (static_cast<unsigned char>(info.green) << 8) | static_cast<unsigned char>(info.red);
+        maps.push_back(PartyBookingMapInfo(entry));
+      }
+    }
+
+    this->m_maps.insert(std::pair<const int, std::vector<PartyBookingMapInfo>>(current, maps));
+  }
 }
 
 // OFFSET: 0x00B18210

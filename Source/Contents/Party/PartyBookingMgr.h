@@ -45,6 +45,7 @@ public:
   PartyBookingMgr();
 
   void Reset();
+  void LoadMapList();
   void Clear();
   void SetFilter(int level, int mapId, int job);
   void Remove(int index);
