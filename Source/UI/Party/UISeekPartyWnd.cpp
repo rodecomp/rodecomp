@@ -81,8 +81,8 @@ void UISeekPartyWnd::OnCreate(int, int) {
     this->AddChild(this->m_rewriteButton);
   }
 
-  this->m_type = std::rand() % 5;
   this->m_frameDuration = 1000;
+  this->m_type = std::rand() % 5;
 }
 
 // OFFSET: 0x00944B20
