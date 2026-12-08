@@ -1,5 +1,11 @@
 #pragma once
 
+#include <vector>
+struct AchievementReward;
+template <>
+template <>
+constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >::_Ucopy<AchievementReward *>(AchievementReward * _First, AchievementReward * _Last, pointer _Dest) -> pointer;
+
 #include <cstddef>
 #include <string>
 #include "Contents/Achievement/AchievementMgr.h"
@@ -277,4 +283,12 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,Achievem
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,AchievementInfo>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x0066C4B0
+// FUNCTION: fn_05298
+constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >::_Ucopy<AchievementReward *>(AchievementReward * _First, AchievementReward * _Last, pointer _Dest) -> pointer {
+  return std::_Uninitialized_copy(_First, _Last, _Dest, _Getal());
 }

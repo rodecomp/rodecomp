@@ -1,5 +1,15 @@
 #pragma once
 
+#include <vector>
+struct ChangeMaterialProduct;
+template <>
+constexpr std::vector<ChangeMaterialProduct,std::allocator<ChangeMaterialProduct> >::vector(const vector& _Right);
+
+#include <vector>
+struct ChangeMaterialEntry;
+template <>
+constexpr std::vector<ChangeMaterialEntry,std::allocator<ChangeMaterialEntry> >::vector(const vector& _Right);
+
 #include "UI/Window/WindowId.h"
 #include "Render/Text/FontCache.h"
 #include "UI/Window/UIEnums.h"
@@ -70,8 +80,46 @@ constexpr __declspec(allocator) MaterialListEntry * std::allocator<MaterialListE
   return static_cast<MaterialListEntry *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
-template std::vector<ChangeMaterialEntry>::vector(const std::vector<ChangeMaterialEntry>&);
-template std::vector<ChangeMaterialProduct>::vector(const std::vector<ChangeMaterialProduct>&);
+template <>
+// OFFSET: 0x005DC260
+// FUNCTION: fn_03806
+constexpr std::vector<ChangeMaterialEntry,std::allocator<ChangeMaterialEntry> >::vector(const vector& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alty_traits::select_on_container_copy_construction(_Right._Getal())) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  auto& _My_data = _Mypair._Myval2;
+  const auto& _Right_data = _Right._Mypair._Myval2;
+  const pointer _Rightfirst = _Right_data._Myfirst;
+  const pointer _Rightlast = _Right_data._Mylast;
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _My_data);
+  if (_Rightfirst != _Rightlast) {
+    _Buy_raw(static_cast<size_type>(_Rightlast - _Rightfirst));
+    std::_Tidy_guard<vector> _Guard{this};
+    _My_data._Mylast = _Ucopy(_Rightfirst, _Rightlast, _My_data._Myfirst);
+    _Guard._Target = nullptr;
+  }
+
+  _Proxy._Release();
+}
+template <>
+// OFFSET: 0x005DC320
+// FUNCTION: fn_03807
+constexpr std::vector<ChangeMaterialProduct,std::allocator<ChangeMaterialProduct> >::vector(const vector& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alty_traits::select_on_container_copy_construction(_Right._Getal())) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  auto& _My_data = _Mypair._Myval2;
+  const auto& _Right_data = _Right._Mypair._Myval2;
+  const pointer _Rightfirst = _Right_data._Myfirst;
+  const pointer _Rightlast = _Right_data._Mylast;
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _My_data);
+  if (_Rightfirst != _Rightlast) {
+    _Buy_raw(static_cast<size_type>(_Rightlast - _Rightfirst));
+    std::_Tidy_guard<vector> _Guard{this};
+    _My_data._Mylast = _Ucopy(_Rightfirst, _Rightlast, _My_data._Myfirst);
+    _Guard._Target = nullptr;
+  }
+
+  _Proxy._Release();
+}
 
 // OFFSET: 0x005E07C0
 // FUNCTION: fn_03865

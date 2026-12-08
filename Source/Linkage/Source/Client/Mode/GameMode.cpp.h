@@ -1,5 +1,15 @@
 #pragma once
 
+#include <string>
+
+template <>
+constexpr int std::string::compare(const char* const _Ptr) const noexcept;
+
+#include <format>
+
+template <>
+std::string std::format<int&, const char*, int&>(const std::_Fmt_string<int&, const char*, int&> _Fmt, int& _Arg0, const char*&& _Arg1, int& _Arg2);
+
 #include "Contents/Actors/ActorEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Client/Mode/CGameMode.h"
@@ -428,4 +438,11 @@ constexpr auto std::vector<ActiveSkillEffect,std::allocator<ActiveSkillEffect> >
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
+}
+
+// OFFSET: 0x00CCD680
+// FUNCTION: fn_21215
+template <>
+std::string std::format<int&, const char*, int&>(const std::_Fmt_string<int&, const char*, int&> _Fmt, int& _Arg0, const char*&& _Arg1, int& _Arg2) {
+  return std::vformat(_Fmt._Str, std::make_format_args(_Arg0, _Arg1, _Arg2));
 }

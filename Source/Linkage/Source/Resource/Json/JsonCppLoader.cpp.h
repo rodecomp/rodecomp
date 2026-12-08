@@ -1,5 +1,9 @@
 #pragma once
 
+#include <vector>
+template <>
+constexpr std::vector<unsigned char,std::allocator<unsigned char> >::~vector() noexcept;
+
 #include "Resource/Json/JsonCppLoader.h"
 
 #include <memory>
@@ -548,4 +552,11 @@ constexpr std::vector<int,std::allocator<int> >::vector(const vector& _Right)
   }
 
   _Proxy._Release();
+}
+
+template <>
+// OFFSET: 0x004F0ED0
+// FUNCTION: fn_00376
+constexpr std::vector<unsigned char,std::allocator<unsigned char> >::~vector() noexcept {
+  this->_Tidy();
 }

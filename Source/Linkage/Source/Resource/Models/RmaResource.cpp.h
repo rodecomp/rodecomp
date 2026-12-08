@@ -1,5 +1,11 @@
 #pragma once
 
+#include <vector>
+
+struct RmaAction;
+template <>
+constexpr auto std::vector<RmaAction,std::allocator<RmaAction> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+
 #include <string>
 #include <vector>
 #include "Resource/Models/RmaResource.h"
@@ -73,3 +79,9 @@ constexpr void std::vector<int,std::allocator<int> >::resize(const size_type _Ne
 #include <strstream>
 #include <cstring>
 
+template <>
+// OFFSET: 0x00747920
+// FUNCTION: fn_07805
+constexpr auto std::vector<RmaAction,std::allocator<RmaAction> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}

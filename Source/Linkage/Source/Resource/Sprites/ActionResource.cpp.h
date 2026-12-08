@@ -1,5 +1,16 @@
 #pragma once
 
+#include <vector>
+
+struct ActionAnimation;
+struct ActionFrame;
+template <>
+constexpr auto std::vector<float,std::allocator<float> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;
+template <>
+constexpr auto std::vector<ActionAnimation,std::allocator<ActionAnimation> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+template <>
+constexpr auto std::vector<ActionFrame,std::allocator<ActionFrame> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+
 #include <string>
 #include <vector>
 #include "Client/Application/ErrorDialog.h"
@@ -213,4 +224,25 @@ template <>
 // FUNCTION: fn_07771
 constexpr std::vector<float,std::allocator<float> >::~vector() noexcept {
   _Tidy();
+}
+
+template <>
+// OFFSET: 0x007476C0
+// FUNCTION: fn_07800
+constexpr auto std::vector<float,std::allocator<float> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
+  return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
+}
+
+template <>
+// OFFSET: 0x00747750
+// FUNCTION: fn_07801
+constexpr auto std::vector<ActionAnimation,std::allocator<ActionAnimation> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}
+
+template <>
+// OFFSET: 0x00747820
+// FUNCTION: fn_07803
+constexpr auto std::vector<ActionFrame,std::allocator<ActionFrame> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
 }

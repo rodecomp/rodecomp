@@ -1,5 +1,11 @@
 #pragma once
 
+#include <vector>
+struct SessionRecord6178Entry;
+template <>
+template <>
+constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Ucopy<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, pointer _Dest) -> pointer;
+
 #include <cstddef>
 #include <string>
 #include "UI/Window/UIEnums.h"
@@ -192,4 +198,12 @@ inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,st
   }
 
   return _Result;
+}
+
+template <>
+template <>
+// OFFSET: 0x00E05D00
+// FUNCTION: fn_23727
+constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Ucopy<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, pointer _Dest) -> pointer {
+  return std::_Uninitialized_copy(_First, _Last, _Dest, _Getal());
 }

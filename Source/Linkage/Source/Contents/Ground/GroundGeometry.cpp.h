@@ -2,6 +2,12 @@
 
 #include <vector>
 
+
+template <>
+constexpr auto std::vector<std::array<float,3>,std::allocator<std::array<float,3> > >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;
+
+#include <vector>
+
 struct GroundLightmap;
 
 template <>
@@ -119,3 +125,9 @@ constexpr void std::vector<GroundQuad,std::allocator<GroundQuad> >::_Resize_real
 #include "Resource/World/GroundResource.h"
 #include "Utility/Math/AffineMatrix.h"
 
+template <>
+// OFFSET: 0x00AC3B10
+// FUNCTION: fn_17616
+constexpr auto std::vector<std::array<float,3>,std::allocator<std::array<float,3> > >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
+  return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
+}

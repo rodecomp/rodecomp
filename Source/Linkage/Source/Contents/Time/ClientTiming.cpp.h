@@ -1,5 +1,12 @@
 #pragma once
 
+#include <vector>
+#include <map>
+
+
+template <>
+constexpr auto std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > >,std::allocator<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > > > >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+
 #include <cstddef>
 #include <string>
 #include "UI/Window/UIEnums.h"
@@ -260,3 +267,9 @@ constexpr void std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
 #include <timeapi.h>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x00E03520
+// FUNCTION: fn_23674
+constexpr auto std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > >,std::allocator<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > > > >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}

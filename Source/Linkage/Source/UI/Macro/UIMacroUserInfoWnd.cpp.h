@@ -1,6 +1,16 @@
 #pragma once
 
 #include <vector>
+
+struct MacroReporterEntry;
+struct MacroReporterRecord;
+template <>
+template <>
+constexpr auto std::vector<MacroReporterEntry,std::allocator<MacroReporterEntry> >::_Emplace_reallocate<MacroReporterEntry>(const pointer _Whereptr, MacroReporterEntry&& _Val0) -> pointer;
+template <>
+constexpr auto std::vector<MacroReporterRecord,std::allocator<MacroReporterRecord> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+
+#include <vector>
 #include "UI/Macro/UIMacroUserInfoWnd.h"
 #include "Contents/Actors/ActorPickNode.h"
 #include "UI/Window/WindowId.h"
@@ -228,3 +238,54 @@ constexpr auto std::vector<std::pair<UIBitmapButton *,UITextButton *>,std::alloc
   return _Newvec + _Whereoff;
 }
 
+template <>
+template <>
+// OFFSET: 0x007EE430
+// FUNCTION: fn_09827
+constexpr auto std::vector<MacroReporterEntry,std::allocator<MacroReporterEntry> >::_Emplace_reallocate<MacroReporterEntry>(const pointer _Whereptr, MacroReporterEntry&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<MacroReporterEntry>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x007F2980
+// FUNCTION: fn_09862
+constexpr auto std::vector<MacroReporterRecord,std::allocator<MacroReporterRecord> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}

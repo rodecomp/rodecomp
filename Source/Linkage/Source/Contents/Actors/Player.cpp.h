@@ -1,5 +1,11 @@
 #pragma once
 
+#include <vector>
+
+class CActRes;
+template <>
+constexpr auto std::vector<CActRes *,std::allocator<CActRes *> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;
+
 #include <string>
 #include <vector>
 #include "Client/Mode/ModeMessage.h"
@@ -366,4 +372,11 @@ constexpr auto std::vector<vector3d,std::allocator<vector3d> >::_Emplace_realloc
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x00DB4F80
+// FUNCTION: fn_22656
+constexpr auto std::vector<CActRes *,std::allocator<CActRes *> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
+  return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
 }

@@ -1,5 +1,16 @@
 #pragma once
 
+#include <vector>
+
+class UICashEmotionPiece;
+template <>
+template <>
+constexpr auto std::vector<UICashEmotionPiece *,std::allocator<UICashEmotionPiece *> >::_Emplace_reallocate<UICashEmotionPiece * const &>(const pointer _Whereptr, UICashEmotionPiece * const & _Val) -> pointer;
+template <>
+constexpr void std::vector<UICashEmotionPiece *,std::allocator<UICashEmotionPiece *> >::_Reallocate_exactly(const size_type _Newcapacity);
+template <>
+constexpr __declspec(allocator) UICashEmotionPiece ** std::allocator<UICashEmotionPiece *>::allocate(const size_t _Count);
+
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "UI/CashEmotion/UICashEmotionPack.h"
 #include "UI/CashEmotion/UICashEmotionPiece.h"
@@ -70,3 +81,76 @@ constexpr std::vector<UICashEmotionPiece *, std::allocator<UICashEmotionPiece *>
   this->_Tidy();
 }
 
+template <>
+template <>
+// OFFSET: 0x007C3BF0
+// FUNCTION: fn_09346
+constexpr auto std::vector<UICashEmotionPiece *,std::allocator<UICashEmotionPiece *> >::_Emplace_reallocate<UICashEmotionPiece * const &>(const pointer _Whereptr, UICashEmotionPiece * const & _Val) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UICashEmotionPiece * const &>(_Val));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x007CA9D0
+// FUNCTION: fn_09456
+constexpr void std::vector<UICashEmotionPiece *,std::allocator<UICashEmotionPiece *> >::_Reallocate_exactly(const size_type _Newcapacity) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+
+  _TRY_BEGIN
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Size, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x007C4570
+// FUNCTION: fn_09359
+constexpr __declspec(allocator) UICashEmotionPiece ** std::allocator<UICashEmotionPiece *>::allocate(const size_t _Count) {
+  return static_cast<UICashEmotionPiece **>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}

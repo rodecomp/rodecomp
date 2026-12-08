@@ -1,4 +1,9 @@
 #pragma once
+
+#include <vector>
+struct MiniPartyInfoEntry;
+template <>
+constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::_Destroy(pointer _First, pointer _Last);
 #include <list>
 
 #include <cstddef>
@@ -143,4 +148,11 @@ template <>
 constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::size() const noexcept -> size_type {
   auto& _My_data = _Mypair._Myval2;
   return static_cast<size_type>(_My_data._Mylast - _My_data._Myfirst);
+}
+
+template <>
+// OFFSET: 0x0073FDF0
+// FUNCTION: fn_07720
+constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::_Destroy(pointer _First, pointer _Last) {
+  std::_Destroy_range(_First, _Last, _Getal());
 }
