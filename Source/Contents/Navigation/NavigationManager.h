@@ -446,6 +446,13 @@ struct NavigationTarget {
     this->name = name;
   }
 
+  // OFFSET: 0x00B92A00
+  // FUNCTION: fn_19553
+  NavigationTarget(const NavigationTarget& other) = default;
+  // OFFSET: 0x00B93050
+  // FUNCTION: fn_19560
+  NavigationTarget& operator=(const NavigationTarget& other) = default;
+
   ~NavigationTarget();
 
   bool operator>(const NavigationTarget& other) const;
