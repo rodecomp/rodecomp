@@ -47,6 +47,7 @@ public:
   void AddLine(const std::string& text);
   void AddLineChild(UIWindow* child);
   void Relayout();
+  void ScrollTo(int position);
 
   /* 0080 */ int textX;
   /* 0084 */ int textY;

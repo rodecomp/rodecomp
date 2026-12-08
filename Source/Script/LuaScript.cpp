@@ -1327,6 +1327,8 @@ int LuaScript::TableInteger(std::string table, int keyType, const void* key) {
   return value;
 }
 
+// OFFSET: 0x00AFD9E0
+
 // OFFSET: 0x00A91200
 // FUNCTION: fn_17157
 int UIWindowMgr::GetHotkeyBehavior() {

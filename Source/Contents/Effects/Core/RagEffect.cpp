@@ -2346,6 +2346,41 @@ __declspec(safebuffers) bool CRagEffect::Signum() {
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
 
+// OFFSET: 0x00C3A400
+// FUNCTION: fn_48588
+void CRagEffect::PoisonDrip() {
+  if (this->state.stateCnt % 5 != 0) {
+    return;
+  }
+
+  if (this->state.stateCnt == 0) {
+    const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
+    g_soundMgr->PlayWave(
+      "effect\\EF_PoisonAttack.wav", this->placement.position.x - player->placement.position.x, 0.0f,
+      this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+    );
+  }
+
+  this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+  this->scene.lastPrim->state.duration = 40;
+  this->scene.lastPrim->state.transform.MakeYRotation(GetRadian(ClampedRandom(360)));
+  EffectPrimitiveState& launched = this->scene.lastPrim->state;
+  MatrixMult(launched.deltaPos2, vector3d{0.0f, 0.0f, static_cast<float>(ClampedRandom(6) + 2)}, launched.transform.values);
+  this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(90));
+  this->scene.lastPrim->state.deltaPos2.y = -20.0f;
+  this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f * -1.0f;
+  this->scene.lastPrim->state.accel =
+    -(this->scene.lastPrim->state.speed / static_cast<float>(this->scene.lastPrim->state.duration)) * g_depthAverageHalf;
+  this->scene.lastPrim->state.size = static_cast<float>(ClampedRandom(50) + 40) / 100.0f;
+  this->scene.lastPrim->state.rollSpeed = 3.0f;
+  this->scene.lastPrim->state.alpha = 0.0f;
+  this->scene.lastPrim->state.alphaSpeed = this->scene.lastPrim->state.maxAlpha / 10.0f;
+  this->scene.lastPrim->state.fadeOutCnt = this->scene.lastPrim->state.duration - this->scene.lastPrim->state.duration / 5;
+  this->scene.lastPrim->SetSpriteName("이팩트\\particle3.spr");
+  this->scene.lastPrim->SetActionName("이팩트\\particle3.act");
+  this->scene.lastPrim->InitSegment();
+}
+
 // OFFSET: 0x00C3A920
 // FUNCTION: fn_20104
 void CRagEffect::Snow() {
@@ -5789,6 +5824,40 @@ void CRagEffect::TexturedScatterArc(const char* name, std::int16_t angle, char p
     this->scene.lastPrim->state.slots[index].height[2] = static_cast<float>(ClampedRandom(360));
     this->scene.lastPrim->state.slots[index].height[3] = static_cast<float>(ClampedRandom(360));
   }
+}
+
+// OFFSET: 0x00C5E540
+// FUNCTION: fn_48557
+void CRagEffect::TexturedLateDrop(const char* name) {
+  if (this->state.stateCnt != 35) {
+    return;
+  }
+
+  const CRenderObject& parent = *this->state.parent;
+  this->placement.position = parent.placement.position;
+  this->scene.lastPrim = this->LaunchEffectPrim(PP_EFFECTTEXTURE2, vector3d{0.0f, 0.0f, 0.0f});
+  this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+  this->scene.lastPrim->state.duration = this->state.duration;
+  this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+  this->scene.lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
+  this->scene.lastPrim->state.size = 0.0f;
+  this->scene.lastPrim->state.slots[0].life = 0;
+  this->scene.lastPrim->state.slots[1].life = 0;
+  this->scene.lastPrim->state.slots[2].life = 0;
+  this->scene.lastPrim->state.slots[3].life = 0;
+  this->scene.lastPrim->state.slots[0].life = 1;
+  this->scene.lastPrim->state.slots[0].process = 0;
+  this->scene.lastPrim->state.slots[0].distance = 22.0f;
+  this->scene.lastPrim->state.slots[0].height[8] = 0.0f;
+  this->scene.lastPrim->state.slots[0].alphaB = 0;
+  this->scene.lastPrim->state.slots[0].vecBNow.x = this->placement.position.x;
+  this->scene.lastPrim->state.slots[0].vecBNow.z = this->placement.position.z;
+  this->scene.lastPrim->state.slots[0].vecBPre.y = this->placement.position.y - 8.0f;
+  this->scene.lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
+  this->scene.lastPrim->state.slots[0].fullDisplayAngle = 135;
+  this->scene.lastPrim->state.slots[0].flag1[0] = 0;
+  this->scene.lastPrim->state.slots[0].flag1[2] = 2;
+  this->scene.lastPrim->state.slots[0].height[10] = 0.0f;
 }
 
 // OFFSET: 0x00C6F190

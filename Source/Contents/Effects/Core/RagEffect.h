@@ -163,6 +163,7 @@ struct CRagEffect : CRenderObject {
   bool ProcessEZ2STRC159D0();
   __declspec(noinline) bool ShieldCharge();
   void GrimToothAtk();
+  void PoisonDrip();
   void Snow();
   void Entry();
   bool CartRevolution();
@@ -215,6 +216,7 @@ struct CRagEffect : CRenderObject {
   void LineStreakKind(std::int16_t kind);
   void LineStreak(std::int16_t kind);
   void TexturedScatterArc(const char* name, std::int16_t angle, char phase);
+  void TexturedLateDrop(const char* name);
   void TexturedGlow(const char* name, char size);
   void TexturedCrossKind(const char* name, char level);
   __declspec(noinline) void ThunderSparks();

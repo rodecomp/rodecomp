@@ -144,6 +144,8 @@ void CEmitterEffect::OnProcess() {
   }
 }
 
+// OFFSET: 0x00B504A0
+
 // OFFSET: 0x00B507E0
 // FUNCTION: fn_19017
 void CEmitterEffect::Render() {

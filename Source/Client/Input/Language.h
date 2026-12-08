@@ -99,9 +99,10 @@ inline void CLanguageBase::SuggestChatCommand(const char* text) {
 
 // VTABLE: vt_01607
 struct CLanguageArabic : CLanguageBase {
-  /* 00B8 */ bool lexiconLoaded;
+  /* 00B8 */ bool arabicInput;
 
   CLanguageArabic();
+  void Character(unsigned value, LPARAM unused);
   // OFFSET: 0x00ACD200
   // FUNCTION: fn_17757
   ~CLanguageArabic() override = default;

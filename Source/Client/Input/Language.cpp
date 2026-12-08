@@ -277,6 +277,36 @@ void CLanguageBase::Character(unsigned value, LPARAM) {
   this->SuggestChatCommand(this->text.c_str());
 }
 
+// OFFSET: 0x00ACE760
+// FUNCTION: fn_48581
+void CLanguageArabic::Character(unsigned value, LPARAM) {
+  switch (value) {
+  case VK_BACK:
+    if (!std::abs(this->cursor - this->anchor)) {
+      this->MoveBack();
+    }
+
+    this->DeleteSelection();
+    return;
+  case VK_TAB:
+  case '\n':
+  case VK_RETURN:
+  case VK_ESCAPE:
+    return;
+  }
+
+  const char* bytes = reinterpret_cast<const char*>(&value);
+  if (value >= 0x20 && value <= 0x7F) {
+    this->arabicInput = false;
+    this->Insert(bytes);
+    return;
+  }
+
+  this->arabicInput = true;
+  this->DeleteSelection();
+  this->AppendInput(bytes);
+}
+
 // OFFSET: 0x00ACE880
 // FUNCTION: fn_17792
 void CLanguageBase::KeyDown(unsigned key, LPARAM) {
@@ -458,7 +488,7 @@ CLanguageBase::CLanguageBase()
 
 // OFFSET: 0x00ACCCD0
 // FUNCTION: fn_17751
-CLanguageArabic::CLanguageArabic() : lexiconLoaded(false) {
+CLanguageArabic::CLanguageArabic() : arabicInput(false) {
 }
 
 // GLOBAL: gl_25168

@@ -25,6 +25,7 @@ public:
   virtual void InitParticle(CParticle* particle);
   virtual void UpdateParticle(CParticle* particle);
 
+  void MoveParticle(CParticle* particle);
   void SetCount(int value);
   void SetParticleSpeed(float value);
   // OFFSET: 0x00B7F9C0

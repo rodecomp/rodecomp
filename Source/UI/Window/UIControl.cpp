@@ -2619,6 +2619,8 @@ void CUITextViewer::Resize(int width, int height) {
   this->scrollBar->SetPosition(position);
 }
 
+// OFFSET: 0x009EA580
+
 // OFFSET: 0x009E9400
 // FUNCTION: fn_14503
 void CUIResizer::Paint() {
