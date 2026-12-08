@@ -2410,9 +2410,9 @@ int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       break;
     case RUNESYSTEM_TAB_DECOMPOSE: {
       const int count = CRuneSystemMgr::GetInstance()->UpdateOwnedDecomItems();
-      if (this->m_lists[2]->total != count) {
-        this->m_lists[2]->SetRange(std::max(count - 10, 0), 10, count);
-        UIRuneSetList* decomList = this->m_lists[2];
+      UIRuneSetList* decomList = this->m_lists[2];
+      if (decomList->total != count) {
+        decomList->SetRange(std::max(count - 10, 0), 10, count);
         const int previous = decomList->position;
         const int next = decomList->maximum < 0 ? decomList->maximum : 0;
         decomList->m_selected = -1;
