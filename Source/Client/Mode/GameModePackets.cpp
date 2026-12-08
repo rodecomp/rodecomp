@@ -24224,7 +24224,10 @@ void CGameMode::ProcessIncomingPackets() {
       switch (packet->result) {
       case ACK_REQ_EQUIP_FAILURE:
       case ACK_REQ_EQUIP_FAILURE_LEVEL:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM)), 0xFF, 7, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_CAN_NOT_EQUIP_ITEM);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 7, 0, 0);
+        }
         break;
       case ACK_REQ_EQUIP_SUCCESS: {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
@@ -24764,11 +24767,10 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_DESTROY_ROOM: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DESTROY_ROOM*>(g_gameModePacketBuffer);
-      const std::uint32_t roomId = packet->chatId;
-      if (CRenderObject *actor = this->scene->GetGameActorByAID(this->chatRoomActorIds[roomId])) {
+      if (CRenderObject *actor = this->scene->GetGameActorByAID(this->chatRoomActorIds[packet->chatId])) {
         actor->SendMsg(nullptr, AM_DELETE_CHAT_TITLE, 0, 0, 0, 0, 0, 0);
       }
-      if (g_windowMgr.chatRoomWnd && g_windowMgr.chatRoomWnd->info.id == static_cast<int>(roomId)) {
+      if (g_windowMgr.chatRoomWnd && g_windowMgr.chatRoomWnd->info.id == static_cast<int>(packet->chatId)) {
         g_windowMgr.CloseWindow(WID_CHATROOMWND);
         g_windowMgr.CloseWindow(WID_CHATROOMCHANGEWND);
       }
@@ -26167,7 +26169,10 @@ void CGameMode::ProcessIncomingPackets() {
       const auto* packet = reinterpret_cast<const PACKET_ZC_RESULT_MAKE_GUILD*>(g_gameModePacketBuffer);
       switch (packet->result) {
       case GM_SUCCESS:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_MAKE_SUCCESS)), 0xFFFF00, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_MAKE_SUCCESS);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+        }
         g_windowMgr.CloseWindow(WID_GUILDTIPWND);
         g_windowMgr.CloseWindow(WID_CREATEGUILDWND_MODE_0);
         g_windowMgr.CloseWindow(WID_GUILDHELPERWND);
@@ -26182,7 +26187,10 @@ void CGameMode::ProcessIncomingPackets() {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_MAKE_GUILD_NONE_ITEM)), 0xFFFF, 4, 0, 0);
         break;
       case GM_NOT_PERMITTED_MAP:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_MAKE_GUILD_NOT_PERMITTED_MAP)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_MAKE_GUILD_NOT_PERMITTED_MAP);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       }
       break;
@@ -26192,19 +26200,34 @@ void CGameMode::ProcessIncomingPackets() {
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       switch (packet->answer) {
       case REQJOINGUILD_ALREADY_OTHERGUILDM:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CHARACTER_IS_ALREADY_IN_GUILD)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_CHARACTER_IS_ALREADY_IN_GUILD);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       case REQJOINGUILD_REJECT:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CHARACTER_REJECT_JOIN_GUILD)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_CHARACTER_REJECT_JOIN_GUILD);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       case REQJOINGUILD_ACCEPT:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CHARACTER_ACCEPT_JOIN_GUILD)), 0xFFFF00, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_CHARACTER_ACCEPT_JOIN_GUILD);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+        }
         break;
       case REQJOINGUILD_OVERSIZE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_TOO_MANY_PEOPLE_IN_GUILD)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_TOO_MANY_PEOPLE_IN_GUILD);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       case REQJOINGUILD_NOTEXIST_USER:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_JOINGUILD_NOTEXIST_USER)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_JOINGUILD_NOTEXIST_USER);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       }
       break;
@@ -26261,7 +26284,10 @@ void CGameMode::ProcessIncomingPackets() {
         g_session.ClearAdditionalShortcutSkills();
         g_guildInfo.Init();
         g_windowMgr.CloseWindow(WID_GUILDWND);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISORGANIZE_GUILD_SUCCESS)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_SUCCESS);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case DISRESULT_INVALIDKEY:
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISORGANIZE_GUILD_INVALIDKEY)), 0xFFFF, 0, 0, 0);
@@ -26409,22 +26435,37 @@ void CGameMode::ProcessIncomingPackets() {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_ALLY_GUILD*>(g_gameModePacketBuffer);
       switch (packet->answer) {
       case REQALLYGUILD_ALREADY_ALLIED:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQALLYGUILD_ALREADY_ALLIED)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_REQALLYGUILD_ALREADY_ALLIED);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case REQALLYGUILD_REJECT:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQALLYGUILD_REJECT)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_REQALLYGUILD_REJECT);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case REQALLYGUILD_ACCEPT:
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQALLYGUILD_ACCEPT)), 0xFFFF00, 4, 0, 0);
         break;
       case REQALLYGUILD_OVERSIZE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQALLYGUILD_OVERSIZE)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_REQALLYGUILD_OVERSIZE);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case REQMYGUILD_OVERSIZE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQALLYMYGUILD_OVERSIZE)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_REQALLYMYGUILD_OVERSIZE);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case REQALLYGUILD_DISABLE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_ALLY_REQUEST_DISABLE)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_ALLY_REQUEST_DISABLE);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       }
       break;
@@ -26486,16 +26527,28 @@ void CGameMode::ProcessIncomingPackets() {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_HOSTILE_GUILD*>(g_gameModePacketBuffer);
       switch (packet->result) {
       case RESULT_HOSTILE_SUCCESS:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOSTILE_GUILD_SUCCEESS)), 0xFFFF00, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_HOSTILE_GUILD_SUCCEESS);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+        }
         break;
       case RESULT_HOSTILE_OVERSIZE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_TOO_MANY_HOSTILE_GUILD)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_TOO_MANY_HOSTILE_GUILD);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       case RESULT_HOSTILE_ALREADY_HOSTILE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ALREADY_REGISTERED_HOSTILE_GUILD)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_ALREADY_REGISTERED_HOSTILE_GUILD);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       case RESULT_HOSTILE_DISABLE:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_HOSTILE_REQUEST_DISABLE)), 0xFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_HOSTILE_REQUEST_DISABLE);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+        }
         break;
       }
       break;
