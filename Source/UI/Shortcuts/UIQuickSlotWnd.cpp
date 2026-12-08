@@ -264,8 +264,10 @@ int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
           const int skillId = skill.id;
           this->m_entries[index].id = skillId;
           this->m_entries[index].skill = 1;
-          int count = value;
-          if (g_session.UseLevel(skillId) == 0) {
+          int count;
+          if (g_session.UseLevel(skillId) != 0) {
+            count = value;
+          } else {
             count = skill.level;
           }
           this->m_entries[index].count = static_cast<std::int16_t>(count);
