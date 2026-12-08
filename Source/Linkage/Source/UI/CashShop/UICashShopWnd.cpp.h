@@ -101,3 +101,11 @@ inline constexpr void std::vector<ITEM_INFO,std::allocator<ITEM_INFO>>::clear() 
   _Destroy(_Myfirst, _Mylast);
   _Mylast = _Myfirst;
 }
+
+template <>
+// OFFSET: 0x007CE0B0
+// FUNCTION: fn_09522
+inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > > >& std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

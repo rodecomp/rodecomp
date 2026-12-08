@@ -95,3 +95,11 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const std::basic_string<char,st
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x007009B0
+// FUNCTION: fn_06987
+inline std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,EZ2STREffectInfo> > > >& std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,EZ2STREffectInfo> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

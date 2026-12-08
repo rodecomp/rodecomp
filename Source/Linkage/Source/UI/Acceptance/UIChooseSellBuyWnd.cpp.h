@@ -77,3 +77,11 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,UIBitmapButton *>>>::
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x008CC080
+// FUNCTION: fn_12001
+inline std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > > >& std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

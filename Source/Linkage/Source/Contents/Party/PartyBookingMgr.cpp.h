@@ -86,3 +86,21 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PartyBookingEntry>>>:
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x00B16210
+// FUNCTION: fn_18436
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PartyBookingEntry>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PartyBookingEntry>>>,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PartyBookingEntry>>>::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}

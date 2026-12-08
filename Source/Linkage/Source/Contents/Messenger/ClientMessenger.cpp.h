@@ -817,3 +817,57 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
     std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
   }
 }
+
+template <>
+// OFFSET: 0x00696A30
+// FUNCTION: fn_05746
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00696A90
+// FUNCTION: fn_05747
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > > > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > > > >,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > > > >::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
+
+template <>
+// OFFSET: 0x006A6430
+// FUNCTION: fn_06058
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,unsigned int> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,unsigned int> > >,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,unsigned int> > >::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}

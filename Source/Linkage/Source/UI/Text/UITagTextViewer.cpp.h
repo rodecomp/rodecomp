@@ -4,6 +4,9 @@
 #include "UI/Text/UITagTextViewer.h"
 #include <map>
 
+#include <map>
+#include "UI/Text/UITagTextViewer.h"
+
 extern template std::string::basic_string(const char*);
 
 template <>
@@ -73,4 +76,12 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,TagTextViewer:
 
   _Head->_Parent->_Color = _Black;
   return _Newnode;
+}
+
+template <>
+// OFFSET: 0x0083E5C0
+// FUNCTION: fn_10517
+inline std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,TagTextViewer::Position> > > >& std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,TagTextViewer::Position> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
 }

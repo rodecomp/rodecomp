@@ -55,3 +55,37 @@ template <>
 constexpr std::vector<EnchantUI::CUITargetItem *, std::allocator<EnchantUI::CUITargetItem *>>::~vector() noexcept {
   this->_Tidy();
 }
+
+template <>
+// OFFSET: 0x00A04A10
+// FUNCTION: fn_14960
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A04A70
+// FUNCTION: fn_14961
+inline std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,EnchantPerfectInfo> > > >& std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,EnchantPerfectInfo> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A04AD0
+// FUNCTION: fn_14962
+inline std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,unsigned __int64> > > >& std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,unsigned __int64> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

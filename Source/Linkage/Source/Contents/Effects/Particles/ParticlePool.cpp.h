@@ -20,3 +20,11 @@ std::_Tree<std::_Tmap_traits<CParticle *, bool, std::less<CParticle *>, std::all
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
+
+template <>
+// OFFSET: 0x00B406E0
+// FUNCTION: fn_18853
+inline std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CParticle * const,bool> > > >& std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CParticle * const,bool> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

@@ -100,3 +100,11 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,UIStylingshopT
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x00823D90
+// FUNCTION: fn_10299
+inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,UIStylingshopTabParentWnd *> > > >& std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,UIStylingshopTabParentWnd *> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

@@ -47,3 +47,11 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIBitmapB
     std::allocator<std::_Tree_node<std::pair<const int,UIBitmapButton *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+template <>
+// OFFSET: 0x0099B380
+// FUNCTION: fn_13551
+inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIBitmapButton *> > > >& std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIBitmapButton *> > > >::operator++() noexcept {
+  _Mybase::operator++();
+  return *this;
+}

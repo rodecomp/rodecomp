@@ -330,3 +330,21 @@ std::_Tree<std::_Tmap_traits<int, CAllocator *, std::less<int>, std::allocator<s
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
+
+template <>
+// OFFSET: 0x00B1D980
+// FUNCTION: fn_18560
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::list<CEffect *,std::allocator<CEffect *>>>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::list<CEffect *,std::allocator<CEffect *>>>>>,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::list<CEffect *,std::allocator<CEffect *>>>>>::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
