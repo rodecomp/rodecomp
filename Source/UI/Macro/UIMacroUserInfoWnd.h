@@ -39,6 +39,13 @@ struct MacroReporterEntry {
   /* 0000 */ std::string name;
   /* 0018 */ unsigned int id;
   /* 001C */ short reportValue;
+
+  MacroReporterEntry(const MacroReporterEntry& other) = default;
+  // OFFSET: 0x007EE8F0
+  // FUNCTION: fn_09830
+  MacroReporterEntry(MacroReporterEntry&& other) = default;
+  MacroReporterEntry& operator=(const MacroReporterEntry& other) = default;
+  MacroReporterEntry& operator=(MacroReporterEntry&& other) = default;
 };
 
 enum MacroReportMode : int {

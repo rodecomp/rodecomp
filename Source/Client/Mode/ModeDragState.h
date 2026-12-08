@@ -70,6 +70,10 @@ struct ModeDragState {
   /* 03B6 */ unsigned char uniqueItem;
   /* 03B8 */ std::uint32_t equipmentLocation;
   /* 03C0 */ std::int64_t viewId;
+
+  // OFFSET: 0x00CCDF50
+  // FUNCTION: fn_21218
+  ModeDragState() = default;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

@@ -33,6 +33,9 @@ struct PartyBookingEntry {
   PartyBookingEntry(PartyBookingEntry&& other) = default;
   PartyBookingEntry& operator=(const PartyBookingEntry& other) = default;
   PartyBookingEntry& operator=(PartyBookingEntry&& other) = default;
+  // OFFSET: 0x00913E60
+  // FUNCTION: fn_12540
+  ~PartyBookingEntry() = default;
 };
 
 static_assert(sizeof(PartyBookingEntry) == 0x94);

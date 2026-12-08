@@ -30,6 +30,10 @@ struct UITreeNode {
   /* 017C */ UITVTextButton* labelButton;
   /* 0180 */ std::list<UITreeNode*> children;
   /* 0188 */ std::vector<std::string> icons;
+
+  // OFFSET: 0x0086F2B0
+  // FUNCTION: fn_11089
+  UITreeNode() = default;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

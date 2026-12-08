@@ -40,6 +40,13 @@ struct BroadcastBalloonMessage {
   /* 001C */ std::uint32_t backgroundColor;
   /* 0020 */ int width;
   /* 0024 */ int height;
+
+  // OFFSET: 0x007C25D0
+  // FUNCTION: fn_09329
+  BroadcastBalloonMessage(const BroadcastBalloonMessage& other) = default;
+  BroadcastBalloonMessage(BroadcastBalloonMessage&& other) = default;
+  BroadcastBalloonMessage& operator=(const BroadcastBalloonMessage& other) = default;
+  BroadcastBalloonMessage& operator=(BroadcastBalloonMessage&& other) = default;
 };
 
 class UIBroadcastBalloon : public UIWindow {
