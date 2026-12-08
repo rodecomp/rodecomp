@@ -26,7 +26,7 @@ void CDCBitmap::UpdateCache() {
       (*it)->Upload(0, 0, this->m_bitmap.width, this->m_bitmap.height, this->m_bitmap.pixels, 0, this->m_bitmap.width);
     }
   } else {
-    if (this->m_textures.empty()) {
+    if (static_cast<int>(this->m_textures.size()) == 0) {
       for (unsigned y = 0; y < this->m_bitmap.height; y += 256) {
         for (unsigned x = 0; x < this->m_bitmap.width; x += 256) {
           this->m_textures.push_back(
