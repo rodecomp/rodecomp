@@ -815,6 +815,12 @@ public:
   void ReceiveBattlefieldHp(const unsigned char* data);
   void ReceiveBattlefieldPoint(const unsigned char* data);
   void ReceiveBattlefieldPosition(const unsigned char* data);
+  void ReceiveGroupMemberPosition(const unsigned char* data);
+  void ReceiveGuildMemberPosition(const unsigned char* data);
+  void ReceiveAttackRange(const unsigned char* data);
+  void ReceiveNotifyFont(const unsigned char* data);
+  void ReceiveChangeGuild(const unsigned char* data);
+  void ReceiveNpcSpriteChange(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
   void OpenWordDisplay(CGameActor* actor);

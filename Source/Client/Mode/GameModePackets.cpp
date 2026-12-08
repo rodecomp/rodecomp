@@ -23924,6 +23924,60 @@ void CGameMode::ReceiveBattlefieldPosition(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D376A0
+// FUNCTION: fn_48505
+void CGameMode::ReceiveGroupMemberPosition(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_POSITION_TO_GROUPM*>(data);
+  this->SendMsg(MM_ADDPARTYPOS, static_cast<int>(packet->aid), packet->xPos,
+                packet->yPos, 0);
+}
+
+// OFFSET: 0x00D376D0
+// FUNCTION: fn_48507
+void CGameMode::ReceiveGuildMemberPosition(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_POSITION_TO_GROUPM*>(data);
+  if (packet->aid != g_session.m_aid) {
+    this->SendMsg(MM_ADDGUILDPOS, static_cast<int>(packet->aid), packet->xPos,
+                  packet->yPos, 0);
+  }
+}
+
+// OFFSET: 0x00D4B770
+// FUNCTION: fn_48517
+void CGameMode::ReceiveAttackRange(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ATTACK_RANGE*>(data);
+  g_session.storeItemLimit = packet->range;
+}
+
+// OFFSET: 0x00D34250
+// FUNCTION: fn_48519
+void CGameMode::ReceiveNotifyFont(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_FONT*>(data);
+  if (packet->aid == g_session.m_aid) {
+    g_session.chatFont = static_cast<unsigned char>(packet->font);
+  } else if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
+    actor->render.font = packet->font;
+  }
+}
+
+// OFFSET: 0x00D25A90
+// FUNCTION: fn_48533
+void CGameMode::ReceiveChangeGuild(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_CHANGE_GUILD*>(data);
+  if (CGameActor *actor = static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
+    actor->SetGuildInfo(packet->guildId, packet->emblemVersion);
+  }
+}
+
+// OFFSET: 0x00D39AB0
+// FUNCTION: fn_48534
+void CGameMode::ReceiveNpcSpriteChange(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NPCSPRITE_CHANGE*>(data);
+  if (CGameActor *actor = static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->gid))) {
+    actor->SetSprAct(packet->job, 0, 0);
+  }
+}
+
 // OFFSET: 0x00D4D340
 // FUNCTION: fn_48439
 void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
