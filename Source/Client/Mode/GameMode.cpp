@@ -9568,7 +9568,8 @@ void CGameMode::Update() {
       for (int frame = frames; frame != 0; --frame) {
         g_effectMgr->Update();
         this->scene->OnProcess();
-        this->scene->ground->UpdateWater();
+        void (GroundGeometry::*const updateWater)() = &GroundGeometry::UpdateWater;
+        (this->scene->ground->*updateWater)();
         this->camera->Update();
       }
     } else if (frames == 0) {
@@ -9618,30 +9619,27 @@ void CGameMode::Update() {
   this->TakeScreenshot();
 
   for (int index = 0; index < 6; ++index) {
-    unsigned char& pending = this->pendingStatPoints[index];
-    if (pending == 0) {
-      continue;
-    }
-
-    StatusPointRequestPacket packet;
-    packet.packetType = ID_CZ_STATUS_CHANGE;
-    if (index == 0) {
-      packet.statusId = SP_STR;
-    } else if (index == 1) {
-      packet.statusId = SP_AGI;
-    } else if (index == 2) {
-      packet.statusId = SP_LUK;
-    } else if (index == 3) {
-      packet.statusId = SP_INT;
-    } else if (index == 4) {
-      packet.statusId = SP_VIT;
-    } else if (index == 5) {
-      packet.statusId = SP_DEX;
-    }
-    packet.amount = 1;
-    if (this->isPlayerDead == 0) {
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      --pending;
+    if (this->pendingStatPoints[index] > 0) {
+      StatusPointRequestPacket packet;
+      packet.packetType = ID_CZ_STATUS_CHANGE;
+      if (index == 0) {
+        packet.statusId = SP_STR;
+      } else if (index == 1) {
+        packet.statusId = SP_AGI;
+      } else if (index == 2) {
+        packet.statusId = SP_LUK;
+      } else if (index == 3) {
+        packet.statusId = SP_INT;
+      } else if (index == 4) {
+        packet.statusId = SP_VIT;
+      } else if (index == 5) {
+        packet.statusId = SP_DEX;
+      }
+      packet.amount = 1;
+      if (this->isPlayerDead == 0) {
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        --this->pendingStatPoints[index];
+      }
     }
   }
 }
