@@ -2,7 +2,7 @@
 
 // OFFSET: 0x005BEA30
 // FUNCTION: fn_03484
-CActorNameCard::CActorNameCard() : groupIconId(0), received(0) {
+__declspec(noinline) CActorNameCard::CActorNameCard() : groupIconId(0), received(0) {
 }
 
 // OFFSET: 0x005BEB40

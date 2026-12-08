@@ -680,7 +680,7 @@ bool UIStylingshopTabParentWnd::IsBuyable() const {
 
 // OFFSET: 0x00827750
 // FUNCTION: fn_10329
-void UIStylingShopWnd::SetBuyEnabled(bool enabled) {
+__declspec(noinline) void UIStylingShopWnd::SetBuyEnabled(bool enabled) {
   if (!enabled) {
     this->m_buyButton->m_argument = 1;
     this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 0, 0);
