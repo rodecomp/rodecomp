@@ -214,12 +214,14 @@ void UINewMakeCharWnd::Paint() {
     switch (i) {
     case SPRITE_LAYER_BODY:
       if (this->m_view.bodyPalette > 0) {
-        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->m_view.bodyPaletteName.c_str()))->palette;
+        CPaletteRes* bodyPalette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->m_view.bodyPaletteName.c_str()));
+        palette = bodyPalette->palette;
       }
       break;
     case SPRITE_LAYER_HEAD:
       if (this->m_view.headPalette > 0) {
-        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->m_view.headPaletteName.c_str()))->palette;
+        CPaletteRes* headPalette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->m_view.headPaletteName.c_str()));
+        palette = headPalette->palette;
       }
       break;
     }
