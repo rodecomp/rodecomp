@@ -22,3 +22,13 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 
   return *this;
 }
+
+#include <map>
+
+template <>
+// OFFSET: 0x00AD8080
+// FUNCTION: fn_17862
+std::map<int, PathNode*>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

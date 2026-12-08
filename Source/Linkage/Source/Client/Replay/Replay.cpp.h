@@ -1,5 +1,16 @@
 #pragma once
 
+#include <vector>
+
+struct ReplayCachedPacket;
+
+template <>
+// OFFSET: 0x00B83A40
+// FUNCTION: fn_19303
+constexpr std::vector<ReplayCachedPacket>::~vector() noexcept {
+  this->_Tidy();
+}
+
 #include "File/CommonObject.h"
 #include "Client/Replay/Replay.h"
 #include "UI/GameSettings/TalkType.h"
@@ -24,3 +35,4 @@
 
 template void std::list<ITEM_INFO>::_Construct_range_unchecked<ITEM_INFO*>(ITEM_INFO*, ITEM_INFO*);
 #include "Contents/ClientState.h"
+

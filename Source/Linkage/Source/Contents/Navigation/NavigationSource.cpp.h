@@ -1,5 +1,16 @@
 #pragma once
 
+#include <vector>
+
+struct NaviLink;
+
+template <>
+// OFFSET: 0x00B88310
+// FUNCTION: fn_19367
+constexpr std::vector<NaviLink>::~vector() noexcept {
+  this->_Tidy();
+}
+
 #include "Contents/Navigation/NavigationManager.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"

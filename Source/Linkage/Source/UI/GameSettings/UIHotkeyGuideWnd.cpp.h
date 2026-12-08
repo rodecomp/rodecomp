@@ -76,3 +76,12 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,HotkeyGuideLabel>>>::
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+#include <vector>
+
+template <>
+// OFFSET: 0x00966880
+// FUNCTION: fn_13159
+constexpr std::vector<HotkeyGuideEntry>::~vector() noexcept {
+  this->_Tidy();
+}
