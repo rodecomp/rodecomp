@@ -28,14 +28,7 @@ CCURLMgr::CCURLMgr() : m_module(nullptr) {
   }
 }
 
-// INLINED
-CCURLMgr::~CCURLMgr() {
-  this->globalCleanup();
-  if (this->m_module) {
-    FreeLibrary(this->m_module);
-    this->m_module = nullptr;
-  }
-}
+// OFFSET: 0x005E8F10
 
 // OFFSET: 0x005E9290
 // FUNCTION: fn_03952

@@ -28,6 +28,9 @@ struct ItemReformInfo {
   /* 0051 */ bool preserveGrade;
   /* 0054 */ std::string informationString;
 
+  // OFFSET: 0x005F9B30
+  // FUNCTION: fn_48568
+  ~ItemReformInfo() = default;
   ItemReformInfo(const ItemReformInfo& other) = default;
   ItemReformInfo(ItemReformInfo&& other) = default;
   // OFFSET: 0x005F9BA0

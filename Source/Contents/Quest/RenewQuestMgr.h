@@ -127,6 +127,10 @@ struct RenewQuestFilter {
 
   /* 0000 */ std::string m_name;
   /* 0018 */ std::list<std::string> m_icons;
+
+  // OFFSET: 0x006772B0
+  // FUNCTION: fn_48580
+  ~RenewQuestFilter() = default;
 };
 
 class CRenewQuestMgr {

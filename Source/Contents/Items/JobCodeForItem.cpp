@@ -53,10 +53,14 @@ void CJobCodeForItem::AddJobCodeFromGroups(unsigned long code, Groups... groups)
 // FUNCTION: fn_06433
 // OFFSET: 0x006C8D90
 // FUNCTION: fn_06434
+// OFFSET: 0x006C8E70
+// FUNCTION: fn_48591
 // OFFSET: 0x006C8F60
 // FUNCTION: fn_06435
 // OFFSET: 0x006C9050
 // FUNCTION: fn_06436
+// OFFSET: 0x006C9140
+// FUNCTION: fn_48597
 template <typename... Jobs>
 void CJobCodeForItem::AddJobCode(unsigned long code, Jobs... jobs) {
   std::set<JobId> jobSet = {jobs...};
@@ -83,6 +87,8 @@ void CJobCodeForItem::AddJobCode(unsigned long code, Jobs... jobs) {
 // FUNCTION: fn_06441
 // OFFSET: 0x006C96F0
 // FUNCTION: fn_06442
+// OFFSET: 0x006C97E0
+// FUNCTION: fn_48572
 // OFFSET: 0x006C98F0
 // FUNCTION: fn_06443
 // OFFSET: 0x006C9A00
