@@ -213,7 +213,8 @@ HRESULT STDMETHODCALLTYPE CWebEventReceiver::Invoke(DISPID id, REFIID, LCID, WOR
       this->m_documentCookie = 0;
     }
     if (SUCCEEDED(this->m_browser->get_Document(&this->m_document)) && this->m_document) {
-      AdviseBrowserEvents(this->m_document, this, DIID_HTMLDocumentEvents2, &this->m_documentCookie);
+      DWORD* cookie = &this->m_documentCookie;
+      AdviseBrowserEvents(this->m_document, this, DIID_HTMLDocumentEvents2, cookie);
     }
 
     browserIdentity->Release();
