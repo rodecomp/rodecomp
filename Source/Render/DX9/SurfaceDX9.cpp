@@ -201,7 +201,11 @@ void CSurfaceDX9::Upload(int x, int y, int width, int height, const std::uint32_
 
       for (int column = 0; column < width; ++column) {
         const std::uint32_t color = source[column];
-        output[column] = (color & 0xFFFFFF) == 0xFF00FF ? 0 : static_cast<std::uint16_t>(ConvertColor(description.Format, color));
+        if ((color & 0xFFFFFF) == 0xFF00FF) {
+          output[column] = 0;
+        } else {
+          output[column] = static_cast<std::uint16_t>(ConvertColor(description.Format, color));
+        }
       }
     }
   } else if (description.Format == D3DFMT_A8R8G8B8 || description.Format == D3DFMT_X8R8G8B8) {
@@ -210,10 +214,11 @@ void CSurfaceDX9::Upload(int x, int y, int width, int height, const std::uint32_
       const std::uint32_t* source = pixels + row * stride;
 
       for (int column = 0; column < width; ++column) {
-        if ((source[column] & 0xFFFFFF) == 0xFF00FF) {
+        const std::uint32_t color = source[column];
+        if ((color & 0xFFFFFF) == 0xFF00FF) {
           output[column] = 0;
         } else {
-          output[column] = source[column];
+          output[column] = color;
         }
       }
     }
