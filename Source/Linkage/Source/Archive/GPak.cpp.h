@@ -35,15 +35,118 @@ using PakTraitsOf = std::_Umap_traits<typename Map::key_type, typename Map::mapp
 template <class Map>
 using PakHashOf = std::_Hash<PakTraitsOf<Map>>;
 
+template <>
+// OFFSET: 0x006468C0
+// FUNCTION: fn_04883
+__declspec(noinline) constexpr void std::fill<PakHashOf<PakCrypterMap>::_Unchecked_iterator*, PakHashOf<PakCrypterMap>::_Unchecked_iterator>(
+  PakHashOf<PakCrypterMap>::_Unchecked_iterator* const _First, PakHashOf<PakCrypterMap>::_Unchecked_iterator* const _Last, const PakHashOf<PakCrypterMap>::_Unchecked_iterator& _Val
+) {
+  std::_Adl_verify_range(_First, _Last);
+  if constexpr (std::_Is_vb_iterator<PakHashOf<PakCrypterMap>::_Unchecked_iterator*, true>) {
+    std::_Fill_vbool(_First, _Last, _Val);
+  } else {
+    auto _UFirst = std::_Get_unwrapped(_First);
+    const auto _ULast = std::_Get_unwrapped(_Last);
+    if (!std::is_constant_evaluated()) {
+      if constexpr (std::_Fill_memset_is_safe<decltype(_UFirst), PakHashOf<PakCrypterMap>::_Unchecked_iterator>) {
+        std::_Fill_memset(_UFirst, _Val, static_cast<size_t>(_ULast - _UFirst));
+        return;
+      } else if constexpr (std::_Fill_zero_memset_is_safe<decltype(_UFirst), PakHashOf<PakCrypterMap>::_Unchecked_iterator>) {
+        if (std::_Is_all_bits_zero(_Val)) {
+          std::_Fill_zero_memset(_UFirst, static_cast<size_t>(_ULast - _UFirst));
+          return;
+        }
+      }
+    }
+
+    for (; _UFirst != _ULast; ++_UFirst) {
+      *_UFirst = _Val;
+    }
+  }
+}
+template <>
+// OFFSET: 0x00646930
+// FUNCTION: fn_04884
+__declspec(noinline) constexpr void std::fill<PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator*, PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator>(
+  PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator* const _First, PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator* const _Last, const PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator& _Val
+) {
+  std::_Adl_verify_range(_First, _Last);
+  if constexpr (std::_Is_vb_iterator<PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator*, true>) {
+    std::_Fill_vbool(_First, _Last, _Val);
+  } else {
+    auto _UFirst = std::_Get_unwrapped(_First);
+    const auto _ULast = std::_Get_unwrapped(_Last);
+    if (!std::is_constant_evaluated()) {
+      if constexpr (std::_Fill_memset_is_safe<decltype(_UFirst), PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator>) {
+        std::_Fill_memset(_UFirst, _Val, static_cast<size_t>(_ULast - _UFirst));
+        return;
+      } else if constexpr (std::_Fill_zero_memset_is_safe<decltype(_UFirst), PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator>) {
+        if (std::_Is_all_bits_zero(_Val)) {
+          std::_Fill_zero_memset(_UFirst, static_cast<size_t>(_ULast - _UFirst));
+          return;
+        }
+      }
+    }
+
+    for (; _UFirst != _ULast; ++_UFirst) {
+      *_UFirst = _Val;
+    }
+  }
+}
+template <>
 // OFFSET: 0x00654D10
 // FUNCTION: fn_05051
-template void std::_Hash_vec<PakCrypterMap::_Mybase::_Aliter>::_Assign_grow(const size_type, const value_type);
+void std::_Hash_vec<PakHashOf<PakCrypterMap>::_Aliter>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  _STL_INTERNAL_CHECK(_Oldsize <= _Cells);
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+template <>
 // OFFSET: 0x00654E00
 // FUNCTION: fn_05052
-template void std::_Hash_vec<PakDecryptFunctionMap::_Mybase::_Aliter>::_Assign_grow(const size_type, const value_type);
+void std::_Hash_vec<PakHashOf<PakDecryptFunctionMap>::_Aliter>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  _STL_INTERNAL_CHECK(_Oldsize <= _Cells);
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+template <>
 // OFFSET: 0x00654EF0
 // FUNCTION: fn_05053
-template bool PakCrypterMap::_Mybase::_Check_rehash_required_1() const noexcept;
+bool PakHashOf<PakCrypterMap>::_Check_rehash_required_1() const noexcept {
+  const size_type _Oldsize = _List._Mypair._Myval2._Mysize;
+  const auto _Newsize = _Oldsize + 1;
+  return max_load_factor() < static_cast<float>(_Newsize) / static_cast<float>(bucket_count());
+}
 template <>
 // OFFSET: 0x00654F60
 // FUNCTION: fn_05055
@@ -53,54 +156,327 @@ void PakDecryptImpl::_Delete_this(bool _Dealloc) noexcept {
     _Deallocate<alignof(_Func_impl_no_alloc)>(this, sizeof(_Func_impl_no_alloc));
   }
 }
+template <>
 // OFFSET: 0x00654FB0
 // FUNCTION: fn_05056
-template bool PakDecryptImpl::_Do_call(
-  std::string_view&&, std::span<const std::uint8_t, 60>&&, std::span<const std::uint8_t, 16>&&, std::span<const std::uint8_t>&&, std::span<std::uint8_t>&&
-);
+bool PakDecryptImpl::_Do_call(
+  std::string_view&& _Name, std::span<const std::uint8_t, 60>&& _Key, std::span<const std::uint8_t, 16>&& _Iv, std::span<const std::uint8_t>&& _Src, std::span<std::uint8_t>&& _Dst
+) {
+  return std::_Invoker_ret<bool>::_Call(
+    _Callee, std::forward<std::string_view>(_Name), std::forward<std::span<const std::uint8_t, 60>>(_Key), std::forward<std::span<const std::uint8_t, 16>>(_Iv),
+    std::forward<std::span<const std::uint8_t>>(_Src), std::forward<std::span<std::uint8_t>>(_Dst)
+  );
+}
+template <>
 // OFFSET: 0x00654FF0
 // FUNCTION: fn_05057
-template void PakCrypterMap::_Mybase::_Forced_rehash(size_type);
+void PakHashOf<PakCrypterMap>::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = PakTraitsOf<PakCrypterMap>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakCrypterMap>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakCrypterMap>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+template <>
 // OFFSET: 0x00655190
 // FUNCTION: fn_05058
-template void PakDecryptFunctionMap::_Mybase::_Forced_rehash(size_type);
+void PakHashOf<PakDecryptFunctionMap>::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = PakTraitsOf<PakDecryptFunctionMap>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakDecryptFunctionMap>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakDecryptFunctionMap>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+template <>
 // OFFSET: 0x00655330
 // FUNCTION: fn_05059
-template const void* PakDecryptImpl::_Get() const noexcept;
+const void* PakDecryptImpl::_Get() const noexcept {
+  return std::addressof(_Callee);
+}
+template <>
 // OFFSET: 0x00655340
 // FUNCTION: fn_05060
-template PakCrypterNode* PakCrypterMap::_Mybase::_Insert_new_node_before(const std::size_t, PakCrypterNode* const, PakCrypterNode* const) noexcept;
+auto PakHashOf<PakCrypterMap>::_Insert_new_node_before(const std::size_t _Hashval, const _Nodeptr _Insert_before, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  const _Nodeptr _Insert_after = _Insert_before->_Prev;
+  ++_List._Mypair._Myval2._Mysize;
+  std::_Construct_in_place(_Newnode->_Next, _Insert_before);
+  std::_Construct_in_place(_Newnode->_Prev, _Insert_after);
+  _Insert_after->_Next = _Newnode;
+  _Insert_before->_Prev = _Newnode;
+
+  const auto _Head = _List._Mypair._Myval2._Myhead;
+  const auto _Bucket_array = _Vec._Mypair._Myval2._Myfirst;
+  const size_type _Bucket = _Hashval & _Mask;
+  _Unchecked_iterator& _Bucket_lo = _Bucket_array[_Bucket << 1];
+  _Unchecked_iterator& _Bucket_hi = _Bucket_array[(_Bucket << 1) + 1];
+  if (_Bucket_lo._Ptr == _Head) {
+    _Bucket_lo._Ptr = _Newnode;
+    _Bucket_hi._Ptr = _Newnode;
+  } else if (_Bucket_lo._Ptr == _Insert_before) {
+    _Bucket_lo._Ptr = _Newnode;
+  } else if (_Bucket_hi._Ptr == _Insert_after) {
+    _Bucket_hi._Ptr = _Newnode;
+  }
+
+  return _Newnode;
+}
+template <>
 // OFFSET: 0x006553C0
 // FUNCTION: fn_05062
-template void PakCrypterMap::_Mybase::_Rehash_for_1();
+void PakHashOf<PakCrypterMap>::_Rehash_for_1() {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  const auto _Newsize = _Oldsize + 1;
+  _Forced_rehash(_Desired_grow_bucket_count(_Newsize));
+}
 template <>
 // OFFSET: 0x00655460
 // FUNCTION: fn_05064
 const type_info& PakDecryptImpl::_Target_type() const noexcept {
   return typeid(PakDecryptCallable);
 }
+template <>
 // OFFSET: 0x00655470
 // FUNCTION: fn_05065
-template PakDecryptFunctionMap::iterator PakDecryptFunctionMap::_Mybase::erase(const_iterator, const_iterator) noexcept;
+auto PakHashOf<PakDecryptFunctionMap>::_Unchecked_erase(_Nodeptr _First, const _Nodeptr _Last) noexcept -> _Nodeptr {
+  if (_First == _Last) {
+    return _Last;
+  }
+
+  const auto _End = _List._Mypair._Myval2._Myhead;
+  const auto _Bucket_bounds = _Vec._Mypair._Myval2._Myfirst;
+  _Range_eraser _Eraser{_List, _First};
+  {
+    const auto _Predecessor = _First->_Prev;
+    const size_type _Bucket = bucket(PakTraitsOf<PakDecryptFunctionMap>::_Kfn(_Eraser._Next->_Myval));
+    _Nodeptr& _Bucket_lo = _Bucket_bounds[_Bucket << 1]._Ptr;
+    _Nodeptr& _Bucket_hi = _Bucket_bounds[(_Bucket << 1) + 1]._Ptr;
+    const bool _Update_lo = _Bucket_lo == _Eraser._Next;
+    const _Nodeptr _Old_hi = _Bucket_hi;
+    for (;;) {
+      const bool _At_bucket_back = _Eraser._Next == _Old_hi;
+      _Eraser._Bump_erased();
+      if (_At_bucket_back) {
+        break;
+      }
+
+      if (_Eraser._Next == _Last) {
+        if (_Update_lo) {
+          _Bucket_lo = _Eraser._Next;
+        }
+
+        return _Last;
+      }
+    }
+
+    if (_Update_lo) {
+      _Bucket_lo = _End;
+      _Bucket_hi = _End;
+    } else {
+      _Bucket_hi = _Predecessor;
+    }
+  }
+
+  while (_Eraser._Next != _Last) {
+    const size_type _Bucket = bucket(PakTraitsOf<PakDecryptFunctionMap>::_Kfn(_Eraser._Next->_Myval));
+    _Nodeptr& _Bucket_lo = _Bucket_bounds[_Bucket << 1]._Ptr;
+    _Nodeptr& _Bucket_hi = _Bucket_bounds[(_Bucket << 1) + 1]._Ptr;
+    const _Nodeptr _Old_hi = _Bucket_hi;
+    for (;;) {
+      const bool _At_bucket_back = _Eraser._Next == _Old_hi;
+      _Eraser._Bump_erased();
+      if (_At_bucket_back) {
+        break;
+      }
+
+      if (_Eraser._Next == _Last) {
+        _Bucket_lo = _Eraser._Next;
+        return _Last;
+      }
+    }
+
+    _Bucket_lo = _End;
+    _Bucket_hi = _End;
+  }
+
+  return _Last;
+}
 template <>
 // OFFSET: 0x00655690
 // FUNCTION: fn_05066
 constexpr PakCrypterNode* std::allocator<PakCrypterNode>::allocate(const std::size_t _Count) {
   return static_cast<PakCrypterNode*>(std::_Allocate<std::_New_alignof<PakCrypterNode>>(std::_Get_size_of_n<sizeof(PakCrypterNode)>(_Count)));
 }
+template <>
 // OFFSET: 0x00655D70
 // FUNCTION: fn_05069
-template std::_Hash_find_last_result<PakArchiveKeyMap::_Mybase::_Nodeptr> PakArchiveKeyMap::_Mybase::_Find_last<std::uint16_t>(
-  const std::uint16_t&, const std::size_t
-) const;
+template <>
+auto PakHashOf<PakArchiveKeyMap>::_Find_last<std::uint16_t>(const std::uint16_t& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, PakTraitsOf<PakArchiveKeyMap>::_Kfn(_Where->_Myval))) {
+      if constexpr (!PakTraitsOf<PakArchiveKeyMap>::_Standard) {
+        if (_Traitsobj(PakTraitsOf<PakArchiveKeyMap>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
 // OFFSET: 0x00655F00
 // FUNCTION: fn_05070
 template void PakRanluxBase::_Seed<unsigned int>(unsigned int&, bool, std::true_type);
+template <>
 // OFFSET: 0x00656370
 // FUNCTION: fn_05072
-template __declspec(noinline) void std::fill<PakArchiveKeyMap::_Mybase::_Unchecked_iterator*, PakArchiveKeyMap::_Mybase::_Unchecked_iterator>(
-  PakArchiveKeyMap::_Mybase::_Unchecked_iterator* const, PakArchiveKeyMap::_Mybase::_Unchecked_iterator* const, const PakArchiveKeyMap::_Mybase::_Unchecked_iterator&
-);
+__declspec(noinline) constexpr void std::fill<PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator*, PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator>(
+  PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator* const _First, PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator* const _Last, const PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator& _Val
+) {
+  std::_Adl_verify_range(_First, _Last);
+  if constexpr (std::_Is_vb_iterator<PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator*, true>) {
+    std::_Fill_vbool(_First, _Last, _Val);
+  } else {
+    auto _UFirst = std::_Get_unwrapped(_First);
+    const auto _ULast = std::_Get_unwrapped(_Last);
+    if (!std::is_constant_evaluated()) {
+      if constexpr (std::_Fill_memset_is_safe<decltype(_UFirst), PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator>) {
+        std::_Fill_memset(_UFirst, _Val, static_cast<size_t>(_ULast - _UFirst));
+        return;
+      } else if constexpr (std::_Fill_zero_memset_is_safe<decltype(_UFirst), PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator>) {
+        if (std::_Is_all_bits_zero(_Val)) {
+          std::_Fill_zero_memset(_UFirst, static_cast<size_t>(_ULast - _UFirst));
+          return;
+        }
+      }
+    }
+
+    for (; _UFirst != _ULast; ++_UFirst) {
+      *_UFirst = _Val;
+    }
+  }
+}
 template <>
 // OFFSET: 0x006564D0
 // FUNCTION: fn_45535
@@ -229,9 +605,13 @@ unsigned int PakRanluxBase::operator()() {
   this->_Idx = _Ix + 1;
   return this->_Ax[_Ix];
 }
+template <>
 // OFFSET: 0x00657C30
 // FUNCTION: fn_05095
-template unsigned int std::linear_congruential<unsigned int, 40014, 0, 2147483563>::operator()() noexcept;
+unsigned int std::linear_congruential<unsigned int, 40014, 0, 2147483563>::operator()() noexcept {
+  _Prev = std::_Next_linear_congruential_value<unsigned int, 40014, 0, 2147483563>(_Prev);
+  return _Prev;
+}
 template <>
 // OFFSET: 0x00659FC0
 // FUNCTION: fn_05119
@@ -435,12 +815,6 @@ std::set<myGPack::PakFreeBlock>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
-// OFFSET: 0x006468C0
-// FUNCTION: fn_04883
-template void std::fill<unsigned int*, unsigned int>(unsigned int* const, unsigned int* const, const unsigned int&);
-// OFFSET: 0x00646930
-// FUNCTION: fn_04884
-template void std::fill<int*, int>(int* const, int* const, const int&);
 template <>
 // OFFSET: 0x006451C0
 // FUNCTION: fn_04852
