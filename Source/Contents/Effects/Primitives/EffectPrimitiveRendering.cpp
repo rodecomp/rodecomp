@@ -667,10 +667,8 @@ void CEffectPrim::Render(int argument) {
         const unsigned char green = static_cast<unsigned char>(this->state.argb >> 8);
         const unsigned char blue = static_cast<unsigned char>(this->state.argb >> 16);
         vector3d corners[4];
-        for (int index = 0; index < 4; ++index) {
-          corners[index].x = 0.0f;
-          corners[index].y = 0.0f;
-          corners[index].z = 0.0f;
+        for (vector3d& corner : corners) {
+          corner = vector3d{0.0f, 0.0f, 0.0f};
         }
         corners[0].x = -200.0f;
         corners[0].y = -10.0f;
