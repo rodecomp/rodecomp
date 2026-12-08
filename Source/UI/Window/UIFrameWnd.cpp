@@ -1085,7 +1085,8 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     if (a != 7) {
       break;
     }
-    int width = b <= 512 ? b : 512;
+    const bool widthFits = b <= 512;
+    int width = widthFits ? b : 512;
     int height = c <= 384 ? c : 384;
     if (width < 280) {
       width = 280;
