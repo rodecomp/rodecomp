@@ -244,11 +244,12 @@ bool Replay::WriteSection(int id, std::uint32_t size, unsigned char* data, int e
 // OFFSET: 0x00B855B0
 // FUNCTION: fn_19326
 bool Replay::WriteSection(int id, const std::vector<unsigned char>& bytes, int event) {
-  if (bytes.end() == bytes.begin()) {
+  const auto end = bytes.end();
+  if (bytes.begin() == end) {
     return false;
   }
 
-  const std::uint32_t size = static_cast<std::uint32_t>(bytes.size());
+  const std::uint32_t size = static_cast<std::uint32_t>(end - bytes.begin());
   unsigned char* data = const_cast<unsigned char*>(bytes.data());
   if (id <= 0 || id >= 26 || size == 0 || data == nullptr) {
     return false;
