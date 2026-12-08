@@ -821,6 +821,8 @@ public:
   void ReceiveNotifyFont(const unsigned char* data);
   void ReceiveChangeGuild(const unsigned char* data);
   void ReceiveNpcSpriteChange(const unsigned char* data);
+  void ReceiveMonsterInfo(const unsigned char* data);
+  void ReceiveOpenEditDialog(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
   void OpenWordDisplay(CGameActor* actor);

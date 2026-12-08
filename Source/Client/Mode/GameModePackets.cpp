@@ -23978,6 +23978,25 @@ void CGameMode::ReceiveNpcSpriteChange(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D4FCE0
+// FUNCTION: fn_48550
+void CGameMode::ReceiveMonsterInfo(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_MONSTER_INFO*>(data);
+  const std::uint16_t id = packet->monsterId;
+  if (id != JT_ARCHER_GUARDIAN && id != JT_KNIGHT_GUARDIAN && id != JT_SOLDIER_GUARDIAN && id != JT_SWORD_GUARDIAN && id != JT_BOW_GUARDIAN) {
+    g_windowMgr.EnsureWindow(WID_MONSTERINFOWND)->SendMsg(nullptr, UM_SET_MONSTER_INFO, reinterpret_cast<std::intptr_t>(data), 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D50460
+// FUNCTION: fn_48551
+void CGameMode::ReceiveOpenEditDialog(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  if (this->scene->GetGameActorByAID(packet->aid)) {
+    g_windowMgr.EnsureWindow(WID_NPCEDITDIALOGWND)->SendMsg(nullptr, UM_SETNAID, packet->aid, 0, 0, 0);
+  }
+}
+
 // OFFSET: 0x00D4D340
 // FUNCTION: fn_48439
 void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
