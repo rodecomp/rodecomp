@@ -275,7 +275,7 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   for (int y = 0; y < locked.dwHeight; ++y) {
     const unsigned char* source = static_cast<const unsigned char*>(locked.lpSurface) + y * locked.lPitch;
 
-    for (DWORD x = 0, offset = 0; x < locked.dwWidth; ++x) {
+    for (DWORD x = 0; x < locked.dwWidth; ++x) {
       const int index = 3 * (paddedWidth * y + x);
       const int remaining = size - index;
 
@@ -292,15 +292,12 @@ bool CRendererDX7::SaveLogo(std::string filename) {
 
         if ((*color & 0xFFFFFF) != 0xFF00FF) {
           memcpy_s(destination, remaining, color, 3);
-          offset += pixelBytes;
           continue;
         }
       }
 
-      const unsigned char* pixel = source + offset;
-
       if (locked.ddpfPixelFormat.dwRGBBitCount == 16) {
-        const DWORD value = *reinterpret_cast<const std::uint16_t*>(pixel);
+        const DWORD value = *reinterpret_cast<const std::uint16_t*>(source + x * pixelBytes);
         destination[0] = static_cast<unsigned char>(
           static_cast<unsigned char>((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blueMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.shift : 0))
           << (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.expansion : 8)
@@ -314,10 +311,8 @@ bool CRendererDX7::SaveLogo(std::string filename) {
           << (g_deviceOwnerDX7 ? g_deviceOwnerDX7->red.expansion : 8)
         );
       } else {
-        memcpy_s(destination, remaining, pixel, 3);
+        memcpy_s(destination, remaining, source + x * pixelBytes, 3);
       }
-
-      offset += pixelBytes;
     }
   }
 
