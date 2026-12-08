@@ -3628,37 +3628,36 @@ CUIFrameWnd* CUIRegisterMgr::Create(int key) {
 // FUNCTION: fn_14556
 void CUIRegisterMgr::Load() {
   CFile file;
-  if (file.Open(g_uiInfoPath, 0, false, true)) {
-    std::string data;
-    data.resize(file.GetSize(), '\0');
-    file.Read(data.data(), file.GetSize());
-    file.Close();
-    data = Base64Decode(data, false);
+  if (!file.Open(g_uiInfoPath, 0, false, true)) return;
+  std::string data;
+  data.resize(file.GetSize(), '\0');
+  file.Read(data.data(), file.GetSize());
+  file.Close();
+  data = Base64Decode(data, false);
 
-    LuaScript script;
-    script.Open();
-    if (script.Execute(data.c_str(), data.size()) && script.Load(g_uiInfoScriptPath, true, false)) {
-      for (const auto& entry : this->entries) {
-        bool available = false;
-        POINT position;
-        position.x = 0;
-        position.y = 0;
-        script.Call("GetWindowPos", "d>bdd", entry.first, &available, &position.x, &position.y);
-        if (available) {
-          this->windowPositions[entry.first] = position;
-        }
+  LuaScript script;
+  script.Open();
+  if (script.Execute(data.c_str(), data.size()) && script.Load(g_uiInfoScriptPath, true, false)) {
+    for (const auto& entry : this->entries) {
+      bool available = false;
+      POINT position;
+      position.x = 0;
+      position.y = 0;
+      script.Call("GetWindowPos", "d>bdd", entry.first, &available, &position.x, &position.y);
+      if (available) {
+        this->windowPositions[entry.first] = position;
+      }
 
-        SIZE size;
-        size.cx = 0;
-        size.cy = 0;
-        script.Call("GetWindowSize", "d>bdd", entry.first, &available, &size.cx, &size.cy);
-        if (available) {
-          this->windowSizes[entry.first] = size;
-        }
+      SIZE size;
+      size.cx = 0;
+      size.cy = 0;
+      script.Call("GetWindowSize", "d>bdd", entry.first, &available, &size.cx, &size.cy);
+      if (available) {
+        this->windowSizes[entry.first] = size;
       }
     }
-    script.Close();
   }
+  script.Close();
 }
 
 // INLINED
