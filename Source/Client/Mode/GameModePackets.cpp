@@ -299,6 +299,61 @@ namespace {
     /* 001A */ std::uint32_t card3;
   };
 
+  struct Item1740EquipFlagsRecord {
+    /* 0000 */ std::int16_t index;
+    /* 0002 */ int itemId;
+    /* 0006 */ unsigned char type;
+    /* 0007 */ std::uint16_t location;
+    /* 0009 */ std::uint16_t wearState;
+    /* 000B */ unsigned char refine;
+    /* 000C */ std::uint32_t cards[4];
+    /* 001C */ std::uint32_t expireTime;
+    /* 0020 */ std::uint16_t bindOnEquip;
+    /* 0022 */ std::uint16_t sprite;
+    /* 0024 */ unsigned char identified : 1;
+    /* 0024 */ unsigned char damaged : 1;
+    /* 0024 */ unsigned char placeEtcTab : 1;
+  };
+
+  struct Item1740FlagsRecord {
+    /* 0000 */ std::int16_t index;
+    /* 0002 */ int itemId;
+    /* 0006 */ unsigned char type;
+    /* 0007 */ std::int16_t quantity;
+    /* 0009 */ std::uint16_t wearState;
+    /* 000B */ std::uint32_t cards[4];
+    /* 001B */ std::uint32_t expireTime;
+    /* 001F */ unsigned char identified : 1;
+    /* 001F */ unsigned char placeEtcTab : 1;
+  };
+
+  struct Item1740ListCardRecord {
+    /* 0000 */ std::int16_t index;
+    /* 0002 */ int itemId;
+    /* 0006 */ unsigned char type;
+    /* 0007 */ unsigned char identified;
+    /* 0008 */ std::int16_t quantity;
+    /* 000A */ std::uint16_t wearState;
+    /* 000C */ std::uint32_t card0;
+    /* 0010 */ std::uint32_t card1;
+    /* 0014 */ std::uint32_t card2;
+    /* 0018 */ std::uint32_t card3;
+  };
+
+  struct Item1740ListCardExpiryRecord {
+    /* 0000 */ std::int16_t index;
+    /* 0002 */ int itemId;
+    /* 0006 */ unsigned char type;
+    /* 0007 */ unsigned char identified;
+    /* 0008 */ std::int16_t quantity;
+    /* 000A */ std::uint16_t wearState;
+    /* 000C */ std::uint32_t card0;
+    /* 0010 */ std::uint32_t card1;
+    /* 0014 */ std::uint32_t card2;
+    /* 0018 */ std::uint32_t card3;
+    /* 001C */ std::uint32_t expireTime;
+  };
+
   struct Item1740EquipRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
@@ -506,6 +561,10 @@ namespace {
   static_assert(sizeof(PacketLengthHeader) == 0x04);
   static_assert(sizeof(Item1740Record) == 0x22);
   static_assert(sizeof(Item1740EquipRecord) == 0x26);
+  static_assert(sizeof(Item1740EquipFlagsRecord) == 0x25);
+  static_assert(sizeof(Item1740FlagsRecord) == 0x20);
+  static_assert(sizeof(Item1740ListCardRecord) == 0x1C);
+  static_assert(sizeof(Item1740ListCardExpiryRecord) == 0x20);
   static_assert(sizeof(ValuePacket) == 0x06);
   static_assert(sizeof(ChatTextEntry) == 0x10);
   static_assert(sizeof(ChatEntryListPacket) == 0x16);
@@ -21882,12 +21941,117 @@ void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
 }
 
 // OFFSET: 0x00D24AD0
+// FUNCTION: fn_48421
+__declspec(noinline) void CGameMode::ReceiveItem1740EquipFlags(const unsigned char* packet) {
+  const PacketLengthHeader* header = reinterpret_cast<const PacketLengthHeader*>(packet);
+  const int count = (header->length - sizeof(PacketLengthHeader)) / sizeof(Item1740EquipFlagsRecord);
+  const Item1740EquipFlagsRecord* records = reinterpret_cast<const Item1740EquipFlagsRecord*>(header + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740EquipFlagsRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[2] = record->location;
+    item.identity[1] = record->index;
+    item.identity[3] = record->wearState;
+    item.quantity = 1;
+    std::memcpy(item.cards, record->cards, sizeof(record->cards));
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = record->damaged;
+    item.refiningLevel = record->refine;
+    item.expireTime = record->expireTime;
+    item.bindOnEquip = record->bindOnEquip;
+    item.sprite = record->sprite;
+    item.placeEtcTab = record->placeEtcTab;
+    g_session.AddMerchantShopItem(item);
+  }
+
+  g_session.RefreshItem1740Window();
+}
 
 // OFFSET: 0x00D251D0
+// FUNCTION: fn_48422
+__declspec(noinline) void CGameMode::ReceiveItem1740Flags(const unsigned char* packet) {
+  const PacketLengthHeader* header = reinterpret_cast<const PacketLengthHeader*>(packet);
+  const int count = (header->length - sizeof(PacketLengthHeader)) / sizeof(Item1740FlagsRecord);
+  const Item1740FlagsRecord* records = reinterpret_cast<const Item1740FlagsRecord*>(header + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740FlagsRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[1] = record->index;
+    item.identity[2] = 0;
+    item.identity[3] = record->wearState;
+    item.quantity = record->quantity;
+    std::memcpy(item.cards, record->cards, sizeof(record->cards));
+    item.SetItemId(record->itemId);
+    item.damaged = 0;
+    item.identified = record->identified;
+    item.refiningLevel = 0;
+    item.expireTime = record->expireTime;
+    item.placeEtcTab = record->placeEtcTab;
+    g_session.AddMerchantShopItem(item);
+  }
+
+  g_session.RefreshItem1740Window();
+}
 
 // OFFSET: 0x00D25460
+// FUNCTION: fn_48423
+__declspec(noinline) void CGameMode::ReceiveItem1740ListCard(const unsigned char* packet) {
+  const PacketLengthHeader* header = reinterpret_cast<const PacketLengthHeader*>(packet);
+  const int count = (header->length - sizeof(PacketLengthHeader)) / sizeof(Item1740ListCardRecord);
+  const Item1740ListCardRecord* records = reinterpret_cast<const Item1740ListCardRecord*>(header + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740ListCardRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[2] = 0;
+    item.identity[1] = record->index;
+    item.identity[3] = record->wearState;
+    item.quantity = record->quantity;
+    item.cards[0] = record->card0;
+    item.cards[1] = record->card1;
+    item.cards[2] = record->card2;
+    item.cards[3] = record->card3;
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    g_session.AddMerchantShopItem(item);
+  }
+
+  g_session.RefreshItem1740Window();
+}
 
 // OFFSET: 0x00D255B0
+// FUNCTION: fn_48424
+__declspec(noinline) void CGameMode::ReceiveItem1740ListCardExpiry(const unsigned char* packet) {
+  const PacketLengthHeader* header = reinterpret_cast<const PacketLengthHeader*>(packet);
+  const int count = (header->length - sizeof(PacketLengthHeader)) / sizeof(Item1740ListCardExpiryRecord);
+  const Item1740ListCardExpiryRecord* records = reinterpret_cast<const Item1740ListCardExpiryRecord*>(header + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740ListCardExpiryRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[2] = 0;
+    item.identity[1] = record->index;
+    item.identity[3] = record->wearState;
+    item.quantity = record->quantity;
+    item.cards[0] = record->card0;
+    item.cards[1] = record->card1;
+    item.cards[2] = record->card2;
+    item.cards[3] = record->card3;
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    item.expireTime = record->expireTime;
+    g_session.AddMerchantShopItem(item);
+  }
+
+  g_session.RefreshItem1740Window();
+}
 
 // OFFSET: 0x00D25700
 // FUNCTION: fn_48425
