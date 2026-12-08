@@ -2674,12 +2674,15 @@ void CSession::RefreshMerchantMyShopItems() {
     const std::uint32_t value = FindListedPrice(this->m_merchantMirrorItems, itemId);
     if (value == 0xFFFFFFFF) {
       it = this->m_merchantMyShopItems.erase(it);
-    } else if (g_session.HasSwapEquipmentItem(it->identity[1]) == 1) {
-      it = this->m_merchantMyShopItems.erase(it);
     } else {
-      it->price = value;
-      it->realPrice = value;
-      ++it;
+      const int hasSwapItem = g_session.HasSwapEquipmentItem(it->identity[1]);
+      if (hasSwapItem == 1) {
+        it = this->m_merchantMyShopItems.erase(it);
+      } else {
+        it->price = value;
+        it->realPrice = value;
+        ++it;
+      }
     }
   }
 }
