@@ -23,6 +23,8 @@ struct DeviceStateDX9 {
   HRESULT SetTextureStageState(UINT stage, D3DTEXTURESTAGESTATETYPE state, DWORD value);
 };
 
+HRESULT DXTrace(const char* file, DWORD line, HRESULT hr, const char* message);
+
 class ScopedDeviceStateDX9 {
 public:
   // INLINED
