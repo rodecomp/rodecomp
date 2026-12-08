@@ -44,20 +44,17 @@ void CMode::DrawActionSprite(
 
   for (int index = 0; index < current.cellCount; ++index) {
     RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
+    RenderVertex* vertices = primitive->quad;
     const SpriteFrameCell& cell = current.Cell(index);
     if (cell.image == -1) {
       continue;
     }
 
-    const float scaleX = cell.scaleX;
-    const float scaleY = cell.scaleY;
     const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-    const float left = static_cast<float>(cell.x) * scale;
-    const float top = static_cast<float>(cell.y) * scale * scaleY;
-    const float scaledLeft = left * scaleX;
-    const float right = static_cast<float>(image->width * (image->doubleWidth + 1) - 1 + cell.x) * scale;
-    const float scaledRight = right * scaleX;
-    const float bottom = static_cast<float>(image->height * (image->doubleHeight + 1) - 1 + cell.y) * scale * scaleY;
+    const float left = cell.x * scale * cell.scaleX;
+    const float top = cell.y * scale * cell.scaleY;
+    const float right = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
+    const float bottom = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
 
     CTexture* texture;
     if (cell.imageType == 0) {
@@ -79,36 +76,29 @@ void CMode::DrawActionSprite(
     float x3;
     float y3;
     if (angle != 0.0f) {
-      const int degrees = static_cast<int>(angle);
-      const float cosine = ClientCosine(degrees);
-      const float sine = ClientSine(degrees);
+      const float cosine = ClientCosine(static_cast<int>(angle));
+      const float sine = ClientSine(static_cast<int>(angle));
       const float originX = static_cast<float>(x);
       const float originY = static_cast<float>(y);
-      y3 = cosine * bottom + sine * scaledLeft + originY;
-      x3 = cosine * scaledLeft - sine * bottom + originX;
-      y2 = cosine * bottom + sine * scaledRight + originY;
-      x2 = cosine * scaledRight - sine * bottom + originX;
-      y1 = sine * scaledRight + cosine * top + originY;
-      x1 = cosine * scaledRight - sine * top + originX;
-      y0 = sine * scaledLeft + cosine * top + originY;
-      x0 = cosine * scaledLeft - sine * top + originX;
+      x0 = originX + (left * cosine - top * sine);
+      y0 = originY + (left * sine + top * cosine);
+      x1 = originX + (right * cosine - top * sine);
+      y1 = originY + (right * sine + top * cosine);
+      x2 = originX + (right * cosine - bottom * sine);
+      y2 = originY + (right * sine + bottom * cosine);
+      x3 = originX + (left * cosine - bottom * sine);
+      y3 = originY + (left * sine + bottom * cosine);
     } else {
-      float first = scaledLeft;
-      float second = right;
-      if (cell.mirrored & 1) {
-        first = scaledRight;
-        second = left;
-      }
-
+      const float first = !(cell.mirrored & 1) ? left : right;
+      const float second = !(cell.mirrored & 1) ? right : left;
       const float originX = static_cast<float>(x);
       const float originY = static_cast<float>(y);
       y0 = y1 = originY + top;
-      x1 = x3 = scaleX * second + originX;
-      x0 = x2 = first + originX;
+      x1 = x3 = originX + second;
+      x0 = x2 = originX + first;
       y2 = y3 = originY + bottom;
     }
 
-    RenderVertex* vertices = primitive->quad;
     vertices[0].x = x0 + g_depthAverageHalf;
     vertices[0].y = y0 + g_depthAverageHalf;
     vertices[1].x = x1 + g_depthAverageHalf;
