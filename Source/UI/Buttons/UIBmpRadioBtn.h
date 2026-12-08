@@ -24,6 +24,9 @@ class UIBmpRadioBtn : public UIWindow {
 
 public:
   UIBmpRadioBtn();
+  // OFFSET: 0x008702D0
+  // FUNCTION: fn_11099
+  ~UIBmpRadioBtn() override {}
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnMouseHover(int x, int y) override;

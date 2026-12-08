@@ -10,6 +10,9 @@
 class CUIGameItem : public CUIControl {
 public:
   inline CUIGameItem();
+  // OFFSET: 0x009F7F70
+  // FUNCTION: fn_14779
+  ~CUIGameItem() override {}
 
   /* 0080 */ int mode;
   /* 0084 */ unsigned char showNameTooltip;

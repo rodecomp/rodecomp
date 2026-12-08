@@ -114,6 +114,9 @@ public:
 class CUIEnchantPage : public CUIControl {
 public:
   CUIEnchantPage();
+  // OFFSET: 0x009F7EB0
+  // FUNCTION: fn_14778
+  ~CUIEnchantPage() override {}
 
   /* 0080 */ CUIStaticImage* background;
   /* 0084 */ CUIGameItem* gameItem;
