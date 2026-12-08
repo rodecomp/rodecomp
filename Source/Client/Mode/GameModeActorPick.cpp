@@ -201,30 +201,33 @@ struct ContactNpcPacket {
 void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor* actor) {
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
-  const std::intptr_t mode = this->skillUseType;
+  const BOOL skillHanging = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
+  const BOOL shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+  int attack = !shiftHeld;
+  BOOL isGoodSkill = FALSE;
+  if (skillHanging) {
+    isGoodSkill = IsSupportSkill(this->skillId);
+  }
+  if (isGoodSkill) {
+    attack = shiftHeld;
+  }
 
-  int attack;
-  if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-    const int shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-    attack = IsSupportSkill(this->skillId) ? shiftHeld : shiftHeld == 0;
+  if (skillHanging) {
     this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
-  } else {
-    attack = HIBYTE(GetAsyncKeyState(VK_SHIFT)) == 0;
-    if (actor->objectType == NPC_PET_TYPE) {
+  } else if (actor->objectType == NPC_PET_TYPE) {
+    this->SetCursorAction(CURSOR_ACTION_DEFAULT);
+  } else if (g_session.GetMapProperty08() != 0) {
+    if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
+      attack = 0;
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-    } else if (g_session.GetMapProperty08() != 0) {
-      if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
-        attack = 0;
-        this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-      }
-    } else if (this->scene->isSiegeMode != 0) {
-      if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
-        attack = 0;
-        this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-      }
-    } else {
-      this->SetCursorAction(CURSOR_ACTION_ATTACK);
     }
+  } else if (this->scene->isSiegeMode != 0) {
+    if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
+      attack = 0;
+      this->SetCursorAction(CURSOR_ACTION_DEFAULT);
+    }
+  } else {
+    this->SetCursorAction(CURSOR_ACTION_ATTACK);
   }
 
   handled = MOUSE_INPUT_HANDLED;
@@ -431,7 +434,8 @@ void CGameMode::UpdateBalloons() {
       }
 
       this->skillBalloon->SetText(text.c_str(), 35);
-      this->skillBalloon->Move((g_renderer->viewport.width - 640) / 2 - this->skillBalloon->geometry.width / 2 + 320, 46 * g_renderer->viewport.height / 480);
+      const int width = this->skillBalloon->geometry.width;
+      this->skillBalloon->Move((g_renderer->viewport.width - 640) / 2 - width / 2 + 320, 46 * g_renderer->viewport.height / 480);
       this->skillBalloon->SetColors(0x32FF32, 0);
     }
 
@@ -1065,29 +1069,22 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* actor) {
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
-  const std::intptr_t mode = this->skillUseType;
-
   int skillMode;
-  unsigned int support;
-  bool optionalSelf;
-  unsigned int shiftHeld;
-  unsigned int attack;
-  if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
+  if (this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL) {
     skillMode = 1;
-    shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-    optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
-    support = IsSupportSkill(this->skillId);
-    attack = shiftHeld;
-    if (support) {
-      skillMode = 1;
-      attack = shiftHeld == 0;
-    }
   } else {
     skillMode = 0;
-    shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-    attack = shiftHeld;
-    support = 0;
-    optionalSelf = false;
+  }
+  const BOOL shiftHeld = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+  unsigned int attack = shiftHeld;
+  unsigned int support = 0;
+  bool optionalSelf = false;
+  if (skillMode) {
+    optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
+    support = IsSupportSkill(this->skillId);
+  }
+  if (support) {
+    attack = shiftHeld == 0;
   }
 
   if (pick) {
