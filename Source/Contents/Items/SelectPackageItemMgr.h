@@ -15,6 +15,15 @@ struct lua_State;
 extern short g_itemOptionPlaceholderId;
 
 struct SelectPackageTab {
+  // OFFSET: 0x0061E850
+  // FUNCTION: fn_48579
+  ~SelectPackageTab() = default;
+  SelectPackageTab() = default;
+  SelectPackageTab(const SelectPackageTab&) = default;
+  SelectPackageTab(SelectPackageTab&&) = default;
+  SelectPackageTab& operator=(const SelectPackageTab&) = default;
+  SelectPackageTab& operator=(SelectPackageTab&&) = default;
+
   /* 0000 */ std::string name;
   /* 0018 */ std::vector<ITEM_INFO> items;
 };
