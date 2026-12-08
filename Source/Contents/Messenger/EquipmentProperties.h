@@ -37,6 +37,8 @@ namespace EquipmentProperties {
   class CEquipmentProperties1Dim : public CEquipmentProperties {
   public:
     explicit CEquipmentProperties1Dim(EquipmentPropertyDefinition* definition);
+    // OFFSET: 0x0068B3A0
+    // FUNCTION: fn_48499
     ~CEquipmentProperties1Dim() override {}
     CEquipmentProperties* Accumulate(CEquipmentProperties* other) override;
     CEquipmentProperties* Clone() override;
@@ -105,6 +107,10 @@ namespace EquipmentProperties {
     /* 0000 */ int kind;
     /* 0004 */ std::unordered_map<int, int, CEquipmentValueHash> values;
     /* 0024 */ std::unordered_map<int, EquipmentValueC> statProperties;
+
+    // OFFSET: 0x006A5A50
+    // FUNCTION: fn_48498
+    ~CEquipmentInfo() = default;
   };
 
   class CEquipment {

@@ -25,6 +25,8 @@ CCaptchaUploadSchedule::CCaptchaUploadSchedule(const std::uint64_t& timestamp, c
   this->sent = 0;
 }
 
+// OFFSET: 0x006368B0
+// FUNCTION: fn_48500
 CCaptchaUploadSchedule::~CCaptchaUploadSchedule() {
   if (this->buffer) {
     delete[] static_cast<char*>(this->buffer);

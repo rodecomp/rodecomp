@@ -27,6 +27,10 @@ public:
     /* 0000 */ std::uint32_t guildId;
     /* 0004 */ std::uint32_t version;
     /* 0008 */ std::vector<unsigned char> data;
+
+    // OFFSET: 0x0065DC90
+    // FUNCTION: fn_48496
+    ~ReceivedEmblem() = default;
   };
 
   CGuildMgr();

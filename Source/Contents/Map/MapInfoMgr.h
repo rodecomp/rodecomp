@@ -31,7 +31,8 @@ struct MapNameDisplay {
 
   bool Draw();
   MapNameDisplay(std::string name, std::string subName, std::string bmp);
-  // INLINED
+  // OFFSET: 0x006CE600
+  // FUNCTION: fn_48497
   ~MapNameDisplay() {
     if (this->m_dc != nullptr) {
       delete this->m_dc;

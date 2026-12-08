@@ -21,7 +21,8 @@ public:
   int VerifyFile(const char* filename);
 
 protected:
-  // INLINED
+  // OFFSET: 0x004012D0
+  // FUNCTION: fn_48503
   void Clear() {
     this->m_error = 0;
     this->m_size = 0;

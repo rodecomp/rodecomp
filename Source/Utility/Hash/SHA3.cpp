@@ -72,7 +72,8 @@ void SHA3::Add(const unsigned char* data, unsigned int length) {
   }
 }
 
-// INLINED
+// OFFSET: 0x0061CB40
+// FUNCTION: fn_48504
 void SHA3::ProcessBuffer() {
   std::size_t offset = this->bufferedBytes;
   this->buffer[offset++] = 6;

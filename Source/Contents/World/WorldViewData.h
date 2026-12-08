@@ -49,6 +49,10 @@ public:
   /* 0014 */ std::string name;
   /* 002C */ std::string fieldName;
   /* 0044 */ std::string description;
+
+  // OFFSET: 0x00613550
+  // FUNCTION: fn_48501
+  ~CWorldViewField() = default;
 };
 
 class CWorldViewMap {
@@ -123,6 +127,9 @@ struct WorldViewRecord {
   WorldViewRecord(WorldViewRecord&& other) = default;
   WorldViewRecord& operator=(const WorldViewRecord& other) = default;
   WorldViewRecord& operator=(WorldViewRecord&& other) = default;
+  // OFFSET: 0x006153F0
+  // FUNCTION: fn_48502
+  ~WorldViewRecord() = default;
 };
 
 class CWorldViewMgr {

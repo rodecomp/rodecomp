@@ -28,6 +28,14 @@ struct GameSettingsOption {
   /* 0058 */ bool defaultValue;
   /* 005C */ int enabledMessage = 4698;
   /* 0060 */ int disabledMessage = 4698;
+
+  GameSettingsOption(const GameSettingsOption&) = default;
+  GameSettingsOption(GameSettingsOption&&) = default;
+  GameSettingsOption& operator=(const GameSettingsOption&) = default;
+  GameSettingsOption& operator=(GameSettingsOption&&) = default;
+  // OFFSET: 0x006C0A00
+  // FUNCTION: fn_48495
+  ~GameSettingsOption() = default;
 };
 
 class CGameSettingsMgr : public Singleton<CGameSettingsMgr> {
