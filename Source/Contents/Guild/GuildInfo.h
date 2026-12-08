@@ -18,6 +18,9 @@ struct GuildTotalInfoEntry {
 };
 
 struct GuildPositionEntry {
+  // OFFSET: 0x00954B70
+  // FUNCTION: fn_48620
+  ~GuildPositionEntry() = default;
   /* 0000 */ int id;
   /* 0004 */ int positionId;
   /* 0008 */ std::string name;

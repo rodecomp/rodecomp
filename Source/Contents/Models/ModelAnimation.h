@@ -9,6 +9,7 @@
 
 class LegacyPositionTrack : public std::vector<ModelPositionKey> {
 public:
+  // OFFSET: 0x00AB62A0
   using std::vector<ModelPositionKey>::operator=;
   void Add(int frame, float x, float y, float z);
   void Sample(int frame, matrix& output) const;

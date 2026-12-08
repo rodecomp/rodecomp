@@ -106,6 +106,7 @@ public:
 
 class CUIMonsterInfo : public CUIListItem {
 public:
+  // OFFSET: 0x009D9FA0
   __declspec(noinline) CUIMonsterInfo();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -148,6 +149,9 @@ public:
 };
 class CItemData {
 public:
+  // OFFSET: 0x009D9FF0
+  // FUNCTION: fn_48631
+  ~CItemData() = default;
   CItemData() = default;
   // OFFSET: 0x009D8CD0
   // FUNCTION: fn_14270

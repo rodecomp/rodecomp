@@ -35,6 +35,9 @@ struct WeatherColor {
 
 class CWeatherEffect {
 public:
+  // OFFSET: 0x00C7B480
+  // FUNCTION: fn_48623
+  ~CWeatherEffect() = default;
   CWeatherEffect();
 
   void AddMapWeather(std::string mapName, std::string weather);

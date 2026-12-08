@@ -32,6 +32,9 @@ public:
 
 class CItemData {
 public:
+  // OFFSET: 0x00A16F70
+  // FUNCTION: fn_48629
+  ~CItemData() = default;
   CItemData(const ITEM_INFO& item, int quantity) : item(item), quantity(quantity), frozen(false) {
   }
 

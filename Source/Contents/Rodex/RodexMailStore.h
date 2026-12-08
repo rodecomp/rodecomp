@@ -58,6 +58,9 @@ typedef std::map<std::int64_t, RodexMail, std::greater<std::int64_t>> RodexMailM
 
 class RodexMailStore {
 public:
+  // OFFSET: 0x007FE360
+  // FUNCTION: fn_48634
+  ~RodexMailStore() = default;
   // OFFSET: 0x007FE130
   // FUNCTION: fn_47499
   RodexMailStore() {
