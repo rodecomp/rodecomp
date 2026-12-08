@@ -12,17 +12,13 @@ public:
   enum Mode : int { ECB = 0, CBC = 1, CFB = 2 };
 
 private:
-  /* 0000 */ BCRYPT_ALG_HANDLE m_algorithm;
-  /* 0004 */ BCRYPT_KEY_HANDLE m_key;
+  /* 0000 */ BCRYPT_ALG_HANDLE m_algorithm = nullptr;
+  /* 0004 */ BCRYPT_KEY_HANDLE m_key = nullptr;
   /* 0008 */ std::vector<UCHAR> m_keyObject;
   /* 0014 */ std::vector<UCHAR> m_iv;
-  /* 0020 */ int m_mode;
+  /* 0020 */ int m_mode = CBC;
 
 public:
-  // INLINED
-  AES() : m_algorithm(nullptr), m_key(nullptr), m_mode(CBC) {
-  }
-
   ~AES();
   ULONG Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR flags);
   bool Initialize(std::span<UCHAR> secret, std::span<UCHAR> iv, int mode);
