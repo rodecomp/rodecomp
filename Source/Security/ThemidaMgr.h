@@ -19,10 +19,12 @@ struct ThemidaKeyEncoderA {
   unsigned int Decode() const {
     unsigned int value;
     unsigned char* output = reinterpret_cast<unsigned char*>(&value);
-    output[0] = this->m_key[1] ^ this->m_key[5] ^ this->m_key[0];
-    output[1] = this->m_key[1] ^ this->m_key[2] ^ this->m_key[6];
-    output[2] = this->m_key[2] ^ this->m_key[3] ^ this->m_key[7];
-    output[3] = this->m_key[3] ^ this->m_key[4] ^ this->m_key[8];
+    const unsigned int head = *reinterpret_cast<const unsigned int*>(&this->m_key[0]);
+    const unsigned int tail = *reinterpret_cast<const unsigned int*>(&this->m_key[4]);
+    output[0] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(tail >> 8) ^ static_cast<unsigned char>(head);
+    output[1] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(tail >> 16);
+    output[2] = static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail >> 24);
+    output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_key[8];
     return value;
   }
 
@@ -42,10 +44,12 @@ struct ThemidaKeyEncoderB {
   unsigned int Decode() const {
     unsigned int value;
     unsigned char* output = reinterpret_cast<unsigned char*>(&value);
-    output[0] = this->m_key[1] ^ this->m_key[5] ^ this->m_key[0];
-    output[1] = this->m_key[1] ^ this->m_key[2] ^ this->m_key[6];
-    output[2] = this->m_key[2] ^ this->m_key[3] ^ this->m_key[7];
-    output[3] = this->m_key[3] ^ this->m_key[4] ^ this->m_key[8];
+    const unsigned int head = *reinterpret_cast<const unsigned int*>(&this->m_key[0]);
+    const unsigned int tail = *reinterpret_cast<const unsigned int*>(&this->m_key[4]);
+    output[0] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(tail >> 8) ^ static_cast<unsigned char>(head);
+    output[1] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(tail >> 16);
+    output[2] = static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail >> 24);
+    output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_key[8];
     return value;
   }
 
