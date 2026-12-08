@@ -64,12 +64,11 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
       do {
         position += static_cast<unsigned>(begin);
         remaining = remaining.substr(begin + g_itemLinkTagBegin.size());
-        std::size_t beginSize = g_itemLinkTagBegin.size();
         begin = remaining.find(g_itemLinkTagBegin);
         close = remaining.find(g_itemLinkTagEnd);
 
         if (begin != std::string::npos) {
-          position += static_cast<unsigned>(beginSize);
+          position += static_cast<unsigned>(g_itemLinkTagBegin.size());
         }
       } while (begin != std::string::npos);
 
@@ -78,7 +77,7 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
       std::string name("", 0);
 
       if (!this->Name(encoded, name)) {
-        position = static_cast<unsigned>(encoded.size()) + position + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
+        position += static_cast<unsigned>(encoded.size()) + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
         remaining = remaining.substr(position);
         return true;
       }
