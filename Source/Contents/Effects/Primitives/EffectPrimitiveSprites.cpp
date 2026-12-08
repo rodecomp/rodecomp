@@ -183,7 +183,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
   const unsigned short alpha = static_cast<int>(this->state.alpha);
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life > 0 && this->state.alpha > 0.0f) {
+    EffectPrimitiveSlot& slot = this->state.slots[ec];
+    const vector3d& vecBPre = slot.vecBPre;
+    const vector3d& vecBNow = slot.vecBNow;
+    if (slot.life > 0 && this->state.alpha > 0.0f) {
       for (int seg = 0; seg < this->state.numSegment; ++seg) {
         const EffectPrimitiveRecord& record = this->state.records[seg];
         const float depth = record.position.y * wtm.values[5] + record.position.x * wtm.values[2] + record.position.z * wtm.values[8] + wtm.values[11];
@@ -226,10 +229,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           }
 
           SpriteQuad quad;
-          quad.bottom = this->state.slots[ec].vecBPre.y + bottom;
-          quad.top = this->state.slots[ec].vecBPre.y + top;
-          quad.right = this->state.slots[ec].vecBPre.x + right;
-          quad.left = this->state.slots[ec].vecBPre.x + left;
+          quad.bottom = vecBPre.y + bottom;
+          quad.top = vecBPre.y + top;
+          quad.right = vecBPre.x + right;
+          quad.left = vecBPre.x + left;
           quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
@@ -238,16 +241,16 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
           const float glowTop = top - g_effectIconOuterRadius;
-          quad.top = this->state.slots[ec].vecBPre.y + glowTop;
+          quad.top = vecBPre.y + glowTop;
           const float glowBottom = bottom + g_effectIconOuterRadius;
-          quad.bottom = this->state.slots[ec].vecBPre.y + glowBottom;
+          quad.bottom = vecBPre.y + glowBottom;
           const float glowLeft = left - g_effectIconOuterRadius;
-          quad.left = glowLeft + this->state.slots[ec].vecBPre.x;
+          quad.left = glowLeft + vecBPre.x;
           const float glowRight = right + g_effectIconOuterRadius;
-          quad.right = glowRight + this->state.slots[ec].vecBPre.x;
+          quad.right = glowRight + vecBPre.x;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
-          if (this->state.slots[ec].flag1[0] == 2) {
+          if (slot.flag1[0] == 2) {
             quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
           } else {
             quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
@@ -256,10 +259,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
-          quad.bottom = this->state.slots[ec].vecBNow.y + bottom;
-          quad.top = this->state.slots[ec].vecBNow.y + top;
-          quad.right = this->state.slots[ec].vecBNow.x + right;
-          quad.left = this->state.slots[ec].vecBNow.x + left;
+          quad.bottom = vecBNow.y + bottom;
+          quad.top = vecBNow.y + top;
+          quad.right = vecBNow.x + right;
+          quad.left = vecBNow.x + left;
           quad.color = ((((((static_cast<short>(alpha) / 2) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
@@ -267,25 +270,25 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
-          quad.bottom = this->state.slots[ec].vecBNow.y + glowBottom;
-          quad.top = this->state.slots[ec].vecBNow.y + glowTop;
-          if (this->state.slots[ec].flag1[0] == 2) {
+          quad.bottom = vecBNow.y + glowBottom;
+          quad.top = vecBNow.y + glowTop;
+          if (slot.flag1[0] == 2) {
             quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
           } else {
             quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
           }
-          quad.right = this->state.slots[ec].vecBNow.x + glowRight;
-          quad.left = this->state.slots[ec].vecBNow.x + glowLeft;
+          quad.right = vecBNow.x + glowRight;
+          quad.left = vecBNow.x + glowLeft;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
           quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
-          quad.bottom = this->state.slots[ec].vecTPre.y + bottom;
-          quad.top = this->state.slots[ec].vecTPre.y + top;
-          quad.right = this->state.slots[ec].vecTPre.x + right;
-          quad.left = this->state.slots[ec].vecTPre.x + left;
+          quad.bottom = slot.vecTPre.y + bottom;
+          quad.top = slot.vecTPre.y + top;
+          quad.right = slot.vecTPre.x + right;
+          quad.left = slot.vecTPre.x + left;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
           quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
@@ -293,15 +296,15 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
-          quad.top = this->state.slots[ec].vecTPre.y + glowTop;
-          quad.bottom = this->state.slots[ec].vecTPre.y + glowBottom;
-          quad.left = this->state.slots[ec].vecTPre.x + glowLeft;
-          if (this->state.slots[ec].flag1[0] == 2) {
+          quad.top = slot.vecTPre.y + glowTop;
+          quad.bottom = slot.vecTPre.y + glowBottom;
+          quad.left = slot.vecTPre.x + glowLeft;
+          if (slot.flag1[0] == 2) {
             quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
           } else {
             quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
           }
-          quad.right = this->state.slots[ec].vecTPre.x + glowRight;
+          quad.right = slot.vecTPre.x + glowRight;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
           quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
