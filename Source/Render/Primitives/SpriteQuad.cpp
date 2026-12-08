@@ -56,21 +56,28 @@ RenderPrimitive* CCharacterRender::BuildSpriteQuad(const SpriteQuad& quad, const
   if (quad.angle > 0.0f) {
     const float cosine = ClientCosine(static_cast<int>(quad.angle));
     const float sine = ClientSine(static_cast<int>(quad.angle));
-    const float halfHeight = (quad.bottom - quad.top) * 0.5f;
     const float halfWidth = (quad.right - quad.left) * 0.5f;
-    const float minY = -halfHeight;
+    const float halfHeight = (quad.bottom - quad.top) * 0.5f;
     const float centerX = quad.left + halfWidth + offsetX;
     const float centerY = quad.top + halfHeight + offsetY;
-    const float minX = -halfWidth;
 
-    vertices[0].x = minX * cosine - minY * sine + centerX + 0.5f;
-    vertices[0].y = minY * cosine + minX * sine + centerY + 0.5f;
-    vertices[1].x = halfWidth * cosine - minY * sine + centerX + 0.5f;
-    vertices[1].y = minY * cosine + halfWidth * sine + centerY + 0.5f;
-    vertices[2].x = minX * cosine - halfHeight * sine + centerX + 0.5f;
-    vertices[2].y = halfHeight * cosine + minX * sine + centerY + 0.5f;
-    vertices[3].x = halfWidth * cosine - halfHeight * sine + centerX + 0.5f;
-    vertices[3].y = halfHeight * cosine + halfWidth * sine + centerY + 0.5f;
+    const float x1cos = -halfWidth * cosine;
+    const float x1sin = -halfWidth * sine;
+    const float x2cos = halfWidth * cosine;
+    const float x2sin = halfWidth * sine;
+    const float y1sin = -halfHeight * sine;
+    const float y1cos = -halfHeight * cosine;
+    const float y2sin = halfHeight * sine;
+    const float y2cos = halfHeight * cosine;
+
+    vertices[0].x = centerX + (x1cos - y1sin) + 0.5f;
+    vertices[0].y = centerY + (x1sin + y1cos) + 0.5f;
+    vertices[1].x = centerX + (x2cos - y1sin) + 0.5f;
+    vertices[1].y = centerY + (x2sin + y1cos) + 0.5f;
+    vertices[2].x = centerX + (x1cos - y2sin) + 0.5f;
+    vertices[2].y = centerY + (x1sin + y2cos) + 0.5f;
+    vertices[3].x = centerX + (x2cos - y2sin) + 0.5f;
+    vertices[3].y = centerY + (x2sin + y2cos) + 0.5f;
   } else {
     vertices[0].x = quad.left + 0.5f;
     vertices[0].y = quad.top + 0.5f;
