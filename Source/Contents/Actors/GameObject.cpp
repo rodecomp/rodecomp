@@ -1848,7 +1848,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           g_soundMgr->PlayWave(wave, this->placement.position.x - playerPosition->x, 0.0f, this->placement.position.z - playerPosition->z, 250, 40, 1.0f, 0);
         }
 
-        if (hitEffect == EF_NEW_CROSSIMPACT_TARGET) {
+        switch (hitEffect) {
+        case EF_NEW_CROSSIMPACT_TARGET: {
           vector3d position = this->placement.position;
           int offsetX = rand() % 10;
           if (offsetX < 0) {
@@ -1881,14 +1882,21 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
             angle = 0;
           }
           effect->SetAngle(static_cast<float>(angle));
-        } else if (hitEffect == EF_DEFT_STAB) {
+          break;
+        }
+        case EF_DEFT_STAB: {
           const vector3d& playerPosition = g_modeMgr.GetGameMode()->scene->player->placement.position;
           g_soundMgr->PlayWave("effect\\ABC_DEFT_STAB2.wav", playerPosition.x - this->placement.position.x, 0.0f, playerPosition.z - this->placement.position.z, 250, 40, 1.0f, 0);
-        } else if (g_effectMgr->Spawn(this->render.accountId, hitEffect, offset, 0, -1, 0, 0) == nullptr) {
-          CRagEffect* effect = this->LaunchEffect(hitEffect, offset, 0.0f);
-          if (effect != nullptr) {
-            effect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+          break;
+        }
+        default:
+          if (g_effectMgr->Spawn(this->render.accountId, hitEffect, offset, 0, -1, 0, 0) == nullptr) {
+            CRagEffect* effect = this->LaunchEffect(hitEffect, offset, 0.0f);
+            if (effect != nullptr) {
+              effect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+            }
           }
+          break;
         }
 
         if (skillEffect == 122) {
@@ -2448,7 +2456,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     } else if (this->GetEffectiveJob(-1) >= JT_SHECIL) {
       break;
     }
-    const vector3d offset{0.0f, 0.0f, 0.0f};
+    const vector3d offset{};
     if (showFirst != 0) {
       if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
@@ -2501,7 +2509,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         }
       }
     }
-    const vector3d offset{0.0f, 0.0f, 0.0f};
+    const vector3d offset{};
     if (showFirst != 0) {
       if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
@@ -2530,7 +2538,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (g_session.m_default185LvAuraSub > 0) {
       second = g_session.m_default185LvAuraSub;
     }
-    const vector3d offset{0.0f, 0.0f, 0.0f};
+    const vector3d offset{};
     if (showFirst != 0) {
       if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
@@ -2553,7 +2561,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->levelAuraType = static_cast<unsigned char>(g_session.m_maxBaseLevel);
     const int first = g_session.m_maxLevelEffect4th;
     const int second = g_session.m_maxLevelEffect4thSub;
-    const vector3d offset{0.0f, 0.0f, 0.0f};
+    const vector3d offset{};
     if (showFirst != 0) {
       if (g_effectMgr->Spawn(this->render.accountId, first, this->placement.position, 0, -1, 0, 0) == nullptr) {
         this->LaunchEffect(first, offset, 0.0f);
@@ -2743,7 +2751,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       if (on == true) {
         this->LaunchEffect(EF_DOUBLEGUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        this->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_REDLIGHTBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_DAURA:
@@ -2755,7 +2763,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       if (on == true) {
         this->LaunchEffect(EF_DOUBLEGUMGANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        this->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_REDLIGHTBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_KAITE:
@@ -2833,7 +2841,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP2, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_NPC_STOP2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_NPC_STOP2, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2842,7 +2850,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_SIGHT2, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_SIGHT2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_SIGHT2, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2851,7 +2859,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GUMGANGNPC, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_GUMGANGNPC, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_GUMGANGNPC, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2876,7 +2884,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LIGHTBLADE, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_LIGHTBLADE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_LIGHTBLADE, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2960,7 +2968,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2970,7 +2978,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER7, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER7, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2979,7 +2987,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER2, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER2, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2989,7 +2997,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_ENERVATION7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_ENERVATION7, vector3d{}, 0.0f);
       }
       break;
     }
@@ -2999,7 +3007,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER6, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER6, vector3d{}, 0.0f);
       }
       break;
     }
@@ -3009,7 +3017,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER5, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER5, vector3d{}, 0.0f);
       }
       break;
     }
@@ -3018,7 +3026,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_DECAGILITY, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_DECAGILITY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_DECAGILITY, vector3d{}, 0.0f);
       }
       break;
     }
@@ -3027,7 +3035,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER8, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER8, vector3d{}, 0.0f);
       }
       break;
     }
@@ -3178,19 +3186,19 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_SONG_OF_MANA:
       if (c == 1) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
-        this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{}, 0.0f);
       }
       break;
     case EFST_DANCE_WITH_WUG:
       if (c == 1) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER4, 0, 0, 0, 0, 0);
-        this->LaunchEffect(EF_CIRCLEPOWER4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER4, vector3d{}, 0.0f);
       }
       break;
     case EFST_LERADS_DEW:
       if (c == 1) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER5, 0, 0, 0, 0, 0);
-        this->LaunchEffect(EF_CIRCLEPOWER5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER5, vector3d{}, 0.0f);
       }
       break;
     case EFST_DEEP_SLEEP:
@@ -3256,7 +3264,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BUNSINJYUTSU2, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_BUNSINJYUTSU2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_BUNSINJYUTSU2, vector3d{}, 0.0f);
       }
       break;
     case EFST_DA_BLACK:
@@ -3300,7 +3308,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_CIRCLEPOWER3, vector3d{}, 0.0f);
       }
       break;
     case EFST_MELODYOFSINK:
@@ -3308,7 +3316,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LEXDIVINA, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_LEXDIVINA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_LEXDIVINA, vector3d{}, 0.0f);
       }
       break;
     case EFST_BEYOND_OF_WARCRY:
@@ -3316,7 +3324,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STASIS, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_STASIS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_STASIS, vector3d{}, 0.0f);
       }
       break;
     case EFST_SATURDAY_NIGHT_FEVER:
@@ -3324,7 +3332,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_ENERVATION7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_ENERVATION7, vector3d{}, 0.0f);
       }
       break;
     case EFST_PAIN_KILLER:
@@ -3346,7 +3354,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_GRAYBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_ALL_RIDING: {
@@ -3390,7 +3398,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_GRAYBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_KAGEMUSYA:
@@ -3398,7 +3406,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_KAGEMUSYA, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_KAGEMUSYA, vector3d{}, 0.0f);
       }
       break;
     case EFST_MEIKYOUSISUI:
@@ -3419,7 +3427,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BLUELIGHTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_BLUELIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_BLUELIGHTBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_GENSOU:
@@ -3434,7 +3442,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GRAYBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_GRAYBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_AKAITSUKI:
@@ -3442,7 +3450,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_REDLIGHTBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_REDLIGHTBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_REDLIGHTBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_SHOW_HP:
@@ -3511,7 +3519,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ALL_RAY_OF_PROTECTION, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_ALL_RAY_OF_PROTECTION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_ALL_RAY_OF_PROTECTION, vector3d{}, 0.0f);
       }
       break;
     case EFST_CLAN_INFO:
@@ -3528,7 +3536,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_YELLOBODY, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_YELLOBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_YELLOBODY, vector3d{}, 0.0f);
       }
       break;
     case EFST_DARKCROW:
@@ -3536,9 +3544,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GC_DARKCROW, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_GC_DARKCROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        this->LaunchEffect(EF_GC_DARKCROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        this->LaunchEffect(EF_GC_DARKCROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_GC_DARKCROW, vector3d{}, 0.0f);
+        this->LaunchEffect(EF_GC_DARKCROW, vector3d{}, 0.0f);
+        this->LaunchEffect(EF_GC_DARKCROW, vector3d{}, 0.0f);
       }
       break;
     case EFST_TELEKINESIS_INTENSE:
@@ -3546,7 +3554,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_WL_TELEKINESIS_INTENSE, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_WL_TELEKINESIS_INTENSE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_WL_TELEKINESIS_INTENSE, vector3d{}, 0.0f);
       }
       break;
     case EFST_ILLUSIONDOPING:
@@ -3554,7 +3562,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_GN_ILLUSIONDOPING, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_GN_ILLUSIONDOPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_GN_ILLUSIONDOPING, vector3d{}, 0.0f);
       }
       break;
     case EFST_WIDEWEB:
@@ -3562,7 +3570,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BOTTOM_SPIDER, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_BOTTOM_SPIDER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_BOTTOM_SPIDER, vector3d{}, 0.0f);
       }
       break;
     case EFST_BURNT:
@@ -3570,7 +3578,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_BURNT, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_NPC_BURNT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_NPC_BURNT, vector3d{}, 0.0f);
       }
       break;
     case EFST_CHILL:
@@ -3578,7 +3586,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_CHILL, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_NPC_CHILL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_NPC_CHILL, vector3d{}, 0.0f);
       }
       break;
     case EFST_OFFERTORIUM:
@@ -3586,7 +3594,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_AB_OFFERTORIUM_RING, 0, 0, 0, 0, 0);
       }
       if (on == true) {
-        this->LaunchEffect(EF_AB_OFFERTORIUM_RING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_AB_OFFERTORIUM_RING, vector3d{}, 0.0f);
       }
       break;
     case EFST_C_MARKER:
@@ -3887,7 +3895,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ASSUMPTIO, 0, 0, 0, 0, 0);
       }
       if (c != 0) {
-        this->LaunchEffect(EF_ASSUMPTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        this->LaunchEffect(EF_ASSUMPTIO, vector3d{}, 0.0f);
       }
       break;
     case EFST_SOULCURSE:
