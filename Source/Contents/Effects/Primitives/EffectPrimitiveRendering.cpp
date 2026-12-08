@@ -5161,7 +5161,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     int dif;
 
     dif = static_cast<int>(firstAngle - rot0);
-    if ((slot.height[2] == 0.0f || slot.height[2] == g_effectIconOuterRadius) != ((dif > 69 || dif < -79) && (static_cast<unsigned int>(dif) + 270u < 0x21du))) {
+    if ((slot.height[2] != 0.0f && slot.height[2] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((slot.height[2] == 0.0f || slot.height[2] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
       vec1 = {vec5.x + slot.vecBPre.x, vec5.y + slot.vecBPre.y, vec5.z + slot.vecBPre.z};
       vec2 = {vec6.x + slot.vecBPre.x, vec6.y + slot.vecBPre.y, vec6.z + slot.vecBPre.z};
       vec3 = {vec7.x + slot.vecBPre.x, vec7.y + slot.vecBPre.y, vec7.z + slot.vecBPre.z};
@@ -5182,7 +5182,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     );
 
     dif = static_cast<int>(slot.height[7] - this->state.slots[0].alphaT);
-    if ((slot.height[6] == 0.0f || slot.height[6] == g_effectIconOuterRadius) != ((dif > 69 || dif < -79) && (static_cast<unsigned int>(dif) + 270u < 0x21du))) {
+    if ((slot.height[6] != 0.0f && slot.height[6] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((slot.height[6] == 0.0f || slot.height[6] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
       vec1 = {vec5.x + slot.vecBNow.x, vec5.y + slot.vecBNow.y, vec5.z + slot.vecBNow.z};
       vec2 = {vec6.x + slot.vecBNow.x, vec6.y + slot.vecBNow.y, vec6.z + slot.vecBNow.z};
       vec3 = {vec7.x + slot.vecBNow.x, vec7.y + slot.vecBNow.y, vec7.z + slot.vecBNow.z};
@@ -5203,7 +5203,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     );
 
     dif = static_cast<int>(slot.height[11] - this->state.slots[0].alphaT);
-    if ((slot.height[10] == 0.0f || slot.height[10] == g_effectIconOuterRadius) != ((dif > 69 || dif < -79) && (static_cast<unsigned int>(dif) + 270u < 0x21du))) {
+    if ((slot.height[10] != 0.0f && slot.height[10] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((slot.height[10] == 0.0f || slot.height[10] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
       vec1 = {vec5.x + slot.vecTPre.x, vec5.y + slot.vecTPre.y, vec5.z + slot.vecTPre.z};
       vec2 = {vec6.x + slot.vecTPre.x, vec6.y + slot.vecTPre.y, vec6.z + slot.vecTPre.z};
       vec3 = {vec7.x + slot.vecTPre.x, vec7.y + slot.vecTPre.y, vec7.z + slot.vecTPre.z};
@@ -5224,7 +5224,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     );
 
     dif = static_cast<int>(slot.height[15] - this->state.slots[0].alphaT);
-    if ((slot.height[14] == 0.0f || slot.height[14] == g_effectIconOuterRadius) != ((dif > 69 || dif < -79) && (static_cast<unsigned int>(dif) + 270u < 0x21du))) {
+    if ((slot.height[14] != 0.0f && slot.height[14] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((slot.height[14] == 0.0f || slot.height[14] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
       vec1 = {vec5.x + slot.vecTNow.x, vec5.y + slot.vecTNow.y, vec5.z + slot.vecTNow.z};
       vec2 = {vec6.x + slot.vecTNow.x, vec6.y + slot.vecTNow.y, vec6.z + slot.vecTNow.z};
       vec3 = {vec7.x + slot.vecTNow.x, vec7.y + slot.vecTNow.y, vec7.z + slot.vecTNow.z};
