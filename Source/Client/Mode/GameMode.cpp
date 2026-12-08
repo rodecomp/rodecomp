@@ -7147,7 +7147,7 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
   }
   case REPLAY_UI_NAVIGATION_DESTINATION: {
     const GameModeUiDestinationMessage* destination = reinterpret_cast<const GameModeUiDestinationMessage*>(message);
-    g_navigationManager.SetDestinationMap(std::string(destination->mapName), destination->x, destination->y);
+    g_navigationManager.SetDestinationMap(std::string(destination->mapName, std::strlen(destination->mapName)), destination->x, destination->y);
     break;
   }
   case REPLAY_UI_WINDOW_VALUES: {
