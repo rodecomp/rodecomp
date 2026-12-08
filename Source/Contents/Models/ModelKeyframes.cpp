@@ -11,7 +11,7 @@ struct ModelVectorKey {
 
 static_assert(sizeof(ModelVectorKey) == 20);
 
-template __declspec(noinline) void std::vector<ModelQuaternionKey>::_Buy_raw(const std::size_t);
+template __declspec(noinline) ModelQuaternionKey* std::allocator<ModelQuaternionKey>::allocate(const std::size_t);
 
 template <>
 // OFFSET: 0x0053FDA0
