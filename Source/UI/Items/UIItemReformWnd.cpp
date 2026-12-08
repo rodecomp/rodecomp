@@ -525,7 +525,13 @@ int UIItemReformWnd_List::SendMsg(
   case UM_SCROLLVERTPAGEUP:
   case UM_SCROLLVERTPAGEDOWN: {
     const unsigned int previous = this->scrollPosition;
-    this->scrollPosition = previous + (message == UM_SCROLLVERTPAGEUP ? -1 : message == UM_SCROLLVERTPAGEDOWN ? 1 : argument1);
+    if (message == UM_SCROLLVERTPAGEUP) {
+      this->scrollPosition = previous - 1;
+    } else if (message == UM_SCROLLVERTPAGEDOWN) {
+      this->scrollPosition = previous + 1;
+    } else {
+      this->scrollPosition = previous + argument1;
+    }
     if (previous != this->scrollPosition) {
       this->UpdateScrollBar();
     }
@@ -574,11 +580,10 @@ int UIItemReformWnd_List::SendMsg(
     if (this->items.empty()) {
       return -1;
     }
+    break;
   }
-    return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
-  default:
-    return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
+  return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
 }
 
 // OFFSET: 0x005FECD0
