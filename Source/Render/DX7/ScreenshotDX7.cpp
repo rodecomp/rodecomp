@@ -272,13 +272,19 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   auto* pixels = new unsigned char[size];
   const auto& image = logo->image;
 
-  for (DWORD y = 0; y < locked.dwHeight; ++y) {
+  for (int y = 0; y < locked.dwHeight; ++y) {
     const unsigned char* source = static_cast<const unsigned char*>(locked.lpSurface) + y * locked.lPitch;
-    unsigned char* destination = pixels + 3 * paddedWidth * y;
-    int offset = 0;
-    int remaining = size - 3 * paddedWidth * y;
 
-    for (DWORD x = 0; x < locked.dwWidth && remaining > 0; ++x, destination += 3, remaining -= 3) {
+    for (DWORD x = 0, offset = 0; x < locked.dwWidth; ++x) {
+      const int index = 3 * (paddedWidth * y + x);
+      const int remaining = size - index;
+
+      if (remaining <= 0) {
+        break;
+      }
+
+      unsigned char* destination = &pixels[index];
+
       if (x >= locked.dwWidth - image.width && y >= locked.dwHeight - image.height) {
         const int overlayX = image.width - locked.dwWidth + x;
         const int overlayY = image.height - locked.dwHeight + y;
@@ -318,7 +324,7 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   target = g_deviceOwnerDX7 ? g_deviceOwnerDX7->renderTarget : nullptr;
   target->Unlock(nullptr);
   IJL15Properties properties;
-  RtlSecureZeroMemory(&properties, sizeof(properties));
+  SecureZeroMemory(&properties, sizeof(properties));
 
   if (ijlInit(&properties) != 0) {
     delete[] pixels;
@@ -335,7 +341,11 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   properties.dibColor = 2;
   properties.jpegHeight = locked.dwHeight;
 
-  const bool saved = ijlWrite(&properties, 8) == 0;
+  if (ijlWrite(&properties, 8) != 0) {
+    delete[] pixels;
+    return false;
+  }
+
   delete[] pixels;
-  return saved;
+  return true;
 }
