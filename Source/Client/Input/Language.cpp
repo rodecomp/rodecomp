@@ -365,7 +365,8 @@ void CLanguageBase::KeyDown(unsigned key, LPARAM) {
     this->anchor = 0;
     break;
   case VK_END:
-    this->cursor = static_cast<int>(this->text.size());
+    const auto& length = this->text.size();
+    this->cursor = static_cast<int>(length);
     this->anchor = this->cursor;
     break;
   }
