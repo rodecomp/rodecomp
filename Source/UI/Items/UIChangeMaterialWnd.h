@@ -25,6 +25,14 @@ struct MaterialListEntry {
   // INLINED
   MaterialListEntry() : state(0) {}
 
+  // OFFSET: 0x005E0870
+  // FUNCTION: fn_48571
+  ~MaterialListEntry() = default;
+  MaterialListEntry(const MaterialListEntry&) = default;
+  MaterialListEntry(MaterialListEntry&&) = default;
+  MaterialListEntry& operator=(const MaterialListEntry&) = default;
+  MaterialListEntry& operator=(MaterialListEntry&&) = default;
+
   /* 0000 */ unsigned char state;
   /* 0004 */ std::vector<ChangeMaterialEntry> materials;
   /* 0010 */ std::vector<ChangeMaterialProduct> results;
