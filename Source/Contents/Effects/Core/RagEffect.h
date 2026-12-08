@@ -292,6 +292,7 @@ struct CRagEffect : CRenderObject {
   __declspec(noinline) void Bubble_Drop();
   void Ghost(char type);
   void Bottom_Out(const char* name, char kind);
+  __declspec(noinline) void RingSpinBurst();
   __declspec(noinline) void POISON(char flag);
   __declspec(noinline) void Rainbow(const char* name, int unused);
   __declspec(noinline) void BLIND(char flag);

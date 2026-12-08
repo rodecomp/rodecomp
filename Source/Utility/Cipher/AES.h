@@ -43,6 +43,26 @@ public:
     }
   }
 
+  // INLINED
+  void DecryptECB(const char* in, char* result, std::size_t n) {
+    if (!this->m_bKeyInit) {
+      throw std::exception(sm_szErrorMsg1);
+    }
+
+    if (n == 0 || n % this->m_blockSize != 0) {
+      throw std::exception(sm_szErrorMsg2);
+    }
+
+    int i;
+    const char* pin;
+    char* presult;
+    for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
+      this->DecryptBlock(pin, presult);
+      pin += this->m_blockSize;
+      presult += this->m_blockSize;
+    }
+  }
+
 private:
   static const char* sm_szErrorMsg1;
   static const char* sm_szErrorMsg2;
@@ -78,6 +98,7 @@ private:
   /* 0454 */ int t[MAX_BC];
 };
 
+void DecryptAESBlocks(const char* input, char* output, unsigned int length);
 void DecryptAES(const char* input, char* output, unsigned int length);
 
 #if defined(_WIN32) && !defined(_WIN64)

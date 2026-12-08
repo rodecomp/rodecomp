@@ -478,6 +478,16 @@ CAES::~CAES() {
   SecureZeroMemory(this->t, sizeof(this->t));
 }
 
+// OFFSET: 0x00B0A630
+// FUNCTION: fn_48486
+void DecryptAESBlocks(const char* input, char* output, unsigned int length) {
+  CAES cipher(length, length);
+  char buffer[128];
+  std::memset(buffer, 0, sizeof(buffer));
+  cipher.DecryptECB(input, buffer, length);
+  std::memcpy(output, buffer, length);
+}
+
 // OFFSET: 0x00B0A770
 // FUNCTION: fn_18393
 void DecryptAES(const char* input, char* output, unsigned int length) {

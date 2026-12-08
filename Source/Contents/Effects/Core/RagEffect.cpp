@@ -12246,6 +12246,37 @@ void CRagEffect::Bottom_Out(const char* name, char kind) {
   }
 }
 
+// OFFSET: 0x00C46290
+// FUNCTION: fn_48487
+void CRagEffect::RingSpinBurst() {
+  if (this->state.stateCnt != 0) {
+    return;
+  }
+
+  CopyVector(this->placement.position, this->state.parent->placement.position);
+  this->scene.lastPrim = this->LaunchEffectPrim(PP_BOTTOMSPR, vector3d{0.0f, 0.0f, 0.0f});
+  this->scene.lastPrim->state.duration = this->state.duration;
+  this->scene.lastPrim->state.slots[0].life = 1;
+  this->scene.lastPrim->state.slots[0].process = 0;
+  this->scene.lastPrim->state.slots[0].maxHeight = 0.0f;
+  this->scene.lastPrim->state.size = 1.5f;
+  CopyVector(this->scene.lastPrim->state.slots[0].vecBPre, this->placement.position);
+  this->scene.lastPrim->state.slots[0].vecBPre.y -= 5.0f;
+  this->scene.lastPrim->state.slots[0].flag1[4] = 0;
+  this->scene.lastPrim->state.alpha = 250.0f;
+
+  this->scene.lastPrim->SetSpriteName("이팩트\\ring.spr");
+  this->scene.lastPrim->SetActionName("이팩트\\ring.act");
+
+  this->scene.lastPrim->state.animSpeed = 4;
+  this->scene.lastPrim->SetAction(0, 16, 0);
+  this->scene.lastPrim->InitSegment();
+
+  this->scene.lastPrim->state.slots[1].life = 0;
+  this->scene.lastPrim->state.slots[2].life = 0;
+  this->scene.lastPrim->state.slots[3].life = 0;
+}
+
 
 
 // OFFSET: 0x00C66C90

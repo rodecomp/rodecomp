@@ -93,6 +93,7 @@ public:
   void SetSelected(bool selected) override;
 
   ITEM_INFO* GetItemInfo();
+  void Update(const ITEM_INFO& info);
 };
 
 class CUIIngredient : public CUIControl {
