@@ -753,13 +753,13 @@ bool CEnchantMgr::Init() {
   m_lua.SetGlobal("C_AddPerfectUpgradeEnchant", L_AddPerfectUpgradeEnchant);
   m_lua.SetGlobal("C_GetSlotCount", L_GetSlotCount);
 
-  if (!m_lua.LoadFile(std::string().assign("LuaFiles514\\Lua Files\\Enchant\\EnchantList_f.lub", 47))) {
+  if (!m_lua.LoadFile(std::string("LuaFiles514\\Lua Files\\Enchant\\EnchantList_f.lub", 47))) {
     return false;
   }
-  if (!m_lua.LoadFile(std::string().assign("LuaFiles514\\Lua Files\\Enchant\\EnchantList.lub", 45))) {
+  if (!m_lua.LoadFile(std::string("LuaFiles514\\Lua Files\\Enchant\\EnchantList.lub", 45))) {
     return false;
   }
-  if (!CallScript(std::string().assign("CheckFile", 9))) {
+  if (!CallScript(std::string("CheckFile", 9))) {
     return false;
   }
   return CallScript("LoadAllData");
