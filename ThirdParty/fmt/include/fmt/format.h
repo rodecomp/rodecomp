@@ -1734,6 +1734,8 @@ auto write_ptr(OutputIt out, UIntPtr value,
                const basic_format_specs<Char>* specs) -> OutputIt {
   int num_digits = count_digits<4>(value);
   auto size = to_unsigned(num_digits) + size_t(2);
+  // OFFSET: 0x00588CA0
+  // FUNCTION: fn_02734
   auto write = [=](reserve_iterator<OutputIt> it) {
     *it++ = static_cast<Char>('0');
     *it++ = static_cast<Char>('x');
@@ -2159,6 +2161,8 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
     return write_int(
         // OFFSET: 0x00586000
         // OFFSET: 0x005861A0
+        // OFFSET: 0x00589100
+        // FUNCTION: fn_02739
         out, num_digits, prefix, specs, [=](reserve_iterator<OutputIt> it) {
           return format_uint<4, Char>(it, abs_value, num_digits, upper);
         });
@@ -2172,6 +2176,10 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
     return write_int(out, num_digits, prefix, specs,
                      // OFFSET: 0x00586340
                      // OFFSET: 0x005864E0
+                     // OFFSET: 0x00589950
+                     // FUNCTION: fn_02743
+                     // OFFSET: 0x005899F0
+                     // FUNCTION: fn_02744
                      [=](reserve_iterator<OutputIt> it) {
                        return format_uint<1, Char>(it, abs_value, num_digits);
                      });
@@ -2185,6 +2193,10 @@ FMT_CONSTEXPR FMT_INLINE auto write_int(OutputIt out, write_int_arg<T> arg,
     return write_int(out, num_digits, prefix, specs,
                      // OFFSET: 0x00586680
                      // OFFSET: 0x00586820
+                     // OFFSET: 0x00589EF0
+                     // FUNCTION: fn_02747
+                     // OFFSET: 0x00589F90
+                     // FUNCTION: fn_02748
                      [=](reserve_iterator<OutputIt> it) {
                        return format_uint<3, Char>(it, abs_value, num_digits);
                      });
@@ -2283,6 +2295,8 @@ FMT_CONSTEXPR auto write(OutputIt out, basic_string_view<Char> s,
       width = compute_width(basic_string_view<Char>(data, size));
   }
   return write_padded(out, specs, size, width,
+                      // OFFSET: 0x00588B40
+                      // FUNCTION: fn_02733
                       [=](reserve_iterator<OutputIt> it) {
                         if (is_debug) return write_escaped_string(it, s);
                         return copy_str<Char>(data, data + size, it);
@@ -2511,6 +2525,12 @@ FMT_CONSTEXPR20 auto do_write_float(OutputIt out, const DecimalFP& f,
 
     size += to_unsigned((decimal_point ? 1 : 0) + 2 + exp_digits);
     char exp_char = fspecs.upper ? 'E' : 'e';
+    // OFFSET: 0x00588E80
+    // FUNCTION: fn_02736
+    // OFFSET: 0x00588F40
+    // FUNCTION: fn_02737
+    // OFFSET: 0x00589000
+    // FUNCTION: fn_02738
     auto write = [=](iterator it) {
       if (sign) *it++ = detail::sign<Char>(sign);
       // Insert a decimal point after the first digit and add an exponent.
@@ -2537,6 +2557,12 @@ FMT_CONSTEXPR20 auto do_write_float(OutputIt out, const DecimalFP& f,
     }
     auto grouping = Grouping(loc, fspecs.locale);
     size += to_unsigned(grouping.count_separators(exp));
+    // OFFSET: 0x00589200
+    // FUNCTION: fn_02740
+    // OFFSET: 0x00589470
+    // FUNCTION: fn_02741
+    // OFFSET: 0x00589700
+    // FUNCTION: fn_02742
     return write_padded<align::right>(out, specs, size, [&](iterator it) {
       if (sign) *it++ = detail::sign<Char>(sign);
       it = write_significand<Char>(it, significand, significand_size,
@@ -2551,6 +2577,10 @@ FMT_CONSTEXPR20 auto do_write_float(OutputIt out, const DecimalFP& f,
     size += 1 + to_unsigned(num_zeros > 0 ? num_zeros : 0);
     auto grouping = Grouping(loc, fspecs.locale);
     size += to_unsigned(grouping.count_separators(significand_size));
+    // OFFSET: 0x00589AA0
+    // FUNCTION: fn_02745
+    // OFFSET: 0x00589CC0
+    // FUNCTION: fn_02746
     return write_padded<align::right>(out, specs, size, [&](iterator it) {
       if (sign) *it++ = detail::sign<Char>(sign);
       it = write_significand(it, significand, significand_size, exp,

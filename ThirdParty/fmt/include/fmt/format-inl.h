@@ -1469,6 +1469,8 @@ template <> struct formatter<detail::bigint> {
 // OFFSET: 0x00587EC0
 // FUNCTION: fn_02723
 FMT_FUNC detail::utf8_to_utf16::utf8_to_utf16(string_view s) {
+  // OFFSET: 0x00588D10
+  // FUNCTION: fn_02735
   for_each_codepoint(s, [this](uint32_t cp, string_view) {
     if (cp == invalid_code_point) FMT_THROW(std::runtime_error("invalid utf8"));
     if (cp <= 0xFFFF) {
