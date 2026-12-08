@@ -33,7 +33,8 @@ std::vector<DisplayMode> EnumerateDisplayModes(int backend, unsigned deviceIndex
 // FUNCTION: fn_02372
 std::vector<DisplayMode> EnumerateDisplayModesDX9(UINT adapter) {
   CComPtr<IDirect3D9Ex> direct3D;
-  if (FAILED(Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D))) {
+  const HRESULT createResult = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
+  if (FAILED(createResult)) {
     return {};
   }
 
