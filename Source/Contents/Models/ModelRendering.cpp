@@ -73,7 +73,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   float lightColor[3];
   std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
   float ambient[3];
-  std::memcpy(ambient, g_worldLighting.ambient, sizeof(ambient));
+  std::memcpy(ambient, g_weatherEffect.fog, sizeof(ambient));
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();
@@ -86,9 +86,9 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   }
 
   RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
+  const ModelFace* faceEnd = this->mesh->faces + this->mesh->faceCount;
   ModelFace* face = this->mesh->faces;
   ModelFaceState* state = !this->faceState.empty() ? &this->faceState[0] : nullptr;
-  ModelFace* const faceEnd = face + this->mesh->faceCount;
 
   while (face != faceEnd) {
     RenderVertex* output = vertices;
