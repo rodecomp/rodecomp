@@ -1450,6 +1450,8 @@ Value::toStyledString() const
 }
 
 
+// OFFSET: 0x006E2570
+// FUNCTION: fn_06723
 Value::const_iterator 
 Value::begin() const
 {
@@ -1523,6 +1525,8 @@ Value::end() const
 }
 
 
+// OFFSET: 0x006E2530
+// FUNCTION: fn_06722
 Value::iterator 
 Value::begin()
 {

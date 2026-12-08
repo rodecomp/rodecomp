@@ -46,6 +46,8 @@ ValueIteratorBase::ValueIteratorBase( const ValueInternalMap::IteratorState &sta
 }
 #endif
 
+// OFFSET: 0x006E2700
+// FUNCTION: fn_06729
 Value &
 ValueIteratorBase::deref() const
 {
