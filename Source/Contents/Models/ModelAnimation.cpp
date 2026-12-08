@@ -6,22 +6,6 @@
 #include <cmath>
 #include <cstring>
 
-// OFFSET: 0x00554340
-// FUNCTION: fn_02022
-__declspec(noinline) ModelRotationKey matrix::GetRotation() const {
-  ModelRotationKey result{0, {0, 0, 0, 1}};
-  const float trace = ((this->values[0] + g_projectionDepthNumerator) + this->values[4]) + this->values[8];
-  const float root = sqrtf(trace);
-  const float w = root * g_depthAverageHalf;
-  result.rotation[3] = w;
-  const float divisor = w * g_effectIconRadius;
-  result.rotation[0] = (this->values[7] - this->values[5]) / divisor;
-  result.rotation[1] = (this->values[2] - this->values[6]) / divisor;
-  result.rotation[2] = (this->values[3] - this->values[1]) / divisor;
-
-  return result;
-}
-
 // OFFSET: 0x00540370
 // FUNCTION: fn_01721
 void LegacyPositionTrack::Sample(int frame, matrix& output) const {
