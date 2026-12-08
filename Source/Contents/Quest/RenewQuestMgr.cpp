@@ -713,7 +713,7 @@ bool CRenewQuestMgr::SetOngoingQuestState(unsigned int id, unsigned char state) 
 bool CRenewQuestMgr::SetRecommendedQuestActive(unsigned int id, bool active) {
   const auto found = this->m_recommendedQuests.find(id);
   if (this->m_recommendedQuests.end() != found) {
-    found->second.m_active = active;
+    found->second.m_state = active;
     return true;
   }
 
@@ -839,7 +839,7 @@ void CRenewQuestMgr::SaveRecommendedActiveList() {
   file.Write(text.c_str(), text.size());
 
   for (auto it = this->m_recommendedQuests.begin(); this->m_recommendedQuests.end() != it; ++it) {
-    if (!it->second.m_active) {
+    if (!it->second.m_state) {
       text = '\t' + IntToString(it->first, 0) + ",\r\n";
       file.Write(text.c_str(), text.size());
     }
@@ -886,7 +886,7 @@ int CRenewQuestMgr::L_AddRecommendedQuestInfo(lua_State* state) {
 int CRenewQuestMgr::L_InsertRecommendedQuestInfo(lua_State* state) {
   RenewQuestRecommendedInfo info;
   const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
-  info.m_active = true;
+  info.m_state = true;
   info.m_title = luaL_checkstring(state, 2);
   info.m_icon = luaL_checkstring(state, 3);
   info.summary = luaL_checkstring(state, 4);
@@ -907,7 +907,7 @@ int CRenewQuestMgr::L_SetRecommendedQuestActive(lua_State* state) {
   CRenewQuestMgr* manager = g_renewQuestMgr;
   const auto found = manager->m_recommendedQuests.find(id);
   if (manager->m_recommendedQuests.end() != found) {
-    found->second.m_active = false;
+    found->second.m_state = false;
   }
 
   return 0;

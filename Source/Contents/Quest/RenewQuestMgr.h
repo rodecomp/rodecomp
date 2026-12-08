@@ -26,10 +26,7 @@ enum QuestFilterMode : int {
 struct lua_State;
 
 struct RenewQuestInfo {
-  union {
-    /* 0000 */ unsigned char m_state;
-    /* 0000 */ bool m_active;
-  };
+  /* 0000 */ unsigned char m_state;
   /* 0004 */ std::string m_title;
   /* 001C */ std::string m_icon;
   /* 0034 */ std::string m_iconTooltip;
@@ -41,6 +38,12 @@ struct RenewQuestInfo {
   /* 00B0 */ int destinationY;
 
   RenewQuestInfo();
+  // OFFSET: 0x006764E0
+  // FUNCTION: fn_05419
+  RenewQuestInfo(const RenewQuestInfo&) = default;
+  // OFFSET: 0x00D05570
+  // FUNCTION: fn_21567
+  RenewQuestInfo& operator=(const RenewQuestInfo&) = default;
   // OFFSET: 0x006773A0
   // FUNCTION: fn_05425
   __declspec(noinline) ~RenewQuestInfo() {

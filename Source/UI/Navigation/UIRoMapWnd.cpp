@@ -316,12 +316,12 @@ void UIRoMapWnd::DrawRecordBorders() {
       continue;
     }
 
-    const int width = it->right - it->left;
-    const int height = it->bottom - it->top;
+    const int width = it->area.right - it->area.left;
+    const int height = it->area.bottom - it->area.top;
     if (mapName == it->name) {
-      this->DrawRoundedOutline(it->left, it->top, width, height, 0x23AEE8);
+      this->DrawRoundedOutline(it->area.left, it->area.top, width, height, 0x23AEE8);
     } else {
-      this->DrawRoundedOutline(it->left, it->top, width, height, 0x7EE2F7);
+      this->DrawRoundedOutline(it->area.left, it->area.top, width, height, 0x7EE2F7);
     }
   }
 }
@@ -350,8 +350,8 @@ void UIRoMapWnd::DrawDungeonLinks() {
     if (!map->fields.empty()) {
       const WorldViewRecord* selected = this->selectedRecord;
       const CWorldViewField* field = map->fields.front();
-      isSelected = selected != nullptr && field->left == selected->left && field->right == selected->right && field->top == selected->top &&
-                   field->bottom == selected->bottom;
+      isSelected = selected != nullptr && field->left == selected->area.left && field->right == selected->area.right && field->top == selected->area.top &&
+                   field->bottom == selected->area.bottom;
       width = field->right - field->left;
       height = field->bottom - field->top;
       const int mapWidth = map->right - map->left;
@@ -382,8 +382,8 @@ void UIRoMapWnd::DrawDungeonLinks() {
       y = map->top;
       x = map->left;
       height = map->bottom - map->top;
-      isSelected = selected != nullptr && map->left == selected->left && map->right == selected->right && map->top == selected->top &&
-                   map->bottom == selected->bottom;
+      isSelected = selected != nullptr && map->left == selected->area.left && map->right == selected->area.right && map->top == selected->area.top &&
+                   map->bottom == selected->area.bottom;
       width = map->right - map->left;
     }
 
@@ -466,10 +466,10 @@ void UIRoMapWnd::DrawRecordFaces(int) {
       continue;
     }
 
-    const int width = it->right - it->left;
-    const int height = it->bottom - it->top;
-    const int x = static_cast<int>(static_cast<float>(it->left - faceSize) + static_cast<float>(width) * 0.5f);
-    const int y = static_cast<int>(static_cast<float>(it->top - faceSize) + static_cast<float>(height) * 0.5f);
+    const int width = it->area.right - it->area.left;
+    const int height = it->area.bottom - it->area.top;
+    const int x = static_cast<int>(static_cast<float>(it->area.left - faceSize) + static_cast<float>(width) * 0.5f);
+    const int y = static_cast<int>(static_cast<float>(it->area.top - faceSize) + static_cast<float>(height) * 0.5f);
     if (mapName == it->name) {
       image = "유저인터페이스\\worldview_interface\\wv_face1.bmp";
     } else {
@@ -581,7 +581,7 @@ void UIRoMapWnd::OnMouseMove(int x, int y) {
   const int currentWorld = g_worldViewMgr.currentWorld;
   this->hoveredRecord = nullptr;
   for (auto it = this->m_records.begin(); it != this->m_records.end(); ++it) {
-    if (currentWorld == it->worldIndex && it->left < x && it->right > x && it->top < y && it->bottom > y) {
+    if (currentWorld == it->worldIndex && it->area.left < x && it->area.right > x && it->area.top < y && it->area.bottom > y) {
       this->hoveredRecord = &*it;
       break;
     }
@@ -692,8 +692,8 @@ void UIRoMapWnd::DrawKafraMarkers(float elapsed) {
 void UIRoMapWnd::DrawMapMarker(const RoMapMarker& marker, unsigned char skipSelected) {
   if (skipSelected == 1) {
     const WorldViewRecord* selected = this->selectedRecord;
-    if (marker.area.left == selected->left && marker.area.right == selected->right && marker.area.top == selected->top &&
-        marker.area.bottom == selected->bottom) {
+    if (marker.area.left == selected->area.left && marker.area.right == selected->area.right && marker.area.top == selected->area.top &&
+        marker.area.bottom == selected->area.bottom) {
       return;
     }
   }
@@ -1050,7 +1050,7 @@ void UIRoMapWnd::DrawPreviewTexture() {
 void UIRoMapWnd::DrawPreviewOverlay() {
   const WorldViewRecord* selected = this->selectedRecord;
   if (selected != nullptr && this->previewArea != nullptr) {
-    DrawAlphaRectangle(selected->left, selected->top, selected->right - selected->left, selected->bottom - selected->top, g_worldViewMgr.selectBoxColor);
+    DrawAlphaRectangle(selected->area.left, selected->area.top, selected->area.right - selected->area.left, selected->area.bottom - selected->area.top, g_worldViewMgr.selectBoxColor);
     this->DrawPreviewTexture();
   }
 

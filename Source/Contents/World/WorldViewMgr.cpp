@@ -172,10 +172,10 @@ __declspec(noinline) void CWorldViewMgr::ResetSelection() {
   this->selection.worldIndex = 0;
   this->selection.mapIndex = 0;
   this->selection.name.clear();
-  this->selection.left = 0;
-  this->selection.top = 0;
-  this->selection.right = 0;
-  this->selection.bottom = 0;
+  this->selection.area.left = 0;
+  this->selection.area.top = 0;
+  this->selection.area.right = 0;
+  this->selection.area.bottom = 0;
   this->selection.relatedNames.clear();
 }
 
@@ -290,7 +290,7 @@ int* CWorldViewMgr::MarkAreaAt(unsigned int index, bool currentWorldOnly) {
     return nullptr;
   }
 
-  return &this->marks[index].left;
+  return &this->marks[index].area.left;
 }
 
 // OFFSET: 0x00617270
@@ -380,22 +380,22 @@ int* CWorldViewMgr::LevelAreaAt(int& kind, unsigned int index, bool currentWorld
 
     if (value > 99) {
       kind = base + 5;
-      return &this->levels[index].left;
+      return &this->levels[index].area.left;
     }
     if (value >= 50) {
       kind = base + 4;
-      return &this->levels[index].left;
+      return &this->levels[index].area.left;
     }
     if (value >= 20 && value < 50) {
       kind = base + 3;
-      return &this->levels[index].left;
+      return &this->levels[index].area.left;
     }
     if (value >= 5 && value < 20) {
       kind = base + 2;
-      return &this->levels[index].left;
+      return &this->levels[index].area.left;
     }
     kind = base + (value >= 1 && value < 5 ? 1 : 0);
-    return &this->levels[index].left;
+    return &this->levels[index].area.left;
   }
 
   return nullptr;

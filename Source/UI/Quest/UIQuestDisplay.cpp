@@ -56,7 +56,7 @@ void UIQuestDisplay::Paint() {
   for (auto it = manager->m_ongoingQuests.begin(); manager->m_ongoingQuests.end() != it; ++it) {
     const unsigned int questId = it->first;
     const RenewQuestOngoingInfo& info = it->second;
-    if (info.m_active != true || info.m_simpleView != true) {
+    if (info.m_state != true || info.m_simpleView != true) {
       continue;
     }
 
@@ -164,7 +164,7 @@ void UIQuestDisplay::SelectQuestAt(int x, int y) {
 
     const int top = single * 50 + (none + multiple * 2) * 40;
     const RenewQuestOngoingInfo& info = it->second;
-    if (info.m_active && info.m_simpleView) {
+    if (info.m_state && info.m_simpleView) {
       if (y >= top && y <= top + 10) {
         this->m_selectedIndex = index;
         return;
@@ -228,7 +228,7 @@ int UIQuestDisplay::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
           PACKET_CZ_ACTIVE_QUEST packet;
           packet.packetType = ID_CZ_ACTIVE_QUEST;
           packet.questId = it->first;
-          packet.active = !it->second.m_active;
+          packet.active = !it->second.m_state;
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
           this->Invalidate();
           break;

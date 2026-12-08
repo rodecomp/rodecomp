@@ -726,7 +726,7 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned lon
     item->simpleViewCheckBox->Show(WINDOW_HIDDEN);
     item->activeCheckBox->Show(WINDOW_VISIBLE);
     CUICheckBox* activeCheckBox = item->activeCheckBox;
-    activeCheckBox->checked = info.m_active;
+    activeCheckBox->checked = info.m_state;
     activeCheckBox->Invalidate();
     std::string tooltip = LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP2_ITEM);
     item->activeCheckBox->tooltip = tooltip;
@@ -748,7 +748,7 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned lon
     simpleViewCheckBox->Invalidate();
     item->activeCheckBox->Show(this->type != RENEW_QUEST_LIST_WAIT);
     CUICheckBox* activeCheckBox = item->activeCheckBox;
-    activeCheckBox->checked = info.m_active;
+    activeCheckBox->checked = info.m_state;
     activeCheckBox->Invalidate();
     std::string tooltip = LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP1_ITEM);
     item->activeCheckBox->tooltip = tooltip;
@@ -802,7 +802,7 @@ void CUIRenewQuestUI::UpdateQuestLists(unsigned int flags) {
           if (!this->MatchesFilter(entry.second)) {
             continue;
           }
-          if (entry.second.m_active) {
+          if (entry.second.m_state) {
             listBox->AddData(entry.first, false);
           }
         }
@@ -810,7 +810,7 @@ void CUIRenewQuestUI::UpdateQuestLists(unsigned int flags) {
           if (!this->MatchesFilter(entry.second)) {
             continue;
           }
-          if (!entry.second.m_active) {
+          if (!entry.second.m_state) {
             listBox->AddData(entry.first, false);
           }
         }

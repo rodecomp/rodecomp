@@ -114,7 +114,7 @@ void UIRoMapWnd::DrawRecordAreas() {
     if (color == 12) {
       color = 0;
     }
-    DrawAlphaRectangle(it->left, it->top, it->right - it->left, it->bottom - it->top, g_roMapRecordColors[color]);
+    DrawAlphaRectangle(it->area.left, it->area.top, it->area.right - it->area.left, it->area.bottom - it->area.top, g_roMapRecordColors[color]);
     ++color;
   }
 }
@@ -323,19 +323,19 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
 
   if (this->selectedRecord->mapIndex < 100) {
     const WorldViewRecord* record = this->selectedRecord;
-    const int right = record->screenRight;
-    const int left = record->screenLeft;
-    const int top = record->screenTop;
-    const int bottom = record->screenBottom;
+    const int right = record->screenArea.right;
+    const int left = record->screenArea.left;
+    const int top = record->screenArea.top;
+    const int bottom = record->screenArea.bottom;
     this->DrawRoundedOutline(left, top, right - left, bottom - top, g_worldMapNameColor);
   }
 
   {
     const WorldViewRecord* record = this->selectedRecord;
-    const int right = record->right;
-    const int left = record->left;
-    const int top = record->top;
-    const int bottom = record->bottom;
+    const int right = record->area.right;
+    const int left = record->area.left;
+    const int top = record->area.top;
+    const int bottom = record->area.bottom;
     this->DrawRoundedOutline(left, top, right - left, bottom - top, g_worldMapNameColor);
   }
 
@@ -352,10 +352,10 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
       WorldViewRecord* current = this->selectedRecord;
       if (g_exceptionMiniMapPosList.find(current->name) != g_exceptionMiniMapPosList.end()) {
         const MiniMapPosition offset = g_exceptionMiniMapPosList[current->name];
-        current->left = static_cast<int>(static_cast<float>(current->left) + offset.x);
-        current->top = static_cast<int>(static_cast<float>(current->top) + offset.y);
-        current->right = static_cast<int>(static_cast<float>(current->right) + offset.x);
-        current->bottom = static_cast<int>(static_cast<float>(current->bottom) + offset.y);
+        current->area.left = static_cast<int>(static_cast<float>(current->area.left) + offset.x);
+        current->area.top = static_cast<int>(static_cast<float>(current->area.top) + offset.y);
+        current->area.right = static_cast<int>(static_cast<float>(current->area.right) + offset.x);
+        current->area.bottom = static_cast<int>(static_cast<float>(current->area.bottom) + offset.y);
       }
     }
 
@@ -363,10 +363,10 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
   }
 
   WorldViewRecord* record = this->selectedRecord;
-  int x = record->right + 10;
-  int y = record->top + 10;
+  int x = record->area.right + 10;
+  int y = record->area.top + 10;
   if (x + 130 > g_renderer->viewport.width) {
-    x = record->left - 140;
+    x = record->area.left - 140;
   }
   if (y + 130 > g_renderer->viewport.height) {
     y = g_renderer->viewport.height - 130;
