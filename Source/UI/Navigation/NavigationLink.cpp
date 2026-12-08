@@ -278,14 +278,13 @@ std::string NavigationLinkParser::ExpandMessages(const std::string text) {
     }
 
     const std::size_t begin = FindParserTag(work, g_parserMessageTag);
-    if (begin == std::string::npos) {
+    const bool found = begin != std::string::npos;
+    if (!found) {
       break;
     } else {
       work = work.substr(begin + std::strlen(g_parserMessageTag.c_str()));
       const std::size_t end = FindParserTag(work, g_parserMessageCloseTag);
-      if (end == std::string::npos) {
-        break;
-      } else {
+      if (end != std::string::npos) {
         work = work.substr(0, end);
         int messageId;
         if (FindParserTag(work, g_parserMessageIdPrefix) != std::string::npos) {
@@ -312,6 +311,8 @@ std::string NavigationLinkParser::ExpandMessages(const std::string text) {
         if (FindParserTag(expanded, g_parserMessageTag) == std::string::npos) {
           return expanded;
         }
+      } else {
+        break;
       }
     }
   }
