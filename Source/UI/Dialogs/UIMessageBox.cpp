@@ -24,6 +24,7 @@
 #include "UI/Buttons/UIBmpTextButton.h"
 #include "UI/Login/UILoginWnd.h"
 #include "UI/Dialogs/UIMessageBox.h"
+#include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
 #include "UI/Dialogs/UINoticeWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Replay/UIReplayListBox.h"
@@ -3356,6 +3357,10 @@ UISelectServerWnd::UISelectServerWnd()
 UITalkboxTrapInputWnd::UITalkboxTrapInputWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x008A4BD0
+// FUNCTION: fn_48610
+UIAllyGuildAcceptWnd::~UIAllyGuildAcceptWnd() = default;
 
 // OFFSET: 0x008A5CC0
 // FUNCTION: fn_11686

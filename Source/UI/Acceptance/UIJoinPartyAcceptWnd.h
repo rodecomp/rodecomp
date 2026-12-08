@@ -53,6 +53,7 @@ public:
 class UIAllyGuildAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UIAllyGuildAcceptWnd();
+  ~UIAllyGuildAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 };
 

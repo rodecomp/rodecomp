@@ -11,6 +11,7 @@ class UISlotBmpButton : public UIBitmapButton {
 public:
   explicit UISlotBmpButton(int index);
   UISlotBmpButton(int index, bool);
+  ~UISlotBmpButton() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
   void Paint() override;

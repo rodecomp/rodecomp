@@ -50,6 +50,10 @@ struct MenuIconOpenUiPacket {
 // FUNCTION: fn_10606
 UIMenuIcon::UIMenuIcon() {}
 
+// OFFSET: 0x0084A510
+// FUNCTION: fn_48609
+UIMenuIcon::~UIMenuIcon() = default;
+
 // OFFSET: 0x0084A240
 // FUNCTION: fn_10607
 UIMenuIconWnd::UIMenuIconWnd()

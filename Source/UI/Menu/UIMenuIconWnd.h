@@ -27,6 +27,7 @@ enum MenuIconId : int {
 class UIMenuIcon : public UIBitmapButton {
 public:
   UIMenuIcon();
+  ~UIMenuIcon() override;
 
   void OnMouseMove(int x, int y) override;
 };

@@ -997,3 +997,7 @@ UIBartermarketWnd::~UIBartermarketWnd() = default;
 // OFFSET: 0x00840390
 // FUNCTION: fn_48544
 UIPurchaseButton::~UIPurchaseButton() = default;
+
+// OFFSET: 0x00844F70
+// FUNCTION: fn_48605
+UIExpandedBarterPurchaseButton::~UIExpandedBarterPurchaseButton() = default;

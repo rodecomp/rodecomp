@@ -24,6 +24,7 @@
 #include "UI/Lists/UITreeView.h"
 #include "UI/Buttons/UITVTextButton.h"
 #include "UI/Buttons/UITVBitmapButton.h"
+#include "UI/Buttons/UISlotBmpButton.h"
 #include "UI/Window/InputFocus.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIEditCtrl_Currency.h"
@@ -89,6 +90,14 @@ UIScrollBar::UIScrollBar() : UIWindow(0), arrowLength(13) {
 // OFFSET: 0x00871830
 // FUNCTION: fn_11108
 UIScrollBar::~UIScrollBar() = default;
+
+// OFFSET: 0x00871960
+// FUNCTION: fn_48573
+UIShowAndEditTimeCtrl::~UIShowAndEditTimeCtrl() = default;
+
+// OFFSET: 0x008719B0
+// FUNCTION: fn_48618
+UISlotBmpButton::~UISlotBmpButton() = default;
 
 // OFFSET: 0x0086E4D0
 // FUNCTION: fn_11072

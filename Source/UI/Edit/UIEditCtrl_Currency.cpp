@@ -10,6 +10,10 @@ UIEditCtrl_Custom::UIEditCtrl_Custom()
 // FUNCTION: fn_47519
 UIEditCtrl_Custom::~UIEditCtrl_Custom() = default;
 
+// OFFSET: 0x008709E0
+// FUNCTION: fn_48613
+UIEditCtrlVarId::~UIEditCtrlVarId() = default;
+
 // OFFSET: 0x0086D1B0
 // FUNCTION: fn_11042
 UIEditCtrl_Currency::UIEditCtrl_Currency() : UIEditCtrl_Custom() {

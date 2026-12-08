@@ -41,6 +41,7 @@ public:
 class UIItemTagOnChat : public UIItemTagCtrl {
 public:
   UIItemTagOnChat();
+  ~UIItemTagOnChat() override;
   bool CanInsertTag(const std::string& name, int width) override;
   void RemoveTagChild(UIWindow* child) override;
   void PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int& unused) override;

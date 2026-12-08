@@ -115,6 +115,7 @@ public:
   // OFFSET: 0x00844CA0
   // FUNCTION: fn_10568
   UIExpandedBarterPurchaseButton() = default;
+  ~UIExpandedBarterPurchaseButton() override;
   void OnMouseHover(int x, int y) override;
   std::string FormatChunkText(int refine, std::string name, int amount);
 };

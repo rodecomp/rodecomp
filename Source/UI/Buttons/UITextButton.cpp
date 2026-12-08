@@ -87,6 +87,10 @@ UITextButton::UITextButton() : UIButton() {
 // FUNCTION: fn_11110
 UITextButton::~UITextButton() = default;
 
+// OFFSET: 0x00871BA0
+// FUNCTION: fn_48577
+UITVBitmapButton::~UITVBitmapButton() = default;
+
 namespace {
   // INLINED
   void SetButtonLabel(UIButton& button, std::string text) {

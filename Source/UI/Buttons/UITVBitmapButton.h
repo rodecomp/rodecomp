@@ -8,6 +8,7 @@ class UITVBitmapButton : public UIBitmapButton {
 
 public:
   UITVBitmapButton();
+  ~UITVBitmapButton() override;
   void OnLBtnUp(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   void OnRBtnUp(int x, int y) override;

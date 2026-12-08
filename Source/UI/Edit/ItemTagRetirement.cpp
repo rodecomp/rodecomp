@@ -83,6 +83,10 @@ UIItemTagCtrl::~UIItemTagCtrl() {
   this->ClearTags();
 }
 
+// OFFSET: 0x00870EB0
+// FUNCTION: fn_48615
+UIItemTagOnChat::~UIItemTagOnChat() = default;
+
 // OFFSET: 0x00879830
 // FUNCTION: fn_11218
 bool UIItemTagOnChat::CanInsertTag(const std::string& name, int width) {
