@@ -234,8 +234,8 @@ int matrix::IsIdentity() const {
 void matrix::MakeTransform(const float* position, const float* rotaxis, float rotangle) {
   const float omega = rotangle * g_depthAverageHalf;
   const float s = ClientSin(omega);
-  const float qy = rotaxis[1] * s;
   const float qx = rotaxis[0] * s;
+  const float qy = rotaxis[1] * s;
   const float qz = rotaxis[2] * s;
   const float qw = ClientCos(omega);
 
@@ -243,8 +243,8 @@ void matrix::MakeTransform(const float* position, const float* rotaxis, float ro
   const float x2 = qx + qx;
   const float z2 = qz + qz;
   const float wz = qw * z2;
-  const float wx = qw * x2;
   const float wy = qw * y2;
+  const float wx = qw * x2;
   const float xx = qx * x2;
   const float xy = qx * y2;
   const float xz = qx * z2;
