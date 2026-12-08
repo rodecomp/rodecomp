@@ -306,12 +306,10 @@ bool CTipBoxMgr::RegisterLuaFunctions() {
   lua_register(state.GetState(), "AddIsTag", AddIsTag);
 
 
-  if (luaL_loadfile(state.GetState(), OBFUSCATE_TEXT("System\\tipbox.lua", 0x0BEB63A5C905B3A7ULL)) != 0) {
-
-    if (luaL_loadfile(state.GetState(), OBFUSCATE_TEXT("System\\tipbox.lub", 0x078333BB9725B7C9ULL)) != 0) {
-      MessageBoxA(nullptr, lua_tostring(state.GetState(), -1), "TipBox", MB_OK);
-      return false;
-    }
+  const char* luaPath = OBFUSCATE_TEXT("System\\tipbox.lua", 0x0BEB63A5C905B3A7ULL);
+  if (luaL_loadfile(state.GetState(), luaPath) != 0 && luaL_loadfile(state.GetState(), OBFUSCATE_TEXT("System\\tipbox.lub", 0x078333BB9725B7C9ULL)) != 0) {
+    MessageBoxA(nullptr, lua_tostring(state.GetState(), -1), "TipBox", MB_OK);
+    return false;
   }
 
   if (lua_pcall(state.GetState(), 0, 0, 0) != 0) {
