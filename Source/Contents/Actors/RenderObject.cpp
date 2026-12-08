@@ -5393,17 +5393,27 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     static_cast<CGameActor*>(target)->GetEffectiveJob(-1);
   } else {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
-    targetPos.x = this->placement.position.x - (player->placement.position.x - this->placement.position.x);
-    targetPos.y = this->placement.position.y - (player->placement.position.y - this->placement.position.y);
-    targetPos.z = this->placement.position.z - (player->placement.position.z - this->placement.position.z);
+    targetPos = this->placement.position;
+    targetPos.x -= player->placement.position.x - targetPos.x;
+    targetPos.y -= player->placement.position.y - targetPos.y;
+    targetPos.z -= player->placement.position.z - targetPos.z;
   }
 
   if (type != DMG_MULTI_HIT && type != DMG_MULTI_HIT_ENDURE && type != DMG_MULTI_HIT_CRITICAL) {
     hitCount = 1;
   }
 
-  if (skillId == SC_TRIANGLESHOT || skillId == ABC_CHAIN_REACTION_SHOT || skillId == ABC_FRENZY_SHOT || CSkillActionMgr::GetInstance()->SuppressAttackSkillArrow(skillId)) {
+  switch (skillId) {
+  case SC_TRIANGLESHOT:
+  case ABC_CHAIN_REACTION_SHOT:
+  case ABC_FRENZY_SHOT:
     this->SetArrowEffectSuppressed(true);
+    break;
+  default:
+    if (CSkillActionMgr::GetInstance()->SuppressAttackSkillArrow(skillId)) {
+      this->SetArrowEffectSuppressed(true);
+    }
+    break;
   }
 
   switch (type) {
