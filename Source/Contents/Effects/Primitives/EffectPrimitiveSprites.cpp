@@ -185,13 +185,13 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life > 0 && this->state.alpha > 0.0f) {
       for (int seg = 0; seg < this->state.numSegment; ++seg) {
-        const float depth = this->state.records[seg].position.y * wtm.values[5] + this->state.records[seg].position.x * wtm.values[2] +
-                            this->state.records[seg].position.z * wtm.values[8] + wtm.values[11];
+        const EffectPrimitiveRecord& record = this->state.records[seg];
+        const float depth = record.position.y * wtm.values[5] + record.position.x * wtm.values[2] + record.position.z * wtm.values[8] + wtm.values[11];
 
         float screenX;
         float screenY;
         float reciprocalDepth;
-        g_renderer->ProjectViewport(&this->state.records[seg].position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
+        g_renderer->ProjectViewport(&record.position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
         const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
 
         const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
