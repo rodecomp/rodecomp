@@ -2724,7 +2724,9 @@ void CEffectPrim::RenderRotatedRing(matrix& wtm) {
 
     for (int index = 0; index < 4; ++index) {
       const float radial = dist * g_cosTable[angle];
-      corners[index].Set(cs * radial + center.x, dist * g_sinTable[angle] + center.y, radial * sn + center.z);
+      corners[index].z = radial * sn + center.z;
+      corners[index].x = cs * radial + center.x;
+      corners[index].y = dist * g_sinTable[angle] + center.y;
       angle += angle + 90 < 360 ? 90 : -270;
     }
 
