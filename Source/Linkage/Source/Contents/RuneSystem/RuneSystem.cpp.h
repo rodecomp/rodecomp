@@ -238,3 +238,11 @@ template <>
 constexpr std::vector<CTagData *, std::allocator<CTagData *>>::~vector() noexcept {
   this->_Tidy();
 }
+
+template <>
+// OFFSET: 0x00765090
+// FUNCTION: fn_08100
+inline std::map<int, DecomTypes>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

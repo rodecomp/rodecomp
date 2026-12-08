@@ -30,3 +30,11 @@ template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, Jo
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, JobId);
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId);
 template CJobCodeForItem* Singleton<CJobCodeForItem>::GetInstance();
+
+template <>
+// OFFSET: 0x006CA8A0
+// FUNCTION: fn_06458
+inline std::set<unsigned int>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

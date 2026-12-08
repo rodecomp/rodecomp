@@ -369,3 +369,27 @@ template <>
 constexpr std::vector<UIMessageBox *, std::allocator<UIMessageBox *>>::~vector() noexcept {
   this->_Tidy();
 }
+
+template <>
+// OFFSET: 0x00A89240
+// FUNCTION: fn_17090
+inline std::map<HWND, CWebBrowser*>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
+// OFFSET: 0x00A892C0
+// FUNCTION: fn_17091
+inline std::map<UIWindow*, SnapRectangle>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
+// OFFSET: 0x00A893A0
+// FUNCTION: fn_17092
+inline std::map<int, SavedWindowRectangle*>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
