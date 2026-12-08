@@ -265,10 +265,8 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
   case NPGAMEMON_GAMEHACK_REPORT:
     return 1;
   case NPGAMEMON_CHECK_CSAUTH3: {
-    const int id = packet[0];
-    const unsigned char* end = reinterpret_cast<const unsigned char*>(packet + 2) + packet[1];
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    CNProtectGameGuardMgr::lcCSAuthToken token(id, std::vector<unsigned char>(reinterpret_cast<const unsigned char*>(packet + 2), end));
+    CNProtectGameGuardMgr::lcCSAuthToken token(packet[0], std::vector<unsigned char>(reinterpret_cast<const unsigned char*>(packet + 2), reinterpret_cast<const unsigned char*>(packet + 2) + packet[1]));
     NSyncObject lock(&manager->m_lock);
     manager->m_tokens.push_back(token);
     break;
