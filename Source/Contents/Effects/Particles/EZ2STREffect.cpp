@@ -28,7 +28,7 @@
 
 // OFFSET: 0x00B51810
 // FUNCTION: fn_19030
-CEZ2STRScreenEffect::CEZ2STRScreenEffect()
+CEZ2STREffect::CEZ2STREffect()
     : CEffect(EF_NONE), particle(nullptr), name("빨간포션.str"), fadePulse(0), overlayColor(0), followCamera(0), cameraAngle(0.0), jobScaled(0) {
 }
 
@@ -868,7 +868,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
 
 // OFFSET: 0x00B56210
 // FUNCTION: fn_19041
-bool CEZ2STRScreenEffect::IsAttachedToHead() const {
+bool CEZ2STREffect::IsAttachedToHead() const {
   switch (this->id) {
   case EF_C_MAKER:
   case EF_D_TAIL:
@@ -1597,7 +1597,7 @@ static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
 
 // OFFSET: 0x00B51A60
 // FUNCTION: fn_19032
-bool CEZ2STRScreenEffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
+bool CEZ2STREffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
   if (this->headAttached != 1 && this->IsAttachedToHead() != true) {
     return false;
   }
@@ -1640,13 +1640,13 @@ bool CEZ2STRScreenEffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
 
 // OFFSET: 0x00B51CC0
 // FUNCTION: fn_19033
-void CEZ2STRScreenEffect::Close() {
+void CEZ2STREffect::Close() {
   FreeParticle(this->particle);
 }
 
 // OFFSET: 0x00B51CD0
 // FUNCTION: fn_19034
-vector3d CEZ2STRScreenEffect::GetWindowOffset() {
+vector3d CEZ2STREffect::GetWindowOffset() {
   if (CEZ2STRParticle* particle = this->particle) {
     return particle->m_windowOffset;
   }
@@ -1660,7 +1660,7 @@ vector3d CEZ2STRScreenEffect::GetWindowOffset() {
 
 // OFFSET: 0x00B51D20
 // FUNCTION: fn_19035
-bool CEZ2STRScreenEffect::IsVisible() {
+bool CEZ2STREffect::IsVisible() {
   if (this->id != EF_WIND_SIGN_LOOP) {
     return CEffect::IsVisible();
   }
@@ -1679,7 +1679,7 @@ bool CEZ2STRScreenEffect::IsVisible() {
 
 // OFFSET: 0x00B56790
 // FUNCTION: fn_19042
-bool CEZ2STRScreenEffect::IsAlive() {
+bool CEZ2STREffect::IsAlive() {
   int id = this->id;
   if (this->headAttached == 1) {
     return this->ActorExists();
@@ -1811,7 +1811,7 @@ bool CEZ2STRScreenEffect::IsAlive() {
 
 // OFFSET: 0x00B56D30
 // FUNCTION: fn_19043
-void CEZ2STRScreenEffect::InitParticle(CEZ2STRParticle* particle, int id) {
+void CEZ2STREffect::InitParticle(CEZ2STRParticle* particle, int id) {
   switch (id) {
   case EF_POTION1:
     particle->Open("빨간포션.str");
@@ -5409,7 +5409,7 @@ void CEZ2STRScreenEffect::InitParticle(CEZ2STRParticle* particle, int id) {
 
 // OFFSET: 0x00B663D0
 // FUNCTION: fn_46000
-__forceinline void CEZ2STRScreenEffect::UpdateCameraAngle() {
+__forceinline void CEZ2STREffect::UpdateCameraAngle() {
   if (this->particle) {
     double yaw = g_modeMgr.GetGameMode()->camera->camera.yaw;
     if (yaw != this->cameraAngle) {
@@ -5428,7 +5428,7 @@ __forceinline void CEZ2STRScreenEffect::UpdateCameraAngle() {
 
 // OFFSET: 0x00B66140
 // FUNCTION: fn_45998
-__forceinline void CEZ2STRScreenEffect::ProcessParticle(CEZ2STRParticle* particle) {
+__forceinline void CEZ2STREffect::ProcessParticle(CEZ2STRParticle* particle) {
   if (particle) {
     if (this->ApplyHeadOffset(particle) || this->id == EF_NEW_RANGEDATTACK) {
       particle->Process(0.0f, 0.0f, 0.0f);
@@ -5440,7 +5440,7 @@ __forceinline void CEZ2STRScreenEffect::ProcessParticle(CEZ2STRParticle* particl
 
 // OFFSET: 0x00B65EE0
 // FUNCTION: fn_19044
-void CEZ2STRScreenEffect::OnProcess() {
+void CEZ2STREffect::OnProcess() {
   if (this->followCamera == 1 && this->particle) {
     this->UpdateCameraAngle();
   }
@@ -5486,7 +5486,7 @@ void CEZ2STRScreenEffect::OnProcess() {
 
 // OFFSET: 0x00B662C0
 // FUNCTION: fn_45999
-__forceinline void CEZ2STRScreenEffect::RenderParticle(CEZ2STRParticle* particle) {
+__forceinline void CEZ2STREffect::RenderParticle(CEZ2STRParticle* particle) {
   if (!particle) {
     return;
   }
@@ -5524,19 +5524,19 @@ draw:
 
 // OFFSET: 0x00B661B0
 // FUNCTION: fn_19045
-void CEZ2STRScreenEffect::Render() {
+void CEZ2STREffect::Render() {
   this->RenderParticle(this->particle);
 }
 
 // OFFSET: 0x00B66460
 // FUNCTION: fn_19046
-void CEZ2STRScreenEffect::SetRenderFunc(ParticleSubmit argument) {
+void CEZ2STREffect::SetRenderFunc(ParticleSubmit argument) {
   this->particle->submit = argument;
 }
 
 // OFFSET: 0x00B66480
 // FUNCTION: fn_19047
-void CEZ2STRScreenEffect::SetAlpha(float argument) {
+void CEZ2STREffect::SetAlpha(float argument) {
   if (this->particle) {
     this->particle->m_alpha = argument;
   }
@@ -5544,7 +5544,7 @@ void CEZ2STRScreenEffect::SetAlpha(float argument) {
 
 // OFFSET: 0x00B664A0
 // FUNCTION: fn_19048
-void CEZ2STRScreenEffect::SetId(int id) {
+void CEZ2STREffect::SetId(int id) {
   CEffect::SetId(id);
   switch (id) {
   case EF_HAT_EFFECT:
@@ -5575,7 +5575,7 @@ void CEZ2STRScreenEffect::SetId(int id) {
 
 // OFFSET: 0x00B66540
 // FUNCTION: fn_19049
-void CEZ2STRScreenEffect::SetWindowOffset(vector3d offset, int attachToWindow, int windowId) {
+void CEZ2STREffect::SetWindowOffset(vector3d offset, int attachToWindow, int windowId) {
   CEZ2STRParticle* particle = this->particle;
   if (!particle) {
     return;
@@ -5593,13 +5593,13 @@ void CEZ2STRScreenEffect::SetWindowOffset(vector3d offset, int attachToWindow, i
 
 // OFFSET: 0x00B665B0
 // FUNCTION: fn_19050
-void CEZ2STRScreenEffect::SetFlags(int argument) {
+void CEZ2STREffect::SetFlags(int argument) {
   this->particle->flags = argument;
 }
 
 // OFFSET: 0x00B665D0
 // FUNCTION: fn_19051
-void CEZ2STRScreenEffect::SetRepeat(int argument) {
+void CEZ2STREffect::SetRepeat(int argument) {
   if (this->particle) {
     this->particle->m_repeat = argument - 1;
   }
@@ -5607,7 +5607,7 @@ void CEZ2STRScreenEffect::SetRepeat(int argument) {
 
 // OFFSET: 0x00B665F0
 // FUNCTION: fn_19052
-void CEZ2STRScreenEffect::SetLifeTime(int argument) {
+void CEZ2STREffect::SetLifeTime(int argument) {
   if (this->particle) {
     this->particle->m_lifeTime = argument;
   }
@@ -5615,7 +5615,7 @@ void CEZ2STRScreenEffect::SetLifeTime(int argument) {
 
 // OFFSET: 0x00B66610
 // FUNCTION: fn_19053
-void CEZ2STRScreenEffect::SetAngle(float argument) {
+void CEZ2STREffect::SetAngle(float argument) {
   if (this->particle) {
     this->particle->m_angle = argument;
   }
@@ -5623,7 +5623,7 @@ void CEZ2STRScreenEffect::SetAngle(float argument) {
 
 // OFFSET: 0x00B66630
 // FUNCTION: fn_19054
-void CEZ2STRScreenEffect::SetScale(float argument) {
+void CEZ2STREffect::SetScale(float argument) {
   if (this->particle) {
     this->particle->m_scale = argument;
   }
@@ -5631,7 +5631,7 @@ void CEZ2STRScreenEffect::SetScale(float argument) {
 
 // OFFSET: 0x00B66650
 // FUNCTION: fn_19055
-void CEZ2STRScreenEffect::AdvanceFrame(float speed) {
+void CEZ2STREffect::AdvanceFrame(float speed) {
   if (this->particle) {
     this->particle->Advance(speed);
   }
@@ -5639,7 +5639,7 @@ void CEZ2STRScreenEffect::AdvanceFrame(float speed) {
 
 // OFFSET: 0x00B66680
 // FUNCTION: fn_19056
-void CEZ2STRScreenEffect::SetDelay(int argument) {
+void CEZ2STREffect::SetDelay(int argument) {
   if (this->particle) {
     this->particle->m_delay = argument;
   }
@@ -5647,7 +5647,7 @@ void CEZ2STRScreenEffect::SetDelay(int argument) {
 
 // OFFSET: 0x00B666A0
 // FUNCTION: fn_19057
-void CEZ2STRScreenEffect::SetResource(int argument) {
+void CEZ2STREffect::SetResource(int argument) {
   this->name = reinterpret_cast<const char*>(argument);
   FreeParticle(this->particle);
   this->Open();
@@ -5655,13 +5655,13 @@ void CEZ2STRScreenEffect::SetResource(int argument) {
 
 // OFFSET: 0x00B52970
 // FUNCTION: fn_19038
-int CEZ2STRScreenEffect::GetFrame() {
+int CEZ2STREffect::GetFrame() {
   return this->particle->m_frame;
 }
 
 // OFFSET: 0x00B52980
 // FUNCTION: fn_19039
-void CEZ2STRScreenEffect::Open() {
+void CEZ2STREffect::Open() {
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(
     CreateEZ2STRParticle(&this->positionVector, 5)
   );
@@ -5834,7 +5834,7 @@ void CEZ2STRScreenEffect::Open() {
 
 // OFFSET: 0x00B531E0
 // FUNCTION: fn_19040
-void CEZ2STRScreenEffect::InitEvents() {
+void CEZ2STREffect::InitEvents() {
   const int id = this->id;
   switch (id) {
   case EF_POTION1:

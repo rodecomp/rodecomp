@@ -11,9 +11,9 @@
 
 class CGameActor;
 
-class CEZ2STRScreenEffect : public CEffect {
+class CEZ2STREffect : public CEffect {
 public:
-  CEZ2STRScreenEffect();
+  CEZ2STREffect();
   void SetRenderFunc(ParticleSubmit argument) override;
   void Open() override;
   void OnProcess() override;
@@ -56,11 +56,11 @@ float GetHatEffectOffsetX(int id, const char* name);
 int GetHatEffectOffsetY(int id, CGameActor* actor);
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(offsetof(CEZ2STRScreenEffect, particle) == 0xCC);
-static_assert(offsetof(CEZ2STRScreenEffect, name) == 0xD0);
-static_assert(offsetof(CEZ2STRScreenEffect, overlayColor) == 0xEC);
-static_assert(offsetof(CEZ2STRScreenEffect, cameraAngle) == 0xF8);
-static_assert(sizeof(CEZ2STRScreenEffect) == 0x108);
+static_assert(offsetof(CEZ2STREffect, particle) == 0xCC);
+static_assert(offsetof(CEZ2STREffect, name) == 0xD0);
+static_assert(offsetof(CEZ2STREffect, overlayColor) == 0xEC);
+static_assert(offsetof(CEZ2STREffect, cameraAngle) == 0xF8);
+static_assert(sizeof(CEZ2STREffect) == 0x108);
 #endif
 
 #endif

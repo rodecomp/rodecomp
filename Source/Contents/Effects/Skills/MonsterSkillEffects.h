@@ -541,9 +541,9 @@ public:
 };
 
 // VTABLE: vt_01909
-class CDropItemEffect : public CEffect {
+class CItemDropEffect : public CEffect {
 public:
-  CDropItemEffect();
+  CItemDropEffect();
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -631,9 +631,9 @@ static_assert(sizeof(CJupitelThunderHit) == 0xF0);
 static_assert(offsetof(CJupitelThunderHit, textures) == 0xE4);
 static_assert(sizeof(CNewCloudKillEffect) == 0xFC);
 static_assert(offsetof(CNewCloudKillEffect, circleResetTime) == 0xF4);
-static_assert(offsetof(CDropItemEffect, emitters) == 0xD4);
-static_assert(offsetof(CDropItemEffect, position) == 0x110);
-static_assert(sizeof(CDropItemEffect) == 0x11C);
+static_assert(offsetof(CItemDropEffect, emitters) == 0xD4);
+static_assert(offsetof(CItemDropEffect, position) == 0x110);
+static_assert(sizeof(CItemDropEffect) == 0x11C);
 static_assert(offsetof(CHawkVumerangEffect, finishedEmitters) == 0xD4);
 static_assert(offsetof(CHawkVumerangEffect, targetPosition) == 0x100);
 static_assert(offsetof(CHawkVumerangEffect, startAngle) == 0x130);

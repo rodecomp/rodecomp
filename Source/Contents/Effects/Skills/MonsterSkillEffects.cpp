@@ -1883,7 +1883,7 @@ void CHawkVumerangEffect::Render() {
 
 // OFFSET: 0x00719030
 // FUNCTION: fn_07303
-CDropItemEffect::CDropItemEffect()
+CItemDropEffect::CItemDropEffect()
     : CEffect(EF_NONE), emitterCount(2), soundPath("wav\\effect\\") {
   this->position = vector3d{};
   this->emitters.reserve(this->emitterCount);
@@ -1891,7 +1891,7 @@ CDropItemEffect::CDropItemEffect()
 
 // OFFSET: 0x00719400
 // FUNCTION: fn_07307
-void CDropItemEffect::Open() {
+void CItemDropEffect::Open() {
   if (!g_modeMgr.GetGameMode()->scene) {
     return;
   }
@@ -1922,7 +1922,7 @@ void CDropItemEffect::Open() {
 
 // OFFSET: 0x00719520
 // FUNCTION: fn_07308
-void CDropItemEffect::InitEvents() {
+void CItemDropEffect::InitEvents() {
   for (std::size_t i = 0; i < this->emitters.size(); ++i) {
     if (this->emitters[i]) {
       this->emitters[i]->m_loop = 1;
@@ -1935,7 +1935,7 @@ void CDropItemEffect::InitEvents() {
 
 // OFFSET: 0x00719660
 // FUNCTION: fn_07309
-bool CDropItemEffect::IsAlive() {
+bool CItemDropEffect::IsAlive() {
   if (this->actor == 0) {
     return false;
   }
@@ -1949,7 +1949,7 @@ bool CDropItemEffect::IsAlive() {
 
 // OFFSET: 0x00719690
 // FUNCTION: fn_07310
-void CDropItemEffect::OpenEmitters() {
+void CItemDropEffect::OpenEmitters() {
   switch (this->id) {
   case EF_DROPITEM_BLUE:
     this->emitters[0]->Open("new_dropitem\\dropitem_blue\\dropitem_blue\\dropitem_blue.str");
@@ -1986,7 +1986,7 @@ void CDropItemEffect::OpenEmitters() {
 
 // OFFSET: 0x00719C30
 // FUNCTION: fn_07311
-void CDropItemEffect::OnProcess() {
+void CItemDropEffect::OnProcess() {
   for (std::size_t i = 0; i < this->emitters.size(); ++i) {
     if (this->emitters[i]) {
       this->emitters[i]->Process(0.0f, 0.0f, 0.0f);
@@ -1997,7 +1997,7 @@ void CDropItemEffect::OnProcess() {
 
 // OFFSET: 0x00719CA0
 // FUNCTION: fn_07312
-void CDropItemEffect::Render() {
+void CItemDropEffect::Render() {
   for (std::size_t i = 0; i < this->emitters.size(); ++i) {
     if (this->emitters[i]) {
       this->emitters[i]->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
@@ -3614,7 +3614,7 @@ void CSavageImpactEffect::Close() {
 
 // OFFSET: 0x007193B0
 // FUNCTION: fn_07306
-void CDropItemEffect::Close() {
+void CItemDropEffect::Close() {
   for (std::size_t i = 0; i < this->emitters.size(); ++i) {
     if (this->emitters[i] != nullptr) {
       FreeParticle(this->emitters[i]);

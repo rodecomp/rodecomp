@@ -65,7 +65,7 @@ void CGlassWall::Close() {
 // OFFSET: 0x00B447A0
 // FUNCTION: fn_45940
 __forceinline void CGlassWall::OpenScreenEffect() {
-  this->effect = new CEZ2STRScreenEffect();
+  this->effect = new CEZ2STREffect();
   this->effect->SetActor(this->actor);
   this->effect->SetSourceActor(this->sourceActor);
   {

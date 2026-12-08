@@ -761,7 +761,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
           g_effectMgr->Retire(this->render.accountId, static_cast<int>(effectId));
         }
         EffectLists* effects = g_effectMgr;
-        CEZ2STRScreenEffect* effect = static_cast<CEZ2STRScreenEffect*>(effects->Spawn(this->render.accountId, static_cast<int>(effectId), this->placement.position, 0, unit->level, 0, 0));
+        CEZ2STREffect* effect = static_cast<CEZ2STREffect*>(effects->Spawn(this->render.accountId, static_cast<int>(effectId), this->placement.position, 0, unit->level, 0, 0));
         if (effect != nullptr) {
           effect->SetAngle(90.0f);
           effect->followCamera = 1;
