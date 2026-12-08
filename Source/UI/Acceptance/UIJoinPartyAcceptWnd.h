@@ -25,7 +25,8 @@ protected:
   void CreateViewer(int width, int height);
 };
 
-// INLINED
+// OFFSET: 0x008CA690
+// FUNCTION: fn_48604
 inline UIChooseSellBuyWnd::~UIChooseSellBuyWnd() {
 }
 

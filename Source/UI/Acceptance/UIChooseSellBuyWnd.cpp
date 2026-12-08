@@ -310,6 +310,10 @@ UIBookWnd::UIBookWnd()
   this->m_bookName[0] = 0;
 }
 
+// OFFSET: 0x008CA4D0
+// FUNCTION: fn_48606
+UIBookWnd::~UIBookWnd() = default;
+
 // OFFSET: 0x008C7860
 // FUNCTION: fn_11940
 UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swapButton(0), unequipButton(0) {
@@ -384,6 +388,10 @@ UIChooseWarpWnd::UIChooseWarpWnd()
     : UIFrameWnd(0), m_choices() {
   this->m_choices.reserve(6);
 }
+
+// OFFSET: 0x008CA6E0
+// FUNCTION: fn_48574
+UIChooseWarpWnd::~UIChooseWarpWnd() = default;
 
 // OFFSET: 0x008DD290
 // FUNCTION: fn_12162
@@ -7718,11 +7726,19 @@ UITipboxWnd::UITipboxWnd()
   this->m_titleTexts[1] = 0;
 }
 
+// OFFSET: 0x008CBC60
+// FUNCTION: fn_48601
+UITipboxWnd::~UITipboxWnd() = default;
+
 // OFFSET: 0x008C86B0
 // FUNCTION: fn_11958
 UINotifyItemObtainWnd::UINotifyItemObtainWnd()
     : UIFrameWnd(0), m_identified(false) {
 }
+
+// OFFSET: 0x008CB340
+// FUNCTION: fn_48600
+UINotifyItemObtainWnd::~UINotifyItemObtainWnd() = default;
 
 // OFFSET: 0x008C7CB0
 // FUNCTION: fn_11943
@@ -7785,6 +7801,10 @@ __declspec(noinline) UICardItemIllustWnd::~UICardItemIllustWnd() = default;
 UIMenuWnd::UIMenuWnd()
     : UIFrameWnd(0), m_menuId(10041), m_selected(-1), m_itemHeight(14), m_targetWindowId(0), m_menuFlags(0) {
 }
+
+// OFFSET: 0x008CB120
+// FUNCTION: fn_48582
+UIMenuWnd::~UIMenuWnd() = default;
 
 // OFFSET: 0x008C85A0
 // FUNCTION: fn_11956
@@ -7926,6 +7946,10 @@ UIPetTamingDeceiveWnd::~UIPetTamingDeceiveWnd() = default;
 UISkillNameChangeWnd::UISkillNameChangeWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x008CB9F0
+// FUNCTION: fn_48589
+UISkillNameChangeWnd::~UISkillNameChangeWnd() = default;
 
 // OFFSET: 0x008C7710
 // FUNCTION: fn_11937

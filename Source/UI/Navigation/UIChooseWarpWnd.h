@@ -11,6 +11,7 @@ class UIListBox;
 class UIChooseWarpWnd : public UIFrameWnd {
 public:
   UIChooseWarpWnd();
+  ~UIChooseWarpWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   std::vector<unsigned char> GetReplayData() override;

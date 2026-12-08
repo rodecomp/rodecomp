@@ -37,6 +37,7 @@ struct TipBoxDot {
 class UITipboxWnd : public UIFrameWnd {
 public:
   UITipboxWnd();
+  ~UITipboxWnd() override;
   void SaveStartupPreference() const;
   void AdvanceDots();
   void ShowTip(int id);

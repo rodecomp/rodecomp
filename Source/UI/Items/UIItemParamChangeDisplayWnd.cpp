@@ -16,3 +16,7 @@ UIItemParamChangeDisplayWnd::UIItemParamChangeDisplayWnd()
   this->itemIndex = 0;
   this->m_label = "512";
 }
+
+// OFFSET: 0x008CAE90
+// FUNCTION: fn_48578
+UIItemParamChangeDisplayWnd::~UIItemParamChangeDisplayWnd() = default;

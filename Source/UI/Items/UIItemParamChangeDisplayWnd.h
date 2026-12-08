@@ -14,6 +14,7 @@ struct ItemParamChangeDisplayWndInfo;
 class UIItemParamChangeDisplayWnd : public UIFrameWnd {
 public:
   UIItemParamChangeDisplayWnd();
+  ~UIItemParamChangeDisplayWnd() override;
 
   /* 00B4 */ int m_before;
   /* 00B8 */ int m_after;

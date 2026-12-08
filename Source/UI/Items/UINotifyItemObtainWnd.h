@@ -14,6 +14,7 @@ enum ItemObtainNoticeKind : int {
 class UINotifyItemObtainWnd : public UIFrameWnd {
 public:
   UINotifyItemObtainWnd();
+  ~UINotifyItemObtainWnd() override;
 
   /* 00B4 */ std::string m_itemId;
   /* 00CC */ std::string m_message;
