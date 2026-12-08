@@ -84,6 +84,8 @@ struct ITEM_INFO {
   explicit ITEM_INFO(int unused);
   ITEM_INFO(const ITEM_INFO& other);
   ITEM_INFO& operator=(const ITEM_INFO& other);
+  // OFFSET: 0x005C2BB0
+  // FUNCTION: fn_03543
   ~ITEM_INFO() {}
   void Reset();
   std::uint32_t Assign(const ModeDragState& item);

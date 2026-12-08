@@ -56,7 +56,8 @@ struct BlockedCharacter {
 };
 
 struct GuildStorageLogEntry {
-  // INLINED
+  // OFFSET: 0x00D04000
+  // FUNCTION: fn_21553
   GuildStorageLogEntry() : logId(0), quantity(0), operation(0), identified(0), itemType(0), refineLevel(0), category(0), grade(0) {
     SecureZeroMemory(this->characterName, sizeof(this->characterName));
     SecureZeroMemory(this->timestamp, sizeof(this->timestamp));

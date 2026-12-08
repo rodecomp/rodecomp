@@ -26,6 +26,8 @@ struct PartyBookingEntry {
   /* 0078 */ std::string leaderName;
   /* 0090 */ bool isEnd;
 
+  // OFFSET: 0x00B15B90
+  // FUNCTION: fn_18431
   PartyBookingEntry() = default;
   PartyBookingEntry(const PartyBookingEntry& other);
   PartyBookingEntry(PartyBookingEntry&& other) = default;

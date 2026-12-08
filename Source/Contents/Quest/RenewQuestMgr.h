@@ -41,6 +41,8 @@ struct RenewQuestInfo {
   /* 00B0 */ int destinationY;
 
   RenewQuestInfo();
+  // OFFSET: 0x006773A0
+  // FUNCTION: fn_05425
   __declspec(noinline) ~RenewQuestInfo() {
   }
 };
@@ -83,7 +85,11 @@ struct RenewQuestOngoingInfo : RenewQuestInfo {
     SecureZeroMemory(this->m_huntName, sizeof(this->m_huntName));
   }
 
+  // OFFSET: 0x00675E70
+  // FUNCTION: fn_05416
   RenewQuestOngoingInfo(const RenewQuestOngoingInfo&) = default;
+  // OFFSET: 0x00675B60
+  // FUNCTION: fn_05415
   RenewQuestOngoingInfo(RenewQuestOngoingInfo&&) = default;
   RenewQuestOngoingInfo& operator=(const RenewQuestOngoingInfo&) = default;
   RenewQuestOngoingInfo& operator=(RenewQuestOngoingInfo&&) = default;

@@ -14,6 +14,8 @@ class UIBitmapButton;
 class UIItemBaseWnd : public UIFrameWnd {
 public:
   UIItemBaseWnd();
+  // OFFSET: 0x0096F6C0
+  // FUNCTION: fn_13234
   ~UIItemBaseWnd() override {}
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void StoreInfo() override;

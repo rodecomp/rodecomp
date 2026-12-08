@@ -86,6 +86,8 @@ UIScrollBar::UIScrollBar() : UIWindow(0), arrowLength(13) {
   this->verticalStep = 1;
 }
 
+// OFFSET: 0x00871830
+// FUNCTION: fn_11108
 UIScrollBar::~UIScrollBar() = default;
 
 // OFFSET: 0x0086E4D0

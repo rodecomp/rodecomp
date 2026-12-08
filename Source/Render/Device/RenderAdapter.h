@@ -40,7 +40,11 @@ struct RenderAdapter {
   ~RenderAdapter() {
   }
   RenderAdapter(const RenderAdapter&) = default;
+  // OFFSET: 0x0056B090
+  // FUNCTION: fn_02308
   RenderAdapter(RenderAdapter&&) = default;
+  // OFFSET: 0x00A3DDD0
+  // FUNCTION: fn_15909
   RenderAdapter& operator=(const RenderAdapter&) = default;
   RenderAdapter& operator=(RenderAdapter&&) = default;
 

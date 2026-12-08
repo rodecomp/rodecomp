@@ -64,7 +64,8 @@ HotkeyGuideKey::HotkeyGuideKey() : valid(false), x(0), y(0) {
 HotkeyGuideLabel::~HotkeyGuideLabel() {
 }
 
-// INLINED
+// OFFSET: 0x00966A20
+// FUNCTION: fn_13161
 HotkeyGuideLabel& HotkeyGuideLabel::operator=(const HotkeyGuideLabel& other) {
   this->text = other.text;
   this->key = other.key;

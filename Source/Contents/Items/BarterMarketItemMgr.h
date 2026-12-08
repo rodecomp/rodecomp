@@ -28,6 +28,8 @@ struct BarterMarketItem {
   // FUNCTION: fn_18072
   __declspec(noinline) BarterMarketItem() {}
   __declspec(noinline) BarterMarketItem(const BarterMarketItem& other);
+  // OFFSET: 0x00AE7510
+  // FUNCTION: fn_18074
   __declspec(noinline) ~BarterMarketItem() = default;
   ITEM_INFO ToItemInfo() const;
 };
@@ -113,6 +115,8 @@ struct BarterMarketEntry {
   // FUNCTION: fn_10571
   BarterMarketEntry& operator=(const BarterMarketEntry& other) = default;
 
+  // OFFSET: 0x00AE7560
+  // FUNCTION: fn_18075
   __declspec(noinline) ~BarterMarketEntry() = default;
 
   ITEM_INFO ToItemInfo() const;

@@ -813,6 +813,16 @@ public:
   // FUNCTION: fn_24329
   // OFFSET: 0x00E55E90
   // FUNCTION: fn_24330
+  // OFFSET: 0x00DC7350
+  // FUNCTION: fn_22789
+  // OFFSET: 0x00DC7380
+  // FUNCTION: fn_22790
+  // OFFSET: 0x00DC73B0
+  // FUNCTION: fn_22791
+  // OFFSET: 0x00DC73E0
+  // FUNCTION: fn_22792
+  // OFFSET: 0x00DC7410
+  // FUNCTION: fn_22793
   const char* Text() {
     if (this->m_encrypted) {
       utility::XorBytes(this->m_text, Length, Key);

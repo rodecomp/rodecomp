@@ -5717,7 +5717,8 @@ void CPlayer::SetState(int state, int resetPosition) {
   CPc::SetState(state, resetPosition);
 }
 
-// FOLDED: fn_17886
+// OFFSET: 0x00AD9900
+// FUNCTION: fn_17886
 void RouteClearProxy::Clear() {
   if (this->route.points.begin() != this->route.points.end()) {
     this->route.points.clear();

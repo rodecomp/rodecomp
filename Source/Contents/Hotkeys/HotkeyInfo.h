@@ -31,7 +31,11 @@ struct HotkeyInfo {
   HotkeyInfo(const HotkeyInfo& other) = default;
 
   HotkeyInfo(HotkeyInfo&& other) = default;
+  // OFFSET: 0x00914A70
+  // FUNCTION: fn_12544
   HotkeyInfo& operator=(const HotkeyInfo& other) = default;
+  // OFFSET: 0x008A5920
+  // FUNCTION: fn_11682
   __declspec(noinline) HotkeyInfo& operator=(HotkeyInfo&& other) = default;
 
   // OFFSET: 0x005F7C30

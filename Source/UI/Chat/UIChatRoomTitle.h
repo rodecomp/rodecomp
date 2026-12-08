@@ -26,6 +26,8 @@ struct ChatRoomTitleInfo {
   // OFFSET: 0x00D03D40
   // FUNCTION: fn_21549
   ChatRoomTitleInfo(const ChatRoomTitleInfo& other) = default;
+  // OFFSET: 0x00D05410
+  // FUNCTION: fn_21565
   ChatRoomTitleInfo& operator=(const ChatRoomTitleInfo& other) = default;
 };
 
