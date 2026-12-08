@@ -89,13 +89,16 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
       continue;
     }
 
-    if (before.find("<") != std::string::npos) {
+    const bool openTag = before.find("<") != std::string::npos;
+    const bool closeTag = after.find(">") != std::string::npos;
+
+    if (openTag) {
       remaining = current.substr(0, position - 1);
     } else {
       remaining = current.substr(0, position);
     }
 
-    if (after.find(">") != std::string::npos) {
+    if (closeTag) {
       ++position;
     }
 
