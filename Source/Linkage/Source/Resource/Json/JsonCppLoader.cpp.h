@@ -1,4 +1,65 @@
 #pragma once
+#include <string>
+template <>
+constexpr int std::_Traits_compare<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
+  const char* const _Right, const size_t _Right_size) noexcept;
+#include <string>
+template <>
+constexpr bool std::_Traits_equal<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
+  const char* const _Right, const size_t _Right_size) noexcept;
+#include <string>
+template <>
+inline char* std::_UIntegral_to_buff<char,unsigned int>(char* _RNext, unsigned int _UVal);
+#include <string>
+template <>
+constexpr std::basic_string_view<char,std::char_traits<char> >::const_pointer std::basic_string_view<char,std::char_traits<char> >::data() const noexcept;
+#include <string>
+template <>
+constexpr std::basic_string_view<char,std::char_traits<char> >::size_type std::basic_string_view<char,std::char_traits<char> >::length() const noexcept;
+
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const basic_string& _Right);
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const char* const _Ptr);
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append(const size_type _Count, const char _Ch);
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append(const char* const _Ptr, const size_type _Count);
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(const char* const _Ptr, const size_type _Count);
+#include <string>
+template <>
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::clear() noexcept;
+#include <string>
+template <>
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::push_back(const char _Ch);
+#include <string>
+template <>
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::reserve(const size_type _Newcap);
+#include <string>
+template <>
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::resize(const size_type _Newsize, const char _Ch);
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> > std::basic_string<char,std::char_traits<char>,std::allocator<char> >::substr(const size_type _Off, const size_type _Count) const;
+
+#include <xlocale>
+template <>
+inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::codecvt<char,char,_Mbstatet>>(const std::locale& _Loc);
+
+#include <map>
+#include <string>
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>&& _Val) -> std::pair<_Nodeptr, bool>;
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >&& _Val) -> std::pair<_Nodeptr, bool>;
 
 #include <vector>
 template <>
@@ -558,5 +619,369 @@ template <>
 // OFFSET: 0x004F0ED0
 // FUNCTION: fn_00376
 constexpr std::vector<unsigned char,std::allocator<unsigned char> >::~vector() noexcept {
+  this->_Tidy();
+}
+
+template <>
+template <>
+// OFFSET: 0x005106D0
+// FUNCTION: fn_00904
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>&& _Val) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc;
+  _Nodeptr _Inserted;
+  const auto& _Keyval = std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0>::_Kfn(_Val);
+  _Loc = _Find_lower_bound(_Keyval);
+  if (_Lower_bound_duplicate(_Loc._Bound, _Keyval)) {
+    return {_Loc._Bound, false};
+  }
+
+  _Check_grow_by_1();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>>(_Val))._Release();
+
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x00510D40
+// FUNCTION: fn_00908
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >&& _Val) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc;
+  _Nodeptr _Inserted;
+  const auto& _Keyval = std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(_Val);
+  _Loc = _Find_lower_bound(_Keyval);
+  if (_Lower_bound_duplicate(_Loc._Bound, _Keyval)) {
+    return {_Loc._Bound, false};
+  }
+
+  _Check_grow_by_1();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>(_Val))._Release();
+
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+}
+
+// OFFSET: 0x00517AA0
+// FUNCTION: fn_00972
+template <>
+template <>
+constexpr std::pair<int const ,ReputeInfoRecord>::pair(std::pair<int,ReputeInfoRecord>&& _Right) noexcept(std::is_nothrow_constructible_v<int const, int> && std::is_nothrow_constructible_v<ReputeInfoRecord, ReputeInfoRecord>)
+    : first(std::forward<int>(_Right.first)), second(std::forward<ReputeInfoRecord>(_Right.second)) {}
+
+template <>
+// OFFSET: 0x004EE250
+// FUNCTION: fn_00325
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const basic_string& _Right)
+  : _Mypair(std::_One_then_variadic_args_t{}, _Alty_traits::select_on_container_copy_construction(_Right._Getal())) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _Mypair._Myval2);
+  _Construct_lv_contents(_Right);
+  _Proxy._Release();
+}
+
+template <>
+// OFFSET: 0x004EE2E0
+// FUNCTION: fn_00326
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const char* const _Ptr) : _Mypair(std::_Zero_then_variadic_args_t{}) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _Mypair._Myval2);
+  _Tidy_init();
+  assign(_Ptr);
+  _Proxy._Release();
+}
+
+template <>
+// OFFSET: 0x004FA430
+// FUNCTION: fn_00631
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append(const size_type _Count, const char _Ch) {
+  const size_type _Old_size = _Mypair._Myval2._Mysize;
+  if (_Count <= _Mypair._Myval2._Myres - _Old_size) {
+    _Mypair._Myval2._Mysize = _Old_size + _Count;
+    char* const _Old_ptr = _Mypair._Myval2._Myptr();
+    std::char_traits<char>::assign(_Old_ptr + _Old_size, _Count, _Ch);
+    std::char_traits<char>::assign(_Old_ptr[_Old_size + _Count], char());
+    return *this;
+  }
+
+  return _Reallocate_grow_by(
+    _Count,
+    [](char* const _New_ptr, const char* const _Old_ptr, const size_type _Old_size, const size_type _Count,
+      const char _Ch) {
+      std::char_traits<char>::copy(_New_ptr, _Old_ptr, _Old_size);
+      std::char_traits<char>::assign(_New_ptr + _Old_size, _Count, _Ch);
+      std::char_traits<char>::assign(_New_ptr[_Old_size + _Count], char());
+    },
+    _Count, _Ch);
+}
+
+template <>
+// OFFSET: 0x004FA5C0
+// FUNCTION: fn_00633
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append(const char* const _Ptr, const size_type _Count) {
+  const size_type _Old_size = _Mypair._Myval2._Mysize;
+  if (_Count <= _Mypair._Myval2._Myres - _Old_size) {
+    _Mypair._Myval2._Mysize = _Old_size + _Count;
+    char* const _Old_ptr = _Mypair._Myval2._Myptr();
+    std::char_traits<char>::move(_Old_ptr + _Old_size, _Ptr, _Count);
+    std::char_traits<char>::assign(_Old_ptr[_Old_size + _Count], char());
+    return *this;
+  }
+
+  return _Reallocate_grow_by(
+    _Count,
+    [](char* const _New_ptr, const char* const _Old_ptr, const size_type _Old_size, const char* const _Ptr,
+      const size_type _Count) {
+      std::char_traits<char>::copy(_New_ptr, _Old_ptr, _Old_size);
+      std::char_traits<char>::copy(_New_ptr + _Old_size, _Ptr, _Count);
+      std::char_traits<char>::assign(_New_ptr[_Old_size + _Count], char());
+    },
+    _Ptr, _Count);
+}
+
+template <>
+// OFFSET: 0x004FA8F0
+// FUNCTION: fn_00637
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(const char* const _Ptr, const size_type _Count) {
+  if (_Count <= _Mypair._Myval2._Myres) {
+    char* const _Old_ptr = _Mypair._Myval2._Myptr();
+    _Mypair._Myval2._Mysize = _Count;
+    std::char_traits<char>::move(_Old_ptr, _Ptr, _Count);
+    std::char_traits<char>::assign(_Old_ptr[_Count], char());
+    return *this;
+  }
+
+  return _Reallocate_for(
+    _Count,
+    [](char* const _New_ptr, const size_type _Count, const char* const _Ptr) {
+      std::char_traits<char>::copy(_New_ptr, _Ptr, _Count);
+      std::char_traits<char>::assign(_New_ptr[_Count], char());
+    },
+    _Ptr);
+}
+
+template <>
+// OFFSET: 0x004FB1C0
+// FUNCTION: fn_00644
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::clear() noexcept {
+  _Eos(0);
+}
+
+template <>
+// OFFSET: 0x00502BE0
+// FUNCTION: fn_00745
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::push_back(const char _Ch) {
+  const size_type _Old_size = _Mypair._Myval2._Mysize;
+  if (_Old_size < _Mypair._Myval2._Myres) {
+    _Mypair._Myval2._Mysize = _Old_size + 1;
+    char* const _Ptr = _Mypair._Myval2._Myptr();
+    std::char_traits<char>::assign(_Ptr[_Old_size], _Ch);
+    std::char_traits<char>::assign(_Ptr[_Old_size + 1], char());
+    return;
+  }
+
+  _Reallocate_grow_by(
+    1,
+    [](char* const _New_ptr, const char* const _Old_ptr, const size_type _Old_size, const char _Ch) {
+      std::char_traits<char>::copy(_New_ptr, _Old_ptr, _Old_size);
+      std::char_traits<char>::assign(_New_ptr[_Old_size], _Ch);
+      std::char_traits<char>::assign(_New_ptr[_Old_size + 1], char());
+    },
+    _Ch);
+}
+
+template <>
+// OFFSET: 0x005049A0
+// FUNCTION: fn_00758
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::reserve(const size_type _Newcap) {
+  if (_Mypair._Myval2._Myres >= _Newcap) {
+    return;
+  }
+
+  const size_type _Old_size = _Mypair._Myval2._Mysize;
+  _Reallocate_grow_by(
+    _Newcap - _Old_size, [](char* const _New_ptr, const char* const _Old_ptr, const size_type _Old_size) {
+      std::char_traits<char>::copy(_New_ptr, _Old_ptr, _Old_size + 1);
+    });
+
+  _Mypair._Myval2._Mysize = _Old_size;
+}
+
+template <>
+// OFFSET: 0x00504AE0
+// FUNCTION: fn_00760
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::resize(const size_type _Newsize, const char _Ch) {
+  const size_type _Old_size = size();
+  if (_Newsize <= _Old_size) {
+    _Eos(_Newsize);
+  } else {
+    append(_Newsize - _Old_size, _Ch);
+  }
+}
+
+template <>
+// OFFSET: 0x00505300
+// FUNCTION: fn_00768
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> > std::basic_string<char,std::char_traits<char>,std::allocator<char> >::substr(const size_type _Off, const size_type _Count) const {
+  return basic_string(*this, _Off, _Count, get_allocator());
+}
+
+template <>
+// OFFSET: 0x004E5B50
+// FUNCTION: fn_00253
+constexpr int std::_Traits_compare<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
+  const char* const _Right, const size_t _Right_size) noexcept {
+  const int _Ans = std::char_traits<char>::compare(_Left, _Right, (std::min)(_Left_size, _Right_size));
+
+  if (_Ans != 0) {
+    return _Ans;
+  }
+
+  if (_Left_size < _Right_size) {
+    return -1;
+  }
+
+  if (_Left_size > _Right_size) {
+    return 1;
+  }
+
+  return 0;
+}
+
+template <>
+// OFFSET: 0x004E5BE0
+// FUNCTION: fn_00254
+constexpr bool std::_Traits_equal<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
+  const char* const _Right, const size_t _Right_size) noexcept {
+  return _Left_size == _Right_size && std::char_traits<char>::compare(_Left, _Right, _Left_size) == 0;
+}
+
+template <>
+// OFFSET: 0x004E5C50
+// FUNCTION: fn_00255
+inline char* std::_UIntegral_to_buff<char,unsigned int>(char* _RNext, unsigned int _UVal) {
+  auto _UVal_trunc = static_cast<unsigned long>(_UVal);
+
+  do {
+    *--_RNext = static_cast<char>('0' + _UVal_trunc % 10);
+    _UVal_trunc /= 10;
+  } while (_UVal_trunc != 0);
+  return _RNext;
+}
+
+template <>
+// OFFSET: 0x004FB4B0
+// FUNCTION: fn_00655
+constexpr std::basic_string_view<char,std::char_traits<char> >::const_pointer std::basic_string_view<char,std::char_traits<char> >::data() const noexcept {
+  return _Mydata;
+}
+
+template <>
+// OFFSET: 0x004FDC10
+// FUNCTION: fn_00702
+constexpr std::basic_string_view<char,std::char_traits<char> >::size_type std::basic_string_view<char,std::char_traits<char> >::length() const noexcept {
+  return _Mysize;
+}
+
+template <>
+template <>
+// OFFSET: 0x00510ED0
+// FUNCTION: fn_00909
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > > >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >&& _Val) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc;
+  _Nodeptr _Inserted;
+  const auto& _Keyval = std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > > >,0>::_Kfn(_Val);
+  _Loc = _Find_lower_bound(_Keyval);
+  if (_Lower_bound_duplicate(_Loc._Bound, _Keyval)) {
+    return {_Loc._Bound, false};
+  }
+
+  _Check_grow_by_1();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >>(_Val))._Release();
+
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x00511410
+// FUNCTION: fn_00912
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>&& _Val) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc;
+  _Nodeptr _Inserted;
+  const auto& _Keyval = std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool> >,0>::_Kfn(_Val);
+  _Loc = _Find_lower_bound(_Keyval);
+  if (_Lower_bound_duplicate(_Loc._Bound, _Keyval)) {
+    return {_Loc._Bound, false};
+  }
+
+  _Check_grow_by_1();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>>(_Val))._Release();
+
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+}
+
+template <>
+// OFFSET: 0x004ECB80
+// FUNCTION: fn_00311
+inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::codecvt<char,char,_Mbstatet>>(const std::locale& _Loc) {
+    _BEGIN_LOCK(_LOCK_LOCALE)
+    const std::locale::facet* _Psave = std::_Facetptr<std::codecvt<char,char,_Mbstatet>>::_Psave;
+
+    const size_t _Id         = std::codecvt<char,char,_Mbstatet>::id;
+    const std::locale::facet* _Pf = _Loc._Getfacet(_Id);
+
+    if (!_Pf) {
+        if (_Psave) {
+            _Pf = _Psave;
+        } else if (std::codecvt<char,char,_Mbstatet>::_Getcat(&_Psave, &_Loc) == static_cast<size_t>(-1)) {
+            std::_Throw_bad_cast();
+        } else {
+            auto _Pfmod = const_cast<std::locale::facet*>(_Psave);
+            std::unique_ptr<std::_Facet_base> _Psave_guard(static_cast<std::_Facet_base*>(_Pfmod));
+
+            std::_Facet_Register(_Pfmod);
+
+            _Pfmod->_Incref();
+            std::_Facetptr<std::codecvt<char,char,_Mbstatet>>::_Psave = _Psave;
+            _Pf                       = _Psave;
+
+            (void) _Psave_guard.release();
+        }
+    }
+
+    return static_cast<const std::codecvt<char,char,_Mbstatet>&>(*_Pf);
+    _END_LOCK()
+}
+
+template __declspec(noinline) const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::codecvt<char,char,_Mbstatet>>(const std::locale&);
+
+template <>
+// OFFSET: 0x0051DAB0
+// FUNCTION: fn_01041
+constexpr void std::vector<int>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x0051A550
+// FUNCTION: fn_00988
+constexpr std::vector<int>::~vector() noexcept {
   this->_Tidy();
 }

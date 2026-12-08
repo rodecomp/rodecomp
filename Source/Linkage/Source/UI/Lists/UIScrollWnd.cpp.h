@@ -198,3 +198,24 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,ta
 
     return _Erasednode;
 }
+
+template <>
+// OFFSET: 0x009AC380
+// FUNCTION: fn_13773
+inline auto std::map<UIWindow *,tagPOINT,std::less<UIWindow *>,std::allocator<std::pair<UIWindow * const,tagPOINT> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x009ADE90
+// FUNCTION: fn_13793
+inline void std::_Tree<std::_Tmap_traits<UIWindow *,tagPOINT,std::less<UIWindow *>,std::allocator<std::pair<UIWindow * const,tagPOINT> >,0> >::clear() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Orphan_ptr(nullptr);
+  auto _Head = _Scary->_Myhead;
+  _Scary->_Erase_tree(_Getal(), _Head->_Parent);
+  _Head->_Parent = _Head;
+  _Head->_Left = _Head;
+  _Head->_Right = _Head;
+  _Scary->_Mysize = 0;
+}

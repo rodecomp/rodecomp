@@ -1,4 +1,12 @@
 #pragma once
+#include <vector>
+namespace myGPack {
+struct PakEntry;
+}
+#include <vector>
+namespace myGPack { struct PakEntry; }
+template <>
+constexpr std::vector<myGPack::PakEntry>::~vector() noexcept;
 
 #include <algorithm>
 #include <functional>
@@ -832,9 +840,12 @@ inline PakKeyMaterial PakObfuscated<PakKeyMaterial>::Unmask() const {
 
 
 
+template <>
 // OFFSET: 0x00AE9640
 // FUNCTION: fn_18106
-template std::vector<myGPack::PakEntry>::~vector() noexcept;
+constexpr std::vector<myGPack::PakEntry>::~vector() noexcept {
+  _Tidy();
+}
 template <>
 // OFFSET: 0x00AECA10
 // FUNCTION: fn_18138
@@ -1353,4 +1364,36 @@ constexpr void std::_Sort_unchecked<myGPack::PakEntry *, myGPack::PakEntryNameLe
       _Last = _Mid.first;
     }
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x00C818E0
+// FUNCTION: fn_20464
+constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
 }

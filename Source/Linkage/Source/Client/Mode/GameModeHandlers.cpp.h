@@ -1,4 +1,16 @@
 #pragma once
+#include <map>
+struct RodexMail;
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<__int64,RodexMail,std::greater<__int64>,std::allocator<std::pair<__int64 const ,RodexMail> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
+#include <vector>
+struct SearchStoreResult;
+template <>
+constexpr void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult* _First, SearchStoreResult* _Last);
 
 #include "Client/Mode/CGameMode.h"
 #include "UI/Window/WindowId.h"
@@ -294,4 +306,71 @@ constexpr void std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> 
     _My_data._Mylast = _Ucopy(_First, _Last, _My_data._Myfirst);
     _Guard._Target = nullptr;
   }
+}
+
+template <>
+// OFFSET: 0x00D51F90
+// FUNCTION: fn_21893
+constexpr void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult* _First, SearchStoreResult* _Last) {
+  std::_Destroy_range(_First, _Last, _Getal());
+}
+
+template <>
+// OFFSET: 0x00D058A0
+// FUNCTION: fn_21570
+inline auto std::map<unsigned int,MinimapMarker,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,MinimapMarker> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00D53120
+// FUNCTION: fn_21917
+inline void std::list<ShortcutCooldownRecord,std::allocator<ShortcutCooldownRecord> >::push_back(const value_type& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+template <>
+// OFFSET: 0x00D53D90
+// FUNCTION: fn_21928
+inline auto std::_Tree<std::_Tmap_traits<__int64,RodexMail,std::greater<__int64>,std::allocator<std::pair<__int64 const ,RodexMail> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<__int64,RodexMail,std::greater<__int64>,std::allocator<std::pair<__int64 const ,RodexMail> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+template <>
+template <>
+// OFFSET: 0x00D53DF0
+// FUNCTION: fn_21929
+inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
 }

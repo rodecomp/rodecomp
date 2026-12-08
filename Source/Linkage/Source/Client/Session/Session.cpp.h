@@ -859,3 +859,89 @@ constexpr auto std::vector<unsigned char,std::allocator<unsigned char> >::insert
   _Insert_range(_Where, std::_Get_unwrapped(_First), std::_Get_unwrapped(_Last), std::_Iter_cat_t<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char> > >>{});
   return _Make_iterator_offset(_Whereoff);
 }
+
+template <>
+// OFFSET: 0x00E03F20
+// FUNCTION: fn_23708
+inline auto std::list<SessionRecord0734,std::allocator<SessionRecord0734> >::push_back(const value_type& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+// OFFSET: 0x00E03D00
+// FUNCTION: fn_23704
+inline auto std::list<MessengerMember,std::allocator<MessengerMember> >::erase(const const_iterator _Where) noexcept -> iterator {
+  const auto _Result = _Where._Ptr->_Next;
+  _Node::_Freenode(_Getal(), _Mypair._Myval2._Unlinknode(_Where._Ptr));
+  return _Make_iter(_Result);
+}
+
+template <>
+// OFFSET: 0x00E03D90
+// FUNCTION: fn_23705
+inline auto std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::erase(const const_iterator _Where) noexcept -> iterator {
+  const auto _Result = _Where._Ptr->_Next;
+  _Node::_Freenode(_Getal(), _Mypair._Myval2._Unlinknode(_Where._Ptr));
+  return _Make_iter(_Result);
+}
+
+template <>
+// OFFSET: 0x00E037C0
+// FUNCTION: fn_23688
+constexpr __declspec(allocator) std::_Tree_node<unsigned int,void *>* std::allocator<std::_Tree_node<unsigned int,void *>>::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<unsigned int,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x00E03820
+// FUNCTION: fn_23689
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,float>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,float>,void *>>::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,float>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x00E038E0
+// FUNCTION: fn_23691
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,MapPosEntry>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,MapPosEntry>,void *>>::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,MapPosEntry>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x00E03A60
+// FUNCTION: fn_23695
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,__int64>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,__int64>,void *>>::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,__int64>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+template <>
+// OFFSET: 0x00DBC080
+// FUNCTION: fn_22693
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::pair<int,int> > > >::_Erase_head<std::allocator<std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> >& _Al) noexcept {
+  this->_Orphan_all();
+  _Erase_tree(_Al, _Myhead->_Parent);
+  std::allocator<std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> >::value_type::_Freenode0(_Al, _Myhead);
+}
+
+template <>
+// OFFSET: 0x00DC26E0
+// FUNCTION: fn_22756
+inline std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::list() : _Mypair(std::_Zero_then_variadic_args_t{}) {
+  _Alloc_sentinel_and_proxy();
+}
+
+template <>
+// OFFSET: 0x00DC2870
+// FUNCTION: fn_22759
+inline std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,MapPosEntry,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry> > >::map() : _Mybase(key_compare()) {}
+
+// OFFSET: 0x00DBC1E0
+// FUNCTION: fn_22696
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,SessionShop> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

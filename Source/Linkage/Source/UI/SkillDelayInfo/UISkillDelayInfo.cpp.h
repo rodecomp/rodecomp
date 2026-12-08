@@ -152,3 +152,49 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<SkillDelayIn
   _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
   return _First;
 }
+
+template <>
+// OFFSET: 0x00A71500
+// FUNCTION: fn_16801
+inline std::list<SkillDelayInfo::CDelayItemData,std::allocator<SkillDelayInfo::CDelayItemData> >::~list() noexcept {
+  this->_Tidy();
+}
+
+template <>
+template <>
+// OFFSET: 0x00A70DF0
+// FUNCTION: fn_16792
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,long> > >::_Erase_head<std::allocator<std::_Tree_node<std::pair<int const ,long>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,long>,void *> >& _Al) noexcept {
+  this->_Orphan_all();
+  _Erase_tree(_Al, _Myhead->_Parent);
+  std::allocator<std::_Tree_node<std::pair<int const ,long>,void *> >::value_type::_Freenode0(_Al, _Myhead);
+}
+
+template <>
+template <>
+// OFFSET: 0x00A76E60
+// FUNCTION: fn_16866
+inline auto std::_Tree<std::_Tmap_traits<int,long,std::less<int>,std::allocator<std::pair<int const ,long> >,0> >::_Copy_nodes<std::_Tree<std::_Tmap_traits<int,long,std::less<int>,std::allocator<std::pair<int const ,long> >,0> >::_Copy_tag>(_Nodeptr _Rootnode, _Nodeptr _Wherenode, _Copy_tag _Movefl) -> _Nodeptr {
+  const auto _Scary = _Get_scary();
+  _Nodeptr _Newroot = _Scary->_Myhead;
+
+  if (!_Rootnode->_Isnil) {
+    std::bool_constant<std::is_same_v<key_type, value_type>> _Is_set;
+    _Nodeptr _Pnode = _Copy_or_move(_Rootnode->_Myval, _Movefl, _Is_set);
+    _Pnode->_Parent = _Wherenode;
+    _Pnode->_Color = _Rootnode->_Color;
+    if (_Newroot->_Isnil) {
+      _Newroot = _Pnode;
+    }
+
+    try {
+      _Pnode->_Left = _Copy_nodes(_Rootnode->_Left, _Pnode, _Movefl);
+      _Pnode->_Right = _Copy_nodes(_Rootnode->_Right, _Pnode, _Movefl);
+    } catch (...) {
+      _Scary->_Erase_tree_and_orphan(_Getal(), _Newroot);
+      throw;
+    }
+  }
+
+  return _Newroot;
+}

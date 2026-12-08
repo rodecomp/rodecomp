@@ -1,4 +1,31 @@
 #pragma once
+#include <string>
+template <>
+constexpr std::string& std::string::operator=(const std::string& _Right);
+
+#include <unordered_map>
+struct EquipmentValueC;
+namespace EquipmentProperties {
+class CEquipmentCombiitem;
+}
+template <>
+inline void std::_Hash<std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,false> >::_Forced_rehash(size_type _Buckets);
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,unsigned int> >,false> >::_Forced_rehash(size_type _Buckets);
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,false> >::_Forced_rehash(size_type _Buckets);
+
+#include <list>
+#include <map>
+#include <unordered_map>
+struct EquipmentValueC;
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,unsigned int> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned int>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned int>,void *> >& _Al, _Nodeptr _Rootnode) noexcept;
+template <>
+inline std::unordered_map<int,EquipmentValueC,std::hash<int>,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentValueC> > >::unordered_map();
+template <>
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const ,EquipmentValueC> > > > > >::~_Hash_vec();
 
 #include <string>
 #include <unordered_map>
@@ -132,8 +159,6 @@ template __declspec(noinline) std::string fmt::format<int, const char*&>(fmt::fo
 template __declspec(noinline) std::string fmt::format<int, const char*&, std::string&>(fmt::format_string<int, const char*&, std::string&>, int&&, const char*&, std::string&);
 template __declspec(noinline) std::string fmt::format<const char*&, int>(fmt::format_string<const char*&, int>, const char*&, int&&);
 template __declspec(noinline) std::string fmt::format<unsigned int&, int>(fmt::format_string<unsigned int&, int>, unsigned int&, int&&);
-// OFFSET: 0x006962D0
-// FUNCTION: fn_47477
 template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr();
 template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
@@ -1620,4 +1645,1177 @@ inline auto std::_Hash<std::_Umap_traits<unsigned int,std::unordered_map<unsigne
   }
 
   return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
+
+template <>
+// OFFSET: 0x006A6260
+// FUNCTION: fn_06056
+inline auto std::unordered_map<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+template <>
+// OFFSET: 0x0069D5B0
+// FUNCTION: fn_05933
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,unsigned int> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned int>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned int>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned int>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x006A1890
+// FUNCTION: fn_06010
+inline std::unordered_map<int,EquipmentValueC,std::hash<int>,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentValueC> > >::unordered_map() : _Mybase(_Key_compare(), allocator_type()) {}
+
+template <>
+// OFFSET: 0x006A30A0
+// FUNCTION: fn_06026
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const ,EquipmentValueC> > > > > >::~_Hash_vec() {
+  _Tidy();
+}
+
+// OFFSET: 0x0069D740
+// FUNCTION: fn_05936
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<unsigned __int64> >::_Erase_tree<std::allocator<std::_Tree_node<unsigned __int64,void *> >>(std::allocator<std::_Tree_node<unsigned __int64,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<unsigned __int64,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x006B8D30
+// FUNCTION: fn_06231
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,float,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,float> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,float,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,float> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,float,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,float> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,float,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,float> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B8EE0
+// FUNCTION: fn_06232
+template <>
+inline void std::_Hash<std::_Umap_traits<int,EquipmentPropertyDefinition *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentPropertyDefinition *> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,EquipmentPropertyDefinition *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentPropertyDefinition *> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,EquipmentPropertyDefinition *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentPropertyDefinition *> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,EquipmentPropertyDefinition *,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentPropertyDefinition *> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B9240
+// FUNCTION: fn_06234
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B95A0
+// FUNCTION: fn_06236
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentInfo,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentInfo> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentInfo,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentInfo> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentInfo,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentInfo> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentInfo,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentInfo> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B9750
+// FUNCTION: fn_06237
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,std::list<unsigned int,std::allocator<unsigned int> >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::list<unsigned int,std::allocator<unsigned int> > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,std::list<unsigned int,std::allocator<unsigned int> >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::list<unsigned int,std::allocator<unsigned int> > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,std::list<unsigned int,std::allocator<unsigned int> >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::list<unsigned int,std::allocator<unsigned int> > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,std::list<unsigned int,std::allocator<unsigned int> >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::list<unsigned int,std::allocator<unsigned int> > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B9900
+// FUNCTION: fn_06238
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B9C20
+// FUNCTION: fn_06240
+template <>
+inline void std::_Hash<std::_Umap_traits<int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > > > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B9D90
+// FUNCTION: fn_06241
+template <>
+inline void std::_Hash<std::_Umap_traits<int,EquipmentEntryB,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentEntryB> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,EquipmentEntryB,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentEntryB> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,EquipmentEntryB,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentEntryB> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,EquipmentEntryB,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentEntryB> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006B9F00
+// FUNCTION: fn_06242
+template <>
+inline void std::_Hash<std::_Umap_traits<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<int const ,EquipmentEntryB> > > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006BA070
+// FUNCTION: fn_06243
+template <>
+inline void std::_Hash<std::_Umap_traits<int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > >,std::_Uhash_compare<int,EquipmentProperties::CEquipmentValueHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > >,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<unsigned int const ,float> > > > > > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x006BA1E0
+// FUNCTION: fn_06244
+template <>
+inline void std::_Hash<std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x0069FB30
+// FUNCTION: fn_05974
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,false> >::emplace<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *>>(std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> && _V0) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0.first;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *>>(_V0));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+// OFFSET: 0x0069FD50
+// FUNCTION: fn_05975
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,false> >::emplace<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *>>(std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> && _V0) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0.first;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *>>(_V0));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+template <>
+// OFFSET: 0x006A4940
+// FUNCTION: fn_47639
+inline std::list<std::pair<const int, EquipmentProperties::CEquipmentWearable*>>::~list() noexcept {
+  this->_Tidy();
+}
+
+template std::list<std::pair<const int, EquipmentProperties::CEquipmentWearable*>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006A3400
+// FUNCTION: fn_06032
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, EquipmentProperties::CEquipmentWearable*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, EquipmentProperties::CEquipmentWearable*>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A48D0
+// FUNCTION: fn_47641
+inline std::list<std::pair<const unsigned int, EquipmentProperties::CEquipmentExpansion*>>::~list() noexcept {
+  this->_Tidy();
+}
+
+template std::list<std::pair<const unsigned int, EquipmentProperties::CEquipmentExpansion*>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006A3370
+// FUNCTION: fn_06031
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, EquipmentProperties::CEquipmentExpansion*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, EquipmentProperties::CEquipmentExpansion*>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A4860
+// FUNCTION: fn_47643
+inline std::list<std::pair<const unsigned int, EquipmentProperties::CEquipmentCombiitem*>>::~list() noexcept {
+  this->_Tidy();
+}
+
+template std::list<std::pair<const unsigned int, EquipmentProperties::CEquipmentCombiitem*>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006A32E0
+// FUNCTION: fn_06030
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, EquipmentProperties::CEquipmentCombiitem*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, EquipmentProperties::CEquipmentCombiitem*>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A49B0
+// FUNCTION: fn_47649
+inline std::list<std::pair<const unsigned int, EquipmentProperties::CEquipmentInfo>>::~list() noexcept {
+  this->_Tidy();
+}
+
+template std::list<std::pair<const unsigned int, EquipmentProperties::CEquipmentInfo>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006A3130
+// FUNCTION: fn_06027
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, unsigned int>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, unsigned int>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A4C70
+// FUNCTION: fn_47654
+inline std::list<std::pair<const unsigned __int64, EquipmentPropertyDefinition*>>::~list() noexcept {
+  this->_Tidy();
+}
+
+template std::list<std::pair<const unsigned __int64, EquipmentPropertyDefinition*>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006A3910
+// FUNCTION: fn_06041
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned __int64, EquipmentPropertyDefinition*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned __int64, EquipmentPropertyDefinition*>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A47F0
+// FUNCTION: fn_47656
+inline std::list<std::pair<const int, EquipmentPropertyDefinition*>>::~list() noexcept {
+  this->_Tidy();
+}
+
+template std::list<std::pair<const int, EquipmentPropertyDefinition*>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006A3250
+// FUNCTION: fn_06029
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, EquipmentPropertyDefinition*>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, EquipmentPropertyDefinition*>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A37F0
+// FUNCTION: fn_06039
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>>>>>>::~_Hash_vec();
+
+template <>
+// OFFSET: 0x006A35B0
+// FUNCTION: fn_06035
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>>>>>>::~_Hash_vec();
+
+template <>
+template <>
+// OFFSET: 0x0069E140
+// FUNCTION: fn_05957
+inline void std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>>>(std::allocator<std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>>& _Al, std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>* _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+template __declspec(noinline) void std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>>>(std::allocator<std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>>&, std::_List_node<std::pair<const unsigned int, std::unordered_map<unsigned int, float>>, void*>*) noexcept;
+
+template <>
+template <>
+// OFFSET: 0x0069E260
+// FUNCTION: fn_05959
+inline void std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>>& _Al, std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>* _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+template __declspec(noinline) void std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>>&, std::_List_node<std::pair<const int, std::unordered_map<int, EquipmentEntryB, EquipmentProperties::CEquipmentValueHash>>, void*>*) noexcept;
+
+template <>
+// OFFSET: 0x00E03E70
+// FUNCTION: fn_23707
+inline void std::list<MessengerMember>::push_back(const MessengerMember& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template __declspec(noinline) void std::list<MessengerMember>::push_back(const MessengerMember&);
+
+template <>
+// OFFSET: 0x006B89D0
+// FUNCTION: fn_06229
+inline void std::_Hash<std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,false> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,EquipmentValueC> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+template <>
+// OFFSET: 0x006B8B80
+// FUNCTION: fn_06230
+inline void std::_Hash<std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,unsigned int> >,false> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,unsigned int> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,unsigned int> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,unsigned int> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+template <>
+// OFFSET: 0x006B9090
+// FUNCTION: fn_06233
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,false> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentCombiitem *> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+template <>
+// OFFSET: 0x00696770
+// FUNCTION: fn_05742
+constexpr std::string& std::string::operator=(const std::string& _Right) {
+    if (this != std::addressof(_Right)) {
+        _Copy_assign(_Right, std::_Choose_pocca<_Alty>{});
+    }
+
+    return *this;
 }

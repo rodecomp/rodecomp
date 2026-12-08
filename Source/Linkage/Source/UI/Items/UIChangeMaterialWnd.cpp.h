@@ -247,3 +247,50 @@ constexpr void std::vector<ChangeMaterialProduct,std::allocator<ChangeMaterialPr
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+template <>
+// OFFSET: 0x005DE9C0
+// FUNCTION: fn_03842
+constexpr void std::_Destroy_range<std::allocator<MaterialListEntry> >(std::_Alloc_ptr_t<std::allocator<MaterialListEntry> > _First, const std::_Alloc_ptr_t<std::allocator<MaterialListEntry> > _Last, std::allocator<MaterialListEntry>& _Al) noexcept {
+  for (; _First != _Last; ++_First) {
+    std::allocator_traits<std::allocator<MaterialListEntry> >::destroy(_Al, std::_Unfancy(_First));
+  }
+}
+
+template <>
+// OFFSET: 0x005DEA30
+// FUNCTION: fn_03843
+constexpr void std::_Destroy_range<std::allocator<ITEM_INFO> >(std::_Alloc_ptr_t<std::allocator<ITEM_INFO> > _First, const std::_Alloc_ptr_t<std::allocator<ITEM_INFO> > _Last, std::allocator<ITEM_INFO>& _Al) noexcept {
+  for (; _First != _Last; ++_First) {
+    std::allocator_traits<std::allocator<ITEM_INFO> >::destroy(_Al, std::_Unfancy(_First));
+  }
+}
+
+// OFFSET: 0x005DE880
+// FUNCTION: fn_03841
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<MaterialKey,ChangeMaterialRecipeList,MaterialKeyLess,std::allocator<std::pair<MaterialKey const ,ChangeMaterialRecipeList> >,0> >::_Copy_nodes<std::_Tree<std::_Tmap_traits<MaterialKey,ChangeMaterialRecipeList,MaterialKeyLess,std::allocator<std::pair<MaterialKey const ,ChangeMaterialRecipeList> >,0> >::_Copy_tag>(_Nodeptr _Rootnode, _Nodeptr _Wherenode, std::_Tree<std::_Tmap_traits<MaterialKey,ChangeMaterialRecipeList,MaterialKeyLess,std::allocator<std::pair<MaterialKey const ,ChangeMaterialRecipeList> >,0> >::_Copy_tag _Movefl) -> _Nodeptr {
+  const auto _Scary = _Get_scary();
+  _Nodeptr _Newroot = _Scary->_Myhead;
+
+  if (!_Rootnode->_Isnil) {
+    std::bool_constant<std::is_same_v<key_type, value_type>> _Is_set;
+    _Nodeptr _Pnode = _Copy_or_move(_Rootnode->_Myval, _Movefl, _Is_set);
+    _Pnode->_Parent = _Wherenode;
+    _Pnode->_Color = _Rootnode->_Color;
+    if (_Newroot->_Isnil) {
+      _Newroot = _Pnode;
+    }
+
+    _TRY_BEGIN
+    _Pnode->_Left = _Copy_nodes(_Rootnode->_Left, _Pnode, _Movefl);
+    _Pnode->_Right = _Copy_nodes(_Rootnode->_Right, _Pnode, _Movefl);
+    _CATCH_ALL
+    _Scary->_Erase_tree_and_orphan(_Getal(), _Newroot);
+    _RERAISE;
+    _CATCH_END
+  }
+
+  return _Newroot;
+}

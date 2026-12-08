@@ -153,3 +153,10 @@ template <>
 constexpr void std::vector<HotkeyGuideEntry,std::allocator<HotkeyGuideEntry> >::push_back(value_type&& _Val) {
   emplace_back(std::move(_Val));
 }
+
+// OFFSET: 0x00966050
+// FUNCTION: fn_13150
+template <>
+template <>
+constexpr std::pair<int const ,HotkeyGuideLabel>::pair(std::piecewise_construct_t, std::tuple<int const &> _Val1, std::tuple<> _Val2)
+    : pair(_Val1, _Val2, std::index_sequence_for<int const &>{}, std::index_sequence_for<>{}) {}

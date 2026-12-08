@@ -1,4 +1,8 @@
 #pragma once
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const char _Ch, const size_type _Off) const noexcept;
+
 
 #include <cstddef>
 #include <regex>
@@ -365,3 +369,18 @@ constexpr auto std::vector<char,std::allocator<char> >::_Emplace_reallocate<char
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+// OFFSET: 0x00835AC0
+// FUNCTION: fn_10421
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const char _Ch, const size_type _Off) const noexcept {
+  return static_cast<size_type>(
+    std::_Traits_find_ch<std::char_traits<char>>(_Mypair._Myval2._Myptr(), _Mypair._Myval2._Mysize, _Off, _Ch));
+}
+
+template <>
+// OFFSET: 0x008368D0
+// FUNCTION: fn_10432
+inline std::smatch::match_results() : _Org(), _Ready(false) {}
+
+template __declspec(noinline) std::smatch::match_results();

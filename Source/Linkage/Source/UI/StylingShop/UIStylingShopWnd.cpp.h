@@ -217,3 +217,10 @@ constexpr auto std::vector<UIButton *,std::allocator<UIButton *> >::_Emplace_rea
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+// OFFSET: 0x0082F4B0
+// FUNCTION: fn_10386
+inline auto std::list<int,std::allocator<int> >::push_back(value_type&& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, std::move(_Val));
+}

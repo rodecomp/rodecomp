@@ -56,3 +56,10 @@ constexpr auto std::vector<FontEntry,std::allocator<FontEntry> >::_Emplace_reall
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+// OFFSET: 0x0054D6B0
+// FUNCTION: fn_01938
+constexpr std::vector<FontEntry,std::allocator<FontEntry> >::~vector() noexcept {
+  _Tidy();
+}

@@ -78,3 +78,37 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,CCheckAttendanceMgr::
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+template <>
+// OFFSET: 0x00670BF0
+// FUNCTION: fn_05345
+inline auto std::_Tree<std::_Tmap_traits<int,CCheckAttendanceMgr::lcReward,std::less<int>,std::allocator<std::pair<int const ,CCheckAttendanceMgr::lcReward> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,CCheckAttendanceMgr::lcReward,std::less<int>,std::allocator<std::pair<int const ,CCheckAttendanceMgr::lcReward> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x00670B70
+// FUNCTION: fn_05344
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,CCheckAttendanceMgr::lcReward> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,CCheckAttendanceMgr::lcReward>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,CCheckAttendanceMgr::lcReward>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,CCheckAttendanceMgr::lcReward>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

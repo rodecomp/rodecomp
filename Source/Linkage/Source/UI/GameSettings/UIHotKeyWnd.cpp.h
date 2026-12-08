@@ -108,3 +108,10 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,HotkeyIn
     std::allocator<std::_Tree_node<std::pair<int const ,HotkeyInfo>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+template <>
+// OFFSET: 0x00914C40
+// FUNCTION: fn_12547
+inline auto std::map<int,HotkeyInfo,std::less<int>,std::allocator<std::pair<int const ,HotkeyInfo> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}

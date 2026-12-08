@@ -130,3 +130,12 @@ constexpr auto std::vector<WorldViewRecord,std::allocator<WorldViewRecord> >::_E
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+// OFFSET: 0x00614130
+// FUNCTION: fn_04363
+constexpr void std::_Destroy_range<std::allocator<WorldViewRecord> >(std::_Alloc_ptr_t<std::allocator<WorldViewRecord> > _First, const std::_Alloc_ptr_t<std::allocator<WorldViewRecord> > _Last, std::allocator<WorldViewRecord>& _Al) noexcept {
+  for (; _First != _Last; ++_First) {
+    std::allocator_traits<std::allocator<WorldViewRecord> >::destroy(_Al, std::_Unfancy(_First));
+  }
+}

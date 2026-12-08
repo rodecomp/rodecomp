@@ -129,3 +129,19 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
 
   return _Result;
 }
+
+template <>
+// OFFSET: 0x00844A90
+// FUNCTION: fn_10565
+inline auto std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::erase(const const_iterator _First, const const_iterator _Last) noexcept -> iterator {
+  std::_Adl_verify_range(_First, _Last);
+  return _Make_iter(_Unchecked_erase(_First._Ptr, _Last._Ptr));
+}
+
+template <>
+// OFFSET: 0x0083FEA0
+// FUNCTION: fn_10536
+inline std::list<BarterMarketItem,std::allocator<BarterMarketItem> >::list(const list& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {
+  _Construct_range_unchecked(_Right._Unchecked_begin(), _Right._Unchecked_end());
+}

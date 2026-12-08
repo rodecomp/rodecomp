@@ -1,4 +1,12 @@
 #pragma once
+#include <map>
+#include <string>
+template <>
+inline std::map<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::map();
+#include <functional>
+class CUIListItem;
+template <>
+inline std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const function& _Right);
 
 #include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
@@ -166,7 +174,13 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned 
 
 
 template __declspec(noinline) char* std::allocator<char>::allocate(const std::size_t);
-template __declspec(noinline) std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
+template <>
+// OFFSET: 0x009C0380
+// FUNCTION: fn_13967
+inline __declspec(noinline) std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, std::size_t, const char* const, std::size_t) noexcept;
 template __declspec(noinline) std::map<int, CResPtr<CBitmapRes>>::const_iterator std::map<int, CResPtr<CBitmapRes>>::_Mybase::find(const int&) const;
 template void CUIListBox<AdventureGuide::CUITab>::Resize(int, int);
@@ -940,4 +954,94 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<AdventureGui
   std::reverse(_UFirst, _ULast);
   _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
   return _First;
+}
+
+template <>
+// OFFSET: 0x009D7890
+// FUNCTION: fn_14212
+inline void std::_Func_class<void,CUIListItem *>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x009BDED0
+// FUNCTION: fn_13943
+inline std::map<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::map() : _Mybase(key_compare()) {}
+
+template <>
+// OFFSET: 0x009E2FA0
+// FUNCTION: fn_14410
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,CResPtr<CBitmapRes> > > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == _Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
 }

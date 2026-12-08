@@ -74,3 +74,12 @@ constexpr auto std::vector<std::pair<int,__int64>,std::allocator<std::pair<int,_
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+template <>
+// OFFSET: 0x00804CA0
+// FUNCTION: fn_10037
+inline auto std::_Tree<std::_Tmap_traits<__int64,RodexMail,std::greater<__int64>,std::allocator<std::pair<__int64 const ,RodexMail> >,0> >::erase<std::_Tree<std::_Tmap_traits<__int64,RodexMail,std::greater<__int64>,std::allocator<std::pair<__int64 const ,RodexMail> >,0> >::iterator, 0>(iterator _Where) noexcept -> iterator {
+  const auto _Scary = _Get_scary();
+  return iterator(_Erase_unchecked(_Where._Unwrapped()), _Scary);
+}

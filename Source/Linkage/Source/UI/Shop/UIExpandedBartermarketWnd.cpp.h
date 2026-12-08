@@ -69,3 +69,10 @@ constexpr void std::vector<BarterMarketEntry,std::allocator<BarterMarketEntry> >
     _Myend = nullptr;
   }
 }
+
+template <>
+// OFFSET: 0x0084A040
+// FUNCTION: fn_10602
+inline auto std::list<BarterMarketEntry,std::allocator<BarterMarketEntry> >::push_back(const value_type& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}

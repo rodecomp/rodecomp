@@ -97,3 +97,12 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,GuildMem
     std::allocator<std::_Tree_node<std::pair<int const ,GuildMemberManageEntry>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+template <>
+// OFFSET: 0x00AE5140
+// FUNCTION: fn_18049
+inline auto std::list<GuildInfo::Member,std::allocator<GuildInfo::Member> >::erase(const const_iterator _Where) noexcept -> iterator {
+  const auto _Result = _Where._Ptr->_Next;
+  _Node::_Freenode(_Getal(), _Mypair._Myval2._Unlinknode(_Where._Ptr));
+  return _Make_iter(_Result);
+}

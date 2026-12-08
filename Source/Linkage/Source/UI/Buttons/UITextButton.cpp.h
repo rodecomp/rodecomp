@@ -1,4 +1,9 @@
 #pragma once
+#include <map>
+struct IdListLine;
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,IdListLine,std::less<int>,std::allocator<std::pair<int const ,IdListLine> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/ModeMessage.h"
@@ -261,4 +266,59 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
   }
 
   return _My_data._Myfirst[_Pos];
+}
+
+template <>
+template <>
+// OFFSET: 0x0086BBB0
+// FUNCTION: fn_11010
+inline auto std::_Tree<std::_Tmap_traits<int,IdListLine,std::less<int>,std::allocator<std::pair<int const ,IdListLine> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,IdListLine,std::less<int>,std::allocator<std::pair<int const ,IdListLine> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x006720C0
+// FUNCTION: fn_05359
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,IdListLine> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,IdListLine>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,IdListLine>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,IdListLine>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x0089F240
+// FUNCTION: fn_11611
+constexpr void std::vector<UIString*>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
 }

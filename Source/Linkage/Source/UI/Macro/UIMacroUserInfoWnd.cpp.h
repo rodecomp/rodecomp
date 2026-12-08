@@ -1,4 +1,8 @@
 #pragma once
+#include <string>
+template <>
+constexpr std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >& std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >::append(const size_type _Count, const wchar_t _Ch);
+
 
 #include <vector>
 
@@ -291,4 +295,28 @@ template <>
 // FUNCTION: fn_09862
 constexpr auto std::vector<MacroReporterRecord,std::allocator<MacroReporterRecord> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
   return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}
+
+template <>
+// OFFSET: 0x007F2B80
+// FUNCTION: fn_09870
+constexpr std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >& std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >::append(const size_type _Count, const wchar_t _Ch) {
+  const size_type _Old_size = _Mypair._Myval2._Mysize;
+  if (_Count <= _Mypair._Myval2._Myres - _Old_size) {
+    _Mypair._Myval2._Mysize = _Old_size + _Count;
+    wchar_t* const _Old_ptr = _Mypair._Myval2._Myptr();
+    std::char_traits<wchar_t>::assign(_Old_ptr + _Old_size, _Count, _Ch);
+    std::char_traits<wchar_t>::assign(_Old_ptr[_Old_size + _Count], wchar_t());
+    return *this;
+  }
+
+  return _Reallocate_grow_by(
+    _Count,
+    [](wchar_t* const _New_ptr, const wchar_t* const _Old_ptr, const size_type _Old_size, const size_type _Count,
+      const wchar_t _Ch) {
+      std::char_traits<wchar_t>::copy(_New_ptr, _Old_ptr, _Old_size);
+      std::char_traits<wchar_t>::assign(_New_ptr + _Old_size, _Count, _Ch);
+      std::char_traits<wchar_t>::assign(_New_ptr[_Old_size + _Count], wchar_t());
+    },
+    _Count, _Ch);
 }

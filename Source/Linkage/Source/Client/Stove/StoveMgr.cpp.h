@@ -74,3 +74,10 @@ constexpr std::wstring& std::wstring::assign(const wchar_t* const _Ptr, const si
       },
       _Ptr);
 }
+
+template <>
+// OFFSET: 0x00550780
+// FUNCTION: fn_01985
+constexpr __declspec(allocator) wchar_t* std::allocator<wchar_t >::allocate(const size_t _Count) {
+  return static_cast<wchar_t*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}

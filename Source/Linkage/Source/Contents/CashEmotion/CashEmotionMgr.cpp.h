@@ -125,6 +125,23 @@ extern "C" {
 #include "Contents/CashEmotion/CashEmotionActions.h"
 #include "UI/CashEmotion/UICashEmotionListWnd.h"
 #include "UI/CashEmotion/UICashEmotionMiniWnd.h"
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr>;
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr>;
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr>;
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr>;
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,false> >::_Find_last<CashEmotionSpecial>(const CashEmotionSpecial& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr>;
+
+
 
 template <>
 // OFFSET: 0x0059F1B0
@@ -857,4 +874,725 @@ constexpr auto std::vector<CashEmotionEntry,std::allocator<CashEmotionEntry> >::
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00592D70
+// FUNCTION: fn_02868
+inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0> >::_Find_last<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > const& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00592E00
+// FUNCTION: fn_02869
+inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0> >::_Find_last<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > const& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00592E90
+// FUNCTION: fn_02870
+inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::pair<int,int>,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> > >,0> >::_Find_last<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > const& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::pair<int,int>,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> > >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::pair<int,int>,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> > >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::pair<int,int>,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> > >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x005930C0
+// FUNCTION: fn_02874
+inline void std::_List_node<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > >,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > >,void *> >>(std::allocator<std::_List_node<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > >,void *> >& _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+template <>
+// OFFSET: 0x00597550
+// FUNCTION: fn_02927
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<enum CashEmotionSpecial const ,int> > > > > >::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00596170
+// FUNCTION: fn_02911
+inline std::unordered_map<int,int,std::hash<int>,std::equal_to<int>,std::allocator<std::pair<int const ,int> > >::unordered_map() : _Mybase(_Key_compare(), allocator_type()) {}
+
+template <>
+template <>
+// OFFSET: 0x00592D00
+// FUNCTION: fn_02867
+inline auto std::_Hash<std::_Umap_traits<int,CashEmotionData,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionData> >,0> >::_Find_last<int>(const int& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,CashEmotionData,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionData> >,0>::_Kfn(_Where->_Myval))) {
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+// OFFSET: 0x0059E210
+// FUNCTION: fn_03005
+template <>
+inline void std::_Hash<std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x0059E380
+// FUNCTION: fn_03006
+template <>
+inline void std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x0059E4F0
+// FUNCTION: fn_03007
+template <>
+inline void std::_Hash<std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x0059EB50
+// FUNCTION: fn_03011
+template <>
+inline void std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x0059EF70
+// FUNCTION: fn_03013
+template <>
+inline void std::_Hash<std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}
+
+// OFFSET: 0x00594900
+// FUNCTION: fn_02889
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,false> >::emplace<int &, std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > &>(int & _V0, std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > & _V1) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<int &>(_V0), std::forward<std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > &>(_V1));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+// OFFSET: 0x00594B00
+// FUNCTION: fn_02890
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,false> >::emplace<int &, std::vector<int,std::allocator<int> >>(int & _V0, std::vector<int,std::allocator<int> > && _V1) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<int &>(_V0), std::forward<std::vector<int,std::allocator<int> >>(_V1));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+// OFFSET: 0x00594CF0
+// FUNCTION: fn_02891
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,false> >::emplace<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, int &>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _V0, int & _V1) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_V0), std::forward<int &>(_V1));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+// OFFSET: 0x00594F00
+// FUNCTION: fn_02892
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,false> >::emplace<CashEmotionSpecial &, int &>(CashEmotionSpecial & _V0, int & _V1) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<CashEmotionSpecial &>(_V0), std::forward<int &>(_V1));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x00592B40
+// FUNCTION: fn_02863
+inline auto std::_Hash<std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00592BB0
+// FUNCTION: fn_02864
+inline auto std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00592C20
+// FUNCTION: fn_02865
+inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00592C90
+// FUNCTION: fn_02866
+inline auto std::_Hash<std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00592F20
+// FUNCTION: fn_02871
+inline auto std::_Hash<std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,false> >::_Find_last<CashEmotionSpecial>(const CashEmotionSpecial& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0>::_Standard) {
+        if (_Traitsobj(std::_Umap_traits<CashEmotionSpecial,int,std::_Uhash_compare<CashEmotionSpecial,CashEmotionSpecialHash,std::equal_to<CashEmotionSpecial> >,std::allocator<std::pair<CashEmotionSpecial const ,int> >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
 }

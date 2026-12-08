@@ -178,3 +178,10 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::map<int,NEO_PACKAGEITEM::Packa
 
   return _Result;
 }
+
+// OFFSET: 0x006D13E0
+// FUNCTION: fn_06514
+template <>
+template <>
+constexpr std::pair<int const ,NEO_PACKAGEITEM::PackageGroup>::pair(std::piecewise_construct_t, std::tuple<int const &> _Val1, std::tuple<NEO_PACKAGEITEM::PackageGroup &&> _Val2)
+    : pair(_Val1, _Val2, std::index_sequence_for<int const &>{}, std::index_sequence_for<NEO_PACKAGEITEM::PackageGroup &&>{}) {}

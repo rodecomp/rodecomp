@@ -1,4 +1,8 @@
 #pragma once
+#include <string>
+#include <vector>
+template <>
+constexpr std::string* std::vector<std::string>::_Ufill(std::string* _Dest, const size_type _Count, std::_Value_init_tag);
 
 #include <cstddef>
 #include <string>
@@ -63,4 +67,11 @@ constexpr decltype(auto) std::vector<std::basic_string<char,std::char_traits<cha
 
   std::basic_string<char,std::char_traits<char>,std::allocator<char> >& _Result = *_Emplace_reallocate(_Mylast, std::forward<char const *>(_Val0));
   return _Result;
+}
+
+template <>
+// OFFSET: 0x005BD9C0
+// FUNCTION: fn_03476
+constexpr std::string* std::vector<std::string>::_Ufill(std::string* _Dest, const size_type _Count, std::_Value_init_tag) {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
 }

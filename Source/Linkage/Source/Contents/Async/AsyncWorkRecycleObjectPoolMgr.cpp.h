@@ -85,3 +85,32 @@ template __forceinline bool stdext::hash_compare<std::string, std::less<std::str
 template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template __forceinline std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
 template __forceinline int std::string::compare(const std::string&) const noexcept;
+
+template <>
+// OFFSET: 0x0057B720
+// FUNCTION: fn_02590
+inline auto std::list<NRecycleObject *,std::allocator<NRecycleObject *> >::push_back(value_type&& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, std::move(_Val));
+}
+
+template <>
+// OFFSET: 0x00576620
+// FUNCTION: fn_02530
+inline std::deque<NRecycleObject *,std::allocator<NRecycleObject *> >::deque() : _Mypair(std::_Zero_then_variadic_args_t{}) {
+  _Get_data()._Alloc_proxy(static_cast<_Alproxy_ty>(_Getal()));
+}
+
+template <>
+// OFFSET: 0x0057B690
+// FUNCTION: fn_02589
+inline void std::deque<NRecycleObject *,std::allocator<NRecycleObject *> >::push_back(const value_type& _Val) {
+  _Orphan_all();
+  _Emplace_back_internal(_Val);
+}
+
+template <>
+// OFFSET: 0x0057B650
+// FUNCTION: fn_02588
+constexpr void std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *> >::deallocate(std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *>* const _Ptr, const size_t _Count) {
+  std::_Deallocate<std::_New_alignof<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *>>>(_Ptr, sizeof(std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *>) * _Count);
+}

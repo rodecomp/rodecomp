@@ -1,4 +1,10 @@
 #pragma once
+#include <list>
+struct BroadcastBalloonLine;
+template <>
+template <>
+inline auto std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::_Emplace<char const *, int>(const _Nodeptr _Where, char const *&& _Val0, int&& _Val1) -> _Nodeptr;
+
 
 #include "UI/Chat/UINewChatWnd.h"
 #include "Client/Mode/ModeMessage.h"
@@ -490,4 +496,19 @@ constexpr void std::vector<std::pair<unsigned int,unsigned int>,std::allocator<s
     _Destroy(_Newlast, _Mylast);
     _Mylast = _Newlast;
   }
+}
+
+template <>
+template <>
+// OFFSET: 0x00D01410
+// FUNCTION: fn_21526
+inline auto std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::_Emplace<char const *, int>(const _Nodeptr _Where, char const *&& _Val0, int&& _Val1) -> _Nodeptr {
+  size_type& _Mysize = _Mypair._Myval2._Mysize;
+  if (_Mysize == max_size()) {
+    std::_Xlength_error("list too long");
+  }
+
+  std::_List_node_emplace_op2<_Alnode> _Op{_Getal(), std::forward<char const *>(_Val0), std::forward<int>(_Val1)};
+  ++_Mysize;
+  return _Op._Transfer_before(_Where);
 }

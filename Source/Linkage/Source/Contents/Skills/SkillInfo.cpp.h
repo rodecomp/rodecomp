@@ -316,3 +316,45 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::function<CSkillAction * __cdec
 
   return _Result;
 }
+
+// OFFSET: 0x0077A450
+// FUNCTION: fn_08395
+template <>
+template <>
+constexpr std::pair<int const ,std::function<CEfstAction * __cdecl(void)> >::pair(std::pair<int,std::function<CEfstAction * __cdecl(void)>>&& _Right) noexcept(std::is_nothrow_constructible_v<int const, int> && std::is_nothrow_constructible_v<std::function<CEfstAction * __cdecl(void)>, std::function<CEfstAction * __cdecl(void)>>)
+    : first(std::forward<int>(_Right.first)), second(std::forward<std::function<CEfstAction * __cdecl(void)>>(_Right.second)) {}
+
+// OFFSET: 0x0077A4F0
+// FUNCTION: fn_08396
+template <>
+template <>
+constexpr std::pair<int const ,std::function<CSkillObjectAction * __cdecl(void)> >::pair(std::pair<int,std::function<CSkillObjectAction * __cdecl(void)>>&& _Right) noexcept(std::is_nothrow_constructible_v<int const, int> && std::is_nothrow_constructible_v<std::function<CSkillObjectAction * __cdecl(void)>, std::function<CSkillObjectAction * __cdecl(void)>>)
+    : first(std::forward<int>(_Right.first)), second(std::forward<std::function<CSkillObjectAction * __cdecl(void)>>(_Right.second)) {}
+
+// OFFSET: 0x0077A590
+// FUNCTION: fn_08397
+template <>
+template <>
+constexpr std::pair<int const ,std::function<CSkillAction * __cdecl(void)> >::pair(std::pair<int,std::function<CSkillAction * __cdecl(void)>>&& _Right) noexcept(std::is_nothrow_constructible_v<int const, int> && std::is_nothrow_constructible_v<std::function<CSkillAction * __cdecl(void)>, std::function<CSkillAction * __cdecl(void)>>)
+    : first(std::forward<int>(_Right.first)), second(std::forward<std::function<CSkillAction * __cdecl(void)>>(_Right.second)) {}
+
+template <>
+// OFFSET: 0x0057D450
+// FUNCTION: fn_02613
+constexpr void std::vector<SkillInfoEntry>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}

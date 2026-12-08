@@ -372,3 +372,10 @@ constexpr auto std::vector<ReputeInfo const *,std::allocator<ReputeInfo const *>
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+// OFFSET: 0x0060BD40
+// FUNCTION: fn_04273
+template <>
+template <>
+constexpr std::pair<unsigned __int64 const ,ReputeGroup>::pair(std::piecewise_construct_t, std::tuple<unsigned __int64 &&> _Val1, std::tuple<> _Val2)
+    : pair(_Val1, _Val2, std::index_sequence_for<unsigned __int64 &&>{}, std::index_sequence_for<>{}) {}

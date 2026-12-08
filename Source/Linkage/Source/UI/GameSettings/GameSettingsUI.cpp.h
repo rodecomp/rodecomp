@@ -301,3 +301,160 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<GameSettings
   _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
   return _First;
 }
+
+template <>
+template <>
+// OFFSET: 0x00A18D90
+// FUNCTION: fn_15310
+constexpr void std::vector<GameSettingsUI::CUIComboItem *,std::allocator<GameSettingsUI::CUIComboItem *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+  if (_Newsize > max_size()) {
+    _Xlength();
+  }
+
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Getal().allocate(_Newcapacity);
+  const pointer _Appended_first = _Newvec + _Oldsize;
+  pointer _Appended_last = _Appended_first;
+
+  _TRY_BEGIN
+  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
+  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  _CATCH_ALL
+  _Destroy(_Appended_first, _Appended_last);
+  _Getal().deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00A1ABA0
+// FUNCTION: fn_15353
+inline std::list<RenderAdapter,std::allocator<RenderAdapter> >::~list() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00A1AC40
+// FUNCTION: fn_15354
+inline std::list<DisplayMode,std::allocator<DisplayMode> >::~list() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00A1ACD0
+// FUNCTION: fn_15355
+inline std::list<RenderBackend,std::allocator<RenderBackend> >::~list() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00A1AED0
+// FUNCTION: fn_15358
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapter const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapter const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A1AF80
+// FUNCTION: fn_15359
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,DisplayMode const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,DisplayMode const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A1B030
+// FUNCTION: fn_15360
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderBackend const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderBackend const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x00A3B2C0
+// FUNCTION: fn_15798
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderAdapter const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x00A3B420
+// FUNCTION: fn_15799
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,DisplayMode const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x00A3B580
+// FUNCTION: fn_15800
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderBackend const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x00A3B6E0
+// FUNCTION: fn_15801
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x00A3B840
+// FUNCTION: fn_15802
+inline void std::_Func_class<void,GameSettingsUI::CUIOptionItem *,enum TALKTYPE const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}

@@ -13,6 +13,7 @@
 #include <vector>
 
 template __declspec(noinline) std::_Tree_find_result<std::map<int, std::int64_t>::_Mybase::_Nodeptr> std::map<int, std::int64_t>::_Mybase::_Find_lower_bound<int>(const int&) const;
+template __declspec(noinline) std::_Tree_find_result<std::set<UIWindow*>::_Mybase::_Nodeptr> std::set<UIWindow*>::_Mybase::_Find_lower_bound<UIWindow*>(UIWindow* const&) const;
 
 template <>
 template <>
@@ -57,4 +58,13 @@ constexpr auto std::vector<UIMessageBox *,std::allocator<UIMessageBox *> >::_Emp
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00A88350
+// FUNCTION: fn_17085
+inline auto std::_Tree<std::_Tset_traits<UIWindow *,std::less<UIWindow *>,std::allocator<UIWindow *>,0> >::insert<false, 0>(value_type&& _Val) -> std::pair<iterator, bool> {
+  const auto _Result = _Emplace(std::move(_Val));
+  return {iterator(_Result.first, _Get_scary()), _Result.second};
 }

@@ -1,4 +1,7 @@
 #pragma once
+#include <vector>
+template <>
+constexpr std::vector<unsigned char>::vector(const size_type _Count, const unsigned char& _Val, const allocator_type& _Al);
 
 #include <map>
 
@@ -824,4 +827,83 @@ constexpr void std::vector<std::vector<std::pair<int,std::basic_string<char,std:
     _Destroy(_Newlast, _Mylast);
     _Mylast = _Newlast;
   }
+}
+
+template <>
+// OFFSET: 0x008C6C40
+// FUNCTION: fn_11920
+constexpr std::vector<unsigned char>::vector(const size_type _Count, const unsigned char& _Val, const allocator_type& _Al)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Al) {
+  _Construct_n_copies_of_ty(_Count, _Val);
+}
+
+template <>
+// OFFSET: 0x0090C3E0
+// FUNCTION: fn_12445
+inline auto std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::push_back(const value_type& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+template <>
+// OFFSET: 0x008C6080
+// FUNCTION: fn_11907
+inline auto std::_Tree<std::_Tmap_traits<int,UIBitmapButton *,std::less<int>,std::allocator<std::pair<int const ,UIBitmapButton *> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,UIBitmapButton *,std::less<int>,std::allocator<std::pair<int const ,UIBitmapButton *> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+template <>
+// OFFSET: 0x008C9A90
+// FUNCTION: fn_47669
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<int const ,UIBitmapButton *>,void *> > >::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
+}
+
+template <>
+// OFFSET: 0x008C9D10
+// FUNCTION: fn_47671
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<int const ,UIBitmapButton *>,void *> > >::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    std::allocator_traits<std::allocator<std::_Tree_node<std::pair<int const ,UIBitmapButton *>,void *> >>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x008C52B0
+// FUNCTION: fn_11897
+inline auto std::_Tree<std::_Tmap_traits<int,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::less<int>,std::allocator<std::pair<int const ,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > >,0> >::_Emplace<std::pair<int,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >>(std::pair<int,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >&& _Val) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc;
+  _Nodeptr _Inserted;
+  const auto& _Keyval = std::_Tmap_traits<int,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::less<int>,std::allocator<std::pair<int const ,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > >,0>::_Kfn(_Val);
+  _Loc = _Find_lower_bound(_Keyval);
+  if (_Lower_bound_duplicate(_Loc._Bound, _Keyval)) {
+    return {_Loc._Bound, false};
+  }
+
+  _Check_grow_by_1();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >>(_Val))._Release();
+
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }

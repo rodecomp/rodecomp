@@ -97,3 +97,11 @@ constexpr auto std::vector<float,std::allocator<float> >::_Emplace_reallocate<fl
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+// OFFSET: 0x00C40DF0
+// FUNCTION: fn_20131
+inline auto std::list<CEffectPrim *,std::allocator<CEffectPrim *> >::erase(const const_iterator _First, const const_iterator _Last) noexcept -> iterator {
+  std::_Adl_verify_range(_First, _Last);
+  return _Make_iter(_Unchecked_erase(_First._Ptr, _Last._Ptr));
+}

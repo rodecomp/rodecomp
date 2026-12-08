@@ -1,4 +1,10 @@
 #pragma once
+
+class CTexture;
+#include <vector>
+template <>
+constexpr void std::vector<CTexture *,std::allocator<CTexture *> >::_Change_array(
+  const pointer _Newvec, const size_type _Newsize, const size_type _Newcapacity);
 #include <vector>
 
 #include "Render/Textures/SpriteAtlas.h"
@@ -119,4 +125,26 @@ constexpr void std::vector<CTexture *,std::allocator<CTexture *> >::_Reallocate_
   _CATCH_END
 
   _Change_array(_Newvec, _Size, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00570020
+// FUNCTION: fn_02413
+constexpr void std::vector<CTexture *,std::allocator<CTexture *> >::_Change_array(
+  const pointer _Newvec, const size_type _Newsize, const size_type _Newcapacity) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+  }
+
+  _Myfirst = _Newvec;
+  _Mylast = _Newvec + _Newsize;
+  _Myend = _Newvec + _Newcapacity;
 }

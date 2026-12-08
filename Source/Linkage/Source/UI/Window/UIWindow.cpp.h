@@ -215,6 +215,48 @@ constexpr std::vector<RenderPrimitive *, std::allocator<RenderPrimitive *>>::~ve
 #include <timeapi.h>
 
 template <>
+// OFFSET: 0x005CA1F0
+// FUNCTION: fn_03641
+constexpr void std::vector<CActRes*>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
+// OFFSET: 0x005CA280
+// FUNCTION: fn_03642
+constexpr void std::vector<CSprRes*>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+template <>
 // OFFSET: 0x005C2B00
 // FUNCTION: fn_03540
 constexpr std::vector<CActRes *,std::allocator<CActRes *> >::~vector() noexcept {
@@ -226,4 +268,11 @@ template <>
 // FUNCTION: fn_03541
 constexpr std::vector<CSprRes *,std::allocator<CSprRes *> >::~vector() noexcept {
   _Tidy();
+}
+
+template <>
+// OFFSET: 0x005C2A80
+// FUNCTION: fn_03539
+inline std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::~list() noexcept {
+  this->_Tidy();
 }

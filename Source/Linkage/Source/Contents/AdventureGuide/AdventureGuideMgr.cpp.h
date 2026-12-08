@@ -486,3 +486,304 @@ constexpr std::vector<std::basic_string<char,std::char_traits<char>,std::allocat
 
   _Proxy._Release();
 }
+
+template <>
+// OFFSET: 0x00663130
+// FUNCTION: fn_05229
+inline auto std::map<int,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > >,std::less<int>,std::allocator<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > > > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00663250
+// FUNCTION: fn_05230
+inline auto std::map<int,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > >,std::less<int>,std::allocator<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > > > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+template <>
+// OFFSET: 0x0065FF60
+// FUNCTION: fn_05202
+inline void std::_Tree_val<std::_Tree_simple_types<JobId> >::_Erase_tree<std::allocator<std::_Tree_node<JobId,void *> >>(std::allocator<std::_Tree_node<JobId,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<JobId,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x00668130
+// FUNCTION: fn_05264
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuideDetail> > >::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuideDetail> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == _Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
+}
+
+// OFFSET: 0x00667B00
+// FUNCTION: fn_05261
+template <>
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuideContents> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == std::_Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
+}
+
+// OFFSET: 0x00667D10
+// FUNCTION: fn_05262
+template <>
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > > > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == std::_Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
+}
+
+// OFFSET: 0x00668340
+// FUNCTION: fn_05265
+template <>
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > > > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == std::_Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
+}

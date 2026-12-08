@@ -76,6 +76,27 @@ template std::string fmt::format<int&>(fmt::format_string<int&>, int&);
 template std::vector<CashEmotionEntry>::~vector();
 template void std::vector<CashEmotionEntry>::_Tidy() noexcept;
 
+template <>
+// OFFSET: 0x007C44D0
+// FUNCTION: fn_09357
+constexpr void std::vector<UICashEmotionPiece*>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
 // OFFSET: 0x007C3E80
 // FUNCTION: fn_09348
 template <>
@@ -159,3 +180,77 @@ constexpr __declspec(allocator) UICashEmotionPiece ** std::allocator<UICashEmoti
   return static_cast<UICashEmotionPiece **>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
+template <>
+template <>
+// OFFSET: 0x007C4640
+// FUNCTION: fn_09361
+constexpr auto std::vector<UICashEmotionPack *,std::allocator<UICashEmotionPack *> >::_Emplace_reallocate<UICashEmotionPack * const &>(const pointer _Whereptr, UICashEmotionPack * const & _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<UICashEmotionPack * const &>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x007C4A40
+// FUNCTION: fn_09363
+constexpr std::vector<UICashEmotionPack *,std::allocator<UICashEmotionPack *> >::~vector() noexcept {
+  _Tidy();
+}
+
+// OFFSET: 0x007C6C60
+// FUNCTION: fn_09400
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<char,UIWindow *,std::less<char>,std::allocator<std::pair<char const ,UIWindow *> >,0> >::_Find_lower_bound<char>(const char& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<char,UIWindow *,std::less<char>,std::allocator<std::pair<char const ,UIWindow *> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}

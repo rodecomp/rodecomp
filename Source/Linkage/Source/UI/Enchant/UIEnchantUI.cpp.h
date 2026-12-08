@@ -238,3 +238,35 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<EnchantUI::C
   _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
   return _First;
 }
+
+template <>
+// OFFSET: 0x00A04000
+// FUNCTION: fn_14934
+inline void std::_Func_class<void,EnchantUI::CUIEnchantItem *,EnchantUI::CEnchantItemData const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x00A04160
+// FUNCTION: fn_14935
+inline void std::_Func_class<void,EnchantUI::CUITargetItem *,ITEM_INFO const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}

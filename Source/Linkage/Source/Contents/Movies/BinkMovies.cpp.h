@@ -17,3 +17,16 @@
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+
+template <>
+// OFFSET: 0x007AFA30
+// FUNCTION: fn_09160
+inline std::basic_string<char,std::char_traits<char>,std::allocator<char> > std::operator+<char,std::char_traits<char>,std::allocator<char>>(const char* const _Left, const std::basic_string<char,std::char_traits<char>,std::allocator<char> >& _Right) {
+  const auto _Left_size = std::_Convert_size<std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type>(std::char_traits<char>::length(_Left));
+  const auto _Right_size = _Right.size();
+  if (_Right.max_size() - _Right_size < _Left_size) {
+    std::_Xlen_string();
+  }
+
+  return {std::_String_constructor_concat_tag{}, _Right, _Left, _Left_size, _Right.c_str(), _Right_size};
+}

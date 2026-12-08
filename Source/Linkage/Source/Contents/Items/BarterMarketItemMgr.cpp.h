@@ -1,4 +1,14 @@
 #pragma once
+struct BarterChunk16;
+#include <vector>
+template <>
+constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::~vector() noexcept;
+
+#include <list>
+#include <list>
+struct BarterMarketItem;
+template <>
+inline void std::list<BarterMarketItem>::push_back(const BarterMarketItem& _Val);
 
 #include "Contents/Items/BarterMarketItemMgr.h"
 #include "Client/Session/Session.h"
@@ -547,4 +557,35 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ITEM_INF
     }
 
     return _Erasednode;
+}
+
+template <>
+// OFFSET: 0x005D8670
+// FUNCTION: fn_03746
+inline void std::list<BarterMarketItem>::push_back(const BarterMarketItem& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+// OFFSET: 0x005D8600
+// FUNCTION: fn_03745
+inline auto std::list<BarterMarketItem,std::allocator<BarterMarketItem> >::erase(const const_iterator _Where) noexcept -> iterator {
+  const auto _Result = _Where._Ptr->_Next;
+  _Node::_Freenode(_Getal(), _Mypair._Myval2._Unlinknode(_Where._Ptr));
+  return _Make_iter(_Result);
+}
+
+template <>
+// OFFSET: 0x005D8D00
+// FUNCTION: fn_03751
+inline auto std::_Tree<std::_Tmap_traits<int,ITEM_INFO,std::less<int>,std::allocator<std::pair<int const ,ITEM_INFO> >,1> >::erase(const_iterator _Where) noexcept -> iterator {
+  const auto _Scary = _Get_scary();
+  return iterator(_Erase_unchecked(_Where._Unwrapped()), _Scary);
+}
+
+template <>
+// OFFSET: 0x005D9580
+// FUNCTION: fn_03755
+constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::~vector() noexcept {
+    _Tidy();
 }

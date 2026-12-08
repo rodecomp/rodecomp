@@ -4,7 +4,8 @@
 #include <vector>
 
 struct RadialGridPoint {
-  RadialGridPoint() = default;
+  RadialGridPoint() {
+  }
   RadialGridPoint(float pointX, float pointY) : x(pointX), y(pointY) {}
 
   /* 0000 */ float x;

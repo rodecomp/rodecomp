@@ -13,6 +13,10 @@
 #include <cstring>
 #include <ctime>
 
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,std::vector<PartyBookingMapInfo,std::allocator<PartyBookingMapInfo> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<PartyBookingMapInfo,std::allocator<PartyBookingMapInfo> > > >,false> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
+
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, std::vector<PartyBookingMapInfo>>, void*>*>
 std::map<int, std::vector<PartyBookingMapInfo>>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) std::vector<PartyBookingMapInfo>::vector(const std::vector<PartyBookingMapInfo>&);
@@ -283,4 +287,39 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,PartyBoo
     }
 
     return _Erasednode;
+}
+
+template <>
+// OFFSET: 0x00B16B90
+// FUNCTION: fn_18445
+inline auto std::_Tree<std::_Tmap_traits<int,PartyBookingEntry,std::less<int>,std::allocator<std::pair<int const ,PartyBookingEntry> >,0> >::erase(const key_type& _Keyval) noexcept(noexcept(std::declval<_Tree&>()._Eqrange(_Keyval))) -> size_type {
+  const auto _Where = _Eqrange(_Keyval);
+  const _Unchecked_const_iterator _First(_Where.first, nullptr);
+  const _Unchecked_const_iterator _Last(_Where.second, nullptr);
+  const auto _Num = static_cast<size_type>(std::distance(_First, _Last));
+  _Erase_unchecked(_First, _Last);
+  return _Num;
+}
+
+// OFFSET: 0x0090F970
+// FUNCTION: fn_12483
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,std::vector<PartyBookingMapInfo,std::allocator<PartyBookingMapInfo> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<PartyBookingMapInfo,std::allocator<PartyBookingMapInfo> > > >,false> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,std::vector<PartyBookingMapInfo,std::allocator<PartyBookingMapInfo> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<PartyBookingMapInfo,std::allocator<PartyBookingMapInfo> > > >,false>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
 }

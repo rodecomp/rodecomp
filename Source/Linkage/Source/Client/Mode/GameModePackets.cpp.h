@@ -1,4 +1,35 @@
 #pragma once
+#include <list>
+#include <string>
+struct BroadcastBalloonLine;
+template <>
+template <>
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, int const &>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, int const & _Val1);
+template <>
+template <>
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, int>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, int&& _Val1);
+template <>
+template <>
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, unsigned int &>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, unsigned int & _Val1);
+
+#include <list>
+#include <map>
+class CSkill;
+struct CooldownState;
+template <>
+inline std::list<CooldownState,std::allocator<CooldownState> >::list(const list& _Right);
+template <>
+inline auto std::map<unsigned int,unsigned int,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,unsigned int> > >::operator[](const key_type& _Keyval) -> mapped_type&;
+template <>
+inline void std::list<CSkill *,std::allocator<CSkill *> >::push_back(value_type&& _Val);
+template <>
+inline void std::list<CSkill *,std::allocator<CSkill *> >::push_back(const value_type& _Val);
+template <>
+inline std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> > >::map();
+template <>
+inline std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0> >::~_Tree() noexcept;
+template <>
+inline auto std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> > >::operator[](key_type&& _Keyval) -> mapped_type&;
 
 #include <vector>
 
@@ -598,4 +629,157 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
     }
 
     return _Erasednode;
+}
+
+template <>
+// OFFSET: 0x00D52E60
+// FUNCTION: fn_21913
+inline auto std::list<CGameActor *,std::allocator<CGameActor *> >::push_back(const value_type& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+// OFFSET: 0x00D52F10
+// FUNCTION: fn_21914
+inline auto std::list<CItem *,std::allocator<CItem *> >::push_back(const value_type& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+// OFFSET: 0x00D53210
+// FUNCTION: fn_21918
+inline auto std::list<GuildInfo::RelatedGuild,std::allocator<GuildInfo::RelatedGuild> >::push_back(const value_type& _Val) -> void {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+// OFFSET: 0x00D52BC0
+// FUNCTION: fn_21906
+inline void std::list<GuildInfo::Unknown00ECEntry,std::allocator<GuildInfo::Unknown00ECEntry> >::clear() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  _My_data._Orphan_non_end();
+  _Node::_Free_non_head(_Getal(), _My_data._Myhead);
+  _My_data._Myhead->_Next = _My_data._Myhead;
+  _My_data._Myhead->_Prev = _My_data._Myhead;
+  _My_data._Mysize = 0;
+}
+
+template <>
+// OFFSET: 0x00D52C70
+// FUNCTION: fn_21907
+inline void std::list<CSkillInfo,std::allocator<CSkillInfo> >::clear() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  _My_data._Orphan_non_end();
+  _Node::_Free_non_head(_Getal(), _My_data._Myhead);
+  _My_data._Myhead->_Next = _My_data._Myhead;
+  _My_data._Myhead->_Prev = _My_data._Myhead;
+  _My_data._Mysize = 0;
+}
+
+template <>
+// OFFSET: 0x00D03BD0
+// FUNCTION: fn_21548
+inline std::list<CooldownState,std::allocator<CooldownState> >::list(const list& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {
+  _Construct_range_unchecked(_Right._Unchecked_begin(), _Right._Unchecked_end());
+}
+
+template <>
+// OFFSET: 0x00D05670
+// FUNCTION: fn_21568
+inline auto std::map<unsigned int,unsigned int,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,unsigned int> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00D52FC0
+// FUNCTION: fn_21915
+inline void std::list<CSkill *,std::allocator<CSkill *> >::push_back(value_type&& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, std::move(_Val));
+}
+
+template <>
+// OFFSET: 0x00D53070
+// FUNCTION: fn_21916
+inline void std::list<CSkill *,std::allocator<CSkill *> >::push_back(const value_type& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}
+
+template <>
+// OFFSET: 0x00D54EE0
+// FUNCTION: fn_21943
+inline std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> > >::map() : _Mybase(key_compare()) {}
+
+template <>
+// OFFSET: 0x00D55190
+// FUNCTION: fn_21947
+inline std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0> >::~_Tree() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Erase_head(_Getal());
+}
+
+template <>
+// OFFSET: 0x00D557B0
+// FUNCTION: fn_21950
+inline auto std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> > >::operator[](key_type&& _Keyval) -> mapped_type& {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
+
+// OFFSET: 0x00D03730
+// FUNCTION: fn_21543
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,int,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,int> >,false> >::emplace<std::pair<int,unsigned short>>(std::pair<int,unsigned short> && _V0) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0.first;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::pair<int,unsigned short>>(_V0));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Umap_traits<int,int,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,int> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}
+
+template <>
+template <>
+// OFFSET: 0x00D03950
+// FUNCTION: fn_21544
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, int const &>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, int const & _Val1) {
+  reference _Result = _Emplace(_Mypair._Myval2._Myhead, std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_Val0), std::forward<int const &>(_Val1))->_Myval;
+
+  return _Result;
+}
+
+template <>
+template <>
+// OFFSET: 0x00D03A30
+// FUNCTION: fn_21545
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, int>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, int&& _Val1) {
+  reference _Result = _Emplace(_Mypair._Myval2._Myhead, std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_Val0), std::forward<int>(_Val1))->_Myval;
+
+  return _Result;
+}
+
+template <>
+template <>
+// OFFSET: 0x00D54B80
+// FUNCTION: fn_21939
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, unsigned int &>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, unsigned int & _Val1) {
+  reference _Result = _Emplace(_Mypair._Myval2._Myhead, std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_Val0), std::forward<unsigned int &>(_Val1))->_Myval;
+
+  return _Result;
+}
+
+template <>
+// OFFSET: 0x00D8B2B0
+// FUNCTION: fn_22244
+inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0>>::find(const key_type& _Keyval) -> iterator {
+  return iterator(_Find(_Keyval), _Get_scary());
 }

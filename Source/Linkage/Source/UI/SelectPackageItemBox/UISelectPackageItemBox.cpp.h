@@ -197,3 +197,42 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<SelectPackag
   _Seek_wrapped(_First, _UFirst + (_ULast - _UMid));
   return _First;
 }
+
+template <>
+// OFFSET: 0x00A68C40
+// FUNCTION: fn_16650
+inline std::list<SelectPackageItemBox::CTabInfoData,std::allocator<SelectPackageItemBox::CTabInfoData> >::~list() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00A6EF40
+// FUNCTION: fn_16750
+inline void std::_Func_class<void,SelectPackageItemBox::CUIItemInfo *,ITEM_INFO const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x00A6F0A0
+// FUNCTION: fn_16751
+inline void std::_Func_class<void,SelectPackageItemBox::CUITabInfo *,SelectPackageItemBox::CTabInfoData const &>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}

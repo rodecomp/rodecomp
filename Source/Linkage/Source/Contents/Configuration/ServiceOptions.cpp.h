@@ -286,3 +286,44 @@ template <>
 std::string std::format<const char*, const char*, int&, int&>(const std::_Fmt_string<const char*, const char*, int&, int&> _Fmt, const char*&& _Arg0, const char*&& _Arg1, int& _Arg2, int& _Arg3) {
   return std::vformat(_Fmt._Str, std::make_format_args(_Arg0, _Arg1, _Arg2, _Arg3));
 }
+
+template <>
+// OFFSET: 0x006BF7A0
+// FUNCTION: fn_06294
+constexpr void std::_Destroy_range<std::allocator<GameSettingsOption> >(std::_Alloc_ptr_t<std::allocator<GameSettingsOption> > _First, const std::_Alloc_ptr_t<std::allocator<GameSettingsOption> > _Last, std::allocator<GameSettingsOption>& _Al) noexcept {
+  for (; _First != _Last; ++_First) {
+    std::allocator_traits<std::allocator<GameSettingsOption> >::destroy(_Al, std::_Unfancy(_First));
+  }
+}
+
+template <>
+// OFFSET: 0x006C6C40
+// FUNCTION: fn_06407
+inline void std::_Func_class<void>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x006C6DA0
+// FUNCTION: fn_06408
+inline void std::_Func_class<void,int,bool,bool,int,int>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}

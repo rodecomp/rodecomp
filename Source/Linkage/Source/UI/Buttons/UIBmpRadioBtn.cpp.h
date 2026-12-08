@@ -5,3 +5,10 @@
 
 template __declspec(noinline) std::list<std::vector<UIItemTagButton*>>::~list() noexcept;
 template __declspec(noinline) std::list<std::vector<UINaviLinkButton*>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x0086FA10
+// FUNCTION: fn_11090
+inline std::list<std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *> >,std::allocator<std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *> > > >::~list() noexcept {
+  this->_Tidy();
+}

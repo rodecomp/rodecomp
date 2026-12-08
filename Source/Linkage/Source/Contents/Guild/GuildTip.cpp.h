@@ -1,4 +1,8 @@
 #pragma once
+#include <string>
+#include <vector>
+template <>
+constexpr std::vector<std::string>* std::allocator<std::vector<std::string>>::allocate(const std::size_t _Count);
 
 #include <string>
 #include <vector>
@@ -57,4 +61,11 @@ constexpr auto std::vector<std::vector<std::basic_string<char,std::char_traits<c
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x00AE5B70
+// FUNCTION: fn_18057
+constexpr std::vector<std::string>* std::allocator<std::vector<std::string>>::allocate(const std::size_t _Count) {
+  return static_cast<std::vector<std::string>*>(std::_Allocate<std::_New_alignof<std::vector<std::string>>>(std::_Get_size_of_n<sizeof(std::vector<std::string>)>(_Count)));
 }

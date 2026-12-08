@@ -112,7 +112,12 @@ template std::string fmt::format<const char*&, int>(fmt::format_string<const cha
 template std::string fmt::format<unsigned int&, int>(fmt::format_string<unsigned int&, int>, unsigned int&, int&&);
 // OFFSET: 0x006962D0
 // FUNCTION: fn_47477
-template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr();
+template <>
+inline std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr() {
+  if (this->_Mycont) {
+    this->_Mycont->_Erase_head(this->_Al);
+  }
+}
 template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
 template <>
@@ -424,3 +429,271 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
 
     return _Erasednode;
 }
+
+template <>
+// OFFSET: 0x006967A0
+// FUNCTION: fn_05743
+inline auto std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00696880
+// FUNCTION: fn_05744
+inline auto std::map<unsigned int,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > > > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x0069A730
+// FUNCTION: fn_05784
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > >::_Extract(_Unchecked_const_iterator _Where) noexcept -> _Nodeptr {
+    _Nodeptr _Erasednode = _Where._Ptr;
+    ++_Where;
+
+    _Nodeptr _Fixnode;
+    _Nodeptr _Fixnodeparent;
+    _Nodeptr _Pnode = _Erasednode;
+
+    if (_Pnode->_Left->_Isnil) {
+        _Fixnode = _Pnode->_Right;
+    } else if (_Pnode->_Right->_Isnil) {
+        _Fixnode = _Pnode->_Left;
+    } else {
+        _Pnode   = _Where._Ptr;
+        _Fixnode = _Pnode->_Right;
+    }
+
+    if (_Pnode == _Erasednode) {
+        _Fixnodeparent = _Erasednode->_Parent;
+        if (!_Fixnode->_Isnil) {
+            _Fixnode->_Parent = _Fixnodeparent;
+        }
+
+        if (_Myhead->_Parent == _Erasednode) {
+            _Myhead->_Parent = _Fixnode;
+        } else if (_Fixnodeparent->_Left == _Erasednode) {
+            _Fixnodeparent->_Left = _Fixnode;
+        } else {
+            _Fixnodeparent->_Right = _Fixnode;
+        }
+
+        if (_Myhead->_Left == _Erasednode) {
+            _Myhead->_Left = _Fixnode->_Isnil ? _Fixnodeparent
+                                              : _Min(_Fixnode);
+        }
+
+        if (_Myhead->_Right == _Erasednode) {
+            _Myhead->_Right = _Fixnode->_Isnil ? _Fixnodeparent
+                                               : _Max(_Fixnode);
+        }
+    } else {
+        _Erasednode->_Left->_Parent = _Pnode;
+        _Pnode->_Left               = _Erasednode->_Left;
+
+        if (_Pnode == _Erasednode->_Right) {
+            _Fixnodeparent = _Pnode;
+        } else {
+            _Fixnodeparent = _Pnode->_Parent;
+            if (!_Fixnode->_Isnil) {
+                _Fixnode->_Parent = _Fixnodeparent;
+            }
+
+            _Fixnodeparent->_Left        = _Fixnode;
+            _Pnode->_Right               = _Erasednode->_Right;
+            _Erasednode->_Right->_Parent = _Pnode;
+        }
+
+        if (_Myhead->_Parent == _Erasednode) {
+            _Myhead->_Parent = _Pnode;
+        } else if (_Erasednode->_Parent->_Left == _Erasednode) {
+            _Erasednode->_Parent->_Left = _Pnode;
+        } else {
+            _Erasednode->_Parent->_Right = _Pnode;
+        }
+
+        _Pnode->_Parent = _Erasednode->_Parent;
+        std::swap(_Pnode->_Color, _Erasednode->_Color);
+    }
+
+    if (_Erasednode->_Color == _Black) {
+        for (; _Fixnode != _Myhead->_Parent && _Fixnode->_Color == _Black; _Fixnodeparent = _Fixnode->_Parent) {
+            if (_Fixnode == _Fixnodeparent->_Left) {
+                _Pnode = _Fixnodeparent->_Right;
+                if (_Pnode->_Color == _Red) {
+                    _Pnode->_Color         = _Black;
+                    _Fixnodeparent->_Color = _Red;
+                    _Lrotate(_Fixnodeparent);
+                    _Pnode = _Fixnodeparent->_Right;
+                }
+
+                if (_Pnode->_Isnil) {
+                    _Fixnode = _Fixnodeparent;
+                } else if (_Pnode->_Left->_Color == _Black
+                           && _Pnode->_Right->_Color == _Black) {
+                    _Pnode->_Color = _Red;
+                    _Fixnode       = _Fixnodeparent;
+                } else {
+                    if (_Pnode->_Right->_Color == _Black) {
+                        _Pnode->_Left->_Color = _Black;
+                        _Pnode->_Color        = _Red;
+                        _Rrotate(_Pnode);
+                        _Pnode = _Fixnodeparent->_Right;
+                    }
+
+                    _Pnode->_Color         = _Fixnodeparent->_Color;
+                    _Fixnodeparent->_Color = _Black;
+                    _Pnode->_Right->_Color = _Black;
+                    _Lrotate(_Fixnodeparent);
+                    break;
+                }
+            } else {
+                _Pnode = _Fixnodeparent->_Left;
+                if (_Pnode->_Color == _Red) {
+                    _Pnode->_Color         = _Black;
+                    _Fixnodeparent->_Color = _Red;
+                    _Rrotate(_Fixnodeparent);
+                    _Pnode = _Fixnodeparent->_Left;
+                }
+
+                if (_Pnode->_Isnil) {
+                    _Fixnode = _Fixnodeparent;
+                } else if (_Pnode->_Right->_Color == _Black
+                           && _Pnode->_Left->_Color == _Black) {
+                    _Pnode->_Color = _Red;
+                    _Fixnode       = _Fixnodeparent;
+                } else {
+                    if (_Pnode->_Left->_Color == _Black) {
+                        _Pnode->_Right->_Color = _Black;
+                        _Pnode->_Color         = _Red;
+                        _Lrotate(_Pnode);
+                        _Pnode = _Fixnodeparent->_Left;
+                    }
+
+                    _Pnode->_Color         = _Fixnodeparent->_Color;
+                    _Fixnodeparent->_Color = _Black;
+                    _Pnode->_Left->_Color  = _Black;
+                    _Rrotate(_Fixnodeparent);
+                    break;
+                }
+            }
+        }
+
+        _Fixnode->_Color = _Black;
+    }
+
+    if (0 < _Mysize) {
+        --_Mysize;
+    }
+
+    return _Erasednode;
+}
+
+template <>
+template <>
+// OFFSET: 0x00764130
+// FUNCTION: fn_08087
+inline auto std::_Tree<std::_Tmap_traits<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+template <>
+template <>
+// OFFSET: 0x00689690
+// FUNCTION: fn_05587
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > >::_Erase_head<std::allocator<std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> >& _Al) noexcept {
+  this->_Orphan_all();
+  _Erase_tree(_Al, _Myhead->_Parent);
+  std::allocator<std::_Tree_node<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *>,void *> >::value_type::_Freenode0(_Al, _Myhead);
+}
+
+template <>
+template <>
+// OFFSET: 0x0068DB00
+// FUNCTION: fn_05657
+inline auto std::_Tree<std::_Tmap_traits<int,int,std::less<int>,std::allocator<std::pair<int const ,int> >,0> >::_Copy_nodes<std::_Tree<std::_Tmap_traits<int,int,std::less<int>,std::allocator<std::pair<int const ,int> >,0> >::_Copy_tag>(_Nodeptr _Rootnode, _Nodeptr _Wherenode, _Copy_tag _Movefl) -> _Nodeptr {
+  const auto _Scary = _Get_scary();
+  _Nodeptr _Newroot = _Scary->_Myhead;
+
+  if (!_Rootnode->_Isnil) {
+    std::bool_constant<std::is_same_v<key_type, value_type>> _Is_set;
+    _Nodeptr _Pnode = _Copy_or_move(_Rootnode->_Myval, _Movefl, _Is_set);
+    _Pnode->_Parent = _Wherenode;
+    _Pnode->_Color = _Rootnode->_Color;
+    if (_Newroot->_Isnil) {
+      _Newroot = _Pnode;
+    }
+
+    try {
+      _Pnode->_Left = _Copy_nodes(_Rootnode->_Left, _Pnode, _Movefl);
+      _Pnode->_Right = _Copy_nodes(_Rootnode->_Right, _Pnode, _Movefl);
+    } catch (...) {
+      _Scary->_Erase_tree_and_orphan(_Getal(), _Newroot);
+      throw;
+    }
+  }
+
+  return _Newroot;
+}
+
+template <>
+template <>
+// OFFSET: 0x0069B980
+// FUNCTION: fn_05804
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0068DC10
+// FUNCTION: fn_05658
+template <>
+template <>
+inline auto std::_Tree<std::_Tset_traits<unsigned int,std::less<unsigned int>,std::allocator<unsigned int>,0> >::_Copy_nodes<std::_Tree<std::_Tset_traits<unsigned int,std::less<unsigned int>,std::allocator<unsigned int>,0> >::_Copy_tag>(_Nodeptr _Rootnode, _Nodeptr _Wherenode, std::_Tree<std::_Tset_traits<unsigned int,std::less<unsigned int>,std::allocator<unsigned int>,0> >::_Copy_tag _Movefl) -> _Nodeptr {
+  const auto _Scary = _Get_scary();
+  _Nodeptr _Newroot = _Scary->_Myhead;
+
+  if (!_Rootnode->_Isnil) {
+    std::bool_constant<std::is_same_v<key_type, value_type>> _Is_set;
+    _Nodeptr _Pnode = _Copy_or_move(_Rootnode->_Myval, _Movefl, _Is_set);
+    _Pnode->_Parent = _Wherenode;
+    _Pnode->_Color = _Rootnode->_Color;
+    if (_Newroot->_Isnil) {
+      _Newroot = _Pnode;
+    }
+
+    _TRY_BEGIN
+    _Pnode->_Left = _Copy_nodes(_Rootnode->_Left, _Pnode, _Movefl);
+    _Pnode->_Right = _Copy_nodes(_Rootnode->_Right, _Pnode, _Movefl);
+    _CATCH_ALL
+    _Scary->_Erase_tree_and_orphan(_Getal(), _Newroot);
+    _RERAISE;
+    _CATCH_END
+  }
+
+  return _Newroot;
+}
+
+// OFFSET: 0x0068DA70
+// FUNCTION: fn_05655
+template <>
+template <>
+constexpr std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >::pair(std::piecewise_construct_t, std::tuple<unsigned int const &> _Val1, std::tuple<> _Val2)
+    : pair(_Val1, _Val2, std::index_sequence_for<unsigned int const &>{}, std::index_sequence_for<>{}) {}

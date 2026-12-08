@@ -267,6 +267,9 @@ struct MapStateData {
 };
 
 struct MapStateEntry {
+  MapStateEntry() {
+  }
+
   /* 0000 */ int index;
   /* 0004 */ MapStateData data;
 };

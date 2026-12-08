@@ -72,3 +72,14 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,CooldownStat
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x00CA5BB0
+// FUNCTION: fn_20953
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CooldownState> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownState>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownState>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownState>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

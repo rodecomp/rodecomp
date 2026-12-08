@@ -101,3 +101,16 @@ inline void std::deque<std::pair<unsigned int,unsigned int>,std::allocator<std::
   _Map() = _Newmap;
   _Mapsize() += _Count;
 }
+
+template <>
+// OFFSET: 0x0065D0A0
+// FUNCTION: fn_05160
+inline void std::deque<std::pair<unsigned int,unsigned int>,std::allocator<std::pair<unsigned int,unsigned int> > >::pop_front() noexcept {
+  size_type _Block = _Getblock(_Myoff());
+  _Alty_traits::destroy(_Getal(), std::_Unfancy(_Map()[_Block] + _Myoff() % _Block_size));
+  if (--_Mysize() == 0) {
+    _Myoff() = 0;
+  } else {
+    ++_Myoff();
+  }
+}

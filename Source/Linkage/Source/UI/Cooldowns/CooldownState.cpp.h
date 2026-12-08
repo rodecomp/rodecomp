@@ -78,3 +78,43 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,CooldownEdge
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x0090E510
+// FUNCTION: fn_12460
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<unsigned int,CooldownEdge,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,CooldownEdge> >,0> >::_Copy_nodes<std::_Tree<std::_Tmap_traits<unsigned int,CooldownEdge,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,CooldownEdge> >,0> >::_Copy_tag>(_Nodeptr _Rootnode, _Nodeptr _Wherenode, std::_Tree<std::_Tmap_traits<unsigned int,CooldownEdge,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,CooldownEdge> >,0> >::_Copy_tag _Movefl) -> _Nodeptr {
+  const auto _Scary = _Get_scary();
+  _Nodeptr _Newroot = _Scary->_Myhead;
+
+  if (!_Rootnode->_Isnil) {
+    std::bool_constant<std::is_same_v<key_type, value_type>> _Is_set;
+    _Nodeptr _Pnode = _Copy_or_move(_Rootnode->_Myval, _Movefl, _Is_set);
+    _Pnode->_Parent = _Wherenode;
+    _Pnode->_Color = _Rootnode->_Color;
+    if (_Newroot->_Isnil) {
+      _Newroot = _Pnode;
+    }
+
+    _TRY_BEGIN
+    _Pnode->_Left = _Copy_nodes(_Rootnode->_Left, _Pnode, _Movefl);
+    _Pnode->_Right = _Copy_nodes(_Rootnode->_Right, _Pnode, _Movefl);
+    _CATCH_ALL
+    _Scary->_Erase_tree_and_orphan(_Getal(), _Newroot);
+    _RERAISE;
+    _CATCH_END
+  }
+
+  return _Newroot;
+}
+
+// OFFSET: 0x0090F520
+// FUNCTION: fn_12474
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CooldownEdge> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownEdge>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownEdge>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownEdge>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

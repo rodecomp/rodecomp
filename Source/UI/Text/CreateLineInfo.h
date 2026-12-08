@@ -62,8 +62,8 @@ struct LineTextSegment {
 };
 
 struct LineFontState {
-  /* 0000 */ int fontHeight;
-  /* 0004 */ std::uint32_t color;
+  /* 0000 */ int fontHeight = 0;
+  /* 0004 */ std::uint32_t color = 0;
 };
 
 struct LineWindows {

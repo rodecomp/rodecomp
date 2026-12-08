@@ -91,3 +91,68 @@ template <>
 constexpr std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::~vector() noexcept {
   _Tidy();
 }
+
+// OFFSET: 0x00B01C40
+// FUNCTION: fn_18380
+template <>
+inline void std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,MessageIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >::_Forced_rehash(size_type _Buckets) {
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,MessageIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,MessageIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+      }
+
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
+      }
+
+      if (!_Traitsobj(_Inserted_key, std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,MessageIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
+}

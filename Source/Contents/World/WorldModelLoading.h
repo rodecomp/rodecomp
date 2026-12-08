@@ -9,8 +9,8 @@
 struct WorldModelRecord;
 
 struct DeferredWorldModel {
-  /* 0000 */ float distance;
-  /* 0004 */ const WorldModelRecord* placement;
+  /* 0000 */ float distance = 0.0f;
+  /* 0004 */ const WorldModelRecord* placement = nullptr;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

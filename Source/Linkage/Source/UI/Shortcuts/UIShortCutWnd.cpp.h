@@ -1,4 +1,9 @@
 #pragma once
+#include <map>
+struct SubChatWndInfo;
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> >,0> >::erase<std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> >,0> >::iterator, 0>(iterator _Where) noexcept -> iterator;
 
 #include <string>
 #include <xutility>
@@ -197,4 +202,54 @@ constexpr void std::vector<SkillInfoEntry,std::allocator<SkillInfoEntry> >::_Ass
     _Destroy(_Newlast, _Mylast);
     _Mylast = _Newlast;
   }
+}
+
+template <>
+// OFFSET: 0x00914B30
+// FUNCTION: fn_12546
+inline auto std::map<int,UIWindow *,std::less<int>,std::allocator<std::pair<int const ,UIWindow *> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+// OFFSET: 0x00913590
+// FUNCTION: fn_12533
+inline std::list<CooldownState,std::allocator<CooldownState> >::~list() noexcept {
+  this->_Tidy();
+}
+
+template <>
+template <>
+// OFFSET: 0x0090F180
+// FUNCTION: fn_12467
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > >::_Erase_head<std::allocator<std::_Tree_node<std::pair<int const ,UIWindow *>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,UIWindow *>,void *> >& _Al) noexcept {
+  this->_Orphan_all();
+  _Erase_tree(_Al, _Myhead->_Parent);
+  std::allocator<std::_Tree_node<std::pair<int const ,UIWindow *>,void *> >::value_type::_Freenode0(_Al, _Myhead);
+}
+
+template <>
+// OFFSET: 0x00910090
+// FUNCTION: fn_12497
+inline std::map<int,UIWindow *,std::less<int>,std::allocator<std::pair<int const ,UIWindow *> > >::map(const map& _Right) : _Mybase(_Right, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {}
+
+template <>
+// OFFSET: 0x009101F0
+// FUNCTION: fn_12499
+inline std::map<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> > >::map(const map& _Right) : _Mybase(_Right, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {}
+
+template <>
+// OFFSET: 0x00914D30
+// FUNCTION: fn_12548
+inline auto std::map<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
+template <>
+template <>
+// OFFSET: 0x0090FDD0
+// FUNCTION: fn_12491
+inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> >,0> >::erase<std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::allocator<std::pair<int const ,SubChatWndInfo> >,0> >::iterator, 0>(iterator _Where) noexcept -> iterator {
+  const auto _Scary = _Get_scary();
+  return iterator(_Erase_unchecked(_Where._Unwrapped()), _Scary);
 }

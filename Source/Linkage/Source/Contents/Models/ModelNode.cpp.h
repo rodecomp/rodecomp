@@ -1,4 +1,9 @@
 #pragma once
+#include <map>
+struct ModelTextureTransform;
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,ModelTextureTransform,std::less<int>,std::allocator<std::pair<int const ,ModelTextureTransform> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 
 #include <map>
 #include "Contents/Models/ModelNode.h"
@@ -203,4 +208,56 @@ template <>
 // FUNCTION: fn_17540
 constexpr void std::vector<ModelFaceState,std::allocator<ModelFaceState> >::resize(const size_type _Newsize) {
   _Resize(_Newsize, std::_Value_init_tag{});
+}
+
+template <>
+template <>
+// OFFSET: 0x00AB5540
+// FUNCTION: fn_17457
+inline auto std::_Tree<std::_Tmap_traits<int,ModelTextureTransform,std::less<int>,std::allocator<std::pair<int const ,ModelTextureTransform> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,ModelTextureTransform,std::less<int>,std::allocator<std::pair<int const ,ModelTextureTransform> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x00AB5310
+// FUNCTION: fn_17454
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,ModelTextureChannels,std::less<int>,std::allocator<std::pair<int const ,ModelTextureChannels> >,0> >::_Copy_nodes<std::_Tree<std::_Tmap_traits<int,ModelTextureChannels,std::less<int>,std::allocator<std::pair<int const ,ModelTextureChannels> >,0> >::_Copy_tag>(_Nodeptr _Rootnode, _Nodeptr _Wherenode, std::_Tree<std::_Tmap_traits<int,ModelTextureChannels,std::less<int>,std::allocator<std::pair<int const ,ModelTextureChannels> >,0> >::_Copy_tag _Movefl) -> _Nodeptr {
+  const auto _Scary = _Get_scary();
+  _Nodeptr _Newroot = _Scary->_Myhead;
+
+  if (!_Rootnode->_Isnil) {
+    std::bool_constant<std::is_same_v<key_type, value_type>> _Is_set;
+    _Nodeptr _Pnode = _Copy_or_move(_Rootnode->_Myval, _Movefl, _Is_set);
+    _Pnode->_Parent = _Wherenode;
+    _Pnode->_Color = _Rootnode->_Color;
+    if (_Newroot->_Isnil) {
+      _Newroot = _Pnode;
+    }
+
+    _TRY_BEGIN
+    _Pnode->_Left = _Copy_nodes(_Rootnode->_Left, _Pnode, _Movefl);
+    _Pnode->_Right = _Copy_nodes(_Rootnode->_Right, _Pnode, _Movefl);
+    _CATCH_ALL
+    _Scary->_Erase_tree_and_orphan(_Getal(), _Newroot);
+    _RERAISE;
+    _CATCH_END
+  }
+
+  return _Newroot;
 }

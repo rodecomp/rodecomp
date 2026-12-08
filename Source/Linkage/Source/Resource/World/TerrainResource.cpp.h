@@ -40,3 +40,9 @@ constexpr void std::vector<C3dAttr::Cell,std::allocator<C3dAttr::Cell> >::_Resiz
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
 
+template <>
+// OFFSET: 0x00748B20
+// FUNCTION: fn_07835
+constexpr std::vector<C3dAttr::Cell,std::allocator<C3dAttr::Cell> >::~vector() noexcept {
+  _Tidy();
+}

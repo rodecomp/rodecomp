@@ -383,3 +383,11 @@ template <>
 constexpr auto std::vector<CActRes *,std::allocator<CActRes *> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
   return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
 }
+
+template <>
+// OFFSET: 0x00DA7A10
+// FUNCTION: fn_22559
+inline std::_Tree<std::_Tmap_traits<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > >,0> >::~_Tree() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Erase_head(_Getal());
+}

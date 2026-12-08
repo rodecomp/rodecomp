@@ -1,4 +1,8 @@
 #pragma once
+#include <map>
+struct TipBoxEntry;
+template <>
+inline TipBoxEntry& std::map<int, TipBoxEntry>::operator[](const int& _Keyval);
 
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Client/Input/InputCharset.h"
@@ -187,4 +191,11 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
     _Destroy(_Newlast, _Mylast);
     _Mylast = _Newlast;
   }
+}
+
+template <>
+// OFFSET: 0x007AC3F0
+// FUNCTION: fn_09120
+inline TipBoxEntry& std::map<int, TipBoxEntry>::operator[](const int& _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
 }

@@ -3458,6 +3458,29 @@ struct ParameterNameLess {
 };
 }
 
+template <>
+// OFFSET: 0x00DC22F0
+// FUNCTION: fn_22751
+constexpr auto std::lower_bound<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator, const char*, ParameterNameLess>(std::vector<std::pair<std::string, std::vector<std::string>>>::iterator _First, const std::vector<std::pair<std::string, std::vector<std::string>>>::iterator _Last, const char* const& _Val, ParameterNameLess _Pred) -> std::vector<std::pair<std::string, std::vector<std::string>>>::iterator {
+  std::_Adl_verify_range(_First, _Last);
+  auto _UFirst = std::_Get_unwrapped(_First);
+  std::_Iter_diff_t<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator> _Count = std::distance(_UFirst, std::_Get_unwrapped(_Last));
+
+  while (0 < _Count) {
+    const std::_Iter_diff_t<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator> _Count2 = _Count / 2;
+    const auto _UMid = std::next(_UFirst, _Count2);
+    if (_Pred(*_UMid, _Val)) {
+      _UFirst = std::_Next_iter(_UMid);
+      _Count -= _Count2 + 1;
+    } else {
+      _Count = _Count2;
+    }
+  }
+
+  std::_Seek_wrapped(_First, _UFirst);
+  return _First;
+}
+
 // OFFSET: 0x00DDC9D0
 // FUNCTION: fn_23371
 const std::vector<std::string>* CSession::GetFogParameters(const char* rswName, int* found) {

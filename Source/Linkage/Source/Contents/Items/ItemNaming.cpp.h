@@ -1,4 +1,6 @@
 #pragma once
+#include <map>
+struct ItemCardName;
 
 #include <cstddef>
 #include <map>
@@ -24,7 +26,6 @@ extern template std::string& std::string::operator+=(const char*);
 using BookItemNameTree = std::_Tree<std::_Tmap_traits<int, std::vector<const char*>, std::less<int>, std::allocator<std::pair<const int, std::vector<const char*>>>, false>>;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, std::vector<const char*>>, void*>*>
 BookItemNameTree::_Find_lower_bound<int>(const int&) const;
-template std::_Tree_find_result<std::map<int, ItemCardName>::_Mybase::_Nodeptr> std::map<int, ItemCardName>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) void std::vector<unsigned char>::_Tidy() noexcept;
 
 template <>
@@ -341,3 +342,28 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Inser
 
 template __forceinline unsigned char* std::vector<unsigned char>::_Umove(unsigned char*, unsigned char*, unsigned char*);
 template __declspec(noinline) void std::vector<unsigned char>::_Change_array(unsigned char* const, const std::size_t, const std::size_t);
+
+template <>
+template <>
+// OFFSET: 0x006D41E0
+// FUNCTION: fn_06553
+inline auto std::_Tree<std::_Tmap_traits<int, ItemCardName, std::less<int>, std::allocator<std::pair<const int, ItemCardName>>, false>>::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int, ItemCardName, std::less<int>, std::allocator<std::pair<const int, ItemCardName>>, false>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ItemCardName>, void*>*> std::_Tree<std::_Tmap_traits<int, ItemCardName, std::less<int>, std::allocator<std::pair<const int, ItemCardName>>, false>>::_Find_lower_bound<int>(const int&) const;

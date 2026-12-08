@@ -1,4 +1,14 @@
 #pragma once
+struct MiniPartyInfoEntry;
+#include <xmemory>
+template <>
+constexpr MiniPartyInfoEntry* std::_Uninitialized_move<MiniPartyInfoEntry*,std::allocator<MiniPartyInfoEntry> >(
+  MiniPartyInfoEntry* const _First, MiniPartyInfoEntry* const _Last, MiniPartyInfoEntry* _Dest, std::allocator<MiniPartyInfoEntry>& _Al);
+
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const basic_string& _Right, const size_type _Off) const noexcept;
+
 
 #include <vector>
 struct MiniPartyInfoEntry;
@@ -155,4 +165,27 @@ template <>
 // FUNCTION: fn_07720
 constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::_Destroy(pointer _First, pointer _Last) {
   std::_Destroy_range(_First, _Last, _Getal());
+}
+
+template <>
+// OFFSET: 0x0073FEB0
+// FUNCTION: fn_07723
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const basic_string& _Right, const size_type _Off) const noexcept {
+  return static_cast<size_type>(std::_Traits_find<std::char_traits<char>>(_Mypair._Myval2._Myptr(), _Mypair._Myval2._Mysize, _Off,
+    _Right._Mypair._Myval2._Myptr(), _Right._Mypair._Myval2._Mysize));
+}
+
+template <>
+// OFFSET: 0x00739960
+// FUNCTION: fn_07693
+constexpr MiniPartyInfoEntry* std::_Uninitialized_move<MiniPartyInfoEntry*,std::allocator<MiniPartyInfoEntry> >(
+  MiniPartyInfoEntry* const _First, MiniPartyInfoEntry* const _Last, MiniPartyInfoEntry* _Dest, std::allocator<MiniPartyInfoEntry>& _Al) {
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  std::_Uninitialized_backout_al<std::allocator<MiniPartyInfoEntry>> _Backout{_Dest, _Al};
+  for (; _UFirst != _ULast; ++_UFirst) {
+    _Backout._Emplace_back(std::move(*_UFirst));
+  }
+
+  return _Backout._Release();
 }

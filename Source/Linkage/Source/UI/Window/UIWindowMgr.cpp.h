@@ -1,4 +1,12 @@
 #pragma once
+#include <map>
+class UIWindow;
+struct SnapRectangle;
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,SnapRectangle> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<UIWindow * const,SnapRectangle>,void *> >>(std::allocator<std::_Tree_node<std::pair<UIWindow * const,SnapRectangle>,void *> >& _Al, _Nodeptr _Rootnode) noexcept;
+template <>
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > >,std::_Iterator_base0>::operator++() noexcept;
 
 #include "Contents/Actors/ActorEnums.h"
 #include "Client/Mode/ModeMessage.h"
@@ -1632,4 +1640,402 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,Sn
     }
 
     return _Erasednode;
+}
+
+template <>
+// OFFSET: 0x00AB0E40
+// FUNCTION: fn_17327
+inline auto std::_Tree<std::_Tset_traits<UIWindow *,std::less<UIWindow *>,std::allocator<UIWindow *>,0> >::erase(const key_type& _Keyval) noexcept(noexcept(std::declval<_Tree&>()._Eqrange(_Keyval))) -> size_type {
+  const auto _Where = _Eqrange(_Keyval);
+  const _Unchecked_const_iterator _First(_Where.first, nullptr);
+  const _Unchecked_const_iterator _Last(_Where.second, nullptr);
+  const auto _Num = static_cast<size_type>(std::distance(_First, _Last));
+  _Erase_unchecked(_First, _Last);
+  return _Num;
+}
+
+template <>
+// OFFSET: 0x00AB0F60
+// FUNCTION: fn_17328
+inline auto std::list<UIWindow *,std::allocator<UIWindow *> >::erase(const const_iterator _Where) noexcept -> iterator {
+  const auto _Result = _Where._Ptr->_Next;
+  _Node::_Freenode(_Getal(), _Mypair._Myval2._Unlinknode(_Where._Ptr));
+  return _Make_iter(_Result);
+}
+
+template <>
+// OFFSET: 0x00AB0D00
+// FUNCTION: fn_17324
+inline void std::_Tree<std::_Tmap_traits<UIWindow *,SnapRectangle,std::less<UIWindow *>,std::allocator<std::pair<UIWindow * const,SnapRectangle> >,0> >::clear() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Orphan_ptr(nullptr);
+  auto _Head = _Scary->_Myhead;
+  _Scary->_Erase_tree(_Getal(), _Head->_Parent);
+  _Head->_Parent = _Head;
+  _Head->_Left = _Head;
+  _Head->_Right = _Head;
+  _Scary->_Mysize = 0;
+}
+
+template <>
+// OFFSET: 0x00AB0D80
+// FUNCTION: fn_17325
+inline void std::_Tree<std::_Tset_traits<UIWindow *,std::less<UIWindow *>,std::allocator<UIWindow *>,0> >::clear() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Orphan_ptr(nullptr);
+  auto _Head = _Scary->_Myhead;
+  _Scary->_Erase_tree(_Getal(), _Head->_Parent);
+  _Head->_Parent = _Head;
+  _Head->_Left = _Head;
+  _Head->_Right = _Head;
+  _Scary->_Mysize = 0;
+}
+
+template <>
+// OFFSET: 0x00A871B0
+// FUNCTION: fn_17058
+inline void std::list<UIWindow *,std::allocator<UIWindow *> >::clear() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  _My_data._Orphan_non_end();
+  _Node::_Free_non_head(_Getal(), _My_data._Myhead);
+  _My_data._Myhead->_Next = _My_data._Myhead;
+  _My_data._Myhead->_Prev = _My_data._Myhead;
+  _My_data._Mysize = 0;
+}
+
+template <>
+// OFFSET: 0x00A88FC0
+// FUNCTION: fn_17088
+inline std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow *> >,std::_Iterator_base0> > >::~_Hash_vec() {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00A89FB0
+// FUNCTION: fn_17098
+constexpr std::vector<MacroReporterRecord,std::allocator<MacroReporterRecord> >::~vector() noexcept {
+  _Tidy();
+}
+
+template <>
+// OFFSET: 0x00AAE250
+// FUNCTION: fn_17289
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIFrameWnd *> > >::_Extract(_Unchecked_const_iterator _Where) noexcept -> _Nodeptr {
+    _Nodeptr _Erasednode = _Where._Ptr;
+    ++_Where;
+
+    _Nodeptr _Fixnode;
+    _Nodeptr _Fixnodeparent;
+    _Nodeptr _Pnode = _Erasednode;
+
+    if (_Pnode->_Left->_Isnil) {
+        _Fixnode = _Pnode->_Right;
+    } else if (_Pnode->_Right->_Isnil) {
+        _Fixnode = _Pnode->_Left;
+    } else {
+        _Pnode   = _Where._Ptr;
+        _Fixnode = _Pnode->_Right;
+    }
+
+    if (_Pnode == _Erasednode) {
+        _Fixnodeparent = _Erasednode->_Parent;
+        if (!_Fixnode->_Isnil) {
+            _Fixnode->_Parent = _Fixnodeparent;
+        }
+
+        if (_Myhead->_Parent == _Erasednode) {
+            _Myhead->_Parent = _Fixnode;
+        } else if (_Fixnodeparent->_Left == _Erasednode) {
+            _Fixnodeparent->_Left = _Fixnode;
+        } else {
+            _Fixnodeparent->_Right = _Fixnode;
+        }
+
+        if (_Myhead->_Left == _Erasednode) {
+            _Myhead->_Left = _Fixnode->_Isnil ? _Fixnodeparent
+                                              : _Min(_Fixnode);
+        }
+
+        if (_Myhead->_Right == _Erasednode) {
+            _Myhead->_Right = _Fixnode->_Isnil ? _Fixnodeparent
+                                               : _Max(_Fixnode);
+        }
+    } else {
+        _Erasednode->_Left->_Parent = _Pnode;
+        _Pnode->_Left               = _Erasednode->_Left;
+
+        if (_Pnode == _Erasednode->_Right) {
+            _Fixnodeparent = _Pnode;
+        } else {
+            _Fixnodeparent = _Pnode->_Parent;
+            if (!_Fixnode->_Isnil) {
+                _Fixnode->_Parent = _Fixnodeparent;
+            }
+
+            _Fixnodeparent->_Left        = _Fixnode;
+            _Pnode->_Right               = _Erasednode->_Right;
+            _Erasednode->_Right->_Parent = _Pnode;
+        }
+
+        if (_Myhead->_Parent == _Erasednode) {
+            _Myhead->_Parent = _Pnode;
+        } else if (_Erasednode->_Parent->_Left == _Erasednode) {
+            _Erasednode->_Parent->_Left = _Pnode;
+        } else {
+            _Erasednode->_Parent->_Right = _Pnode;
+        }
+
+        _Pnode->_Parent = _Erasednode->_Parent;
+        std::swap(_Pnode->_Color, _Erasednode->_Color);
+    }
+
+    if (_Erasednode->_Color == _Black) {
+        for (; _Fixnode != _Myhead->_Parent && _Fixnode->_Color == _Black; _Fixnodeparent = _Fixnode->_Parent) {
+            if (_Fixnode == _Fixnodeparent->_Left) {
+                _Pnode = _Fixnodeparent->_Right;
+                if (_Pnode->_Color == _Red) {
+                    _Pnode->_Color         = _Black;
+                    _Fixnodeparent->_Color = _Red;
+                    _Lrotate(_Fixnodeparent);
+                    _Pnode = _Fixnodeparent->_Right;
+                }
+
+                if (_Pnode->_Isnil) {
+                    _Fixnode = _Fixnodeparent;
+                } else if (_Pnode->_Left->_Color == _Black
+                           && _Pnode->_Right->_Color == _Black) {
+                    _Pnode->_Color = _Red;
+                    _Fixnode       = _Fixnodeparent;
+                } else {
+                    if (_Pnode->_Right->_Color == _Black) {
+                        _Pnode->_Left->_Color = _Black;
+                        _Pnode->_Color        = _Red;
+                        _Rrotate(_Pnode);
+                        _Pnode = _Fixnodeparent->_Right;
+                    }
+
+                    _Pnode->_Color         = _Fixnodeparent->_Color;
+                    _Fixnodeparent->_Color = _Black;
+                    _Pnode->_Right->_Color = _Black;
+                    _Lrotate(_Fixnodeparent);
+                    break;
+                }
+            } else {
+                _Pnode = _Fixnodeparent->_Left;
+                if (_Pnode->_Color == _Red) {
+                    _Pnode->_Color         = _Black;
+                    _Fixnodeparent->_Color = _Red;
+                    _Rrotate(_Fixnodeparent);
+                    _Pnode = _Fixnodeparent->_Left;
+                }
+
+                if (_Pnode->_Isnil) {
+                    _Fixnode = _Fixnodeparent;
+                } else if (_Pnode->_Right->_Color == _Black
+                           && _Pnode->_Left->_Color == _Black) {
+                    _Pnode->_Color = _Red;
+                    _Fixnode       = _Fixnodeparent;
+                } else {
+                    if (_Pnode->_Left->_Color == _Black) {
+                        _Pnode->_Right->_Color = _Black;
+                        _Pnode->_Color         = _Red;
+                        _Lrotate(_Pnode);
+                        _Pnode = _Fixnodeparent->_Left;
+                    }
+
+                    _Pnode->_Color         = _Fixnodeparent->_Color;
+                    _Fixnodeparent->_Color = _Black;
+                    _Pnode->_Left->_Color  = _Black;
+                    _Rrotate(_Fixnodeparent);
+                    break;
+                }
+            }
+        }
+
+        _Fixnode->_Color = _Black;
+    }
+
+    if (0 < _Mysize) {
+        --_Mysize;
+    }
+
+    return _Erasednode;
+}
+
+template <>
+template <>
+// OFFSET: 0x00A87AB0
+// FUNCTION: fn_17072
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,SnapRectangle> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<UIWindow * const,SnapRectangle>,void *> >>(std::allocator<std::_Tree_node<std::pair<UIWindow * const,SnapRectangle>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<UIWindow * const,SnapRectangle>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x00A8A850
+// FUNCTION: fn_17103
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > >,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIWindow *> > >::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
+
+template <>
+template <>
+// OFFSET: 0x00A87870
+// FUNCTION: fn_17067
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIFrameWnd *> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,UIFrameWnd *>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,UIFrameWnd *>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,UIFrameWnd *>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x00AAF840
+// FUNCTION: fn_17298
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,UIFrameWnd *> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == _Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
+}
+
+template <>
+// OFFSET: 0x00AAFC60
+// FUNCTION: fn_17300
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,SavedWindowRectangle *> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == _Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
 }

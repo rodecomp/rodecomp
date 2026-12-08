@@ -112,3 +112,10 @@ inline auto std::_Tree<std::_Tmap_traits<float,std::list<unsigned int,std::alloc
 
   return _Result;
 }
+
+template <>
+// OFFSET: 0x00ACC590
+// FUNCTION: fn_17749
+inline void std::list<unsigned int,std::allocator<unsigned int> >::push_back(const value_type& _Val) {
+  _Emplace(_Mypair._Myval2._Myhead, _Val);
+}

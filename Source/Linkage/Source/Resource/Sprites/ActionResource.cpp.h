@@ -246,3 +246,21 @@ template <>
 constexpr auto std::vector<ActionFrame,std::allocator<ActionFrame> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
   return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
 }
+
+template <>
+// OFFSET: 0x00745320
+// FUNCTION: fn_07759
+constexpr void std::_Destroy_range<std::allocator<ActionFrame> >(std::_Alloc_ptr_t<std::allocator<ActionFrame> > _First, const std::_Alloc_ptr_t<std::allocator<ActionFrame> > _Last, std::allocator<ActionFrame>& _Al) noexcept {
+  for (; _First != _Last; ++_First) {
+    std::allocator_traits<std::allocator<ActionFrame> >::destroy(_Al, std::_Unfancy(_First));
+  }
+}
+
+template <>
+// OFFSET: 0x00746430
+// FUNCTION: fn_07772
+constexpr std::vector<ActionAnimation>::~vector() noexcept {
+  this->_Tidy();
+}
+
+template __declspec(noinline) std::vector<ActionAnimation>::~vector() noexcept;

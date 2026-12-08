@@ -1,4 +1,14 @@
 #pragma once
+#include <list>
+struct UITreeNode;
+template <>
+template <>
+inline auto std::list<UITreeNode *,std::allocator<UITreeNode *> >::_Emplace<UITreeNode * const &>(const _Nodeptr _Where, UITreeNode * const & _Val0) -> _Nodeptr;
+
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >* std::_Move_unchecked<std::basic_string<char,std::char_traits<char>,std::allocator<char> >*,std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>(std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _First, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Last, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Dest);
+
 
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/WindowId.h"
@@ -371,4 +381,39 @@ constexpr std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *> >::v
   }
 
   _Proxy._Release();
+}
+
+template <>
+// OFFSET: 0x008A2350
+// FUNCTION: fn_11640
+constexpr void std::vector<bool>::push_back(const bool& _Val) {
+  insert(end(), _Val);
+}
+
+template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
+
+template <>
+// OFFSET: 0x0086BCB0
+// FUNCTION: fn_11013
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >* std::_Move_unchecked<std::basic_string<char,std::char_traits<char>,std::allocator<char> >*,std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>(std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _First, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Last, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Dest) {
+  for (; _First != _Last; ++_Dest, (void) ++_First) {
+    *_Dest = std::move(*_First);
+  }
+
+  return _Dest;
+}
+
+template <>
+template <>
+// OFFSET: 0x0086B0C0
+// FUNCTION: fn_11002
+inline auto std::list<UITreeNode *,std::allocator<UITreeNode *> >::_Emplace<UITreeNode * const &>(const _Nodeptr _Where, UITreeNode * const & _Val0) -> _Nodeptr {
+  size_type& _Mysize = _Mypair._Myval2._Mysize;
+  if (_Mysize == max_size()) {
+    std::_Xlength_error("list too long");
+  }
+
+  std::_List_node_emplace_op2<_Alnode> _Op{_Getal(), std::forward<UITreeNode * const &>(_Val0)};
+  ++_Mysize;
+  return _Op._Transfer_before(_Where);
 }

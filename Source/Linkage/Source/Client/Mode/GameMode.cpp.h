@@ -599,3 +599,50 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
 
     return _Erasednode;
 }
+
+template <>
+// OFFSET: 0x00CEF280
+// FUNCTION: fn_21390
+constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *>>::allocate(const size_t _Count) {
+  return static_cast<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+template <>
+// OFFSET: 0x00CCD120
+// FUNCTION: fn_21209
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MiniMapTooltip> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,MiniMapTooltip>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x00CEF3A0
+// FUNCTION: fn_21393
+constexpr void std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const ,int> > > > >::deallocate(value_type* const _Ptr, const std::size_t _Count) {
+  std::_Deallocate<std::_New_alignof<value_type>>(_Ptr, sizeof(value_type) * _Count);
+}
+
+template <>
+template <>
+// OFFSET: 0x00CCD270
+// FUNCTION: fn_21212
+inline auto std::_Hash<std::_Uset_traits<unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<unsigned int>,false> >::emplace<unsigned int const &>(unsigned int const & _V0) -> std::pair<iterator, bool> {
+  const auto& _Keyval = _V0;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_List._Make_iter(_Target._Duplicate), false};
+  }
+
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<unsigned int const &>(_V0));
+  if (_Check_rehash_required_1()) {
+    _Rehash_for_1();
+    _Target = _Find_last(std::_Uset_traits<unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<unsigned int>,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+  }
+
+  return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
+}

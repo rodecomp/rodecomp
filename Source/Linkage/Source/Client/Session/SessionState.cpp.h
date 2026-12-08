@@ -123,3 +123,38 @@ template <>
 constexpr void std::vector<std::map<int,long,std::less<int>,std::allocator<std::pair<int const ,long> > >,std::allocator<std::map<int,long,std::less<int>,std::allocator<std::pair<int const ,long> > > > >::resize(const size_type _Newsize) {
   _Resize(_Newsize, std::_Value_init_tag{});
 }
+
+template <>
+// OFFSET: 0x00E49DE0
+// FUNCTION: fn_24246
+inline auto std::_Tree<std::_Tset_traits<unsigned int,std::less<unsigned int>,std::allocator<unsigned int>,0> >::erase(const key_type& _Keyval) noexcept(noexcept(std::declval<_Tree&>()._Eqrange(_Keyval))) -> size_type {
+  const auto _Where = _Eqrange(_Keyval);
+  const _Unchecked_const_iterator _First(_Where.first, nullptr);
+  const _Unchecked_const_iterator _Last(_Where.second, nullptr);
+  const auto _Num = static_cast<size_type>(std::distance(_First, _Last));
+  _Erase_unchecked(_First, _Last);
+  return _Num;
+}
+
+template <>
+template <>
+// OFFSET: 0x00E27C60
+// FUNCTION: fn_23944
+inline auto std::_Tree<std::_Tmap_traits<int,long,std::less<int>,std::allocator<std::pair<int const ,long> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,long,std::less<int>,std::allocator<std::pair<int const ,long> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}

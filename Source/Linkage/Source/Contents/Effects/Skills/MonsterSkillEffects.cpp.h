@@ -330,3 +330,87 @@ template <>
 inline std::string std::format<const char*>(const std::_Fmt_string<const char*> _Fmt, const char*&& _Arg0) {
   return std::vformat(_Fmt._Str, std::make_format_args(_Arg0));
 }
+
+template <>
+template <>
+// OFFSET: 0x00718420
+// FUNCTION: fn_07293
+inline auto std::list<CEZ2STRParticle *,std::allocator<CEZ2STRParticle *> >::_Emplace<CEZ2STRParticle * const &>(const _Nodeptr _Where, CEZ2STRParticle * const & _Val) -> _Nodeptr {
+  size_type& _Mysize = _Mypair._Myval2._Mysize;
+  if (_Mysize == max_size()) {
+    std::_Xlength_error("list too long");
+  }
+
+  std::_List_node_emplace_op2<_Alnode> _Op{_Getal(), std::forward<CEZ2STRParticle * const &>(_Val)};
+  ++_Mysize;
+  return _Op._Transfer_before(_Where);
+}
+
+// OFFSET: 0x007165F0
+// FUNCTION: fn_07273
+template <>
+inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<__int64 const ,CFromTheAbyssEffect::AbyssParticle> > >::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  ++_Mysize;
+  const auto _Head = _Myhead;
+  _Newnode->_Parent = _Loc._Parent;
+  if (_Loc._Parent == _Head) {
+    _Head->_Left = _Newnode;
+    _Head->_Parent = _Newnode;
+    _Head->_Right = _Newnode;
+    _Newnode->_Color = _Black;
+    return _Newnode;
+  }
+
+  if (_Loc._Child == std::_Tree_child::_Right) {
+    _Loc._Parent->_Right = _Newnode;
+    if (_Loc._Parent == _Head->_Right) {
+      _Head->_Right = _Newnode;
+    }
+  } else {
+    _Loc._Parent->_Left = _Newnode;
+    if (_Loc._Parent == _Head->_Left) {
+      _Head->_Left = _Newnode;
+    }
+  }
+
+  for (_Nodeptr _Pnode = _Newnode; _Pnode->_Parent->_Color == _Red;) {
+    if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Right;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Right) {
+          _Pnode = _Pnode->_Parent;
+          _Lrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Rrotate(_Pnode->_Parent->_Parent);
+      }
+    } else {
+      const auto _Parent_sibling = _Pnode->_Parent->_Parent->_Left;
+      if (_Parent_sibling->_Color == _Red) {
+        _Pnode->_Parent->_Color = _Black;
+        _Parent_sibling->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Pnode = _Pnode->_Parent->_Parent;
+      } else {
+        if (_Pnode == _Pnode->_Parent->_Left) {
+          _Pnode = _Pnode->_Parent;
+          _Rrotate(_Pnode);
+        }
+
+        _Pnode->_Parent->_Color = _Black;
+        _Pnode->_Parent->_Parent->_Color = _Red;
+        _Lrotate(_Pnode->_Parent->_Parent);
+      }
+    }
+  }
+
+  _Head->_Parent->_Color = _Black;
+  return _Newnode;
+}

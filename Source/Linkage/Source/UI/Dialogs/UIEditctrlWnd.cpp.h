@@ -88,3 +88,11 @@ constexpr void std::vector<MiniMapMark,std::allocator<MiniMapMark> >::_Resize_re
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+template <>
+template <>
+// OFFSET: 0x0099AF80
+// FUNCTION: fn_13547
+inline auto std::map<int,UIBitmapButton *,std::less<int>,std::allocator<std::pair<int const ,UIBitmapButton *> > >::insert<std::pair<int,UIBitmapButton *>, 0>(std::pair<int,UIBitmapButton *>&& _Val) -> std::pair<iterator, bool> {
+  return this->emplace(std::forward<std::pair<int,UIBitmapButton *>>(_Val));
+}

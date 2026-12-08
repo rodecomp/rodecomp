@@ -51,3 +51,29 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
     std::allocator<std::_Tree_node<std::pair<unsigned int const ,CActorNameCard>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+template <>
+// OFFSET: 0x005C1B70
+// FUNCTION: fn_03521
+inline void std::deque<CActorNameCardHolder::Request,std::allocator<CActorNameCardHolder::Request> >::_Tidy() noexcept {
+  _Orphan_all();
+
+  _Alpty _Almap(_Getal());
+  while (!empty()) {
+    pop_back();
+  }
+
+  for (size_type _Block = _Mapsize(); 0 < _Block;) {
+    if (_Map()[--_Block]) {
+      _Getal().deallocate(_Map()[_Block], _Block_size);
+      std::_Destroy_in_place(_Map()[_Block]);
+    }
+  }
+
+  if (_Map() != _Mapptr()) {
+    _Almap.deallocate(_Map(), _Mapsize());
+  }
+
+  _Mapsize() = 0;
+  _Map() = _Mapptr();
+}

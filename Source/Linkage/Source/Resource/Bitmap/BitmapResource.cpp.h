@@ -1,4 +1,9 @@
 #pragma once
+#include <string>
+template <>
+template <>
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Construct<const unsigned char*>(const unsigned char* _First, const unsigned char* const _Last, std::input_iterator_tag);
+
 
 #include <string>
 
@@ -60,4 +65,17 @@ constexpr auto std::vector<std::pair<unsigned short,unsigned int *>,std::allocat
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00749E50
+// FUNCTION: fn_07859
+constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Construct<const unsigned char*>(const unsigned char* _First, const unsigned char* const _Last, std::input_iterator_tag) {
+  std::_Tidy_deallocate_guard<basic_string> _Guard{this};
+  for (; _First != _Last; ++_First) {
+    push_back(*_First);
+  }
+
+  _Guard._Target = nullptr;
 }

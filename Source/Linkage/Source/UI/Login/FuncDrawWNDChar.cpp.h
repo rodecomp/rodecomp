@@ -1,4 +1,9 @@
 #pragma once
+#include <map>
+class CSprRes;
+class CActRes;
+template <>
+inline std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*>>::operator[](const int& _Keyval);
 
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Client/Session/Session.h"
@@ -21,7 +26,12 @@
 #include "UI/Window/UIWindow.h"
 
 template __declspec(noinline) std::string::~basic_string() noexcept;
-template __declspec(noinline) std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*>>::operator[](const int&);
+template <>
+// OFFSET: 0x007E3CE0
+// FUNCTION: fn_09725
+inline __declspec(noinline) std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*>>::operator[](const int& _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
 template __forceinline std::pair<std::_Tree_node<std::pair<const int, std::pair<CSprRes*, CActRes*>>, void*>*, bool>
 std::map<int, std::pair<CSprRes*, CActRes*>>::_Try_emplace<const int&>(const int&);
 template __forceinline std::_Tree<std::_Tmap_traits<int, std::pair<CSprRes*, CActRes*>, std::less<int>, std::allocator<std::pair<const int, std::pair<CSprRes*, CActRes*>>>, false>>::~_Tree() noexcept;
@@ -41,4 +51,27 @@ template <>
 // FUNCTION: fn_09735
 constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,int>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,int>,void *> >::allocate(const size_t _Count) {
   return static_cast<std::_Tree_node<std::pair<int const ,int>,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x007E3DD0
+// FUNCTION: fn_09726
+inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > > >& std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > > >::operator--() noexcept {
+  _Mybase::operator--();
+  return *this;
+}
+
+template <>
+template <>
+// OFFSET: 0x007E37B0
+// FUNCTION: fn_09723
+inline auto std::list<int,std::allocator<int> >::_Emplace<int const &>(const _Nodeptr _Where, int const & _Val) -> _Nodeptr {
+  size_type& _Mysize = _Mypair._Myval2._Mysize;
+  if (_Mysize == max_size()) {
+    std::_Xlength_error("list too long");
+  }
+
+  std::_List_node_emplace_op2<_Alnode> _Op{_Getal(), std::forward<int const &>(_Val)};
+  ++_Mysize;
+  return _Op._Transfer_before(_Where);
 }

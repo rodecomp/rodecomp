@@ -1,4 +1,20 @@
 #pragma once
+#include <string>
+#include <xmemory>
+template <>
+template <>
+constexpr void std::_Default_allocator_traits<std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>::construct<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >&, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* const _Ptr, std::basic_string<char,std::char_traits<char>,std::allocator<char> >&& _Args);
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >* std::_Uninitialized_move<std::basic_string<char,std::char_traits<char>,std::allocator<char> >*,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>(std::basic_string<char,std::char_traits<char>,std::allocator<char> >* const _First, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* const _Last, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Dest, std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >& _Al);
+
+#include <string>
+template <>
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(const size_type _Count, const char _Ch);
+class UIItemTagButton;
+#include <xmemory>
+template <>
+constexpr void std::allocator<UIItemTagButton *>::deallocate(UIItemTagButton ** const _Ptr, const size_t _Count);
+
 
 #include <string>
 #include <vector>
@@ -360,3 +376,60 @@ template __declspec(noinline) unsigned int* std::allocator<unsigned int>::alloca
 template __forceinline std::string* std::allocator<std::string>::allocate(const std::size_t);
 template __forceinline void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
 template __forceinline void std::vector<std::string>::_Destroy(std::string*, std::string*);
+
+template <>
+// OFFSET: 0x0086A950
+// FUNCTION: fn_10988
+constexpr __declspec(allocator) std::_List_node<UIWindow *,void *>* std::allocator<std::_List_node<UIWindow *,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_List_node<UIWindow *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+}
+
+template <>
+// OFFSET: 0x0086AA10
+// FUNCTION: fn_10990
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(const size_type _Count, const char _Ch) {
+  if (_Count <= _Mypair._Myval2._Myres) {
+    char* const _Old_ptr = _Mypair._Myval2._Myptr();
+    _Mypair._Myval2._Mysize = _Count;
+    std::char_traits<char>::assign(_Old_ptr, _Count, _Ch);
+    std::char_traits<char>::assign(_Old_ptr[_Count], char());
+    return *this;
+  }
+
+  return _Reallocate_for(
+    _Count,
+    [](char* const _New_ptr, const size_type _Count, const char _Ch) {
+      std::char_traits<char>::assign(_New_ptr, _Count, _Ch);
+      std::char_traits<char>::assign(_New_ptr[_Count], char());
+    },
+    _Ch);
+}
+
+template <>
+// OFFSET: 0x0086ABA0
+// FUNCTION: fn_10992
+constexpr void std::allocator<UIItemTagButton *>::deallocate(UIItemTagButton ** const _Ptr, const size_t _Count) {
+  std::_Deallocate<std::_New_alignof<UIItemTagButton *>>(_Ptr, sizeof(UIItemTagButton *) * _Count);
+}
+
+template <>
+template <>
+// OFFSET: 0x00513320
+// FUNCTION: fn_00939
+constexpr void std::_Default_allocator_traits<std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>::construct<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >&, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* const _Ptr, std::basic_string<char,std::char_traits<char>,std::allocator<char> >&& _Args) {
+  ::new (std::_Voidify_iter(_Ptr)) std::basic_string<char,std::char_traits<char>,std::allocator<char> >(std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(_Args));
+}
+
+template <>
+// OFFSET: 0x00512C30
+// FUNCTION: fn_00933
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >* std::_Uninitialized_move<std::basic_string<char,std::char_traits<char>,std::allocator<char> >*,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>(std::basic_string<char,std::char_traits<char>,std::allocator<char> >* const _First, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* const _Last, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Dest, std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >& _Al) {
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  std::_Uninitialized_backout_al<std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >> _Backout{_Dest, _Al};
+  for (; _UFirst != _ULast; ++_UFirst) {
+    _Backout._Emplace_back(std::move(*_UFirst));
+  }
+
+  return _Backout._Release();
+}
