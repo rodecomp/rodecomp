@@ -13,6 +13,14 @@ namespace ProbabilityTable {
 
 class CItemData {
 public:
+  // OFFSET: 0x00A4D930
+  // FUNCTION: fn_48628
+  ~CItemData() = default;
+  CItemData() = default;
+  CItemData(const CItemData&) = default;
+  CItemData(CItemData&&) = default;
+  CItemData& operator=(const CItemData&) = default;
+  CItemData& operator=(CItemData&&) = default;
   /* 0000 */ std::uint32_t color = 0xFFFFFFFF;
   /* 0004 */ std::string name;
   /* 0020 */ double probability = 0.0;
