@@ -2054,14 +2054,19 @@ void UIItemCollection_ComparisonWnd::OnLBtnUp(int, int) {
 // OFFSET: 0x008F3C60
 // FUNCTION: fn_12285
 void UIMenuWnd::OnLBtnUp(int x, int y) {
-  const int index = this->ItemAt(x, y);
-  this->m_selected = index;
+  this->m_selected = this->ItemAt(x, y);
+  const int index = this->m_selected;
   if (index == -1 || this->IsSeparator(index)) {
     return;
   }
 
   const int count = static_cast<int>(this->m_items.size());
-  const int last = count == 0 ? 0 : std::min(count - 1, index);
+  int last = index;
+  if (count == 0) {
+    last = 0;
+  } else if (last >= count) {
+    last = count - 1;
+  }
   int separators = 0;
   for (int i = 0; i < last; ++i) {
     if (this->IsSeparator(i)) {
