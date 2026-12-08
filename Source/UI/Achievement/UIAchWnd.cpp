@@ -1075,6 +1075,10 @@ UIAchTracingWnd::UIAchTracingWnd() : UIFrameWnd(0) {
   this->info = nullptr;
 }
 
+// OFFSET: 0x007BA3A0
+// FUNCTION: fn_48523
+UIAchTracingWnd::~UIAchTracingWnd() = default;
+
 // OFFSET: 0x007BA460
 // FUNCTION: fn_09267
 bool UIAchTracingWnd::IsTransmitMouseInput() {
@@ -1559,6 +1563,14 @@ UIAchScrollBar::UIAchScrollBar() : UIScrollBar() {
   this->thickness = 11;
 }
 
+// OFFSET: 0x007B2C40
+// FUNCTION: fn_48520
+UIAchScrollBar::~UIAchScrollBar() = default;
+
+// OFFSET: 0x007B2D00
+// FUNCTION: fn_48521
+UIAchTV::~UIAchTV() = default;
+
 // OFFSET: 0x007B1FB0
 // FUNCTION: fn_09183
 UIAchSummaryWnd::UIAchSummaryWnd() : UIWindow(0), visibleCount(7) {
@@ -1584,6 +1596,10 @@ UIAchViewWnd::UIAchViewWnd() : UIWindow(0), achievementId(-1), info(nullptr) {
     this->rewards[index] = nullptr;
   }
 }
+
+// OFFSET: 0x007B2E30
+// FUNCTION: fn_48522
+UIAchViewWnd::~UIAchViewWnd() = default;
 
 // OFFSET: 0x007B24F0
 // FUNCTION: fn_09187

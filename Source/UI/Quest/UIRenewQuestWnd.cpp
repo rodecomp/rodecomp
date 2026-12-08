@@ -481,6 +481,10 @@ UIRecommededQuestScrollWnd::UIRecommededQuestScrollWnd(int width, int height)
   this->OnCreate(width, height);
 }
 
+// OFFSET: 0x007FAFF0
+// FUNCTION: fn_48532
+UIRecommededQuestScrollWnd::~UIRecommededQuestScrollWnd() = default;
+
 // OFFSET: 0x007FB0C0
 // FUNCTION: fn_09951
 void Nullsub255() {}

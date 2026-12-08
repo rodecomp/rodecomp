@@ -73,6 +73,7 @@ public:
 class UIRecommededQuestScrollWnd : public UIScrollWnd {
 public:
   __declspec(noinline) UIRecommededQuestScrollWnd(int width, int height);
+  ~UIRecommededQuestScrollWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnWheel(int delta) override;

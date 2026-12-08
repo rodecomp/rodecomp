@@ -114,6 +114,18 @@ inline void UIRefining_BtnRefining::InitializeBitmaps() {
   this->Resize(this->BitmapWidth(), this->BitmapHeight());
 }
 
+// OFFSET: 0x007F4E80
+// FUNCTION: fn_48530
+UIRefining_BtnReturn::~UIRefining_BtnReturn() = default;
+
+// OFFSET: 0x007F4E30
+// FUNCTION: fn_48529
+UIRefining_BtnRefining::~UIRefining_BtnRefining() = default;
+
+// OFFSET: 0x007F4DE0
+// FUNCTION: fn_48528
+UIRefining_BtnAgain::~UIRefining_BtnAgain() = default;
+
 // OFFSET: 0x007F5E30
 // FUNCTION: fn_09907
 void UIRefiningWnd::OnCreate(int width, int height) {

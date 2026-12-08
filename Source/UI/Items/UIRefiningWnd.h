@@ -41,6 +41,7 @@ static_assert(sizeof(RefiningMaterial) == 9);
 class UIRefining_BtnAgain : public UIBitmapButton {
 public:
   UIRefining_BtnAgain();
+  ~UIRefining_BtnAgain() override;
   void Paint() override;
   void Enable(unsigned char value) override;
   void SetSuccess(unsigned char value);
@@ -54,6 +55,7 @@ public:
 class UIRefining_BtnRefining : public UIBitmapButton {
 public:
   UIRefining_BtnRefining();
+  ~UIRefining_BtnRefining() override;
   void InitializeBitmaps();
   void Paint() override;
   void Enable(unsigned char value) override;
@@ -64,6 +66,7 @@ public:
 class UIRefining_BtnReturn : public UIBitmapButton {
 public:
   UIRefining_BtnReturn();
+  ~UIRefining_BtnReturn() override;
   void Paint() override;
   void SetHighlighted(unsigned char value);
   void UpdateBitmaps();

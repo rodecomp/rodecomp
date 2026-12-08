@@ -10,6 +10,7 @@ class UIBitmapButton;
 class UIMacroBlackListCheckWnd : public UIFrameWnd {
 public:
   UIMacroBlackListCheckWnd();
+  ~UIMacroBlackListCheckWnd() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
   void Paint() override;

@@ -116,6 +116,18 @@ void UIGradeEnchantWnd::DragAndDrop(int x, int y, std::intptr_t value) {
   g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
 }
 
+// OFFSET: 0x007E6E00
+// FUNCTION: fn_48526
+UIGradeEnchant_BtnStart::~UIGradeEnchant_BtnStart() = default;
+
+// OFFSET: 0x007E6DB0
+// FUNCTION: fn_48525
+UIGradeEnchant_BtnEnhancedUp::~UIGradeEnchant_BtnEnhancedUp() = default;
+
+// OFFSET: 0x007E6D60
+// FUNCTION: fn_48524
+UIGradeEnchant_BtnEnhancedDown::~UIGradeEnchant_BtnEnhancedDown() = default;
+
 // OFFSET: 0x007E7560
 // FUNCTION: fn_09750
 void UIGradeEnchantWnd::ResetItem() {

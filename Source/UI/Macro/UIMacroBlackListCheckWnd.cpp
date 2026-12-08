@@ -44,6 +44,10 @@ UIMacroBlackListCheckWnd::UIMacroBlackListCheckWnd()
   std::memset(this->charSizes, 0, sizeof(this->charSizes) + sizeof(this->charFlags) + sizeof(this->charColors));
 }
 
+// OFFSET: 0x007EB170
+// FUNCTION: fn_48527
+UIMacroBlackListCheckWnd::~UIMacroBlackListCheckWnd() = default;
+
 // OFFSET: 0x007EB230
 // FUNCTION: fn_09794
 void UIMacroBlackListCheckWnd::OnCreate(int width, int height) {

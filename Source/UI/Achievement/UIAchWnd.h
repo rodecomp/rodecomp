@@ -24,6 +24,7 @@ class UITextButton;
 class UIAchScrollBar : public UIScrollBar {
 public:
   UIAchScrollBar();
+  ~UIAchScrollBar() override;
 
   void Paint() override;
 };
@@ -154,6 +155,7 @@ public:
   // FUNCTION: fn_46516
   UIAchTV() : selectionDisabled(0), textColor(0), outlineColor(0), underline(0) {
   }
+  ~UIAchTV() override;
 
   /* 00EC */ unsigned char selectionDisabled;
   /* 00F0 */ std::uint32_t textColor;
@@ -187,6 +189,7 @@ public:
 class UIAchViewWnd : public UIWindow {
 public:
   UIAchViewWnd();
+  ~UIAchViewWnd() override;
 
   /* 007C */ UIBitmapButton* receiveButton;
   /* 0080 */ UIAchTV* description;
@@ -299,6 +302,7 @@ public:
   /* 00C4 */ UITextButton* openButtons[3];
 
   UIAchTracingWnd();
+  ~UIAchTracingWnd() override;
   bool IsTransmitMouseInput() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;

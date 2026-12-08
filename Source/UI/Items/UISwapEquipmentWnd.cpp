@@ -49,6 +49,10 @@ UISwapEquipmentWnd::UISwapEquipmentWnd()
   this->geometry.state = 0;
 }
 
+// OFFSET: 0x0082F600
+// FUNCTION: fn_48531
+UISwapEquipmentWnd::~UISwapEquipmentWnd() = default;
+
 // OFFSET: 0x0082F990
 // FUNCTION: fn_10390
 void UISwapEquipmentWnd::DragAndDrop(int x, int y, std::intptr_t value) {
