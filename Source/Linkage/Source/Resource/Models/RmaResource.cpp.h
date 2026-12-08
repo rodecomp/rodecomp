@@ -62,3 +62,14 @@ template <>
 constexpr void std::vector<int,std::allocator<int> >::resize(const size_type _Newsize) {
   _Resize(_Newsize, std::_Value_init_tag{});
 }
+
+#include "Resource/Models/RmaResource.h"
+#include "Client/Application/ErrorDialog.h"
+#include "File/File.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "Utility/Text/Tokenizer.h"
+#include "Resource/ResourceMgr.h"
+#include <cstdlib>
+#include <strstream>
+#include <cstring>
+

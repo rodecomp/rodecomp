@@ -457,3 +457,212 @@ constexpr void std::_Sort_unchecked<std::pair<std::basic_string<char,std::char_t
     }
   }
 }
+
+#include "Client/Session/Session.h"
+#include "Client/Session/MemorialDungeonState.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Effects/Core/EffectTypes.h"
+#include "Client/Mode/GameModeEnums.h"
+#include "Client/Mode/ModeMessage.h"
+#include "Contents/Actors/ActorEnums.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "Contents/CombatTypes.h"
+#include "Contents/Actors/Resources/BodyResources.h"
+#include "Client/Mode/CGameMode.h"
+#include "Contents/Actors/RenderObject.h"
+#include "Contents/Effects/Core/EffectActor.h"
+#include "Contents/Actors/Resources/EquipmentResourceMgr.h"
+#include "Contents/Guild/GuildInfo.h"
+#include "Contents/Guild/GuildMgr.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Jobs/JobId.h"
+#include "Contents/Skills/SkillId.h"
+#include "Contents/World/World.h"
+#include "Contents/Actors/GameActor.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/Effects/Core/RagEffect.h"
+#include "Contents/Skills/ClientSkills.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "Contents/Messenger/ClientMessenger.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+#include "File/File.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/NoticeEnums.h"
+#include "Network/Packets/PacketId.h"
+#include "Network/TextEncoding.h"
+#include "Contents/Sound/SoundMgr.h"
+#include "Contents/Jobs/JobInheritance.h"
+#include "UI/Status/UIBasicInfoWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/UIWindow.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Client/Application/ErrorDialog.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Utility/Text/FormatString.h"
+#include "Utility/Cipher/XorBytes.h"
+#include "Script/LuaScript.h"
+#include "Contents/Map/MapPropertyMgr.h"
+#include "Contents/Tables/ForbiddenWords.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Skills/SkillInfo.h"
+#include "Client/Application/ApplicationWindow.h"
+#include "Contents/CashEmotion/CashEmotionMgr.h"
+#include "Contents/Jobs/JobInheritance.h"
+#include "Contents/Jobs/JobNames.h"
+#include "Contents/Tables/SimpleStringMgr.h"
+#include "File/CommonObject.h"
+#include "Contents/World/WorldViewData.h"
+#include "UI/Navigation/UIRoMapWnd.h"
+#include "Contents/Achievement/AchievementMgr.h"
+#include "Contents/Events/CheckAttendanceMgr.h"
+#include "Contents/Items/BarterMarketItemMgr.h"
+#include "Contents/Items/ChangeMaterialMgr.h"
+#include "Contents/Items/ItemInfoMgr.h"
+#include "Contents/RuneSystem/RuneSystem.h"
+#include "Contents/Map/MapInfoMgr.h"
+#include "Contents/Pet/PetEvolutionMgr.h"
+#include "Contents/Map/PrivateAirplaneMgr.h"
+#include "Contents/Events/SpecialPopupMgr.h"
+#include "Resource/MSGSTRINGID.h"
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <initializer_list>
+#include <mbstring.h>
+#include <list>
+#include <string>
+#include <vector>
+#include <windows.h>
+#include <timeapi.h>
+#include "Utility/Math/AffineMatrix.h"
+#include "Utility/Cipher/CryptName.h"
+#include "Utility/Cipher/Obfuscate.h"
+#include "Contents/Messenger/MessengerWindows.h"
+#include "UI/Items/UIEquipWnd.h"
+#include "UI/Items/UIItemStoreWnd.h"
+#include "UI/Shop/UIMerchantItemWnd.h"
+#include "UI/Shop/UIMerchantMirrorItemWnd.h"
+#include "UI/Skill/UINewSkillListWnd.h"
+#include "UI/Status/UIHomunInfoWnd.h"
+#include "UI/Status/UIMerInfoWnd.h"
+
+template <>
+template <>
+// OFFSET: 0x00DBB800
+// FUNCTION: fn_22688
+constexpr auto std::vector<std::pair<char const *,char const *>,std::allocator<std::pair<char const *,char const *> > >::_Emplace_reallocate<std::pair<char const *,char const *> >(const pointer _Whereptr, std::pair<char const *,char const *>&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<std::pair<char const *,char const *>>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00DBB930
+// FUNCTION: fn_22689
+constexpr auto std::vector<std::pair<char const *,int>,std::allocator<std::pair<char const *,int> > >::_Emplace_reallocate<std::pair<char const *,int> >(const pointer _Whereptr, std::pair<char const *,int>&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<std::pair<char const *,int>>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+template <>
+// OFFSET: 0x00DBC270
+// FUNCTION: fn_22697
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,MapPosEntry> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,MapPosEntry>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,MapPosEntry>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,MapPosEntry>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00DBC430
+// FUNCTION: fn_22701
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry>,void *> >>(std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+

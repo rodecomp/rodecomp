@@ -154,3 +154,71 @@ constexpr auto std::vector<UIItemReformWnd_Item *,std::allocator<UIItemReformWnd
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+
+#include "UI/Window/WindowId.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Items/UIItemReformWnd.h"
+#include "UI/Window/UIEnums.h"
+#include "Client/Input/InputCharset.h"
+#include "Client/Input/Mouse.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Session/Session.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Items/ItemReformMgr.h"
+#include "Contents/Items/SelectPackageItemMgr.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketId.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/UIBasicButton.h"
+#include "UI/Shop/ItemDrawing.h"
+#include "UI/Text/CreateLineInfo.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/WindowBorder.h"
+#include "UI/Window/WindowManagerWindows.h"
+#include "Utility/Text/FormatString.h"
+#include "Resource/MSGSTRINGID.h"
+#include <algorithm>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <new>
+#include <string>
+#include <vector>
+
+template <>
+// OFFSET: 0x005FBF00
+// FUNCTION: fn_04094
+constexpr std::vector<UIWindow *,std::allocator<UIWindow *> >::vector(const vector& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alty_traits::select_on_container_copy_construction(_Right._Getal())) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  auto& _My_data = _Mypair._Myval2;
+  const auto& _Right_data = _Right._Mypair._Myval2;
+  const pointer _Rightfirst = _Right_data._Myfirst;
+  const pointer _Rightlast = _Right_data._Mylast;
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _My_data);
+  if (_Rightfirst != _Rightlast) {
+    _Buy_raw(static_cast<size_type>(_Rightlast - _Rightfirst));
+    std::_Tidy_guard<vector> _Guard{this};
+    _My_data._Mylast = _Ucopy(_Rightfirst, _Rightlast, _My_data._Myfirst);
+    _Guard._Target = nullptr;
+  }
+
+  _Proxy._Release();
+}
+
+template <>
+// OFFSET: 0x005FC330
+// FUNCTION: fn_04099
+constexpr std::vector<LineWindows,std::allocator<LineWindows> >::~vector() noexcept {
+  _Tidy();
+}

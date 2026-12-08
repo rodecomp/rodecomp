@@ -47,3 +47,41 @@ template <>
 constexpr __declspec(allocator) std::_List_node<NRecycleObject *,void *>* std::allocator<std::_List_node<NRecycleObject *,void *> >::allocate(const size_t _Count) {
   return static_cast<std::_List_node<NRecycleObject *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
+
+
+template <>
+template <>
+// OFFSET: 0x00575890
+// FUNCTION: fn_02527
+inline auto std::_Hash<stdext::_Hmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,NRecycleObjectPoolInter *,stdext::hash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *> >,0> >::_Find_last<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > const& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, stdext::_Hmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,NRecycleObjectPoolInter *,stdext::hash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *> >,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!stdext::_Hmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,NRecycleObjectPoolInter *,stdext::hash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *> >,0>::_Standard) {
+        if (_Traitsobj(stdext::_Hmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,NRecycleObjectPoolInter *,stdext::hash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *> >,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+template __forceinline bool stdext::hash_compare<std::string, std::less<std::string>>::operator()(const std::string&, const std::string&) const;
+template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
+template __forceinline std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
+template __forceinline int std::string::compare(const std::string&) const noexcept;

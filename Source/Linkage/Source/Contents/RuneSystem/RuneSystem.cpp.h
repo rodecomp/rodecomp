@@ -501,3 +501,70 @@ constexpr void std::vector<int,std::allocator<int> >::_Resize_reallocate<int>(co
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+
+#include "Contents/RuneSystem/RuneSystem.h"
+#include "Client/Application/ApplicationWindow.h"
+#include "Client/Session/Session.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketId.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Script/LuaFileOperations.h"
+#include "Script/LuaScript.h"
+#include "Script/NLuaState.h"
+#include "Utility/Text/FormatString.h"
+#include <lauxlib.h>
+#include <lua.h>
+#include <lualib.h>
+#include <algorithm>
+#include <format>
+#include <new>
+#include <string>
+#include <windows.h>
+
+template <>
+template <>
+// OFFSET: 0x00763BE0
+// FUNCTION: fn_08082
+constexpr auto std::vector<CTagData *,std::allocator<CTagData *> >::_Emplace_reallocate<CTagData *>(const pointer _Whereptr, CTagData *&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<CTagData *>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}

@@ -596,3 +596,231 @@ template <>
 constexpr void std::vector<char const *,std::allocator<char const *> >::push_back(const value_type& _Val) {
   emplace_back(_Val);
 }
+
+
+#include "UI/Acceptance/AcceptanceEnums.h"
+#include "UI/Dialogs/TipBoxImageKind.h"
+#include "Client/Mode/CMode.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Client/Mode/ModeMessage.h"
+#include "Client/Mode/GameModeEnums.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Window/ReplayChunkTag.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/UIResizer.h"
+#include "Contents/Items/ItemType.h"
+#include "Client/Mode/CLoginMode.h"
+#include "Contents/UserData/NormalItemSlots.h"
+#include "Client/Application/ApplicationWindow.h"
+#include "Client/Application/Launcher.h"
+#include "Client/Input/InputCharset.h"
+#include "Contents/Actors/ActorStateFlags.h"
+#include "Contents/Skills/SkillInfo.h"
+#include "Contents/Jobs/JobId.h"
+#include "Contents/CombatTypes.h"
+#include "File/File.h"
+#include "File/ShortcutFilename.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "UI/Exchange/UIExchangeUI.h"
+#include "UI/Items/UISpellListWnd.h"
+#include "Client/Application/Registry.h"
+#include "Client/Session/Session.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/NeoPackageItemMgr.h"
+#include "Contents/Items/SelectPackageItemMgr.h"
+#include "UI/ProbabilityTable/UIProbabilityTable.h"
+#include "UI/Buttons/UIBasicButton.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Tables/ForbiddenWords.h"
+#include "Contents/Messenger/ClientMessenger.h"
+#include "Contents/Jobs/JobInheritance.h"
+#include "UI/Chat/UINewChatWnd.h"
+#include "UI/Rodex/UIRodexComposeWnd.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Guild/GuildInfo.h"
+#include "Contents/Tables/TipBoxTitles.h"
+#include "Contents/Tables/TipOfTheDay.h"
+#include "Contents/Skin/SkinMgr.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Input/Mouse.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/World/World.h"
+#include "Client/Mode/ModeEvents.h"
+#include "Client/Mode/ModeDragState.h"
+#include "Client/Replay/Replay.h"
+#include "Render/DeviceContext/DeviceContext.h"
+#include "Render/Renderer.h"
+#include "Render/Textures/SpriteAtlas.h"
+#include "Render/Textures/SpritePixels.h"
+#include "Render/Textures/Texture.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Bitmap/SkinPalette.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "UI/Text/TextWrapping.h"
+#include "Render/Textures/TextureCache.h"
+#include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
+#include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/UIBitmapButton.h"
+#include "UI/CashShop/UICashShopWnd.h"
+#include "UI/Buttons/UIRadioBtn.h"
+#include "UI/Buttons/UIBmpTextButton.h"
+#include "UI/Buttons/UINoneVisibleButton.h"
+#include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/UISpriteButton.h"
+#include "UI/Chat/UIChatRoomMakeWnd.h"
+#include "UI/Chat/UIWhisperWnd.h"
+#include "UI/Edit/UIEditCtrl.h"
+#include "UI/Edit/UIItemTagCtrl.h"
+#include "UI/Dialogs/UIBookWnd.h"
+#include "UI/Navigation/UIChooseWarpWnd.h"
+#include "UI/Dialogs/UIChooseWnd.h"
+#include "UI/Dialogs/UIDisconnectedServerMsgWnd.h"
+#include "UI/Login/UIEmailAddressWnd.h"
+#include "UI/Skill/UIGraffiStrboxWnd.h"
+#include "UI/Dialogs/UILoadingWnd.h"
+#include "UI/Dialogs/UIMenuWnd.h"
+#include "UI/Navigation/UIMinimapZoomWnd.h"
+#include "UI/Dialogs/UINoticeConfirmWnd.h"
+#include "UI/Dialogs/UINpcEditDialogWnd.h"
+#include "UI/Login/UIPasswordWnd.h"
+#include "UI/Dialogs/UINotifyJobLevelUpWnd.h"
+#include "UI/Dialogs/UINotifyLevelUpWnd.h"
+#include "UI/Quest/UINotifyQuestWnd.h"
+#include "UI/Status/UIPetTamingDeceiveWnd.h"
+#include "UI/Dialogs/UIProhibitListWnd.h"
+#include "UI/Dialogs/UIQuitWnd.h"
+#include "UI/Dialogs/UIRestartWnd.h"
+#include "UI/Dialogs/UISayDialogWnd.h"
+#include "UI/Items/UISelectCartWnd.h"
+#include "UI/Dialogs/UITipOfTheDayWnd.h"
+#include "UI/Dialogs/UITipboxWnd.h"
+#include "UI/Dialogs/UIToolTipWnd.h"
+#include "UI/Dialogs/UIWaitWnd.h"
+#include "UI/Items/UICardItemIllustWnd.h"
+#include "UI/Items/UIEquipWnd.h"
+#include "UI/Items/UISwapEquipmentWnd.h"
+#include "UI/Items/UIExchangeWnd.h"
+#include "UI/Items/UIItemCollectionWnd.h"
+#include "UI/Items/UIItemIdentifyWnd.h"
+#include "UI/Text/UITransBalloonText.h"
+#include "UI/Items/UIItemParamChangeDisplayWnd.h"
+#include "UI/Items/UINotifyItemObtainWnd.h"
+#include "UI/Lists/UIChatHisBox.h"
+#include "UI/Lists/UIMemberListBox.h"
+#include "UI/Lists/UIComboBox.h"
+#include "UI/Lists/UIComboBoxWnd.h"
+#include "UI/Lists/UIListBoxID.h"
+#include "UI/Lists/UIScrollBar.h"
+#include "UI/Lists/UIListBox.h"
+#include "UI/Party/UIPartySettingWnd.h"
+#include "UI/Shop/ItemDrawing.h"
+#include "UI/Shop/PriceColor.h"
+#include "UI/Shop/UInCash_CallWnd.h"
+#include "UI/Skill/UISkillDescribeWnd.h"
+#include "UI/Skill/UISkillNameChangeWnd.h"
+#include "UI/Status/UIStatusWnd.h"
+#include "UI/Text/ColoredText.h"
+#include "UI/Text/PixelTextWrapping.h"
+#include "UI/Text/TextWrapping.h"
+#include "UI/Text/UIStaticText.h"
+#include "UI/Text/UITagTextViewer.h"
+#include "UI/Text/UITextViewer.h"
+#include "UI/Login/UIChangeNameWnd.h"
+#include "UI/Window/InputFocus.h"
+#include "UI/Monster/UIMonsterDisplayWnd.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/WindowBorder.h"
+#include "UI/Layout/SnapMgr.h"
+#include "UI/Login/FuncDrawWNDChar.h"
+#include "UI/Lists/UITabControl.h"
+#include "UI/Window/WindowManagerWindows.h"
+#include "Utility/Text/FormatString.h"
+#include "Utility/Text/TextTokens.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Network/TextEncoding.h"
+#include "Render/Text/FontCache.h"
+#include "Render/Text/TextContext.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketId.h"
+#include "Network/Packets/NoticeEnums.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Contents/Map/TownInfoMgr.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Navigation/NavigationManager.h"
+#include "UI/Navigation/NavigationLink.h"
+#include "Utility/Text/GroupedInteger.h"
+#include "Utility/Math/Int64Math.h"
+#include "Script/LuaScript.h"
+#include "Utility/Text/StringUtil.h"
+#include "UI/SkillDelayInfo/SkillDelayInfo.h"
+#include "Contents/Skills/ClientSkills.h"
+#include <algorithm>
+#include <random>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+#include <direct.h>
+#include <io.h>
+#include <mbctype.h>
+#include <mbstring.h>
+#include <string>
+#include <vector>
+#include <windows.h>
+#include <timeapi.h>
+#include "UI/Dialogs/UICntWnd.h"
+#include "Resource/MSGSTRINGID.h"
+#include "UI/Edit/ItemDropCountMode.h"
+
+template <>
+template <>
+// OFFSET: 0x008C4F80
+// FUNCTION: fn_11894
+constexpr void std::vector<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,std::allocator<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > >::_Assign_range<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > *>(std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > * _First, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > * _Last, std::forward_iterator_tag) {
+  const auto _Newsize = _Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > *, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >*>::_Trivially_copyable>,
+                    std::_Uses_default_construct<_Alty, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >*, decltype(*_First)>,
+                    std::_Uses_default_destroy<_Alty, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >*>>) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+    }
+
+    _Mylast = std::_Refancy<pointer>(std::_Copy_memmove(_First, _Last, std::_Unfancy(_Myfirst)));
+    return;
+  }
+  auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Newsize > _Oldsize) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+      _Oldsize = 0;
+    }
+
+    std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
+    std::_Copy_unchecked(_First, _Mid, _Myfirst);
+    _Mylast = _Ucopy(_Mid, _Last, _Mylast);
+  } else {
+    const pointer _Newlast = _Myfirst + _Newsize;
+    std::_Copy_unchecked(_First, _Last, _Myfirst);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+}

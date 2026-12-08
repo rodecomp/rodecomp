@@ -55,3 +55,85 @@ extern template std::size_t std::_Traits_find<std::char_traits<char>>(const char
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __declspec(noinline) std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 
+
+#include "UI/Window/WindowId.h"
+#include "Contents/Sprites/SpriteLayerOrder.h"
+#include "UI/Window/UIEnums.h"
+#include "Client/Replay/Replay.h"
+#include "UI/Window/WindowPolicy.h"
+#include "Render/DeviceContext/DeviceContext.h"
+#include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Lists/UIComboBoxDefWnd.h"
+#include "UI/Items/UIItemStoreComboBox.h"
+#include "UI/Lists/UIListBox.h"
+#include "UI/Text/UIStaticText.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Lists/UIComboBoxWnd.h"
+#include <cstdio>
+#include "UI/Text/UITextViewer.h"
+#include "UI/Text/UIString.h"
+#include "UI/Login/UIDescriptRace.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Client/Input/InputCharset.h"
+#include "Client/Session/Session.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/Jobs/JobId.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Sprites/SpriteRidingOffset.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "Render/Renderer.h"
+#include "Render/Textures/SpriteAtlas.h"
+#include "Render/Textures/Texture.h"
+#include "Resource/Sprites/ImfResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "UI/Text/TextWrapping.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "Resource/MSGSTRINGID.h"
+#include <timeapi.h>
+
+template <>
+template <>
+// OFFSET: 0x0086B8F0
+// FUNCTION: fn_11008
+constexpr auto std::vector<std::vector<UIString *,std::allocator<UIString *> >,std::allocator<std::vector<UIString *,std::allocator<UIString *> > > >::_Emplace_reallocate<std::vector<UIString *,std::allocator<UIString *> > >(const pointer _Whereptr, std::vector<UIString *,std::allocator<UIString *> >&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<std::vector<UIString *,std::allocator<UIString *> >>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}

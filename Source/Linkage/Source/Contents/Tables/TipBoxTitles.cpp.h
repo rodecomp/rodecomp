@@ -119,3 +119,72 @@ constexpr void std::vector<TipBoxImage,std::allocator<TipBoxImage> >::_Clear_and
 
   _Buy_raw(_Newcapacity);
 }
+
+
+#include "Contents/Tables/TipBoxTitles.h"
+#include "Client/Input/InputCharset.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "Script/NLuaState.h"
+#include "UI/Dialogs/TipBoxImageKind.h"
+#include "Utility/Cipher/XorBytes.h"
+#include "Utility/Cipher/LocalEncryptedName.h"
+#include "Utility/Cipher/CryptName.h"
+#include "Utility/Cipher/Obfuscate.h"
+#include <lauxlib.h>
+#include <lua.h>
+#include <lualib.h>
+#include <algorithm>
+#include <cctype>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <mbstring.h>
+#include <new>
+#include <windows.h>
+
+template <>
+template <>
+// OFFSET: 0x007AB860
+// FUNCTION: fn_09113
+constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::_Assign_range<std::basic_string<char,std::char_traits<char>,std::allocator<char> > *>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > * _First, std::basic_string<char,std::char_traits<char>,std::allocator<char> > * _Last, std::forward_iterator_tag) {
+  const auto _Newsize = _Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<std::basic_string<char,std::char_traits<char>,std::allocator<char> > *, std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>::_Trivially_copyable>,
+                    std::_Uses_default_construct<_Alty, std::basic_string<char,std::char_traits<char>,std::allocator<char> >*, decltype(*_First)>,
+                    std::_Uses_default_destroy<_Alty, std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>>) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+    }
+
+    _Mylast = std::_Refancy<pointer>(std::_Copy_memmove(_First, _Last, std::_Unfancy(_Myfirst)));
+    return;
+  }
+  auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Newsize > _Oldsize) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+      _Oldsize = 0;
+    }
+
+    std::basic_string<char,std::char_traits<char>,std::allocator<char> > * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
+    std::_Copy_unchecked(_First, _Mid, _Myfirst);
+    _Mylast = _Ucopy(_Mid, _Last, _Mylast);
+  } else {
+    const pointer _Newlast = _Myfirst + _Newsize;
+    std::_Copy_unchecked(_First, _Last, _Myfirst);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+}

@@ -37,3 +37,15 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 
   return *this;
 }
+
+
+template <>
+template <>
+// OFFSET: 0x005BED80
+// FUNCTION: fn_03488
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,CActorNameCard>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,CActorNameCard>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,CActorNameCard>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

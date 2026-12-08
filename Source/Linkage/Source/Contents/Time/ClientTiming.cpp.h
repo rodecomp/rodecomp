@@ -231,3 +231,32 @@ constexpr void std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
     _Myend = nullptr;
   }
 }
+
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "Client/Application/ApplicationWindow.h"
+#include "Client/Session/Session.h"
+#include "Contents/Achievement/AchievementMgr.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Map/MapInfoMgr.h"
+#include "Contents/Navigation/NavigationManager.h"
+#include "File/CommonObject.h"
+#include "File/File.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Script/LuaScript.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Utility/Cipher/XorBytes.h"
+#include "Utility/Text/FormatString.h"
+#include "Utility/Cipher/LocalEncryptedName.h"
+#include "Utility/Cipher/CryptName.h"
+#include "Utility/Cipher/Obfuscate.h"
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <timeapi.h>
+#include <windows.h>
+

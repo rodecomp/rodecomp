@@ -112,3 +112,10 @@ constexpr void std::vector<GroundQuad,std::allocator<GroundQuad> >::_Resize_real
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+#include "Contents/Ground/GroundGeometry.h"
+#include "Render/Textures/Texture.h"
+#include "Render/Textures/TextureCache.h"
+#include "Resource/World/GroundResource.h"
+#include "Utility/Math/AffineMatrix.h"
+

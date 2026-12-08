@@ -282,3 +282,90 @@ constexpr auto std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *>
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+
+#include "Client/Mode/ModeMessage.h"
+#include "UI/Window/WindowId.h"
+#include "Network/TextEncoding.h"
+#include "UI/Window/UIEnums.h"
+#include "Render/Text/FontCache.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Render/DeviceContext/DeviceContext.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Contents/Skin/SkinMgr.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Lists/UIScrollBar.h"
+#include "UI/Lists/UIScrollBarVariants.h"
+#include "UI/Lists/ScrollBarState.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/UIButton.h"
+#include "UI/Window/UIBasicCtrl.h"
+#include "Utility/Text/FormatString.h"
+#include "UI/Lists/UIChatHisBox.h"
+#include "UI/Lists/UIImgMenu.h"
+#include "UI/Lists/UIListBoxEx.h"
+#include "UI/Lists/UITabControl.h"
+#include "UI/Lists/UITreeView.h"
+#include "UI/Buttons/UITVTextButton.h"
+#include "UI/Buttons/UITVBitmapButton.h"
+#include "UI/Window/InputFocus.h"
+#include "UI/Edit/UIEditCtrl.h"
+#include "UI/Edit/UIEditCtrl_Currency.h"
+#include "UI/Text/UITextViewer.h"
+#include "Render/Text/TextContext.h"
+#include "UI/Buttons/UIBitmapButton2.h"
+#include "UI/Buttons/UINaviLinkButton.h"
+#include "UI/Buttons/UIItemTagButton.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Tables/TipOfTheDay.h"
+#include "Contents/Tables/MessageTable.h"
+#include <algorithm>
+#include <cstdio>
+#include <cstring>
+#include "UI/Gauges/UIPcGage.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/ModeDragState.h"
+#include "Client/Session/Session.h"
+#include "Contents/Skills/ClientSkills.h"
+#include "Contents/Skills/SkillInfo.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "Client/Input/InputCharset.h"
+#include "Client/Input/Language.h"
+#include "Contents/Map/MapSkyMgr.h"
+#include <cstdlib>
+#include <windows.h>
+#include <timeapi.h>
+#include "UI/Edit/UIItemTagCtrl.h"
+#include "UI/Rodex/UIRodexComposeWnd.h"
+#include "Resource/MSGSTRINGID.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemLink.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Actors/PlayerNameDictionary.h"
+#include "Contents/Tables/TipBoxTitles.h"
+#include "UI/Navigation/NavigationLink.h"
+#include <mbstring.h>
+
+template <>
+// OFFSET: 0x0086C060
+// FUNCTION: fn_11020
+constexpr std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *> >::vector(const vector& _Right)
+    : _Mypair(std::_One_then_variadic_args_t{}, _Alty_traits::select_on_container_copy_construction(_Right._Getal())) {
+  auto&& _Alproxy = _GET_PROXY_ALLOCATOR(_Alty, _Getal());
+  auto& _My_data = _Mypair._Myval2;
+  const auto& _Right_data = _Right._Mypair._Myval2;
+  const pointer _Rightfirst = _Right_data._Myfirst;
+  const pointer _Rightlast = _Right_data._Mylast;
+  std::_Container_proxy_ptr<_Alty> _Proxy(_Alproxy, _My_data);
+  if (_Rightfirst != _Rightlast) {
+    _Buy_raw(static_cast<size_type>(_Rightlast - _Rightfirst));
+    std::_Tidy_guard<vector> _Guard{this};
+    _My_data._Mylast = _Ucopy(_Rightfirst, _Rightlast, _My_data._Myfirst);
+    _Guard._Target = nullptr;
+  }
+
+  _Proxy._Release();
+}

@@ -183,3 +183,16 @@ template <>
 constexpr std::vector<ActionFrame,std::allocator<ActionFrame> >::~vector() noexcept {
   _Tidy();
 }
+
+#include "Client/Application/ErrorDialog.h"
+#include "File/File.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceByteReader.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "Utility/Math/ScalarConversion.h"
+#include <algorithm>
+#include <cstring>
+

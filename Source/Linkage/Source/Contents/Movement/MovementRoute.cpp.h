@@ -67,3 +67,8 @@ constexpr void std::vector<PathCell,std::allocator<PathCell> >::_Resize_realloca
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+#include "Contents/Movement/MovementRouteInterpolation.h"
+#include "Contents/Movement/TerrainPathSearch.h"
+#include "Utility/Math/AffineMatrix.h"
+

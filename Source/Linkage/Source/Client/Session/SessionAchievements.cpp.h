@@ -110,3 +110,86 @@ constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "Client/Session/Session.h"
+#include "Contents/Achievement/AchievementMgr.h"
+#include "Contents/Jobs/JobInheritance.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Utility/Text/FormatString.h"
+#include "Resource/MSGSTRINGID.h"
+#include <algorithm>
+#include <string>
+#include <vector>
+
+template <>
+template <>
+// OFFSET: 0x00E04170
+// FUNCTION: fn_23713
+constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord6178Entry> >::_Assign_range<SessionRecord6178Entry *>(SessionRecord6178Entry * _First, SessionRecord6178Entry * _Last, std::forward_iterator_tag) {
+  const auto _Newsize = _Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<SessionRecord6178Entry *, SessionRecord6178Entry*>::_Trivially_copyable>,
+                    std::_Uses_default_construct<_Alty, SessionRecord6178Entry*, decltype(*_First)>,
+                    std::_Uses_default_destroy<_Alty, SessionRecord6178Entry*>>) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+    }
+
+    _Mylast = std::_Refancy<pointer>(std::_Copy_memmove(_First, _Last, std::_Unfancy(_Myfirst)));
+    return;
+  }
+  auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Newsize > _Oldsize) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+      _Oldsize = 0;
+    }
+
+    SessionRecord6178Entry * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
+    std::_Copy_unchecked(_First, _Mid, _Myfirst);
+    _Mylast = _Ucopy(_Mid, _Last, _Mylast);
+  } else {
+    const pointer _Newlast = _Myfirst + _Newsize;
+    std::_Copy_unchecked(_First, _Last, _Myfirst);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+}
+
+
+template <>
+template <>
+// OFFSET: 0x00E04C50
+// FUNCTION: fn_23720
+inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0>::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}

@@ -206,3 +206,101 @@ template <>
 constexpr void std::vector<NaviRouteLine,std::allocator<NaviRouteLine> >::push_back(value_type&& _Val) {
   emplace_back(std::move(_Val));
 }
+
+
+#include "Contents/Navigation/NavigationManager.h"
+#include "Client/Mode/GameModeEnums.h"
+#include "Contents/CombatTypes.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Utility/Text/FormatString.h"
+#include "Client/Application/Registry.h"
+#include "Client/Replay/Replay.h"
+#include "Client/Session/Session.h"
+#include "Resource/ResourceMgr.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Render/Textures/Texture.h"
+#include "Render/Textures/TextureCache.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Navigation/UINavigationV4Wnd.h"
+#include "UI/Navigation/UINavigationWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Navigation/UIRoMapWnd.h"
+#include "UI/CashShop/UIPayConfirmWnd.h"
+#include "Client/Application/RegistryKey.h"
+#include <cstdint>
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <timeapi.h>
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Ground/GroundGeometry.h"
+#include "Contents/World/World.h"
+#include "Render/Primitives/RenderQueues.h"
+#include "Render/Renderer.h"
+#include "Render/Primitives/TextureQuad.h"
+#include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/PacketId.h"
+
+template <>
+template <>
+// OFFSET: 0x00B90CF0
+// FUNCTION: fn_19539
+constexpr auto std::vector<NaviLink,std::allocator<NaviLink> >::_Emplace_reallocate<NaviLink>(const pointer _Whereptr, NaviLink&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<NaviLink>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+template <>
+// OFFSET: 0x00B93010
+// FUNCTION: fn_19559
+constexpr auto std::vector<char,std::allocator<char> >::operator=(vector&& _Right) noexcept -> vector& {
+  if (this != std::addressof(_Right)) {
+    _Move_assign(_Right, std::_Choose_pocma<_Alty>{});
+  }
+
+  return *this;
+}

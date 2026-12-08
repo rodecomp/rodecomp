@@ -329,3 +329,58 @@ template <>
 constexpr int std::string::compare(const char* const _Ptr) const noexcept {
   return _Traits_compare<traits_type>(_Mypair._Myval2._Myptr(), _Mypair._Myval2._Mysize, _Ptr, traits_type::length(_Ptr));
 }
+
+
+template <>
+template <>
+// OFFSET: 0x00CCD0B0
+// FUNCTION: fn_21208
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,MiniMapMember> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,MiniMapMember>,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,MiniMapMember>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,MiniMapMember>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00CCCF60
+// FUNCTION: fn_21205
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,std::pair<int,int> > > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::pair<int,int> >,void *> >>(std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::pair<int,int> >,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::pair<int,int> >,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00CCD1B0
+// FUNCTION: fn_21210
+inline auto std::_Hash<std::_Uset_traits<unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<unsigned int>,0> >::_Find_last<unsigned int>(unsigned int const& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Uset_traits<unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<unsigned int>,0>::_Kfn(_Where->_Myval))) {
+      if constexpr (!std::_Uset_traits<unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<unsigned int>,0>::_Standard) {
+        if (_Traitsobj(std::_Uset_traits<unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<unsigned int>,0>::_Kfn(_Where->_Myval), _Keyval)) {
+          return {_Where->_Next, _Nodeptr{}};
+        }
+      }
+
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}

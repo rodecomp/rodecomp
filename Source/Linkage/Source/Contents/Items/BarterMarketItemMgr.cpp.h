@@ -341,3 +341,65 @@ inline auto std::_Tree<std::_Tmap_traits<int,int,std::less<int>,std::allocator<s
 
   return _Result;
 }
+
+
+#include "Contents/Items/BarterMarketItemMgr.h"
+#include "Client/Session/Session.h"
+#include "Contents/Items/ItemInfo.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include <algorithm>
+#include <cstddef>
+#include <cstdlib>
+#include <list>
+#include <map>
+#include <new>
+#include <string>
+#include <utility>
+#include <vector>
+
+template <>
+template <>
+// OFFSET: 0x005D8720
+// FUNCTION: fn_03747
+constexpr void std::vector<BarterChunk16,std::allocator<BarterChunk16> >::_Assign_range<BarterChunk16 *>(BarterChunk16 * _First, BarterChunk16 * _Last, std::forward_iterator_tag) {
+  const auto _Newsize = _Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<BarterChunk16 *, BarterChunk16*>::_Trivially_copyable>,
+                    std::_Uses_default_construct<_Alty, BarterChunk16*, decltype(*_First)>,
+                    std::_Uses_default_destroy<_Alty, BarterChunk16*>>) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+    }
+
+    _Mylast = std::_Refancy<pointer>(std::_Copy_memmove(_First, _Last, std::_Unfancy(_Myfirst)));
+    return;
+  }
+  auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Newsize > _Oldsize) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+      _Oldsize = 0;
+    }
+
+    BarterChunk16 * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
+    std::_Copy_unchecked(_First, _Mid, _Myfirst);
+    _Mylast = _Ucopy(_Mid, _Last, _Mylast);
+  } else {
+    const pointer _Newlast = _Myfirst + _Newsize;
+    std::_Copy_unchecked(_First, _Last, _Myfirst);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+}
