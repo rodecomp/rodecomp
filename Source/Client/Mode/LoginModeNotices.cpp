@@ -130,7 +130,7 @@ void CLoginMode::ReceiveNotifyBan(const unsigned char* data) {
       g_modeMgr.Quit();
       this->OpenAccountRegistration();
     }
-    text[0] = '\0';
+    strcpy(text, "");
     break;
   case BAN_ACCOUNT_BUSY:
     strcpy(text, LookupMessage(MSI_ACCOUNT_BUSY));
