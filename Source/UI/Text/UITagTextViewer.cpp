@@ -281,7 +281,8 @@ void UITagTextViewer::AddText(const std::string& text) {
   int offset = std::max(this->m_topMargin, 0);
   if (this->geometry.height > this->m_topMargin + this->m_cursorY) {
     if (this->m_verticalAlign == 5) {
-      offset = this->geometry.height - this->m_topMargin - this->m_cursorY;
+      const int bottom = this->geometry.height - this->m_topMargin;
+      offset = bottom - this->m_cursorY;
     } else if (this->m_verticalAlign == 4) {
       offset = static_cast<int>(static_cast<unsigned int>(static_cast<float>(this->geometry.height - this->m_cursorY) * g_depthAverageHalf));
     }
