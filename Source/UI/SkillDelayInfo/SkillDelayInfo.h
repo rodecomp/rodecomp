@@ -22,6 +22,14 @@ public:
   CDelayItemData(int levelIndex, const std::map<int, long>& delayTimes) : levelIndex(levelIndex), delayTimes(delayTimes) {
   }
 
+  // OFFSET: 0x00A77660
+  // FUNCTION: fn_48627
+  ~CDelayItemData() = default;
+  CDelayItemData(const CDelayItemData&) = default;
+  CDelayItemData(CDelayItemData&&) = default;
+  CDelayItemData& operator=(const CDelayItemData&) = default;
+  CDelayItemData& operator=(CDelayItemData&&) = default;
+
   /* 0000 */ int levelIndex;
   /* 0004 */ std::map<int, long> delayTimes;
 };
