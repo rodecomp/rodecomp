@@ -1236,8 +1236,8 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     }
 
     const int index = argument1 + this->m_scrollIndex;
-    if (index >= 0) {
-      this->m_scrollIndex = index > maximum ? maximum : index;
+    if (index >= 0 && index <= maximum) {
+      this->m_scrollIndex = index;
     } else if (index > maximum) {
       this->m_scrollIndex = maximum;
     } else {
