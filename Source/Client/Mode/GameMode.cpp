@@ -5624,20 +5624,10 @@ void CGameMode::PlaceWindowAtActor(UIWindow* window, CRenderObject* actor) {
 
   int x = actor->render.screenX + offsetX;
   int y = actor->render.screenY + offsetY;
-  if (x < -3) {
-    x = -3;
-  }
-  const int maximumX = g_renderer->viewport.width - window->geometry.width + 3;
-  if (maximumX < x) {
-    x = maximumX;
-  }
-  if (y < -3) {
-    y = -3;
-  }
-  const int maximumY = g_renderer->viewport.height - window->geometry.height + 3;
-  if (maximumY < y) {
-    y = maximumY;
-  }
+  x = std::max(x, -3);
+  x = std::min(x, g_renderer->viewport.width - window->geometry.width + 3);
+  y = std::max(y, -3);
+  y = std::min(y, g_renderer->viewport.height - window->geometry.height + 3);
   window->Move(x, y);
 }
 
