@@ -809,10 +809,10 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   this->itemList->SetOnSelect([this](SelectPackageItemBox::CUIItemInfo* item, const ITEM_INFO& data) { this->OnSelectItem(item, data); });
   this->itemList->SetBinder([this](SelectPackageItemBox::CUIItemInfo* item, const ITEM_INFO& data) { this->BindItem(item, data); });
   this->itemList->SetImages(
-    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0x2FEB8739E5975BD1ULL),
-    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0x33133B977BCD03CDULL),
-    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0xA12DAB392545D72FULL),
-    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0x6BA1C1132F033B75ULL)
+    OBFUSCATE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0x2FEB8739E5975BD1ULL),
+    OBFUSCATE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0x33133B977BCD03CDULL),
+    OBFUSCATE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0xA12DAB392545D72FULL),
+    OBFUSCATE_TEXT("유저인터페이스\\selectpackage\\item_list.bmp", 0x6BA1C1132F033B75ULL)
   );
   itemList = this->itemList;
   itemList->itemX = 0;
