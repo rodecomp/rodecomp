@@ -1044,7 +1044,12 @@ std::vector<unsigned char> BuildSkillInfoListPacket(std::uint16_t id, const std:
     record.upgradable = skill->upgradable != 0;
     record.range = static_cast<std::int16_t>(skill->range);
     const char* name = skill->name;
-    std::memcpy(record.name, name, (std::min)(sizeof(record.name), std::strlen(name)));
+    const char* end = name;
+    while (*end != 0) {
+      ++end;
+    }
+    std::size_t length = static_cast<std::size_t>(end - name);
+    std::memcpy(record.name, name, (std::min)(sizeof(record.name), length));
     record.name[sizeof(record.name) - 1] = 0;
     ++index;
   }
