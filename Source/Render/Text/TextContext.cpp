@@ -305,33 +305,28 @@ void TextContext::DrawPair(int x, int y, const char* text, int bytes) {
 void TextContext::Draw(int x, int y, const char* text, int bytes) {
   if (g_inlineCharset) {
     const char* current = text;
+    int scanned = 0;
     int left = x;
-    int scanned = 0, remaining = bytes;
+    SIZE size;
+    int remaining = bytes;
 
-    if (bytes <= 0) {
-      return;
-    }
-    do {
+    while (scanned < bytes) {
       scanned += Marker(text + scanned, remaining);
       if (scanned >= bytes) {
         this->DrawPair(left, y, current, scanned);
-        return;
+      } else {
+        if (remaining <= 3) {
+          break;
+        }
+        const int segment = Marker(text + scanned + 3, remaining - 3) + 3;
+        this->DrawPair(left, y, current, segment);
+        this->Measure(current, segment, &size);
+        left += size.cx;
+        scanned += segment;
+        current += segment;
+        remaining -= segment;
       }
-
-      if (remaining <= 3) {
-        return;
-      }
-
-      const int segment = Marker(text + scanned + 3, remaining - 3) + 3;
-      this->DrawPair(left, y, current, segment);
-      SIZE size;
-      this->Measure(current, segment, &size);
-
-      current += segment;
-      scanned += segment;
-      left += size.cx;
-      remaining -= segment;
-    } while (scanned < bytes);
+    }
   } else {
     this->DrawPair(x, y, text, bytes);
   }
