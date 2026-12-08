@@ -176,3 +176,26 @@ inline auto std::_Hash<std::_Umap_traits<int,bool,std::_Uhash_compare<int,std::h
     _Where = _Where->_Prev;
   }
 }
+
+// OFFSET: 0x006C0610
+// FUNCTION: fn_06306
+template <>
+std::list<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>::~list() noexcept {
+  _Tidy();
+}
+
+// OFFSET: 0x006C06C0
+// FUNCTION: fn_06307
+template <>
+std::list<std::pair<const int, std::function<void()>>>::~list() noexcept {
+  _Tidy();
+}
+
+// OFFSET: 0x006C32F0
+// FUNCTION: fn_06336
+template <>
+template <>
+std::function<void()>& std::function<void()>::operator=<void (&)(), 0>(void (&_Func)()) {
+  function(std::forward<void (&)()>(_Func)).swap(*this);
+  return *this;
+}

@@ -322,3 +322,10 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
     std::allocator<std::_Tree_node<std::pair<unsigned int const ,MinimapMarker>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+// OFFSET: 0x005E48A0
+// FUNCTION: fn_03912
+template <>
+constexpr int std::string::compare(const char* const _Ptr) const noexcept {
+  return _Traits_compare<traits_type>(_Mypair._Myval2._Myptr(), _Mypair._Myval2._Mysize, _Ptr, traits_type::length(_Ptr));
+}
