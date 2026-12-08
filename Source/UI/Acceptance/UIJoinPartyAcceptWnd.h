@@ -58,6 +58,7 @@ public:
 class UIBabyAcceptWnd2 : public UIExchangeAcceptWnd {
 public:
   UIBabyAcceptWnd2();
+  ~UIBabyAcceptWnd2() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   std::vector<unsigned char> GetReplayData() override;
 };
@@ -65,6 +66,7 @@ public:
 class UIBabyAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UIBabyAcceptWnd();
+  ~UIBabyAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   std::vector<unsigned char> GetReplayData() override;
 };
@@ -72,12 +74,14 @@ public:
 class UICoupleAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UICoupleAcceptWnd();
+  ~UICoupleAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 };
 
 class UIJoinFriendAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UIJoinFriendAcceptWnd();
+  ~UIJoinFriendAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   std::vector<unsigned char> GetReplayData() override;
 
@@ -88,6 +92,7 @@ public:
 class UIJoinGuildAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UIJoinGuildAcceptWnd();
+  ~UIJoinGuildAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   std::vector<unsigned char> GetReplayData() override;
 };
@@ -95,6 +100,7 @@ public:
 class UIMixAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UIMixAcceptWnd();
+  ~UIMixAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
   /* 00C0 */ unsigned char m_kind;
@@ -103,6 +109,7 @@ public:
 class UIStarPlaceAcceptWnd : public UIExchangeAcceptWnd {
 public:
   UIStarPlaceAcceptWnd();
+  ~UIStarPlaceAcceptWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   std::vector<unsigned char> GetReplayData() override;
 
@@ -112,6 +119,7 @@ public:
 class UIYourItemWnd : public UIExchangeAcceptWnd {
 public:
   UIYourItemWnd();
+  ~UIYourItemWnd() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
   /* 00C0 */ int m_index;

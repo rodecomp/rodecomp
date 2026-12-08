@@ -282,11 +282,19 @@ UIExchangeAcceptWnd::UIExchangeAcceptWnd()
     : UIChooseSellBuyWnd(), saved(nullptr) {
 }
 
+// OFFSET: 0x008CAAE0
+// FUNCTION: fn_11996
+UIExchangeAcceptWnd::~UIExchangeAcceptWnd() = default;
+
 // OFFSET: 0x008C8240
 // FUNCTION: fn_11950
 UIJoinPartyAcceptWnd::UIJoinPartyAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
+
+// OFFSET: 0x008CAFD0
+// FUNCTION: fn_48512
+UIJoinPartyAcceptWnd::~UIJoinPartyAcceptWnd() = default;
 
 // OFFSET: 0x008C6FA0
 // FUNCTION: fn_11926
@@ -7472,11 +7480,19 @@ UIBabyAcceptWnd2::UIBabyAcceptWnd2()
     : UIExchangeAcceptWnd() {
 }
 
+// OFFSET: 0x008CA3F0
+// FUNCTION: fn_48506
+UIBabyAcceptWnd2::~UIBabyAcceptWnd2() = default;
+
 // OFFSET: 0x008C6F10
 // FUNCTION: fn_11925
 UIBabyAcceptWnd::UIBabyAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
+
+// OFFSET: 0x008CA460
+// FUNCTION: fn_48508
+UIBabyAcceptWnd::~UIBabyAcceptWnd() = default;
 
 // OFFSET: 0x008C7630
 // FUNCTION: fn_11935
@@ -7917,17 +7933,29 @@ UICoupleAcceptWnd::UICoupleAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
 
+// OFFSET: 0x008CA910
+// FUNCTION: fn_48509
+UICoupleAcceptWnd::~UICoupleAcceptWnd() = default;
+
 // OFFSET: 0x008C8120
 // FUNCTION: fn_11948
 UIJoinFriendAcceptWnd::UIJoinFriendAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
 
+// OFFSET: 0x008CAEF0
+// FUNCTION: fn_48510
+UIJoinFriendAcceptWnd::~UIJoinFriendAcceptWnd() = default;
+
 // OFFSET: 0x008C81B0
 // FUNCTION: fn_11949
 UIJoinGuildAcceptWnd::UIJoinGuildAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
+
+// OFFSET: 0x008CAF60
+// FUNCTION: fn_48511
+UIJoinGuildAcceptWnd::~UIJoinGuildAcceptWnd() = default;
 
 // OFFSET: 0x008FE310
 // FUNCTION: fn_12352
@@ -8008,17 +8036,29 @@ UIMixAcceptWnd::UIMixAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
 
+// OFFSET: 0x008CB210
+// FUNCTION: fn_48513
+UIMixAcceptWnd::~UIMixAcceptWnd() = default;
+
 // OFFSET: 0x008C9160
 // FUNCTION: fn_11977
 UIStarPlaceAcceptWnd::UIStarPlaceAcceptWnd()
     : UIExchangeAcceptWnd() {
 }
 
+// OFFSET: 0x008CBB00
+// FUNCTION: fn_48514
+UIStarPlaceAcceptWnd::~UIStarPlaceAcceptWnd() = default;
+
 // OFFSET: 0x008C97F0
 // FUNCTION: fn_11985
 UIYourItemWnd::UIYourItemWnd()
     : UIExchangeAcceptWnd() {
 }
+
+// OFFSET: 0x008CBE00
+// FUNCTION: fn_48516
+UIYourItemWnd::~UIYourItemWnd() = default;
 
 // OFFSET: 0x008C8C70
 // FUNCTION: fn_11971

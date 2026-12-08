@@ -34,8 +34,6 @@ struct FramedMessageHeader {
 static_assert(sizeof(FramedMessageHeader) == 6);
 }
 
-UIJoinPartyAcceptWnd::~UIJoinPartyAcceptWnd() = default;
-
 // OFFSET: 0x008FE780
 // FUNCTION: fn_12353
 int UIJoinPartyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {

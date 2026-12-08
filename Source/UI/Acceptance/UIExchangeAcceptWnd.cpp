@@ -53,10 +53,6 @@ namespace {
   }
 }
 
-// OFFSET: 0x008CAAE0
-// FUNCTION: fn_11996
-UIExchangeAcceptWnd::~UIExchangeAcceptWnd() = default;
-
 // OFFSET: 0x008E0380
 // FUNCTION: fn_12172
 void UIExchangeAcceptWnd::OnCreate(int width, int height) {
