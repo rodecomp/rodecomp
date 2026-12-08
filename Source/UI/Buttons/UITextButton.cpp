@@ -1373,32 +1373,24 @@ void UIComboBoxID::Resize(int width, int height) {
 // FUNCTION: fn_11514
 void UIListBoxID::Refresh() {
   const int visible = this->geometry.height / this->lineHeight;
-  const int count = static_cast<int>(this->lines.size());
-  int overflow = count - visible;
-
+  int overflow = static_cast<int>(this->lines.size()) - visible;
   if (overflow < 0) {
     overflow = 0;
   }
-
-  this->verticalOverflow = overflow != 0;
-  if (overflow != 0) {
-    this->verticalBar->maximum = this->bottomMargin + overflow;
+  if (overflow) {
+    this->verticalOverflow = 1;
   } else {
-    this->verticalBar->maximum = 0;
+    this->verticalOverflow = 0;
   }
 
-  auto* bar = this->verticalBar;
-
-  bar->total = count;
-  bar->visible = visible;
-  bar->Invalidate();
-
-  if (bar->position > bar->maximum) {
-    bar->position = bar->maximum;
+  if (this->verticalOverflow) {
+    SetBarRange(this->verticalBar, this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
+  } else {
+    SetBarRange(this->verticalBar, 0, visible, static_cast<int>(this->lines.size()));
   }
-
   this->verticalBar->Invalidate();
 }
+
 
 // OFFSET: 0x00895D80
 // FUNCTION: fn_11511
