@@ -29,27 +29,6 @@ namespace {
     {256, 32}, {256, 64}, {256, 128}, {256, 256}, {256, 512},
     {512, 32}, {512, 64}, {512, 128}, {512, 256}, {512, 512},
   };
-
-  // INLINED
-  unsigned Category(std::int16_t dimension) {
-    if (dimension <= 32) {
-      return 0;
-    }
-
-    if (dimension <= 64) {
-      return 1;
-    }
-
-    if (dimension <= 128) {
-      return 2;
-    }
-
-    if (dimension <= 256) {
-      return 3;
-    }
-
-    return 4;
-  }
 }
 
 // OFFSET: 0x0056F280
@@ -223,7 +202,33 @@ CTexture* SpriteAtlas::Insert(const SpriteRleImage* image, const std::uint32_t* 
     height = (image->height / 256 + 1) * 256.0f;
   }
 
-  const unsigned category = Category(image->width) * 5 + Category(image->height);
+  int sector;
+  int offset;
+  if (image->width <= 32) {
+    sector = 0;
+  } else if (image->width <= 64) {
+    sector = 5;
+  } else if (image->width <= 128) {
+    sector = 10;
+  } else if (image->width <= 256) {
+    sector = 15;
+  } else {
+    sector = 20;
+  }
+
+  if (image->height <= 32) {
+    offset = 0;
+  } else if (image->height <= 64) {
+    offset = 1;
+  } else if (image->height <= 128) {
+    offset = 2;
+  } else if (image->height <= 256) {
+    offset = 3;
+  } else {
+    offset = 4;
+  }
+
+  const int category = sector + offset;
   SpriteAtlasRecord* selected = nullptr;
   bool found = false;
 
@@ -250,22 +255,21 @@ CTexture* SpriteAtlas::Insert(const SpriteRleImage* image, const std::uint32_t* 
   SpriteAtlasRecord& record = *selected;
   record.image = image;
   record.palette = palette;
-  float u1 = static_cast<float>(record.x + image->width) / width;
   if (g_serviceType != ServiceGermany) {
-    record.u1 = u1;
+    record.u1 = static_cast<float>(record.x + image->width) / width;
     record.v1 = static_cast<float>(record.y + image->height) / height;
   } else {
     if (image->width > 64) {
-      u1 -= 0.005f;
+      record.u1 = static_cast<float>(record.x + image->width) / width - 0.005f;
+    } else {
+      record.u1 = static_cast<float>(record.x + image->width) / width;
     }
 
-    float v1 = static_cast<float>(record.y + image->height) / height;
-    record.u1 = u1;
     if (image->height > 64) {
-      v1 -= 0.005f;
+      record.v1 = static_cast<float>(record.y + image->height) / height - 0.005f;
+    } else {
+      record.v1 = static_cast<float>(record.y + image->height) / height;
     }
-
-    record.v1 = v1;
   }
 
   SpriteAtlasPage* page = record.page;
