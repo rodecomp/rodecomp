@@ -763,3 +763,33 @@ inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEqui
   const auto _Newsize = _Oldsize + 1;
   _Forced_rehash(_Desired_grow_bucket_count(_Newsize));
 }
+
+// OFFSET: 0x006A3490
+// FUNCTION: fn_06033
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<unsigned int const, EquipmentProperties::CEquipmentInfo>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+// OFFSET: 0x006A3520
+// FUNCTION: fn_06034
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<unsigned int const, std::list<unsigned int, std::allocator<unsigned int>>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+// OFFSET: 0x006A40C0
+// FUNCTION: fn_06042
+template <>
+std::_Tree<std::_Tmap_traits<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x006A4210
+// FUNCTION: fn_06043
+template <>
+std::_Tree<std::_Tset_traits<unsigned __int64, std::less<unsigned __int64>, std::allocator<unsigned __int64>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

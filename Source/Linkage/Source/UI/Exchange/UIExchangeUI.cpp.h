@@ -48,3 +48,10 @@ template void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SetOnSel
 template void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SetBinder(std::function<void(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&)>);
 template void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SetImages(const std::string&, const std::string&, const std::string&,
                                                                                     const std::string&);
+
+// OFFSET: 0x00A0FCA0
+// FUNCTION: fn_15183
+template <>
+constexpr std::vector<ExchangeUI::CUIItem *, std::allocator<ExchangeUI::CUIItem *>>::~vector() noexcept {
+  this->_Tidy();
+}

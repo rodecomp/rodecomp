@@ -122,3 +122,24 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
     std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
   }
 }
+
+// OFFSET: 0x006C0370
+// FUNCTION: fn_06303
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, std::function<void __cdecl(int, bool, bool, int, int)>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+// OFFSET: 0x006C0400
+// FUNCTION: fn_06304
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, std::function<void __cdecl(void)>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+// OFFSET: 0x006C08A0
+// FUNCTION: fn_06308
+template <>
+constexpr std::vector<GameSettingsOption, std::allocator<GameSettingsOption>>::~vector() noexcept {
+  this->_Tidy();
+}

@@ -32,3 +32,10 @@ template void std::_List_node<SkillDelayInfo::CDelayItemData, void*>::_Free_non_
   std::allocator<std::_List_node<SkillDelayInfo::CDelayItemData, void*>>&, std::_List_node<SkillDelayInfo::CDelayItemData, void*>*) noexcept;
 template __declspec(noinline) std::list<SkillDelayInfo::CDelayItemData>::~list() noexcept;
 template std::vector<std::string>::~vector() noexcept;
+
+// OFFSET: 0x00A715F0
+// FUNCTION: fn_16802
+template <>
+constexpr std::vector<SkillDelayInfo::CUIDelayItem *, std::allocator<SkillDelayInfo::CUIDelayItem *>>::~vector() noexcept {
+  this->_Tidy();
+}

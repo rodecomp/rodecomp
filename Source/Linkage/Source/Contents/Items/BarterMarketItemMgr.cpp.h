@@ -170,3 +170,17 @@ template <>
 constexpr BarterChunk16* std::allocator<BarterChunk16>::allocate(const std::size_t _Count) {
   return static_cast<BarterChunk16*>(std::_Allocate<std::_New_alignof<BarterChunk16>>(std::_Get_size_of_n<sizeof(BarterChunk16)>(_Count)));
 }
+
+// OFFSET: 0x005D74B0
+// FUNCTION: fn_03721
+template <>
+std::list<BarterMarketItem, std::allocator<BarterMarketItem>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x005D94C0
+// FUNCTION: fn_03754
+template <>
+constexpr std::vector<BarterMarketEntry, std::allocator<BarterMarketEntry>>::~vector() noexcept {
+  this->_Tidy();
+}

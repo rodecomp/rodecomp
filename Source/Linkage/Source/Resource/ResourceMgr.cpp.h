@@ -39,3 +39,18 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<ResourceName const 
     std::allocator<std::_Tree_node<std::pair<ResourceName const * const,CRes *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+// OFFSET: 0x00AEDC90
+// FUNCTION: fn_18166
+template <>
+std::_Tree<std::_Tmap_traits<char const *, int, ResourceExtensionLess, std::allocator<std::pair<char const * const, int>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x00AEDF20
+// FUNCTION: fn_18167
+template <>
+constexpr std::vector<CRes *, std::allocator<CRes *>>::~vector() noexcept {
+  this->_Tidy();
+}

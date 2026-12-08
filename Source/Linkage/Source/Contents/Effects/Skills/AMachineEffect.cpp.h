@@ -18,3 +18,11 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,CEZ2STRPa
     std::allocator<std::_Tree_node<std::pair<const int,CEZ2STRParticle *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+// OFFSET: 0x006F6600
+// FUNCTION: fn_06847
+template <>
+std::_Tree<std::_Tmap_traits<int, CEZ2STRParticle *, std::less<int>, std::allocator<std::pair<int const, CEZ2STRParticle *>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

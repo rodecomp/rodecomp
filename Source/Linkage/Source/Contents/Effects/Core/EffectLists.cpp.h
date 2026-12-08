@@ -322,3 +322,11 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,CAllocato
     std::allocator<std::_Tree_node<std::pair<const int,CAllocator *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+// OFFSET: 0x00B1CED0
+// FUNCTION: fn_18555
+template <>
+std::_Tree<std::_Tmap_traits<int, CAllocator *, std::less<int>, std::allocator<std::pair<int const, CAllocator *>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

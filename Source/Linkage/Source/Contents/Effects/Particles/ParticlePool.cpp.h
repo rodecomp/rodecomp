@@ -12,3 +12,11 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<CParticle * const,b
     std::allocator<std::_Tree_node<std::pair<CParticle * const,bool>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+
+// OFFSET: 0x00B403F0
+// FUNCTION: fn_18850
+template <>
+std::_Tree<std::_Tmap_traits<CParticle *, bool, std::less<CParticle *>, std::allocator<std::pair<CParticle * const, bool>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

@@ -349,3 +349,10 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<char,std::cha
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x004F0EC0
+// FUNCTION: fn_00375
+template <>
+constexpr std::vector<char, std::allocator<char>>::~vector() noexcept {
+  this->_Tidy();
+}

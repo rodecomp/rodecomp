@@ -231,3 +231,10 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::vector<Decom_Ite
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x007655F0
+// FUNCTION: fn_08101
+template <>
+constexpr std::vector<CTagData *, std::allocator<CTagData *>>::~vector() noexcept {
+  this->_Tidy();
+}

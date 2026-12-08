@@ -46,3 +46,25 @@ template std::vector<MiniPartyInfoEntry>::iterator std::vector<MiniPartyInfoEntr
 template void std::vector<MiniPartyInfoEntry>::clear() noexcept;
 template void std::vector<MiniPartyInfoEntry>::_Destroy(MiniPartyInfoEntry*, MiniPartyInfoEntry*);
 template void std::_Destroy_range<std::allocator<MiniPartyInfoEntry>>(MiniPartyInfoEntry*, MiniPartyInfoEntry* const, std::allocator<MiniPartyInfoEntry>&) noexcept;
+
+// OFFSET: 0x00954490
+// FUNCTION: fn_13007
+template <>
+std::_Tree<std::_Tmap_traits<int, GuildMemberManageEntry, std::less<int>, std::allocator<std::pair<int const, GuildMemberManageEntry>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x009547A0
+// FUNCTION: fn_13009
+template <>
+std::list<GuildInfo::Member, std::allocator<GuildInfo::Member>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00954850
+// FUNCTION: fn_13010
+template <>
+std::list<GuildPositionEntry, std::allocator<GuildPositionEntry>>::~list() noexcept {
+  this->_Tidy();
+}

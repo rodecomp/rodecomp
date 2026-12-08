@@ -160,3 +160,19 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const,unsigned __i
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x006804B0
+// FUNCTION: fn_05526
+template <>
+std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<int const, int>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x00680710
+// FUNCTION: fn_05527
+template <>
+std::_Tree<std::_Tmap_traits<unsigned int, unsigned __int64, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned __int64>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

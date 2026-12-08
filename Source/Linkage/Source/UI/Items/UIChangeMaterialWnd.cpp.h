@@ -40,3 +40,10 @@
 
 template std::vector<ChangeMaterialEntry>::vector(const std::vector<ChangeMaterialEntry>&);
 template std::vector<ChangeMaterialProduct>::vector(const std::vector<ChangeMaterialProduct>&);
+
+// OFFSET: 0x005E07C0
+// FUNCTION: fn_03865
+template <>
+constexpr std::vector<ITEM_INFO, std::allocator<ITEM_INFO>>::~vector() noexcept {
+  this->_Tidy();
+}

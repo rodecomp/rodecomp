@@ -71,3 +71,17 @@ template const char* EncryptedName<49, 0x659975C121557D3DULL>::Text();
 template const char* EncryptedName<50, 0x85E1F5A7A5755B7FULL>::Text();
 template const char* EncryptedName<51, 0xAD6153019F93A527ULL>::Text();
 template const char* EncryptedName<52, 0xBFF5C517A1A77F59ULL>::Text();
+
+// OFFSET: 0x00A59EA0
+// FUNCTION: fn_16369
+template <>
+constexpr std::vector<RenewQuestUI::CUIQuestItem *, std::allocator<RenewQuestUI::CUIQuestItem *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00A65C70
+// FUNCTION: fn_16600
+template <>
+constexpr std::vector<RenewQuestUI::CUIQuestList *, std::allocator<RenewQuestUI::CUIQuestList *>>::~vector() noexcept {
+  this->_Tidy();
+}

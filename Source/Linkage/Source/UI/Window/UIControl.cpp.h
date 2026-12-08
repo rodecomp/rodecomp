@@ -364,3 +364,67 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,CBitmapRes *>>>::_Nod
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x009BF740
+// FUNCTION: fn_13955
+template <>
+std::list<Guide_Intro::Contents, std::allocator<Guide_Intro::Contents>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BF7E0
+// FUNCTION: fn_13956
+template <>
+std::list<AdventureGuide::CItemData, std::allocator<AdventureGuide::CItemData>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BF890
+// FUNCTION: fn_13957
+template <>
+std::list<AdventureGuide::CMonsterData, std::allocator<AdventureGuide::CMonsterData>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BF930
+// FUNCTION: fn_13958
+template <>
+std::list<AdventureGuide::CQuestInfo, std::allocator<AdventureGuide::CQuestInfo>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BFB70
+// FUNCTION: fn_13959
+template <>
+constexpr std::vector<AdventureGuide::CUIItemInfo *, std::allocator<AdventureGuide::CUIItemInfo *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BFC00
+// FUNCTION: fn_13960
+template <>
+constexpr std::vector<AdventureGuide::CUIMonsterInfo *, std::allocator<AdventureGuide::CUIMonsterInfo *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BFC90
+// FUNCTION: fn_13961
+template <>
+constexpr std::vector<AdventureGuide::CUIQuestInfo *, std::allocator<AdventureGuide::CUIQuestInfo *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009BFD20
+// FUNCTION: fn_13962
+template <>
+constexpr std::vector<AdventureGuide::CUITabInfo *, std::allocator<AdventureGuide::CUITabInfo *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009D9C90
+// FUNCTION: fn_14284
+template <>
+std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage *, std::less<int>, std::allocator<std::pair<int const, AdventureGuide::CUIPage *>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

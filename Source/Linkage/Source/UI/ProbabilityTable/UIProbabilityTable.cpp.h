@@ -27,3 +27,17 @@
 #include <string_view>
 
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
+
+// OFFSET: 0x00A48350
+// FUNCTION: fn_16110
+template <>
+std::list<ProbabilityTable::CItemData, std::allocator<ProbabilityTable::CItemData>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00A483E0
+// FUNCTION: fn_16111
+template <>
+constexpr std::vector<ProbabilityTable::CUIItem *, std::allocator<ProbabilityTable::CUIItem *>>::~vector() noexcept {
+  this->_Tidy();
+}

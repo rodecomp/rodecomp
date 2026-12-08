@@ -72,3 +72,17 @@ template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::Create(i
 template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Create(int width, int itemHeight, int visibleItems);
+
+// OFFSET: 0x00A1AD60
+// FUNCTION: fn_15356
+template <>
+constexpr std::vector<GameSettingsUI::CUIComboItem *, std::allocator<GameSettingsUI::CUIComboItem *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00A1ADF0
+// FUNCTION: fn_15357
+template <>
+constexpr std::vector<GameSettingsUI::CUIOptionItem *, std::allocator<GameSettingsUI::CUIOptionItem *>>::~vector() noexcept {
+  this->_Tidy();
+}

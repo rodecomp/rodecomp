@@ -103,3 +103,17 @@ std::_Tree<std::_Tset_traits<UIWindow*, std::less<UIWindow*>, std::allocator<UIW
 ) const;
 template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+
+// OFFSET: 0x00A79CC0
+// FUNCTION: fn_16915
+template <>
+std::list<UIWindow *, std::allocator<UIWindow *>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00A79D30
+// FUNCTION: fn_16916
+template <>
+constexpr std::vector<RenderPrimitive *, std::allocator<RenderPrimitive *>>::~vector() noexcept {
+  this->_Tidy();
+}

@@ -59,3 +59,32 @@ template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(c
 template void std::_Destroy_range<std::allocator<std::pair<std::string, std::string>>>(
   std::pair<std::string, std::string>*, std::pair<std::string, std::string>* const, std::allocator<std::pair<std::string, std::string>>&
 ) noexcept;
+
+// OFFSET: 0x007CDA00
+// FUNCTION: fn_09515
+template <>
+std::_Tree<std::_Tmap_traits<int, UIWindow *, std::less<int>, std::allocator<std::pair<int const, UIWindow *>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x007CDB20
+// FUNCTION: fn_09516
+template <>
+std::list<ITEM_INFO, std::allocator<ITEM_INFO>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x007CDBD0
+// FUNCTION: fn_09517
+template <>
+constexpr std::vector<UIWindow *, std::allocator<UIWindow *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x007CDCF0
+// FUNCTION: fn_09519
+template <>
+constexpr std::vector<UICashShopWnd_Item *, std::allocator<UICashShopWnd_Item *>>::~vector() noexcept {
+  this->_Tidy();
+}

@@ -31,3 +31,12 @@ extern template void std::deque<CMCStoreInfoBackupSaveAsyncWork*>::push_back(CMC
 extern template void std::deque<CMCStoreInfoBackupLoadAsyncWork*>::push_back(CMCStoreInfoBackupLoadAsyncWork*&&);
 extern template void std::deque<CRegisterPartyAsyncWork*>::push_back(CRegisterPartyAsyncWork*&&);
 extern template void std::deque<CStopRecruitingAsyncWork*>::push_back(CStopRecruitingAsyncWork*&&);
+
+// OFFSET: 0x005772C0
+// FUNCTION: fn_02532
+template <>
+std::deque<NRecycleObject *, std::allocator<NRecycleObject *>>::~deque() noexcept {
+  this->_Tidy();
+  _Alproxy_ty _Proxy_allocator(this->_Getal());
+  std::_Delete_plain_internal(_Proxy_allocator, std::exchange(this->_Get_data()._Myproxy, nullptr));
+}

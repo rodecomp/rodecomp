@@ -41,3 +41,17 @@ template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::ClearItems();
 template __declspec(noinline) int CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddData(const EnchantUI::CEnchantItemData&, bool);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::ClearData();
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::UpdateScrollBar();
+
+// OFFSET: 0x009F7D40
+// FUNCTION: fn_14776
+template <>
+constexpr std::vector<EnchantUI::CUIEnchantItem *, std::allocator<EnchantUI::CUIEnchantItem *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x009F7DD0
+// FUNCTION: fn_14777
+template <>
+constexpr std::vector<EnchantUI::CUITargetItem *, std::allocator<EnchantUI::CUITargetItem *>>::~vector() noexcept {
+  this->_Tidy();
+}

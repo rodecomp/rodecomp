@@ -36,3 +36,10 @@ template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::o
 template void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::Paint();
 template void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::OnWheel(int);
 template void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::ClearItems();
+
+// OFFSET: 0x00A08900
+// FUNCTION: fn_15027
+template <>
+constexpr std::vector<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine *, std::allocator<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine *>>::~vector() noexcept {
+  this->_Tidy();
+}

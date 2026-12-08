@@ -36,3 +36,17 @@ template std::function<void(CUIListItem*)>&
 std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 template __declspec(noinline) std::list<ITEM_INFO>::~list() noexcept;
 template __declspec(noinline) std::list<SelectPackageItemBox::CTabInfoData>::~list() noexcept;
+
+// OFFSET: 0x00A68CD0
+// FUNCTION: fn_16651
+template <>
+constexpr std::vector<SelectPackageItemBox::CUIItemInfo *, std::allocator<SelectPackageItemBox::CUIItemInfo *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00A68D60
+// FUNCTION: fn_16652
+template <>
+constexpr std::vector<SelectPackageItemBox::CUITabInfo *, std::allocator<SelectPackageItemBox::CUITabInfo *>>::~vector() noexcept {
+  this->_Tidy();
+}

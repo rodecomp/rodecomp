@@ -330,3 +330,42 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_Lis
     std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
   }
 }
+
+// OFFSET: 0x00A89420
+// FUNCTION: fn_17093
+template <>
+std::_Tree<std::_Tmap_traits<WindowId, UIWindow *, std::less<WindowId>, std::allocator<std::pair<WindowId const, UIWindow *>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x00A894A0
+// FUNCTION: fn_17094
+template <>
+std::_Tree<std::_Tset_traits<UIWindow *, std::less<UIWindow *>, std::allocator<UIWindow *>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x00A899B0
+// FUNCTION: fn_17095
+template <>
+std::deque<UIWindow *, std::allocator<UIWindow *>>::~deque() noexcept {
+  this->_Tidy();
+  _Alproxy_ty _Proxy_allocator(this->_Getal());
+  std::_Delete_plain_internal(_Proxy_allocator, std::exchange(this->_Get_data()._Myproxy, nullptr));
+}
+
+// OFFSET: 0x00A89AF0
+// FUNCTION: fn_17096
+template <>
+std::list<WindowTextEntry, std::allocator<WindowTextEntry>>::~list() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00A89F20
+// FUNCTION: fn_17097
+template <>
+constexpr std::vector<UIMessageBox *, std::allocator<UIMessageBox *>>::~vector() noexcept {
+  this->_Tidy();
+}

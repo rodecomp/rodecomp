@@ -416,3 +416,24 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
     std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
   }
 }
+
+// OFFSET: 0x005970D0
+// FUNCTION: fn_02919
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionPack>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00597280
+// FUNCTION: fn_02922
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, std::vector<int, std::allocator<int>>>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00597310
+// FUNCTION: fn_02923
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionData>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
