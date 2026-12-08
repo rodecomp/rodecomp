@@ -26,6 +26,10 @@ struct ShortcutCooldownRecord {
   /* 0008 */ std::uint32_t duration;
   /* 000C */ std::list<CooldownState> main;
   /* 0014 */ std::list<CooldownState> alternate;
+
+  // OFFSET: 0x00D05200
+  // FUNCTION: fn_21564
+  ~ShortcutCooldownRecord() = default;
 };
 
 // INLINED

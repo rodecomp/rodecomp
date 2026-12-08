@@ -23,6 +23,15 @@ enum TownInfoType : int {
 struct TownInfo {
   TownInfo();
   TownInfo(int type, std::string name, int x, int y, std::string image);
+  // OFFSET: 0x00AE19E0
+  // FUNCTION: fn_18002
+  TownInfo(const TownInfo& other) = default;
+  TownInfo(TownInfo&& other) = default;
+  TownInfo& operator=(const TownInfo& other) = default;
+  TownInfo& operator=(TownInfo&& other) = default;
+  // OFFSET: 0x008CC020
+  // FUNCTION: fn_12000
+  ~TownInfo() = default;
 
   /* 0000 */ int type;
   /* 0004 */ std::string name;
