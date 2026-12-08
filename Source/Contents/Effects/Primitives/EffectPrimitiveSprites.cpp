@@ -175,42 +175,6 @@ void CEffectPrim::RenderGroundSprite(matrix& wtm) {
   }
 }
 
-// INLINED
-static __declspec(safebuffers) __forceinline void DrawTrailSpriteQuad(
-  CEffectPrim& prim, const vector3d& base, float top, float left, float bottom, float right, float screenY, float depth, float depthBias,
-  float angle, std::uint32_t color, const SpriteRleImage* image, const std::uint32_t* palette, int blend
-) {
-  SpriteQuad quad;
-  quad.image = image;
-  quad.top = base.y + top;
-  quad.bottom = base.y + bottom;
-  quad.left = base.x + left;
-  quad.right = base.x + right;
-  quad.color = color;
-  quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + depthBias;
-  quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + depthBias;
-  quad.angle = angle;
-  prim.DrawQuad(quad, palette, blend, 0.0f, 0.0f, 0);
-}
-
-// INLINED
-static __declspec(safebuffers) __forceinline void DrawTrailSpriteGlowQuad(
-  CEffectPrim& prim, const vector3d& base, float top, float left, float bottom, float right, float screenY, float depth, float depthBias,
-  float angle, std::uint32_t color, const SpriteRleImage* image, const std::uint32_t* palette, int blend, float border
-) {
-  SpriteQuad quad;
-  quad.image = image;
-  quad.top = base.y + (top - border);
-  quad.bottom = base.y + (bottom + border);
-  quad.left = base.x + (left - border);
-  quad.right = base.x + (right + border);
-  quad.color = color;
-  quad.bottomRhw = g_projectionDepthNumerator / ((bottom - screenY) * g_tangent + depth) + depthBias;
-  quad.topRhw = g_projectionDepthNumerator / ((top - screenY) * g_tangent + depth) + depthBias;
-  quad.angle = angle;
-  prim.DrawQuad(quad, palette, blend, 0.0f, 0.0f, 0);
-}
-
 // OFFSET: 0x00BF6170
 // FUNCTION: fn_19999
 void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
@@ -219,91 +183,131 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
   const unsigned short alpha = static_cast<int>(this->state.alpha);
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life <= 0 || !(this->state.alpha > 0.0f)) {
-      continue;
-    }
+    if (this->state.slots[ec].life > 0 && this->state.alpha > 0.0f) {
+      for (int seg = 0; seg < this->state.numSegment; ++seg) {
+        const float depth = this->state.records[seg].position.y * wtm.values[5] + this->state.records[seg].position.x * wtm.values[2] +
+                            this->state.records[seg].position.z * wtm.values[8] + wtm.values[11];
 
-    for (int seg = 0; seg < this->state.numSegment; ++seg) {
-      EffectPrimitiveRecord& record = this->state.records[seg];
-      const float depth = record.position.y * wtm.values[5] + record.position.x * wtm.values[2] + record.position.z * wtm.values[8] + wtm.values[11];
+        float screenX;
+        float screenY;
+        float reciprocalDepth;
+        g_renderer->ProjectViewport(&this->state.records[seg].position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
+        const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
 
-      float screenX;
-      float screenY;
-      float reciprocalDepth;
-      g_renderer->ProjectViewport(&record.position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
-      const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
-
-      const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
-      for (int index = 0; index < frame.cellCount; ++index) {
-        const SpriteFrameCell& cell = frame.Cell(index);
-        if (cell.image == -1) {
-          continue;
-        }
-
-        const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-        const double scale = record.scale;
-        const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
-        const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
-        if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
-          continue;
-        }
-
-        float left;
-        float right;
-        if ((cell.mirrored & 1) == 0) {
-          left = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
-          right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
-          if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
+        const ActionFrame& frame = action->Frame(this->render.previousAnimation, this->render.curMotion);
+        for (int index = 0; index < frame.cellCount; ++index) {
+          const SpriteFrameCell& cell = frame.Cell(index);
+          if (cell.image == -1) {
             continue;
           }
-        } else {
-          left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
-          right = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
-          if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
+
+          const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
+          const double scale = this->state.records[seg].scale;
+          const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
+          const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
+          if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
             continue;
           }
+
+          float left;
+          float right;
+          if ((cell.mirrored & 1) != 0) {
+            left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
+            right = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
+            if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
+              continue;
+            }
+          } else {
+            left = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
+            right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
+            if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
+              continue;
+            }
+          }
+
+          SpriteQuad quad;
+          quad.bottom = this->state.slots[ec].vecBPre.y + bottom;
+          quad.top = this->state.slots[ec].vecBPre.y + top;
+          quad.right = this->state.slots[ec].vecBPre.x + right;
+          quad.left = this->state.slots[ec].vecBPre.x + left;
+          quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
+          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+          quad.image = image;
+          this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
+
+          const float glowTop = top - g_effectIconOuterRadius;
+          quad.top = this->state.slots[ec].vecBPre.y + glowTop;
+          const float glowBottom = bottom + g_effectIconOuterRadius;
+          quad.bottom = this->state.slots[ec].vecBPre.y + glowBottom;
+          const float glowLeft = left - g_effectIconOuterRadius;
+          quad.left = glowLeft + this->state.slots[ec].vecBPre.x;
+          const float glowRight = right + g_effectIconOuterRadius;
+          quad.right = glowRight + this->state.slots[ec].vecBPre.x;
+          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+          if (this->state.slots[ec].flag1[0] == 2) {
+            quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
+          } else {
+            quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
+          }
+          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+          quad.image = image;
+          this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
+
+          quad.bottom = this->state.slots[ec].vecBNow.y + bottom;
+          quad.top = this->state.slots[ec].vecBNow.y + top;
+          quad.right = this->state.slots[ec].vecBNow.x + right;
+          quad.left = this->state.slots[ec].vecBNow.x + left;
+          quad.color = ((((((static_cast<short>(alpha) / 2) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
+          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+          quad.image = image;
+          this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
+
+          quad.bottom = this->state.slots[ec].vecBNow.y + glowBottom;
+          quad.top = this->state.slots[ec].vecBNow.y + glowTop;
+          if (this->state.slots[ec].flag1[0] == 2) {
+            quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
+          } else {
+            quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
+          }
+          quad.right = this->state.slots[ec].vecBNow.x + glowRight;
+          quad.left = this->state.slots[ec].vecBNow.x + glowLeft;
+          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+          quad.image = image;
+          this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
+
+          quad.bottom = this->state.slots[ec].vecTPre.y + bottom;
+          quad.top = this->state.slots[ec].vecTPre.y + top;
+          quad.right = this->state.slots[ec].vecTPre.x + right;
+          quad.left = this->state.slots[ec].vecTPre.x + left;
+          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
+          quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+          quad.image = image;
+          this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
+
+          quad.top = this->state.slots[ec].vecTPre.y + glowTop;
+          quad.bottom = this->state.slots[ec].vecTPre.y + glowBottom;
+          quad.left = this->state.slots[ec].vecTPre.x + glowLeft;
+          if (this->state.slots[ec].flag1[0] == 2) {
+            quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
+          } else {
+            quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
+          }
+          quad.right = this->state.slots[ec].vecTPre.x + glowRight;
+          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+          quad.image = image;
+          this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
         }
-
-        const std::uint32_t red = cell.colorChannels.red;
-        const std::uint32_t green = cell.colorChannels.green;
-        const std::uint32_t blue = cell.colorChannels.blue;
-        const std::uint32_t color = (((((static_cast<unsigned char>(alpha) << 8) + red) << 8) + green) << 8) + blue;
-        const std::uint32_t paleGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x64FF64;
-        const std::uint32_t brightGlow = (static_cast<std::uint32_t>(alpha) << 24) + 0x0AFF0A;
-        std::uint32_t glowColor = brightGlow;
-        if (this->state.slots[ec].flag1[0] != 2) {
-          glowColor = paleGlow;
-        }
-        DrawTrailSpriteQuad(
-          *this, this->state.slots[ec].vecBPre, top, left, bottom, right, screenY, depth, 0.0001f, static_cast<float>(cell.rotation) + this->state.roll, color, image,
-          sprite->palette, 0x101
-        );
-
-        DrawTrailSpriteGlowQuad(
-          *this, this->state.slots[ec].vecBPre, top, left, bottom, right, screenY, depth, 0.0002f, static_cast<float>(cell.rotation) + this->state.roll,
-          glowColor, image, sprite->palette, 5, g_effectIconOuterRadius
-        );
-
-        const short signedAlpha = static_cast<short>(alpha);
-        const int halfAlpha = signedAlpha / 2;
-        const std::uint32_t halfColor = (((((static_cast<std::uint32_t>(halfAlpha) << 8) + red) << 8) + green) << 8) + blue;
-        DrawTrailSpriteQuad(
-          *this, this->state.slots[ec].vecBNow, top, left, bottom, right, screenY, depth, 0.0001f, static_cast<float>(cell.rotation) + this->state.roll, halfColor, image,
-          sprite->palette, 0x101
-        );
-        DrawTrailSpriteGlowQuad(
-          *this, this->state.slots[ec].vecBNow, top, left, bottom, right, screenY, depth, 0.0002f, static_cast<float>(cell.rotation) + this->state.roll,
-          glowColor, image, sprite->palette, 5, g_effectIconOuterRadius
-        );
-
-        DrawTrailSpriteQuad(
-          *this, this->state.slots[ec].vecTPre, top, left, bottom, right, screenY, depth, 0.0001f, static_cast<float>(cell.rotation) + this->state.roll, color, image,
-          sprite->palette, 0x101
-        );
-        DrawTrailSpriteGlowQuad(
-          *this, this->state.slots[ec].vecTPre, top, left, bottom, right, screenY, depth, 0.0002f, static_cast<float>(cell.rotation) + this->state.roll,
-          glowColor, image, sprite->palette, 5, g_effectIconOuterRadius
-        );
       }
     }
   }
