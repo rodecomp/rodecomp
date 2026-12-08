@@ -304,3 +304,51 @@ constexpr auto std::vector<char,std::allocator<char> >::operator=(vector&& _Righ
 
   return *this;
 }
+
+#include "Contents/Navigation/NavigationManager.h"
+#include "Client/Mode/GameModeEnums.h"
+#include "Contents/CombatTypes.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Utility/Text/FormatString.h"
+#include "Client/Application/Registry.h"
+#include "Client/Replay/Replay.h"
+#include "Client/Session/Session.h"
+#include "Resource/ResourceMgr.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Render/Textures/Texture.h"
+#include "Render/Textures/TextureCache.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Navigation/UINavigationV4Wnd.h"
+#include "UI/Navigation/UINavigationWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Navigation/UIRoMapWnd.h"
+#include "UI/CashShop/UIPayConfirmWnd.h"
+#include "Client/Application/RegistryKey.h"
+#include <cstdint>
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <timeapi.h>
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Ground/GroundGeometry.h"
+#include "Contents/World/World.h"
+#include "Render/Primitives/RenderQueues.h"
+#include "Render/Renderer.h"
+#include "Render/Primitives/TextureQuad.h"
+#include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/PacketId.h"
+
+template <>
+// OFFSET: 0x00B8A640
+// FUNCTION: fn_19392
+constexpr void std::vector<NavigationTarget,std::allocator<NavigationTarget> >::_Destroy(pointer _First, pointer _Last) {
+  std::_Destroy_range(_First, _Last, _Getal());
+}

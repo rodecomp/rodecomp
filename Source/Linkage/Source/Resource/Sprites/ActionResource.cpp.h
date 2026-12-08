@@ -196,3 +196,21 @@ constexpr std::vector<ActionFrame,std::allocator<ActionFrame> >::~vector() noexc
 #include <algorithm>
 #include <cstring>
 
+#include "Client/Application/ErrorDialog.h"
+#include "File/File.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "Resource/Sprites/ActionResource.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceByteReader.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Sprites/SpriteResource.h"
+#include "Utility/Math/ScalarConversion.h"
+#include <algorithm>
+#include <cstring>
+
+template <>
+// OFFSET: 0x007463A0
+// FUNCTION: fn_07771
+constexpr std::vector<float,std::allocator<float> >::~vector() noexcept {
+  _Tidy();
+}

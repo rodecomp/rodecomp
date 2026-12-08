@@ -191,3 +191,107 @@ constexpr auto std::vector<PartyRosterEntry,std::allocator<PartyRosterEntry> >::
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+#include "Client/Mode/GameModeEnums.h"
+#include "Client/Mode/GameModeResultEnums.h"
+#include "Client/Mode/CGameMode.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Effects/Core/EffectTypes.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Window/UIEnums.h"
+#include "Contents/Actors/ActorEnums.h"
+#include "Network/Packets/NoticeEnums.h"
+#include "Contents/Skills/SkillUnitId.h"
+#include "Network/Packets/ModeResultEnums.h"
+#include "Client/Mode/CLoginMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Application/Launcher.h"
+#include "Client/Input/InputCharset.h"
+#include "Client/Session/Session.h"
+#include "Client/Replay/Replay.h"
+#include "Contents/Achievement/AchievementMgr.h"
+#include "Contents/CashEmotion/CashEmotionMgr.h"
+#include "Contents/Clan/ClanInfo.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/Actors/Skill.h"
+#include "Contents/Skills/GraffiSkill.h"
+#include "Contents/Actors/RenderObject.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Effects/Core/Effect.h"
+#include "Contents/Effects/Core/EffectLists.h"
+#include "Contents/Effects/Skills/MonsterSkillEffects.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
+#include "Contents/Tables/ForbiddenWords.h"
+#include "Contents/Ground/TerrainHeight.h"
+#include "Contents/Guild/GuildMgr.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Jobs/JobId.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+#include "Contents/RuneSystem/RuneSystem.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Rodex/RodexMailStore.h"
+#include "Contents/Quest/RenewQuestMgr.h"
+#include "Contents/Sound/SoundMgr.h"
+#include "Contents/World/World.h"
+#include "File/File.h"
+#include "File/FileCreation.h"
+#include "Script/LuaScript.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Render/Renderer.h"
+#include "Resource/World/TerrainResource.h"
+#include "UI/Dialogs/UITipboxWnd.h"
+#include "UI/GameSettings/GameSettingsUI.h"
+#include "UI/Rodex/UIRodexInboxWnd.h"
+#include "UI/Text/UITransBalloonText.h"
+#include "UI/Gauges/UIBarGraph.h"
+#include "UI/Items/UIGradeEnchantWnd.h"
+#include "UI/Status/UIHomunInfoWnd.h"
+#include "UI/Party/UISeekPartyWnd.h"
+#include "UI/Party/UISeekPartyMBWnd.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Utility/Math/Vector3d.h"
+#include "Utility/Text/FormatString.h"
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <ctime>
+#include <fstream>
+#include <map>
+#include <new>
+#include <string>
+#include <utility>
+#include <vector>
+#include <direct.h>
+#include <io.h>
+#include <windows.h>
+#include <timeapi.h>
+#include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/PacketId.h"
+#include "UI/Items/UIItemShopWnd.h"
+#include "UI/Navigation/UIMiniMapWnd.h"
+#include "UI/Party/UIPartySettingWnd.h"
+#include "UI/Rodex/UIRodexContentsWnd.h"
+#include "UI/Skill/UISkillListWnd.h"
+#include "UI/Text/UIBroadcastBalloon.h"
+#include <chrono>
+
+template <>
+template <>
+// OFFSET: 0x00D54770
+// FUNCTION: fn_21935
+constexpr void std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> > >::_Range_construct_or_tidy<std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > > > >(std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > > >  _First, std::_Tree_unchecked_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > > >  _Last, std::forward_iterator_tag) {
+  const auto _Count = std::_Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
+  if (_Count != 0) {
+    _Buy_nonzero(_Count);
+    std::_Tidy_guard<vector> _Guard{this};
+    auto& _My_data = _Mypair._Myval2;
+    _My_data._Mylast = _Ucopy(_First, _Last, _My_data._Myfirst);
+    _Guard._Target = nullptr;
+  }
+}

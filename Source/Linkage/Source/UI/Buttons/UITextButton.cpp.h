@@ -155,3 +155,108 @@ constexpr auto std::vector<UIBmpRadioBtnText,std::allocator<UIBmpRadioBtnText> >
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+#include "UI/Buttons/ButtonState.h"
+#include "Client/Input/InputCharset.h"
+#include "Contents/Skin/SkinMgr.h"
+#include "Client/Mode/ModeMessage.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Window/UIEnums.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Render/Renderer.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "Client/Replay/Replay.h"
+#include "UI/Window/WindowPolicy.h"
+#include "Render/Text/FontCache.h"
+#include "Render/DeviceContext/DeviceContext.h"
+#include "UI/Gauges/UIBarGraph.h"
+#include "UI/Buttons/UIBmpRadioBtn.h"
+#include "Render/Text/TextContext.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Buttons/UIItemTagButton.h"
+#include "UI/Items/UIItemMoveInfo.h"
+#include "UI/Buttons/UITextButton.h"
+#include "UI/Lists/UIImgMenu.h"
+#include "UI/Lists/UITabControl.h"
+#include "UI/Lists/UITreeView.h"
+#include "UI/Buttons/UIStaticItem.h"
+#include "Client/Session/Session.h"
+#include "Contents/Hotkeys/HotkeyInfo.h"
+#include "Contents/Items/ItemNaming.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Skills/ClientSkills.h"
+#include "UI/Window/UIBasicCtrl.h"
+#include "Utility/Text/FormatString.h"
+#include "UI/Lists/UIMemberListBox.h"
+#include "UI/Buttons/UIBitmapButton2.h"
+#include "UI/Buttons/UISlotBmpButton.h"
+#include "UI/Buttons/UIStaticBitmap.h"
+#include "UI/Buttons/UITVBitmapButton.h"
+#include "UI/Buttons/UITVTextButton.h"
+#include "UI/Lists/UIComboBox.h"
+#include "UI/Lists/UIComboBoxV2Wnd.h"
+#include "UI/Items/UIItemStoreComboBox.h"
+#include "UI/SelectPackageItemBox/UIPackageBoxNameList.h"
+#include "UI/Lists/UIListBoxEx.h"
+#include "UI/Lists/UIListBoxID.h"
+#include "UI/Lists/ScrollBarState.h"
+#include "UI/Lists/UIScrollBarVariants.h"
+#include "UI/Lists/TableBox.h"
+#include "UI/Text/UITransBalloonText.h"
+#include "UI/Text/UIString.h"
+#include "UI/Edit/UIEditCtrl_Currency.h"
+#include "Client/Input/Language.h"
+#include "Utility/Text/GroupedInteger.h"
+#include "Client/Input/Mouse.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "UI/Edit/UIEditCtrl.h"
+#include "UI/Navigation/UIListBoxNavi.h"
+#include "UI/Text/ColoredText.h"
+#include "UI/Window/WindowBorder.h"
+#include "Resource/Bitmap/SkinPalette.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include "Resource/MSGSTRINGID.h"
+#include "UI/Login/UIDescriptRace.h"
+#include "UI/Window/InputFocus.h"
+#include "UI/Buttons/UINaviLinkButton.h"
+#include "UI/Edit/UIItemTagCtrl.h"
+#include "UI/Rodex/UIRodexComposeWnd.h"
+#include "UI/Dialogs/UINpcEditDialogWnd.h"
+#include "UI/Dialogs/UITipboxWnd.h"
+#include "UI/Lists/UIComboBoxDefWnd.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/CLoginMode.h"
+#include <fmt/core.h>
+#include <format>
+#include "Network/TextEncoding.h"
+#include "UI/Gauges/UIPcGage.h"
+#include "Contents/Items/ItemInfo.h"
+#include "UI/Text/UITextViewer.h"
+#include "UI/Dialogs/UIRPImageWnd.h"
+#include "Contents/Configuration/ServiceConfiguration.h"
+#include "Contents/Configuration/ServiceEnums.h"
+#include "Contents/Tables/TipOfTheDay.h"
+#include "UI/Text/TextWrapping.h"
+#include "Utility/Timestamp.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/CLoginMode.h"
+
+template <>
+// OFFSET: 0x009B52A0
+// FUNCTION: fn_13841
+constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::at(const size_type _Pos) const -> const_reference {
+  auto& _My_data = _Mypair._Myval2;
+  if (static_cast<size_type>(_My_data._Mylast - _My_data._Myfirst) <= _Pos) {
+    _Xrange();
+  }
+
+  return _My_data._Myfirst[_Pos];
+}

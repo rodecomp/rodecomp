@@ -73,3 +73,49 @@ constexpr void std::vector<RefiningMaterial,std::allocator<RefiningMaterial> >::
 
   _Buy_raw(_Newcapacity);
 }
+
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "Client/Mode/ModeMessage.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Items/UIRefiningWnd.h"
+#include "Client/Application/ApplicationWindow.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/ModeDragState.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Session/Session.h"
+#include "Contents/Sound/SoundMgr.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemId.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketLengths.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/ResourceMgr.h"
+#include "Resource/Bitmap/TextureNames.h"
+#include "UI/Buttons/UIBasicButton.h"
+#include "UI/Shop/ItemDrawing.h"
+#include "UI/Window/WindowBorder.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/WindowManagerWindows.h"
+#include "Utility/Text/FormatString.h"
+#include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/PacketId.h"
+#include <windows.h>
+#include <shellapi.h>
+#include <timeapi.h>
+#include <cstddef>
+#include <cstring>
+#include <list>
+#include <string>
+
+template <>
+template <>
+// OFFSET: 0x007F48B0
+// FUNCTION: fn_09889
+constexpr void std::vector<RefiningMaterial,std::allocator<RefiningMaterial> >::assign<RefiningMaterial const *, 0>(RefiningMaterial const * _First, RefiningMaterial const * _Last) {
+  std::_Adl_verify_range(_First, _Last);
+  _Assign_range(std::_Get_unwrapped(_First), std::_Get_unwrapped(_Last), std::_Iter_cat_t<RefiningMaterial const *>{});
+}
