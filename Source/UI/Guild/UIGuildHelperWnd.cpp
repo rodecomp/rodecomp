@@ -401,7 +401,8 @@ void UIGuildTipWnd::OnCreate(int width, int height) {
   viewer->SetBackgroundColor(color | 0xFF000000);
   this->AddChild(this->m_textViewer);
 
-  if (!g_guildTip.m_bTryLoading) {
+  bool needsLoad = !g_guildTip.m_bTryLoading;
+  if (needsLoad) {
     g_guildTip.Load();
   }
 
