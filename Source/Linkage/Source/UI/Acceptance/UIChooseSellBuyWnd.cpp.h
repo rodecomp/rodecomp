@@ -5,6 +5,16 @@
 #include <vector>
 
 #include <string>
+#include <string>
+#include "UI/Lists/UIListBoxID.h"
+
+template <>
+// OFFSET: 0x00872120
+// FUNCTION: fn_11114
+inline IdListLine & std::map<int,IdListLine,std::less<int>,std::allocator<std::pair<int const ,IdListLine> > >::operator[](int const & _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
+}
+
 template <>
 // OFFSET: 0x0090BD30
 // FUNCTION: fn_12426

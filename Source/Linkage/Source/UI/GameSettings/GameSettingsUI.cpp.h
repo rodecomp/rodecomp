@@ -102,3 +102,45 @@ template <>
 constexpr std::vector<GameSettingsUI::CUIOptionItem *, std::allocator<GameSettingsUI::CUIOptionItem *>>::~vector() noexcept {
   this->_Tidy();
 }
+
+template <>
+template <>
+// OFFSET: 0x00A3C230
+// FUNCTION: fn_15883
+void std::_List_node<RenderAdapter,void *>::_Free_non_head<std::allocator<std::_List_node<RenderAdapter,void *> > >(std::allocator<std::_List_node<RenderAdapter,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00A3C2B0
+// FUNCTION: fn_15884
+void std::_List_node<DisplayMode,void *>::_Free_non_head<std::allocator<std::_List_node<DisplayMode,void *> > >(std::allocator<std::_List_node<DisplayMode,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00A3C320
+// FUNCTION: fn_15885
+void std::_List_node<RenderBackend,void *>::_Free_non_head<std::allocator<std::_List_node<RenderBackend,void *> > >(std::allocator<std::_List_node<RenderBackend,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}

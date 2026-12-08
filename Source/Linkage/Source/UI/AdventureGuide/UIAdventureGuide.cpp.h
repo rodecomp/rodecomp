@@ -34,6 +34,72 @@
 #include <utility>
 #include "Utility/Cipher/Obfuscate.h"
 
+#include <functional>
+
+template <>
+// OFFSET: 0x009C02D0
+// FUNCTION: fn_13966
+inline std::function<void __cdecl(AdventureGuide::CUIItemInfo *,AdventureGuide::CItemData const &)> & std::function<void __cdecl(AdventureGuide::CUIItemInfo *,AdventureGuide::CItemData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x009C0430
+// FUNCTION: fn_13968
+inline std::function<void __cdecl(AdventureGuide::CUIMonsterInfo *,AdventureGuide::CMonsterData const &)> & std::function<void __cdecl(AdventureGuide::CUIMonsterInfo *,AdventureGuide::CMonsterData const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x009C04E0
+// FUNCTION: fn_13969
+inline std::function<void __cdecl(AdventureGuide::CUIQuestInfo *,AdventureGuide::CQuestInfo const &)> & std::function<void __cdecl(AdventureGuide::CUIQuestInfo *,AdventureGuide::CQuestInfo const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x009C0590
+// FUNCTION: fn_13970
+inline std::function<void __cdecl(AdventureGuide::CUITabInfo *,Guide_Intro::Contents const &)> & std::function<void __cdecl(AdventureGuide::CUITabInfo *,Guide_Intro::Contents const &)>::operator=(const function& _Right) {
+  function(_Right).swap(*this);
+  return *this;
+}
+
+template <>
+// OFFSET: 0x009D7CB0
+// FUNCTION: fn_14215
+inline void std::_Func_class<void,AdventureGuide::CUISubTab *>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
+template <>
+// OFFSET: 0x009D7E10
+// FUNCTION: fn_14216
+inline void std::_Func_class<void,AdventureGuide::CUITab *>::_Swap(_Func_class& _Right) noexcept {
+  if (!_Local() && !_Right._Local()) {
+    _Ptrt* _Temp = _Getimpl();
+    _Set(_Right._Getimpl());
+    _Right._Set(_Temp);
+  } else {
+    _Func_class _Temp;
+    _Temp._Reset_move(std::move(*this));
+    _Reset_move(std::move(_Right));
+    _Right._Reset_move(std::move(_Temp));
+  }
+}
+
 using StatusRequestTree = std::_Tree<std::_Tset_traits<unsigned int, std::less<unsigned int>, std::allocator<unsigned int>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<unsigned int, void*>*>
 StatusRequestTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;

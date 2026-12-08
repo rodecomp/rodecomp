@@ -45,3 +45,10 @@ constexpr auto std::vector<ReplayCachedPacket,std::allocator<ReplayCachedPacket>
 template void std::list<ITEM_INFO>::_Construct_range_unchecked<ITEM_INFO*>(ITEM_INFO*, ITEM_INFO*);
 #include "Contents/ClientState.h"
 
+template <>
+// OFFSET: 0x00B873B0
+// FUNCTION: fn_19346
+constexpr void std::vector<ReplayFileEntry,std::allocator<ReplayFileEntry> >::_Destroy(pointer _First, pointer _Last) {
+  std::_Destroy_range(_First, _Last, _Getal());
+}
+
