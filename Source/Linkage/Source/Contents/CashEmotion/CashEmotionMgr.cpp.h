@@ -568,3 +568,101 @@ constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+// OFFSET: 0x005932C0
+// FUNCTION: fn_02878
+template <>
+template <>
+inline void std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *>,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *>,void *> > >(std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *>,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+// OFFSET: 0x005933A0
+// FUNCTION: fn_02880
+template <>
+template <>
+inline void std::_List_node<std::pair<int,Timestamp>,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<int,Timestamp>,void *> > >(std::allocator<std::_List_node<std::pair<int,Timestamp>,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+// OFFSET: 0x00592FD0
+// FUNCTION: fn_02872
+template <>
+template <>
+inline void std::_List_node<std::pair<int const ,CashEmotionPack>,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<int const ,CashEmotionPack>,void *> > >(std::allocator<std::_List_node<std::pair<int const ,CashEmotionPack>,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+// OFFSET: 0x005931D0
+// FUNCTION: fn_02876
+template <>
+template <>
+inline void std::_List_node<std::pair<int const ,CashEmotionData>,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<int const ,CashEmotionData>,void *> > >(std::allocator<std::_List_node<std::pair<int const ,CashEmotionData>,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+// OFFSET: 0x00593160
+// FUNCTION: fn_02875
+template <>
+template <>
+inline void std::_List_node<std::pair<int const ,std::vector<int,std::allocator<int> > >,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<int const ,std::vector<int,std::allocator<int> > >,void *> > >(std::allocator<std::_List_node<std::pair<int const ,std::vector<int,std::allocator<int> > >,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+// OFFSET: 0x00593250
+// FUNCTION: fn_02877
+template <>
+template <>
+inline void std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>,void *> > >(std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+// OFFSET: 0x00593330
+// FUNCTION: fn_02879
+template <>
+template <>
+inline void std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> >,void *>::_Free_non_head<std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> >,void *> > >(std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::pair<int,int> >,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}

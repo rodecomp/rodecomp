@@ -93,3 +93,15 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
     std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
   }
 }
+
+// OFFSET: 0x008A3380
+// FUNCTION: fn_11651
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>,void *> > >(std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+

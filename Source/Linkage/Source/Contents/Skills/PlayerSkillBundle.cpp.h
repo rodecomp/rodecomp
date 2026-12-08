@@ -232,3 +232,127 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+
+// OFFSET: 0x0076F760
+// FUNCTION: fn_08247
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,std::list<CSkillInfo,std::allocator<CSkillInfo> >,std::less<int>,std::allocator<std::pair<int const ,std::list<CSkillInfo,std::allocator<CSkillInfo> > > >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,std::list<CSkillInfo,std::allocator<CSkillInfo> >,std::less<int>,std::allocator<std::pair<int const ,std::list<CSkillInfo,std::allocator<CSkillInfo> > > >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0076F7B0
+// FUNCTION: fn_08248
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,CPlayerSkillBundle::lcEXCInfo,std::less<int>,std::allocator<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,CPlayerSkillBundle::lcEXCInfo,std::less<int>,std::allocator<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0076F5E0
+// FUNCTION: fn_08244
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::list<CSkillInfo,std::allocator<CSkillInfo> > > > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,std::list<CSkillInfo,std::allocator<CSkillInfo> > >,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,std::list<CSkillInfo,std::allocator<CSkillInfo> > >,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,std::list<CSkillInfo,std::allocator<CSkillInfo> > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0076F670
+// FUNCTION: fn_08245
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,CPlayerSkillBundle::lcEXCInfo>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0076F800
+// FUNCTION: fn_08249
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,bool,std::less<int>,std::allocator<std::pair<int const ,bool> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,bool,std::less<int>,std::allocator<std::pair<int const ,bool> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0076F6F0
+// FUNCTION: fn_08246
+template <>
+template <>
+inline auto std::_Hash<std::_Umap_traits<int,CSkillInfo *,std::_Uhash_compare<int,SkillIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CSkillInfo *> >,0> >::_Find_last<int>(const int& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+  const size_type _Bucket = _Hashval & _Mask;
+  _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
+  const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
+  if (_Where == _End) {
+    return {_End, _Nodeptr{}};
+  }
+
+  const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
+  for (;;) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,CSkillInfo *,std::_Uhash_compare<int,SkillIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CSkillInfo *> >,0> ::_Kfn(_Where->_Myval))) {
+      return {_Where->_Next, _Where};
+    }
+
+    if (_Where == _Bucket_lo) {
+      return {_Where, _Nodeptr{}};
+    }
+
+    _Where = _Where->_Prev;
+  }
+}
+
+// OFFSET: 0x007705B0
+// FUNCTION: fn_08257
+template <>
+inline std::list<CSkillInfo,std::allocator<CSkillInfo> >::~list() noexcept {
+  this->_Tidy();
+}

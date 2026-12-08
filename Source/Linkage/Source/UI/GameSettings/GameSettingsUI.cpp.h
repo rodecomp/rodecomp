@@ -144,3 +144,26 @@ void std::_List_node<RenderBackend,void *>::_Free_non_head<std::allocator<std::_
     _Freenode(_Al, _Pnode);
   }
 }
+
+// OFFSET: 0x00A3C1E0
+// FUNCTION: fn_15882
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<enum TALKTYPE,int,std::less<enum TALKTYPE>,std::allocator<std::pair<enum TALKTYPE const ,int> >,0> >::_Find_lower_bound<enum TALKTYPE>(const enum TALKTYPE& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<enum TALKTYPE,int,std::less<enum TALKTYPE>,std::allocator<std::pair<enum TALKTYPE const ,int> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}

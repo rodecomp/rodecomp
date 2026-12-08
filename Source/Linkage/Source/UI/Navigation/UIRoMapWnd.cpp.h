@@ -43,3 +43,17 @@ extern template void std::string::resize(size_type, char);
 template __declspec(noinline) std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string*, std::string*, std::string*);
+
+// OFFSET: 0x0090FAE0
+// FUNCTION: fn_12486
+template <>
+template <>
+inline void std::_List_node<WorldViewRecord,void *>::_Free_non_head<std::allocator<std::_List_node<WorldViewRecord,void *> > >(std::allocator<std::_List_node<WorldViewRecord,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}

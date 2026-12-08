@@ -96,3 +96,14 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,ModelTextureTransform
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x00AB5420
+// FUNCTION: fn_17455
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ModelTextureTransform> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,ModelTextureTransform>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,ModelTextureTransform>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,ModelTextureTransform>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

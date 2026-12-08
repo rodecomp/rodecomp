@@ -85,3 +85,14 @@ inline std::_Tree_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pai
   _Mybase::operator++();
   return *this;
 }
+
+// OFFSET: 0x0083DF60
+// FUNCTION: fn_10513
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,TagTextViewer::Position> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<UIWindow * const,TagTextViewer::Position>,void *> > >(std::allocator<std::_Tree_node<std::pair<UIWindow * const,TagTextViewer::Position>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<UIWindow * const,TagTextViewer::Position>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

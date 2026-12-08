@@ -118,3 +118,11 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+
+// OFFSET: 0x00571250
+// FUNCTION: fn_02446
+template <>
+std::_Tree<std::_Tmap_traits<char const *,CTexture *,TextureNameLess,std::allocator<std::pair<char const * const,CTexture *> >,0> >::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

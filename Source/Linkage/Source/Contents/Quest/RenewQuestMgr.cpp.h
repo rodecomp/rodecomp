@@ -376,3 +376,37 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+
+// OFFSET: 0x00674650
+// FUNCTION: fn_05397
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,RenewQuestFilter,std::less<int>,std::allocator<std::pair<int const ,RenewQuestFilter> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,RenewQuestFilter,std::less<int>,std::allocator<std::pair<int const ,RenewQuestFilter> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x00674590
+// FUNCTION: fn_05396
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,RenewQuestRecommendedInfo> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,RenewQuestRecommendedInfo>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned int const ,RenewQuestRecommendedInfo>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,RenewQuestRecommendedInfo>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

@@ -236,3 +236,164 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AdventureGuideIntro>>
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x0065FC80
+// FUNCTION: fn_05197
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuideIntro> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,AdventureGuideIntro>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,AdventureGuideIntro>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,AdventureGuideIntro>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x00660060
+// FUNCTION: fn_05204
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x006600B0
+// FUNCTION: fn_05205
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x00660100
+// FUNCTION: fn_05206
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > >,std::less<int>,std::allocator<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > > >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > >,std::less<int>,std::allocator<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > > >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x00660150
+// FUNCTION: fn_05207
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > >,std::less<int>,std::allocator<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > > >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > >,std::less<int>,std::allocator<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > > >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0065FA80
+// FUNCTION: fn_05194
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,Guide_Intro::Contents> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,Guide_Intro::Contents>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,Guide_Intro::Contents>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,Guide_Intro::Contents>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0065FBD0
+// FUNCTION: fn_05196
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > > > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > >,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > >,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,std::map<int,AdventureGuideEntry,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideEntry> > > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0065FD00
+// FUNCTION: fn_05198
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuideDetail> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,AdventureGuideDetail>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,AdventureGuideDetail>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,AdventureGuideDetail>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0065FD90
+// FUNCTION: fn_05199
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > > > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > >,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > >,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,std::map<int,AdventureGuideContents,std::less<int>,std::allocator<std::pair<int const ,AdventureGuideContents> > > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x006601A0
+// FUNCTION: fn_05208
+template <>
+template <>
+inline void std::_List_node<AdventureGuideEpisode,void *>::_Free_non_head<std::allocator<std::_List_node<AdventureGuideEpisode,void *> > >(std::allocator<std::_List_node<AdventureGuideEpisode,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}

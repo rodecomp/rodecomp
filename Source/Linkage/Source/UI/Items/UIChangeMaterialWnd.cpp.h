@@ -78,3 +78,14 @@ template <>
 constexpr std::vector<ITEM_INFO, std::allocator<ITEM_INFO>>::~vector() noexcept {
   this->_Tidy();
 }
+
+// OFFSET: 0x005DB8F0
+// FUNCTION: fn_03796
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<MaterialKey const ,ChangeMaterialRecipeList> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<MaterialKey const ,ChangeMaterialRecipeList>,void *> > >(std::allocator<std::_Tree_node<std::pair<MaterialKey const ,ChangeMaterialRecipeList>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<MaterialKey const ,ChangeMaterialRecipeList>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

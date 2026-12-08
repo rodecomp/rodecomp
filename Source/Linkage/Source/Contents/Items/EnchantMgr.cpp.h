@@ -206,3 +206,59 @@ std::_Tree<std::_Tmap_traits<unsigned int, unsigned __int64, std::less<unsigned 
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
+
+// OFFSET: 0x0067F680
+// FUNCTION: fn_05515
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<unsigned __int64,EnchantInfo,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,EnchantInfo> >,0> >::_Find_lower_bound<unsigned __int64>(const unsigned __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<unsigned __int64,EnchantInfo,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,EnchantInfo> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0067F500
+// FUNCTION: fn_05512
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const ,EnchantInfo> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,EnchantInfo>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,EnchantInfo>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,EnchantInfo>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0067F390
+// FUNCTION: fn_05509
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,unsigned __int64> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned __int64>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned __int64>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,unsigned __int64>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0067F480
+// FUNCTION: fn_05511
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned __int64> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned __int64>,void *> > >(std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned __int64>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned __int64>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

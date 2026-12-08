@@ -300,3 +300,25 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,void (__cdecl*)(void)
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x00CCCFD0
+// FUNCTION: fn_21206
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,MiniMapPing> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,MiniMapPing>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned int const ,MiniMapPing>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,MiniMapPing>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x00CCD040
+// FUNCTION: fn_21207
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,MinimapMarker> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,MinimapMarker>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned int const ,MinimapMarker>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned int const ,MinimapMarker>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

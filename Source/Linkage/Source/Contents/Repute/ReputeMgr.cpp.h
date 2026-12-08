@@ -164,3 +164,93 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+
+// OFFSET: 0x0060C320
+// FUNCTION: fn_04280
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<unsigned __int64,ReputeGroup,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,ReputeGroup> >,0> >::_Find_lower_bound<unsigned __int64>(const unsigned __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<unsigned __int64,ReputeGroup,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,ReputeGroup> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0060C380
+// FUNCTION: fn_04281
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<unsigned __int64,ReputeInfo,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,ReputeInfo> >,0> >::_Find_lower_bound<unsigned __int64>(const unsigned __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<unsigned __int64,ReputeInfo,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,ReputeInfo> >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
+
+// OFFSET: 0x0060C0A0
+// FUNCTION: fn_04276
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ReputeGroupRecord> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,ReputeGroupRecord>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,ReputeGroupRecord>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,ReputeGroupRecord>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0060C150
+// FUNCTION: fn_04277
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ReputeInfoRecord> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,ReputeInfoRecord>,void *> > >(std::allocator<std::_Tree_node<std::pair<int const ,ReputeInfoRecord>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,ReputeInfoRecord>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0060C1F0
+// FUNCTION: fn_04278
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const ,ReputeGroup> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,ReputeGroup>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,ReputeGroup>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,ReputeGroup>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x0060C290
+// FUNCTION: fn_04279
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const ,ReputeInfo> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,ReputeInfo>,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,ReputeInfo>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<unsigned __int64 const ,ReputeInfo>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}

@@ -247,3 +247,37 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const __int64,RodexMail>>>::_No
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+// OFFSET: 0x007FE080
+// FUNCTION: fn_09982
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<__int64 const ,RodexMail> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<__int64 const ,RodexMail>,void *> > >(std::allocator<std::_Tree_node<std::pair<__int64 const ,RodexMail>,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<__int64 const ,RodexMail>,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x00D01FB0
+// FUNCTION: fn_21533
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,std::pair<std::pair<char const *,unsigned int>,unsigned int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<std::pair<char const *,unsigned int>,unsigned int> > >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+  const auto _Scary = _Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
+  _Nodeptr _Trynode = _Result._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Result._Location._Parent = _Trynode;
+    if (_Getcomp()(std::_Tmap_traits<int,std::pair<std::pair<char const *,unsigned int>,unsigned int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<std::pair<char const *,unsigned int>,unsigned int> > >,0> ::_Kfn(_Trynode->_Myval), _Keyval)) {
+      _Result._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Result._Location._Child = std::_Tree_child::_Left;
+      _Result._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+
+  return _Result;
+}
