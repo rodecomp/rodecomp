@@ -231,7 +231,8 @@ __declspec(noinline) bool UIScrollWnd::UpdateChild(UIWindow* child, int redraw) 
     sourceX = std::abs(child->geometry.x);
     width = child->geometry.width - sourceX;
   }
-  if (child->geometry.x < 0 && this->geometry.width < right) {
+  const bool xOverflows = child->geometry.x < 0 && this->geometry.width < right;
+  if (xOverflows) {
     x = 0;
     sourceX = std::abs(child->geometry.x);
     width = this->geometry.width;
