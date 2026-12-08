@@ -32,7 +32,7 @@ struct LexiconSerializer {
   /* 0014 */ LexiconHeader header;
 
   bool Load(const char* path);
-  bool Insert(const unsigned char* word, int length);
+  bool Insert(const unsigned char* word, unsigned int length);
   void Destroy(LexiconNode* node);
   unsigned char UnbranchedLength(const LexiconNode* node) const;
   int SiblingCount(const LexiconNode* node) const;

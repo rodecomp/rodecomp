@@ -2,63 +2,64 @@
 
 // OFFSET: 0x00AC3EB0
 // FUNCTION: fn_45446
-bool LexiconSerializer::Insert(const unsigned char* word, int length) {
-  int index = 0;
-  if (length == 0) {
+bool LexiconSerializer::Insert(const unsigned char* word, unsigned int length) {
+  unsigned int index = 0;
+  LexiconNode* node;
+
+  if (length <= 0) {
     return false;
   }
 
   if (this->wordCount == 0) {
     this->root = new LexiconNode;
-    this->root->child = nullptr;
-    this->root->sibling = nullptr;
-    this->root->value = word[0];
+    this->root->sibling = this->root->child = nullptr;
+    this->root->value = word[index];
     this->root->terminal = 0;
-    ++this->nodeCount;
+    this->nodeCount++;
   }
 
-  LexiconNode* node = this->root;
-  for (;;) {
-    if (node->value != word[index]) {
-      LexiconNode** link = &node->sibling;
-      node = *link;
-      if (node != nullptr && node->value <= word[index]) {
-        continue;
-      }
-
-      node = new LexiconNode;
-      ++this->nodeCount;
-      node->value = word[index];
-      node->sibling = *link;
-      node->child = nullptr;
-      node->terminal = 0;
-      *link = node;
-    }
-
-    for (;;) {
+  node = this->root;
+  while (index < length) {
+  newLoop:
+    if (node->value == word[index]) {
+    charMatched:
       if (++index == length) {
-        if (node->terminal != 0) {
-          return false;
-        }
-
-        node->terminal = 1;
-        ++this->wordCount;
-        return true;
-      }
-
-      LexiconNode** link = &node->child;
-      node = *link;
-      if (node != nullptr && node->value <= word[index]) {
         break;
       }
 
-      node = new LexiconNode;
-      ++this->nodeCount;
-      node->value = word[index];
-      node->sibling = *link;
-      node->child = nullptr;
-      node->terminal = 0;
-      *link = node;
+      if (node->child == nullptr || node->child->value > word[index]) {
+        LexiconNode* created = new LexiconNode;
+        this->nodeCount++;
+        created->value = word[index];
+        created->sibling = node->child;
+        created->child = nullptr;
+        created->terminal = 0;
+        node->child = created;
+        node = node->child;
+        goto charMatched;
+      }
+      node = node->child;
+      goto newLoop;
+    } else if (node->sibling == nullptr || node->sibling->value > word[index]) {
+      LexiconNode* created = new LexiconNode;
+      this->nodeCount++;
+      created->value = word[index];
+      created->sibling = node->sibling;
+      created->child = nullptr;
+      created->terminal = 0;
+      node->sibling = created;
+      node = created;
+      goto charMatched;
     }
+    node = node->sibling;
+    goto newLoop;
   }
+
+  if (node->terminal) {
+    return false;
+  } else {
+    node->terminal = 1;
+    this->wordCount++;
+  }
+  return true;
 }
