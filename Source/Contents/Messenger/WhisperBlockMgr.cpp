@@ -104,14 +104,12 @@ struct SpriteLayerResourcesMapDtor {
 SpriteLayerResourcesMapDtor::~SpriteLayerResourcesMapDtor() {
 }
 
-struct TreeStringIntDtor {
-  /* 0000 */ std::map<std::string, int>::_Mybase m_tree;
-  ~TreeStringIntDtor();
-};
-
+template <>
 // OFFSET: 0x00518F90
 // FUNCTION: fn_47696
-TreeStringIntDtor::~TreeStringIntDtor() {
+std::map<std::string, int>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
 }
 
 struct MapStringIntDtor {
@@ -144,13 +142,15 @@ struct TreeTempNodeAllocDtor {
 TreeTempNodeAllocDtor::~TreeTempNodeAllocDtor() {
 }
 
-struct TreeTempNodeDtor {
-  /* 0000 */ std::_Tree_temp_node<AllocTreeNodeStringInt> m_node;
-  ~TreeTempNodeDtor();
-};
-
+template <>
 // OFFSET: 0x00519440
 // FUNCTION: fn_47701
-TreeTempNodeDtor::~TreeTempNodeDtor() {
+std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    std::allocator_traits<AllocTreeNodeStringInt>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
 }
 
