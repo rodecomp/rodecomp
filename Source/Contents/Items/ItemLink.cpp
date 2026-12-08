@@ -163,7 +163,8 @@ void UIChatHisBox::DecodeItemLinkFields(const std::string& text, std::vector<std
     }
 
     for (unsigned int delimiter = 0; delimiter < sizeof(delimiters); ++delimiter) {
-      if (delimiters[delimiter] != buffer[position]) {
+      bool isMismatch = delimiters[delimiter] != buffer[position];
+      if (isMismatch) {
         continue;
       }
 
