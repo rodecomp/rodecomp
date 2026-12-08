@@ -3001,12 +3001,12 @@ void UIComboBoxID::OnLBtnUp(int x, int y) {
     } else {
       target->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->lines[this->selected].id, 0, 0, 0);
     }
-  } else if (UIWindow* parent = this->parent) {
+  } else if (this->parent) {
     const auto found = this->lineData.find(this->selected);
     if (found != this->lineData.end()) {
-      parent->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->lines[this->selected].id, found->second, 0, 0);
+      this->parent->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->lines[this->selected].id, found->second, 0, 0);
     } else {
-      parent->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->lines[this->selected].id, 0, 0, 0);
+      this->parent->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->lines[this->selected].id, 0, 0, 0);
     }
   }
 
