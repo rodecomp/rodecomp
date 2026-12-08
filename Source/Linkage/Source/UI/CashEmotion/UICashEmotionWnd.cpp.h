@@ -154,3 +154,5 @@ template <>
 constexpr __declspec(allocator) UICashEmotionPiece ** std::allocator<UICashEmotionPiece *>::allocate(const size_t _Count) {
   return static_cast<UICashEmotionPiece **>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
+
+template __forceinline void std::vector<UICashEmotionPiece*>::_Change_array(UICashEmotionPiece** const, const std::size_t, const std::size_t);

@@ -129,3 +129,6 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Inser
     _Orphan_range(_Whereptr, _Oldlast);
   }
 }
+
+template __forceinline unsigned char* std::vector<unsigned char>::_Umove(unsigned char*, unsigned char*, unsigned char*);
+template __forceinline unsigned char* std::allocator<unsigned char>::allocate(const std::size_t);

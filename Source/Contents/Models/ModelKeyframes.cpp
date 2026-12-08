@@ -20,6 +20,8 @@ struct ModelVectorKey {
 
 static_assert(sizeof(ModelVectorKey) == 20);
 
+template __declspec(noinline) void std::vector<ModelQuaternionKey>::_Buy_raw(const std::size_t);
+
 template <>
 // OFFSET: 0x0053FDA0
 // FUNCTION: fn_01713

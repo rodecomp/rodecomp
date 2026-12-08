@@ -300,3 +300,6 @@ constexpr void std::vector<char,std::allocator<char> >::_Insert_range<char *>(co
     _Orphan_range(_Whereptr, _Oldlast);
   }
 }
+
+template __forceinline char* std::vector<char>::_Umove(char*, char*, char*);
+template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);

@@ -144,3 +144,6 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template __declspec(noinline) ModelRotationKey* std::allocator<ModelRotationKey>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<ModelRotationKey>::_Change_array(ModelRotationKey* const, const std::size_t, const std::size_t);
