@@ -72,7 +72,7 @@ namespace {
 
 template <class T>
 struct CEffectAllocator : CAllocator {
-  CEffectAllocator() {}
+  CEffectAllocator();
   CEffect* Create() override;
 };
 
