@@ -103,6 +103,14 @@ UIPetInfoWnd::~UIPetInfoWnd() {
   }
 }
 
+// OFFSET: 0x008A5580
+// FUNCTION: fn_48546
+UIReplayButton::~UIReplayButton() = default;
+
+// OFFSET: 0x008A5660
+// FUNCTION: fn_48547
+UIReplayListBox::~UIReplayListBox() = default;
+
 // OFFSET: 0x008A56B0
 // FUNCTION: fn_46403
 __declspec(noinline) UIReplayRECControlWnd::~UIReplayRECControlWnd() {

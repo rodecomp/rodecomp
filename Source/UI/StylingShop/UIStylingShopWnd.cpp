@@ -24,6 +24,10 @@
 #include <mbstring.h>
 #include "Resource/MSGSTRINGID.h"
 
+// OFFSET: 0x00823BA0
+// FUNCTION: fn_48541
+UIStylingShopButton::~UIStylingShopButton() = default;
+
 // OFFSET: 0x00823C90
 // FUNCTION: fn_47478
 UIStylingshopTabParentWnd::~UIStylingshopTabParentWnd() = default;
@@ -1319,6 +1323,10 @@ void UIShowInfoWnd::DrawPaymentItem(const int& type, const int& zeny, const int&
     this->DrawBitmap(this->m_paymentLayout.iconX, this->geometry.height / 8 * row + this->m_paymentLayout.iconYOffset, bitmap, false);
   }
 }
+
+// OFFSET: 0x008237F0
+// FUNCTION: fn_48540
+UIAccBitmapButton::~UIAccBitmapButton() = default;
 
 // OFFSET: 0x00823AA0
 // FUNCTION: fn_10297

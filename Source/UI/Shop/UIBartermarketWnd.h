@@ -71,6 +71,7 @@ public:
 class UIBarterItemPurchaseWnd : public UIItemPurchaseWnd {
 public:
   UIBarterItemPurchaseWnd();
+  ~UIBarterItemPurchaseWnd() override;
   void Paint() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
@@ -87,6 +88,7 @@ public:
 class UIBartermarketWnd : public UIItemShopWnd {
 public:
   UIBartermarketWnd();
+  ~UIBartermarketWnd() override;
   void Paint() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
@@ -104,6 +106,7 @@ public:
   // OFFSET: 0x008401C0
   // FUNCTION: fn_10540
   UIPurchaseButton() = default;
+  ~UIPurchaseButton() override;
   void OnMouseHover(int x, int y) override;
 };
 

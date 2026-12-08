@@ -6,6 +6,7 @@
 class UIReplayButton : public UIBitmapButton {
 public:
   UIReplayButton();
+  ~UIReplayButton() override;
 
   void OnLBtnUp(int x, int y) override;
 };

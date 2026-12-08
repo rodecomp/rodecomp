@@ -985,3 +985,15 @@ struct PairStringIntDtor {
 // FUNCTION: fn_47698
 PairStringIntDtor::~PairStringIntDtor() {
 }
+
+// OFFSET: 0x008402F0
+// FUNCTION: fn_48542
+UIBarterItemPurchaseWnd::~UIBarterItemPurchaseWnd() = default;
+
+// OFFSET: 0x00840340
+// FUNCTION: fn_48543
+UIBartermarketWnd::~UIBartermarketWnd() = default;
+
+// OFFSET: 0x00840390
+// FUNCTION: fn_48544
+UIPurchaseButton::~UIPurchaseButton() = default;

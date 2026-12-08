@@ -269,6 +269,7 @@ public:
   // INLINED
   UIStylingShopButton() : UIBitmapButton() {
   }
+  ~UIStylingShopButton() override;
   // INLINED
   void SetArgument(int argument) {
     this->m_argument = argument;
@@ -287,6 +288,7 @@ public:
   // INLINED
   UIAccBitmapButton() : UIBitmapButton() {
   }
+  ~UIAccBitmapButton() override;
   // INLINED
   void SetArgument(int argument) {
     this->m_argument = argument;

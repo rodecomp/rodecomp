@@ -132,6 +132,10 @@ UINewMakeCharWnd::UINewMakeCharWnd()
   this->genderButtonStorage = 0;
 }
 
+// OFFSET: 0x007DA080
+// FUNCTION: fn_48545
+UIHairStyleButton::~UIHairStyleButton() = default;
+
 // OFFSET: 0x007DB320
 // FUNCTION: fn_09617
 void UIHairBitmap::OnLBtnDown(int x, int y) {

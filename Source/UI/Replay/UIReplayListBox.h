@@ -8,6 +8,7 @@ public:
   // INLINED
   UIReplayListBox() : UIListBox() {
   }
+  ~UIReplayListBox() override;
 
   void OnLBtnDown(int x, int y) override;
 };
