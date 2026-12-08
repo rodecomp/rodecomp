@@ -163,3 +163,10 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,ITEM_INFO>>>::_Nodept
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x005DB260
+// FUNCTION: fn_03789
+constexpr BarterChunk16* std::allocator<BarterChunk16>::allocate(const std::size_t _Count) {
+  return static_cast<BarterChunk16*>(std::_Allocate<std::_New_alignof<BarterChunk16>>(std::_Get_size_of_n<sizeof(BarterChunk16)>(_Count)));
+}

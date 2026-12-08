@@ -109,3 +109,15 @@ template std::string fmt::format<unsigned int&, int>(fmt::format_string<unsigned
 // FUNCTION: fn_47477
 template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr();
 template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
+
+template <>
+// OFFSET: 0x00689A90
+// FUNCTION: fn_05595
+__declspec(noinline) constexpr void std::fill<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>*, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>>(std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>* const _First, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>* const _Last, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>& _Val) {
+  std::_Adl_verify_range(_First, _Last);
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  for (; _UFirst != _ULast; ++_UFirst) {
+    *_UFirst = _Val;
+  }
+}

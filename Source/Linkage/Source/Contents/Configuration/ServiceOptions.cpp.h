@@ -76,3 +76,49 @@ using GameSettingsFunctionIterator = std::_List_unchecked_iterator<std::_List_va
 template void std::fill(GameSettingsActionIterator* const, GameSettingsActionIterator* const, const GameSettingsActionIterator&);
 template void std::fill(GameSettingsFunctionIterator* const, GameSettingsFunctionIterator* const, const GameSettingsFunctionIterator&);
 template __declspec(noinline) std::list<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>::~list() noexcept;
+
+template <>
+// OFFSET: 0x006C2B10
+// FUNCTION: fn_06326
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::function<void __cdecl(int,bool,bool,int,int)>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006C2C60
+// FUNCTION: fn_06327
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::function<void __cdecl(void)>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}

@@ -60,3 +60,24 @@ template __declspec(noinline) std::string std::operator+(const char* const, cons
 template std::_List_node<UITreeNode*, void*>* std::list<UITreeNode*>::_Emplace<UITreeNode* const&>(std::_List_node<UITreeNode*, void*>* const, UITreeNode* const&);
 template __declspec(noinline) std::_List_node<std::vector<UINaviLinkButton*>, void*>* std::allocator<std::_List_node<std::vector<UINaviLinkButton*>, void*>>::allocate(const std::size_t);
 template __declspec(noinline) std::_List_node<std::vector<UIItemTagButton*>, void*>* std::allocator<std::_List_node<std::vector<UIItemTagButton*>, void*>>::allocate(const std::size_t);
+
+template <>
+// OFFSET: 0x0089F2D0
+// FUNCTION: fn_11612
+constexpr void std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *>>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}

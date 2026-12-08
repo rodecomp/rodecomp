@@ -274,3 +274,59 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 template __declspec(noinline) void std::map<UIWindow*, SnapRectangle>::_Mybase::clear() noexcept;
 template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SavedWindowRectangle*>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SavedWindowRectangle*>>>, std::_Iterator_base0>::operator++() noexcept;
+
+template <>
+template <>
+// OFFSET: 0x00A87960
+// FUNCTION: fn_17069
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,SavedWindowRectangle *>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const int,SavedWindowRectangle *>,void *>>>(std::allocator<std::_Tree_node<std::pair<const int,SavedWindowRectangle *>,void *>>& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<const int,SavedWindowRectangle *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00A879D0
+// FUNCTION: fn_17070
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const WindowId,UIWindow *>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const WindowId,UIWindow *>,void *>>>(std::allocator<std::_Tree_node<std::pair<const WindowId,UIWindow *>,void *>>& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<const WindowId,UIWindow *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x00A87A40
+// FUNCTION: fn_17071
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<HWND__ * const,CWebBrowser *>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<HWND__ * const,CWebBrowser *>,void *>>>(std::allocator<std::_Tree_node<std::pair<HWND__ * const,CWebBrowser *>,void *>>& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<HWND__ * const,CWebBrowser *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+// OFFSET: 0x00AADBE0
+// FUNCTION: fn_17286
+void std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<UIWindow *>>,std::_Iterator_base0>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}

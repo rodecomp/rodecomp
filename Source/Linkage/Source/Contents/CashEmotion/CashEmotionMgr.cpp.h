@@ -230,3 +230,189 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<UIWindow * const,tagPOINT>>>::_
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x005957F0
+// FUNCTION: fn_02898
+__declspec(noinline) constexpr void std::fill<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionPack>>>>*, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionPack>>>>>(std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionPack>>>>* const _First, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionPack>>>>* const _Last, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionPack>>>>& _Val) {
+  std::_Adl_verify_range(_First, _Last);
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  for (; _UFirst != _ULast; ++_UFirst) {
+    *_UFirst = _Val;
+  }
+}
+
+template <>
+// OFFSET: 0x00595860
+// FUNCTION: fn_02899
+__declspec(noinline) constexpr void std::fill<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>*, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>>(std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>* const _First, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>* const _Last, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>& _Val) {
+  std::_Adl_verify_range(_First, _Last);
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  for (; _UFirst != _ULast; ++_UFirst) {
+    *_UFirst = _Val;
+  }
+}
+
+template <>
+// OFFSET: 0x005958D0
+// FUNCTION: fn_02900
+__declspec(noinline) constexpr void std::fill<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<const int,CashEmotionData>>>>>>>*, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<const int,CashEmotionData>>>>>>>>(std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<const int,CashEmotionData>>>>>>>* const _First, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<const int,CashEmotionData>>>>>>>* const _Last, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<const int,CashEmotionData>>>>>>>& _Val) {
+  std::_Adl_verify_range(_First, _Last);
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  for (; _UFirst != _ULast; ++_UFirst) {
+    *_UFirst = _Val;
+  }
+}
+
+template <>
+// OFFSET: 0x00595940
+// FUNCTION: fn_02901
+__declspec(noinline) constexpr void std::fill<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::vector<int,std::allocator<int>>>>>>*, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::vector<int,std::allocator<int>>>>>>>(std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::vector<int,std::allocator<int>>>>>>* const _First, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::vector<int,std::allocator<int>>>>>>* const _Last, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::vector<int,std::allocator<int>>>>>>& _Val) {
+  std::_Adl_verify_range(_First, _Last);
+  auto _UFirst = std::_Get_unwrapped(_First);
+  const auto _ULast = std::_Get_unwrapped(_Last);
+  for (; _UFirst != _ULast; ++_UFirst) {
+    *_UFirst = _Val;
+  }
+}
+
+template <>
+// OFFSET: 0x0059D6D0
+// FUNCTION: fn_02989
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionPack>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x0059D8B0
+// FUNCTION: fn_02991
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<const int,CashEmotionData>>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x0059D9A0
+// FUNCTION: fn_02992
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::vector<int,std::allocator<int>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x0059DA90
+// FUNCTION: fn_02993
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,CashEmotionData>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x0059DD60
+// FUNCTION: fn_02996
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char>>,std::pair<int,int>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x0059DE50
+// FUNCTION: fn_02997
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const CashEmotionSpecial,int>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}

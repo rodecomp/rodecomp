@@ -311,3 +311,14 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::vector<CEffect *
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+template <>
+// OFFSET: 0x00B18630
+// FUNCTION: fn_18454
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,CAllocator *>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const int,CAllocator *>,void *>>>(std::allocator<std::_Tree_node<std::pair<const int,CAllocator *>,void *>>& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<const int,CAllocator *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
