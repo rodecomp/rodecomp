@@ -212,14 +212,18 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     attack = HIBYTE(GetAsyncKeyState(VK_SHIFT)) == 0;
     if (actor->objectType == NPC_PET_TYPE) {
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-    } else if (g_session.GetMapProperty08() != 0 || this->scene->isSiegeMode != 0) {
+    } else if (g_session.GetMapProperty08() != 0) {
+      if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
+        attack = 0;
+        this->SetCursorAction(CURSOR_ACTION_DEFAULT);
+      }
+    } else if (this->scene->isSiegeMode != 0) {
       if (g_session.IsLocalPlayerAid(actor->GetGdid())) {
         attack = 0;
         this->SetCursorAction(CURSOR_ACTION_DEFAULT);
       }
     } else {
       this->SetCursorAction(CURSOR_ACTION_ATTACK);
-
     }
   }
 
@@ -426,22 +430,18 @@ void CGameMode::UpdateBalloons() {
         text.assign(CSkillInfo::DisplayName(shownSkill));
       }
 
-      UITransBalloonText* balloon = skillBalloon;
-      balloon->SetText(text.c_str(), 35);
-      const int balloonX = (g_renderer->viewport.width - 640) / 2 - balloon->geometry.width / 2 + 320;
-      balloon->Move(balloonX, 46 * g_renderer->viewport.height / 480);
-      balloon->SetColors(0x32FF32, 0);
+      this->skillBalloon->SetText(text.c_str(), 35);
+      this->skillBalloon->Move((g_renderer->viewport.width - 640) / 2 - this->skillBalloon->geometry.width / 2 + 320, 46 * g_renderer->viewport.height / 480);
+      this->skillBalloon->SetColors(0x32FF32, 0);
     }
 
     if (!hintBalloon) {
-      UITransBalloonText* balloon = new UITransBalloonText();
-      hintBalloon = balloon;
-      balloon->SetSize(8, 8);
-      g_windowMgr.AddRendered(hintBalloon);
-      balloon->SetText(LookupMessage(MSI_SELECTTARGET), 35);
-      const int hintX = (g_renderer->viewport.width - 640) / 2 - balloon->geometry.width / 2 + 320;
-      balloon->Move(hintX, 400 * g_renderer->viewport.height / 480);
-      balloon->SetColors(0x32FF32, 0);
+      this->skillHintBalloon = new UITransBalloonText();
+      this->skillHintBalloon->SetSize(8, 8);
+      g_windowMgr.AddRendered(this->skillHintBalloon);
+      this->skillHintBalloon->SetText(LookupMessage(MSI_SELECTTARGET), 35);
+      this->skillHintBalloon->Move((g_renderer->viewport.width - 640) / 2 - this->skillHintBalloon->geometry.width / 2 + 320, 400 * g_renderer->viewport.height / 480);
+      this->skillHintBalloon->SetColors(0x32FF32, 0);
     }
   }
 
@@ -449,11 +449,12 @@ void CGameMode::UpdateBalloons() {
     CPlayer* player = this->scene->player;
     const int x = player->render.screenX - 30;
     const int y = player->render.screenY;
-    int offset = static_cast<int>(static_cast<float>(12 * g_renderer->viewport.height / 480) * player->render.distanceScale);
+    const int offset = static_cast<int>(static_cast<float>(12 * g_renderer->viewport.height / 480) * player->render.distanceScale);
     if (g_session.IsScreenShakeActive()) {
-      offset = -offset;
+      this->itemWindow->Move(x, y - offset);
+    } else {
+      this->itemWindow->Move(x, y + offset);
     }
-    this->itemWindow->Move(x, y + offset);
   }
 
   if (this->achievementBalloon && timeGetTime() > this->achievementBalloonTick + 10000) {
