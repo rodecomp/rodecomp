@@ -11665,7 +11665,8 @@ void CGameMode::ReceiveActorAction(
 
   if (actor->render.state == ST_STAND && static_cast<CGameActor*>(actor)->hitTargetAid != targetAid && act.type != DMG_PICKUP_ITEM && act.type != DMG_SIT_DOWN && act.type != DMG_STAND_UP) {
     if (sourceAid == g_session.m_aid) {
-      if (this->scene->GetGameActorByAID(g_session.petGid)) {
+      CGameActor* const pet = this->scene->GetGameActorByAID(g_session.petGid);
+      if (pet != nullptr) {
         const int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
         const int friendlyState = g_session.GetPetFriendlyState(g_session.m_petFriendly);
         const int action = g_session.GetPetActionNumber(hungerLevel, friendlyState, 1);
