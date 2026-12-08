@@ -144,3 +144,11 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
     std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
   }
 }
+
+// OFFSET: 0x0069BAB0
+// FUNCTION: fn_05806
+template <>
+inline std::_Tree<std::_Tmap_traits<std::uint64_t, EquipmentPropertyDefinition *, std::less<std::uint64_t>, std::allocator<std::pair<std::uint64_t const, EquipmentPropertyDefinition *>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}

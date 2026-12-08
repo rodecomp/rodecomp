@@ -34,8 +34,25 @@ inline void std::list<CSkillInfo,std::allocator<CSkillInfo> >::push_back(const v
 }
 
 using SkillGroupTreeValue = std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::list<CSkillInfo>>>>;
-extern template std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>&
-std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>::operator++() noexcept;
+
+// OFFSET: 0x00770C20
+// FUNCTION: fn_08263
+template <>
+__declspec(noinline) std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>&
+std::_Tree_unchecked_const_iterator<SkillGroupTreeValue, std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = SkillGroupTreeValue::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
 
 template <>
 // OFFSET: 0x00772950

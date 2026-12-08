@@ -33,3 +33,11 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
+
+// OFFSET: 0x009AC1E0
+// FUNCTION: fn_13771
+template <>
+inline std::_Tree<std::_Tmap_traits<UIWindow *, POINT, std::less<UIWindow *>, std::allocator<std::pair<UIWindow * const, POINT>>, 0>>::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
