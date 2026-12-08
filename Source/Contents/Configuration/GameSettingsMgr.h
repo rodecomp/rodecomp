@@ -14,6 +14,10 @@
 #include <vector>
 
 struct GameSettingsOption {
+  // OFFSET: 0x006C00E0
+  // FUNCTION: fn_06301
+  GameSettingsOption() = default;
+
   /* 0000 */ int id = 300;
   /* 0004 */ int tab;
   /* 0008 */ int type;

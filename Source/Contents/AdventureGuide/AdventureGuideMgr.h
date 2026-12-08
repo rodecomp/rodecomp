@@ -81,6 +81,9 @@ struct AdventureGuideEpisode {
 };
 
 struct AdventureGuideContents {
+  // OFFSET: 0x00661160
+  // FUNCTION: fn_05223
+  AdventureGuideContents() = default;
   bool IsAvailable() const;
 
   /* 0000 */ std::uint8_t flag;

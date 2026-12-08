@@ -148,6 +148,14 @@ public:
 };
 class CItemData {
 public:
+  CItemData() = default;
+  // OFFSET: 0x009D8CD0
+  // FUNCTION: fn_14270
+  CItemData(const CItemData&) = default;
+  CItemData(CItemData&&) = default;
+  CItemData& operator=(const CItemData&) = default;
+  CItemData& operator=(CItemData&&) = default;
+
   /* 0000 */ int id = 0;
   /* 0004 */ AdventureGuideEntry entry;
   /* 0034 */ int type;
@@ -160,6 +168,14 @@ public:
 };
 class CQuestInfo {
 public:
+  CQuestInfo() = default;
+  // OFFSET: 0x009D8D80
+  // FUNCTION: fn_14271
+  CQuestInfo(const CQuestInfo&) = default;
+  CQuestInfo(CQuestInfo&&) = default;
+  CQuestInfo& operator=(const CQuestInfo&) = default;
+  CQuestInfo& operator=(CQuestInfo&&) = default;
+
   /* 0000 */ int id = 0;
   /* 0004 */ AdventureGuideContents contents;
   /* 0050 */ int type;
