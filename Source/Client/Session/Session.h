@@ -81,6 +81,13 @@ struct GuildStorageLogEntry {
   /* 0060 */ unsigned char cards[16];
   /* 0070 */ unsigned char category;
   /* 0072 */ std::int16_t grade;
+
+  // OFFSET: 0x00D03F40
+  // FUNCTION: fn_21552
+  GuildStorageLogEntry(const GuildStorageLogEntry& other) = default;
+  GuildStorageLogEntry(GuildStorageLogEntry&& other) = default;
+  GuildStorageLogEntry& operator=(const GuildStorageLogEntry& other) = default;
+  GuildStorageLogEntry& operator=(GuildStorageLogEntry&& other) = default;
 };
 
 struct SessionRecord6144 {
@@ -204,6 +211,14 @@ struct SearchStoreResult {
   /* 0058 */ int price;
   /* 005C */ std::uint16_t quantity;
   /* 0060 */ ITEM_INFO item;
+
+  // OFFSET: 0x00D04460
+  // FUNCTION: fn_21560
+  SearchStoreResult() = default;
+  SearchStoreResult(const SearchStoreResult& other) = default;
+  SearchStoreResult(SearchStoreResult&& other) = default;
+  SearchStoreResult& operator=(const SearchStoreResult& other) = default;
+  SearchStoreResult& operator=(SearchStoreResult&& other) = default;
 };
 
 static_assert(sizeof(SearchStoreResult) == 0x158);
