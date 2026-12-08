@@ -190,7 +190,9 @@ std::vector<const ReputeInfo*> CReputeMgr::FindReputes(const std::string& keywor
       continue;
     }
 
-    if (REPUTE_VISIBLE == entry->second.visibility || (REPUTE_VISIBLE_WITH_POINT == entry->second.visibility && 0 != entry->second.point)) {
+    if (REPUTE_VISIBLE == entry->second.visibility) {
+      reputes.push_back(&entry->second);
+    } else if (REPUTE_VISIBLE_WITH_POINT == entry->second.visibility && 0 != entry->second.point) {
       reputes.push_back(&entry->second);
     }
   }
