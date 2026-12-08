@@ -3672,7 +3672,7 @@ void CSession::InitJobSpriteNames() {
   this->m_jobSpriteNames[157] = OBFUSCATE_ARRAY("제네릭\\제네릭", 0x9B9D51AD3515F779ULL, char).Text();
   this->m_jobSpriteNames[158] = OBFUSCATE_ARRAY("로그\\로그", 0xB5D7B5AF4FEDFF57ULL, char).Text();
   this->m_jobSpriteNames[240] = OBFUSCATE_ARRAY("초보자\\초보자", 0x67DD5BAB1919D9D1ULL, char).Text();
-  this->m_jobSpriteNames[241] = OBFUSCATE_TEXT("초보자\\초보자", 0xB5F3F779237315F3ULL);
+  this->m_jobSpriteNames[241] = OBFUSCATE_ARRAY("초보자\\초보자", 0xB5F3F779237315F3ULL, char).Text();
   this->m_jobSpriteNames[242] = PoringSuperNovice2SpriteName().Text();
   this->m_jobSpriteNames[243] = PoringSuperNovice2BabySpriteName().Text();
   this->m_jobSpriteNames[244] = SheepPriestBabySpriteName().Text();
