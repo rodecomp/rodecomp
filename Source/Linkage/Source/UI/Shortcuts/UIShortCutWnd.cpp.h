@@ -154,3 +154,47 @@ constexpr auto std::vector<UIChatHisBox *,std::allocator<UIChatHisBox *> >::_Emp
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+template <>
+// OFFSET: 0x0090E110
+// FUNCTION: fn_12457
+constexpr void std::vector<SkillInfoEntry,std::allocator<SkillInfoEntry> >::_Assign_range<SkillInfoEntry *>(SkillInfoEntry * _First, SkillInfoEntry * _Last, std::forward_iterator_tag) {
+  const auto _Newsize = _Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<SkillInfoEntry *, SkillInfoEntry*>::_Trivially_copyable>,
+                    std::_Uses_default_construct<_Alty, SkillInfoEntry*, decltype(*_First)>,
+                    std::_Uses_default_destroy<_Alty, SkillInfoEntry*>>) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+    }
+
+    _Mylast = std::_Refancy<pointer>(std::_Copy_memmove(_First, _Last, std::_Unfancy(_Myfirst)));
+    return;
+  }
+  auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Newsize > _Oldsize) {
+    const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
+    if (_Newsize > _Oldcapacity) {
+      _Clear_and_reserve_geometric(_Newsize);
+      _Oldsize = 0;
+    }
+
+    SkillInfoEntry * const _Mid = std::next(_First, static_cast<difference_type>(_Oldsize));
+    std::_Copy_unchecked(_First, _Mid, _Myfirst);
+    _Mylast = _Ucopy(_Mid, _Last, _Mylast);
+  } else {
+    const pointer _Newlast = _Myfirst + _Newsize;
+    std::_Copy_unchecked(_First, _Last, _Myfirst);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+}

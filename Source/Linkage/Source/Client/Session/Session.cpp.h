@@ -837,3 +837,25 @@ constexpr std::vector<std::basic_string<char,std::char_traits<char>,std::allocat
     : _Mypair(std::_One_then_variadic_args_t{}, _Al) {
   _Construct_n_copies_of_ty(_Count, std::_Value_init_tag{});
 }
+
+template <>
+// OFFSET: 0x00E03440
+// FUNCTION: fn_23672
+constexpr auto std::vector<char const *,std::allocator<char const *> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer {
+  return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
+}
+
+template <>
+template <>
+// OFFSET: 0x00E28040
+// FUNCTION: fn_23947
+constexpr auto std::vector<unsigned char,std::allocator<unsigned char> >::insert<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char> > >, 0>(const_iterator _Where, std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char> > > _First, std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char> > > _Last) -> iterator {
+  const pointer _Whereptr = _Where._Ptr;
+  auto& _My_data = _Mypair._Myval2;
+  const pointer _Oldfirst = _My_data._Myfirst;
+
+  std::_Adl_verify_range(_First, _Last);
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Oldfirst);
+  _Insert_range(_Where, std::_Get_unwrapped(_First), std::_Get_unwrapped(_Last), std::_Iter_cat_t<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<unsigned char> > >>{});
+  return _Make_iterator_offset(_Whereoff);
+}

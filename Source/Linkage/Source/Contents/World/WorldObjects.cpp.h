@@ -65,3 +65,23 @@
 template void std::list<std::uint32_t>::push_back(const std::uint32_t&);
 
 template __declspec(noinline) std::string std::operator+(std::string&&, std::string&&);
+
+template <>
+// OFFSET: 0x00CEF3E0
+// FUNCTION: fn_21394
+constexpr auto std::vector<int,std::allocator<int> >::erase(const_iterator _First, const_iterator _Last) noexcept -> iterator {
+  const pointer _Firstptr = _First._Ptr;
+  const pointer _Lastptr = _Last._Ptr;
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Mylast = _My_data._Mylast;
+
+  if (_Firstptr != _Lastptr) {
+    _Orphan_range(_Firstptr, _Mylast);
+
+    const pointer _Newlast = std::_Move_unchecked(_Lastptr, _Mylast, _Firstptr);
+    _Destroy(_Newlast, _Mylast);
+    _Mylast = _Newlast;
+  }
+
+  return iterator(_Firstptr, std::addressof(_My_data));
+}

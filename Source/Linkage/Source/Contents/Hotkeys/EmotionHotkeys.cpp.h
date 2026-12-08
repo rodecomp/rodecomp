@@ -49,3 +49,18 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+
+template <>
+template <>
+// OFFSET: 0x00E27E90
+// FUNCTION: fn_23946
+constexpr decltype(auto) std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::emplace_back<char const *>(char const *&& _Val0) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Mylast = _My_data._Mylast;
+  if (_Mylast != _My_data._Myend) {
+    return _Emplace_back_with_unused_capacity(std::forward<char const *>(_Val0));
+  }
+
+  std::basic_string<char,std::char_traits<char>,std::allocator<char> >& _Result = *_Emplace_reallocate(_Mylast, std::forward<char const *>(_Val0));
+  return _Result;
+}

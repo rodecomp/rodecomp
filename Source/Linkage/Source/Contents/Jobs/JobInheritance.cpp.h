@@ -44,3 +44,103 @@ template __declspec(noinline) const char* EncryptedName<10, 0x6BA557130BDFE997UL
 template const char* EncryptedName<10, 0x050DF16FC75B25B9ULL>::Text();
 template const char* EncryptedName<18, 0x6D05D5271B5D65C3ULL>::Text();
 template const char* EncryptedName<18, 0x3D8387EF97A37DCFULL>::Text();
+
+#include "Contents/Skills/SkillId.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Client/Mode/ModeMessage.h"
+#include "Contents/Actors/ActorEnums.h"
+#include "UI/Window/UIEnums.h"
+#include "Contents/CombatTypes.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/GameModeEnums.h"
+#include "Contents/ClientState.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Contents/Items/ItemType.h"
+#include "Contents/Items/WeaponType.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Contents/Messenger/ClientMessenger.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+#include "Contents/Messenger/EquipmentPropertyStore.h"
+#include "Contents/Skills/SkillInfo.h"
+#include "Client/Session/Session.h"
+#include "Contents/Actors/GameActor.h"
+#include "Contents/Effects/Core/EffectLists.h"
+#include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Actors/Resources/EquipmentResourceMgr.h"
+#include "Contents/Skills/ClientSkills.h"
+#include "Contents/Sound/SoundMgr.h"
+#include "Contents/Jobs/JobInheritance.h"
+#include "Contents/Jobs/JobId.h"
+#include "Contents/Map/MapPropertyMgr.h"
+#include "Contents/Skills/PlayerSkillBundle.h"
+#include "Contents/World/World.h"
+#include "File/MapName.h"
+#include "Script/LuaScript.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Utility/Text/FormatString.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Effects/Skills/AMachineEffect.h"
+#include "Contents/Effects/Core/RagEffect.h"
+#include "Resource/World/TerrainResource.h"
+#include "Utility/Math/AffineMatrix.h"
+#include "Contents/Camera/Camera.h"
+#include "Resource/MSGSTRINGID.h"
+#include "Contents/Actors/Resources/BodyResources.h"
+#include "Utility/Cipher/Obfuscate.h"
+#include "UI/Items/UIItemParamChangeDisplayWnd.h"
+#include <cstring>
+#include <list>
+#include <new>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+template <>
+template <>
+// OFFSET: 0x00E04A90
+// FUNCTION: fn_23719
+constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> > >::_Emplace_reallocate<std::pair<int,int> >(const pointer _Whereptr, std::pair<int,int>&& _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<std::pair<int,int>>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
