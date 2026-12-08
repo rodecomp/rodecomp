@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Archive/GPakUpdate.h"
+#include "Archive/GPak.h"
+#include <vector>
 #include <map>
 
 #include "Archive/PakUsedBlock.h"
@@ -145,4 +147,25 @@ std::_Tree_val<std::_Tree_simple_types<std::basic_string<char,std::char_traits<c
 
   _Head->_Parent->_Color = _Black;
   return _Newnode;
+}
+
+template <>
+// OFFSET: 0x005F73A0
+// FUNCTION: fn_04033
+constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry>>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
 }

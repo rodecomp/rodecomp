@@ -524,3 +524,242 @@ std::_Tree_val<std::_Tree_simple_types<unsigned __int64>>::_Nodeptr std::_Tree_v
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x006B7810
+// FUNCTION: fn_06212
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,EquipmentValueC>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B7AE0
+// FUNCTION: fn_06215
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,EquipmentPropertyDefinition *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B7BD0
+// FUNCTION: fn_06216
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int,EquipmentProperties::CEquipmentCombiitem *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B7CC0
+// FUNCTION: fn_06217
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned int,EquipmentProperties::CEquipmentExpansion *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B7DB0
+// FUNCTION: fn_06218
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,EquipmentProperties::CEquipmentWearable *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B8260
+// FUNCTION: fn_06223
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<const int,EquipmentEntryB>>>,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<const int,std::unordered_map<int,EquipmentEntryB,EquipmentProperties::CEquipmentValueHash,std::equal_to<int>,std::allocator<std::pair<const int,EquipmentEntryB>>>>>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B8530
+// FUNCTION: fn_06226
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::unordered_map<unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<const unsigned int,float>>>,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<const unsigned int,std::unordered_map<unsigned int,float,std::hash<unsigned int>,std::equal_to<unsigned int>,std::allocator<std::pair<const unsigned int,float>>>>>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006B8620
+// FUNCTION: fn_06227
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const unsigned __int64,EquipmentPropertyDefinition *>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+  const auto _Oldsize = size();
+  auto& _Alvec = _Mypair._Get_first();
+  if (_Oldsize < _Cells) {
+    const auto _Newvec = _Alvec.allocate(_Cells);
+    if (_Oldsize != 0) {
+      _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
+      _Alvec.deallocate(_Mypair._Myval2._Myfirst, _Oldsize);
+    }
+
+    _Mypair._Myval2._Myfirst = _Newvec;
+    const auto _Newend = _Newvec + _Cells;
+    _Mypair._Myval2._Mylast = _Newend;
+    _Mypair._Myval2._Myend = _Newend;
+    std::uninitialized_fill(_Newvec, _Newend, _Val);
+  } else {
+    std::fill(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast, _Val);
+  }
+}
+
+template <>
+// OFFSET: 0x006BA400
+// FUNCTION: fn_06247
+auto std::_Hash<std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int>>,std::allocator<std::pair<const unsigned int,unsigned int>>,false>>::_Insert_new_node_before(const std::size_t _Hashval, const _Nodeptr _Insert_before, const _Nodeptr _Newnode) noexcept -> _Nodeptr {
+  const _Nodeptr _Insert_after = _Insert_before->_Prev;
+  ++_List._Mypair._Myval2._Mysize;
+  std::_Construct_in_place(_Newnode->_Next, _Insert_before);
+  std::_Construct_in_place(_Newnode->_Prev, _Insert_after);
+  _Insert_after->_Next = _Newnode;
+  _Insert_before->_Prev = _Newnode;
+
+  const auto _Head = _List._Mypair._Myval2._Myhead;
+  const auto _Bucket_array = _Vec._Mypair._Myval2._Myfirst;
+  const size_type _Bucket = _Hashval & _Mask;
+  _Unchecked_iterator& _Bucket_lo = _Bucket_array[_Bucket << 1];
+  _Unchecked_iterator& _Bucket_hi = _Bucket_array[(_Bucket << 1) + 1];
+  if (_Bucket_lo._Ptr == _Head) {
+    _Bucket_lo._Ptr = _Newnode;
+    _Bucket_hi._Ptr = _Newnode;
+  } else if (_Bucket_lo._Ptr == _Insert_before) {
+    _Bucket_lo._Ptr = _Newnode;
+  } else if (_Bucket_hi._Ptr == _Insert_after) {
+    _Bucket_hi._Ptr = _Newnode;
+  }
+
+  return _Newnode;
+}
+
+template <>
+// OFFSET: 0x006BAF70
+// FUNCTION: fn_06255
+inline void std::_Hash<std::_Umap_traits<int,EquipmentValueC,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int>>,std::allocator<std::pair<const int,EquipmentValueC>>,false>>::_Rehash_for_1() {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  const auto _Newsize = _Oldsize + 1;
+  _Forced_rehash(_Desired_grow_bucket_count(_Newsize));
+}
+
+template <>
+// OFFSET: 0x006BB000
+// FUNCTION: fn_06256
+inline void std::_Hash<std::_Umap_traits<unsigned int,unsigned int,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int>>,std::allocator<std::pair<const unsigned int,unsigned int>>,false>>::_Rehash_for_1() {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  const auto _Newsize = _Oldsize + 1;
+  _Forced_rehash(_Desired_grow_bucket_count(_Newsize));
+}
+
+template <>
+// OFFSET: 0x006BB090
+// FUNCTION: fn_06257
+inline void std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentCombiitem *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int>>,std::allocator<std::pair<const unsigned int,EquipmentProperties::CEquipmentCombiitem *>>,false>>::_Rehash_for_1() {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  const auto _Newsize = _Oldsize + 1;
+  _Forced_rehash(_Desired_grow_bucket_count(_Newsize));
+}

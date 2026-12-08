@@ -41,6 +41,29 @@
 #include <format>
 #include <windows.h>
 
+template <>
+template <>
+// OFFSET: 0x009D8400
+// FUNCTION: fn_14257
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,CBitmapRes *>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const int,CBitmapRes *>,void *>>>(std::allocator<std::_Tree_node<std::pair<const int,CBitmapRes *>,void *>>& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<const int,CBitmapRes *>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+template <>
+template <>
+// OFFSET: 0x009E1190
+// FUNCTION: fn_14392
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned int>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const int,unsigned int>,void *>>>(std::allocator<std::_Tree_node<std::pair<const int,unsigned int>,void *>>& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<const int,unsigned int>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+
 template __declspec(noinline) char* std::allocator<char>::allocate(const std::size_t);
 template __declspec(noinline) std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, std::size_t, const char* const, std::size_t) noexcept;
