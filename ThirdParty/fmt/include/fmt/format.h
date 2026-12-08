@@ -2730,6 +2730,8 @@ inline FMT_CONSTEXPR20 void adjust_precision(int& precision, int exp10) {
 // Generates output using the Grisu digit-gen algorithm.
 // error: the size of the region (lower, upper) outside of which numbers
 // definitely do not round to value (Delta in Grisu3).
+// OFFSET: 0x0058ED30
+// FUNCTION: fn_02808
 FMT_INLINE FMT_CONSTEXPR20 auto grisu_gen_digits(fp value, uint64_t error,
                                                  int& exp,
                                                  gen_digits_handler& handler)
@@ -2937,6 +2939,8 @@ class bigint {
     return static_cast<int>(bigits_.size()) + exp_;
   }
 
+  // OFFSET: 0x0058A110
+  // FUNCTION: fn_02750
   FMT_NOINLINE FMT_CONSTEXPR20 bigint& operator<<=(int shift) {
     FMT_ASSERT(shift >= 0, "");
     exp_ += shift / bigit_bits;

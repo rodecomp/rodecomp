@@ -2610,6 +2610,8 @@ SmallString& SmallString::operator=(const SmallString& s)
    }
    return *this;
 }
+// OFFSET: 0x00C8A9D0
+// FUNCTION: fn_20565
 const SmallString& SmallString::operator=(const char* str)
 {
    unicode_ = 0;
