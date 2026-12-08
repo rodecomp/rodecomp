@@ -49,42 +49,39 @@ int CRendererDX7::SaveBitmap(const char* filename, CBitmapRes* overlay) {
   header.bfOffBits = 54;
   header.bfSize = 3 * (this->viewport.width * this->viewport.height + 18);
   std::fwrite(&header, sizeof(header), 1, file);
-  BITMAPINFOHEADER information;
-  information.biWidth = this->viewport.width;
-  information.biHeight = this->viewport.height;
-  information.biPlanes = 1;
-  information.biBitCount = 24;
-  information.biYPelsPerMeter = 0;
-  information.biXPelsPerMeter = 0;
-  information.biSize = sizeof(information);
-  information.biCompression = 0;
-  information.biSizeImage = 0;
-  information.biClrUsed = 0;
-  information.biClrImportant = 0;
-  std::fwrite(&information, sizeof(information), 1, file);
+  BITMAPINFO information;
+  information.bmiHeader.biPlanes = 1;
+  information.bmiHeader.biXPelsPerMeter = 0;
+  information.bmiHeader.biYPelsPerMeter = 0;
+  information.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+  information.bmiHeader.biCompression = 0;
+  information.bmiHeader.biSizeImage = 0;
+  information.bmiHeader.biClrImportant = 0;
+  information.bmiHeader.biClrUsed = 0;
+  information.bmiHeader.biBitCount = 24;
+  information.bmiHeader.biWidth = this->viewport.width;
+  information.bmiHeader.biHeight = this->viewport.height;
+  std::fwrite(&information, sizeof(BITMAPINFOHEADER), 1, file);
 
   const DeviceOwnerDX7* owner = g_deviceOwnerDX7;
-  const DWORD redMask = owner ? owner->redMask : 0;
-  const DWORD greenMask = owner ? owner->greenMask : 0;
-  const DWORD blueMask = owner ? owner->blueMask : 0;
+  const DWORD masks[3] = {owner ? owner->redMask : 0, owner ? owner->greenMask : 0, owner ? owner->blueMask : 0};
   const DWORD redShift = owner ? owner->red.shift : 0;
   const DWORD greenShift = owner ? owner->green.shift : 0;
   const DWORD blueShift = owner ? owner->blue.shift : 0;
   const DWORD redExpansion = owner ? owner->red.expansion : 8;
   const DWORD greenExpansion = owner ? owner->green.expansion : 8;
   const DWORD blueExpansion = owner ? owner->blue.expansion : 8;
-  const std::uint16_t transparent = DeviceOwnerDX7Handle(g_deviceOwnerDX7).PackColor(255, 0, 255);
+  const std::uint16_t transparent = reinterpret_cast<const DeviceOwnerDX7Handle*>(&g_deviceOwnerDX7)->PackColor(255, 0, 255);
   unsigned char row[10800];
 
   for (int y = this->viewport.height - 1; y >= 0;) {
     const unsigned char* source = static_cast<const unsigned char*>(this->backBuffer.pixels) + this->backBuffer.pitch * y;
-    unsigned char* destination = row;
 
     if (this->backBuffer.bitsPerPixel == 16) {
-      for (int x = 0; x < this->viewport.width; ++x, destination += 3) {
+      for (int x = 0; x < this->viewport.width; ++x) {
         if (x >= this->viewport.width - overlay->image.width && y >= this->viewport.height - overlay->image.height) {
-          const int overlayY = y - (this->viewport.height - overlay->image.height);
-          const int overlayX = x - (this->viewport.width - overlay->image.width);
+          const int overlayY = overlay->image.height - this->viewport.height + y;
+          const int overlayX = overlay->image.width - this->viewport.width + x;
 
           if (overlayX >= 0 && overlayX < overlay->image.width && overlayY >= 0 && overlayY < overlay->image.height) {
             const unsigned color = overlay->image.pixels[overlayX + overlayY * overlay->image.width];
@@ -93,41 +90,36 @@ int CRendererDX7::SaveBitmap(const char* filename, CBitmapRes* overlay) {
             const int blue = color & 0xFF;
 
             if (transparent != PackedColor(owner, red, green, blue)) {
-              destination[0] = static_cast<unsigned char>(blue);
-              destination[1] = static_cast<unsigned char>(green);
-              destination[2] = static_cast<unsigned char>(red);
+              row[x * 3 + 0] = static_cast<unsigned char>(blue);
+              row[x * 3 + 1] = static_cast<unsigned char>(green);
+              row[x * 3 + 2] = static_cast<unsigned char>(red);
               continue;
             }
           }
         }
 
-        const std::uint16_t pixel = reinterpret_cast<const std::uint16_t*>(source)[x];
-        const unsigned char red = ExpandedChannel(pixel, redMask, redShift, redExpansion);
-        const unsigned char green = ExpandedChannel(pixel, greenMask, greenShift, greenExpansion);
-        const unsigned char blue = ExpandedChannel(pixel, blueMask, blueShift, blueExpansion);
-        destination[0] = blue;
-        destination[1] = green;
-        destination[2] = red;
+        const DWORD pixel = *reinterpret_cast<const std::uint16_t*>(&source[x * 2]);
+        row[x * 3 + 0] = ExpandedChannel(pixel, masks[2], blueShift, blueExpansion);
+        row[x * 3 + 1] = ExpandedChannel(pixel, masks[1], greenShift, greenExpansion);
+        row[x * 3 + 2] = ExpandedChannel(pixel, masks[0], redShift, redExpansion);
       }
     } else {
-      const unsigned char* pixel = source;
-
-      for (int x = 0; x < this->viewport.width; ++x, pixel += 4, destination += 3) {
+      for (int x = 0; x < this->viewport.width; ++x) {
         if (x >= this->viewport.width - overlay->image.width && y >= this->viewport.height - overlay->image.height) {
-          const int overlayY = y - (this->viewport.height - overlay->image.height);
-          const int overlayX = x - (this->viewport.width - overlay->image.width);
+          const int overlayY = overlay->image.height - this->viewport.height + y;
+          const int overlayX = overlay->image.width - this->viewport.width + x;
 
           if (overlayX >= 0 && overlayX < overlay->image.width && overlayY >= 0 && overlayY < overlay->image.height) {
             const unsigned color = overlay->image.pixels[overlayX + overlayY * overlay->image.width];
 
             if ((color & 0xFFFFFF) != 0xFF00FF) {
-              std::memcpy(destination, &color, 3);
+              std::memcpy(&row[x * 3], &color, 3);
               continue;
             }
           }
         }
 
-        std::memcpy(destination, pixel, 3);
+        std::memcpy(&row[x * 3], &source[x * 4], 3);
       }
     }
 
