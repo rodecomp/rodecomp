@@ -269,6 +269,10 @@ annotation is removed from main. IDs remain reserved; unrelated symbols must not
 
 ## Common MSVC v142 matching tips
 
+**Before working on any function's match score, read `BYTEMATCHING.md`.** It covers how `td`
+scores functions, the levers that worked (with proofs), the levers already closed, and the
+open leads, so you don't repeat measured dead ends.
+
 - Declaration order of locals affects stack layout and register allocation.
 - `if (a) {...} else {...}` vs early return changes block order.
 - Signed vs unsigned comparisons choose `jl`/`jb`; check the original jumps.
