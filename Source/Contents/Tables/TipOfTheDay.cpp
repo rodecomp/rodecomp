@@ -32,7 +32,7 @@ int CTipOfTheDay::Load() {
     fName = g_serverLanguage->ServiceName("tipofday.txt");
 
     if (!ResourceExists(fName, 0)) {
-      return 0;
+      goto fail;
     }
 
     bDataFolder = true;
@@ -42,7 +42,7 @@ int CTipOfTheDay::Load() {
     CFile fp;
 
     if (!fp.Open(fName, 0, true, false)) {
-      return 0;
+      goto fail;
     }
 
     fileSize = static_cast<int>(fp.GetSize());
@@ -53,7 +53,7 @@ int CTipOfTheDay::Load() {
     FILE* file = std::fopen(fName, "r");
 
     if (file == nullptr) {
-      return 0;
+      goto fail;
     }
 
     std::fseek(file, 0, SEEK_END);
@@ -64,22 +64,31 @@ int CTipOfTheDay::Load() {
     std::fclose(file);
   }
 
+  goto parse;
+
+fail:
+  return 0;
+
+parse:
   fileBuf[fileSize] = 0;
 
   char* baseBuf = fileBuf;
   StringList tmpList;
 
   for (int i = 0; i < fileSize; ++i) {
-    if (fileBuf[i] == 10) {
-      fileBuf[i] = 0;
-      AppendLine(tmpList, baseBuf);
-      baseBuf = fileBuf + i + 1;
-    } else if (fileBuf[i] == '#') {
+    switch (fileBuf[i]) {
+    case '#':
       fileBuf[i] = 0;
       AppendLine(tmpList, baseBuf);
       this->m_tipList.push_back(tmpList);
       tmpList.clear();
       baseBuf = fileBuf + i + 1;
+      break;
+    case '\n':
+      fileBuf[i] = 0;
+      AppendLine(tmpList, baseBuf);
+      baseBuf = fileBuf + i + 1;
+      break;
     }
   }
 
