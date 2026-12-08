@@ -117,6 +117,42 @@ namespace {
   }
 }
 
+struct PakLinkNode {
+  /* 0000 */ PakLinkNode* m_next;
+  /* 0004 */ PakLinkNode* m_prev;
+};
+
+struct PakIntrusiveLink {
+  /* 0000 */ unsigned int padding_0000;
+  /* 0004 */ PakLinkNode* m_prev;
+  /* 0008 */ PakLinkNode* m_next;
+
+  void Unlink64AE10();
+  void Unlink64AE30();
+  void Unlink657820();
+};
+
+// OFFSET: 0x0064AE10
+// FUNCTION: fn_04910
+void PakIntrusiveLink::Unlink64AE10() {
+  this->m_prev->m_next = this->m_next;
+  this->m_next->m_prev = this->m_prev;
+}
+
+// OFFSET: 0x0064AE30
+// FUNCTION: fn_04911
+void PakIntrusiveLink::Unlink64AE30() {
+  this->m_prev->m_next = this->m_next;
+  this->m_next->m_prev = this->m_prev;
+}
+
+// OFFSET: 0x00657820
+// FUNCTION: fn_05092
+void PakIntrusiveLink::Unlink657820() {
+  this->m_prev->m_next = this->m_next;
+  this->m_next->m_prev = this->m_prev;
+}
+
 // OFFSET: 0x00AE97D0
 // FUNCTION: fn_18107
 CGPak::~CGPak() {

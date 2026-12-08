@@ -18,6 +18,9 @@ struct GuildBanTarget {
 class UIGuildHelperWnd : public UIFrameWnd {
 public:
   UIGuildHelperWnd();
+  // OFFSET: 0x00954DF0
+  // FUNCTION: fn_47668
+  ~UIGuildHelperWnd() override {}
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -62,6 +65,9 @@ protected:
 class UIGuildLeaveReasonDescWnd : public UIFrameWnd {
 public:
   UIGuildLeaveReasonDescWnd();
+  // OFFSET: 0x00954EF0
+  // FUNCTION: fn_47636
+  ~UIGuildLeaveReasonDescWnd() override {}
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
