@@ -1784,6 +1784,54 @@ void CFullScreenEffect::Render() {
   }
 }
 
+// OFFSET: 0x00717180
+// FUNCTION: fn_48460
+void CFullScreenEffect::RenderParticle(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  RenderPrimitive& primitive = particle->primitive;
+  primitive.texture = particle->texture;
+  const float left = g_textureOffsetX / primitive.texture->TextureWidth();
+  const float right = (primitive.texture->Width() + g_textureOffsetX) / primitive.texture->TextureWidth();
+  const float top = g_textureOffsetY / primitive.texture->TextureHeight();
+  const float bottom = (primitive.texture->Height() + g_textureOffsetY) / primitive.texture->TextureHeight();
+  const std::uint32_t color = ((particle->alpha << 8 | particle->red) << 8 | particle->green) << 8 | particle->blue;
+
+  RenderVertex* vertices = primitive.quad;
+  switch (particle->columnIndex) {
+  case FULL_SCREEN_EFFECT_TOP_LEFT:
+    SetScreenVertex(vertices[0], 0.0f, 0.0f, color, right, top);
+    SetScreenVertex(vertices[1], static_cast<float>(g_renderer->viewport.centerX), 0.0f, color, left, top);
+    SetScreenVertex(vertices[2], 0.0f, static_cast<float>(g_renderer->viewport.centerY), color, right, bottom);
+    SetScreenVertex(vertices[3], static_cast<float>(g_renderer->viewport.centerX), static_cast<float>(g_renderer->viewport.centerY), color, left, bottom);
+    break;
+  case FULL_SCREEN_EFFECT_TOP_RIGHT:
+    SetScreenVertex(vertices[0], static_cast<float>(g_renderer->viewport.centerX), 0.0f, color, left, top);
+    SetScreenVertex(vertices[1], static_cast<float>(g_renderer->viewport.width), 0.0f, color, right, top);
+    SetScreenVertex(vertices[2], static_cast<float>(g_renderer->viewport.centerX), static_cast<float>(g_renderer->viewport.centerY), color, left, bottom);
+    SetScreenVertex(vertices[3], static_cast<float>(g_renderer->viewport.width), static_cast<float>(g_renderer->viewport.centerY), color, right, bottom);
+    break;
+  case FULL_SCREEN_EFFECT_BOTTOM_LEFT:
+    SetScreenVertex(vertices[0], 0.0f, static_cast<float>(g_renderer->viewport.centerY), color, right, bottom);
+    SetScreenVertex(vertices[1], static_cast<float>(g_renderer->viewport.centerX), static_cast<float>(g_renderer->viewport.centerY), color, left, bottom);
+    SetScreenVertex(vertices[2], 0.0f, static_cast<float>(g_renderer->viewport.height), color, right, top);
+    SetScreenVertex(vertices[3], static_cast<float>(g_renderer->viewport.centerX), static_cast<float>(g_renderer->viewport.height), color, left, top);
+    break;
+  case FULL_SCREEN_EFFECT_BOTTOM_RIGHT:
+    SetScreenVertex(vertices[0], static_cast<float>(g_renderer->viewport.centerX), static_cast<float>(g_renderer->viewport.centerY), color, left, bottom);
+    SetScreenVertex(vertices[1], static_cast<float>(g_renderer->viewport.width), static_cast<float>(g_renderer->viewport.centerY), color, right, bottom);
+    SetScreenVertex(vertices[2], static_cast<float>(g_renderer->viewport.centerX), static_cast<float>(g_renderer->viewport.height), color, left, top);
+    SetScreenVertex(vertices[3], static_cast<float>(g_renderer->viewport.width), static_cast<float>(g_renderer->viewport.height), color, right, top);
+    break;
+  }
+
+  primitive.sourceBlend = particle->sourceBlend;
+  primitive.destinationBlend = particle->destinationBlend;
+  g_renderer->Submit(&primitive, particle->flags);
+}
+
 // OFFSET: 0x007176E0
 // FUNCTION: fn_07280
 CGaleStorm::CGaleStorm() : CEffect(EF_GALE_STORM), countLow(5), countHigh(0) {

@@ -341,6 +341,7 @@ public:
   void Open() override;
   void Render() override;
   bool IsAlive() override;
+  void RenderParticle(CParticle* particle);
   void Close() override;
 
   /* 00CC */ std::vector<CParticle*> particles;
