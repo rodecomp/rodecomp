@@ -5338,20 +5338,24 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_TAKE_OFF_SWAP_EQUIP: {
-      int message = 0;
-      if (g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
-        message = MSI_SWAP_EQUIPITEM_FAIL_DEAL;
-      } else if (this->isPlayerDead) {
-        message = MSI_SWAP_EQUIPITEM_FAIL_DEAD;
-      } else if (g_windowMgr.merchantItemMyShopWnd || g_windowMgr.merchantItemPurchaseWnd || g_windowMgr.merchantShopMakeWnd) {
-        message = MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP;
-      } else if (g_modeMgr.GetGameMode()->scene->player->actorWindows[3]) {
-        message = MSI_SWAP_EQUIPITEM_FAIL_CASTING;
-      } else if (g_windowMgr.sayDialogWnd || g_windowMgr.choose3Wnd) {
-        message = MSI_SWAP_EQUIPITEM_FAIL_USE_NPC;
+      if (g_windowMgr.LookupWindow(WID_EXCHANGEUI) != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAL)), 0xFF, 0, 0, 0);
+        return 0;
       }
-      if (message) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(message)), 0xFF, 0, 0, 0);
+      if (this->isPlayerDead != 0) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAD)), 0xFF, 0, 0, 0);
+        return 0;
+      }
+      if (g_windowMgr.merchantItemMyShopWnd != nullptr || g_windowMgr.merchantItemPurchaseWnd != nullptr || g_windowMgr.merchantShopMakeWnd != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
+        return 0;
+      }
+      if (g_modeMgr.GetGameMode()->scene->player->actorWindows[3] != 0) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_CASTING)), 0xFF, 0, 0, 0);
+        return 0;
+      }
+      if (g_windowMgr.sayDialogWnd != nullptr || g_windowMgr.choose3Wnd != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_USE_NPC)), 0xFF, 0, 0, 0);
         return 0;
       }
       ITEM_INFO item(0);
