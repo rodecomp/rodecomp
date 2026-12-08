@@ -19,6 +19,13 @@ struct AchievementReward {
   /* 0000 */ std::string text;
   /* 0018 */ int targetCount;
   /* 001C */ int conditionId;
+
+  // OFFSET: 0x0066CA00
+  // FUNCTION: fn_05303
+  AchievementReward(AchievementReward&& other) = default;
+  AchievementReward(const AchievementReward& other) = default;
+  AchievementReward& operator=(const AchievementReward& other) = default;
+  AchievementReward& operator=(AchievementReward&& other) = default;
 };
 
 struct AchievementRewardIds {
@@ -45,6 +52,18 @@ struct AchievementInfo {
   /* 0058 */ std::vector<AchievementReward> rewards;
   /* 0064 */ int progressMode;
   /* 0068 */ std::string iconName;
+
+  // OFFSET: 0x007B1BD0
+  // FUNCTION: fn_09179
+  AchievementInfo(const AchievementInfo& other) = default;
+  // OFFSET: 0x0066C7C0
+  // FUNCTION: fn_05302
+  AchievementInfo(AchievementInfo&& other) = default;
+  AchievementInfo& operator=(const AchievementInfo& other) = default;
+  AchievementInfo& operator=(AchievementInfo&& other) = default;
+  // OFFSET: 0x0066CDE0
+  // FUNCTION: fn_05306
+  ~AchievementInfo() = default;
 };
 
 static_assert(sizeof(AchievementInfo) == 0x80);
