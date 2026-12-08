@@ -172,7 +172,7 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   CNaviInfo* target = nullptr;
   const int type = this->savedTarget.type;
   NaviCell cell;
-  const NaviCell* dest = &requested;
+  NaviCell dest = {cellX, cellY};
   if (type == NAVIGATION_TARGET_MOB) {
     if (info == static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo()) {
       return NAVIGATION_RESULT_MOB_TARGET_MAP;
@@ -193,7 +193,9 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     target = object->GetInfo();
-    dest = object->GetCell(&cell);
+    const NaviCell* position = object->GetCell(&cell);
+    dest.x = position->x;
+    dest.y = position->y;
   }
   if (info != target) {
     return NAVIGATION_RESULT_NOT_SAME_MAP;
@@ -205,10 +207,10 @@ int CNavigationManager::RequestRoute(int cellX, int cellY) {
   if (mode != nullptr) {
     mode->PlayerCell(&startX, &startY);
     this->UpdateGround();
-    if (!this->BuildRoute(startX, startY, dest->x, dest->y, false)) {
+    if (!this->BuildRoute(startX, startY, dest.x, dest.y, false)) {
       return NAVIGATION_RESULT_NOT_SAME_MAP;
     }
-    this->data.SetDestination(target, dest->x, dest->y);
+    this->data.SetDestination(target, dest.x, dest.y);
     this->drawRoute = true;
     this->routeFlag = true;
     this->drawDestination = true;
