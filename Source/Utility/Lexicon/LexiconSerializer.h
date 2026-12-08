@@ -5,7 +5,7 @@
 
 struct LexiconNode {
   /* 0000 */ unsigned char value;
-  /* 0001 */ unsigned char terminal;
+  /* 0001 */ bool terminal;
   /* 0002 */ unsigned char padding_0002[2];
   /* 0004 */ LexiconNode* sibling;
   /* 0008 */ LexiconNode* child;
@@ -36,7 +36,7 @@ struct LexiconSerializer {
   void Destroy(LexiconNode* node);
   unsigned char UnbranchedLength(const LexiconNode* node) const;
   int SiblingCount(const LexiconNode* node) const;
-  std::uint32_t Serialize(LexiconNode* node, std::uint32_t offset, unsigned char terminal);
+  std::uint32_t Serialize(LexiconNode* node, std::uint32_t offset, bool terminal);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

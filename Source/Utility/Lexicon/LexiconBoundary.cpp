@@ -42,28 +42,8 @@ std::uint32_t g_lexiconByteClasses[256] = {
 };
 
 // INLINED
-static bool HasClass(std::uint32_t classes, int bit) {
-  return ((classes >> bit) & 1) != 0;
-}
-
-// INLINED
-static bool MatchesClasses(const std::uint32_t& before, const std::uint32_t& after, unsigned char options) {
-  if ((options & 2) != 0) {
-    if (((before & 0x470) != 0) == ((after & 0x470) != 0) &&
-        ((HasClass(before, 12) && HasClass(after, 0)) || ((before & 0x470) != 0 && (after & 0x470) != 0) ||
-         (HasClass(before, 1) && HasClass(after, 1)))) {
-      return true;
-    }
-  } else {
-    if (!HasClass(after, 4) || HasClass(before, 4)) {
-      if ((after & 0x60) != 0 || HasClass(before, 4) || (HasClass(before, 12) && HasClass(after, 0)) ||
-          (HasClass(before, 10) && (after & 0x10002) != 0) || HasClass(after, 10)) {
-        return true;
-      }
-    }
-  }
-
-  return false;
+static bool HaveType(const std::uint32_t* table, unsigned char ch, std::uint32_t type) {
+  return table[ch] & type ? true : false;
 }
 
 // OFFSET: 0x00AC4EA0
@@ -73,18 +53,34 @@ bool LexiconBoundary::Matches(unsigned char previous, unsigned char current, uns
     return true;
   }
 
-  if (HasClass(this->flags[previous], 0) && (this->flags[current] & 0x2100) != 0) {
+  if (HaveType(this->flags, previous, 0x1) && HaveType(this->flags, current, 0x2100)) {
     return true;
   }
 
   if (current == 32) {
     return true;
+  } else if (previous == 32) {
+    return false;
   }
 
-  if (previous != 32) {
-    const std::uint32_t& after = this->flags[current];
-    const std::uint32_t& before = this->flags[previous];
-    return MatchesClasses(before, after, options);
+  if ((options & 2) != 0) {
+    if ((HaveType(this->flags, previous, 0x470) ? 1 : 0) != (HaveType(this->flags, current, 0x470) ? 1 : 0)) {
+      return false;
+    }
+
+    return (HaveType(this->flags, previous, 0x1000) && HaveType(this->flags, current, 0x1)) ||
+           (HaveType(this->flags, previous, 0x470) && HaveType(this->flags, current, 0x470)) ||
+           (HaveType(this->flags, previous, 0x2) && HaveType(this->flags, current, 0x2));
+  } else {
+    if (HaveType(this->flags, current, 0x10) && !HaveType(this->flags, previous, 0x10)) {
+      return false;
+    }
+
+    return HaveType(this->flags, current, 0x60) || HaveType(this->flags, current, 0x40) ||
+           HaveType(this->flags, previous, 0x10) ||
+           (HaveType(this->flags, previous, 0x1000) && HaveType(this->flags, current, 0x1)) ||
+           (HaveType(this->flags, previous, 0x400) && HaveType(this->flags, current, 0x10002)) ||
+           HaveType(this->flags, current, 0x400);
   }
 
   return false;
@@ -156,58 +152,74 @@ int LexiconSerializer::SiblingCount(const LexiconNode* node) const {
   return count;
 }
 
+// INLINED
+static __forceinline std::uint32_t InsertSubWord(LexiconSerializer* lexicon, LexiconNode* node, unsigned char length, std::uint32_t start) {
+  LexiconNode* walk = node;
+  unsigned char index;
+  std::uint32_t next = start;
+  bool endWord = false;
+
+  lexicon->buffer[next++] = length;
+
+  for (index = 0; index < length; index++) {
+    lexicon->buffer[next++] = walk->value;
+    if ((endWord = walk->terminal) == true) {
+      lexicon->buffer[next++] = 2;
+    }
+    walk = walk->child;
+  }
+  if (walk) {
+    if (static_cast<unsigned int>(lexicon->buffer[next - 1]) < 0x20) {
+      lexicon->buffer[next - 1] |= 4;
+    } else {
+      lexicon->buffer[next++] = 4;
+    }
+    next = lexicon->Serialize(walk, next, endWord);
+  }
+  return next;
+}
+
 // OFFSET: 0x00AC4D40
 // FUNCTION: fn_17633
-std::uint32_t LexiconSerializer::Serialize(LexiconNode* node, std::uint32_t offset, unsigned char terminal) {
-  int siblings = this->SiblingCount(node);
+std::uint32_t LexiconSerializer::Serialize(LexiconNode* node, std::uint32_t offset, bool terminal) {
+  std::uint32_t next, current;
+  union {
+    std::uint32_t value;
+    struct {
+      unsigned char b0;
+      unsigned char b1;
+      unsigned char b2;
+      unsigned char b3;
+    } bytes;
+  } diff;
+  int index, count = this->SiblingCount(node);
+  LexiconNode* walk = node;
 
-  std::uint32_t next = offset + static_cast<std::uint32_t>(siblings) * 3u + 1u;
-  while (siblings > 0) {
-    this->buffer[offset++] = static_cast<unsigned char>((terminal << 7) | (next >> 16));
-    this->buffer[offset++] = static_cast<unsigned char>(next >> 8);
-    this->buffer[offset++] = static_cast<unsigned char>(next);
+  current = offset;
+  next = offset + 1 + 3 * count;
 
-    const unsigned char chain = this->UnbranchedLength(node);
-
-    if (chain > 1) {
-      this->buffer[next++] = chain;
-
-      LexiconNode* current = node;
-      unsigned char lastTerminal;
-      for (unsigned char index = 0; index < chain; ++index) {
-        this->buffer[next++] = current->value;
-        lastTerminal = current->terminal;
-        if (lastTerminal == 1) {
-          this->buffer[next++] = 2;
-        }
-
-        current = current->child;
-      }
-
-      if (current != nullptr) {
-        const unsigned char last = this->buffer[next - 1];
-        if (last < 0x20) {
-          this->buffer[next - 1] = last | 4;
-        } else {
-          this->buffer[next++] = 4;
-        }
-
-        next = this->Serialize(current, next, lastTerminal);
-      }
+  for (index = 0; index < count; index++) {
+    diff.value = next;
+    this->buffer[current++] = (diff.bytes.b2 | (terminal ? 0x80 : 0));
+    this->buffer[current++] = diff.bytes.b1;
+    this->buffer[current++] = diff.bytes.b0;
+    unsigned char subWordLength = this->UnbranchedLength(walk);
+    if (subWordLength > 1) {
+      next = InsertSubWord(this, walk, subWordLength, next);
     } else {
-      this->buffer[next++] = node->value;
-      if (node->child == nullptr) {
-        this->buffer[next++] = 0xC0;
+      this->buffer[next++] = walk->value;
+
+      if (walk->child) {
+        next = this->Serialize(walk->child, next, walk->terminal);
       } else {
-        next = this->Serialize(node->child, next, node->terminal);
+        this->buffer[next++] = (0x40 | 0x80);
       }
     }
 
-    node = node->sibling;
-    --siblings;
+    walk = walk->sibling;
   }
 
-  this->buffer[offset] = static_cast<unsigned char>((terminal << 7) | 0x40);
+  this->buffer[current++] = (0x40 | (terminal ? 0x80 : 0));
   return next;
 }
 
