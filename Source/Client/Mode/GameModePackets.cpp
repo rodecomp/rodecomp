@@ -1811,11 +1811,11 @@ __declspec(noinline) void CGameMode::ReceiveMemorialDungeonInfo(const unsigned c
   const auto* p = reinterpret_cast<const PACKET_ZC_MEMORIALDUNGEON_INFO*>(packet);
   g_session.memorialDungeonName = p->name;
   g_session.memorialCreationTime = p->creationTime;
-  const int state = p->expirationTime != 0 ? MEMORIAL_DUNGEON_STATE_READY : MEMORIAL_DUNGEON_STATE_IN_PROGRESS;
   g_session.memorialExpirationTime = p->expirationTime;
+  const int state = p->expirationTime != 0 ? MEMORIAL_DUNGEON_STATE_READY : MEMORIAL_DUNGEON_STATE_IN_PROGRESS;
   const int previous = g_session.memorialDungeonState;
   g_session.memorialDungeonState = state;
-  if (state != previous || previous != MEMORIAL_DUNGEON_STATE_IN_PROGRESS || g_session.memorialWindowOpen != 0) {
+  if (previous != state || state != MEMORIAL_DUNGEON_STATE_IN_PROGRESS || g_session.memorialWindowOpen != 0) {
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MEMORIALDUNWND)) {
       window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
