@@ -22,6 +22,10 @@ struct ReputeInfo {
   // INLINED
   ReputeInfo() {}
 
+  // OFFSET: 0x0060CF00
+  // FUNCTION: fn_48576
+  ~ReputeInfo() = default;
+
   /* 0000 */ std::string name;
   /* 0018 */ std::uint64_t maxPointPositive;
   /* 0020 */ std::uint64_t maxPointNegative;
@@ -33,6 +37,10 @@ struct ReputeInfo {
 struct ReputeGroup {
   /* 0000 */ std::string name;
   /* 0018 */ std::vector<std::uint64_t> reputes;
+
+  // OFFSET: 0x0060CEA0
+  // FUNCTION: fn_48607
+  ~ReputeGroup() = default;
 };
 
 class CReputeMgr : public Singleton<CReputeMgr> {
