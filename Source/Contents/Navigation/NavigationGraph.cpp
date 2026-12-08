@@ -141,8 +141,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
           }
         }
         next->SetDepth(depth);
-        NaviDataEntry entry = {i, next, this->entries[i].cost + it->cost};
-        this->entries.push_back(entry);
+        this->entries.push_back({i, next, this->entries[i].cost + it->cost});
       }
     }
 
