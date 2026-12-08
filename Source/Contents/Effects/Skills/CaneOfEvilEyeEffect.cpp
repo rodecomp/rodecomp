@@ -23,10 +23,6 @@ __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
   return particle->life * 60.0f > particle->elapsedFrames;
 }
 
-// INLINED
-vector3d Add(const vector3d& left, const vector3d& right) {
-  return vector3d{left.x + right.x, left.y + right.y, left.z + right.z};
-}
 }
 
 // OFFSET: 0x006F86B0
@@ -214,7 +210,11 @@ void CCaneOfEvilEyeEffect::UpdateEyes() {
   for (auto it = this->eyes.begin(); it != this->eyes.end(); ++it) {
     CEZ2STRParticle* eye = *it;
     if (IsParticleActive(eye) != true) {
-      *it = eye->animationState == CANE_OF_EVIL_EYE_START ? this->CreateEye(CANE_OF_EVIL_EYE_LOOP, &eye->offsetX) : nullptr;
+      if (eye->animationState == CANE_OF_EVIL_EYE_START) {
+        *it = this->CreateEye(CANE_OF_EVIL_EYE_LOOP, &eye->offsetX);
+      } else {
+        *it = nullptr;
+      }
       FreeParticle(eye);
     }
   }
@@ -222,7 +222,9 @@ void CCaneOfEvilEyeEffect::UpdateEyes() {
   for (auto it = this->eyes.begin(); it != this->eyes.end(); ++it) {
     CEZ2STRParticle* eye = *it;
     if (eye) {
-      const vector3d position = Add(eye->offset, this->positionVector);
+      vector3d position;
+      position = eye->offset;
+      position += this->positionVector;
 
       const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
       const float viewX = position.y * view[3] + position.x * view[0] + position.z * view[6] + view[9];
