@@ -272,8 +272,8 @@ void matrix::MakeTransform(const float* position, const float* rotaxis, float ro
 void matrix::MakeTransform(const float* rotaxis, float rotangle) {
   const float omega = rotangle * g_depthAverageHalf;
   const float s = ClientSin(omega);
-  const float qy = s * rotaxis[1];
   const float qx = s * rotaxis[0];
+  const float qy = s * rotaxis[1];
   const float qz = s * rotaxis[2];
   const float qw = ClientCos(omega);
 
