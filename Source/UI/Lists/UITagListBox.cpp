@@ -799,6 +799,55 @@ void UITagListBox::AddTagButton(STagInfoV2 tag, int lineCount) {
   this->m_tagWindows.push_back(button);
 }
 
+// OFFSET: 0x009BBB90
+// FUNCTION: fn_48549
+void UITagListBox::SetTagButtonData(UITagButton* button, std::string data, int type) {
+  if (button == nullptr || data.empty()) {
+    return;
+  }
+
+  switch (type) {
+  case LINE_SEGMENT_NAVI: {
+    std::string remaining = data;
+    std::size_t separator = remaining.find(",");
+    while (separator != std::string::npos) {
+      const std::string field = remaining.substr(0, separator);
+      button->AddString(field);
+      remaining = remaining.substr(separator + 1);
+      separator = remaining.find(",");
+    }
+    button->AddString(remaining);
+    break;
+  }
+  case LINE_SEGMENT_ITEM: {
+    std::string remaining = data;
+    std::size_t separator = remaining.find(",");
+    while (separator != std::string::npos) {
+      const std::string field = remaining.substr(0, separator);
+      button->AddString(field);
+      remaining = remaining.substr(separator + 1);
+      separator = remaining.find(",");
+    }
+    button->AddString(remaining);
+    int id = 0;
+    if (!button->GetString(1).empty()) {
+      id = std::atoi(button->GetString(1).c_str());
+    }
+    button->item.identity[0] = id;
+    button->item.identified = 1;
+    button->item.refiningLevel = 0;
+    button->item.itemId = static_cast<const std::string&>(button->GetString(0));
+    break;
+  }
+  case LINE_SEGMENT_ITEM_LINK: {
+    std::vector<int> fields;
+    this->DecodeItemFields(data, fields);
+    this->ItemFromFields(fields, button->item);
+    break;
+  }
+  }
+}
+
 // OFFSET: 0x009B7320
 // FUNCTION: fn_46543
 UITagListBox::UITagListBox() : UIListBox(), m_tagWindows() {
