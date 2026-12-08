@@ -766,8 +766,7 @@ void CHealEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
     if (particle) {
-      const int effectId = this->id;
-      UpdateSparkParticle<false>(particle, effectId);
+      UpdateSparkParticle<false>(particle, this->id);
     }
     this->UpdateParticleVertices(particle);
     ++particle->elapsedFrames;
