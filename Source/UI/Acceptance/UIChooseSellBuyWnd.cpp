@@ -7352,8 +7352,9 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
   int top = this->m_listTop;
   if (x < 252) {
     int index = 0;
+    const int rowHeight = this->m_rowHeight;
     for (int row = 0; row < 4; ++row) {
-      if (y >= top && y <= top + this->m_rowHeight) {
+      if (y >= top && y <= top + rowHeight) {
         index = row + (this->m_page - 1) * 8;
         int count = lists.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
@@ -7365,7 +7366,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
         this->m_selected = row;
         break;
       }
-      top += this->m_rowHeight;
+      top += rowHeight;
     }
     std::list<ITEM_INFO>::iterator it = this->items.begin();
     for (int step = 0; step < index; ++step) {
