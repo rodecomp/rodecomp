@@ -32,7 +32,7 @@ __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* 
   DWORD remaining = count;
   const GGHashEntry* base = table;
 
-  while (remaining != 0) {
+  while (remaining > 0) {
     const DWORD half = remaining >> 1;
     const DWORD midNameHash = base[half].nameHash;
     const DWORD midFileHash = base[half].fileHash;
