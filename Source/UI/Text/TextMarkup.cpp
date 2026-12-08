@@ -1,4 +1,5 @@
 #include "UI/Text/ColoredText.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "UI/Text/TextMarkup.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Text/UITextViewer.h"

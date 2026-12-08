@@ -1,4 +1,5 @@
 #include "UI/Macro/UICaptchaRegisterWnd.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
