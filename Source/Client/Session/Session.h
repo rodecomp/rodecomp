@@ -1084,6 +1084,18 @@ public:
   ITEM_INFO GetMerchantMirrorItemInfoBySequence(int index) const;
   bool HasShopItemIdentity(std::uint32_t id) const;
   bool HasExchangeItem(std::uint32_t id) const;
+  int GetMerchantPurchaseItemNum(std::uint32_t id) const;
+  int GetMerchantMirrorItemNum(std::uint32_t id) const;
+  bool HasMerchantPurchaseItem(std::uint32_t id) const;
+  bool HasMiniPartyRecords() const;
+  bool IsPlayerSkillMode() const;
+  void SetExtendedSkillLevel(int skillId, int level);
+  void ClearStorageItems();
+  void ClearShopItems();
+  void ClearSellItems();
+  void DeleteSkill(std::uint32_t id);
+  int IsNpcStartJob(int job) const;
+  bool IsHyperNoviceJob(int job) const;
   int CountSelectionItems() const;
   int CountDistinctCostumeItems() const;
   int CountDistinctEquippedItems() const;

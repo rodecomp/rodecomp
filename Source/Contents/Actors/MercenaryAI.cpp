@@ -265,6 +265,13 @@ void CMercenaryAI::RegisterFunctions() {
   lua_register(this->state, "TraceValue", AiTraceValue);
 }
 
+// OFFSET: 0x00D9EAB0
+// FUNCTION: fn_48649
+void CMercenaryAI::SetMyEnemy(int id) {
+  lua_pushnumber(this->state, id);
+  lua_setglobal(this->state, "MyEnumy");
+}
+
 // OFFSET: 0x00D9EAF0
 // FUNCTION: fn_22335
 int AiHomunAttack(lua_State* state) {

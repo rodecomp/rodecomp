@@ -788,6 +788,15 @@ float CSession::GetSkillFactor(int job) const {
   return 0.82f;
 }
 
+// OFFSET: 0x00E08480
+// FUNCTION: fn_48666
+void CSession::DeleteSkill(std::uint32_t id) {
+  this->m_skillBundle.Remove(id);
+  if (this->m_skillBundle.RemoveExtra(id) == true) {
+    this->NotifySkillWindows();
+  }
+}
+
 // OFFSET: 0x00E084B0
 // FUNCTION: fn_23761
 void CSession::ClearAdditionalShortcutSkills() {

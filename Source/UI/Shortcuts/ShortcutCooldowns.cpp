@@ -1,3 +1,4 @@
+#include "Contents/Jobs/JobId.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Sprites/SpriteLayerOrder.h"
 #include "Client/Mode/ModeMessage.h"
@@ -76,6 +77,12 @@ int CSession::IsHomunculusSkill(unsigned id) const {
 // FUNCTION: fn_23878
 int CSession::IsMercenarySkill(unsigned id) const {
   return id - 8200u <= 41 || id - 8400u <= 57;
+}
+
+// OFFSET: 0x00E1DCC0
+// FUNCTION: fn_48671
+bool CSession::IsHyperNoviceJob(int job) const {
+  return job == JT_HYPER_NOVICE || job == JT_HYPER_NOVICE_RIDING;
 }
 
 // OFFSET: 0x00E1DCE0

@@ -2963,7 +2963,46 @@ struct LongParChangePacket {
   /* 0002 */ std::uint16_t type;
   /* 0004 */ std::int64_t value;
 };
+
+struct SkillInfoUpdate3Packet {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t id;
+  /* 0004 */ int inf;
+  /* 0008 */ std::uint16_t level;
+  /* 000A */ std::uint16_t sp;
+  /* 000C */ std::uint16_t range;
+  /* 000E */ unsigned char upFlag;
+  /* 000F */ std::uint16_t level2;
+};
+
+struct AckAddItemToCartPacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char result;
+};
 #pragma pack(pop)
+
+// OFFSET: 0x00D195A0
+// FUNCTION: fn_48637
+void CGameMode::ReceiveAddSkill3(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const SkillInfoUpdate3Packet*>(data);
+  this->ReceiveLearnedSkill(packet->id, packet->level, packet->inf, packet->upFlag, packet->sp, packet->range, packet->level2);
+}
+
+// OFFSET: 0x00D1BFD0
+// FUNCTION: fn_48638
+void CGameMode::ReceiveAckAddItemToCart(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const AckAddItemToCartPacket*>(data);
+  switch (packet->result) {
+  case ADDITEM_TO_CART_FAIL_WEIGHT:
+    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+    break;
+  case ADDITEM_TO_CART_FAIL_COUNT:
+    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INSUFFICIENT_OVER_COUNT)), 0xFF, 0, 0, 0);
+    break;
+  }
+}
 
 // OFFSET: 0x00D195D0
 // FUNCTION: fn_21606
@@ -5476,6 +5515,20 @@ namespace {
 }
 
 #pragma pack(push, 1)
+struct StarPlacePacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char place;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D44F20
+// FUNCTION: fn_48640
+void CGameMode::ReceiveStarPlace(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const StarPlacePacket*>(data);
+  g_windowMgr.EnsureWindow(WID_STARPLACEACCEPTWND)->SendMsg(nullptr, UM_SET_BABY_MSG, static_cast<signed char>(packet->place), 0, 0, 0);
+}
+
+#pragma pack(push, 1)
 struct SpecialBroadcastPacket {
   /* 0000 */ std::uint16_t packetType;
   /* 0002 */ char name[24];
@@ -7175,6 +7228,28 @@ void CGameMode::ReceiveGuildPositionUpdate(const unsigned char* data) {
   }
 
   g_windowMgr.RefreshGuildWindows();
+}
+
+#pragma pack(push, 1)
+struct AckItemRepairPacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t itemId;
+  /* 0004 */ unsigned char result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D49C70
+// FUNCTION: fn_48641
+void CGameMode::ReceiveAckItemRepair(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const AckItemRepairPacket*>(data);
+  switch (packet->result) {
+  case ITEMREPAIR_SUCCESS:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_REPAIR_SUCCEESS)), 0xFFFF00, 0, 0, 0);
+    break;
+  case ITEMREPAIR_FAIL:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_REPAIR_FAIL)), 0xFF, 0, 0, 0);
+    break;
+  }
 }
 
 // OFFSET: 0x00D49CC0

@@ -24,6 +24,7 @@
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Messenger/MessengerMember.h"
 #include "Contents/Pet/PetEvolutionMgr.h"
+#include "Contents/Quest/RenewQuestMgr.h"
 #include "Contents/World/World.h"
 #include "UI/Items/UIEquipWnd.h"
 #include "UI/Items/UIItemStoreWnd.h"
@@ -292,6 +293,22 @@ static __forceinline void AddMerchantShopPacketItem(std::int16_t index, int amou
   }
   item.grade = grade;
   g_session.AddMerchantShopItem(item);
+}
+
+#pragma pack(push, 1)
+struct ActiveQuestPacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t questId;
+  /* 0006 */ unsigned char active;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D1F570
+// FUNCTION: fn_48645
+void CGameMode::ReceiveActiveQuest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ActiveQuestPacket*>(data);
+  g_renewQuestMgr->SetOngoingQuestState(packet->questId, packet->active);
+  g_renewQuestMgr->UpdateQuestWindows();
 }
 
 // OFFSET: 0x00D1F5A0
@@ -1456,6 +1473,18 @@ void CSession::ResetStatBonuses() {
 // FUNCTION: fn_23327
 void CSession::ClearPurchaseItems() {
   this->m_purchaseItems.erase(this->m_purchaseItems.begin(), this->m_purchaseItems.end());
+}
+
+// OFFSET: 0x00DD8C30
+// FUNCTION: fn_48661
+void CSession::ClearStorageItems() {
+  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
+}
+
+// OFFSET: 0x00DD8C50
+// FUNCTION: fn_48662
+void CSession::ClearShopItems() {
+  this->m_shopItems.erase(this->m_shopItems.begin(), this->m_shopItems.end());
 }
 
 // OFFSET: 0x00DD8C70

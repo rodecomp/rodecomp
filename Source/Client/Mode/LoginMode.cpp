@@ -233,6 +233,10 @@ struct IntValuePacket {
   /* 0002 */ int value;
 };
 
+struct PacketIdOnly {
+  /* 0000 */ std::int16_t id;
+};
+
 struct LoginErrorCodePacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ int code;
@@ -774,6 +778,16 @@ __declspec(noinline) void CLoginMode::ReceiveCharacterList(const CharacterListPa
   g_session.characterSlotState = this->characterCount;
   memcpy_s(this->characters, sizeof(this->characters), packet->characters, this->characterCount * sizeof(CharacterInfo));
   this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+}
+
+// OFFSET: 0x00D8F9B0
+// FUNCTION: fn_48648
+void CLoginMode::ReceiveCharlistNotify(const unsigned char* data) {
+  for (int i = 1; i <= reinterpret_cast<const IntValuePacket*>(data)->value; ++i) {
+    PacketIdOnly request;
+    request.id = ID_CH_CHARLIST_REQ;
+    GetRagConnection().Send(sizeof(request), &request);
+  }
 }
 
 // OFFSET: 0x00D8FA00

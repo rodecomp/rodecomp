@@ -19,6 +19,7 @@ public:
   explicit CMercenaryAI(int kind);
   int Load(const char* path);
   void RegisterFunctions();
+  void SetMyEnemy(int id);
   int Process(std::uint32_t aid);
   void Shutdown();
 };

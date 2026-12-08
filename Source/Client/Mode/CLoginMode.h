@@ -359,6 +359,7 @@ public:
   void SubD8F560(int);
   void ReceiveCharacterPage(const CharacterPagePacket* packet);
   void ReceiveCharacterList(const CharacterListPacket* packet);
+  void ReceiveCharlistNotify(const unsigned char* data);
   void ReceiveDeleteCharacter(const CharacterDeletePacket* packet);
   void ReceiveDeleteCancel(const CharacterDeletePacket* packet);
   void ReceiveDeleteReservation(const CharacterDeletePacket* packet);

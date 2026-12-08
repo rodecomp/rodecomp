@@ -95,6 +95,8 @@ public:
   int MapMotion(int motion);
   std::vector<std::string> GetEquipActionNames() const;
   std::vector<std::string> GetEquipSpriteNames() const;
+  const char* GetEquipActionName(int slot) const;
+  const char* GetEquipSpriteName(int slot) const;
   CRes* GetEquipAction(unsigned slot) const;
   CRes* GetEquipSprite(int slot) const;
   int JobActionBase(int state);

@@ -1665,6 +1665,16 @@ __declspec(noinline) void CGrannyPc::ReleaseMeshes() {
   this->worldPose = 0;
 }
 
+// OFFSET: 0x00DAA3C0
+// FUNCTION: fn_48650
+const char* CPc::GetEquipActionName(int slot) const {
+  if (this->equipActions[slot]) {
+    return this->equipActions[slot]->GetName();
+  }
+
+  return "";
+}
+
 // OFFSET: 0x00DAA3F0
 // FUNCTION: fn_22571
 std::vector<std::string> CPc::GetEquipActionNames() const {
@@ -1784,6 +1794,16 @@ __declspec(noinline) int CPc::JobActionBase(int state) {
   }
 
   return base;
+}
+
+// OFFSET: 0x00DAAFE0
+// FUNCTION: fn_48652
+const char* CPc::GetEquipSpriteName(int slot) const {
+  if (this->equipSprites[slot]) {
+    return this->equipSprites[slot]->GetName();
+  }
+
+  return "";
 }
 
 // OFFSET: 0x00DAB010

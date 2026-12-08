@@ -481,6 +481,18 @@ ITEM_INFO CSession::GetMerchantPurchaseItemInfoBySequence(int index) const {
   return ITEM_INFO(0);
 }
 
+// OFFSET: 0x00DDEE80
+// FUNCTION: fn_48654
+int CSession::GetMerchantPurchaseItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_merchantPurchaseItems) {
+    if (item.identity[1] == id) {
+      return item.quantity;
+    }
+  }
+
+  return 0;
+}
+
 // OFFSET: 0x00DDEEB0
 // FUNCTION: fn_23414
 ITEM_INFO CSession::FindMerchantHopeToSellItem(std::uint32_t id) const {
@@ -564,6 +576,18 @@ ITEM_INFO CSession::GetMerchantMirrorItemInfoBySequence(int index) const {
   return ITEM_INFO(0);
 }
 
+// OFFSET: 0x00DF9C20
+// FUNCTION: fn_48657
+bool CSession::HasMerchantPurchaseItem(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_merchantPurchaseItems) {
+    if (item.identity[1] == id) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 // OFFSET: 0x00DF9C50
 // FUNCTION: fn_23563
 bool CSession::HasShopItemIdentity(std::uint32_t id) const {
@@ -627,6 +651,18 @@ int CSession::GetMerchantHopeToSellItemNumByItemId(const char* itemId) const {
   return 0;
 }
 
+// OFFSET: 0x00DDF2A0
+// FUNCTION: fn_48655
+int CSession::GetMerchantMirrorItemNum(std::uint32_t id) const {
+  for (const ITEM_INFO& item : this->m_merchantMirrorItems) {
+    if (item.identity[1] == id) {
+      return item.quantity;
+    }
+  }
+
+  return 0;
+}
+
 // OFFSET: 0x00DDF2D0
 // FUNCTION: fn_23422
 SessionRecord0734 CSession::FindMiniPartyRecord(int id) const {
@@ -655,6 +691,12 @@ const char* CSession::GetBgmFileName(const char* rswName) {
   }
 
   return "bgm\\01.mp3";
+}
+
+// OFFSET: 0x00DF9CC0
+// FUNCTION: fn_48672
+bool CSession::HasMiniPartyRecords() const {
+  return this->miniPartyRecords.size() > 0;
 }
 
 // OFFSET: 0x00DF9CD0
@@ -2207,6 +2249,15 @@ int CSession::SetFriendOffline(std::uint32_t accountId, std::uint32_t characterI
   return 0;
 }
 
+// OFFSET: 0x00DFFB40
+// FUNCTION: fn_48660
+void CSession::SetExtendedSkillLevel(int skillId, int level) {
+  skillId -= 10000;
+  if (skillId > -1) {
+    this->extendedSkillLevels[skillId] = level;
+  }
+}
+
 // OFFSET: 0x00DFFB70
 // FUNCTION: fn_23627
 void CSession::SetHomunSkillLevel(int skillId, int level) {
@@ -2699,6 +2750,12 @@ void CSession::RefreshSkillTree() {
 // FUNCTION: fn_23518
 void CSession::InvalidateWindowFrames() {
   g_windowMgr.InvalidateFrames();
+}
+
+// OFFSET: 0x00DF9510
+// FUNCTION: fn_48658
+bool CSession::IsPlayerSkillMode() const {
+  return this->playerSkillMode != 0;
 }
 
 // OFFSET: 0x00DE3670

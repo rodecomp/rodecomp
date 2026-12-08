@@ -1740,6 +1740,12 @@ bool CSession::IsBabyJob(int job) const {
   return false;
 }
 
+// OFFSET: 0x00E1DC30
+// FUNCTION: fn_48669
+int CSession::IsNpcStartJob(int job) const {
+  return job >= JT_NPC_START && job <= JT_4_M_ANTONIO ? 1 : 0;
+}
+
 // OFFSET: 0x00E1DC50
 // FUNCTION: fn_23873
 int CSession::IsMercenaryJob(int job) const {

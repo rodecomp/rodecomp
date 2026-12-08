@@ -3903,6 +3903,12 @@ void CSession::AddPartyMember(MessengerMember& member) {
   }
 }
 
+// OFFSET: 0x00DD87C0
+// FUNCTION: fn_48665
+void CSession::ClearSellItems() {
+  this->m_sellItems.erase(this->m_sellItems.begin(), this->m_sellItems.end());
+}
+
 // OFFSET: 0x00DD87E0
 // FUNCTION: fn_23312
 void CSession::ClearFriends() {

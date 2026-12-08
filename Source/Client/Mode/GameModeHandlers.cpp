@@ -1137,6 +1137,17 @@ void CGameMode::ReceivePlayerMessage82(const unsigned char* packet) {
   g_session.m_playerMessage82Pending = true;
 }
 
+// OFFSET: 0x00D3D340
+// FUNCTION: fn_48644
+void CGameMode::ReceiveProgressCancel(const unsigned char* data) {
+  if (CPlayer* player = this->scene->player) {
+    player->SendMsg(nullptr, AM_DELETE_SKILL_RECHARGEGAGE, 0, 0, 0, 0, 0, 0);
+    if (player->render.state == ST_BEGIN_SKILL) {
+      player->SetState(ST_STAND, 1);
+    }
+  }
+}
+
 // OFFSET: 0x00D3D390
 // FUNCTION: fn_21802
 void CGameMode::ReceiveHomunculusInfo(const unsigned char* data) {
@@ -1680,6 +1691,24 @@ void CGameMode::ReceiveWindow181Message(const unsigned char* packet) {
   if (window) {
     window->SendMsg(nullptr, UM_REFRESH, 1, packet[2], 0, 0);
   }
+}
+
+#pragma pack(push, 1)
+struct SelectDealTypePacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ int naid;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D400C0
+// FUNCTION: fn_48642
+void CGameMode::ReceiveSelectDealType(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const SelectDealTypePacket*>(data);
+  this->isOnQuest = 1;
+  g_windowMgr.EnsureWindow(WID_CHOOSESELLBUYWND)->SendMsg(nullptr, UM_SETNAID, packet->naid, 0, 0, 0);
+  g_windowMgr.CloseWindow(WID_ITEMSHOPWND);
+  g_windowMgr.CloseWindow(WID_ITEMPURCHASEWND);
+  g_windowMgr.CloseWindow(WID_ITEMSELLWND);
 }
 
 // OFFSET: 0x00D40120

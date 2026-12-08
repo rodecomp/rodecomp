@@ -801,6 +801,13 @@ public:
   void ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18);
   void ProcessVendingSalePacket(const unsigned char* packet);
   void ReceiveAddSkill(const unsigned char* data);
+  void ReceiveAddSkill3(const unsigned char* data);
+  void ReceiveAckAddItemToCart(const unsigned char* data);
+  void ReceiveStarPlace(const unsigned char* data);
+  void ReceiveAckItemRepair(const unsigned char* data);
+  void ReceiveSelectDealType(const unsigned char* data);
+  void ReceiveProgressCancel(const unsigned char* data);
+  void ReceiveActiveQuest(const unsigned char* data);
   void ReceiveBabyMessage(const unsigned char* data);
   void ReceiveConcludeExchangeItem(const unsigned char* data);
   void ReceiveFriendState(const unsigned char* data);
