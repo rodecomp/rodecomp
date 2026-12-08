@@ -23708,7 +23708,56 @@ void CGameMode::ReceiveDisappearEntry(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D21BD0
+// FUNCTION: fn_48438
+void CGameMode::ReceiveBattlefieldCampInfo(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_NOTIFY_CAMPINFO*>(data);
+  if (packet->aid == g_session.m_aid) {
+    g_session.playerTeam = packet->camp;
+    return;
+  }
+  if (CGameActor *actor = static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
+    const unsigned char team = packet->camp;
+    actor->render.battleTeam = team;
+    if (team != g_session.playerTeam) {
+      OpenWordDisplay(actor);
+    } else if (actor->actorTitleWindow) {
+      g_windowMgr.Schedule(actor->actorTitleWindow);
+      actor->actorTitleWindow = nullptr;
+    }
+  }
+}
+
+// OFFSET: 0x00D4D340
+// FUNCTION: fn_48439
+void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_GUILD_EMBLEM_IMG*>(data);
+  g_session.SetCompressedEmblemImage(reinterpret_cast<const unsigned char*>(packet + 1), packet->length - 12, packet->guildId, packet->emblemVersion);
+  if (g_guildInfo.m_guildId == packet->guildId) {
+    this->scene->player->SetGuildInfo(packet->guildId, packet->emblemVersion);
+    if (g_windowMgr.guildInfoManageWnd) {
+      g_windowMgr.guildInfoManageWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
+    }
+  }
+}
+
 // OFFSET: 0x00D4CFA0
+// FUNCTION: fn_48426
+void CGameMode::ReceiveEquipArrow(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_EQUIP_ARROW*>(data);
+  if (packet->index == 0 && g_session.equippedArrowIndex != 0) {
+    int location = EQP_AMMO;
+    EquipmentProperties::CEquipmentPropertiesMgr *properties = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
+    const int index = GetEquipLocationIndex(location);
+    if (properties->FindProperty1(index)) {
+      EquipmentProperties::CEquipmentPropertiesMgr *manager = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
+      location = EQP_AMMO;
+      manager->UnequipWearable(location);
+    }
+  }
+  g_session.SetEquippedArrowIndex(packet->index);
+  this->waitingWearEquipAck = timeGetTime() - 2000;
+}
 
 // OFFSET: 0x00D51B10
 // FUNCTION: fn_48415

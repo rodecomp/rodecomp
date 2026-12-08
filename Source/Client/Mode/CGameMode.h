@@ -811,6 +811,8 @@ public:
   void ReceiveDeleteItemFromMcStore(const unsigned char* data);
   void ReceiveDisappearEntry(const unsigned char* data);
   void ReceiveEquipArrow(const unsigned char* data);
+  void ReceiveBattlefieldCampInfo(const unsigned char* data);
+  void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
   void OpenWordDisplay(CGameActor* actor);
   void ReceiveItem1748List(const unsigned char* packet);
