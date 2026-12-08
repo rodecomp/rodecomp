@@ -264,18 +264,12 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
     }
 
     float dot = ((b.rotation[0] * a.rotation[0] + b.rotation[1] * a.rotation[1]) + b.rotation[2] * a.rotation[2]) + b.rotation[3] * a.rotation[3];
-    float ax = a.rotation[0];
-    float ay = a.rotation[1];
-    float az = a.rotation[2];
-    float aw = a.rotation[3];
-    float by = b.rotation[1];
-    float bw = b.rotation[3];
 
     if (dot < 0.0f) {
-      ay = -ay;
-      ax = -ax;
-      az = -az;
-      aw = -aw;
+      a.rotation[1] = -a.rotation[1];
+      a.rotation[0] = -a.rotation[0];
+      a.rotation[2] = -a.rotation[2];
+      a.rotation[3] = -a.rotation[3];
       dot = -dot;
     }
 
@@ -296,19 +290,18 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
         secondWeight = ClientSin(angle * amount) / denominator;
       }
     } else {
-      b.rotation[0] = -ay;
-      b.rotation[2] = -aw;
-      bw = az;
-      by = ax;
+      b.rotation[0] = -a.rotation[1];
+      b.rotation[1] = a.rotation[0];
+      b.rotation[2] = -a.rotation[3];
+      b.rotation[3] = a.rotation[2];
       firstWeight = ClientSin((g_depthAverageHalf - amount) * 3.141592f);
       secondWeight = ClientSin(amount * 3.141592f);
     }
 
-    auto& rotationRef = result.rotation;
-    rotationRef[0] = b.rotation[0] * secondWeight + firstWeight * ax;
-    rotationRef[2] = b.rotation[2] * secondWeight + az * firstWeight;
-    rotationRef[1] = by * secondWeight + firstWeight * ay;
-    rotationRef[3] = bw * secondWeight + aw * firstWeight;
+    result.rotation[0] = b.rotation[0] * secondWeight + firstWeight * a.rotation[0];
+    result.rotation[2] = b.rotation[2] * secondWeight + a.rotation[2] * firstWeight;
+    result.rotation[1] = b.rotation[1] * secondWeight + firstWeight * a.rotation[1];
+    result.rotation[3] = b.rotation[3] * secondWeight + a.rotation[3] * firstWeight;
 
     rotation.MakeRotation(result);
   }
