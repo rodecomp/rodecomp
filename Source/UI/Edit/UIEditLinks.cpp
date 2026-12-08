@@ -45,7 +45,7 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
   int position = found;
 
   do {
-    std::string before = "";
+    std::string before;
 
     if (found > 0) {
       before = remaining.substr(found - 1, 1);
@@ -76,7 +76,7 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
     } else if (before.find("<") != std::string::npos && after.find(">") != std::string::npos) {
       return false;
     } else {
-      remaining = std::string(remaining, found + bytes);
+      remaining = remaining.substr(found + bytes);
       if (position != found) {
         position += found;
       }
@@ -89,16 +89,13 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
       continue;
     }
 
-    const bool openTag = before.find("<") != std::string::npos;
-    const bool closeTag = after.find(">") != std::string::npos;
-
-    if (openTag) {
+    if (before.find("<") != std::string::npos) {
       remaining = current.substr(0, position - 1);
     } else {
       remaining = current.substr(0, position);
     }
 
-    if (closeTag) {
+    if (after.find(">") != std::string::npos) {
       ++position;
     }
 
