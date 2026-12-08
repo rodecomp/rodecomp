@@ -22,6 +22,14 @@ struct MiniPartyInfoEntry {
   MiniPartyInfoEntry(const char* text, int value) : text(text), value(value) {
   }
 
+  // OFFSET: 0x0073A030
+  // FUNCTION: fn_48587
+  ~MiniPartyInfoEntry() = default;
+  MiniPartyInfoEntry(const MiniPartyInfoEntry&) = default;
+  MiniPartyInfoEntry(MiniPartyInfoEntry&&) = default;
+  MiniPartyInfoEntry& operator=(const MiniPartyInfoEntry&) = default;
+  MiniPartyInfoEntry& operator=(MiniPartyInfoEntry&&) = default;
+
   /* 0000 */ std::string text;
   /* 0018 */ int value;
 };
