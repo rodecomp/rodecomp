@@ -343,13 +343,9 @@ std::string RenewQuestOngoingInfo::GetHuntText(int index) const {
     text = static_cast<const std::string&>(g_renewQuestMgr->GetMonsterConditionText(this->m_huntConditionFlags[index], minLevel, maxLevel));
   } else {
     const char* name = this->m_huntName[index];
-    if (-1 < minLevel && -1 < maxLevel) {
+    if (-1 < minLevel && -1 < maxLevel && (0 != minLevel || 0 != maxLevel)) {
       if (0 == minLevel) {
-        if (0 == maxLevel) {
-          text = name;
-        } else {
-          text = std::format("{} Lv.{}▼", name, maxLevel);
-        }
+        text = std::format("{} Lv.{}▼", name, maxLevel);
       } else if (0 == maxLevel) {
         text = std::format("{} Lv.{}▲", name, minLevel);
       } else {
