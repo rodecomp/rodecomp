@@ -197,6 +197,14 @@ struct WindowTextEntry {
 };
 
 struct MacroReporterRecord {
+  // OFFSET: 0x007EEF10
+  // FUNCTION: fn_48602
+  ~MacroReporterRecord() = default;
+  MacroReporterRecord() = default;
+  MacroReporterRecord(const MacroReporterRecord&) = default;
+  MacroReporterRecord(MacroReporterRecord&&) = default;
+  MacroReporterRecord& operator=(const MacroReporterRecord&) = default;
+  MacroReporterRecord& operator=(MacroReporterRecord&&) = default;
   /* 0000 */ std::string name;
   /* 0018 */ unsigned int id;
   /* 001C */ short reportValue;
