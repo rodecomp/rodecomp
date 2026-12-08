@@ -75,23 +75,22 @@ void UIWindowMgr::EnableRouletteWnd() {
 void UIWindowMgr::UpdateSnapRectangles() {
   this->snapRectangles.clear();
 
-  if (ServiceOptions::Get(TT_WINDOW_SNAP_ON_OFF) == 0) {
-    return;
-  }
+  const bool snapOn = ServiceOptions::Get(TT_WINDOW_SNAP_ON_OFF);
+  if (snapOn) {
+    for (auto windowIt = this->rendered.begin(); windowIt != this->rendered.end(); ++windowIt) {
+      if ((*windowIt)->geometry.visible == 0) {
+        continue;
+      }
 
-  for (auto windowIt = this->rendered.begin(); windowIt != this->rendered.end(); ++windowIt) {
-    if ((*windowIt)->geometry.visible == 0) {
-      continue;
-    }
+      UIWindow* window = *windowIt;
 
-    UIWindow* window = *windowIt;
+      if (std::find(this->snapExcluded.begin(), this->snapExcluded.end(), window) != this->snapExcluded.end()) {
+        continue;
+      }
 
-    if (std::find(this->snapExcluded.begin(), this->snapExcluded.end(), window) != this->snapExcluded.end()) {
-      continue;
-    }
-
-    if (ServiceOptions::Get(TT_WINDOW_SNAP_ON_OFF) != 0 && window) {
-      this->snapRectangles[window].Set(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height);
+      if (ServiceOptions::Get(TT_WINDOW_SNAP_ON_OFF) != 0 && window) {
+        this->snapRectangles[window].Set(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height);
+      }
     }
   }
 }
