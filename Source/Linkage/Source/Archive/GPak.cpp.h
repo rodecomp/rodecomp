@@ -592,7 +592,7 @@ unsigned int PakAuxiliaryRandom::operator()(unsigned int _Index) {
 template <>
 // OFFSET: 0x00657BB0
 // FUNCTION: fn_05094
-unsigned int PakRanluxBase::operator()() {
+inline unsigned int PakRanluxBase::operator()() {
   const auto _Ix = 2 * long_lag <= this->_Idx ? 0 : this->_Idx;
   if (_Ix < short_lag) {
     _Setx(_Ix, this->_Ax[_Ix + 2 * long_lag - short_lag], this->_Ax[_Ix + long_lag]);
