@@ -300,7 +300,7 @@ int UISerachStoreInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
               char buffer[0x800];
               SearchStoreQueryPacket* packet = reinterpret_cast<SearchStoreQueryPacket*>(buffer);
               packet->packetType = ID_CZ_SEARCH_STORE_INFO;
-              packet->packetLength = length;
+              packet->packetLength = count * 4 + 15;
               packet->searchType = searchType;
               packet->maxPrice = maxPrice;
               packet->minPrice = minPrice;
@@ -314,7 +314,7 @@ int UISerachStoreInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
               for (std::list<int>::iterator it = cardIds.begin(); it != cardIds.end(); ++it) {
                 packet->ids[index++] = *it;
               }
-              GetRagConnection().Send(static_cast<short>(count * 4 + 15), buffer);
+              GetRagConnection().Send(length, buffer);
             }
           }
         }
