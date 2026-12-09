@@ -41,7 +41,7 @@ public:
 
 class CSkillAction_Direction {
 public:
-  int GetDirection(float angle);
+  __declspec(noinline) int GetDirection(float angle);
   bool IsValidDirection(unsigned int direction);
 };
 
@@ -433,18 +433,39 @@ void CSkillAction_ThunderingExpand::PlayThunderEffect(CGameActor* source) {
   }
 }
 
+// INLINED
+static bool ScreenDirection(float angle, int& direction) {
+  if (angle > 60.0f && angle <= 120.0f) {
+    direction = 0;
+  } else if (angle > 120.0f && angle <= 240.0f) {
+    direction = 1;
+  } else if (angle > 240.0f && angle <= 300.0f) {
+    direction = 2;
+  } else if ((angle > 300.0f && angle <= 360.0f) || (angle >= 0.0f && angle <= 60.0f)) {
+    direction = 3;
+  } else {
+    return false;
+  }
+  return true;
+}
+
 // OFFSET: 0x005A5AC0
 // FUNCTION: fn_03160
 void CSkillAction_DamageWereRaptorForm::SpawnDirectionalEffect(CGameActor* source, CGameActor* target, std::string_view name) {
   const float angle = ScreenAngle(
     &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
-  const int direction = this->GetDirection(angle);
-  if (!this->IsValidDirection(direction)) {
+  int direction = 0;
+  if (!ScreenDirection(angle, direction)) {
     return;
   }
 
-  const bool flipped = direction == 1 ? true : direction == 2;
+  bool flipped;
+  if (direction == 1 || direction == 2) {
+    flipped = true;
+  } else {
+    flipped = false;
+  }
   EffectLists* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(name.data()), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     effect->SetFlipX(flipped);
