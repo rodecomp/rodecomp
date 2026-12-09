@@ -10,6 +10,20 @@
 class UIBmpTextButton;
 
 struct AttendanceBanner {
+  // INLINED
+  AttendanceBanner(const std::string& image, const std::string& url, int action, int argument)
+      : image(image), url(url), action(action), argument(argument) {
+  }
+
+  // OFFSET: 0x007DCA70
+  // FUNCTION: fn_48599
+  ~AttendanceBanner() = default;
+  AttendanceBanner() = default;
+  AttendanceBanner(const AttendanceBanner&) = default;
+  AttendanceBanner(AttendanceBanner&&) = default;
+  AttendanceBanner& operator=(const AttendanceBanner&) = default;
+  AttendanceBanner& operator=(AttendanceBanner&&) = default;
+
   /* 0000 */ std::string image;
   /* 0018 */ std::string url;
   /* 0030 */ int action;
