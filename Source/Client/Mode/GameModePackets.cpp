@@ -27860,14 +27860,9 @@ void CGameMode::ProcessIncomingPackets() {
       }
       break;
     }
-    case ID_ZC_UPDATE_MAPINFO: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_MAPINFO*>(g_gameModePacketBuffer);
-      CGameMode *mode = g_modeMgr.GetGameMode();
-      const int column = packet->xPos;
-      const int row = packet->yPos;
-      const_cast<TerrainHeightCell *>(mode->scene->terrain->CellAt(column, row))->type = packet->type;
+    case ID_ZC_UPDATE_MAPINFO:
+      this->ReceiveUpdateMapInfo(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_ACK_REQNAME_BYGID: {
       const auto* packet = reinterpret_cast<const ActorNamePacket*>(g_gameModePacketBuffer);
       SetPlayerName(
@@ -30090,3 +30085,11 @@ void CGameMode::ProcessIncomingPackets() {
 }
 
 // OFFSET: 0x00D51E60
+// FUNCTION: fn_48659
+void CGameMode::ReceiveUpdateMapInfo(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_MAPINFO*>(data);
+  CGameMode* mode = g_modeMgr.GetGameMode();
+  const int column = packet->xPos;
+  const int row = packet->yPos;
+  const_cast<TerrainHeightCell*>(mode->scene->terrain->CellAt(column, row))->type = packet->type;
+}
