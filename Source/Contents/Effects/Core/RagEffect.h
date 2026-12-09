@@ -472,6 +472,7 @@ struct CRagEffect : CRenderObject {
   void TexturedAura(const char* name, char kind);
   void PortalRings();
   void HealBurst(const char* name, char flag);
+  void RisingPokOrbs(const char* name, char kind);
   void FreezingCircle(char kind);
   void TorchDust(char kind);
 
