@@ -24108,6 +24108,21 @@ void CGameMode::ReceiveCartItemCountInfo(const unsigned char* data) {
 }
 
 // OFFSET: 0x00D4CA20
+// FUNCTION: fn_48632
+void CGameMode::ReceiveCompass(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_COMPASS*>(data);
+  const int type = packet->type;
+  const std::uint32_t id = packet->id;
+  if (type == COMPASS_REMOVE) {
+    this->RemoveMiniMapPing(id);
+    return;
+  }
+  this->compassPosList[id].x = packet->xPos;
+  this->compassPosList[id].y = packet->yPos;
+  this->compassPosList[id].color = packet->color | 0xFF000000;
+  this->compassPosList[id].persistent = type;
+  this->compassPosList[id].tick = timeGetTime();
+}
 
 // OFFSET: 0x00D4E510
 // FUNCTION: fn_48635
@@ -24205,8 +24220,46 @@ void CGameMode::ReceiveShowImage(const unsigned char* data) {
 }
 
 // OFFSET: 0x00D51D10
+// FUNCTION: fn_48653
+void CGameMode::ReceiveUpdateGuildId2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_GDID_02f7*>(data);
+  const std::uint32_t flags = packet->mode;
+  g_guildInfo.canInvite = flags & 1;
+  g_guildInfo.isMaster = packet->isMaster;
+  g_guildInfo.m_guildId = packet->guildId;
+  g_guildInfo.canExpel = (flags >> 4) & 1;
+  g_guildInfo.masterCharacterId = packet->masterGid;
+  this->scene->player->SetGuildInfo(static_cast<int>(packet->guildId), packet->emblemVersion);
+  if (!g_guildInfo.skillsRequested) {
+    g_guildInfo.skillsRequested = 1;
+    g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_SKILLS, 0, 0, 0);
+  }
+  if (!g_guildInfo.membersRequested) {
+    g_guildInfo.membersRequested = 1;
+    g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_MEMBERS, 0, 0, 0);
+  }
+}
 
 // OFFSET: 0x00D51DC0
+// FUNCTION: fn_48656
+void CGameMode::ReceiveUpdateGuildId(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_GDID*>(data);
+  const int flags = packet->mode;
+  const std::uint32_t guildId = packet->guildId;
+  g_guildInfo.canInvite = flags & 1;
+  g_guildInfo.m_guildId = guildId;
+  g_guildInfo.canExpel = (flags >> 4) & 1;
+  g_guildInfo.isMaster = packet->isMaster;
+  this->scene->player->SetGuildInfo(guildId, packet->emblemVersion);
+  if (g_guildInfo.skillsRequested == 0) {
+    g_guildInfo.skillsRequested = 1;
+    g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_SKILLS, 0, 0, 0);
+  }
+  if (g_guildInfo.membersRequested == 0) {
+    g_guildInfo.membersRequested = 1;
+    g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_MEMBERS, 0, 0, 0);
+  }
+}
 
 
 // OFFSET: 0x00D21410
