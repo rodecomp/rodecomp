@@ -71,7 +71,8 @@ static_assert(sizeof(AchievementInfo) == 0x80);
 class CAchievementMgr {
 public:
   CAchievementMgr();
-  // INLINED
+  // OFFSET: 0x0066CE60
+  // FUNCTION: fn_48678
   virtual ~CAchievementMgr() {
     this->achievements.clear();
     this->groups.clear();
