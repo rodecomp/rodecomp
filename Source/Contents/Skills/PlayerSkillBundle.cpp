@@ -322,14 +322,13 @@ std::pair<bool, int> CPlayerSkillBundle::PreviousLevel(int id) const {
 // OFFSET: 0x00771FC0
 // FUNCTION: fn_08295
 void CPlayerSkillBundle::ApplyLevelChange(CSkillInfo& value) {
-  const int& id = value.id;
-  const auto entry = this->levelChanges.find(id);
+  const auto entry = this->levelChanges.find(value.id);
   if (entry != this->levelChanges.end()) {
     lcEXCInfo& change = entry->second;
     const int target = change.target;
     const int level = value.level;
     if (level == change.previous || target < level) {
-      this->removals.push_back(id);
+      this->removals.push_back(value.id);
     } else if (change.previous < level && level < target) {
       change.previous = level;
       value.level = target;
