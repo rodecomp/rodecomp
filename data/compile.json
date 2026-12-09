@@ -740,6 +740,7 @@
   "Source/Contents/Schedule/ShutDownSchedule.cpp": 4,
   "Source/Contents/Schedule/TimeScheduler.cpp": 4,
   "Source/Contents/SignBoard/SignBoard.cpp": 4,
+  "Source/Contents/SignBoard/SignBoardObjects.cpp": 4,
   "Source/Contents/Skills/AutomaticSkills.cpp": 4,
   "Source/Contents/Skills/ClientSkills.cpp": 4,
   "Source/Contents/Skills/GraffiSkill.cpp": 4,
