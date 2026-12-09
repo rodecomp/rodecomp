@@ -2381,6 +2381,7 @@ void CNewCloudKillEffect::UpdateMistParticle(CParticle* particle) {
 }
 
 // OFFSET: 0x0071E9A0
+// FUNCTION: fn_48664
 void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
   if (particle == nullptr) {
     return;
