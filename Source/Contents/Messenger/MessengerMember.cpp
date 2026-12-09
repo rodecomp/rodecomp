@@ -404,6 +404,7 @@ void UIDragMiniPartyWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
   std::string prefix = "유저인터페이스\\renewalparty\\";
   if (this->member.valid) {
+    const int job = this->member.job;
     int dead = 0;
     if (this->member.dead == 1) {
       dead = 1;
@@ -419,7 +420,7 @@ void UIDragMiniPartyWnd::Paint() {
       jobFmt = "%sicon_jobs_%d_die.bmp";
     }
     char path[256];
-    sprintf(path, jobFmt, prefix.c_str(), this->member.job);
+    sprintf(path, jobFmt, prefix.c_str(), job);
     this->DrawBitmap(
       this->iconPositions[this->iconIndex].x,
       this->iconPositions[this->iconIndex].y + yOffset,
