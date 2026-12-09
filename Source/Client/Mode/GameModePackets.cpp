@@ -24111,17 +24111,14 @@ void CGameMode::ReceiveCartItemCountInfo(const unsigned char* data) {
 // FUNCTION: fn_48632
 void CGameMode::ReceiveCompass(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_COMPASS*>(data);
-  const int type = packet->type;
-  const std::uint32_t id = packet->id;
-  if (type == COMPASS_REMOVE) {
-    this->RemoveMiniMapPing(id);
-    return;
+  if (packet->type == COMPASS_REMOVE) {
+    return this->RemoveMiniMapPing(packet->id);
   }
-  this->compassPosList[id].x = packet->xPos;
-  this->compassPosList[id].y = packet->yPos;
-  this->compassPosList[id].color = packet->color | 0xFF000000;
-  this->compassPosList[id].persistent = type;
-  this->compassPosList[id].tick = timeGetTime();
+  this->compassPosList[packet->id].x = packet->xPos;
+  this->compassPosList[packet->id].y = packet->yPos;
+  this->compassPosList[packet->id].color = packet->color | 0xFF000000;
+  this->compassPosList[packet->id].persistent = packet->type;
+  this->compassPosList[packet->id].tick = timeGetTime();
 }
 
 // OFFSET: 0x00D4E510
@@ -24278,21 +24275,22 @@ void CGameMode::ReceiveCloseDialog2(const unsigned char* data) {
 void CGameMode::ReceiveAutoSpellList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_AUTOSPELLLIST*>(data);
   char count = 0;
-  for (const int *skill = packet->skillIds; skill < packet->skillIds + 7;
-       ++skill) {
-    if (*skill) {
+  for (int i = 0; i < 7; ++i) {
+    if (packet->skillIds[i]) {
       ++count;
     }
   }
-  if (count <= 0) {
+  if (count == 0) {
     return;
   }
-  if (UIWindow *window = g_windowMgr.EnsureWindow(WID_SPELLLISTWND)) {
-    for (const int *skill = packet->skillIds; skill < packet->skillIds + 7;
-         ++skill) {
-      if (*skill) {
-        window->SendMsg(nullptr, UM_ADDITEM, *skill, 0, 0, 0);
-      }
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_SPELLLISTWND);
+  if (!window) {
+    return;
+  }
+  const int* skill = packet->skillIds;
+  for (int i = 7; i != 0; --i, ++skill) {
+    if (*skill) {
+      window->SendMsg(nullptr, UM_ADDITEM, *skill, 0, 0, 0);
     }
   }
 }
