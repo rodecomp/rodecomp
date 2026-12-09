@@ -658,7 +658,7 @@ void UIEquipWnd::Paint() {
 
     this->DrawEquipSlots();
     this->RefreshLook();
-    const int job = this->appearance[0];
+    const short job = this->appearance[0];
     const unsigned char sex = static_cast<unsigned char>(this->appearance[1]);
     const short head = static_cast<short>(this->appearance[2]);
     const short weapon = static_cast<short>(this->appearance[3]);
