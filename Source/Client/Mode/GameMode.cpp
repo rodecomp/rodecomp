@@ -2760,7 +2760,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         if (g_windowMgr.itemWnd == nullptr) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OPEN_ITEMWND_TO_THROW)), 0xFF, 0, 0, 0);
           this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-          break;
+          return 0;
         }
         if (g_session.m_lockItemDrop) {
           this->drag.source = DRAG_NONE;
@@ -2904,7 +2904,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_OK)), 0, 0, 0, 0);
         } else {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_CANCEL)), 0xFF, 0, 0, 0);
-          break;
+          return 0;
         }
       }
       this->waitingUseItemAck = 1;
@@ -3889,7 +3889,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
               break;
             }
             if (g_windowMgr.Confirm(LookupMessage(MSI_PARTY_DO_YOU_WANT_BREAKING_UP), 2, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
-              break;
+              return 0;
             }
           }
         } else if (count == 1) {
@@ -4042,13 +4042,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->CompleteAutomaticSkill(argument1);
         break;
       }
-      if (argument3 == 0) {
+      int skillLevel = argument3;
+      if (skillLevel == 0) {
         const CSkillInfo skill = g_session.LookupSkill(argument1);
         if (skill.available != 0) {
-          argument3 = skill.level;
+          skillLevel = skill.level;
         } else {
           const CSkillInfo pending = g_session.m_skillBundle.Pending(argument1);
-          argument3 = pending.available != 0 ? pending.level : 0;
+          skillLevel = pending.available != 0 ? pending.level : 0;
         }
       }
       if ((!g_session.IsHomunculusSkill(argument1) && !g_session.IsMercenarySkill(argument1) &&
@@ -4085,7 +4086,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         }
       }
       const int id = static_cast<std::uint16_t>(argument1);
-      const int level = static_cast<std::uint16_t>(argument3);
+      const int level = static_cast<std::uint16_t>(skillLevel);
       if (g_session.m_automaticSkills.Contains(id)) {
         g_session.m_automaticSkills.Use(static_cast<std::int16_t>(id), static_cast<std::int16_t>(level), argument2);
         break;
