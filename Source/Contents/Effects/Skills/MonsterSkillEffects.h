@@ -190,6 +190,7 @@ public:
   bool IsAlive() override;
   void Close() override;
   void RenderEmitter(CEZ2STRParticle* emitter);
+  void ProcessEmitter(CEZ2STRParticle* emitter);
 
   /* 00CC */ std::vector<CEZ2STRParticle*> emitters;
 };
