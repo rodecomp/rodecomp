@@ -2413,6 +2413,7 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
 }
 
 // OFFSET: 0x0071EAF0
+// FUNCTION: fn_48667
 void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
   if (particle == nullptr) {
     return;
@@ -2453,6 +2454,7 @@ void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
 }
 
 // OFFSET: 0x0071ECC0
+// FUNCTION: fn_48668
 void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
   if (particle->elapsedFrames >= particle->phaseParameter) {
     ResetLightning(particle);
@@ -2491,6 +2493,7 @@ void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
 }
 
 // OFFSET: 0x0071EEC0
+// FUNCTION: fn_48670
 void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
   if (particle == nullptr) {
     return;
