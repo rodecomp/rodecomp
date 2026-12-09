@@ -1512,7 +1512,8 @@ AdventureGuideResult CAdventureGuideMgr::InsertMonsterReward(std::string_view na
   }
 
   AdventureGuideEpisode& episode = m_episodes.back();
-  if (name != episode.name) {
+  const std::string_view episodeName = m_episodes.back().name;
+  if (name != episodeName) {
     return FailedResult(FormatOwnedString("[%s] cannot be find", name));
   }
 
