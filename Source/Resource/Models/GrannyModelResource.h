@@ -214,6 +214,7 @@ public:
   void FreeInstance();
   void Release();
   granny_file* ReadAnimationFile(const char* name, const char* suffix);
+  granny_file* ReadModelFile(const char* name, const char* suffix);
   void SetAnimationDuration(float duration);
 
   /* 0000 */ float animationDuration;

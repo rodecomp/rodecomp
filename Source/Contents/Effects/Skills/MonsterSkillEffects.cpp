@@ -4846,6 +4846,41 @@ __declspec(noinline) CylinderEdge CylinderSlice::ComputePoints(double angle) {
   return CylinderEdge{edge.bottom, edge.top};
 }
 
+// OFFSET: 0x0070FE30
+// FUNCTION: fn_48563
+void CCylinderEffect::UpdateParticle(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  float& angle = particle->angle;
+  const double baseAngle = angle;
+
+  CylinderSlice slice;
+  slice.radius = particle->scale;
+  slice.pitch = static_cast<float>(particle->phaseParameter) / 180.0f * 3.141592f;
+  slice.height = particle->animationParameter;
+
+  const double offset = static_cast<double>(particle->columnIndex) * 0.29919925332069397 + baseAngle;
+  const CylinderEdge front = slice.ComputePoints(offset);
+  const CylinderEdge back = slice.ComputePoints(offset + 0.29919925332069397);
+
+  particle->vertices[0].x = front.top.x;
+  particle->vertices[0].y = front.top.y;
+  particle->vertices[0].z = front.top.z;
+  particle->vertices[2].x = front.bottom.x;
+  particle->vertices[2].y = front.bottom.y;
+  particle->vertices[2].z = front.bottom.z;
+  particle->vertices[1].x = back.top.x;
+  particle->vertices[1].y = back.top.y;
+  particle->vertices[1].z = back.top.z;
+  particle->vertices[3].x = back.bottom.x;
+  particle->vertices[3].y = back.bottom.y;
+  particle->vertices[3].z = back.bottom.z;
+
+  angle = static_cast<float>(static_cast<double>(particle->speedParameter) + baseAngle);
+}
+
 // OFFSET: 0x0070FC80
 // FUNCTION: fn_07195
 void CCylinderEffect::OnProcess() {

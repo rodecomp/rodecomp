@@ -29,6 +29,7 @@ public:
   bool GetMapStringIntVectorValue(const jsoncons::json& node, const std::string& key, std::map<std::string, std::vector<int> >* out);
   bool GetMapStringBoolValue(const jsoncons::json& node, const std::string& key, std::map<std::string, bool>* out);
   bool GetIntVectorValue(const jsoncons::json& node, const std::string& key, std::vector<int>* out);
+  bool GetDoubleVectorValue(const jsoncons::json& node, const std::string& key, std::vector<double>* out);
   bool GetBoolValue(const jsoncons::json& node, const std::string& key, bool* out);
   bool Load(const std::vector<unsigned char>& buffer, bool bson);
   bool LoadBson(const std::vector<unsigned char>& buffer);

@@ -154,6 +154,7 @@ public:
   bool IsAlive() override;
   void Close() override;
   __forceinline void RenderParticle(CParticle* particle);
+  void UpdateParticle(CParticle* particle);
 
   /* 00CC */ unsigned int startTime;
   /* 00D0 */ std::vector<CParticle*> emitters;

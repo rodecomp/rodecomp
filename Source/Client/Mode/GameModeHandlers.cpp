@@ -226,6 +226,24 @@ struct HomunculusInfoPacket3 {
   /* 0053 */ std::int16_t attackRange;
 };
 
+struct HomunculusInfoPacket4 {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ char name[24];
+  /* 001A */ unsigned char flags;
+  /* 001B */ std::int16_t level;
+  /* 001D */ std::int16_t hunger;
+  /* 001F */ std::int16_t intimacy;
+  /* 0021 */ std::int16_t stats[8];
+  /* 0031 */ int hp;
+  /* 0035 */ int maxHp;
+  /* 0039 */ int sp;
+  /* 003D */ int maxSp;
+  /* 0041 */ int exp;
+  /* 0045 */ int maxExp;
+  /* 0049 */ std::int16_t skillPoints;
+  /* 004B */ std::int16_t attackRange;
+};
+
 using ItemRewardOption = ItemOptionRecord;
 
 struct ItemRewardPacket {
@@ -1194,6 +1212,58 @@ void CGameMode::ReceiveHomunculusInfo(const unsigned char* data) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
     notified = packet->hunger;
   }
+}
+
+// OFFSET: 0x00D3D560
+// FUNCTION: fn_48562
+void CGameMode::ReceiveHomunculusInfo4(const unsigned char* data) {
+  if (!data) {
+    return;
+  }
+
+  const HomunculusInfoPacket4* packet = reinterpret_cast<const HomunculusInfoPacket4*>(data);
+  int* stats = g_session.m_homunStats;
+  StringFormat(g_session.m_homunName, 32, static_cast<std::size_t>(-1), "%s", packet->name);
+  g_session.homunNameModified = packet->flags;
+  g_session.m_homunLevel = packet->level;
+  g_session.homunHunger = packet->hunger;
+  g_session.RefreshHomunculusInfo();
+
+  int& notified = g_session.m_homunHungerNotified;
+  const int state = packet->hunger;
+  switch (state) {
+  case 1:
+  case 5:
+  case 10:
+    if (notified != state) {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
+      notified = packet->hunger;
+    }
+  }
+
+  g_session.homunFriendly = packet->intimacy;
+  for (int i = 0; i < 8; ++i) {
+    stats[i] = packet->stats[i];
+  }
+  g_session.m_homunHp = packet->hp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunMaxHp = packet->maxHp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunSp = packet->sp;
+  g_session.RefreshHomunculusInfo();
+  g_session.homunMaxSp = packet->maxSp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunExp = packet->exp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunMaxExp = packet->maxExp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunSkillPoint = packet->skillPoints;
+  g_session.InvalidateWindowFrames();
+  if (g_windowMgr.homunculusSkillWnd) {
+    g_windowMgr.homunculusSkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  }
+
+  g_session.m_homunAttackRange = packet->attackRange;
 }
 
 // OFFSET: 0x00D3D710

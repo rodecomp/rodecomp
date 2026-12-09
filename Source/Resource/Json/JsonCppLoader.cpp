@@ -341,6 +341,27 @@ __declspec(noinline) bool JsonCppLoader::GetIntVectorValue(const jsoncons::json&
   return true;
 }
 
+// OFFSET: 0x00509E50
+// FUNCTION: fn_48564
+bool JsonCppLoader::GetDoubleVectorValue(const jsoncons::json& node, const std::string& key, std::vector<double>* out) {
+  const jsoncons::json value = this->GetValue(key, node, jsoncons::json_type::array_value);
+  if (value.is_null() == true) {
+    this->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", key.c_str());
+    return false;
+  }
+
+  for (const jsoncons::json& item : value.array_range()) {
+    if (this->GetValueType(item) != jsoncons::json_type::double_value) {
+      this->Fail("잘못된 데이터가 입력되었습니다. doubleValue 가 입력되어야 합니다. (keyName : %s)", key.c_str());
+      return false;
+    }
+
+    out->push_back(item.as<double>());
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00509F70
 // FUNCTION: fn_00893
 bool JsonCppLoader::GetBoolValue(const jsoncons::json& node, const std::string& key, bool* out) {

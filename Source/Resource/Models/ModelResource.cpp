@@ -24,6 +24,8 @@
 #include <list>
 #include <string>
 
+// GLOBAL: gl_28812
+char g_modelFilePath[MAX_PATH];
 // GLOBAL: gl_24708
 char g_modelPath[MAX_PATH];
 // GLOBAL: gl_24734
@@ -549,6 +551,22 @@ granny_file* GrannyAnimationLibrary::ReadAnimationFile(const char* name, const c
 
   if (!file.Open(g_animationPath, 0, true, false)) {
     ShowErrorDialog((std::string("Cannot find File : ") + std::string(g_animationPath)).c_str(), 0);
+    return nullptr;
+  }
+
+  granny_file* result = GrannyReadEntireFileFromMemory(file.GetSize(), file.GetData());
+  file.Close();
+  return result;
+}
+
+// OFFSET: 0x00759BC0
+// FUNCTION: fn_48555
+granny_file* GrannyAnimationLibrary::ReadModelFile(const char* name, const char* suffix) {
+  std::sprintf(g_modelFilePath, "%s%s.gr2", name, suffix);
+  CFile file;
+
+  if (!file.Open(g_modelFilePath, 0, true, false)) {
+    ShowErrorDialog((std::string("Cannot find File : ") + std::string(g_modelFilePath)).c_str(), 0);
     return nullptr;
   }
 

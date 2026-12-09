@@ -521,8 +521,9 @@ UIDisplayCharacter::UIDisplayCharacter()
   this->shadowBitmapName = "유저인터페이스\\styleshop\\shadow_chr_off.bmp";
 }
 
-// INLINED
-inline UIDisplayCharacter::UIDisplayCharacter(bool hideFavoriteButton)
+// OFFSET: 0x00823050
+// FUNCTION: fn_48558
+UIDisplayCharacter::UIDisplayCharacter(bool hideFavoriteButton)
     : UIWindow(0), slotNumber(0), direction(0), robe(0), head(0), job(0), headPalette(0), bodyStyle(0), topAccessory(0), middleAccessory(0),
       bottomAccessory(0), hideFavoriteButton(hideFavoriteButton), topAccessoryItemId(0), middleAccessoryItemId(0), bottomAccessoryItemId(0) {
   std::memset(&this->shadow, 0, sizeof(this->shadow));

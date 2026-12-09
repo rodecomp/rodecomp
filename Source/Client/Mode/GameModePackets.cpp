@@ -9634,6 +9634,34 @@ void CGameMode::ReceiveInventoryEquipList2(const unsigned char* packet) {
   RefreshItemWindows(&g_windowMgr);
 }
 
+// OFFSET: 0x00D2D620
+// FUNCTION: fn_48561
+void CGameMode::ReceiveInventoryItemFlags(const unsigned char* packet) {
+  const PacketLengthHeader* header = reinterpret_cast<const PacketLengthHeader*>(packet);
+  g_session.KeepEquipment();
+  const int count = (header->length - sizeof(PacketLengthHeader)) / sizeof(Item1740FlagsRecord);
+  const Item1740FlagsRecord* records = reinterpret_cast<const Item1740FlagsRecord*>(header + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740FlagsRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[1] = record->index;
+    item.identity[2] = 0;
+    item.identity[3] = record->wearState;
+    item.quantity = record->quantity;
+    std::memcpy(item.cards, record->cards, sizeof(record->cards));
+    item.SetItemId(record->itemId);
+    item.damaged = 0;
+    item.identified = record->identified;
+    item.refiningLevel = 0;
+    item.expireTime = record->expireTime;
+    item.placeEtcTab = record->placeEtcTab;
+    g_session.UpdateInventoryItem(item, 0);
+  }
+
+  RefreshItemWindows(&g_windowMgr);
+}
+
 // OFFSET: 0x00D2D140
 // FUNCTION: fn_21719
 void CGameMode::ReceiveInventoryEquipList3(const unsigned char* packet) {
@@ -13134,6 +13162,48 @@ __declspec(noinline) void CGameMode::ReceiveEquipItemList34(const unsigned char*
     item.damaged = record->damaged;
     item.refiningLevel = record->refine;
     item.expireTime = record->expireTime;
+    if (g_session.IsPetEgg(std::atoi(item.itemId.c_str()))) {
+      if (item.damaged) {
+        g_session.petEggIndex = item.identity[1];
+      }
+    }
+
+    if (item.identity[3] != 0) {
+      char equipped = 1;
+      g_session.EquipInventoryItem(item, &equipped);
+    } else {
+      g_session.AddInventoryItem(item, 0);
+      g_session.UpdateInventoryItem(item, 0);
+    }
+  }
+
+  RefreshItemWindows(&g_windowMgr);
+}
+
+// OFFSET: 0x00D282E0
+// FUNCTION: fn_48556
+void CGameMode::ReceiveEquipItemListOld(const unsigned char* packet) {
+  const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
+  g_session.RemoveEquipment();
+  g_session.ResetEquipment();
+  const int count = static_cast<unsigned int>(p->length - 4) / sizeof(Item1740LegacyRecord);
+  const auto* records = reinterpret_cast<const Item1740LegacyRecord*>(p + 1);
+  for (int i = 0; i < count; ++i) {
+    const Item1740LegacyRecord* record = &records[i];
+    ITEM_INFO item;
+    item.identity[0] = record->type;
+    item.identity[2] = record->location;
+    item.identity[1] = record->index;
+    item.identity[3] = record->wearState;
+    item.quantity = 1;
+    item.cards[0] = record->card0;
+    item.cards[1] = record->card1;
+    item.cards[2] = record->card2;
+    item.cards[3] = record->card3;
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = record->damaged;
+    item.refiningLevel = record->refine;
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str()))) {
       if (item.damaged) {
         g_session.petEggIndex = item.identity[1];

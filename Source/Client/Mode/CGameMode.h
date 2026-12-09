@@ -391,6 +391,7 @@ public:
   void ReceiveHomunculusInfo(const unsigned char* data);
   void ReceiveHomunculusInfo2(const unsigned char* data);
   void ReceiveHomunculusInfo3(const unsigned char* data);
+  void ReceiveHomunculusInfo4(const unsigned char* data);
   void ReceiveMinimapMarker(const unsigned char* data);
   void ReceiveBookOpen(const unsigned char* packet);
   void ReceiveActorNameCard(const unsigned char* packet);
@@ -894,6 +895,7 @@ public:
   void ReceiveInventoryEquipList(const unsigned char* packet);
   void ReceiveInventoryEquipList2(const unsigned char* packet);
   void ReceiveInventoryEquipList3(const unsigned char* packet);
+  void ReceiveInventoryItemFlags(const unsigned char* packet);
   void ReceiveItemPickupAck2(const unsigned char* data);
   void ReceiveItemPickupAck3(const unsigned char* data);
   void ReceiveItemPickupAck(const unsigned char* data);
@@ -1044,6 +1046,7 @@ public:
   void ProcessInput();
   void ProcessMouseWheel(int requireControl);
   void ReceiveEquipItemList34(const unsigned char* packet);
+  void ReceiveEquipItemListOld(const unsigned char* packet);
   void ReceiveEquipItemList38(const unsigned char* packet);
   void ApplyRefiningMaterial(short itemId, unsigned char count, const RefiningMaterial* materials, unsigned char catalystCount);
   void ReceiveAddRelatedGuild(const unsigned char* data);
