@@ -6740,23 +6740,29 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       continue;
     }
 
-    const float rx = slot.distance;
-    vec1.Set(rx * g_cosTable[45], 0.0f, rx * g_sinTable[45]);
-    vec2.Set(rx * g_cosTable[135], 0.0f, rx * g_sinTable[135]);
-    vec3.Set(rx * g_cosTable[225], 0.0f, rx * g_sinTable[225]);
-    vec4.Set(rx * g_cosTable[315], 0.0f, rx * g_sinTable[315]);
+    vec1.x = slot.distance * g_cosTable[45];
+    vec1.y = 0.0f;
+    vec1.z = slot.distance * g_sinTable[45];
+    vec2.x = slot.distance * g_cosTable[135];
+    vec2.y = 0.0f;
+    vec2.z = slot.distance * g_sinTable[135];
+    vec3.x = slot.distance * g_cosTable[225];
+    vec3.y = 0.0f;
+    vec3.z = slot.distance * g_sinTable[225];
+    vec4.x = slot.distance * g_cosTable[315];
+    vec4.y = 0.0f;
+    vec4.z = slot.distance * g_sinTable[315];
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-    const vector3d first{vec1.x, vec1.y, vec1.z};
-    const vector3d corners[3] = {vec2, vec3, vec4};
-    const auto translate = [&](vector3d origin) {
-      vec1.Set(origin.x + first.x, origin.y + first.y, origin.z + first.z);
-      vec2.Set(origin.x + corners[0].x, origin.y + corners[0].y, origin.z + corners[0].z);
-      vec3.Set(origin.x + corners[1].x, origin.y + corners[1].y, origin.z + corners[1].z);
-      vec4.Set(origin.x + corners[2].x, origin.y + corners[2].y, origin.z + corners[2].z);
-    };
+    const vector3d corner1{vec1.x, vec1.y, vec1.z};
+    const vector3d corner2{vec2.x, vec2.y, vec2.z};
+    const vector3d corner3{vec3.x, vec3.y, vec3.z};
+    const vector3d corner4{vec4.x, vec4.y, vec4.z};
     int alpha;
 
-    translate(slot.vecBPre);
+    vec1 = Sum(slot.vecBPre, corner1);
+    vec2 = Sum(slot.vecBPre, corner2);
+    vec3 = Sum(slot.vecBPre, corner3);
+    vec4 = Sum(slot.vecBPre, corner4);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE) {
       alpha = 250;
@@ -6818,7 +6824,10 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       }
     }
 
-    translate(slot.vecBNow);
+    vec1 = Sum(slot.vecBNow, corner1);
+    vec2 = Sum(slot.vecBNow, corner2);
+    vec3 = Sum(slot.vecBNow, corner3);
+    vec4 = Sum(slot.vecBNow, corner4);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE || slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
       alpha = 250;
@@ -6872,7 +6881,10 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       }
     }
 
-    translate(slot.vecTPre);
+    vec1 = Sum(slot.vecTPre, corner1);
+    vec2 = Sum(slot.vecTPre, corner2);
+    vec3 = Sum(slot.vecTPre, corner3);
+    vec4 = Sum(slot.vecTPre, corner4);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE || slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
       alpha = 250;
@@ -6926,7 +6938,10 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       }
     }
 
-    translate(slot.vecTNow);
+    vec1 = Sum(slot.vecTNow, corner1);
+    vec2 = Sum(slot.vecTNow, corner2);
+    vec3 = Sum(slot.vecTNow, corner3);
+    vec4 = Sum(slot.vecTNow, corner4);
 
     if (slot.flag1[0] <= GROUND_FOG_DOUBLE_BLUE || slot.flag1[0] == GROUND_FOG_GRAY_WANDERING_GHOST) {
       alpha = 250;
