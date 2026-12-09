@@ -35,6 +35,7 @@ public:
 class UIPasswordWnd : public UIItemDropCntWnd {
 public:
   UIPasswordWnd();
+  ~UIPasswordWnd() override;
 
   /* 00BC */ int roomId;
 

@@ -6258,6 +6258,10 @@ void UIPasswordWnd::Show(int visible) {
   this->geometry.visible = visible;
 }
 
+// OFFSET: 0x008CB600
+// FUNCTION: fn_48593
+UIPasswordWnd::~UIPasswordWnd() = default;
+
 // OFFSET: 0x00907610
 // FUNCTION: fn_12387
 int UIToolTipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
@@ -7594,6 +7598,12 @@ __declspec(noinline) UINpcEditDialogWnd::~UINpcEditDialogWnd() = default;
 // FUNCTION: fn_11962
 UINpcTextEditDialogWnd::UINpcTextEditDialogWnd()
     : UINpcEditDialogWnd(), m_tagCtrl(nullptr) {
+}
+
+// OFFSET: 0x008CB4D0
+// FUNCTION: fn_48596
+UINpcTextEditDialogWnd::~UINpcTextEditDialogWnd() {
+  delete this->m_tagCtrl;
 }
 
 // OFFSET: 0x008C8B50
@@ -10506,6 +10516,10 @@ UInCashWnd::UInCashWnd() : UIItemBaseWnd() {
   this->m_listTop = 56;
   this->m_listHeight = 32;
 }
+
+// OFFSET: 0x008CBE70
+// FUNCTION: fn_48586
+UInCashWnd::~UInCashWnd() = default;
 
 // OFFSET: 0x008F33F0
 // FUNCTION: fn_12267

@@ -27,6 +27,7 @@ public:
 class UINpcTextEditDialogWnd : public UINpcEditDialogWnd {
 public:
   UINpcTextEditDialogWnd();
+  ~UINpcTextEditDialogWnd() override;
   void OnCreate(int width, int height) override;
   void InsertItemTag(const ITEM_INFO& item);
   void InsertSkillTag(int tagId);

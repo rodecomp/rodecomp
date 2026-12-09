@@ -43,6 +43,7 @@ enum NCashButtonSlot : int {
 class UInCashWnd : public UIItemBaseWnd {
 public:
   UInCashWnd();
+  ~UInCashWnd() override;
   bool NeedsFrameRefresh() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
