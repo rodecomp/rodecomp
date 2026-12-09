@@ -510,7 +510,9 @@ int RemovePath(std::string path, int depth, bool file) {
 
     if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
       if (std::strcmp(data.cFileName, ".") != 0 && std::strcmp(data.cFileName, "..") != 0) {
-        RemovePath(child, depth + 1, false);
+        ++depth;
+        RemovePath(child, depth, false);
+        --depth;
       }
     } else {
       DeleteFileA(child.c_str());
@@ -521,7 +523,7 @@ int RemovePath(std::string path, int depth, bool file) {
 
   FindClose(find);
 
-  if (depth >= 1) {
+  if (depth > 0) {
     RemoveDirectoryA(path.c_str());
   }
 
