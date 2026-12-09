@@ -12,6 +12,9 @@ CSimpleStringMgr* g_simpleStringMgr = nullptr;
 // GLOBAL: gl_24863
 static CCommonObject g_simpleStringObject;
 
+// GLOBAL: gl_28814
+const char g_emptyText[] = "";
+
 // OFFSET: 0x007A9580
 // FUNCTION: fn_09076
 bool CSimpleStringMgr::Create() {
@@ -40,6 +43,27 @@ void CSimpleStringMgr::Destroy() {
     delete g_simpleStringMgr;
     g_simpleStringMgr = nullptr;
   }
+}
+
+// OFFSET: 0x007A9C00
+// FUNCTION: fn_48554
+const char* CSimpleStringMgr::GetStringOrEmpty(const char* key) const {
+  STR_TYPE type = static_cast<STR_TYPE>(2);
+  if (key == nullptr || std::strlen(key) == 0) {
+    return g_emptyText;
+  }
+
+  auto table = this->m_tables.find(type);
+  if (this->m_tables.end() == table) {
+    return g_emptyText;
+  }
+
+  auto entry = table->second.find(std::string(key));
+  if (table->second.end() == entry) {
+    return g_emptyText;
+  }
+
+  return entry->second.c_str();
 }
 
 // OFFSET: 0x007A9DA0

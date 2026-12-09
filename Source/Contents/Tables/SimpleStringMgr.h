@@ -36,6 +36,7 @@ public:
   std::vector<std::string> TransformFields(const std::vector<std::string>& fields);
   void AddString(STR_TYPE type, const char* key, const char* value);
   const char* GetString(const char* key);
+  const char* GetStringOrEmpty(const char* key) const;
 
   /* 0004 */ bool m_initialized;
   /* 0008 */ std::unordered_map<STR_TYPE, std::unordered_map<std::string, std::string>, StrTypeHash> m_tables;
