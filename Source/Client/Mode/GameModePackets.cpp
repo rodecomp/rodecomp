@@ -24319,9 +24319,8 @@ void CGameMode::ReceiveCashEmotionList(const unsigned char* data) {
 void CGameMode::ReceiveChangeDirection(const unsigned char* data) {
   const ActorDirectionPacket *packet = reinterpret_cast<const ActorDirectionPacket *>(data);
   if (packet->aid == g_session.m_aid) {
-    CPlayer *player = this->scene->player;
-    player->render.angle = static_cast<float>(45 * (packet->direction + 4));
-    player->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
+    this->scene->player->render.angle = static_cast<float>(45 * (packet->direction + 4));
+    this->scene->player->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
   } else {
     CGameActor *actor = this->scene->GetGameActorByAID(packet->aid);
     if (actor) {
