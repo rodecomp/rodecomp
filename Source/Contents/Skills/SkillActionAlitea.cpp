@@ -1782,10 +1782,11 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
     return;
   }
 
+  CGameMode* mode = g_modeMgr.GetGameMode();
   const vector3d& targetPosition = target->placement.position;
   const vector3d& sourcePosition = source->placement.position;
   const float angle = ScreenAngle(
-    &sourcePosition.x, &targetPosition.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+    &sourcePosition.x, &targetPosition.x, mode->camera->frame.view.values
   );
   const int direction = this->GetDirection(angle);
   if (!this->IsValidDirection(direction)) {
@@ -1809,9 +1810,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   for (int alpha = 150; alpha < 525; alpha += 125) {
     const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
     const float shift = static_cast<float>(row);
-    const float baseX = (forward.x * advance + source->placement.position.x) - right.x * shift;
-    const float baseY = (forward.y * advance + source->placement.position.y) - right.y * shift;
-    const float baseZ = (forward.z * advance + source->placement.position.z) - right.z * shift;
+    vector3d base = forward * advance;
+    base += sourcePosition;
+    base -= right * shift;
 
     for (int column = 0; column < count; ++column) {
       const int skip = std::rand() % 2;
@@ -1822,7 +1823,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       const int pick = std::rand() % 3;
       const float offset = g_featherOffsets[pick >= 0 ? pick : 0];
       const float step = static_cast<float>(column);
-      const vector3d position = {right.x * step + baseX + offset * forward.x, right.y * step + baseY + offset * forward.y, right.z * step + baseZ + offset * forward.z};
+      vector3d position = right * step;
+      position += base;
+      position += forward * offset;
       int jitter = std::rand() % 101;
       if (jitter < 0) {
         jitter = 0;
@@ -1832,7 +1835,8 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       if (scale < 7) {
         scale = 7;
       }
-      if (CEffect* effect = g_effectMgr->Spawn(0, effectId, position, 0, -1, 0, 0)) {
+      EffectLists* effects = g_effectMgr;
+      if (CEffect* effect = effects->Spawn(0, effectId, position, 0, -1, 0, 0)) {
         effect->SetFlipX(flipped);
         effect->SetDelay(fade);
         effect->SetScale(static_cast<float>(scale) * 0.1f);
