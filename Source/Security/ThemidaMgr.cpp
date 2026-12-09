@@ -115,9 +115,8 @@ void CThemidaMgr::Check() {
 // FUNCTION: fn_08243
 void CThemidaMgr::StopThread() {
   s_themidaThreadStop.exchange(true);
-  unsigned int handle = s_themidaThreadHandle.DecodeBytes();
-  if (handle != 0) {
-    WaitForSingleObject(reinterpret_cast<HANDLE>(handle), INFINITE);
+  if (s_themidaThreadHandle.DecodeBytes() != 0) {
+    WaitForSingleObject(reinterpret_cast<HANDLE>(s_themidaThreadHandle.DecodeBytes()), INFINITE);
     CloseHandle(reinterpret_cast<HANDLE>(s_themidaThreadHandle.DecodeBytes()));
     unsigned int zero = 0;
     s_themidaThreadHandle.Generate(reinterpret_cast<const unsigned char*>(&zero));
