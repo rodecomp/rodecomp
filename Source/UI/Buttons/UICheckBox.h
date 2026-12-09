@@ -28,6 +28,7 @@ public:
   void SetChecked(int value);
   void SetCheckedSilently(int value);
   void SetImages(const char* checked, const char* unchecked, const char* text);
+  void SetImagesFitted(const char* checked, const char* unchecked, const char* text, int maxWidth);
   void SetBitmaps(const char* checked, const char* unchecked);
   void FitToText();
   void SetTooltip(const char* text);

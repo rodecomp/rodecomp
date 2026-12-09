@@ -153,6 +153,39 @@ void UICheckBox::ResetCursor(int, int) {
   }
 }
 
+// OFFSET: 0x008583D0
+// FUNCTION: fn_48518
+void UICheckBox::SetImagesFitted(const char* checked, const char* unchecked, const char* text, int maxWidth) {
+  if (checked == nullptr || unchecked == nullptr) {
+    return;
+  }
+
+  const int textWidth = this->TextWidth(text, 0, 0, 12, 0, 0);
+  int bitmapWidth = 0;
+  CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(checked)));
+  if (bitmap) {
+    bitmapWidth = std::max(bitmapWidth, bitmap->image.width);
+  }
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(unchecked)));
+  if (bitmap) {
+    bitmapWidth = std::max(bitmapWidth, bitmap->image.width);
+  }
+
+  if (maxWidth == 0) {
+    maxWidth = this->geometry.width;
+  }
+
+  std::string label = text;
+  std::string tooltip;
+  if (textWidth + bitmapWidth > maxWidth) {
+    tooltip = text;
+    label = this->FitTextToWidth(text, maxWidth - bitmapWidth);
+  }
+
+  this->SetImages(checked, unchecked, label.c_str());
+  this->SetTooltip(tooltip.c_str());
+}
+
 // OFFSET: 0x00865450
 // FUNCTION: fn_10926
 void UICheckBox::SetImages(const char* checked, const char* unchecked, const char* text) {
