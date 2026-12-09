@@ -30088,3 +30088,5 @@ void CGameMode::ProcessIncomingPackets() {
     }
   }
 }
+
+// OFFSET: 0x00D51E60
