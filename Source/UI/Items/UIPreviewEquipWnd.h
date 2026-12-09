@@ -26,6 +26,7 @@ public:
   void DrawCharacter();
   void RefreshHeadgearLocations();
   void SyncFromPlayer();
+  void CreateForPlayer();
 
   /* 00B4 */ PreviewEquipWndInfo* saved;
   /* 00B8 */ CCharacterRender* m_render;

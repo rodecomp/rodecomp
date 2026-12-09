@@ -86,6 +86,76 @@ void UIPreviewEquipWnd::DrawCharacter() {
   );
 }
 
+// OFFSET: 0x007F3110
+// FUNCTION: fn_48535
+void UIPreviewEquipWnd::CreateForPlayer() {
+  int width = 140;
+  int height = 224;
+  CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
+  if (player) {
+    height = 260;
+    width = 280;
+    if (!player->isRiding) {
+      height = 224;
+      width = 140;
+    }
+    this->m_render = new CCharacterRender(width, height);
+    this->SyncFromPlayer();
+  }
+
+  this->Resize(width, height);
+  this->AddBaseButton();
+  this->AddCloseButton("", 0);
+
+  UIStaticText* shadow = new UIStaticText();
+  shadow->SetSize(
+    this->TextWidth(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0),
+    this->TextHeight(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0)
+  );
+  shadow->SetText(LookupMessage(MSI_EQUIPMENT), 0);
+  shadow->SetColor(255, 255, 255);
+  shadow->Move(19, 4);
+  this->AddChild(shadow);
+
+  UIStaticText* title = new UIStaticText();
+  title->SetSize(
+    this->TextWidth(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0),
+    this->TextHeight(LookupMessage(MSI_EQUIPMENT), 0, 0, 12, 0, 0)
+  );
+  title->SetText(LookupMessage(MSI_EQUIPMENT), 0);
+  title->Move(18, 3);
+  this->AddChild(title);
+
+  if (!g_modeMgr.GetGameMode() || !g_modeMgr.GetGameMode()->scene) {
+    return;
+  }
+
+  this->m_leftButton = new UIBitmapButton();
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", 0, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", 1, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", 2, 0);
+  this->m_leftButton->SetSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
+  this->m_leftButton->Move(13, 151);
+  this->m_leftButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_LEFT);
+  this->AddChild(this->m_leftButton);
+
+  this->m_rightButton = new UIBitmapButton();
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", 0, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", 1, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", 2, 0);
+  this->m_rightButton->SetSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
+  this->m_rightButton->Move(this->geometry.width - this->m_rightButton->BitmapWidth() - 13, 151);
+  this->m_rightButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_RIGHT);
+  this->AddChild(this->m_rightButton);
+
+  this->m_actionButton = new UIBasicButton();
+  this->m_actionButton->Configure(80, LookupMessage(MSI_RESET));
+  this->m_actionButton->Move(static_cast<int>((this->geometry.width - this->m_actionButton->geometry.width) * 0.5), this->geometry.height - 30);
+  this->m_actionButton->SetId(ID_RESET);
+  this->m_actionButton->invalidateParent = 1;
+  this->AddChild(this->m_actionButton);
+}
+
 // OFFSET: 0x007F38A0
 // FUNCTION: fn_09882
 void UIPreviewEquipWnd::OnCreate(int width, int height) {
