@@ -2333,6 +2333,61 @@ bool CNewCloudKillEffect::IsAlive() {
   return this->ActorExists();
 }
 
+// OFFSET: 0x0071DED0
+// FUNCTION: fn_48663
+void CNewCloudKillEffect::UpdateMistParticle(CParticle* particle) {
+  if (particle == nullptr) {
+    return;
+  }
+
+  const int maximum = particle->effectParameter;
+  int alpha = particle->alpha;
+  if (particle->animationState == 0) {
+    alpha = std::min(alpha + 5, maximum);
+    particle->alpha = alpha;
+    if (maximum == alpha) {
+      particle->animationState = 1;
+    }
+  } else if (particle->animationState == 1) {
+    alpha = std::max(alpha - 2, 0);
+    particle->alpha = alpha;
+    if (alpha == 0) {
+      ResetMistParticle(particle);
+      return;
+    }
+    particle->scale = (particle->scale / static_cast<float>(maximum)) * static_cast<float>(alpha);
+  }
+
+  const float fall = particle->speedParameter * g_projectionDepthNumerator;
+  particle->offsetX += 0.0f;
+  particle->offsetY -= fall;
+  particle->offsetZ += 0.0f;
+
+  particle->position.z = particle->offsetZ + this->position[2];
+  particle->position.x = particle->offsetX + this->position[0];
+  particle->position.y = particle->offsetY + this->position[1];
+
+  matrix scale;
+  scale.SetScale(particle->scale, particle->scale, 1.0f);
+
+  matrix rotation;
+  rotation.MakeXRotation(
+      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+  );
+
+  matrix transform;
+  transform.Compose(scale, rotation);
+  particle->transform = transform;
+}
+
+// OFFSET: 0x0071E9A0
+
+// OFFSET: 0x0071EAF0
+
+// OFFSET: 0x0071ECC0
+
+// OFFSET: 0x0071EEC0
+
 // OFFSET: 0x0071E080
 // FUNCTION: fn_07341
 void CNewCloudKillEffect::OnProcess() {

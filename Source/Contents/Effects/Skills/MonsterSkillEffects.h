@@ -557,6 +557,11 @@ public:
   void ResetCloudParticle(CParticle* particle);
   void ResetLightning(CParticle* particle);
   void ResetSmokeParticle(CParticle* particle);
+  void UpdateMistParticle(CParticle* particle);
+  void UpdateCircleParticle(CParticle* particle);
+  void UpdateCloudParticle(CParticle* particle);
+  void UpdateLightningParticle(CParticle* particle);
+  void UpdateSmokeParticle(CParticle* particle);
 
   /* 00CC */ std::list<CParticle*> circleEmitters;
   /* 00D4 */ std::list<CParticle*> cloudEmitters;
