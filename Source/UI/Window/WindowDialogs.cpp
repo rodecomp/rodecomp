@@ -5,6 +5,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "UI/Dialogs/UIMessageBox.h"
+#include "UI/Dialogs/UIMessageBoxAutoreturn.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
@@ -245,6 +246,96 @@ int UIWindowMgr::Confirm(
   } else {
     this->modalResponse = 0;
     this->modalWindows.push_back(box);
+    for (;;) {
+      if (g_modalImmediate != 0) {
+        response = ID_OK;
+        break;
+      }
+
+      if (this->activeWindowId != 0) {
+        if (UIWindow* active = this->Top()) {
+          active->Show(WINDOW_HIDDEN);
+          this->Schedule(active);
+          this->modalWindows.pop_back();
+        }
+
+        response = this->activeWindowId;
+
+        if (this->modalWindows.empty()) {
+          this->activeWindowId = 0;
+        }
+
+        break;
+      }
+
+      if (this->modalResponse != 0) {
+        if (UIWindow* active = this->Top()) {
+          active->Show(WINDOW_HIDDEN);
+          this->Schedule(active);
+          this->modalWindows.pop_back();
+        }
+
+        response = this->modalResponse;
+        this->modalResponse = 0;
+        break;
+      }
+
+      if (g_modeMgr.currentMode) {
+        g_modeMgr.currentMode->Update();
+      }
+
+      if (static_cast<int>(g_session.m_options.Get(20)) > 0) {
+        this->activeWindowId = 0;
+        this->modalResponse = 0;
+
+        while (!this->modalWindows.empty()) {
+          this->Schedule(this->modalWindows.back());
+          this->modalWindows.pop_back();
+        }
+
+        response = ID_OK;
+        break;
+      }
+    }
+  }
+
+  this->RestoreInput();
+  return response;
+}
+
+// OFFSET: 0x00A905D0
+// FUNCTION: fn_48560
+int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
+  if (!this->modalWindows.empty() && this->modalWindows.back()) {
+    return ID_CANCEL;
+  }
+
+  auto* box = new UIMessageBoxAutoreturn();
+  this->replayMessageBoxWnd = reinterpret_cast<UIMessageBox*>(box);
+  box->Configure(text, timeout);
+
+  if (hide) {
+    box->Show(WINDOW_HIDDEN);
+  }
+
+  this->rendered.insert(this->rendered.end(), box);
+
+  if (this->inputWindow) {
+    this->persistentWindows.insert(this->inputWindow->Root());
+  }
+  this->inputWindow = nullptr;
+
+  if (this->hoverWindow) {
+    this->hoverWindow->OnFinishEdit(0);
+  }
+  this->hoverWindow = nullptr;
+
+  int response;
+  if (box == nullptr) {
+    response = ID_CANCEL;
+  } else {
+    this->modalResponse = 0;
+    this->modalWindows.emplace_back(box);
     for (;;) {
       if (g_modalImmediate != 0) {
         response = ID_OK;

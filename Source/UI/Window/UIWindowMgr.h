@@ -718,6 +718,7 @@ public:
   UIWindow* Top() const;
   void RestoreInput();
   int Confirm(const char* text, int type, int defaultAccept, int replace, int timeout, const char* caption, int width, int height, unsigned char protect);
+  int ConfirmAutoreturn(const char* text, int timeout, bool hide);
   void AddMessageBox(
     const char* text, int type, int defaultAccept, int unused, int timeout, const char* caption, int width, int height, const char* icon, bool track
   );
