@@ -42,6 +42,8 @@ struct matrix {
   void AppendTranslate(const float* position);
   void Compose(const matrix& first, const matrix& second);
   void MakeInverse(const matrix& source);
+  void MakeInverseScaled(const matrix& source);
+  void MakeView(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right);
   void MakeRotation(const ModelRotationKey& key);
   ModelQuaternionKey GetRotation() const;
   void LookAt(const vector3d& from, const vector3d& at, const vector3d& worldUp);
@@ -56,6 +58,7 @@ struct RotationQuaternion {
 
 void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQuaternion& first, const RotationQuaternion& second);
 void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation);
+void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion);
 
 // INLINED
 inline void matrix::Identity() {

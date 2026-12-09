@@ -530,3 +530,97 @@ float SquareRoot(float value) {
   }
   return value;
 }
+
+// OFFSET: 0x00555ED0
+// FUNCTION: fn_48536
+void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion) {
+  const float x = quaternion.x;
+  const float y = quaternion.y;
+  const float xx = x * x;
+  const float xy = x * y;
+  const float yy = y * y;
+  const float z = quaternion.z;
+  const float xz = x * z;
+  const float zz = z * z;
+  const float yz = y * z;
+  const float w = quaternion.w;
+  const float wx = w * x;
+  const float wz = w * z;
+  const float wy = w * y;
+
+  const float projectionDepthNumerator = g_projectionDepthNumerator;
+  result.values[9] = 0.0f;
+  result.values[10] = 0.0f;
+  result.values[11] = 0.0f;
+  result.values[0] = projectionDepthNumerator - 2.0f * (yy + zz);
+  result.values[1] = 2.0f * (xy - wz);
+  result.values[3] = 2.0f * (xy + wz);
+  result.values[2] = 2.0f * (xz + wy);
+  result.values[4] = projectionDepthNumerator - 2.0f * (xx + zz);
+  result.values[5] = 2.0f * (yz - wx);
+  result.values[7] = 2.0f * (yz + wx);
+  result.values[6] = 2.0f * (xz - wy);
+  result.values[8] = projectionDepthNumerator - 2.0f * (xx + yy);
+}
+
+// OFFSET: 0x005560D0
+// FUNCTION: fn_48537
+void matrix::MakeInverseScaled(const matrix& source) {
+  const float firstScale = g_projectionDepthNumerator / (source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
+  const float secondScale = g_projectionDepthNumerator / (source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
+  const float thirdScale = g_projectionDepthNumerator / (source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
+
+  const float firstX = source.values[0];
+  const float firstY = source.values[1];
+  const float firstZ = source.values[2];
+  const float secondX = source.values[3];
+  const float secondY = source.values[4];
+  const float secondZ = source.values[5];
+  const float thirdX = source.values[6];
+  const float thirdY = source.values[7];
+  const float thirdZ = source.values[8];
+
+  values[0] = firstX;
+  values[3] = firstY;
+  values[6] = firstZ;
+  values[1] = secondX;
+  values[4] = secondY;
+  values[7] = secondZ;
+  values[2] = thirdX;
+  values[5] = thirdY;
+  values[8] = thirdZ;
+
+  values[9] = -(firstX * source.values[9] + firstY * source.values[10] + firstZ * source.values[11]);
+  values[10] = -(secondX * source.values[9] + secondY * source.values[10] + secondZ * source.values[11]);
+  values[11] = -(thirdX * source.values[9] + thirdY * source.values[10] + thirdZ * source.values[11]);
+
+  values[0] = firstX * firstScale;
+  values[3] = firstY * firstScale;
+  values[6] = firstZ * firstScale;
+  values[1] = secondX * secondScale;
+  values[4] = secondY * secondScale;
+  values[7] = secondZ * secondScale;
+  values[2] = thirdX * thirdScale;
+  values[5] = thirdY * thirdScale;
+  values[8] = thirdZ * thirdScale;
+  values[9] = values[9] * firstScale;
+  values[10] = values[10] * secondScale;
+  values[11] = values[11] * thirdScale;
+}
+
+// OFFSET: 0x00556A70
+// FUNCTION: fn_48538
+void matrix::MakeView(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right) {
+  values[0] = right.x;
+  values[3] = right.y;
+  values[6] = right.z;
+  values[1] = up.x;
+  values[4] = up.y;
+  values[7] = up.z;
+  values[2] = viewDir.x;
+  values[5] = viewDir.y;
+  values[8] = viewDir.z;
+  values[9] = -DotProduct(right, from);
+  values[10] = -DotProduct(up, from);
+  values[11] = -DotProduct(viewDir, from);
+}
