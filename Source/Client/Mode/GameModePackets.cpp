@@ -28432,11 +28432,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_DIVORCE: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_DIVORCE*>(g_gameModePacketBuffer);
-      char message[1024];
-      sprintf(message, LookupMessage(MSI_DIVORCE), g_session.DecodePlayerName(), packet->name);
-      g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 0, 0, 0);
+      this->ReceiveDivorce(g_gameModePacketBuffer);
       break;
     }
     case ID_ZC_NPROTECTGAMEGUARDCSAUTH: {
