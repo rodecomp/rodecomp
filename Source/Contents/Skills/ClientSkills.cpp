@@ -590,9 +590,7 @@ SessionRecord6144 CSession::FindAchievementRecord(int key) const {
 }
 
 // INLINED
-static __forceinline void SplitDate(__time32_t time, std::int16_t& year, std::int16_t& month, std::int16_t& day) {
-  time = time > 0 ? time : 0;
-
+static __forceinline void SplitDate(const __time32_t& time, std::int16_t& year, std::int16_t& month, std::int16_t& day) {
   const std::tm local = *_localtime32(&time);
   year = static_cast<std::int16_t>(local.tm_year + 1900);
   month = static_cast<std::int16_t>(local.tm_mon + 1);
@@ -613,7 +611,8 @@ void CSession::UpdateAchievementRecord(const AchievementRecordPacket& packet) {
   }
 
   SessionRecord6144 record(packet);
-  ::SplitDate(packet.completedAt, record.year, record.month, record.day);
+  __time32_t time = record.completedAt > 0 ? record.completedAt : 0;
+  ::SplitDate(time, record.year, record.month, record.day);
   this->achievements.insert(std::make_pair(packet.id, record));
 }
 
@@ -670,7 +669,8 @@ int CSession::CountSelectionItems() const {
 // OFFSET: 0x00E09080
 // FUNCTION: fn_23775
 __declspec(noinline) void SessionRecord6144::SplitDate(__time32_t time, std::int16_t& year, std::int16_t& month, std::int16_t& day) const {
-  ::SplitDate(time, year, month, day);
+  __time32_t clamped = time > 0 ? time : 0;
+  ::SplitDate(clamped, year, month, day);
 }
 
 // OFFSET: 0x00E091F0
