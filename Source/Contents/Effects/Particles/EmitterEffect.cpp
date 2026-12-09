@@ -145,6 +145,59 @@ void CEmitterEffect::OnProcess() {
 }
 
 // OFFSET: 0x00B504A0
+// FUNCTION: fn_48559
+void CEmitterEffect::MoveParticle(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const int age = particle->elapsedFrames;
+  particle->SetColor(static_cast<short>(this->red), static_cast<short>(this->green), static_cast<short>(this->blue));
+
+  if (!this->fixedAlpha) {
+    const float value = static_cast<float>(particle->alpha);
+    const float fade = this->timeScale * g_unshadedColorScale;
+
+    int alpha;
+    if (60.0f > particle->life * 60.0f - static_cast<float>(age)) {
+      const int faded = static_cast<int>(value - fade);
+      alpha = faded >= 0 ? faded : 0;
+    } else {
+      const int raised = static_cast<int>(fade + value);
+      alpha = raised > 255 ? 255 : raised;
+    }
+    particle->alpha = alpha;
+  }
+
+  vector3d nextOffset = particle->motionVelocity * particle->speedParameter * this->timeScale;
+  nextOffset += particle->offset;
+  particle->offset = nextOffset;
+  vector3d nextPosition = nextOffset;
+  nextPosition += particle->position;
+  particle->position = nextPosition;
+  particle->motionVelocity += this->acceleration * this->timeScale;
+
+  if (this->billboard == 1) {
+    matrix transform;
+    transform.SetScale(particle->scale * this->width, particle->scale * this->height, 1.0f);
+    transform.AppendXRotation(GetRadian(static_cast<int>(this->rotation[0])));
+    transform.AppendYRotation(GetRadian(static_cast<int>(this->rotation[1])));
+    transform.AppendZRotation(GetRadian(static_cast<int>(this->rotation[2])));
+    transform.AppendTranslate(&particle->position.x);
+    particle->transform = transform;
+  } else {
+    matrix rotation;
+    rotation.Identity();
+    const CView* view = g_modeMgr.GetGameMode()->camera;
+    rotation.MakeXRotation(view->camera.pitch / g_angleDivisor * 3.141592f);
+    matrix scale;
+    scale.Identity();
+    scale.SetScale(particle->scale * this->width, particle->scale * this->height, 1.0f);
+    matrix result;
+    result.Compose(scale, rotation);
+    particle->transform = result;
+  }
+}
 
 // OFFSET: 0x00B507E0
 // FUNCTION: fn_19017

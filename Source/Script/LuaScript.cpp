@@ -1328,6 +1328,32 @@ int LuaScript::TableInteger(std::string table, int keyType, const void* key) {
 }
 
 // OFFSET: 0x00AFD9E0
+// FUNCTION: fn_48594
+std::string LuaScript::TableString(std::string table, int keyType, const void* key) {
+  if (!this->m_state) {
+    return std::string();
+  }
+
+  const char* value = nullptr;
+  lua_getglobal(this->m_state, table.c_str());
+
+  if (lua_type(this->m_state, -1) == LUA_TTABLE) {
+    std::string signature;
+
+    if (keyType == LUA_TABLE_KEY_INTEGER) {
+      signature = "d";
+    } else if (keyType == LUA_TABLE_KEY_STRING) {
+      signature = "s";
+    } else if (keyType == LUA_TABLE_KEY_UNKNOWN_2) {
+      signature = "l";
+    }
+
+    signature += "s";
+    this->TableField(signature.c_str(), reinterpret_cast<std::intptr_t>(key), &value);
+  }
+
+  return value;
+}
 
 // OFFSET: 0x00A91200
 // FUNCTION: fn_17157

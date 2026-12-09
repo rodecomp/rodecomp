@@ -2620,6 +2620,25 @@ void CUITextViewer::Resize(int width, int height) {
 }
 
 // OFFSET: 0x009EA580
+// FUNCTION: fn_48585
+void CUITextViewer::ScrollTo(int position) {
+  int y = this->paddingTop;
+  const CUIVScrollBar* bar = this->scrollBar;
+  if (bar->dragging || bar->total <= bar->visible) {
+    const int space = this->geometry.height - this->paddingBottom - this->paddingTop;
+    if (this->textY == 6) {
+      y += (space - this->contentHeight) / 2;
+    } else if (this->textY == 8) {
+      y += space - this->contentHeight;
+    }
+  }
+
+  for (const auto& child : this->childPositions) {
+    UIWindow* window = child.first;
+    window->Move(this->paddingLeft + child.second.x, child.second.y - position + y);
+    window->Show(window->geometry.y + window->geometry.height >= 0 && window->geometry.y < this->geometry.height);
+  }
+}
 
 // OFFSET: 0x009E9400
 // FUNCTION: fn_14503
