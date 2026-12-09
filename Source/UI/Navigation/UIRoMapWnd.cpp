@@ -1060,6 +1060,40 @@ void UIRoMapWnd::DrawPreviewOverlay() {
   }
 }
 
+// OFFSET: 0x009192A0
+// FUNCTION: fn_48427
+void UIRoMapWnd::DrawRecordLabels() {
+  const int currentWorld = g_worldViewMgr.currentWorld;
+  for (std::list<WorldViewRecord>::const_iterator it = this->m_records.begin(); it != this->m_records.end(); ++it) {
+    if (currentWorld != it->worldIndex) {
+      continue;
+    }
+
+    this->DrawRoundedOutline(it->area.left, it->area.top, it->area.right - it->area.left, it->area.bottom - it->area.top, 0xFFFFFF);
+    std::string name = it->name;
+    if (name.size() > 4) {
+      name.resize(name.size() - 4);
+    }
+
+    const int textOffset = this->TextWidth(name.c_str(), 0, 0, 12, 1, 0) - it->area.left - it->area.right;
+    int x = textOffset / 2;
+    if (x < 0) {
+      x = -(textOffset / 2);
+    }
+    this->DrawOutlinedText(x, it->area.top + 2, name.c_str(), 0, 0xFFFFFF, 0, 0, 12, 1, 0);
+    const std::string mapName = reinterpret_cast<const char*>(g_modeMgr.GetGameMode()->SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
+    if (mapName == it->name) {
+      const std::string mark = "\xA1\xDA";
+      const int markOffset = this->TextWidth(mark.c_str(), 0, 0, 12, 1, 0) - it->area.left - it->area.right;
+      int markX = markOffset / 2;
+      if (markX < 0) {
+        markX = -(markOffset / 2);
+      }
+      this->DrawOutlinedText(markX, it->area.top + 16, mark.c_str(), 0, 0x8080F0, 0xFFFFFF, 0, 12, 1, 0);
+    }
+  }
+}
+
 // OFFSET: 0x009196E0
 // FUNCTION: fn_12597
 void UIRoMapWnd::DrawWorld() {

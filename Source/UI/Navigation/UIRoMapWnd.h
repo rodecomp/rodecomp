@@ -82,6 +82,7 @@ public:
   void DrawMapNames();
   void DrawFieldLabels();
   void DrawRecordBorders();
+  void DrawRecordLabels();
   __declspec(noinline) void DrawDungeonLinks();
   __declspec(noinline) void DrawMarks();
   void DrawWorldSelection();
