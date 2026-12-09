@@ -2381,12 +2381,160 @@ void CNewCloudKillEffect::UpdateMistParticle(CParticle* particle) {
 }
 
 // OFFSET: 0x0071E9A0
+void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
+  if (particle == nullptr) {
+    return;
+  }
+
+  if (particle->elapsedFrames == 0) {
+    particle->animationState = 1;
+    return;
+  }
+
+  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
+  angle %= 360;
+  particle->alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
+  particle->angle = static_cast<float>(angle);
+
+  matrix rotation;
+  rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
+  rotation.AppendXRotation(1.570796f);
+
+  matrix scale;
+  scale.SetScale(particle->scale, particle->scale, 1.0f);
+
+  matrix transform;
+  transform.Compose(scale, rotation);
+  particle->transform = transform;
+
+  particle->position.x = this->position[0];
+  particle->position.y = this->position[1];
+  particle->position.z = this->position[2];
+}
 
 // OFFSET: 0x0071EAF0
+void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
+  if (particle == nullptr) {
+    return;
+  }
+
+  int alpha = std::max(particle->alpha - 3, 0);
+  particle->alpha = alpha;
+  if (alpha == 0) {
+    particle->animationState = 1;
+    return;
+  }
+
+  particle->scale -= particle->scale / static_cast<float>(alpha);
+  particle->offsetX += 0.0f;
+  particle->offsetY -= particle->speedParameter * g_projectionDepthNumerator;
+  particle->offsetZ += 0.0f;
+
+  particle->position.z = particle->offsetZ + this->position[2];
+  particle->position.x = particle->offsetX + this->position[0];
+  particle->position.y = particle->offsetY + this->position[1];
+
+  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
+  angle %= 360;
+  particle->angle = static_cast<float>(angle);
+
+  matrix rotation;
+  rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
+  rotation.AppendXRotation(
+      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+  );
+
+  matrix scale;
+  scale.SetScale(particle->scale, particle->scale, 1.0f);
+
+  matrix transform;
+  transform.Compose(scale, rotation);
+  particle->transform = transform;
+}
 
 // OFFSET: 0x0071ECC0
+void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
+  if (particle->elapsedFrames >= particle->phaseParameter) {
+    ResetLightning(particle);
+    return;
+  }
+
+  int state = std::max(particle->animationState - 1, 0);
+  particle->alpha = state * 25;
+  particle->animationState = static_cast<signed char>(state);
+
+  matrix scale;
+  scale.SetScale(particle->scale, particle->scale, 1.0f);
+
+  matrix rotation;
+  rotation.MakeZRotation(particle->angle / g_angleDivisor * 3.141592f);
+  rotation.AppendXRotation(
+      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+  );
+
+  matrix transform;
+  transform.Compose(scale, rotation);
+  particle->transform = transform;
+
+  matrix yaw;
+  yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
+
+  const float offsetX = particle->offsetX;
+  const float offsetY = particle->offsetY;
+  const float offsetZ = particle->offsetZ;
+  particle->position.x = yaw.values[0] * offsetX + yaw.values[3] * offsetY +
+                         yaw.values[6] * offsetZ + yaw.values[9] + this->position[0];
+  particle->position.y = yaw.values[1] * offsetX + yaw.values[4] * offsetY +
+                         yaw.values[7] * offsetZ + yaw.values[10] + this->position[1];
+  particle->position.z = yaw.values[2] * offsetX + yaw.values[5] * offsetY +
+                         yaw.values[8] * offsetZ + yaw.values[11] + this->position[2];
+}
 
 // OFFSET: 0x0071EEC0
+void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
+  if (particle == nullptr) {
+    return;
+  }
+
+  const int maximum = particle->effectParameter;
+  int alpha = particle->alpha;
+  if (particle->animationState == 0) {
+    alpha = std::min(alpha + 2, maximum);
+    particle->alpha = alpha;
+    if (maximum == alpha) {
+      particle->animationState = 1;
+    }
+  } else if (particle->animationState == 1) {
+    alpha = std::max(alpha - 1, 0);
+    particle->alpha = alpha;
+    if (alpha == 0) {
+      ResetSmokeParticle(particle);
+      return;
+    }
+    particle->scale -= particle->scale / static_cast<float>(alpha);
+  }
+
+  const float fall = particle->speedParameter * g_projectionDepthNumerator;
+  particle->offsetX += 0.0f;
+  particle->offsetY -= fall;
+  particle->offsetZ += 0.0f;
+
+  particle->position.z = particle->offsetZ + this->position[2];
+  particle->position.x = particle->offsetX + this->position[0];
+  particle->position.y = particle->offsetY + this->position[1];
+
+  matrix scale;
+  scale.SetScale(particle->scale, particle->scale, 1.0f);
+
+  matrix rotation;
+  rotation.MakeXRotation(
+      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+  );
+
+  matrix transform;
+  transform.Compose(scale, rotation);
+  particle->transform = transform;
+}
 
 // OFFSET: 0x0071E080
 // FUNCTION: fn_07341
@@ -2403,32 +2551,7 @@ void CNewCloudKillEffect::OnProcess() {
       particle->InitParticleQuad(particle->vertices);
     }
 
-    if (CParticle* particle = (*it)) {
-      if (particle->elapsedFrames != 0) {
-        int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
-        angle %= 360;
-        particle->alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
-        particle->angle = static_cast<float>(angle);
-
-        matrix rotation;
-        rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
-        rotation.AppendXRotation(1.570796f);
-
-        matrix scale;
-        scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-        matrix transform;
-        transform.Compose(scale, rotation);
-        particle->transform = transform;
-
-        particle->position.x = this->position[0];
-        particle->position.y = this->position[1];
-        particle->position.z = this->position[2];
-      } else {
-        particle->animationState = 1;
-      }
-    }
-
+    UpdateCircleParticle(*it);
     --(*it)->elapsedFrames;
   }
 
@@ -2441,40 +2564,7 @@ void CNewCloudKillEffect::OnProcess() {
       ResetCloudParticle(*it);
     }
 
-    if (CParticle* particle = (*it)) {
-      int alpha = std::max(particle->alpha - 3, 0);
-      particle->alpha = alpha;
-      if (alpha == 0) {
-        particle->animationState = 1;
-      } else {
-        const float fall = particle->speedParameter * g_projectionDepthNumerator;
-        particle->scale -= particle->scale / static_cast<float>(alpha);
-        particle->offsetY -= fall;
-        particle->offsetX += 0.0f;
-        particle->offsetZ += 0.0f;
-
-        particle->position.z = particle->offsetZ + this->position[2];
-        particle->position.x = particle->offsetX + this->position[0];
-        particle->position.y = particle->offsetY + this->position[1];
-
-        int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
-        angle %= 360;
-        particle->angle = static_cast<float>(angle);
-
-        matrix rotation;
-        rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
-        rotation.AppendXRotation(
-            g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
-        );
-
-        matrix scale;
-        scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-        matrix transform;
-        transform.Compose(scale, rotation);
-        particle->transform = transform;
-      }
-    }
+    UpdateCloudParticle(*it);
   }
 
   if (now - static_cast<unsigned int>(this->cloudResetTime) > 5000) {
@@ -2483,137 +2573,21 @@ void CNewCloudKillEffect::OnProcess() {
 
   for (auto it = this->smokeEmitters.begin(); it != this->smokeEmitters.end(); ++it) {
     ++(*it)->elapsedFrames;
-    CParticle* particle = *it;
-    if ((*it)->elapsedFrames <= 0 || particle == nullptr) {
-      continue;
+    if ((*it)->elapsedFrames > 0) {
+      UpdateSmokeParticle(*it);
     }
-
-    const int maximum = particle->effectParameter;
-    int alpha = particle->alpha;
-    if (particle->animationState == 0) {
-      alpha = std::min(alpha + 2, maximum);
-      particle->alpha = alpha;
-      if (maximum == alpha) {
-        particle->animationState = 1;
-      }
-    } else if (particle->animationState == 1) {
-      alpha = std::max(alpha - 1, 0);
-      particle->alpha = alpha;
-      if (alpha == 0) {
-        ResetSmokeParticle(particle);
-        continue;
-      }
-      particle->scale -= particle->scale / static_cast<float>(alpha);
-    }
-
-    const float fall = particle->speedParameter * g_projectionDepthNumerator;
-    particle->offsetX += 0.0f;
-    particle->offsetY -= fall;
-    particle->offsetZ += 0.0f;
-
-    particle->position.z = particle->offsetZ + this->position[2];
-    particle->position.x = particle->offsetX + this->position[0];
-    particle->position.y = particle->offsetY + this->position[1];
-
-    matrix scale;
-    scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-    matrix rotation;
-    rotation.MakeXRotation(
-        g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
-    );
-
-    matrix transform;
-    transform.Compose(scale, rotation);
-    particle->transform = transform;
   }
 
   for (auto it = this->lightningEmitters.begin(); it != this->lightningEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (particle->elapsedFrames >= particle->phaseParameter) {
-      ResetLightning(particle);
-    } else {
-      int state = std::max(particle->animationState - 1, 0);
-      particle->alpha = state * 25;
-      particle->animationState = static_cast<signed char>(state);
-
-      matrix scale;
-      scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-      matrix rotation;
-      rotation.MakeZRotation(particle->angle / g_angleDivisor * 3.141592f);
-      rotation.AppendXRotation(
-          g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
-      );
-
-      matrix transform;
-      transform.Compose(scale, rotation);
-      particle->transform = transform;
-
-      matrix yaw;
-      yaw.MakeYRotation(
-          g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f
-      );
-
-      const float offsetX = particle->offsetX;
-      const float offsetY = particle->offsetY;
-      const float offsetZ = particle->offsetZ;
-      particle->position.x = yaw.values[0] * offsetX + yaw.values[3] * offsetY +
-                             yaw.values[6] * offsetZ + yaw.values[9] + this->position[0];
-      particle->position.y = yaw.values[1] * offsetX + yaw.values[4] * offsetY +
-                             yaw.values[7] * offsetZ + yaw.values[10] + this->position[1];
-      particle->position.z = yaw.values[2] * offsetX + yaw.values[5] * offsetY +
-                             yaw.values[8] * offsetZ + yaw.values[11] + this->position[2];
-    }
-
+    UpdateLightningParticle(*it);
     ++(*it)->elapsedFrames;
   }
 
   for (auto it = this->mistEmitters.begin(); it != this->mistEmitters.end(); ++it) {
     ++(*it)->elapsedFrames;
-    CParticle* particle = *it;
-    if ((*it)->elapsedFrames <= 0 || particle == nullptr) {
-      continue;
+    if ((*it)->elapsedFrames > 0) {
+      UpdateMistParticle(*it);
     }
-
-    const int maximum = particle->effectParameter;
-    int alpha = particle->alpha;
-    if (particle->animationState == 0) {
-      alpha = std::min(alpha + 5, maximum);
-      particle->alpha = alpha;
-      if (maximum == alpha) {
-        particle->animationState = 1;
-      }
-    } else if (particle->animationState == 1) {
-      alpha = std::max(alpha - 2, 0);
-      particle->alpha = alpha;
-      if (alpha == 0) {
-        ResetMistParticle(particle);
-        continue;
-      }
-      particle->scale = (particle->scale / static_cast<float>(maximum)) * static_cast<float>(alpha);
-    }
-
-    const float fall = particle->speedParameter * g_projectionDepthNumerator;
-    particle->offsetX += 0.0f;
-    particle->offsetY -= fall;
-    particle->offsetZ += 0.0f;
-
-    particle->position.z = particle->offsetZ + this->position[2];
-    particle->position.x = particle->offsetX + this->position[0];
-    particle->position.y = particle->offsetY + this->position[1];
-
-    matrix scale;
-    scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-    matrix rotation;
-    rotation.MakeXRotation(
-        g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
-    );
-
-    matrix transform;
-    transform.Compose(scale, rotation);
-    particle->transform = transform;
   }
 }
 
