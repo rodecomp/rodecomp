@@ -6573,6 +6573,75 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
   }
 }
 
+// OFFSET: 0x00BCC2F0
+// FUNCTION: fn_48570
+void CEffectPrim::RenderPyramid2(matrix& wtm) {
+  ZeroVector3d vec[4][3];
+  ZeroVector3d rotVec[4][3];
+  int rpCnt = 0;
+  float uVal = 0.0f;
+  vector3d point0;
+  vector3d point1;
+  vector3d point2;
+  RenderVertex projected;
+
+  vec[0][0].Set(-this->state.size, -this->state.size, 0.0f);
+  vec[0][1].Set(0.0f, 0.0f, this->state.heightSize);
+  vec[0][2].Set(this->state.size, -this->state.size, 0.0f);
+
+  vec[1][0].Set(-this->state.size, -this->state.size, 0.0f);
+  vec[1][1].Set(0.0f, 0.0f, this->state.heightSize);
+  vec[1][2].Set(-this->state.size, this->state.size, 0.0f);
+
+  vec[2][0].Set(-this->state.size, this->state.size, 0.0f);
+  vec[2][1].Set(0.0f, 0.0f, this->state.heightSize);
+  vec[2][2].Set(this->state.size, this->state.size, 0.0f);
+
+  vec[3][0].Set(this->state.size, this->state.size, 0.0f);
+  vec[3][1].Set(0.0f, 0.0f, this->state.heightSize);
+  vec[3][2].Set(this->state.size, -this->state.size, 0.0f);
+
+  for (int i = 0; i < 4; ++i) {
+    MatrixMult(rotVec[i][0], vec[i][0], this->state.rotTransform.values);
+    MatrixMult(rotVec[i][1], vec[i][1], this->state.rotTransform.values);
+    MatrixMult(rotVec[i][2], vec[i][2], this->state.rotTransform.values);
+
+    const vector3d point00 = this->placement.position + rotVec[i][0];
+    projected = RenderVertex{0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
+    g_renderer->Project(&point00.x, wtm.values, projected);
+    this->state.triangles[rpCnt].vertices[0] = projected;
+    this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
+    this->state.triangles[rpCnt].vertices[0].u = uVal;
+    this->state.triangles[rpCnt].vertices[0].v = 1.0f;
+
+    point1.x = rotVec[i][1].x + this->placement.position.x;
+    point1.y = rotVec[i][1].y + this->placement.position.y;
+    point1.z = rotVec[i][1].z + this->placement.position.z;
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
+    g_renderer->Project(&point1.x, wtm.values, projected);
+    this->state.triangles[rpCnt].vertices[1] = projected;
+    this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
+    this->state.triangles[rpCnt].vertices[1].u = uVal;
+    this->state.triangles[rpCnt].vertices[1].v = 0.0f;
+
+    point2.x = rotVec[i][2].x + this->placement.position.x;
+    point2.y = rotVec[i][2].y + this->placement.position.y;
+    point2.z = rotVec[i][2].z + this->placement.position.z;
+    projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
+    g_renderer->Project(&point2.x, wtm.values, projected);
+    this->state.triangles[rpCnt].vertices[2] = projected;
+    this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
+    uVal += 0.2f;
+    this->state.triangles[rpCnt].vertices[2].u = uVal;
+    this->state.triangles[rpCnt].vertices[2].v = 1.0f;
+    this->state.triangles[rpCnt].texture = this->state.textures[0];
+
+    if (this->state.triangles[rpCnt].Visible()) {
+      g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 1);
+    }
+  }
+}
+
 // OFFSET: 0x00BCA060
 // FUNCTION: fn_19859
 void CEffectPrim::RenderCrossPlanes(matrix& wtm) {

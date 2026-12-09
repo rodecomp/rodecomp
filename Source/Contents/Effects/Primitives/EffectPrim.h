@@ -110,6 +110,7 @@ struct CEffectPrim : CRenderObject {
   void RenderGroundFog(matrix& wtm);
   void RenderCrossPlanes(matrix& wtm);
   void RenderPyramid(matrix& wtm);
+  void RenderPyramid2(matrix& wtm);
   void RenderArcBand(matrix& wtm);
   void RenderSizedSquare(matrix& wtm);
   void RenderRecordRings(matrix& wtm);
