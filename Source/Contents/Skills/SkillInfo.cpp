@@ -2429,20 +2429,19 @@ void CSkillAction_DK_DRAGONIC_PIERCE::OnSkillCast(int level, CGameActor* source)
 }
 
 // INLINED
-static int ScreenDirection(float angle) {
+static bool ScreenDirection(float angle, int& direction) {
   if (angle > 60.0f && angle <= 120.0f) {
-    return 0;
+    direction = 0;
+  } else if (angle > 120.0f && angle <= 240.0f) {
+    direction = 1;
+  } else if (angle > 240.0f && angle <= 300.0f) {
+    direction = 2;
+  } else if ((angle > 300.0f && angle <= 360.0f) || (angle >= 0.0f && angle <= 60.0f)) {
+    direction = 3;
+  } else {
+    return false;
   }
-  if (angle > 120.0f && angle <= 240.0f) {
-    return 1;
-  }
-  if (angle > 240.0f && angle <= 300.0f) {
-    return 2;
-  }
-  if ((angle > 300.0f && angle <= 360.0f) || (angle >= 0.0f && angle <= 60.0f)) {
-    return 3;
-  }
-  return -1;
+  return true;
 }
 
 // OFFSET: 0x007801B0
@@ -2452,18 +2451,21 @@ void CSkillAction_DK_DRAGONIC_PIERCE::OnSkillEffect(int level, CGameActor* sourc
     return;
   }
 
-  const float angle = ScreenAngle(
-    &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+  std::pair<float, int> screen(
+    ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values), 0
   );
-  const int direction = ScreenDirection(angle);
-  if (direction == -1) {
+  if (!ScreenDirection(screen.first, screen.second)) {
     return;
   }
+  const float angle = screen.first;
+  const int direction = screen.second;
 
   const float scale = source->attackMotion * source->render.speed * 16.0f;
-  bool flip = true;
+  bool flip;
   if (direction == 1 || direction == 2) {
     flip = false;
+  } else {
+    flip = true;
   }
   const bool horizontal = (direction & 1) != 0;
   const std::string name(horizontal ? "dragonic_pierce_horizon" : "dragonic_pierce_vertical");
