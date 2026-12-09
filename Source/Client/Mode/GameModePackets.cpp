@@ -24345,6 +24345,14 @@ void CGameMode::ReceiveDestroyRoom(const unsigned char* data) {
 }
 
 // OFFSET: 0x00D27220
+// FUNCTION: fn_48608
+void CGameMode::ReceiveDivorce(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_DIVORCE*>(data);
+  char message[68];
+  sprintf(message, LookupMessage(MSI_DIVORCE), g_session.DecodePlayerName(), packet->name);
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 0, 0, 0);
+}
 
 // OFFSET: 0x00D273C0
 // FUNCTION: fn_48569
