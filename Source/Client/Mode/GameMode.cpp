@@ -153,6 +153,12 @@ struct GameModeReplayPacket {
   /* 0006 */ unsigned char info[0x19];
   /* 001F */ unsigned char data[0xDF];
 };
+
+struct GameModeReplayValueRecord {
+  /* 0000 */ std::uint32_t header;
+  /* 0004 */ std::uint16_t length;
+  /* 0006 */ int value;
+};
 #pragma pack(pop)
 
 namespace {
@@ -189,6 +195,33 @@ struct PACKET_CZ_NPC_EXPANDED_BARTER_MARKET_PURCHASE_sub {
   /* 0000 */ std::uint32_t itemId;
   /* 0004 */ std::uint32_t shopIndex;
   /* 0008 */ std::uint32_t amount;
+};
+
+struct PACKET_CZ_NPC_MARKETGEAR_PURCHASE_sub {
+  /* 0000 */ std::int32_t itemId;
+  /* 0004 */ std::int32_t amount;
+  /* 0008 */ std::uint16_t identity;
+};
+
+struct PACKET_CZ_NPC_MARKET_PURCHASE_sub {
+  /* 0000 */ std::int32_t itemId;
+  /* 0004 */ std::int32_t amount;
+};
+
+struct PACKET_CZ_PC_PURCHASE_ITEMLIST_sub {
+  /* 0000 */ std::uint16_t count;
+  /* 0002 */ std::uint32_t itemId;
+};
+
+struct PACKET_CZ_PC_BUY_CASH_POINT_ITEM_sub {
+  /* 0000 */ std::uint16_t count;
+  /* 0002 */ std::uint32_t itemId;
+};
+
+struct PACKET_CZ_REQ_TRADE_BUYING_STORE_sub {
+  /* 0000 */ std::uint16_t index;
+  /* 0002 */ std::int32_t itemId;
+  /* 0006 */ std::uint16_t count;
 };
 
 struct PACKET_CZ_NPC_BARTER_MARKET_PURCHASE_sub {
@@ -288,7 +321,8 @@ struct PACKET_CZ_CLOSE_DIALOG {
 
 struct PACKET_CZ_COMMAND_MER {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint8_t command;
+  /* 0002 */ std::int16_t type;
+  /* 0004 */ std::uint8_t command;
 };
 
 struct PACKET_CZ_COMMAND_PET {
@@ -344,6 +378,72 @@ struct PACKET_CZ_GUILD_NOTICE {
   /* 0002 */ std::uint32_t guildId;
   /* 0006 */ char subject[60];
   /* 0042 */ char notice[120];
+};
+
+struct PACKET_CZ_ITEMLISTWIN_RES {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::int16_t packetLength;
+  /* 0004 */ std::uint32_t type;
+  /* 0008 */ std::uint32_t action;
+};
+
+struct PACKET_CZ_ITEM_THROW {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t index;
+  /* 0004 */ std::int16_t count;
+};
+
+struct PACKET_CZ_MAKE_GROUP2 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ char groupName[24];
+  /* 001A */ std::uint8_t itemPickupRule;
+  /* 001B */ std::uint8_t itemDivisionRule;
+};
+
+struct PACKET_CZ_SHORTCUT_KEY_CHANGE_V2 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t bank;
+  /* 0004 */ std::uint16_t index;
+  /* 0006 */ NormalItemSlot slot;
+};
+
+struct PACKET_CZ_PRISON {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ char requesterName[24];
+  /* 001A */ char targetName[24];
+};
+
+struct PACKET_CZ_REQ_BAN_GUILD {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t guildId;
+  /* 0006 */ std::uint32_t accountId;
+  /* 000A */ std::uint32_t characterId;
+  /* 000E */ char reason[40];
+};
+
+struct PACKET_CZ_STOVE_AUTHENTICATION {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned long long memberNumber;
+  /* 000A */ char accessToken[600];
+};
+
+struct PACKET_CZ_REQ_SEND_RODEX2 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::int16_t packetLength;
+  /* 0004 */ char receiverName[24];
+  /* 001C */ char senderName[24];
+  /* 0034 */ std::int64_t zeny;
+  /* 003C */ std::int16_t titleLength;
+  /* 003E */ std::int16_t bodyLength;
+  /* 0040 */ int receiverId;
+};
+
+struct PACKET_CZ_REQ_LEAVE_GUILD {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t guildId;
+  /* 0006 */ std::uint32_t accountId;
+  /* 000A */ std::uint32_t characterId;
+  /* 000E */ char reason[40];
 };
 
 struct PACKET_CZ_INPUT_EDITDLG {
@@ -532,9 +632,10 @@ struct PACKET_CZ_RENAME_PET {
 
 struct PACKET_CZ_REQMAKINGITEM {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t material1;
-  /* 0006 */ std::uint32_t material2;
-  /* 000A */ std::uint32_t material3;
+  /* 0002 */ std::uint32_t itemId;
+  /* 0006 */ std::uint32_t material1;
+  /* 000A */ std::uint32_t material2;
+  /* 000E */ std::uint32_t material3;
 };
 
 struct PACKET_CZ_REQUEST_ACT2 {
@@ -999,7 +1100,7 @@ static_assert(sizeof(PACKET_CZ_CHANGE_GROUP_MASTER) == 6);
 static_assert(sizeof(PACKET_CZ_CHANGE_MAPTYPE) == 8);
 static_assert(sizeof(PACKET_CZ_CHOOSE_MENU) == 7);
 static_assert(sizeof(PACKET_CZ_CLOSE_DIALOG) == 6);
-static_assert(sizeof(PACKET_CZ_COMMAND_MER) == 3);
+static_assert(sizeof(PACKET_CZ_COMMAND_MER) == 5);
 static_assert(sizeof(PACKET_CZ_COMMAND_PET) == 3);
 static_assert(sizeof(PACKET_CZ_CONFIG) == 10);
 static_assert(sizeof(PACKET_CZ_CONTACTNPC) == 7);
@@ -1042,7 +1143,7 @@ static_assert(sizeof(PACKET_CZ_RECALL_SSO) == 6);
 static_assert(sizeof(PACKET_CZ_REMOVE_AID_SSO) == 6);
 static_assert(sizeof(PACKET_CZ_RENAME_MER) == 26);
 static_assert(sizeof(PACKET_CZ_RENAME_PET) == 26);
-static_assert(sizeof(PACKET_CZ_REQMAKINGITEM) == 14);
+static_assert(sizeof(PACKET_CZ_REQMAKINGITEM) == 18);
 static_assert(sizeof(PACKET_CZ_REQUEST_ACT2) == 7);
 static_assert(sizeof(PACKET_CZ_REQUEST_MOVE2) == 5);
 static_assert(sizeof(PACKET_CZ_REQ_ADD_ITEM_RODEX) == 6);
@@ -1122,6 +1223,32 @@ struct OpenStorePacket {
   /* 0004 */ char title[80];
   /* 0054 */ unsigned char open;
   /* 0055 */ OpenStoreEntry entries[245];
+};
+
+struct BuyingStoreEntry {
+  /* 0000 */ std::int32_t itemId;
+  /* 0004 */ std::uint16_t count;
+  /* 0006 */ std::int32_t price;
+};
+
+struct AssistantBuyingPacket {
+  /* 0000 */ std::uint16_t packetId;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ std::int32_t limitZeny;
+  /* 0008 */ std::int32_t reserved;
+  /* 000C */ char title[80];
+  /* 005C */ std::int16_t row;
+  /* 005E */ std::int16_t column;
+  /* 0060 */ BuyingStoreEntry entries[195];
+};
+
+struct AssistantVendingPacket {
+  /* 0000 */ std::uint16_t packetId;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ char title[80];
+  /* 0054 */ std::int16_t row;
+  /* 0056 */ std::int16_t column;
+  /* 0058 */ OpenStoreEntry entries[245];
 };
 #pragma pack(pop)
 
@@ -1666,15 +1793,30 @@ bool CGameMode::ShowRestrictedNotice(int grade) {
 
 int ConfirmGameModeAction96();
 
+// INLINED
+static __forceinline void PushChatNotice(const char* text, int color, int type) {
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), color, type, 0, 0);
+}
+
 // OFFSET: 0x00CF10B0
 // FUNCTION: fn_45487
 int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, int argument4) {
+  std::uint16_t header[2];
+  std::int16_t entry[2];
   switch (event) {
-    case MM_QUAKE:
-      if (g_serviceOptions.Get(TT_QUAKE_ON_OFF)) {
-        this->camera->Start(1, argument1 == 1 || argument1 >= 650 ? argument1 : 0, 1.0f, 0.24f, 0.2f);
+    case MM_QUAKE: {
+      if (!g_serviceOptions.Get(TT_QUAKE_ON_OFF)) {
+        return 0;
+      }
+      if (argument1 == CAMERA_SHAKE_SHORT) {
+        this->camera->Start(1, CAMERA_SHAKE_SHORT, 1.0f, 0.24f, 0.2f);
+      } else if (argument1 >= 650) {
+        this->camera->Start(1, argument1, 1.0f, 0.24f, 0.2f);
+      } else {
+        this->camera->Start(1, CAMERA_SHAKE_DEFAULT, 1.0f, 0.24f, 0.2f);
       }
       return 0;
+    }
     case MM_SETQUAKEINFO:
       this->camera->SetAmplitudes(*reinterpret_cast<const float*>(argument1), *reinterpret_cast<const float*>(argument2), *reinterpret_cast<const float*>(argument3));
       return 0;
@@ -1770,8 +1912,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         const int address = reinterpret_cast<int>(text);
         actor->SendMsg(nullptr, AM_CHAT, address, 0, 0, 0, 0, 0);
         return 0;
-      }
-      if (argument1 == WE_CALLPARTNER) {
+      } else if (argument1 == WE_CALLPARTNER) {
         wsprintfA(text, "%s", this->coupleName);
         std::strcpy(skillName, CSkillInfo::DisplayName(argument1));
         if (g_serviceType == ServiceKorea) {
@@ -1781,7 +1922,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         std::strcat(text, skillName);
         const int address = reinterpret_cast<int>(text);
         actor->SendMsg(nullptr, AM_CHAT, address, 0, 0, 0, 0, 0);
-        return 0;
+        break;
       }
       if (argument1 == DC_SCREAM || argument1 == BA_FROSTJOKER || argument1 == ITEM_ENCHANTARMS ||
           (g_session.IsMonsterActor(actor) == 1 && actor->render.visible == 0)) {
@@ -1797,82 +1938,84 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (this->itemWindow != nullptr) {
         g_windowMgr.Schedule(this->itemWindow);
         this->itemWindow = nullptr;
-        return 0;
+      } else {
+        this->itemWindow = new UIPlayerGage;
+        this->itemWindow->SetFirstValues(
+          [] { return static_cast<std::int64_t>(g_session.hp); },
+          [] { return static_cast<std::int64_t>(g_session.maxHp); }
+        );
+        this->itemWindow->SetSecondValues(
+          [] { return static_cast<std::int64_t>(g_session.m_sp); },
+          [] { return static_cast<std::int64_t>(g_session.m_maxSp); }
+        );
+        if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+          this->itemWindow->SetFourthValues(
+            [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE8)); },
+            [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE9)); }
+          );
+          this->itemWindow->SetSize(60, 13);
+          CGameActor* player = this->scene->player;
+          const int y = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale +
+                                         static_cast<float>(player->render.screenY));
+          this->itemWindow->Move(player->render.screenX - 30, y);
+          g_windowMgr.AddRenderedFront(this->itemWindow);
+        } else {
+          this->itemWindow->SetFourthValues(nullptr, nullptr);
+          this->itemWindow->SetSize(60, 9);
+          CGameActor* player = this->scene->player;
+          const int y = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale +
+                                         static_cast<float>(player->render.screenY));
+          this->itemWindow->Move(player->render.screenX - 30, y);
+          g_windowMgr.AddRenderedFront(this->itemWindow);
+        }
       }
-      UIPlayerGage* gauge = new UIPlayerGage;
-      this->itemWindow = gauge;
-      gauge->SetFirstValues(
+      return 0;
+    }
+    case MM_REFRESH_PLAYERGAGE: {
+      if (this->itemWindow == nullptr)
+        return 0;
+      this->itemWindow->SetFirstValues(
         [] { return static_cast<std::int64_t>(g_session.hp); },
         [] { return static_cast<std::int64_t>(g_session.maxHp); }
       );
-      gauge->SetSecondValues(
+      this->itemWindow->SetSecondValues(
         [] { return static_cast<std::int64_t>(g_session.m_sp); },
         [] { return static_cast<std::int64_t>(g_session.m_maxSp); }
       );
       if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
-        gauge->SetFourthValues(
+        this->itemWindow->SetFourthValues(
           [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE8)); },
           [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE9)); }
         );
-        gauge->SetSize(60, 13);
+        this->itemWindow->Resize(60, 13);
       } else {
-        gauge->SetFourthValues({}, {});
-        gauge->SetSize(60, 9);
-      }
-      CGameActor* player = this->scene->player;
-      gauge->Move(player->render.screenX - 30,
-        static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale +
-                         static_cast<float>(player->render.screenY)));
-      g_windowMgr.AddRenderedFront(gauge);
-      return 0;
-    }
-    case MM_REFRESH_PLAYERGAGE: {
-      if (this->itemWindow == nullptr) {
-        return 0;
-      }
-      UIPlayerGage* gauge = this->itemWindow;
-      gauge->SetFirstValues(
-        [] { return static_cast<std::int64_t>(g_session.hp); },
-        [] { return static_cast<std::int64_t>(g_session.maxHp); }
-      );
-      gauge->SetSecondValues(
-        [] { return static_cast<std::int64_t>(g_session.m_sp); },
-        [] { return static_cast<std::int64_t>(g_session.m_maxSp); }
-      );
-      if (g_session.IsTreeGroupThree(g_session.GetDisplayJob())) {
-        gauge->SetFourthValues(
-          [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE8)); },
-          [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE9)); }
-        );
-        gauge->SetSize(60, 13);
-      } else {
-        gauge->SetFourthValues({}, {});
-        gauge->SetSize(60, 9);
+        this->itemWindow->SetFourthValues(nullptr, nullptr);
+        this->itemWindow->Resize(60, 9);
       }
       CPlayer* player = this->scene->player;
-      const int offset = ScaleByScreenHeight(12);
-      gauge->Move(player->render.screenX - 30,
-        static_cast<int>(static_cast<float>(player->render.screenY) + static_cast<float>(offset) * player->render.distanceScale));
+      const int y = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale +
+                                     static_cast<float>(player->render.screenY));
+      this->itemWindow->Move(player->render.screenX - 30, y);
       return 0;
     }
     case MM_REQ_SELL: {
       const int count = g_session.GetNumStorageItems();
-      const std::uint32_t size = 4U + static_cast<std::uint32_t>(count) * 4U;
-      if (size > 0x800) {
-        return 0;
+      argument2 = static_cast<int>(4U + static_cast<std::uint32_t>(count) * 4U);
+      if (static_cast<std::uint32_t>(argument2) > 0x800) {
+        break;
       }
       unsigned char packet[0x800];
-      const std::uint16_t header[2] = {ID_CZ_PC_SELL_ITEMLIST, static_cast<std::uint16_t>(size)};
+      header[0] = ID_CZ_PC_SELL_ITEMLIST;
+      header[1] = static_cast<std::uint16_t>(argument2);
       std::memcpy(packet, header, sizeof(header));
       for (int i = 0; i < count; ++i) {
         const ITEM_INFO item = g_session.GetStorageItemInfoBySequence(i);
-        const std::uint16_t entry[2] = {
-          static_cast<std::uint16_t>(item.identity[1]), static_cast<std::uint16_t>(item.quantity)
-        };
-        std::memcpy(packet + 4 + i * 4, entry, sizeof(entry));
+        header[1] = static_cast<std::uint16_t>(item.quantity);
+        header[0] = static_cast<std::uint16_t>(item.identity[1]);
+        std::memcpy(packet + 4 + i * 4, header, sizeof(header));
       }
       if (count != 0 && this->isPlayerDead == 0) {
-        GetRagConnection().Send(static_cast<std::int16_t>(size), packet);
+        GetRagConnection().Send(static_cast<std::int16_t>(argument2), packet);
       }
       g_session.ClearTradeItems();
       g_windowMgr.CloseWindow(WID_CHOOSESELLBUYWND);
@@ -1887,29 +2030,29 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       unsigned char packet[0x800];
-      const std::uint16_t header[2] = {ID_CZ_ITEMLISTWIN_RES, static_cast<std::uint16_t>(length)};
+      const std::uint16_t packetLength = static_cast<std::uint16_t>(length);
+      const std::uint16_t header[2] = {ID_CZ_ITEMLISTWIN_RES, packetLength};
       const int flag = 1;
       std::memcpy(packet, header, sizeof(header));
       std::memcpy(packet + 4, &argument1, sizeof(argument1));
       std::memcpy(packet + 8, &flag, sizeof(flag));
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetStorageItemInfoBySequence(index);
-        const std::uint16_t entry[2] = {
-          static_cast<std::uint16_t>(item.identity[1]), static_cast<std::uint16_t>(item.quantity)
-        };
+        entry[0] = static_cast<std::int16_t>(item.identity[1]);
+        entry[1] = static_cast<std::int16_t>(item.quantity);
         std::memcpy(packet + 12 + index * 4, entry, sizeof(entry));
       }
       if (count != 0) {
-        GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
+        GetRagConnection().Send(static_cast<std::int16_t>(packetLength), packet);
       }
       g_session.ClearTradeItems();
-      return 0;
+      break;
     }
     case MM_CANCEL_ITEMLISTWIN: {
-      const std::uint32_t packet[3] = {(12U << 16) | ID_CZ_ITEMLISTWIN_RES, static_cast<std::uint32_t>(argument1), 0};
-      GetRagConnection().Send(12, packet);
+      const PACKET_CZ_ITEMLISTWIN_RES packet{ID_CZ_ITEMLISTWIN_RES, 12, static_cast<std::uint32_t>(argument1), 0};
+      GetRagConnection().Send(packet.packetLength, &packet);
       g_session.ClearTradeItems();
-      return 0;
+      break;
     }
     case MM_REQ_PURCHASE: {
       const int count = g_session.GetNumPurchaseItems();
@@ -1918,17 +2061,18 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       unsigned char packet[0x800];
-      const std::uint16_t header[2] = {ID_CZ_PC_PURCHASE_ITEMLIST, static_cast<std::uint16_t>(length)};
+      header[1] = static_cast<std::uint16_t>(length);
+      header[0] = ID_CZ_PC_PURCHASE_ITEMLIST;
       std::memcpy(packet, header, sizeof(header));
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(index);
-        const std::uint16_t quantity = static_cast<std::uint16_t>(item.quantity);
-        const int itemId = std::atoi(item.itemId.c_str());
-        std::memcpy(packet + 4 + index * 6, &quantity, sizeof(quantity));
-        std::memcpy(packet + 6 + index * 6, &itemId, sizeof(itemId));
+        PACKET_CZ_PC_PURCHASE_ITEMLIST_sub entry;
+        entry.count = static_cast<std::uint16_t>(item.quantity);
+        entry.itemId = std::atoi(item.itemId.c_str());
+        std::memcpy(packet + 4 + index * sizeof(entry), &entry, sizeof(entry));
       }
       if (count != 0 && this->isPlayerDead == 0) {
-        GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
+        GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
       }
       g_session.ClearTradeItems();
       g_windowMgr.CloseWindow(WID_CHOOSESELLBUYWND);
@@ -1937,8 +2081,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_NPC_TRADE_QUIT: {
-      const std::uint16_t packet = ID_CZ_NPC_TRADE_QUIT;
-      GetRagConnection().Send(2, &packet);
+      const std::uint16_t packet[1] = {ID_CZ_NPC_TRADE_QUIT};
+      GetRagConnection().Send(2, packet);
       return 0;
     }
     case MM_RELEASE_QUEST:
@@ -1981,18 +2125,20 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       g_windowMgr.CloseWindow(WID_MERCHANTITEMPURCHASEWND_MODE_1);
       g_windowMgr.CloseWindow(WID_MERCHANTMIRRORITEMWND_MODE_2);
       return 0;
-    case MM_ACK_SELL:
+    case MM_ACK_SELL: {
+      const PACKET_CZ_ACK_SELECT_DEALTYPE packet{ID_CZ_ACK_SELECT_DEALTYPE, static_cast<std::uint32_t>(argument1), 1};
       if (this->isPlayerDead == 0) {
-        const PACKET_CZ_ACK_SELECT_DEALTYPE packet{ID_CZ_ACK_SELECT_DEALTYPE, static_cast<std::uint32_t>(argument1), 1};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
       return 0;
-    case MM_ACK_BUY:
+    }
+    case MM_ACK_BUY: {
+      const PACKET_CZ_ACK_SELECT_DEALTYPE packet{ID_CZ_ACK_SELECT_DEALTYPE, static_cast<std::uint32_t>(argument1), 0};
       if (this->isPlayerDead == 0) {
-        const PACKET_CZ_ACK_SELECT_DEALTYPE packet{ID_CZ_ACK_SELECT_DEALTYPE, static_cast<std::uint32_t>(argument1), 0};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
       return 0;
+    }
     case MM_PLAYER_EMOTION_END:
       this->isEmotionRequested = 0;
       return 0;
@@ -2003,20 +2149,20 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (length > sizeof(packet)) {
         return 0;
       }
-      const std::uint16_t header[2]{ID_CZ_NPC_MARKETGEAR_PURCHASE, static_cast<std::uint16_t>(length)};
+      const std::uint16_t packetLength = static_cast<std::uint16_t>(length);
+      const std::uint16_t header[2]{ID_CZ_NPC_MARKETGEAR_PURCHASE, packetLength};
       std::memcpy(packet, header, sizeof(header));
       if (count > 0) {
         for (int index = 0; index < count; ++index) {
           const ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(index);
-          const std::int32_t itemId = std::atoi(item.itemId.c_str());
-          const std::uint16_t identity = static_cast<std::uint16_t>(item.identity[1]);
-          unsigned char* entry = packet + 4 + index * 10;
-          std::memcpy(entry, &itemId, sizeof(itemId));
-          std::memcpy(entry + 4, &item.quantity, sizeof(item.quantity));
-          std::memcpy(entry + 8, &identity, sizeof(identity));
+          PACKET_CZ_NPC_MARKETGEAR_PURCHASE_sub entry;
+          entry.amount = item.quantity;
+          entry.itemId = std::atoi(item.itemId.c_str());
+          entry.identity = static_cast<std::uint16_t>(item.identity[1]);
+          std::memcpy(packet + 4 + index * sizeof(entry), &entry, sizeof(entry));
         }
         if (this->isPlayerDead == 0) {
-          GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
+          GetRagConnection().Send(static_cast<std::int16_t>(packetLength), packet);
         }
         if (UIWindow* window = g_windowMgr.LookupWindow(WID_PARAITEMPURCHASEWND)) {
           window->Show(WINDOW_HIDDEN);
@@ -2039,19 +2185,19 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (length > sizeof(packet)) {
         return 0;
       }
-      const std::uint16_t packetId = ID_CZ_NPC_MARKET_PURCHASE;
-      const std::uint16_t packetLength = static_cast<std::uint16_t>(length);
-      std::memcpy(packet, &packetId, sizeof(packetId));
-      std::memcpy(packet + 2, &packetLength, sizeof(packetLength));
+      header[0] = ID_CZ_NPC_MARKET_PURCHASE;
+      header[1] = static_cast<std::uint16_t>(length);
+      std::memcpy(packet, header, sizeof(header));
       if (count > 0) {
         for (int index = 0; index < count; ++index) {
           const ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(index);
-          const int id = std::atoi(item.itemId.c_str());
-          std::memcpy(packet + 4 + index * 8, &id, sizeof(id));
-          std::memcpy(packet + 8 + index * 8, &item.quantity, sizeof(item.quantity));
+          PACKET_CZ_NPC_MARKET_PURCHASE_sub entry;
+          entry.amount = item.quantity;
+          entry.itemId = std::atoi(item.itemId.c_str());
+          std::memcpy(packet + 4 + index * sizeof(entry), &entry, sizeof(entry));
         }
         if (this->isPlayerDead == 0) {
-          GetRagConnection().Send(static_cast<std::int16_t>(packetLength), packet);
+          GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
         }
         g_windowMgr.LookupWindow(WID_PARAITEMPURCHASEWND)->Show(WINDOW_HIDDEN);
         g_windowMgr.CloseWindow(WID_ITEMCOLLECTIONWND);
@@ -2064,8 +2210,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       return 0;
     }
     case MM_NPC_MARKET_CLOSE: {
-      const std::uint16_t packet = ID_CZ_NPC_MARKET_CLOSE;
-      GetRagConnection().Send(2, &packet);
+      const std::uint16_t packet[1] = {ID_CZ_NPC_MARKET_CLOSE};
+      GetRagConnection().Send(2, packet);
       return 0;
     }
     case MM_NPC_BARTER_MARKET_PURCHASE: {
@@ -2076,25 +2222,26 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       const std::uint16_t header[2] = {ID_CZ_NPC_BARTER_MARKET_PURCHASE, static_cast<std::uint16_t>(size)};
-      std::memcpy(packet, header, sizeof(header));
-      unsigned char* output = packet + sizeof(header);
-      for (const BarterMarketItem item : *g_barterMarketItemMgr->GetAllItems()) {
+      memcpy_s(packet, sizeof(packet), header, sizeof(header));
+      std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetAllItems();
+      int index = 0;
+      for (std::list<BarterMarketItem>::iterator it = items->begin(); it != items->end(); ++it, ++index) {
+        const BarterMarketItem item = *it;
         PACKET_CZ_NPC_BARTER_MARKET_PURCHASE_sub entry;
-        entry.itemId = std::atoi(item.name.c_str());
         entry.amount = item.value;
+        entry.itemId = std::atoi(item.name.c_str());
         entry.invIndex = static_cast<std::uint16_t>(g_session.FindInventoryIndexByItemId(item.currencyItemId));
         entry.shopIndex = item.id;
-        std::memcpy(output, &entry, sizeof(entry));
-        output += sizeof(entry);
+        std::memcpy(packet + sizeof(header) + index * sizeof(entry), &entry, sizeof(entry));
       }
       if (count > 0 && this->isPlayerDead == 0) {
-        GetRagConnection().Send(static_cast<std::int16_t>(size), packet);
+        GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
       }
       return 0;
     }
     case MM_NPC_BARTER_MARKET_CLOSE: {
-      const std::uint16_t packet = ID_CZ_NPC_BARTER_MARKET_CLOSE;
-      GetRagConnection().Send(2, &packet);
+      const std::uint16_t packet[1] = {ID_CZ_NPC_BARTER_MARKET_CLOSE};
+      GetRagConnection().Send(2, packet);
       return 0;
     }
     case MM_NPC_EXPANDED_BARTER_MARKET_PURCHASE: {
@@ -2105,24 +2252,25 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         return 0;
       }
       const std::uint16_t header[2] = {ID_CZ_NPC_EXPANDED_BARTER_MARKET_PURCHASE, static_cast<std::uint16_t>(length)};
-      std::memcpy(packet, header, sizeof(header));
-      unsigned char* output = packet + sizeof(header);
-      for (const BarterMarketEntry entry : *g_expandedBarterMarketItemMgr->GetEntries()) {
+      memcpy_s(packet, sizeof(packet), header, sizeof(header));
+      std::vector<BarterMarketEntry>* entries = g_expandedBarterMarketItemMgr->GetEntries();
+      int index = 0;
+      for (std::vector<BarterMarketEntry>::iterator it = entries->begin(); it != entries->end(); ++it, ++index) {
+        const BarterMarketEntry entry = *it;
         PACKET_CZ_NPC_EXPANDED_BARTER_MARKET_PURCHASE_sub item;
         item.itemId = std::atoi(entry.name.c_str());
         item.shopIndex = entry.id;
         item.amount = entry.value;
-        std::memcpy(output, &item, sizeof(item));
-        output += sizeof(item);
+        std::memcpy(packet + sizeof(header) + index * sizeof(item), &item, sizeof(item));
       }
       if (count > 0 && this->isPlayerDead == 0) {
-        GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
+        GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
       }
       return 0;
     }
     case MM_NPC_EXPANDED_BARTER_MARKET_CLOSE: {
-      const std::uint16_t packet = ID_CZ_NPC_EXPANDED_BARTER_MARKET_CLOSE;
-      GetRagConnection().Send(2, &packet);
+      const std::uint16_t packet[1] = {ID_CZ_NPC_EXPANDED_BARTER_MARKET_CLOSE};
+      GetRagConnection().Send(2, packet);
       return 0;
     }
     case MM_REFRESH_MUSIC:
@@ -2196,120 +2344,125 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     case MM_STATUS_CHANGE:
       if (this->waitingReqStatusAck == 0) {
         this->waitingReqStatusAck = 1;
+        const PACKET_CZ_STATUS_CHANGE packet{
+          ID_CZ_STATUS_CHANGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint8_t>(argument2)
+        };
         if (this->isPlayerDead == 0) {
-          const PACKET_CZ_STATUS_CHANGE packet{
-            ID_CZ_STATUS_CHANGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint8_t>(argument2)
-          };
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         }
       }
-      return 0;
+      break;
     case MM_ADVANCED_STATUS_CHANGE:
-      if (this->waitingReqStatusAck == 0 && this->isPlayerDead == 0) {
-        this->waitingReqStatusAck = 1;
+      if (this->waitingReqStatusAck == 0) {
         const PACKET_CZ_ADVANCED_STATUS_CHANGE packet{
           ID_CZ_ADVANCED_STATUS_CHANGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint16_t>(argument2)
         };
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      }
-      return 0;
-    case MM_REQ_STATUS:
-      if (this->waitingReqStatusAck == 0) {
-        this->waitingReqStatusAck = 1;
         if (this->isPlayerDead == 0) {
-          const PACKET_CZ_REQ_STATUS packet{ID_CZ_REQ_STATUS};
+          this->waitingReqStatusAck = 1;
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         }
       }
-      return 0;
+      break;
+    case MM_REQ_STATUS:
+      if (this->waitingReqStatusAck == 0) {
+        this->waitingReqStatusAck = 1;
+        const PACKET_CZ_REQ_STATUS packet{ID_CZ_REQ_STATUS};
+        if (this->isPlayerDead == 0) {
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        }
+      }
+      break;
     case MM_SETLOCKONMOUSE:
       this->lockOnMouse = argument1;
       if (argument1 == 0) {
         this->lastPcGid = 0;
         this->lastMonGid = 0;
       }
-      return 0;
+      break;
     case MM_QUIT_GAME:
       this->SendMsg(MM_REQ_DISCONNECT, 0, 0, 0, 0);
-      return 0;
+      break;
     case MM_RESTART: {
       const PACKET_CZ_RESTART packet{ID_CZ_RESTART, static_cast<std::uint8_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_INITWHISPERMENU:
       this->lastWhisperMenuCharacterName = reinterpret_cast<const char*>(argument1);
       this->actorMenuIds.clear();
       this->actorMenuIds.push_back(MENUID_WRITE_CHAT_TO_FILE);
       this->actorMenuIds.push_back(MENUID_ADD_TO_FRIEND_CHAR_LIST_FROM_WINDOW);
-      return 0;
+      break;
     case MM_MENUSELECTED: {
       if (g_windowMgr.menuWnd) {
         g_windowMgr.CloseWindow(WID_MENUWND);
       }
-      if (g_windowMgr.itemStoreWnd || static_cast<std::uint32_t>(argument1) >= this->actorMenuIds.size()) {
-        return 0;
+      if (g_windowMgr.itemStoreWnd || this->actorMenuIds.size() <= static_cast<std::uint32_t>(argument1)) {
+        break;
       }
       const int action = this->actorMenuIds[argument1];
       switch (action) {
         case MENUID_DISCONNECT_CHARACTER:
           this->SendMsg(MM_DISCONNECT_CHARACTER, this->menuTargetAid, 0, 0, 0);
-          return 0;
+          break;
         case MENUID_DEAL:
           if (this->isOnQuest == 1 || g_windowMgr.sayDialogWnd || g_windowMgr.choose3Wnd || g_windowMgr.sayDialogOverlayWnd) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUSY)), 0xFFFFFF, 0, 0, 0);
           } else if (g_modeMgr.GetGameMode()->scene->player->GetStateFlags() != 2) {
             this->SendMsg(MM_REQ_EXCHANGE_ITEM, this->menuTargetAid, 0, 0, 0);
           }
-          return 0;
+          break;
         case MENUID_INVITE_IN_GUILD:
           this->SendMsg(MM_REQ_JOIN_GUILD, this->menuTargetAid, 0, 0, 0);
-          return 0;
+          break;
         case MENUID_ALLY_GUILD:
           this->SendMsg(MM_REQ_ALLY_GUILD, this->menuTargetAid, 0, 0, 0);
-          return 0;
+          break;
         case MENUID_HOSTILE_GUILD:
           this->SendMsg(MM_REQ_HOSTILE_GUILD, this->menuTargetAid, 0, 0, 0);
-          return 0;
+          break;
         case MENUID_INVITE_IN_PARTY: {
-          const std::string name = this->ActorName(this->menuTargetAid);
-          this->SendMsg(MM_REQ_JOIN_GROUP, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
-          return 0;
+          this->SendMsg(MM_REQ_JOIN_GROUP, reinterpret_cast<int>(this->ActorName(this->menuTargetAid).c_str()), 0, 0, 0);
+          break;
         }
         case MENUID_INVITE_IN_BABY:
           this->SendMsg(MM_REQ_JOIN_BABY, this->menuTargetAid, 0, 0, 0);
-          return 0;
+          break;
         case MENUID_ADD_TO_FRIEND_CHAR_LIST:
           g_windowMgr.RequestAddFriend(this->ActorName(this->menuTargetAid).c_str());
-          return 0;
+          break;
         case MENUID_MAKE_WHISPER_WINDOW: {
           const std::string name = this->ActorName(this->menuTargetAid);
-          const char* category = g_windowMgr.IsFriend(name.c_str()) ? LookupMessage(MSI_FRIEND) :
-            (g_session.IsGuildMemberAccount(this->menuTargetAid) ? "GuildMember" : nullptr);
+          const char* category = nullptr;
+          if (g_windowMgr.IsFriend(name.c_str())) {
+            category = LookupMessage(MSI_FRIEND);
+          } else if (g_session.IsGuildMemberAccount(this->menuTargetAid)) {
+            category = "GuildMember";
+          }
           std::string code("");
           if (auto* actor = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(this->menuTargetAid))) {
             code = g_session.ShortcutFilename(actor->GetPkState());
           }
           g_windowMgr.SendNotice(UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name.c_str()), reinterpret_cast<std::intptr_t>(category),
             reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0);
-          return 0;
+          break;
         }
         case MENUID_REQ_EX_LIST: {
           std::string name = this->ActorName(this->menuTargetAid);
           this->ExecuteTalkType(TT_REQ_WHISPER_PC_EX, &name);
-          return 0;
+          break;
         }
         case MENUID_REQ_IN: {
           std::string name = this->ActorName(this->menuTargetAid);
           this->ExecuteTalkType(TT_REQ_WHISPER_PC_IN, &name);
-          return 0;
+          break;
         }
         case MENUID_WRITE_CHAT_TO_FILE:
           g_windowMgr.SendMsgToNamedWindow(this->lastWhisperMenuCharacterName.c_str());
-          return 0;
+          break;
         case MENUID_ADD_TO_FRIEND_CHAR_LIST_FROM_WINDOW:
           g_windowMgr.RequestAddFriend(this->lastWhisperMenuCharacterName.c_str());
-          return 0;
+          break;
         case MENUID_REQ_MANNER_POINT_PLUS: {
           if (!IsMonsterJob(g_session.m_aid)) {
             return 0;
@@ -2317,12 +2470,13 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           auto* window = new UICntWnd;
           window->SetSize(0xB6, 0x2E);
           const int y = ScaleByScreenHeight(200);
-          window->Move(UIWindowMgr::CenterOnViewportX(200), y);
+          const int x = UIWindowMgr::CenterOnViewportX(200);
+          window->Move(x, y);
           g_windowMgr.AddRendered(window);
           window->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_PLUS, 0, 0, 0);
           window->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_PLUS_MANNER_POINT)), 0, 0, 0);
           window->SendMsg(nullptr, UM_SET_COUNT, 1, 0, 0, 0);
-          return 0;
+          break;
         }
         case MENUID_REQ_MANNER_POINT_MINUS: {
           if (!IsAdminAccount(g_session.m_aid)) {
@@ -2331,16 +2485,17 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           auto* window = new UICntWnd;
           window->SetSize(0xB6, 0x2E);
           const int y = ScaleByScreenHeight(200);
-          window->Move(UIWindowMgr::CenterOnViewportX(200), y);
+          const int x = UIWindowMgr::CenterOnViewportX(200);
+          window->Move(x, y);
           g_windowMgr.AddRendered(window);
           window->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
           window->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
           window->SendMsg(nullptr, UM_SET_COUNT, 1, 0, 0, 0);
-          return 0;
+          break;
         }
         case MENUID_SHOW_CHAT_PROHIBIT_LOG:
           g_windowMgr.EnsureWindow(WID_PROHIBITLISTWND)->SendMsg(nullptr, UM_SETINFO, this->menuTargetAid, 0, 0, 0);
-          return 0;
+          break;
         case MENUID_PET_FEEDING: {
           if (g_windowMgr.rodexComposeWnd) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_PET_AUTO_FEEDING_CLOSE_RODEX)), 0xFF, 0, 0, 0);
@@ -2350,39 +2505,43 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           window->Create(nullptr, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
           g_windowMgr.AddRendered(window);
           window->SetAction(ID_YES, reinterpret_cast<void (*)()>(ConfirmGameModeAction96));
-          return 0;
+          break;
         }
         case MENUID_PET_PERFORMANCE:
-        case MENUID_PET_RETURN_EGG:
+          this->SendMsg(MM_COMMAND_PET, 2, 0, 0, 0);
+          break;
         case MENUID_PET_ACC_OFF:
-          this->SendMsg(MM_COMMAND_PET, action - 28, 0, 0, 0);
-          return 0;
+          this->SendMsg(MM_COMMAND_PET, 4, 0, 0, 0);
+          break;
+        case MENUID_PET_RETURN_EGG:
+          this->SendMsg(MM_COMMAND_PET, 3, 0, 0, 0);
+          break;
         case MENUID_PET_SHOWINFO:
           this->SendMsg(MM_COMMAND_PET, 0, 0, 0, 0);
           if (!g_windowMgr.CloseWindow(WID_PETINFOWND)) {
             g_windowMgr.EnsureWindow(WID_PETINFOWND);
           }
-          return 0;
+          break;
         case MENUID_COPY_GID: {
           char text[128];
           std::sprintf(text, "%s : %d (GID)", g_session.m_serverName.c_str(), this->menuTargetAid);
           CLanguageBase* language = g_serverLanguage;
           language->ResetInput();
           language->Insert(text);
-          return 0;
+          break;
         }
         case MENUID_HOMUN_SHOWINFO:
           this->SendMsg(MM_COMMAND_HOMUN, 0, 0, 0, 0);
           if (!g_windowMgr.CloseWindow(WID_HOMUNINFOWND)) {
             g_windowMgr.EnsureWindow(WID_HOMUNINFOWND);
           }
-          return 0;
+          break;
         case MENUID_HOMUN_FEEDING: {
           auto* window = new UINormalMB;
           window->Create(nullptr, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
           g_windowMgr.AddRendered(window);
           window->SetAction(ID_YES, reinterpret_cast<void (*)()>(ConfirmGameModeActionB8));
-          return 0;
+          break;
         }
         case MENUID_HOMUN_FOLLOW: {
           auto* actor = this->scene->GetGameActorByAID(g_session.m_homunAid);
@@ -2391,14 +2550,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             value.type = FOLLOW_CMD;
             actor->SetMsg2AI(&value, 0);
           }
-          return 0;
+          break;
         }
         case MENUID_MER_SHOWINFO:
           this->SendMsg(MM_COMMAND_MER, 1, 0, 0, 0);
           if (!g_windowMgr.CloseWindow(WID_MERINFOWND)) {
             g_windowMgr.EnsureWindow(WID_MERINFOWND);
           }
-          return 0;
+          break;
         case MENUID_MER_FOLLOW: {
           auto* actor = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (actor && actor->merAI && actor->merAI->state) {
@@ -2406,12 +2565,12 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             value.type = FOLLOW_CMD;
             actor->SetMsg2AI(&value, 1);
           }
-          return 0;
+          break;
         }
         case MENUID_VIEW_OTHERUSER_EQUIPWND: {
           const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{ID_CZ_EQUIPWIN_MICROSCOPE, static_cast<std::uint32_t>(this->menuTargetAid)};
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-          return 0;
+          break;
         }
         case MENUID_GM_FULLSTRIP: {
           if (!IsAdminAccount(g_session.m_aid)) {
@@ -2419,7 +2578,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           }
           const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{ID_CZ_GM_FULLSTRIP, static_cast<std::uint32_t>(this->menuTargetAid)};
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-          return 0;
+          break;
         }
         case MENUID_COPY_CCODE: {
           auto* actor = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(this->menuTargetAid));
@@ -2438,39 +2597,39 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("C-Code copied to clipboard"), 0x64FFFF, 0, 0, 0);
           }
-          return 0;
+          break;
         }
         case MENUID_WRITE_RODEX: {
-          const std::string name = this->ActorName(this->menuTargetAid);
-          this->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
-          return 0;
+          this->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(this->ActorName(this->menuTargetAid).c_str()), 0, 0, 0);
+          break;
         }
         case MENUID_KICK_STORE_ASSISTANT: {
           const PACKET_CZ_EQUIPWIN_MICROSCOPE packet{ID_CZ_KICK_STORE_ASSISTANT, static_cast<std::uint32_t>(this->menuTargetAid)};
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-          return 0;
+          break;
         }
         case MENUID_MACRO_REPORT:
           g_windowMgr.EnsureWindow(WID_MACROREPORT);
-          return 0;
+          break;
         default:
-          return 0;
+          break;
       }
+      break;
     }
     case MM_REQ_NEXT_SCRIPT: {
       const PACKET_CZ_REQ_NEXT_SCRIPT packet{ID_CZ_REQ_NEXT_SCRIPT, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_TAKE_OFF_EQUIP: {
       if (g_windowMgr.LookupWindow(WID_EXCHANGEUI) != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_OPENED_EXCHANGEWND)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->IsMenuWindowOpen() == true ||
           this->waitingTakeoffEquipAck + 2000U > timeGetTime() ||
           this->isPlayerDead != 0) {
-        return 0;
+        break;
       }
       ITEM_INFO item(0);
       if (argument2 != 0) {
@@ -2478,8 +2637,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       } else {
         item = g_session.GetEquippedItemAt(argument1);
       }
-      if (item.identity[1] == 0 || item.quantity <= 0) {
-        return 0;
+      if (item.identity[1] <= 0 || item.quantity <= 0) {
+        break;
       }
       this->waitingTakeoffEquipAck = timeGetTime();
       const PACKET_CZ_REQ_TAKEOFF_EQUIP packet{ID_CZ_REQ_TAKEOFF_EQUIP, static_cast<std::uint16_t>(item.identity[1])};
@@ -2493,13 +2652,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     case MM_FORCING_MOVE_GID:
     case MM_REQ_ACCOUNT_NAME:
     case MM_UNKNOWN_295:
-      return 0;
+      break;
     case MM_CHOOSE_MENU: {
-      const PACKET_CZ_CHOOSE_MENU packet{
-        ID_CZ_CHOOSE_MENU, static_cast<std::uint32_t>(argument2), static_cast<std::uint8_t>(argument1)
-      };
+      PACKET_CZ_CHOOSE_MENU packet;
+      packet.packetType = ID_CZ_CHOOSE_MENU;
+      packet.select = static_cast<std::uint8_t>(argument1);
+      packet.npcId = static_cast<std::uint32_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_CLOSE_DIALOG: {
       this->isOnQuest = 0;
@@ -2507,7 +2667,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       g_windowMgr.CloseWindow(WID_CHOOSEWND);
       const PACKET_CZ_CLOSE_DIALOG packet{ID_CZ_CLOSE_DIALOG, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_WEAR_EQUIP_ARROW:
       if (this->IsMenuWindowOpen() != true &&
@@ -2520,27 +2680,27 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_WEAR_EQUIP: {
       if (g_windowMgr.LookupWindow(WID_EXCHANGEUI) != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_OPENED_EXCHANGEWND)), 255, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       if (g_windowMgr.barterMarketWnd != nullptr || g_windowMgr.expandedBarterMarketWnd != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EQUIP_FAIL_DURING_BARTER)), 255, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->waitingWearEquipAck + 2000U > timeGetTime() || this->isPlayerDead != 0) {
-        return 0;
+        break;
       }
       const EquipSlots slots = g_session.GetEquipSlots(argument2);
       const ITEM_INFO equipped = g_session.GetEquippedItemAt(std::get<0>(slots));
       if (equipped.damaged != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DAMAGED_ITEM)), 255, 0, 0, 0);
-        return 0;
+        break;
       }
       if (equipped.identity[1] > 0 && equipped.quantity == 1) {
         g_session.GetEquipSlots(equipped.identity[3]);
@@ -2555,28 +2715,33 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         const PACKET_CZ_REQ_WEAR_EQUIP_V5 packet{ID_CZ_REQ_WEAR_EQUIP_V5, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     }
     case MM_DROP: {
       if (this->drag.source == DRAG_NONE) {
-        return 0;
+        break;
       }
       if (this->drag.source == DRAG_ITEM_INVENTORY) {
         if (!g_session.HasInventoryItem(this->drag.id) ||
             this->waitingWearEquipAck + 2000U > timeGetTime()) {
           this->drag.source = DRAG_NONE;
-          return 0;
+          break;
         }
       } else if (this->drag.source == DRAG_ITEM_EQUIP && !g_session.IsSlotItemIdentity(this->drag.id)) {
         this->drag.source = DRAG_NONE;
-        return 0;
+        break;
       }
       if (g_windowMgr.DropAt(argument1, argument2, &this->drag)) {
-        return 0;
+        break;
       }
       if (this->drag.source == DRAG_QUICKSLOT || this->drag.source == DRAG_SHORTCUT) {
         if (this->drag.skill) {
-          UIWindow* window = g_windowMgr.LookupWindow(this->drag.source == DRAG_QUICKSLOT ? WID_QUIKSLOTWND : WID_SHORTCUTWND);
+          UIWindow* window = nullptr;
+          if (this->drag.source == DRAG_QUICKSLOT) {
+            window = g_windowMgr.LookupWindow(WID_QUIKSLOTWND);
+          } else if (this->drag.source == DRAG_SHORTCUT) {
+            window = g_windowMgr.LookupWindow(WID_SHORTCUTWND);
+          }
           if (window) {
             window->RecordDrop(argument1, argument2, this->drag, -1);
             window->DragAndDrop(argument1, argument2, reinterpret_cast<std::intptr_t>(&this->drag));
@@ -2589,17 +2754,17 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           }
         }
         this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->drag.source == DRAG_ITEM_INVENTORY) {
         if (g_windowMgr.itemWnd == nullptr) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OPEN_ITEMWND_TO_THROW)), 0xFF, 0, 0, 0);
           this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-          return 0;
+          break;
         }
         if (g_session.m_lockItemDrop) {
           this->drag.source = DRAG_NONE;
-          return 0;
+          break;
         }
       }
       if (this->drag.source == DRAG_REFINING) {
@@ -2621,26 +2786,29 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           !g_windowMgr.LookupWindow(WID_LAPINEBOXWND) && !g_windowMgr.LookupWindow(WID_LAPINEUPGRADEBOXWND) &&
           !g_windowMgr.LookupWindow(WID_REFININGWND) && !g_windowMgr.LookupWindow(WID_SWAPEQUIPMENTWND) &&
           !g_windowMgr.LookupWindow(WID_BARTERMARKETWND) && !g_windowMgr.LookupWindow(WID_GRADEENCHANTWND)) {
-        if (this->drag.source != DRAG_ITEM_INVENTORY) {
+        switch (this->drag.source) {
+        case DRAG_ITEM_INVENTORY:
+          if (this->ConfirmDraggedItemUse()) {
+            break;
+          }
+          if (this->drag.quantity == 1) {
+            this->SendMsg(MM_ITEMTHROW, this->drag.id, 1, 0, 0);
+          } else {
+            g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
+            g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, 0, 0, 0, 0);
+          }
+          g_windowMgr.RetireTransientWindow();
+          break;
+        default:
           this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
           g_windowMgr.RetireTransientWindow();
-          return 0;
+          break;
         }
-        if (this->ConfirmDraggedItemUse()) {
-          return 0;
-        }
-        if (this->drag.quantity == 1) {
-          this->SendMsg(MM_ITEMTHROW, this->drag.id, 1, 0, 0);
-        } else {
-          g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 1);
-          g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, 0, 0, 0, 0);
-        }
-        g_windowMgr.RetireTransientWindow();
-        return 0;
+        break;
       }
       this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       if (g_windowMgr.LookupWindow(WID_SWAPEQUIPMENTWND)) {
-        return 0;
+        break;
       }
       if (g_windowMgr.equipWnd) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -2651,14 +2819,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_UNLOCK_ITEM_DROP_IN_COMPOSE_WND)), 0xFF, 0, 0, 0);
       }
       g_windowMgr.RetireTransientWindow();
-      return 0;
+      break;
     }
     case MM_CANCEL_USE_SKILL:
       this->skillUseType = SUT_NOSKILL;
       this->skillId = SKILLID_NONE;
       this->skillUseLevel = 0;
       g_pickInvert = 0;
-      return 0;
+      break;
     case MM_CANCEL_DRAG:
       if (g_replayAnimationScaling == 0 || this->isDragAllowed == 0) {
         this->drag.source = DRAG_NONE;
@@ -2666,116 +2834,118 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->drag.quantity = 0;
         g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 0);
       }
-      return 0;
+      break;
     case MM_ITEMTHROW_THROUGH_DROPCNTWND:
       this->SendMsg(MM_ITEMTHROW, static_cast<int>(this->drag.id), argument1, 0, 0);
-      return 0;
+      break;
     case MM_ITEMTHROW:
       if (this->IsMenuWindowOpen() != true &&
           this->waitingWearEquipAck + 2000U <= timeGetTime() &&
           this->waitingUseItemAck == 0 && this->waitingItemThrowAck == 0 && argument1 != 0 &&
           this->isPlayerDead == 0) {
         this->waitingItemThrowAck = 1;
-        const std::uint16_t packet[3] = {
-          ID_CZ_ITEM_THROW2, static_cast<std::uint16_t>(argument1), static_cast<std::uint16_t>(argument2)
+        const PACKET_CZ_ITEM_THROW packet{
+          ID_CZ_ITEM_THROW2, static_cast<std::uint16_t>(argument1), static_cast<std::int16_t>(argument2)
         };
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet[0]), packet);
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
       this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-      return 0;
+      break;
     case MM_USEITEM: {
       if (g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_OPENED_EXCHANGEWND)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->IsMenuWindowOpen() == true || this->waitingUseItemAck != 0 || this->waitingItemThrowAck != 0 || argument1 == 0 || this->isPlayerDead != 0) {
-        return 0;
+        break;
       }
       ITEM_INFO item = g_session.LookupClientItemByIdentity(argument1);
       const std::uint32_t state = this->scene->player->GetStateFlags();
       const int bodyState = this->scene->player->bodyState;
       if (IsHiding(state) || ((bodyState == OPT1_SLEEP || bodyState == OPT1_STONE) && item.GetItemId() != ITEMID_RUNSTONE_NOSIEGE)) {
-        return 0;
+        break;
       }
       if (this->scene->player->render.state == ST_SIT &&
           (item.GetItemId() == ITEMID_WING_OF_FLY || item.GetItemId() == ITEMID_WING_OF_BUTTERFLY || item.GetItemId() == ITEMID_MAGNIFIER ||
            item.GetItemId() == ITEMID_ANODYNE || item.GetItemId() == ITEMID_ALOEBERA || item.GetItemId() == ITEMID_ANODYNE_B)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_SITDOWN)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (!CSelectPackageItemMgr::s_instance) {
         CSelectPackageItemMgr::s_instance = new (std::nothrow) CSelectPackageItemMgr;
       }
 
       if (CSelectPackageItemMgr::s_instance->OpenItem(argument1)) {
-        return 0;
+        break;
       }
       if (item.GetItemId() == ITEMID_CHANGE_GENDER_CARD) {
         if (g_session.IsPlayerPerformerJob(g_session.m_job)) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_JOB)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
-        if (this->scene->player->isRiding != 0) {
+        if (this->scene->player->isRiding != 0 || g_session.GetDisplayJob() != g_session.BaseJob(g_session.GetDisplayJob())) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_RIDING)), 0xFF, 0, 0, 0);
-          return 0;
-        }
-        const unsigned baseJob = g_session.BaseJob(g_session.GetDisplayJob());
-        if (g_session.GetDisplayJob() != baseJob) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_RIDING)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
         if (this->scene->player->GetGdid() > 0 || g_session.PartyCount() > 0) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_GROUP)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
         if (g_session.m_genderChangeBlocked) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_MARRIED)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
-        for (const ActiveSkillEffect& effect : g_activeSkillEffects) {
-          if (effect.id == EFST_MONSTER_TRANSFORM) {
-            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_MONSTER_TRANSFORM)), 0xFF, 0, 0, 0);
-            return 0;
-          }
+        const auto effect = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& entry) { return entry.id == EFST_MONSTER_TRANSFORM; });
+        if (g_activeSkillEffects.end() != effect) {
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_FAILED_CAUSE_MONSTER_TRANSFORM)), 0xFF, 0, 0, 0);
+          break;
         }
-        if (g_windowMgr.Confirm(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_CONFIRM), 2, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_CONFIRM), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_OK)), 0, 0, 0, 0);
+        } else {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_CANCEL)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GENDER_CHANGE_MESSAGE_OK)), 0, 0, 0, 0);
       }
       this->waitingUseItemAck = 1;
-      const PACKET_CZ_USE_ITEM2 packet{ID_CZ_USE_ITEM2, static_cast<std::uint16_t>(argument1), g_session.m_aid};
+      PACKET_CZ_USE_ITEM2 packet;
+      packet.packetType = ID_CZ_USE_ITEM2;
+      packet.aid = g_session.m_aid;
+      packet.index = static_cast<std::uint16_t>(argument1);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_USE_PACKAGEITEM: {
       if (g_windowMgr.LookupWindow(WID_EXCHANGEUI) != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_OPENED_EXCHANGEWND)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
-      if (this->IsMenuWindowOpen() == true || this->waitingUseItemAck != 0 || this->waitingItemThrowAck != 0) {
+      if (this->IsMenuWindowOpen() == true) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PACKAGEITEM_USEFAIL)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
+      }
+      if (this->waitingUseItemAck != 0 || this->waitingItemThrowAck != 0) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PACKAGEITEM_USEFAIL)), 0xFF, 0, 0, 0);
+        break;
       }
       if (this->isPlayerDead != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAD)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (IsHiding(this->scene->player->GetStateFlags())) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PACKAGEITEM_BURROWFAIL)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       const ITEM_INFO item = g_session.LookupClientItemByIdentity(argument1);
       if (this->scene->player->bodyState == OPT1_SLEEP || this->scene->player->bodyState == OPT1_STONE) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PACKAGEITEM_SLEEPSTONECURSEFAIL)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->scene->player->render.state == ST_SIT) {
         const int itemId = item.GetItemId();
         if (itemId == ITEMID_WING_OF_FLY || itemId == ITEMID_WING_OF_BUTTERFLY || itemId == ITEMID_MAGNIFIER || itemId == ITEMID_ANODYNE || itemId == ITEMID_ALOEBERA || itemId == ITEMID_ANODYNE_B) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_SITDOWN)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
       }
       this->waitingUseItemAck = 1;
@@ -2787,7 +2957,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       packet.boxIndex = static_cast<std::uint32_t>(argument3);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       g_windowMgr.CloseWindow(WID_SELECTPACKAGEITEMBOX);
-      return 0;
+      break;
     }
     case MM_SOCKETERROR:
       this->noMove = 1;
@@ -2796,14 +2966,16 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), 0, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
         this->SendMsg(MM_QUIT_TO_IDENTRY, 0, 0, 0, 0);
       }
-      return 0;
+      break;
     case MM_SHOWMOUSEPOINTER:
       this->SendMousePointerPosition(static_cast<float>(argument1), static_cast<float>(argument2), argument3);
-      return 0;
+      break;
     case MM_HIDEMOUSEPOINTER:
       this->SendMousePointerState(argument1);
-      return 0;
+      break;
     case MM_BROADCASTMSG: {
+      char chatText[0x16A];
+      std::strcpy(chatText, g_windowMgr.ChatInputText());
       std::string text;
       if (argument1 == BROADCAST_NAMED || argument1 == BROADCAST_NAMED_LOCAL) {
         text = std::string(g_session.DecodePlayerName()) + ": " + g_windowMgr.ChatInputText();
@@ -2815,8 +2987,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char message[0x16A];
       std::strcpy(message, text.c_str());
       message[0x169] = 0;
-      const std::size_t length = std::strlen(message) + 1;
+      std::size_t length = std::strlen(message);
       if (std::strlen(g_windowMgr.ChatInputText()) != 0) {
+        ++length;
         std::uint16_t packetId;
         if (argument1 == BROADCAST_NAMED) {
           packetId = ID_CZ_BROADCAST;
@@ -2832,26 +3005,22 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           packetId = ID_CZ_LOCALBROADCAST;
         }
         unsigned char packet[0x400];
-        const std::uint16_t packetLength = static_cast<std::uint16_t>(length + 4);
-        std::memcpy(packet, &packetId, 2);
-        std::memcpy(packet + 2, &packetLength, 2);
+        const std::uint16_t header[2] = {packetId, static_cast<std::uint16_t>(length + 4)};
+        std::memcpy(packet, header, sizeof(header));
         std::memcpy(packet + 4, message, length);
-        GetRagConnection().Send(packetLength, packet);
+        GetRagConnection().Send(static_cast<std::uint16_t>(length + 4), packet);
       }
       g_windowMgr.ClearChatInputText();
-      return 0;
+      break;
     }
     case MM_CHAT_BATTLEFIELD: {
       if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_session.IsBerserkActive() == 1) {
-        return 0;
+        break;
       }
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        {
-          std::string masked("");
-          g_forbiddenWords.Mask(text, &masked);
-        }
+        g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
@@ -2860,7 +3029,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->sameChatRepeatCount = 0;
       }
       if (this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-        return 0;
+        break;
       }
       this->lastChat.assign(text, std::strlen(text));
       const char* message = g_windowMgr.ChatInputText();
@@ -2870,24 +3039,22 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::sprintf(formatted, "%s : %s%s", name, prefix, message);
       const std::size_t length = std::strlen(formatted);
       g_windowMgr.ClearChatInputText();
+      const int packetLength = static_cast<int>(length + 5);
       std::uint16_t packet[0x200];
-      packet[0] = ID_CZ_BATTLEFIELD_CHAT;
-      packet[1] = static_cast<std::uint16_t>(length + 5);
+      const std::uint16_t header[2] = {ID_CZ_BATTLEFIELD_CHAT, static_cast<std::uint16_t>(packetLength)};
+      std::memcpy(packet, header, sizeof(header));
       std::memcpy(packet + 2, formatted, length + 1);
-      GetRagConnection().Send(packet[1], packet);
-      return 0;
+      GetRagConnection().Send(static_cast<std::uint16_t>(packetLength), packet);
+      break;
     }
     case MM_CHATMSG: {
-      if (g_windowMgr.chatInputText.empty() || g_session.IsBerserkActive() == 1) {
-        return 0;
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_session.IsBerserkActive() == 1) {
+        break;
       }
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        {
-          std::string replacement("");
-          g_forbiddenWords.Mask(text, &replacement);
-        }
+        g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(text);
       }
       if (this->lastChat == text) {
@@ -2896,7 +3063,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->sameChatRepeatCount = 0;
       }
       if (this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-        return 0;
+        break;
       }
       this->lastChat.assign(text);
       char extendedPair[0x16A];
@@ -2931,15 +3098,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           shortenedPair[length - 1] = shortenedPair[length + 1];
         }
       }
-      std::uint32_t* chatTicks = this->recordChatTime;
       if (this->recordChatCount == 10) {
         for (int i = 0; i < 10; ++i) {
           this->recordChat[i] = this->recordChat[i + 1];
-          chatTicks[i] = chatTicks[i + 1];
+          this->recordChatTime[i] = this->recordChatTime[i + 1];
         }
       }
       this->recordChat[this->recordChatCount].assign(text);
-      chatTicks[this->recordChatCount] = timeGetTime();
+      this->recordChatTime[this->recordChatCount] = timeGetTime();
       ++this->recordChatCount;
       if (this->recordChatCount > 10) {
         this->recordChatCount = 10;
@@ -2947,7 +3113,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       int matches = 0;
       for (int i = 0; i <= this->recordChatCount; ++i) {
         if (i == 10) {
-          const std::uint32_t elapsed = timeGetTime() - chatTicks[0];
+          const std::uint32_t elapsed = timeGetTime() - this->recordChatTime[0];
           if (elapsed != 0 && elapsed < 10000) {
             this->RequestAdminStatus();
             this->strikeCount = 0;
@@ -2962,6 +3128,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
                 g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("TOO FAST CHATTING!"), 0x6E96FF, 0, 0, 0);
                 this->RequestAdminStatus();
                 this->strikeCount = 0;
+                break;
               }
             }
           }
@@ -2993,16 +3160,16 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
                 g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_SUPERNOVICE_CHOPOKGI_CAPPEDLEVEL)), 0xFF, 0, 0, 0);
                 break;
               }
-              const std::uint16_t packet = ID_CZ_CHOPOKGI;
-              GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
+              const std::uint16_t packet[1] = {ID_CZ_CHOPOKGI};
+              GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CHOPOKGI), packet);
             }
           }
         }
-        if (length > 6 &&
+        if (std::strlen(text) > 6 &&
             (this->recordChat[i] == text || this->recordChat[i] == extendedPair ||
              this->recordChat[i] == extendedByte || this->recordChat[i] == shortenedByte ||
              this->recordChat[i] == shortenedPair) &&
-            chatTicks[0] < timeGetTime() && timeGetTime() - chatTicks[i] < 30000 && ++matches >= 3) {
+            this->recordChatTime[0] < timeGetTime() && timeGetTime() - this->recordChatTime[i] < 30000 && ++matches >= 3) {
           std::uint32_t* repeatTicks = this->strikeTime;
           if (this->strikeCount == 3) {
             repeatTicks[0] = repeatTicks[1];
@@ -3019,8 +3186,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           break;
         }
       }
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
-        return 0;
+      if (GetNavigationLinkParser()->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
+        break;
       }
       char message[0x169]{};
       const char* input = g_windowMgr.ChatInputText();
@@ -3029,30 +3196,28 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", name, prefix, input);
       g_windowMgr.ClearChatInputText();
       const std::size_t size = std::strlen(message);
-      unsigned char* packet = static_cast<unsigned char*>(_malloca(size + 4));
+      const std::size_t packetSize = size + 4;
+      unsigned char* packet = static_cast<unsigned char*>(_malloca(packetSize));
       if (packet == nullptr) {
-        return 0;
+        break;
       }
       *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE;
-      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(size + 4);
+      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(packetSize);
       memcpy_s(packet + 4, size, message, size);
       GetRagConnection().Send(*reinterpret_cast<std::uint16_t*>(packet + 2), packet);
       _freea(packet);
-      return 0;
+      break;
     }
     case MM_CHAT_ALLY: {
       if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_guildInfo.m_guildId == 0 || g_session.IsBerserkActive() == 1) {
-        return 0;
+        break;
       }
       char filtered[0x16A];
-      strncpy_s(filtered, sizeof(filtered), g_windowMgr.ChatInputText(), static_cast<std::size_t>(-1));
+      strncpy_s(filtered, g_windowMgr.ChatInputText(), _TRUNCATE);
       if (g_forbiddenWords.Contains(filtered)) {
-        {
-          std::string masked("");
-          g_forbiddenWords.Mask(filtered, &masked);
-        }
+        g_forbiddenWords.Mask(filtered, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(filtered, std::strlen(filtered));
-        return 0;
+        break;
       }
       if (this->lastChat == filtered) {
         ++this->sameChatRepeatCount;
@@ -3060,11 +3225,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->sameChatRepeatCount = 0;
       }
       if (this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-        return 0;
+        break;
       }
       this->lastChat.assign(filtered, std::strlen(filtered));
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
-        return 0;
+      if (GetNavigationLinkParser()->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
+        break;
       }
       char text[0x169]{};
       const char* message = g_windowMgr.ChatInputText();
@@ -3073,28 +3238,26 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       *fmt::format_to_n(text, sizeof(text) - 1, "{} : {}{}", name, prefix, message).out = 0;
       g_windowMgr.ClearChatInputText();
       const std::size_t length = std::strlen(text);
-      unsigned char* packet = static_cast<unsigned char*>(_malloca(length + 4));
+      const std::size_t packetSize = length + 4;
+      unsigned char* packet = static_cast<unsigned char*>(_malloca(packetSize));
       if (packet == nullptr) {
-        return 0;
+        break;
       }
       *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_ALLY_CHAT;
-      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(length + 4);
+      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(packetSize);
       memcpy_s(packet + 4, length, text, length);
       GetRagConnection().Send(*reinterpret_cast<std::uint16_t*>(packet + 2), packet);
       _freea(packet);
-      return 0;
+      break;
     }
     case MM_CHAT_GUILD: {
       if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_guildInfo.m_guildId == 0 || g_session.IsBerserkActive() == 1) {
-        return 0;
+        break;
       }
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        {
-          std::string masked("");
-          g_forbiddenWords.Mask(text, &masked);
-        }
+        g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
@@ -3103,40 +3266,39 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->sameChatRepeatCount = 0;
       }
       if (this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-        return 0;
+        break;
       }
       this->lastChat.assign(text, std::strlen(text));
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
-        return 0;
+      if (GetNavigationLinkParser()->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
+        break;
       }
       char message[0x169] = {};
       const char* body = g_windowMgr.ChatInputText();
       const char* prefix = g_serverLanguage->Prefix(false);
-      StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", g_session.DecodePlayerName(), prefix, body);
+      const char* name = g_session.DecodePlayerName();
+      StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", name, prefix, body);
       g_windowMgr.ClearChatInputText();
       const std::size_t length = std::strlen(message);
-      unsigned char* packet = static_cast<unsigned char*>(_malloca(length + 4));
+      const std::size_t packetSize = length + 4;
+      unsigned char* packet = static_cast<unsigned char*>(_malloca(packetSize));
       if (packet == nullptr) {
-        return 0;
+        break;
       }
       *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_GUILD_CHAT;
-      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(length + 4);
+      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(packetSize);
       memcpy_s(packet + 4, length, message, length);
       GetRagConnection().Send(*reinterpret_cast<std::uint16_t*>(packet + 2), packet);
       _freea(packet);
-      return 0;
+      break;
     }
     case MM_CHAT_PARTY: {
-      if (g_windowMgr.chatInputText.empty() || g_session.IsBerserkActive() == 1) {
-        return 0;
+      if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_session.IsBerserkActive() == 1) {
+        break;
       }
       char text[0x16A];
       std::strcpy(text, g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        {
-          std::string masked("");
-          g_forbiddenWords.Mask(text, &masked);
-        }
+        g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
@@ -3145,11 +3307,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->sameChatRepeatCount = 0;
       }
       if (this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-        return 0;
+        break;
       }
       this->lastChat.assign(text, std::strlen(text));
-      if (g_navigationLinkParser->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
-        return 0;
+      if (GetNavigationLinkParser()->HasUnownedItemLink(std::string(g_windowMgr.ChatInputText())) == true) {
+        break;
       }
       char message[0x169] = {};
       const char* input = g_windowMgr.ChatInputText();
@@ -3158,29 +3320,27 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s : %s%s", name, prefix, input);
       g_windowMgr.ClearChatInputText();
       const std::size_t size = std::strlen(message);
-      unsigned char* packet = static_cast<unsigned char*>(_malloca(size + 4));
+      const std::size_t packetSize = size + 4;
+      unsigned char* packet = static_cast<unsigned char*>(_malloca(packetSize));
       if (packet == nullptr) {
-        return 0;
+        break;
       }
       *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_REQUEST_CHAT_PARTY;
-      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(size + 4);
+      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(packetSize);
       memcpy_s(packet + 4, size, message, size);
       GetRagConnection().Send(*reinterpret_cast<std::uint16_t*>(packet + 2), packet);
       _freea(packet);
-      return 0;
+      break;
     }
     case MM_WHISPERMSG: {
       if (std::strlen(g_windowMgr.ChatInputText()) == 0 || g_session.IsBerserkActive() == 1) {
-        return 0;
+        break;
       }
       char text[0x152];
       std::strncpy(text, g_windowMgr.ChatInputText(), 0x151);
       text[0x151] = 0;
       if (g_forbiddenWords.Contains(text)) {
-        {
-          std::string replacement("");
-          g_forbiddenWords.Mask(text, &replacement);
-        }
+        g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (g_pendingWhisperCount == 0) {
@@ -3191,7 +3351,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         }
       }
       if (g_session.m_autoReplyEnabled == 0 && this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-        return 0;
+        break;
       }
       this->lastChat.assign(text, std::strlen(text));
       char target[25] = {};
@@ -3211,31 +3371,32 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         if (length - 1 <= 0x14F) {
           g_windowMgr.ClearChatInputText();
           this->RecordWhisper(target, reinterpret_cast<const unsigned char*>(message));
-          unsigned char* packet = static_cast<unsigned char*>(_malloca(length + 0x1C));
+          const std::size_t packetSize = length + 0x1C;
+          unsigned char* packet = static_cast<unsigned char*>(_malloca(packetSize));
           if (packet == nullptr) {
-            return 0;
+            break;
           }
           *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_WHISPER;
-          *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(length + 0x1C);
-          memcpy_s(packet + 4, 24, target, 24);
+          *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(packetSize);
+          memcpy_s(packet + 4, 24, target, std::min<std::size_t>(24, sizeof(target)));
           memcpy_s(packet + 0x1C, length, message, length);
           GetRagConnection().Send(*reinterpret_cast<std::uint16_t*>(packet + 2), packet);
           _freea(packet);
-          return 0;
+          break;
         }
       }
       g_windowMgr.ClearChatInputText();
-      return 0;
+      break;
     }
     case MM_DISCONNECT_CHARACTER: {
       const PACKET_CZ_DISCONNECT_CHARACTER packet{ID_CZ_DISCONNECT_CHARACTER, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_DISCONNECT_ALL_CHARACTER: {
       const PACKET_CZ_DISCONNECT_ALL_CHARACTER packet{ID_CZ_DISCONNECT_ALL_CHARACTER};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_QUERYRSWNAME:
       return reinterpret_cast<int>(this->mapName);
@@ -3246,137 +3407,142 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const auto* request = reinterpret_cast<const std::uint32_t*>(argument1);
       if (request[1] == 0x2D) {
         if (this->noMove == 1) {
-          return 0;
+          break;
         }
         this->noMove = 1;
         this->noMoveStartTick = timeGetTime();
       }
       const PACKET_CZ_CONTACTNPC packet{ID_CZ_CONTACTNPC, request[0], *reinterpret_cast<const std::uint8_t*>(request + 2)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
-    case MM_ADDGUILDPOS:
-      this->guildPosList[static_cast<std::uint32_t>(argument1)].x = argument2;
-      this->guildPosList[static_cast<std::uint32_t>(argument1)].y = argument3;
-      this->guildPosList[static_cast<std::uint32_t>(argument1)].color = 0xFFFFA6D2;
-      return 0;
+    case MM_ADDGUILDPOS: {
+      const std::uint32_t guildId = argument1;
+      this->guildPosList[guildId].x = argument2;
+      this->guildPosList[guildId].y = argument3;
+      this->guildPosList[guildId].color = 0xFFFFA6D2;
+      break;
+    }
     case MM_DELETEGUILDPOS: {
       const auto entry = this->guildPosList.find(static_cast<std::uint32_t>(argument1));
       if (entry != this->guildPosList.end()) {
         this->guildPosList.erase(entry);
       }
-      return 0;
+      break;
     }
     case MM_DELETEGUILDPOSALL:
-      this->guildPosList.clear();
-      return 0;
-    case MM_ADDREGISTERPOS:
-      this->actorPosList[static_cast<std::uint32_t>(argument1)].first = argument2;
-      this->actorPosList[static_cast<std::uint32_t>(argument1)].second = argument3;
-      return 0;
+      this->guildPosList.erase(this->guildPosList.begin(), this->guildPosList.end());
+      break;
+    case MM_ADDREGISTERPOS: {
+      const std::uint32_t actorId = argument1;
+      this->actorPosList[actorId].first = argument2;
+      this->actorPosList[actorId].second = argument3;
+      break;
+    }
     case MM_DELETEREGISTERPOS: {
       const auto position = this->actorPosList.find(static_cast<std::uint32_t>(argument1));
       if (position != this->actorPosList.end()) {
         this->actorPosList.erase(position);
       }
-      return 0;
+      break;
     }
     case MM_PROCESS_TALK_TYPE:
       this->ExecuteTalkType(argument1, reinterpret_cast<std::string*>(argument2));
-      return 0;
+      break;
     case MM_ADDPARTYPOS: {
       const std::uint32_t accountId = static_cast<std::uint32_t>(argument1);
       this->partyPosList[accountId].x = argument2;
       this->partyPosList[accountId].y = argument3;
-      const MessengerMember member = g_session.PartyByAccount(accountId);
-      this->partyPosList[accountId].color = member.color;
-      return 0;
+      this->partyPosList[accountId].color = g_session.PartyByAccount(accountId).color;
+      break;
     }
     case MM_DELETEPARTYPOSALL:
-      this->partyPosList.clear();
-      return 0;
+      this->partyPosList.erase(this->partyPosList.begin(), this->partyPosList.end());
+      break;
     case MM_DELETEPARTYPOS: {
       const auto found = this->partyPosList.find(static_cast<std::uint32_t>(argument1));
       if (found != this->partyPosList.end()) {
         this->partyPosList.erase(found);
       }
-      return 0;
+      break;
     }
     case MM_REQ_ROLE_CHANGE: {
-      char text[24];
-      std::strcpy(text, reinterpret_cast<const char*>(argument1));
       PACKET_CZ_REQ_ROLE_CHANGE packet;
       packet.packetType = ID_CZ_REQ_ROLE_CHANGE;
+      char text[25];
+      std::strcpy(text, reinterpret_cast<const char*>(argument1));
       packet.role = static_cast<std::uint32_t>(argument2);
-      std::memcpy(packet.name, text, sizeof(text));
+      std::memcpy(packet.name, text, sizeof(packet.name));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ROLE_CHANGE), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_EXPEL_MEMBER: {
-      char text[24];
-      std::strcpy(text, reinterpret_cast<const char*>(argument1));
       PACKET_CZ_REQ_EXPEL_MEMBER packet;
       packet.packetType = ID_CZ_REQ_EXPEL_MEMBER;
-      std::memcpy(packet.name, text, sizeof(text));
+      char text[25];
+      std::strcpy(text, reinterpret_cast<const char*>(argument1));
+      std::memcpy(packet.name, text, sizeof(packet.name));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_EXPEL_MEMBER), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_EXIT_ROOM:
       if (g_windowMgr.chatRoomWnd != nullptr) {
-        const std::uint16_t packet = ID_CZ_EXIT_ROOM;
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
+        const std::uint16_t packet[1] = {ID_CZ_EXIT_ROOM};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_EXIT_ROOM), packet);
       }
-      return 0;
+      break;
     case MM_REQ_EXCHANGE_ITEM: {
       if (this->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       if (g_serviceType == ServiceIndonesia && g_windowMgr.exchangeAcceptWnd != nullptr) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CHARACTER_IS_DEALING)), 255, 0, 0, 0);
-        return 0;
+        break;
       }
       this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
       g_session.ClearTradeItems();
       const std::string name = this->ActorName(argument1);
-      if (!name.empty()) {
+      if (name.size() > 0) {
         this->exchangeName = name;
         const PACKET_CZ_REQ_EXCHANGE_ITEM packet{ID_CZ_REQ_EXCHANGE_ITEM, static_cast<std::uint32_t>(argument1)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_EXCHANGE_ITEM), &packet);
       }
-      return 0;
+      break;
     }
     case MM_ACK_EXCHANGE_ITEM: {
       this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
       g_session.ClearTradeItems();
       const PACKET_CZ_ACK_EXCHANGE_ITEM packet{ID_CZ_ACK_EXCHANGE_ITEM, static_cast<std::uint8_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_ACK_EXCHANGE_ITEM), &packet);
-      return 0;
+      break;
     }
     case MM_ADD_EXCHANGE_ITEM: {
       if (g_session.HasExchangeItem(static_cast<std::uint32_t>(argument1))) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_DRAG_ITEM_OLNY_ONETIME)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (g_session.IsExchangeItemListFull() && argument1 != 0) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MAXEXCHANGE_IS_10_KIND)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->isWaitingAddExchangeItem != 0) {
-        return 0;
+        break;
       }
       this->isWaitingAddExchangeItem = 1;
       const PACKET_CZ_ADD_EXCHANGE_ITEM packet{ID_CZ_ADD_EXCHANGE_ITEM, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
       this->exchangeItemCnt = argument2;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_ADD_EXCHANGE_ITEM), &packet);
       if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
-        std::uint16_t record[5] = {ID_CC_REPLAYPACKET, 0x0387, 10};
-        std::memcpy(record + 3, &this->exchangeItemCnt, sizeof(int));
-        Replay::Instance().Record(10, record, 0x2A, 0);
+        GameModeReplayValueRecord record;
+        record.header = ReplayUiRecordHeader(REPLAY_UI_EXCHANGE_ITEM_COUNT);
+        record.length = 10;
+        record.value = this->exchangeItemCnt;
+        Replay::Instance().Record(record.length, &record, 0x2A, 0);
       }
-      return 0;
+      break;
     }
     case MM_CREATE_CHATROOM: {
       const ChatRoomSetting& setting = *reinterpret_cast<const ChatRoomSetting*>(argument1);
@@ -3398,11 +3564,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::memcpy(packet + sizeof(header), setting.title.c_str(), setting.title.size());
       this->RecordChatRoomSettings();
       GetRagConnection().Send(static_cast<std::int16_t>(header.packetLength), packet);
-      return 0;
+      break;
     }
     case MM_CHANGE_CHATROOM: {
       if (g_windowMgr.chatRoomWnd == nullptr) {
-        return 0;
+        break;
       }
       const ChatRoomSetting& settings = *reinterpret_cast<const ChatRoomSetting*>(argument1);
       this->chatRoom.title = settings.title;
@@ -3423,7 +3589,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::memcpy(packet + sizeof(header), settings.title.c_str(), settings.title.size());
       this->RecordChatRoomSettings();
       GetRagConnection().Send(static_cast<std::int16_t>(header.packetLength), packet);
-      return 0;
+      break;
     }
     case MM_REQ_ENTER_ROOM: {
       UIWindow* window = g_windowMgr.chatRoomWnd;
@@ -3432,7 +3598,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->isWaitingEnterRoom = 0;
       }
       if (window || this->isWaitingEnterRoom) {
-        return 0;
+        break;
       }
       this->isWaitingEnterRoom = 1;
       lastTick = timeGetTime();
@@ -3440,44 +3606,43 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       packet.packetType = ID_CZ_REQ_ENTER_ROOM;
       packet.roomId = static_cast<std::uint32_t>(argument1);
       if (argument2) {
-        char text[8];
+        char text[9];
         std::strcpy(text, reinterpret_cast<const char*>(argument2));
-        std::memcpy(packet.password, text, sizeof(text));
+        std::memcpy(packet.password, text, sizeof(packet.password));
       } else {
-        packet.password[0] = 0;
-        packet.password[1] = 0;
+        std::memset(packet.password, 0, sizeof(packet.password));
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ENTER_ROOM), &packet);
-      return 0;
+      break;
     }
     case MM_ADD_ITEM_TO_STORE: {
       g_session.FlagInventoryItem(static_cast<std::uint32_t>(argument1));
       if (g_session.m_buyingStoreMode != 0) {
         const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      } else {
-        const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        break;
       }
-      return 0;
+      const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      break;
     }
     case MM_MOVE_ITEM_FROM_STORE_TO_BODY: {
       g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
       if (g_session.m_buyingStoreMode != 0) {
         const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_BODY, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      } else {
-        const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{ID_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        break;
       }
-      return 0;
+      const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{ID_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      break;
     }
     case MM_INVENTORY_TAB: {
       const PACKET_CZ_INVENTORY_TAB packet{
         ID_CZ_INVENTORY_TAB, static_cast<std::uint16_t>(argument1), static_cast<std::uint8_t>(argument2 == 1)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_MOVE_ITEM_TO_PERSONAL_FROM_STORAGE:
       if (this->IsMenuWindowOpen() != true) {
@@ -3488,20 +3653,29 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_MOVE_ITEM_TO_PERSONAL: {
       g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
-      const PACKET_CZ_MOVE_ITEM_TO_PERSONAL packet{
-        ID_CZ_MOVE_ITEM_TO_PERSONAL, g_session.m_buyingStoreMode != 0 ? 1U : 0U, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)
-      };
+      PACKET_CZ_MOVE_ITEM_TO_PERSONAL packet;
+      packet.packetType = ID_CZ_MOVE_ITEM_TO_PERSONAL;
+      packet.index = static_cast<std::uint16_t>(argument1);
+      packet.amount = static_cast<std::uint32_t>(argument2);
+      packet.source = 0;
+      if (g_session.m_buyingStoreMode != 0) {
+        packet.source = 1;
+      }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
-    case MM_CLOSE_STORE: {
-      const std::uint16_t packet = g_session.m_buyingStoreMode != 0 ? ID_CZ_REQ_CLOSE_GUILD_STORAGE : ID_CZ_REQNAME_BYGID;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
-    }
+    case MM_CLOSE_STORE:
+      if (g_session.m_buyingStoreMode != 0) {
+        const std::uint16_t packet[1] = {ID_CZ_REQ_CLOSE_GUILD_STORAGE};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_CLOSE_GUILD_STORAGE), packet);
+      } else {
+        const std::uint16_t packet[1] = {ID_CZ_REQNAME_BYGID};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQNAME_BYGID), packet);
+      }
+      break;
     case MM_MOVE_ITEM_FROM_BODY_TO_CART:
       if (this->IsMenuWindowOpen() != true) {
         g_session.FlagInventoryItem(static_cast<std::uint32_t>(argument1));
@@ -3510,7 +3684,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_MOVE_ITEM_FROM_BODY_TO_CART), &packet);
       }
-      return 0;
+      break;
     case MM_MOVE_ITEM_FROM_CART_TO_BODY:
       if (this->IsMenuWindowOpen() != true) {
         g_session.FlagMerchantShopItem(static_cast<std::uint32_t>(argument1));
@@ -3519,7 +3693,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_MOVE_ITEM_FROM_CART_TO_BODY), &packet);
       }
-      return 0;
+      break;
     case MM_MOVE_ITEM_FROM_STORE_TO_CART:
       if (this->IsMenuWindowOpen() != true) {
         g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
@@ -3531,55 +3705,56 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_MOVE_ITEM_FROM_STORE_TO_CART), &packet);
         }
       }
-      return 0;
+      break;
     case MM_MOVE_ITEM_FROM_CART_TO_STORE:
-      if (this->IsMenuWindowOpen() != true) {
-        g_session.FlagMerchantShopItem(static_cast<std::uint32_t>(argument1));
-        if (g_session.m_buyingStoreMode != 0) {
-          const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
-          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        } else {
-          const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_STORE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
-          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        }
+      if (this->IsMenuWindowOpen() == true) {
+        break;
       }
-      return 0;
+      g_session.FlagMerchantShopItem(static_cast<std::uint32_t>(argument1));
+      if (g_session.m_buyingStoreMode != 0) {
+        const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      } else {
+        const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_STORE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_MOVE_ITEM_FROM_CART_TO_STORE), &packet);
+      }
+      break;
     case MM_CONCLUDE_EXCHANGE_ITEM: {
-      const std::uint16_t packet = ID_CZ_CONCLUDE_EXCHANGE_ITEM;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_CONCLUDE_EXCHANGE_ITEM};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CONCLUDE_EXCHANGE_ITEM), packet);
+      break;
     }
     case MM_CANCEL_EXCHANGE_ITEM: {
-      const std::uint16_t packet = ID_CZ_CANCEL_EXCHANGE_ITEM;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_CANCEL_EXCHANGE_ITEM};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CANCEL_EXCHANGE_ITEM), packet);
+      break;
     }
     case MM_EXEC_EXCHANGE_ITEM: {
-      const std::uint16_t packet = ID_CZ_EXEC_EXCHANGE_ITEM;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_EXEC_EXCHANGE_ITEM};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_EXEC_EXCHANGE_ITEM), packet);
+      break;
     }
     case MM_MAKE_GROUP: {
       if (g_session.partyBlocked != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOPARTY)), 0x6E96FF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (g_session.PartyCount() != 0) {
-        return 0;
+        break;
       }
       const char* name = reinterpret_cast<const char*>(argument1);
       if (_mbsstr(reinterpret_cast<const unsigned char*>(name), reinterpret_cast<const unsigned char*>("#"))) {
         g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_SPECIALLETTERS_ON_PARTYNAME), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
       if (std::strlen(name) >= 24) {
         g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
       g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
       g_windowMgr.EnsureWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
       g_session.partyRequestName = name;
-      return 0;
+      break;
     }
     case MM_WHISPER_FILTER:
       if (g_session.partyBlocked != 0) {
@@ -3588,104 +3763,101 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_HEIGHT_220);
         g_session.partyRequestName = reinterpret_cast<const char*>(argument1);
       }
-      return 0;
+      break;
     case MM_OPEN_SEEKPARTY_MEMBER:
       g_windowMgr.EnsureWindow(WID_SEEKPARTYMBWND);
-      return 0;
+      break;
     case MM_OPEN_SEEKPARTY_LIST:
       g_windowMgr.EnsureWindow(WID_SEEKPARTYLISTWND);
-      return 0;
+      break;
     case MM_CONFORM_MAKEGROUP: {
       if (g_forbiddenWords.Contains(g_session.partyRequestName.c_str())) {
         g_windowMgr.Confirm(LookupMessage(MSI_BAD_SENTANGE), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
-      unsigned char packet[28];
-      const std::uint16_t packetId = ID_CZ_MAKE_GROUP2;
-      std::memcpy(packet, &packetId, sizeof(packetId));
-      std::strncpy(reinterpret_cast<char*>(packet + 2), g_session.partyRequestName.c_str(), 24);
-      packet[26] = static_cast<std::uint8_t>(argument2);
-      packet[27] = static_cast<std::uint8_t>(argument3);
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packetId), packet);
-      return 0;
+      PACKET_CZ_MAKE_GROUP2 packet;
+      packet.packetType = ID_CZ_MAKE_GROUP2;
+      std::strncpy(packet.groupName, g_session.partyRequestName.c_str(), 24);
+      packet.itemPickupRule = static_cast<std::uint8_t>(argument2);
+      packet.itemDivisionRule = static_cast<std::uint8_t>(argument3);
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_MAKE_GROUP2), &packet);
+      break;
     }
     case MM_REQ_JOIN_GROUP: {
       const char* name = reinterpret_cast<const char*>(argument1);
-      if (std::strlen(name) >= 24) {
-        g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
-      }
       PACKET_CZ_PARTY_JOIN_REQ packet;
       packet.packetType = ID_CZ_PARTY_JOIN_REQ;
+      if (std::strlen(name) >= 24) {
+        g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
+        break;
+      }
       std::strncpy(packet.name, name, sizeof(packet.name));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       if (g_session.partyLeader != 0) {
-        const std::string message = std::string(name) + LookupMessage(MSI_CHARACTER_PARTY_INVITATION_TO_JOIN);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0xFFFF00, 0, 0, 0);
+        const std::string characterName(name);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>((characterName + LookupMessage(MSI_CHARACTER_PARTY_INVITATION_TO_JOIN)).c_str()), 0xFFFF00, 0, 0, 0);
       }
-      return 0;
+      break;
     }
     case MM_STARPLACE_ACCEPT: {
       const PACKET_CZ_AGREE_STARPLACE packet{ID_CZ_AGREE_STARPLACE, static_cast<std::uint8_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_AGREE_STARPLACE), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_JOIN_BABY: {
       const PACKET_CZ_REQ_JOIN_BABY packet{ID_CZ_REQ_JOIN_BABY, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_JOIN_BABY), &packet);
-      return 0;
+      break;
     }
     case MM_JOIN_GROUP: {
       if (argument2 == 0) {
-        g_session.partyName.clear();
+        g_session.partyName = "";
       } else {
         g_windowMgr.EnsureWindow(WID_MESSENGERGROUPWND);
       }
       const PACKET_CZ_PARTY_JOIN_REQ_ACK packet{ID_CZ_PARTY_JOIN_REQ_ACK, static_cast<std::uint32_t>(argument1), static_cast<std::uint8_t>(argument2 != 0)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_JOIN_COUPLE: {
-      const PACKET_CZ_JOIN_COUPLE packet{
-        ID_CZ_JOIN_COUPLE,
-        this->lastCoupleIds[0],
-        this->lastCoupleIds[1],
-        static_cast<std::uint32_t>(argument2)
-      };
+      PACKET_CZ_JOIN_COUPLE packet;
+      packet.packetType = ID_CZ_JOIN_COUPLE;
+      packet.gid = this->lastCoupleIds[1];
+      packet.aid = this->lastCoupleIds[0];
+      packet.answer = static_cast<std::uint32_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_JOIN_COUPLE), &packet);
-      return 0;
+      break;
     }
     case MM_PARTY_REQ_ACK_MASTER_TO_JOIN: {
-      const PACKET_CZ_PARTY_REQ_ACK_MASTER_TO_JOIN packet{
-        ID_CZ_PARTY_REQ_ACK_MASTER_TO_JOIN, static_cast<std::uint32_t>(argument1),
-        static_cast<std::uint32_t>(*reinterpret_cast<const int*>(argument3)),
-        static_cast<std::uint8_t>(argument2 != 0)
-      };
+      PACKET_CZ_PARTY_REQ_ACK_MASTER_TO_JOIN packet;
+      packet.packetType = ID_CZ_PARTY_REQ_ACK_MASTER_TO_JOIN;
+      packet.gid = static_cast<std::uint32_t>(argument1);
+      packet.accept = static_cast<std::uint8_t>(argument2 != 0);
+      packet.aid = static_cast<std::uint32_t>(*reinterpret_cast<const int*>(argument3));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_PARTY_REQ_MASTER_TO_JOIN: {
-      const PACKET_CZ_PARTY_REQ_MASTER_TO_JOIN packet{
-        ID_CZ_PARTY_REQ_MASTER_TO_JOIN, static_cast<std::uint32_t>(*reinterpret_cast<const int*>(argument2)),
-        static_cast<std::uint32_t>(*reinterpret_cast<const int*>(argument1))
-      };
+      PACKET_CZ_PARTY_REQ_MASTER_TO_JOIN packet;
+      packet.packetType = ID_CZ_PARTY_REQ_MASTER_TO_JOIN;
+      packet.aid = static_cast<std::uint32_t>(*reinterpret_cast<const int*>(argument1));
+      packet.gid = static_cast<std::uint32_t>(*reinterpret_cast<const int*>(argument2));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_JOIN_BABY: {
-      const PACKET_CZ_JOIN_BABY packet{
-        ID_CZ_JOIN_BABY,
-        this->lastCoupleIds[0],
-        this->lastCoupleIds[1],
-        static_cast<std::uint32_t>(argument2)
-      };
+      PACKET_CZ_JOIN_BABY packet;
+      packet.packetType = ID_CZ_JOIN_BABY;
+      packet.gid = this->lastCoupleIds[1];
+      packet.aid = this->lastCoupleIds[0];
+      packet.answer = static_cast<std::uint32_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_JOIN_BABY), &packet);
-      return 0;
+      break;
     }
     case MM_DORIDORI: {
-      const std::uint16_t packet = ID_CZ_DORIDORI;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_DORIDORI};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_DORIDORI), packet);
+      break;
     }
     case MM_REQ_LEAVE_GROUP: {
       if (g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_READY || g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_IN_PROGRESS) {
@@ -3698,22 +3870,26 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           bool transferred = false;
           for (int index = 0; index < count; ++index) {
             const MessengerMember member = g_session.PartyAt(index);
-            if (member.accountId != g_session.m_aid && member.offline == 0) {
+            if (member.accountId == g_session.m_aid) {
+              continue;
+            }
+            if (member.offline == 0) {
               online = true;
               if (member.map == this->mapName) {
                 g_modeMgr.currentMode->SendMsg(MM_GROUP_CHANGE_MASTER, member.accountId, 0, 0, 0);
                 transferred = true;
                 break;
               }
+              continue;
             }
           }
           if (!transferred) {
             if (online) {
               g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PARTY_NOT_LEAVE_PARTY_UNTIL_YIELD_PARTYMASTER)), 0xFF, 0, 0, 0);
-              return 0;
+              break;
             }
             if (g_windowMgr.Confirm(LookupMessage(MSI_PARTY_DO_YOU_WANT_BREAKING_UP), 2, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
-              return 0;
+              break;
             }
           }
         } else if (count == 1) {
@@ -3723,13 +3899,13 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (g_windowMgr.partyInvitationToWnd != nullptr) {
         g_windowMgr.CloseWindow(WID_PARTYINVITATIONTOWND);
       }
-      const std::uint16_t packet = ID_CZ_REQ_LEAVE_GROUP;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_REQ_LEAVE_GROUP};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_LEAVE_GROUP), packet);
+      break;
     }
     case MM_REQ_EXPEL_GROUP_MEMBER: {
       if (g_session.partyLeader == 0) {
-        return 0;
+        break;
       }
       PACKET_CZ_REQ_EXPEL_GROUP_MEMBER packet;
       packet.packetType = ID_CZ_REQ_EXPEL_GROUP_MEMBER;
@@ -3737,18 +3913,18 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const MessengerMember member = g_session.PartyByName(reinterpret_cast<const char*>(argument1));
       packet.aid = member.accountId;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_EXPEL_GROUP_MEMBER), &packet);
-      return 0;
+      break;
     }
     case MM_USING_SKILL: {
       if (g_replayAnimationScaling != 0) {
-        return 0;
+        break;
       }
       const auto* skill = reinterpret_cast<const CSkillInfo*>(argument1);
       if (argument3 == 0 && this->scene->player->isRiding != 0 &&
           !g_session.IsHomunculusSkill(skill->id) && !g_session.IsMercenarySkill(skill->id)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_USE_SKILL_IN_RIDING_STATE)), 0xFF, 0, 0, 0);
-        g_session.m_automaticSkills.Complete(skill->id);
-        return 0;
+        this->CompleteAutomaticSkill(skill->id);
+        break;
       }
       this->SendMsg(MM_CANCEL_USE_SKILL, 0, 0, 0, 0);
       this->ignoreSkillInterval = argument4 == -1;
@@ -3758,6 +3934,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           return 0;
         case SKILLTYPE_TOGROUND:
           this->SendMsg(MM_HANG_USE_SKILL, SUT_TO_GROUND, argument1, argument2, 0);
+          return 0;
+        case SKILLTYPE_TOALL:
+          this->SendMsg(MM_HANG_USE_SKILL, SUT_TO_ALL, argument1, argument2, 0);
           return 0;
         case SKILLTYPE_TOME: {
           std::uint32_t target;
@@ -3774,9 +3953,6 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         case SKILLTYPE_TOITEM:
           this->SendMsg(MM_HANG_USE_SKILL, SUT_TO_ITEM, argument1, argument2, 0);
           return 0;
-        case SKILLTYPE_TOALL:
-          this->SendMsg(MM_HANG_USE_SKILL, SUT_TO_ALL, argument1, argument2, 0);
-          return 0;
         case SKILLTYPE_TOSKILL:
           this->SendMsg(MM_HANG_USE_SKILL, SUT_TO_SKILL, argument1, argument2, 0);
           return 0;
@@ -3788,15 +3964,15 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       this->isReqUpgradeSkillLevel = 1;
       const PACKET_CZ_UPGRADE_SKILLLEVEL packet{ID_CZ_UPGRADE_SKILLLEVEL, static_cast<std::uint16_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_UPGRADE_SKILLLEVEL), &packet);
-      return 0;
+      break;
     }
     case MM_HANG_USE_SKILL: {
       if (g_windowMgr.LookupWindow(WID_COLLECTIONSYSTEMWND) != nullptr || g_windowMgr.merchantItemMyShopWnd != nullptr) {
-        return 0;
+        break;
       }
       this->skillUseType = argument1;
       if (argument2 == 0) {
-        return 0;
+        break;
       }
       const CSkillInfo* skill = reinterpret_cast<const CSkillInfo*>(argument2);
       this->skillId = skill->id;
@@ -3808,63 +3984,63 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         this->skillUseLevel = learned.available != 0 ? learned.level : 0;
       }
       g_pickInvert = IsSupportSkill(this->skillId);
-      return 0;
+      break;
     }
     case MM_USE_SKILL: {
       if (g_windowMgr.LookupWindow(WID_COLLECTIONSYSTEMWND) != nullptr) {
-        g_session.m_automaticSkills.Complete(argument1);
-        return 0;
+        this->CompleteAutomaticSkill(argument1);
+        break;
       }
       if (argument4 == 0 && this->scene->player->isRiding != 0 &&
           !g_session.IsHomunculusSkill(argument1) && !g_session.IsMercenarySkill(argument1)) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_USE_SKILL_IN_RIDING_STATE)), 0xFF, 11, 0, 0);
-        g_session.m_automaticSkills.Complete(argument1);
-        return 0;
+        const char* message = LookupMessage(MSI_CANNOT_USE_SKILL_IN_RIDING_STATE);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
+        this->CompleteAutomaticSkill(argument1);
+        break;
       }
       if (this->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       this->RecordReplayMessage(event, argument1, argument2, argument3);
       if (argument1 == TARGET_SELECTION_SKILL_CAPTURE) {
         if (static_cast<std::uint32_t>(argument2) == g_session.petGid) {
-          return 0;
+          break;
         }
         const CGameActor* actor = this->scene->GetGameActorByAID(argument2);
         if (actor != nullptr && actor->objectType == PC_TYPE) {
-          return 0;
+          break;
         }
         g_windowMgr.EnsureWindow(WID_PETTAMINGDECEIVEWND)->SendMsg(nullptr, UM_SET_TARGET, 0, argument2, 0, 0);
-        return 0;
+        break;
       }
       if (argument1 == TARGET_SELECTION_SKILL_COUPLE) {
         const PACKET_CZ_REQ_JOIN_COUPLE packet{ID_CZ_REQ_JOIN_COUPLE, static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_JOIN_COUPLE), &packet);
-        return 0;
+        break;
       }
       if (argument1 == TARGET_SELECTION_SKILL_BABY) {
-        char message[260];
+        char message[256];
         std::sprintf(message, "[ (val1 == 20001) ]");
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x6E96FF, 0, 0, 0);
         const PACKET_CZ_REQ_JOIN_BABY packet{ID_CZ_REQ_JOIN_BABY, static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_JOIN_BABY), &packet);
-        return 0;
+        break;
       }
       if (argument1 == TARGET_SELECTION_SKILL_COLLECTION) {
         if (static_cast<std::uint32_t>(argument2) != g_session.petGid) {
           g_windowMgr.EnsureWindow(WID_COLLECTIONSYSTEMWND)->SendMsg(nullptr, UM_SET_TARGET, 0, argument2, 0, 0);
         }
-        return 0;
+        break;
       }
       if (g_windowMgr.merchantItemMyShopWnd != nullptr) {
-        return 0;
+        break;
       }
       if (this->ignoreSkillInterval == 0 && !g_session.IsRequestReady(argument1)) {
         char message[260];
-        const char* name = CSkillInfo::DisplayName(argument1);
-        std::sprintf(message, LookupMessage(MSI_SKILLINTERVAL2), name);
+        std::sprintf(message, LookupMessage(MSI_SKILLINTERVAL2), CSkillInfo::DisplayName(argument1));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-        g_session.m_automaticSkills.Complete(argument1);
-        return 0;
+        this->CompleteAutomaticSkill(argument1);
+        break;
       }
       if (argument3 == 0) {
         const CSkillInfo skill = g_session.LookupSkill(argument1);
@@ -3877,21 +4053,21 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       }
       if ((!g_session.IsHomunculusSkill(argument1) && !g_session.IsMercenarySkill(argument1) &&
            this->scene->player->render.state == ST_SIT) || g_windowMgr.chatRoomWnd != nullptr) {
-        g_session.m_automaticSkills.Complete(argument1);
-        return 0;
+        this->CompleteAutomaticSkill(argument1);
+        break;
       }
       if (argument1 == 154) {
         if (g_session.m_sp < 40) {
           char message[256];
           std::sprintf(message, LookupMessage(MSI_USESKILL_FAIL_SP_INSUFFICIENT));
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-          return 0;
+          break;
         }
         if (g_session.replayPacketMode <= 0) {
           char message[256];
           std::sprintf(message, LookupMessage(MSI_MUST_EQUIP_CART));
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-          return 0;
+          break;
         }
         g_windowMgr.EnsureWindow(WID_SELECTCARTWND);
       } else if (argument1 == 41) {
@@ -3899,39 +4075,39 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           char message[256];
           std::sprintf(message, LookupMessage(MSI_USESKILL_FAIL_SP_INSUFFICIENT));
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-          return 0;
+          break;
         }
         if (g_session.replayPacketMode <= 0) {
           char message[256];
           std::sprintf(message, LookupMessage(MSI_MUST_EQUIP_CART));
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
-          return 0;
+          break;
         }
       }
-      const std::uint16_t id = static_cast<std::uint16_t>(argument1);
-      const std::uint16_t level = static_cast<std::uint16_t>(argument3);
+      const int id = static_cast<std::uint16_t>(argument1);
+      const int level = static_cast<std::uint16_t>(argument3);
       if (g_session.m_automaticSkills.Contains(id)) {
         g_session.m_automaticSkills.Use(static_cast<std::int16_t>(id), static_cast<std::int16_t>(level), argument2);
-        return 0;
+        break;
       }
       PACKET_CZ_USE_SKILL2 packet;
       packet.packetType = ID_CZ_USE_SKILL2;
-      packet.level = level;
-      packet.skillId = id;
+      packet.level = static_cast<std::uint16_t>(level);
+      packet.skillId = static_cast<std::uint16_t>(id);
       packet.targetId = argument2;
-      if (id == 0x5D) {
+      if (0x5D == packet.skillId) {
         g_session.m_monsterInfoActorId = argument2;
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_USE_SKILL_TOGROUND: {
       if (this->scene->player->isRiding != 0 && !g_session.IsHomunculusSkill(argument1) && !g_session.IsMercenarySkill(argument1)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_USE_SKILL_IN_RIDING_STATE)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       const auto* request = reinterpret_cast<const int*>(argument1);
       const int skill = request[0];
@@ -3939,24 +4115,23 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const int y = request[2];
       int level = request[3];
       if (this->ignoreSkillInterval == 0 && !g_session.IsRequestReady(skill)) {
-        char message[256];
-        const char* name = CSkillInfo::DisplayName(skill);
-        std::sprintf(message, LookupMessage(MSI_SKILLINTERVAL2), name);
+        char message[260];
+        std::sprintf(message, LookupMessage(MSI_SKILLINTERVAL2), CSkillInfo::DisplayName(skill));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 0xB, 0, 0);
-        return 0;
+        break;
       }
       if (level == 0) {
         level = g_session.m_skillBundle.Lookup(skill).level;
       }
       PACKET_CZ_USE_SKILL_TOGROUND3 packet;
-      packet.packetType = ID_CZ_USE_SKILL_TOGROUND3;
-      packet.level = static_cast<std::uint16_t>(level);
       packet.skillId = static_cast<std::uint16_t>(skill);
+      packet.packetType = ID_CZ_USE_SKILL_TOGROUND3;
+      packet.flag = static_cast<std::uint8_t>(argument2);
+      packet.level = static_cast<std::uint16_t>(level);
       packet.x = static_cast<std::uint16_t>(x);
       packet.y = static_cast<std::uint16_t>(y);
-      packet.flag = static_cast<std::uint8_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_USE_SKILL_TOGROUND_WITH_TALKBOX: {
       const int* request = reinterpret_cast<const int*>(argument1);
@@ -3967,69 +4142,71 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       packet.x = static_cast<std::uint16_t>(request[1]);
       packet.y = static_cast<std::uint16_t>(request[2]);
       if (this->ignoreSkillInterval == 0 && !g_session.IsRequestReady(packet.skillId)) {
-        char text[256];
-        const char* skillName = CSkillInfo::DisplayName(packet.skillId);
-        std::sprintf(text, LookupMessage(MSI_SKILLINTERVAL2), skillName);
+        char text[260];
+        std::sprintf(text, LookupMessage(MSI_SKILLINTERVAL2), CSkillInfo::DisplayName(packet.skillId));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 11, 0, 0);
-        return 0;
+        break;
       }
       char* text = packet.contents;
-      _snprintf_s(text, sizeof(packet.contents), _TRUNCATE, "%s", reinterpret_cast<const char*>(request[4]));
+      StringFormat(text, sizeof(packet.contents), static_cast<std::size_t>(-1), "%s", reinterpret_cast<const char*>(request[4]));
       if (g_forbiddenWords.Contains(text)) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NO_SEND_BECAUSE_INSULT)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (packet.level == 0) {
         packet.level = static_cast<std::uint16_t>(g_session.m_skillBundle.Lookup(packet.skillId).level);
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_CANCEL_LOCKON: {
-      const std::uint16_t packet = ID_CZ_CANCEL_LOCKON;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_CANCEL_LOCKON};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CANCEL_LOCKON), packet);
+      break;
     }
     case MM_SELECT_WARPPOINT: {
-      PACKET_CZ_SELECT_WARPPOINT packet{ID_CZ_SELECT_WARPPOINT, static_cast<std::uint16_t>(argument2), {}};
+      PACKET_CZ_SELECT_WARPPOINT packet;
+      packet.packetType = ID_CZ_SELECT_WARPPOINT;
       std::strncpy(packet.mapName, reinterpret_cast<const char*>(argument1), sizeof(packet.mapName));
+      packet.skillId = static_cast<std::uint16_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_SELECT_WARPPOINT), &packet);
-      return 0;
+      break;
     }
     case MM_REMEMBER_WARPPOINT: {
-      const std::uint16_t packet = ID_CZ_REMEMBER_WARPPOINT;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_REMEMBER_WARPPOINT};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REMEMBER_WARPPOINT), packet);
+      break;
     }
     case MM_REQ_CARTOFF: {
       const PACKET_CZ_UNINSTALLATION packet{ID_CZ_UNINSTALLATION, static_cast<std::uint8_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_UNINSTALLATION), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_CLOSESTORE: {
-      const std::uint16_t packet = ID_CZ_REQ_CLOSESTORE;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_REQ_CLOSESTORE};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_CLOSESTORE), packet);
+      break;
     }
     case MM_REQ_OPENSTORE: {
       const int count = g_session.GetNumMerchantPurchaseSavedItems();
-      OpenStorePacket packet;
-      packet.packetId = ID_CZ_REQ_OPENSTORE2;
-      packet.length = static_cast<std::int16_t>(85 + count * 8);
-      char* title = packet.title;
+      char buffer[0x800];
+      OpenStorePacket* packet = reinterpret_cast<OpenStorePacket*>(buffer);
+      packet->packetId = ID_CZ_REQ_OPENSTORE2;
+      packet->length = static_cast<std::int16_t>(85 + count * 8);
+      char* title = packet->title;
       if (argument2 == 1) {
         std::strncpy(title, reinterpret_cast<const char*>(argument1), 79);
         title[79] = 0;
-        packet.open = 1;
+        packet->open = 1;
       } else {
         title[0] = 0;
-        packet.open = 0;
+        packet->open = 0;
       }
       if (!g_replayAnimationScaling) {
         g_session.storeTitle = title;
       }
-      OpenStoreEntry* entry = packet.entries;
+      OpenStoreEntry* entry = packet->entries;
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
         if (item.identity[1]) {
@@ -4040,64 +4217,67 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         }
       }
       if (count == 0) {
-        packet.open = 0;
+        std::memset(&packet->open, 0, 1);
       }
-      GetRagConnection().Send(packet.length, &packet);
+      GetRagConnection().Send(packet->length, packet);
       g_session.ClearMerchantPurchaseSavedItems();
-      return 0;
+      break;
     }
     case MM_PC_PURCHASE_ITEMLIST_FROMMC: {
       g_session.CopyItems1760To1770();
       const int count = g_session.GetNumMerchantHopeToSellItems();
       const std::uint32_t length = 12U + static_cast<std::uint32_t>(count) * 4U;
+      const std::uint16_t packetLength = static_cast<std::uint16_t>(length);
       if (length > 0x800U) {
-        return 0;
+        break;
       }
       unsigned char packet[0x800];
       *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_PC_PURCHASE_ITEMLIST_FROMMC2;
-      *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(length);
+      *reinterpret_cast<std::uint16_t*>(packet + 2) = packetLength;
       std::memcpy(packet + 4, &argument1, sizeof(argument1));
       std::memcpy(packet + 8, &argument2, sizeof(argument2));
       for (int index = 0; index < count; ++index) {
         ITEM_INFO item = g_session.GetMerchantHopeToSellItemInfoBySequence(index);
         if (item.identity[1] != 0) {
-          *reinterpret_cast<std::uint16_t*>(packet + 12 + index * 4) = static_cast<std::uint16_t>(item.quantity);
-          *reinterpret_cast<std::uint16_t*>(packet + 14 + index * 4) = static_cast<std::uint16_t>(item.identity[1]);
+          entry[0] = static_cast<std::int16_t>(item.quantity);
+          entry[1] = static_cast<std::int16_t>(item.identity[1]);
+          std::memcpy(packet + 12 + index * 4, entry, sizeof(entry));
         }
       }
       if (count != 0) {
-        GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
+        GetRagConnection().Send(static_cast<std::int16_t>(packetLength), packet);
       }
-      return 0;
+      break;
     }
     case MM_REQ_BUY_FROMMC: {
       if (this->scene != nullptr && this->scene->player != nullptr && this->scene->player->render.state == ST_DEAD) {
-        return 0;
+        break;
       }
       if (static_cast<std::uint32_t>(argument1) == g_session.m_aid || g_windowMgr.merchantItemShopWnd != nullptr) {
-        return 0;
+        break;
       }
       auto& previousTick = this->merchantShopRequestTick;
       if (timeGetTime() <= previousTick + 1000U) {
-        return 0;
+        break;
       }
       previousTick = timeGetTime();
       const PACKET_CZ_REQ_BUY_FROMMC packet{ID_CZ_REQ_BUY_FROMMC, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_BUY_FROMMC), &packet);
-      return 0;
+      break;
     }
     case MM_MOVETO_MAP: {
-      PACKET_CZ_MOVETO_MAP packet{
-        ID_CZ_MOVETO_MAP, {}, static_cast<std::uint16_t>(argument2), static_cast<std::uint16_t>(argument3)
-      };
+      PACKET_CZ_MOVETO_MAP packet;
+      packet.packetType = ID_CZ_MOVETO_MAP;
       std::strncpy(packet.mapName, reinterpret_cast<const char*>(argument1), sizeof(packet.mapName));
+      packet.x = static_cast<std::uint16_t>(argument2);
+      packet.y = static_cast<std::uint16_t>(argument3);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_MOVETO_MAP), &packet);
-      return 0;
+      break;
     }
     case MM_CHANGE_GROUPEXPOPTION: {
       const PACKET_CZ_CHANGE_GROUPEXPOPTION packet{ID_CZ_CHANGE_GROUPEXPOPTION, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CHANGE_GROUPEXPOPTION), &packet);
-      return 0;
+      break;
     }
     case MM_SEND_NUMBER_TO_NPC:
       if (this->scene->GetGameActorByAID(argument1) != nullptr) {
@@ -4106,62 +4286,72 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_INPUT_EDITDLG), &packet);
       }
-      return 0;
+      break;
     case MM_SEND_TEXT_TO_NPC:
       this->SendNpcInputText(
         argument1, reinterpret_cast<const char*>(argument2), reinterpret_cast<const char*>(argument3), argument4
       );
-      return 0;
+      break;
     case MM_SEND_GUILD_EMBLEM: {
       if (g_guildInfo.isMaster == 0 || static_cast<std::int32_t>(static_cast<std::uint32_t>(argument2) + 4) > 0x800) {
-        return 0;
+        break;
       }
       unsigned char packet[0x800];
-      const std::uint16_t header[] = {ID_CZ_REGISTER_GUILD_EMBLEM_IMG, static_cast<std::uint16_t>(argument2 + 4)};
-      std::memcpy(packet, header, sizeof(header));
+      entry[0] = ID_CZ_REGISTER_GUILD_EMBLEM_IMG;
+      const int length = static_cast<std::uint16_t>(argument2) + 4;
+      entry[1] = static_cast<std::int16_t>(length);
+      std::memcpy(packet, entry, sizeof(entry));
       std::memcpy(packet + 4, reinterpret_cast<const void*>(argument1), argument2);
-      GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
-      return 0;
+      GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
+      break;
     }
     case MM_REQ_CHANGE_MEMBERPOS: {
       if (g_guildInfo.isMaster == 0) {
-        return 0;
+        break;
       }
-      const std::int16_t length = static_cast<std::int16_t>(4U + 12U * g_guildInfo.pendingMemberPositions.size());
-      if (length > 2048) {
-        return 0;
+      entry[0] = ID_CZ_REQ_CHANGE_MEMBERPOS;
+      const int length = static_cast<int>(4U + 12U * g_guildInfo.pendingMemberPositions.size());
+      entry[1] = static_cast<std::int16_t>(length);
+      if (2048 < static_cast<std::int16_t>(length)) {
+        break;
       }
       unsigned char packet[2048];
-      const std::uint16_t header[2] = {ID_CZ_REQ_CHANGE_MEMBERPOS, static_cast<std::uint16_t>(length)};
-      std::memcpy(packet, header, sizeof(header));
-      unsigned char* output = packet + sizeof(header);
-      for (const auto& entry : g_guildInfo.pendingMemberPositions) {
-        std::memcpy(output, &entry.second, sizeof(entry.second));
-        output += sizeof(entry.second);
+      std::memcpy(packet, entry, sizeof(entry));
+      unsigned char* output = packet + sizeof(entry);
+      for (auto it = g_guildInfo.pendingMemberPositions.begin(); it != g_guildInfo.pendingMemberPositions.end(); ++it) {
+        GuildMemberManageEntry info;
+        info.accountId = it->second.accountId;
+        info.characterId = it->second.characterId;
+        info.positionId = it->second.positionId;
+        std::memcpy(output, &info, sizeof(info));
+        output += sizeof(info);
       }
       g_guildInfo.pendingMemberPositions.clear();
-      GetRagConnection().Send(length, packet);
-      return 0;
+      GetRagConnection().Send(entry[1], packet);
+      break;
     }
     case MM_REQ_CHANGE_GUILD_POSITIONINFO: {
       if (g_guildInfo.isMaster == 0) {
-        return 0;
+        break;
       }
       auto& positions = g_guildInfo.pendingPositionChanges;
-      PACKET_CZ_REG_CHANGE_GUILD_POSITIONINFO header;
-      header.packetType = ID_CZ_REG_CHANGE_GUILD_POSITIONINFO;
-      header.packetLength = static_cast<std::int16_t>(sizeof(header) + sizeof(GUILD_REG_POSITION_INFO) * positions.size());
-      if (header.packetLength > 0x800) {
-        return 0;
+      entry[0] = ID_CZ_REG_CHANGE_GUILD_POSITIONINFO;
+      const int length = static_cast<int>(sizeof(entry) + sizeof(GUILD_REG_POSITION_INFO) * positions.size());
+      entry[1] = static_cast<std::int16_t>(length);
+      if (0x800 < static_cast<std::int16_t>(length)) {
+        break;
       }
       unsigned char packet[0x800];
-      std::memcpy(packet, &header, sizeof(header));
-      unsigned char* output = packet + sizeof(header);
+      std::memcpy(packet, entry, sizeof(entry));
+      int index = 0;
       for (auto it = positions.begin(); it != positions.end(); ++it) {
         const GuildPositionEntry& position = it->second;
         GUILD_REG_POSITION_INFO info;
         info.positionId = position.positionId;
-        int right = position.canInvite != 0 ? 1 : 0;
+        int right = 0;
+        if (position.canInvite != 0) {
+          right = 1;
+        }
         if (position.canExpel != 0) {
           right |= 0x10;
         }
@@ -4173,21 +4363,21 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         info.payRate = position.tax;
         std::strncpy(info.positionName, position.name.c_str(), sizeof(info.positionName) - 1);
         info.positionName[sizeof(info.positionName) - 1] = 0;
-        std::memcpy(output, &info, sizeof(info));
-        output += sizeof(info);
+        std::memcpy(packet + sizeof(entry) + index * sizeof(info), &info, sizeof(info));
+        ++index;
       }
       positions.clear();
-      GetRagConnection().Send(header.packetLength, packet);
-      return 0;
+      GetRagConnection().Send(entry[1], packet);
+      break;
     }
     case MM_REQ_GUILD_MENUINTERFACE: {
-      const std::uint16_t packet = ID_CZ_REQ_GUILD_MENUINTERFACE;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_REQ_GUILD_MENUINTERFACE};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_GUILD_MENUINTERFACE), packet);
+      break;
     }
     case MM_REQ_DISORGANIZE_GUILD: {
       if (g_guildInfo.isMaster == 0) {
-        return 0;
+        break;
       }
       PACKET_CZ_REQ_DISORGANIZE_GUILD packet;
       packet.packetType = ID_CZ_REQ_DISORGANIZE_GUILD;
@@ -4196,94 +4386,104 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       packet.key[39] = 0;
       if (std::strcmp(name, g_guildInfo.guildName.c_str()) != 0) {
         g_windowMgr.Confirm(LookupMessage(MSI_DISORGANIZE_GUILD_FAILURE), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_DISORGANIZE_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_GUILD_MENU: {
       const PACKET_CZ_REQ_GUILD_MENU packet{ID_CZ_REQ_GUILD_MENU, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_GUILD_MENU), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_OPEN_MEMBER_INFO: {
       const PACKET_CZ_REQ_OPEN_MEMBER_INFO packet{ID_CZ_REQ_OPEN_MEMBER_INFO, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_OPEN_MEMBER_INFO), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_LEAVE_GUILD: {
-      unsigned char packet[54];
-      *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_REQ_LEAVE_GUILD;
-      *reinterpret_cast<std::uint32_t*>(packet + 2) = g_guildInfo.m_guildId;
-      *reinterpret_cast<std::uint32_t*>(packet + 6) = g_session.m_aid;
-      *reinterpret_cast<std::uint32_t*>(packet + 10) = g_session.m_gid;
-      char* text = reinterpret_cast<char*>(packet + 14);
+      PACKET_CZ_REQ_LEAVE_GUILD packet;
+      packet.packetType = ID_CZ_REQ_LEAVE_GUILD;
+      packet.guildId = g_guildInfo.m_guildId;
+      packet.accountId = g_session.m_aid;
+      packet.characterId = g_session.m_gid;
       if (g_inlineCharset) {
-        std::strcpy(text, g_serverLanguage->Prefix(false));
-        std::strncpy(text + 3, reinterpret_cast<const char*>(argument1), 36);
+        std::strcpy(packet.reason, g_serverLanguage->Prefix(false));
+        std::strncpy(packet.reason + 3, reinterpret_cast<const char*>(argument1), 36);
       } else {
-        std::strncpy(text, reinterpret_cast<const char*>(argument1), 39);
+        std::strncpy(packet.reason, reinterpret_cast<const char*>(argument1), 39);
       }
-      text[39] = 0;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_LEAVE_GUILD), packet);
-      return 0;
+      packet.reason[39] = 0;
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_LEAVE_GUILD), &packet);
+      break;
     }
     case MM_REQ_BAN_GUILD: {
       if (g_guildInfo.isMaster == 0 && g_guildInfo.canExpel == 0) {
-        return 0;
+        break;
       }
-      unsigned char packet[54];
-      const std::uint16_t packetId = ID_CZ_REQ_BAN_GUILD;
-      std::memcpy(packet, &packetId, sizeof(packetId));
-      std::memcpy(packet + 2, reinterpret_cast<const void*>(argument1), 12);
-      char* text = reinterpret_cast<char*>(packet + 14);
+      PACKET_CZ_REQ_BAN_GUILD packet;
+      packet.packetType = ID_CZ_REQ_BAN_GUILD;
+      const std::uint32_t* ids = reinterpret_cast<const std::uint32_t*>(argument1);
+      packet.guildId = ids[0];
+      packet.accountId = ids[1];
+      packet.characterId = ids[2];
       if (g_inlineCharset != 0) {
-        std::strcpy(text, g_serverLanguage->Prefix(false));
-        std::strncpy(text + 3, reinterpret_cast<const char*>(argument2), 0x24);
+        std::strcpy(packet.reason, g_serverLanguage->Prefix(false));
+        std::strncpy(packet.reason + 3, reinterpret_cast<const char*>(argument2), 0x24);
       } else {
-        std::strncpy(text, reinterpret_cast<const char*>(argument2), 0x27);
+        std::strncpy(packet.reason, reinterpret_cast<const char*>(argument2), 0x27);
       }
-      text[0x27] = 0;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packetId), packet);
-      return 0;
+      packet.reason[0x27] = 0;
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_BAN_GUILD), &packet);
+      break;
     }
     case MM_REQ_MAKE_GUILD: {
       const char* name = reinterpret_cast<const char*>(argument1);
       char text[256];
-      char edge[3];
-      edge[2] = 0;
+      char edge[2];
       std::memcpy(edge, name, 2);
-      bool invalid = std::strcmp(edge, "\xA1\xA1") == 0;
-      std::memcpy(edge, name + std::strlen(name) - 2, 2);
       if (std::strcmp(edge, "\xA1\xA1") == 0) {
-        invalid = true;
-      }
-      const std::size_t length = std::strlen(name);
-      if (invalid || std::strchr(name, ' ')) {
         std::sprintf(text, LookupMessage(MSI_GUILDNAME_CHECK));
         if (std::strstr(text, "NO MSG")) {
           std::sprintf(text, "Can NOT use space in Guild Name !!");
         }
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
-        return 0;
+        break;
+      }
+      std::memcpy(edge, name + std::strlen(name) - 2, 2);
+      if (std::strcmp(edge, "\xA1\xA1") == 0) {
+        std::sprintf(text, LookupMessage(MSI_GUILDNAME_CHECK));
+        if (std::strstr(text, "NO MSG")) {
+          std::sprintf(text, "Can NOT use space in Guild Name !!");
+        }
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
+        break;
+      }
+      if (std::strchr(name, ' ')) {
+        std::sprintf(text, LookupMessage(MSI_GUILDNAME_CHECK));
+        if (std::strstr(text, "NO MSG")) {
+          std::sprintf(text, "Can NOT use space in Guild Name !!");
+        }
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
+        break;
       }
       if (g_forbiddenWords.Contains(name) == true) {
         StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_CANNOT_REGISTER_NAME_THAT_CONTAINS_BADWORDS));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (g_serviceType == ServiceBrazil && std::strchr(name, 0x2323)) {
         g_windowMgr.Confirm(LookupMessage(MSI_BILLING_1), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
-      if (length >= 24) {
+      if (std::strlen(name) >= 24) {
         g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
       if (g_modeMgr.GetGameMode()->scene->player->hasSp == 1) {
         std::sprintf(text, LookupMessage(MSI_JOINED_IN_CLAN));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
-        return 0;
+        break;
       }
       PACKET_CZ_REQ_MAKE_GUILD packet;
       packet.packetType = ID_CZ_REQ_MAKE_GUILD;
@@ -4291,162 +4491,163 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::strncpy(packet.name, name, 23);
       packet.name[23] = 0;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_MAKE_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_JOIN_GUILD: {
       const PACKET_CZ_JOIN_GUILD packet{
         ID_CZ_JOIN_GUILD, static_cast<std::uint32_t>(argument1), static_cast<std::uint32_t>(argument2)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_JOIN_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_JOIN_GUILD: {
       CGameActor* actor = this->scene->GetGameActorByAID(argument1);
       if (actor == nullptr || actor->hasSp != 0) {
-        return 0;
+        break;
       }
-      const PACKET_CZ_REQ_JOIN_GUILD packet{
-        ID_CZ_REQ_JOIN_GUILD, static_cast<std::uint32_t>(argument1), g_session.m_aid, g_session.m_gid
-      };
+      PACKET_CZ_REQ_JOIN_GUILD packet;
+      packet.packetType = ID_CZ_REQ_JOIN_GUILD;
+      packet.targetAid = static_cast<std::uint32_t>(argument1);
+      packet.gid = g_session.m_gid;
+      packet.aid = g_session.m_aid;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_JOIN_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_JOIN_GUILD2: {
       if (g_guildInfo.m_guildId == 0 || g_guildInfo.canInvite == 0) {
-        return 0;
+        break;
       }
       const char* name = reinterpret_cast<const char*>(argument1);
-      if (std::strlen(name) >= 24) {
-        g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
-      }
       PACKET_CZ_REQ_JOIN_GUILD2 packet;
       packet.packetType = ID_CZ_REQ_JOIN_GUILD2;
+      if (std::strlen(name) >= 24) {
+        g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
+        break;
+      }
       std::strncpy(packet.name, name, sizeof(packet.name));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_JOIN_GUILD2), &packet);
-      const std::string notice = FormatOwnedString(LookupMessage(MSI_REQ_JOIN_GUILD), name);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice.c_str()), 0xFFFF00, 0, 0, 0);
-      return 0;
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_REQ_JOIN_GUILD), name).c_str()), 0xFFFF00, 0, 0, 0);
+      break;
     }
     case MM_TESTPACKET: {
       const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE, 2};
       GetRagConnection().Send(4, &packet);
-      return 0;
+      break;
     }
     case MM_REQ_GIVE_MANNER_POINT:
       if (g_serviceMode != ServerInstantEvent) {
-        int duration = argument3;
-        if (duration < 0) {
-          duration = 0;
-        } else if (duration > 30000) {
-          duration = 30000;
-        }
         const PACKET_CZ_REQ_GIVE_MANNER_POINT packet{
           ID_CZ_REQ_GIVE_MANNER_POINT, static_cast<std::uint32_t>(argument1), static_cast<std::uint8_t>(argument2),
-          static_cast<std::uint16_t>(duration)
+          static_cast<std::uint16_t>(std::min(std::max(argument3, 0), 30000))
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_GIVE_MANNER_POINT), &packet);
       }
-      return 0;
+      break;
     case MM_GUILD_NOTICE: {
       PACKET_CZ_GUILD_NOTICE packet;
       packet.packetType = ID_CZ_GUILD_NOTICE;
       packet.guildId = static_cast<std::uint32_t>(argument1);
-      if (g_inlineCharset == 0) {
-        std::strncpy(packet.subject, reinterpret_cast<const char*>(argument2), 0x3B);
-        std::strncpy(packet.notice, reinterpret_cast<const char*>(argument3), 0x77);
-      } else {
+      if (g_inlineCharset != 0) {
         std::strcpy(packet.subject, g_serverLanguage->Prefix(false));
         std::strncpy(packet.subject + 3, reinterpret_cast<const char*>(argument2), 0x38);
         std::strcpy(packet.notice, g_serverLanguage->Prefix(false));
         std::strncpy(packet.notice + 3, reinterpret_cast<const char*>(argument3), 0x74);
+      } else {
+        std::strncpy(packet.subject, reinterpret_cast<const char*>(argument2), 0x3B);
+        std::strncpy(packet.notice, reinterpret_cast<const char*>(argument3), 0x77);
       }
       packet.subject[0x3B] = 0;
       packet.notice[0x77] = 0;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_GUILD_NOTICE), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_ALLY_GUILD: {
       const PACKET_CZ_REQ_ALLY_GUILD packet{
         ID_CZ_REQ_ALLY_GUILD, static_cast<std::uint32_t>(argument1), g_session.m_aid, g_session.m_gid
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ALLY_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_ALLY_GUILD: {
       const PACKET_CZ_ALLY_GUILD packet{
         ID_CZ_ALLY_GUILD, static_cast<std::uint32_t>(argument1), static_cast<std::uint32_t>(argument2)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_ALLY_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_ITEMIDENTIFY: {
       const PACKET_CZ_REQ_ITEMIDENTIFY packet{ID_CZ_REQ_ITEMIDENTIFY, static_cast<std::uint16_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ITEMIDENTIFY), &packet);
-      return 0;
+      break;
     }
     case MM_PETEGG_SELECT_FROM_LIST: {
       const PACKET_CZ_SELECT_PETEGG packet{ID_CZ_SELECT_PETEGG, static_cast<std::uint16_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_SELECT_PETEGG), &packet);
-      return 0;
+      break;
     }
     case MM_REPAIRITEM_SELECT_FROM_LIST: {
       PACKET_CZ_REQ_ITEMREPAIR2 packet;
       packet.packetType = ID_CZ_REQ_ITEMREPAIR2;
       if (argument1 == -1) {
-        packet.item[0] = 0xFF;
-        packet.item[1] = 0xFF;
+        std::memset(packet.item, 0xFF, 2);
       } else {
         std::memcpy(packet.item, reinterpret_cast<const void*>(argument1), sizeof(packet.item));
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ITEMREPAIR2), &packet);
-      return 0;
+      break;
     }
     case MM_REFINEITEM_SELECT_FROM_LIST: {
       const PACKET_CZ_REQ_WEAPONREFINE packet{ID_CZ_REQ_WEAPONREFINE, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_WEAPONREFINE), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_ITEMCOMPOSITION_LIST: {
       this->cardItemIndex = argument1;
       const PACKET_CZ_REQ_ITEMCOMPOSITION_LIST packet{ID_CZ_REQ_ITEMCOMPOSITION_LIST, static_cast<std::uint16_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ITEMCOMPOSITION_LIST), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_ITEMCOMPOSITION: {
-      const PACKET_CZ_REQ_ITEMCOMPOSITION packet{
-        ID_CZ_REQ_ITEMCOMPOSITION, static_cast<std::uint16_t>(argument2), static_cast<std::uint16_t>(argument1)
-      };
+      PACKET_CZ_REQ_ITEMCOMPOSITION packet;
+      packet.packetType = ID_CZ_REQ_ITEMCOMPOSITION;
+      packet.equipIndex = static_cast<std::uint16_t>(argument1);
+      packet.cardIndex = static_cast<std::uint16_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ITEMCOMPOSITION), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_HOSTILE_GUILD: {
       const PACKET_CZ_REQ_HOSTILE_GUILD packet{ID_CZ_REQ_HOSTILE_GUILD, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_HOSTILE_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_DELETE_RELATED_GUILD: {
       const PACKET_CZ_REQ_DELETE_RELATED_GUILD packet{
         ID_CZ_REQ_DELETE_RELATED_GUILD, static_cast<std::uint32_t>(argument1), static_cast<std::uint32_t>(argument2)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_DELETE_RELATED_GUILD), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_DISCONNECT: {
       const std::uint16_t packet[2] = {ID_CZ_REQ_DISCONNECT, 0};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_DISCONNECT), packet);
-      return 0;
+      break;
     }
     case MM_REQ_MAKING_ITEM: {
-      PACKET_CZ_REQMAKINGITEM packet{ID_CZ_REQMAKINGITEM, 0, 0, 0};
-      if (argument1 != 0) {
+      PACKET_CZ_REQMAKINGITEM packet;
+      packet.packetType = ID_CZ_REQMAKINGITEM;
+      packet.itemId = static_cast<std::uint32_t>(argument1);
+      if (argument1 == 0) {
+        packet.material3 = 0;
+        packet.material2 = 0;
+        packet.material1 = 0;
+      } else {
         const ITEM_INFO* materials = reinterpret_cast<const ITEM_INFO*>(argument2);
         packet.material1 = static_cast<std::uint32_t>(std::atoi(materials[0].itemId.c_str()));
         packet.material2 = static_cast<std::uint32_t>(std::atoi(materials[1].itemId.c_str()));
         packet.material3 = static_cast<std::uint32_t>(std::atoi(materials[2].itemId.c_str()));
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQMAKINGITEM), &packet);
-      return 0;
+      break;
     }
     case MM_BEGIN_DRAG_FROM_METALPROCESSWND: {
       const char* itemId = reinterpret_cast<const char*>(argument1);
@@ -4454,63 +4655,78 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       this->drag.source = DRAG_METAL_PROCESS;
       this->drag.name = itemId;
       this->drag.resource = g_session.ItemDragResource(itemId, 1);
-      return 0;
+      break;
     }
     case MM_ITEMPICKUP: {
       const PACKET_CZ_ITEM_PICKUP2 packet{ID_CZ_ITEM_PICKUP2, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQUEST_ACT:
-      if (this->scene->player->isRiding != 0 && (argument1 == REQUEST_ACTION_ATTACK || argument1 == REQUEST_ACTION_ATTACK_REPEAT)) {
+      if (this->scene->player->isRiding != 0 && (argument1 == REQUEST_ACTION_ATTACK_REPEAT || argument1 == REQUEST_ACTION_ATTACK)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_ATTACK_IN_RIDING_STATE)), 0xFF, 0, 0, 0);
       } else {
-        const PACKET_CZ_REQUEST_ACT2 packet{
-          ID_CZ_REQUEST_ACT2, static_cast<std::uint32_t>(argument2), static_cast<std::uint8_t>(argument1)
-        };
+        PACKET_CZ_REQUEST_ACT2 packet;
+        packet.packetType = ID_CZ_REQUEST_ACT2;
+        packet.action = static_cast<std::uint8_t>(argument1);
+        packet.targetId = static_cast<std::uint32_t>(argument2);
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_REQUEST_MOVE:
       if (this->IsMenuWindowOpen() != true) {
         const PACKET_CZ_REQUEST_MOVE2 packet{
           ID_CZ_REQUEST_MOVE2,
           static_cast<std::uint8_t>(argument1 >> 2),
-          static_cast<std::uint8_t>(((static_cast<std::uint32_t>(argument2) >> 4) & 0x3F) |
-                                    (static_cast<std::uint32_t>(argument1) << 6)),
-          static_cast<std::uint8_t>(static_cast<std::uint32_t>(argument2) << 4)
+          static_cast<std::uint8_t>(((argument2 >> 4) & 0x3F) | (argument1 << 6)),
+          static_cast<std::uint8_t>(argument2 << 4)
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_CHANGE_DIRECTION: {
-      const PACKET_CZ_CHANGE_DIRECTION2 packet{
-        ID_CZ_CHANGE_DIRECTION2, static_cast<std::uint16_t>(argument2), static_cast<std::uint8_t>(argument1)
-      };
+      PACKET_CZ_CHANGE_DIRECTION2 packet;
+      packet.packetType = ID_CZ_CHANGE_DIRECTION2;
+      packet.direction = static_cast<std::uint8_t>(argument1);
+      packet.headDirection = static_cast<std::uint16_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
-    case MM_GUILD_MEMBER_STATUS_CHANGE: {
-      if (!g_serviceOptions.Get(TT_LOGINOUT_ON_OFF) || (argument2 != 0 && argument2 != 1)) {
-        return 0;
+    case MM_GUILD_MEMBER_STATUS_CHANGE:
+      if (g_serviceOptions.Get(TT_LOGINOUT_ON_OFF)) {
+        const char* name = reinterpret_cast<const char*>(argument1);
+        char message[128];
+        switch (argument2) {
+        case 1:
+          std::sprintf(message, LookupMessage(MSI_GUILD_MEMBER_STATUS_ONLINE), name);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 4, 0, 0);
+          break;
+        case 0:
+          std::sprintf(message, LookupMessage(MSI_GUILD_MEMBER_STATUS_OFFLINE), name);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 4, 0, 0);
+          break;
+        }
       }
-      char message[128];
-      std::sprintf(message, LookupMessage(argument2 == 0 ? MSI_GUILD_MEMBER_STATUS_OFFLINE : MSI_GUILD_MEMBER_STATUS_ONLINE), argument1);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 4, 0, 0);
-      return 0;
-    }
+      break;
     case MM_QUIT_TO_IDENTRY:
       g_charServerAccountIdPending = 0;
       g_loginStartMode = LOGIN_STATE_LOGIN;
       g_modeMgr.Switch(0, "login.rsw");
-      return 0;
+      break;
     case MM_RESET_PARAMETER: {
-      if (argument1 == 1) {
-        g_session.m_skillBundle.ResetFirstLevelChange();
+      PACKET_CZ_RESET packet;
+      packet.packetType = ID_CZ_RESET;
+      switch (argument1) {
+        case 1:
+          packet.type = 1;
+          g_session.m_skillBundle.ResetFirstLevelChange();
+          break;
+        default:
+          packet.type = 0;
+          break;
       }
-      const PACKET_CZ_RESET packet{ID_CZ_RESET, static_cast<std::uint16_t>(argument1 == 1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_CHANGE_MAPTYPE: {
       const PACKET_CZ_CHANGE_MAPTYPE packet{
@@ -4518,48 +4734,44 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         static_cast<std::uint16_t>(argument3 != 0)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_CHANGE_EFFECTSTATE: {
       const PACKET_CZ_CHANGE_EFFECTSTATE packet{ID_CZ_CHANGE_EFFECTSTATE, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_PET_RENAME: {
       PACKET_CZ_RENAME_PET packet;
       packet.packetType = ID_CZ_RENAME_PET;
       const char* text = reinterpret_cast<const char*>(argument1);
-      const std::size_t length = std::strlen(text);
-      if (length < sizeof(packet.name)) {
+      const int length = static_cast<int>(std::strlen(text));
+      if (length < 24) {
         std::memcpy(packet.name, text, length + 1);
       } else {
-        std::memcpy(packet.name, text, sizeof(packet.name) - 1);
-        packet.name[sizeof(packet.name) - 1] = 0;
+        std::memcpy(packet.name, text, 24);
+        packet.name[23] = 0;
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_PETEGG_INFO: {
       const PACKET_CZ_PETEGG_INFO packet{ID_CZ_PETEGG_INFO, static_cast<std::uint16_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_PET_ACT: {
       if (argument1 == -1 || (argument1 % 10 < 2 && g_session.m_petFriendly / 10 < 90 && !g_session.IsAdminSubMode(ADMIN_SUBMODE_COMPANION_DEBUG))) {
-        return 0;
+        break;
       }
       const PACKET_CZ_PET_ACT packet{ID_CZ_PET_ACT, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_COMMAND_PET: {
       if (argument3 == 1) {
         const int foodId = g_session.GetPetFood(g_session.petJob);
-        int quantity;
-        {
-          ITEM_INFO item = g_session.LookupClientItem(foodId, 0);
-          quantity = item.quantity;
-        }
+        const int quantity = g_session.LookupClientItem(foodId, 0).quantity;
         if (quantity > 0) {
           const PACKET_CZ_COMMAND_PET packet{ID_CZ_COMMAND_PET, static_cast<std::uint8_t>(argument1)};
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
@@ -4577,79 +4789,80 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         const PACKET_CZ_COMMAND_PET packet{ID_CZ_COMMAND_PET, static_cast<std::uint8_t>(argument1)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     }
     case MM_PETDECEIVE_SHOOT: {
       const PACKET_CZ_TRYCAPTURE_MONSTER packet{ID_CZ_TRYCAPTURE_MONSTER, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_TRYCAPTURE_MONSTER), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_GIVE_MANNER_POINT_PLUS:
       this->SendMsg(MM_REQ_GIVE_MANNER_POINT, this->menuTargetAid, MP_PLUS, argument1, 0);
       g_session.DeleteProhibitionLog(this->menuTargetAid, argument1);
-      return 0;
+      break;
     case MM_REQ_GIVE_MANNER_POINT_MINUS:
       this->SendMsg(MM_REQ_GIVE_MANNER_POINT, this->menuTargetAid, MP_MINUS, argument1, 0);
       g_session.AddProhibitionLog(this->menuTargetAid, argument1);
-      return 0;
+      break;
     case MM_ARROW_FROM_LIST: {
       const PACKET_CZ_REQ_MAKINGARROW packet{ID_CZ_REQ_MAKINGARROW, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_MAKINGARROW), &packet);
-      return 0;
+      break;
     }
     case MM_ITEM_FROM_LIST: {
       const PACKET_CZ_REQ_MAKINGITEM packet{
         ID_CZ_REQ_MAKINGITEM, static_cast<std::uint32_t>(argument1), static_cast<std::uint16_t>(argument2)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_MAKINGITEM), &packet);
-      return 0;
+      break;
     }
     case MM_SELECT_CART:
       if (argument2 != 0) {
-        const PACKET_CZ_SELECTCART packet{
-          ID_CZ_SELECTCART, static_cast<std::uint32_t>(argument2), static_cast<std::uint8_t>(argument1)
-        };
+        PACKET_CZ_SELECTCART packet;
+        packet.packetType = ID_CZ_SELECTCART;
+        packet.type = static_cast<std::uint8_t>(argument1);
+        packet.identity = static_cast<std::uint32_t>(argument2);
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_SELECTCART), &packet);
       } else {
         const PACKET_CZ_REQ_CHANGECART packet{ID_CZ_REQ_CHANGECART, static_cast<std::uint16_t>(argument1)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_CHANGECART), &packet);
       }
-      return 0;
+      break;
     case MM_ITEM_CREATE:
       if (argument1 != 0) {
         PACKET_CZ_ITEM_CREATE_EX packet;
-        packet.packetType = ID_CZ_ITEM_CREATE_EX;
         std::memset(packet.command, 0, sizeof(packet.command));
+        packet.packetType = ID_CZ_ITEM_CREATE_EX;
         StringFormat(packet.command, sizeof(packet.command), static_cast<std::size_t>(-1), "%s",
                      reinterpret_cast<const char*>(argument1));
         GetRagConnection().Send(0x66, &packet);
       }
-      return 0;
+      break;
     case MM_REMOVE_TO_AID: {
       const PACKET_CZ_REMOVE_AID_SSO packet{
         ID_CZ_REMOVE_AID_SSO, static_cast<std::uint32_t>(std::atoi(reinterpret_cast<const char*>(argument1)))
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REMOVE_AID_SSO), &packet);
-      return 0;
+      break;
     }
     case MM_SHIFT_TO_GID: {
       PACKET_CZ_SHIFT packet{ID_CZ_SHIFT, {}};
       std::strcpy(packet.name, reinterpret_cast<const char*>(argument1));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_SHIFT), &packet);
-      return 0;
+      break;
     }
     case MM_RECALL_AID: {
       const PACKET_CZ_RECALL_SSO packet{
         ID_CZ_RECALL_SSO, static_cast<std::uint32_t>(std::atoi(reinterpret_cast<const char*>(argument1)))
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_RECALL_SSO), &packet);
-      return 0;
+      break;
     }
     case MM_RECALL_GID: {
       PACKET_CZ_RECALL_GID packet{ID_CZ_RECALL_GID, {}};
       std::strcpy(packet.name, reinterpret_cast<const char*>(argument1));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_RECALL_GID), &packet);
-      return 0;
+      break;
     }
     case MM_CHECK_ID: {
       PACKET_CZ_REQ_STATUS_GM packet{ID_CZ_REQ_STATUS_GM, {}};
@@ -4658,45 +4871,46 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       char text[256];
       std::sprintf(text, "[ %s ]", packet.name);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6EFA9B, 0, 0, 0);
-      return 0;
+      break;
     }
     case MM_RC_ID: {
       PACKET_CZ_REQ_GIVE_MANNER_BYNAME packet{ID_CZ_REQ_GIVE_MANNER_BYNAME, {}};
       std::memcpy(packet.name, reinterpret_cast<const void*>(argument1), sizeof(packet.name));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_GIVE_MANNER_BYNAME), &packet);
-      return 0;
+      break;
     }
     case MM_BILLING_INFO: {
       const PACKET_CZ_REQ_REMAINTIME packet{ID_CZ_REQ_REMAINTIME};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_SELECT_SPELL: {
       const PACKET_CZ_SELECTAUTOSPELL packet{ID_CZ_SELECTAUTOSPELL, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_SKILL_SELECT_RESPONSE: {
-      const PACKET_CZ_SKILL_SELECT_RESPONSE packet{
-        ID_CZ_SKILL_SELECT_RESPONSE, static_cast<std::uint32_t>(argument2), static_cast<std::uint16_t>(argument1)
-      };
+      PACKET_CZ_SKILL_SELECT_RESPONSE packet;
+      packet.packetType = ID_CZ_SKILL_SELECT_RESPONSE;
+      packet.skillId = static_cast<std::uint16_t>(argument1);
+      packet.why = static_cast<std::uint32_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_SONG_TALK: {
       CFile file;
       const char* path = nullptr;
-      if (g_serviceType == ServiceGermany) {
-        if (argument1 == 0) {
-          path = "english\\DC_scream.txt";
-        } else if (argument1 == 1) {
-          path = "english\\BA_frostjoke.txt";
-        }
-      } else {
+      if (g_serviceType != ServiceGermany) {
         if (argument1 == 0) {
           path = "DC_scream.txt";
         } else if (argument1 == 1) {
           path = "BA_frostjoke.txt";
+        }
+      } else {
+        if (argument1 == 0) {
+          path = "english\\DC_scream.txt";
+        } else if (argument1 == 1) {
+          path = "english\\BA_frostjoke.txt";
         }
       }
       if (file.Open(path, 0, true, false)) {
@@ -4705,16 +4919,17 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         file.Read(data, size);
         data[size] = 0;
         file.Close();
-        std::string currentLine("");
+        std::string currentLine;
+        currentLine = "";
         std::vector<std::string> lines;
+        signed char line = 0;
+        unsigned int length = 0;
         int selected;
         if (argument1 == 0) {
           selected = std::rand() % 114 + 1;
         } else if (argument1 == 1) {
           selected = std::rand() % 117 + 1;
         }
-        signed char line = 0;
-        unsigned int length = 0;
         char text[0x100];
         for (int index = 0; index < size; ++index) {
           const char value = data[index];
@@ -4734,8 +4949,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           delete[] data;
         }
         char message[0x16A];
-        const char* decoded = DecodeMessageRot(text);
-        std::sprintf(message, "%s : %s", g_session.DecodePlayerName(), decoded);
+        std::sprintf(message, "%s : %s", g_session.DecodePlayerName(), DecodeMessageRot(text));
         message[0x169] = 0;
         const std::size_t messageLength = std::strlen(message);
         g_windowMgr.ClearChatInputText();
@@ -4743,9 +4957,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         const std::uint16_t header[2] = {ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE, static_cast<std::uint16_t>(messageLength + 5)};
         std::memcpy(packet, header, sizeof(header));
         std::memcpy(packet + 4, message, messageLength + 1);
-        GetRagConnection().Send(header[1], packet);
+        GetRagConnection().Send(static_cast<std::uint16_t>(messageLength + 5), packet);
       }
-      return 0;
+      break;
     }
     case MM_JOIN_FRIEND: {
       if (argument3 != 0) {
@@ -4756,196 +4970,196 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         static_cast<std::uint32_t>(argument3)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_DELETE_FRIEND: {
       const PACKET_CZ_DELETE_FRIENDS packet{
         ID_CZ_DELETE_FRIENDS, static_cast<std::uint32_t>(argument1), static_cast<std::uint32_t>(argument2)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_DELETE_FRIENDS), &packet);
-      return 0;
+      break;
     }
     case MM_COMMAND_HOMUN: {
-      const PACKET_CZ_COMMAND_MER packet{ID_CZ_COMMAND_MER, static_cast<std::uint8_t>(argument1)};
+      const PACKET_CZ_COMMAND_MER packet{ID_CZ_COMMAND_MER, 0, static_cast<std::uint8_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_MER_RENAME: {
       PACKET_CZ_RENAME_MER packet;
       packet.packetType = ID_CZ_RENAME_MER;
       const char* text = reinterpret_cast<const char*>(argument1);
-      const std::size_t length = std::strlen(text);
-      if (length < sizeof(packet.name)) {
+      const int length = static_cast<int>(std::strlen(text));
+      if (length < 24) {
         std::memcpy(packet.name, text, length + 1);
       } else {
-        std::memcpy(packet.name, text, sizeof(packet.name) - 1);
-        packet.name[sizeof(packet.name) - 1] = 0;
+        std::memcpy(packet.name, text, 24);
+        packet.name[23] = 0;
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_COMMAND_MER: {
       const PACKET_CZ_MER_COMMAND packet{ID_CZ_MER_COMMAND, static_cast<std::uint8_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_GET_MAIL_LIST: {
       const PACKET_CZ_MAIL_GET_LIST packet{ID_CZ_MAIL_GET_LIST};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_SEND_MAIL: {
       const auto& request = *reinterpret_cast<const RodexSendMailRequest*>(argument1);
-      if (g_forbiddenWords.Contains(request.title.c_str()) == true || g_forbiddenWords.Contains(request.body.c_str()) == true) {
+      if (g_forbiddenWords.Contains(request.title.c_str()) == true) {
         g_windowMgr.Confirm(LookupMessage(MSI_ERROR_INCLUDE_VALGARISM), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
-        return 0;
+        break;
+      }
+      if (g_forbiddenWords.Contains(request.body.c_str()) == true) {
+        g_windowMgr.Confirm(LookupMessage(MSI_ERROR_INCLUDE_VALGARISM), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
+        break;
       }
       g_session.RestoreSelectionItems();
       g_session.ClearItemQuantities();
-      unsigned char header[0x44];
-      *reinterpret_cast<std::uint16_t*>(header) = ID_CZ_REQ_SEND_RODEX2;
-      std::memcpy(header + 0x40, &request.recipientId, sizeof(request.recipientId));
-      const std::int64_t zeny = request.zeny;
-      std::memcpy(header + 0x34, &zeny, sizeof(zeny));
-      strcpy_s(reinterpret_cast<char*>(header + 4), 24, request.recipient.c_str());
-      strcpy_s(reinterpret_cast<char*>(header + 0x1C), 24, g_session.DecodePlayerName());
-      const std::int16_t titleLength = static_cast<std::int16_t>(request.title.size() + 1);
-      const std::int16_t bodyLength = static_cast<std::int16_t>(request.body.size() + 1);
-      std::memcpy(header + 0x3C, &titleLength, sizeof(titleLength));
-      std::memcpy(header + 0x3E, &bodyLength, sizeof(bodyLength));
-      std::vector<unsigned char> packet;
-      packet.insert(packet.end(), header, header + sizeof(header));
-      packet.insert(packet.end(), request.title.c_str(), request.title.c_str() + titleLength);
-      packet.insert(packet.end(), request.body.c_str(), request.body.c_str() + bodyLength);
-      const std::int16_t length = static_cast<std::int16_t>(packet.size());
-      std::memcpy(packet.data() + 2, &length, sizeof(length));
-      GetRagConnection().Send(length, packet.data());
+      PACKET_CZ_REQ_SEND_RODEX2 header;
+      header.packetType = ID_CZ_REQ_SEND_RODEX2;
+      header.receiverId = request.recipientId;
+      header.zeny = request.zeny;
+      strcpy_s(header.receiverName, 24, request.recipient.c_str());
+      strcpy_s(header.senderName, 24, g_session.DecodePlayerName());
+      header.titleLength = static_cast<std::int16_t>(request.title.size() + 1);
+      header.bodyLength = static_cast<std::int16_t>(request.body.size() + 1);
+      std::vector<char> packet;
+      packet.insert(packet.end(), reinterpret_cast<char*>(&header), reinterpret_cast<char*>(&header + 1));
+      packet.insert(packet.end(), request.title.c_str(), request.title.c_str() + header.titleLength);
+      packet.insert(packet.end(), request.body.c_str(), request.body.c_str() + header.bodyLength);
+      PACKET_CZ_REQ_SEND_RODEX2* sent = reinterpret_cast<PACKET_CZ_REQ_SEND_RODEX2*>(packet.data());
+      sent->packetLength = static_cast<std::int16_t>(packet.size());
+      GetRagConnection().Send(sent->packetLength, packet.data());
       g_windowMgr.CloseWindow(WID_RODEXCOMPOSEWND);
-      return 0;
+      break;
     }
     case MM_CANCEL_WRITE_RODEX: {
       const PACKET_CZ_REQ_CANCEL_WRITE_RODEX packet{ID_CZ_REQ_CANCEL_WRITE_RODEX};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       g_session.RestoreSelectionItems();
       g_session.ClearItemQuantities();
-      return 0;
+      break;
     }
     case MM_RESET_MAIL_ITEM: {
       const PACKET_CZ_MAIL_RESET_ITEM packet{ID_CZ_MAIL_RESET_ITEM, static_cast<std::uint16_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_OPEN_MAIL: {
       const PACKET_CZ_REQ_READ_RODEX packet{
         ID_CZ_REQ_READ_RODEX, static_cast<std::uint8_t>(argument2), static_cast<std::int64_t>(argument1)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_ADD_MAIL_ITEM: {
       if (g_modeMgr.GetGameMode()->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       const PACKET_CZ_REQ_ADD_ITEM_RODEX packet{
         ID_CZ_REQ_ADD_ITEM_RODEX, static_cast<std::uint16_t>(argument1), static_cast<std::uint16_t>(argument2)
       };
       g_session.m_requestedCommandValue = static_cast<std::int16_t>(argument2);
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REMOVE_RODEX_ITEM: {
       if (g_modeMgr.GetGameMode()->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       const PACKET_CZ_REQ_REMOVE_RODEX_ITEM packet{ID_CZ_REQ_REMOVE_RODEX_ITEM, static_cast<std::uint16_t>(argument1), static_cast<std::uint16_t>(argument2)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_RETURN_MAIL: {
-      PACKET_CZ_REQ_MAIL_RETURN packet{ID_CZ_REQ_MAIL_RETURN, static_cast<std::uint32_t>(argument1), {}};
+      PACKET_CZ_REQ_MAIL_RETURN packet;
+      packet.packetType = ID_CZ_REQ_MAIL_RETURN;
+      packet.mailId = static_cast<std::uint32_t>(argument1);
       std::memcpy(packet.receiveName, reinterpret_cast<const void*>(argument2), sizeof(packet.receiveName));
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_DELETE_MAIL: {
       const PACKET_CZ_REQ_DELETE_RODEX packet{
         ID_CZ_REQ_DELETE_RODEX, static_cast<std::uint8_t>(argument2), static_cast<std::int64_t>(argument1)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_GET_MAIL_ITEM: {
       const PACKET_CZ_MAIL_GET_ITEM packet{ID_CZ_MAIL_GET_ITEM, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_HUNTING: {
       const PACKET_CZ_HUNTINGLIST packet{ID_CZ_HUNTINGLIST};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_BUY_CASH_POINT: {
       if (g_session.GetNumPurchaseItems() == 0 || this->isPlayerDead != 0) {
         g_session.ClearTradeItems();
-        return 0;
+        break;
       }
       const int count = g_session.GetNumPurchaseItems();
       const std::uint32_t length = static_cast<std::uint32_t>(count) * 6U + 10U;
       if (length > 0x800) {
-        return 0;
+        break;
       }
       unsigned char packet[0x800];
       const std::uint16_t packetId = ID_CZ_PC_BUY_CASH_POINT_ITEM;
       const std::uint16_t packetLength = static_cast<std::uint16_t>(length);
-      const std::uint16_t itemCount = static_cast<std::uint16_t>(count);
+      const int itemCount = static_cast<std::uint16_t>(count);
       std::memcpy(packet, &packetId, sizeof(packetId));
       std::memcpy(packet + 2, &packetLength, sizeof(packetLength));
       std::memcpy(packet + 4, &argument1, sizeof(argument1));
-      std::memcpy(packet + 8, &itemCount, sizeof(itemCount));
+      std::memcpy(packet + 8, &itemCount, 2);
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(index);
-        const std::uint16_t quantity = static_cast<std::uint16_t>(item.quantity);
-        const int itemId = std::atoi(item.itemId.c_str());
-        std::memcpy(packet + 10 + index * 6, &quantity, sizeof(quantity));
-        std::memcpy(packet + 12 + index * 6, &itemId, sizeof(itemId));
+        PACKET_CZ_PC_BUY_CASH_POINT_ITEM_sub entry;
+        entry.count = static_cast<std::uint16_t>(item.quantity);
+        entry.itemId = std::atoi(item.itemId.c_str());
+        std::memcpy(packet + 10 + index * sizeof(entry), &entry, sizeof(entry));
       }
       if (count != 0 && this->isPlayerDead == 0) {
         GetRagConnection().Send(static_cast<std::int16_t>(packetLength), packet);
       }
       g_session.ClearTradeItems();
-      return 0;
+      break;
     }
     case MM_REBIRTH: {
       const PACKET_CZ_STANDING_RESURRECTION packet{ID_CZ_STANDING_RESURRECTION};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_SHORTCUT_KEY_CHANGE: {
-      std::uint16_t packet[7];
-      packet[0] = ID_CZ_SHORTCUT_KEY_CHANGE_V2;
-      packet[1] = 0;
-      const NormalItemSlot* slot = nullptr;
+      PACKET_CZ_SHORTCUT_KEY_CHANGE_V2 packet;
+      packet.packetType = ID_CZ_SHORTCUT_KEY_CHANGE_V2;
+      packet.bank = 0;
       if (argument1 >= 36) {
-        if (static_cast<unsigned>(argument1 - 36) <= 1) {
-          slot = &g_session.SkillHotkey(argument1 - 36);
+        const int index = argument1 - 36;
+        if (static_cast<unsigned>(index) <= 1) {
+          packet.slot = g_session.SkillHotkey(index);
         }
       } else if (argument2 == 0) {
-        slot = &g_session.m_shortcutSlots[argument1];
+        packet.slot = g_session.m_shortcutSlots[argument1];
       } else if (argument2 == 1) {
-        slot = &g_session.m_secondaryShortcutSlots[argument1];
-        packet[1] = 1;
+        packet.slot = g_session.m_secondaryShortcutSlots[argument1];
+        packet.bank = 1;
       }
-      if (slot) {
-        std::memcpy(packet + 3, slot, 7);
-      }
-      packet[2] = static_cast<std::uint16_t>(argument1);
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet[0]), packet);
-      return 0;
+      packet.index = static_cast<std::uint16_t>(argument1);
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      break;
     }
     case MM_OPEN_EQUIPEDITEM_CHANGE: {
       const PACKET_CZ_CONFIG packet{ID_CZ_CONFIG, 0, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_GROUPINFO_CHANGE_V2: {
       const PACKET_CZ_GROUPINFO_CHANGE_V2 packet{
@@ -4953,13 +5167,13 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         static_cast<std::uint8_t>(argument3)
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_GROUP_CHANGE_MASTER: {
       g_adventurerAgencyMgr->RequestStop();
       const PACKET_CZ_CHANGE_GROUP_MASTER packet{ID_CZ_CHANGE_GROUP_MASTER, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_OPEN_BUYING_STORE: {
       const int count = g_session.GetNumMerchantPurchaseSavedItems();
@@ -4972,58 +5186,59 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         std::memcpy(packet + 4, &argument3, 4);
         packet[8] = 1;
       } else {
-        std::memset(packet + 4, 0, 6);
+        packet[8] = 0;
+        packet[9] = 0;
+        std::memset(packet + 4, 0, 4);
       }
       if (g_replayAnimationScaling == 0) {
         g_session.storeTitle = reinterpret_cast<const char*>(packet + 9);
       }
-      unsigned char* output = packet + 0x59;
+      BuyingStoreEntry* entry = reinterpret_cast<BuyingStoreEntry*>(packet + 0x59);
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
         if (item.identity[1] > 0) {
-          const int id = std::atoi(item.itemId.c_str());
-          const std::uint16_t quantity = static_cast<std::uint16_t>(item.quantity);
-          std::memcpy(output, &id, 4);
-          std::memcpy(output + 4, &quantity, 2);
-          std::memcpy(output + 6, &item.prices[1], 4);
-          output += 10;
+          entry->itemId = std::atoi(item.itemId.c_str());
+          entry->count = static_cast<std::uint16_t>(item.quantity);
+          entry->price = item.prices[1];
+          entry->count = static_cast<std::uint16_t>(item.quantity);
+          ++entry;
         }
       }
       if (count == 0) {
-        packet[8] = 0;
+        std::memset(packet + 8, 0, 1);
       }
-      GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
-      return 0;
+      GetRagConnection().Send(*reinterpret_cast<const std::int16_t*>(packet + 2), packet);
+      break;
     }
     case MM_REQ_CLOSE_BUYING_STORE: {
-      const std::uint16_t packet = ID_CZ_REQ_CLOSE_BUYING_STORE;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_REQ_CLOSE_BUYING_STORE};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_CLOSE_BUYING_STORE), packet);
+      break;
     }
     case MM_REQ_CLICK_TO_BUYING_STORE: {
       if ((this->scene != nullptr && this->scene->player != nullptr && this->scene->player->render.state == ST_DEAD) ||
           static_cast<std::uint32_t>(argument1) == g_session.m_aid || g_windowMgr.buyingShopItemsWnd != nullptr) {
-        return 0;
+        break;
       }
       std::uint32_t& lastRequest = this->merchantShopRequestTick;
       if (timeGetTime() <= lastRequest + 1000U) {
-        return 0;
+        break;
       }
       lastRequest = timeGetTime();
       const PACKET_CZ_REQ_CLICK_TO_BUYING_STORE packet{ID_CZ_REQ_CLICK_TO_BUYING_STORE, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_CLICK_TO_BUYING_STORE), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_TRADE_BUYING_STORE: {
       g_session.CopyItems1760To1770();
       const int count = g_session.GetNumMerchantHopeToSellItems();
       const std::uint32_t size = 12U + static_cast<std::uint32_t>(count) * 8U;
+      const std::uint16_t length = static_cast<std::uint16_t>(size);
       if (size > 0x800) {
-        return 0;
+        break;
       }
       unsigned char packet[0x800];
       const std::uint16_t packetId = ID_CZ_REQ_TRADE_BUYING_STORE;
-      const std::uint16_t length = static_cast<std::uint16_t>(size);
       std::memcpy(packet, &packetId, 2);
       std::memcpy(packet + 2, &length, 2);
       std::memcpy(packet + 4, &argument1, 4);
@@ -5031,49 +5246,54 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantHopeToSellItemInfoBySequence(index);
         if (item.identity[1] != 0) {
-          const std::uint16_t itemIndex = static_cast<std::uint16_t>(item.identity[1]);
-          const int itemId = std::atoi(item.itemId.c_str());
-          const std::uint16_t quantity = static_cast<std::uint16_t>(item.quantity);
-          std::memcpy(packet + 12 + index * 8, &itemIndex, 2);
-          std::memcpy(packet + 14 + index * 8, &itemId, 4);
-          std::memcpy(packet + 18 + index * 8, &quantity, 2);
+          PACKET_CZ_REQ_TRADE_BUYING_STORE_sub entry;
+          entry.index = static_cast<std::uint16_t>(item.identity[1]);
+          entry.itemId = std::atoi(item.itemId.c_str());
+          entry.count = static_cast<std::uint16_t>(item.quantity);
+          std::memcpy(packet + 12 + index * sizeof(entry), &entry, sizeof(entry));
         }
       }
       if (count == 0) {
-        return 0;
+        break;
       }
       GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
-      return 0;
+      break;
     }
     case MM_START_REPLAY_RECORDING: {
       Replay::Instance().ResetFile();
       SYSTEMTIME time;
       GetLocalTime(&time);
-      const std::uint32_t key0 = time.wYear | (static_cast<std::uint32_t>(static_cast<std::uint8_t>(time.wMonth)) << 16) |
-                                 (static_cast<std::uint32_t>(static_cast<std::uint8_t>(time.wDay)) << 24);
-      const std::uint32_t key1 = (static_cast<std::uint32_t>(static_cast<std::uint8_t>(time.wHour)) << 8) |
-                                 (static_cast<std::uint32_t>(static_cast<std::uint8_t>(time.wMinute)) << 16) |
-                                 (static_cast<std::uint32_t>(static_cast<std::uint8_t>(time.wSecond)) << 24);
+      std::uint32_t key0;
+      std::uint32_t key1;
+      *reinterpret_cast<std::uint16_t*>(&key0) = time.wYear;
+      reinterpret_cast<std::uint8_t*>(&key0)[2] = static_cast<std::uint8_t>(time.wMonth);
+      reinterpret_cast<std::uint8_t*>(&key0)[3] = static_cast<std::uint8_t>(time.wDay);
+      reinterpret_cast<std::uint8_t*>(&key1)[1] = static_cast<std::uint8_t>(time.wHour);
+      reinterpret_cast<std::uint8_t*>(&key1)[2] = static_cast<std::uint8_t>(time.wMinute);
+      reinterpret_cast<std::uint8_t*>(&key1)[3] = static_cast<std::uint8_t>(time.wSecond);
+      reinterpret_cast<std::uint8_t*>(&key1)[0] = 0;
       int column;
       int row;
-      this->WorldCell(this->scene->player->placement.position.x, this->scene->player->placement.position.z, column, row);
+      const float z = this->scene->player->placement.position.z;
+      const float x = this->scene->player->placement.position.x;
+      this->WorldCell(x, z, column, row);
       g_windowMgr.InitializeWindowPolicy();
       char characterName[64]{};
       std::sprintf(characterName, "%s", g_session.DecodePlayerName());
-      Replay::Instance().SetHeaderInfo(key0, key1, characterName, g_session.m_navigationPlayerMap, g_session.m_aid,
+      Replay::Instance().SetHeaderInfo(key0, key1, characterName, g_session.m_navigationPlayerMap, g_session.mapPropertyId,
                                      column, row, g_session.m_playerDir, g_serviceType, g_serviceMode, g_session.GetCurrentSex());
       ReplayFileList::Instance().SetReplay(&Replay::Instance());
-      int windowIds[0x100];
+      int windowIds[400];
       const int windowCount = g_windowMgr.GetRenderedWindowIds(windowIds);
       const int result = ReplayFileList::Instance().Open(REPLAY_FILE_WRITE, windowCount, reinterpret_cast<int>(windowIds));
       if (result == REPLAY_OPEN_SUCCESS) {
         Replay::Instance().SetState(REPLAY_STATE_IDLE);
-        return 0;
+        break;
       }
       if (result == REPLAY_OPEN_FILE_EXISTS) {
         Replay::Instance().SetState(REPLAY_STATE_IDLE);
         g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_THESAMEFILEEXISTS), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
       char message[50]{};
       std::sprintf(message, LookupMessage(MSI_REPLAY_RECORDSTART));
@@ -5104,7 +5324,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       Replay::Instance().WriteFinalSection();
       Replay::Instance().RecordCachedPackets();
       Replay::Instance().RestartClock();
-      return 0;
+      break;
     }
     case MM_STOP_REPLAY_RECORDING: {
       if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
@@ -5121,56 +5341,53 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       text += LookupMessage(MSI_REPLAY_RECORDEND);
       std::sprintf(notice, "%s", text.c_str());
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice), 0x62B0FF, 0, 0, 0);
-      return 0;
+      break;
     }
     case MM_PAUSE_REPLAY:
       this->UpdateReplayPause(true);
       Replay::Instance().SetState(REPLAY_STATE_PLAYING);
-      return 0;
+      break;
     case MM_RESUME_REPLAY:
       this->UpdateReplayPause(false);
       Replay::Instance().SetState(REPLAY_STATE_PLAYBACK_PAUSED);
-      return 0;
+      break;
     case MM_RESTART_REPLAY:
       g_loginStartMode = LOGIN_STATE_OPEN_REPLAY;
       Replay::Instance().SetState(REPLAY_STATE_PLAYBACK_PAUSED);
       g_modeMgr.Switch(0, "login.rsw");
-      return 0;
+      break;
     case MM_INCREASE_REPLAY_SPEED:
       Replay::Instance().IncreaseSpeed();
       g_modeMgr.GetGameMode()->UpdateReplayActionSpeeds();
-      return 0;
+      break;
     case MM_DECREASE_REPLAY_SPEED:
       Replay::Instance().DecreaseSpeed();
       g_modeMgr.GetGameMode()->UpdateReplayActionSpeeds();
-      return 0;
+      break;
     case MM_EXIT_REPLAY:
       g_loginStartMode = LOGIN_STATE_REPLAY_SERVER_LIST;
-      Replay::Instance().SetState(REPLAY_STATE_PLAYBACK_PAUSED);
+      Replay::Instance().SetState(REPLAY_STATE_IDLE);
       g_modeMgr.Switch(0, "login.rsw");
-      return 0;
+      break;
     case MM_TRYCOLLECTION: {
       const PACKET_CZ_TRYCOLLECTION packet{ID_CZ_TRYCOLLECTION, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_TRYCOLLECTION), &packet);
-      return 0;
+      break;
     }
     case MM_CHAT_CLAN: {
       if (std::strlen(g_windowMgr.ChatInputText()) == 0 || !g_clanInfo->m_hasClan || g_session.IsBerserkActive() == 1) {
-        return 0;
+        break;
       }
       char text[0x16A];
       strcpy_s(text, sizeof(text), g_windowMgr.ChatInputText());
       if (g_forbiddenWords.Contains(text)) {
-        {
-          std::string replacement("");
-          g_forbiddenWords.Mask(text, &replacement);
-        }
+        g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
         g_windowMgr.chatInputText.assign(text, std::strlen(text));
       }
       if (this->lastChat == text) {
         ++this->sameChatRepeatCount;
         if (this->ShowRestrictedNotice(this->sameChatRepeatCount)) {
-          return 0;
+          break;
         }
       } else {
         this->sameChatRepeatCount = 0;
@@ -5184,16 +5401,15 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const std::size_t textLength = std::strlen(formatted);
       g_windowMgr.ClearChatInputText();
       if (textLength > 0xDC) {
-        return 0;
+        break;
       }
+      const std::uint16_t header[2] = {ID_CZ_CLAN_CHAT, static_cast<std::uint16_t>(textLength + 5)};
       unsigned char packet[0x400];
       std::memset(packet + 4, 0, 0x3FC);
-      const std::uint16_t length = static_cast<std::uint16_t>(textLength + 5);
-      *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_CLAN_CHAT;
-      *reinterpret_cast<std::uint16_t*>(packet + 2) = length;
+      std::memcpy(packet, header, sizeof(header));
       std::memcpy(packet + 4, formatted, textLength + 1);
-      GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
-      return 0;
+      GetRagConnection().Send(static_cast<std::int16_t>(textLength + 5), packet);
+      break;
     }
     case MM_OPEN_WRITE_RODEX: {
       PACKET_CZ_REQ_OPEN_WRITE_RODEX packet{ID_CZ_REQ_OPEN_WRITE_RODEX, {}};
@@ -5201,162 +5417,177 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         const std::string text(reinterpret_cast<const char*>(argument1));
         if (text.size() >= 24) {
           g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
-          return 0;
+          break;
         }
-        std::memcpy(packet.receiveName, text.c_str(), 24);
+        memcpy_s(packet.receiveName, sizeof(packet.receiveName), text.c_str(), 24);
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_OFFLINE_STORE_CREATE: {
-      unsigned char packet[0x800] = {};
+      char buffer[0x800] = {};
       const int count = g_session.GetNumMerchantPurchaseSavedItems();
-      const std::uint16_t header[] = {ID_CZ_REQ_CREATE_ASSISTANT_VENDING, static_cast<std::uint16_t>(0x58 + count * 8)};
-      std::memcpy(packet, header, sizeof(header));
-      std::strncpy(reinterpret_cast<char*>(packet + 4), reinterpret_cast<const char*>(argument1), 0x4F);
-      packet[0x53] = 0;
+      AssistantVendingPacket* packet = reinterpret_cast<AssistantVendingPacket*>(buffer);
+      packet->packetId = ID_CZ_REQ_CREATE_ASSISTANT_VENDING;
+      packet->length = static_cast<std::int16_t>(0x58 + count * 8);
+      std::strncpy(packet->title, reinterpret_cast<const char*>(argument1), 79);
+      packet->title[79] = 0;
       if (g_windowMgr.merchantShopMakeWnd != nullptr) {
         const auto* shop = g_windowMgr.merchantShopMakeWnd;
-        std::memcpy(packet + 0x54, &shop->selectedRow, 2);
-        std::memcpy(packet + 0x56, &shop->selectedColumn, 2);
+        packet->row = shop->selectedRow;
+        packet->column = shop->selectedColumn;
       }
-      unsigned char* output = packet + 0x58;
+      OpenStoreEntry* entry = packet->entries;
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-        if (item.identity[1] != 0) {
-          const std::uint16_t id = static_cast<std::uint16_t>(item.identity[1]);
-          const std::uint16_t quantity = static_cast<std::uint16_t>(item.quantity);
-          std::memcpy(output, &id, 2);
-          std::memcpy(output + 2, &quantity, 2);
-          std::memcpy(output + 4, &item.prices[1], 4);
-          output += 8;
+        if (item.identity[1] == 0) {
+          continue;
         }
+        entry->index = static_cast<std::uint16_t>(item.identity[1]);
+        entry->amount = static_cast<std::uint16_t>(item.quantity);
+        entry->price = item.prices[1];
+        ++entry;
       }
-      GetRagConnection().Send(static_cast<std::int16_t>(header[1]), packet);
-      return 0;
+      GetRagConnection().Send(packet->length, packet);
+      break;
     }
     case MM_CANCEL_VENDING_MAKE: {
-      const std::uint16_t packet = ID_CZ_CANCEL_UI_ASSISTANT_VENDING;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_CANCEL_UI_ASSISTANT_VENDING};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CANCEL_UI_ASSISTANT_VENDING), packet);
+      break;
     }
     case MM_OPEN_BUYING_STORE_EXTENDED: {
-      unsigned char packet[0x800]{};
+      char buffer[0x800]{};
       const int count = g_session.GetNumMerchantPurchaseSavedItems();
-      const std::uint16_t packetId = ID_CZ_REQ_CREATE_ASSISTANT_BUYING;
-      const std::uint16_t length = static_cast<std::uint16_t>(96 + count * 10);
-      std::memcpy(packet, &packetId, sizeof(packetId));
-      std::memcpy(packet + 2, &length, sizeof(length));
-      std::memcpy(packet + 4, &argument2, sizeof(argument2));
-      std::strncpy(reinterpret_cast<char*>(packet + 12), reinterpret_cast<const char*>(argument1), 79);
-      packet[91] = 0;
+      AssistantBuyingPacket* packet = reinterpret_cast<AssistantBuyingPacket*>(buffer);
+      packet->packetId = ID_CZ_REQ_CREATE_ASSISTANT_BUYING;
+      packet->length = static_cast<std::int16_t>(96 + count * 10);
+      packet->limitZeny = argument2;
+      packet->reserved = 0;
+      std::strncpy(packet->title, reinterpret_cast<const char*>(argument1), 79);
+      packet->title[79] = 0;
       if (g_windowMgr.buyingShopMakeWnd) {
         const auto* window = g_windowMgr.buyingShopMakeWnd;
-        std::memcpy(packet + 92, &window->selectedRow, sizeof(window->selectedRow));
-        std::memcpy(packet + 94, &window->selectedColumn, sizeof(window->selectedColumn));
+        packet->row = window->selectedRow;
+        packet->column = window->selectedColumn;
       }
       if (!g_replayAnimationScaling) {
-        g_session.storeTitle = reinterpret_cast<const char*>(packet + 12);
+        g_session.storeTitle = packet->title;
       }
-      unsigned char* output = packet + 96;
+      BuyingStoreEntry* entry = packet->entries;
       for (int index = 0; index < count; ++index) {
         ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-        if (item.identity[1] > 0) {
-          const int itemId = std::atoi(item.itemId.c_str());
-          const std::uint16_t quantity = static_cast<std::uint16_t>(item.quantity);
-          std::memcpy(output, &itemId, sizeof(itemId));
-          std::memcpy(output + 4, &quantity, sizeof(quantity));
-          std::memcpy(output + 6, &item.prices[1], sizeof(item.prices[1]));
-          output += 10;
+        if (item.identity[1] <= 0) {
+          continue;
         }
+        entry->itemId = std::atoi(item.itemId.c_str());
+        entry->count = static_cast<std::uint16_t>(item.quantity);
+        entry->price = item.prices[1];
+        ++entry;
       }
-      GetRagConnection().Send(static_cast<std::int16_t>(length), packet);
-      return 0;
+      GetRagConnection().Send(packet->length, packet);
+      break;
     }
     case MM_CANCEL_BUYING_STORE_MAKE: {
-      const std::uint16_t packet = ID_CZ_CANCEL_UI_ASSISTANT_BUYING;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
-      return 0;
+      const std::uint16_t packet[1] = {ID_CZ_CANCEL_UI_ASSISTANT_BUYING};
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CANCEL_UI_ASSISTANT_BUYING), packet);
+      break;
     }
     case MM_CLOSE_OFFLINE_STORE: {
       const PACKET_CZ_REQ_DESTROY_STORE_ASSISTANT packet{ID_CZ_REQ_DESTROY_STORE_ASSISTANT, static_cast<std::uint32_t>(argument1)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_DESTROY_STORE_ASSISTANT), &packet);
-      return 0;
+      break;
     }
     case MM_WEAR_SWAP_EQUIP: {
       if (this->IsMenuWindowOpen() == true) {
-        return 0;
+        break;
       }
       if (g_windowMgr.LookupWindow(WID_EXCHANGEUI) != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAL)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->isPlayerDead != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAD)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
-      if (g_windowMgr.merchantItemMyShopWnd != nullptr || g_windowMgr.merchantItemPurchaseWnd != nullptr || g_windowMgr.merchantShopMakeWnd != nullptr) {
+      if (g_windowMgr.merchantItemMyShopWnd != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
+      }
+      if (g_windowMgr.merchantItemPurchaseWnd != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
+        break;
+      }
+      if (g_windowMgr.merchantShopMakeWnd != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
+        break;
       }
       if (g_modeMgr.GetGameMode()->scene->player->actorWindows[3] != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_CASTING)), 0xFF, 0, 0, 0);
-        return 0;
-      }
-      if (g_windowMgr.sayDialogWnd != nullptr || g_windowMgr.choose3Wnd != nullptr) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_USE_NPC)), 0xFF, 0, 0, 0);
-        return 0;
-      }
-      ITEM_INFO item = g_session.FindItemByIdentity(static_cast<std::uint32_t>(argument1), argument2);
-      if (!item.identified || item.damaged != 0) {
-        return 0;
-      }
-      const bool special = item.identity[1] > 0 &&
-          (item.identity[0] == 10 || item.identity[0] == 16 || item.identity[0] == 17 || item.identity[0] == 19);
-      if (special) {
-        if (static_cast<std::uint32_t>(argument1) == g_session.swapArrowIndex) {
-          return 0;
-        }
       } else {
-        const EquipSlots slots = g_session.GetEquipSlots(argument2);
-        const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
-        for (int index = 0; index < 3; ++index) {
-          ITEM_INFO equipped;
-          if (g_session.IsCostumeLocation(argument2)) {
-            equipped = g_session.GetSwapEquippedItem(order[index]);
-          } else {
-            equipped = g_session.GetSwapCostumeItem(order[index]);
+        if (g_windowMgr.sayDialogWnd != nullptr || g_windowMgr.choose3Wnd != nullptr) {
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_USE_NPC)), 0xFF, 0, 0, 0);
+          break;
+        }
+        ITEM_INFO item = g_session.FindItemByIdentity(static_cast<std::uint32_t>(argument1), argument2);
+        if (!item.identified || item.damaged != 0) {
+          break;
+        }
+        const bool special = item.identity[1] > 0 &&
+            (item.identity[0] == 10 || item.identity[0] == 16 || item.identity[0] == 17 || item.identity[0] == 19);
+        if (special) {
+          if (static_cast<std::uint32_t>(argument1) == g_session.swapArrowIndex) {
+            break;
           }
-          if (static_cast<std::uint32_t>(argument1) == equipped.identity[1]) {
-            return 0;
+        } else {
+          const EquipSlots slots = g_session.GetEquipSlots(argument2);
+          const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
+          for (int index = 0; index < 3; ++index) {
+            ITEM_INFO equipped;
+            if (g_session.IsCostumeLocation(argument2)) {
+              equipped = g_session.GetSwapEquippedItem(order[index]);
+            } else {
+              equipped = g_session.GetSwapCostumeItem(order[index]);
+            }
+            if (static_cast<std::uint32_t>(argument1) == equipped.identity[1]) {
+              return 0;
+            }
           }
         }
+        this->waitingWearEquipAck = timeGetTime();
+        const PACKET_CZ_REQ_ADD_SWAP_EQUIPITEM packet{ID_CZ_REQ_ADD_SWAP_EQUIPITEM, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      this->waitingWearEquipAck = timeGetTime();
-      const PACKET_CZ_REQ_ADD_SWAP_EQUIPITEM packet{ID_CZ_REQ_ADD_SWAP_EQUIPITEM, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_TAKE_OFF_SWAP_EQUIP: {
       if (g_windowMgr.LookupWindow(WID_EXCHANGEUI) != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAL)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (this->isPlayerDead != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_DEAD)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
-      if (g_windowMgr.merchantItemMyShopWnd != nullptr || g_windowMgr.merchantItemPurchaseWnd != nullptr || g_windowMgr.merchantShopMakeWnd != nullptr) {
+      if (g_windowMgr.merchantItemMyShopWnd != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
+      }
+      if (g_windowMgr.merchantItemPurchaseWnd != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
+        break;
+      }
+      if (g_windowMgr.merchantShopMakeWnd != nullptr) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_MERCHANTSHOP)), 0xFF, 0, 0, 0);
+        break;
       }
       if (g_modeMgr.GetGameMode()->scene->player->actorWindows[3] != 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_CASTING)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       if (g_windowMgr.sayDialogWnd != nullptr || g_windowMgr.choose3Wnd != nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SWAP_EQUIPITEM_FAIL_USE_NPC)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       ITEM_INFO item(0);
       if (argument2) {
@@ -5368,106 +5599,101 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         const PACKET_CZ_REQ_REMOVE_SWQP_EQUIPITEM packet{ID_CZ_REQ_REMOVE_SWQP_EQUIPITEM, static_cast<std::uint16_t>(item.identity[1])};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     }
     case MM_SWAP_EQUIPMENT: {
       if (timeGetTime() - g_session.m_swapEquipmentTick < 10000U) {
-        const char* suffix = LookupMessage(MSI_SWAP_EQUIPITEM_WAITING);
-        const std::string message = FormatOwnedString("%d%s", 10U - (timeGetTime() - g_session.m_swapEquipmentTick) / 1000U, suffix);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0xC8FF00, 7, 0, 0);
-        return 0;
+        PushChatNotice(FormatOwnedString("%d%s", 10U - (timeGetTime() - g_session.m_swapEquipmentTick) / 1000U, LookupMessage(MSI_SWAP_EQUIPITEM_WAITING)).c_str(), 0xC8FF00, 7);
+        break;
       }
       g_session.m_swapEquipmentTick = timeGetTime();
       const PACKET_CZ_REQ_DO_SWAP_EQUIPITEM packet{ID_CZ_REQ_DO_SWAP_EQUIPITEM};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_SWAP_EQUIPMENT_BY_INDEX: {
       if (timeGetTime() - g_session.m_swapEquipmentTick < 10000U) {
-        const char* suffix = LookupMessage(MSI_SWAP_EQUIPITEM_WAITING);
-        const unsigned remaining = 10U - (timeGetTime() - g_session.m_swapEquipmentTick) / 1000U;
-        const std::string text = FormatOwnedString("%d%s", remaining, suffix);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xC8FF00, 7, 0, 0);
-        return 0;
+        PushChatNotice(FormatOwnedString("%d%s", 10U - (timeGetTime() - g_session.m_swapEquipmentTick) / 1000U, LookupMessage(MSI_SWAP_EQUIPITEM_WAITING)).c_str(), 0xC8FF00, 7);
+        break;
       }
       const auto* request = reinterpret_cast<const std::uint16_t*>(argument1);
       const PACKET_CZ_REQ_SWAP_EQUIPITEM_1_ON_1 packet{ID_CZ_REQ_SWAP_EQUIPITEM_1_ON_1, request[2]};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_MEMORIALDUNGEON_COMMAND: {
       const PACKET_CZ_MEMORIALDUNGEON_COMMAND packet{ID_CZ_MEMORIALDUNGEON_COMMAND, 3};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE: {
       const PACKET_CZ_REQ_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE packet{ID_CZ_REQ_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_EXTEND_BODYITEM_SIZE: {
       const PACKET_CZ_REQ_EXTEND_BODYITEM_SIZE packet{ID_CZ_REQ_EXTEND_BODYITEM_SIZE};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_CLOSE_MSGBOX_EXTEND_BODYITEM_SIZE: {
       const PACKET_CZ_CLOSE_MSGBOX_EXTEND_BODYITEM_SIZE packet{ID_CZ_CLOSE_MSGBOX_EXTEND_BODYITEM_SIZE};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQ_MOVE_GUILD_AGIT:
       if (argument1 != 0) {
         const PACKET_CZ_REQ_MOVE_GUILD_AGIT packet{ID_CZ_REQ_MOVE_GUILD_AGIT, static_cast<std::uint8_t>(argument1)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_REQ_AGIT_INVESTMENT:
       if (argument1 != 0) {
         const PACKET_CZ_REQ_AGIT_INVESTMENT packet{ID_CZ_REQ_AGIT_INVESTMENT, static_cast<std::uint8_t>(argument1)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_PRISON_USER: {
       if (!IsAdminAccount(g_session.m_aid) && !IsMonsterJob(g_session.m_aid)) {
-        return 0;
+        break;
       }
       const char* name = reinterpret_cast<const char*>(argument1);
       const std::size_t length = strnlen(name, 24);
       if (length - 1 > 22) {
-        return 0;
+        break;
       }
-      std::uint16_t packet[25]{};
-      packet[0] = ID_CZ_PRISON;
-      std::strncpy(reinterpret_cast<char*>(packet + 1), g_session.DecodePlayerName(), 24);
-      std::strncpy(reinterpret_cast<char*>(packet + 13), name, 24);
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet[0]), packet);
-      return 0;
+      PACKET_CZ_PRISON packet;
+      packet.packetType = ID_CZ_PRISON;
+      SecureZeroMemory(packet.requesterName, sizeof(packet.requesterName));
+      SecureZeroMemory(packet.targetName, sizeof(packet.targetName));
+      std::strncpy(packet.requesterName, g_session.DecodePlayerName(), 24);
+      std::strncpy(packet.targetName, name, 24);
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      break;
     }
     case MM_OPEN_ACCOUNT_LIMITED_TOOL: {
       const PACKET_CZ_OPEN_ACCOUNT_LIMTIED_SALE_TOOL packet{ID_CZ_OPEN_ACCOUNT_LIMTIED_SALE_TOOL};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_CLOSE_ACCOUNT_LIMITED_TOOL: {
       const PACKET_CZ_CLOSE_ACCOUNT_LIMTIED_SALE_TOOL packet{ID_CZ_CLOSE_ACCOUNT_LIMTIED_SALE_TOOL};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_GET_ACCOUNT_LIMITED_SALE_LIST: {
       auto& tick = g_session.m_limitedSaleRequestTick;
       if (timeGetTime() - tick < 5000U) {
-        const char* message = LookupMessage(MSI_SWAP_EQUIPITEM_WAITING);
-        const std::string text = FormatOwnedString("%d%s", 5U - (timeGetTime() - tick) / 1000U, message);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xC8FF00, 0, 0, 0);
-        return 0;
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%d%s", 5U - (timeGetTime() - tick) / 1000U, LookupMessage(MSI_SWAP_EQUIPITEM_WAITING)).c_str()), 0xC8FF00, 0, 0, 0);
+        break;
       }
       tick = timeGetTime();
       const PACKET_CZ_GET_ACCOUNT_LIMTIED_SALE_LIST packet{ID_CZ_GET_ACCOUNT_LIMTIED_SALE_LIST};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_REQUEST_CASH_SHOP:
-      if (IsNavigationActive()) {
+      if (g_session.IsNavigationActive()) {
         int value = argument1;
         if (value < 0 || value >= 0xB) {
           value = 0;
@@ -5477,38 +5703,37 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         };
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
-      return 0;
+      break;
     case MM_RESET_SKILL: {
-      g_session.m_skillBundle.ResetFirstLevelChange();
       const PACKET_CZ_RESET_SKILL packet{ID_CZ_RESET_SKILL, static_cast<std::uint8_t>(argument1)};
+      g_session.m_skillBundle.ResetFirstLevelChange();
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_CONFIG_CALL: {
       const PACKET_CZ_CONFIG packet{
         ID_CZ_CONFIG, 5, argument1 == 0 ? 0x3C00u : 0u
       };
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return 0;
+      break;
     }
     case MM_STOVE_AUTHENTICATION: {
       if (g_stoveMgr->m_pendingOperation != STOVE_OPERATION_NONE) {
-        return 0;
+        break;
       }
       g_stoveMgr->m_pendingOperation = argument1;
-      unsigned char packet[610]{};
-      const std::uint16_t packetId = ID_CZ_STOVE_AUTHENTICATION;
-      std::memcpy(packet, &packetId, sizeof(packetId));
+      PACKET_CZ_STOVE_AUTHENTICATION packet{};
+      packet.packetType = ID_CZ_STOVE_AUTHENTICATION;
       const std::string memberNumber(g_stoveMgr->m_memberNumber);
-      const unsigned long long member = std::stoull(memberNumber, nullptr, 10);
-      std::memcpy(packet + 2, &member, sizeof(member));
-      StringFormat(reinterpret_cast<char*>(packet + 10), 600, static_cast<std::size_t>(-1), g_stoveMgr->GetAccessToken());
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packetId), packet);
-      return 0;
+      packet.memberNumber = std::stoull(memberNumber, nullptr, 10);
+      StringFormat(packet.accessToken, sizeof(packet.accessToken), static_cast<std::size_t>(-1), g_stoveMgr->GetAccessToken());
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      break;
     }
     default:
       return CMode::SendMsg(event, argument1, argument2, argument3, 0);
   }
+  return 0;
 }
 
 // OFFSET: 0x00CCD880
@@ -5572,7 +5797,7 @@ void CGameMode::RequestAdminStatus() {
 
 // OFFSET: 0x00CEFD20
 // FUNCTION: fn_21406
-void AutomaticSkills::Complete(int id) {
+void CGameMode::CompleteAutomaticSkill(int id) {
   const std::uint16_t skill = static_cast<std::uint16_t>(id);
   if (g_session.m_automaticSkills.Contains(skill)) {
     g_session.m_options.Values()[g_session.m_automaticSkills.CancelOption(skill)] = 0;

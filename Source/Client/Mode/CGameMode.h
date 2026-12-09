@@ -629,6 +629,7 @@ public:
   void RefreshItemListWindow(unsigned char listType, bool partial);
   void SetFollowTicks(int updateTick, int lostTick);
   bool IsMenuWindowOpen() const;
+  void CompleteAutomaticSkill(int id);
   static bool ShowRestrictedNotice(int grade);
   __declspec(noinline) void RecordWhisper(const void* info, const unsigned char* data);
   void AddNotificationWindow(UIWindow* window);

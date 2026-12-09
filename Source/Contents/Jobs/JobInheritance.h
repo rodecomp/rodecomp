@@ -12,7 +12,6 @@ enum ShieldViewId : int {
   SHIELD_MIRRORSHIELD = 4,
 };
 
-bool IsNavigationActive();
 bool __stdcall IsJobStyleAllowed(int job, int style);
 bool __stdcall IsJobHeadAllowed(int job, int head, int sex);
 

@@ -150,7 +150,7 @@ bool CSession::IsNavigationAllowed() const {
 
 // OFFSET: 0x00DFA810
 // FUNCTION: fn_23579
-bool IsNavigationActive() {
+bool CSession::IsNavigationActive() {
   if (g_windowMgr.itemShopWnd != 0) {
     return false;
   }

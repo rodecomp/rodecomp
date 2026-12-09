@@ -910,6 +910,7 @@ public:
   void SaveOptionInfo();
   void LoadNavigationScripts();
   bool IsNavigationAllowed() const;
+  bool IsNavigationActive();
   void LoadRobeAlpha();
   void LoadDamageSkinSettings();
   BOOL LoadExceptionMinimapNameTable();

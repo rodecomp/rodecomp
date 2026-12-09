@@ -27,7 +27,9 @@ struct BarterMarketItem {
   // OFFSET: 0x00AE73A0
   // FUNCTION: fn_18072
   __declspec(noinline) BarterMarketItem() {}
-  __declspec(noinline) BarterMarketItem(const BarterMarketItem& other);
+  // OFFSET: 0x005D7020
+  // FUNCTION: fn_03719
+  BarterMarketItem(const BarterMarketItem& other) = default;
   // OFFSET: 0x00AE7510
   // FUNCTION: fn_18074
   __declspec(noinline) ~BarterMarketItem() = default;
@@ -44,10 +46,7 @@ public:
   static bool CreateInstance();
   void AddItem(const BarterMarketItem& item);
 
-  // INLINED
-  __declspec(noinline) void PushItem(const BarterMarketItem& item) {
-    this->items.push_back(item);
-  }
+  void PushItem(const BarterMarketItem& item);
 
   void RemoveItem(const BarterMarketItem& item);
   bool HasItemByName(std::string name);

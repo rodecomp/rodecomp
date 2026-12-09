@@ -12,7 +12,6 @@ public:
   int CancelOption(int id) const;
   void DisableAll();
   void Use(std::int16_t id, std::int16_t level, std::uint32_t target);
-  void Complete(int id);
 
 private:
   int ActiveOption(int id) const;

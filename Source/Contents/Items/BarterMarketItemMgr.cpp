@@ -56,10 +56,6 @@ struct BarterTreeIterator {
 // GLOBAL: gl_24814
 CBarterMarketItemMgr* g_barterMarketItemMgr;
 
-// OFFSET: 0x005D7020
-// FUNCTION: fn_03719
-BarterMarketItem::BarterMarketItem(const BarterMarketItem& other) = default;
-
 // OFFSET: 0x005D70C0
 // FUNCTION: fn_46485
 CBarterMarketItemMgr::CBarterMarketItemMgr()
@@ -397,6 +393,12 @@ float CBarterMarketItemMgr::GetTotalAmount()
     total += (float)(it->amount * it->value);
   }
   return total;
+}
+
+// INLINED
+void CBarterMarketItemMgr::PushItem(const BarterMarketItem& item)
+{
+  this->items.push_back(item);
 }
 
 // GLOBAL: gl_24815
