@@ -68,6 +68,10 @@ CRuneSystemMgr::CRuneSystemMgr() : m_emptyItem(), m_requestPending(false), m_sel
 RuneData::RuneData() : m_kind(1), m_active(false), m_id(0), m_name("NoName"), m_resName("NoData"), m_tagId(0), m_activeType(1) {
 }
 
+// OFFSET: 0x007659D0
+// FUNCTION: fn_48680
+RuneData::~RuneData() = default;
+
 // OFFSET: 0x007657D0
 // FUNCTION: fn_08104
 CRuneSystemMgr::~CRuneSystemMgr() {

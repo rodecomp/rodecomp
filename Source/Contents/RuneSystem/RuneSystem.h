@@ -56,8 +56,7 @@ public:
 
   RuneData();
 
-  virtual ~RuneData() {
-  }
+  virtual ~RuneData();
 
   bool IsSame(const RuneData& other) const;
   std::int64_t GetId() const;
