@@ -9,6 +9,7 @@ extern "C" {
 #include <lualib.h>
 }
 
+#include <algorithm>
 #include <new>
 #include <string>
 #include <utility>
@@ -68,14 +69,10 @@ std::pair<bool, std::vector<int>> CPetEvolutionMgr::GetEvolutionTargets(int petE
   std::vector<int> targets;
   const auto found = this->m_recipes.find(petEgg);
   if (found == this->m_recipes.end()) {
-    return std::make_pair(false, std::move(targets));
+    return std::make_pair(false, targets);
   }
 
-  const auto recipeEnd = found->second.end();
-  for (auto recipeIt = found->second.begin(); recipeIt != recipeEnd; ++recipeIt) {
-    const PetEvolutionRecipe& recipe = *recipeIt;
-    targets.push_back(recipe.target);
-  }
+  std::for_each(found->second.begin(), found->second.end(), [&targets](const PetEvolutionRecipe& recipe) { targets.push_back(recipe.target); });
   return std::make_pair(true, targets);
 }
 
@@ -85,25 +82,16 @@ std::pair<bool, std::vector<std::pair<int, int>>> CPetEvolutionMgr::GetMaterials
   std::vector<std::pair<int, int>> materials;
   const auto found = this->m_recipes.find(petEgg);
   if (found == this->m_recipes.end()) {
-    return std::make_pair(false, std::move(materials));
+    return std::make_pair(false, materials);
   }
 
-  auto recipe = found->second.begin();
-  for (; recipe != found->second.end(); ++recipe) {
-    if (recipe->target == target) {
-      break;
-    }
-  }
+  const auto recipe = std::find_if(found->second.begin(), found->second.end(), [target](const PetEvolutionRecipe& candidate) { return candidate.target == target; });
 
   if (recipe == found->second.end()) {
-    return std::make_pair(false, std::move(materials));
+    return std::make_pair(false, materials);
   }
 
-  const auto materialEnd = recipe->materials.end();
-  for (auto materialIt = recipe->materials.begin(); materialIt != materialEnd; ++materialIt) {
-    auto material = *materialIt;
-    materials.push_back(std::move(material));
-  }
+  std::for_each(recipe->materials.begin(), recipe->materials.end(), [&materials](std::pair<int, int> material) { materials.push_back(material); });
   return std::make_pair(true, materials);
 }
 

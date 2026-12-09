@@ -195,11 +195,13 @@ CTagData* CRuneSystemMgr::GetTag(int tagId) {
     tagId = this->m_selectTag;
   }
 
-  if (tagId > 0) {
-    for (std::vector<CTagData*>::iterator it = this->m_tags.begin(); it != this->m_tags.end(); ++it) {
-      if (tagId == (*it)->m_id) {
-        return *it;
-      }
+  if (tagId <= 0) {
+    return nullptr;
+  }
+
+  for (std::vector<CTagData*>::iterator it = this->m_tags.begin(); it != this->m_tags.end(); ++it) {
+    if (tagId == (*it)->m_id) {
+      return *it;
     }
   }
 
@@ -778,8 +780,7 @@ void CRuneSystemMgr::SetSelectTag(int tagId) {
   if (this->m_tags.empty()) {
     return;
   }
-  const auto hasTag = [&]() { return this->GetTag(tagId) != nullptr; };
-  if (hasTag()) {
+  if (this->GetTag(tagId) != nullptr) {
     this->m_selectTag = tagId;
   } else {
     this->m_selectTag = this->m_tags.front()->m_id;
