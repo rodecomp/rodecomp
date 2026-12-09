@@ -336,7 +336,7 @@ void CPlayerSkillBundle::ApplyLevelChange(CSkillInfo& value) {
   }
 
   for (auto removedIt = this->removals.begin(); removedIt != this->removals.end(); ++removedIt) {
-    const int removed = *removedIt;
+    const std::uint32_t removed = *removedIt;
     const auto change = this->levelChanges.find(removed);
     if (change != this->levelChanges.end()) {
       this->levelChanges.erase(change);
