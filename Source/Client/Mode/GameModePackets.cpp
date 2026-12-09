@@ -24220,11 +24220,10 @@ void CGameMode::ReceiveShowImage(const unsigned char* data) {
 // FUNCTION: fn_48653
 void CGameMode::ReceiveUpdateGuildId2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_GDID_02f7*>(data);
-  const std::uint32_t flags = packet->mode;
-  g_guildInfo.canInvite = flags & 1;
-  g_guildInfo.isMaster = packet->isMaster;
   g_guildInfo.m_guildId = packet->guildId;
-  g_guildInfo.canExpel = (flags >> 4) & 1;
+  g_guildInfo.canInvite = packet->mode & 1;
+  g_guildInfo.canExpel = (packet->mode >> 4) & 1;
+  g_guildInfo.isMaster = packet->isMaster;
   g_guildInfo.masterCharacterId = packet->masterGid;
   this->scene->player->SetGuildInfo(static_cast<int>(packet->guildId), packet->emblemVersion);
   if (!g_guildInfo.skillsRequested) {
@@ -24241,13 +24240,11 @@ void CGameMode::ReceiveUpdateGuildId2(const unsigned char* data) {
 // FUNCTION: fn_48656
 void CGameMode::ReceiveUpdateGuildId(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_GDID*>(data);
-  const int flags = packet->mode;
-  const std::uint32_t guildId = packet->guildId;
-  g_guildInfo.canInvite = flags & 1;
-  g_guildInfo.m_guildId = guildId;
-  g_guildInfo.canExpel = (flags >> 4) & 1;
+  g_guildInfo.m_guildId = packet->guildId;
+  g_guildInfo.canInvite = packet->mode & 1;
+  g_guildInfo.canExpel = (static_cast<std::uint32_t>(packet->mode) >> 4) & 1;
   g_guildInfo.isMaster = packet->isMaster;
-  this->scene->player->SetGuildInfo(guildId, packet->emblemVersion);
+  this->scene->player->SetGuildInfo(packet->guildId, packet->emblemVersion);
   if (g_guildInfo.skillsRequested == 0) {
     g_guildInfo.skillsRequested = 1;
     g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_SKILLS, 0, 0, 0);
