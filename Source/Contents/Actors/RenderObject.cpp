@@ -518,7 +518,7 @@ void CRenderObject::SetAction(unsigned animation, int, int repeat) {
   if (g_replayAnimationScaling != 0) {
     speed *= Replay::Instance().AnimationScale();
   }
-  if (speed > 0.0f) {
+  if (speed > g_zeroValue) {
     this->render.speed = speed;
   }
 
