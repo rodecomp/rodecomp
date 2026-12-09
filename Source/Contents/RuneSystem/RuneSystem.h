@@ -95,8 +95,7 @@ public:
     std::memset(&this->m_reward, 0, sizeof(this->m_reward));
   }
 
-  ~RuneSetData() override {
-  }
+  ~RuneSetData() override;
 
   int FindLastReward(int count) const;
   int CountSlots() const;

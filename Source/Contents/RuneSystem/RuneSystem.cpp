@@ -72,6 +72,10 @@ RuneData::RuneData() : m_kind(1), m_active(false), m_id(0), m_name("NoName"), m_
 // FUNCTION: fn_48680
 RuneData::~RuneData() = default;
 
+// OFFSET: 0x00765A30
+// FUNCTION: fn_48681
+RuneSetData::~RuneSetData() = default;
+
 // OFFSET: 0x007657D0
 // FUNCTION: fn_08104
 CRuneSystemMgr::~CRuneSystemMgr() {
