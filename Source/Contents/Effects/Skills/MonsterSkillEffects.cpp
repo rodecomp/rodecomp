@@ -1649,7 +1649,7 @@ __forceinline void CFromTheAbyssEffect::RenderEmitter(CEZ2STRParticle* emitter) 
 
 // OFFSET: 0x00714F70
 // FUNCTION: fn_48676
-__forceinline void CFromTheAbyssEffect::CreateBall(long long index) {
+void CFromTheAbyssEffect::CreateBall(long long index) {
   auto& particles = this->particles;
   auto it = particles.find(index);
   if (it != this->particles.end() && it->second.emitter) {
@@ -1663,8 +1663,8 @@ __forceinline void CFromTheAbyssEffect::CreateBall(long long index) {
     emitter->m_scale = this->waves[index].scale;
     emitter->offset = this->waves[index].offset;
     AbyssParticle& entry = particles[index];
-    entry.emitter = emitter;
     entry.kind = ABYSS_PARTICLE_CREATE;
+    entry.emitter = emitter;
   }
 }
 
