@@ -28,6 +28,19 @@ struct ThemidaKeyEncoderA {
     return value;
   }
 
+  // INLINED
+  unsigned int DecodeBytes() const {
+    unsigned int value;
+    unsigned char* output = reinterpret_cast<unsigned char*>(&value);
+    const unsigned char* key = this->m_key;
+
+    output[1] = static_cast<unsigned char>(key[1] ^ key[2] ^ key[6]);
+    output[2] = static_cast<unsigned char>(key[2] ^ key[3] ^ key[7]);
+    output[3] = static_cast<unsigned char>(key[3] ^ key[4] ^ key[8]);
+    output[0] = static_cast<unsigned char>(key[1] ^ key[5] ^ key[0]);
+    return value;
+  }
+
   /* 0000 */ unsigned char m_key[9];
 };
 
@@ -50,6 +63,19 @@ struct ThemidaKeyEncoderB {
     output[1] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(tail >> 16);
     output[2] = static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail >> 24);
     output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_key[8];
+    return value;
+  }
+
+  // INLINED
+  unsigned int DecodeBytes() const {
+    unsigned int value;
+    unsigned char* output = reinterpret_cast<unsigned char*>(&value);
+    const unsigned char* key = this->m_key;
+
+    output[1] = static_cast<unsigned char>(key[1] ^ key[2] ^ key[6]);
+    output[2] = static_cast<unsigned char>(key[2] ^ key[3] ^ key[7]);
+    output[3] = static_cast<unsigned char>(key[3] ^ key[4] ^ key[8]);
+    output[0] = static_cast<unsigned char>(key[1] ^ key[5] ^ key[0]);
     return value;
   }
 
