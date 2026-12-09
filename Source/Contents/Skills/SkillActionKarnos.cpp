@@ -689,22 +689,16 @@ void CSkillAction_KR_SHARPEN_HAIL::OnSkillEffect(int level, CGameActor* source, 
         flip = 0;
       }
 
-      int offsetY = rand() % 6;
-      if (offsetY < 0) {
-        offsetY = 0;
-      }
+      std::pair<int, int> offset;
+      offset.second = std::ranges::max(rand() % 6, 0);
+      offset.first = std::ranges::max(rand() % 6, 0);
 
-      int offsetX = rand() % 6;
-      if (offsetX < 0) {
-        offsetX = 0;
-      }
+      const int negativeX = -offset.first;
+      const int negativeY = -offset.second;
+      offset.first = flip ? negativeX : offset.first;
+      offset.second = flip ? negativeY : offset.second;
 
-      if (flip) {
-        offsetX = -offsetX;
-        offsetY = -offsetY;
-      }
-
-      const vector3d position = aroundTarget(offsetX, offsetY);
+      const vector3d position = aroundTarget(offset.first, offset.second);
 
       CEffect* shot = g_effectMgr->Spawn(0, shotEffect, position, 0, -1, 0, 0);
       if (shot) {
