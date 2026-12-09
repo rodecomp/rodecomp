@@ -24489,7 +24489,7 @@ void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
 // FUNCTION: fn_48426
 void CGameMode::ReceiveEquipArrow(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_EQUIP_ARROW*>(data);
-  if (packet->index == 0 && g_session.equippedArrowIndex != 0) {
+  if (0 == packet->index && 0 != g_session.equippedArrowIndex) {
     int location = EQP_AMMO;
     EquipmentProperties::CEquipmentPropertiesMgr *properties = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
     const int index = GetEquipLocationIndex(location);
