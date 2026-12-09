@@ -24221,10 +24221,64 @@ void CGameMode::ReceiveCloseDialog2(const unsigned char* data) {
 }
 
 // OFFSET: 0x00D21480
+// FUNCTION: fn_48584
+void CGameMode::ReceiveAutoSpellList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_AUTOSPELLLIST*>(data);
+  char count = 0;
+  for (const int *skill = packet->skillIds; skill < packet->skillIds + 7;
+       ++skill) {
+    if (*skill) {
+      ++count;
+    }
+  }
+  if (count <= 0) {
+    return;
+  }
+  if (UIWindow *window = g_windowMgr.EnsureWindow(WID_SPELLLISTWND)) {
+    for (const int *skill = packet->skillIds; skill < packet->skillIds + 7;
+         ++skill) {
+      if (*skill) {
+        window->SendMsg(nullptr, UM_ADDITEM, *skill, 0, 0, 0);
+      }
+    }
+  }
+}
 
 // OFFSET: 0x00D243A0
+// FUNCTION: fn_48590
+void CGameMode::ReceiveCashEmotionList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_LIST*>(data);
+  const int count = static_cast<unsigned int>(packet->length - 10) / 7;
+  CCashEmotionMgr *manager = g_cashEmotionMgr;
+  if (!manager) {
+    return;
+  }
+  manager->SetServerTime(packet->serverTime);
+  manager->SetServerTimeZone(packet->timeZone);
+  const auto* entry = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_LIST_sub*>(packet + 1);
+  for (int i = 0; i < count; ++i, ++entry) {
+    manager->SetOwnedPack(entry->packId, entry->hasExpireTime ? entry->expireTime : 0);
+  }
+  this->RefreshEmotionSaleSchedule();
+  this->RefreshEmotionPurchaseSchedule();
+}
 
 // OFFSET: 0x00D25C90
+// FUNCTION: fn_48598
+void CGameMode::ReceiveChangeDirection(const unsigned char* data) {
+  const ActorDirectionPacket *packet = reinterpret_cast<const ActorDirectionPacket *>(data);
+  if (packet->aid == g_session.m_aid) {
+    CPlayer *player = this->scene->player;
+    player->render.angle = static_cast<float>(45 * (packet->direction + 4));
+    player->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
+  } else {
+    CGameActor *actor = this->scene->GetGameActorByAID(packet->aid);
+    if (actor) {
+      actor->render.angle = static_cast<float>(45 * (packet->direction + 4));
+      actor->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
+    }
+  }
+}
 
 // OFFSET: 0x00D26DC0
 // FUNCTION: fn_48603
@@ -24242,6 +24296,22 @@ void CGameMode::ReceiveDestroyRoom(const unsigned char* data) {
 // OFFSET: 0x00D27220
 
 // OFFSET: 0x00D273C0
+// FUNCTION: fn_48569
+void CGameMode::ReceiveEmotion(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_EMOTION*>(data);
+  const std::uint32_t aid = packet->gid;
+  CRenderObject *actor;
+  if (aid == g_session.m_aid) {
+    actor = this->scene->player;
+  } else {
+    actor = this->scene->GetGameActorByAID(aid);
+    if (!actor) {
+      return;
+    }
+  }
+  const int emotion = packet->type;
+  actor->SendMsg(nullptr, AM_CASH_EMOTION, 0, emotion, 0, 0, 0, 0);
+}
 
 // OFFSET: 0x00D29990
 // FUNCTION: fn_48611
@@ -24302,8 +24372,35 @@ void CGameMode::ReceiveGuildMemberMapChange(const unsigned char* data) {
 }
 
 // OFFSET: 0x00D31930
+// FUNCTION: fn_48617
+void CGameMode::ReceiveMakingArrowList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 2;
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKINGARROWLISTWND);
+  window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
+  const unsigned char *entry = reinterpret_cast<const unsigned char*>(packet + 1);
+  for (unsigned int i = count; i != 0; --i, entry += 4) {
+    window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
+  }
+  window->SendMsg(nullptr, UM_SETINFO, MAKING_ITEM_LIST_ARROW, 0, 0, 0);
+}
 
 // OFFSET: 0x00D319B0
+// FUNCTION: fn_48619
+void CGameMode::ReceiveMakingItemList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_MAKINGITEM_LIST*>(data);
+  const unsigned int count = static_cast<unsigned int>(packet->length - 6) >> 2;
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKINGARROWLISTWND);
+  if (!window) {
+    return;
+  }
+  window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
+  window->SendMsg(nullptr, UM_SETINFO, packet->skillId, 0, 0, 0);
+  const unsigned char *entry = reinterpret_cast<const unsigned char*>(packet + 1);
+  for (unsigned int i = count; i != 0; --i, entry += 4) {
+    window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
+  }
+}
 
 // OFFSET: 0x00D32980
 // FUNCTION: fn_48621
