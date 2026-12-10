@@ -949,29 +949,25 @@ void CNpc::SetSprAct(int job, int value, int) {
 void CNpc::SetSprJob(int job) {
   char spriteName[128];
   char actionName[128];
-  const char* spriteFormat;
-  const char* actionFormat;
 
   this->render.spriteJob = 0;
   this->render.shadowScale = g_session.GetNpcLocationRadius(job, false);
   if (g_session.IsNpcJob(job) == true) {
     this->render.spriteJob = job;
-    actionFormat = "NPC\\%s.act";
-    spriteFormat = "NPC\\%s.spr";
+    std::sprintf(spriteName, "NPC\\%s.spr", g_session.GetJobName(job, -1));
+    std::sprintf(actionName, "NPC\\%s.act", g_session.GetJobName(job, -1));
   } else if (job >= JT_MER_ARCHER01 && job <= JT_MER_SWORDMAN10) {
-    actionFormat = "인간족\\몸통\\%s.act";
-    spriteFormat = "인간족\\몸통\\%s.spr";
+    std::sprintf(spriteName, "인간족\\몸통\\%s.spr", g_session.GetJobName(job, -1));
+    std::sprintf(actionName, "인간족\\몸통\\%s.act", g_session.GetJobName(job, -1));
   } else if (job >= JT_MER_LIF && job <= JT_MER_ELEANOR) {
-    actionFormat = "homun\\%s.act";
-    spriteFormat = "homun\\%s.spr";
+    std::sprintf(spriteName, "homun\\%s.spr", g_session.GetJobName(job, -1));
+    std::sprintf(actionName, "homun\\%s.act", g_session.GetJobName(job, -1));
   } else {
     this->render.spriteJob = job;
-    actionFormat = "몬스터\\%s.act";
-    spriteFormat = "몬스터\\%s.spr";
+    std::sprintf(spriteName, "몬스터\\%s.spr", g_session.GetJobName(job, -1));
+    std::sprintf(actionName, "몬스터\\%s.act", g_session.GetJobName(job, -1));
   }
 
-  std::sprintf(spriteName, spriteFormat, g_session.GetJobName(job, -1));
-  std::sprintf(actionName, actionFormat, g_session.GetJobName(job, -1));
   this->SetSpriteName(spriteName);
   this->SetActionName(actionName);
 }
