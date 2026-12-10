@@ -1369,7 +1369,7 @@ std::vector<unsigned char> CSession::BuildCharacterReplayRecords() {
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_VENDING_SLOT_COUNT, &this->m_vendingSlotCount, 4));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_BUYING_STORE_SLOT_COUNT, &this->m_buyingStoreSlotCount, 4));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_CHAT_TARGET, &this->m_chatTarget, sizeof(this->m_chatTarget)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_1093, &this->m_replayValue1093, sizeof(this->m_replayValue1093)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_REPLAY_VALUE, &this->m_replayValue1093, sizeof(this->m_replayValue1093)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_PARTY_EXP_SHARE, &this->partyExpShare, sizeof(this->partyExpShare)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_PARTY_ITEM_COLLECT, &this->partyItemCollect, sizeof(this->partyItemCollect)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_PARTY_ITEM_DISTRIBUTE, &this->partyItemDistribute, sizeof(this->partyItemDistribute)));
@@ -1421,7 +1421,7 @@ std::vector<unsigned char> CSession::BuildExtraReplayRecords() {
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_X, &this->memorialWindowX, sizeof(this->memorialWindowX)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_WINDOW_Y, &this->memorialWindowY, sizeof(this->memorialWindowY)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_DUNGEON_STATE, &this->memorialDungeonState, sizeof(this->memorialDungeonState)));
-  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_5514, &this->memorialReplayValue, sizeof(this->memorialReplayValue)));
+  AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_VALUE, &this->memorialReplayValue, sizeof(this->memorialReplayValue)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_DUNGEON_NAME, this->memorialDungeonName.c_str(), this->memorialDungeonName.size()));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_QUEUE_POSITION, &this->memorialQueuePosition, sizeof(this->memorialQueuePosition)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_MEMORIAL_CREATION_TIME, &this->memorialCreationTime, sizeof(this->memorialCreationTime)));
@@ -1450,10 +1450,10 @@ std::vector<unsigned char> CSession::BuildStatsReplayRecords() {
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_RANDOM_STAT_INDEX_D, &this->randomStatIndexD, sizeof(this->randomStatIndexD)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_RANDOM_STAT_INDEX_E, &this->randomStatIndexE, sizeof(this->randomStatIndexE)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_RANDOM_STAT_VALUES, this->randomStatValues, sizeof(this->randomStatValues)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_2025, this->replayStatValuesA, sizeof(this->replayStatValuesA)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_2026, this->replayStatValuesB, sizeof(this->replayStatValuesB)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_2027, this->replayStatValuesC, sizeof(this->replayStatValuesC)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_UNKNOWN_2028, this->replayStatValuesD, 0x30));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_VALUES_A, this->replayStatValuesA, sizeof(this->replayStatValuesA)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_VALUES_B, this->replayStatValuesB, sizeof(this->replayStatValuesB)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_VALUES_C, this->replayStatValuesC, sizeof(this->replayStatValuesC)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_VALUES_D, this->replayStatValuesD, 0x30));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_HP, &this->hp, sizeof(this->hp)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_MAX_HP, &this->maxHp, sizeof(this->maxHp)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_SP, &this->m_sp, sizeof(this->m_sp)));

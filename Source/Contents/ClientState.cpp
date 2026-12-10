@@ -152,19 +152,19 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
       std::memcpy(this->randomStatValues, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_2025:
+    case REPLAY_CHUNK_STATS_VALUES_A:
       std::memcpy(this->replayStatValuesA, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_2026:
+    case REPLAY_CHUNK_STATS_VALUES_B:
       std::memcpy(this->replayStatValuesB, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_2027:
+    case REPLAY_CHUNK_STATS_VALUES_C:
       std::memcpy(this->replayStatValuesC, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_2028:
+    case REPLAY_CHUNK_STATS_VALUES_D:
       std::memcpy(this->replayStatValuesD, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
@@ -316,7 +316,7 @@ std::uint32_t CSession::ReadReplayItems(const std::vector<unsigned char>& data) 
     offset += 6;
     switch (header.id) {
     case REPLAY_CHUNK_ITEMS_END:
-    case REPLAY_CHUNK_UNKNOWN_4703:
+    case REPLAY_CHUNK_ITEMS_EXCHANGE_END:
       return offset;
     case REPLAY_CHUNK_ITEMS_EXCHANGE_MONEY:
       std::memcpy(&this->exchangeMoney, data.data() + offset, header.bytes);
@@ -481,7 +481,7 @@ std::uint32_t CSession::ReadReplayExtra(const std::vector<unsigned char>& data) 
       std::memcpy(&this->memorialDungeonState, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_5514:
+    case REPLAY_CHUNK_MEMORIAL_VALUE:
       std::memcpy(&this->memorialReplayValue, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
@@ -1492,7 +1492,7 @@ std::uint32_t CSession::ReadReplayCharacter(const std::vector<unsigned char>& da
       std::memcpy(&this->m_chatTarget, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_1093:
+    case REPLAY_CHUNK_CHARACTER_REPLAY_VALUE:
       std::memcpy(&this->m_replayValue1093, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
