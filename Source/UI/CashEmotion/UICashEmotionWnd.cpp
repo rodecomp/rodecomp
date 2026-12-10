@@ -578,11 +578,11 @@ __declspec(noinline) void UICashEmotionListChildWnd_Purchase::Refresh(const char
       continue;
     }
 
-    UICashEmotionPack* pack;
     int height;
     auto it = std::find_if(unused.begin(), unused.end(), [packId](UICashEmotionPack* item) { return packId == item->packId; });
-    if (it != unused.end() && (pack = *it) != nullptr) {
-      unused.remove(*it);
+    UICashEmotionPack* pack = it != unused.end() ? *it : nullptr;
+    if (pack) {
+      unused.remove(pack);
       height = pack->geometry.height;
     } else {
       pack = new (std::nothrow) UICashEmotionPack_Purchase();
@@ -797,11 +797,11 @@ __declspec(noinline) void UICashEmotionListChildWnd_UnPurchased::Refresh(const c
       continue;
     }
 
-    UICashEmotionPack_Unpurchase* pack;
     int height;
     auto it = std::find_if(unused.begin(), unused.end(), [packId](UICashEmotionPack_Unpurchase* item) { return item->packId == packId; });
-    if (it != unused.end() && (pack = *it) != nullptr) {
-      unused.remove(*it);
+    UICashEmotionPack_Unpurchase* pack = it != unused.end() ? *it : nullptr;
+    if (pack) {
+      unused.remove(pack);
       height = pack->geometry.height;
     } else {
       pack = new (std::nothrow) UICashEmotionPack_Unpurchase();
