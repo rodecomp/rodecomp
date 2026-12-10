@@ -3591,47 +3591,45 @@ const std::vector<std::string>* CSession::GetMapViewParameters(const char* rswNa
 
 // OFFSET: 0x00DF8150
 // FUNCTION: fn_23509
-bool CSession::LoadMapViewParameters() {
+BOOL CSession::LoadMapViewParameters() {
   this->m_mapViewParameters.clear();
 
   CFile file;
   if (!file.Open("ViewPointTable.txt", 0, true, false)) {
-    return false;
+    return FALSE;
   }
 
   const char* cursor = static_cast<const char*>(file.GetData());
   const char* end = cursor + file.GetSize();
+  const char* start = cursor;
   std::vector<std::string> values;
   std::string name;
 
-  for (const char* start = cursor; cursor < end; ++cursor) {
-    const char value = *cursor;
-    if (value == '\n' || value == '\r') {
+  for (; cursor < end; ++cursor) {
+    switch (*cursor) {
+    case '#':
+      if (name.empty()) {
+        name.assign(start, cursor);
+      } else if (values.size() < 8) {
+        values.push_back(std::string(start, cursor));
+      } else {
+        values.push_back(std::string(start, cursor));
+        this->m_mapViewParameters.push_back(std::pair<std::string, std::vector<std::string>>(name, values));
+        name.erase();
+        values.clear();
+      }
       start = cursor + 1;
-      continue;
+      break;
+    case '\n':
+    case '\r':
+      start = cursor + 1;
+      break;
     }
-
-    if (value != '#') {
-      continue;
-    }
-
-    if (name.empty()) {
-      name.assign(start, cursor - start);
-    } else if (values.size() < 8) {
-      values.push_back(std::string(start, cursor));
-    } else {
-      values.push_back(std::string(start, cursor));
-      this->m_mapViewParameters.push_back(std::pair<std::string, std::vector<std::string>>(name, values));
-      name.clear();
-      values.clear();
-    }
-
-    start = cursor + 1;
   }
 
   std::sort(this->m_mapViewParameters.begin(), this->m_mapViewParameters.end(), SessionParameterNameLess());
   file.Close();
-  return true;
+  return TRUE;
 }
 
 // OFFSET: 0x00DF8670

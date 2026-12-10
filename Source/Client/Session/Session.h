@@ -1329,7 +1329,7 @@ public:
   void InitWeaponHitWaveNames();
   const std::vector<std::string>* GetMapViewParameters(const char* rswName, int* found);
   void LoadLuaDataFiles();
-  bool LoadMapViewParameters();
+  BOOL LoadMapViewParameters();
   void InitCommandTables();
   void InitJobKeyNames();
   void InitResourceNameTables();
