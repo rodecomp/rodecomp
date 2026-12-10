@@ -4,6 +4,7 @@
 #include "Contents/Items/ItemInfo.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Window/UIFrameWnd.h"
+#include "Resource/MSGSTRINGID.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -122,7 +123,7 @@ public:
   /* 0111 */ unsigned char unknown_0111;
   /* 0114 */ int blessingAmount;
   /* 0118 */ int baseSuccessRate;
-  /* 011C */ std::vector<int> messageIds;
+  /* 011C */ std::vector<MSGSTRINGID> messageIds;
   /* 0128 */ ITEM_INFO item;
   /* 0220 */ unsigned char requestPending;
 };
