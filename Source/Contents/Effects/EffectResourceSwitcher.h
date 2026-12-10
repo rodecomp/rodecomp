@@ -54,7 +54,7 @@ public:
 
   __declspec(noinline) EZ2STREffectInfo* FindById(int id);
   int EffectId(const std::string& name);
-  std::vector<int> EffectIds();
+  std::vector<unsigned int> EffectIds();
   bool Load();
 };
 

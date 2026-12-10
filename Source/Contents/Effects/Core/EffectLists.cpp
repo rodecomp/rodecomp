@@ -5107,7 +5107,7 @@ bool EffectLists::RegisterAllocators() {
   }
 
   {
-    std::vector<int> ez2strEffects = CEZ2STREffectMgr::GetInstance()->EffectIds();
+    std::vector<unsigned int> ez2strEffects = CEZ2STREffectMgr::GetInstance()->EffectIds();
     for (auto id = ez2strEffects.begin(); id != ez2strEffects.end(); ++id) {
       this->RegisterAllocator(*id, new (std::nothrow) CEffectAllocator<CEZ2STREffectEx>);
     }

@@ -544,8 +544,8 @@ int CEZ2STREffectMgr::EffectId(const std::string& name) {
 
 // OFFSET: 0x00700BA0
 // FUNCTION: fn_06990
-std::vector<int> CEZ2STREffectMgr::EffectIds() {
-  std::vector<int> ids;
+std::vector<unsigned int> CEZ2STREffectMgr::EffectIds() {
+  std::vector<unsigned int> ids;
   const auto end = this->effects.end();
   for (auto it = this->effects.begin(); it != end; it++) {
     ids.push_back(it->second.id + 10000);
