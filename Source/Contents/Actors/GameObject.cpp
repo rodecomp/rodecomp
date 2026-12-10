@@ -49,6 +49,8 @@
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Core/Effect.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Effects/Skills/EnergyOrbEffect.h"
 #include "Contents/Effects/Skills/MonsterSkillEffects.h"
 #include "Contents/Effects/Core/MsgEffect.h"
@@ -1900,9 +1902,10 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         }
 
         if (skillEffect == 122) {
-          this->render.angle += 90.0f;
-          if (this->render.angle > 360.0f) {
-            this->render.angle -= 360.0f;
+          const float fullCircle = g_fullCircleAngle;
+          this->render.angle += g_cameraYawOffset;
+          if (this->render.angle > fullCircle) {
+            this->render.angle -= fullCircle;
           }
         } else if (!CSkillActionMgr::GetInstance()->OnSkillDamage(damageMessage->skillId, attacker, this, damageMessage->skillTarget)) {
           if (g_effectMgr->Spawn(this->render.accountId, skillEffect, offset, 0, -1, 0, 0) == nullptr) {
