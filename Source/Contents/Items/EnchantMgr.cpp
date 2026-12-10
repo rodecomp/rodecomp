@@ -164,7 +164,7 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
       effect = 0;
       break;
     }
-    g_effectMgr->Spawn(g_session.m_aid, effect, position, 0, -1, 0, 0);
+    g_effectMgr->Spawn(g_session.m_aid, effect, ZeroVector3d(position), 0, -1, 0, 0);
   } else if (messageId == MSI_ENCHANT_FAILED) {
     const vector3d position = {0.0f, 0.0f, 0.0f};
     int effect;
@@ -183,7 +183,7 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
       effect = 0;
       break;
     }
-    g_effectMgr->Spawn(g_session.m_aid, effect, position, 0, -1, 0, 0);
+    g_effectMgr->Spawn(g_session.m_aid, effect, ZeroVector3d(position), 0, -1, 0, 0);
   } else {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(messageId)), 0xFF, 0, 0, 0);
   }
