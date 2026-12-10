@@ -75,14 +75,22 @@ void UIWindow::AddSpriteCellOverlay(
     const float halfWidth = (endX + g_projectionDepthNumerator - startX) * g_depthAverageHalf;
     const float centerX = startX + halfWidth;
     const float centerY = upper + halfHeight;
-    x0 = (-halfWidth) * cosine - (-halfHeight) * sine + centerX;
-    y0 = (-halfWidth) * sine + (-halfHeight) * cosine + centerY;
-    x1 = halfWidth * cosine - (-halfHeight) * sine + centerX;
-    y1 = halfWidth * sine + (-halfHeight) * cosine + centerY;
-    x2 = (-halfWidth) * cosine - halfHeight * sine + centerX;
-    y2 = (-halfWidth) * sine + halfHeight * cosine + centerY;
-    x3 = halfWidth * cosine - halfHeight * sine + centerX;
-    y3 = halfWidth * sine + halfHeight * cosine + centerY;
+    const float rightSin = halfWidth * sine;
+    const float leftCos = -halfWidth * cosine;
+    const float bottomCos = halfHeight * cosine;
+    const float topSin = -halfHeight * sine;
+    const float bottomSin = halfHeight * sine;
+    const float topCos = -halfHeight * cosine;
+    const float rightCos = halfWidth * cosine;
+
+    x0 = leftCos - topSin + centerX;
+    y0 = topCos - rightSin + centerY;
+    x1 = rightCos - topSin + centerX;
+    y1 = rightSin - bottomCos + centerY;
+    x2 = leftCos - bottomSin + centerX;
+    y2 = bottomCos - rightSin + centerY;
+    x3 = rightCos - bottomSin + centerX;
+    y3 = bottomCos + rightSin + centerY;
   } else {
     if (!(frame->mirrored & 1)) {
       x0 = left;
