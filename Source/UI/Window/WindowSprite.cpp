@@ -31,9 +31,9 @@ void UIWindow::AddSpriteCellOverlay(
   const SpriteRleImage* rle = image;
   const SpriteFrameCell* frame = cell;
 
-  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x - 1) * scale * frame->scaleX * extentScale;
-  float left = static_cast<float>(frame->x) * scale * frame->scaleX;
   record.u0 = record.v0 = 0.0f;
+  float left = static_cast<float>(frame->x) * scale * frame->scaleX;
+  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + (frame->x - 1)) * scale * frame->scaleX * extentScale;
   float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + frame->y) * scale * frame->scaleY * extentScale;
   float top = static_cast<float>(frame->y) * scale * frame->scaleY;
   CTexture* texture;
@@ -102,14 +102,15 @@ void UIWindow::AddSpriteCellOverlay(
   }
 
   RenderVertex* vertices = primitive->quad;
-  vertices[0].x = x0 + g_depthAverageHalf;
-  vertices[1].x = x1 + g_depthAverageHalf;
-  vertices[0].y = y0 + g_depthAverageHalf;
-  vertices[1].y = y1 + g_depthAverageHalf;
-  vertices[2].y = y2 + g_depthAverageHalf;
-  vertices[2].x = x2 + g_depthAverageHalf;
-  vertices[3].x = x3 + g_depthAverageHalf;
-  vertices[3].y = y3 + g_depthAverageHalf;
+  const float halfPixel = g_depthAverageHalf;
+  vertices[0].x = x0 + halfPixel;
+  vertices[0].y = y0 + halfPixel;
+  vertices[1].x = x1 + halfPixel;
+  vertices[1].y = y1 + halfPixel;
+  vertices[2].x = x2 + halfPixel;
+  vertices[2].y = y2 + halfPixel;
+  vertices[3].x = x3 + halfPixel;
+  vertices[3].y = y3 + halfPixel;
 
   vertices[0].z = 0.000001f;
   vertices[0].rhw = 0.999999f;
