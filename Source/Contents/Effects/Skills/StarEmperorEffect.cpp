@@ -27,12 +27,10 @@ __declspec(noinline) CStarEmperorEffect::~CStarEmperorEffect() {
 }
 
 // INLINED
-static vector3d TransformPoint(const matrix& transform, const vector3d& point) {
-  vector3d result;
-  result.x = point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9];
-  result.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
-  result.z = point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11];
-  return result;
+static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
+  result.x = v.y * m.values[3] + v.x * m.values[0] + v.z * m.values[6] + m.values[9];
+  result.y = v.y * m.values[4] + v.x * m.values[1] + v.z * m.values[7] + m.values[10];
+  result.z = v.y * m.values[5] + v.x * m.values[2] + v.z * m.values[8] + m.values[11];
 }
 
 // OFFSET: 0x0072BD80
@@ -152,7 +150,8 @@ void CStarEmperorEffect::BuildSphere() {
 
       const vector3d point = {0.0f, 0.0f, -1.0f};
       for (int i = 0; i < 4; ++i) {
-        const vector3d position = TransformPoint(corners[i], point);
+        vector3d position;
+        MatrixMult(position, point, corners[i]);
         particle->vertices[i].x = position.x;
         particle->vertices[i].y = position.y;
         particle->vertices[i].z = position.z;
