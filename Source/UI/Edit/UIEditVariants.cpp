@@ -472,13 +472,12 @@ void UIEditCtrl3::PaintText() {
     ++this->lineCount;
   }
 
-  const int rows = this->geometry.height / this->lineHeight;
-
   if (this->wrappedLines.size() == 0) {
     this->DrawBlinkingCaret(color);
     return;
   }
 
+  const int rows = this->geometry.height / this->lineHeight;
   const int first = this->firstVisibleLine;
   const int last = std::min<std::size_t>(rows + first, this->wrappedLines.size());
 
