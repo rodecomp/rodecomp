@@ -4456,7 +4456,7 @@ void CPc::SetState(int state, int resetPosition) {
     return;
   }
 
-  if (current == ST_NATURE_PROTECTION && state != ST_DEAD) {
+  if (state != ST_DEAD && current == ST_NATURE_PROTECTION) {
     return;
   }
 
