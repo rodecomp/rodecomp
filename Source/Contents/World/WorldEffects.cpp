@@ -21,9 +21,10 @@ void CWorld::LoadMapEffects() {
   std::string name = reinterpret_cast<const char*>(this->gameMode->SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
   C3dWorldRes* resource = static_cast<C3dWorldRes*>(ResourceMgr::Instance().Load(name.c_str()));
 
-  for (WorldEffectRecord* record : resource->effects) {
+  for (std::list<WorldEffectRecord*>::iterator it = resource->effects.begin(); it != resource->effects.end(); ++it) {
+    WorldEffectRecord* record = *it;
     if (g_effectMgr->HasAllocator(record->id)) {
-      g_effectMgr->Spawn(0, record->id, record->position, 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, record->id, vector3d(record->position), 0, -1, 0, 0);
     } else {
       CEffectMaker* effect = new CEffectMaker;
       const int address = reinterpret_cast<int>(record);
@@ -35,7 +36,8 @@ void CWorld::LoadMapEffects() {
   g_effectMgr->LoadMapEffectScript(true);
 
   if (g_soundConfiguration.mode != SOUND_MODE_DISABLED) {
-    for (WorldSoundRecord* record : resource->sounds) {
+    for (std::list<WorldSoundRecord*>::iterator it = resource->sounds.begin(); it != resource->sounds.end(); ++it) {
+      WorldSoundRecord* record = *it;
       CSoundMaker* sound = new CSoundMaker;
       const int address = reinterpret_cast<int>(record);
       sound->SendMsg(nullptr, AM_SETPOS, address, 0, 0, 0, 0, 0);
