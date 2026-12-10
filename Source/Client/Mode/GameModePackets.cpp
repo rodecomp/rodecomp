@@ -24287,10 +24287,9 @@ void CGameMode::ReceiveAutoSpellList(const unsigned char* data) {
   if (!window) {
     return;
   }
-  const int* skill = packet->skillIds;
-  for (int i = 7; i != 0; --i, ++skill) {
-    if (*skill) {
-      window->SendMsg(nullptr, UM_ADDITEM, *skill, 0, 0, 0);
+  for (int i = 0; i < 7; ++i) {
+    if (packet->skillIds[i]) {
+      window->SendMsg(nullptr, UM_ADDITEM, packet->skillIds[i], 0, 0, 0);
     }
   }
 }
@@ -24358,18 +24357,15 @@ void CGameMode::ReceiveDivorce(const unsigned char* data) {
 // FUNCTION: fn_48569
 void CGameMode::ReceiveEmotion(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_EMOTION*>(data);
-  const int emotion = packet->type;
   const std::uint32_t aid = packet->gid;
-  CRenderObject *actor;
   if (aid == g_session.m_aid) {
-    actor = this->scene->player;
+    this->scene->player->SendMsg(nullptr, AM_CASH_EMOTION, 0, packet->type, 0, 0, 0, 0);
   } else {
-    actor = this->scene->GetGameActorByAID(aid);
-    if (!actor) {
-      return;
+    CRenderObject* actor = this->scene->GetGameActorByAID(aid);
+    if (actor != nullptr) {
+      actor->SendMsg(nullptr, AM_CASH_EMOTION, 0, packet->type, 0, 0, 0, 0);
     }
   }
-  actor->SendMsg(nullptr, AM_CASH_EMOTION, 0, emotion, 0, 0, 0, 0);
 }
 
 // OFFSET: 0x00D29990
