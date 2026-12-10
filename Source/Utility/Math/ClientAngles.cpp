@@ -91,9 +91,11 @@ void matrix::AppendXRotation(float radians) {
 // OFFSET: 0x00553270
 // FUNCTION: fn_02017
 void matrix::AppendYRotation(float radians) {
+  matrix temp;
   matrix rotation;
   rotation.MakeYRotation(radians);
-  Rotate(this->values, rotation);
+  temp.Compose(*this, rotation);
+  *this = temp;
 }
 
 // OFFSET: 0x00553570
