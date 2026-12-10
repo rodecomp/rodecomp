@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Contents/Actors/AccessoryId.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -281,12 +282,8 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
 
   int y = cell.y + this->m_y + offset.y;
   int x = this->m_x + cell.x + offset.x;
-  int clip = y;
-  int top = 0;
-  if (y >= 0) {
-    clip = 0;
-    top = y;
-  }
+  int clip = std::min(0, y);
+  int top = std::max(0, y);
   if (clip <= top) {
     this->m_window->geometry.surface->DrawSurface(
       x, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width,
