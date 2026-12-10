@@ -845,11 +845,12 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
   const float inverseDepth = g_projectionDepthNumerator / projected.z;
 
   rect[4] = inverseDepth;
-  rect[0] = (projected.x - halfWidth) * g_renderer->viewport.scaleX * inverseDepth + static_cast<float>(g_renderer->viewport.clipCenterX);
-  rect[1] = (projected.y - halfHeight) * g_renderer->viewport.scaleY * inverseDepth + static_cast<float>(g_renderer->viewport.clipCenterY);
-  CRenderer* renderer = g_renderer;
-  rect[2] = (halfWidth + projected.x) * renderer->viewport.scaleX * inverseDepth + static_cast<float>(renderer->viewport.clipCenterX);
-  rect[3] = (halfHeight + projected.y) * g_renderer->viewport.scaleY * inverseDepth + static_cast<float>(g_renderer->viewport.clipCenterY);
+  CRenderer* horizontal = g_renderer;
+  rect[0] = (projected.x - halfWidth) * horizontal->viewport.scaleX * inverseDepth + static_cast<float>(horizontal->viewport.clipCenterX);
+  CRenderer* vertical = g_renderer;
+  rect[1] = (projected.y - halfHeight) * vertical->viewport.scaleY * inverseDepth + static_cast<float>(vertical->viewport.clipCenterY);
+  rect[2] = (halfWidth + projected.x) * horizontal->viewport.scaleX * inverseDepth + static_cast<float>(horizontal->viewport.clipCenterX);
+  rect[3] = (halfHeight + projected.y) * vertical->viewport.scaleY * inverseDepth + static_cast<float>(vertical->viewport.clipCenterY);
 
   return !(static_cast<unsigned>(rect[0]) > g_renderer->viewport.width && static_cast<unsigned>(rect[2]) > g_renderer->viewport.width &&
            static_cast<unsigned>(rect[1]) > g_renderer->viewport.height && static_cast<unsigned>(rect[3]) > g_renderer->viewport.height);
