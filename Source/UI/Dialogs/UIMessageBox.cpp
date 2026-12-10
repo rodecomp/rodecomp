@@ -738,8 +738,8 @@ void UIMessageBox::Configure(
   this->SetSize(width, height);
   this->OnCreate(width, height);
   this->OnSize(width, height);
-  int x = (g_renderer->viewport.width - 640) / 2 + 185;
-  this->Move(x, (g_renderer->viewport.height - 480) / 2 + 180);
+  int y = (g_renderer->viewport.height - 480) / 2 + 180;
+  this->Move((g_renderer->viewport.width - 640) / 2 + 185, y);
   int inset = 0;
 
   if (icon) {
@@ -767,12 +767,12 @@ void UIMessageBox::Configure(
 
   switch (type) {
   case MESSAGE_BOX_CANCEL: {
+    int x = width - 46;
     auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[2][0] + ".bmp").c_str(), 0, 0);
     button->SetBitmap((prefix + names[2][1] + ".bmp").c_str(), 1, 0);
     button->SetBitmap((prefix + names[2][2] + ".bmp").c_str(), 2, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-    int x = width - 46;
     button->Move(x, height - 24);
     button->SetId(ID_CANCEL);
     this->AddChild(button);
