@@ -4076,7 +4076,8 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
   for (int ec = 0; ec < 4; ++ec) {
     const EffectPrimitiveSlot& slot = this->state.slots[ec];
 
-    if (slot.life != 1 || slot.alphaB <= 0) {
+    const short alpha = slot.alphaB;
+    if (slot.life != 1 || alpha <= 0) {
       continue;
     }
 
@@ -4096,57 +4097,49 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
     const int angle4 = angle3 + (angle3 + 90 < 360 ? 90 : -270);
     const char kind = slot.flag1[0];
 
-    vec1.Set(cs * (radius * g_cosTable[angle1]) - sn * 0.0f, radius * g_sinTable[angle1], sn * (radius * g_cosTable[angle1]) + cs * 0.0f);
-    vec2.Set(cs * (radius * g_cosTable[angle2]) - sn * 0.0f, radius * g_sinTable[angle2], sn * (radius * g_cosTable[angle2]) + cs * 0.0f);
-    vec3.Set(cs * (radius * g_cosTable[angle3]) - sn * 0.0f, radius * g_sinTable[angle3], sn * (radius * g_cosTable[angle3]) + cs * 0.0f);
-    vec4.Set(cs * (radius * g_cosTable[angle4]) - sn * 0.0f, radius * g_sinTable[angle4], sn * (radius * g_cosTable[angle4]) + cs * 0.0f);
+    vector3d corner1{cs * (radius * g_cosTable[angle1]) - sn * 0.0f, radius * g_sinTable[angle1], sn * (radius * g_cosTable[angle1]) + cs * 0.0f};
+    vector3d corner2{cs * (radius * g_cosTable[angle2]) - sn * 0.0f, radius * g_sinTable[angle2], sn * (radius * g_cosTable[angle2]) + cs * 0.0f};
+    vector3d corner3{cs * (radius * g_cosTable[angle3]) - sn * 0.0f, radius * g_sinTable[angle3], sn * (radius * g_cosTable[angle3]) + cs * 0.0f};
+    vector3d corner4{cs * (radius * g_cosTable[angle4]) - sn * 0.0f, radius * g_sinTable[angle4], sn * (radius * g_cosTable[angle4]) + cs * 0.0f};
 
-    if (kind == ORBIT_SQUARE_FACING_PALE_RED) {
-      const int face1 = angle1 + 90 < 360 ? angle1 + 90 : angle1 - 270;
-      const int face2 = face1 + (face1 + 90 < 360 ? 90 : -270);
-      const int face3 = face2 + (face2 + 90 < 360 ? 90 : -270);
+    if (kind == ORBIT_SQUARE_FACING_PALE_RED || kind == ORBIT_SQUARE_FACING_BLUE || kind == ORBIT_SQUARE_FACING_GRAY) {
       vec1.Set(radius * g_cosTable[angle1], 0.0f, radius * g_sinTable[angle1]);
-      vec2.Set(radius * g_cosTable[face1], 0.0f, radius * g_sinTable[face1]);
-      vec3.Set(radius * g_cosTable[face2], 0.0f, radius * g_sinTable[face2]);
-      vec4.Set(radius * g_cosTable[face3], 0.0f, radius * g_sinTable[face3]);
+      vec2.Set(radius * g_cosTable[angle2], 0.0f, radius * g_sinTable[angle2]);
+      vec3.Set(radius * g_cosTable[angle3], 0.0f, radius * g_sinTable[angle3]);
+      vec4.Set(radius * g_cosTable[angle4], 0.0f, radius * g_sinTable[angle4]);
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-    } else if (kind == ORBIT_SQUARE_FACING_BLUE || kind == ORBIT_SQUARE_FACING_GRAY) {
-      const int face1 = angle1 + (angle1 < 270 ? 90 : -270);
-      const int face2 = face1 + (face1 + 90 < 360 ? 90 : -270);
-      const int face3 = face2 + (face2 + 90 < 360 ? 90 : -270);
-      vec1.Set(radius * g_cosTable[angle1], 0.0f, radius * g_sinTable[angle1]);
-      vec2.Set(radius * g_cosTable[face1], 0.0f, radius * g_sinTable[face1]);
-      vec3.Set(radius * g_cosTable[face2], 0.0f, radius * g_sinTable[face2]);
-      vec4.Set(radius * g_cosTable[face3], 0.0f, radius * g_sinTable[face3]);
-      this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+      corner1 = vec1;
+      corner2 = vec2;
+      corner3 = vec3;
+      corner4 = vec4;
     }
 
     const vector3d& position = slot.vecBNow;
-    vec1.Set(offsetX + vec1.x + position.x, offsetY + vec1.y + position.y, offsetZ + vec1.z + position.z);
-    vec2.Set(offsetX + vec2.x + position.x, offsetY + vec2.y + position.y, offsetZ + vec2.z + position.z);
-    vec3.Set(offsetX + vec3.x + position.x, offsetY + vec3.y + position.y, offsetZ + vec3.z + position.z);
-    vec4.Set(offsetX + vec4.x + position.x, offsetY + vec4.y + position.y, offsetZ + vec4.z + position.z);
+    vec1.Set(offsetX + corner1.x + position.x, offsetY + corner1.y + position.y, offsetZ + corner1.z + position.z);
+    vec2.Set(offsetX + corner2.x + position.x, offsetY + corner2.y + position.y, offsetZ + corner2.z + position.z);
+    vec3.Set(offsetX + corner3.x + position.x, offsetY + corner3.y + position.y, offsetZ + corner3.z + position.z);
+    vec4.Set(offsetX + corner4.x + position.x, offsetY + corner4.y + position.y, offsetZ + corner4.z + position.z);
 
     if (kind == ORBIT_SQUARE_LIGHT_BLUE) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 100, 150, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 100, 150, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_PALE_YELLOW) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 250, 250, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 250, 250, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_FACING_PALE_RED) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_BLUE) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_RED) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 255, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 255, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_GREEN) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 50, 255, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 50, 255, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_FOREGROUND_PALE_RED) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     } else if (kind == ORBIT_SQUARE_FOREGROUND_BLUE) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     } else if (kind == ORBIT_SQUARE_FACING_BLUE) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (kind == ORBIT_SQUARE_FACING_GRAY) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 70, 70, 70, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 70, 70, 70, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
   }
 }
