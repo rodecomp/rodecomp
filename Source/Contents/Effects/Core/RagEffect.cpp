@@ -8138,11 +8138,13 @@ void CRagEffect::FrostSplash(int, int) {
   this->scene.lastPrim->state.totalTexture = 1;
   this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
 
-  const int textureRoll = ClampedRandom(10);
-  if (textureRoll > 0) {
+  bool water;
+  if (ClampedRandom(10) > 0) {
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\freeze_a_small.bmp", 0, false, true, false);
+    water = false;
   } else {
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\waterp1.tga", 0, false, true, false);
+    water = true;
   }
 
   this->scene.lastPrim->state.size = 4.0f;
@@ -8164,8 +8166,11 @@ void CRagEffect::FrostSplash(int, int) {
     this->scene.lastPrim->state.slots[index].flag1[12] = static_cast<char>(color - static_cast<char>(color / 100) * 100);
     this->scene.lastPrim->state.slots[index].life = 1;
     this->scene.lastPrim->state.slots[index].maxHeight = 0.05f;
-    const float distanceFactor = textureRoll < 1 ? 7.0f : 4.5f;
-    this->scene.lastPrim->state.slots[index].distance = scale * distanceFactor;
+    if (water == true) {
+      this->scene.lastPrim->state.slots[index].distance = scale * 7.0f;
+    } else {
+      this->scene.lastPrim->state.slots[index].distance = scale * 4.5f;
+    }
 
     this->scene.lastPrim->state.slots[index].vecBPre.y = static_cast<float>(ClampedRandom(30));
     this->scene.lastPrim->state.slots[index].height[0] = static_cast<float>(ClampedRandom(360));
@@ -8340,10 +8345,10 @@ void CRagEffect::SpriteRing(char kind) {
   this->scene.lastPrim->SetSpriteName(sprite);
   this->scene.lastPrim->SetActionName(action);
   const float radius = g_fireflyModeFive;
-  for (std::int16_t i = 0; i < 4; ++i) {
+  for (int i = 0; i < 4; ++i) {
     this->scene.lastPrim->state.slots[i].life = 1;
     this->scene.lastPrim->state.slots[i].rotStart =
-      static_cast<std::int16_t>((this->state.stateCnt * 4u + i) * 45u);
+      static_cast<std::int16_t>(static_cast<std::int16_t>(this->state.stateCnt * 4 + i) * 45);
     this->scene.lastPrim->state.slots[i].height[0] = 0.3f;
     this->scene.lastPrim->state.slots[i].vecBNow.x = 0.0f;
     this->scene.lastPrim->state.slots[i].vecBNow.y = -5.0f;
