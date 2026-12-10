@@ -49,21 +49,19 @@ void CSimpleStringMgr::Destroy() {
 // FUNCTION: fn_48554
 const char* CSimpleStringMgr::GetStringOrEmpty(const char* key) const {
   STR_TYPE type = static_cast<STR_TYPE>(2);
+  const char* result;
   if (key == nullptr || std::strlen(key) == 0) {
-    return g_emptyText;
+    result = nullptr;
+  } else {
+    auto table = this->m_tables.find(type);
+    if (this->m_tables.end() == table) {
+      result = nullptr;
+    } else {
+      auto entry = table->second.find(std::string(key));
+      result = table->second.end() != entry ? entry->second.c_str() : nullptr;
+    }
   }
-
-  auto table = this->m_tables.find(type);
-  if (this->m_tables.end() == table) {
-    return g_emptyText;
-  }
-
-  auto entry = table->second.find(std::string(key));
-  if (table->second.end() == entry) {
-    return g_emptyText;
-  }
-
-  return entry->second.c_str();
+  return result != nullptr ? result : g_emptyText;
 }
 
 // OFFSET: 0x007A9DA0
