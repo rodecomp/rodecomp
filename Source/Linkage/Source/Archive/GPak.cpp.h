@@ -508,14 +508,7 @@ __declspec(noinline) constexpr void std::fill<PakHashOf<PakArchiveKeyMap>::_Unch
   }
 }
 template <>
-// OFFSET: 0x006564D0
-// FUNCTION: fn_45535
-__declspec(noinline) std::shared_ptr<PakAuxiliaryCipherGostDecryption> std::make_shared<PakAuxiliaryCipherGostDecryption>() {
-  const auto _Rx = new std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>();
-  std::shared_ptr<PakAuxiliaryCipherGostDecryption> _Ret;
-  _Ret._Set_ptr_rep_and_enable_shared(std::addressof(_Rx->_Storage._Value), _Rx);
-  return _Ret;
-}
+std::shared_ptr<PakAuxiliaryCipherGostDecryption> std::make_shared<PakAuxiliaryCipherGostDecryption>();
 template <>
 // OFFSET: 0x00656590
 // FUNCTION: fn_45536
@@ -535,14 +528,7 @@ __declspec(noinline) std::shared_ptr<PakAuxiliaryCipherThreeWay> std::make_share
   return _Ret;
 }
 template <>
-// OFFSET: 0x00656710
-// FUNCTION: fn_45538
-__declspec(noinline) std::shared_ptr<PakAuxiliaryCipherIdea> std::make_shared<PakAuxiliaryCipherIdea>() {
-  const auto _Rx = new std::_Ref_count_obj2<PakAuxiliaryCipherIdea>();
-  std::shared_ptr<PakAuxiliaryCipherIdea> _Ret;
-  _Ret._Set_ptr_rep_and_enable_shared(std::addressof(_Rx->_Storage._Value), _Rx);
-  return _Ret;
-}
+std::shared_ptr<PakAuxiliaryCipherIdea> std::make_shared<PakAuxiliaryCipherIdea>();
 template <>
 // OFFSET: 0x006567D0
 // FUNCTION: fn_45539
@@ -573,11 +559,6 @@ void std::_Hash_vec<PakHashOf<PakArchiveKeyMap>::_Aliter>::_Tidy() noexcept {
   _Mypair._Myval2._Myend = nullptr;
 }
 template <>
-// OFFSET: 0x006572E0
-// FUNCTION: fn_05086
-std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::~_Ref_count_obj2() noexcept {
-}
-template <>
 // OFFSET: 0x006572F0
 // FUNCTION: fn_05087
 std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::~_Ref_count_obj2() noexcept {
@@ -586,11 +567,6 @@ template <>
 // OFFSET: 0x00657300
 // FUNCTION: fn_05088
 std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::~_Ref_count_obj2() noexcept {
-}
-template <>
-// OFFSET: 0x00657310
-// FUNCTION: fn_05089
-std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::~_Ref_count_obj2() noexcept {
 }
 template <>
 // OFFSET: 0x00657320
@@ -689,12 +665,6 @@ inline __declspec(noinline) void std::_Hash_vec<PakHashOf<PakArchiveKeyMap>::_Al
   }
 }
 template <>
-// OFFSET: 0x0065A200
-// FUNCTION: fn_05121
-void std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::_Delete_this() noexcept {
-  delete this;
-}
-template <>
 // OFFSET: 0x0065A210
 // FUNCTION: fn_05122
 void std::_Ref_count_obj2<PakAuxiliaryCipherGostEncryption>::_Delete_this() noexcept {
@@ -707,22 +677,10 @@ void std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::_Delete_this() noexcept {
   delete this;
 }
 template <>
-// OFFSET: 0x0065A230
-// FUNCTION: fn_05124
-void std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::_Delete_this() noexcept {
-  delete this;
-}
-template <>
 // OFFSET: 0x0065A240
 // FUNCTION: fn_05125
 void std::_Ref_count_obj2<AES>::_Delete_this() noexcept {
   delete this;
-}
-template <>
-// OFFSET: 0x0065A250
-// FUNCTION: fn_05126
-void std::_Ref_count_obj2<PakAuxiliaryCipherGostDecryption>::_Destroy() noexcept {
-  std::_Destroy_in_place(this->_Storage._Value);
 }
 template <>
 // OFFSET: 0x0065A260
@@ -734,12 +692,6 @@ template <>
 // OFFSET: 0x0065A270
 // FUNCTION: fn_05128
 void std::_Ref_count_obj2<PakAuxiliaryCipherThreeWay>::_Destroy() noexcept {
-  std::_Destroy_in_place(this->_Storage._Value);
-}
-template <>
-// OFFSET: 0x0065A280
-// FUNCTION: fn_05129
-void std::_Ref_count_obj2<PakAuxiliaryCipherIdea>::_Destroy() noexcept {
   std::_Destroy_in_place(this->_Storage._Value);
 }
 template <>
@@ -1265,10 +1217,8 @@ template class GPakEx::CipherModeFinal<GPakEx::RC5, GPakEx::DECRYPTION, GPakEx::
 template class GPakEx::CipherModeFinal<GPakEx::XTEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::XTEA::Enc>, GPakEx::CFB_Decryption>;
 template class GPakEx::CipherModeFinal<GPakEx::XTEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::XTEA::Enc>, GPakEx::OFB_Base>;
 template class GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Encryption>;
-template class GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
 template class GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::GOST::Enc>, GPakEx::CFB_Decryption>;
 template class GPakEx::CipherModeFinal<GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::ThreeWay::Enc>, GPakEx::CFB_Decryption>;
-template class GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 template class GPakEx::Crypter_SUB_XOR_AES_A<0x00F, 2, 16, 0, GPakEx::IDEA, true, 0x31, 1024, 1024>;
 template class GPakEx::Crypter_SUB_XOR_AES_A<0x00E, 2, 44, 0, GPakEx::IDEA, false, 0x34, 1024, 1024>;
 template class GPakEx::Crypter_SUB_XOR_AES_A<0x00D, 2, 16, 32, GPakEx::IDEA, false, 0x30, 2048, 1024>;

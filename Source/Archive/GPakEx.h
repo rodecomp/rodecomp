@@ -199,6 +199,99 @@ namespace GPakEx {
     bool IsForwardTransformation() const override;
   };
 
+  // OFFSET: 0x006469E0
+  // FUNCTION: fn_04885
+  // OFFSET: 0x00646A90
+  // FUNCTION: fn_04886
+  // OFFSET: 0x00646B40
+  // FUNCTION: fn_04887
+  // OFFSET: 0x00646BE0
+  // FUNCTION: fn_04888
+  // OFFSET: 0x00646C80
+  // FUNCTION: fn_04889
+  // OFFSET: 0x00646D90
+  // FUNCTION: fn_04890
+  // OFFSET: 0x00646E30
+  // FUNCTION: fn_04891
+  // OFFSET: 0x00646EE0
+  // FUNCTION: fn_04892
+  // OFFSET: 0x00646F90
+  // FUNCTION: fn_04893
+  // OFFSET: 0x00647030
+  // FUNCTION: fn_04894
+  // OFFSET: 0x006470D0
+  // FUNCTION: fn_04895
+  // OFFSET: 0x006568E0
+  // FUNCTION: fn_05074
+  // OFFSET: 0x00656980
+  // FUNCTION: fn_05075
+  // OFFSET: 0x00656A20
+  // FUNCTION: fn_05076
+  // OFFSET: 0x00656AC0
+  // FUNCTION: fn_05077
+  template <class CIPHER, CipherDir DIR, class BLOCKCIPHER, class MODE> CipherModeFinal<CIPHER, DIR, BLOCKCIPHER, MODE>::CipherModeFinal() {
+    this->m_cipher = &this->m_object;
+    this->ResizeBuffers();
+  }
+
+  // OFFSET: 0x00654BF0
+  // FUNCTION: fn_05033
+  // OFFSET: 0x00654C00
+  // FUNCTION: fn_05034
+  // OFFSET: 0x00654C10
+  // FUNCTION: fn_05035
+  // OFFSET: 0x00654C20
+  // FUNCTION: fn_05036
+  // OFFSET: 0x00654C30
+  // FUNCTION: fn_05037
+  // OFFSET: 0x00654C40
+  // FUNCTION: fn_05038
+  // OFFSET: 0x00654C50
+  // FUNCTION: fn_05039
+  // OFFSET: 0x00659AF0
+  // FUNCTION: fn_45528
+  // OFFSET: 0x00659B00
+  // FUNCTION: fn_45529
+  // OFFSET: 0x00659B10
+  // FUNCTION: fn_45530
+  template <CipherDir DIR, class BASE> bool BlockCipherFinal<DIR, BASE>::IsForwardTransformation() const {
+    return DIR == ENCRYPTION;
+  }
+
+  // OFFSET: 0x00654C60
+  // FUNCTION: fn_05040
+  // OFFSET: 0x00654C70
+  // FUNCTION: fn_05041
+  // OFFSET: 0x00654C80
+  // FUNCTION: fn_05042
+  // OFFSET: 0x00654C90
+  // FUNCTION: fn_05043
+  // OFFSET: 0x00654CA0
+  // FUNCTION: fn_05044
+  // OFFSET: 0x00654CB0
+  // FUNCTION: fn_05045
+  // OFFSET: 0x00654CC0
+  // FUNCTION: fn_05046
+  // OFFSET: 0x00654CD0
+  // FUNCTION: fn_05047
+  // OFFSET: 0x00654CE0
+  // FUNCTION: fn_05048
+  // OFFSET: 0x00654CF0
+  // FUNCTION: fn_05049
+  // OFFSET: 0x00654D00
+  // FUNCTION: fn_05050
+  // OFFSET: 0x00659B20
+  // FUNCTION: fn_45531
+  // OFFSET: 0x00659B30
+  // FUNCTION: fn_45532
+  // OFFSET: 0x00659B40
+  // FUNCTION: fn_45533
+  // OFFSET: 0x00659B50
+  // FUNCTION: fn_45534
+  template <class CIPHER, CipherDir DIR, class BLOCKCIPHER, class MODE> bool CipherModeFinal<CIPHER, DIR, BLOCKCIPHER, MODE>::IsForwardTransformation() const {
+    return DIR == ENCRYPTION;
+  }
+
   class GOST {
   public:
     class Base : public BlockCipher {
