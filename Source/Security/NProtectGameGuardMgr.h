@@ -26,7 +26,7 @@ public:
 
   // OFFSET: 0x0076C240
   // FUNCTION: fn_47506
-  CNProtectGameGuardMgr() : unknown_0008(0), m_gameLib(nullptr), m_hasError(false) {
+  CNProtectGameGuardMgr() : authCounter(0), m_gameLib(nullptr), m_hasError(false) {
     this->m_initialized = false;
     InitializeCriticalSection(&this->m_lock);
     if (this->Initialize()) {
@@ -41,7 +41,7 @@ public:
   virtual ~CNProtectGameGuardMgr();
 
   /* 0004 */ bool m_initialized;
-  /* 0008 */ unsigned int unknown_0008;
+  /* 0008 */ unsigned int authCounter;
   /* 000C */ void* m_gameLib;
   /* 0010 */ bool m_hasError;
   /* 0014 */ std::string m_errorMessage;

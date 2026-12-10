@@ -64,7 +64,7 @@ CNProtectGameGuardMgr::~CNProtectGameGuardMgr() {
 // FUNCTION: fn_08205
 void CNProtectGameGuardMgr::ProcessAuth(int first, int second) {
   NSyncObject lock(&this->m_lock);
-  Send_CSAuth3ToGameMon(reinterpret_cast<const unsigned char*>(first), second, this->unknown_0008);
+  Send_CSAuth3ToGameMon(reinterpret_cast<const unsigned char*>(first), second, this->authCounter);
 }
 
 // OFFSET: 0x0076C6E0
@@ -80,7 +80,7 @@ void CNProtectGameGuardMgr::Stop() {
   {
     CNProtectGameGuardMgr* const manager = g_nProtectGameGuardMgr;
     NSyncObject managerLock(&manager->m_lock);
-    counter = manager->unknown_0008;
+    counter = manager->authCounter;
   }
 
   if (token.id == static_cast<int>(counter) && token.bytes.size() != 0) {
@@ -201,7 +201,7 @@ void CNProtectGameGuardMgr::SetHwnd(HWND window) {
 // FUNCTION: fn_08220
 void CNProtectGameGuardMgr::IncrementCounter() {
   NSyncObject lock(&this->m_lock);
-  ++this->unknown_0008;
+  ++this->authCounter;
 }
 
 // OFFSET: 0x0076DFA0
