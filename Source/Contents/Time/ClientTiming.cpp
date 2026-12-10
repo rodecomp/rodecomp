@@ -528,47 +528,47 @@ void CSession::SetHotkeySkillLevel(std::uint32_t skillLevel, int index) {
   this->hotkeySkillLevels[index] = skillLevel;
 }
 
+// OFFSET: 0x00E08750
+// FUNCTION: fn_23766
+SessionRecord6144 CSession::FindAchievementRecord(int key) const {
+  auto found = this->achievements.find(key);
+  if (found != this->achievements.end()) {
+    return found->second;
+  }
+
+  return {};
+}
+
 // OFFSET: 0x00E265C0
 // FUNCTION: fn_23916
 void CSession::RefreshTrackedAchievement(int id) {
   auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [&](SessionRecord6178 record) { return id == record.id; });
-  if (found == this->trackedAchievements.end()) {
-    return;
-  }
+  if (found != this->trackedAchievements.end()) {
+    const SessionRecord6144 progress = g_session.FindAchievementRecord(id);
+    AchievementInfo info;
+    g_achievementMgr->GetAchievement(info, id);
+    found->completed = progress.completed;
 
-  const SessionRecord6144 progress = [](int key) -> SessionRecord6144 {
-    const auto end = g_session.achievements.end();
-    const auto foundRecord = g_session.achievements.find(key);
-    if (foundRecord != end) {
-      return foundRecord->second;
-    }
+    for (unsigned int i = 0; i < info.rewards.size(); ++i) {
+      if (info.progressMode == 0) {
+        if (info.rewards[i].text.size() > 40) {
+          found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s...", info.rewards[i].text.substr(0, 40).c_str()));
+        } else {
+          found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s", info.rewards[i].text.c_str()));
+        }
 
-    return {};
-  }(id);
+        found->objectives[i].completed = static_cast<int>(progress.objectives[i]) > 0;
+      } else if (info.progressMode == 1) {
+        int value = progress.objectives[i];
+        std::string count = FormatOwnedString("(%d/%d)", value, info.rewards[i].targetCount);
+        if (info.rewards[i].text.size() + count.size() > 40) {
+          found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s...%s", info.rewards[i].text.substr(0, 40 - count.size()).c_str(), count.c_str()));
+        } else {
+          found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s %s", info.rewards[i].text.c_str(), count.c_str()));
+        }
 
-  AchievementInfo info;
-  g_achievementMgr->GetAchievement(info, id);
-  found->completed = progress.completed;
-
-  for (unsigned int i = 0; i < info.rewards.size(); ++i) {
-    if (info.progressMode == 0) {
-      if (info.rewards[i].text.size() > 40) {
-        found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s...", info.rewards[i].text.substr(0, 40).c_str()));
-      } else {
-        found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s", info.rewards[i].text.c_str()));
+        found->objectives[i].completed = value == info.rewards[i].targetCount;
       }
-
-      found->objectives[i].completed = static_cast<int>(progress.objectives[i]) > 0;
-    } else if (info.progressMode == 1) {
-      int value = progress.objectives[i];
-      std::string count = FormatOwnedString("(%d/%d)", value, info.rewards[i].targetCount);
-      if (info.rewards[i].text.size() + count.size() > 40) {
-        found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s...%s", info.rewards[i].text.substr(0, 40 - count.size()).c_str(), count.c_str()));
-      } else {
-        found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s %s", info.rewards[i].text.c_str(), count.c_str()));
-      }
-
-      found->objectives[i].completed = value == info.rewards[i].targetCount;
     }
   }
 }

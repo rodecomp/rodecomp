@@ -578,17 +578,6 @@ std::int64_t CSession::FindSummonMaxHp(std::int64_t key) const {
   return -1;
 }
 
-// OFFSET: 0x00E08750
-// FUNCTION: fn_23766
-SessionRecord6144 CSession::FindAchievementRecord(int key) const {
-  auto found = this->achievements.find(key);
-  if (found != this->achievements.end()) {
-    return found->second;
-  }
-
-  return {};
-}
-
 // INLINED
 static __forceinline void SplitDate(const __time32_t& time, std::int16_t& year, std::int16_t& month, std::int16_t& day) {
   const std::tm local = *_localtime32(&time);
