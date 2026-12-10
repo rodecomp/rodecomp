@@ -255,34 +255,6 @@ void UIListBox::Clear() {
   this->Invalidate();
 }
 
-// INLINED
-static void SetScrollRange(UIScrollBar* bar, int maximum, int visible, int total) {
-  bar->maximum = maximum;
-  bar->visible = visible;
-  bar->total = total;
-  bar->Invalidate();
-  if (bar->position > bar->maximum) {
-    bar->position = bar->maximum;
-  }
-}
-
-// OFFSET: 0x00895ED0
-// FUNCTION: fn_11512
-void UIListBox::Refresh() {
-  const int visible = this->geometry.height / this->lineHeight;
-  const int hidden = static_cast<int>(this->lines.size()) - visible;
-  const int overflow = hidden >= 0 ? hidden : 0;
-
-  this->verticalOverflow = overflow != 0;
-  if (overflow != 0) {
-    SetScrollRange(this->verticalBar, this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
-  } else {
-    SetScrollRange(this->verticalBar, 0, visible, static_cast<int>(this->lines.size()));
-  }
-
-  this->verticalBar->Invalidate();
-}
-
 // OFFSET: 0x0089C270
 // FUNCTION: fn_45597
 void UIListBox::SetScrollPosition(int value) {

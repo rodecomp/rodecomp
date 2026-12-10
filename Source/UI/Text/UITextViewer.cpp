@@ -250,34 +250,6 @@ void UITextViewEX::OnCreate(int width, int height) {
   UIListBox::OnCreate(width, height);
 }
 
-// INLINED
-static void SetScrollRange(UIScrollBar* bar, int maximum, int visible, int total) {
-  bar->maximum = maximum;
-  bar->visible = visible;
-  bar->total = total;
-  bar->Invalidate();
-  if (bar->position > bar->maximum) {
-    bar->position = bar->maximum;
-  }
-}
-
-// OFFSET: 0x00896100
-// FUNCTION: fn_11515
-void UITextViewEX::Refresh() {
-  const int visible = this->geometry.height / this->lineHeight;
-  const int excess = static_cast<int>(this->lineLinks.size()) - visible;
-  const int overflow = excess >= 0 ? excess : 0;
-
-  this->verticalOverflow = overflow != 0;
-  if (overflow != 0) {
-    SetScrollRange(this->verticalBar, this->bottomMargin + overflow, visible, static_cast<int>(this->lineLinks.size()));
-  } else {
-    SetScrollRange(this->verticalBar, 0, visible, static_cast<int>(this->lineLinks.size()));
-  }
-
-  this->verticalBar->Invalidate();
-}
-
 // OFFSET: 0x00874DF0
 // FUNCTION: fn_11194
 void UIItemTagCtrl::AddTagButton(UIWindow* button) {

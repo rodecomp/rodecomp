@@ -960,6 +960,52 @@ void UIScrollBar::SetRange(int maximum, int visible, int total) {
   }
 }
 
+// OFFSET: 0x00895ED0
+// FUNCTION: fn_11512
+void UIListBox::Refresh() {
+  const int visible = this->geometry.height / this->lineHeight;
+  int overflow = static_cast<int>(this->lines.size()) - visible;
+  if (overflow < 0) {
+    overflow = 0;
+  }
+  if (overflow != 0) {
+    this->verticalOverflow = 1;
+  } else {
+    this->verticalOverflow = 0;
+  }
+
+  if (this->verticalOverflow != 0) {
+    this->verticalBar->SetRange(this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
+  } else {
+    this->verticalBar->SetRange(0, visible, static_cast<int>(this->lines.size()));
+  }
+
+  this->verticalBar->Invalidate();
+}
+
+// OFFSET: 0x00896100
+// FUNCTION: fn_11515
+void UITextViewEX::Refresh() {
+  const int visible = this->geometry.height / this->lineHeight;
+  int overflow = static_cast<int>(this->lineLinks.size()) - visible;
+  if (overflow < 0) {
+    overflow = 0;
+  }
+  if (overflow != 0) {
+    this->verticalOverflow = 1;
+  } else {
+    this->verticalOverflow = 0;
+  }
+
+  if (this->verticalOverflow != 0) {
+    this->verticalBar->SetRange(this->bottomMargin + overflow, visible, static_cast<int>(this->lineLinks.size()));
+  } else {
+    this->verticalBar->SetRange(0, visible, static_cast<int>(this->lineLinks.size()));
+  }
+
+  this->verticalBar->Invalidate();
+}
+
 // OFFSET: 0x0087DF00
 // FUNCTION: fn_11261
 void UIBasicItemCtrl::DragAndDrop(int, int, std::intptr_t argument3) {
