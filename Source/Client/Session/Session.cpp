@@ -4209,11 +4209,6 @@ void CSession::InitCommandTables() {
   this->m_shortcutCommands.push_back("Alt + J");
 }
 
-// OFFSET: 0x00DC2710
-// FUNCTION: fn_22757
-__declspec(noinline) SessionTraits::SessionTraits() {
-}
-
 union SessionShopMapDtor {
   /* 0000 */ std::map<int, SessionShop> m_shops;
   ~SessionShopMapDtor();

@@ -247,15 +247,6 @@ struct PendingActorNames {
 };
 static_assert(sizeof(PendingActorNames) == 0x8);
 
-struct SessionTraits {
-  SessionTraits();
-
-  /* 0000 */ std::map<int, int> stats;
-  /* 0008 */ int bonus[6];
-  /* 0020 */ std::int64_t points[6];
-};
-static_assert(sizeof(SessionTraits) == 0x50);
-
 enum AdminSubMode : int {
   ADMIN_SUBMODE_MONSTER_ACTION_VALIDATION = 1,
   ADMIN_SUBMODE_EXP_DEBUG = 2,
