@@ -97,7 +97,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
       bend += 360;
     }
 
-    float rest = 1.0f - slot.height[9];
+    float rest = g_projectionDepthNumerator - slot.height[9];
     vec[0].x = g_cosTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[1].x;
     vec[0].z = g_sinTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[1].z;
     vec[3].x = g_cosTable[bend] * (rest * g_fogDepthOffset) + vec[2].x;
@@ -116,7 +116,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
 
     bend += (bend - 20 < 0 ? 360 : 0);
 
-    rest = 1.0f - slot.height[9];
+    rest = g_projectionDepthNumerator - slot.height[9];
     vec[1] = vec[0];
     vec[2] = vec[3];
     vec[0].x = g_cosTable[bend - 20] * (rest * g_foldingRibbonHalfWidth) + vec[1].x;
