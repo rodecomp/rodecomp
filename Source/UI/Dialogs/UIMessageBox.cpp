@@ -3378,7 +3378,6 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       this->SaveLogin();
       break;
     case ID_CLASSCOMBO: {
-      int x = 60;
       if (g_windowMgr.comboBoxWnd != nullptr) {
         g_windowMgr.CloseWindow(WID_COMBOBOXWND);
       }
@@ -3388,13 +3387,11 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       for (unsigned int index = 0; index < this->savedAccounts.size(); ++index) {
         list->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->savedAccounts[index].c_str()), 0, 0, 0);
       }
-      int height = count * 16;
+      const int height = std::min(count * 16, 48);
       list->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-      if (height > 48) {
-        height = 48;
-      }
       list->Resize(74, height);
       list->SendMsg(nullptr, UM_SET_CALLER_WID, WID_LOGINWND, 0, 0, 0);
+      int x = 60;
       int y = 96;
       this->ToScreen(x, y);
       list->Move(x + 1, y);
