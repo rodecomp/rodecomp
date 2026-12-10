@@ -6782,11 +6782,11 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * slot.flag1[1];
     } else {
       alpha = 50;
-      if (vec1.y < -4.0f) {
-        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
+      if (vec1.y < g_effectHoverLowerY) {
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
       }
-      if (vec1.y > -0.5f) {
-        alpha = static_cast<int>(vec1.y * -100.0f);
+      if (g_effectHoverUpperY < vec1.y) {
+        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
       }
     }
 
@@ -6842,11 +6842,11 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * slot.flag1[2];
     } else {
       alpha = 50;
-      if (vec1.y < -4.0f) {
-        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
+      if (vec1.y < g_effectHoverLowerY) {
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
       }
-      if (vec1.y > -0.5f) {
-        alpha = static_cast<int>(vec1.y * -100.0f);
+      if (g_effectHoverUpperY < vec1.y) {
+        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
       }
     }
 
@@ -6899,11 +6899,11 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * slot.flag1[3];
     } else {
       alpha = 50;
-      if (vec1.y < -4.0f) {
-        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
+      if (vec1.y < g_effectHoverLowerY) {
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
       }
-      if (vec1.y > -0.5f) {
-        alpha = static_cast<int>(vec1.y * -100.0f);
+      if (g_effectHoverUpperY < vec1.y) {
+        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
       }
     }
 
@@ -6956,11 +6956,11 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * slot.flag1[4];
     } else {
       alpha = 50;
-      if (vec1.y < -4.0f) {
-        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
+      if (vec1.y < g_effectHoverLowerY) {
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
       }
-      if (vec1.y > -0.5f) {
-        alpha = static_cast<int>(vec1.y * -100.0f);
+      if (g_effectHoverUpperY < vec1.y) {
+        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
       }
     }
 
