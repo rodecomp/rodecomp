@@ -10,7 +10,7 @@
 #include <cstdlib>
 #include <cstring>
 
-extern template std::vector<int>::~vector();
+
 template __declspec(noinline) std::vector<int>::vector(const std::vector<int>&);
 
 // OFFSET: 0x006D45E0
