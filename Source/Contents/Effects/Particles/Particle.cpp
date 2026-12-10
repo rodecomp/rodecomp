@@ -607,17 +607,8 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
   }
 
   if (this->m_angle > 0.0f || this->m_pitch > 0.0f || this->m_yaw > 0.0f) {
-    matrix rotation;
-    rotation.Identity();
-    if (this->m_angle > 0.0f) {
-      rotation.AppendZRotation(ToRadians(this->m_angle));
-    }
-    if (this->m_pitch > 0.0f) {
-      rotation.AppendXRotation(ToRadians(this->m_pitch));
-    }
-    if (this->m_yaw > 0.0f) {
-      rotation.AppendYRotation(ToRadians(this->m_yaw));
-    }
+    matrix rotationStorage;
+    const matrix& rotation = this->GetScreenRotation(rotationStorage);
 
     for (int i = 0; i < 4; ++i) {
       vector3d point;
