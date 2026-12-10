@@ -862,7 +862,7 @@ __forceinline void UIAdvenPartyBoardWnd::Search(int trigger) {
 
   if (!Digits(TextValue(this->minimum))) {
     char number[10] = {};
-    StringFormat(number, sizeof(number), _TRUNCATE, "%d", std::max(1, (g_session.m_level - 5)));
+    StringFormat(number, sizeof(number), _TRUNCATE, "%d", g_session.m_level - 5 > 1 ? g_session.m_level - 5 : 1);
     this->minimum->SetText(number);
   }
 
