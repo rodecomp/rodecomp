@@ -90,7 +90,7 @@ constexpr __declspec(allocator) ChangeMaterialEntry * std::allocator<ChangeMater
 
 extern template std::string& std::string::assign(const char*, std::string::size_type);
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
-extern template std::vector<int>::~vector();
+
 
 template <>
 // OFFSET: 0x005DD9B0
