@@ -47,9 +47,10 @@ void* PakRegistry::ReadLooseResource(const char* filename, std::uint32_t* size) 
         CloseHandle(file);
 
         const char* extension = PathFindExtensionA(filename);
-        if (!extension || std::strcmp(extension, ".ebm") != 0) {
-          g_ggHashMgr->VerifyFile(filename);
+        if (extension && std::strcmp(extension, ".ebm") == 0) {
+          return data;
         }
+        g_ggHashMgr->VerifyFile(filename);
 
         return data;
       }
