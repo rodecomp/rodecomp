@@ -3962,8 +3962,8 @@ void C3dGrannyGameActor::ProcessMotion() {
 // FUNCTION: fn_21183
 void CGrannyCorpse3d::Render(int argument) {
   const matrix& view = *reinterpret_cast<const matrix*>(argument);
-  std::uint16_t* indices = nullptr;
   CTexture* texture = nullptr;
+  std::uint16_t* indices = nullptr;
   RenderCommand* command;
 
   this->clock = GrannyGetSystemSeconds();
@@ -3989,13 +3989,14 @@ void CGrannyCorpse3d::Render(int argument) {
   g_modeMgr.GetGameMode();
   matrix inverse;
   inverse.MakeInverse(view);
-  float lightX = inverse.values[0] * 0.0f - inverse.values[3] * 300.0f + inverse.values[6] * 0.0f + inverse.values[9];
-  float lightY = inverse.values[1] * 0.0f - inverse.values[4] * 300.0f + inverse.values[7] * 0.0f + inverse.values[10];
-  float lightZ = inverse.values[2] * 0.0f - inverse.values[5] * 300.0f + inverse.values[8] * 0.0f + inverse.values[11];
-  const float scale = 1.0f / SquareRoot(lightY * lightY + lightX * lightX + lightZ * lightZ);
-  lightZ *= scale;
-  lightX *= scale;
-  lightY *= scale;
+  float light[3];
+  light[0] = inverse.values[0] * 0.0f - inverse.values[3] * 300.0f + inverse.values[6] * 0.0f + inverse.values[9];
+  light[1] = inverse.values[1] * 0.0f - inverse.values[4] * 300.0f + inverse.values[7] * 0.0f + inverse.values[10];
+  light[2] = inverse.values[2] * 0.0f - inverse.values[5] * 300.0f + inverse.values[8] * 0.0f + inverse.values[11];
+  const float scale = 1.0f / SquareRoot(light[1] * light[1] + light[0] * light[0] + light[2] * light[2]);
+  light[0] *= scale;
+  light[1] *= scale;
+  light[2] *= scale;
 
   float screenX;
   float screenY;
@@ -4031,7 +4032,7 @@ void CGrannyCorpse3d::Render(int argument) {
         g_renderer->Project(&position.x, world.values, output);
         output.u = vertex.uv[0];
         output.v = vertex.uv[1];
-        const float shade = lightX * vertex.normal[0] + lightY * vertex.normal[1] + lightZ * vertex.normal[2];
+        const float shade = light[0] * vertex.normal[0] + light[1] * vertex.normal[1] + light[2] * vertex.normal[2];
         const float clamped = 1.0f < shade ? 1.0f : shade;
         this->brightness = static_cast<unsigned>((0.0f > clamped ? 0.0f : clamped) * 100.0f + 155.0f);
         output.diffuse = (this->alpha << 24) + static_cast<unsigned char>(this->brightness) * 0x10101;
