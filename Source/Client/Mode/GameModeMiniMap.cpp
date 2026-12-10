@@ -501,6 +501,7 @@ void CGameMode::DrawMiniMapMarker(
     border.bottom = rect.bottom + 1;
     CTexture* white = g_texMgr.Default();
     this->DrawTexture(border, 0, 0.0999f, 0x99FFFFFF, white, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
+    white = g_texMgr.Default();
     this->DrawTexture(rect, 0, 0.0999f, color, white, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
     if (g_windowMgr.miniMapWnd) {
       g_windowMgr.miniMapWnd->SendMsg(nullptr, UM_MINIMAP_SET_MARK_POS, x, y, 0, 0);
@@ -528,6 +529,7 @@ void CGameMode::DrawMiniMapMarker(
     shadow.bottom = rect.bottom + 4;
     CTexture* marker = g_texMgr.Load(texture.c_str(), 0, false, true, false);
     this->DrawTexture(shadow, angle, 0.0999f, 0x77333333, marker, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
+    marker = g_texMgr.Load(texture.c_str(), 0, false, true, false);
     this->DrawTexture(rect, angle, 0.0999f, color, marker, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
     if (s_lastPlayerX != x || s_lastPlayerY != y) {
       s_lastPlayerX = x;
