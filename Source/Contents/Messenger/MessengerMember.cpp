@@ -1688,18 +1688,18 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       break;
     }
     switch (this->menuItems[a].value) {
-    case MENUID_EXPEL:
-    case MENUID_DELETE_WHISPER_NAME:
-      this->SendMsg(nullptr, UM_COMMAND, ID_DELETE_FRIEND, 0, 0, 0);
-      break;
-    case MENUID_QUERYINFO:
-      this->SendMsg(nullptr, UM_COMMAND, ID_FRIEND_INFO, 0, 0, 0);
-      break;
     case MENUID_SEND_MSG:
       this->SendMsg(nullptr, UM_COMMAND, ID_SENDMSG, 0, 0, 0);
       break;
     case MENUID_TALKONLYTWO:
       this->SendMsg(nullptr, UM_COMMAND, ID_TALK, 0, 0, 0);
+      break;
+    case MENUID_QUERYINFO:
+      this->SendMsg(nullptr, UM_COMMAND, ID_FRIEND_INFO, 0, 0, 0);
+      break;
+    case MENUID_EXPEL:
+    case MENUID_DELETE_WHISPER_NAME:
+      this->SendMsg(nullptr, UM_COMMAND, ID_DELETE_FRIEND, 0, 0, 0);
       break;
     case MENUID_LEAVE:
       this->SendMsg(nullptr, UM_COMMAND, ID_LEAVE, 0, 0, 0);
