@@ -938,12 +938,8 @@ void CEternalSlashAttackEffect::OnProcess() {
 // FUNCTION: fn_48442
 __forceinline void CEternalSlashAttackEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
-    const float baseX = this->position[0];
-    const float baseY = this->position[1];
-    const float baseZ = this->position[2];
-    emitter->position.z = baseZ + emitter->offset.z;
-    emitter->position.y = baseY + emitter->offset.y;
-    emitter->position.x = baseX + emitter->offset.x;
+    const vector3d& offset = emitter->offset;
+    emitter->position = Add(offset, this->positionVector);
     emitter->Process(0.0f, 0.0f, 0.0f);
   }
 }
