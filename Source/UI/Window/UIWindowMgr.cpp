@@ -2411,7 +2411,11 @@ void UIWindowMgr::DrawLoginOverlay() {
         this->loginBottomPanelOffset.x += static_cast<short>(g_mouse.deltaY);
       }
     } else if (this->loginDragRegion == 5) {
-      if (g_serviceType != ServiceKorea || this->loginSidePanelOffset.x + g_mouse.deltaX >= 0) {
+      if (g_serviceType == ServiceKorea) {
+        if (this->loginSidePanelOffset.x + g_mouse.deltaX >= 0) {
+          this->loginSidePanelOffset.x += static_cast<short>(g_mouse.deltaX);
+        }
+      } else {
         this->loginSidePanelOffset.x += static_cast<short>(g_mouse.deltaX);
       }
     }
