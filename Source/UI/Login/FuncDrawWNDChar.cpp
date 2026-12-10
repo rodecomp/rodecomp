@@ -1,4 +1,4 @@
-#include <algorithm>
+﻿#include <algorithm>
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Contents/Actors/AccessoryId.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -258,8 +258,8 @@ void FuncDrawWNDChar::DrawLayerOverlay(int layer, const std::pair<CSprRes*, CAct
   }
 
   SpriteAtlasRecord record{};
-  record.u0 = 0.0f;
   record.v0 = 0.0f;
+  record.u0 = 0.0f;
   const SpriteRleImage* image = resource.first->images[cell.imageType][cell.image];
   if (cell.imageType == 0 && !g_renderer->atlas.Find(image, palette, record)) {
     g_renderer->atlas.Insert(image, palette, record);
