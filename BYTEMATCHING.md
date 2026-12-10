@@ -726,6 +726,14 @@ register allocation: leave it.
   maintenance symbol <id> --decorated <real>` (six OnWheel overrides -> 100, zero source changes).
 - **Wrong DB decorated name** (invented param types): the function never appears in `td check`;
   correcting the name can make it exact.
+- **Unnamed STL helpers (`sub_<ADDR>`): identify by compiling the instantiation alone.** Put
+  `void* (*volatile p)(size_t) = &std::_Allocate<8>;` in a scratch .cpp, compile it with the
+  unit's shape flags plus `/FAsc` (taking the address emits it at `/Ob2` with its own
+  helpers inlined; `/Ob0` gives a different body), and compare with `td disasm` (relocs
+  masked). fn_07302 `sub_718EF0` (73 B) = `std::_Allocate<8,std::_Default_allocate_traits,0>`,
+  fixed with `td maintenance symbol --name --decorated`. Keep the unit: the linker keeps one
+  COMDAT copy, and the address between two functions of a unit (here
+  `MonsterSkillEffects.cpp`) says which object it came from, not where the template belongs.
 - **Symbol size vs trailing int3** (K357/K393): extending a symbol over MSVC's 0xCC after a final
   noreturn call equalises sizes; only when >= ~98% AND the rest truly matches (compare bytes
   yourself with relocs masked). 24 of 83 gained, 58 lost heavily. Test in a local copy of
