@@ -1901,12 +1901,6 @@ int UIWindowMgr::LoadReplayWindows(const std::vector<unsigned char>& data) {
   return static_cast<int>(offset);
 }
 
-// INLINED
-static void SetWhisperCode(UIWhisperWnd* window, const char* text) {
-  std::string code(text);
-  window->m_code = std::move(code);
-}
-
 // OFFSET: 0x00AA9100
 // FUNCTION: fn_17253
 int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d, std::intptr_t e) {
@@ -1935,7 +1929,7 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
         window->m_name = name + "  (" + reinterpret_cast<const char*>(b) + ")  *^_^*";
       }
       if (c != 0) {
-        SetWhisperCode(window, reinterpret_cast<const char*>(c));
+        window->m_code = std::string(reinterpret_cast<const char*>(c));
       }
       const int count = static_cast<int>(this->namedWindows.size());
       if (count != 0) {
