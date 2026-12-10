@@ -246,6 +246,7 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
       if (static_cast<float>(keys[next].frame) > frame) {
         if (next == 0) {
           a = base.GetRotation();
+          a.frame = 0;
           b = keys[0];
         } else {
           a = keys[next - 1];
