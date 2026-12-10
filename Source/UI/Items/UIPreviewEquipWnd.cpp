@@ -93,11 +93,12 @@ void UIPreviewEquipWnd::CreateForPlayer() {
   int height = 224;
   CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
   if (player) {
-    height = 260;
-    width = 280;
-    if (!player->isRiding) {
-      height = 224;
+    if (player->isRiding) {
+      width = 280;
+      height = 260;
+    } else {
       width = 140;
+      height = 224;
     }
     this->m_render = new CCharacterRender(width, height);
     this->SyncFromPlayer();
@@ -150,7 +151,7 @@ void UIPreviewEquipWnd::CreateForPlayer() {
 
   this->m_actionButton = new UIBasicButton();
   this->m_actionButton->Configure(80, LookupMessage(MSI_RESET));
-  this->m_actionButton->Move(static_cast<int>((this->geometry.width - this->m_actionButton->geometry.width) * 0.5), this->geometry.height - 30);
+  this->m_actionButton->Move(static_cast<int>((this->geometry.width - 80) * 0.5), this->geometry.height - 30);
   this->m_actionButton->SetId(ID_RESET);
   this->m_actionButton->invalidateParent = 1;
   this->AddChild(this->m_actionButton);
