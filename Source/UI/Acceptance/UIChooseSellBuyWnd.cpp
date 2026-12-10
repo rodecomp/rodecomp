@@ -6842,11 +6842,11 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
 
     case ID_REFRESH:
       if (this->items.begin() != this->items.end()) {
-        for (ITEM_INFO& item : this->items) {
+        for (auto it = this->items.begin(); it != this->items.end(); ++it) {
           NCashRentalPacket packet;
           packet.packetType = ID_CZ_REQ_COUNT_BARGAIN_SALE_ITEM;
           packet.accountId = g_session.m_aid;
-          packet.itemId = std::atoi(item.itemId.c_str());
+          packet.itemId = std::atoi(it->itemId.c_str());
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         }
         return 0;
@@ -6924,7 +6924,6 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       break;
     }
     case DRAG_ITEM_STORAGE: {
-      ITEM_INFO item;
       if (g_session.GetNumPurchaseItems() >= 8) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         return 0;
@@ -6948,6 +6947,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
           }
         }
       }
+      ITEM_INFO item;
       item.Assign(mode->drag);
       item.bindOnEquip = static_cast<std::uint16_t>(this->m_selectedIndex);
       g_session.MergeItem1720ByName(item);
