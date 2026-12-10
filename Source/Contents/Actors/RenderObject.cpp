@@ -5467,11 +5467,12 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
           break;
         }
 
+        const auto attackerAid = this->render.accountId;
         message.targetAid = this->hitTargetAid;
         message.action = 0x60;
         message.damage = damage;
         message.time = timeGetTime() + delay;
-        message.attackerAid = this->render.accountId;
+        message.attackerAid = attackerAid;
         message.cellX = cellX;
         message.cellY = cellY;
         message.hitEffect = effect;
@@ -5492,11 +5493,12 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     if (target != nullptr) {
       if (!this->IsSkillWithoutAction(skillId)) {
         const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
+        const auto attackerAid = this->render.accountId;
         message.targetAid = this->hitTargetAid;
         message.action = 0x61;
         message.damage = damage;
         message.time = timeGetTime() + delay;
-        message.attackerAid = this->render.accountId;
+        message.attackerAid = attackerAid;
         message.cellX = cellX;
         message.cellY = cellY;
         message.hitEffect = -1;
@@ -5738,11 +5740,12 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   }
 
+  const auto attackerAid = this->render.accountId;
   message.targetAid = this->hitTargetAid;
   message.action = action;
   message.damage = damage;
   message.time = timeGetTime() + delay;
-  message.attackerAid = this->render.accountId;
+  message.attackerAid = attackerAid;
   message.cellX = cellX;
   message.cellY = cellY;
   message.hitEffect = effect;
