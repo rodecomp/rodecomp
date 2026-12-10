@@ -24128,16 +24128,16 @@ void CGameMode::ReceiveCompass(const unsigned char* data) {
 // FUNCTION: fn_48635
 void CGameMode::ReceiveMakableItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  unsigned int count = static_cast<unsigned int>(packet->length - 4) >> 4;
+  const unsigned int count = static_cast<unsigned int>(packet->length - 4) >> 4;
   if (count == 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
     return;
   }
   g_windowMgr.CloseWindow(WID_MAKETARGETLISTWND);
-  UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKETARGETLISTWND);
-  const auto* record = reinterpret_cast<const PACKET_ZC_MAKABLEITEMLIST_sub*>(packet + 1);
-  for (; count != 0; --count, ++record) {
-    window->SendMsg(nullptr, UM_ADDITEM, record->itemId, 0, 0, 0);
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_MAKETARGETLISTWND);
+  const auto* records = reinterpret_cast<const PACKET_ZC_MAKABLEITEMLIST_sub*>(packet + 1);
+  for (unsigned int index = 0; index < count; ++index) {
+    window->SendMsg(nullptr, UM_ADDITEM, records[index].itemId, 0, 0, 0);
   }
 }
 
