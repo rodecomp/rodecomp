@@ -4928,8 +4928,8 @@ int SetEquipTempValue(lua_State* state) {
 
   std::unordered_map<int, EquipmentValueC>& displayValues = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDisplayValues();
   const int key = args[0];
-  const int value = args[1];
-  displayValues[key].value = value;
+  const EquipmentValueC value{static_cast<int>(args[1])};
+  displayValues[key] = value;
   return 0;
 }
 
@@ -5314,8 +5314,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 break;
               }
 
-              for (const std::string& function : definition->functions) {
-                std::string text = fmt::format("{0}", function);
+              for (auto it = definition->functions.cbegin(); it != definition->functions.cend(); ++it) {
+                std::string text = fmt::format("{0}", *it);
                 for (const auto& condition : conditions) {
                   text = fmt::format("{0} arg{1}:{2}", text, condition.first, condition.second);
                 }
@@ -5399,7 +5399,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                                   0);
                 }
                 if (!this->loadValid) {
-                  break;
+                  continue;
                 }
                 this->randomOptionDefinitions[randomOption] = definition;
               }
