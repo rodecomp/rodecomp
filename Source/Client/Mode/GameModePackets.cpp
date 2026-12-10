@@ -16462,16 +16462,17 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
+  const auto aid = packet->aid;
   entry.headDirection = packet->headDir;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
   entry.shield = static_cast<int>(weapon >> 32);
-  entry.aid = packet->aid;
+  entry.aid = aid;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
-  CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
+  CGameActor* actor = this->scene->GetGameActorByAID(aid);
   if (actor) {
     if (entry.head == 0x2E) {
       if (g_session.petGid == packet->aid) {
