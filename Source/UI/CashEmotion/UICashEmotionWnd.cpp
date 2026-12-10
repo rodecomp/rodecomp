@@ -1214,51 +1214,51 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         CSkillInfo* skill = g_session.m_skillBundle.Find(NV_BASIC);
         enough = skill && skill->level > 1;
       }
-      if (!enough) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
+      if (enough) {
+        const int price = g_cashEmotionMgr->GetPackPrice(packId);
+        if (price < 0) {
+          return 0;
+        }
+
+        const bool free = price == 0;
+        if (!free && g_session.GetInventoryItemCount(g_cashEmotionMgr->purchaseItemId) < price) {
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 255, 0, 0, 0);
+          return 0;
+        }
+
+        const char* title = g_cashEmotionMgr->GetPackTitle(packId);
+        if (!title) {
+          return 0;
+        }
+
+        const char* format = g_simpleStringMgr->GetString(free ? "EMSG_CASH_EMOTION_FREE_PURCHASE_QUESTION" : "EMSG_CASH_EMOTION_PURCHASE_QUESTION");
+        if (!format || std::strlen(format) == 0) {
+          return 0;
+        }
+
+        std::string text;
+        if (free) {
+          text = fmt::format(format, title);
+        } else {
+          text = fmt::format(format, title, price);
+        }
+
+        UINormalMB* box = new UINormalMB();
+        box->Create(nullptr, text.c_str(), 2, true, nullptr, 280, 128, nullptr);
+        box->m_keepOpen = 1;
+        g_windowMgr.AddRendered(box);
+        if (g_windowMgr.RunModal(box) == ID_YES) {
+          CashEmotionPurchasePacket packet;
+          packet.id = ID_CZ_REQ_BUY_EMOTION_EXPANSION;
+          packet.packId = g_cashEmotionMgr->selectedPackId;
+          packet.itemId = g_cashEmotionMgr->purchaseItemId;
+          packet.price = g_cashEmotionMgr->GetPackPrice(packet.packId);
+          GetRagConnection().Send(sizeof(packet), &packet);
+        }
         return 0;
       }
 
-      const int price = g_cashEmotionMgr->GetPackPrice(packId);
-      if (price < 0) {
-        return 0;
-      }
-
-      const bool free = price == 0;
-      if (!free && g_session.GetInventoryItemCount(g_cashEmotionMgr->purchaseItemId) < price) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 255, 0, 0, 0);
-        return 0;
-      }
-
-      const char* title = g_cashEmotionMgr->GetPackTitle(packId);
-      if (!title) {
-        return 0;
-      }
-
-      const char* format = g_simpleStringMgr->GetString(free ? "EMSG_CASH_EMOTION_FREE_PURCHASE_QUESTION" : "EMSG_CASH_EMOTION_PURCHASE_QUESTION");
-      if (!format || std::strlen(format) == 0) {
-        return 0;
-      }
-
-      std::string text;
-      if (free) {
-        text = fmt::format(format, title);
-      } else {
-        text = fmt::format(format, title, price);
-      }
-
-      UINormalMB* box = new UINormalMB();
-      box->Create(nullptr, text.c_str(), 2, true, nullptr, 280, 128, nullptr);
-      box->m_keepOpen = 1;
-      g_windowMgr.AddRendered(box);
-      if (g_windowMgr.RunModal(box) == ID_YES) {
-        CashEmotionPurchasePacket packet;
-        packet.id = ID_CZ_REQ_BUY_EMOTION_EXPANSION;
-        packet.packId = g_cashEmotionMgr->selectedPackId;
-        packet.itemId = g_cashEmotionMgr->purchaseItemId;
-        packet.price = g_cashEmotionMgr->GetPackPrice(packet.packId);
-        GetRagConnection().Send(sizeof(packet), &packet);
-      }
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
       return 0;
     }
     }
