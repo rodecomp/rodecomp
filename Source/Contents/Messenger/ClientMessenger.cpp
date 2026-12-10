@@ -5482,13 +5482,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipWearable(const ITEM_INFO
   }
 
   this->m_dirty = true;
-  const int key = GetEquipLocationIndex(reinterpret_cast<const int&>(item->identity[3]));
+  const unsigned int key = GetEquipLocationIndex(reinterpret_cast<const int&>(item->identity[3]));
   const auto found = this->properties1.find(static_cast<int>(key));
   if (this->properties1.end() != found) {
     delete found->second;
     this->properties1.erase(found);
   }
-  CEquipmentWearable* wearable = this->properties1.insert({key, new CEquipmentWearable(item)}).first->second;
+  CEquipmentWearable* wearable = this->properties1.insert(std::pair<unsigned int, CEquipmentWearable*>(key, new CEquipmentWearable(item))).first->second;
   wearable->UpdateActive();
   if (!wearable->IsActive()) {
     wearable->Load(false);
