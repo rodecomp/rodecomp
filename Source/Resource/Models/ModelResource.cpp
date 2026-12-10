@@ -1315,14 +1315,7 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
       ModelFace& target = faces[face];
       ModelFaceRecord record;
       input.Read(&record, sizeof(record));
-      for (int corner = 0; corner < 3; ++corner) {
-        target.vertices[corner] = record.vertices[corner];
-      }
-      for (int corner = 0; corner < 3; ++corner) {
-        target.textureVertices[corner] = record.textureVertices[corner];
-      }
-      target.texture = record.texture;
-      target.twoSided = record.twoSided;
+      record.CopyTo(target);
 
       if (target.smoothing.empty()) {
         target.smoothing.push_back(record.smoothGroup);
@@ -1330,7 +1323,7 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
     }
 
     node->mesh->faces = faces;
-    std::sort(node->mesh->faces, node->mesh->faces + node->mesh->faceCount, [](const ModelFace& a, const ModelFace& b) { return a.texture < b.texture; });
+    std::sort(node->mesh->faces, node->mesh->faces + node->mesh->faceCount);
     node->mesh->CalculateNormals();
     node->scaleKeys.Read(input);
     node->rotationKeys.Read(input);
