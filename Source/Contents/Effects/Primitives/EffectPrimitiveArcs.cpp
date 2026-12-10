@@ -1023,8 +1023,9 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
     for (short step = 0; step < 7; ++step) {
       const float size = this->state.slots[ec].maxHeight;
       const float dist = step * size + this->state.slots[ec].height[10];
+      const float firstBendDistance = g_fireflyGroundOffset;
       short angle = this->state.slots[ec].riseAngle;
-      if (dist > 20.0f) {
+      if (dist > firstBendDistance) {
         angle += 5;
       }
       if (dist > 33.0f) {
@@ -1081,10 +1082,10 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       float remain = dist;
       int dir = this->state.slots[ec].riseAngle;
       vector3d bend0{};
-      if (dist > g_fireflyGroundOffset) {
-        remain = dist - g_fireflyGroundOffset;
-        bend0.x = g_cosTable[dir] * g_fireflyGroundOffset;
-        bend0.z = g_sinTable[dir] * g_fireflyGroundOffset;
+      if (dist > firstBendDistance) {
+        remain = dist - firstBendDistance;
+        bend0.x = g_cosTable[dir] * firstBendDistance;
+        bend0.z = g_sinTable[dir] * firstBendDistance;
       }
       vector3d bend1{};
       if (dist > 33.0f) {
@@ -1136,7 +1137,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
         bend5.x = g_cosTable[dir] * g_fireflyModeThirteen;
         bend5.z = g_sinTable[dir] * g_fireflyModeThirteen;
       }
-      if (dist > 20.0f) {
+      if (dist > firstBendDistance) {
         dir += 5;
         if (dir >= 360) {
           dir -= 360;
