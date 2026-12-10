@@ -122,6 +122,8 @@ int UIJobListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
           ++selected;
           enabled = true;
           job = static_cast<std::uint16_t>(it->first);
+        } else {
+          job = -1;
         }
       }
       packet.jobs[index] = job;
