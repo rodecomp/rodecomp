@@ -67,7 +67,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   struct matrix combined;
   combined.Compose(this->transform, camera);
   // GLOBAL: gl_24586
-  static ProjectedVertex projected[30000];
+  static ProjectedVertex legacyProjected[30000];
   const int vertexCount = this->mesh->vertexCount;
   const std::array<float, 3>* meshVertices = this->mesh->vertices;
   float lightColor[3];
@@ -82,7 +82,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   const unsigned char alpha = this->model->alpha;
 
   for (int index = 0; index < vertexCount; ++index) {
-    g_renderer->Project(meshVertices[index].data(), combined.values, projected[index]);
+    g_renderer->Project(meshVertices[index].data(), combined.values, legacyProjected[index]);
   }
 
   RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
@@ -95,9 +95,9 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
     const std::uint16_t texture = face->texture;
 
     while (face != faceEnd && face != nullptr && face->texture == texture) {
-      const RenderVertex& a = projected[face->vertices[0]];
-      const RenderVertex& b = projected[face->vertices[1]];
-      const RenderVertex& c = projected[face->vertices[2]];
+      const RenderVertex& a = legacyProjected[face->vertices[0]];
+      const RenderVertex& b = legacyProjected[face->vertices[1]];
+      const RenderVertex& c = legacyProjected[face->vertices[2]];
 
       if (!clip || ModelTriangleVisible(&a, &b, &c)) {
         const bool winding = (c.y - a.y) * (b.x - a.x) < (b.y - a.y) * (c.x - a.x);
