@@ -223,7 +223,7 @@ void UIWindow::ExtractTextLinks(const std::string& source, const std::string& be
       position = static_cast<int>(text.find(begin));
 
       if (position != -1) {
-        std::string prefix = text.substr(0, position);
+        std::string prefix(text, 0, position);
         prefix = RemoveTextLinkInfo(prefix);
         offset += static_cast<std::uint32_t>(prefix.size());
       }
