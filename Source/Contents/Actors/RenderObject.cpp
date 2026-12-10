@@ -687,35 +687,46 @@ void CGameActor::SetAction(unsigned animation, int motion, int repeat) {
 // OFFSET: 0x00CC15F0
 // FUNCTION: fn_21121
 int CRenderObject::HoverHeight() {
+  short height;
+  char warm;
+
   this->render.hoverAngle += 2;
   if (this->render.hoverAngle >= 360) {
     this->render.hoverAngle -= 360;
   }
-  const bool frozen = (this->render.flags & 0x40000) != 0;
-  const int state = this->render.state;
-  if (state == ST_STAND || state == ST_MOVE || frozen) {
+
+  warm = 0;
+  if ((this->render.flags & 0x40000) == 0x40000) {
+    warm = 1;
+  }
+
+  if (this->render.state == ST_STAND || this->render.state == ST_MOVE || warm == 1) {
     if (this->render.hoverHeight < 20) {
       if (this->render.hoverAngle % 30 == 0) {
         ++this->render.hoverHeight;
       }
-    } else if (this->render.hoverHeight > 20 && this->render.hoverAngle % 30 == 0) {
-      --this->render.hoverHeight;
+    } else if (this->render.hoverHeight > 20) {
+      if (this->render.hoverAngle % 30 == 0) {
+        --this->render.hoverHeight;
+      }
     }
-  } else if (state == ST_SIT) {
+  } else if (this->render.state == ST_SIT) {
     if (this->render.hoverHeight < 100) {
       if (this->render.hoverAngle % 30 == 0) {
         ++this->render.hoverHeight;
       }
-    } else if (this->render.hoverHeight > 100 && this->render.hoverAngle % 30 == 0) {
-      --this->render.hoverHeight;
+    } else if (this->render.hoverHeight > 100) {
+      if (this->render.hoverAngle % 30 == 0) {
+        --this->render.hoverHeight;
+      }
     }
-  } else if (this->render.hoverHeight != 0) {
+  } else if (this->render.hoverHeight > 0) {
     --this->render.hoverHeight;
   }
 
-  const short height = static_cast<short>(g_sinTable[this->render.hoverAngle] * g_effectIconRadius + this->render.hoverHeight);
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  const unsigned short scaled = static_cast<short>(400.0f / mode->camera->camera.desiredDistance * height);
+  height = this->render.hoverHeight;
+  height += g_sinTable[this->render.hoverAngle] * g_effectIconRadius;
+  const unsigned short scaled = static_cast<short>(height * (400.0f / g_modeMgr.GetGameMode()->camera->camera.desiredDistance));
   return static_cast<short>(scaled) < 0 ? 0 : scaled;
 }
 
