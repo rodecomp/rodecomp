@@ -966,7 +966,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     total += drag.quantity * drag.price;
     int owned = 0;
     for (std::list<ITEM_INFO>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
-      if (it->itemId == item.itemId) {
+      if (item.itemId == it->itemId) {
         owned = it->quantity;
         break;
       }
