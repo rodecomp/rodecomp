@@ -24354,6 +24354,7 @@ void CGameMode::ReceiveDivorce(const unsigned char* data) {
 // FUNCTION: fn_48569
 void CGameMode::ReceiveEmotion(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_EMOTION*>(data);
+  const int emotion = packet->type;
   const std::uint32_t aid = packet->gid;
   CRenderObject *actor;
   if (aid == g_session.m_aid) {
@@ -24364,7 +24365,6 @@ void CGameMode::ReceiveEmotion(const unsigned char* data) {
       return;
     }
   }
-  const int emotion = packet->type;
   actor->SendMsg(nullptr, AM_CASH_EMOTION, 0, emotion, 0, 0, 0, 0);
 }
 
