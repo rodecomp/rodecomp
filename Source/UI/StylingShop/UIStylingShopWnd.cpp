@@ -1014,14 +1014,13 @@ bool UIShowInfoWnd::CheckPayment(const int& index, const int& zeny, const int& i
     if (std::atoi(g_session.LookupClientItem(itemId, 0).itemId.c_str()) == itemId) {
       return true;
     }
-  } else {
-    if (!costumeItemId) {
-      return true;
-    }
+  } else if (costumeItemId) {
     if (std::atoi(g_session.LookupClientItem(costumeItemId, 0).itemId.c_str()) == costumeItemId) {
       this->m_checks[index]->SetBitmaps("유저인터페이스\\styleshop\\check_disable.bmp", "유저인터페이스\\styleshop\\Notcheck.bmp");
       return true;
     }
+  } else {
+    return true;
   }
 
   return false;
