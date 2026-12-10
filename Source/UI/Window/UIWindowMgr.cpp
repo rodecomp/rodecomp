@@ -951,14 +951,20 @@ void UIWindowMgr::Shutdown() {
   for (std::list<UIWindow*>::iterator it = this->rendered.begin(); it != this->rendered.end(); ++it) {
     if (this->HasModalWindow() && this->persistentWindows.count(*it)) {
       this->retainedPersistentWindow = true;
-    } else if (!this->HasModalWindow() || this->modalWindows.end() == std::find(this->modalWindows.begin(), this->modalWindows.end(), *it)) {
-      if (this->persistentWindows.count(*it)) {
-        this->persistentWindows.erase(*it);
-      }
-      (*it)->StoreInfo();
-      delete *it;
-      *it = nullptr;
+      continue;
     }
+    if (this->HasModalWindow()) {
+      const auto end = this->modalWindows.end();
+      if (std::find(this->modalWindows.begin(), end, *it) != end) {
+        continue;
+      }
+    }
+    if (this->persistentWindows.count(*it)) {
+      this->persistentWindows.erase(*it);
+    }
+    (*it)->StoreInfo();
+    delete *it;
+    *it = nullptr;
   }
 
   for (std::map<HWND, CWebBrowser*>::iterator entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {
