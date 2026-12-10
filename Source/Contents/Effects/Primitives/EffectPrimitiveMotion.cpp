@@ -2928,23 +2928,21 @@ bool CEffectPrim::Prim3DParticleOrbit() {
 // OFFSET: 0x00BB8180
 // FUNCTION: fn_19783
 bool CEffectPrim::Prim3DParticleSpline() {
-  auto& stateRef = this->state;
-  vector3d origin = stateRef.master->placement.position;
-  origin += stateRef.deltaPos2;
-  stateRef.orgPos = origin;
+  const int roll = static_cast<int>(this->state.roll);
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
-  stateRef.speed += stateRef.accel;
-  stateRef.latitude += stateRef.latiSpeed;
-  stateRef.latiSpeed += stateRef.latiAccel;
-  stateRef.gravSpeed += stateRef.gravAccel;
+  this->state.speed += this->state.accel;
+  this->state.latitude += this->state.latiSpeed;
+  this->state.latiSpeed += this->state.latiAccel;
+  this->state.gravSpeed += this->state.gravAccel;
 
-  Forward(stateRef.speed3d, stateRef.speed - stateRef.gravSpeed, stateRef.transform.values);
-  stateRef.rotTransform.MakeTransform(stateRef.rotAxis, GetRadian(static_cast<int>(stateRef.roll)));
-  Lift(stateRef.deltaPos3, stateRef.latitude, stateRef.rotTransform.values);
+  Forward(this->state.speed3d, this->state.speed - this->state.gravSpeed, this->state.transform.values);
+  this->state.rotTransform.MakeTransform(this->state.rotAxis, GetRadian(roll));
+  Lift(this->state.deltaPos3, this->state.latitude, this->state.rotTransform.values);
 
-  stateRef.size += stateRef.sizeSpeed;
-  stateRef.deltaPos -= stateRef.speed3d;
-  this->placement.position = stateRef.orgPos + stateRef.deltaPos + stateRef.deltaPos3;
+  this->state.size += this->state.sizeSpeed;
+  this->state.deltaPos -= this->state.speed3d;
+  this->placement.position = this->state.orgPos + this->state.deltaPos + this->state.deltaPos3;
 
   this->ProcessAlpha();
   this->ShiftSegment();
