@@ -138,53 +138,10 @@ void FuncDrawWNDChar::Draw(bool option) {
         break;
     }
 
-    const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
-    if (cell.image == -1) {
-      continue;
-    }
-
-    SpriteAtlasRecord record{};
-    record.u0 = 0.0f;
-    record.v0 = 0.0f;
-    const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-    if (option == true) {
-      if (cell.imageType == 0 && !g_renderer->atlas.Find(image, palette, record)) {
-        g_renderer->atlas.Insert(image, palette, record);
-      }
-
-      float scale = g_session.GetSkillFactor(this->m_job);
-      int offsetX = static_cast<int>(static_cast<float>(offset.x) * scale);
-      int offsetY = static_cast<int>(static_cast<float>(offset.y) * scale);
-      UIWindow* window = this->m_window;
-      window->AddSpriteCellOverlay(
-        this->m_x + offsetX, this->m_y + offsetY, reinterpret_cast<int>(act), reinterpret_cast<int>(sprite), image, &cell, scale,
-        static_cast<float>(cell.rotation), window->Color(), palette, 1.0f
-      );
+    if (option) {
+      this->DrawLayerOverlay(layer, resource, frame, palette, offset);
     } else {
-      CTexture* texture;
-      if (cell.imageType != 0) {
-        texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
-      } else {
-        texture = g_renderer->atlas.Find(image, palette, record);
-        if (!texture) {
-          texture = g_renderer->atlas.Insert(image, palette, record);
-        }
-      }
-
-      int y = cell.y + this->m_y + offset.y;
-      int x = this->m_x + cell.x + offset.x;
-      int clip = y;
-      int top = 0;
-      if (y >= 0) {
-        clip = 0;
-        top = y;
-      }
-      if (clip <= top) {
-        this->m_window->geometry.surface->DrawSurface(
-          x, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width,
-          image->height + clip, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
-        );
-      }
+      this->DrawLayer(layer, resource, frame, palette, offset);
     }
   }
 }
