@@ -3986,7 +3986,7 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
       } while (this->state.slots[ec].vecTNow.y > static_cast<float>(i));
     }
 
-    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0 || this->state.slots[ec].process <= 0 || this->state.slots[ec].vecTNow.y <= 0.0f) {
+    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0 || this->state.slots[ec].process <= 0 || !(this->state.slots[ec].vecTNow.y > 0.0f)) {
       continue;
     }
 
@@ -4275,8 +4275,8 @@ void CEffectPrim::RenderGroundBar(matrix& wtm) {
 // OFFSET: 0x00BD7910
 // FUNCTION: fn_19886
 void CEffectPrim::RenderLightningArc(matrix& wtm) {
-  vector3d prevStart{};
-  vector3d prevEnd{};
+  ZeroVector3d prevStart;
+  ZeroVector3d prevEnd;
   ZeroVector3d ringStart;
   ZeroVector3d ringEnd;
   int rpCnt = 0;
