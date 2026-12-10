@@ -410,27 +410,27 @@ void CGameMode::ReceiveStatusChange(const unsigned char* data) {
     g_session.InvalidateWindowFrames();
     break;
   case SP_UPOW:
-    g_session.m_traits.points[0] = packet->value;
+    g_session.m_traitPoints[0] = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_USTA:
-    g_session.m_traits.points[1] = packet->value;
+    g_session.m_traitPoints[1] = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_UWIS:
-    g_session.m_traits.points[2] = packet->value;
+    g_session.m_traitPoints[2] = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_USPL:
-    g_session.m_traits.points[3] = packet->value;
+    g_session.m_traitPoints[3] = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_UCON:
-    g_session.m_traits.points[4] = packet->value;
+    g_session.m_traitPoints[4] = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_UCRT:
-    g_session.m_traits.points[5] = packet->value;
+    g_session.m_traitPoints[5] = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   }
@@ -3968,7 +3968,7 @@ void CGameMode::ReceiveVendingItemSoldNow(const unsigned char* data) {
 void CGameMode::ReceiveTraitStatusChangeAck(unsigned char result, unsigned short statusId, unsigned char value) {
   this->waitingReqStatusAck = 0;
   if (result == 1) {
-    std::map<int, int>& traitStats = g_session.m_traits.stats;
+    std::map<int, int>& traitStats = g_session.m_traitStats;
     traitStats[statusId] = value;
     if (UIStatusWnd* window = g_windowMgr.statusWnd) {
       window->ValidatePlacement();

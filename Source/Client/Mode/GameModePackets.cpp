@@ -5247,7 +5247,7 @@ namespace {
 // FUNCTION: fn_21869
 void CGameMode::ReceiveStatusBonus(const unsigned char* data) {
   const StatusBonusPacket* packet = reinterpret_cast<const StatusBonusPacket*>(data);
-  int* traitBonus = g_session.m_traits.bonus;
+  int* traitBonus = g_session.m_traitBonus;
   switch (packet->type) {
   case SP_STR:
     g_session.m_standardStats[0] = packet->value;

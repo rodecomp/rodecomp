@@ -3431,7 +3431,7 @@ void CSession::InitVariables() {
   std::memset(this->m_blockedCharacters, 0, sizeof(this->m_blockedCharacters));
   this->replayPacketMode = 0;
 
-  std::map<int, int>& traitStats = this->m_traits.stats;
+  std::map<int, int>& traitStats = this->m_traitStats;
   traitStats[0xE7] = 0;
   traitStats[0xDB] = 0;
   traitStats[0xDC] = 0;

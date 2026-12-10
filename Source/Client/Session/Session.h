@@ -824,7 +824,9 @@ public:
   /* 7FA8 */ CInstantVar m_options;
   /* 7FB4 */ AutomaticSkills m_automaticSkills;
   /* 7FBC */ int extraInventorySlots;
-  /* 7FC0 */ SessionTraits m_traits;
+  /* 7FC0 */ std::map<int, int> m_traitStats;
+  /* 7FC8 */ int m_traitBonus[6];
+  /* 7FE0 */ std::int64_t m_traitPoints[6];
   /* 8010 */ CMCStoreInfoBackup m_storeInfoBackup;
   /* 8074 */ int madogearType;
   /* 8078 */ std::vector<const char*> m_jobSpriteNames;
