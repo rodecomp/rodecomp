@@ -40,45 +40,72 @@ TELEXInputMode::TELEXInputMode() {
 // FUNCTION: fn_18308
 int TELEXInputMode::Convert(char key, char vowel, int value) {
   int index = value;
+
   if (key == this->m_lastKey) {
     this->Reset();
     return 1000;
   }
+
   int tone = 0;
   while (g_telexToneKeys[tone] != key && tone < 5) {
     ++tone;
   }
   if (tone < 5) {
-    if (vowel != 'D' && vowel != 'd') {
-      if (this->m_toneIndex > 0) {
-        index = index - this->m_toneIndex + 6;
-      }
-      this->m_lastKey = key;
-      this->m_toneIndex = tone + 1;
-      return index - 5 + tone;
+    if (vowel == 'D' || vowel == 'd') {
+      this->Reset();
+      return -1;
     }
-  } else if (key == vowel) {
-    if (vowel != 'U' && vowel != 'u' && vowel != 'Y' && vowel != 'y') {
-      if (key == 'd' || key == 'D') {
-        this->m_markKey = key;
-        this->m_lastKey = key;
-        return 73;
-      }
-      if (this->m_markKey > 0 && (this->m_markKey == 'w' || this->m_markKey == 'W')) {
-        index -= 12;
-      }
+    if (this->m_toneIndex > 0) {
+      index = value - this->m_toneIndex + 6;
+    }
+    this->m_lastKey = key;
+    this->m_toneIndex = tone + 1;
+    return index + tone - 5;
+  }
+
+  if (key == vowel) {
+    if (vowel == 'U' || vowel == 'u') {
+      this->Reset();
+      return -1;
+    }
+    if (vowel == 'Y' || vowel == 'y') {
+      this->Reset();
+      return -1;
+    }
+    if (key == 'd' || key == 'D') {
       this->m_markKey = key;
       this->m_lastKey = key;
-      return index + 6;
+      return 73;
     }
-  } else if ((key == 'w' || key == 'W') && vowel != 'E' && vowel != 'e' && vowel != 'Y' && vowel != 'y' && vowel != 'D' && vowel != 'd') {
+    if (this->m_markKey > 0 && (this->m_markKey == 'w' || this->m_markKey == 'W')) {
+      index = value - 12;
+    }
+    this->m_markKey = key;
+    this->m_lastKey = key;
+    return index + 6;
+  }
+
+  if (key == 'w' || key == 'W') {
+    if (vowel == 'E' || vowel == 'e') {
+      this->Reset();
+      return -1;
+    }
+    if (vowel == 'Y' || vowel == 'y') {
+      this->Reset();
+      return -1;
+    }
+    if (vowel == 'D' || vowel == 'd') {
+      this->Reset();
+      return -1;
+    }
     if (this->m_markKey > 0 && this->m_markKey == vowel) {
-      index -= 6;
+      index = value - 6;
     }
     this->m_markKey = key;
     this->m_lastKey = key;
     return index + 12;
   }
+
   this->Reset();
   return -1;
 }
