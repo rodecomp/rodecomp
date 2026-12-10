@@ -1638,7 +1638,7 @@ int UICashEmotionMiniWnd::SendMsg(
   }
 
   int packId = data->id;
-  if (packId == g_cashEmotionMgr->BasePackId() || g_cashEmotionMgr->IsOwnedPack(packId)) {
+  if (g_cashEmotionMgr->BasePackId() == packId || g_cashEmotionMgr->IsOwnedPack(packId)) {
     if (UINewChatWnd* chat = ChatWindow()) {
       if (chat->m_chatEdit) {
         chat->m_chatEdit->SetText(data->name.c_str());
