@@ -21,7 +21,6 @@
 #include <utility>
 
 extern template std::vector<int>::vector(const std::vector<int>&);
-extern template std::vector<int>::~vector();
 
 template <>
 // OFFSET: 0x0060EA40
