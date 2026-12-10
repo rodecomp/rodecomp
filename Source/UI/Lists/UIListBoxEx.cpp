@@ -115,35 +115,6 @@ void UIListBoxEx::Clear() {
   this->lines.clear();
 }
 
-// OFFSET: 0x00895FC0
-// FUNCTION: fn_11513
-void UIListBoxEx::Refresh() {
-  const int visible = this->geometry.height / this->lineHeight;
-  const int count = static_cast<int>(this->lines.size());
-  int overflow = count - visible;
-
-  if (overflow < 0) {
-    overflow = 0;
-  }
-
-  UIScrollBar* bar = this->verticalBar;
-  this->verticalOverflow = overflow != 0;
-  bar->maximum = 0;
-  if (overflow != 0) {
-    bar->maximum = this->bottomMargin + overflow;
-  }
-
-  bar->total = count;
-  bar->visible = visible;
-  bar->Invalidate();
-
-  if (bar->position > bar->maximum) {
-    bar->position = bar->maximum;
-  }
-
-  this->verticalBar->Invalidate();
-}
-
 // OFFSET: 0x008905A0
 // FUNCTION: fn_11419
 void UIListBoxEx::OnLBtnDown(int x, int y) {
