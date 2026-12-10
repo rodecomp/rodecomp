@@ -5127,8 +5127,10 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
 
     const float firstAngle = slot.height[3];
     const int angle0 = static_cast<int>(firstAngle);
-    slot.vecBPre.x = g_cosTable[angle0] * g_effectIconRadius;
-    slot.vecBPre.z = g_sinTable[angle0] * g_effectIconRadius;
+    const float firstX = g_cosTable[angle0] * g_effectIconRadius;
+    slot.vecBPre.x = firstX;
+    const float firstZ = g_sinTable[angle0] * g_effectIconRadius;
+    slot.vecBPre.z = firstZ;
     const int angle1 = static_cast<int>(slot.height[7]);
     slot.vecBNow.x = g_cosTable[angle1] * g_effectIconRadius;
     slot.vecBNow.z = g_sinTable[angle1] * g_effectIconRadius;
@@ -5155,15 +5157,15 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
 
     dif = static_cast<int>(firstAngle - rot0);
     if ((slot.height[2] != 0.0f && slot.height[2] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((slot.height[2] == 0.0f || slot.height[2] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
-      vec1 = {vec5.x + slot.vecBPre.x, vec5.y + slot.vecBPre.y, vec5.z + slot.vecBPre.z};
-      vec2 = {vec6.x + slot.vecBPre.x, vec6.y + slot.vecBPre.y, vec6.z + slot.vecBPre.z};
-      vec3 = {vec7.x + slot.vecBPre.x, vec7.y + slot.vecBPre.y, vec7.z + slot.vecBPre.z};
-      vec4 = {vec8.x + slot.vecBPre.x, vec8.y + slot.vecBPre.y, vec8.z + slot.vecBPre.z};
+      vec1 = {vec5.x + firstX, vec5.y + slot.vecBPre.y, vec5.z + firstZ};
+      vec2 = {vec6.x + firstX, vec6.y + slot.vecBPre.y, vec6.z + firstZ};
+      vec3 = {vec7.x + firstX, vec7.y + slot.vecBPre.y, vec7.z + firstZ};
+      vec4 = {vec8.x + firstX, vec8.y + slot.vecBPre.y, vec8.z + firstZ};
     } else {
-      vec1 = {vec6.x + slot.vecBPre.x, vec6.y + slot.vecBPre.y, vec6.z + slot.vecBPre.z};
-      vec2 = {vec5.x + slot.vecBPre.x, vec5.y + slot.vecBPre.y, vec5.z + slot.vecBPre.z};
-      vec3 = {vec8.x + slot.vecBPre.x, vec8.y + slot.vecBPre.y, vec8.z + slot.vecBPre.z};
-      vec4 = {vec7.x + slot.vecBPre.x, vec7.y + slot.vecBPre.y, vec7.z + slot.vecBPre.z};
+      vec1 = {vec6.x + firstX, vec6.y + slot.vecBPre.y, vec6.z + firstZ};
+      vec2 = {vec5.x + firstX, vec5.y + slot.vecBPre.y, vec5.z + firstZ};
+      vec3 = {vec8.x + firstX, vec8.y + slot.vecBPre.y, vec8.z + firstZ};
+      vec4 = {vec7.x + firstX, vec7.y + slot.vecBPre.y, vec7.z + firstZ};
     }
     vec1.y -= slot.height[20];
     vec2.y -= slot.height[20];
