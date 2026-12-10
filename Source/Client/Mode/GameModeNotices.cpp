@@ -4097,7 +4097,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       }
       case NPC_CLOUD_KILL:
       case SO_CLOUD_KILL:
-        actor->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
         g_soundMgr->PlayWave("effect\\S클라우드킬.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
         break;
       case WL_FROSTMISTY: {
@@ -4114,7 +4114,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       case SO_PSYCHIC_WAVE: {
         CGameMode* mode = g_modeMgr.GetGameMode();
         g_soundMgr->PlayWave("effect\\S사이킥웨이브.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-        actor->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
         float x;
         float z;
         mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
@@ -4148,7 +4148,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       case SO_EARTHGRAVE: {
         CGameMode* mode = g_modeMgr.GetGameMode();
         g_soundMgr->PlayWave("effect\\G가시나무덫.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-        actor->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
         float x;
         float z;
         mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
@@ -4223,7 +4223,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       }
       case SR_RIDEINLIGHTNING: {
         CGameMode* mode = g_modeMgr.GetGameMode();
-        actor->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
         float x;
         float z;
         mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
@@ -4236,7 +4236,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         break;
       }
       case WM_DOMINION_IMPULSE: {
-        CRagEffect* effect = actor->LaunchEffect(EF_CHEMICAL_V3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        CRagEffect* effect = actor->LaunchEffect(EF_CHEMICAL_V3, ZeroVector3d(), 0.0f);
         if (effect == nullptr) {
           return;
         }
@@ -4253,7 +4253,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       }
       case WM_LULLABY_DEEPSLEEP: {
         g_soundMgr->PlayWave("effect\\안식의자장가.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-        CRagEffect* effect = actor->LaunchEffect(EF_CHEMICAL_V2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        CRagEffect* effect = actor->LaunchEffect(EF_CHEMICAL_V2, ZeroVector3d(), 0.0f);
         if (effect == nullptr) {
           return;
         }
@@ -4279,22 +4279,22 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         if (actor == nullptr) {
           return;
         }
-        g_effectMgr->Spawn(actor->render.accountId, EF_BOOK_OF_CREATINGSTAR, actor->placement.position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_BOOK_OF_CREATINGSTAR, vector3d(actor->placement.position), 0, -1, 0, 0);
         break;
       case EM_DIAMOND_STORM: {
         vector3d position = {0.0f, 0.0f, 0.0f};
         this->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), position.x, position.z);
         position.y = this->scene->terrain->Height(position.x, position.z);
-        g_effectMgr->Spawn(0, EF_DIAMOND_STORM_BOTTOM, position, 0, -1, 0, 0);
-        g_effectMgr->Spawn(0, EF_DIAMOND_STORM, position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(0, EF_DIAMOND_STORM_BOTTOM, vector3d(position), 0, -1, 0, 0);
+        g_effectMgr->Spawn(0, EF_DIAMOND_STORM, vector3d(position), 0, -1, 0, 0);
         break;
       }
       case EM_TERRA_DRIVE: {
         vector3d position = {0.0f, 0.0f, 0.0f};
         this->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), position.x, position.z);
         position.y = this->scene->terrain->Height(position.x, position.z);
-        g_effectMgr->Spawn(0, EF_TERRA_DRIVE_BOTTOM, position, 0, -1, 0, 0);
-        g_effectMgr->Spawn(0, EF_TERRA_DRIVE, position, 0, -1, 0, 0);
+        g_effectMgr->Spawn(0, EF_TERRA_DRIVE_BOTTOM, vector3d(position), 0, -1, 0, 0);
+        g_effectMgr->Spawn(0, EF_TERRA_DRIVE, vector3d(position), 0, -1, 0, 0);
         break;
       }
       default:
@@ -4310,12 +4310,12 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
   int loopType;
   g_session.GetMonsterSkillInfo(g_session.GetJobName(job, -1), *reinterpret_cast<const std::uint16_t*>(packet + 2), &action, &loopType);
   if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == NPC_PULSESTRIKE2) {
-    actor->LaunchEffect(EF_SOULBREAKER2, vector3d{}, 0.0f);
+    actor->LaunchEffect(EF_SOULBREAKER2, ZeroVector3d(), 0.0f);
   }
   if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == NPC_PSYCHIC_WAVE) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     g_soundMgr->PlayWave("effect\\S사이킥웨이브.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    actor->LaunchEffect(EF_GUMGANG5, vector3d{}, 0.0f);
+    actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
     float x;
     float z;
     mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
