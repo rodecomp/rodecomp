@@ -309,15 +309,18 @@ void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQu
     end = second;
   }
 
+  const double inverseAmount = 1.0 - amount;
   double firstWeight;
   double secondWeight;
   if (1.0 - dot > 0.00001f) {
     const double angle = std::acos(dot);
     const double sine = ClientSin(static_cast<float>(angle));
-    firstWeight = ClientSin(static_cast<float>((1.0 - amount) * angle)) / sine;
-    secondWeight = ClientSin(static_cast<float>(amount * angle)) / sine;
+    const float firstSine = ClientSin(static_cast<float>(inverseAmount * angle));
+    const float secondSine = ClientSin(static_cast<float>(amount * angle));
+    firstWeight = firstSine / sine;
+    secondWeight = secondSine / sine;
   } else {
-    firstWeight = 1.0 - amount;
+    firstWeight = inverseAmount;
     secondWeight = amount;
   }
 
