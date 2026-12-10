@@ -4353,7 +4353,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
                  static_cast<float>(static_cast<int>(this->placement.position.x) % 5);
     position.z = spin.values[5] * corner.y + spin.values[2] * corner.x + spin.values[8] * corner.z + spin.values[11] +
                  static_cast<float>(static_cast<int>(this->placement.position.z) % 5);
-    this->litPositions.emplace_back(position);
+    this->litPositions.push_back(position);
 
     if (mesh == 1) {
       command->texture = this->UpdateEmblemTexture();
