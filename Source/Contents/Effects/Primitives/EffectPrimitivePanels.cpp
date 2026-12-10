@@ -38,6 +38,7 @@ static vector3d Sum(const vector3d& left, const vector3d& right) {
 void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
   ZeroVector3d vec[4];
   int rpCnt = 0;
+  float base = g_ribbonNegativeTwelve;
 
   for (int ec = 0; ec < 4; ++ec) {
     EffectPrimitiveSlot& slot = this->state.slots[ec];
@@ -55,18 +56,18 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
       const int angle = slot.riseAngle + (slot.riseAngle >= 270 ? -270 : 90);
       const float ox = g_cosTable[angle] * 12.0f;
       const float oz = g_sinTable[angle] * 12.0f;
-      vec[0].x = dist * cs - g_ribbonNegativeTwelve * sn + ox;
+      vec[0].x = dist * cs - base * sn + ox;
       vec[1].x = dist * cs - edge * sn + ox;
       vec[2].x = -dist * cs - edge * sn + ox;
-      vec[3].x = -dist * cs - g_ribbonNegativeTwelve * sn + ox;
+      vec[3].x = -dist * cs - base * sn + ox;
       vec[0].y = slot.height[0];
       vec[1].y = slot.height[0];
       vec[2].y = slot.height[0];
       vec[3].y = slot.height[0];
-      vec[0].z = g_ribbonNegativeTwelve * cs + dist * sn + oz;
+      vec[0].z = base * cs + dist * sn + oz;
       vec[1].z = edge * cs + dist * sn + oz;
       vec[2].z = edge * cs + (-dist) * sn + oz;
-      vec[3].z = g_ribbonNegativeTwelve * cs + (-dist) * sn + oz;
+      vec[3].z = base * cs + (-dist) * sn + oz;
     }
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[0], vec[1], vec[2], vec[3], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
@@ -137,6 +138,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[1] = mid1;
     vec[2] = mid2;
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
+    base = g_ribbonNegativeTwelve;
   }
 }
 
