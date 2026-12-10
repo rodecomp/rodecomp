@@ -2316,9 +2316,9 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
     const int cellY = static_cast<int>(static_cast<float>(cell->y) * cell->scaleY);
     const int cellHeight = static_cast<int>(static_cast<float>(part->height) * cell->scaleY);
     if (left > cellX) {
-      left = cellX;
       originX = -cellX;
     }
+    left = std::min(left, cellX);
 
     if (right < cellX + cellWidth) {
       right = cellX + cellWidth;
