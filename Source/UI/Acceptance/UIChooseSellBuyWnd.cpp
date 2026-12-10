@@ -13096,9 +13096,9 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       g_windowMgr.CloseWindow(this->m_kind);
       return 0;
     }
-    this->m_item = *item;
     this->m_petLevel = -1;
     g_session.IsPetEgg(std::atoi(item->itemId.c_str()));
+    this->m_item = *item;
     this->m_helpButton->Enable(PaidPackageItemMgr()->IsPaidItem(std::atoi(this->m_item.itemId.c_str())));
     CUIProbabilityTable* table = static_cast<CUIProbabilityTable*>(g_windowMgr.LookupWindow(WID_PROBABILITYTABLE));
     if (table && table->m_itemId != this->m_item.GetItemId()) {
@@ -13131,7 +13131,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       }
     }
     this->m_item.expireTime = item->expireTime;
-    this->m_compare = this->m_item.IsEquipment() == true && this->m_item.identified == 1 && !this->m_item.IsApprenticeItem();
+    this->m_compare = this->m_item.identified == 1 && !this->m_item.IsApprenticeItem() && this->m_item.IsEquipment() == true;
     this->m_optionCount = this->m_item.optionCount;
     if (this->m_compare) {
       if (this->geometry.height != 144) {
