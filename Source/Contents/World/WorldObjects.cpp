@@ -81,6 +81,14 @@ static CGameActor* FindActorByAid(const std::list<CGameActor*>& actors, std::uin
   return nullptr;
 }
 
+#include "Contents/World/WorldSpatialTree.h"
+#include "Contents/Models/ModelSpatial.h"
+#include <cmath>
+#include <atomic>
+#include "Contents/World/WorldSpatialInitialization.h"
+
+static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb);
+
 // OFFSET: 0x00AC8220
 // FUNCTION: fn_17667
 CGameActor* CWorld::GetGameActorByAidIncludeMe(std::uint32_t aid) const {
@@ -152,6 +160,106 @@ __forceinline bool CWorld::RemoveActor(CGameObject* object) {
   return true;
 }
 
+// OFFSET: 0x00AC79C0
+// FUNCTION: fn_17660
+void CWorld::InitializeSpatial() {
+  this->ClearChildren();
+  const int halfWidth = this->ground->width / 2;
+  const int halfHeight = this->ground->height / 2;
+  this->spatial.minimum[0] = static_cast<float>(-halfWidth) * this->ground->cellSize;
+  this->spatial.maximum[0] = static_cast<float>(this->ground->width - halfWidth) * this->ground->cellSize - 1.0f;
+  this->spatial.minimum[2] = static_cast<float>(-halfHeight) * this->ground->cellSize;
+  this->spatial.maximum[2] = static_cast<float>(this->ground->height - halfHeight) * this->ground->cellSize - 1.0f;
+  this->spatial.center[0] = 0;
+  this->spatial.center[2] = 0;
+  this->spatial.Subdivide(0);
+
+  for (auto it = this->models.begin(); it != this->models.end(); ++it) {
+    this->spatial.InsertModel(*it, 0);
+  }
+
+  this->spatial.BindGround(*this->ground, 0);
+  this->spatial.BindTerrain(*this->terrain, 0);
+
+  if (this->serializedSpatial) {
+    this->spatial.CopyBounds(0, *this->serializedSpatial);
+  } else {
+    this->spatial.dirty = 0;
+
+    for (int i = 0; i < 4; ++i) {
+      WorldSpatialTree* child = this->spatial.children[i];
+      if (child->dirty) {
+        child->RefreshBounds(1);
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00AC84F0
+// FUNCTION: fn_17673
+void WorldSpatialTree::InsertModel(C3dActor* model, int depth) {
+  if (depth == 5) {
+    this->objects.push_back(model);
+
+    for (WorldSpatialTree* node = this; node; node = node->parent) {
+      node->dirty = 1;
+    }
+
+    return;
+  }
+
+  for (int index = 0; index < 4; ++index) {
+    if (IntersectsBounds(model->oriented, this->children[index]->minimum)) {
+      this->children[index]->InsertModel(model, depth + 1);
+    }
+  }
+}
+
+// OFFSET: 0x00AC86B0
+// FUNCTION: fn_17676
+void WorldSpatialTree::InsertModelAfter(C3dActor* model, int depth) {
+  if (depth == 5) {
+    this->objects.push_back(model);
+
+    for (WorldSpatialTree* node = this; node; node = node->parent) {
+      node->dirty = 1;
+    }
+
+    return;
+  }
+
+  for (int index = 0; index < 4; ++index) {
+    if (IntersectsBounds(model->oriented, this->children[index]->minimum)) {
+      this->children[index]->InsertModel(model, depth + 1);
+    }
+  }
+}
+
+// INLINED
+void PublishWorldModels(WorldSpatialTree& root, C3dActor* const* models, int& published, int& pending) {
+  std::atomic_ref<int> count(pending);
+  const int ready = count.load(std::memory_order_acquire);
+
+  if (ready == 0) {
+    return;
+  }
+
+  const int end = published + ready;
+
+  while (published < end) {
+    C3dActor* model = models[published];
+
+    for (WorldSpatialTree* child : root.children) {
+      if (IntersectsBounds(model->oriented, child->minimum)) {
+        child->InsertModel(model, 1);
+      }
+    }
+
+    count.fetch_sub(1, std::memory_order_seq_cst);
+    ++published;
+  }
+}
+
 // OFFSET: 0x00AC9F10
 // FUNCTION: fn_17688
 void CWorld::OnProcess() {
@@ -164,13 +272,7 @@ void CWorld::OnProcess() {
     const int end = this->published + ready;
     WorldSpatialTree& root = this->spatial;
     while (this->published < end) {
-      C3dActor* model = this->models[this->published];
-      for (int index = 0; index < 4; ++index) {
-        WorldSpatialTree* child = root.children[index];
-        if (IntersectsBounds(model->oriented, child->minimum)) {
-          child->InsertModel(model, 1);
-        }
-      }
+      root.InsertModel(this->models[this->published], 0);
 
       _InterlockedDecrement(&this->pending);
       ++this->published;
@@ -219,6 +321,175 @@ void CWorld::OnProcess() {
       this->skills.erase(skillEntry);
     }
   }
+}
+
+// OFFSET: 0x00ACAD10
+// FUNCTION: fn_17702
+static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb) {
+  float afEA[3];
+  float afEB[3];
+
+  afEA[0] = obb.halfSize[0];
+  afEA[1] = obb.halfSize[1];
+  afEA[2] = obb.halfSize[2];
+  afEB[0] = (aabb[3] - aabb[0]) / 2;
+  afEB[1] = (aabb[4] - aabb[1]) / 2;
+  afEB[2] = (aabb[5] - aabb[2]) / 2;
+
+  vector3d aabbCenter;
+  aabbCenter.x = (aabb[3] + aabb[0]) / 2;
+  aabbCenter.y = (aabb[4] + aabb[1]) / 2;
+  aabbCenter.z = (aabb[5] + aabb[2]) / 2;
+  vector3d kD;
+  kD.x = obb.center[0] - aabbCenter.x;
+  kD.y = obb.center[1] - aabbCenter.y;
+  kD.z = obb.center[2] - aabbCenter.z;
+
+  float aafC[3][3];
+  float aafAbsC[3][3];
+  float afAD[3];
+  double fR0;
+  double fR1;
+  double fR;
+  double fR01;
+  double errorRange = 0.000001f;
+
+  aafC[0][0] = obb.axes[0][0];
+  aafC[0][1] = obb.axes[0][1];
+  aafC[0][2] = obb.axes[0][2];
+  afAD[0] = kD.x * obb.axes[0][0] + kD.y * obb.axes[0][1] + kD.z * obb.axes[0][2];
+  aafAbsC[0][0] = std::fabs(aafC[0][0]);
+  aafAbsC[0][1] = std::fabs(aafC[0][1]);
+  aafAbsC[0][2] = std::fabs(aafC[0][2]);
+  fR = std::fabs(afAD[0]);
+  fR1 = afEB[0] * aafAbsC[0][0] + afEB[1] * aafAbsC[0][1] + afEB[2] * aafAbsC[0][2];
+  fR01 = afEA[0] + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  aafC[1][0] = obb.axes[1][0];
+  aafC[1][1] = obb.axes[1][1];
+  aafC[1][2] = obb.axes[1][2];
+  afAD[1] = kD.x * obb.axes[1][0] + kD.y * obb.axes[1][1] + kD.z * obb.axes[1][2];
+  aafAbsC[1][0] = std::fabs(aafC[1][0]);
+  aafAbsC[1][1] = std::fabs(aafC[1][1]);
+  aafAbsC[1][2] = std::fabs(aafC[1][2]);
+  fR = std::fabs(afAD[1]);
+  fR1 = afEB[0] * aafAbsC[1][0] + afEB[1] * aafAbsC[1][1] + afEB[2] * aafAbsC[1][2];
+  fR01 = afEA[1] + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  aafC[2][0] = obb.axes[2][0];
+  aafC[2][1] = obb.axes[2][1];
+  aafC[2][2] = obb.axes[2][2];
+  afAD[2] = kD.x * obb.axes[2][0] + kD.y * obb.axes[2][1] + kD.z * obb.axes[2][2];
+  aafAbsC[2][0] = std::fabs(aafC[2][0]);
+  aafAbsC[2][1] = std::fabs(aafC[2][1]);
+  aafAbsC[2][2] = std::fabs(aafC[2][2]);
+  fR = std::fabs(afAD[2]);
+  fR1 = afEB[0] * aafAbsC[2][0] + afEB[1] * aafAbsC[2][1] + afEB[2] * aafAbsC[2][2];
+  fR01 = afEA[2] + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(kD.x);
+  fR0 = afEA[0] * aafAbsC[0][0] + afEA[1] * aafAbsC[1][0] + afEA[2] * aafAbsC[2][0];
+  fR01 = fR0 + afEB[0];
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(kD.y);
+  fR0 = afEA[0] * aafAbsC[0][1] + afEA[1] * aafAbsC[1][1] + afEA[2] * aafAbsC[2][1];
+  fR01 = fR0 + afEB[1];
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(kD.z);
+  fR0 = afEA[0] * aafAbsC[0][2] + afEA[1] * aafAbsC[1][2] + afEA[2] * aafAbsC[2][2];
+  fR01 = fR0 + afEB[2];
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[2] * aafC[1][0] - afAD[1] * aafC[2][0]);
+  fR0 = afEA[1] * aafAbsC[2][0] + afEA[2] * aafAbsC[1][0];
+  fR1 = afEB[1] * aafAbsC[0][2] + afEB[2] * aafAbsC[0][1];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[2] * aafC[1][1] - afAD[1] * aafC[2][1]);
+  fR0 = afEA[1] * aafAbsC[2][1] + afEA[2] * aafAbsC[1][1];
+  fR1 = afEB[0] * aafAbsC[0][2] + afEB[2] * aafAbsC[0][0];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[2] * aafC[1][2] - afAD[1] * aafC[2][2]);
+  fR0 = afEA[1] * aafAbsC[2][2] + afEA[2] * aafAbsC[1][2];
+  fR1 = afEB[0] * aafAbsC[0][1] + afEB[1] * aafAbsC[0][0];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[0] * aafC[2][0] - afAD[2] * aafC[0][0]);
+  fR0 = afEA[0] * aafAbsC[2][0] + afEA[2] * aafAbsC[0][0];
+  fR1 = afEB[1] * aafAbsC[1][2] + afEB[2] * aafAbsC[1][1];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[0] * aafC[2][1] - afAD[2] * aafC[0][1]);
+  fR0 = afEA[0] * aafAbsC[2][1] + afEA[2] * aafAbsC[0][1];
+  fR1 = afEB[0] * aafAbsC[1][2] + afEB[2] * aafAbsC[1][0];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[0] * aafC[2][2] - afAD[2] * aafC[0][2]);
+  fR0 = afEA[0] * aafAbsC[2][2] + afEA[2] * aafAbsC[0][2];
+  fR1 = afEB[0] * aafAbsC[1][1] + afEB[1] * aafAbsC[1][0];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[1] * aafC[0][0] - afAD[0] * aafC[1][0]);
+  fR0 = afEA[0] * aafAbsC[1][0] + afEA[1] * aafAbsC[0][0];
+  fR1 = afEB[1] * aafAbsC[2][2] + afEB[2] * aafAbsC[2][1];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[1] * aafC[0][1] - afAD[0] * aafC[1][1]);
+  fR0 = afEA[0] * aafAbsC[1][1] + afEA[1] * aafAbsC[0][1];
+  fR1 = afEB[0] * aafAbsC[2][2] + afEB[2] * aafAbsC[2][0];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  fR = std::fabs(afAD[1] * aafC[0][2] - afAD[0] * aafC[1][2]);
+  fR0 = afEA[0] * aafAbsC[1][2] + afEA[1] * aafAbsC[0][2];
+  fR1 = afEB[0] * aafAbsC[2][1] + afEB[1] * aafAbsC[2][0];
+  fR01 = fR0 + fR1;
+  if (fR - fR01 > errorRange) {
+    return false;
+  }
+
+  return true;
 }
 
 // OFFSET: 0x00ACA200

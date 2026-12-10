@@ -29,6 +29,4 @@ struct BoundsCorner {
 
 static_assert(sizeof(BoundsCorner) == 12);
 
-bool IntersectsBounds(const OrientedBounds& box, const float* bounds);
-
 #endif
