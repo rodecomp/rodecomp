@@ -1224,6 +1224,7 @@ void UINewSkillListWnd::UpdateScrollBar() {
 
   this->m_scrollBar->Move(this->geometry.width - 15, 20);
 
+  const int visibleRows = this->m_visibleRows;
   const std::list<CSkillInfo>& list = this->SkillList(this->m_tab, false);
   int total = 0;
   if (g_session.m_simplifiedSkillList != 0) {
@@ -1233,14 +1234,15 @@ void UINewSkillListWnd::UpdateScrollBar() {
     for (auto skillIt = list.begin(); skillIt != list.end(); ++skillIt) {
       const CSkillInfo& skill = *skillIt;
       const int key = static_cast<int>(skill.treePosition);
-      maxKey = (std::max)(key, maxKey);
+      if (key > maxKey) {
+        maxKey = key;
+      }
     }
 
     const int count = maxKey + 1;
     total = count / this->m_columns + (count % this->m_columns != 0);
   }
 
-  const int visibleRows = this->m_visibleRows;
   int maxScroll = total - visibleRows;
   if (maxScroll < 0) {
     maxScroll = 0;
