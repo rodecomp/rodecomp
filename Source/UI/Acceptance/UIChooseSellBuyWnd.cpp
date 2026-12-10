@@ -13198,24 +13198,36 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       std::string state;
       const std::uint32_t* cards = item->cards;
       switch (cards[2]) {
-      case PET_RELATIONSHIP_VERY_AWKWARD:
-        state = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_AWKWARD));
+      case PET_RELATIONSHIP_VERY_AWKWARD: {
+        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_AWKWARD));
+        state = formatted;
         break;
-      case PET_RELATIONSHIP_AWKWARD:
-        state = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_AWKWARD));
+      }
+      case PET_RELATIONSHIP_AWKWARD: {
+        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_AWKWARD));
+        state = formatted;
         break;
-      case PET_RELATIONSHIP_NORMAL:
-        state = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_NORMAL));
+      }
+      case PET_RELATIONSHIP_NORMAL: {
+        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_NORMAL));
+        state = formatted;
         break;
-      case PET_RELATIONSHIP_FRIENDLY:
-        state = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_FRIENDLY));
+      }
+      case PET_RELATIONSHIP_FRIENDLY: {
+        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_FRIENDLY));
+        state = formatted;
         break;
-      case PET_RELATIONSHIP_VERY_FRIENDLY:
-        state = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_FRIENDLY));
+      }
+      case PET_RELATIONSHIP_VERY_FRIENDLY: {
+        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_FRIENDLY));
+        state = formatted;
         break;
-      default:
-        state = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_PET_RELATION_SHIP_UNKNOWN));
+      }
+      default: {
+        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_PET_RELATION_SHIP_UNKNOWN));
+        state = formatted;
         break;
+      }
       }
       if (g_inlineCharset == 1) {
         std::memset(text, 0, sizeof(text));
