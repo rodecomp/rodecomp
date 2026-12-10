@@ -549,20 +549,31 @@ void CUIExchangeUI::SetZeny(int amount) {
 // OFFSET: 0x00A18990
 // FUNCTION: fn_15307
 void CUIExchangeUI::UpdateZeny(bool mine) {
-  CUIStaticText* const first = mine ? this->ownZenyHighlight : this->partnerZenyHighlight;
-  CUIStaticText* const second = mine ? this->ownZenyText : this->partnerZenyText;
-  CUIStaticText* const third = mine ? this->ownZenyShadow : this->partnerZenyShadow;
-  const int zeny = mine ? g_session.exchangeMoney : g_session.otherExchangeMoney;
+  CUIStaticText* highlight;
+  CUIStaticText* label;
+  CUIStaticText* shadow;
+  int zeny;
+  if (mine) {
+    highlight = this->ownZenyHighlight;
+    label = this->ownZenyText;
+    shadow = this->ownZenyShadow;
+    zeny = g_session.exchangeMoney;
+  } else {
+    highlight = this->partnerZenyHighlight;
+    label = this->partnerZenyText;
+    shadow = this->partnerZenyShadow;
+    zeny = g_session.otherExchangeMoney;
+  }
 
   char text[24];
   FormatGroupedInteger(zeny, text, sizeof(text));
-  first->SetText(text);
-  second->SetText(text);
-  third->SetText(text);
+  highlight->SetText(text);
+  label->SetText(text);
+  shadow->SetText(text);
 
   const std::uint32_t color = PriceColor(zeny).primary;
-  first->SetColor(color);
-  second->SetColor(color);
+  highlight->SetColor(color);
+  label->SetColor(color);
 }
 
 // OFFSET: 0x00A18AA0
