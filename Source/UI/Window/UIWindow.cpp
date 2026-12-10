@@ -2612,17 +2612,21 @@ void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int height, co
   }
 
   CNavi_Object* target = static_cast<CNavi_Object*>(g_navigationManager.GetCurrentTarget().object);
-  NavigationTargetLook look = *reinterpret_cast<const NavigationTargetLook*>(&target->look);
+  const NaviNpcLook& appearance = target->look;
+  NavigationTargetLook look{
+    appearance.job, appearance.sex, appearance.bodyPalette, appearance.head, appearance.headPalette,
+    appearance.accessory0, appearance.accessory1, appearance.accessory2, appearance.robe
+  };
   if (!look.job) {
     owner->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, x, y, width, height, 1500, true, background);
     return;
   }
 
   std::vector<CActRes*> actions(9, nullptr);
-  float scale = 1.0f;
   std::vector<CSprRes*> sprites(9, nullptr);
   int offsetX = 0;
   int offsetY = 0;
+  float scale = 1.0f;
   actions[0] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(look.job, look.sex, look.job, 0)));
   sprites[0] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetBodySprName(look.job, look.sex, look.job, 0)));
   if (!sprites[0] || !actions[0]) {
