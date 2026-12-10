@@ -196,8 +196,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       continue;
     }
 
-    const int frameIndex = this->frameIndex;
     const int cellIndex = GetSlotLayer(g_session.IsSpecialMonsterJob(this->layerViews[type]) ? SPRITE_LAYER_HEAD : type);
+    const int frameIndex = this->frameIndex;
     if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
     }
@@ -413,8 +413,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     float bottom = it->second.quad.bottomRhw;
     float top = it->second.quad.topRhw;
     if (it != first) {
-      bottom = bottom < maxBottom ? maxBottom : bottom;
-      top = top < maxTop ? maxTop : top;
+      bottom = bottom > maxBottom ? bottom : maxBottom;
+      top = top > maxTop ? top : maxTop;
     }
     maxBottom = bottom;
     maxTop = top;
