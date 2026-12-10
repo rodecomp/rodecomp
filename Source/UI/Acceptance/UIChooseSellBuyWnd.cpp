@@ -1176,13 +1176,8 @@ int UINpcTextEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 
   CMode* mode = g_modeMgr.currentMode;
   NavigationLinkParser* parser = g_navigationLinkParser;
-  if (parser->HasLink(std::string(this->edit->Text()))) {
-    this->edit->SetText("");
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
-    return 0;
-  }
-
-  if (!this->edit->LinkedText().empty() && this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty()) {
+  const bool hasLink = parser->HasLink(std::string(this->edit->Text()));
+  if (hasLink || (!this->edit->LinkedText().empty() && this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty())) {
     this->edit->SetText("");
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
     return 0;
@@ -7285,18 +7280,21 @@ void UIExchangeWnd::OnMouseHover(int x, int y) {
     return;
   }
 
+  const int rowHeight = this->m_rowHeight;
   int tooltipX = x >= 280 ? 321 : 42;
-  const int row = (tooltipY - 17) / this->m_rowHeight;
-  tooltipY = row * this->m_rowHeight + 4;
+  const int row = (tooltipY - 17) / rowHeight;
+  tooltipY = row * rowHeight + 4;
   this->ToScreen(tooltipX, tooltipY);
 
   CMode* tooltip = g_modeMgr.currentMode;
   item.identity[0] = TYPE_UNKNOWN_21;
-  if (item.identified == 1 && item.optionCount != 0) {
+  const bool showOptions = item.identified == 1 && item.optionCount != 0;
+  const auto nameColor = g_session.GetItemNameColor(item);
+  if (showOptions) {
     tooltip->ShowTooltip(FormatOwnedString(LookupMessage(MSI_EA6), item.DisplayName(0).c_str(), item.optionCount).c_str(), tooltipX, tooltipY,
-                  g_session.GetItemNameColor(item), 0, 1);
+                  nameColor, 0, 1);
   } else {
-    tooltip->ShowTooltip(item.DisplayName(0).c_str(), tooltipX, tooltipY, g_session.GetItemNameColor(item), 0, 1);
+    tooltip->ShowTooltip(item.DisplayName(0).c_str(), tooltipX, tooltipY, nameColor, 0, 1);
   }
 }
 
