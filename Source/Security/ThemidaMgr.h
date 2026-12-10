@@ -72,9 +72,9 @@ struct ThemidaKeyEncoderB {
     unsigned char* output = reinterpret_cast<unsigned char*>(&value);
     const unsigned char* key = this->m_key;
 
-    output[0] = static_cast<unsigned char>(key[1] ^ key[5] ^ key[0]);
     output[1] = static_cast<unsigned char>(key[1] ^ key[2] ^ key[6]);
     output[2] = static_cast<unsigned char>(key[2] ^ key[3] ^ key[7]);
+    output[0] = static_cast<unsigned char>(key[1] ^ key[5] ^ key[0]);
     output[3] = static_cast<unsigned char>(key[3] ^ key[4] ^ key[8]);
     return value;
   }
