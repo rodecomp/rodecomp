@@ -266,6 +266,9 @@ void matrix::MakeTransform(const float* rotaxis, float rotangle) {
   const float qz = s * rotaxis[2];
   const float qw = ClientCos(omega);
 
+  this->values[9] = 0.0f;
+  this->values[10] = 0.0f;
+  this->values[11] = 0.0f;
   const float y2 = qy + qy;
   const float x2 = qx + qx;
   const float z2 = qz + qz;
@@ -279,9 +282,6 @@ void matrix::MakeTransform(const float* rotaxis, float rotangle) {
   const float yz = qy * z2;
   const float zz = qz * z2;
 
-  this->values[9] = 0.0f;
-  this->values[10] = 0.0f;
-  this->values[11] = 0.0f;
   const float projectionDepthNumerator = g_projectionDepthNumerator;
   this->values[0] = projectionDepthNumerator - (yy + zz);
   this->values[1] = xy + wz;
