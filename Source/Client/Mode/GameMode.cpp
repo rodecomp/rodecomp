@@ -9525,6 +9525,7 @@ int CGameMode::ProcessGroundClick(int result) {
     }
   }
 
+  int pickedColumn = column;
   if (this->skillUseType == SUT_TO_GROUND && g_mouse.buttons[0] == 1 && (result == MOUSE_INPUT_UNHANDLED || result == MOUSE_INPUT_PASS_THROUGH)) {
     result = MOUSE_INPUT_HANDLED;
     if (g_session.IsHomunculusSkill(this->skillId) == 1 && g_session.homunAlive == 1) {
@@ -9550,7 +9551,7 @@ int CGameMode::ProcessGroundClick(int result) {
 
     if (this->scene->player) {
       const int skill = this->skillId;
-      this->scene->player->SendMsg(nullptr, AM_PROCEEDGROUNDSKILL, skill, column, row, 0, 0, 0);
+      this->scene->player->SendMsg(nullptr, AM_PROCEEDGROUNDSKILL, skill, pickedColumn, row, 0, 0, 0);
       const int level = this->skillUseLevel;
       this->scene->player->SendMsg(nullptr, AM_SET_SKILL_USE_LEVEL, level, 0, 0, 0, 0, 0);
     }
@@ -9570,12 +9571,12 @@ int CGameMode::ProcessGroundClick(int result) {
   }
 
   if (g_session.m_showEffects != 0) {
-    g_groundOverlayA = column;
+    g_groundOverlayA = pickedColumn;
     g_groundOverlayB = row;
     g_groundOverlaySkip = 0;
     int color;
     int skip = 0;
-    const TerrainHeightCell* cell = column >= 0 ? this->scene->terrain->CellAt(column, row) : nullptr;
+    const TerrainHeightCell* cell = pickedColumn >= 0 ? this->scene->terrain->CellAt(pickedColumn, row) : nullptr;
     if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
       color = 0xFEFF0000;
       skip = 1;
@@ -9610,34 +9611,37 @@ int CGameMode::ProcessGroundClick(int result) {
   g_windowMgr.UpdateNavigationList();
   clickTick = timeGetTime();
   if (HIBYTE(GetAsyncKeyState(VK_SHIFT)) || g_windowMgr.chatRoomWnd || this->scene->player->render.state == ST_SIT) {
-    this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
+    this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, pickedColumn, row, 0, 0, 0, 0);
     return result;
   }
 
   bool findClosest = true;
   CPlayer* player = this->scene->player;
-  const TerrainHeightCell* cell = this->scene->terrain->CellAt(column, row);
+  const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
   if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF &&
-      (column != player->destCellX || row != player->destCellZ)) {
+      (pickedColumn != player->destCellX || row != player->destCellZ)) {
     int startColumn;
     int startRow;
     int startSubColumn;
     int startSubRow;
     this->WorldSubcell(player->placement.position.x, player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
-    if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, column, row) && !this->IsRegisterCell(column, row)) {
+    if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, row) && !this->IsRegisterCell(pickedColumn, row)) {
       findClosest = false;
     }
   }
 
-  if (findClosest && !this->GetClosestValidCell(&column, &row)) {
-    return result;
+  if (findClosest) {
+    if (!this->GetClosestValidCell(&column, &row)) {
+      return result;
+    }
+    pickedColumn = column;
   }
 
   if (g_windowMgr.menuWnd) {
     g_windowMgr.CloseWindow(WID_MENUWND);
   }
   if (this->scene->player) {
-    this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, column, row, 0, 0, 0, 0);
+    this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, pickedColumn, row, 0, 0, 0, 0);
   }
   return result;
 }
