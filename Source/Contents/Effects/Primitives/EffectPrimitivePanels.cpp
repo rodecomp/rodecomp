@@ -287,7 +287,9 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
-    alpha = alpha >= 0 ? alpha : 0;
+    if (alpha < 0) {
+      alpha = 0;
+    }
     if (vec1.y <= 0.0f) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
@@ -303,7 +305,9 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
-    alpha = alpha >= 0 ? alpha : 0;
+    if (alpha < 0) {
+      alpha = 0;
+    }
     if (vec1.y <= 0.0f) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
@@ -319,7 +323,9 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
-    alpha = alpha >= 0 ? alpha : 0;
+    if (alpha < 0) {
+      alpha = 0;
+    }
     if (vec1.y <= 0.0f) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
@@ -335,7 +341,9 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     if (g_effectHoverUpperY < vec1.y) {
       alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
     }
-    alpha = alpha >= 0 ? alpha : 0;
+    if (alpha < 0) {
+      alpha = 0;
+    }
     if (vec1.y <= 0.0f) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
