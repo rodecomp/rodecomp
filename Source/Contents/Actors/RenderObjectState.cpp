@@ -73,7 +73,22 @@ void CRenderObject::Reset() {
     this->render.action->Lock();
   }
 
-  this->render.savedTintColor = 0;
+  this->render.savedTintChannels.alpha = 0;
+  this->render.savedTintChannels.red = 0;
+  this->render.savedTintChannels.green = 0;
+  this->render.savedTintChannels.blue = 0;
+  this->render.frameSequenceActive = 0;
+  this->render.animationSequenceActive = 0;
+  this->render.timedSequenceActive = 0;
+  this->render.sequenceInterval = 10;
+  this->render.flagsResetPending = 1;
+  this->render.blinkSkipped = 0;
+  this->render.wavePhase = 0;
+  this->render.trailPhase = 0;
+  this->render.flags = 0;
+  this->render.shrinkPhase = 0;
+  this->render.growPhase = 0;
+  this->render.outlineAlpha = 0;
   this->render.effectPhase = 0;
   this->render.tintPhase = 0;
   this->render.hoverAngle = 0;
@@ -82,14 +97,6 @@ void CRenderObject::Reset() {
   this->render.sequenceReset = 0;
   this->render.accountId = 0;
   this->render.specialMotionLocked = 0;
-  this->render.frameSequenceActive = 0;
-  this->render.timedSequenceActive = 0;
-  this->render.animationSequenceActive = 0;
-  this->render.sequenceInterval = 10;
-  this->render.effectPhaseState = 1;
-  this->render.flags = 0;
-  this->render.pulsePhaseState = 0;
-  this->render.outlineAlpha = 0;
   this->render.useGroundLighting = 1;
   this->instant.Clear();
   this->blendFlags = 0;
