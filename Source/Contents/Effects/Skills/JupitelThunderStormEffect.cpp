@@ -93,8 +93,9 @@ void CJupitelThunderStormEffect::Open() {
   int corners[4][2];
   std::memcpy(corners, g_jupitelThunderStormCorners, sizeof(corners));
   int index = 0;
-  const int lastDelay = ((this->effectLevel - 1) / 2 + 6) * 150;
-  const int rings = (this->effectLevel - 1) / 4;
+  const int level = this->effectLevel - 1;
+  const int rings = level / 4;
+  const int lastDelay = (level / 2 + 6) * 150;
   for (int time = 80; time <= lastDelay; time += 80, ++index) {
     const int delay = time;
     CEZ2STRParticle* bolt = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
