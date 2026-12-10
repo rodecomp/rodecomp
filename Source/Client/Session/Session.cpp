@@ -3137,7 +3137,9 @@ void CSession::LoadExternalSettings() {
 static int GetSystemMilliseconds() {
   SYSTEMTIME systemTime;
   GetSystemTime(&systemTime);
-  return (((((static_cast<unsigned char>(systemTime.wYear) * 12 + systemTime.wMonth) * 31 + systemTime.wDay) * 24 + systemTime.wHour + 9) * 60 + systemTime.wMinute) * 60 + systemTime.wSecond) * 1000 +
+  return ((systemTime.wYear & 0xff) * 32140800 + systemTime.wMonth * 2678400 + systemTime.wDay * 86400 + (systemTime.wHour + 9) * 3600 + systemTime.wMinute * 60 +
+          systemTime.wSecond) *
+           1000 +
     systemTime.wMilliseconds;
 }
 
