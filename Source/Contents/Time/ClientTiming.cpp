@@ -837,48 +837,45 @@ BOOL CSession::LoadExceptionMinimapNameTable() {
 
 // OFFSET: 0x00DE5620
 // FUNCTION: fn_23492
-bool CSession::InitFogParameterTable() {
+BOOL CSession::InitFogParameterTable() {
   this->m_fogParameters.clear();
 
-  bool result = false;
   CFile file;
-  if (file.Open("fogParameterTable.txt", 0, true, false)) {
-    const char* cursor = static_cast<const char*>(file.GetData());
-    const char* end = cursor + file.GetSize();
-    std::string name;
-    std::vector<std::string> values;
+  if (!file.Open("fogParameterTable.txt", 0, true, false)) {
+    return FALSE;
+  }
 
-    for (const char* start = cursor; cursor < end; ++cursor) {
-      const char value = *cursor;
-      if (value == '\n' || value == '\r') {
-        start = cursor + 1;
-        continue;
-      }
+  const char* cursor = static_cast<const char*>(file.GetData());
+  const char* end = cursor + file.GetSize();
+  const char* start = cursor;
+  std::string name;
+  std::vector<std::string> values;
 
-      if (value != '#') {
-        continue;
-      }
-
+  for (; cursor < end; ++cursor) {
+    switch (*cursor) {
+    case '#':
       if (name.empty()) {
-        name.assign(start, cursor - start);
+        name.assign(start, cursor);
       } else if (values.size() < 3) {
         values.push_back(std::string(start, cursor));
       } else {
         values.push_back(std::string(start, cursor));
         this->m_fogParameters.push_back(std::pair<std::string, std::vector<std::string>>(name, values));
-        name.clear();
+        name.erase();
         values.clear();
       }
-
       start = cursor + 1;
+      break;
+    case '\n':
+    case '\r':
+      start = cursor + 1;
+      break;
     }
-
-    std::sort(this->m_fogParameters.begin(), this->m_fogParameters.end(), SessionParameterNameLess());
-    result = true;
-    file.Close();
   }
 
-  return result;
+  std::sort(this->m_fogParameters.begin(), this->m_fogParameters.end(), SessionParameterNameLess());
+  file.Close();
+  return TRUE;
 }
 
 // OFFSET: 0x00DE5B40
