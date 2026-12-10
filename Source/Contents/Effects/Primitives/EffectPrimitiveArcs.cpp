@@ -1003,18 +1003,10 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       tail.y = 0.0f;
       tail.z = remain * g_sinTable[dir];
 
-      vec1.x = backRight.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec1.y = backRight.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec1.z = backRight.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
-      vec2.x = left.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec2.y = left.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec2.z = left.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
-      vec3.x = right.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec3.y = right.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec3.z = right.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
-      vec4.x = backLeft.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec4.y = backLeft.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec4.z = backLeft.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
+      vec1 = bend0 + backRight + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
+      vec2 = bend0 + left + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
+      vec3 = bend0 + right + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
+      vec4 = bend0 + backLeft + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
 
       if (dist > 100.0f) {
         break;
@@ -1155,18 +1147,10 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       tail.y = 0.0f;
       tail.z = remain * g_sinTable[dir];
 
-      vec1.x = backRight.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec1.y = backRight.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec1.z = backRight.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
-      vec2.x = left.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec2.y = left.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec2.z = left.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
-      vec3.x = right.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec3.y = right.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec3.z = right.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
-      vec4.x = backLeft.x + bend0.x + bend1.x + bend2.x + bend3.x + bend4.x + bend5.x + tail.x;
-      vec4.y = backLeft.y + bend0.y + bend1.y + bend2.y + bend3.y + bend4.y + bend5.y + tail.y;
-      vec4.z = backLeft.z + bend0.z + bend1.z + bend2.z + bend3.z + bend4.z + bend5.z + tail.z;
+      vec1 = bend0 + backRight + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
+      vec2 = bend0 + left + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
+      vec3 = bend0 + right + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
+      vec4 = bend0 + backLeft + bend1 + bend2 + bend3 + bend4 + bend5 + tail;
 
       if (dist > 100.0f) {
         break;
