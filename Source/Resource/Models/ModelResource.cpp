@@ -824,35 +824,54 @@ static void TransformPoint(vector3d& result, const float* point, const matrix& t
 // OFFSET: 0x00758710
 // FUNCTION: fn_08008
 bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const matrix& world, const float* eye) const {
-  matrix matrix;
-  matrix.MakeZRotation(3.141592f);
-  vector3d position;
-  TransformPoint(position, this->position, matrix);
-  matrix.Compose(world, view);
+  matrix transform;
+  transform.MakeZRotation(3.141592f);
+  vector3d source;
+  TransformPoint(source, this->position, transform);
+  transform.Compose(world, view);
 
-  const float rotated[] = {position.x, position.y, position.z};
   vector3d projected;
-  TransformPoint(projected, rotated, matrix);
-  const float deltaX = eye[0] - position.x;
-  const float deltaY = eye[1] - position.y;
-  const float deltaZ = eye[2] - position.z;
-  const float distance = SquareRoot(deltaY * deltaY + deltaX * deltaX + deltaZ * deltaZ);
-  const float slope = std::min(std::fabs(1.0f / distance * deltaY), g_projectionDepthNumerator);
-  const float height = this->topHeight - (this->topHeight - this->baseHeight) * slope;
-  const float halfWidth = SquareRoot(this->baseHeight * this->baseHeight * g_depthAverageHalf);
-  const float halfHeight = SquareRoot(height * height * g_depthAverageHalf);
-  const float inverseDepth = g_projectionDepthNumerator / projected.z;
+  projected.x = source.x * transform.values[0] + source.y * transform.values[3] + source.z * transform.values[6] + transform.values[9];
+  projected.y = source.x * transform.values[1] + source.y * transform.values[4] + source.z * transform.values[7] + transform.values[10];
+  projected.z = source.x * transform.values[2] + source.y * transform.values[5] + source.z * transform.values[8] + transform.values[11];
 
-  rect[4] = inverseDepth;
+  vector3d toEye;
+  toEye.x = eye[0];
+  toEye.y = eye[1];
+  toEye.z = eye[2];
+  toEye -= source;
+  const float inverse = 1.0f / SquareRoot(toEye.x * toEye.x + toEye.y * toEye.y + toEye.z * toEye.z);
+  toEye.x *= inverse;
+  toEye.y *= inverse;
+  toEye.z *= inverse;
+
+  toEye.y = std::fabs(toEye.y);
+  if (toEye.y > 1.0f) {
+    toEye.y = 1.0f;
+  }
+
+  const float height = this->topHeight - (this->topHeight - this->baseHeight) * toEye.y;
+  const float halfWidth = SquareRoot(this->baseHeight * this->baseHeight * 0.5f);
+  const float halfHeight = SquareRoot(height * height * 0.5f);
+  float x = projected.x - halfWidth;
+  float y = projected.y - halfHeight;
+  rect[4] = 1.0f / projected.z;
   CRenderer* horizontal = g_renderer;
-  rect[0] = (projected.x - halfWidth) * horizontal->viewport.scaleX * inverseDepth + static_cast<float>(horizontal->viewport.clipCenterX);
+  rect[0] = x * horizontal->viewport.scaleX * rect[4] + static_cast<float>(horizontal->viewport.clipCenterX);
   CRenderer* vertical = g_renderer;
-  rect[1] = (projected.y - halfHeight) * vertical->viewport.scaleY * inverseDepth + static_cast<float>(vertical->viewport.clipCenterY);
-  rect[2] = (halfWidth + projected.x) * horizontal->viewport.scaleX * inverseDepth + static_cast<float>(horizontal->viewport.clipCenterX);
-  rect[3] = (halfHeight + projected.y) * vertical->viewport.scaleY * inverseDepth + static_cast<float>(vertical->viewport.clipCenterY);
+  rect[1] = y * vertical->viewport.scaleY * rect[4] + static_cast<float>(vertical->viewport.clipCenterY);
 
-  return !(static_cast<unsigned>(rect[0]) > g_renderer->viewport.width && static_cast<unsigned>(rect[2]) > g_renderer->viewport.width &&
-           static_cast<unsigned>(rect[1]) > g_renderer->viewport.height && static_cast<unsigned>(rect[3]) > g_renderer->viewport.height);
+  x = projected.x + halfWidth;
+  y = projected.y + halfHeight;
+  rect[2] = x * horizontal->viewport.scaleX * rect[4] + static_cast<float>(horizontal->viewport.clipCenterX);
+  rect[3] = y * vertical->viewport.scaleY * rect[4] + static_cast<float>(vertical->viewport.clipCenterY);
+
+  if (static_cast<unsigned>(rect[0]) > g_renderer->viewport.width && static_cast<unsigned>(rect[2]) > g_renderer->viewport.width &&
+      static_cast<unsigned>(rect[1]) > g_renderer->viewport.height && static_cast<unsigned>(rect[3]) > g_renderer->viewport.height) {
+    return false;
+  }
+
+  return true;
 }
 
 // OFFSET: 0x00757850
