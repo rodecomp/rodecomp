@@ -47,6 +47,18 @@ struct GroundLegacyLightmap {
   void Encode(const unsigned char* input);
 };
 
+struct GroundLightmapInfo {
+  /* 0000 */ unsigned char intensity[8][8];
+  /* 0040 */ unsigned char specular[8][8][3];
+};
+
+struct GroundLightmapIndex {
+  /* 0000 */ std::uint32_t intensity;
+  /* 0004 */ std::uint32_t red;
+  /* 0008 */ std::uint32_t green;
+  /* 000C */ std::uint32_t blue;
+};
+
 class CGndRes : public CRes {
 public:
   CGndRes();
@@ -75,8 +87,8 @@ public:
   /* 0150 */ std::vector<float> waterHeights;
   /* 015C */ std::vector<GroundWater> water;
   /* 0168 */ std::vector<const char*> textureNames;
-  /* 0174 */ const unsigned char* lightmaps;
-  /* 0178 */ const std::uint32_t* legacyLightmapIndices;
+  /* 0174 */ const GroundLightmapInfo* lightmaps;
+  /* 0178 */ const GroundLightmapIndex* legacyLightmapIndices;
   /* 017C */ const GroundLegacyLightmap* legacyLightmaps;
   /* 0180 */ const GroundTileRecord* tiles;
   /* 0184 */ const GroundCellRecord* cells;
@@ -97,6 +109,8 @@ static_assert(sizeof(GroundTileRecord) == 40);
 static_assert(offsetof(GroundTileRecord, texture) == 0x20);
 static_assert(offsetof(GroundTileRecord, color) == 0x24);
 static_assert(sizeof(GroundLegacyLightmap) == 40);
+static_assert(sizeof(GroundLightmapInfo) == 256);
+static_assert(sizeof(GroundLightmapIndex) == 16);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CGndRes) == 0x01B4);
