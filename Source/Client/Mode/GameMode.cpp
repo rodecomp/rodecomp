@@ -6948,46 +6948,29 @@ static int GetActorEmblemVersion(const CGuildMgr* guildMgr, CGameActor* actor) {
 std::vector<unsigned char> CGameMode::SaveNameCardState() {
   std::vector<unsigned char> data;
 
-  {
-    const std::vector<unsigned char> chunk = MakeEmptyChunk(REPLAY_CHUNK_NAME_CARD_BEGIN);
-    data.insert(data.end(), chunk.begin(), chunk.end());
-  }
+  AppendChunk(data, MakeEmptyChunk(REPLAY_CHUNK_NAME_CARD_BEGIN));
 
   std::vector<char> buffer;
   std::vector<std::string> names;
   if (static_cast<int>(this->nameCard.Save(buffer)) > 0) {
-    const std::vector<unsigned char> chunk = MakeDataChunk(REPLAY_CHUNK_NAME_CARD_DATA, buffer);
-    data.insert(data.end(), chunk.begin(), chunk.end());
+    AppendChunk(data, MakeDataChunk(REPLAY_CHUNK_NAME_CARD_DATA, buffer));
   }
 
-  {
-    if (this->AppendGuildEmblem(buffer, names, this->scene->player->GetGdid(), GetActorEmblemVersion(g_guildMgr, this->scene->player))) {
-      const std::vector<unsigned char> chunk = MakeDataChunk(REPLAY_CHUNK_NAME_CARD_GUILD_EMBLEM, buffer);
-      data.insert(data.end(), chunk.begin(), chunk.end());
-    }
+  if (this->AppendGuildEmblem(buffer, names, this->scene->player->GetGdid(), GetActorEmblemVersion(g_guildMgr, this->scene->player))) {
+    AppendChunk(data, MakeDataChunk(REPLAY_CHUNK_NAME_CARD_GUILD_EMBLEM, buffer));
   }
 
-  {
-    const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_NAME_CARD_GUILD_ID, this->scene->player->GetGdid());
-    data.insert(data.end(), chunk.begin(), chunk.end());
-  }
+  AppendChunk(data, MakeFilledRecordChunk(REPLAY_CHUNK_NAME_CARD_GUILD_ID, this->scene->player->GetGdid()));
 
-  {
-    const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_NAME_CARD_EMBLEM_VERSION, GetActorEmblemVersion(g_guildMgr, this->scene->player));
-    data.insert(data.end(), chunk.begin(), chunk.end());
-  }
+  AppendChunk(data, MakeFilledRecordChunk(REPLAY_CHUNK_NAME_CARD_EMBLEM_VERSION, GetActorEmblemVersion(g_guildMgr, this->scene->player)));
 
   for (std::list<CGameActor*>::iterator it = this->scene->actors.begin(); it != this->scene->actors.end(); ++it) {
     if (this->AppendGuildEmblem(buffer, names, (*it)->GetGdid(), GetActorEmblemVersion(g_guildMgr, *it))) {
-      const std::vector<unsigned char> chunk = MakeDataChunk(REPLAY_CHUNK_NAME_CARD_GUILD_EMBLEM, buffer);
-      data.insert(data.end(), chunk.begin(), chunk.end());
+      AppendChunk(data, MakeDataChunk(REPLAY_CHUNK_NAME_CARD_GUILD_EMBLEM, buffer));
     }
   }
 
-  {
-    const std::vector<unsigned char> chunk = MakeEmptyChunk(REPLAY_CHUNK_NAME_CARD_END);
-    data.insert(data.end(), chunk.begin(), chunk.end());
-  }
+  AppendChunk(data, MakeEmptyChunk(REPLAY_CHUNK_NAME_CARD_END));
 
   return data;
 }
