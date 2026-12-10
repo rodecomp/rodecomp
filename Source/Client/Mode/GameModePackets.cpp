@@ -24451,16 +24451,19 @@ void CGameMode::ReceiveMakingArrowList(const unsigned char* data) {
 // FUNCTION: fn_48619
 void CGameMode::ReceiveMakingItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_MAKINGITEM_LIST*>(data);
-  const unsigned int count = static_cast<unsigned int>(packet->length - 6) >> 2;
-  UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKINGARROWLISTWND);
+  int count = (packet->length - sizeof(*packet)) / sizeof(std::uint32_t);
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_MAKINGARROWLISTWND);
   if (!window) {
     return;
   }
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   window->SendMsg(nullptr, UM_SETINFO, packet->skillId, 0, 0, 0);
-  const unsigned char *entry = reinterpret_cast<const unsigned char*>(packet + 1);
-  for (unsigned int i = count; i != 0; --i, entry += 4) {
-    window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
+  if (count != 0) {
+    const auto* entry = reinterpret_cast<const std::uint32_t*>(data + sizeof(*packet));
+    do {
+      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
+      ++entry;
+    } while (--count != 0);
   }
 }
 
