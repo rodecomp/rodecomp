@@ -169,12 +169,8 @@ void CEmitterEffect::MoveParticle(CParticle* particle) {
     particle->alpha = alpha;
   }
 
-  vector3d nextOffset = particle->motionVelocity * particle->speedParameter * this->timeScale;
-  nextOffset += particle->offset;
-  particle->offset = nextOffset;
-  vector3d nextPosition = nextOffset;
-  nextPosition += particle->position;
-  particle->position = nextPosition;
+  particle->offset += particle->motionVelocity * particle->speedParameter * this->timeScale;
+  particle->position += particle->offset;
   particle->motionVelocity += this->acceleration * this->timeScale;
 
   if (this->billboard == 1) {
