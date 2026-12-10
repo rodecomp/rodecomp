@@ -1777,7 +1777,7 @@ void UIShowInfoWnd::DrawPayments() {
           }
         }
       } else {
-        ITEM_DESC description = FindItemDescription(itemId);
+        ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(itemId));
         this->DrawTextAt(x, y, description.identifiedName, 0, 0, this->paymentFontSize, color, 0, 0);
       }
     } else {
