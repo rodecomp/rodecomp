@@ -13568,8 +13568,8 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       entry.aid = aid;
       entry.cellY = y;
       entry.job = g_session.GetDisplayJob();
-      entry.head = g_session.m_head;
       entry.appearanceVariant = g_session.GetCurrentSex();
+      entry.head = g_session.m_head;
       entry.bodyCostume = g_session.m_bodyCostume;
       entry.headPalette = g_session.m_headPalette;
       entry.bodyPalette = g_session.m_bodyStyle;
@@ -13604,9 +13604,9 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
 
   MirrorSkillSpawnData data;
   data.owner = owner;
+  data.x = x;
   data.aid = aid;
   data.type = UNT_SHINKIROU;
-  data.x = x;
   data.y = y;
   data.visible = 1;
   CSkill* skill = new CSkill(0);
