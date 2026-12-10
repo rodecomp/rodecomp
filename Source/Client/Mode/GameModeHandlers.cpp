@@ -2813,7 +2813,8 @@ void CGameMode::ReceiveDdukddakBoxTest(const unsigned char* packet) {
   const int count = static_cast<unsigned int>(value->packetLength - 8) / sizeof(DdukddakBoxTestEntry);
   for (int i = 0; i < count; ++i) {
     DdukddakBoxTestEntry entry;
-    memcpy_s(&entry, sizeof(entry), source, sizeof(entry));
+    void* const destination = &entry;
+    memcpy_s(destination, sizeof(entry), source, sizeof(entry));
     if (counts.end() == counts.find(entry.itemId)) {
       counts.insert(std::make_pair(entry.itemId, 0));
     }
