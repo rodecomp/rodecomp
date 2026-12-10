@@ -1793,6 +1793,7 @@ void UINoticeWnd::OnCreate(int, int) {
   const char* names[3][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_back", "btn_back_a", "btn_back_b"}, {"btn_next", "btn_next_a", "btn_next_b"}};
   int ids[3] = {ID_OK, ID_PREV, ID_NEXT};
   int positions[3][2] = {{534, 376}, {244, 376}, {294, 376}};
+  int changed = 0;
 
   for (int index = 0; index < 3; ++index) {
     auto* button = new UIBitmapButton();
@@ -1833,7 +1834,9 @@ void UINoticeWnd::OnCreate(int, int) {
   const int patchSize = std::ftell(patch);
   std::fseek(check, 0, SEEK_END);
   const int checkSize = std::ftell(check);
-  int changed = checkSize == 0 ? 1000 : 0;
+  if (!checkSize) {
+    changed = 1000;
+  }
   char* patchText = new char[patchSize + 1];
   char* checkText = new char[checkSize + 1];
   std::fseek(patch, 0, SEEK_SET);
