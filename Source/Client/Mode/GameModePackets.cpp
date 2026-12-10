@@ -3605,7 +3605,8 @@ __declspec(noinline) void CGameMode::ReceiveSoulEnergy(const unsigned char* data
 
   CEffect* effect = g_effectMgr->Find(actor->render.accountId, EF_SOUL_COLLECT);
   if (!effect) {
-    effect = g_effectMgr->Spawn(actor->render.accountId, EF_SOUL_COLLECT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+    EffectLists* effects = g_effectMgr;
+    effect = effects->Spawn(actor->render.accountId, EF_SOUL_COLLECT, ZeroVector3d(), 0, -1, 0, 0);
     if (!effect) {
       return;
     }
