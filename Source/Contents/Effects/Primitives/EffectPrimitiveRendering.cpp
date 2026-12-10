@@ -2408,10 +2408,11 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
       continue;
     }
 
-    const float topY = this->state.slots[ec].vecTPre.y;
+    const vector3d& top = this->state.slots[ec].vecTPre;
+    const float topY = top.y;
     const float radius = this->state.slots[ec].maxHeight;
-    const float topX = this->state.slots[ec].vecTPre.x;
-    const float topZ = this->state.slots[ec].vecTPre.z;
+    const float topX = top.x;
+    const float topZ = top.z;
 
     for (int point = 0; point <= 5; ++point) {
       vec2 = this->state.slots[ec].vecTNow;
@@ -5857,8 +5858,8 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulLink(matrix& wtm) {
     const std::int16_t rot0 = this->state.slots[0].alphaT;
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, rot0, this->state.slots[1].alphaT);
 
-    const float length = this->state.slots[ec].vecBPre.x;
-    const vector3d vecA{length * g_cosTable[rot0], this->state.slots[ec].vecBPre.y, length * g_sinTable[rot0]};
+    const vector3d& pre = this->state.slots[ec].vecBPre;
+    const vector3d vecA{pre.x * g_cosTable[rot0], pre.y, pre.x * g_sinTable[rot0]};
     vec1 = {vec1.x + vecA.x, vec1.y + vecA.y, vec1.z + vecA.z};
     vec2 = {vec2.x + vecA.x, vec2.y + vecA.y, vec2.z + vecA.z};
     vec3 = {vec3.x + vecA.x, vec3.y + vecA.y, vec3.z + vecA.z};
