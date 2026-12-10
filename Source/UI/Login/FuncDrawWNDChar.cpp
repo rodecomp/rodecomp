@@ -1,4 +1,4 @@
-﻿#include <algorithm>
+#include <algorithm>
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Contents/Actors/AccessoryId.h"
 #include "Contents/Actors/ActorEnums.h"
