@@ -5428,8 +5428,8 @@ void CGrannyPc::SendMsg(
     gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
     this->placement.position.y =
       gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
-    this->moveSpeed = entry->speed;
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
+    this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
     this->movementState[5] = entry->cellX;
