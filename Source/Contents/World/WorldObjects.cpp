@@ -420,7 +420,7 @@ __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameAc
   }
 
   if (g_effectMgr->HasAllocator(effectId)) {
-    CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, source->placement.position, target->render.accountId, -1, 0, 0);
+    CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, vector3d(source->placement.position), target->render.accountId, -1, 0, 0);
     if (!effect) {
       return false;
     }
