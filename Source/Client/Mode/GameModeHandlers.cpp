@@ -639,11 +639,12 @@ static_assert(sizeof(GroundSkillArgumentData) == 0x24);
 void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_GROUP_LIST3*>(packet);
   std::vector<PartyRosterEntry> members;
-  const int count = (value->packetLength - 28) / sizeof(PartyRosterEntry);
+  auto remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
   const PartyRosterEntry* entries = value->members;
-  for (int i = 1; i <= count; ++i) {
+  while (remaining != 0) {
     members.push_back(*entries);
     ++entries;
+    --remaining;
   }
   this->SetPartyMemberList(value->partyName, &members);
 }
@@ -2040,7 +2041,7 @@ void CGameMode::SpawnSkillWarningPlanes(std::uint32_t aid, std::uint16_t skillId
     return;
   }
 
-  CWarningPlaneEffect* effect = static_cast<CWarningPlaneEffect*>(g_effectMgr->Spawn(actor->render.accountId, EF_WARNING_PLANE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0));
+  CWarningPlaneEffect* effect = static_cast<CWarningPlaneEffect*>(g_effectMgr->Spawn(actor->render.accountId, EF_WARNING_PLANE, ZeroVector3d(), 0, -1, 0, 0));
   if (!effect) {
     return;
   }
