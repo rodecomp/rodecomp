@@ -1814,8 +1814,8 @@ void CEffectPrim::PrimFallingPetals2() {
     slot.vecTPre.y -= slot.maxHeight;
 
     if (slot.vecTNow.y < 0.0f) {
-      slot.vecTNow.z = g_sinTable[static_cast<int>(slot.height[14])] * 0.01f + slot.vecTNow.z;
       slot.vecTNow.x -= g_sinTable[static_cast<int>(slot.height[12])] * 0.01f;
+      slot.vecTNow.z = g_sinTable[static_cast<int>(slot.height[14])] * 0.01f + slot.vecTNow.z;
 
       if (slot.vecTNow.y < scale * -8.0f) {
         RespawnRotatedPoint(this->state.slots[index].vecTNow, scale, false, angle);
