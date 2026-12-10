@@ -14,6 +14,7 @@ struct WorldRayQuery {
   /* 0020 */ float limit;
 
   WorldRayQuery();
+  ~WorldRayQuery();
   __declspec(noinline) int Intersects(const float* bounds) const;
   void Collect(const float* ray, WorldSpatialTree* root);
   __declspec(noinline) void CollectNode(WorldSpatialTree* node, int depth);

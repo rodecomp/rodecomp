@@ -11,4 +11,3 @@
 #include "Render/Renderer.h"
 #include <cstring>
 
-template __declspec(noinline) std::list<WorldSpatialTree*>::~list() noexcept;

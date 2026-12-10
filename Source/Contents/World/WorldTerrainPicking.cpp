@@ -21,6 +21,10 @@ struct TerrainPickRay {
   float directionZ;
 };
 
+// OFFSET: 0x00CCEF40
+// FUNCTION: fn_21231
+WorldRayQuery::~WorldRayQuery() = default;
+
 // OFFSET: 0x00CD4060
 // FUNCTION: fn_21274
 bool CGameMode::PickScreenTerrain(int& column, int& row) {
