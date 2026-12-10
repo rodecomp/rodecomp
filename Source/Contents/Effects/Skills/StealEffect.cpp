@@ -14,6 +14,13 @@
 #include <algorithm>
 #include <cstdlib>
 
+// INLINED
+static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
+  result.x = v.y * m.values[3] + v.x * m.values[0] + v.z * m.values[6] + m.values[9];
+  result.y = v.y * m.values[4] + v.x * m.values[1] + v.z * m.values[7] + m.values[10];
+  result.z = v.y * m.values[5] + v.x * m.values[2] + v.z * m.values[8] + m.values[11];
+}
+
 // OFFSET: 0x00B4CBE0
 // FUNCTION: fn_45992
 CSteal::CSteal() : CEffect(EF_STEAL), particles() {
@@ -60,9 +67,9 @@ void CSteal::SpawnParticles() {
     offset.y = 0.0f;
     offset.z = 0.0f;
 
-    const float velocityX = 0.0f * rotation.values[3] + 0.0f * rotation.values[0] + distance * rotation.values[6] + rotation.values[9] + 0.0f;
-    const float velocityY = 0.0f * rotation.values[4] + 0.0f * rotation.values[1] + distance * rotation.values[7] + rotation.values[10] - 10.0f;
-    const float velocityZ = 0.0f * rotation.values[5] + 0.0f * rotation.values[2] + distance * rotation.values[8] + rotation.values[11] + 0.0f;
+    vector3d velocity;
+    MatrixMult(velocity, vector3d{0.0f, 0.0f, static_cast<float>(distance)}, rotation);
+    velocity += vector3d{0.0f, -10.0f, 0.0f};
 
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
     particle->effectId = this->id;
@@ -81,9 +88,9 @@ void CSteal::SpawnParticles() {
     params[5] = scaleStep;
     params[6] = static_cast<float>(fadeStart);
 
-    particle->velocity.x = velocityX;
-    particle->velocity.y = velocityY;
-    particle->velocity.z = velocityZ;
+    particle->velocity.x = velocity.x;
+    particle->velocity.y = velocity.y;
+    particle->velocity.z = velocity.z;
     particle->SetSprite("이팩트\\particle7.spr");
     particle->SetAction("이팩트\\particle7.act");
     particle->alpha = 255;
