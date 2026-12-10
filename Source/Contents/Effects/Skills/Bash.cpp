@@ -125,11 +125,12 @@ void CBash::UpdateRay(CParticle* particle) {
   const int fadeFrame = static_cast<int>(values[1]);
   float step = values[0];
   const int limit = static_cast<int>(values[2]);
+  int alpha = particle->alpha;
   if (this->frame == fadeFrame) {
-    step = static_cast<float>(-(particle->alpha / (this->effectLifetime - this->frame)));
+    step = static_cast<float>(-(alpha / (this->effectLifetime - this->frame)));
   }
 
-  int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);
+  alpha = static_cast<int>(static_cast<float>(alpha) + step);
   values[0] = step;
   if (alpha < 0.0f) {
     alpha = 0;
