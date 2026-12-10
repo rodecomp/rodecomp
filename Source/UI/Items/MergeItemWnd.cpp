@@ -64,20 +64,23 @@ void CMergeItemWnd::SelectSameItems(int id) {
     if (itemId == this->ItemIdOf((*it)->m_message)) {
       const std::uint32_t state = (*it)->geometry.state;
       if ((*it)->m_message == id) {
-        if (state == CHECKBOX_UNCHECKED) {
-          continue;
+        if (state != CHECKBOX_UNCHECKED) {
+          checked = CHECKBOX_CHECKED;
+          break;
         }
-      } else if (state != CHECKBOX_UNCHECKED) {
-        continue;
+      } else if (state == CHECKBOX_UNCHECKED) {
+        checked = CHECKBOX_CHECKED;
+        break;
       }
-      checked = CHECKBOX_CHECKED;
-      break;
     }
   }
 
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
-    const int value = this->ItemIdOf((*it)->m_message);
-    (*it)->SetChecked(itemId == value ? checked : CHECKBOX_UNCHECKED);
+    if (itemId == this->ItemIdOf((*it)->m_message)) {
+      (*it)->SetChecked(checked);
+    } else {
+      (*it)->SetChecked(CHECKBOX_UNCHECKED);
+    }
   }
 }
 
