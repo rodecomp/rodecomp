@@ -2394,11 +2394,11 @@ void UIWindowMgr::DrawLoginOverlay() {
 
   if (g_mouse.buttons[0] == 2 && !this->inputWindow) {
     if (this->loginDragRegion == 1) {
-      this->loginGridY += static_cast<short>(g_mouse.deltaY);
       this->loginGridX += static_cast<short>(g_mouse.deltaX);
+      this->loginGridY += static_cast<short>(g_mouse.deltaY);
     } else if (this->loginDragRegion == 2) {
-      this->loginButtonPanelOffset.y += static_cast<short>(g_mouse.deltaY);
       this->loginButtonPanelOffset.x += static_cast<short>(g_mouse.deltaX);
+      this->loginButtonPanelOffset.y += static_cast<short>(g_mouse.deltaY);
     } else if (this->loginDragRegion == 3) {
       this->gradeImageX += g_mouse.deltaX;
       this->gradeImageY += g_mouse.deltaY;
@@ -2423,14 +2423,16 @@ void UIWindowMgr::DrawLoginOverlay() {
   }
 
   const int step = quarter;
+  const float tapeBottom = static_cast<float>(third) * g_masterReachDistance;
+  const float tapeTop = static_cast<float>(third) * 2.5f;
   char tape = 0;
   for (int x = 0; x < step * 4;) {
     ++tape;
     rect.left = x;
     x += step;
     rect.right = x;
-    rect.top = static_cast<int>(this->loginBottomPanelOffset.x + static_cast<float>(third) * 2.5f);
-    rect.bottom = static_cast<int>(this->loginBottomPanelOffset.x + static_cast<float>(third) * g_masterReachDistance);
+    rect.top = static_cast<int>(this->loginBottomPanelOffset.x + tapeTop);
+    rect.bottom = static_cast<int>(this->loginBottomPanelOffset.x + tapeBottom);
     this->loginBottomPanelOffset.y = static_cast<short>(rect.top);
     std::sprintf(name, "유저인터페이스\\T_테입%d.tga", tape);
     g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load(name, 0, false, true, false), region);
