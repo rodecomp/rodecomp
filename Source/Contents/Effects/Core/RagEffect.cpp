@@ -22694,8 +22694,11 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_NEW_SEVERERAINSTORM_HIT:
     if (this->state.stateCnt % 30 == 0) {
-      const vector3d& position = this->state.parent->placement.position;
-      g_effectMgr->Spawn(0, g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? EF_MINEFFECT_SEVERERAINSTORM_CAST : EF_NEW_SEVERERAINSTORM_CAST, position, 0, -1, 0, 0);
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        g_effectMgr->Spawn(0, EF_MINEFFECT_SEVERERAINSTORM_CAST, this->state.parent->placement.position, 0, -1, 0, 0);
+      } else {
+        g_effectMgr->Spawn(0, EF_NEW_SEVERERAINSTORM_CAST, this->state.parent->placement.position, 0, -1, 0, 0);
+      }
     }
     this->SevereRainstormCylinder(45, "", 3, 3.0f);
     this->SevereRainstormCylinder(45, "", 3, 3.0f);
@@ -22757,14 +22760,16 @@ bool CRagEffect::OnProcess3() {
           matrix rotation;
           rotation.MakeYRotation(static_cast<float>(index) * 5.0f * 20.0f / 180.0f * 3.141592f);
           const float* m = rotation.values;
-          const float x = m[0] * static_cast<float>(distance) + m[3] * offset.x + m[6] * offset.x + m[9] + this->placement.position.x;
-          const float y = m[1] * static_cast<float>(distance) + m[4] * offset.x + m[7] * offset.x + m[10] + this->placement.position.y;
-          const float z = m[2] * static_cast<float>(distance) + m[5] * offset.x + m[8] * offset.x + m[11] + this->placement.position.z;
+          const vector3d position{
+            m[0] * static_cast<float>(distance) + m[3] * offset.x + m[6] * offset.x + m[9] + this->placement.position.x,
+            m[1] * static_cast<float>(distance) + m[4] * offset.x + m[7] * offset.x + m[10] + this->placement.position.y,
+            m[2] * static_cast<float>(distance) + m[5] * offset.x + m[8] * offset.x + m[11] + this->placement.position.z,
+          };
           int effectId = EF_NEW_JACKFROST_RUNE;
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
             effectId = EF_MINEFFECT_JACKFROST_RUNE;
           }
-          g_effectMgr->Spawn(0, effectId, vector3d{x, y, z}, 0, -1, 0, 0);
+          g_effectMgr->Spawn(0, effectId, position, 0, -1, 0, 0);
         }
       }
       if (this->state.stateCnt == 0) {
