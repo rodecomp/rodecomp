@@ -350,12 +350,13 @@ void UIRoMapWnd::DrawDungeonLinks() {
     if (!map->fields.empty()) {
       const WorldViewRecord* selected = this->selectedRecord;
       const CWorldViewField* field = map->fields.front();
-      isSelected = selected != nullptr && field->left == selected->area.left && field->right == selected->area.right && field->top == selected->area.top &&
+      const int fieldLeft = field->left;
+      isSelected = selected != nullptr && fieldLeft == selected->area.left && field->right == selected->area.right && field->top == selected->area.top &&
                    field->bottom == selected->area.bottom;
       width = field->right - field->left;
       height = field->bottom - field->top;
       const int mapWidth = map->right - map->left;
-      const float startX = static_cast<float>(width) * 0.5f + static_cast<float>(field->left);
+      const float startX = static_cast<float>(width) * 0.5f + static_cast<float>(fieldLeft);
       const int mapHeight = map->bottom - map->top;
       const float endX = static_cast<float>(mapWidth) * 0.5f + static_cast<float>(map->left);
       const float startY = static_cast<float>(height) * 0.5f + static_cast<float>(field->top);
