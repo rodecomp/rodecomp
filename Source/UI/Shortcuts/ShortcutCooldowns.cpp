@@ -591,15 +591,15 @@ void UISelCharForUServerWnd::Paint() {
           item = info->accessory3;
         }
 
-        int direction = 0;
+        int step = 0;
         if (this->m_slots[index].frame == 2) {
-          direction = -1;
+          step = -1;
         } else if (this->m_slots[index].frame == 1) {
-          direction = 1;
+          step = 1;
         }
 
-        direction += this->m_slots[index].action;
-        direction -= this->m_slots[index].actionBase;
+        const int actionBase = this->m_slots[index].actionBase;
+        int direction = step - actionBase + this->m_slots[index].action;
         direction = direction < 0 ? 7 : direction;
         direction = direction > 7 ? 0 : direction;
 
