@@ -9,10 +9,7 @@
 
 class LegacyPositionTrack : public std::vector<ModelPositionKey> {
 public:
-  // OFFSET: 0x00AB62A0
   using std::vector<ModelPositionKey>::operator=;
-  // OFFSET: 0x00AB62A0
-  // FUNCTION: fn_48622
   ~LegacyPositionTrack() = default;
   LegacyPositionTrack() = default;
   LegacyPositionTrack(const LegacyPositionTrack&) = default;
