@@ -26,6 +26,12 @@ inline std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*
 #include "UI/Window/UIWindow.h"
 
 template __declspec(noinline) std::string::~basic_string() noexcept;
+
+using CharacterResourceMap = std::map<int, std::pair<CSprRes*, CActRes*>>;
+template __forceinline std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alnode>::_Tree_temp_node(
+  CharacterResourceMap::_Mybase::_Alnode&, CharacterResourceMap::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<const int&>&&, std::tuple<>&&
+);
+
 template <>
 // OFFSET: 0x007E3CE0
 // FUNCTION: fn_09725
