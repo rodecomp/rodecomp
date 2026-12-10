@@ -4270,7 +4270,7 @@ void CGrannyPc::RenderModel(
     };
   };
   const vector3d direction = transformLight(light);
-  const float scale = g_projectionDepthNumerator / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
+  const float scale = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
   const float lightX = scale * direction.x;
   const float lightY = scale * direction.y;
   const float lightZ = scale * direction.z;
