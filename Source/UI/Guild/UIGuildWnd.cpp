@@ -1314,11 +1314,8 @@ void UIGuildSkillWnd::Paint() {
   UIGuildWnd::Paint();
   int drawn = 0;
   int index = 0;
-  auto skill = this->m_skills.begin();
-  while (skill != this->m_skills.end()) {
+  for (auto skill = this->m_skills.begin(); skill != this->m_skills.end(); ++skill, ++index) {
     if (index < this->m_scrollTop * this->m_columns) {
-      ++skill;
-      ++index;
       continue;
     }
 
@@ -1356,8 +1353,6 @@ void UIGuildSkillWnd::Paint() {
 
     this->DrawTextAt(x + 112, y + 46, skill->DisplayName(), 0, 0, 12, RGB(gray, gray, gray), 0, 0);
     ++drawn;
-    ++skill;
-    ++index;
     if (drawn == this->m_visibleRows * this->m_columns) {
       break;
     }
