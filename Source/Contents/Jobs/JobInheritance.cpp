@@ -454,12 +454,6 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
   case JT_SKY_EMPEROR:
   case JT_SKY_EMPEROR2:
     return weaponType == W_BOOK;
-  case JT_MAGICIAN:
-  case JT_WIZARD:
-  case JT_MAGICIAN_H:
-  case JT_WIZARD_H:
-  case JT_MAGICIAN_B:
-  case JT_WIZARD_B:
   case JT_LINKER:
   case JT_WARLOCK:
   case JT_WARLOCK_H:
@@ -510,6 +504,25 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
       return true;
     }
     break;
+  case JT_MAGICIAN:
+  case JT_MAGICIAN_H:
+  case JT_MAGICIAN_B:
+    switch (weaponType) {
+    case W_DAGGER:
+    case W_STAFF:
+    case W_2HSTAFF:
+      return true;
+    }
+    break;
+  case JT_ARCHER:
+  case JT_ARCHER_H:
+  case JT_ARCHER_B:
+    switch (weaponType) {
+    case W_DAGGER:
+    case W_BOW:
+      return true;
+    }
+    break;
   case JT_ACOLYTE:
   case JT_ACOLYTE_H:
   case JT_ACOLYTE_B:
@@ -532,21 +545,12 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
       return true;
     }
     break;
-  case JT_ARCHER:
-  case JT_HUNTER:
-  case JT_ARCHER_H:
-  case JT_HUNTER_H:
-  case JT_ARCHER_B:
-  case JT_HUNTER_B:
-  case JT_RANGER:
-  case JT_RANGER_H:
-  case JT_WOLF_RANGER:
-  case JT_WOLF_RANGER_H:
-  case JT_RANGER_B:
-  case JT_WOLF_RANGER_B:
-  case JT_WINDHAWK:
+  case JT_THIEF:
+  case JT_THIEF_H:
+  case JT_THIEF_B:
     switch (weaponType) {
     case W_DAGGER:
+    case W_1HSWORD:
     case W_BOW:
       return true;
     }
@@ -621,18 +625,18 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
       return true;
     }
     break;
-  case JT_THIEF:
-  case JT_ROGUE:
-  case JT_THIEF_H:
-  case JT_ROGUE_H:
-  case JT_THIEF_B:
-  case JT_ROGUE_B:
-  case JT_SHADOW_CHASER:
-  case JT_SHADOW_CHASER_H:
-  case JT_SHADOW_CHASER_B:
+  case JT_HUNTER:
+  case JT_HUNTER_H:
+  case JT_HUNTER_B:
+  case JT_RANGER:
+  case JT_RANGER_H:
+  case JT_WOLF_RANGER:
+  case JT_WOLF_RANGER_H:
+  case JT_RANGER_B:
+  case JT_WOLF_RANGER_B:
+  case JT_WINDHAWK:
     switch (weaponType) {
     case W_DAGGER:
-    case W_1HSWORD:
     case W_BOW:
       return true;
     }
@@ -655,6 +659,16 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
     case W_DOUBLE_DS:
     case W_DOUBLE_DA:
     case W_DOUBLE_SA:
+      return true;
+    }
+    break;
+  case JT_WIZARD:
+  case JT_WIZARD_H:
+  case JT_WIZARD_B:
+    switch (weaponType) {
+    case W_DAGGER:
+    case W_STAFF:
+    case W_2HSTAFF:
       return true;
     }
     break;
@@ -681,6 +695,19 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
     case W_1HAXE:
     case W_2HAXE:
     case W_MACE:
+      return true;
+    }
+    break;
+  case JT_ROGUE:
+  case JT_ROGUE_H:
+  case JT_ROGUE_B:
+  case JT_SHADOW_CHASER:
+  case JT_SHADOW_CHASER_H:
+  case JT_SHADOW_CHASER_B:
+    switch (weaponType) {
+    case W_DAGGER:
+    case W_1HSWORD:
+    case W_BOW:
       return true;
     }
     break;
