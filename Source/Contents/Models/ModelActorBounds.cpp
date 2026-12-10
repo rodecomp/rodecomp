@@ -105,9 +105,9 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
   }
 
   float* halfSize = this->oriented.halfSize;
-  halfSize[0] = Absolute((bounds[3] - bounds[0]) * this->scale.x) * 0.5f;
-  halfSize[1] = Absolute((bounds[4] - bounds[1]) * this->scale.y) * 0.5f;
   halfSize[2] = Absolute((bounds[5] - bounds[2]) * this->scale.z) * 0.5f;
+  halfSize[1] = Absolute((bounds[4] - bounds[1]) * this->scale.y) * 0.5f;
+  halfSize[0] = Absolute((bounds[3] - bounds[0]) * this->scale.x) * 0.5f;
 
   matrix axes;
   axes.SetScale(this->scale.x, this->scale.y, this->scale.z);
