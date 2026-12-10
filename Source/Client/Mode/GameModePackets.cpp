@@ -19649,10 +19649,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case TK_RUN:
     if (source != nullptr) {
-      if (source->HasId(EF_STOPRUN)) {
+      if (!source->HasId(EF_STOPRUN)) {
+        if (!source->HasId(EF_RUN)) {
+          source->LaunchEffect(EF_RUN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        }
+      } else {
         source->LaunchEffect(EF_STOPEFFECT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      } else if (!source->HasId(EF_RUN)) {
-        source->LaunchEffect(EF_RUN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
     }
     break;
