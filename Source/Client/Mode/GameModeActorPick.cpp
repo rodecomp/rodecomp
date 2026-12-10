@@ -511,9 +511,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             support = 0;
           }
 
-          CWorld* scene = this->scene;
-          CGameActor* actor = scene->GetGameActorByAID(pick->accountId);
-          if (scene->isBattleFieldMode == 0) {
+          CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
+          if (this->scene->isBattleFieldMode == 0) {
             if (g_session.GetMapProperty07()) {
               if (!g_session.IsPartyMember(pick->accountId, true)) {
                 attack = 1;
