@@ -4400,24 +4400,29 @@ void CGameActor::SetCharm(int type, int count) {
   if (g_effectMgr->HasAllocator(EF_CHOOKGI)) {
     CEffect* effect;
     if (type == ACTOR_CHARM_WATER) {
-      effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_WATER, this->placement.position, 0, -1, 0, 0
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(
+        this->render.accountId, EF_CHOOKGI_WATER, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_EARTH) {
-      effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_GROUND, this->placement.position, 0, -1, 0, 0
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(
+        this->render.accountId, EF_CHOOKGI_GROUND, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_FIRE) {
-      effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_FIRE, this->placement.position, 0, -1, 0, 0
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(
+        this->render.accountId, EF_CHOOKGI_FIRE, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_WIND) {
-      effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI_WIND, this->placement.position, 0, -1, 0, 0
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(
+        this->render.accountId, EF_CHOOKGI_WIND, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_SPIRIT_SPHERE) {
-      effect = g_effectMgr->Spawn(
-        this->render.accountId, EF_CHOOKGI, this->placement.position, 0, -1, 0, 0
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(
+        this->render.accountId, EF_CHOOKGI, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else {
       return;
