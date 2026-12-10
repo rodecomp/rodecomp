@@ -5358,7 +5358,6 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
   const char* text = packet->text;
   const unsigned char type = packet->type;
   const std::int64_t zeny = packet->zeny;
-  const short textLength = packet->textLength;
   const unsigned char itemCount = packet->itemCount;
   g_rodexMailStore->currentMailId = mailId;
   g_rodexMailStore->inboxType = type;
@@ -5399,7 +5398,7 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
     }
   }
 
-  found->second.body.insert(found->second.body.end() - found->second.body.begin(), text, textLength);
+  found->second.body.insert(found->second.body.end() - found->second.body.begin(), text, packet->textLength);
   found->second.hasItem = itemCount;
   found->second.zeny = zeny;
   found->second.isRead = 1;
