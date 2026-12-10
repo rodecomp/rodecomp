@@ -4737,7 +4737,7 @@ void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int6
   }
 
   EffectLists* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(actor->render.accountId, status, actor->placement.position, 0, 0xFFFFFFFF, 0, 0);
+  CEffect* effect = effects->Spawn(actor->render.accountId, status, vector3d(actor->placement.position), 0, 0xFFFFFFFF, 0, 0);
   if (effect == nullptr) {
     actor->LaunchEffect(status, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }
