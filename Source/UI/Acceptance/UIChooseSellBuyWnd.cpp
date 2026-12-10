@@ -2067,26 +2067,12 @@ void UIItemCollection_ComparisonWnd::OnLBtnUp(int, int) {
 // FUNCTION: fn_12285
 void UIMenuWnd::OnLBtnUp(int x, int y) {
   this->m_selected = this->ItemAt(x, y);
-  const int index = this->m_selected;
-  if (index == -1 || this->IsSeparator(index)) {
+  if (this->m_selected == -1 || this->IsSeparator(this->m_selected)) {
     return;
   }
 
-  const int count = static_cast<int>(this->m_items.size());
-  int last = index;
-  if (count == 0) {
-    last = 0;
-  } else if (last >= count) {
-    last = count - 1;
-  }
-  int separators = 0;
-  for (int i = 0; i < last; ++i) {
-    if (this->IsSeparator(i)) {
-      ++separators;
-    }
-  }
-
-  const int choice = (index - separators) / 2;
+  const int separators = this->CountSeparators(this->m_selected);
+  const int choice = (this->m_selected - separators) / 2;
   UIWindow* target = this->m_menuId == WID_MINIPARTYWND ? g_windowMgr.FindSnapExcludedWindow(static_cast<int>(this->m_targetWindowId))
                                                       : g_windowMgr.LookupWindow(static_cast<WindowId>(this->m_menuId));
   if (target) {
@@ -2226,6 +2212,24 @@ int UIMenuWnd::IsSeparator(int index) {
     return 1;
   }
   return 0;
+}
+
+// INLINED
+int UIMenuWnd::CountSeparators(int index) {
+  const int count = static_cast<int>(this->m_items.size());
+  if (count == 0) {
+    return 0;
+  }
+  if (index >= count) {
+    index = count - 1;
+  }
+  int separators = 0;
+  for (int i = 0; i < index; ++i) {
+    if (this->m_items[i] == g_menuSeparator) {
+      ++separators;
+    }
+  }
+  return separators;
 }
 
 // OFFSET: 0x008D9D00
