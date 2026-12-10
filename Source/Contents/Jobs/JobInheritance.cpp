@@ -1892,9 +1892,9 @@ bool CSession::UnequipCostumeItem(int location) {
       ITEM_INFO* const items = this->costumeItems.data();
       if (slot != -1) {
         const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
-        ITEM_INFO& item = items[slot];
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), message).c_str()),
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", items[slot].DisplayName(0).c_str(), message).c_str()),
           0xFF, 7, 0, 0);
+        ITEM_INFO& item = this->costumeItems[slot];
         item.identity[3] = 0;
         this->AddInventoryItem(item, 1);
         item.Reset();
