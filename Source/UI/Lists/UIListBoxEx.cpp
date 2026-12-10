@@ -125,14 +125,12 @@ void UIListBoxEx::Refresh() {
     overflow = 0;
   }
 
+  UIScrollBar* bar = this->verticalBar;
   this->verticalOverflow = overflow != 0;
+  bar->maximum = 0;
   if (overflow != 0) {
-    this->verticalBar->maximum = this->bottomMargin + overflow;
-  } else {
-    this->verticalBar->maximum = 0;
+    bar->maximum = this->bottomMargin + overflow;
   }
-
-  auto* bar = this->verticalBar;
 
   bar->total = count;
   bar->visible = visible;
