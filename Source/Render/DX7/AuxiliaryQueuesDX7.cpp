@@ -6,11 +6,11 @@
 // OFFSET: 0x0055BE40
 // FUNCTION: fn_02093
 void CRendererDX7::DrawAuxiliaryQueue() {
-  if (this->queue_0240.empty()) {
+  if (this->auxiliaryQueue.empty()) {
     return;
   }
 
-  std::sort(this->queue_0240.begin(), this->queue_0240.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
+  std::sort(this->auxiliaryQueue.begin(), this->auxiliaryQueue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
     if (left->texture == right->lightmap) {
       return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
     }
@@ -32,7 +32,7 @@ void CRendererDX7::DrawAuxiliaryQueue() {
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
   this->device->SetTextureStageState(1, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
 
-  for (auto it = this->queue_0240.begin(); it != this->queue_0240.end(); ++it) {
+  for (auto it = this->auxiliaryQueue.begin(); it != this->auxiliaryQueue.end(); ++it) {
     LightmappedCommand* command = *it;
 
     if (command->vertexCount > 0) {

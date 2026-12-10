@@ -20,45 +20,45 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
     };
     if (flags & RSF_CUSTOM_BLEND) {
       if (flags & RSF_TOPMOST) {
-        this->queue_0210.push_back(primitive);
+        this->topmostCustomBlendQueue.push_back(primitive);
       } else if (flags & RSF_NO_DEPTH) {
-        this->queue_0234.push_back({average(), primitive});
+        this->noDepthCustomBlendQueue.push_back({average(), primitive});
       } else {
-        this->queue_01EC.push_back(primitive);
+        this->customBlendQueue.push_back(primitive);
       }
     } else if (flags & RSF_ADDITIVE) {
       if (flags & RSF_DEPTH_SORTED) {
-        this->queue_01C8.push_back({average(), primitive});
+        this->depthSortedAdditiveQueue.push_back({average(), primitive});
       } else if (flags & RSF_NO_DEPTH) {
-        this->queue_01E0.push_back({average(), primitive});
+        this->noDepthAdditiveQueue.push_back({average(), primitive});
       } else {
-        this->queue_01D4.push_back({average(), primitive});
+        this->additiveQueue.push_back({average(), primitive});
       }
     } else if (flags & RSF_ALPHA_REF_HIGH) {
-      this->queue_0228.push_back({average(), primitive});
+      this->highAlphaRefQueue.push_back({average(), primitive});
     } else if (flags & RSF_DEPTH_SORTED) {
-      this->queue_0180.push_back({average(), primitive});
+      this->depthSortedAlphaQueue.push_back({average(), primitive});
     } else if (flags & RSF_NO_DEPTH) {
       if (flags & RSF_TOPMOST) {
-        this->queue_021C.push_back({average(), primitive});
+        this->topmostAlphaQueue.push_back({average(), primitive});
       } else {
-        this->queue_0198.push_back({average(), primitive});
+        this->noDepthAlphaQueue.push_back({average(), primitive});
       }
     } else if (flags & RSF_SECONDARY) {
-      this->queue_01BC.push_back({first(), primitive});
+      this->secondaryAlphaQueue.push_back({first(), primitive});
     } else if (static_cast<unsigned char>(primitive->depthFlags) == 1) {
-      this->queue_018C.push_back({first(), primitive});
+      this->alphaTestedQueue.push_back({first(), primitive});
     } else {
-      this->queue_01A4.push_back({first(), primitive});
+      this->alphaQueue.push_back({first(), primitive});
     }
   } else if (flags & RSF_PRE_OPAQUE) {
-    this->queue_0168.push_back(primitive);
+    this->preOpaqueQueue.push_back(primitive);
   } else if (flags & RSF_POST_OPAQUE) {
-    this->queue_0174.push_back(primitive);
+    this->postOpaqueQueue.push_back(primitive);
   } else if (flags & RSF_SECONDARY) {
-    this->queue_01B0.push_back(primitive);
+    this->secondaryOpaqueQueue.push_back(primitive);
   } else {
-    this->queue_015C.push_back(primitive);
+    this->opaqueQueue.push_back(primitive);
   }
 }
 

@@ -18,8 +18,8 @@ namespace {
 // FUNCTION: fn_02224
 void CRendererDX9::DrawAlphaQueues() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
-  std::sort(this->queue_018C.begin(), this->queue_018C.end());
-  std::sort(this->queue_01BC.begin(), this->queue_01BC.end());
+  std::sort(this->alphaTestedQueue.begin(), this->alphaTestedQueue.end());
+  std::sort(this->secondaryAlphaQueue.begin(), this->secondaryAlphaQueue.end());
   this->device->SetRenderState(D3DRS_ALPHABLENDENABLE, 1);
   this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
   this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
@@ -39,23 +39,23 @@ void CRendererDX9::DrawAlphaQueues() {
     this->device->SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-    std::for_each(this->queue_018C.begin(), this->queue_018C.end(), drawAlphaTested);
+    std::for_each(this->alphaTestedQueue.begin(), this->alphaTestedQueue.end(), drawAlphaTested);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-    std::for_each(this->queue_01BC.begin(), this->queue_01BC.end(), drawAlphaTested);
+    std::for_each(this->secondaryAlphaQueue.begin(), this->secondaryAlphaQueue.end(), drawAlphaTested);
 
     this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
     this->device->SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_LESS);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-    std::for_each(this->queue_018C.begin(), this->queue_018C.end(), drawAlphaTested);
+    std::for_each(this->alphaTestedQueue.begin(), this->alphaTestedQueue.end(), drawAlphaTested);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-    std::for_each(this->queue_01BC.begin(), this->queue_01BC.end(), drawAlphaTested);
+    std::for_each(this->secondaryAlphaQueue.begin(), this->secondaryAlphaQueue.end(), drawAlphaTested);
 
     this->device->SetRenderState(D3DRS_ALPHAREF, 1);
     this->device->SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
-    this->DrawDepthQueue(true, this->queue_01A4);
+    this->DrawDepthQueue(true, this->alphaQueue);
   } else {
     const auto drawDepthWriting = [this](const DepthPrimitive& entry) {
       RenderCommand* command = entry.primitive;
@@ -66,9 +66,9 @@ void CRendererDX9::DrawAlphaQueues() {
 
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-    std::for_each(this->queue_018C.begin(), this->queue_018C.end(), drawDepthWriting);
+    std::for_each(this->alphaTestedQueue.begin(), this->alphaTestedQueue.end(), drawDepthWriting);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-    std::for_each(this->queue_01BC.begin(), this->queue_01BC.end(), drawDepthWriting);
+    std::for_each(this->secondaryAlphaQueue.begin(), this->secondaryAlphaQueue.end(), drawDepthWriting);
   }
 }

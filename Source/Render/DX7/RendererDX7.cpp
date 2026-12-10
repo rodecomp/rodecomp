@@ -24,63 +24,63 @@ CRendererDX7::CRendererDX7() {
   if (this->lightmappedFirst.capacity() < 1000) {
     this->lightmappedFirst.reserve(1000);
   }
-  if (this->queue_015C.capacity() < 1000) {
-    this->queue_015C.reserve(1000);
+  if (this->opaqueQueue.capacity() < 1000) {
+    this->opaqueQueue.reserve(1000);
   }
-  if (this->queue_0168.capacity() < 1000) {
-    this->queue_0168.reserve(1000);
+  if (this->preOpaqueQueue.capacity() < 1000) {
+    this->preOpaqueQueue.reserve(1000);
   }
-  if (this->queue_0174.capacity() < 1000) {
-    this->queue_0174.reserve(1000);
+  if (this->postOpaqueQueue.capacity() < 1000) {
+    this->postOpaqueQueue.reserve(1000);
   }
-  if (this->queue_0180.capacity() < 1000) {
-    this->queue_0180.reserve(1000);
+  if (this->depthSortedAlphaQueue.capacity() < 1000) {
+    this->depthSortedAlphaQueue.reserve(1000);
   }
-  if (this->queue_018C.capacity() < 1000) {
-    this->queue_018C.reserve(1000);
+  if (this->alphaTestedQueue.capacity() < 1000) {
+    this->alphaTestedQueue.reserve(1000);
   }
-  if (this->queue_0198.capacity() < 1000) {
-    this->queue_0198.reserve(1000);
+  if (this->noDepthAlphaQueue.capacity() < 1000) {
+    this->noDepthAlphaQueue.reserve(1000);
   }
-  if (this->queue_01A4.capacity() < 1000) {
-    this->queue_01A4.reserve(1000);
+  if (this->alphaQueue.capacity() < 1000) {
+    this->alphaQueue.reserve(1000);
   }
-  if (this->queue_01B0.capacity() < 1000) {
-    this->queue_01B0.reserve(1000);
+  if (this->secondaryOpaqueQueue.capacity() < 1000) {
+    this->secondaryOpaqueQueue.reserve(1000);
   }
-  if (this->queue_01BC.capacity() < 1000) {
-    this->queue_01BC.reserve(1000);
+  if (this->secondaryAlphaQueue.capacity() < 1000) {
+    this->secondaryAlphaQueue.reserve(1000);
   }
-  if (this->queue_01C8.capacity() < 1000) {
-    this->queue_01C8.reserve(1000);
+  if (this->depthSortedAdditiveQueue.capacity() < 1000) {
+    this->depthSortedAdditiveQueue.reserve(1000);
   }
-  if (this->queue_01D4.capacity() < 1000) {
-    this->queue_01D4.reserve(1000);
+  if (this->additiveQueue.capacity() < 1000) {
+    this->additiveQueue.reserve(1000);
   }
-  if (this->queue_01E0.capacity() < 1000) {
-    this->queue_01E0.reserve(1000);
+  if (this->noDepthAdditiveQueue.capacity() < 1000) {
+    this->noDepthAdditiveQueue.reserve(1000);
   }
-  if (this->queue_01EC.capacity() < 1000) {
-    this->queue_01EC.reserve(1000);
+  if (this->customBlendQueue.capacity() < 1000) {
+    this->customBlendQueue.reserve(1000);
   }
   if (this->lightmappedSecond.capacity() < 1000) {
     this->lightmappedSecond.reserve(1000);
   }
-  if (this->queue_0210.capacity() < 1000) {
-    this->queue_0210.reserve(1000);
+  if (this->topmostCustomBlendQueue.capacity() < 1000) {
+    this->topmostCustomBlendQueue.reserve(1000);
   }
-  if (this->queue_021C.capacity() < 1000) {
-    this->queue_021C.reserve(1000);
+  if (this->topmostAlphaQueue.capacity() < 1000) {
+    this->topmostAlphaQueue.reserve(1000);
   }
-  if (this->queue_0228.capacity() < 1000) {
-    this->queue_0228.reserve(1000);
+  if (this->highAlphaRefQueue.capacity() < 1000) {
+    this->highAlphaRefQueue.reserve(1000);
   }
-  if (this->queue_0240.capacity() < 1000) {
-    this->queue_0240.reserve(1000);
+  if (this->auxiliaryQueue.capacity() < 1000) {
+    this->auxiliaryQueue.reserve(1000);
   }
   this->twoPass = 0;
-  if (this->queue_0234.capacity() < 1000) {
-    this->queue_0234.reserve(1000);
+  if (this->noDepthCustomBlendQueue.capacity() < 1000) {
+    this->noDepthCustomBlendQueue.reserve(1000);
   }
 }
 

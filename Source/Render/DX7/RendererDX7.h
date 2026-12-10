@@ -58,7 +58,7 @@ public:
   void DrawAuxiliaryQueue();
   void ApplyFog();
   void DrawTopmostQueue();
-  void DrawBlendedQueue();
+  void DrawTopmostCustomBlendQueue();
   void FlushRenderList();
   void BindTexture(CTextureDX7* texture);
   void BindLightmap(CTextureDX7* lightmap);

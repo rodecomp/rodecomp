@@ -6,9 +6,9 @@
 // OFFSET: 0x0055B0C0
 // FUNCTION: fn_02088
 void CRendererDX7::DrawDepthSortedQueue() {
-  std::sort(this->queue_0180.begin(), this->queue_0180.end());
+  std::sort(this->depthSortedAlphaQueue.begin(), this->depthSortedAlphaQueue.end());
 
-  for (auto it = this->queue_0180.begin(); it != this->queue_0180.end(); ++it) {
+  for (auto it = this->depthSortedAlphaQueue.begin(); it != this->depthSortedAlphaQueue.end(); ++it) {
     RenderCommand* command = it->primitive;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(reinterpret_cast<int>(this->device));
@@ -19,9 +19,9 @@ void CRendererDX7::DrawDepthSortedQueue() {
 // FUNCTION: fn_02091
 void CRendererDX7::DrawOpaqueQueues() {
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
-  std::sort(this->queue_015C.begin(), this->queue_015C.end(), RenderCommandTextureLess());
+  std::sort(this->opaqueQueue.begin(), this->opaqueQueue.end(), RenderCommandTextureLess());
 
-  for (auto it = this->queue_015C.begin(); it != this->queue_015C.end(); ++it) {
+  for (auto it = this->opaqueQueue.begin(); it != this->opaqueQueue.end(); ++it) {
     if (RenderCommand* command = *it) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       command->Draw(reinterpret_cast<int>(this->device));
@@ -29,9 +29,9 @@ void CRendererDX7::DrawOpaqueQueues() {
   }
 
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
-  std::sort(this->queue_01B0.begin(), this->queue_01B0.end(), RenderCommandTextureLess());
+  std::sort(this->secondaryOpaqueQueue.begin(), this->secondaryOpaqueQueue.end(), RenderCommandTextureLess());
 
-  for (auto it = this->queue_01B0.begin(); it != this->queue_01B0.end(); ++it) {
+  for (auto it = this->secondaryOpaqueQueue.begin(); it != this->secondaryOpaqueQueue.end(); ++it) {
     if (RenderCommand* command = *it) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       command->Draw(reinterpret_cast<int>(this->device));
@@ -44,9 +44,9 @@ void CRendererDX7::DrawOpaqueQueues() {
 // OFFSET: 0x0055BC40
 // FUNCTION: fn_02092
 void CRendererDX7::DrawGroundBaseQueue() {
-  std::sort(this->queue_0168.begin(), this->queue_0168.end(), RenderCommandTextureLess());
+  std::sort(this->preOpaqueQueue.begin(), this->preOpaqueQueue.end(), RenderCommandTextureLess());
 
-  for (auto it = this->queue_0168.begin(); it != this->queue_0168.end(); ++it) {
+  for (auto it = this->preOpaqueQueue.begin(); it != this->preOpaqueQueue.end(); ++it) {
     RenderCommand* command = *it;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(reinterpret_cast<int>(this->device));

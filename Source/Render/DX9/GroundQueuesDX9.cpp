@@ -15,11 +15,11 @@
 // FUNCTION: fn_02227
 void CRendererDX9::DrawBaseQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
-  std::sort(this->queue_0168.begin(), this->queue_0168.end(), [](const RenderCommand* left, const RenderCommand* right) {
+  std::sort(this->preOpaqueQueue.begin(), this->preOpaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
     return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
   });
 
-  for (RenderCommand*& command : this->queue_0168) {
+  for (RenderCommand*& command : this->preOpaqueQueue) {
     CTexture* texture = command->texture;
     if (texture) {
       this->device->SetTexture(0, static_cast<CTextureDX9*>(texture)->NativeTexture());
@@ -79,11 +79,11 @@ void CRendererDX9::DrawGroundQueues() {
       this->device->SetRenderState(D3DRS_ALPHAREF, 1);
       this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
       this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_SRCALPHA);
-      std::sort(this->queue_0174.begin(), this->queue_0174.end(), [](const RenderCommand* left, const RenderCommand* right) {
+      std::sort(this->postOpaqueQueue.begin(), this->postOpaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
         return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
       });
 
-      for (RenderCommand*& command : this->queue_0174) {
+      for (RenderCommand*& command : this->postOpaqueQueue) {
         bindTexture(0, command->texture);
         this->DrawPrimitive(command);
       }
