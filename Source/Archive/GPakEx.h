@@ -28,7 +28,9 @@ namespace GPakEx {
   public:
     /* 0000 */ std::vector<std::uint8_t> m_bytes;
 
-    ~SecureByteBuffer();
+    // OFFSET: 0x006429B0
+    // FUNCTION: fn_04822
+    ~SecureByteBuffer() { SecureZeroMemory(this->m_bytes.data(), this->m_bytes.size()); }
 
     // INLINED
     std::uint8_t* data() { return this->m_bytes.data(); }

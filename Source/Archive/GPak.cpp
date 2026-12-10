@@ -613,20 +613,9 @@ bool GPakEx::GOST::Base::s_sTableCalculated;
 // GLOBAL: gl_25484
 unsigned int GPakEx::GOST::Base::s_sTable[4][256];
 
-// OFFSET: 0x006429B0
-// FUNCTION: fn_04822
-GPakEx::SecureByteBuffer::~SecureByteBuffer() {
-  SecureZeroMemory(this->m_bytes.data(), this->m_bytes.size());
-}
-
 // OFFSET: 0x00642A60
 // FUNCTION: fn_04823
 GPakEx::BlockCipher::~BlockCipher() {
-}
-
-// OFFSET: 0x00642A70
-// FUNCTION: fn_04824
-GPakEx::CipherModeBase::~CipherModeBase() {
 }
 
 // OFFSET: 0x00642B80
