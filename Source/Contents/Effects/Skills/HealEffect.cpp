@@ -457,16 +457,16 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   const float sine = g_sinTable[angle];
   const float tiltSin = g_sinTable[particle->phaseParameter];
   const float reach = height * tiltCos;
-  const float reachZ = reach * sine;
   const float reachX = reach * cosine;
+  const float reachZ = reach * sine;
   const float rise = height * tiltSin;
 
   EffectPoint points[2];
-  const float bottomZ = particle->scale * sine;
   const float bottomX = particle->scale * cosine;
-  const float topZ = bottomZ + reachZ;
+  const float bottomZ = particle->scale * sine;
+  const float topZ = reachZ + bottomZ;
   const float topY = 0.0f - rise;
-  const float topX = reachX + bottomX;
+  const float topX = bottomX + reachX;
   particle->vertices[3].y = 0.0f;
   particle->vertices[1].y = topY;
   particle->vertices[3].x = bottomX;
@@ -565,10 +565,11 @@ static __forceinline void UpdateParticleAlpha(CParticle* particle, int lifetime)
 // OFFSET: 0x00B69740
 // FUNCTION: fn_46261
 void CHealEffect::ProcessColumn(CParticle* particle) {
-  if (particle) {
-    UpdateParticleAlpha(particle, this->columnLifetime);
-    this->UpdateColumnParticle(particle);
+  if (!particle) {
+    return;
   }
+  UpdateParticleAlpha(particle, this->columnLifetime);
+  this->UpdateColumnParticle(particle);
 }
 
 // OFFSET: 0x00B69960
