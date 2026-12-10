@@ -1438,7 +1438,7 @@ bool CRagEffect::ProcessEZ2STR(float x, float y, float z) {
     this->InitEZ2STRFrame();
   }
 
-  const RenderVertex vertex = TransformVert(g_modeMgr.GetGameMode()->camera->frame.view, this->state.parent->placement.position);
+  const RagEffectFaceVertex vertex = TransformVert(g_modeMgr.GetGameMode()->camera->frame.view, this->state.parent->placement.position);
   this->state.tlvertX = vertex.x + x;
   this->state.tlvertY = vertex.y + y;
   this->state.tlvertZ = vertex.z + z;
@@ -1808,7 +1808,7 @@ void CRagEffect::Bash() {
   }
 
   CGameMode* mode = g_modeMgr.GetGameMode();
-  const RenderVertex screen = TransformVert(mode->camera->frame.view, this->state.parent->placement.position);
+  const RagEffectFaceVertex screen = TransformVert(mode->camera->frame.view, this->state.parent->placement.position);
   this->state.tlvertX = screen.x;
   this->state.tlvertY = screen.y;
 
@@ -21674,7 +21674,7 @@ bool CRagEffect::OnProcess3() {
     {
       this->placement.position = this->state.parent->placement.position;
       CGameMode* gameMode = g_modeMgr.GetGameMode();
-      RenderVertex vertex = TransformVert(gameMode->camera->frame.view, this->state.parent->placement.position);
+      RagEffectFaceVertex vertex = TransformVert(gameMode->camera->frame.view, this->state.parent->placement.position);
       this->state.tlvertX = vertex.x;
       this->state.tlvertY = vertex.y;
       if (this->state.stateCnt % 2 == 0) {

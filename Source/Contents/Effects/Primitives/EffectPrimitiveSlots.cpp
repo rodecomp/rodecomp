@@ -367,17 +367,9 @@ void CEffectPrim::Tei_TowardScreen(vector3d& vec1, vector3d& vec2, vector3d& vec
 
 // OFFSET: 0x00BE7570
 // FUNCTION: fn_19933
-RenderVertex TransformVert(const matrix& view, const vector3d& position) {
-  RenderVertex vertex;
-  vertex.x = 0.0f;
-  vertex.y = 0.0f;
-  vertex.z = 0.0f;
-  vertex.rhw = 0.0f;
-  vertex.diffuse = 0;
-  vertex.specular = 0xFF000000;
-  vertex.u = 0.0f;
-  vertex.v = 0.0f;
-  g_renderer->Project(&position.x, view.values, vertex);
+RagEffectFaceVertex TransformVert(const matrix& view, const vector3d& position) {
+  RagEffectFaceVertex vertex;
+  g_renderer->Project(&position.x, view.values, reinterpret_cast<RenderVertex&>(vertex));
   return vertex;
 }
 
