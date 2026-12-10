@@ -30098,8 +30098,8 @@ void CGameMode::ProcessIncomingPackets() {
 // FUNCTION: fn_48659
 void CGameMode::ReceiveUpdateMapInfo(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_MAPINFO*>(data);
-  CGameMode* mode = g_modeMgr.GetGameMode();
+  CWorld* scene = g_modeMgr.GetGameMode()->scene;
   const int column = packet->xPos;
   const int row = packet->yPos;
-  const_cast<TerrainHeightCell*>(mode->scene->terrain->CellAt(column, row))->type = packet->type;
+  const_cast<TerrainHeightCell*>(scene->terrain->CellAt(column, row))->type = packet->type;
 }
