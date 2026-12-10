@@ -728,8 +728,9 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned lon
     CUICheckBox* activeCheckBox = item->activeCheckBox;
     activeCheckBox->checked = info.m_state;
     activeCheckBox->Invalidate();
+    CUICheckBox* tooltipTarget = item->activeCheckBox;
     std::string tooltip = LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP2_ITEM);
-    item->activeCheckBox->tooltip = tooltip;
+    tooltipTarget->tooltip = tooltip;
   } else {
     auto& quests = g_renewQuestMgr->m_ongoingQuests;
     auto found = quests.find(questId);
@@ -750,8 +751,9 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned lon
     CUICheckBox* activeCheckBox = item->activeCheckBox;
     activeCheckBox->checked = info.m_state;
     activeCheckBox->Invalidate();
+    CUICheckBox* tooltipTarget = item->activeCheckBox;
     std::string tooltip = LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP1_ITEM);
-    item->activeCheckBox->tooltip = tooltip;
+    tooltipTarget->tooltip = tooltip;
   }
 }
 
