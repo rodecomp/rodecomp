@@ -807,7 +807,7 @@ void CUIEquipmentPropertiesWnd::SetTab(const int& tab) {
 
   if (this->list->data != lines) {
     auto* listBox = this->list;
-    lines.swap(listBox->data);
+    std::swap(listBox->data, lines);
     listBox->UpdateScrollBar();
   }
 }
