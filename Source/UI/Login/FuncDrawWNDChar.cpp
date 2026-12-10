@@ -138,7 +138,7 @@ void FuncDrawWNDChar::Draw(bool option) {
         break;
     }
 
-    if (option) {
+    if (option == true) {
       this->DrawLayerOverlay(layer, resource, frame, palette, offset);
     } else {
       this->DrawLayer(layer, resource, frame, palette, offset);
