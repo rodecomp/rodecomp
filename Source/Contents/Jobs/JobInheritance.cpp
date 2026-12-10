@@ -1205,63 +1205,6 @@ const char* CSession::GetWeaponClassName(int item) {
   return "";
 }
 
-// INLINED
-static const std::string SexNameOf(int sex) {
-  return g_session.GetSexName(sex);
-}
-
-// OFFSET: 0x00BAD420
-// FUNCTION: fn_19759
-std::string EquipmentResourceMgr::GetWeaponResourceName(int type, int job, int sex, int weapon, int weaponItem, int costume) {
-  std::string result("");
-  std::string jobName("");
-  std::string sexName("");
-  std::string weaponName("");
-
-  const int spriteJob = g_session.GetSpriteJob(job > JT_MAX_BASIC ? job + JOB_SPRITE_INDEX_OFFSET : job, costume, true);
-  jobName = g_session.m_jobSpriteNames[spriteJob];
-  sexName = SexNameOf(sex);
-
-  if (weaponItem == -1) {
-    weaponName = static_cast<const std::string&>(g_session.GetWeaponName(weapon));
-    result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), g_equipmentResourceExtensions[type]));
-  } else {
-    const char* const className = g_session.GetWeaponClassName(weaponItem);
-    result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob + JOB_SPRITE_INDEX_OFFSET)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s.%s", jobName.c_str(), sexName.c_str(), className, g_equipmentResourceExtensions[type]));
-  }
-
-  return result;
-}
-
-// OFFSET: 0x00BACEE0
-// FUNCTION: fn_19758
-std::string EquipmentResourceMgr::GetWeaponEffectResourceName(int type, int job, int sex, int weapon, int weaponItem, int effect, int costume) {
-  std::string result("");
-  std::string jobName("");
-  std::string sexName("");
-  std::string weaponName("");
-  const char* const effects[] = {"_검광", "_발광"};
-
-  const int spriteJob = g_session.GetSpriteJob(job > JT_MAX_BASIC ? job + JOB_SPRITE_INDEX_OFFSET : job, costume, true);
-  jobName = g_session.m_jobSpriteNames[spriteJob];
-  sexName = SexNameOf(sex);
-  weaponName = static_cast<const std::string&>(g_session.GetWeaponName(weapon));
-
-  const char* const suffix = effects[effect];
-  if (weaponItem == -1) {
-    result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), suffix, g_equipmentResourceExtensions[type]));
-  } else {
-    const char* const className = g_session.GetWeaponClassName(weaponItem);
-    result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s%s.%s", jobName.c_str(), sexName.c_str(), className, suffix, g_equipmentResourceExtensions[type]));
-  }
-
-  return result;
-}
-
 // OFFSET: 0x00E19370
 // FUNCTION: fn_23837
 std::string CSession::GetWeaponActName(int job, int sex, int weapon, int weaponItem, int costume) {

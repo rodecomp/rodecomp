@@ -470,6 +470,7 @@
   "Source/Contents/Actors/Resources/MonsterResources.cpp": 4,
   "Source/Contents/Actors/Resources/RobeResources.cpp": 4,
   "Source/Contents/Actors/Resources/StatusIconImages.cpp": 4,
+  "Source/Contents/Actors/Resources/WeaponResources.cpp": 4,
   "Source/Contents/Actors/Skill.cpp": 4,
   "Source/Contents/Actors/SpriteDrawingPolicy.cpp": 4,
   "Source/Contents/AdventureGuide/AdventureGuideMgr.cpp": 4,
