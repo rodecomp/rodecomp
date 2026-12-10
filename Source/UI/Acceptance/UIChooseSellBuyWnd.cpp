@@ -6480,7 +6480,7 @@ struct NCashRentalPacket {
 // FUNCTION: fn_12208
 void UInCashWnd::OnCreate(int width, int height) {
   g_session.ClearTradeItems();
-  this->m_otherItems.clear();
+  this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
   this->m_pageCount = 1;
   this->m_page = 1;
   g_session.ClearInventoryCategoryItems(10);
