@@ -2174,7 +2174,7 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     remaining = source;
   }
 
-  if (buttons.size() != 0) {
+  if (!buttons.empty()) {
     this->naviLinks.push_back(buttons);
   }
   return result;
