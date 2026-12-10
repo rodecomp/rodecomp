@@ -7901,6 +7901,11 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
 
   this->m_message0 = ID_OK;
 
+  if (0) {
+    this->AddChild(new UIRadioBtn());
+    this->AddChild(new UIRadioBtn());
+  }
+
   {
     const std::string prefix("유저인터페이스\\");
     const char* names[2][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
