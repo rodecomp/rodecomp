@@ -469,9 +469,7 @@ void CUIProbabilityTable::Search() {
   if (found != list->data.end()) {
     HighlightKeyword(found->name, keyword, g_probabilityHighlightBegin, g_probabilityHighlightEnd);
 
-    const int index = static_cast<int>(std::distance(list->data.begin(), found));
-    CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>* current = this->m_list;
-    current->SelectIndex(index);
+    this->m_list->SelectIndex(static_cast<int>(std::distance(list->data.begin(), found)));
     this->m_list->RebindIndex(this->m_list->selected);
   } else {
     g_windowMgr.Confirm(LookupMessage(MSI_NO_SEARCH_RESULTS), 0, true, false, 0, "메시지", 280, 120, 0);
