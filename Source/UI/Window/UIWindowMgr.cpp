@@ -4218,12 +4218,14 @@ bool UIWindowMgr::CloseWindow(int id) {
 // FUNCTION: fn_17217
 void UIWindowMgr::ShowDropDown(UIWindow* owner, UIWindow* child, int x, int y) {
   CUIDropDownBox*& popup = this->dropDownBoxWnd;
-  if (popup && popup->geometry.visible != 0) {
-    popup->Detach();
+  CUIDropDownBox* existing = popup;
+  if (existing && existing->geometry.visible != 0) {
+    existing->Detach();
     popup->Show(WINDOW_HIDDEN);
+    existing = popup;
   }
 
-  if (!popup) {
+  if (!existing) {
     popup = new CUIDropDownBox();
   }
 
