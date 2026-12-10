@@ -892,14 +892,23 @@ void CRenderObject::DrawQuad(const SpriteQuad& quad, const std::uint32_t* palett
     const float centerY = quad.top + halfHeight + offsetY;
     const float minY = -halfHeight;
 
-    vertices[0].x = minX * cosine - minY * sine + centerX + 0.5f;
-    vertices[0].y = minY * cosine + minX * sine + centerY + 0.5f;
-    vertices[1].x = halfWidth * cosine - minY * sine + centerX + 0.5f;
-    vertices[1].y = minY * cosine + halfWidth * sine + centerY + 0.5f;
-    vertices[2].x = minX * cosine - halfHeight * sine + centerX + 0.5f;
-    vertices[2].y = halfHeight * cosine + minX * sine + centerY + 0.5f;
-    vertices[3].x = halfWidth * cosine - halfHeight * sine + centerX + 0.5f;
-    vertices[3].y = halfHeight * cosine + halfWidth * sine + centerY + 0.5f;
+    const float leftCos = minX * cosine;
+    const float leftSin = minX * sine;
+    const float topSin = minY * sine;
+    const float topCos = minY * cosine;
+    const float rightCos = halfWidth * cosine;
+    const float rightSin = halfWidth * sine;
+    const float bottomSin = halfHeight * sine;
+    const float bottomCos = halfHeight * cosine;
+
+    vertices[0].x = leftCos - topSin + centerX + 0.5f;
+    vertices[0].y = topCos + leftSin + centerY + 0.5f;
+    vertices[1].x = rightCos - topSin + centerX + 0.5f;
+    vertices[1].y = topCos + rightSin + centerY + 0.5f;
+    vertices[2].x = leftCos - bottomSin + centerX + 0.5f;
+    vertices[2].y = bottomCos + leftSin + centerY + 0.5f;
+    vertices[3].x = rightCos - bottomSin + centerX + 0.5f;
+    vertices[3].y = bottomCos + rightSin + centerY + 0.5f;
   } else {
     vertices[0].x = quad.left + 0.5f;
     vertices[0].y = quad.top + 0.5f;
