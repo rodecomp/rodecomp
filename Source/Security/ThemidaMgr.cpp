@@ -117,10 +117,8 @@ void CThemidaMgr::StopThread() {
   s_themidaThreadStop.exchange(true);
   unsigned int value = s_themidaThreadHandle.DecodeBytes();
   if (value != 0) {
-    value = s_themidaThreadHandle.DecodeBytes();
-    WaitForSingleObject(reinterpret_cast<HANDLE>(value), INFINITE);
-    value = s_themidaThreadHandle.DecodeBytes();
-    CloseHandle(reinterpret_cast<HANDLE>(value));
+    WaitForSingleObject(reinterpret_cast<HANDLE>(s_themidaThreadHandle.DecodeBytes()), INFINITE);
+    CloseHandle(reinterpret_cast<HANDLE>(s_themidaThreadHandle.DecodeBytes()));
     value = 0;
     s_themidaThreadHandle.Generate(reinterpret_cast<const unsigned char*>(&value));
   }
