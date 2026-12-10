@@ -395,7 +395,8 @@ float CBarterMarketItemMgr::GetTotalAmount()
   return total;
 }
 
-// INLINED
+// OFFSET: 0x005D82D0
+// FUNCTION: fn_03741
 void CBarterMarketItemMgr::PushItem(const BarterMarketItem& item)
 {
   this->items.push_back(item);
