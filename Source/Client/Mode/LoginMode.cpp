@@ -1965,7 +1965,7 @@ void CLoginMode::ShowLoginError(int code, int argument) {
         ShellExecuteA(hWnd, OBFUSCATE_DECRYPT(0xFD69A9B3F311818DULL, source), file, nullptr, nullptr, SW_SHOWNORMAL);
         g_modeMgr.Quit();
       }
-      message.clear();
+      message = "";
     }
     break;
   case ACCEPT_LOGIN_USER_PHONE_BLOCK:
@@ -1979,7 +1979,7 @@ void CLoginMode::ShowLoginError(int code, int argument) {
     if (g_windowMgr.Confirm(message.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
       g_modeMgr.Quit();
     }
-    message.clear();
+    message = "";
     break;
   }
   case REFUSE_WARNING:
