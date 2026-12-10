@@ -24306,9 +24306,10 @@ void CGameMode::ReceiveCashEmotionList(const unsigned char* data) {
   }
   manager->SetServerTime(packet->serverTime);
   manager->SetServerTimeZone(packet->timeZone);
-  const auto* entry = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_LIST_sub*>(packet + 1);
-  for (int i = 0; i < count; ++i, ++entry) {
-    manager->SetOwnedPack(entry->packId, entry->hasExpireTime ? entry->expireTime : 0);
+  const auto* entries = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_LIST_sub*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    const auto& entry = entries[i];
+    manager->SetOwnedPack(entry.packId, entry.hasExpireTime == 0 ? 0u : entry.expireTime);
   }
   this->RefreshEmotionSaleSchedule();
   this->RefreshEmotionPurchaseSchedule();
