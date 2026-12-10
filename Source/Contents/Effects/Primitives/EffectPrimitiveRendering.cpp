@@ -4097,13 +4097,15 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
     const int angle4 = angle3 + (angle3 + 90 < 360 ? 90 : -270);
     const char kind = slot.flag1[0];
 
-    vector3d corner1{cs * (radius * g_cosTable[angle1]) - sn * 0.0f, radius * g_sinTable[angle1], sn * (radius * g_cosTable[angle1]) + cs * 0.0f};
+    const float firstX = radius * g_cosTable[angle1];
+    const float firstZ = radius * g_sinTable[angle1];
+    vector3d corner1{cs * firstX - sn * 0.0f, firstZ, sn * firstX + cs * 0.0f};
     vector3d corner2{cs * (radius * g_cosTable[angle2]) - sn * 0.0f, radius * g_sinTable[angle2], sn * (radius * g_cosTable[angle2]) + cs * 0.0f};
     vector3d corner3{cs * (radius * g_cosTable[angle3]) - sn * 0.0f, radius * g_sinTable[angle3], sn * (radius * g_cosTable[angle3]) + cs * 0.0f};
     vector3d corner4{cs * (radius * g_cosTable[angle4]) - sn * 0.0f, radius * g_sinTable[angle4], sn * (radius * g_cosTable[angle4]) + cs * 0.0f};
 
     if (kind == ORBIT_SQUARE_FACING_PALE_RED || kind == ORBIT_SQUARE_FACING_BLUE || kind == ORBIT_SQUARE_FACING_GRAY) {
-      vec1.Set(radius * g_cosTable[angle1], 0.0f, radius * g_sinTable[angle1]);
+      vec1.Set(firstX, 0.0f, firstZ);
       vec2.Set(radius * g_cosTable[angle2], 0.0f, radius * g_sinTable[angle2]);
       vec3.Set(radius * g_cosTable[angle3], 0.0f, radius * g_sinTable[angle3]);
       vec4.Set(radius * g_cosTable[angle4], 0.0f, radius * g_sinTable[angle4]);
