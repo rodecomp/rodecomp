@@ -160,7 +160,7 @@ void UICheckBox::SetImagesFitted(const char* checked, const char* unchecked, con
     return;
   }
 
-  const int textWidth = this->TextWidth(text, 0, 0, 12, 0, 0);
+  int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   int bitmapWidth = 0;
   CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(checked)));
   if (bitmap) {
@@ -170,6 +170,7 @@ void UICheckBox::SetImagesFitted(const char* checked, const char* unchecked, con
   if (bitmap) {
     bitmapWidth = std::max(bitmapWidth, bitmap->image.width);
   }
+  width += bitmapWidth;
 
   if (maxWidth == 0) {
     maxWidth = this->geometry.width;
@@ -177,7 +178,7 @@ void UICheckBox::SetImagesFitted(const char* checked, const char* unchecked, con
 
   std::string label = text;
   std::string tooltip;
-  if (textWidth + bitmapWidth > maxWidth) {
+  if (maxWidth < width) {
     tooltip = text;
     label = this->FitTextToWidth(text, maxWidth - bitmapWidth);
   }
