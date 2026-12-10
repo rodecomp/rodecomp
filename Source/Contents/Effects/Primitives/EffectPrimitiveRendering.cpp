@@ -4100,9 +4100,9 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
     const float firstX = radius * g_cosTable[angle1];
     const float firstZ = radius * g_sinTable[angle1];
     vector3d corner1{cs * firstX - sn * 0.0f, firstZ, sn * firstX + cs * 0.0f};
-    vector3d corner2{cs * (radius * g_cosTable[angle2]) - sn * 0.0f, radius * g_sinTable[angle2], sn * (radius * g_cosTable[angle2]) + cs * 0.0f};
-    vector3d corner3{cs * (radius * g_cosTable[angle3]) - sn * 0.0f, radius * g_sinTable[angle3], sn * (radius * g_cosTable[angle3]) + cs * 0.0f};
-    vector3d corner4{cs * (radius * g_cosTable[angle4]) - sn * 0.0f, radius * g_sinTable[angle4], sn * (radius * g_cosTable[angle4]) + cs * 0.0f};
+    vector3d corner2{cs * radius * g_cosTable[angle2] - sn * 0.0f, radius * g_sinTable[angle2], sn * radius * g_cosTable[angle2] + cs * 0.0f};
+    vector3d corner3{cs * radius * g_cosTable[angle3] - sn * 0.0f, radius * g_sinTable[angle3], sn * radius * g_cosTable[angle3] + cs * 0.0f};
+    vector3d corner4{cs * radius * g_cosTable[angle4] - sn * 0.0f, radius * g_sinTable[angle4], sn * radius * g_cosTable[angle4] + cs * 0.0f};
 
     if (kind == ORBIT_SQUARE_FACING_PALE_RED || kind == ORBIT_SQUARE_FACING_BLUE || kind == ORBIT_SQUARE_FACING_GRAY) {
       vec1.Set(firstX, 0.0f, firstZ);
@@ -5898,10 +5898,6 @@ static __forceinline void RenderSoulParticleQuad(
   vec3 = {base.x + c3.x, base.y + c3.y, base.z + c3.z};
   vec4 = {base.x + c4.x, base.y + c4.y, base.z + c4.z};
 
-  if (0.0f < vec1.y) {
-    return;
-  }
-
   int count = static_cast<int>(countValue);
 
   if (count < 0) {
@@ -5909,6 +5905,10 @@ static __forceinline void RenderSoulParticleQuad(
   }
 
   const short alpha = static_cast<short>(count);
+
+  if (!(vec1.y <= 0.0f)) {
+    return;
+  }
 
   if (slot.height[15] == g_zeroValue) {
     prim.RenderTeiRect(rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
