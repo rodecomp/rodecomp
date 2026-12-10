@@ -586,13 +586,13 @@ void matrix::MakeInverseScaled(const matrix& source) {
   values[11] = -(values[2] * source.values[9] + values[5] * source.values[10] + values[8] * source.values[11]);
 
   values[0] *= firstScale;
-  values[3] *= firstScale;
-  values[6] *= firstScale;
   values[1] *= secondScale;
-  values[4] *= secondScale;
-  values[7] *= secondScale;
   values[2] *= thirdScale;
+  values[3] *= firstScale;
+  values[4] *= secondScale;
   values[5] *= thirdScale;
+  values[6] *= firstScale;
+  values[7] *= secondScale;
   values[8] *= thirdScale;
   values[9] *= firstScale;
   values[10] *= secondScale;
