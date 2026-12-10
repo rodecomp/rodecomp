@@ -6992,9 +6992,7 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB = 0;
         }
 
-        if (slot.distance < 2.5f) {
-          slot.alphaB += 20;
-        } else {
+        if (slot.distance >= 2.5f) {
           slot.alphaB -= 2;
 
           if (slot.alphaB < 1) {
@@ -7002,6 +7000,8 @@ bool CEffectPrim::OnProcess() {
             slot.distance = 2.1399999f;
             slot.riseAngle = 74;
           }
+        } else {
+          slot.alphaB += 20;
         }
 
         WaveSlotHeightsFixed(slot, index, 0.3f);
