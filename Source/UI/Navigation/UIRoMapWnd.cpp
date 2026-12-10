@@ -379,12 +379,12 @@ void UIRoMapWnd::DrawDungeonLinks() {
       x = field->left;
     } else {
       const WorldViewRecord* selected = this->selectedRecord;
-      y = map->top;
       x = map->left;
-      height = map->bottom - map->top;
-      isSelected = selected != nullptr && map->left == selected->area.left && map->right == selected->area.right && map->top == selected->area.top &&
+      isSelected = selected != nullptr && x == selected->area.left && map->right == selected->area.right && map->top == selected->area.top &&
                    map->bottom == selected->area.bottom;
-      width = map->right - map->left;
+      y = map->top;
+      width = map->right - x;
+      height = map->bottom - y;
     }
 
     if (isSelected) {
@@ -920,8 +920,8 @@ bool CFlyingShipRouteInfo::UpdateRoute(WorldViewRecord* record) {
         return false;
       }
     case FLYING_SHIP_ROUTE_IZLUDE: {
-      std::vector<std::string> route;
       if (name == "izlude.rsw") {
+        std::vector<std::string> route;
         route.push_back("izlude.rsw");
         route.push_back("yuno.rsw");
         route.push_back("ra_fild12.rsw");
@@ -929,6 +929,7 @@ bool CFlyingShipRouteInfo::UpdateRoute(WorldViewRecord* record) {
         this->BuildRoute(route);
         return true;
       } else if (name == "ra_fild12.rsw") {
+        std::vector<std::string> route;
         route.push_back("ra_fild12.rsw");
         route.push_back("izlude.rsw");
         route.push_back("yuno.rsw");
@@ -936,6 +937,7 @@ bool CFlyingShipRouteInfo::UpdateRoute(WorldViewRecord* record) {
         this->BuildRoute(route);
         return true;
       } else if (name == "yuno.rsw") {
+        std::vector<std::string> route;
         route.push_back("yuno.rsw");
         route.push_back("ra_fild12.rsw");
         route.push_back("izlude.rsw");
