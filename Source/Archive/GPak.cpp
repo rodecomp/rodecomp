@@ -1235,6 +1235,10 @@ void GPakEx::XTEA::Enc::ProcessAndXorBlock(const std::uint8_t* inBlock, const st
   BlockPutter<std::uint32_t, true>(xorBlock, outBlock)(y)(z);
 }
 
+
+
+
+
 // OFFSET: 0x0065BB10
 // FUNCTION: fn_05142
 // VIRTUALIZED: 2025-12-02 0x00604D90
