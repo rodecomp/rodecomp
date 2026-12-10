@@ -2283,7 +2283,6 @@ void CGameMode::ReceiveRuneRewardSteps(const unsigned char* data) {
 // OFFSET: 0x00D66B10
 // FUNCTION: fn_22021
 void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
-  int message;
   if (result == 0) {
     if (g_windowMgr.rodexContentsWnd) {
       static_cast<UIWindow*>(g_windowMgr.rodexContentsWnd)->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
@@ -2308,15 +2307,12 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
         g_windowMgr.rodexInboxWnd->RemoveInboxMail(mailId);
       }
     }
-    message = MSI_RODEX_SPAMOPTION_RETURN_SUCCESS;
+    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS), 0, true, false, 0, "메시지", 280, 120, false);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS)), 0x64FFFF, 0, 0, 0);
   } else {
-    message = MSI_RODEX_SPAMOPTION_RETURN_FAIL;
+    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL), 0, true, false, 0, "메시지", 280, 120, false);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL)), 0x64FFFF, 0, 0, 0);
   }
-
-  const char* text = LookupMessage(message);
-  g_windowMgr.Confirm(text, 0, true, false, 0, "메시지", 280, 120, false);
-  const char* notice = LookupMessage(message);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice), 0x64FFFF, 0, 0, 0);
 }
 
 // INLINED
