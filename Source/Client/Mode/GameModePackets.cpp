@@ -24433,12 +24433,15 @@ void CGameMode::ReceiveGuildMemberMapChange(const unsigned char* data) {
 // FUNCTION: fn_48617
 void CGameMode::ReceiveMakingArrowList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 2;
+  unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 2;
   UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKINGARROWLISTWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
-  const auto* entries = reinterpret_cast<const std::uint32_t*>(packet + 1);
-  for (unsigned int i = 0; i < count; ++i) {
-    window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(&entries[i]), 0, 0, 0);
+  if (count != 0) {
+    const auto* entry = reinterpret_cast<const std::uint32_t*>(packet + 1);
+    do {
+      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
+      ++entry;
+    } while (--count != 0);
   }
   window->SendMsg(nullptr, UM_SETINFO, MAKING_ITEM_LIST_ARROW, 0, 0, 0);
 }
