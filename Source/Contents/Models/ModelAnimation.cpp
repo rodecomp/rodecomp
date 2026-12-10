@@ -263,6 +263,8 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
       amount = (frame - static_cast<float>(a.frame)) / static_cast<float>((b.frame - a.frame));
     }
 
+    ModelRotationKey result;
+    result.frame = 0;
     float dot = ((b.rotation[0] * a.rotation[0] + b.rotation[1] * a.rotation[1]) + b.rotation[2] * a.rotation[2]) + b.rotation[3] * a.rotation[3];
 
     if (dot < 0.0f) {
@@ -272,8 +274,6 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
       a.rotation[3] = -a.rotation[3];
       dot = -dot;
     }
-
-    ModelRotationKey result{0, {0, 0, 0, 1}};
 
     float firstWeight;
     float secondWeight;
