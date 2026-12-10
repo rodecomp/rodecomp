@@ -1761,46 +1761,49 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->placement.position = *position;
           this->placement.position.y -= static_cast<float>(offset + 12);
           this->m_baseY = this->placement.position.y;
+          this->render.visible = 1;
+          this->render.curMotion = static_cast<int>(c);
+          if (this->render.curMotion < 0 || this->render.curMotion > 11) {
+            this->render.curMotion = 0;
+          }
+          this->m_digit = this->render.spriteOffsetX = static_cast<int>(d);
+          this->m_scale = this->render.scale = 5.0f;
+          this->render.depthLayer = static_cast<std::uint32_t>(-2);
+          this->render.motionStartTime = timeGetTime();
           break;
 
         case MET_MISS:
           this->m_baseX = this->placement.position.x;
-          return;
+          break;
 
         default:
-          if (this->m_type != MET_NUMBER_HEAL) {
-            return;
+          if (this->m_type == MET_NUMBER_HEAL) {
+            this->SetSpriteName(FormatOwnedString("%s.spr", g_session.m_damageResourceName.c_str()).c_str());
+            this->SetActionName(FormatOwnedString("%s.act", g_session.m_damageResourceName.c_str()).c_str());
+            this->render.animation = 0;
+            this->render.previousAnimation = 0;
+            this->placement.position = *position;
+            this->placement.position.y -= static_cast<float>(offset + 12);
+            this->m_baseY = this->placement.position.y;
+            this->m_baseX = this->placement.position.x;
+            this->render.visible = 1;
+            this->render.curMotion = static_cast<int>(c);
+            if (this->render.curMotion < 0 || this->render.curMotion > 11) {
+              this->render.curMotion = 0;
+            }
+            this->m_digit = this->render.spriteOffsetX = static_cast<int>(d);
+            this->m_scale = this->render.scale = 5.0f;
+            this->render.depthLayer = static_cast<std::uint32_t>(-2);
+            this->render.motionStartTime = timeGetTime();
           }
-
-          this->SetSpriteName(FormatOwnedString("%s.spr", g_session.m_damageResourceName.c_str()).c_str());
-          this->SetActionName(FormatOwnedString("%s.act", g_session.m_damageResourceName.c_str()).c_str());
-          this->render.animation = 0;
-          this->render.previousAnimation = 0;
-          this->placement.position = *position;
-          this->placement.position.y -= 12.0f;
-          this->m_baseY = this->placement.position.y;
-          this->m_baseX = position->x;
           break;
       }
-
-      this->render.visible = 1;
-      this->render.curMotion = static_cast<int>(c);
-      if (static_cast<int>(c) < 0 || static_cast<int>(c) > 11) {
-        this->render.curMotion = 0;
-      }
-
-      this->render.spriteOffsetX = static_cast<int>(d);
-      this->render.depthLayer = static_cast<std::uint32_t>(-2);
-      this->render.scale = 5.0f;
-      this->m_scale = 5.0f;
-      this->m_digit = static_cast<int>(d);
-      this->render.motionStartTime = timeGetTime();
       return;
     }
 
     case AM_SETPOS: {
-      this->render.motionStartTime = timeGetTime();
       this->render.visible = 1;
+      this->render.motionStartTime = timeGetTime();
       if (c != 0) {
         const std::string* names = reinterpret_cast<const std::string*>(static_cast<std::intptr_t>(c));
         this->SetSpriteName(names[0].c_str());
@@ -1826,35 +1829,32 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           break;
 
         case MET_GUARD:
-          this->render.curMotion = 0;
           this->placement.position = *position;
           this->placement.position.y -= 2.0f;
-          this->render.scale = 1.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
-          this->m_scale = 1.0f;
           this->m_baseY = this->placement.position.y;
+          this->render.curMotion = 0;
+          this->m_scale = this->render.scale = 1.0f;
+          this->render.depthLayer = static_cast<std::uint32_t>(-5);
           break;
 
         case MET_MISS:
-          this->m_scale = 5.0f;
           this->placement.position = *position;
-          this->m_baseX = this->placement.position.x;
           this->placement.position.y -= 12.0f;
           this->m_baseY = this->placement.position.y;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->m_baseX = this->placement.position.x;
           this->render.curMotion = 0;
-          this->render.scale = 5.0f;
+          this->m_scale = this->render.scale = 5.0f;
+          this->render.depthLayer = static_cast<std::uint32_t>(-5);
           break;
 
         case MET_CRITICAL_EFFECT:
         case MET_BLUE_EFFECT:
-          this->m_scale = 3.0f;
           this->placement.position = *position;
           this->placement.position.y -= 12.0f;
-          this->render.scale = 3.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
-          this->render.curMotion = 1;
           this->m_baseY = this->placement.position.y;
+          this->render.curMotion = 1;
+          this->m_scale = this->render.scale = 3.0f;
+          this->render.depthLayer = static_cast<std::uint32_t>(-5);
           this->render.color = 0xFFAAAAAA;
           break;
 
@@ -1867,9 +1867,9 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         case MET_BIRDEFFECT:
           this->placement.position = *position;
           this->placement.position.y -= 12.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
-          this->render.curMotion = 0;
           this->m_baseY = this->placement.position.y;
+          this->render.curMotion = 0;
+          this->render.depthLayer = static_cast<std::uint32_t>(-5);
           break;
 
         default:
