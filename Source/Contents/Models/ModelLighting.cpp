@@ -205,27 +205,18 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
         state->colors[corner] = colors[corner].value;
       }
 
-      float lastU;
-      float lastV;
       if (this->mesh->textureVertexCount == 0) {
-        for (unsigned corner = 0; corner < 2; ++corner) {
-          state->uv[corner][0] = u;
-          state->uv[corner][1] = v;
+        for (auto& uv : state->uv) {
+          uv[0] = u;
+          uv[1] = v;
         }
-        lastU = u;
-        lastV = v;
       } else {
-        for (unsigned corner = 0; corner < 2; ++corner) {
+        for (unsigned corner = 0; corner < 3; ++corner) {
           const ModelTextureVertex& uv = textureVertices[face->textureVertices[corner]];
-          state->uv[corner][1] = v * uv.v;
           state->uv[corner][0] = u * uv.u;
+          state->uv[corner][1] = v * uv.v;
         }
-        const ModelTextureVertex& uv = textureVertices[face->textureVertices[2]];
-        lastV = v * uv.v;
-        lastU = u * uv.u;
       }
-      state->uv[2][0] = lastU;
-      state->uv[2][1] = lastV;
 
       ++face;
       ++state;
