@@ -899,11 +899,11 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       const float dot = nx * inverse * light[0] + ny * inverse * light[1] + nz * inverse * light[2];
       const float intensity = dot < 0.0f ? 0.0f : dot;
       const float redLevel = intensity * diffuse[0] + ambient[0];
-      const float red = std::min(redLevel, g_projectionDepthNumerator);
+      const float red = redLevel > g_projectionDepthNumerator ? g_projectionDepthNumerator : redLevel;
       const float greenLevel = intensity * diffuse[1] + ambient[1];
-      const float green = std::min(greenLevel, g_projectionDepthNumerator);
+      const float green = greenLevel > g_projectionDepthNumerator ? g_projectionDepthNumerator : greenLevel;
       const float blueLevel = intensity * diffuse[2] + ambient[2];
-      const float blue = std::min(blueLevel, g_projectionDepthNumerator);
+      const float blue = blueLevel > g_projectionDepthNumerator ? g_projectionDepthNumerator : blueLevel;
 
       for (int corner = 0; corner < 3; ++corner) {
         const int source = this->sharedTextureVertices == 0 ? frame : 0;
@@ -970,11 +970,11 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
           const float dot = normal.y * light[1] + light[0] * normal.x + normal.z * light[2];
           const float intensity = dot < 0.0f ? 0.0f : dot;
           const float redLevel = intensity * diffuse[0] + ambient[0];
-          const float red = std::min(redLevel, g_projectionDepthNumerator);
+          const float red = redLevel > g_projectionDepthNumerator ? g_projectionDepthNumerator : redLevel;
           const float greenLevel = intensity * diffuse[1] + ambient[1];
           const float blueLevel = intensity * diffuse[2] + ambient[2];
-          const float green = std::min(greenLevel, g_projectionDepthNumerator);
-          const float blue = std::min(blueLevel, g_projectionDepthNumerator);
+          const float green = greenLevel > g_projectionDepthNumerator ? g_projectionDepthNumerator : greenLevel;
+          const float blue = blueLevel > g_projectionDepthNumerator ? g_projectionDepthNumerator : blueLevel;
           const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : g_unshadedColorScale;
           this->faceColors[*it][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
         }
