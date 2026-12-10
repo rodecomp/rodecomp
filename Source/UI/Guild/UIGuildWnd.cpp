@@ -3230,7 +3230,9 @@ int UIGuildInfoManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
             g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_REGIST_FAILED_INCORRECT_SIZE), 0, true, false, 0, "메시지", 280, 120, 0);
           } else {
             std::string uploadPath = FormatOwnedString("emblem\\%s", name.c_str());
-            if (!g_emblemDataMgr->Upload(this->m_guildId, uploadPath)) {
+            CEmblemDataMgr* emblemManager = g_emblemDataMgr;
+            const int guildId = this->m_guildId;
+            if (!emblemManager->Upload(guildId, uploadPath)) {
               g_windowMgr.Confirm(LookupMessage(MSI_EMBLEM_UPLOAD_FAILED_BUSY), 0, true, false, 0, "메시지", 280, 120, 0);
             }
           }
