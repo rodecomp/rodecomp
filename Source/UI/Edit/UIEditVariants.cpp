@@ -1178,7 +1178,7 @@ int UIShowAndEditTimeCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t 
 // FUNCTION: fn_45640
 void UIShowAndEditTimeCtrl::SetMinute(int value) {
   UIEditCtrlVarId* field = this->fields[0];
-  this->unknown_0084 = value;
+  this->minute = value;
   field->SetText(FormatOwnedString("%d", value).c_str());
 }
 
@@ -1186,7 +1186,7 @@ void UIShowAndEditTimeCtrl::SetMinute(int value) {
 // FUNCTION: fn_45598
 void UIShowAndEditTimeCtrl::SetSecond(int value) {
   UIEditCtrlVarId* field = this->fields[1];
-  this->unknown_0088 = value;
+  this->second = value;
   field->SetText(FormatOwnedString("%d", value).c_str());
 }
 
@@ -1219,8 +1219,8 @@ void UIEditCtrl3::ClearLineState() {
 // OFFSET: 0x0086E7D0
 // FUNCTION: fn_11077
 UIShowAndEditTimeCtrl::UIShowAndEditTimeCtrl() : UIWindow(0) {
-  this->unknown_0084 = 0;
-  this->unknown_0088 = 0;
+  this->minute = 0;
+  this->second = 0;
 }
 
 #include "UI/Edit/UIItemTagCtrl.h"

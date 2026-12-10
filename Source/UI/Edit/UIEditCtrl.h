@@ -279,8 +279,8 @@ public:
 protected:
 
 public:
-  /* 0084 */ int unknown_0084;
-  /* 0088 */ int unknown_0088;
+  /* 0084 */ int minute;
+  /* 0088 */ int second;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

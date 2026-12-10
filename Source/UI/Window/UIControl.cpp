@@ -3830,10 +3830,10 @@ void TitleBarHelper::ToggleParentHeight() {
   const int parentHeight = this->parent->geometry.height;
   if (parentHeight == height) {
     int savedHeight;
-    std::memcpy(&savedHeight, this->unknown_00D8, sizeof(savedHeight));
+    std::memcpy(&savedHeight, this->savedParentHeight, sizeof(savedHeight));
     this->parent->Resize(this->parent->geometry.width, savedHeight);
   } else {
-    std::memcpy(this->unknown_00D8, &parentHeight, sizeof(parentHeight));
+    std::memcpy(this->savedParentHeight, &parentHeight, sizeof(parentHeight));
     this->parent->Resize(this->parent->geometry.width, height);
   }
   g_windowMgr.StoreSnapRectangle(this->parent);
