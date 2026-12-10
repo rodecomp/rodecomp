@@ -105,35 +105,40 @@ bool CGraffiSkill::OnProcess() {
 // OFFSET: 0x00E4FD70
 // FUNCTION: fn_24291
 void CGraffiSkill::Render(int argument) {
-  const int cellX = this->m_cellX;
-  const int cellY = this->m_cellY;
+  int cellX = this->m_cellX;
+  int cellY = this->m_cellY;
   CGameMode* mode = g_modeMgr.GetGameMode();
   GroundGeometry* ground = mode->scene->ground;
+  cellX -= 9;
+  cellY -= 9;
   const float sine = ClientSin(this->m_angle / 180.0f * 3.141592f);
   const float cosine = ClientCos(this->m_angle / 180.0f * 3.141592f);
 
   for (int row = 0; row < 18; ++row) {
-    const int tileY = cellY - 9 + row;
-    const float row0 = static_cast<float>(row) - 9.0f;
-    const float row1 = static_cast<float>(row + 1) - 9.0f;
-
     for (int column = 0; column < 18; ++column) {
-      const int tileX = cellX - 9 + column;
-      const float column1 = static_cast<float>(column + 1) - 9.0f;
+      const int tileX = cellX + column;
+      const int tileY = cellY + row;
       const float column0 = static_cast<float>(column) - 9.0f;
-      const float x0 = column0 * cosine;
-      const float y0 = column0 * sine;
-      const float x1 = column1 * cosine;
-      const float y1 = column1 * sine;
+      const float row0 = static_cast<float>(row) - 9.0f;
+      const float column1 = static_cast<float>(column + 1) - 9.0f;
+      const float row1 = static_cast<float>(row + 1) - 9.0f;
       float uv[8];
-      uv[0] = 1.0f - (row0 * sine + x0 + 9.0f) / 18.0f;
-      uv[1] = (row0 * cosine - y0 + 9.0f) / 18.0f;
-      uv[2] = 1.0f - (row0 * sine + x1 + 9.0f) / 18.0f;
-      uv[3] = (row0 * cosine - y1 + 9.0f) / 18.0f;
-      uv[4] = 1.0f - (row1 * sine + x0 + 9.0f) / 18.0f;
-      uv[5] = (row1 * cosine - y0 + 9.0f) / 18.0f;
-      uv[6] = 1.0f - (row1 * sine + x1 + 9.0f) / 18.0f;
-      uv[7] = (row1 * cosine - y1 + 9.0f) / 18.0f;
+      uv[0] = column0 * cosine + row0 * sine;
+      uv[1] = -column0 * sine + row0 * cosine;
+      uv[2] = column1 * cosine + row0 * sine;
+      uv[3] = -column1 * sine + row0 * cosine;
+      uv[4] = column0 * cosine + row1 * sine;
+      uv[5] = -column0 * sine + row1 * cosine;
+      uv[6] = column1 * cosine + row1 * sine;
+      uv[7] = -column1 * sine + row1 * cosine;
+      uv[0] = 1.0f - (uv[0] + 9.0f) / 18.0f;
+      uv[1] = (uv[1] + 9.0f) / 18.0f;
+      uv[2] = 1.0f - (uv[2] + 9.0f) / 18.0f;
+      uv[3] = (uv[3] + 9.0f) / 18.0f;
+      uv[4] = 1.0f - (uv[4] + 9.0f) / 18.0f;
+      uv[5] = (uv[5] + 9.0f) / 18.0f;
+      uv[6] = 1.0f - (uv[6] + 9.0f) / 18.0f;
+      uv[7] = (uv[7] + 9.0f) / 18.0f;
       ground->DrawGridDecal(reinterpret_cast<const float*>(argument), tileX, tileY, 0xFFFFFFFF, *this->m_canvas, uv);
     }
   }
