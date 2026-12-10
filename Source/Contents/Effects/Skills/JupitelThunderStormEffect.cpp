@@ -13,10 +13,14 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 
 // GLOBAL: gl_26012
 const float g_jupitelThunderStormHeightOffset = 15.0f;
+
+// GLOBAL: gl_26013
+const int g_jupitelThunderStormCorners[4][2] = {{-1, 1}, {1, 1}, {-1, -1}, {1, -1}};
 
 // INLINED
 static __forceinline bool ParticleAlive(const CParticle* particle) {
@@ -86,7 +90,8 @@ void CJupitelThunderStormEffect::Open() {
     static_cast<CEZ2STRParticle*>(this->particle)->m_angle = angle;
   }
 
-  int corners[4][2] = {{-1, 1}, {1, 1}, {-1, -1}, {1, -1}};
+  int corners[4][2];
+  std::memcpy(corners, g_jupitelThunderStormCorners, sizeof(corners));
   int index = 0;
   const int lastDelay = ((this->effectLevel - 1) / 2 + 6) * 150;
   const int rings = (this->effectLevel - 1) / 4;
