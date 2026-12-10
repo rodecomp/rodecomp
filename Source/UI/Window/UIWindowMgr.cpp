@@ -1929,7 +1929,8 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
         window->m_name = name + "  (" + reinterpret_cast<const char*>(b) + ")  *^_^*";
       }
       if (c != 0) {
-        window->m_code = std::string(reinterpret_cast<const char*>(c));
+        const char* code = reinterpret_cast<const char*>(c);
+        window->m_code = std::string(code, std::strlen(code));
       }
       const int count = static_cast<int>(this->namedWindows.size());
       if (count != 0) {
