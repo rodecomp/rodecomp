@@ -118,7 +118,7 @@ void CPlayerNameDictionary::Update() {
     packet.packetType = ID_CZ_REQNAME_BYGID2;
     packet.gid = id;
     GetRagConnection().Send(sizeof(packet), &packet);
-    this->m_requests.push_back({id, timeGetTime()});
+    this->m_requests.push_back({packet.gid, timeGetTime()});
   }
 }
 
