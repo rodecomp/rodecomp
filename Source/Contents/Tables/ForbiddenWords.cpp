@@ -2,7 +2,6 @@
 #include "File/CommonObject.h"
 #include "Network/TextEncoding.h"
 
-#include <algorithm>
 #include <atlconv.h>
 #include <atlexcept.h>
 #include <cctype>
@@ -148,7 +147,9 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
 
   std::string lowercase(text);
 
-  std::transform(lowercase.begin(), lowercase.end(), lowercase.begin(), [](unsigned char byte) { return static_cast<char>(std::tolower(byte)); });
+  for (char& byte : lowercase) {
+    byte = static_cast<char>(std::tolower(static_cast<unsigned char>(byte)));
+  }
 
   strcpy_s(scanBuffer, sizeof(scanBuffer), text);
   char* current = Lowercase(scanBuffer);
@@ -167,8 +168,7 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
 
     int advance = 1;
 
-    auto& wordsRef = this->words;
-    for (auto it = wordsRef.begin(); it != wordsRef.end(); ++it) {
+    for (auto it = this->words.begin(); it != this->words.end(); ++it) {
       if (std::strncmp(*it, current, std::strlen(*it)) == 0) {
         std::strcpy(matchedWord, *it);
         LowercaseMatchedWord(matchedWord);
@@ -202,7 +202,7 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
       }
     }
 
-    for (int index = 0; index < advance; ++index) {
+    for (; advance > 0; --advance) {
       current = CharNextExA(static_cast<WORD>(g_textCodePage), current, 0);
     }
   }
