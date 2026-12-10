@@ -1168,12 +1168,12 @@ std::uint32_t CSession::ReadReplayCharacter(const std::vector<unsigned char>& da
       std::memcpy(&this->m_gid, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_1012:
-      std::memcpy(&this->unknown_1620[0], data.data() + offset, header.bytes);
+    case REPLAY_CHUNK_CHARACTER_VALUE_0:
+      std::memcpy(&this->replayCharacterValues[0], data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_UNKNOWN_1013:
-      std::memcpy(&this->unknown_1620[1], data.data() + offset, header.bytes);
+    case REPLAY_CHUNK_CHARACTER_VALUE_1:
+      std::memcpy(&this->replayCharacterValues[1], data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_CHARACTER_JOB:
