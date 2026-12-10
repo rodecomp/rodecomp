@@ -1939,53 +1939,48 @@ void UIWindow::WrapTextWithBreaks(const char* text, std::vector<std::string>* li
 
   const int totalWidth = this->TextWidth(text, 0, 0, 12, 0, 0);
   const int length = static_cast<int>(std::strlen(text));
-  if (totalWidth <= 0) {
-    return;
-  }
-
-  for (int offset = 0; offset < length;) {
-    int lineWidth = 0;
-    int bytes = 0;
-    const char* start = text + offset;
-    const std::size_t remaining = std::strlen(start);
-    const char* end = text + remaining + offset;
-    if (start >= end) {
-      continue;
-    }
-
-    bool newline = false;
-    const char* current = start;
-    do {
-      const int previous = bytes;
-      const char* last = current;
-      current = g_serverLanguage->NextChar(last, static_cast<int>(end - last));
-      const int characterBytes = static_cast<int>(current - last);
-      const int characterWidth = this->TextWidth(last, characterBytes, 0, 12, 0, 0);
-      bytes += characterBytes;
-      lineWidth += characterWidth;
-      if (characterBytes == 1 && *last == '\r') {
-        newline = true;
-        ++bytes;
-        break;
+  if (totalWidth > 0) {
+    int offset = 0;
+    while (offset < length) {
+      int bytes = 0;
+      int lineWidth = 0;
+      bool newline = false;
+      const char* start = text + offset;
+      const char* current = text + offset;
+      const char* end = text + offset + std::strlen(text + offset);
+      while (current < end) {
+        newline = false;
+        const char* last = current;
+        current = g_serverLanguage->NextChar(current, static_cast<int>(end - current));
+        int characterBytes = static_cast<int>(current - last);
+        lineWidth += this->TextWidth(last, characterBytes, 0, 12, 0, 0);
+        bytes += characterBytes;
+        if (characterBytes == 1) {
+          if (last[0] == '\r') {
+            newline = true;
+            ++bytes;
+            break;
+          }
+        }
+        if (lineWidth > width) {
+          bytes -= characterBytes;
+          break;
+        }
       }
-      if (lineWidth > width) {
-        bytes = previous;
-        break;
-      }
-    } while (current < end);
 
-    if (bytes > 0) {
-      char* buffer = new char[bytes + 1];
-      std::memcpy(buffer, start, bytes);
-      buffer[bytes] = '\0';
-      lines->push_back(std::string(buffer));
-      delete[] buffer;
-      if (newline) {
-        breaks->push_back(true);
-      } else {
-        breaks->push_back(false);
+      if (bytes > 0) {
+        char* buffer = new char[bytes + 1];
+        std::memcpy(buffer, start, bytes);
+        buffer[bytes] = '\0';
+        lines->push_back(buffer);
+        delete[] buffer;
+        if (newline) {
+          breaks->push_back(true);
+        } else {
+          breaks->push_back(false);
+        }
+        offset += bytes;
       }
-      offset += bytes;
     }
   }
 }
