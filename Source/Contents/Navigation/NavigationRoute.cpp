@@ -1534,9 +1534,10 @@ bool CNavigationManager::BuildTargetRouteLines() {
   } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* npc = static_cast<CNavi_Object*>(object);
     this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, 141, 46, npc->GetName());
-    NaviCell cellY;
-    NaviCell cellX;
-    std::sprintf(text, "( %d %d )", npc->GetCell(&cellX)->x, npc->GetCell(&cellY)->y);
+    NaviCell cell;
+    const int y = npc->GetCell(&cell)->y;
+    const int x = npc->GetCell(&cell)->x;
+    std::sprintf(text, "( %d %d )", x, y);
     this->routeLines.push_back({NAVIGATION_PREVIEW_OBJECT, 142, 149, text, 0xDCDCDC, 0xCB6B54});
   } else if (type == NAVIGATION_TARGET_MOB) {
     CNavi_Object* mob = static_cast<CNavi_Object*>(object);
