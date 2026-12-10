@@ -2949,7 +2949,8 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     const int ballType = value & 3;
     if (ballType == TETRA_BALL_FIRE) {
       if (ball == nullptr) {
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
+        EffectLists* effects = g_effectMgr;
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
@@ -2958,7 +2959,8 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     } else if (ballType == TETRA_BALL_WIND) {
       if (ball == nullptr) {
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
+        EffectLists* effects = g_effectMgr;
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
@@ -2967,7 +2969,8 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     } else if (ballType == TETRA_BALL_WATER) {
       if (ball == nullptr) {
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
+        EffectLists* effects = g_effectMgr;
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
@@ -2976,7 +2979,8 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     } else if (ballType == TETRA_BALL_EARTH) {
       if (ball == nullptr) {
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
+        EffectLists* effects = g_effectMgr;
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
