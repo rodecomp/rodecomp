@@ -13,7 +13,9 @@ namespace {
     const float d0 = direction[0];
     const float d1 = direction[1];
     const float d2 = direction[2];
-    const float distance = (deltaY * d1 + deltaX * d0) + deltaZ * d2;
+    const float x = deltaX * d0;
+    const float y = deltaY * d1;
+    const float distance = (y + x) + deltaZ * d2;
     const float along = (ray[3] * d0 + ray[4] * d1) + ray[5] * d2;
 
     if (Absolute(along) > 0.00001f) {
@@ -43,11 +45,11 @@ namespace {
 // OFFSET: 0x00553850
 // FUNCTION: fn_02019
 __declspec(noinline) int Intersects(const float* ray, const OrientedBounds& bounds) {
-  const float deltaX = bounds.center[0] - ray[0];
-  const float deltaZ = bounds.center[2] - ray[2];
-  const float deltaY = bounds.center[1] - ray[1];
-  float far = 999999.0f;
   float near = -999999.0f;
+  float far = 999999.0f;
+  const float deltaX = bounds.center[0] - ray[0];
+  const float deltaY = bounds.center[1] - ray[1];
+  const float deltaZ = bounds.center[2] - ray[2];
 
   auto& axesRef = bounds.axes;
   if (!ClipSlab(ray, deltaX, deltaY, deltaZ, axesRef[0], bounds.halfSize[0], near, far)) {
