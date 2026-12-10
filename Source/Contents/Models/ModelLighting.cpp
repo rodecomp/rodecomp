@@ -54,10 +54,10 @@ namespace {
 
   // INLINED
   ModelColor LitColor(std::uint32_t source, float alpha, std::uint32_t shaded, const float* light) {
+    const float factor = shaded > 0u ? 0.5f : 1.0f;
     ModelColor color;
     color.value = source;
     color.a = static_cast<unsigned char>(alpha * 255.0f);
-    const float factor = shaded > 0u ? 0.5f : 1.0f;
     color.r = Scale(factor, light[0], color.r);
     color.g = Scale(factor, light[1], color.g);
     color.b = Scale(factor, light[2], color.b);
