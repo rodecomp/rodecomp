@@ -1427,10 +1427,10 @@ void CEffectPrim::PrimSpiralCollapse() {
     }
 
     const float horizontal = this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].riseAngle];
-    const float vertical = g_sinTable[this->state.slots[index].riseAngle] * this->state.slots[index].height[1];
+    const float sine = g_sinTable[this->state.slots[index].riseAngle];
     pos.x -= horizontal * g_cosTable[this->state.slots[index].rotStart];
     pos.y -= g_sinTable[this->state.slots[index].rotStart] * horizontal + 0.0f;
-    pos.z -= vertical;
+    pos.z -= sine * this->state.slots[index].height[1];
   }
 }
 
