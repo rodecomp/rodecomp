@@ -1222,9 +1222,8 @@ bool CEffectPrim::PrimSpiralFade() {
     if (mode == SPIRAL_FADE_REVERSED_EARLY_FADE) {
       phase = 60 - phase;
     }
-    const float sine = g_sinTable[6 * phase];
+    slot.vecBPre.x = static_cast<float>(radius) * g_sinTable[6 * phase];
     slot.vecBPre.y = -25.0f;
-    slot.vecBPre.x = static_cast<float>(radius) * sine;
     slot.vecBPre.z = static_cast<float>(radius) * g_cosTable[6 * phase];
   }
 
