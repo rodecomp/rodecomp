@@ -237,7 +237,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
           }
 
           for (int corner = 0; corner < 3; ++corner) {
-            const auto found = this->textureTransforms.find(texture);
+            const auto found = this->textureTransforms.find(face->texture);
 
             if (found != this->textureTransforms.end()) {
               TransformModelUV(output[corner].u, output[corner].v, found->second);
