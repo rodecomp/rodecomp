@@ -963,8 +963,7 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       }
 
       for (std::list<int>::iterator it = groups[group].begin(); it != groups[group].end(); it++) {
-        const int index = *it;
-        const AnimatedModelFace& face = this->faces[index];
+        const AnimatedModelFace& face = this->faces[*it];
 
         for (int corner = 0; corner < 3; ++corner) {
           const ShadeVector& normal = vertexNormals[face.vertices[corner]];
@@ -978,7 +977,7 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
           const float green = std::min(greenLevel, g_projectionDepthNumerator);
           const float blue = std::min(blueLevel, g_projectionDepthNumerator);
           const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : g_unshadedColorScale;
-          this->faceColors[index][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
+          this->faceColors[*it][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
         }
       }
     }
@@ -1572,8 +1571,8 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
     for (int face = 0; face < faceCount; ++face) {
       ModelFace& target = faces[face];
       unsigned size = 0;
-      std::vector<unsigned char> buffer;
       input.Read(&size, 4);
+      std::vector<unsigned char> buffer;
       buffer.resize(size);
       input.Read(buffer.data(), size);
       ModelFaceHeader record;
