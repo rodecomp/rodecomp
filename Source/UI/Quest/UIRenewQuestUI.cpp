@@ -708,7 +708,7 @@ void RenewQuestUI::CUIQuestList::OnSelectItem(CUIQuestItem* item, const unsigned
 
 // OFFSET: 0x00A665C0
 // FUNCTION: fn_16617
-void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned long& questId) {
+void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned int& questId) {
   item->questType = this->type;
   item->questId = questId;
   if (this->type == RENEW_QUEST_LIST_RECOMMENDED) {

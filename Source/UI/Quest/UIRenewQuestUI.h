@@ -64,7 +64,7 @@ public:
   void Paint() override;
   void OnInit() override;
   void OnSelectItem(CUIQuestItem* item, const unsigned long& questId);
-  void BindItem(CUIQuestItem* item, const unsigned long& questId);
+  void BindItem(CUIQuestItem* item, const unsigned int& questId);
 
   /* 0080 */ CUIListBoxEx<CUIQuestItem, unsigned long>* list;
   /* 0084 */ int type;
