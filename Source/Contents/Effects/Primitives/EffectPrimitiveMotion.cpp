@@ -8135,13 +8135,14 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_BOTTOMSPR: {
       EffectPrimitiveSlot& slot = this->state.slots[0];
-      this->placement.position = this->state.master->placement.position;
+      const vector3d& masterPosition = this->state.master->placement.position;
+      this->placement.position = masterPosition;
 
       if (slot.life == 1) {
         ++slot.process;
 
         if (slot.flag1[4] == 1) {
-          this->placement.position = this->state.master->placement.position;
+          this->placement.position = masterPosition;
         } else {
           this->placement.position = slot.vecBPre;
         }
@@ -8186,8 +8187,9 @@ bool CEffectPrim::OnProcess() {
       slot.vecBNow.x = g_sinTable[static_cast<int>(slot.height[0])];
       slot.vecBNow.z = g_sinTable[static_cast<int>(slot.height[2])];
       slot.vecBNow.y = g_sinTable[static_cast<int>(slot.height[4])];
-      slot.vecBNow.x = g_sinTable[static_cast<int>(slot.height[6])] * g_jupitelThunderStormHeightOffset + slot.vecBNow.x;
-      slot.vecBNow.z = g_cosTable[static_cast<int>(slot.height[6])] * g_jupitelThunderStormHeightOffset + slot.vecBNow.z;
+      const int angle = static_cast<int>(slot.height[6]);
+      slot.vecBNow.x = g_sinTable[angle] * g_jupitelThunderStormHeightOffset + slot.vecBNow.x;
+      slot.vecBNow.z = g_cosTable[angle] * g_jupitelThunderStormHeightOffset + slot.vecBNow.z;
       slot.vecBNow.y = slot.vecBNow.y + slot.height[7];
     } break;
     default: {
