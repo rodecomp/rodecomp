@@ -221,15 +221,15 @@ int matrix::IsIdentity() const {
 // OFFSET: 0x00554E10
 // FUNCTION: fn_45850
 void matrix::MakeTransform(const float* position, const float* rotaxis, float rotangle) {
-  const float omega = rotangle * g_depthAverageHalf;
+  const float omega = rotangle / 2.0f;
   const float s = ClientSin(omega);
   const float qx = rotaxis[0] * s;
   const float qy = rotaxis[1] * s;
   const float qz = rotaxis[2] * s;
   const float qw = ClientCos(omega);
 
-  const float y2 = qy + qy;
   const float x2 = qx + qx;
+  const float y2 = qy + qy;
   const float z2 = qz + qz;
   const float wx = qw * x2;
   const float wy = qw * y2;
@@ -241,16 +241,15 @@ void matrix::MakeTransform(const float* position, const float* rotaxis, float ro
   const float yz = qy * z2;
   const float zz = qz * z2;
 
-  const float projectionDepthNumerator = g_projectionDepthNumerator;
-  this->values[0] = projectionDepthNumerator - (yy + zz);
+  this->values[0] = 1.0f - (yy + zz);
   this->values[1] = xy + wz;
-  this->values[3] = xy - wz;
   this->values[2] = xz - wy;
-  this->values[6] = xz + wy;
-  this->values[4] = projectionDepthNumerator - (xx + zz);
+  this->values[3] = xy - wz;
+  this->values[4] = 1.0f - (xx + zz);
   this->values[5] = yz + wx;
+  this->values[6] = xz + wy;
   this->values[7] = yz - wx;
-  this->values[8] = projectionDepthNumerator - (xx + yy);
+  this->values[8] = 1.0f - (xx + yy);
   this->values[9] = position[0];
   this->values[10] = position[1];
   this->values[11] = position[2];
@@ -259,39 +258,38 @@ void matrix::MakeTransform(const float* position, const float* rotaxis, float ro
 // OFFSET: 0x00554F70
 // FUNCTION: fn_02031
 void matrix::MakeTransform(const float* rotaxis, float rotangle) {
-  const float omega = rotangle * g_depthAverageHalf;
+  const float omega = rotangle / 2.0f;
   const float s = ClientSin(omega);
-  const float qx = s * rotaxis[0];
-  const float qy = s * rotaxis[1];
-  const float qz = s * rotaxis[2];
+  const float qx = rotaxis[0] * s;
+  const float qy = rotaxis[1] * s;
+  const float qz = rotaxis[2] * s;
   const float qw = ClientCos(omega);
 
-  this->values[9] = 0.0f;
-  this->values[10] = 0.0f;
-  this->values[11] = 0.0f;
-  const float y2 = qy + qy;
   const float x2 = qx + qx;
+  const float y2 = qy + qy;
   const float z2 = qz + qz;
   const float wx = qw * x2;
   const float wy = qw * y2;
   const float wz = qw * z2;
   const float xx = qx * x2;
-  const float xz = qx * z2;
   const float xy = qx * y2;
+  const float xz = qx * z2;
   const float yy = qy * y2;
   const float yz = qy * z2;
   const float zz = qz * z2;
 
-  const float projectionDepthNumerator = g_projectionDepthNumerator;
-  this->values[0] = projectionDepthNumerator - (yy + zz);
+  this->values[0] = 1.0f - (yy + zz);
   this->values[1] = xy + wz;
-  this->values[3] = xy - wz;
   this->values[2] = xz - wy;
-  this->values[6] = xz + wy;
-  this->values[4] = projectionDepthNumerator - (xx + zz);
+  this->values[3] = xy - wz;
+  this->values[4] = 1.0f - (xx + zz);
   this->values[5] = yz + wx;
+  this->values[6] = xz + wy;
   this->values[7] = yz - wx;
-  this->values[8] = projectionDepthNumerator - (xx + yy);
+  this->values[8] = 1.0f - (xx + yy);
+  this->values[9] = 0;
+  this->values[10] = 0;
+  this->values[11] = 0;
 }
 
 // OFFSET: 0x005544C0
