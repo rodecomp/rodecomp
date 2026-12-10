@@ -555,104 +555,108 @@ unsigned char CEffectPrim::AnimMotion() {
 // OFFSET: 0x00BB5E80
 // FUNCTION: fn_19772
 bool CEffectPrim::UpdateFireWall() {
+  int i;
+  int ec;
+  int middle;
+  int m2;
+
   this->placement.position = this->state.master->placement.position;
 
-  for (int index = 0; index < 4; ++index) {
-    if (this->state.size == 3.0f && index < 3) {
-      index = 3;
+  middle = (21 - 1) / 2;
+  m2 = 90 / middle;
+
+  for (ec = 0; ec < 4; ec++) {
+    if (this->state.size == 3.0f && ec < 3) {
+      ec = 3;
     }
+    if (this->state.slots[ec].life == 1) {
+      this->state.slots[ec].process += 1;
 
-    if (this->state.slots[index].life != 1) {
-      continue;
-    }
-
-    ++this->state.slots[index].process;
-
-    if (index < 3) {
-      this->state.slots[index].rotStart += index + 3;
-    }
-
-    if (this->state.slots[index].rotStart >= 360) {
-      this->state.slots[index].rotStart -= 360;
-    }
-
-    if (this->state.slots[index].process >= this->state.duration - 40) {
-      if (index < 3) {
-        this->state.slots[index].alphaB -= 5;
-
-        if (this->state.slots[index].alphaB < 0) {
-          this->state.slots[index].alphaB = 0;
-        }
-      } else {
-        this->state.slots[index].alphaB -= 3;
-
-        if (this->state.slots[index].alphaB < 0) {
-          this->state.slots[index].alphaB = 0;
-        }
+      if (ec < 3) {
+        this->state.slots[ec].rotStart += ec + 3;
       }
-    } else if (this->state.slots[index].process < 20) {
-      if (index == 3) {
-        this->state.slots[3].alphaB += 8;
 
-        if (this->state.slots[3].alphaB > 100) {
-          this->state.slots[3].alphaB = 100;
-        }
-      } else {
-        this->state.slots[index].alphaB += 10;
-
-        if (this->state.slots[index].alphaB > 180) {
-          this->state.slots[index].alphaB = 180;
-        }
+      if (this->state.slots[ec].rotStart >= 360) {
+        this->state.slots[ec].rotStart -= 360;
       }
-    }
 
-    if (index < 3) {
-      for (int sample = 0; sample < 21; ++sample) {
-        if (this->state.slots[index].flag1[sample] == 0) {
-          if (this->state.slots[index].process <= 90) {
-            this->state.slots[index].height[sample] =
-                this->state.slots[index].maxHeight * g_sinTable[sample * 9] * g_sinTable[this->state.slots[index].process];
-          }
-
-          const float maximum = this->state.slots[index].maxHeight * g_sinTable[sample * 9];
-
-          if (this->state.slots[index].height[sample] > maximum) {
-            this->state.slots[index].height[sample] = maximum;
-            this->state.slots[index].flag1[sample] = 1;
-          }
-
-          if (this->state.slots[index].height[sample] < 0.0f) {
-            this->state.slots[index].height[sample] = 0.0f;
-          }
-        }
-      }
-    } else {
-      for (int sample = 0; sample < 21; ++sample) {
-        if (this->state.slots[index].flag1[sample] == 0) {
-          float value;
-
-          if (this->state.slots[index].process <= 90) {
-            value = this->state.slots[index].maxHeight * g_sinTable[sample * 9] * g_sinTable[this->state.slots[index].process];
-            this->state.slots[index].height[sample] = value;
-          } else {
-            this->state.slots[index].flag1[sample] = 1;
-            value = this->state.slots[index].height[sample];
-          }
-
-          if (value > this->state.slots[index].maxHeight * g_sinTable[sample * 9]) {
-            this->state.slots[index].flag1[sample] = 1;
-          }
-
-          if (this->state.slots[index].height[sample] < 0.0f) {
-            this->state.slots[index].height[sample] = 0.0f;
+      if (this->state.slots[ec].process >= this->state.duration - 40) {
+        if (ec < 3) {
+          this->state.slots[ec].alphaB -= 5;
+          if (this->state.slots[ec].alphaB < 0) {
+            this->state.slots[ec].alphaB = 0;
           }
         } else {
-          const int phase = this->state.slots[index].process % 360;
-          const float base = this->state.slots[index].maxHeight * g_sinTable[sample * 9] * 0.55f;
-          this->state.slots[index].height[sample] = base;
-          this->state.slots[index].height[sample] = this->state.slots[index].maxHeight * g_sinTable[sample * 9] * 0.45f *
-                                                         g_sinTable[phase] +
-                                                     base;
+          this->state.slots[ec].alphaB -= 3;
+          if (this->state.slots[ec].alphaB < 0) {
+            this->state.slots[ec].alphaB = 0;
+          }
+        }
+      } else if (this->state.slots[ec].process < 20) {
+        if (ec == 3) {
+          this->state.slots[ec].alphaB += 8;
+          if (this->state.slots[ec].alphaB > 100) {
+            this->state.slots[ec].alphaB = 100;
+          }
+        } else {
+          this->state.slots[ec].alphaB += 10;
+          if (this->state.slots[ec].alphaB > 180) {
+            this->state.slots[ec].alphaB = 180;
+          }
+        }
+      }
+
+      if (ec < 3) {
+        for (i = 0; i < 21; i++) {
+          int sinLimit;
+
+          if (this->state.slots[ec].flag1[i] == 0) {
+            sinLimit = 90 + (i - middle) * m2;
+
+            if (this->state.slots[ec].process <= 90) {
+              this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight * g_sinTable[sinLimit] * g_sinTable[this->state.slots[ec].process];
+            }
+
+            if (this->state.slots[ec].height[i] > this->state.slots[ec].maxHeight * g_sinTable[sinLimit]) {
+              this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight * g_sinTable[sinLimit];
+              this->state.slots[ec].flag1[i] = 1;
+            }
+
+            if (this->state.slots[ec].height[i] < 0) {
+              this->state.slots[ec].height[i] = 0;
+            }
+          }
+        }
+      } else {
+        for (i = 0; i < 21; i++) {
+          int sinLimit;
+
+          if (this->state.slots[ec].flag1[i] == 0) {
+            sinLimit = 90 + (i - middle) * m2;
+
+            if (this->state.slots[ec].process <= 90) {
+              this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight * g_sinTable[sinLimit] * g_sinTable[this->state.slots[ec].process];
+            } else {
+              this->state.slots[ec].flag1[i] = 1;
+            }
+
+            if (this->state.slots[ec].height[i] > this->state.slots[ec].maxHeight * g_sinTable[sinLimit]) {
+              this->state.slots[ec].flag1[i] = 1;
+            }
+
+            if (this->state.slots[ec].height[i] < 0) {
+              this->state.slots[ec].height[i] = 0;
+            }
+          } else {
+            int pr;
+
+            pr = this->state.slots[ec].process % 360;
+
+            sinLimit = 90 + (i - middle) * m2;
+
+            this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight * g_sinTable[sinLimit] * 0.55f;
+            this->state.slots[ec].height[i] += this->state.slots[ec].maxHeight * g_sinTable[sinLimit] * 0.45f * g_sinTable[pr];
+          }
         }
       }
     }
@@ -664,73 +668,78 @@ bool CEffectPrim::UpdateFireWall() {
 // OFFSET: 0x00BB63C0
 // FUNCTION: fn_19775
 bool CEffectPrim::UpdateStoneCurse() {
-  const CRagEffect* master = this->state.master;
-  this->placement.position = master->placement.position;
+  int i;
+  int ec;
+  int middle;
+  int m2;
 
-  for (int index = 0; index < 4; ++index) {
-    if (this->state.size == 3.0f && index < 3) {
-      index = 3;
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  m2 = 90 / middle;
+
+  for (ec = 0; ec < 4; ec++) {
+    if (this->state.size == 3.0f && ec < 3) {
+      ec = 3;
     }
 
-    if (this->state.slots[index].life != 1) {
-      continue;
-    }
+    if (this->state.slots[ec].life == 1) {
+      this->state.slots[ec].process += 1;
 
-    ++this->state.slots[index].process;
+      if (ec < 3) {
+        this->state.slots[ec].rotStart += ec + 3;
+      }
 
-    if (index < 3) {
-      this->state.slots[index].rotStart += index + 3;
-    }
+      if (this->state.slots[ec].rotStart >= 360) {
+        this->state.slots[ec].rotStart -= 360;
+      }
 
-    if (this->state.slots[index].rotStart >= 360) {
-      this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart - 360);
-    }
-
-    if (this->state.slots[index].process >= this->state.duration - 40) {
-      if (index < 3) {
-        this->state.slots[index].alphaB -= 5;
-
-        if (this->state.slots[index].alphaB < 0) {
-          this->state.slots[index].alphaB = 0;
+      if (this->state.slots[ec].process >= this->state.duration - 40) {
+        if (ec < 3) {
+          this->state.slots[ec].alphaB -= 5;
+          if (this->state.slots[ec].alphaB < 0) {
+            this->state.slots[ec].alphaB = 0;
+          }
+        } else {
+          this->state.slots[ec].alphaB -= 2;
+          if (this->state.slots[ec].alphaB < 0) {
+            this->state.slots[ec].alphaB = 0;
+          }
         }
-      } else {
-        this->state.slots[index].alphaB -= 2;
-
-        if (this->state.slots[index].alphaB < 0) {
-          this->state.slots[index].alphaB = 0;
+      } else if (this->state.slots[ec].process < 20) {
+        if (this->state.slots[ec].alphaT != 1) {
+          if (ec == 3) {
+            this->state.slots[ec].alphaB += 8;
+            if (this->state.slots[ec].alphaB > 60) {
+              this->state.slots[ec].alphaB = 60;
+            }
+          } else {
+            this->state.slots[ec].alphaB += 10;
+            if (this->state.slots[ec].alphaB > 180) {
+              this->state.slots[ec].alphaB = 180;
+            }
+          }
         }
       }
-    } else if (this->state.slots[index].process < 20 && this->state.slots[index].alphaT != 1) {
-      if (index == 3) {
-        this->state.slots[3].alphaB = static_cast<std::int16_t>(this->state.slots[3].alphaB + 8);
 
-        if (this->state.slots[3].alphaB > 60) {
-          this->state.slots[3].alphaB = 60;
-        }
-      } else {
-        this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 10);
+      for (i = 0; i < 21; i++) {
+        int sinLimit;
 
-        if (this->state.slots[index].alphaB > 180) {
-          this->state.slots[index].alphaB = 180;
-        }
-      }
-    }
+        if (this->state.slots[ec].flag1[i] == 0) {
+          sinLimit = 90 + (i - middle) * m2;
 
-    for (int sample = 0; sample < 21; ++sample) {
-      if (this->state.slots[index].flag1[sample] == 0) {
-        if (this->state.slots[index].process <= 90) {
-          this->state.slots[index].height[sample] = this->state.slots[index].maxHeight * g_sinTable[sample * 9] * g_sinTable[this->state.slots[index].process];
-        }
+          if (this->state.slots[ec].process <= 90) {
+            this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight * g_sinTable[sinLimit] * g_sinTable[this->state.slots[ec].process];
+          }
 
-        const float maximum = this->state.slots[index].maxHeight * g_sinTable[sample * 9];
+          if (this->state.slots[ec].height[i] > this->state.slots[ec].maxHeight * g_sinTable[sinLimit]) {
+            this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight * g_sinTable[sinLimit];
+            this->state.slots[ec].flag1[i] = 1;
+          }
 
-        if (this->state.slots[index].height[sample] > maximum) {
-          this->state.slots[index].height[sample] = maximum;
-          this->state.slots[index].flag1[sample] = 1;
-        }
-
-        if (this->state.slots[index].height[sample] < 0.0f) {
-          this->state.slots[index].height[sample] = 0.0f;
+          if (this->state.slots[ec].height[i] < 0) {
+            this->state.slots[ec].height[i] = 0;
+          }
         }
       }
     }
