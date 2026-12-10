@@ -17,10 +17,10 @@
 namespace {
 // INLINED
 __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
-  if (particle->life == 0.0f) {
+  if (0.0f == particle->life) {
     return true;
   }
-  return particle->life * 60.0f > particle->elapsedFrames;
+  return particle->elapsedFrames < particle->life * 60.0f;
 }
 
 }
@@ -261,16 +261,13 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
   for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     CEZ2STRParticle* light = *it;
     if (IsParticleActive(light) != true) {
-      CEZ2STRParticle* next;
       if (light->animationState == CANE_OF_EVIL_EYE_START) {
-        next = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
+        *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
       } else if (light->animationState == CANE_OF_EVIL_EYE_LOOP) {
-        next = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
+        *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
       } else {
-        next = nullptr;
+        *it = nullptr;
       }
-
-      *it = next;
       FreeParticle(light);
     }
   }
