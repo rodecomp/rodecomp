@@ -1025,58 +1025,18 @@ void CUIBasicButton::Paint() {
 // OFFSET: 0x009E20B0
 // FUNCTION: fn_14406
 void CUIBasicButton::LoadSkin(bool resolveSkin) {
-  bool skin = resolveSkin;
-  int index = 0;
-  auto& leftImagesRef = this->leftImages;
-  leftImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_left.bmp", skin));
-  index = 1;
-  leftImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_press_left.bmp", skin));
-  index = 2;
-  leftImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_over_left.bmp", skin));
-  this->disabledLeft = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_disable_left.bmp", skin));
-  auto& middleImagesRef = this->middleImages;
-  index = 0;
-  middleImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_mid.bmp", skin));
-  {
-    std::string name;
-    index = 1;
-    name = "유저인터페이스\\basic_interface\\btn_press_mid.bmp";
-    middleImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
-  {
-    std::string name;
-    name = "유저인터페이스\\basic_interface\\btn_over_mid.bmp";
-    index = 2;
-    middleImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
-  {
-    std::string name;
-    name = "유저인터페이스\\basic_interface\\btn_disable_mid.bmp";
-    this->disabledMiddle = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
-  auto& rightImagesRef = this->rightImages;
-  {
-    std::string name;
-    name = "유저인터페이스\\basic_interface\\btn_out_right.bmp";
-    index = 0;
-    rightImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
-  {
-    std::string name;
-    name = "유저인터페이스\\basic_interface\\btn_press_right.bmp";
-    index = 1;
-    rightImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
-  {
-    std::string name;
-    name = "유저인터페이스\\basic_interface\\btn_over_right.bmp";
-    index = 2;
-    rightImagesRef[std::move(index)] = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
-  {
-    const std::string name("유저인터페이스\\basic_interface\\btn_disable_right.bmp");
-    this->disabledRight = CResPtr<CBitmapRes>(this->LoadBitmapResource(name, skin));
-  }
+  this->leftImages[0] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_left.bmp", resolveSkin));
+  this->leftImages[1] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_press_left.bmp", resolveSkin));
+  this->leftImages[2] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_over_left.bmp", resolveSkin));
+  this->disabledLeft = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_disable_left.bmp", resolveSkin));
+  this->middleImages[0] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_mid.bmp", resolveSkin));
+  this->middleImages[1] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_press_mid.bmp", resolveSkin));
+  this->middleImages[2] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_over_mid.bmp", resolveSkin));
+  this->disabledMiddle = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_disable_mid.bmp", resolveSkin));
+  this->rightImages[0] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_out_right.bmp", resolveSkin));
+  this->rightImages[1] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_press_right.bmp", resolveSkin));
+  this->rightImages[2] = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_over_right.bmp", resolveSkin));
+  this->disabledRight = CResPtr<CBitmapRes>(this->LoadBitmapResource("유저인터페이스\\basic_interface\\btn_disable_right.bmp", resolveSkin));
 }
 
 // OFFSET: 0x009F26B0
