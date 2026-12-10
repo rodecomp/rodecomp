@@ -11553,12 +11553,12 @@ void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
     if (previous != count) {
       if (previous > 10) {
         if (count <= 10) {
-          char text[260];
+          char text[256];
           std::sprintf(text, LookupMessage(MSI_RANK_IN_TEN), g_session.DecodePlayerName(), count);
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
         }
       } else if (count > 10) {
-        char text[260];
+        char text[256];
         std::sprintf(text, LookupMessage(MSI_RANK_OUT_TEN), g_session.DecodePlayerName(), count);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
       }
