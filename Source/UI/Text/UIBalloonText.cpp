@@ -407,7 +407,8 @@ void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsi
       std::memset(guild, 0, sizeof(guild));
       strncpy_s(guild, sizeof(guild), info.guildName.c_str(), info.guildName.size());
       if (g_forbiddenWords.Contains(guild) == true) {
-        std::string masked = "";
+        std::string masked;
+        masked.assign("", 0);
         g_forbiddenWords.Mask(guild, &masked);
       }
 
