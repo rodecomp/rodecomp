@@ -582,18 +582,15 @@ void CHealEffect::ProcessCone(CParticle* particle) {
 }
 
 // INLINED
-template <bool kCacheFrames>
-static __forceinline void UpdateSparkParticle(CParticle* particle, const int& effectId) {
-  const int cachedFrames = particle->elapsedFrames;
+static __forceinline void UpdateSparkParticle(CParticle* particle, const int& effectId, const int& age, const int& segment) {
   particle->angleParameter += particle->angleParameter - 5 >= 0 ? -5 : 355;
 
   int alpha = particle->alpha;
-  if ((kCacheFrames ? cachedFrames : particle->elapsedFrames) <= 10) {
+  if (age <= 10) {
     alpha += 15;
   } else if (effectId != EF_HEAL) {
-    const int segment = particle->columnIndex;
-    if ((5 - segment) * 7 == (kCacheFrames ? cachedFrames : particle->elapsedFrames) ||
-        36 - segment * 7 == (kCacheFrames ? cachedFrames : particle->elapsedFrames)) {
+    if ((5 - segment) * 7 == age ||
+        36 - segment * 7 == age) {
       particle->SetTexture("effect\\pok3.tga");
     } else {
       particle->SetTexture("effect\\pok1.tga");
@@ -610,7 +607,9 @@ static __forceinline void UpdateSparkParticle(CParticle* particle, const int& ef
 // FUNCTION: fn_46260
 void CHealEffect::ProcessSpark(CParticle* particle) {
   if (particle) {
-    UpdateSparkParticle<true>(particle, this->id);
+    const int age = particle->elapsedFrames;
+    const int segment = particle->columnIndex;
+    UpdateSparkParticle(particle, this->id, age, segment);
   }
   this->UpdateParticleVertices(particle);
 }
@@ -767,7 +766,7 @@ void CHealEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
     if (particle) {
-      UpdateSparkParticle<false>(particle, this->id);
+      UpdateSparkParticle(particle, this->id, particle->elapsedFrames, particle->columnIndex);
     }
     this->UpdateParticleVertices(particle);
     ++particle->elapsedFrames;
