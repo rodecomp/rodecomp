@@ -2924,7 +2924,9 @@ bool CEffectPrim::Prim3DParticleOrbit() {
 // FUNCTION: fn_19783
 bool CEffectPrim::Prim3DParticleSpline() {
   auto& stateRef = this->state;
-  stateRef.orgPos = stateRef.master->placement.position + stateRef.deltaPos2;
+  vector3d origin = stateRef.master->placement.position;
+  origin += stateRef.deltaPos2;
+  stateRef.orgPos = origin;
 
   stateRef.speed += stateRef.accel;
   stateRef.latitude += stateRef.latiSpeed;
