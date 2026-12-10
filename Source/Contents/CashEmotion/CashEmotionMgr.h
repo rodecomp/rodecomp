@@ -158,6 +158,7 @@ public:
   __declspec(noinline) void HideSuggestions();
   __declspec(noinline) int FindEmotionId(const char* name);
   int FindEmotionIdByKey(const std::string& name);
+  void AddSearchKey(const char* key, int packId, int emotionId);
   void ProcessChatCommand(const char* command);
   __declspec(noinline) const char* GetPackName(int packId);
   std::vector<int> FindBaseEmotions(const char* filter);
