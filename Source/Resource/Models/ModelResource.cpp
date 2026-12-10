@@ -286,9 +286,8 @@ bool C3dModelResV1::Load(const char* name) {
     node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
 
     for (int index = 0; index < vertexCount; ++index) {
-      ShadeVector transformed;
-      MatrixMult(transformed, vertices[index], transform);
-      vertices[index] = transformed;
+      const ShadeVector vertex = vertices[index];
+      MatrixMult(vertices[index], vertex, transform);
     }
 
     int textureVertexCount = 0;
@@ -300,8 +299,8 @@ bool C3dModelResV1::Load(const char* name) {
       for (int index = 0; index < textureVertexCount; ++index) {
         float uv[2];
         file.Read(uv, sizeof(uv));
-        textureVertices[index].shaded = 0xFFFFFFFFu;
         textureVertices[index].u = uv[0];
+        textureVertices[index].shaded = 0xFFFFFFFFu;
         textureVertices[index].v = uv[1];
       }
     } else {
