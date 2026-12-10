@@ -1456,14 +1456,13 @@ void CSession::LoadOptionInfo() {
   g_renderSystemReset = this->GetOptionInteger("RenderSystemReset", 1);
 
   if (resetPolicy != g_renderSystemReset) {
-    g_renderSystemReset = resetPolicy;
     g_configuredRenderBackend = defaultBackend;
+    g_renderSystemReset = resetPolicy;
   } else {
     g_configuredRenderBackend = this->GetOptionInteger("RENDERSYSTEM", defaultBackend);
   }
 
-  const GUID deviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
-  g_configuredDeviceGuid = deviceGuid;
+  g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
   strncpy_s(g_configuredDeviceName, sizeof(g_configuredDeviceName), this->GetOptionString("DX9DEVICENAME", "").c_str(), _TRUNCATE);
 
   g_configuredFullscreen = this->GetOptionInteger("ISFULLSCREENMODE", 0);
@@ -1478,8 +1477,8 @@ void CSession::LoadOptionInfo() {
   }
 
   g_viewportWidth = g_configuredScreenWidth;
-  g_configuredBitsPerPixel = this->GetOptionInteger("BITPERPIXEL", 16);
   g_viewportHeight = g_configuredScreenHeight;
+  g_configuredBitsPerPixel = this->GetOptionInteger("BITPERPIXEL", 16);
 
   OSVERSIONINFOA version = {};
   version.dwOSVersionInfoSize = sizeof(version);
