@@ -7,7 +7,6 @@
 using PacketLengthNodeAllocator = std::allocator<std::_Tree_node<std::pair<const int, PacketLengthValue>, void*>>;
 
 template __forceinline std::map<int, PacketLengthValue>::~map() noexcept;
-template __forceinline std::_Tree<std::_Tmap_traits<int, PacketLengthValue, std::less<int>, std::allocator<std::pair<const int, PacketLengthValue>>, false>>::~_Tree() noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, PacketLengthValue>>>::_Erase_head<PacketLengthNodeAllocator>(PacketLengthNodeAllocator&) noexcept;
 template <>
 template <>
@@ -116,4 +115,12 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,PacketLe
     _Erase_tree(_Al, _Rootnode->_Right);
     std::allocator<std::_Tree_node<std::pair<int const ,PacketLengthValue>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
+}
+
+template <>
+// OFFSET: 0x00B01F40
+// FUNCTION: fn_18384
+std::_Tree<std::_Tmap_traits<int, PacketLengthValue, std::less<int>, std::allocator<std::pair<const int, PacketLengthValue>>, false>>::~_Tree() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Erase_head(_Getal());
 }

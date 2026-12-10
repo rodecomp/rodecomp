@@ -248,8 +248,6 @@ PacketLengths::PacketLengths() {
   this->Initialize();
 }
 
-// OFFSET: 0x00B01F40
-// FUNCTION: fn_18384
 PacketLengths::~PacketLengths() = default;
 
 // OFFSET: 0x00B02100
