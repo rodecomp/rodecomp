@@ -36,6 +36,10 @@ Consequences:
   original's length measured BELOW baseline (fn_10247).
 - Reaching exact size on > 2 KB functions is not a lever by itself (K320: of 23 candidates
   within 16 B, the deltas were register/spill/disp8-vs-disp32 noise that cancel out).
+- Loop-alignment pads round the accumulated drift to 16, so above 2 KB the score moves in
+  jumps: a correct fix can lower it and a neutral change can double it (fn_45487 has 54 pads;
+  0.33 -> 0.69 from one exit flip). Until the size matches, judge by an aligned instruction
+  diff and work from the FIRST divergence down; optimise the score last.
 - Best targets: functions <= 2048 B (fair LCS score) and functions already >= 0.95.
 - **A missing/unnamed symbol is FREE**: an unnamed relocation counts as matched (compare.js
   :510,540). Renames give 0 score; they only turn byte-identical `match_unresolved` into
@@ -73,6 +77,8 @@ Consequences:
    condition aliases as different). Capstone alternatives: `_work/u23diff.py`, `sbbdiff.py`,
    `_work/rnd08/adiff.py`. Cross-check Ghidra disassembly with capstone; Ghidra can drop
    instructions.
+   `td disasm` itself drops instructions in giant functions (fn_45487: three holes, 1,539 B,
+   most of MM_DROP missing): use `dumpbin /disasm:bytes` on the exe as the reference there.
 7. Read the listing `td check` writes (`<slot>/.td/build-head/out/<Unit_path>_cpp.cod`), not a
    plain `cl` compile: plain `cl` skips the linkage prelude and gives a different register
    shape. Compile shape is `shapes[units["<file>"]]`, a zero-based index.
@@ -130,6 +136,16 @@ Procedure: (1) log why our compiler inlines/rejects the callee; (2) count the ca
 out-of-line callers in the original and their units; (3) move functions between units until the
 log gives the original decision; (4) `td check` every affected unit. Fix the TU and the body
 together before measuring (Inl03: TU right but body wrong still lost).
+- **An in-header body is an extra caller in EVERY TU.** `CBarterMarketItemMgr::PushItem`
+  defined in the header gave the `BarterMarketItem` copy ctor a second caller in each includer,
+  so SendMsg lost the single-caller inline the original performs. Proof it belongs out of
+  line: the original has it as an ordinary member in the owner unit's address range
+  (fn_03741 = `55 8b ec 83 c1 08 5d e9 <push_back>`). Moved to BarterMarketItemMgr.cpp,
+  no other annotated function changed (batch 34166).
+- **Wrong owner class shows in `ecx`.** When every original caller passes `ecx = this` (or
+  `&g_session`) to a "free"/other-class function, it is a member of that class:
+  `AutomaticSkills::Complete` -> `CGameMode::CompleteAutomaticSkill` (fn_21406, exact),
+  `IsNavigationActive` -> `CSession::IsNavigationActive` (fn_23579).
 
 ### 2.4 Steer the per-function budget with source form
 Each form costs a different number of inline steps, with identical codegen. Change the form at
@@ -150,6 +166,14 @@ or before the site where the budget should run out.
   `append(...,4)` (ToolchainResearch). Note matching-levers says `std::string(p, p + n)` calls
   `assign` and `std::string(p, n)` inlines construction: check which the diff shows.
 - Removing invented temporaries before a call moves the budget point (Inl05).
+- **Keep an inlined CRT helper out of line by making an argument non-constant at inline time.**
+  With constant arguments the compares inside `memcpy_s` fold, the savings beat the threshold
+  and it inlines; the threshold also grows with the function size accumulated so far.
+  `memcpy_s(packet + 4, 24, target, std::min<std::size_t>(24, sizeof(target)));` has the same
+  value but stays a call, as in the original (fn_45487 whisper case: -52 B and the tail merge
+  after it restored; the inlined/called sets then matched: 32 `c_str`, 4 `_freea`, 7 `memcpy_s`).
+  Read the per-site threshold, savings and accumulated size with
+  `/d2inlinelogfull:<caller> "/d2inlinelogdetails:<callee>"`.
 - Limit: K169 closed string-temporary FORM sweeps (named local, const&, static_cast, .assign,
   inline expression): whether a string dtor/assign is out of line comes from the budget; only
   use these forms on a diff-proven site.
@@ -330,6 +354,15 @@ dtor noinline/extern lines unless the original inlines it nowhere in the unit.
 - **Pass a call result straight into the argument list** (6h): `ActorNameColor(actor->
   GetEffectiveJob(-1), aid)` when the original calls it after pushing later args (fn_46324 96.1
   -> EXACT). Inverse: use a local if the call precedes all pushes.
+- **Named local when the original materialises a value before the pushes** or doesn't
+  reassociate: `const std::size_t packetSize = length + 4; char* packet =
+  static_cast<char*>(_malloca(packetSize));` gives the original's `lea eax,[len+4]; lea
+  ecx,[eax+8]`; without the local MSVC folds to `lea ecx,[len+12]` (fn_45487, two sites).
+- **Local copy of a parameter instead of reassigning it** when the original keeps the value in
+  a stack slot, not a callee-saved register: `int skillLevel = argument3;` (fn_45487
+  MM_USE_SKILL, batch 34212). Reverse: the original stores a full 32-bit result straight into
+  the parameter's incoming home -> the source reused the parameter (`argument2 = 4 + count *
+  4;`, REQ_SELL block became instruction-identical).
 - **Evaluate `rand()` inside the call argument** in the original's order (0.79 -> 0.99).
 - `timeGetTime()` straight into the call: BuildLegacyActorEntryPacket 95.6 -> 98.1, but per
   function only.
@@ -387,6 +420,33 @@ dtor noinline/extern lines unless the original inlines it nowhere in the unit.
 - **Tail-merge GROUPS, not placement** (K100): fix which cases share a tail; where the shared block
   sits is the compiler's. Reverse (K91): give a case its own call block where the original has one
   (OnProcess 34.4 -> 34.8).
+- **`break;` vs `return 0;` out of a big switch is NOT the same to MSVC**, even when the switch
+  is followed directly by `return 0;`. The two give different edges into the shared return
+  block, which decides the cross-jump groups, which block hosts the shared return, and spill
+  placement. fn_45487 (52,956 B, ~430 exits): all exits as `break` restored the original's
+  `LookupMessage`/`SendNotice` call counts (49/48), batch 34166; flipping three of them back to
+  `return 0;` took 0.3323 -> 0.7679 (batch 34212; one flip alone 0.33 -> 0.69). Method: scan
+  exits one at a time, then pairs, score each; only flip exits at main-switch level (not inside
+  a nested loop/switch, no live destructibles: section 13). Re-run old candidates on every new
+  best. This is a score-judged neutral choice, not evidence of what the source had.
+- **One shared error block reached from N conditions = N identical source blocks**, merged by
+  the compiler; `||` or a flag doesn't reproduce it (fn_45487 MAKE_GUILD, swap-equip merchant
+  checks, USE_PACKAGEITEM, SEND_MAIL, CLOSE_STORE). Same for if/else arms with a common tail:
+  give each arm its own copy so the call isn't the arm's last statement and isn't sunk; the
+  late cross-jump then merges the tails as in the original (TOGGLE_PLAYERGAGE).
+- **Early return enables call sinking.** One call with phi arguments in the original
+  (`cmp / jne / jmp`, then a single `call`) needs a join whose ONLY predecessors are the
+  calls: `if (!enabled) { return 0; } if (a) F(x); else if (b) F(y); else F(z); return 0;`.
+  Wrapped as `if (enabled) {...}`, the false edge is a fourth predecessor and nothing sinks
+  (fn_45487 MM_QUAKE, GameMode.cpp:1807).
+- **Packet header `{id, len}` built in one go**: the original builds the 4-byte header in a
+  stack temp and copies one dword. `const std::uint16_t header[2] = {ID, static_cast<
+  std::uint16_t>(length)}; std::memcpy(packet, header, sizeof(header));` (or the inlined
+  `memcpy_s`); two 16-bit stores into the packet don't give it (fn_45487 BATTLEFIELD,
+  BROADCAST, CLAN, both barter purchases). Related: variable-length packets re-read the length
+  from the packet for `Send` (`movsx [pkt+2]`); packed packet structs sized to the original's
+  frame slots instead of raw byte arrays.
+- `mov byte [eax],0; lea eax,[eax+1]; sub ecx,1; jne` is `SecureZeroMemory`.
 - **`vector3d{}` vs `{0.0f,0.0f,0.0f}` only at sites the original merges**: identical arguments let
   MSVC merge them (CGameActor::SendMsg 18.5 -> 22.5). All sites lost (PlaySkillEffect 63.1 ->
   19.0). If the original stores zero to a stack temp and reloads before xorps/movq,
@@ -505,6 +565,9 @@ register allocation: leave it.
   `unsigned int` map), not the map key (fn_06197 64.8 -> 94.4; fn_23333 75.6 -> 82.4 with an
   `unsigned short` loop index plus an `int` helper param). Wins come from loop counters and
   inlined-helper parameter widths.
+- **Zero-extended value kept wide, used narrow**: `const int x = static_cast<std::uint16_t>(
+  ...)` instead of a `uint16` local when the original keeps the zero-extended value in a
+  register and compares/stores it in 16 bits (fn_45487 MEMBERPOS/POSITIONINFO, USE_SKILL).
 - **Bool-cached flag**: `(flags & 0x40000)` folds into `test [mem],imm`; the original's `and
   eax,0x40000` likely comes from a bitfield/typed member (header change).
 - **Struct refs vs float pointers** (section 9).
@@ -766,6 +829,10 @@ constants (crc32 0xedb88320, MD5 T, SHA1 K). Exception: Lua lcode.c scores lower
 | Broad permuter sweeps over score bands | thousands of checks for +0.0001 |
 | Logic audits as a score lever | coverage complete (K19) |
 | One-off recipes as sweeps (6g-6r, loop zeroing, accumulation order, LookupMessage hoist) | 0-1 further cases each |
+| `/d2ReducedOptimizeHugeFunctions`, `/d2ReducedOptimizeThreshold:N` | no change at sane values; giant functions weren't built in that mode (fn_45487, reported) |
+| Keeping a duplicate tail the original keeps (fn_45487 ITEMTHROW `CANCEL_DRAG` copy, +21 B) | merge is the late machine-level cross-jump (`/d2ssa-cfg-merge-/-sink-/-clean-` keep the copy); no source spelling found |
+| Near `ja` where a short one fits (fn_45487 O+0xa76b); constant propagated where the original reloads a parameter | internal block order / compiler; not steerable |
+| Compensating rewrites that fix the size by adding a different error (fn_45487 `recordChat` loop, 0.53) | don't use |
 
 ---
 
@@ -828,6 +895,7 @@ stale.
 | fn_12623 UpdateRoute | the original calls `_Traits_equal` out of line for the first name check: linkage-lever candidate if every site in the unit calls it | PATTERNS |
 | Scorer-blocked faithful fixes | re-test if the scorer ever drops position-only scoring or masks stack displacements: fn_11624 `colored` ctor, fn_09727 `IsSpecialLayer` noinline, fn_11306 `label` assign, `noexcept` ModelFace effects on fn_07950/08021/08022, fn_13420 `~ITEM_INFO` noinline alignment, Inl03b fn_17500 (patches/Inl03b_attempt.patch), patches/ModelNode_merge_rendering.patch | PATTERNS SCORE METRIC, NOEXCEPT |
 | Maintainer-only items | x87 helper for mixed x87/SSE2 functions fn_02033/02034 (rule change); Lua lcode.c (MAINTAINER_ACTIONS); volatile/`_Traits_find`/union cleanups flagged in MAINTAINER_ACTIONS #14 (fn_22154, fn_16962, fn_47691) | PATTERNS, WHAT_WORKS |
+| fn_45487 CGameMode::SendMsg 76.8%, 52,952 vs 52,956 B | `GameMode.cpp.h:139` (`template __declspec(noinline) ... std::allocator<BarterChunk16>::allocate`) exists for fn_03752, but the original SendMsg INLINES that allocate (O+0x17f2 `cmp ecx,0xfffffff; ja`). Reported cost ~19 B plus a ~6 KB region (O+0x18f1..0x2fd8) out of line-up; needs fn_03752 scored only in its owner unit (BarterMarketItemMgr.cpp) and the `library` flag cleared on fn_03741 (maintainer, GitHub issue #9). Other leads: own `return` copy at O+0x6eed..0x7ad6, MM_USEITEM notice hosting (O+0x365b..0x3dc0), ITEMTHROW tail copy. Single and pair exit-flip scans find nothing better | report 2026-12-09, batches 34166/34212 |
 
 ---
 
