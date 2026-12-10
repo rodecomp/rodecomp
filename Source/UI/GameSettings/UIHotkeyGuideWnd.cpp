@@ -194,8 +194,8 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   this->m_labels[221] = HotkeyGuideLabel("]", HotkeyGuideKey(508, 132, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[222] = HotkeyGuideLabel("'", HotkeyGuideKey(489, 171, 6, 36, 0, 36), HotkeyGuideKey());
 
-  int messages[18] = {105, 104, 283, 106, 103, 3134, 1317, 2859, 2353, 265, 3135, 2350, 3136, 2646, 3225, 3137, 574, 3138};
   int hotkeys[18] = {47, 1, 2, 9, 5, 10, 3, 8, 42, -1, 46, 38, 51, 49, 6, 37, 17, 12};
+  int messages[18] = {105, 104, 283, 106, 103, 3134, 1317, 2859, 2353, 265, 3135, 2350, 3136, 2646, 3225, 3137, 574, 3138};
   for (int i = 0; i < 18; ++i) {
     HotkeyInfo hotkey = g_session.GetHotkeyInfo(1, hotkeys[i]);
     const int message = messages[i];
