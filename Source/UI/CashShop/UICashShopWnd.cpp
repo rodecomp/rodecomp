@@ -1058,8 +1058,8 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       packet->count = static_cast<std::uint16_t>(count);
       packet->kafraPoints = points;
       for (int index = 0; index < count; ++index) {
-        const ITEM_INFO& item = cartItems[index];
-        packet->items[index] = CashItemPurchase{atoi(item.itemId.c_str()), item.quantity, item.bindOnEquip};
+        const int quantity = cartItems[index].quantity;
+        packet->items[index] = CashItemPurchase{atoi(cartItems[index].itemId.c_str()), quantity, cartItems[index].bindOnEquip};
       }
 
       GetRagConnection().Send(static_cast<short>(length), buffer);
