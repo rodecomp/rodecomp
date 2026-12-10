@@ -215,137 +215,6 @@ bool CSession::HasJobShieldSprite(int job, int shield) const {
   }
 
   switch (job) {
-  case JT_SWORDMAN:
-  case JT_KNIGHT:
-  case JT_CRUSADER:
-  case JT_SWORDMAN_H:
-  case JT_KNIGHT_H:
-  case JT_CRUSADER_H:
-  case JT_SWORDMAN_B:
-  case JT_KNIGHT_B:
-  case JT_CRUSADER_B:
-  case JT_RUNE_KNIGHT:
-  case JT_RUNE_KNIGHT_H:
-  case JT_ROYAL_GUARD:
-  case JT_ROYAL_GUARD_H:
-  case JT_RUNE_KNIGHT_B:
-  case JT_ROYAL_GUARD_B:
-  case JT_DRAGON_KNIGHT:
-  case JT_IMPERIAL_GUARD:
-  case JT_DRAGON_KNIGHT_CHICKEN:
-  case JT_IMPERIAL_GUARD_CHICKEN:
-    switch (shield) {
-    case SHIELD_GUARD:
-    case SHIELD_BUCKLER:
-    case SHIELD_SHIELD:
-    case SHIELD_MIRRORSHIELD:
-      return true;
-    }
-    return false;
-  case JT_ACOLYTE:
-  case JT_MERCHANT:
-  case JT_THIEF:
-  case JT_PRIEST:
-  case JT_BLACKSMITH:
-  case JT_ASSASSIN:
-  case JT_ROGUE:
-  case JT_ALCHEMIST:
-  case JT_ACOLYTE_H:
-  case JT_MERCHANT_H:
-  case JT_THIEF_H:
-  case JT_PRIEST_H:
-  case JT_BLACKSMITH_H:
-  case JT_ASSASSIN_H:
-  case JT_ROGUE_H:
-  case JT_ALCHEMIST_H:
-  case JT_ACOLYTE_B:
-  case JT_MERCHANT_B:
-  case JT_THIEF_B:
-  case JT_PRIEST_B:
-  case JT_BLACKSMITH_B:
-  case JT_ASSASSIN_B:
-  case JT_ROGUE_B:
-  case JT_ALCHEMIST_B:
-  case JT_ARCHBISHOP:
-  case JT_MECHANIC:
-  case JT_GUILLOTINE_CROSS:
-  case JT_ARCHBISHOP_H:
-  case JT_MECHANIC_H:
-  case JT_GUILLOTINE_CROSS_H:
-  case JT_GENETIC:
-  case JT_SHADOW_CHASER:
-  case JT_GENETIC_H:
-  case JT_SHADOW_CHASER_H:
-  case JT_ARCHBISHOP_B:
-  case JT_MECHANIC_B:
-  case JT_GUILLOTINE_CROSS_B:
-  case JT_GENETIC_B:
-  case JT_SHADOW_CHASER_B:
-  case JT_MEISTER:
-  case JT_SHADOW_CROSS:
-  case JT_CARDINAL:
-  case JT_BIOLO:
-  case JT_ABYSS_CHASER:
-    switch (shield) {
-    case SHIELD_GUARD:
-    case SHIELD_BUCKLER:
-      return true;
-    }
-    return false;
-  case JT_NOVICE:
-  case JT_MAGICIAN:
-  case JT_ARCHER:
-  case JT_WIZARD:
-  case JT_HUNTER:
-  case JT_SAGE:
-  case JT_BARD:
-  case JT_DANCER:
-  case JT_SUPERNOVICE:
-  case JT_NOVICE_H:
-  case JT_MAGICIAN_H:
-  case JT_ARCHER_H:
-  case JT_WIZARD_H:
-  case JT_HUNTER_H:
-  case JT_SAGE_H:
-  case JT_BARD_H:
-  case JT_DANCER_H:
-  case JT_NOVICE_B:
-  case JT_MAGICIAN_B:
-  case JT_ARCHER_B:
-  case JT_WIZARD_B:
-  case JT_HUNTER_B:
-  case JT_SAGE_B:
-  case JT_BARD_B:
-  case JT_DANCER_B:
-  case JT_SUPERNOVICE_B:
-  case JT_WARLOCK:
-  case JT_RANGER:
-  case JT_WARLOCK_H:
-  case JT_RANGER_H:
-  case JT_SORCERER:
-  case JT_MINSTREL:
-  case JT_WANDERER:
-  case JT_SORCERER_H:
-  case JT_MINSTREL_H:
-  case JT_WANDERER_H:
-  case JT_WARLOCK_B:
-  case JT_RANGER_B:
-  case JT_SORCERER_B:
-  case JT_MINSTREL_B:
-  case JT_WANDERER_B:
-  case JT_SUPERNOVICE2:
-  case JT_SUPERNOVICE2_B:
-  case JT_ARCH_MAGE:
-  case JT_WINDHAWK:
-  case JT_ELEMENTAL_MASTER:
-  case JT_TROUBADOUR:
-  case JT_TROUVERE:
-  case JT_HYPER_NOVICE:
-    switch (shield) {
-    case SHIELD_GUARD:
-      return true;
-    }
-    return false;
   case JT_TAEKWON:
   case JT_STAR:
   case JT_STAR2:
@@ -374,6 +243,159 @@ bool CSession::HasJobShieldSprite(int job, int shield) const {
   case JT_SKY_EMPEROR:
   case JT_SOUL_ASCETIC:
   case JT_SKY_EMPEROR2:
+    return false;
+  case JT_NOVICE:
+  case JT_SUPERNOVICE:
+  case JT_NOVICE_H:
+  case JT_NOVICE_B:
+  case JT_SUPERNOVICE_B:
+  case JT_SUPERNOVICE2:
+  case JT_SUPERNOVICE2_B:
+  case JT_HYPER_NOVICE:
+    switch (shield) {
+    case SHIELD_GUARD:
+      return true;
+    }
+    return false;
+  case JT_SWORDMAN:
+  case JT_KNIGHT:
+  case JT_CRUSADER:
+  case JT_SWORDMAN_H:
+  case JT_KNIGHT_H:
+  case JT_CRUSADER_H:
+  case JT_SWORDMAN_B:
+  case JT_KNIGHT_B:
+  case JT_CRUSADER_B:
+  case JT_RUNE_KNIGHT:
+  case JT_RUNE_KNIGHT_H:
+  case JT_ROYAL_GUARD:
+  case JT_ROYAL_GUARD_H:
+  case JT_RUNE_KNIGHT_B:
+  case JT_ROYAL_GUARD_B:
+  case JT_DRAGON_KNIGHT:
+  case JT_IMPERIAL_GUARD:
+  case JT_DRAGON_KNIGHT_CHICKEN:
+  case JT_IMPERIAL_GUARD_CHICKEN:
+    switch (shield) {
+    case SHIELD_GUARD:
+    case SHIELD_BUCKLER:
+    case SHIELD_SHIELD:
+    case SHIELD_MIRRORSHIELD:
+      return true;
+    }
+    return false;
+  case JT_MAGICIAN:
+  case JT_WIZARD:
+  case JT_SAGE:
+  case JT_MAGICIAN_H:
+  case JT_WIZARD_H:
+  case JT_SAGE_H:
+  case JT_MAGICIAN_B:
+  case JT_WIZARD_B:
+  case JT_SAGE_B:
+  case JT_WARLOCK:
+  case JT_WARLOCK_H:
+  case JT_SORCERER:
+  case JT_SORCERER_H:
+  case JT_WARLOCK_B:
+  case JT_SORCERER_B:
+  case JT_ARCH_MAGE:
+  case JT_ELEMENTAL_MASTER:
+    switch (shield) {
+    case SHIELD_GUARD:
+      return true;
+    }
+    return false;
+  case JT_ARCHER:
+  case JT_HUNTER:
+  case JT_BARD:
+  case JT_DANCER:
+  case JT_ARCHER_H:
+  case JT_HUNTER_H:
+  case JT_BARD_H:
+  case JT_DANCER_H:
+  case JT_ARCHER_B:
+  case JT_HUNTER_B:
+  case JT_BARD_B:
+  case JT_DANCER_B:
+  case JT_RANGER:
+  case JT_RANGER_H:
+  case JT_MINSTREL:
+  case JT_WANDERER:
+  case JT_MINSTREL_H:
+  case JT_WANDERER_H:
+  case JT_RANGER_B:
+  case JT_MINSTREL_B:
+  case JT_WANDERER_B:
+  case JT_WINDHAWK:
+  case JT_TROUBADOUR:
+  case JT_TROUVERE:
+    switch (shield) {
+    case SHIELD_GUARD:
+      return true;
+    }
+    return false;
+  case JT_ACOLYTE:
+  case JT_PRIEST:
+  case JT_ACOLYTE_H:
+  case JT_PRIEST_H:
+  case JT_ACOLYTE_B:
+  case JT_PRIEST_B:
+  case JT_ARCHBISHOP:
+  case JT_ARCHBISHOP_H:
+  case JT_ARCHBISHOP_B:
+  case JT_CARDINAL:
+    switch (shield) {
+    case SHIELD_GUARD:
+    case SHIELD_BUCKLER:
+      return true;
+    }
+    return false;
+  case JT_MERCHANT:
+  case JT_BLACKSMITH:
+  case JT_ALCHEMIST:
+  case JT_MERCHANT_H:
+  case JT_BLACKSMITH_H:
+  case JT_ALCHEMIST_H:
+  case JT_MERCHANT_B:
+  case JT_BLACKSMITH_B:
+  case JT_ALCHEMIST_B:
+  case JT_MECHANIC:
+  case JT_MECHANIC_H:
+  case JT_GENETIC:
+  case JT_GENETIC_H:
+  case JT_MECHANIC_B:
+  case JT_GENETIC_B:
+  case JT_MEISTER:
+  case JT_BIOLO:
+    switch (shield) {
+    case SHIELD_GUARD:
+    case SHIELD_BUCKLER:
+      return true;
+    }
+    return false;
+  case JT_THIEF:
+  case JT_ASSASSIN:
+  case JT_ROGUE:
+  case JT_THIEF_H:
+  case JT_ASSASSIN_H:
+  case JT_ROGUE_H:
+  case JT_THIEF_B:
+  case JT_ASSASSIN_B:
+  case JT_ROGUE_B:
+  case JT_GUILLOTINE_CROSS:
+  case JT_GUILLOTINE_CROSS_H:
+  case JT_SHADOW_CHASER:
+  case JT_SHADOW_CHASER_H:
+  case JT_GUILLOTINE_CROSS_B:
+  case JT_SHADOW_CHASER_B:
+  case JT_SHADOW_CROSS:
+  case JT_ABYSS_CHASER:
+    switch (shield) {
+    case SHIELD_GUARD:
+    case SHIELD_BUCKLER:
+      return true;
+    }
     return false;
   case JT_DO_SUMMONER:
   case JT_DO_SUMMONER_B:
