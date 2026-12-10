@@ -8328,10 +8328,10 @@ void CRagEffect::SpriteRing(char kind) {
   this->scene.lastPrim->SetSpriteName(sprite);
   this->scene.lastPrim->SetActionName(action);
   const float radius = g_fireflyModeFive;
-  for (int i = 0; i < 4; ++i) {
+  for (std::int16_t i = 0; i < 4; ++i) {
     this->scene.lastPrim->state.slots[i].life = 1;
     this->scene.lastPrim->state.slots[i].rotStart =
-      static_cast<std::int16_t>(static_cast<std::int16_t>(static_cast<std::int16_t>(this->state.stateCnt) * 4 + i) * 45);
+      static_cast<std::int16_t>((this->state.stateCnt * 4u + i) * 45u);
     this->scene.lastPrim->state.slots[i].height[0] = 0.3f;
     this->scene.lastPrim->state.slots[i].vecBNow.x = 0.0f;
     this->scene.lastPrim->state.slots[i].vecBNow.y = -5.0f;
