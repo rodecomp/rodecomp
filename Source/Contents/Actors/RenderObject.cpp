@@ -1867,6 +1867,8 @@ void CRenderObject::RenderBlur(
   topRhw += 0.1f;
 
   SpriteQuad quad;
+  float top;
+  float bottom;
   for (int direction = 1; direction <= 4; ++direction) {
     const float distance = static_cast<float>(this->render.effectPhase) * scale;
     CGameMode* mode = g_modeMgr.GetGameMode();
@@ -1877,31 +1879,33 @@ void CRenderObject::RenderBlur(
     }
 
     if (direction == 1) {
-      quad.top = static_cast<float>(box->top);
+      top = static_cast<float>(box->top);
       quad.left = static_cast<float>(box->left) + offset + spread;
-      quad.bottom = static_cast<float>(box->bottom);
+      bottom = static_cast<float>(box->bottom);
       quad.right = static_cast<float>(box->right) + offset + spread;
     } else if (direction == 2) {
-      quad.top = static_cast<float>(box->top);
+      top = static_cast<float>(box->top);
       quad.left = static_cast<float>(box->left) + offset - spread;
-      quad.bottom = static_cast<float>(box->bottom);
+      bottom = static_cast<float>(box->bottom);
       quad.right = static_cast<float>(box->right) + offset - spread;
     } else if (direction == 3) {
-      quad.bottom = static_cast<float>(box->bottom) + spread;
-      quad.top = static_cast<float>(box->top) + spread;
+      bottom = static_cast<float>(box->bottom) + spread;
+      top = static_cast<float>(box->top) + spread;
       quad.left = static_cast<float>(box->left) + offset;
       quad.right = static_cast<float>(box->right) + offset;
     } else if (direction == 4) {
-      quad.bottom = static_cast<float>(box->bottom) - spread;
-      quad.top = static_cast<float>(box->top) - spread;
+      bottom = static_cast<float>(box->bottom) - spread;
+      top = static_cast<float>(box->top) - spread;
       quad.left = static_cast<float>(box->left) + offset;
       quad.right = static_cast<float>(box->right) + offset;
     }
 
     quad.image = image;
     quad.color = (alpha << 24) + 0xFFFFFF;
-    quad.top -= static_cast<float>(shift);
-    quad.bottom -= static_cast<float>(shift);
+    top -= static_cast<float>(shift);
+    bottom -= static_cast<float>(shift);
+    quad.top = top;
+    quad.bottom = bottom;
     quad.bottomRhw = bottomRhw;
     quad.topRhw = topRhw;
     quad.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
