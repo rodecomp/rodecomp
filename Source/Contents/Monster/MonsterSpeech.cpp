@@ -80,28 +80,30 @@ void CSession::FormatMonsterSpeech(char* text, char* output, std::uint32_t aid, 
   char* cursor = output;
   int offset = 0;
   int length = 0;
-  while (feminine) {
-    bool replaced = false;
-    for (int index = 0; index < monsterSpeechReplacementCount; ++index) {
-      char* found = std::strstr(cursor, monsterSpeechReplacements[index]);
+  while (feminine && monsterSpeechReplacementCount != 0) {
+    int index = 0;
+    char* found;
+    do {
+      found = std::strstr(cursor, monsterSpeechReplacements[index]);
       if (found) {
-        cursor = found;
-        const char* replacement = monsterSpeechReplacements[monsterSpeechReplacementCount + index];
-        length = static_cast<int>(std::strlen(replacement));
-        std::strcpy(cursor, replacement);
-        offset = static_cast<int>(cursor - output);
-        source += offset + length;
-        std::strcat(cursor, source);
-        source -= offset + length;
-        cursor += length;
-        replaced = true;
         break;
       }
+      ++index;
       cursor = output + (offset + length);
-    }
-    if (!replaced) {
+    } while (index < monsterSpeechReplacementCount);
+    if (!found) {
       break;
     }
+
+    cursor = found;
+    const char* replacement = monsterSpeechReplacements[monsterSpeechReplacementCount + index];
+    length = static_cast<int>(std::strlen(replacement));
+    std::strcpy(cursor, replacement);
+    offset = static_cast<int>(cursor - output);
+    source += offset + length;
+    std::strcat(cursor, source);
+    source -= offset + length;
+    cursor += length;
   }
 
   const std::string name = g_modeMgr.GetGameMode()->ActorName(aid);
