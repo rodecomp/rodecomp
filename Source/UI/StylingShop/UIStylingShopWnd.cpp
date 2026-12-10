@@ -1830,12 +1830,13 @@ void UIShowInfoWnd::DrawPayments() {
   }
 
   bool favoriteVisible = false;
-  auto it = shop->m_tabs.begin();
-  for (; it != shop->m_tabs.end(); ++it) {
+  const auto first = shop->m_tabs.begin();
+  const auto end = shop->m_tabs.end();
+  for (auto it = first; it != end; ++it) {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
       favoriteVisible = it->second->geometry.visible != 0;
       if (favoriteVisible) {
-        for (auto tab = it; tab != shop->m_tabs.end(); ++tab) {
+        for (auto tab = first; tab != shop->m_tabs.end(); ++tab) {
           if (tab->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
             UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(tab->second);
             bool buyable;
