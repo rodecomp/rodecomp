@@ -4996,15 +4996,16 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   switch (job) {
   case JT_GUNSLINGER:
   case JT_GUNSLINGER_B:
-    effect = actor->LaunchEffect(EF_CHOOKGI3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    effect = actor->LaunchEffect(EF_CHOOKGI3, ZeroVector3d(), 0.0f);
     break;
   case JT_MONK_B:
-    effect = actor->LaunchEffect(EF_CHOOKGI2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    effect = actor->LaunchEffect(EF_CHOOKGI2, ZeroVector3d(), 0.0f);
     break;
   case JT_REBELLION:
   case JT_REBELLION_B:
   case JT_NIGHT_WATCH: {
-    CEffect* coins = g_effectMgr->Spawn(actor->render.accountId, EF_RL_B_TRAP, actor->placement.position, 0, -1, 0, 0);
+    EffectLists* effects = g_effectMgr;
+    CEffect* coins = effects->Spawn(actor->render.accountId, EF_RL_B_TRAP, actor->placement.position, 0, -1, 0, 0);
     if (!coins) {
       return;
     }
@@ -5015,8 +5016,9 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_DRAGON_KNIGHT:
   case JT_DRAGON_KNIGHT_RIDING:
   case JT_DRAGON_KNIGHT_CHICKEN: {
+    EffectLists* effects = g_effectMgr;
     CServantWeaponNewEffect* weapons =
-      static_cast<CServantWeaponNewEffect*>(g_effectMgr->Spawn(actor->render.accountId, EF_DK_SERVANTWEAPON, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0));
+      static_cast<CServantWeaponNewEffect*>(effects->Spawn(actor->render.accountId, EF_DK_SERVANTWEAPON, ZeroVector3d(), 0, -1, 0, 0));
     if (!weapons) {
       return;
     }
@@ -5036,11 +5038,12 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     return;
   }
   case JT_ABYSS_CHASER: {
+    const std::int16_t level = count;
     CEffect* abyss = g_effectMgr->Find(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT);
     if (!abyss) {
-      abyss = g_effectMgr->Spawn(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      EffectLists* effects = g_effectMgr;
+      abyss = effects->Spawn(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT, ZeroVector3d(), 0, -1, 0, 0);
     }
-    const std::int16_t level = count;
     if (abyss) {
       static_cast<CFromTheAbyssEffect*>(abyss)->SetLevel(level);
     }
@@ -5051,7 +5054,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     return;
   }
   default:
-    effect = actor->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    effect = actor->LaunchEffect(EF_CHOOKGI, ZeroVector3d(), 0.0f);
     break;
   }
 
