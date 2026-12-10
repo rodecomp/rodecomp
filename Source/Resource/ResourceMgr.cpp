@@ -34,6 +34,18 @@ unsigned char g_lowercaseTable[256] = {
   0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0xF6, 0xF7, 0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE, 0xFF,
 };
 
+namespace {
+  // INLINED
+  char* ToLower(char* text) {
+    unsigned char* temp = reinterpret_cast<unsigned char*>(text);
+    while (*temp) {
+      *temp = g_lowercaseTable[*temp];
+      ++temp;
+    }
+    return text;
+  }
+}
+
 // OFFSET: 0x00AEDA40
 // FUNCTION: fn_46491
 ResourceMgr::ResourceMgr() {
@@ -121,10 +133,7 @@ bool ResourceMgr::Exists(const char* name) {
   char normalized[260] = {};
   strncpy_s(normalized, sizeof(normalized), name, _TRUNCATE);
 
-  char* current = normalized;
-  while (char character = *current++) {
-    current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
-  }
+  ToLower(normalized);
 
   const char* dot = ReverseFindChar(normalized, '.');
   const int type = this->FindType(dot ? dot + 1 : nullptr);
