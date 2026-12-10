@@ -700,6 +700,7 @@ public:
   void ShowDropDown(UIWindow* owner, UIWindow* child, int x, int y);
   bool CloseDropDown();
   void RefreshGameSettingOption(int option);
+  void ToggleGameSettingsTab4();
   void RefreshGameSettings();
   void RefreshGameSettingHotkeys();
   UIWindow* EnsureWindow(int id);

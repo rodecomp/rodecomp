@@ -4442,7 +4442,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     break;
   case HK_EXEWND_ONOFF + 100:
     if (this->basicInfoWnd) {
-      ToggleGameSettingsTab4();
+      this->ToggleGameSettingsTab4();
     }
     break;
   case HK_ALLWND_OFF + 100:

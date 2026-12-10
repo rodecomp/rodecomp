@@ -1975,7 +1975,7 @@ void GameSettingsUI::CUIGroupTextureDetailLevel::OnInit() {
 
 // OFFSET: 0x00AA2760
 // FUNCTION: fn_17216
-void ToggleGameSettingsTab4() {
+void UIWindowMgr::ToggleGameSettingsTab4() {
   UIWindow* window = g_windowMgr.LookupWindow(WID_GAMESETTINGSUI);
   if (!window) {
     window = g_windowMgr.EnsureWindow(WID_GAMESETTINGSUI);
