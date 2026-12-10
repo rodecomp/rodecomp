@@ -311,7 +311,7 @@ std::vector<CNavi_Object*>* CNaviInfo::Npcs() {
 }
 
 // INLINED
-static CNavi_Link* FindSameLink(const std::vector<CNavi_Link*>& links, CNavi_Link target) {
+static CNavi_Link* FindSameLink(CNavi_Link target, const std::vector<CNavi_Link*>& links) {
   const auto end = links.end();
   for (auto it = links.begin(); it != end; ++it) {
     CNavi_Link* candidate = *it;
@@ -328,7 +328,7 @@ static CNavi_Link* FindSameLink(const std::vector<CNavi_Link*>& links, CNavi_Lin
 // OFFSET: 0x00B8E010
 // FUNCTION: fn_19465
 CNavi_Link* CNaviInfo::FindMatchingLink(CNavi_Link link) {
-  return FindSameLink(this->links, link);
+  return FindSameLink(link, this->links);
 }
 
 // OFFSET: 0x00B8D6F0
