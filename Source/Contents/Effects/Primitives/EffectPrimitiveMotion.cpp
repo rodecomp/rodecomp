@@ -5180,9 +5180,7 @@ void CEffectPrim::PrimFadingColumns() {
 
     if (++slot.process > 29000) {
       slot.process = 29000;
-    }
-
-    if (slot.process <= 0) {
+    } else if (slot.process <= 0) {
       continue;
     }
 
@@ -5198,9 +5196,7 @@ void CEffectPrim::PrimFadingColumns() {
 
     if (++slot.process > 29000) {
       slot.process = 29000;
-    }
-
-    if (slot.process <= 0) {
+    } else if (slot.process <= 0) {
       continue;
     }
 
