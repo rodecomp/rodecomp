@@ -3280,7 +3280,7 @@ struct SsoLoginPacket {
   /* 0009 */ char name[51];
   /* 003C */ char mac[17];
   /* 004D */ char ip[15];
-  /* 005C */ char token[500];
+  /* 005C */ char token[308];
 };
 
 constexpr std::int16_t kStoveLoginPacketId = 0xC0E;
