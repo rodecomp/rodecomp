@@ -537,31 +537,29 @@ float SquareRoot(float value) {
 // OFFSET: 0x00555ED0
 // FUNCTION: fn_48536
 void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion) {
-  const float x = quaternion.x;
-  const float y = quaternion.y;
-  const float xx = x * x;
-  const float xy = x * y;
-  const float yy = y * y;
-  const float z = quaternion.z;
-  const float xz = x * z;
-  const float zz = z * z;
-  const float yz = y * z;
-  const float w = quaternion.w;
-  const float wx = w * x;
-  const float wz = w * z;
-  const float wy = w * y;
+  const float xx = quaternion.x * quaternion.x;
+  const float yy = quaternion.y * quaternion.y;
+  const float zz = quaternion.z * quaternion.z;
+  const float xy = quaternion.x * quaternion.y;
+  const float xz = quaternion.x * quaternion.z;
+  const float yz = quaternion.y * quaternion.z;
+  const float wx = quaternion.w * quaternion.x;
+  const float wy = quaternion.w * quaternion.y;
+  const float wz = quaternion.w * quaternion.z;
+
+  result.values[0] = 1.0f - 2.0f * (yy + zz);
+  result.values[1] = 2.0f * (xy - wz);
+  result.values[2] = 2.0f * (xz + wy);
+
+  result.values[3] = 2.0f * (xy + wz);
+  result.values[4] = 1.0f - 2.0f * (xx + zz);
+  result.values[5] = 2.0f * (yz - wx);
+
+  result.values[6] = 2.0f * (xz - wy);
+  result.values[7] = 2.0f * (yz + wx);
+  result.values[8] = 1.0f - 2.0f * (xx + yy);
 
   result.values[9] = result.values[10] = result.values[11] = 0.0f;
-  const float projectionDepthNumerator = g_projectionDepthNumerator;
-  result.values[0] = projectionDepthNumerator - 2.0f * (zz + yy);
-  result.values[1] = 2.0f * (xy - wz);
-  result.values[2] = 2.0f * (wy + xz);
-  result.values[3] = 2.0f * (wz + xy);
-  result.values[4] = projectionDepthNumerator - 2.0f * (zz + xx);
-  result.values[5] = 2.0f * (yz - wx);
-  result.values[6] = 2.0f * (xz - wy);
-  result.values[7] = 2.0f * (wx + yz);
-  result.values[8] = projectionDepthNumerator - 2.0f * (yy + xx);
 }
 
 // OFFSET: 0x005560D0
