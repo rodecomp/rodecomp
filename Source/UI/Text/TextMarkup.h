@@ -21,6 +21,8 @@ extern const std::string g_tipBoxTagBegin;
 extern const std::string g_tipBoxTagEnd;
 extern const std::string g_questTagBegin;
 extern const std::string g_questTagEnd;
+extern const std::string g_urlTagBegin;
+extern const std::string g_urlTagEnd;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(TextLink) == 60);

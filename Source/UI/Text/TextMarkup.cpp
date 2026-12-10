@@ -61,10 +61,10 @@ void UIWindow::ExtractTipBoxTextLinks(const std::string& text, std::vector<TextL
 }
 
 // GLOBAL: gl_24591
-static const std::string g_urlTagBegin = "<URL>";
+const std::string g_urlTagBegin = "<URL>";
 
 // GLOBAL: gl_24592
-static const std::string g_urlTagEnd = "</URL>";
+const std::string g_urlTagEnd = "</URL>";
 
 // OFFSET: 0x00A7D6B0
 // FUNCTION: fn_16952
@@ -136,12 +136,6 @@ std::string UIWindow::RemoveTextColors(const char* text) {
   }
 
   return result;
-}
-
-// OFFSET: 0x00A7FEC0
-// FUNCTION: fn_16968
-const std::string UIWindow::DisplayUrlTextTag(const std::string& text) {
-  return DisplayTextTag(text, g_urlTagBegin, g_urlTagEnd);
 }
 
 // OFFSET: 0x00A7EF40

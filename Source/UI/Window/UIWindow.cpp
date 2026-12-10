@@ -1778,6 +1778,12 @@ const std::string UIWindow::DisplayTipBoxTextTag(const std::string& text) {
   return DisplayTextTag(text, g_tipBoxTagBegin, g_tipBoxTagEnd);
 }
 
+// OFFSET: 0x00A7FEC0
+// FUNCTION: fn_16968
+const std::string UIWindow::DisplayUrlTextTag(const std::string& text) {
+  return DisplayTextTag(text, g_urlTagBegin, g_urlTagEnd);
+}
+
 // OFFSET: 0x00A80880
 // FUNCTION: fn_16977
 std::string UIWindow::FitDisplayText(int width, const char* text, int family, int height, unsigned char bold) {
@@ -1800,7 +1806,8 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
     display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
-  display = g_navigationLinkParser->DisplayNavigationLink(display);
+  NavigationLinkParser* parser = g_navigationLinkParser;
+  display = parser->DisplayNavigationLink(display);
   {
     const std::string label = DisplayQuestTextTag(display);
     display = label;
@@ -1812,30 +1819,28 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
   if (width >= extent) {
     return display;
   } else {
+    std::string fitted(display);
     std::wstring remaining(ATL::CA2WEX<128>(display.c_str(), CP_THREAD_ACP));
 
     while (width < extent) {
       if (remaining.size() <= 1) {
-        display = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
+        fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
         break;
       }
 
       if (remaining.size() >= 2) {
-        std::size_t length;
         if ((remaining[remaining.size() - 2] & 0x80) != 0 && (remaining[remaining.size() - 1] & 0x80) != 0) {
-          length = remaining.size() - 2;
+          remaining.resize(remaining.size() - 2);
         } else {
-          length = remaining.size() - 1;
+          remaining.resize(remaining.size() - 1);
         }
-
-        remaining.resize(length);
       }
 
-      display = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
-      extent = this->TextWidth(display.c_str(), 0, family, height, bold, 0);
+      fitted = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
+      extent = this->TextWidth(fitted.c_str(), 0, family, height, bold, 0);
     }
 
-    return display;
+    return fitted;
   }
 }
 
@@ -1855,16 +1860,14 @@ std::string UIWindow::FitVerticalDisplayText(int height, const char* text, int f
     const std::string label = DisplayItemTextTag(display);
     display = label;
   }
-  {
-    const std::string label = RemoveTextLinkInfo(display);
-    display = label;
-  }
+  display = RemoveTextLinkInfo(display);
 
   if (g_windowMgr.chatWnd) {
     display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
-  display = g_navigationLinkParser->DisplayNavigationLink(display);
+  NavigationLinkParser* parser = g_navigationLinkParser;
+  display = parser->DisplayNavigationLink(display);
   {
     const std::string label = DisplayQuestTextTag(display);
     display = label;

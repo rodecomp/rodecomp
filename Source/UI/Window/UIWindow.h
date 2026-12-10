@@ -132,7 +132,7 @@ public:
   const std::string DisplayNavigationTextTag(const std::string& text);
   const std::string DisplayQuestTextTag(const std::string& text);
   const std::string DisplayTipBoxTextTag(const std::string& text);
-  __declspec(noinline) const std::string DisplayUrlTextTag(const std::string& text);
+  const std::string DisplayUrlTextTag(const std::string& text);
   std::string StripColorCodes(const char* text, unsigned bytes);
   void BroadcastMsg3();
   void PropagateMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4);
