@@ -156,7 +156,8 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
       auto found = this->m_subTypes.find(key);
       if (found != this->m_subTypes.end()) {
         const std::vector<SeekPartyMapEntry> entries = found->second;
-        for (const SeekPartyMapEntry entry : entries) {
+        for (auto it = entries.begin(), end = entries.end(); it != end; ++it) {
+          SeekPartyMapEntry entry = *it;
           this->m_subTypeCombo->AddOption(entry.name.c_str(), entry.color);
         }
       }
