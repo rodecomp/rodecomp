@@ -244,8 +244,8 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           SetPoint(tile.vertices[3].position, static_cast<float>(column - this->width / 2 + 1) * this->cellSize, below.heights[1], static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
           SetTileCoordinates(tile, tileRecord, this->lightmapSet);
 
+          SetPoint(cellNormals.side2.values, 0.0f, 0.0f, below.heights[0] > record.heights[2] ? -1.0f : 1.0f);
           cell.side2 = &tile;
-          SetPoint(cellNormals.side2.values, 0.0f, 0.0f, below.heights[0] <= record.heights[2] ? 1.0f : -1.0f);
         }
       }
 
@@ -265,7 +265,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           SetTileCoordinates(tile, tileRecord, this->lightmapSet);
 
           cell.frame = 0xFFFFFFFFu;
-          SetPoint(cellNormals.side1.values, right.heights[0] <= record.heights[2] ? 1.0f : -1.0f, 0.0f, 0.0f);
+          SetPoint(cellNormals.side1.values, right.heights[0] > record.heights[2] ? -1.0f : 1.0f, 0.0f, 0.0f);
           cell.side1 = &tile;
         }
       }
