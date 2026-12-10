@@ -2167,7 +2167,7 @@ bool DecryptXorAesBody080(
   if (input.size() < GPakEx::Obfuscated<0x0BE08B9C, 0x5D55404C, std::size_t>(0xC00)) {
     const std::size_t length = input.size() - input.size() % 16;
     const std::span<std::uint8_t> block = output.subspan(0, length);
-    if (aes.Decrypt(block, block, 0) != length) {
+    if (length != aes.Decrypt(block, block, 0)) {
       return false;
     }
   } else {
