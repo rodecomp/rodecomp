@@ -555,12 +555,12 @@ void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion) {
   const float projectionDepthNumerator = g_projectionDepthNumerator;
   result.values[0] = projectionDepthNumerator - 2.0f * (zz + yy);
   result.values[1] = 2.0f * (xy - wz);
-  result.values[3] = 2.0f * (wz + xy);
   result.values[2] = 2.0f * (wy + xz);
+  result.values[3] = 2.0f * (wz + xy);
   result.values[4] = projectionDepthNumerator - 2.0f * (zz + xx);
   result.values[5] = 2.0f * (yz - wx);
-  result.values[7] = 2.0f * (wx + yz);
   result.values[6] = 2.0f * (xz - wy);
+  result.values[7] = 2.0f * (wx + yz);
   result.values[8] = projectionDepthNumerator - 2.0f * (yy + xx);
 }
 
