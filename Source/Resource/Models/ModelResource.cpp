@@ -767,14 +767,14 @@ bool GrannyAnimationLibrary::Load(const char* name, int job, int action) {
 
 // OFFSET: 0x007596D0
 // FUNCTION: fn_45854
-granny_animation* GrannyAnimationLibrary::GetAnimation(unsigned job, unsigned action) {
+granny_animation* GrannyAnimationLibrary::GetAnimation(int job, int action) {
   granny_animation* const& animation = this->animations[job][action];
   if (animation) {
     return animation;
   }
 
   g_modelPath[0] = '\0';
-  if (job > JT_WIZARD || action > 4) {
+  if (job < 0 || job > JT_WIZARD || action < 0 || action > 4) {
     return nullptr;
   }
   if (action == 0) {
@@ -794,22 +794,19 @@ granny_animation* GrannyAnimationLibrary::GetAnimation(unsigned job, unsigned ac
 // OFFSET: 0x00757270
 // FUNCTION: fn_08004
 granny_control* C3dGrannyModelRes::PlayAnimation(unsigned action, granny_model_instance* instance, granny_control* control, int loopCount) {
-  if (!control) {
+  if (control == nullptr) {
     granny_animation* animation = this->animations->GetAnimation(this->job, action);
-    if (!animation) {
+    if (animation == nullptr) {
       return nullptr;
     }
-
-    granny_control* result = GrannyPlayControlledAnimation(0.0f, animation, instance);
-    if (result) {
-      GrannySetControlLoopCount(result, loopCount);
-      return result;
+    control = GrannyPlayControlledAnimation(0.0f, animation, instance);
+    if (control == nullptr) {
+      return nullptr;
     }
-
-    return nullptr;
+    GrannySetControlLoopCount(control, loopCount);
+  } else {
+    GrannySetControlActive(control, true);
   }
-
-  GrannySetControlActive(control, true);
   return control;
 }
 
