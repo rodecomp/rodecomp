@@ -598,8 +598,9 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
         messageId = MSI_REFINING_FAIL_ITEM_DISAPPEAR;
         break;
       }
-      if (messageId != 0) {
-        this->notice->SetNotice(LookupMessage(messageId), 0, 0);
+      if (messageId) {
+        const char* text = LookupMessage(messageId);
+        this->notice->SetNotice(text, 0, 0);
       }
     }
   } else {
