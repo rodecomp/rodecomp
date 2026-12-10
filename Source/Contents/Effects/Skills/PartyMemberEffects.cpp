@@ -102,7 +102,6 @@ bool CRollingCutterRagEffect::OnProcess() {
 CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rotation) {
   CRagEffect* effect;
 
-  bool force = false;
   if (effectId == EF_POISONREACT2) {
     this->effectLaunched = 1;
   } else if (effectId < 0) {
@@ -129,6 +128,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rot
     return nullptr;
   }
 
+  bool force = false;
   g_session.m_hotkeyScript->Call("IsForceRenderEffect", "d>b", effectId, &force);
   effect->scene.forceRender = force;
 
