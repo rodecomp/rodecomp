@@ -12,6 +12,7 @@
 #include "UI/Lists/UIScrollBar.h"
 
 #include <algorithm>
+#include <utility>
 
 // OFFSET: 0x0086CD40
 // FUNCTION: fn_11037
@@ -333,26 +334,26 @@ void UIComboBoxEx2::Paint() {
   auto& geometryRef = this->geometry;
   this->FillRegion(1, 1, (geometryRef.width - 2), (geometryRef.height - 2), 0xFCF4F0u);
 
+  const int firstItem = this->topLine;
   const int end = static_cast<int>(std::min(
-    static_cast<unsigned>((this->topLine + (geometryRef.height / this->lineHeight - this->bottomMargin))), static_cast<unsigned>(this->lines.size())
+    static_cast<unsigned>((firstItem + (geometryRef.height / this->lineHeight - this->bottomMargin))), static_cast<unsigned>(this->lines.size())
   ));
 
-  int visibleRow = 0;
-  for (int row = this->topLine; row < end; ++row, ++visibleRow) {
+  for (int row = firstItem; row < end; ++row) {
     if (row == this->selected) {
-      this->FillRegion(3, this->lineHeight * visibleRow + 1, geometryRef.width - 6, this->lineHeight - 2, 0xF8D5C4u);
+      this->FillRegion(3, this->lineHeight * (row - firstItem) + 1, geometryRef.width - 6, this->lineHeight - 2, 0xF8D5C4u);
     }
   }
 
-  for (int row = this->topLine; row < end; ++row) {
+  for (int row = firstItem; row < end; ++row) {
     if (this->alignment == 0) {
-      this->DrawTextAt(3 - this->horizontalOffset, this->lineHeight * (row - this->topLine) + 2, lines[row].text.c_str(), 0, 0, 12, lines[row].color, 0, 0);
+      this->DrawTextAt(3 - this->horizontalOffset, this->lineHeight * (row - firstItem) + 2, lines[row].text.c_str(), 0, 0, 12, lines[row].color, 0, 0);
     } else if (this->alignment == 1) {
       const int x = static_cast<int>(
         static_cast<float>(geometryRef.width) * 0.5f -
         static_cast<float>(this->TextWidth(lines[row].text.c_str(), 0, 0, 12, 0, 0)) * 0.5f
       );
-      this->DrawTextAt(x, this->lineHeight * (row - this->topLine) + 2, lines[row].text.c_str(), 0, 0, 12, lines[static_cast<int>(row)].color, 0, 0);
+      this->DrawTextAt(x, this->lineHeight * (row - firstItem) + 2, lines[row].text.c_str(), 0, 0, 12, lines[std::move(row)].color, 0, 0);
     }
   }
 
