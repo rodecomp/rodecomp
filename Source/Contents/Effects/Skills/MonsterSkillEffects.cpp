@@ -2392,9 +2392,9 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
     return;
   }
 
-  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
-  angle %= 360;
-  particle->alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
+  const int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator) % 360;
+  const int alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
+  particle->alpha = alpha;
   particle->angle = static_cast<float>(angle);
 
   matrix rotation;
