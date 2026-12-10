@@ -20,7 +20,7 @@ inline AdventureGuideContents & std::map<int,AdventureGuideContents,std::less<in
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
-extern template bool std::string_view::_Equal(std::string_view) const noexcept;
+template __declspec(noinline) bool std::string_view::_Equal(std::string_view) const noexcept;
 
 template <>
 // OFFSET: 0x00661A40
