@@ -35,13 +35,16 @@ bool CEmblemRes::Load(const char* name) {
   const double scaledTimeout = static_cast<std::uint32_t>(g_guildMgr->m_timeout) * 1.2;
   uLongf size = static_cast<uLongf>(scaledTimeout);
   Bytef* buffer = new Bytef[size];
-  if (uncompress(buffer, &size, static_cast<const Bytef*>(file.GetData()), file.GetSize()) != Z_OK
-      || this->gif.Decode("_emblem.bmp", buffer, size, true) != true) {
-    guildMgr = g_guildMgr;
-    guildMgr->MarkInvalidEmblem(name);
-    this->gif.CreateBlank(24, 24);
+  if (uncompress(buffer, &size, static_cast<const Bytef*>(file.GetData()), file.GetSize()) == Z_OK
+      && this->gif.Decode("_emblem.bmp", buffer, size, true) == true) {
+    file.Close();
+    delete[] buffer;
+    return true;
   }
 
+  guildMgr = g_guildMgr;
+  guildMgr->MarkInvalidEmblem(name);
+  this->gif.CreateBlank(24, 24);
   file.Close();
   delete[] buffer;
   return true;
