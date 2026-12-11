@@ -2584,12 +2584,12 @@ void UICashEmotionSprBtn::PaintSelected() {
 
   if (this->animate) {
     ++this->frameIndex;
-    if (this->animationIndex >= static_cast<int>(action->animations.size())) {
+    if (static_cast<int>(action->animations.size()) <= this->animationIndex) {
       this->animationIndex = 0;
       this->frameIndex = 0;
     }
 
-    if (this->frameIndex >= static_cast<int>(action->FrameCount(this->animationIndex))) {
+    if (static_cast<int>(action->FrameCount(this->animationIndex)) <= this->frameIndex) {
       this->frameIndex = 0;
     }
   }
