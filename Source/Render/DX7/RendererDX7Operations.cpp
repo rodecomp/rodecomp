@@ -1,4 +1,5 @@
 #include "Render/DX7/RenderSystemDX7.h"
+#include "Render/Drawing/SpriteGeometry.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
@@ -387,15 +388,14 @@ void CRendererDX7::FlushRenderList() {
 // OFFSET: 0x0055CFC0
 // FUNCTION: fn_02095
 std::uint32_t CRenderer::BlendColor(std::uint32_t base, std::uint32_t overlay) {
-  std::uint32_t result = base;
-  const float alpha = static_cast<float>(static_cast<int>(overlay >> 24)) / 255.0f;
+  SpriteColor color = std::bit_cast<SpriteColor>(base);
+  const SpriteColor tint = std::bit_cast<SpriteColor>(overlay);
+  const float alpha = static_cast<float>(tint.alpha) / 255.0f;
   const float inverse = 1.0f - alpha;
-  auto* channels = reinterpret_cast<unsigned char*>(&result);
-  channels[2] = static_cast<unsigned char>(static_cast<int>(static_cast<float>(channels[2]) * inverse + static_cast<float>(static_cast<unsigned char>(overlay >> 16)) * alpha));
-  channels[1] = static_cast<unsigned char>(static_cast<int>(static_cast<float>(static_cast<unsigned char>(overlay >> 8)) * alpha + static_cast<float>(channels[1]) * inverse));
-  channels[0] = static_cast<unsigned char>(static_cast<int>(static_cast<float>(channels[0]) * inverse + static_cast<float>(static_cast<unsigned char>(overlay)) * alpha));
-
-  return result;
+  color.red = static_cast<std::uint8_t>(static_cast<int>(color.red * inverse + tint.red * alpha));
+  color.green = static_cast<std::uint8_t>(static_cast<int>(tint.green * alpha + color.green * inverse));
+  color.blue = static_cast<std::uint8_t>(static_cast<int>(color.blue * inverse + tint.blue * alpha));
+  return std::bit_cast<std::uint32_t>(color);
 }
 
 // OFFSET: 0x0055ADA0
