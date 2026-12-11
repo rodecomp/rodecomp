@@ -1130,20 +1130,18 @@ void CPc::ApplyLayerEffects(
     float spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * wave;
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
-    float left = static_cast<float>(box->left) + shiftX;
-    float right = static_cast<float>(box->right) + shiftX;
-    if (left > right) {
-      left += spread;
-      right -= spread;
+    jitter.right = static_cast<float>(box->right) + shiftX;
+    jitter.left = static_cast<float>(box->left) + shiftX;
+    if (jitter.left > jitter.right) {
+      jitter.left += spread;
+      jitter.right -= spread;
     } else {
-      left -= spread;
-      right += spread;
+      jitter.left -= spread;
+      jitter.right += spread;
     }
-    jitter.left = left;
-    jitter.right = right;
     const float jitterBottomRhw = bottomRhw - g_layerDepth;
-    const float jitterTopRhw = topRhw - g_layerDepth;
     jitter.bottomRhw = jitterBottomRhw;
+    const float jitterTopRhw = topRhw - g_layerDepth;
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x64FFFFFF;
     jitter.image = image;
@@ -1155,17 +1153,15 @@ void CPc::ApplyLayerEffects(
     spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * (wave + wave + g_fireflyModeFive);
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
-    left = static_cast<float>(box->left) + shiftX;
-    right = static_cast<float>(box->right) + shiftX;
-    if (left > right) {
-      left += spread;
-      right -= spread;
+    jitter.right = static_cast<float>(box->right) + shiftX;
+    jitter.left = static_cast<float>(box->left) + shiftX;
+    if (jitter.left > jitter.right) {
+      jitter.left += spread;
+      jitter.right -= spread;
     } else {
-      left -= spread;
-      right += spread;
+      jitter.left -= spread;
+      jitter.right += spread;
     }
-    jitter.left = left;
-    jitter.right = right;
     jitter.bottomRhw = jitterBottomRhw;
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x78FFFFFF;
@@ -1176,7 +1172,7 @@ void CPc::ApplyLayerEffects(
 
   if ((this->render.flags & 0x80800) != 0 && (this->render.flags & 0x20000) == 0) {
     const float scale = this->render.scale;
-    for (int step = 1, depth = 3; depth <= 6; depth += 3, ++step) {
+    for (int step = 1, depth = 3; depth <= 6; ++step, depth += 3) {
       const unsigned char alpha = this->render.outlineAlpha;
       factor = g_renderer->ScaleDistance(distance);
       factor = g_session.GetSkillFactor(this->GetEffectiveJob(-1)) * factor * (static_cast<float>(step) * 0.01f + 1.0f);
@@ -1193,8 +1189,8 @@ void CPc::ApplyLayerEffects(
       double right;
       const int boxTop = box->top;
       if ((cell->mirrored & 1) != 0) {
-        right = static_cast<double>(offsetX + cell->x) * factor * cell->scaleX;
         left = static_cast<double>((static_cast<short>(image->doubleWidth) + 1) * image->width + cell->x + offsetX) * factor * cell->scaleX;
+        right = static_cast<double>(offsetX + cell->x) * factor * cell->scaleX;
         if (boxTop >= g_renderer->viewport.height || boxTop <= 0 || box->right >= g_renderer->viewport.width || box->left <= 0) {
           continue;
         }
@@ -1207,11 +1203,11 @@ void CPc::ApplyLayerEffects(
       }
 
       jitter.image = image;
-      jitter.right = static_cast<float>(scale * right + screenX + 1.0) + shift;
       jitter.left = static_cast<float>(scale * left + screenX) + shift;
+      jitter.right = static_cast<float>(scale * right + screenX + 1.0) + shift;
       jitter.top = top - static_cast<float>(hover);
-      jitter.bottomRhw = static_cast<float>(depth) * 0.000005f + bottomRhw + 0.00001f;
       jitter.bottom = (static_cast<float>(boxTop) - top) * g_depthAverageHalf + bottom - static_cast<float>(hover);
+      jitter.bottomRhw = static_cast<float>(depth) * 0.000005f + bottomRhw + 0.00001f;
       jitter.topRhw = static_cast<float>(depth) * 0.000005f + topRhw + 0.00001f;
       if ((this->render.flags & 0x800) != 0) {
         jitter.color = (alpha << 24) + 0x3737FF;
@@ -1231,12 +1227,12 @@ void CPc::ApplyLayerEffects(
   this->ApplySpriteJitter(quad, box, shiftX, 11, 5);
 
   if ((this->render.flags & 0x10000) != 0) {
-    const int units = this->render.effectPhase * 20;
-    const short alpha = static_cast<short>(255 - units);
+    const short phase = this->render.effectPhase;
+    const short alpha = 255 - phase * 20;
     CGameMode* mode = g_modeMgr.GetGameMode();
-    const float rise = g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(units);
-    quad->bottom = static_cast<float>(box->bottom) - rise;
+    const float rise = g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(phase * 20);
     quad->top = static_cast<float>(box->top) - rise;
+    quad->bottom = static_cast<float>(box->bottom) - rise;
     quad->color = (std::max<short>(alpha, 0) << 24) + 0xFFFFFF;
   }
 
@@ -1251,8 +1247,8 @@ void CPc::ApplyLayerEffects(
       alpha = 0;
     }
     const float rise = std::max(g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
-    quad->color = (alpha << 24) + 0xFFFFFF;
     quad->top = static_cast<float>(box->top) - rise;
+    quad->color = (alpha << 24) + 0xFFFFFF;
     quad->bottom = static_cast<float>(box->bottom) - rise;
   }
 
