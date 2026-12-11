@@ -5369,17 +5369,21 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     hitCount = 1;
   }
 
-  const int level = skillId != KN_PIERCE ? info->level : hitCount;
+  bool known = false;
+  int level = hitCount;
+  if (skillId != KN_PIERCE) {
+    level = info->level;
+  }
   const int damage = info->damage / hitCount;
-  this->hitTargetAid = info->targetAid;
+  const auto targetAid = info->targetAid;
+  this->hitTargetAid = targetAid;
 
   CRenderObject* target;
-  bool known = false;
-  if (g_session.m_aid == info->targetAid) {
+  if (g_session.m_aid == targetAid) {
     target = static_cast<CRenderObject*>(mode->scene->player);
     known = true;
   } else {
-    target = mode->scene->GetGameActorByAID(info->targetAid);
+    target = mode->scene->GetGameActorByAID(targetAid);
     if (target != nullptr) {
       known = true;
     } else {
