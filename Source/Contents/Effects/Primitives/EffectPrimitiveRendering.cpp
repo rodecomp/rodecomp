@@ -2289,6 +2289,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRipple(matrix& wtm) {
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
   vector3d vec4 = {0.0f, 0.0f, 0.0f};
   int rpCnt = 0;
+  int angle;
 
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1) {
@@ -2297,21 +2298,57 @@ __declspec(safebuffers) void CEffectPrim::RenderRipple(matrix& wtm) {
 
     for (int ring = 10; ring >= 1; --ring) {
       const char kind = this->state.slots[ec].flag1[4];
-      int spread = 10 - ring;
-      if (kind != RIPPLE_TIGHT_RAISED_LAYERS) {
-        spread *= 3;
+      angle = 45;
+      float rx;
+      if (kind == RIPPLE_TIGHT_RAISED_LAYERS) {
+        rx = this->state.slots[ec].distance + (10 - ring);
+      } else {
+        rx = this->state.slots[ec].distance + ((10 - ring) * 3);
       }
+      float cs = g_cosTable[angle];
+      float sn = g_sinTable[angle];
+      this->state.slots[ec].vecBPre.x = cs * rx;
+      this->state.slots[ec].vecBPre.z = sn * rx;
+      this->state.slots[ec].vecBPre.y = 0.0f;
 
-      const float rx = static_cast<float>(spread) + this->state.slots[ec].distance;
-      this->state.slots[ec].vecBPre = {rx * g_cosTable[45], 0.0f, g_sinTable[45] * rx};
-      this->state.slots[ec].vecBNow = {rx * g_cosTable[135], 0.0f, g_sinTable[135] * rx};
-      this->state.slots[ec].vecTNow = {rx * g_cosTable[225], 0.0f, g_sinTable[225] * rx};
-      this->state.slots[ec].vecTPre = {rx * g_cosTable[315], 0.0f, g_sinTable[315] * rx};
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      cs = g_cosTable[angle];
+      sn = g_sinTable[angle];
+      this->state.slots[ec].vecBNow.x = cs * rx;
+      this->state.slots[ec].vecBNow.z = sn * rx;
+      this->state.slots[ec].vecBNow.y = 0.0f;
 
-      SetVector(vec1, this->state.slots[ec].height[0] + this->state.slots[ec].vecBPre.x, 0.0f, this->state.slots[ec].vecBPre.z);
-      SetVector(vec2, this->state.slots[ec].height[0] + this->state.slots[ec].vecBNow.x, 0.0f, this->state.slots[ec].vecBNow.z);
-      SetVector(vec3, this->state.slots[ec].height[0] + this->state.slots[ec].vecTNow.x, 0.0f, this->state.slots[ec].vecTNow.z);
-      SetVector(vec4, this->state.slots[ec].height[0] + this->state.slots[ec].vecTPre.x, 0.0f, this->state.slots[ec].vecTPre.z);
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      cs = g_cosTable[angle];
+      sn = g_sinTable[angle];
+      this->state.slots[ec].vecTNow.x = cs * rx;
+      this->state.slots[ec].vecTNow.z = sn * rx;
+      this->state.slots[ec].vecTNow.y = 0.0f;
+
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      cs = g_cosTable[angle];
+      sn = g_sinTable[angle];
+      this->state.slots[ec].vecTPre.x = cs * rx;
+      this->state.slots[ec].vecTPre.z = sn * rx;
+      this->state.slots[ec].vecTPre.y = 0.0f;
+
+      vec1 = this->state.slots[ec].vecBPre;
+      vec2 = this->state.slots[ec].vecBNow;
+      vec3 = this->state.slots[ec].vecTNow;
+      vec4 = this->state.slots[ec].vecTPre;
+      vec1.x += this->state.slots[ec].height[0];
+      vec2.x += this->state.slots[ec].height[0];
+      vec3.x += this->state.slots[ec].height[0];
+      vec4.x += this->state.slots[ec].height[0];
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
       if (kind == RIPPLE_TIGHT_RAISED_LAYERS) {
@@ -3607,8 +3644,14 @@ void CEffectPrim::RenderTube(matrix& wtm) {
           const float up = radius * g_sinTable[angle];
           const float offsetX = across * g_cosTable[side];
           const float offsetZ = across * g_sinTable[side];
-          start.Set(offsetX + slot.vecTNow.x, up + slot.vecTNow.y, offsetZ + slot.vecTNow.z);
-          finish.Set(end.x + offsetX, end.y + up, end.z + offsetZ);
+          start = slot.vecTNow;
+          start.x += offsetX;
+          start.y += up;
+          start.z += offsetZ;
+          finish = end;
+          finish.x = end.x + offsetX;
+          finish.y = end.y + up;
+          finish.z += offsetZ;
 
           if (step > 0) {
             if (pass == 0) {
@@ -8497,10 +8540,9 @@ void CEffectPrim::RenderGrandCross2(matrix& wtm) {
 // OFFSET: 0x00BD9180
 // FUNCTION: fn_19891
 void CEffectPrim::RenderMagicTarget(matrix& wtm) {
-
   for (int ec = 0; ec < 4; ++ec) {
-
-    if (this->state.slots[ec].life != 1) {
+    const auto& slot = this->state.slots[ec];
+    if (slot.life != 1) {
       continue;
     }
 
@@ -8512,43 +8554,47 @@ void CEffectPrim::RenderMagicTarget(matrix& wtm) {
     column -= 3;
     row -= 3;
 
-    const float cs = g_cosTable[this->state.slots[ec].rotStart];
-    const float sn = g_sinTable[this->state.slots[ec].rotStart];
-
+    const float& maxHeight = slot.maxHeight;
+    float uv[8];
+    const auto setUV = [](float* point, float u, float v) {
+      point[0] = u;
+      point[1] = v;
+    };
+    const float sn = g_sinTable[slot.rotStart];
+    const float cs = g_cosTable[slot.rotStart];
     for (int z = 0; z < 7; ++z) {
-      const float z0 = static_cast<float>(z) - 3.5f;
-      const float z1 = static_cast<float>(z + 1) - 3.5f;
       for (int x = 0; x < 7; ++x) {
         const int cellX = column + x;
         const int cellZ = row + z;
         const float x0 = static_cast<float>(x) - 3.5f;
+        const float z0 = static_cast<float>(z) - 3.5f;
         const float x1 = static_cast<float>(x + 1) - 3.5f;
-        const float u00 = z0 * sn + x0 * cs;
-        const float v00 = z0 * cs - x0 * sn;
-        const float u10 = x1 * cs + z0 * sn;
-        const float v10 = z0 * cs - x1 * sn;
-        const float u01 = z1 * sn + x0 * cs;
-        const float v01 = z1 * cs - x0 * sn;
-        const float u11 = z1 * sn + x1 * cs;
-        const float v11 = z1 * cs - x1 * sn;
-
-        float scale = this->state.slots[ec].maxHeight;
-        float uv[8] = {
-          (u00 * scale + 3.5f) / 7.0f, (v00 * scale + 3.5f) / 7.0f, (u10 * scale + 3.5f) / 7.0f, (v10 * scale + 3.5f) / 7.0f,
-          (u01 * scale + 3.5f) / 7.0f, (v01 * scale + 3.5f) / 7.0f, (u11 * scale + 3.5f) / 7.0f, (v11 * scale + 3.5f) / 7.0f,
-        };
+        const float z1 = static_cast<float>(z + 1) - 3.5f;
+        setUV(&uv[0], x0 * cs + z0 * sn, -x0 * sn + z0 * cs);
+        setUV(&uv[2], x1 * cs + z0 * sn, -x1 * sn + z0 * cs);
+        setUV(&uv[4], x0 * cs + z1 * sn, -x0 * sn + z1 * cs);
+        setUV(&uv[6], x1 * cs + z1 * sn, -x1 * sn + z1 * cs);
+        for (int corner = 0; corner < 4; ++corner) {
+          setUV(&uv[corner * 2], uv[corner * 2] * maxHeight, uv[corner * 2 + 1] * maxHeight);
+        }
+        setUV(&uv[0], (uv[0] + 3.5f) / 7.0f, (uv[1] + 3.5f) / 7.0f);
+        setUV(&uv[2], (uv[2] + 3.5f) / 7.0f, (uv[3] + 3.5f) / 7.0f);
+        setUV(&uv[4], (uv[4] + 3.5f) / 7.0f, (uv[5] + 3.5f) / 7.0f);
+        setUV(&uv[6], (uv[6] + 3.5f) / 7.0f, (uv[7] + 3.5f) / 7.0f);
         ground->DrawGridDecal(
           wtm.values, cellX, cellZ, 0xAA9999FF, *g_texMgr.Load("effect\\magic_target.tga", 0, false, true, false), uv);
 
-        scale = this->state.slots[ec].maxHeight + 0.1f;
-        uv[0] = (scale * u00 + 3.5f) / 7.0f;
-        uv[1] = (scale * v00 + 3.5f) / 7.0f;
-        uv[2] = (scale * u10 + 3.5f) / 7.0f;
-        uv[3] = (scale * v10 + 3.5f) / 7.0f;
-        uv[4] = (scale * u01 + 3.5f) / 7.0f;
-        uv[5] = (scale * v01 + 3.5f) / 7.0f;
-        uv[6] = (scale * u11 + 3.5f) / 7.0f;
-        uv[7] = (scale * v11 + 3.5f) / 7.0f;
+        setUV(&uv[0], x0 * cs + z0 * sn, -x0 * sn + z0 * cs);
+        setUV(&uv[2], x1 * cs + z0 * sn, -x1 * sn + z0 * cs);
+        setUV(&uv[4], x0 * cs + z1 * sn, -x0 * sn + z1 * cs);
+        setUV(&uv[6], x1 * cs + z1 * sn, -x1 * sn + z1 * cs);
+        for (int corner = 0; corner < 4; ++corner) {
+          setUV(&uv[corner * 2], uv[corner * 2] * (maxHeight + 0.1f), uv[corner * 2 + 1] * (maxHeight + 0.1f));
+        }
+        setUV(&uv[0], (uv[0] + 3.5f) / 7.0f, (uv[1] + 3.5f) / 7.0f);
+        setUV(&uv[2], (uv[2] + 3.5f) / 7.0f, (uv[3] + 3.5f) / 7.0f);
+        setUV(&uv[4], (uv[4] + 3.5f) / 7.0f, (uv[5] + 3.5f) / 7.0f);
+        setUV(&uv[6], (uv[6] + 3.5f) / 7.0f, (uv[7] + 3.5f) / 7.0f);
         ground->DrawGridDecal(
           wtm.values, cellX, cellZ, 0x559999FF, *g_texMgr.Load("effect\\magic_target.tga", 0, false, true, false), uv);
       }
@@ -8698,9 +8744,8 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
 
       const EffectPrimitiveRecord& record = this->state.records[seg];
       const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-      const double scale = record.scale;
-      const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
-      const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
+      const float top = static_cast<float>(cell.y * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
+      const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
       if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
         continue;
       }
@@ -8708,14 +8753,14 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       float left;
       float right;
       if ((cell.mirrored & 1) != 0) {
-        left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
-        right = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
+        left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
+        right = static_cast<float>(cell.x * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
           continue;
         }
       } else {
-        left = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
-        right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
+        left = static_cast<float>(cell.x * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
+        right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
           continue;
         }
