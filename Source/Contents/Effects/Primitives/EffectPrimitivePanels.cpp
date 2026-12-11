@@ -64,11 +64,13 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
       v[3].x = -dist;
       v[3].y = slot.height[0];
       v[3].z = base;
+      const float cosine = g_cosTable[slot.riseAngle];
+      const float sine = g_sinTable[slot.riseAngle];
       for (int i = 0; i < 4; ++i) {
         const float x = v[i].x;
         const float z = v[i].z;
-        v[i].x = x * g_cosTable[slot.riseAngle] - z * g_sinTable[slot.riseAngle];
-        v[i].z = z * g_cosTable[slot.riseAngle] + x * g_sinTable[slot.riseAngle];
+        v[i].x = x * cosine - z * sine;
+        v[i].z = z * cosine + x * sine;
       }
       const int angle = slot.riseAngle + (slot.riseAngle >= 270 ? -270 : 90);
       for (int i = 0; i < 4; ++i) {
@@ -93,11 +95,13 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     v[3].x = -dist;
     v[3].y = slot.height[0];
     v[3].z = edge;
+    const float cosine = g_cosTable[slot.riseAngle];
+    const float sine = g_sinTable[slot.riseAngle];
     for (int i = 0; i < 4; ++i) {
       const float x = v[i].x;
       const float z = v[i].z;
-      v[i].x = x * g_cosTable[slot.riseAngle] - z * g_sinTable[slot.riseAngle];
-      v[i].z = z * g_cosTable[slot.riseAngle] + x * g_sinTable[slot.riseAngle];
+      v[i].x = x * cosine - z * sine;
+      v[i].z = x * sine + z * cosine;
     }
     const int angle = slot.riseAngle + (slot.riseAngle >= 270 ? -270 : 90);
     for (int i = 0; i < 4; ++i) {
