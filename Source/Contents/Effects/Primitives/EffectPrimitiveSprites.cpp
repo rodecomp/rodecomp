@@ -240,13 +240,13 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
-          const float glowTop = top - g_effectIconOuterRadius;
+          const float glowTop = top - 2.0f;
           quad.top = vecBPre.y + glowTop;
-          const float glowBottom = bottom + g_effectIconOuterRadius;
+          const float glowBottom = bottom + 2.0f;
           quad.bottom = vecBPre.y + glowBottom;
-          const float glowLeft = left - g_effectIconOuterRadius;
+          const float glowLeft = left - 2.0f;
           quad.left = glowLeft + vecBPre.x;
-          const float glowRight = right + g_effectIconOuterRadius;
+          const float glowRight = right + 2.0f;
           quad.right = glowRight + vecBPre.x;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
