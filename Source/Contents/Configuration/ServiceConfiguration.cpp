@@ -196,7 +196,7 @@ void InitializeServiceStrings(char* protection) {
   GetLocalTime(&time);
 
   {
-    g_licenceFileName = OBFUSCATE_BYTES_TEXT("..\\licence.txt", 0x078143534999254DULL);
+    g_licenceFileName = OBFUSCATE_SOURCE_TEXT("..\\licence.txt", 0x078143534999254DULL);
   }
   g_startupSecondPhase = static_cast<unsigned char>(time.wSecond) & 3;
 
@@ -205,13 +205,13 @@ void InitializeServiceStrings(char* protection) {
   }
 
   {
-    g_windowName = OBFUSCATE_BYTES_TEXT("Ragnarok", 0xE50B2935073DD3E9ULL);
+    g_windowName = OBFUSCATE_TEXT("Ragnarok", 0xE50B2935073DD3E9ULL);
   }
 
   switch (g_serviceMode) {
   case ServerPrimary:
   default: {
-    if (std::strstr(g_launchServerName, OBFUSCATE_BYTES_TEXT("Dev", 0x3F5315DFE32B4FAFULL))) {
+    if (std::strstr(g_launchServerName, OBFUSCATE_TEXT("Dev", 0x3F5315DFE32B4FAFULL))) {
       g_clientExeName = OBFUSCATE_BYTES_TEXT("RagnarokQM.exe", 0x33832D4D3FDFBDBFULL);
       g_patcherExeName = OBFUSCATE_BYTES_TEXT("PatchupQM.exe", 0x7D750DADBDE9C3F1ULL);
       g_runPatcherMessage = OBFUSCATE_TEXT("Please run RagnarokQM.exe", 0xED5143E7C1B39315ULL);
