@@ -3466,53 +3466,54 @@ inline int MeasureTextWidth(UIWindow* window, const char* text, unsigned bytes, 
 // OFFSET: 0x00A829D0
 // FUNCTION: fn_16994
 const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family, int height, unsigned char bold) {
-  const char* result = text;
-  if (text) {
-    const int width = this->TextWidth(text, static_cast<unsigned>(std::strlen(text)), family, height, bold, 0);
-    int ellipsisWidth;
-    {
-      TextContext context(*this->geometry.surface);
-      context.SetFont(family, height, bold, 0);
-      SIZE size;
-      context.Measure("...", 3, &size);
-      ellipsisWidth = size.cx;
-    }
+  if (!text) {
+    return text;
+  }
 
-    if (width > maxWidth) {
-      const char* current = text;
-      int total = 0;
-      int bytes = 0;
-      const char* end = text + std::strlen(text);
-      if (current < end) {
-        maxWidth -= ellipsisWidth;
-        do {
-          const int previous = bytes;
-          const char* start = current;
-          current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
-          const int step = static_cast<int>(current - start);
-          const int stepWidth = MeasureTextWidth(this, start, step, family, height, bold, 0);
-          bytes += step;
-          total += stepWidth;
-          if (total > maxWidth) {
-            bytes = previous;
-            break;
-          }
-        } while (current < end);
+  const int width = this->TextWidth(text, static_cast<unsigned>(std::strlen(text)), family, height, bold, 0);
+  int ellipsisWidth;
+  {
+    TextContext context(*this->geometry.surface);
+    context.SetFont(family, height, bold, 0);
+    SIZE size;
+    context.Measure("...", 3, &size);
+    ellipsisWidth = size.cx;
+  }
 
-        if (bytes > 0) {
-          char* buffer = new char[bytes + 1];
-          std::memcpy(buffer, text, bytes);
-          buffer[bytes] = '\0';
-          // GLOBAL: gl_24797
-          static std::string clipped;
-          clipped = buffer + std::string("...");
-          delete[] buffer;
-          result = clipped.c_str();
-        }
+  if (width > maxWidth) {
+    int bytes = 0;
+    int total = 0;
+    const char* source = text;
+    const char* current = text;
+    const char* end = text + std::strlen(text);
+
+    while (current < end) {
+      const int previous = bytes;
+      const char* start = current;
+      current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
+      const int step = static_cast<int>(current - start);
+      const int stepWidth = MeasureTextWidth(this, start, step, family, height, bold, 0);
+      bytes += step;
+      total += stepWidth;
+      if (total > maxWidth - ellipsisWidth) {
+        bytes = previous;
+        break;
       }
     }
+
+    if (bytes > 0) {
+      char* buffer = new char[bytes + 1];
+      std::memcpy(buffer, source, bytes);
+      buffer[bytes] = '\0';
+      // GLOBAL: gl_24797
+      static std::string clipped;
+      clipped = buffer + std::string("...");
+      delete[] buffer;
+      return clipped.c_str();
+    }
   }
-  return result;
+
+  return text;
 }
 
 // OFFSET: 0x009EBF40
