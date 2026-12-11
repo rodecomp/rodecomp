@@ -2122,16 +2122,14 @@ void UIScrollBar_Custom::Paint() {
 
   switch (this->vertical) {
   case SCROLLBAR_VERTICAL: {
+    int middle = 0;
     int top = 0;
     if (this->m_trackTop) {
       top = this->m_trackTop->image.height;
       this->DrawBitmap(0, 0, this->m_trackTop, false);
     }
 
-    int middle;
-    if (!this->m_trackMiddle) {
-      middle = 0;
-    } else {
+    if (this->m_trackMiddle) {
       middle = this->m_trackMiddle->image.height;
       for (int index = 0; index < (this->geometry.height - top) / middle; ++index) {
         this->DrawBitmap(0, top + index * middle, this->m_trackMiddle, false);
@@ -2150,7 +2148,15 @@ void UIScrollBar_Custom::Paint() {
       this->DrawBitmap(0, this->geometry.height - this->m_arrowDown->image.height, this->m_arrowDown, true);
     }
 
-    const int length = this->vertical == SCROLLBAR_HORIZONTAL ? this->geometry.width : this->geometry.height;
+    int length = this->geometry.height;
+    switch (this->vertical) {
+    case SCROLLBAR_HORIZONTAL:
+      length = this->geometry.width;
+      break;
+    case SCROLLBAR_VERTICAL:
+      length = this->geometry.height;
+      break;
+    }
     const int thumb = this->arrowLength + ((length - 2 * this->arrowLength - this->ThumbLength()) * this->position) / this->maximum;
     const int thumbLength = this->ThumbLength();
 
@@ -2162,13 +2168,8 @@ void UIScrollBar_Custom::Paint() {
 
     if (this->m_thumbMiddle) {
       const int step = this->m_thumbMiddle->image.height;
-      int count = (thumbLength - thumbTop) / step;
-      if (count > 0) {
-        int y = thumb + thumbTop;
-        do {
-          this->DrawBitmap(0, y, this->m_thumbMiddle, true);
-          y += step;
-        } while (--count);
+      for (int index = 0; index < (thumbLength - thumbTop) / step; ++index) {
+        this->DrawBitmap(0, thumb + thumbTop + index * step, this->m_thumbMiddle, true);
       }
     }
 
