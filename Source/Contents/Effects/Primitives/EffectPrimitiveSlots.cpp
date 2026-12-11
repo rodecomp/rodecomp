@@ -1241,7 +1241,8 @@ bool CEffectPrim::Prim3DSlotParticle() {
     }
   }
 
-  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+  const vector3d& delta = this->state.deltaPos2;
+  this->state.orgPos = this->state.master->placement.position + delta;
 
   const int frame = this->state.stateCnt;
 
@@ -1260,7 +1261,8 @@ bool CEffectPrim::Prim3DSlotParticle() {
 
     this->state.deltaPos += this->state.speed3d;
     this->state.roll += this->state.rollSpeed;
-    this->state.size += this->state.sizeSpeed;
+    const float& sizeStep = this->state.sizeSpeed;
+    this->state.size += sizeStep;
   } else if ((this->state.pattern & 1u) != 0 || frame > this->state.fadeInCnt) {
     Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
 
@@ -1308,7 +1310,8 @@ bool CEffectPrim::Prim3DSlotParticle() {
     }
   }
 
-  this->placement.position = this->state.orgPos + this->state.deltaPos;
+  const vector3d& offset = this->state.deltaPos;
+  this->placement.position = this->state.orgPos + offset;
 
   if ((this->state.pattern & 0x100u) != 0 && 3.0f >= this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z)) {
     return false;
