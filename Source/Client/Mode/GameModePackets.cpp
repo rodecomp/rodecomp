@@ -17186,7 +17186,8 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
     std::memcpy(head, text, hashPosition);
     head[hashPosition] = '\0';
     message = head;
-    if (colonPosition > 0 && colonPosition < length) {
+    if (colonPosition <= 0 || colonPosition >= length) {
+    } else {
       std::memcpy(body, text + colonPosition, length - colonPosition + 1);
       message += body;
     }
