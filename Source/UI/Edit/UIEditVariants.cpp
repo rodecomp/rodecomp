@@ -497,7 +497,7 @@ void UIEditCtrl3::PaintText() {
       int endX = 0;
 
       if (selectionBegin < offset) {
-        int begin = selectionBegin + static_cast<int>(std::strlen(this->wrappedLines[line].c_str())) - offset;
+        int begin = selectionBegin - (offset - std::strlen(this->wrappedLines[line].c_str()));
         if (begin < 0) {
           begin = 0;
         }
@@ -512,12 +512,12 @@ void UIEditCtrl3::PaintText() {
       }
 
       if (selectionEnd <= offset) {
-        int end = selectionEnd + static_cast<int>(std::strlen(this->wrappedLines[line].c_str())) - offset;
+        int end = selectionEnd - (offset - std::strlen(this->wrappedLines[line].c_str()));
         if (end < 0) {
           end = 0;
         }
 
-        if (static_cast<int>(std::strlen(this->wrappedLines[line].c_str())) == end && this->lineBreaks[line]) {
+        if (std::strlen(this->wrappedLines[line].c_str()) == end && this->lineBreaks[line]) {
           end -= 2;
         }
         endX = end != 0 ? this->TextWidth(this->wrappedLines[line].c_str(), end, 0, 12, 0, 0) : 0;
@@ -591,52 +591,47 @@ void UIEditCtrl3::PaintText() {
   }
 
   if (g_windowMgr.GetHoverWindow() == this) {
-    const std::vector<std::string>& lines = this->wrappedLines;
-    int before = 0;
-    int wrapped = 0;
-    int caretLine = this->textY;
-    if (this->caretLineLength != static_cast<int>(std::strlen(lines[caretLine].c_str()))) {
+    if (this->caretLineLength != static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str()))) {
       this->manualScroll = 0;
-      this->caretLineLength = static_cast<int>(std::strlen(lines[caretLine].c_str()));
+      this->caretLineLength = static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str()));
     }
 
-    for (int index = 0; index < caretLine; ++index) {
-      before += static_cast<int>(std::strlen(lines[index].c_str()));
+    offset = 0;
+    for (int index = 0; index < this->textY; ++index) {
+      offset += static_cast<int>(std::strlen(this->wrappedLines[index].c_str()));
     }
 
-    if (column >= before) {
-      column -= before;
+    int caretColumn = column - offset;
+    int wrapped = 0;
+    if (caretColumn < 0) {
+      caretColumn = column;
     }
 
-    if (static_cast<int>(std::strlen(lines[caretLine].c_str())) == column && this->lineBreaks[caretLine]) {
+    if (static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str())) == caretColumn && this->lineBreaks[this->textY]) {
+      caretColumn = 0;
       wrapped = 1;
-      column = 0;
     }
 
-    if (this->nextLineLength != static_cast<int>(std::strlen(lines[caretLine].c_str())) - column) {
-      this->nextLineLength = static_cast<int>(std::strlen(lines[caretLine].c_str())) - column;
+    if (this->nextLineLength != static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str())) - caretColumn) {
+      this->nextLineLength = static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str())) - caretColumn;
     }
 
-    if (this->previousLineLength != column) {
-      this->previousLineLength = column;
+    if (this->previousLineLength != caretColumn) {
+      this->previousLineLength = caretColumn;
     }
 
-    int caretX = 0;
-    if (column != 0) {
-      caretX = this->TextWidth(lines[caretLine].c_str(), column, 0, 12, 0, 0);
-      caretLine = this->textY;
+    int caretX = caretColumn != 0 ? this->TextWidth(this->wrappedLines[this->textY].c_str(), caretColumn, 0, 12, 0, 0) : 0;
+
+    int readingColumn = reading - offset;
+    if (readingColumn < 0) {
+      readingColumn = reading;
     }
 
-    if (reading >= before) {
-      reading -= before;
+    if (static_cast<int>(std::strlen(this->wrappedLines[this->textY].c_str())) == readingColumn && this->lineBreaks[this->textY]) {
+      readingColumn -= 2;
     }
 
-    int readingLength = reading;
-    if (static_cast<int>(std::strlen(lines[caretLine].c_str())) == reading && this->lineBreaks[caretLine]) {
-      readingLength = reading - 2;
-    }
-
-    const int readingX = readingLength != 0 ? this->TextWidth(lines[caretLine].c_str(), readingLength, 0, 12, 0, 0) : 0;
+    const int readingX = readingColumn != 0 ? this->TextWidth(this->wrappedLines[this->textY].c_str(), readingColumn, 0, 12, 0, 0) : 0;
 
     if (g_serverLanguage->candidate.size() != 0) {
       int gap = readingX - caretX;
@@ -654,31 +649,31 @@ void UIEditCtrl3::PaintText() {
     }
 
     if ((timeGetTime() / 500 & 1) == 0 && (!g_windowMgr.IsHoverOnWindow01C8Button() || g_windowMgr.inputSuggestionsEnabled)) {
-      int caretRow = wrapped - first;
-      caretRow += this->textY;
-      this->DrawTextAt(x - 2 + caretX, caretRow * this->lineHeight, caret_pipe, 0, 0, 12, color, 0, 0);
+      this->DrawTextAt(x - 2 + caretX, (wrapped - first + this->textY) * this->lineHeight, caret_pipe, 0, 0, 12, color, 0, 0);
 
       if (this->manualScroll == 0) {
         if (this->movingUp != 0) {
-          const int current = this->textY;
-          if (current - wrapped < this->firstVisibleLine) {
-            if (current >= this->lineCount - rows) {
+          if (this->textY - wrapped < this->firstVisibleLine) {
+            if (this->textY >= this->lineCount - rows) {
               this->firstVisibleLine = this->lineCount - rows;
             } else {
-              this->firstVisibleLine = current + wrapped;
+              this->firstVisibleLine = this->textY + wrapped;
             }
           }
         } else if (this->movingDown != 0) {
-          const int current = this->textY;
-          if (current > this->firstVisibleLine - 1 + rows) {
-            if (current < rows) {
+          if (this->textY > this->firstVisibleLine + rows - 1) {
+            if (this->textY < rows) {
               this->firstVisibleLine = 0;
             } else {
-              this->firstVisibleLine = current - rows + 1;
+              this->firstVisibleLine = this->textY - rows + 1;
             }
           }
         } else {
-          this->firstVisibleLine = this->lineCount <= rows ? this->textY : this->lineCount - rows + wrapped;
+          if (this->lineCount <= rows) {
+            this->firstVisibleLine = this->textY;
+          } else {
+            this->firstVisibleLine = this->lineCount - rows + wrapped;
+          }
           if (this->multiline != 0 && this->firstVisibleLine > 0) {
             --this->firstVisibleLine;
           }
