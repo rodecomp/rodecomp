@@ -63,7 +63,7 @@ bool CLoadMyPartyAsyncWork::Execute() {
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x3375B1C7DBB5FD55ULL), account, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x1D6D75EDE7CD311FULL), character, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x59278F63D79F3DA1ULL), world, 4);
+  handler.AddField(OBFUSCATE_SOURCE_TEXT("WorldName", 0x59278F63D79F3DA1ULL), world, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, 4);
 
   if (handler.Perform() != 0) {
