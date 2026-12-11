@@ -2152,11 +2152,12 @@ void UIRune_Decom::Paint() {
   }
 
   this->DrawBitmap(200, 0x149, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_radio2.bmp"))), true);
-  unsigned int rowIndex = 0;
-  for (int y = 0x177; y < 0x1E3; y += 0x36, rowIndex += 4) {
+  int row = 0;
+  for (int y = 0x177; y < 0x1E3; y += 0x36, ++row) {
     const int slotY = y - 6;
-    unsigned int index = rowIndex;
-    for (int x = 0xD8; x < 0x1B0; x += 0x36, ++index) {
+    for (int column = 0; column < 4; ++column) {
+      const int x = 0xD8 + column * 0x36;
+      const unsigned int index = row * 4 + column;
       this->DrawBitmap(
         x - 1, slotY, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\iconslot_yellow.bmp"))), true
       );
