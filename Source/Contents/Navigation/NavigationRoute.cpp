@@ -1773,9 +1773,9 @@ void CNavigationManager::CancelRoute() {
 // OFFSET: 0x00B97B90
 // FUNCTION: fn_19602
 __declspec(noinline) int CNavigationManager::Navigate(int cellX, int cellY) {
-  int x = cellX;
-  int y = cellY;
   if (this->savedTarget.object != nullptr) {
+    int x = cellX;
+    int y = cellY;
     const int type = this->savedTarget.type;
     CNaviInfo* info;
     NaviCell cell;
