@@ -1606,17 +1606,17 @@ int UICashEmotionMiniWnd::SendMsg(
   switch (message) {
   case UM_REFRESH:
     this->Invalidate();
-    return 0;
+    break;
 
   case UM_CASH_EMOTION_ACTIVATE:
     this->Activate(static_cast<int>(argument1), static_cast<int>(argument2));
-    return 0;
+    break;
 
   case UM_COMMAND:
     switch (argument1) {
     case CASH_EMOTION_MINI_PREVIOUS:
       this->Previous();
-      break;
+      return 0;
     case CASH_EMOTION_MINI_NEXT:
       this->Next();
       break;
@@ -1630,13 +1630,13 @@ int UICashEmotionMiniWnd::SendMsg(
         CashEmotionEntry selected = this->m_selected->Get(this->m_selectedIndex);
         this->Activate(selected.packId, selected.emotionId);
       }
-      return 0;
+      break;
     case VK_LEFT:
       this->Previous();
-      return 0;
+      break;
     case VK_RIGHT:
       this->Next();
-      return 0;
+      break;
     default:
       break;
     }
