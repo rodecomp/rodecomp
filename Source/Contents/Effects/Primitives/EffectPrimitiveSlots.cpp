@@ -321,10 +321,11 @@ bool CEffectPrim::PrimCHOOKGI() {
 
     this->state.slots[ec].vecBNow.y += this->state.slots[ec].height[7];
 
-    this->state.slots[ec].height[8] += static_cast<float>(5 + ClampedRandom(5));
+    float& spin = this->state.slots[ec].height[8];
+    spin += static_cast<float>(5 + ClampedRandom(5));
 
-    if (this->state.slots[ec].height[8] >= 360.0f) {
-      this->state.slots[ec].height[8] -= 360.0f;
+    if (spin >= 360.0f) {
+      spin -= 360.0f;
     }
   }
 
