@@ -1341,8 +1341,10 @@ UIMyStyleWnd::UIMyStyleWnd() : UIStylingshopTabParentWnd(), m_selectedSlot(0), m
 // OFFSET: 0x00825720
 // FUNCTION: fn_45610
 void UIMyStyleWnd::RemoveSelectedStyle() {
+  bool sent = false;
   UISlotOfMyStyleWnd* slot = this->m_slots[this->m_selectedSlot];
-  if (slot && slot->m_showInfo && slot->m_showInfo->SendStyleChange() == true) {
+  if (slot && slot->m_showInfo) sent = slot->m_showInfo->SendStyleChange();
+  if (sent == true) {
     this->RemoveChild(this->m_slots[this->m_selectedSlot], 1);
     this->m_slots[this->m_selectedSlot] = nullptr;
     this->deleteStyleButtons[this->m_selectedSlot]->Enable(0);
