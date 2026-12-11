@@ -66,6 +66,8 @@
 #include <cstring>
 #include "Resource/MSGSTRINGID.h"
 
+template std::map<int, IdListLine>::map(const std::map<int, IdListLine>&);
+
 // OFFSET: 0x0086D400
 // FUNCTION: fn_45618
 UIImgMenu::UIImgMenu()
