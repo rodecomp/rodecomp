@@ -1993,15 +1993,16 @@ bool CSession::IsPartyRecommendTarget(std::uint32_t aid) {
 // OFFSET: 0x00E2F710
 // FUNCTION: fn_24158
 int CSession::GetBodyStyle(int job, int style, int renderJob) {
-  if (style >= 2 || static_cast<unsigned>(renderJob - JT_RUNE_KNIGHT_2ND) <= JT_SECOND_JOB_END - JT_RUNE_KNIGHT_2ND - 1) {
-    return style;
+  int bodyStyle = style;
+  if (style < 2 && static_cast<unsigned>(renderJob - JT_RUNE_KNIGHT_2ND) > JT_SECOND_JOB_END - JT_RUNE_KNIGHT_2ND - 1) {
+    if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
+      bodyStyle = job >= JT_NOVICE_H && job <= JT_THIEF_H;
+    } else {
+      const int bodyJob = g_session.GetBodyStyleJob(job);
+      bodyStyle = bodyJob >= JT_NOVICE_H && bodyJob <= JT_THIEF_H;
+    }
   }
-
-  if (static_cast<unsigned>(job - JT_NOVICE_H) <= 21) {
-    return job <= JT_THIEF_H;
-  }
-
-  return static_cast<unsigned>(g_session.GetBodyStyleJob(job) - JT_NOVICE_H) < 7;
+  return bodyStyle;
 }
 
 // INLINED
