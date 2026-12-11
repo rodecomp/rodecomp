@@ -1901,6 +1901,11 @@ int UIWindowMgr::LoadReplayWindows(const std::vector<unsigned char>& data) {
   return static_cast<int>(offset);
 }
 
+// INLINED
+static void SetWhisperCode(UIWhisperWnd* window, const char* code) {
+  window->m_code = std::string(code);
+}
+
 // OFFSET: 0x00AA9100
 // FUNCTION: fn_17253
 int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d, std::intptr_t e) {
@@ -1929,20 +1934,22 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
         window->m_name = name + "  (" + reinterpret_cast<const char*>(b) + ")  *^_^*";
       }
       if (c != 0) {
-        const char* code = reinterpret_cast<const char*>(c);
-        window->m_code = std::string(code, std::strlen(code));
+        SetWhisperCode(window, reinterpret_cast<const char*>(c));
       }
       const int count = static_cast<int>(this->namedWindows.size());
       if (count != 0) {
-        const int offset = count * 17;
-        const int x = this->m_whisperPlacement.x + offset;
-        const int y = this->m_whisperPlacement.y + offset;
-        if (x > 0 && this->m_whisperPlacement.width + x < g_renderer->viewport.width - 17 && y > 0 &&
-            this->m_whisperPlacement.height + y < g_renderer->viewport.height - 17) {
-          window->Move(x, y);
-        } else if (offset > 0 && this->m_whisperPlacement.width + offset < g_renderer->viewport.width - 17 &&
-                   this->m_whisperPlacement.height + offset < g_renderer->viewport.height - 17) {
-          window->Move(offset, offset);
+        const int x = this->m_whisperPlacement.x + count * 17;
+        const int y = this->m_whisperPlacement.y + count * 17;
+        const int width = this->m_whisperPlacement.width;
+        const int height = this->m_whisperPlacement.height;
+        if (x > 0 && x + width < g_renderer->viewport.width - 17 && y > 0 && y + height < g_renderer->viewport.height - 17) {
+          window->Move(this->m_whisperPlacement.x + count * 17, this->m_whisperPlacement.y + count * 17);
+        } else {
+          const int offsetX = count * 17;
+          const int offsetY = count * 17;
+          if (offsetX > 0 && offsetX + width < g_renderer->viewport.width - 17 && offsetY > 0 && offsetY + height < g_renderer->viewport.height - 17) {
+            window->Move(offsetX, offsetY);
+          }
         }
       }
       this->RegisterNamedWindow(name, window);
