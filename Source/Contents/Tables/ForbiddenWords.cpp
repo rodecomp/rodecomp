@@ -44,6 +44,14 @@ namespace {
 
     return text;
   }
+
+  // INLINED
+  bool StartsWithWord(const char* text, const char* word) {
+    if (std::strncmp(word, text, std::strlen(word)) == 0) {
+      return true;
+    }
+    return false;
+  }
 }
 
 // OFFSET: 0x00AE6F30
@@ -107,7 +115,7 @@ bool ForbiddenWords::Allows(const char* text) const {
       }
     }
     for (auto it = this->words.begin(); it != this->words.end(); ++it) {
-      if (std::strncmp(*it, current, std::strlen(*it)) == 0) {
+      if (StartsWithWord(current, *it)) {
         _freea(storage);
         return false;
       }
@@ -147,9 +155,7 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
 
   std::string lowercase(text);
 
-  for (char& byte : lowercase) {
-    byte = static_cast<char>(std::tolower(static_cast<unsigned char>(byte)));
-  }
+  std::transform(lowercase.begin(), lowercase.end(), lowercase.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
   strcpy_s(scanBuffer, sizeof(scanBuffer), text);
   char* current = Lowercase(scanBuffer);
@@ -169,7 +175,7 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
     int advance = 1;
 
     for (auto it = this->words.begin(); it != this->words.end(); ++it) {
-      if (std::strncmp(*it, current, std::strlen(*it)) == 0) {
+      if (StartsWithWord(current, *it)) {
         std::strcpy(matchedWord, *it);
         LowercaseMatchedWord(matchedWord);
         advance = 0;
@@ -202,7 +208,7 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
       }
     }
 
-    for (; advance > 0; --advance) {
+    for (int step = 0; step < advance; ++step) {
       current = CharNextExA(static_cast<WORD>(g_textCodePage), current, 0);
     }
   }
