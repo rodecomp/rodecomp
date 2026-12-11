@@ -7287,7 +7287,8 @@ void UIExchangeWnd::OnMouseHover(int x, int y) {
   const int rowHeight = this->m_rowHeight;
   int tooltipX = x >= 280 ? 321 : 42;
   const int row = (tooltipY - 17) / rowHeight;
-  tooltipY = row * rowHeight + 4;
+  const int rowTop = row * this->m_rowHeight;
+  tooltipY = rowTop + 4;
   this->ToScreen(tooltipX, tooltipY);
 
   CMode* tooltip = g_modeMgr.currentMode;
@@ -10390,10 +10391,10 @@ void UIEquipWnd::DrawEquipSlots() {
         const int column = slot < 8 ? slot / 4 : row;
         auto* banned = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\ban.bmp")));
         int y = (row + 1) * 26 + this->m_contentTop;
-        if (slot >= 8) {
-          y = this->m_contentTop;
-        }
-        this->DrawBitmap(iconX[column], y + 18, banned, true);
+        const int top = this->m_contentTop;
+        y = slot >= 8 ? top : y;
+        y += 18;
+        this->DrawBitmap(iconX[column], y, banned, true);
       }
     }
   }
