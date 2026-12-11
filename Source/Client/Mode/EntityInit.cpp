@@ -318,23 +318,25 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
     packet.resize(sizeof(ActorMoveEntryNamedPacket), 0);
     ActorMoveEntryNamedPacket& entry = *reinterpret_cast<ActorMoveEntryNamedPacket*>(packet.data());
     FillLegacyActorEntry(entry, actor, ID_ZC_NOTIFY_MOVEENTRY8, name);
-    entry.moveStartTime = actor->routeStartTick;
-    float x = 0.0f;
-    float y = 0.0f;
-    int metadata = 0;
-    actor->route.Sample(timeGetTime(), &x, &y, &metadata);
+    [&]() {
+      entry.moveStartTime = actor->routeStartTick;
+      int metadata = 0;
+      float x = 0.0f;
+      float y = 0.0f;
+      actor->route.Sample(timeGetTime(), &x, &y, &metadata);
 
-    int cellX, cellY, subX, subY;
-    SplitMovementCoordinate(x, cellX, subX);
-    SplitMovementCoordinate(y, cellY, subY);
-    const int destinationX = actor->movementState[5];
-    const int destinationY = actor->destCellY;
-    entry.moveData[0] = static_cast<unsigned char>(cellX >> 2);
-    entry.moveData[1] = static_cast<unsigned char>((static_cast<unsigned int>(cellX) << 6) | ((cellY >> 4) & 0x3F));
-    entry.moveData[2] = static_cast<unsigned char>((static_cast<unsigned int>(cellY) << 4) | ((destinationX >> 6) & 0x0F));
-    entry.moveData[3] = static_cast<unsigned char>((destinationX << 2) | ((destinationY >> 8) & 3));
-    entry.moveData[4] = static_cast<unsigned char>(destinationY);
-    entry.moveData[5] = static_cast<unsigned char>((static_cast<unsigned int>(subX) << 4) | (subY & 0x0F));
+      int cellX, cellY, subX, subY;
+      SplitMovementCoordinate(x, cellX, subX);
+      SplitMovementCoordinate(y, cellY, subY);
+      const int destinationX = actor->movementState[5];
+      const int destinationY = actor->destCellY;
+      entry.moveData[0] = static_cast<unsigned char>(cellX >> 2);
+      entry.moveData[1] = static_cast<unsigned char>((static_cast<unsigned int>(cellX) << 6) | ((cellY >> 4) & 0x3F));
+      entry.moveData[2] = static_cast<unsigned char>((static_cast<unsigned int>(cellY) << 4) | ((destinationX >> 6) & 0x0F));
+      entry.moveData[3] = static_cast<unsigned char>((destinationX << 2) | ((destinationY >> 8) & 3));
+      entry.moveData[4] = static_cast<unsigned char>(destinationY);
+      entry.moveData[5] = static_cast<unsigned char>((static_cast<unsigned int>(subX) << 4) | (subY & 0x0F));
+    }();
     if (actor->objectType == PC_TYPE) {
       FillLegacyPcAppearance(entry, static_cast<const CPc*>(actor));
     }
