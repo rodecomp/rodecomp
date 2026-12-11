@@ -1084,13 +1084,17 @@ void UIRoMapWnd::DrawRecordLabels() {
       continue;
     }
 
-    this->DrawRoundedOutline(it->area.left, it->area.top, it->area.right - it->area.left, it->area.bottom - it->area.top, 0xFFFFFF);
+    const int left = it->area.left;
+    const int right = it->area.right;
+    const int top = it->area.top;
+    const int bottom = it->area.bottom;
+    this->DrawRoundedOutline(left, top, right - left, bottom - top, 0xFFFFFF);
     std::string name = it->name;
     if (name.size() > 4) {
       name.resize(name.size() - 4);
     }
 
-    const int textOffset = this->TextWidth(name.c_str(), 0, 0, 12, 1, 0) - it->area.left - it->area.right;
+    const int textOffset = this->TextWidth(name.c_str(), 0, 0, 12, 1, 0) - it->area.right - it->area.left;
     int x = textOffset / 2;
     if (x < 0) {
       x = -(textOffset / 2);
@@ -1099,7 +1103,7 @@ void UIRoMapWnd::DrawRecordLabels() {
     const std::string mapName = reinterpret_cast<const char*>(g_modeMgr.GetGameMode()->SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
     if (mapName == it->name) {
       const std::string mark = "\xA1\xDA";
-      const int markOffset = this->TextWidth(mark.c_str(), 0, 0, 12, 1, 0) - it->area.left - it->area.right;
+      const int markOffset = this->TextWidth(mark.c_str(), 0, 0, 12, 1, 0) - it->area.right - it->area.left;
       int markX = markOffset / 2;
       if (markX < 0) {
         markX = -(markOffset / 2);
