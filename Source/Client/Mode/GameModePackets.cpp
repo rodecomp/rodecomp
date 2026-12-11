@@ -14152,15 +14152,8 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
 }
 
 // INLINED
-static void SetNpcGuild(CGameActor* actor, std::uint32_t guildId, int guildVersion) {
-  if (guildId > 0) {
-    actor->SetGuildInfo(guildId, guildVersion);
-  }
-}
-
-// INLINED
-static void SetUnassignedNpcGuild(CGameActor* actor, std::uint32_t guildId, int guildVersion) {
-  if (guildId > 0 && !actor->GetGdid()) {
+static void ApplyNpcGuild(CGameActor* actor, std::uint32_t guildId, int guildVersion, bool overwrite) {
+  if (guildId > 0 && (overwrite || !actor->GetGdid())) {
     actor->SetGuildInfo(guildId, guildVersion);
   }
 }
@@ -14207,9 +14200,7 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
         static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
       const int guildVersion = packet->shield;
-      if (guildId > 0 && !actor->GetGdid()) {
-        actor->SetGuildInfo(guildId, guildVersion);
-      }
+      ApplyNpcGuild(actor, guildId, guildVersion, false);
     }
     if (packet->objectType == NPC_PET_TYPE) {
       if (g_session.petGid == packet->aid) {
@@ -14273,7 +14264,7 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
       if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
           static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
         const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
-        SetNpcGuild(actor, guildId, packet->shield);
+        ApplyNpcGuild(actor, guildId, packet->shield, true);
       }
     }
   }
@@ -14319,9 +14310,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
         static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
       const int guildVersion = packet->shield;
-      if (guildId > 0 && !actor->GetGdid()) {
-        actor->SetGuildInfo(guildId, guildVersion);
-      }
+      ApplyNpcGuild(actor, guildId, guildVersion, false);
     }
     actor->characterLevel = packet->actorFlags;
   } else {
@@ -14339,9 +14328,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
       const int accessory3 = packet->accessory3;
       const int guildVersion = packet->shield;
       const std::uint32_t guildId = (accessory2 << 16) | accessory3;
-      if (guildId > 0) {
-        actor->SetGuildInfo(guildId, guildVersion);
-      }
+      ApplyNpcGuild(actor, guildId, guildVersion, true);
     }
     actor->characterLevel = packet->actorFlags;
   }
@@ -15237,7 +15224,7 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
         static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
-      SetNpcGuild(actor, emblem, packet->shield);
+      ApplyNpcGuild(actor, emblem, packet->shield, true);
     }
     if (entry.head == 0x2E) {
       if (g_session.petGid == packet->aid) {
@@ -15285,7 +15272,7 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
         static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
-      SetUnassignedNpcGuild(actor, emblem, packet->shield);
+      ApplyNpcGuild(actor, emblem, packet->shield, false);
     }
     if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr) {
       if (!g_session.IsPlayerJobId(actor->GetEffectiveJob(-1))) {
@@ -15849,9 +15836,7 @@ void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
   } else {
     int isPc = 0;
     const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && !IsMonsterOrCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
     } else {
@@ -15984,9 +15969,7 @@ void CGameMode::ReceiveActorStandEntryOld2(const unsigned char* data) {
   } else {
     int isPc = 0;
     const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && !IsMonsterOrCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
     } else {
@@ -16122,9 +16105,7 @@ void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
   } else {
     int isPc = 0;
     const int job = packet->job;
-    if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && (JT_MON_BEGIN >= packet->job || JT_MONSTER_LAST <= packet->job) &&
-        static_cast<unsigned short>(packet->job - JT_EXTENDED_JOB_NAME_START) > JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 &&
-        !g_session.IsCompanionJob(job)) {
+    if ((JT_WARPNPC > job || JT_MON_BEGIN <= job) && !IsMonsterOrCompanionJob(job)) {
       isPc = 1;
       actor = new CPc;
     } else {
@@ -16245,9 +16226,7 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
         static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
       const int shield = packet->shield;
-      if (emblem > 0 && !actor->GetGdid()) {
-        actor->SetGuildInfo(emblem, shield);
-      }
+      ApplyNpcGuild(actor, emblem, shield, false);
     }
     if (entry.head == 0x2E) {
       if (g_session.petGid == packet->aid) {
@@ -16293,9 +16272,7 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
     if ((actorJob >= JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
         static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
-      if (emblem > 0) {
-        actor->SetGuildInfo(emblem, packet->shield);
-      }
+      ApplyNpcGuild(actor, emblem, packet->shield, true);
     }
     if (isPc && !IsAdminAccount(packet->aid) && !IsInvisible(packet->effectState)) {
       actor->LaunchEffect(EF_ENTRY2, ZeroVector3d(), 0.0f);
