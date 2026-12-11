@@ -69,7 +69,7 @@ bool CLoadPartyListAsyncWork::Execute() {
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x2F2701A7E56D3D89ULL), character, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x6B3301E1A3079125ULL), account, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x71B7691737C5A1AFULL), world, 4);
+  handler.AddField(OBFUSCATE_SOURCE_TEXT("WorldName", 0x71B7691737C5A1AFULL), world, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xC39FB559A17D3963ULL), this->m_token, 4);
 
   switch (this->m_search) {
