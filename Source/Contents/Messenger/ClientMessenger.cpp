@@ -4913,7 +4913,7 @@ int GetEquipTempValue(lua_State* state) {
 
   std::unordered_map<int, EquipmentValueC> values = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDisplayValues();
   auto found = values.find(args[0]);
-  lua_pushnumber(state, values.end() != found ? found->second.value : 0);
+  lua_pushnumber(state, (values.end() != found ? found->second : EquipmentValueC{}).value);
   return 1;
 }
 
@@ -5144,10 +5144,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshWearable(const std::ui
   found->second->IsPretend();
   auto combinations = this->m_itemCombinations.find(found->second->GetId());
   if (this->m_itemCombinations.end() != combinations) {
+    auto& properties = this->properties3;
     for (const unsigned int& combinationId : combinations->second) {
-      auto& properties = this->properties3;
-      if (properties.end() != properties.find(combinationId)) {
-        properties[combinationId]->IsPretend();
+      if (properties.end() != this->properties3.find(combinationId)) {
+        this->properties3[combinationId]->IsPretend();
       }
     }
   }
