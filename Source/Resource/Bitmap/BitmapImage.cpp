@@ -35,42 +35,6 @@ namespace {
   std::uint32_t Color(unsigned alpha, unsigned red, unsigned green, unsigned blue) {
     return (((((alpha << 8) + red) << 8) + green) << 8) + blue;
   }
-
-  // INLINED
-  template <typename Count>
-  __forceinline void ReadPalette(RGBQUAD* palette, unsigned char* first, unsigned char* second, const unsigned char*& source, Count count) {
-    std::memcpy(first, source, count * 2);
-    source += count * 2;
-    std::memcpy(second, source, count * 2);
-    source += count * 2;
-
-    int offset = 0;
-    for (Count i = 0; i < count; ++i) {
-      palette[i].rgbGreen = first[offset];
-      palette[i].rgbReserved = second[offset];
-      palette[i].rgbBlue = first[offset + 1];
-      palette[i].rgbRed = second[offset + 1];
-      offset += 2;
-    }
-  }
-
-  // INLINED
-  __forceinline void DecodeIndexedRows(const BitmapImage& image, unsigned char* rgb, const unsigned char* source, const RGBQUAD* palette, unsigned char* row) {
-    for (int y = image.height - 1; y >= 0; --y) {
-      const std::uint32_t stride = (image.width + 3) & ~3u;
-      std::memcpy(row, source, stride);
-      source += stride;
-      unsigned char* pixel = rgb + image.width * y * 3;
-
-      for (int x = 0; x < image.width; ++x) {
-        const int index = row[x];
-        pixel[0] = palette[index].rgbBlue;
-        pixel[1] = palette[index].rgbGreen;
-        pixel[2] = palette[index].rgbRed;
-        pixel += 3;
-      }
-    }
-  }
 }
 
 // OFFSET: 0x0074A680
@@ -139,7 +103,7 @@ bool CBitmapRes::DecodeBitmap(const void* input, int, bool iconOnly) {
   BITMAPFILEHEADER fileHeader;
   std::memcpy(&fileHeader, data, sizeof(fileHeader));
   char prefix[13];
-  std::memcpy(prefix, &fileHeader, sizeof(prefix) - 1);
+  std::memcpy(prefix, data, sizeof(prefix) - 1);
   prefix[sizeof(prefix) - 1] = 0;
   RGBQUAD palette[256];
   unsigned char row[4096];
@@ -170,8 +134,8 @@ bool CBitmapRes::DecodeBitmap(const void* input, int, bool iconOnly) {
       return false;
     }
 
-    this->image.height = height;
     this->image.width = width;
+    this->image.height = height;
     rgb = new unsigned char[width * height * 3];
     this->image.pixels = new std::uint32_t[this->image.width * this->image.height];
 
@@ -182,12 +146,53 @@ bool CBitmapRes::DecodeBitmap(const void* input, int, bool iconOnly) {
       unsigned char second[512];
 
       if (count != 0) {
-        ReadPalette(palette, first, second, source, count);
+        std::memcpy(first, source, count * 2);
+        source += count * 2;
+        std::memcpy(second, source, count * 2);
+        source += count * 2;
+        std::uint32_t i = 0;
+        int offset = 0;
+        while (i < count) {
+          palette[i].rgbGreen = first[offset];
+          palette[i].rgbReserved = second[offset];
+          offset++;
+          palette[i].rgbBlue = first[offset];
+          palette[i].rgbRed = second[offset];
+          offset++;
+          i++;
+        }
       } else {
-        ReadPalette(palette, first, second, source, 256);
+        std::memcpy(first, source, 512);
+        source += 512;
+        std::memcpy(second, source, 512);
+        source += 512;
+        int i = 0;
+        int offset = 0;
+        while (i < 256) {
+          palette[i].rgbGreen = first[offset];
+          palette[i].rgbReserved = second[offset];
+          offset++;
+          palette[i].rgbBlue = first[offset];
+          palette[i].rgbRed = second[offset];
+          offset++;
+          i++;
+        }
       }
 
-      DecodeIndexedRows(this->image, rgb, source, palette, row);
+      for (int y = this->image.height - 1; y >= 0; --y) {
+        const int padded = (this->image.width + 3) & ~3;
+        std::memcpy(row, source, padded);
+        source += padded;
+        unsigned char* pixel = rgb + this->image.width * y * 3;
+
+        for (int x = 0; x < this->image.width; ++x) {
+          const int index = row[x];
+          pixel[0] = palette[index].rgbBlue;
+          pixel[1] = palette[index].rgbGreen;
+          pixel[2] = palette[index].rgbRed;
+          pixel += 3;
+        }
+      }
     } else if (bits == 24) {
       auto* first = new unsigned char[this->image.width * this->image.height * 3];
       auto* second = new unsigned char[this->image.width * this->image.height * 2];
@@ -210,10 +215,9 @@ bool CBitmapRes::DecodeBitmap(const void* input, int, bool iconOnly) {
       int index = 0;
       for (int y = 0; y < this->image.height; ++y) {
         for (int x = 0; x < this->image.width; ++x) {
-          pixel[0] = *(second + this->image.width * y + x);
-          pixel[1] = first[index];
-          pixel[2] = first[index + 1];
-          index += 2;
+          pixel[0] = second[x + y * this->image.width];
+          pixel[1] = first[index++];
+          pixel[2] = first[index++];
           pixel += 3;
         }
       }
@@ -261,7 +265,22 @@ bool CBitmapRes::DecodeBitmap(const void* input, int, bool iconOnly) {
         return false;
       }
 
-      DecodeIndexedRows(this->image, rgb, data + fileHeader.bfOffBits, palette, row);
+      const unsigned char* source = data + fileHeader.bfOffBits;
+
+      for (int y = this->image.height - 1; y >= 0; --y) {
+        const int padded = (this->image.width + 3) & ~3;
+        std::memcpy(row, source, padded);
+        source += padded;
+        unsigned char* pixel = rgb + this->image.width * y * 3;
+
+        for (int x = 0; x < this->image.width; ++x) {
+          const int index = row[x];
+          pixel[0] = palette[index].rgbBlue;
+          pixel[1] = palette[index].rgbGreen;
+          pixel[2] = palette[index].rgbRed;
+          pixel += 3;
+        }
+      }
     } else if (infoHeader.biBitCount == 24) {
       if (fileHeader.bfOffBits > sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER)) {
         return false;
