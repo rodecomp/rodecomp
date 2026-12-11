@@ -15453,11 +15453,17 @@ void CRagEffect::StatusIconColumn() {
       }
 
       bool known = false;
-      for (int index = 0; index < foundCount; ++index) {
-        if (g_session.m_statusIconIds[index] == id) {
-          known = true;
-          break;
-        }
+      if (foundCount > 0) {
+        int index = 0;
+        int* ids = g_session.m_statusIconIds - 1;
+        do {
+          ++ids;
+          ++index;
+          if (id == *ids) {
+            known = true;
+            break;
+          }
+        } while (index < foundCount);
       }
 
       if (known) {
