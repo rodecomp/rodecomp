@@ -15094,21 +15094,25 @@ void CRagEffect::RenderAniClip(EZeffectClip* clip, const EZeffectTransform* tran
   const int blue = static_cast<unsigned char>(static_cast<int>(transform->crB));
   const std::uint32_t color = ((((((static_cast<int>(transform->crA) << 8) + red) << 8) + green) << 8) + blue);
 
-  for (int i = 0; i < 4; ++i) {
-    vertices[i].diffuse = color;
-  }
+  vertices[0].diffuse = color;
+  vertices[1].diffuse = color;
+  vertices[2].diffuse = color;
+  vertices[3].diffuse = color;
 
-  for (int i = 0; i < 4; ++i) {
-    vertices[i].specular = 0xFFFFFFFF;
-  }
+  vertices[0].specular = 0xFFFFFFFF;
+  vertices[1].specular = 0xFFFFFFFF;
+  vertices[2].specular = 0xFFFFFFFF;
+  vertices[3].specular = 0xFFFFFFFF;
 
-  for (int i = 0; i < 4; ++i) {
-    vertices[i].z = 3.102122e-05f;
-  }
+  vertices[0].z = 3.102122e-05f;
+  vertices[1].z = 3.102122e-05f;
+  vertices[2].z = 3.102122e-05f;
+  vertices[3].z = 3.102122e-05f;
 
-  for (int i = 0; i < 4; ++i) {
-    vertices[i].rhw = rhw;
-  }
+  vertices[0].rhw = rhw;
+  vertices[1].rhw = rhw;
+  vertices[2].rhw = rhw;
+  vertices[3].rhw = rhw;
 
   primitive->texture = texture;
   primitive->sourceBlend = transform->srcalpha;
