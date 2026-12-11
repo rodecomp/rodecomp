@@ -2550,7 +2550,8 @@ bool CEffectPrim::Prim3DParticleGravity() {
   this->placement.position = this->state.orgPos + this->state.deltaPos;
   this->state.size += this->state.sizeSpeed;
 
-  if (this->state.gravSpeed > 0.0f && this->placement.position.y > mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
+  const float z = this->placement.position.z;
+  if (this->state.gravSpeed > 0.0f && this->placement.position.y > mode->scene->terrain->Height(this->placement.position.x, z)) {
     this->state.gravSpeed /= -1.5f;
 
     if (this->state.playWaveType == 1) {
@@ -2940,8 +2941,10 @@ bool CEffectPrim::Prim3DParticleOrbit() {
 // OFFSET: 0x00BB8180
 // FUNCTION: fn_19783
 bool CEffectPrim::Prim3DParticleSpline() {
+  auto& rotation = this->state.rotTransform;
+  const vector3d point = this->state.master->placement.position + this->state.deltaPos2;
   const int roll = static_cast<int>(this->state.roll);
-  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+  this->state.orgPos = point;
 
   this->state.speed += this->state.accel;
   this->state.latitude += this->state.latiSpeed;
@@ -2949,8 +2952,8 @@ bool CEffectPrim::Prim3DParticleSpline() {
   this->state.gravSpeed += this->state.gravAccel;
 
   Forward(this->state.speed3d, this->state.speed - this->state.gravSpeed, this->state.transform.values);
-  this->state.rotTransform.MakeTransform(this->state.rotAxis, GetRadian(roll));
-  Lift(this->state.deltaPos3, this->state.latitude, this->state.rotTransform.values);
+  rotation.MakeTransform(this->state.rotAxis, GetRadian(roll));
+  Lift(this->state.deltaPos3, this->state.latitude, rotation.values);
 
   this->state.size += this->state.sizeSpeed;
   this->state.deltaPos -= this->state.speed3d;
@@ -4761,7 +4764,8 @@ bool CEffectPrim::PrimFieldFireflies() {
           offset.z = static_cast<float>(ClampedRandom(300) - 150);
           const C3dAttr* grid = g_modeMgr.GetGameMode()->scene->terrain;
           const int sink = ClampedRandom(5);
-          offset.y = grid->Height(this->placement.position.x + offset.x, this->placement.position.z + offset.z) - 20.0f - static_cast<float>(sink);
+          const auto& position = this->placement.position;
+          offset.y = grid->Height(position.x + offset.x, position.z + offset.z) - 20.0f - static_cast<float>(sink);
         } else {
           offset.x = static_cast<float>(ClampedRandom(200) + 25);
           offset.z = static_cast<float>(ClampedRandom(200) + 25);
@@ -4777,30 +4781,32 @@ bool CEffectPrim::PrimFieldFireflies() {
           }
         }
 
-        offset.x = this->placement.position.x + offset.x;
-        offset.z = this->placement.position.z + offset.z;
+        const auto& position = this->placement.position;
+        offset.x = position.x + offset.x;
+        offset.z = position.z + offset.z;
       }
 
-      for (int axis = 0; axis < 4; axis += 2) {
-        if (this->state.slots[index].height[axis + 1] > this->state.slots[index].height[axis]) {
-          this->state.slots[index].height[axis] += 1.0f;
+      const std::size_t slotIndex = index;
+      for (std::size_t axis = 0; axis < 4; axis += 2) {
+        if (this->state.slots[slotIndex].height[axis + 1] > this->state.slots[slotIndex].height[axis]) {
+          this->state.slots[slotIndex].height[axis] += 1.0f;
 
-          if (this->state.slots[index].height[axis] > 359.0f) {
-            this->state.slots[index].height[axis] = 359.0f;
+          if (this->state.slots[slotIndex].height[axis] > 359.0f) {
+            this->state.slots[slotIndex].height[axis] = 359.0f;
           }
 
-          if (this->state.slots[index].height[axis] > this->state.slots[index].height[axis + 1]) {
-            this->state.slots[index].height[axis + 1] = static_cast<float>(SafeRandom(static_cast<int>(this->state.slots[index].height[axis])));
+          if (this->state.slots[slotIndex].height[axis] > this->state.slots[slotIndex].height[axis + 1]) {
+            this->state.slots[slotIndex].height[axis + 1] = static_cast<float>(SafeRandom(static_cast<int>(this->state.slots[slotIndex].height[axis])));
           }
         } else {
-          this->state.slots[index].height[axis] -= 1.0f;
+          this->state.slots[slotIndex].height[axis] -= 1.0f;
 
-          if (this->state.slots[index].height[axis] < 0.0f) {
-            this->state.slots[index].height[axis] = 0.0f;
+          if (this->state.slots[slotIndex].height[axis] < 0.0f) {
+            this->state.slots[slotIndex].height[axis] = 0.0f;
           }
 
-          if (this->state.slots[index].height[axis] <= this->state.slots[index].height[axis + 1]) {
-            this->state.slots[index].height[axis + 1] = static_cast<float>(359 - SafeRandom(static_cast<int>(this->state.slots[index].height[axis])));
+          if (this->state.slots[slotIndex].height[axis] <= this->state.slots[slotIndex].height[axis + 1]) {
+            this->state.slots[slotIndex].height[axis + 1] = static_cast<float>(359 - SafeRandom(static_cast<int>(this->state.slots[slotIndex].height[axis])));
           }
         }
       }
