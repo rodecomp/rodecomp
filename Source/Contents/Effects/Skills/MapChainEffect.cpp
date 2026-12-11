@@ -92,17 +92,13 @@ void CMapChainEffect::UpdateParticleGeometry(CParticle* particle) {
   MapChainPoint points[4];
 
   const int tilt = particle->phaseParameter;
-  const float sinIndex = g_sinTable[index];
-  const float cosIndex = g_cosTable[index];
   const float scale = particle->scale;
-  const float centerY = scale * sinIndex;
-  const float sinTilt = g_sinTable[tilt];
-  const float cosTilt = g_cosTable[tilt];
-  const float centerX = sinTilt * scale * cosIndex;
-  const float centerZ = cosTilt * scale * cosIndex;
+  const float centerY = scale * g_sinTable[index];
+  const float centerX = g_sinTable[tilt] * scale * g_cosTable[index];
+  const float centerZ = g_cosTable[tilt] * scale * g_cosTable[index];
   const float speed = particle->speedParameter;
-  const float sideX = cosTilt * speed;
-  const float sideZ = -sinTilt * speed;
+  const float sideX = g_cosTable[tilt] * speed;
+  const float sideZ = -g_sinTable[tilt] * speed;
 
   points[0].x = (sideX + centerX) + 0.0f;
   points[0].y = (centerY + 0.0f) + particle->animationParameter;
