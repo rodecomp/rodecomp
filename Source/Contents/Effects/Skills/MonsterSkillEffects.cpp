@@ -2524,9 +2524,7 @@ void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
   particle->offsetY -= fall;
   particle->offsetZ += 0.0f;
 
-  particle->position.z = particle->offsetZ + this->position[2];
-  particle->position.x = particle->offsetX + this->position[0];
-  particle->position.y = particle->offsetY + this->position[1];
+  particle->position = vector3d{particle->offsetX + this->position[0], particle->offsetY + this->position[1], particle->offsetZ + this->position[2]};
 
   matrix scale;
   scale.SetScale(particle->scale, particle->scale, 1.0f);
