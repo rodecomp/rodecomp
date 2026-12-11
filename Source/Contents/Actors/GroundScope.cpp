@@ -145,20 +145,21 @@ void CGroundScope::Render(int argument) {
 
   for (int row = 0; row < this->m_size; ++row) {
     for (int column = 0; column < this->m_size; ++column) {
-      const float row0 = static_cast<float>(row) - center;
-      const float row1 = static_cast<float>(row + 1) - center;
-      const float column0 = static_cast<float>(column) - center;
-      const float column1 = static_cast<float>(column + 1) - center;
-      const float size = static_cast<float>(this->m_size);
+      const int x = left + column;
+      const int y = top + row;
+      const float u0 = column + 0 - center;
+      const float v0 = row + 0 - center;
+      const float u1 = column + 1 - center;
+      const float v1 = row + 1 - center;
       float uv[8];
-      uv[0] = (row0 * sine + column0 * cosine + center) / size;
-      uv[1] = (row0 * cosine - column0 * sine + center) / size;
-      uv[2] = (row0 * sine + column1 * cosine + center) / size;
-      uv[3] = (row0 * cosine - column1 * sine + center) / size;
-      uv[4] = (row1 * sine + column0 * cosine + center) / size;
-      uv[6] = (row1 * sine + column1 * cosine + center) / size;
-      uv[5] = (row1 * cosine - column0 * sine + center) / size;
-      uv[7] = (row1 * cosine - column1 * sine + center) / size;
+      uv[0] = (u0 * cosine + v0 * sine + center) / this->m_size;
+      uv[1] = (-u0 * sine + v0 * cosine + center) / this->m_size;
+      uv[2] = (u1 * cosine + v0 * sine + center) / this->m_size;
+      uv[3] = (-u1 * sine + v0 * cosine + center) / this->m_size;
+      uv[4] = (u0 * cosine + v1 * sine + center) / this->m_size;
+      uv[5] = (-u0 * sine + v1 * cosine + center) / this->m_size;
+      uv[6] = (u1 * cosine + v1 * sine + center) / this->m_size;
+      uv[7] = (-u1 * sine + v1 * cosine + center) / this->m_size;
 
       const char* name;
       std::uint32_t tint;
@@ -186,7 +187,7 @@ void CGroundScope::Render(int argument) {
       }
 
       CTexture* texture = g_texMgr.Load(name, 0, false, true, false);
-      ground->DrawGridDecal(reinterpret_cast<const float*>(argument), left + column, top + row, tint, *texture, uv);
+      ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, tint, *texture, uv);
     }
   }
 
