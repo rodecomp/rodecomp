@@ -272,15 +272,18 @@ bool CSoundMaker::OnProcess() {
 
   const float deltaX = player->placement.position.x - this->placement.position.x;
   const float deltaZ = player->placement.position.z - this->placement.position.z;
-  float signZ = 1.0f;
-  float signX = 1.0f;
+  float signX = 1.0f, signZ = 1.0f;
   if (deltaX >= 0.0f && deltaZ >= 0.0f) {
+    signX = 1.0f;
+    signZ = 1.0f;
   } else if (deltaX < 0.0f && deltaZ >= 0.0f) {
     signX = -1.0f;
+    signZ = 1.0f;
   } else if (deltaX < 0.0f && deltaZ < 0.0f) {
     signX = -1.0f;
     signZ = -1.0f;
   } else if (deltaX >= 0.0f && deltaZ < 0.0f) {
+    signX = 1.0f;
     signZ = -1.0f;
   }
 
