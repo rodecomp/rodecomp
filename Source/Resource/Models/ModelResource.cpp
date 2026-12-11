@@ -1373,7 +1373,6 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
 // OFFSET: 0x0075AB20
 // FUNCTION: fn_08021
 void C3dModelResV2::ReadVersion2(CFile& input) {
-  unsigned bytes;
   input.Read(&this->animationLength, 4);
   input.Read(&this->shade, 4);
   input.Read(&this->alpha, 1);
@@ -1383,7 +1382,7 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
   std::vector<std::string> textureNames;
 
   for (int index = 0; index < textureCount; ++index) {
-    bytes = 0;
+    unsigned bytes = 0;
     input.Read(&bytes, 4);
     char name[40]{};
     input.Read(name, bytes);
@@ -1394,7 +1393,7 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
   input.Read(&rootCount, 4);
 
   for (int index = 0; index < rootCount; ++index) {
-    bytes = 0;
+    unsigned bytes = 0;
     input.Read(&bytes, 4);
     char name[40]{};
     input.Read(name, bytes);
@@ -1408,31 +1407,37 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
     auto* node = new ModelNodeV2;
     node->model = this;
     node->mesh = new ModelMesh;
-    bytes = 0;
-    input.Read(&bytes, 4);
-    char name[40]{};
-    input.Read(name, bytes);
-    node->name = name;
-    bytes = 0;
-    input.Read(&bytes, 4);
+    {
+      unsigned bytes = 0;
+      input.Read(&bytes, 4);
+      char name[40]{};
+      input.Read(name, bytes);
+      node->name = name;
+    }
+    {
+      unsigned bytes = 0;
+      input.Read(&bytes, 4);
 
-    if (static_cast<int>(bytes) > 0) {
-      char parentName[40]{};
-      input.Read(parentName, bytes);
-      node->parentName = parentName;
+      if (static_cast<int>(bytes) > 0) {
+        char parentName[40]{};
+        input.Read(parentName, bytes);
+        node->parentName = parentName;
+      }
     }
 
-    int nodeTextureCount = 0;
-    input.Read(&nodeTextureCount, 4);
+    {
+      int nodeTextureCount = 0;
+      input.Read(&nodeTextureCount, 4);
 
-    for (int texture = 0; texture < nodeTextureCount; ++texture) {
-      int textureIndex = 0;
-      input.Read(&textureIndex, 4);
-      CTexture* loaded = g_texMgr.Load(textureNames[textureIndex].c_str(), 0, false, true, false);
-      node->textures.push_back(loaded);
+      for (int texture = 0; texture < nodeTextureCount; ++texture) {
+        int textureIndex = 0;
+        input.Read(&textureIndex, 4);
+        CTexture* loaded = g_texMgr.Load(textureNames[textureIndex].c_str(), 0, false, true, false);
+        node->textures.push_back(loaded);
 
-      if (loaded) {
-        loaded->Retain();
+        if (loaded) {
+          loaded->Retain();
+        }
       }
     }
 
@@ -1456,19 +1461,19 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
 
     for (int face = 0; face < faceCount; ++face) {
       ModelFace& target = faces[face];
-      bytes = 0;
+      unsigned bytes = 0;
       input.Read(&bytes, 4);
       std::vector<unsigned char> buffer;
       buffer.resize(bytes);
       input.Read(buffer.data(), bytes);
       ModelFaceHeader record;
       std::memcpy(&record, buffer.data(), sizeof(record));
+      target.texture = record.texture;
       target.twoSided = record.twoSided;
       for (int corner = 0; corner < 3; ++corner) {
         target.vertices[corner] = record.vertices[corner];
       }
       std::memcpy(target.textureVertices, record.textureVertices, sizeof(target.textureVertices));
-      target.texture = record.texture;
       const unsigned groups = (buffer.size() - sizeof(record)) / sizeof(std::uint32_t);
       target.smoothing.resize(groups);
       std::memcpy(target.smoothing.data(), buffer.data() + sizeof(record), groups * sizeof(std::uint32_t));
@@ -1497,13 +1502,15 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
     }
   }
 
-  int volumeCount = 0;
-  input.Read(&volumeCount, 4);
+  {
+    int volumeCount = 0;
+    input.Read(&volumeCount, 4);
 
-  for (int index = 0; index < volumeCount; ++index) {
-    auto* volume = new ModelVolume;
-    input.Read(volume, sizeof(ModelVolume));
-    this->volumes.push_back(volume);
+    for (int index = 0; index < volumeCount; ++index) {
+      auto* volume = new ModelVolume;
+      input.Read(volume, sizeof(ModelVolume));
+      this->volumes.push_back(volume);
+    }
   }
 }
 
