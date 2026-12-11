@@ -3021,7 +3021,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     g_session.selectedCharacterSlot = g_charInfo.slot;
     g_windowMgr.LoadShortcutItems();
     for (int i = 0; i < this->characterCount; ++i) {
-      if (this->characters[i].slot == g_charInfo.slot) {
+      if (g_charInfo.slot == this->characters[i].slot) {
         g_session.m_charSlot = this->characters[i].slot;
         g_session.SetJob(this->characters[i].job);
         g_session.m_gid = this->characters[i].gid;
@@ -3161,8 +3161,8 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       endpoint.port = servers[this->selectedServer].address.port;
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x2BAD156DE3E1F9D9ULL), servers[this->selectedServer].domain);
       g_charServerEndpoint = endpoint;
-      g_session.m_serverName = servers[this->selectedServer].address.name;
       g_charServerIp = servers[this->selectedServer].address.ip;
+      g_session.m_serverName = servers[this->selectedServer].address.name;
       CCheckAttendanceMgr* attendanceMgr = g_checkAttendanceMgr;
       attendanceMgr->LoadLocal(g_session.m_serverName);
       this->pendingCursorType = LOGIN_STATE_CONNECT_CHARACTER_SERVER;
@@ -3192,18 +3192,18 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     case SLOT_BILLING_MONTHLY_CARD:
       time = this->slotExtension.time1;
       std::sprintf(output, LookupMessage(MSI_BILLING_100), time / 60);
-      return 0;
+      break;
     case SLOT_BILLING_TIME_CARD:
       time = this->slotExtension.time1;
       std::sprintf(output, LookupMessage(MSI_BILLING_200), time / 3600, (time / 60) % 60, time % 60);
-      return 0;
+      break;
     case SLOT_BILLING_FREE:
       std::sprintf(output, LookupMessage(MSI_BILLING_300));
-      return 0;
+      break;
     case SLOT_BILLING_FREE_PERIOD:
       time = this->slotExtension.time2 - this->slotExtension.time1;
       std::sprintf(output, LookupMessage(MSI_BILLING_400), time / 3600, (time / 60) % 60, time % 60);
-      return 0;
+      break;
     case SLOT_BILLING_INTERNET_CAFE_CARD:
       if (this->slotExtension.time1) {
         time = this->slotExtension.time1;
@@ -3212,20 +3212,21 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
         time = this->slotExtension.time2;
         std::sprintf(output, LookupMessage(MSI_BILLING_501), time / 3600, (time / 60) % 60, time % 60);
       }
-      return 0;
+      break;
     case SLOT_BILLING_INTERNET_CAFE_FREE_PERIOD:
       std::sprintf(output, LookupMessage(MSI_BILLING_600));
-      return 0;
+      break;
     case SLOT_BILLING_INTERNET_CAFE_FREE:
       std::sprintf(output, LookupMessage(MSI_BILLING_700));
-      return 0;
+      break;
     case SLOT_BILLING_TIME_CARD_REGION:
       std::sprintf(output, LookupMessage(MSI_BILLING_800));
-      return 0;
+      break;
     default:
       std::sprintf(output, LookupMessage(MSI_CHARACTER_INFO));
-      return 0;
+      break;
     }
+    return 0;
   }
   case LMM_SELECT_REPLAY_DATA:
     GetRagConnection().m_replayMode = 1;
