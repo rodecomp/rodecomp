@@ -110,6 +110,7 @@
 #include "UI/Text/UITextViewer.h"
 #include "Utility/Cipher/XorBytes.h"
 #include <algorithm>
+#include <bit>
 #include <set>
 #include <direct.h>
 #include <io.h>
@@ -4857,14 +4858,6 @@ void CGameMode::ShowSpecialPopup(int popupId) {
   }
 }
 
-// INLINED
-static void SetSpiritCount(CRagEffect* effect, short value) {
-  vector3d count{static_cast<float>(value), 0.0f, 0.0f};
-  if (effect) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&count), 0, 0, 0, 0);
-  }
-}
-
 // OFFSET: 0x00D7A690
 // FUNCTION: fn_22191
 void CGameMode::Zc_Spirits2(const unsigned char* data) {
@@ -4903,29 +4896,41 @@ void CGameMode::Zc_Spirits2(const unsigned char* data) {
     return;
   }
 
-  CRagEffect* effect;
   if (actor->GetEffectiveJob(-1) == JT_MONK_B) {
-    if (actor->HasId(EF_CHOOKGI2) || packet->accountId == AID_NONE) {
-      return;
+    if (!actor->HasId(EF_CHOOKGI2)) {
+      if (packet->accountId != AID_NONE) {
+        CRagEffect* effect = actor->LaunchEffect(EF_CHOOKGI2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        ZeroVector3d count;
+        count.x = static_cast<float>(packet->value);
+        if (effect) {
+          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&count), 0, 0, 0, 0);
+        }
+      }
     }
-
-    effect = actor->LaunchEffect(EF_CHOOKGI2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   } else if (actor->GetEffectiveJob(-1) == JT_GUNSLINGER || actor->GetEffectiveJob(-1) == JT_REBELLION || actor->GetEffectiveJob(-1) == JT_GUNSLINGER_B ||
              actor->GetEffectiveJob(-1) == JT_REBELLION_B || actor->GetEffectiveJob(-1) == JT_NIGHT_WATCH) {
-    if (actor->HasId(EF_CHOOKGI3) || packet->accountId == AID_NONE) {
-      return;
+    if (!actor->HasId(EF_CHOOKGI3)) {
+      if (packet->accountId != AID_NONE) {
+        CRagEffect* effect = actor->LaunchEffect(EF_CHOOKGI3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        ZeroVector3d count;
+        count.x = static_cast<float>(packet->value);
+        if (effect) {
+          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&count), 0, 0, 0, 0);
+        }
+      }
     }
-
-    effect = actor->LaunchEffect(EF_CHOOKGI3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   } else {
-    if (actor->HasId(EF_CHOOKGI) || packet->accountId == AID_NONE) {
-      return;
+    if (!actor->HasId(EF_CHOOKGI)) {
+      if (packet->accountId != AID_NONE) {
+        CRagEffect* effect = actor->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        ZeroVector3d count;
+        count.x = static_cast<float>(packet->value);
+        if (effect) {
+          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&count), 0, 0, 0, 0);
+        }
+      }
     }
-
-    effect = actor->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }
-
-  SetSpiritCount(effect, packet->value);
 }
 
 // OFFSET: 0x00D7A920
@@ -13423,6 +13428,11 @@ void CGameMode::ReceiveGuildMemberAdd4(const unsigned char* data) {
   g_windowMgr.RefreshGuildWindows();
 }
 
+struct ActorWeaponLook {
+  /* 0000 */ int rightHand;
+  /* 0004 */ int leftHand;
+};
+
 struct ActorStandEntry {
   // OFFSET: 0x00D042F0
   // FUNCTION: fn_21558
@@ -13443,8 +13453,13 @@ struct ActorStandEntry {
   /* 001C */ int xSize;
   /* 0020 */ int ySize;
   /* 0024 */ int head;
-  /* 0028 */ int weapon;
-  /* 002C */ int shield;
+  union {
+    /* 0028 */ std::int64_t weaponLook;
+    struct {
+      /* 0028 */ int weapon;
+      /* 002C */ int shield;
+    };
+  };
   /* 0030 */ int accessory;
   /* 0034 */ int state;
   /* 0038 */ int bodyState;
@@ -13467,6 +13482,9 @@ struct ActorStandEntry {
   /* 007C */ int field_7C;
 };
 
+static_assert(sizeof(ActorWeaponLook) == 8);
+static_assert(offsetof(ActorStandEntry, weaponLook) == 0x28);
+static_assert(offsetof(ActorStandEntry, shield) == 0x2C);
 static_assert(sizeof(ActorStandEntry) == 0x80);
 
 // OFFSET: 0x00D7AFA0
@@ -13483,8 +13501,7 @@ void CGameMode::SpawnStandingPc(
   entry.cellY = cellY;
   entry.direction = 4;
   entry.head = head;
-  entry.weapon = weapon;
-  entry.shield = shield;
+  entry.weaponLook = std::bit_cast<std::int64_t>(ActorWeaponLook{weapon, shield});
   entry.accessory = accessory;
   entry.accessory2 = accessory2;
   entry.accessory3 = accessory3;
@@ -13497,14 +13514,12 @@ void CGameMode::SpawnStandingPc(
 
   CGameActor* actor = this->scene->GetGameActorByAID(aid);
   if (actor) {
-    const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
-    actor->SendMsg(nullptr, AM_STANDENTRY2, value, 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   } else {
     actor = new CPc;
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
-    const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
-    actor->SendMsg(nullptr, AM_INITSTANDENTRY2, value, 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   }
   actor->storedActorEntry = 1;
 }
@@ -13523,8 +13538,7 @@ void CGameMode::SpawnStandingPc2(
   entry.cellY = cellY;
   entry.direction = 4;
   entry.head = head;
-  entry.shield = shield;
-  entry.weapon = weapon;
+  entry.weaponLook = std::bit_cast<std::int64_t>(ActorWeaponLook{weapon, shield});
   entry.accessory = accessory;
   entry.accessory2 = accessory2;
   entry.accessory3 = accessory3;
@@ -13538,14 +13552,12 @@ void CGameMode::SpawnStandingPc2(
 
   CGameActor* actor = this->scene->GetGameActorByAID(aid);
   if (actor) {
-    const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
-    actor->SendMsg(nullptr, AM_STANDENTRY2, value, 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   } else {
     actor = new CPc;
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
-    const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
-    actor->SendMsg(nullptr, AM_INITSTANDENTRY2, value, 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   }
   actor->storedActorEntry = 1;
 }
