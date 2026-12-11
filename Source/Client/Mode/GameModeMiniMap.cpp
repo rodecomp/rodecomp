@@ -86,7 +86,7 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
     }
 
     RenderPrimitive* command = &*this->m_current;
-    ++this->m_current;
+    this->m_current++;
     new (command) RenderPrimitive;
 
     return command;
