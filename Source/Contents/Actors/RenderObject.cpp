@@ -491,30 +491,21 @@ float CRenderObject::GetMotionActionSpeed(unsigned animation) const {
 // OFFSET: 0x00CBFAE0
 // FUNCTION: fn_21118
 void CRenderObject::SetAction(unsigned animation, int, int repeat) {
-  float speed = this->render.action->Speed(animation);
-  if (g_replayAnimationScaling != 0) {
-    speed *= Replay::Instance().AnimationScale();
-  }
-  if (speed > 0.0f) {
-    this->render.speed = speed;
-  }
-  if (this->render.speed < 1.0f) {
+  const auto setSpeed = [this](float speed) {
     if (g_replayAnimationScaling != 0) {
-      speed = Replay::Instance().AnimationScale();
-      if (speed > 0.0f) {
-        this->render.speed = speed;
+      const float scaled = speed * Replay::Instance().AnimationScale();
+      if (scaled > 0.0f) {
+        this->render.speed = scaled;
       }
-    } else {
-      this->render.speed = 1.0f;
+    } else if (speed > 0.0f) {
+      this->render.speed = speed;
     }
+  };
+  setSpeed(this->render.action->Speed(animation));
+  if (this->render.speed < 1.0f) {
+    setSpeed(1.0f);
   }
-  speed = this->render.speed * this->render.motionSpeedScale;
-  if (g_replayAnimationScaling != 0) {
-    speed *= Replay::Instance().AnimationScale();
-  }
-  if (speed > g_zeroValue) {
-    this->render.speed = speed;
-  }
+  setSpeed(this->render.speed * this->render.motionSpeedScale);
 
   this->render.animation = animation;
   this->render.previousAnimation = animation;
@@ -2045,7 +2036,8 @@ void CRenderObject::DrawSpriteEffects(
     }
   }
 
-  if ((color >> 24) < 0xFF) {
+  const auto* channels = reinterpret_cast<const unsigned char*>(&color);
+  if (channels[offsetof(SpriteColor, alpha)] < 0xFF) {
     *blend = 1;
   }
   if ((this->render.flags & 1) != 0) {
@@ -2055,13 +2047,15 @@ void CRenderObject::DrawSpriteEffects(
   this->DrawPulseOutline(*cell, box, offset, bottomRhw, topRhw, palette, image, color);
 
   if ((this->render.flags & 0x800) != 0) {
-    int step = 1;
-    for (int distance = 3; distance <= 30; distance += 3, ++step) {
-      short alpha;
+    SpriteQuad shadow;
+    short alpha;
+    for (int step = 1; step <= 10; ++step) {
       if (this->render.effectPhase <= 130) {
-        alpha = this->render.effectPhase - (step * 5 + 50);
+        alpha = this->render.effectPhase - 50;
+        alpha -= step * 5;
       } else {
-        alpha = 245 - step * 10 - this->render.effectPhase;
+        alpha = 145 - this->render.effectPhase;
+        alpha += (10 - step) * 10;
       }
       if (alpha > 200) {
         alpha = 200;
@@ -2070,61 +2064,54 @@ void CRenderObject::DrawSpriteEffects(
         alpha = 0;
       }
 
-      CGameMode* mode = g_modeMgr.GetGameMode();
-      const float spread = 400.0f / mode->camera->camera.desiredDistance * static_cast<float>(distance);
-
-      SpriteQuad shadow;
+      float spread = static_cast<float>(step * 3);
+      spread *= 400.0f / g_modeMgr.GetGameMode()->camera->camera.desiredDistance;
       shadow.top = static_cast<float>(box->top) - spread;
       shadow.bottom = static_cast<float>(box->bottom) + spread;
-      float left = static_cast<float>(box->left) + offset;
-      float right = static_cast<float>(box->right) + offset;
-      if (left > right) {
-        left += spread;
-        right -= spread;
+      shadow.left = static_cast<float>(box->left) + offset;
+      shadow.right = static_cast<float>(box->right) + offset;
+      if (shadow.left > shadow.right) {
+        shadow.left += spread;
+        shadow.right -= spread;
       } else {
-        left -= spread;
-        right += spread;
+        shadow.left -= spread;
+        shadow.right += spread;
       }
-      shadow.left = left;
-      shadow.right = right;
-      shadow.image = image;
-      shadow.color = (alpha << 24) + 0xFFFFFF;
       shadow.bottomRhw = bottomRhw + spread * 0.000005f + 0.00001f;
       shadow.topRhw = topRhw + spread * 0.000005f + 0.00001f;
-      shadow.angle = static_cast<float>(static_cast<int>(this->render.spriteAngle) + cell->rotation);
+      shadow.image = image;
+      shadow.color = (alpha << 24) + 0xFFFFFF;
+      shadow.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
       this->DrawQuad(shadow, palette, 5, 0.0f, 0.0f, 0);
     }
   }
 
   if ((this->render.flags & 0x80002) != 0) {
+    SpriteQuad glow;
     for (int distance = 1; distance <= 2; ++distance) {
       const unsigned char alpha = this->render.outlineAlpha;
-      CGameMode* mode = g_modeMgr.GetGameMode();
-      const float spread = 400.0f / mode->camera->camera.desiredDistance * static_cast<float>(distance);
-
-      SpriteQuad glow;
+      float spread = static_cast<float>(distance);
+      spread *= 400.0f / g_modeMgr.GetGameMode()->camera->camera.desiredDistance;
       glow.top = static_cast<float>(box->top) - spread;
       glow.bottom = static_cast<float>(box->bottom) + spread;
-      float left = static_cast<float>(box->left) + offset;
-      float right = static_cast<float>(box->right) + offset;
-      if (left > right) {
-        left += spread;
-        right -= spread;
+      glow.left = static_cast<float>(box->left) + offset;
+      glow.right = static_cast<float>(box->right) + offset;
+      if (glow.left > glow.right) {
+        glow.left += spread;
+        glow.right -= spread;
       } else {
-        left -= spread;
-        right += spread;
+        glow.left -= spread;
+        glow.right += spread;
       }
-      glow.left = left;
-      glow.right = right;
-      glow.image = image;
       glow.bottomRhw = bottomRhw + spread * 0.000005f + 0.00001f;
       glow.topRhw = topRhw + spread * 0.000005f + 0.00001f;
+      glow.image = image;
       if ((this->render.flags & 2) != 0) {
         glow.color = (alpha << 24) + 0x3737FF;
       } else {
         glow.color = (alpha << 24) + 0x059B05;
       }
-      glow.angle = static_cast<float>(static_cast<int>(this->render.spriteAngle) + cell->rotation);
+      glow.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
       this->DrawQuad(glow, palette, 5, 0.0f, 0.0f, 0);
     }
   }
