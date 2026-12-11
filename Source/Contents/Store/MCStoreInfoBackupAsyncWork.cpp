@@ -76,7 +76,7 @@ bool CMCStoreInfoBackupLoadAsyncWork::Execute() {
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x2B8725D7E95325F5ULL), account, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x899D11BB83695B0DULL), character, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xBDADDD87C5A50B6BULL), this->m_token, 4);
+  handler.AddField(OBFUSCATE_SOURCE_TEXT("AuthToken", 0xBDADDD87C5A50B6BULL), this->m_token, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("Type", 0x7989830DE73B9DBDULL), type, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x2F2701A7E56D3D89ULL), name, 4);
 
@@ -144,7 +144,7 @@ bool CMCStoreInfoBackupSaveAsyncWork::Execute() {
   handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xD98F03A52D35636DULL), this->m_token, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x0F0F8B6B8F9D19D1ULL), name, 4);
   handler.AddField(OBFUSCATE_BYTES_TEXT("Type", 0x3375B1C7DBB5FD55ULL), type, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("data", 0x1D6D75EDE7CD311FULL), this->m_data, 4);
+  handler.AddField(OBFUSCATE_ARRAY("data", 0x1D6D75EDE7CD311FULL, char).Text(), this->m_data, 4);
 
   if (handler.Perform() != 0) {
     this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("fail", 0x59278F63D79F3DA1ULL)), saveSource, 112);
