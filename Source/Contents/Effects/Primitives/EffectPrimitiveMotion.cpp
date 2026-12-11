@@ -7013,8 +7013,8 @@ bool CEffectPrim::OnProcess() {
         --slot.riseAngle;
 
         if (slot.riseAngle < 10) {
-          slot.alphaB = 0;
           slot.riseAngle = 10;
+          slot.alphaB = 0;
         }
 
         if (slot.distance < 4.0f) {
