@@ -1766,7 +1766,7 @@ int UIRune_Decom::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
           RuneDecomRequestPacket packet;
           packet.id = ID_CZ_RUNE_REQ_DECOMPOSE;
           packet.itemId = item.GetItemId();
-          packet.itemIndex = item.identity[1];
+          packet.itemIndex = item.itemIndex;
           packet.decomType = this->m_decomType + 1;
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
           CRuneSystemMgr::GetInstance()->SetRequestPending(true);

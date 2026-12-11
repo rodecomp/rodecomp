@@ -157,7 +157,7 @@ void UIMerchantItemLogWnd::Paint() {
           char grouped[64];
           std::memset(price, 0, sizeof(price));
           std::memset(grouped, 0, sizeof(grouped));
-          const int length = std::sprintf(price, " %10s Zeny", FormatGroupedInteger(static_cast<int>(item.prices[0]), grouped, sizeof(grouped)));
+          const int length = std::sprintf(price, " %10s Zeny", FormatGroupedInteger(static_cast<int>(item.price), grouped, sizeof(grouped)));
           this->DrawTextAt(textX, textY, price, length, 0, 12, 0, 0, 0);
           textX += 110;
 
@@ -181,7 +181,7 @@ void UIMerchantItemLogWnd::Paint() {
 // FUNCTION: fn_13577
 void UIMerchantItemLogWnd::OnMouseHover(int x, int y) {
   ITEM_INFO item = this->GetItemAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     const int column = (x - 40) / 32;
     const int row = (y - 17) / 32;
     int tooltipY = row * 32 + 1;
@@ -226,7 +226,7 @@ void UIMerchantItemLogWnd::OnProcess() {
 void UIMerchantItemLogWnd::OnRBtnDown(int x, int y) {
   ITEM_INFO item = this->GetItemAt(x, y);
 
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     g_modeMgr.GetGameMode();
     g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
   }

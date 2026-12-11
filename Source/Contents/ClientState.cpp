@@ -1021,7 +1021,7 @@ void CSession::SetPetInfoAlert(bool enabled) {
 void CSession::CollectCardItems() {
   this->m_cardItems.clear();
   for (std::list<ITEM_INFO>::iterator it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
-    if (it->identity[0] == 6) {
+    if (it->itemType == 6) {
       this->m_cardItems.push_back(*it);
     }
   }

@@ -279,7 +279,7 @@ void UILapineBoxWnd::Paint() {
 // FUNCTION: fn_04177
 bool UILapineBoxWnd::AddIngredient(std::uint32_t id, int quantity) {
   if (this->items.size() < 10) {
-    if (std::find_if(this->items.begin(), this->items.end(), [id](ITEM_INFO entry) { return id == entry.identity[1]; }) != this->items.end()) {
+    if (std::find_if(this->items.begin(), this->items.end(), [id](ITEM_INFO entry) { return id == entry.itemIndex; }) != this->items.end()) {
       return false;
     }
     ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
@@ -316,7 +316,7 @@ bool UILapineBoxWnd::AddIngredient(std::uint32_t id, int quantity) {
 // FUNCTION: fn_04178
 unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
   ITEM_INFO owned = g_session.LookupClientItemByIdentity(id);
-  if (owned.identity[1] <= 0) {
+  if (owned.itemIndex <= 0) {
     return 0;
   }
 
@@ -325,7 +325,7 @@ unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
     return 0;
   }
 
-  if (g_session.HasSwapEquipmentItem(owned.identity[1]) == 1) {
+  if (g_session.HasSwapEquipmentItem(owned.itemIndex) == 1) {
     return 0;
   }
 
@@ -338,7 +338,7 @@ unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
     return 0;
   }
 
-  auto entry = std::find_if(this->items.begin(), this->items.end(), [id](UIIngredientInfoWnd* info) { return id == info->item.identity[1]; });
+  auto entry = std::find_if(this->items.begin(), this->items.end(), [id](UIIngredientInfoWnd* info) { return id == info->item.itemIndex; });
   if (entry != this->items.end()) {
     (*entry)->item.quantity += it->quantity;
     (*entry)->insufficient = 0;

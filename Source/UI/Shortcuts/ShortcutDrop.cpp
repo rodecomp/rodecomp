@@ -146,12 +146,12 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     }
   } else if (value.source != DRAG_ITEM_STORAGE && value.source != DRAG_ITEM_MERCHANT_INVENTORY) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(value.id);
-    if (item.identity[1] <= 0 || item.identified == 0) {
+    if (item.itemIndex <= 0 || item.identified == 0) {
       g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       return;
     }
 
-    switch (item.identity[0]) {
+    switch (item.itemType) {
     case TYPE_EVENT:
     case TYPE_ARROW:
     case TYPE_AMMO:
@@ -173,7 +173,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     }
     }
 
-    switch (item.identity[0]) {
+    switch (item.itemType) {
     case TYPE_ARMOR:
     case TYPE_WEAPON:
     case TYPE_BOW:
@@ -183,7 +183,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     case TYPE_ARMORMB:
     case TYPE_ARMORTMB:
     case TYPE_GUN:
-      if (item.identity[2] == 0) {
+      if (item.location == 0) {
         break;
       }
     case TYPE_HEAL:
@@ -296,8 +296,8 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     }
   } else if (value.source != DRAG_ITEM_STORAGE && value.source != DRAG_ITEM_MERCHANT_INVENTORY) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(value.id);
-    if (item.identity[1] > 0 && item.identified != 0) {
-      switch (item.identity[0]) {
+    if (item.itemIndex > 0 && item.identified != 0) {
+      switch (item.itemType) {
       case TYPE_ARMOR:
       case TYPE_WEAPON:
       case TYPE_BOW:
@@ -307,7 +307,7 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       case TYPE_ARMORMB:
       case TYPE_ARMORTMB:
       case TYPE_GUN:
-        if (item.identity[2] == 0) {
+        if (item.location == 0) {
           break;
         }
       case TYPE_HEAL:

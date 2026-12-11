@@ -1178,10 +1178,10 @@ void CGameMode::ReceivePartyItemPickup(const unsigned char* data) {
   MessengerMember member = g_session.PartyByAccount(packet->aid);
   if (packet->aid != g_session.m_aid && member.valid) {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->itemId;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->itemId;
+    item.wearLocation = 0;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
       item.cards[card] = packet->cards[card];
@@ -1465,13 +1465,13 @@ void CGameMode::ReceiveItem1784List(const unsigned char* data) {
     memcpy_s(&entry, sizeof(entry), &packet->entries[i], sizeof(entry));
 
     ITEM_INFO item;
-    item.identity[1] = -1;
+    item.itemIndex = -1;
     item.SetItemId(entry.itemId);
-    item.saleData.purchaseCount = entry.purchaseParameter;
+    item.purchaseCount = entry.purchaseParameter;
     item.quantity = entry.quantity;
-    item.prices[0] = entry.price;
-    item.saleData.startTime = entry.saleParameter1;
-    item.saleData.endTime = entry.saleParameter2;
+    item.price = entry.price;
+    item.startTime = entry.saleParameter1;
+    item.endTime = entry.saleParameter2;
     item.bindOnEquip = 8;
     item.identified = 1;
     item.GetIdDisplayName(name, capacity, 0);
@@ -1501,7 +1501,7 @@ void CGameMode::ReceiveCardCompositionResult(const unsigned char* data) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_COMPOUNDING_SUCCEESS)), 0xFFFF00, 0, 0, 0);
     ITEM_INFO card = g_session.LookupClientItemByIdentity(packet->cardIndex);
     ITEM_INFO equip = g_session.LookupClientItemByIdentity(packet->equipIndex);
-    if (equip.identity[1] <= 0 || card.identity[1] <= 0) {
+    if (equip.itemIndex <= 0 || card.itemIndex <= 0) {
       break;
     }
 
@@ -1528,7 +1528,7 @@ void CGameMode::ReceiveCardCompositionResult(const unsigned char* data) {
 void CGameMode::ReceiveRefineResult(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const RefineResultPacket*>(data);
   ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     item.refiningLevel = packet->refine;
     g_session.UpdateInventoryItem(item, 1);
   }
@@ -2179,7 +2179,7 @@ void CGameMode::ReceiveItemSlotAddOptions(const unsigned char* data) {
   }
 
   ITEM_INFO item;
-  item.identity[0] = packet->type;
+  item.itemType = packet->type;
   item.SetItemId(packet->itemId);
   item.quantity = packet->slot;
   item.damaged = packet->damaged;
@@ -2188,12 +2188,12 @@ void CGameMode::ReceiveItemSlotAddOptions(const unsigned char* data) {
   for (int card = 0; card < 4; ++card) {
     item.cards[card] = packet->cards[card];
   }
-  item.identity[1] = 0xFFFFFFFF;
+  item.itemIndex = 0xFFFFFFFF;
   item.optionCount = CountItemSlotOptions(packet->options);
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = packet->options[index];
   }
-  item.identity[2] = packet->expireTime;
+  item.location = packet->expireTime;
   item.sprite = packet->bindType;
   g_session.AddItemSlot(item);
 }
@@ -2212,7 +2212,7 @@ void CGameMode::ReceiveItemSlotAddGrade(const unsigned char* data) {
   }
 
   ITEM_INFO item;
-  item.identity[0] = packet->type;
+  item.itemType = packet->type;
   item.SetItemId(packet->itemId);
   item.quantity = packet->slot;
   item.damaged = packet->damaged;
@@ -2221,12 +2221,12 @@ void CGameMode::ReceiveItemSlotAddGrade(const unsigned char* data) {
   for (int card = 0; card < 4; ++card) {
     item.cards[card] = packet->cards[card];
   }
-  item.identity[1] = 0xFFFFFFFF;
+  item.itemIndex = 0xFFFFFFFF;
   item.optionCount = CountItemSlotOptions(packet->options);
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = packet->options[index];
   }
-  item.identity[2] = packet->expireTime;
+  item.location = packet->expireTime;
   item.sprite = packet->bindType;
   item.grade = packet->grade;
   g_session.AddItemSlot(item);
@@ -2256,7 +2256,7 @@ void CGameMode::ReceiveItemOptionsRefresh(const unsigned char* data) {
   }
 
   ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     item.refiningLevel = packet->refine;
     item.optionCount = CountItemSlotOptions(packet->options);
     for (int index = 0; index < item.optionCount; ++index) {
@@ -2680,7 +2680,7 @@ void CGameMode::ReceiveWindow348Result(unsigned char result, std::int16_t index)
     g_windowMgr.CloseWindow(WID_ITEMREFORMWND);
     g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_SUCCESS, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     ITEM_INFO item = g_session.LookupClientItemByIdentity(index);
-    if (item.identity[1] <= 0) {
+    if (item.itemIndex <= 0) {
       return;
     }
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
@@ -3237,29 +3237,29 @@ void CGameMode::ReceiveGuildStorageLog(const unsigned char* data) {
     for (int i = 0; i < packet->count; ++i) {
       const GuildStorageLogPacketEntry& record = entries[i];
       ITEM_INFO item;
-      item.recordIds[0] = record.logId;
-      item.recordIds[1] = record.quantity;
+      item.recordLogId = record.logId;
+      item.recordQuantity = record.quantity;
       item.recordType = record.operation;
       std::strcpy(reinterpret_cast<char*>(item.recordName), record.name);
       std::strcpy(reinterpret_cast<char*>(item.recordDate), record.date);
       char number[16] = {};
       item.itemId = _itoa(record.itemId, number, 10);
       item.identified = record.identified;
-      item.identity[0] = record.count;
+      item.itemType = record.count;
       item.refiningLevel = record.refine;
       item.cards[0] = record.card0;
       item.cards[1] = record.card1;
       item.cards[2] = record.card2;
       item.cards[3] = record.card3;
       GuildStorageLogEntry entry;
-      entry.logId = item.recordIds[0];
-      entry.quantity = item.recordIds[1];
+      entry.logId = item.recordLogId;
+      entry.quantity = item.recordQuantity;
       entry.operation = item.recordType;
       std::strcpy(entry.characterName, reinterpret_cast<const char*>(item.recordName));
       std::strcpy(entry.timestamp, reinterpret_cast<const char*>(item.recordDate));
       entry.itemName = item.DisplayName(0);
       entry.identified = item.identified;
-      entry.itemType = item.identity[0];
+      entry.itemType = item.itemType;
       entry.refineLevel = item.refiningLevel;
       std::memcpy(entry.cards, item.cards, sizeof(entry.cards));
       entry.category = record.highlighted;
@@ -3269,29 +3269,29 @@ void CGameMode::ReceiveGuildStorageLog(const unsigned char* data) {
     for (int i = 0; i < packet->count; ++i) {
       const GuildStorageLogPacketEntry& record = entries[i];
       ITEM_INFO item;
-      item.recordIds[0] = record.logId;
-      item.recordIds[1] = record.quantity;
+      item.recordLogId = record.logId;
+      item.recordQuantity = record.quantity;
       item.recordType = record.operation;
       std::strcpy(reinterpret_cast<char*>(item.recordName), record.name);
       std::strcpy(reinterpret_cast<char*>(item.recordDate), record.date);
       char number[16] = {};
       item.itemId = _itoa(record.itemId, number, 10);
       item.identified = record.identified;
-      item.identity[0] = record.count;
+      item.itemType = record.count;
       item.refiningLevel = record.refine;
       item.cards[0] = record.card0;
       item.cards[1] = record.card1;
       item.cards[2] = record.card2;
       item.cards[3] = record.card3;
       GuildStorageLogEntry entry;
-      entry.logId = item.recordIds[0];
-      entry.quantity = item.recordIds[1];
+      entry.logId = item.recordLogId;
+      entry.quantity = item.recordQuantity;
       entry.operation = item.recordType;
       std::strcpy(entry.characterName, reinterpret_cast<const char*>(item.recordName));
       std::strcpy(entry.timestamp, reinterpret_cast<const char*>(item.recordDate));
       entry.itemName = item.DisplayName(0);
       entry.identified = item.identified;
-      entry.itemType = item.identity[0];
+      entry.itemType = item.itemType;
       entry.refineLevel = item.refiningLevel;
       std::memcpy(entry.cards, item.cards, sizeof(entry.cards));
       entry.category = record.highlighted;
@@ -3335,10 +3335,10 @@ void CGameMode::ReceiveStorageEquipList(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const StorageEquipRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -3365,10 +3365,10 @@ void CGameMode::ReceiveStorageEquipList2(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const StorageEquipRecord2* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -3406,10 +3406,10 @@ void CGameMode::ReceiveStorageEquipList3(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const StorageEquipRecord3* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -3437,10 +3437,10 @@ static __forceinline void AddStorageEquipItem(
   }
 
   ITEM_INFO item;
-  item.identity[0] = type;
-  item.identity[2] = location;
-  item.identity[1] = index;
-  item.identity[3] = wearState;
+  item.itemType = type;
+  item.location = location;
+  item.itemIndex = index;
+  item.wearLocation = wearState;
   item.quantity = 1;
   std::uint32_t* cards = item.cards;
   cards[0] = card0;
@@ -3524,10 +3524,10 @@ void CGameMode::ReceiveStorageNormalList(const unsigned char* data) {
   for (unsigned int i = 0; i < count; ++i) {
     const StorageNormalRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
-    item.identity[2] = 0;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
+    item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -3556,10 +3556,10 @@ void CGameMode::ReceiveStorageNormalList2(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const StorageNormalRecord2* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
-    item.identity[2] = 0;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
+    item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -3822,10 +3822,10 @@ void CGameMode::ReceiveTypedItemList(const unsigned char* data) {
     const TypedItemEntry entry = packet->entries[i];
     char name[256];
     ITEM_INFO item;
-    item.identity[1] = -1;
-    item.prices[0] = entry.price;
-    item.prices[1] = entry.price;
-    item.identity[0] = 4;
+    item.itemIndex = -1;
+    item.price = entry.price;
+    item.realPrice = entry.price;
+    item.itemType = 4;
     item.identified = 1;
     item.damaged = 0;
     item.refiningLevel = 0;
@@ -3863,11 +3863,11 @@ void CGameMode::ReceiveVendingItemList(
     for (int i = 0; i < count; ++i) {
       const VendingItemRecord record = records[i];
       ITEM_INFO item;
-      item.prices[0] = record.price;
-      item.prices[1] = record.price;
+      item.price = record.price;
+      item.realPrice = record.price;
       item.quantity = record.amount;
-      item.identity[0] = record.type;
-      item.identity[1] = i + 1;
+      item.itemType = record.type;
+      item.itemIndex = i + 1;
       item.identified = 1;
       item.SetItemId(record.itemId);
       g_session.AddMerchantPurchaseItem(item);
@@ -3887,11 +3887,11 @@ void CGameMode::ReceiveVendingItemList(
     for (int i = 0; i < count; ++i) {
       const VendingItemRecord record = records[i];
       ITEM_INFO item;
-      item.prices[0] = record.price;
-      item.prices[1] = record.price;
+      item.price = record.price;
+      item.realPrice = record.price;
       item.quantity = record.amount;
-      item.identity[0] = record.type;
-      item.identity[1] = i + 1;
+      item.itemType = record.type;
+      item.itemIndex = i + 1;
       item.identified = 1;
       item.SetItemId(record.itemId);
       g_session.AddMerchantMirrorItem(item);
@@ -3938,10 +3938,10 @@ struct VendingItemRecord2 {
 
 // INLINED
 static __forceinline void FillVendingItem(ITEM_INFO& item, const VendingItemRecord2& record) {
-  item.identity[1] = record.index;
-  item.prices[0] = record.price;
-  item.prices[1] = record.price;
-  item.identity[0] = record.type;
+  item.itemIndex = record.index;
+  item.price = record.price;
+  item.realPrice = record.price;
+  item.itemType = record.type;
   item.quantity = record.amount;
   item.identified = record.identified;
   item.damaged = record.damaged;
@@ -3952,7 +3952,7 @@ static __forceinline void FillVendingItem(ITEM_INFO& item, const VendingItemReco
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = record.options[index];
   }
-  item.identity[2] = record.location;
+  item.location = record.location;
   item.sprite = record.sprite;
 }
 
@@ -5215,10 +5215,10 @@ void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
 
   for (long long i = 0; i < count; ++i) {
     ITEM_INFO item;
-    item.identity[1] = entries[i].index;
-    item.prices[0] = entries[i].price;
-    item.prices[1] = entries[i].price;
-    item.identity[0] = entries[i].type;
+    item.itemIndex = entries[i].index;
+    item.price = entries[i].price;
+    item.realPrice = entries[i].price;
+    item.itemType = entries[i].type;
     item.quantity = entries[i].amount;
     item.identified = entries[i].identified;
     item.damaged = entries[i].damaged;
@@ -5232,7 +5232,7 @@ void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
     for (long long option = 0; option < item.optionCount; ++option) {
       item.options[option] = entries[i].options[option];
     }
-    item.identity[2] = entries[i].location;
+    item.location = entries[i].location;
     item.sprite = entries[i].sprite;
     item.grade = entries[i].grade;
     items.push_back(item);
@@ -5410,8 +5410,8 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
     memcpy_s(&found->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
 
     ITEM_INFO item;
-    item.identity[0] = found->second.attachments.items[i].type;
-    item.identity[2] = found->second.attachments.items[i].expireTime;
+    item.itemType = found->second.attachments.items[i].type;
+    item.location = found->second.attachments.items[i].expireTime;
     item.quantity = found->second.attachments.items[i].quantity;
     item.cards[0] = found->second.attachments.items[i].cards[0];
     item.cards[1] = found->second.attachments.items[i].cards[1];
@@ -7474,10 +7474,10 @@ void CGameMode::RefreshInventoryOrEquipItem(std::uint16_t itemId, unsigned char 
   ITEM_INFO item = g_session.LookupClientItemByIdentity(itemId);
   int lookup = 0;
   int slot = 0;
-  if (item.identity[1] == 0) {
+  if (item.itemIndex == 0) {
     item = g_session.FindEquippedItem(itemId, &slot);
     lookup = 1;
-    if (item.identity[1] == 0) {
+    if (item.itemIndex == 0) {
       item = g_session.FindCostumeItem(itemId, &slot);
       lookup = 2;
     }
@@ -7513,10 +7513,10 @@ void CGameMode::RefreshInventoryOrEquipItem2(const unsigned char* data) {
   ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->itemId);
   long long lookup = 0;
   int slot = 0;
-  if (item.identity[1] == 0) {
+  if (item.itemIndex == 0) {
     item = g_session.FindEquippedItem(packet->itemId, &slot);
     lookup = 1;
-    if (item.identity[1] == 0) {
+    if (item.itemIndex == 0) {
       item = g_session.FindCostumeItem(packet->itemId, &slot);
       lookup = 2;
     }
@@ -7700,15 +7700,15 @@ void CGameMode::ReceiveGuildStorageLogItems(const unsigned char* data) {
     for (long long index = 0; index < packet->count; ++index) {
       const GuildStorageLogItemRecord& record = records[index];
       ITEM_INFO item;
-      item.recordIds[0] = record.logId;
-      item.recordIds[1] = record.quantity;
+      item.recordLogId = record.logId;
+      item.recordQuantity = record.quantity;
       item.recordType = record.operation;
       strncpy_s(reinterpret_cast<char*>(item.recordName), sizeof(item.recordName), record.name, _TRUNCATE);
       strncpy_s(reinterpret_cast<char*>(item.recordDate), sizeof(item.recordDate), record.characterName, _TRUNCATE);
       char number[16] = {};
       item.itemId = _itoa(record.itemId, number, 10);
       item.identified = record.identified;
-      item.identity[0] = record.type;
+      item.itemType = record.type;
       item.refiningLevel = record.refine;
       item.cards[0] = record.card0;
       item.cards[1] = record.card1;

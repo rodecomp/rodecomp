@@ -119,7 +119,7 @@ __forceinline void UITextViewer::Activate(UITextButton* button, int id) {
 
     ITEM_INFO item;
     item.identified = 1;
-    item.identity[0] = static_cast<unsigned>(idValue);
+    item.itemType = static_cast<unsigned>(idValue);
     item.refiningLevel = 0;
     item.itemId = button->GetLine(0);
 

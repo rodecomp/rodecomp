@@ -589,10 +589,10 @@ namespace {
     std::uint16_t sprite, bool placeEtcTab, PickupItemOptions options, std::int16_t grade, AddItem addItem
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     item.cards[0] = card0;
     item.cards[1] = card1;
@@ -621,10 +621,10 @@ namespace {
     std::uint16_t sprite, bool placeEtcTab, PickupItemOptions options
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     item.cards[0] = card0;
     item.cards[1] = card1;
@@ -1244,10 +1244,10 @@ void CGameMode::ReceiveItem1738NormalList(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const StoreNormalRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[3] = record->location;
-    item.identity[2] = 0;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.wearLocation = record->location;
+    item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -1497,11 +1497,11 @@ void CGameMode::ReceiveRandomUpgradeSimulation(const unsigned char* packet) {
     ITEM_INFO item;
     item.SetItemId(record->itemId);
     item.identified = 1;
-    item.identity[0] = 0x15;
+    item.itemType = 0x15;
     ITEM_INFO result;
     result.SetItemId(record->resultItemId);
     result.identified = 1;
-    result.identity[0] = 0x15;
+    result.itemType = 0x15;
     std::fprintf(file, "\t\t%s\t%s\t%d\t\t%.5f%%\n", ToUtf8(item.DisplayName(0), g_textCodePage).c_str(),
                  ToUtf8(result.DisplayName(0), g_textCodePage).c_str(), record->count, static_cast<float>(record->rate) / 1000.0f);
     total += record->count;
@@ -1535,7 +1535,7 @@ void CGameMode::ReceiveEnchantSimulation(const unsigned char* packet) {
     ITEM_INFO item;
     item.SetItemId(record->itemId);
     item.identified = 1;
-    item.identity[0] = 6;
+    item.itemType = 6;
     std::fprintf(file, "\t\t%s\t%d\t%.5f%%\n", ToUtf8(item.DisplayName(0), g_textCodePage).c_str(), record->count,
                  static_cast<float>(record->rate) / 1000.0f);
     total += record->count;
@@ -1585,7 +1585,7 @@ void CGameMode::ReceivePackageSimulation(const unsigned char* packet) {
       item.identified = 1;
       item.refiningLevel = package->itemRefine;
       if (package->refine != 0 || package->itemRefine != 0) {
-        item.identity[0] = 0x15;
+        item.itemType = 0x15;
       }
       std::fprintf(file, "\t%-24s\t\t\t\t\t\t\t%d\t(%d)\t%d/%d\t%s\n", ToUtf8(item.DisplayName(0), g_textCodePage).c_str(), package->count,
                    package->reportValue, package->reportCount, package->reportTotal, ToUtf8(std::string(package->text), g_textCodePage).c_str());
@@ -2575,9 +2575,9 @@ void CGameMode::ReceiveChangeZoneServerWithHost(const unsigned char* packet) {
 void CGameMode::ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18) {
   const short itemId = static_cast<short>(itemIdWord);
   ITEM_INFO item = g_session.FindMerchantPurchaseItem(static_cast<unsigned int>(itemId));
-  item.identity[1] = static_cast<std::uint32_t>(itemId);
+  item.itemIndex = static_cast<std::uint32_t>(itemId);
   item.quantity = static_cast<short>(quantityWord);
-  item.prices[0] = static_cast<std::uint32_t>(field14);
+  item.price = static_cast<std::uint32_t>(field14);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_0);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), field18, field8, 0);
   g_session.RemoveMerchantPurchaseItem(item);
@@ -2609,7 +2609,7 @@ __declspec(noinline) void CGameMode::ProcessBuyingStorePurchase(int updateTime, 
   ITEM_INFO item = g_session.GetMerchantPurchaseItemInfoByItemId(itemId);
   item.SetItemId(itemId);
   item.quantity = amount;
-  item.prices[0] = static_cast<std::uint32_t>(zeny);
+  item.price = static_cast<std::uint32_t>(zeny);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_1);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), charId, updateTime, 0);
   g_session.RemoveItem1758ByItemId(item);
@@ -2669,10 +2669,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740BasicList(const unsigned cha
   for (int i = 0; i < count; ++i) {
     const Item1740Record* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -2698,10 +2698,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740BasicListBind(const unsigned
   for (int i = 0; i < count; ++i) {
     const Item1740EquipRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -2731,10 +2731,10 @@ __declspec(noinline) void CGameMode::ReceiveItemInventoryList(const unsigned cha
   for (int i = 0; i < count; ++i) {
     const StoreNormalRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[3] = record->location;
-    item.identity[2] = 0;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.wearLocation = record->location;
+    item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -3703,7 +3703,7 @@ namespace {
 __declspec(noinline) void CGameMode::ReceiveInventoryItemUpdate(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ACK_ITEMIDENTIFY*>(packet);
   ITEM_INFO item = g_session.LookupClientItemByIdentity(p->index);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     item.placeEtcTab = p->result == ITEMIDENTIFY_SUCCESS;
     g_session.UpdateInventoryItem(item, 1);
   }
@@ -3753,8 +3753,8 @@ void CGameMode::ReceiveItemIdentificationList(const unsigned char* packet) {
   count >>= 1;
   for (unsigned int index = 0; index < count; ++index) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(p->indices[index]);
-    if (item.identity[1] != 0) {
-      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.identity[1], 0, 0);
+    if (item.itemIndex != 0) {
+      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
     }
   }
 
@@ -3786,8 +3786,8 @@ void CGameMode::ReceiveCardCompositionItemList(const unsigned char* packet) {
   count >>= 1;
   for (unsigned int index = 0; index < count; ++index) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(p->indices[index]);
-    if (item.identity[1] != 0) {
-      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.identity[1], 0, 0);
+    if (item.itemIndex != 0) {
+      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
     }
   }
 
@@ -4485,10 +4485,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740List(const unsigned char* pa
   for (int index = 0; index < count; ++index) {
     const StoreNormalRecord* record = &records[index];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[2] = 0;
-    item.identity[3] = record->location;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.location = 0;
+    item.wearLocation = record->location;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -4565,11 +4565,11 @@ __declspec(noinline) void CGameMode::ReceiveItem1758List(const unsigned char* pa
   for (int index = 0; index < count; ++index) {
     const Item1758Record entry = reinterpret_cast<const Item1758Record*>(p + 1)[index];
     ITEM_INFO item;
-    item.prices[0] = entry.price;
-    item.prices[1] = entry.price;
+    item.price = entry.price;
+    item.realPrice = entry.price;
     item.quantity = entry.quantity;
-    item.identity[0] = entry.type;
-    item.identity[1] = index + 1;
+    item.itemType = entry.type;
+    item.itemIndex = index + 1;
     item.identified = 1;
     item.SetItemId(entry.itemId);
     g_session.AddMerchantPurchaseItem(item);
@@ -4617,11 +4617,11 @@ void CGameMode::ReceiveOpenedVendingItemList(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const Item1758StoreRecord entry = reinterpret_cast<const Item1758StoreRecord*>(p + 1)[i];
     ITEM_INFO item;
-    item.prices[0] = entry.price;
-    item.prices[1] = entry.price;
-    item.identity[1] = entry.index;
+    item.price = entry.price;
+    item.realPrice = entry.price;
+    item.itemIndex = entry.index;
     item.quantity = entry.amount;
-    item.identity[0] = entry.type;
+    item.itemType = entry.type;
     item.SetItemId(entry.itemId);
     item.identified = entry.identified;
     item.damaged = entry.damaged;
@@ -4662,10 +4662,10 @@ void CGameMode::ReceiveItem1748List(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const Item1748Record record = records[i];
     ITEM_INFO item;
-    item.identity[1] = record.index;
-    item.prices[0] = record.price;
-    item.prices[1] = record.price;
-    item.identity[0] = record.type;
+    item.itemIndex = record.index;
+    item.price = record.price;
+    item.realPrice = record.price;
+    item.itemType = record.type;
     item.quantity = record.amount;
     item.identified = record.identified;
     item.damaged = record.damaged;
@@ -4676,7 +4676,7 @@ void CGameMode::ReceiveItem1748List(const unsigned char* packet) {
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = record.options[index];
     }
-    item.identity[2] = record.location;
+    item.location = record.location;
     item.sprite = record.sprite;
     g_session.AddMerchantMirrorItem(item);
   }
@@ -4794,9 +4794,9 @@ void CGameMode::ReceiveTradeItems(int count, const TradeItemRecord* records) {
     const TradeItemRecord& record = records[i];
     ITEM_INFO item;
     item.SetItemId(record.itemId);
-    item.identity[0] = record.type;
-    item.prices[0] = record.price;
-    item.prices[1] = record.price;
+    item.itemType = record.type;
+    item.price = record.price;
+    item.realPrice = record.price;
     item.priceFactor = record.weight / 10;
     item.refiningLevel = record.refine;
     item.cards[0] = record.card0;
@@ -4804,7 +4804,7 @@ void CGameMode::ReceiveTradeItems(int count, const TradeItemRecord* records) {
     item.cards[2] = record.card2;
     item.cards[3] = record.card3;
     item.quantity = record.quantity;
-    item.identity[1] = record.index;
+    item.itemIndex = record.index;
     item.identified = 1;
     item.uniqueItem = 1;
     if (item.quantity > 0) {
@@ -5114,10 +5114,10 @@ void CGameMode::ReceiveBuyingStoreItemList(const unsigned char* packet) {
     const BuyingStoreItemRecord entry = *record;
     ITEM_INFO item;
     ++index;
-    item.prices[0] = entry.price;
-    item.prices[1] = entry.price;
-    item.identity[0] = entry.type;
-    item.identity[1] = index;
+    item.price = entry.price;
+    item.realPrice = entry.price;
+    item.itemType = entry.type;
+    item.itemIndex = index;
     item.quantity = entry.count;
     item.identified = 1;
     item.SetItemId(entry.itemId);
@@ -5357,8 +5357,8 @@ __declspec(noinline) void CGameMode::ReceiveSwapEquipmentList(const unsigned cha
   for (int i = 0; i < count; ++i) {
     const SwapEquipmentRecord* record = &records[i];
     ITEM_INFO item = g_session.FindItemByIdentity(record->index, record->location);
-    item.identity[3] = record->location;
-    if (item.identity[1] <= 0) {
+    item.wearLocation = record->location;
+    if (item.itemIndex <= 0) {
       break;
     }
 
@@ -7666,9 +7666,9 @@ __declspec(noinline) void CGameMode::ReceiveWearEquipAck(unsigned char result, s
   switch (result) {
   case ITEM_EQUIP_ACK_OK: {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(index);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       item.sprite = look;
-      item.identity[3] = location;
+      item.wearLocation = location;
       g_session.OnItemEquipped(item);
     }
     break;
@@ -7751,14 +7751,14 @@ __declspec(noinline) void CGameMode::ReceiveParaItemResult(unsigned char success
     ITEM_INFO item;
     item.SetItemId(entry->itemId);
     item.quantity = entry->quantity;
-    item.prices[0] = entry->location;
-    item.prices[1] = entry->location;
+    item.price = entry->location;
+    item.realPrice = entry->location;
     item.refiningLevel = entry->refine;
     item.cards[0] = entry->card0;
     item.cards[1] = entry->card1;
     item.cards[2] = entry->card2;
     item.cards[3] = entry->card3;
-    item.identity[1] = entry->index;
+    item.itemIndex = entry->index;
     item.identified = 1;
     window->AddItem(item);
   }
@@ -8430,7 +8430,7 @@ namespace {
 __declspec(noinline) void CGameMode::ReceiveTakeOffEquipItemResult(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ACK_REMOVE_SWQP_EQUIPITEM*>(packet);
   ITEM_INFO item = g_session.LookupClientItemByIdentity(p->index);
-  item.identity[3] = p->wearLocation;
+  item.wearLocation = p->wearLocation;
   switch (p->result) {
   case SWAP_EQUIPITEM_SUCCESS: {
     if (g_session.IsCostumeLocation(p->wearLocation)) {
@@ -8614,10 +8614,10 @@ __declspec(noinline) void CGameMode::ReceivePartyItemPickupNotice(const unsigned
   MessengerMember member = g_session.PartyByAccount(p->aid);
   if (p->aid != g_session.m_aid && member.valid) {
     ITEM_INFO item;
-    item.identity[0] = p->itemType;
-    item.identity[2] = p->location;
-    item.identity[1] = p->itemId;
-    item.identity[3] = 0;
+    item.itemType = p->itemType;
+    item.location = p->location;
+    item.itemIndex = p->itemId;
+    item.wearLocation = 0;
     item.SetItemId(p->itemId);
     for (int card = 0; card < 4; ++card) {
       item.cards[card] = p->cards[card];
@@ -8661,7 +8661,7 @@ __declspec(noinline) void CGameMode::ReceiveEquipCardChange(const unsigned char*
   const auto* p = reinterpret_cast<const PACKET_ZC_UPDATE_CARDSLOT*>(packet);
   const EquipSlots slots = g_session.GetEquipSlots(p->wearState);
   ITEM_INFO item = g_session.GetEquippedItemAt(std::get<0>(slots));
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     std::uint32_t* cards = item.cards;
     switch (p->equipFlag) {
     case CARD_SLOT_UPDATE_INSERT:
@@ -8711,10 +8711,10 @@ void CGameMode::ReceiveEquipWindowMicroscope2(const unsigned char* packet) {
   for (int index = 0; index < count; ++index) {
     const auto* entry = &entries[index];
     ITEM_INFO item;
-    item.identity[0] = entry->type;
-    item.identity[2] = entry->location;
-    item.identity[1] = entry->index;
-    item.identity[3] = entry->wearState;
+    item.itemType = entry->type;
+    item.location = entry->location;
+    item.itemIndex = entry->index;
+    item.wearLocation = entry->wearState;
     item.quantity = 1;
     item.cards[0] = entry->card0;
     item.cards[1] = entry->card1;
@@ -8728,8 +8728,8 @@ void CGameMode::ReceiveEquipWindowMicroscope2(const unsigned char* packet) {
     item.bindOnEquip = entry->bindOnEquip;
     item.sprite = entry->sprite;
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         g_session.EquipAlternateCostumeItem(item);
       } else {
         g_session.Equip(item);
@@ -8764,10 +8764,10 @@ void CGameMode::ReceiveEquipWindowMicroscope3(const unsigned char* packet) {
   const auto* entry = reinterpret_cast<const StoreEquipRecord*>(p + 1);
   for (int index = count; index >= 1; --index, ++entry) {
     ITEM_INFO item;
-    item.identity[0] = entry->type;
-    item.identity[2] = entry->location;
-    item.identity[1] = entry->index;
-    item.identity[3] = entry->wearState;
+    item.itemType = entry->type;
+    item.location = entry->location;
+    item.itemIndex = entry->index;
+    item.wearLocation = entry->wearState;
     item.quantity = 1;
     std::memcpy(item.cards, entry->cards, sizeof(item.cards));
     item.SetItemId(entry->itemId);
@@ -8779,8 +8779,8 @@ void CGameMode::ReceiveEquipWindowMicroscope3(const unsigned char* packet) {
     item.bindOnEquip = entry->bindOnEquip;
     item.sprite = entry->sprite;
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         g_session.EquipAlternateCostumeItem(item);
       } else {
         g_session.Equip(item);
@@ -9396,11 +9396,11 @@ namespace {
   // INLINED
   __forceinline void EquipWindowItem(const ITEM_INFO& item) {
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      g_session.petEggIndex = item.identity[1];
+      g_session.petEggIndex = item.itemIndex;
     }
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         g_session.EquipAlternateCostumeItem(item);
       } else {
         g_session.Equip(item);
@@ -9561,11 +9561,11 @@ namespace {
   // INLINED
   __forceinline void AddInventoryEquipItem(const ITEM_INFO& item) {
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      g_session.petEggIndex = item.identity[1];
+      g_session.petEggIndex = item.itemIndex;
     }
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         char equipped = 1;
         g_session.EquipCostumeItem(item, &equipped);
       } else {
@@ -9651,10 +9651,10 @@ void CGameMode::ReceiveInventoryItemFlags(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const Item1740FlagsRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[2] = 0;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.location = 0;
+    item.wearLocation = record->wearState;
     item.quantity = record->quantity;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -9777,10 +9777,10 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
   switch (packet->result) {
   case PICKUP_SUCCEED: {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->index;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->index;
+    item.wearLocation = 0;
     item.quantity = packet->amount;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
@@ -9794,7 +9794,7 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
       this->lastPickItemTime = 0;
     }
     if (packet->type == TYPE_ARROW || packet->type == TYPE_AMMO || packet->type == TYPE_THROWWEAPON || packet->type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
 
     g_session.AddInventoryItem(item, 1);
@@ -9811,10 +9811,10 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
   }
   case RECEIVE_ITEM: {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->index;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->index;
+    item.wearLocation = 0;
     item.quantity = packet->amount;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
@@ -9828,7 +9828,7 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
       this->lastPickItemTime = 0;
     }
     if (packet->type == TYPE_ARROW || packet->type == TYPE_AMMO || packet->type == TYPE_THROWWEAPON || packet->type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
     switch (packet->type) {
     case TYPE_ARMOR:
@@ -9842,12 +9842,12 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
     case TYPE_GUN:
       break;
     default:
-      item.identity[2] = 0;
+      item.location = 0;
       break;
     }
 
     const ITEM_INFO current = g_session.LookupClientItemByIdentity(packet->index);
-    const int count = current.identity[1] > 0 ? packet->amount - current.quantity : packet->amount;
+    const int count = current.itemIndex > 0 ? packet->amount - current.quantity : packet->amount;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()), 0xFFFF00, 6, 0, 0);
 
     UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
@@ -9876,10 +9876,10 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
   switch (packet->result) {
   case PICKUP_SUCCEED: {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->index;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->index;
+    item.wearLocation = 0;
     item.quantity = packet->amount;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
@@ -9895,7 +9895,7 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
       this->lastPickItemTime = 0;
     }
     if (packet->type == TYPE_ARROW || packet->type == TYPE_AMMO || packet->type == TYPE_THROWWEAPON || packet->type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
 
     g_session.AddInventoryItem(item, 1);
@@ -9915,10 +9915,10 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
   }
   case RECEIVE_ITEM: {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->index;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->index;
+    item.wearLocation = 0;
     item.quantity = packet->amount;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
@@ -9933,7 +9933,7 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
       this->lastPickItemTime = 0;
     }
     if (packet->type == TYPE_ARROW || packet->type == TYPE_AMMO || packet->type == TYPE_THROWWEAPON || packet->type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
     switch (packet->type) {
     case TYPE_ARMOR:
@@ -9947,12 +9947,12 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
     case TYPE_GUN:
       break;
     default:
-      item.identity[2] = 0;
+      item.location = 0;
       break;
     }
 
     const ITEM_INFO current = g_session.LookupClientItemByIdentity(packet->index);
-    const int count = current.identity[1] > 0 ? packet->amount - current.quantity : packet->amount;
+    const int count = current.itemIndex > 0 ? packet->amount - current.quantity : packet->amount;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()), 0xFFFF00, 6, 0, 0);
 
     UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
@@ -9984,10 +9984,10 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
   switch (packet->result) {
   case PICKUP_SUCCEED: {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->index;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->index;
+    item.wearLocation = 0;
     item.quantity = packet->amount;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
@@ -10000,7 +10000,7 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
       this->lastPickItemTime = 0;
     }
     if (packet->type == TYPE_ARROW || packet->type == TYPE_AMMO || packet->type == TYPE_THROWWEAPON || packet->type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
 
     g_session.AddInventoryItem(item, 1);
@@ -10017,10 +10017,10 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
   }
   case RECEIVE_ITEM: {
     ITEM_INFO item;
-    item.identity[0] = packet->type;
-    item.identity[2] = packet->location;
-    item.identity[1] = packet->index;
-    item.identity[3] = 0;
+    item.itemType = packet->type;
+    item.location = packet->location;
+    item.itemIndex = packet->index;
+    item.wearLocation = 0;
     item.quantity = packet->amount;
     item.SetItemId(packet->itemId);
     for (int card = 0; card < 4; ++card) {
@@ -10033,7 +10033,7 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
       this->lastPickItemTime = 0;
     }
     if (packet->type == TYPE_ARROW || packet->type == TYPE_AMMO || packet->type == TYPE_THROWWEAPON || packet->type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
     switch (packet->type) {
     case TYPE_ARMOR:
@@ -10047,14 +10047,14 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
     case TYPE_GUN:
       break;
     default:
-      item.identity[2] = 0;
+      item.location = 0;
       break;
     }
 
     const ITEM_INFO current = g_session.LookupClientItemByIdentity(packet->index);
     std::string text;
     int amount;
-    if (current.identity[1] > 0) {
+    if (current.itemIndex > 0) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount - current.quantity));
       amount = packet->amount - current.quantity;
     } else {
@@ -10088,10 +10088,10 @@ namespace {
     std::uint32_t location, unsigned char type, std::uint32_t expireTime, std::uint16_t bindOnEquip, PickupItemOptions options
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = 0;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = 0;
     item.quantity = amount;
     item.SetItemId(itemId);
     for (int card = 0; card < 4; ++card) {
@@ -10111,7 +10111,7 @@ namespace {
       g_modeMgr.GetGameMode()->lastPickItemTime = 0;
     }
     if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
 
     g_session.AddInventoryItem(item, 1);
@@ -10134,10 +10134,10 @@ namespace {
     std::uint32_t location, unsigned char type, std::uint32_t expireTime, std::uint16_t bindOnEquip, PickupItemOptions options
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = 0;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = 0;
     item.quantity = amount;
     item.SetItemId(itemId);
     for (int card = 0; card < 4; ++card) {
@@ -10157,7 +10157,7 @@ namespace {
       g_modeMgr.GetGameMode()->lastPickItemTime = 0;
     }
     if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
     switch (type) {
     case TYPE_ARMOR:
@@ -10171,12 +10171,12 @@ namespace {
     case TYPE_GUN:
       break;
     default:
-      item.identity[2] = 0;
+      item.location = 0;
       break;
     }
 
     const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
-    const int count = current.identity[1] > 0 ? amount - current.quantity : amount;
+    const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()), 0xFFFF00, 6, 0, 0);
 
     UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
@@ -10296,7 +10296,7 @@ void CGameMode::ReceiveEquipItemDamaged(const unsigned char* packet) {
       index = std::get<0>(slots);
     }
     ITEM_INFO item = g_session.GetEquippedItemAt(index);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_DAMAGED_EQUIP), item.DisplayName(0).c_str()));
     }
   }
@@ -10612,7 +10612,7 @@ void CGameMode::ReceivePetChangeState(const unsigned char* data) {
         if (found == 1) {
           item.damaged = 1;
           g_session.UpdateInventoryItem(item, 1);
-          g_session.petEggIndex = item.identity[1];
+          g_session.petEggIndex = item.itemIndex;
           if (UIWindow* inventory = g_windowMgr.LookupWindow(WID_ITEMWND)) {
             inventory->Invalidate();
           }
@@ -11253,10 +11253,10 @@ namespace {
     std::uint16_t look, std::int16_t grade
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = 0;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = 0;
     item.quantity = amount;
     item.SetItemId(itemId);
     for (int card = 0; card < 4; ++card) {
@@ -11277,7 +11277,7 @@ namespace {
       g_modeMgr.GetGameMode()->lastPickItemTime = 0;
     }
     if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
     item.sprite = look;
     item.grade = grade;
@@ -11303,10 +11303,10 @@ namespace {
     std::uint16_t look, std::int16_t grade
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = 0;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = 0;
     item.quantity = amount;
     item.SetItemId(itemId);
     for (int card = 0; card < 4; ++card) {
@@ -11327,7 +11327,7 @@ namespace {
       g_modeMgr.GetGameMode()->lastPickItemTime = 0;
     }
     if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.identity[3] = 0x8000;
+      item.wearLocation = 0x8000;
     }
     switch (type) {
     case TYPE_ARMOR:
@@ -11341,14 +11341,14 @@ namespace {
     case TYPE_GUN:
       break;
     default:
-      item.identity[2] = 0;
+      item.location = 0;
       break;
     }
     item.sprite = look;
     item.grade = grade;
 
     const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
-    const int count = current.identity[1] > 0 ? amount - current.quantity : amount;
+    const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()), 0xFFFF00, 6, 0, 0);
 
     UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
@@ -12582,14 +12582,14 @@ void CGameMode::ReceiveGuildPositionNames(const unsigned char* data) {
 void CGameMode::ApplyGuildStorageLog(std::uint16_t result, const std::vector<GuildStorageLogItem>& items) {
   for (std::vector<GuildStorageLogItem>::const_iterator it = items.begin(); it != items.end(); ++it) {
     GuildStorageLogEntry entry;
-    entry.logId = it->item.recordIds[0];
-    entry.quantity = it->item.recordIds[1];
+    entry.logId = it->item.recordLogId;
+    entry.quantity = it->item.recordQuantity;
     entry.operation = it->item.recordType;
     strncpy_s(entry.characterName, sizeof(entry.characterName), reinterpret_cast<const char*>(it->item.recordName), _TRUNCATE);
     strncpy_s(entry.timestamp, sizeof(entry.timestamp), reinterpret_cast<const char*>(it->item.recordDate), _TRUNCATE);
     entry.itemName = it->item.DisplayName(0);
     entry.identified = it->item.identified;
-    entry.itemType = it->item.identity[0];
+    entry.itemType = it->item.itemType;
     entry.refineLevel = it->item.refiningLevel;
     std::memcpy(entry.cards, it->item.cards, sizeof(entry.cards));
     entry.category = it->logFlags;
@@ -12738,7 +12738,7 @@ void CGameMode::ReceiveEquipItemNotice(const unsigned char* data) {
   }
 
   ITEM_INFO item = g_session.FindFilteredInventoryItem(packet->index);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     switch (packet->result) {
     case PURCHASE_FAIL_MONEY:
       g_windowMgr.SendNotice(
@@ -13112,10 +13112,10 @@ void CGameMode::ReceiveEquipItemListFlags(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const InventoryEquipFlagRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     std::memcpy(item.cards, record->cards, sizeof(item.cards));
     item.SetItemId(record->itemId);
@@ -13127,11 +13127,11 @@ void CGameMode::ReceiveEquipItemListFlags(const unsigned char* packet) {
     item.bindOnEquip = record->bindOnEquip;
     item.sprite = record->sprite;
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      g_session.petEggIndex = item.identity[1];
+      g_session.petEggIndex = item.itemIndex;
     }
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         char equipped = 1;
         g_session.EquipCostumeItem(item, &equipped);
       } else {
@@ -13158,10 +13158,10 @@ __declspec(noinline) void CGameMode::ReceiveEquipItemList34(const unsigned char*
   for (int i = 0; i < count; ++i) {
     const Item1740Record* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -13174,11 +13174,11 @@ __declspec(noinline) void CGameMode::ReceiveEquipItemList34(const unsigned char*
     item.expireTime = record->expireTime;
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str()))) {
       if (item.damaged) {
-        g_session.petEggIndex = item.identity[1];
+        g_session.petEggIndex = item.itemIndex;
       }
     }
 
-    if (item.identity[3] != 0) {
+    if (item.wearLocation != 0) {
       char equipped = 1;
       g_session.EquipInventoryItem(item, &equipped);
     } else {
@@ -13201,10 +13201,10 @@ void CGameMode::ReceiveEquipItemListOld(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const Item1740LegacyRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -13216,11 +13216,11 @@ void CGameMode::ReceiveEquipItemListOld(const unsigned char* packet) {
     item.refiningLevel = record->refine;
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str()))) {
       if (item.damaged) {
-        g_session.petEggIndex = item.identity[1];
+        g_session.petEggIndex = item.itemIndex;
       }
     }
 
-    if (item.identity[3] != 0) {
+    if (item.wearLocation != 0) {
       char equipped = 1;
       g_session.EquipInventoryItem(item, &equipped);
     } else {
@@ -13244,10 +13244,10 @@ void CGameMode::ReceiveEquipItemList38(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const Item1740EquipRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -13262,12 +13262,12 @@ void CGameMode::ReceiveEquipItemList38(const unsigned char* packet) {
     item.sprite = record->sprite;
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str()))) {
       if (item.damaged) {
-        g_session.petEggIndex = item.identity[1];
+        g_session.petEggIndex = item.itemIndex;
       }
     }
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         char equipped = 1;
         g_session.EquipCostumeItem(item, &equipped);
       } else {
@@ -13363,7 +13363,7 @@ void CGameMode::ReceiveEquipItemResult(const unsigned char* packet) {
   }
 
   ITEM_INFO item = g_session.FindItemByIdentity(p->index, p->position);
-  item.identity[3] = p->position;
+  item.wearLocation = p->position;
   ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(std::atoi(item.itemId.c_str())));
   item.sprite = description.viewId;
   if (g_session.IsCostumeLocation(p->position)) {
@@ -13672,10 +13672,10 @@ void CGameMode::ReceiveItem1748List2(const unsigned char* packet) {
     memcpy_s(&record, sizeof(record), reinterpret_cast<const Item1748Record2*>(p + 1) + i, sizeof(record));
 
     ITEM_INFO item;
-    item.identity[1] = record.index;
-    item.prices[0] = record.price;
-    item.prices[1] = record.price;
-    item.identity[0] = record.type;
+    item.itemIndex = record.index;
+    item.price = record.price;
+    item.realPrice = record.price;
+    item.itemType = record.type;
     item.quantity = record.amount;
     item.identified = record.identified;
     item.damaged = record.damaged;
@@ -13686,7 +13686,7 @@ void CGameMode::ReceiveItem1748List2(const unsigned char* packet) {
     for (std::int64_t index = 0; index < item.optionCount; ++index) {
       item.options[index] = record.options[index];
     }
-    item.identity[2] = record.location;
+    item.location = record.location;
     item.sprite = record.sprite;
     item.grade = record.grade;
     items.push_back(item);
@@ -13805,11 +13805,11 @@ void CGameMode::ReceiveItem1758StoreList(const unsigned char* packet) {
     memcpy_s(&record, sizeof(record), reinterpret_cast<const Item1758StoreRecord2*>(p + 1) + i, sizeof(record));
 
     ITEM_INFO item;
-    item.identity[1] = record.index;
-    item.prices[0] = record.price;
-    item.prices[1] = record.price;
+    item.itemIndex = record.index;
+    item.price = record.price;
+    item.realPrice = record.price;
     item.quantity = record.amount;
-    item.identity[0] = record.type;
+    item.itemType = record.type;
     item.SetItemId(record.itemId);
     item.identified = record.identified;
     item.damaged = record.damaged;
@@ -17210,7 +17210,7 @@ void CGameMode::ReceiveRefineStatusGraded(const char* playerName, int itemId, un
   int job = 0;
   g_session.m_hotkeyScript->Call(OBFUSCATE_BYTES_TEXT("GetEquipJob", 0xF14F79170939C7F1ULL), (OBFUSCATE_BYTES_TEXT("d>d", 0xED796785D1DF137FULL)), itemId, &job);
   if (job != JT_NOVICE) {
-    item.identity[0] = 0x15;
+    item.itemType = 0x15;
   }
 
   std::string itemName = item.DisplayName(1);
@@ -21997,10 +21997,10 @@ void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const Item1740LegacyRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -22025,10 +22025,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740EquipFlags(const unsigned ch
   for (int i = 0; i < count; ++i) {
     const Item1740EquipFlagsRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -22054,10 +22054,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740Flags(const unsigned char* p
   for (int i = 0; i < count; ++i) {
     const Item1740FlagsRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[2] = 0;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.location = 0;
+    item.wearLocation = record->wearState;
     item.quantity = record->quantity;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -22081,10 +22081,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740ListCard(const unsigned char
   for (int i = 0; i < count; ++i) {
     const Item1740ListCardRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = 0;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = 0;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = record->quantity;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -22109,10 +22109,10 @@ __declspec(noinline) void CGameMode::ReceiveItem1740ListCardExpiry(const unsigne
   for (int i = 0; i < count; ++i) {
     const Item1740ListCardExpiryRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = 0;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = 0;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = record->quantity;
     item.cards[0] = record->card0;
     item.cards[1] = record->card1;
@@ -22138,10 +22138,10 @@ void CGameMode::ReceiveItem1740ListNormal(const unsigned char* data) {
   for (int i = 0; i < count; ++i) {
     const NormalItemRecord* record = &records[i];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = 0;
-    item.identity[1] = record->index;
-    item.identity[3] = record->location;
+    item.itemType = record->type;
+    item.location = 0;
+    item.itemIndex = record->index;
+    item.wearLocation = record->location;
     item.quantity = record->amount;
     std::memset(item.cards, 0, sizeof(item.cards));
     item.SetItemId(record->itemId);
@@ -25023,10 +25023,10 @@ void CGameMode::ProcessIncomingPackets() {
       const NormalItemRecord *record = reinterpret_cast<const NormalItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         std::memset(item.cards, 0, sizeof(item.cards));
         item.SetItemId(record->itemId);
@@ -25045,10 +25045,10 @@ void CGameMode::ProcessIncomingPackets() {
       const CardItemRecord *record = reinterpret_cast<const CardItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25070,10 +25070,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i, ++entry) {
         const CardItemRecord *record = &entry->base;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25095,10 +25095,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i) {
         const FlaggedItemRecord *record = reinterpret_cast<const FlaggedItemRecord*>(packet + 1) + i;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25123,10 +25123,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i) {
         const FlaggedItemRecord *record = reinterpret_cast<const FlaggedItemRecord*>(packet + 1) + i;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25154,10 +25154,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i) {
         const FlaggedEquipRecord *record = reinterpret_cast<const FlaggedEquipRecord*>(packet + 1) + i;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = record->location;
-        item.identity[1] = record->index;
-        item.identity[3] = record->wearState;
+        item.itemType = record->type;
+        item.location = record->location;
+        item.itemIndex = record->index;
+        item.wearLocation = record->wearState;
         item.quantity = 1;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25182,10 +25182,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i) {
         const FlaggedItemRecord *record = reinterpret_cast<const FlaggedItemRecord*>(packet + 1) + i;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25208,10 +25208,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i) {
         const FlaggedEquipRecord *record = reinterpret_cast<const FlaggedEquipRecord*>(packet + 1) + i;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = record->location;
-        item.identity[1] = record->index;
-        item.identity[3] = record->wearState;
+        item.itemType = record->type;
+        item.location = record->location;
+        item.itemIndex = record->index;
+        item.wearLocation = record->wearState;
         item.quantity = 1;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -25246,10 +25246,10 @@ void CGameMode::ProcessIncomingPackets() {
       const EquipItemRecord *record = reinterpret_cast<const EquipItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = record->location;
-        item.identity[1] = record->index;
-        item.identity[3] = record->wearState;
+        item.itemType = record->type;
+        item.location = record->location;
+        item.itemIndex = record->index;
+        item.wearLocation = record->wearState;
         item.quantity = 1;
         std::memcpy(item.cards, record->cards, sizeof(record->cards));
         item.SetItemId(record->itemId);
@@ -25257,10 +25257,10 @@ void CGameMode::ProcessIncomingPackets() {
         item.damaged = record->damaged;
         item.refiningLevel = record->refine;
         if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-          g_session.petEggIndex = item.identity[1];
+          g_session.petEggIndex = item.itemIndex;
         }
 
-        if (item.identity[3] != 0) {
+        if (item.wearLocation != 0) {
           char equipped = 1;
           g_session.EquipInventoryItem(item, &equipped);
         } else {
@@ -25366,7 +25366,7 @@ void CGameMode::ProcessIncomingPackets() {
       const ItemUseAckPacket *packet = reinterpret_cast<const ItemUseAckPacket *>(g_gameModePacketBuffer);
       if (packet->result) {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-        if (item.identity[1]) {
+        if (item.itemIndex) {
           g_session.RemoveInventoryItem(packet->index, item.quantity - packet->amount);
           if (item.IsAboveItemId600()) {
             this->scene->player->SendMsg(nullptr, AM_USEITEM_EFFECT, 0, 0, 0, 0, 0, 0);
@@ -25389,9 +25389,9 @@ void CGameMode::ProcessIncomingPackets() {
         break;
       case ACK_REQ_EQUIP_SUCCESS: {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-        if (item.identity[1]) {
+        if (item.itemIndex) {
           item.sprite = packet->wItemSpriteNumber;
-          item.identity[3] = packet->wearLocation;
+          item.wearLocation = packet->wearLocation;
           g_session.OnItemEquipped(item);
         }
         break;
@@ -25405,9 +25405,9 @@ void CGameMode::ProcessIncomingPackets() {
       switch (packet->result) {
       case ITEM_EQUIP_ACK_OK: {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-        if (item.identity[1]) {
+        if (item.itemIndex) {
           item.sprite = packet->wItemSpriteNumber;
-          item.identity[3] = packet->wearLocation;
+          item.wearLocation = packet->wearLocation;
           g_session.OnItemEquipped(item);
         }
         break;
@@ -25462,7 +25462,7 @@ void CGameMode::ProcessIncomingPackets() {
       const std::uint16_t index = packet->index;
       const std::int16_t amount = packet->count;
       ITEM_INFO item = g_session.LookupClientItemByIdentity(index);
-      if (item.identity[1] && amount > 0) {
+      if (item.itemIndex && amount > 0) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_DROP_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
                                0xFFFF00, 6, 0, 0);
       }
@@ -26093,10 +26093,10 @@ void CGameMode::ProcessIncomingPackets() {
       const NormalItemRecord *record = reinterpret_cast<const NormalItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         std::memset(item.cards, 0, sizeof(item.cards));
         item.SetItemId(record->itemId);
@@ -26115,10 +26115,10 @@ void CGameMode::ProcessIncomingPackets() {
       const CardItemRecord *record = reinterpret_cast<const CardItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -26140,10 +26140,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i, ++entry) {
         const CardItemRecord *record = &entry->base;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -26165,10 +26165,10 @@ void CGameMode::ProcessIncomingPackets() {
       const EquipItemRecord *record = reinterpret_cast<const EquipItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = record->location;
-        item.identity[1] = record->index;
-        item.identity[3] = record->wearState;
+        item.itemType = record->type;
+        item.location = record->location;
+        item.itemIndex = record->index;
+        item.wearLocation = record->wearState;
         item.quantity = 1;
         std::memcpy(item.cards, record->cards, sizeof(record->cards));
         item.SetItemId(record->itemId);
@@ -26183,7 +26183,7 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_DELETE_ITEM_FROM_STORE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DELETE_ITEM_FROM_STORE*>(g_gameModePacketBuffer);
       ITEM_INFO item;
-      item.identity[1] = packet->index;
+      item.itemIndex = packet->index;
       item.quantity = packet->amount;
       g_session.RemoveCartItem(item);
       this->inventoryChanged = 1;
@@ -26313,7 +26313,7 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_NOTIFY_BIND_ON_EQUIP: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_BIND_ON_EQUIP*>(g_gameModePacketBuffer);
       ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-      if (item.identity[1]) {
+      if (item.itemIndex) {
         std::string name = item.DisplayName(0);
         std::string message = FormatOwnedString(LookupMessage(MSI_YOURITEM_EQUIPED), name.c_str());
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0x6EFFFF, 0, 0, 0);
@@ -26900,10 +26900,10 @@ void CGameMode::ProcessIncomingPackets() {
       const NormalItemRecord *record = reinterpret_cast<const NormalItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         std::memset(item.cards, 0, sizeof(item.cards));
         item.SetItemId(record->itemId);
@@ -26921,10 +26921,10 @@ void CGameMode::ProcessIncomingPackets() {
       const CardItemRecord *record = reinterpret_cast<const CardItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -26945,10 +26945,10 @@ void CGameMode::ProcessIncomingPackets() {
       for (int i = 0; i < count; ++i, ++entry) {
         const CardItemRecord *record = &entry->base;
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = 0;
-        item.identity[1] = record->index;
-        item.identity[3] = record->location;
+        item.itemType = record->type;
+        item.location = 0;
+        item.itemIndex = record->index;
+        item.wearLocation = record->location;
         item.quantity = record->amount;
         for (int card = 0; card < 4; ++card) {
           item.cards[card] = record->cards[card];
@@ -26969,10 +26969,10 @@ void CGameMode::ProcessIncomingPackets() {
       const EquipItemRecord *record = reinterpret_cast<const EquipItemRecord*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
         ITEM_INFO item;
-        item.identity[0] = record->type;
-        item.identity[2] = record->location;
-        item.identity[1] = record->index;
-        item.identity[3] = record->wearState;
+        item.itemType = record->type;
+        item.location = record->location;
+        item.itemIndex = record->index;
+        item.wearLocation = record->wearState;
         item.quantity = 1;
         std::memcpy(item.cards, record->cards, sizeof(record->cards));
         item.SetItemId(record->itemId);
@@ -27005,7 +27005,7 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_ADD_ITEM_TO_CART: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ADD_ITEM_TO_CART*>(g_gameModePacketBuffer);
       ITEM_INFO item;
-      item.identity[1] = packet->index;
+      item.itemIndex = packet->index;
       item.quantity = packet->amount;
       item.SetItemId(packet->itemId);
       item.identified = packet->identified;
@@ -27018,7 +27018,7 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_DELETE_ITEM_FROM_CART: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DELETE_ITEM_FROM_STORE*>(g_gameModePacketBuffer);
       ITEM_INFO item;
-      item.identity[1] = packet->index;
+      item.itemIndex = packet->index;
       item.quantity = packet->amount;
       g_session.RemoveMerchantShopItem(item);
       this->inventoryChanged = 1;
@@ -27637,8 +27637,8 @@ void CGameMode::ProcessIncomingPackets() {
       const std::int16_t *index = reinterpret_cast<const std::int16_t*>(packet + 1);
       for (; count != 0; --count, ++index) {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(*index);
-        if (item.identity[1]) {
-          window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.identity[1], 0, 0);
+        if (item.itemIndex) {
+          window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
         }
       }
       window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -27669,8 +27669,8 @@ void CGameMode::ProcessIncomingPackets() {
       const std::int16_t *index = reinterpret_cast<const std::int16_t*>(packet + 1);
       for (; count != 0; --count, ++index) {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(*index);
-        if (item.identity[1]) {
-          window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.identity[1], 0, 0);
+        if (item.itemIndex) {
+          window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
         }
       }
       window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -27964,8 +27964,8 @@ void CGameMode::ProcessIncomingPackets() {
       const std::int16_t *index = reinterpret_cast<const std::int16_t*>(packet + 1);
       for (int i = 0; i < count; ++i, ++index) {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(*index);
-        if (item.identity[1]) {
-          window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.identity[1], 0, 0);
+        if (item.itemIndex) {
+          window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
         }
       }
       window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -28171,7 +28171,7 @@ void CGameMode::ProcessIncomingPackets() {
         this->waitingUseItemAck = 0;
         if (packet->result) {
           ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-          if (item.identity[1]) {
+          if (item.itemIndex) {
             g_session.RemoveInventoryItem(packet->index,
                                      item.quantity - packet->amount);
             if (item.GetItemId() == ITEMID_YGGDRASILBERRY) {

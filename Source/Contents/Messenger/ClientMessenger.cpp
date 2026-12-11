@@ -4565,7 +4565,7 @@ void CSession::ClearAllInventoryCategories() {
 // FUNCTION: fn_23306
 void CSession::KeepEquipment() {
   for (auto entry = this->m_inventoryItems.begin(); entry != this->m_inventoryItems.end();) {
-    switch (entry->identity[0]) {
+    switch (entry->itemType) {
     case TYPE_ARMOR:
     case TYPE_WEAPON:
     case TYPE_BOW:
@@ -4598,7 +4598,7 @@ void CSession::ClearTradeItems() {
 // FUNCTION: fn_23310
 void CSession::RemoveEquipment() {
   for (auto entry = this->m_inventoryItems.begin(); entry != this->m_inventoryItems.end();) {
-    switch (entry->identity[0]) {
+    switch (entry->itemType) {
     case TYPE_ARMOR:
     case TYPE_WEAPON:
     case TYPE_BOW:
@@ -4780,7 +4780,7 @@ int GetEquipGrade(lua_State* state) {
     const EquipSlots slots = g_session.GetEquipSlots(mask);
     const int slot = std::get<0>(slots);
     const ITEM_INFO item = g_session.IsCostumeLocation(mask) ? g_session.GetCostumeItemAt(slot) : g_session.GetEquippedItemAt(slot);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       grade = item.grade;
     }
   }
@@ -4808,7 +4808,7 @@ int GetEquipItemId(lua_State* state) {
   const EquipSlots slots = g_session.GetEquipSlots(mask);
   const int slot = std::get<0>(slots);
   const ITEM_INFO item = g_session.IsCostumeLocation(mask) ? g_session.GetCostumeItemAt(slot) : g_session.GetEquippedItemAt(slot);
-  const int itemId = item.identity[1] > 0 ? std::atoi(item.itemId.c_str()) : 0;
+  const int itemId = item.itemIndex > 0 ? std::atoi(item.itemId.c_str()) : 0;
 
   lua_pushnumber(state, itemId);
   return 1;
@@ -4834,7 +4834,7 @@ int GetEquipRefine(lua_State* state) {
   const EquipSlots slots = g_session.GetEquipSlots(mask);
   const int slot = std::get<0>(slots);
   const ITEM_INFO item = g_session.IsCostumeLocation(mask) ? g_session.GetCostumeItemAt(slot) : g_session.GetEquippedItemAt(slot);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     refine = item.refiningLevel;
   }
 
@@ -5489,7 +5489,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipWearable(const ITEM_INFO
   }
 
   this->m_dirty = true;
-  const unsigned int key = GetEquipLocationIndex(reinterpret_cast<const int&>(item->identity[3]));
+  const unsigned int key = GetEquipLocationIndex(reinterpret_cast<const int&>(item->wearLocation));
   const auto found = this->properties1.find(static_cast<int>(key));
   if (this->properties1.end() != found) {
     delete found->second;

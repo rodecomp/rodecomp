@@ -996,7 +996,7 @@ void CUINormalPerfect::RequestEnchant() {
       ++it;
     }
     EnchantManager()->RequestPerfectEnchant(
-      this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->identity[1]), static_cast<int16_t>(this->selectedSlot), it->itemId
+      this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex), static_cast<int16_t>(this->selectedSlot), it->itemId
     );
   }
 }
@@ -1005,14 +1005,14 @@ void CUINormalPerfect::RequestEnchant() {
 // FUNCTION: fn_14966
 void CUINormalRandom::RequestEnchant() {
   EnchantManager()->RequestRandomEnchant(
-    this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->identity[1]), static_cast<int16_t>(this->selectedSlot)
+    this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex), static_cast<int16_t>(this->selectedSlot)
   );
 }
 
 // OFFSET: 0x00A04F10
 // FUNCTION: fn_14967
 void CUIReset::RequestEnchant() {
-  EnchantManager()->RequestResetEnchant(this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->identity[1]));
+  EnchantManager()->RequestResetEnchant(this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex));
 }
 
 // OFFSET: 0x00A04FB0
@@ -1020,7 +1020,7 @@ void CUIReset::RequestEnchant() {
 void CUIUpgradePerfect::RequestEnchant() {
   if (this->isUpgrade) {
     EnchantManager()->RequestUpgradeEnchant(
-      this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->identity[1]), static_cast<int16_t>(this->selectedSlot)
+      this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex), static_cast<int16_t>(this->selectedSlot)
     );
     return;
   }
@@ -1030,7 +1030,7 @@ void CUIUpgradePerfect::RequestEnchant() {
     auto it = list->data.begin();
     std::advance(it, static_cast<int>(list->selected));
     Singleton<CEnchantMgr>::GetInstance()->RequestUpgradePerfectEnchant(
-      this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->identity[1]), static_cast<int16_t>(this->selectedSlot), it->itemId
+      this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex), static_cast<int16_t>(this->selectedSlot), it->itemId
     );
   }
 }
@@ -1039,7 +1039,7 @@ void CUIUpgradePerfect::RequestEnchant() {
 // FUNCTION: fn_14969
 void CUIUpgradeRandom::RequestEnchant() {
   EnchantManager()->RequestUpgradeRandomEnchant(
-    this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->identity[1]), static_cast<int16_t>(this->selectedSlot)
+    this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex), static_cast<int16_t>(this->selectedSlot)
   );
 }
 }
@@ -1443,7 +1443,7 @@ bool CUIReset::LoadEnchantList() {
 // OFFSET: 0x00A079E0
 // FUNCTION: fn_15014
 bool CUIEnchantPage::SetItem(const ITEM_INFO& item) {
-  if (item.identity[1] <= 0) {
+  if (item.itemIndex <= 0) {
     return false;
   }
 

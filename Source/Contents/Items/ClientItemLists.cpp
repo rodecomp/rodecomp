@@ -248,13 +248,13 @@ static __forceinline void AddCartPacketItem(std::int16_t index, int amount, int 
                                             std::uint32_t card1, std::uint32_t card2, std::uint32_t card3,
                                             std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
   ITEM_INFO item;
-  item.identity[1] = index;
+  item.itemIndex = index;
   item.quantity = amount;
   item.SetItemId(itemId);
   item.identified = identified;
   item.damaged = damaged;
   item.refiningLevel = refine;
-  item.identity[0] = type;
+  item.itemType = type;
   std::uint32_t* cards = item.cards;
   cards[0] = card1;
   cards[1] = card2;
@@ -275,13 +275,13 @@ static __forceinline void AddMerchantShopPacketItem(std::int16_t index, int amou
                                                     std::uint32_t card3, std::uint32_t card4,
                                                     ItemRandomOptions options, std::int16_t grade) {
   ITEM_INFO item;
-  item.identity[1] = index;
+  item.itemIndex = index;
   item.quantity = amount;
   item.SetItemId(itemId);
   item.identified = identified;
   item.damaged = damaged;
   item.refiningLevel = refine;
-  item.identity[0] = type;
+  item.itemType = type;
   std::uint32_t* cards = item.cards;
   cards[0] = card1;
   cards[1] = card2;
@@ -361,7 +361,7 @@ static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, 
   }
 
   ITEM_INFO item;
-  item.identity[0] = type;
+  item.itemType = type;
   item.SetItemId(itemId);
   item.damaged = damaged;
   item.identified = identified;
@@ -371,7 +371,7 @@ static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, 
   cards[1] = card2;
   cards[2] = card3;
   cards[3] = card4;
-  item.identity[1] = 0xFFFFFFFF;
+  item.itemIndex = 0xFFFFFFFF;
   item.quantity = slot;
   item.optionCount = CountItemOptions(options.values);
   for (int index = 0; index < item.optionCount; ++index) {
@@ -542,10 +542,10 @@ namespace {
     }
 
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     std::uint32_t* cards = item.cards;
     cards[0] = card1;
@@ -575,10 +575,10 @@ namespace {
     std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, ItemRandomOptions options, std::int16_t grade
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     std::uint32_t* cards = item.cards;
     cards[0] = card1;
@@ -600,11 +600,11 @@ namespace {
     }
 
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      g_session.petEggIndex = item.identity[1];
+      g_session.petEggIndex = item.itemIndex;
     }
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         char equipped = 1;
         g_session.EquipCostumeItem(item, &equipped);
       } else {
@@ -641,10 +641,10 @@ namespace {
     std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, ItemRandomOptions options, std::int16_t grade
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     std::uint32_t* cards = item.cards;
     cards[0] = card1;
@@ -780,10 +780,10 @@ void CGameMode::ReceiveItemListPart(unsigned char listType, int count, const uns
   const ItemListRecord* record = reinterpret_cast<const ItemListRecord*>(data);
   for (int i = 0; i < count; ++i, ++record) {
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[1] = record->index;
-    item.identity[3] = record->location;
-    item.identity[2] = 0;
+    item.itemType = record->type;
+    item.itemIndex = record->index;
+    item.wearLocation = record->location;
+    item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -860,7 +860,7 @@ __declspec(noinline) EquipSlots EquipSlotDecoder::Decode(int mask) const {
 // FUNCTION: fn_23282
 __declspec(noinline) bool CSession::AddInventoryItem(const ITEM_INFO& item, unsigned char refresh) {
   for (ITEM_INFO& value : this->m_inventoryItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       value.selected = item.selected;
       value.placeEtcTab = item.placeEtcTab;
@@ -882,7 +882,7 @@ __declspec(noinline) bool CSession::AddInventoryItem(const ITEM_INFO& item, unsi
 // FUNCTION: fn_23284
 bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate, unsigned char refresh) {
   for (ITEM_INFO& value : this->m_merchantPurchaseSavedItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       if (!alternate) {
         value.quantity += item.quantity;
         if (refresh == 1) {
@@ -909,7 +909,7 @@ bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char
 // FUNCTION: fn_23285
 bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
   for (ITEM_INFO& value : this->m_merchantShopItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantItemWnd)) {
         window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -929,7 +929,7 @@ bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
 // FUNCTION: fn_23286
 bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh) {
   for (ITEM_INFO& value : this->m_merchantMyShopItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       if (refresh == 1) {
         UIWindow* window;
@@ -965,7 +965,7 @@ bool CSession::AddMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned c
 // FUNCTION: fn_23287
 void CSession::AddMerchantPurchaseItem(const ITEM_INFO& item) {
   for (ITEM_INFO& value : this->m_merchantPurchaseItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       return;
     }
@@ -978,7 +978,7 @@ void CSession::AddMerchantPurchaseItem(const ITEM_INFO& item) {
 // FUNCTION: fn_23288
 void CSession::AddMerchantHopeToSellItem(const ITEM_INFO& item) {
   for (ITEM_INFO& value : this->m_merchantHopeToSellItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       return;
     }
@@ -991,7 +991,7 @@ void CSession::AddMerchantHopeToSellItem(const ITEM_INFO& item) {
 // FUNCTION: fn_23289
 void CSession::AddMerchantMirrorItem(const ITEM_INFO& item) {
   for (ITEM_INFO& value : this->m_merchantMirrorItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       return;
     }
@@ -1003,7 +1003,7 @@ void CSession::AddMerchantMirrorItem(const ITEM_INFO& item) {
 // OFFSET: 0x00DD7510
 // FUNCTION: fn_23290
 bool CSession::Equip(const ITEM_INFO& item) {
-  const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {
@@ -1070,7 +1070,7 @@ void CSession::MergeItem1720ByName(const ITEM_INFO& item) {
 void CSession::MergePurchaseItem(const ITEM_INFO& item) {
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
     ITEM_INFO& value = *it;
-    bool same = value.identity[1] == item.identity[1];
+    bool same = value.itemIndex == item.itemIndex;
     if (!item.uniqueItem) {
       same = value.itemId == item.itemId;
     }
@@ -1086,10 +1086,10 @@ void CSession::MergePurchaseItem(const ITEM_INFO& item) {
 // OFFSET: 0x00DD7890
 // FUNCTION: fn_23296
 void CSession::AddStorageItem(const ITEM_INFO& item) {
-  const ITEM_INFO owned = this->LookupClientItemByIdentity(item.identity[1]);
-  if (owned.identity[1] > 0) {
+  const ITEM_INFO owned = this->LookupClientItemByIdentity(item.itemIndex);
+  if (owned.itemIndex > 0) {
     for (ITEM_INFO& value : this->m_storageItems) {
-      if (value.identity[1] == item.identity[1]) {
+      if (value.itemIndex == item.itemIndex) {
         if (owned.quantity >= value.quantity + item.quantity) {
           value.quantity += item.quantity;
         }
@@ -1108,7 +1108,7 @@ void CSession::AddStorageItem(const ITEM_INFO& item) {
 void CSession::AddShopItem(const RawItemBasic& item, int mode) {
   if (mode != 0) {
     const ITEM_INFO owned = this->LookupClientItemByIdentity(item.id);
-    if (owned.identity[1] > 0) {
+    if (owned.itemIndex > 0) {
       ITEM_INFO value(owned);
       value.AssignBasic(item);
       value.SetItemId(std::atoi(value.itemId.c_str()));
@@ -1120,7 +1120,7 @@ void CSession::AddShopItem(const RawItemBasic& item, int mode) {
     value.refiningLevel = 0;
     value.damaged = 0;
     value.SetItemId(std::atoi(value.itemId.c_str()));
-    value.identity[2] = item.location;
+    value.location = item.location;
     value.sprite = item.sprite;
     this->m_shopItems.push_back(value);
   }
@@ -1130,7 +1130,7 @@ void CSession::AddShopItem(const RawItemBasic& item, int mode) {
 // FUNCTION: fn_23298
 void CSession::MergeShopItem(const ITEM_INFO& item) {
   for (ITEM_INFO& value : this->m_shopItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       if (value.quantity != -1) {
         value.quantity += item.quantity;
       }
@@ -1149,7 +1149,7 @@ __declspec(noinline) bool CSession::AddCartItem(const ITEM_INFO& item, unsigned 
   }
 
   for (ITEM_INFO& value : this->m_cartItems) {
-    if (value.identity[1] == item.identity[1]) {
+    if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
       if (refresh && g_windowMgr.itemStoreWnd) {
         g_windowMgr.itemStoreWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -1168,7 +1168,7 @@ __declspec(noinline) bool CSession::AddCartItem(const ITEM_INFO& item, unsigned 
 // OFFSET: 0x00DD6D70
 // FUNCTION: fn_23280
 bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
-  const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {
@@ -1196,11 +1196,11 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
     item.bindOnEquip = 2;
   }
 
-  if (g_session.IsCostumeLocation(item.identity[3])) {
+  if (g_session.IsCostumeLocation(item.wearLocation)) {
     char name[1] = "";
     g_session.EquipCostumeItem(item, name);
   } else {
-    const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+    const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
     const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
     for (int index = 0; index < 3; ++index) {
@@ -1219,8 +1219,8 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
     g_windowMgr.InvalidateFrames();
   }
 
-  if (item.identity[3] != EQP_AMMO) {
-    this->RemoveInventoryItem(item.identity[1], 1);
+  if (item.wearLocation != EQP_AMMO) {
+    this->RemoveInventoryItem(item.itemIndex, 1);
   }
   if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.itemParamChangeDisplayWnd)) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -1233,7 +1233,7 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
 bool CSession::UnequipItem(int location, std::uint32_t identity) {
   if (location == EQP_AMMO) {
     const ITEM_INFO item = g_session.LookupClientItemByIdentity(identity);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), LookupMessage(MSI_ITEM_IS_REMOVED)).c_str()), 0xFF, 7, 0, 0);
     }
     this->equippedArrowIndex = 0;
@@ -1260,11 +1260,11 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
         const ITEM_INFO& removed = items[slot];
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", removed.DisplayName(0).c_str(), message).c_str()), 0xFF, 7, 0, 0);
         ITEM_INFO& item = this->equippedItems[slot];
-        item.identity[3] = 0;
+        item.wearLocation = 0;
 
         bool merged = false;
         for (ITEM_INFO& value : this->m_inventoryItems) {
-          if (value.identity[1] == removed.identity[1]) {
+          if (value.itemIndex == removed.itemIndex) {
             value.quantity += removed.quantity;
             value.selected = removed.selected;
             value.placeEtcTab = removed.placeEtcTab;
@@ -1633,14 +1633,14 @@ void CSession::RemoveItem1758ByItemId(ITEM_INFO& item) {
 // FUNCTION: fn_23339
 void CSession::RemoveInventoryItem(std::uint32_t id, int quantity) {
   for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
-    if (it->identity[1] == id) {
+    if (it->itemIndex == id) {
       if (it->quantity <= quantity) {
         this->m_inventoryItems.erase(it);
       } else {
         it->quantity -= quantity;
       }
       for (auto it2 = this->m_inventoryItems.begin(); it2 != this->m_inventoryItems.end(); ++it2) {
-        if (it2->identity[1] == id) {
+        if (it2->itemIndex == id) {
           it2->flagged = 0;
           break;
         }
@@ -1664,7 +1664,7 @@ void CSession::RefreshItem1768Window(unsigned char alternate, int argument) {
 bool CSession::RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate) {
   int index = 0;
   for (auto it = this->m_merchantPurchaseSavedItems.begin(); it != this->m_merchantPurchaseSavedItems.end(); ++it, ++index) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       if (alternate) {
         this->m_merchantPurchaseSavedItems.erase(it);
         this->RefreshItem1768Window(1, 0);
@@ -1692,14 +1692,14 @@ bool CSession::RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned c
 // FUNCTION: fn_23341
 bool CSession::RemoveMerchantShopItem(const ITEM_INFO& item) {
   for (auto it = this->m_merchantShopItems.begin(); it != this->m_merchantShopItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
         this->m_merchantShopItems.erase(it);
       }
-      const std::uint32_t index = item.identity[1];
+      const std::uint32_t index = item.itemIndex;
       for (auto it2 = this->m_merchantShopItems.begin(); it2 != this->m_merchantShopItems.end(); ++it2) {
-        if (it2->identity[1] == index) {
+        if (it2->itemIndex == index) {
           it2->flagged = 0;
           break;
         }
@@ -1720,7 +1720,7 @@ bool CSession::RemoveMerchantShopItem(const ITEM_INFO& item) {
 // FUNCTION: fn_23343
 void CSession::RemoveMerchantPurchaseItem(ITEM_INFO& item) {
   for (auto it = this->m_merchantPurchaseItems.begin(); it != this->m_merchantPurchaseItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       item.itemId = it->itemId;
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
@@ -1735,7 +1735,7 @@ void CSession::RemoveMerchantPurchaseItem(ITEM_INFO& item) {
 // FUNCTION: fn_23344
 void CSession::RemoveMerchantHopeToSellItem(const ITEM_INFO& item) {
   for (auto it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
         this->m_merchantHopeToSellItems.erase(it);
@@ -1766,7 +1766,7 @@ void CSession::RemoveItem1718ByItemId(const ITEM_INFO& item) {
 // FUNCTION: fn_23346
 void CSession::RemoveShopItem(const ITEM_INFO& item) {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       if (it->quantity != -1) {
         it->quantity -= item.quantity;
         if (it->quantity <= 0) {
@@ -1796,7 +1796,7 @@ void CSession::RemoveItem1720ByName(const ITEM_INFO& item) {
 // FUNCTION: fn_23349
 void CSession::RemoveStorageItem(const ITEM_INFO& item) {
   for (auto it = this->m_storageItems.begin(); it != this->m_storageItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
         this->m_storageItems.erase(it);
@@ -1810,7 +1810,7 @@ void CSession::RemoveStorageItem(const ITEM_INFO& item) {
 // FUNCTION: fn_23350
 void CSession::ReduceShopItemQuantity(const ITEM_INFO& item) {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
         this->m_shopItems.erase(it);
@@ -1824,14 +1824,14 @@ void CSession::ReduceShopItemQuantity(const ITEM_INFO& item) {
 // FUNCTION: fn_23351
 bool CSession::RemoveCartItem(const ITEM_INFO& item) {
   for (auto it = this->m_cartItems.begin(); it != this->m_cartItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
         this->m_cartItems.erase(it);
       }
-      const std::uint32_t index = item.identity[1];
+      const std::uint32_t index = item.itemIndex;
       for (auto it2 = this->m_cartItems.begin(); it2 != this->m_cartItems.end(); ++it2) {
-        if (it2->identity[1] == index) {
+        if (it2->itemIndex == index) {
           it2->flagged = 0;
           break;
         }
@@ -1851,7 +1851,7 @@ bool CSession::RemoveCartItem(const ITEM_INFO& item) {
 // OFFSET: 0x00E2EC10
 // FUNCTION: fn_24149
 bool CSession::EquipSwapEquipmentItem(const ITEM_INFO& item) {
-  const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {
@@ -1880,7 +1880,7 @@ ITEM_INFO CSession::FindItemByIdentity(std::uint32_t identity, int location) {
   }
 
   ITEM_INFO item = this->LookupClientItemByIdentity(identity);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     return item;
   }
 
@@ -1895,13 +1895,13 @@ ITEM_INFO CSession::FindItemByIdentity(std::uint32_t identity, int location) {
       } else {
         item = this->GetEquippedItemAt(slot);
       }
-      if (item.identity[1] == identity) {
+      if (item.itemIndex == identity) {
         break;
       }
     }
   }
 
-  if (item.identity[1] != 0) {
+  if (item.itemIndex != 0) {
     return item;
   }
 
@@ -1914,7 +1914,7 @@ void CSession::SetMerchantMyShopItems(int count, const short* ids) {
   this->ClearMerchantMyShopItems();
   for (int i = 0; i < count; ++i) {
     const ITEM_INFO item = g_session.LookupClientItemByIdentity(ids[i]);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       this->m_merchantMyShopItems.push_back(item);
     }
   }
@@ -1960,13 +1960,13 @@ __declspec(safebuffers) bool CSession::AddExchangeItem(ITEM_INFO item) {
     return false;
   }
 
-  this->RemoveInventoryItem(item.identity[1], item.quantity);
+  this->RemoveInventoryItem(item.itemIndex, item.quantity);
 
   {
     ITEM_INFO added = item;
     bool merged = false;
     for (int index = 0; index < 10; ++index) {
-      if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].identity[1] == added.identity[1]) {
+      if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].itemIndex == added.itemIndex) {
         this->m_exchangeItems[index].quantity += added.quantity;
         merged = true;
         break;

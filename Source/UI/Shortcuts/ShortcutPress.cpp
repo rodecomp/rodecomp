@@ -38,7 +38,7 @@ void UIShortCutWnd::OnLBtnDown(int x, int y) {
     }
 
     ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(this->m_itemSlots[column]->itemId), 1);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (mode) {
         mode->BeginDragItem(DRAG_SHORTCUT, item, item.quantity, -1);
@@ -59,7 +59,7 @@ void UIShortCutWnd::OnLBtnDown(int x, int y) {
       }
     } else {
       ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(this->m_slots[index]->itemId), 1);
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         CGameMode* mode = g_modeMgr.GetGameMode();
         mode->BeginDragItem(DRAG_SHORTCUT, item, item.quantity, -1);
       }

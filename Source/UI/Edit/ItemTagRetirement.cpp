@@ -238,13 +238,13 @@ void UIItemTagCtrl::AddItemTag(const ITEM_INFO& item, unsigned int color) {
 
   std::string link = "";
   char delimiters[] = "!#$%&'()*+,-/";
-  if (this->ItemLinkNumberText(item.identity[2]).size() <= 5) {
-    for (unsigned int index = 0; index < 5 - this->ItemLinkNumberText(item.identity[2]).size(); ++index) {
+  if (this->ItemLinkNumberText(item.location).size() <= 5) {
+    for (unsigned int index = 0; index < 5 - this->ItemLinkNumberText(item.location).size(); ++index) {
       link += "0";
     }
   }
 
-  link += this->ItemLinkNumberText(item.identity[2]);
+  link += this->ItemLinkNumberText(item.location);
 
   link += item.IsEquipment() ? "1" : "0";
   link += this->ItemLinkNumberText(std::atoi(item.itemId.c_str()));

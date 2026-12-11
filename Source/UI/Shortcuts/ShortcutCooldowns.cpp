@@ -369,7 +369,7 @@ void UIQuickSlotWnd::Paint() {
       }
     } else {
       ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(this->m_entries[index].id), 1);
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         this->DrawItemAndQuantity(x, 5, item, item.identified, 1);
         if (0 < item.grade) {
           this->DrawBitmap(

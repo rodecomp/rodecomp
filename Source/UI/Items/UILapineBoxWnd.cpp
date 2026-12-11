@@ -61,12 +61,12 @@ bool UILapineBox_IngredientListWnd::TransferIngredient(std::uint32_t id, int qua
 // FUNCTION: fn_04160
 void UIIngredientInfoWnd::OnLBtnDblClk(int, int) {
   if (this->insufficient == 1) {
-    static_cast<UILapineBox_IngredientListWnd*>(this->parent)->CanUseIngredient(this->item.identity[1]);
+    static_cast<UILapineBox_IngredientListWnd*>(this->parent)->CanUseIngredient(this->item.itemIndex);
     return;
   }
 
   UILapineBox_IngredientListWnd* list = static_cast<UILapineBox_IngredientListWnd*>(this->parent);
-  const int id = this->item.identity[1];
+  const int id = this->item.itemIndex;
   if (id == 0) {
     return;
   }
@@ -77,7 +77,7 @@ void UIIngredientInfoWnd::OnLBtnDblClk(int, int) {
 // OFFSET: 0x00600830
 // FUNCTION: fn_04162
 void UIIngredientInfoWnd::OnLBtnDown(int x, int y) {
-  if (this->insufficient != 1 && this->item.identity[1] > 0) {
+  if (this->insufficient != 1 && this->item.itemIndex > 0) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_LAPINE_INGREDIENT, this->item, this->quantity, -1);
   }
 }
@@ -113,9 +113,9 @@ void UIIngredientInfoWnd::OnMouseHover(int x, int y) {
 void UILapineBoxWnd::OnLBtnDblClk(int x, int y) {
   const ITEM_INFO item = this->ReadMaterial(x, y);
 
-  if (item.identity[1] != 0) {
-    if (this->ingredientList->AddIngredient(item.identity[1]) == 1) {
-      this->SendMsg(this, UM_DECITEM, item.identity[1], 0, 0, 0);
+  if (item.itemIndex != 0) {
+    if (this->ingredientList->AddIngredient(item.itemIndex) == 1) {
+      this->SendMsg(this, UM_DECITEM, item.itemIndex, 0, 0, 0);
     }
   }
 }
@@ -129,7 +129,7 @@ void UILapineBoxWnd::OnLBtnDown(int x, int y) {
 
   const ITEM_INFO item = this->ReadMaterial(x, y);
 
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_LAPINE_BOX, item, item.quantity, -1);
   }
 }
@@ -141,11 +141,11 @@ void UILapineBoxWnd::OnMouseHover(int x, int y) {
 
   const ITEM_INFO item = this->ReadMaterial(x, y);
 
-  if (item.identity[1] != 0) {
+  if (item.itemIndex != 0) {
     int tipX = 0;
     int tipY = -20;
     for (unsigned int index = 0; index < this->items.size(); ++index) {
-      if (item.identity[1] == this->items[index].identity[1]) {
+      if (item.itemIndex == this->items[index].itemIndex) {
         const auto position = this->MaterialPosition(index);
         tipX = position.first;
         tipY = position.second - 0x14;
@@ -186,7 +186,7 @@ void UILapineBoxWnd::OnProcess() {
 // OFFSET: 0x00600C00
 // FUNCTION: fn_04168
 void UIIngredientInfoWnd::OnRBtnDown(int, int) {
-  if (this->item.identity[1] > 0) {
+  if (this->item.itemIndex > 0) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     window->SendMsg(this, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
   }
@@ -229,7 +229,7 @@ __declspec(noinline) ITEM_INFO UILapineBoxWnd::ReadMaterial(int x, int y) {
 // FUNCTION: fn_04182
 bool UILapineBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
   const auto entryIt = std::find_if(this->items.begin(), this->items.end(), [identity](UIIngredientInfoWnd* entry) {
-    return identity == entry->item.identity[1];
+    return identity == entry->item.itemIndex;
   });
   if (entryIt == this->items.end()) {
     return false;
@@ -286,7 +286,7 @@ void UILapineBoxWnd::SetWaiting(unsigned char waiting) {
 void UILapineBoxWnd::OnRBtnDown(int x, int y) {
   const ITEM_INFO item = this->ReadMaterial(x, y);
 
-  if (static_cast<unsigned>(item.identity[1]) > 0) {
+  if (static_cast<unsigned>(item.itemIndex) > 0) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
   }
@@ -332,7 +332,7 @@ int UILapineBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 
       for (std::size_t index = 0; index < this->items.size(); ++index) {
         const ITEM_INFO& item = this->items[index];
-        const std::uint16_t material[2] = {static_cast<std::uint16_t>(item.identity[1]), static_cast<std::uint16_t>(item.quantity)};
+        const std::uint16_t material[2] = {static_cast<std::uint16_t>(item.itemIndex), static_cast<std::uint16_t>(item.quantity)};
         memcpy_s(payload + 8 + index * 4, packet->length, material, sizeof(material));
       }
 
@@ -355,8 +355,8 @@ int UILapineBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       for (std::vector<UIIngredientInfoWnd*>::const_iterator it = entries.begin(); it != entries.end(); ++it) {
         if ((*it)->selected == 1) {
           UIIngredientInfoWnd* entry = *it;
-          if (entry != nullptr && entry->insufficient != 1 && this->ingredientList->SendMsg(this, UM_DECITEM, entry->item.identity[1], 0, 0, 0) >= 0) {
-            this->AddIngredient(entry->item.identity[1], entry->quantity);
+          if (entry != nullptr && entry->insufficient != 1 && this->ingredientList->SendMsg(this, UM_DECITEM, entry->item.itemIndex, 0, 0, 0) >= 0) {
+            this->AddIngredient(entry->item.itemIndex, entry->quantity);
           }
           break;
         }
@@ -366,7 +366,7 @@ int UILapineBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     }
     break;
   case UM_DECITEM: {
-    const auto found = std::find_if(this->items.begin(), this->items.end(), [a](ITEM_INFO item) { return a == item.identity[1]; });
+    const auto found = std::find_if(this->items.begin(), this->items.end(), [a](ITEM_INFO item) { return a == item.itemIndex; });
 
     if (found != this->items.end()) {
       this->items.erase(found);
@@ -407,8 +407,8 @@ int UILapineBox_IngredientListWnd::SendMsg(UIWindow* sender, int message, std::i
     }
 
     for (std::vector<UIIngredientInfoWnd*>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
-      ITEM_INFO owned = g_session.LookupClientItemByIdentity((*it)->item.identity[1]);
-      if (owned.identity[1] <= 0) {
+      ITEM_INFO owned = g_session.LookupClientItemByIdentity((*it)->item.itemIndex);
+      if (owned.itemIndex <= 0) {
         (*it)->Show(WINDOW_HIDDEN);
       }
     }
@@ -429,7 +429,7 @@ int UILapineBox_IngredientListWnd::SendMsg(UIWindow* sender, int message, std::i
   case UM_DECITEM: {
     const std::vector<UIIngredientInfoWnd*>::iterator it =
         std::find_if(this->items.begin(), this->items.end(), [a](UIIngredientInfoWnd* item) {
-          return static_cast<std::uint32_t>(a) == item->item.identity[1];
+          return static_cast<std::uint32_t>(a) == item->item.itemIndex;
         });
     if (it == this->items.end()) {
       break;

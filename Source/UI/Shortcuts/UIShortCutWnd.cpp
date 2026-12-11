@@ -416,17 +416,17 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     }
 
     ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(slot->itemId), 1);
-    if (item.identity[1] <= 0) {
+    if (item.itemIndex <= 0) {
       return 0;
     }
 
     CGameMode* mode = g_modeMgr.GetGameMode();
-    switch (item.identity[0]) {
+    switch (item.itemType) {
     case TYPE_HEAL:
     case TYPE_SCHANGE:
     case TYPE_SPECIAL:
       if (item.GetItemId() != ITEMID_TIME_GUARDIAN_BOX || g_windowMgr.Confirm(LookupMessage(MSI_CONFIRM_TO_OPEN_EVENT_ITEM), 2, false, false, 0, "메시지", 280, 120, 0) != ID_NO) {
-        mode->SendMsg(MM_USEITEM, item.identity[1], 0, 0, 0);
+        mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
       }
 
       break;
@@ -436,7 +436,7 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         const int result =
           g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_CONFIRM_TO_OPEN_CASH_ITEM), item.DisplayName(0).c_str()).c_str(), 2, false, false, 0, "메시지", 280, 120, 0);
         if (result == ID_YES) {
-          mode->SendMsg(MM_USEITEM, item.identity[1], 0, 0, 0);
+          mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
         }
       }
 
@@ -446,15 +446,15 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     case TYPE_AMMO:
     case TYPE_THROWWEAPON:
     case TYPE_CANNONBALL:
-      if (item.identity[3] == EQP_AMMO) {
-        mode->SendMsg(MM_WEAR_EQUIP_ARROW, item.identity[1], item.identity[2], 0, 0);
+      if (item.wearLocation == EQP_AMMO) {
+        mode->SendMsg(MM_WEAR_EQUIP_ARROW, item.itemIndex, item.location, 0, 0);
       }
 
       break;
 
     default:
-      if (item.identity[2] != 0 && item.identity[3] == 0 && item.identified != 0) {
-        mode->SendMsg(MM_WEAR_EQUIP, item.identity[1], item.identity[2], 0, 0);
+      if (item.location != 0 && item.wearLocation == 0 && item.identified != 0) {
+        mode->SendMsg(MM_WEAR_EQUIP, item.itemIndex, item.location, 0, 0);
       }
 
       break;

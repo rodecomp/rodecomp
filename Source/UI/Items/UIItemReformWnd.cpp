@@ -391,7 +391,7 @@ void UIItemReformWnd::SelectItem(ITEM_INFO* item) {
 
   this->resultItem.SetItemId(info->resultItem);
   this->resultItem.refiningLevel = this->selectedItem->refiningLevel + static_cast<int>(info->changeRefineValue);
-  this->resultItem.identity[0] = 5;
+  this->resultItem.itemType = 5;
   this->resultItem.identified = 1;
   SecureZeroMemory(this->resultItem.options, sizeof(this->resultItem.options));
   if (info->randomOptionCode.size() == 0) {
@@ -486,7 +486,7 @@ int UIItemReformWnd::SendMsg(
         PACKET_CZ_ITEM_REFORM packet;
         packet.packetType = ID_CZ_ITEM_REFORM;
         packet.itemId = this->reformItem.GetItemId();
-        packet.index = static_cast<std::int16_t>(this->selectedItem->identity[1]);
+        packet.index = static_cast<std::int16_t>(this->selectedItem->itemIndex);
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
       break;

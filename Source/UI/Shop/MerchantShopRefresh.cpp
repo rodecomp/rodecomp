@@ -62,7 +62,7 @@ void UIMerchantShopMakeWnd::Refresh() {
       break;
     }
 
-    const int price = static_cast<int>(item.prices[0]);
+    const int price = static_cast<int>(item.price);
     char value[24] = {};
     _itoa(price, value, 10);
     UIEditCtrl* edit = this->priceEdits[index];

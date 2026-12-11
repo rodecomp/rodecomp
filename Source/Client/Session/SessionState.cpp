@@ -197,13 +197,13 @@ bool CSession::IsThirdJobOrHigher(int job) {
 // OFFSET: 0x00E2ECD0
 // FUNCTION: fn_24150
 bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
-  const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.identity[3]));
+  const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.wearLocation));
   int order[3];
   order[0] = std::get<0>(slots);
   order[1] = std::get<1>(slots);
   order[2] = std::get<2>(slots);
-  if (item.identity[3] == EQP_AMMO) {
-    g_session.SetSwapArrowIndex(item.identity[1]);
+  if (item.wearLocation == EQP_AMMO) {
+    g_session.SetSwapArrowIndex(item.itemIndex);
   }
 
   for (int i = 0; i < 3; ++i) {
@@ -225,7 +225,7 @@ bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
 // OFFSET: 0x00E3D8A0
 // FUNCTION: fn_24192
 __declspec(safebuffers) void CSession::UnequipSwapEquippedItem(const ITEM_INFO& item) {
-  const int location = static_cast<int>(item.identity[3]);
+  const int location = static_cast<int>(item.wearLocation);
   if (location == EQP_AMMO) {
     this->SetSwapArrowIndex(0);
   } else {
@@ -233,7 +233,7 @@ __declspec(safebuffers) void CSession::UnequipSwapEquippedItem(const ITEM_INFO& 
     if (std::get<0>(slots) < 10) {
       if (std::get<0>(slots) != -1) {
         const int index = std::get<0>(slots);
-        this->swapEquippedItems[index].identity[3] = 0;
+        this->swapEquippedItems[index].wearLocation = 0;
         this->swapEquippedItems[index].Reset();
       }
       if (std::get<1>(slots) != -1 && std::get<1>(slots) < 10) {
@@ -254,10 +254,10 @@ __declspec(safebuffers) void CSession::UnequipSwapEquippedItem(const ITEM_INFO& 
 // OFFSET: 0x00E3D960
 // FUNCTION: fn_24193
 void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
-  const int location = static_cast<int>(item.identity[3]);
+  const int location = static_cast<int>(item.wearLocation);
   if (location == EQP_AMMO) {
-    ITEM_INFO equipped = g_session.FindItemByIdentity(item.identity[1], location);
-    if (equipped.identity[1] > 0) {
+    ITEM_INFO equipped = g_session.FindItemByIdentity(item.itemIndex, location);
+    if (equipped.itemIndex > 0) {
       const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF, 7, 0, 0);
     }
@@ -267,7 +267,7 @@ void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
     if (std::get<0>(slots) < 10) {
       if (std::get<0>(slots) != -1) {
         const int index = std::get<0>(slots);
-        this->swapCostumeItems[index].identity[3] = 0;
+        this->swapCostumeItems[index].wearLocation = 0;
         this->swapCostumeItems[index].Reset();
       }
       if (std::get<1>(slots) != -1 && std::get<1>(slots) < 10) {

@@ -55,7 +55,7 @@ int CMCStoreInfoBackup::Restore(unsigned char wholeItem, int maximum) {
       found.second.quantity = saved->quantity;
     }
 
-    if (found.second.identity[1] != 0) {
+    if (found.second.itemIndex != 0) {
       lists.AddMerchantPurchaseSavedItem(found.second, wholeItem, 0);
       lists.RemoveMerchantMyShopItem(found.second, wholeItem, 0);
     }

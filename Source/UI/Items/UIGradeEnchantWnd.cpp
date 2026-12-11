@@ -152,7 +152,7 @@ void UIGradeEnchantWnd::ResetItem() {
 // OFFSET: 0x007E76A0
 // FUNCTION: fn_09751
 int UIGradeEnchantWnd::SelectedMaterialZeny() {
-  if (this->item.identity[1] > 0 && this->materials.size() > 0 && this->selectedMaterial >= 0 &&
+  if (this->item.itemIndex > 0 && this->materials.size() > 0 && this->selectedMaterial >= 0 &&
       this->materials.size() > static_cast<unsigned>(this->selectedMaterial)) {
     return this->materials[this->selectedMaterial].zeny;
   }
@@ -163,7 +163,7 @@ int UIGradeEnchantWnd::SelectedMaterialZeny() {
 // OFFSET: 0x007E7740
 // FUNCTION: fn_09752
 int UIGradeEnchantWnd::SuccessRate() {
-  if (this->item.identity[1] <= 0) {
+  if (this->item.itemIndex <= 0) {
     return 0;
   }
 
@@ -352,7 +352,7 @@ void UIGradeEnchantWnd::Paint() {
     this->DrawBitmap(56, 268, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\gradewheel%d.bmp", 1).c_str()))), true);
   }
 
-  if (this->item.identity[1] > 0) {
+  if (this->item.itemIndex > 0) {
     this->DrawItemIcon(64, 125, this->item, 0);
     if (0 < this->item.grade) {
       this->DrawBitmap(64, 137, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", this->item.grade).c_str()))), true);
@@ -390,7 +390,7 @@ void UIGradeEnchant_BtnStart::Paint() {
 // OFFSET: 0x007E8990
 // FUNCTION: fn_09758
 void UIGradeEnchantWnd::OnLBtnDblClk(int x, int y) {
-  if (this->item.identity[1] > 0 && x >= 53 && x <= 99 && y >= 114 && y <= 160) {
+  if (this->item.itemIndex > 0 && x >= 53 && x <= 99 && y >= 114 && y <= 160) {
     this->ResetItem();
   }
 }
@@ -403,7 +403,7 @@ void UIGradeEnchantWnd::OnLBtnDown(int x, int y) {
     return;
   }
 
-  if (this->state == GRADEENCHANT_STATE_READY && this->item.identity[1] > 0 && x >= 64 && x <= 110 && y >= 125 && y <= 171) {
+  if (this->state == GRADEENCHANT_STATE_READY && this->item.itemIndex > 0 && x >= 64 && x <= 110 && y >= 125 && y <= 171) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_GRADE_ENCHANT, this->item, 1, -1);
   }
 }
@@ -513,7 +513,7 @@ void UIGradeEnchantWnd::OnProcess() {
     this->ResetItem();
   }
 
-  const bool disabled = this->requestPending == 1 || this->item.identity[1] <= 0 || this->selectedMaterial == -1 ||
+  const bool disabled = this->requestPending == 1 || this->item.itemIndex <= 0 || this->selectedMaterial == -1 ||
                         g_session.LookupClientItem(this->materials[this->selectedMaterial].itemId, 0).quantity <
                           this->materials[this->selectedMaterial].amount ||
                         g_session.m_zeny < this->SelectedMaterialZeny() || this->baseSuccessRate == 0;
@@ -567,7 +567,7 @@ void UIGradeEnchantWnd::OnRBtnUp(int x, int y) {
     }
   }
 
-  if (this->item.identity[1] > 0 && x >= 53 && x <= 99 && y >= 114 && y <= 160) {
+  if (this->item.itemIndex > 0 && x >= 53 && x <= 99 && y >= 114 && y <= 160) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
@@ -584,7 +584,7 @@ int UIGradeEnchantWnd::SendMsg(
   case UM_COMMAND:
     switch (argument1) {
     case ID_OK:
-      if (this->requestPending != 1 && this->item.identity[1] > 0 && this->selectedMaterial != -1) {
+      if (this->requestPending != 1 && this->item.itemIndex > 0 && this->selectedMaterial != -1) {
         if (g_session.LookupClientItem(this->materials[this->selectedMaterial].itemId, 0).quantity >= this->materials[this->selectedMaterial].amount) {
           if (g_session.m_zeny >= this->SelectedMaterialZeny()) {
             if (this->protect != 0 || this->blessingAmount != 0 ||
@@ -593,7 +593,7 @@ int UIGradeEnchantWnd::SendMsg(
 
               GradeEnchantRequestPacket packet;
               packet.id = ID_CZ_GRADE_ENCHANT_REQUEST;
-              packet.index = static_cast<std::uint16_t>(this->item.identity[1]);
+              packet.index = static_cast<std::uint16_t>(this->item.itemIndex);
               packet.material = this->selectedMaterial;
               packet.useBlessing = this->blessingAmount > 0;
               packet.blessingCount = this->blessingAmount / this->info.blessingStepAmount;
@@ -632,12 +632,12 @@ int UIGradeEnchantWnd::SendMsg(
     if (this->state == GRADEENCHANT_STATE_EMPTY || this->state == GRADEENCHANT_STATE_READY) {
       const int identity = static_cast<int>(argument1);
       const ITEM_INFO dropped = g_session.LookupClientItemByIdentity(identity);
-      if (g_session.HasSwapEquipmentItem(dropped.identity[1]) == 1) {
+      if (g_session.HasSwapEquipmentItem(dropped.itemIndex) == 1) {
         g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         return -1;
       }
 
-      if (dropped.identity[1] > 0 && dropped.identified == 1) {
+      if (dropped.itemIndex > 0 && dropped.identified == 1) {
         GradeEnchantSelectPacket packet;
         packet.id = ID_CZ_GRADE_ENCHANT_SELECT_EQUIPMENT;
         packet.index = static_cast<std::uint16_t>(identity);
@@ -663,7 +663,7 @@ void UIGradeEnchantWnd::SetEnchantInfo(
     }
 
     const ITEM_INFO owned = g_session.LookupClientItemByIdentity(index);
-    if (owned.identity[1] <= 0) {
+    if (owned.itemIndex <= 0) {
       return;
     }
 

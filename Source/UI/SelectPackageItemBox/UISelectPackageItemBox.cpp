@@ -921,7 +921,7 @@ void CUISelectPackageItemBox::Open(int sourceIndex) {
   this->title->SetTitle("");
   this->sourceIndex = sourceIndex;
   const ITEM_INFO item = g_session.LookupClientItemByIdentity(this->sourceIndex);
-  if (item.identity[1] <= 0) {
+  if (item.itemIndex <= 0) {
     return;
   }
 

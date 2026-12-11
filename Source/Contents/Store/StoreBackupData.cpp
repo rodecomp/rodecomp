@@ -53,7 +53,7 @@ void CMCStoreInfoBackup::ImportData(Json::Value& data) {
       item.options[index].parameter = static_cast<unsigned char>((*option).get("Parm1", 0).asInt());
     }
 
-    item.prices[0] = static_cast<std::uint32_t>((*entry).get("Price", 0).asInt());
+    item.price = static_cast<std::uint32_t>((*entry).get("Price", 0).asInt());
     this->AppendItem(item);
   }
 
@@ -97,7 +97,7 @@ void CMCStoreInfoBackup::ExportData(Json::Value& data) const {
     }
 
     value["RandomOptionList"] = options;
-    value["Price"] = static_cast<int>(item.prices[0]);
+    value["Price"] = static_cast<int>(item.price);
     values.append(value);
   }
 

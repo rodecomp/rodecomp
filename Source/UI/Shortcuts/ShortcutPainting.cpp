@@ -119,7 +119,7 @@ void UIShortCutWnd::Paint() {
         window.DrawRightOutlinedText(x + 27, y + 17, path, 0, 0, 0xFFFFFF, 0, 11, 0);
       } else {
         ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(itemId), 1);
-        if (item.identity[1] > 0) {
+        if (item.itemIndex > 0) {
           this->DrawShortcutItem(x, y, item, item.identified);
 
           if (0 < item.grade) {
@@ -138,7 +138,7 @@ void UIShortCutWnd::Paint() {
       }
 
       ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(itemId), 1);
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         const int x = 16 + 29 * column;
         const int y = ((grid.rows * 33) + 4);
         this->DrawShortcutItem(x, y, item, item.identified);

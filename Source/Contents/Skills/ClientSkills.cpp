@@ -379,7 +379,7 @@ void CSession::AddAchievementId(int id) {
 // OFFSET: 0x00E07470
 // FUNCTION: fn_23744
 bool CSession::EquipAlternateCostumeItem(const ITEM_INFO& item) {
-  const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {
@@ -400,7 +400,7 @@ bool CSession::EquipAlternateCostumeItem(const ITEM_INFO& item) {
 // FUNCTION: fn_23747
 void CSession::AddStackedItem(ITEM_INFO item) {
   for (int index = 0; index < 5; ++index) {
-    if (this->selectionItems[index].quantity != 0 && this->selectionItems[index].identity[1] == item.identity[1]) {
+    if (this->selectionItems[index].quantity != 0 && this->selectionItems[index].itemIndex == item.itemIndex) {
       this->selectionItems[index].quantity += item.quantity;
       goto refresh;
     }
@@ -936,7 +936,7 @@ void CSession::RestoreSelectionItems() {
 void CSession::ReturnStackedItem(int index, int count) {
   for (int slot = 0; slot < 5; ++slot) {
     const int quantity = this->selectionItems[slot].quantity;
-    if (quantity != 0 && this->selectionItems[slot].identity[1] == index) {
+    if (quantity != 0 && this->selectionItems[slot].itemIndex == index) {
       this->selectionItems[slot].quantity = count;
       g_session.AddInventoryItem(this->selectionItems[slot], 0);
       this->selectionItems[slot].quantity = quantity - count;
@@ -953,7 +953,7 @@ void CSession::ReturnStackedItem(int index, int count) {
 // OFFSET: 0x00E07150
 // FUNCTION: fn_23739
 bool CSession::EquipCostumeItem(const ITEM_INFO& item, const char* name) {
-  const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   const int order[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
 
   for (int index = 0; index < 3; ++index) {

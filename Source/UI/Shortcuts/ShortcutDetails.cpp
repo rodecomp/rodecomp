@@ -24,7 +24,7 @@ void UIShortCutWnd::OnRBtnDown(int x, int y) {
     if (g_session.ItemSlotActive()) {
       ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(this->m_itemSlots[column]->itemId), 1);
 
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
       }
     }
@@ -71,7 +71,7 @@ void UIShortCutWnd::OnRBtnDown(int x, int y) {
   } else {
     ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(this->m_slots[index]->itemId), 1);
 
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
     }
   }

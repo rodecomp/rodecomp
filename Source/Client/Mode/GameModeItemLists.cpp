@@ -72,10 +72,10 @@ namespace {
     }
 
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     std::uint32_t* cards = item.cards;
     cards[0] = card1;
@@ -105,10 +105,10 @@ namespace {
     std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, int grade, EquipListOptions options
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     std::uint32_t* cards = item.cards;
     cards[0] = card1;
@@ -130,11 +130,11 @@ namespace {
     }
 
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      g_session.petEggIndex = item.identity[1];
+      g_session.petEggIndex = item.itemIndex;
     }
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         char equipped = 1;
         g_session.EquipCostumeItem(item, &equipped);
       } else {
@@ -171,10 +171,10 @@ namespace {
     std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, int grade, EquipListOptions options
   ) {
     ITEM_INFO item;
-    item.identity[0] = type;
-    item.identity[2] = location;
-    item.identity[1] = index;
-    item.identity[3] = wearState;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
     item.quantity = 1;
     std::uint32_t* cards = item.cards;
     cards[0] = card1;

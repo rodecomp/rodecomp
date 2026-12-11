@@ -262,7 +262,7 @@ __declspec(noinline) int CSession::HasSwapEquipmentItem(std::uint32_t id) const 
   }
 
   for (int i = 0; i < 10; ++i) {
-    if (id == this->swapCostumeItems[i].identity[1] || id == this->swapEquippedItems[i].identity[1]) {
+    if (id == this->swapCostumeItems[i].itemIndex || id == this->swapEquippedItems[i].itemIndex) {
       return 1;
     }
   }
@@ -307,7 +307,7 @@ char* CSession::ConvertTooltipText(const char* source, char* output) const {
 // FUNCTION: fn_23402
 ITEM_INFO CSession::FindMerchantPurchaseSavedItem(std::uint32_t id) const {
   for (auto item = this->m_merchantPurchaseSavedItems.begin(); item != this->m_merchantPurchaseSavedItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -339,7 +339,7 @@ ITEM_INFO CSession::GetMerchantPurchaseSavedItemInfoBySequence(int index) const 
 // FUNCTION: fn_23404
 int CSession::GetMerchantPurchaseSavedItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantPurchaseSavedItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -351,7 +351,7 @@ int CSession::GetMerchantPurchaseSavedItemNum(std::uint32_t id) const {
 // FUNCTION: fn_23405
 ITEM_INFO CSession::FindMerchantShopItem(std::uint32_t id) const {
   for (auto item = this->m_merchantShopItems.begin(); item != this->m_merchantShopItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -383,7 +383,7 @@ ITEM_INFO CSession::GetMerchantShopItemInfoBySequence(int index) const {
 // FUNCTION: fn_23407
 int CSession::GetMerchantShopItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantShopItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -395,7 +395,7 @@ int CSession::GetMerchantShopItemNum(std::uint32_t id) const {
 // FUNCTION: fn_23408
 ITEM_INFO CSession::FindMerchantMyShopItem(std::uint32_t id) const {
   for (auto item = this->m_merchantMyShopItems.begin(); item != this->m_merchantMyShopItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -427,7 +427,7 @@ ITEM_INFO CSession::GetMerchantMyShopItemInfoBySequence(int index) const {
 // FUNCTION: fn_23410
 int CSession::GetMerchantMyShopItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantMyShopItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -440,7 +440,7 @@ int CSession::GetMerchantMyShopItemNum(std::uint32_t id) const {
 ITEM_INFO CSession::FindMerchantPurchaseItem(std::uint32_t id) const {
   for (auto itemIt = this->m_merchantPurchaseItems.begin(); itemIt != this->m_merchantPurchaseItems.end(); ++itemIt) {
     const ITEM_INFO& item = *itemIt;
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item;
     }
   }
@@ -485,7 +485,7 @@ ITEM_INFO CSession::GetMerchantPurchaseItemInfoBySequence(int index) const {
 // FUNCTION: fn_48654
 int CSession::GetMerchantPurchaseItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantPurchaseItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -497,7 +497,7 @@ int CSession::GetMerchantPurchaseItemNum(std::uint32_t id) const {
 // FUNCTION: fn_23414
 ITEM_INFO CSession::FindMerchantHopeToSellItem(std::uint32_t id) const {
   for (auto item = this->m_merchantHopeToSellItems.begin(); item != this->m_merchantHopeToSellItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -525,7 +525,7 @@ ITEM_INFO CSession::GetMerchantHopeToSellItemInfoBySequence(int index) const {
 // FUNCTION: fn_23418
 int CSession::GetMerchantHopeToSellItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantHopeToSellItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -537,7 +537,7 @@ int CSession::GetMerchantHopeToSellItemNum(std::uint32_t id) const {
 // FUNCTION: fn_23419
 ITEM_INFO CSession::FindFilteredInventoryItem(std::uint32_t id) const {
   for (auto item = this->m_filteredInventoryItems.begin(); item != this->m_filteredInventoryItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -550,7 +550,7 @@ ITEM_INFO CSession::FindFilteredInventoryItem(std::uint32_t id) const {
 long long CSession::GetMerchantHopeToSellItemTotalPrice() const {
   long long total = 0;
   for (auto it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
-    total += static_cast<long long>(static_cast<int>(it->prices[1])) * it->quantity;
+    total += static_cast<long long>(static_cast<int>(it->realPrice)) * it->quantity;
   }
 
   return total;
@@ -580,7 +580,7 @@ ITEM_INFO CSession::GetMerchantMirrorItemInfoBySequence(int index) const {
 // FUNCTION: fn_48657
 bool CSession::HasMerchantPurchaseItem(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantPurchaseItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return true;
     }
   }
@@ -592,7 +592,7 @@ bool CSession::HasMerchantPurchaseItem(std::uint32_t id) const {
 // FUNCTION: fn_23563
 bool CSession::HasShopItemIdentity(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_shopItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return true;
     }
   }
@@ -604,7 +604,7 @@ bool CSession::HasShopItemIdentity(std::uint32_t id) const {
 // FUNCTION: fn_23564
 bool CSession::HasExchangeItem(std::uint32_t id) const {
   for (int index = 0; index < 10; ++index) {
-    if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].identity[1] == id) {
+    if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].itemIndex == id) {
       return true;
     }
   }
@@ -655,7 +655,7 @@ int CSession::GetMerchantHopeToSellItemNumByItemId(const char* itemId) const {
 // FUNCTION: fn_48655
 int CSession::GetMerchantMirrorItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_merchantMirrorItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -838,13 +838,13 @@ ITEM_INFO* CSession::GetEquippedItem(const ITEM_INFO* item) {
     return nullptr;
   }
 
-  if (item->identity[3] != 0) {
-    if (item->identity[3] != EQP_AMMO || this->equippedArrowIndex == item->identity[1]) {
+  if (item->wearLocation != 0) {
+    if (item->wearLocation != EQP_AMMO || this->equippedArrowIndex == item->itemIndex) {
       return nullptr;
     }
 
     for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
-      if (it->identity[1] == this->equippedArrowIndex) {
+      if (it->itemIndex == this->equippedArrowIndex) {
         return &*it;
       }
     }
@@ -853,7 +853,7 @@ ITEM_INFO* CSession::GetEquippedItem(const ITEM_INFO* item) {
   }
 
   ITEM_INFO* equipped = nullptr;
-  switch (item->identity[2]) {
+  switch (item->location) {
   case EQP_HEAD_LOW:
     equipped = &this->equippedItems[0];
     break;
@@ -934,7 +934,7 @@ ITEM_INFO* CSession::GetEquippedItem(const ITEM_INFO* item) {
 ITEM_INFO CSession::FindCostumeItem(std::uint32_t id, int* index) const {
   for (int i = 0; i < 10; ++i) {
     const ITEM_INFO& item = this->costumeItems[i];
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       *index = i;
       return item;
     }
@@ -962,7 +962,7 @@ ITEM_INFO CSession::GetEquippedItemAt(int index) const {
 ITEM_INFO CSession::FindEquippedItem(std::uint32_t id, int* index) const {
   for (int i = 0; i < 10; ++i) {
     const ITEM_INFO& item = this->equippedItems[i];
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       *index = i;
       return item;
     }
@@ -984,7 +984,7 @@ std::uint16_t CSession::FindInventoryIndexByItemId(int itemId) {
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = this->GetInventoryItemAt(i);
     if (std::atoi(item.itemId.c_str()) == itemId) {
-      return static_cast<std::uint16_t>(item.identity[1]);
+      return static_cast<std::uint16_t>(item.itemIndex);
     }
   }
 
@@ -997,7 +997,7 @@ std::vector<int> CSession::FindInventoryIndicesByItemId(int itemId, unsigned cha
   std::vector<int> indices;
   for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
     if (itemId == std::atoi(it->itemId.c_str()) && (identifiedOnly != 1 || it->identified == 1)) {
-      indices.push_back(static_cast<int>(it->identity[1]));
+      indices.push_back(static_cast<int>(it->itemIndex));
     }
   }
 
@@ -1547,7 +1547,7 @@ int CSession::GetShopItemNumByItemId(const ITEM_INFO& item) const {
 // FUNCTION: fn_23446
 int CSession::GetShopItemNumOf(const ITEM_INFO& item) const {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       return it->quantity;
     }
   }
@@ -1572,7 +1572,7 @@ std::uint16_t CSession::GetShopItemPriceFactorByItemId(const ITEM_INFO& item) co
 // FUNCTION: fn_23448
 std::uint16_t CSession::GetShopItemPriceFactor(const ITEM_INFO& item) const {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       return it->priceFactor;
     }
   }
@@ -1647,7 +1647,7 @@ int CSession::GetPurchaseItemNumByItemId(const char* itemId) const {
 // FUNCTION: fn_23459
 int CSession::GetPurchaseItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_purchaseItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -1660,7 +1660,7 @@ int CSession::GetPurchaseItemNum(std::uint32_t id) const {
 int CSession::GetPurchaseItemTotalPrice() const {
   int total = 0;
   for (auto item = this->m_purchaseItems.begin(); item != this->m_purchaseItems.end(); ++item) {
-    total += item->prices[1] * item->quantity;
+    total += item->realPrice * item->quantity;
   }
 
   return total;
@@ -1676,7 +1676,7 @@ const char* CSession::GetMonsterRmaName(int job) const {
 // FUNCTION: fn_23463
 ITEM_INFO CSession::FindStorageItem(std::uint32_t id) const {
   for (auto item = this->m_storageItems.begin(); item != this->m_storageItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -1708,7 +1708,7 @@ ITEM_INFO CSession::GetStorageItemInfoBySequence(int index) const {
 // FUNCTION: fn_23465
 int CSession::GetStorageItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_storageItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -1740,7 +1740,7 @@ ITEM_INFO CSession::GetShopItemInfoBySequence(int index) const {
 // FUNCTION: fn_23471
 int CSession::GetShopItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_shopItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -1764,7 +1764,7 @@ void CSession::ItemBitmapPath(const char* name, char* output) {
 // FUNCTION: fn_23475
 ITEM_INFO CSession::FindCartItem(std::uint32_t id) const {
   for (auto item = this->m_cartItems.begin(); item != this->m_cartItems.end(); ++item) {
-    if (item->identity[1] == id) {
+    if (item->itemIndex == id) {
       return *item;
     }
   }
@@ -1796,7 +1796,7 @@ ITEM_INFO CSession::GetCartItemInfoBySequence(int index) const {
 // FUNCTION: fn_23477
 int CSession::GetCartItemNum(std::uint32_t id) const {
   for (const ITEM_INFO& item : this->m_cartItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       return item.quantity;
     }
   }
@@ -2165,7 +2165,7 @@ void CSession::UpdateFriendName(std::uint32_t characterId, const char* name) {
 void CSession::SetCostumeItem(unsigned int index, const ITEM_INFO& item) {
   if (index <= 9) {
     this->costumeItems[index] = item;
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshWearable(item.identity[3]);
+    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshWearable(item.wearLocation);
   }
 }
 
@@ -2220,7 +2220,7 @@ void CSession::SetEquippedArrowIndex(std::uint32_t value) {
 void CSession::SetEquippedItem(unsigned int index, const ITEM_INFO& item) {
   if (index <= 9) {
     this->equippedItems[index] = item;
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshWearable(item.identity[3]);
+    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshWearable(item.wearLocation);
   }
 }
 
@@ -2272,7 +2272,7 @@ void CSession::SetHomunSkillLevel(int skillId, int level) {
 // FUNCTION: fn_23628
 void CSession::UpdateInventoryItem(const ITEM_INFO& item, unsigned char refresh) {
   auto it = this->m_inventoryItems.begin();
-  while (it != this->m_inventoryItems.end() && it->identity[1] != item.identity[1]) {
+  while (it != this->m_inventoryItems.end() && it->itemIndex != item.itemIndex) {
     ++it;
   }
 
@@ -2310,8 +2310,8 @@ void CSession::SetMerchantPurchaseSavedPrice(int index, std::uint32_t value) {
   int position = 0;
   for (ITEM_INFO& item : this->m_merchantPurchaseSavedItems) {
     if (position == index) {
-      item.prices[0] = value;
-      item.prices[1] = value;
+      item.price = value;
+      item.realPrice = value;
       return;
     }
     ++position;
@@ -2605,7 +2605,7 @@ bool CSession::IsKnownName(std::string name) const {
 // FUNCTION: fn_23593
 void CSession::FlagInventoryItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_inventoryItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       item.flagged = 1;
       RefreshItemWindows(&g_windowMgr);
       return;
@@ -2617,7 +2617,7 @@ void CSession::FlagInventoryItem(std::uint32_t id) {
 // FUNCTION: fn_23594
 void CSession::FlagMerchantShopItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_merchantShopItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       item.flagged = 1;
       RefreshItemWindows(&g_windowMgr);
       return;
@@ -2629,7 +2629,7 @@ void CSession::FlagMerchantShopItem(std::uint32_t id) {
 // FUNCTION: fn_23595
 void CSession::FlagCartItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_cartItems) {
-    if (item.identity[1] == id) {
+    if (item.itemIndex == id) {
       item.flagged = 1;
       RefreshItemWindows(&g_windowMgr);
       return;
@@ -2645,7 +2645,7 @@ void CSession::CollectFilteredMerchantMyShopItems() {
   const int count = static_cast<int>(this->m_inventoryItems.size());
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = this->GetInventoryItemAt(i);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       const int itemId = std::atoi(item.itemId.c_str());
       if (std::find(this->inventoryFilterIds.begin(), this->inventoryFilterIds.end(), itemId) != this->inventoryFilterIds.end()) {
         this->m_merchantMyShopItems.push_back(item);
@@ -2676,7 +2676,7 @@ void CSession::RefreshMerchantMyShopItems() {
     if (value == 0xFFFFFFFF) {
       it = this->m_merchantMyShopItems.erase(it);
     } else {
-      const int hasSwapItem = g_session.HasSwapEquipmentItem(it->identity[1]);
+      const int hasSwapItem = g_session.HasSwapEquipmentItem(it->itemIndex);
       if (hasSwapItem == 1) {
         it = this->m_merchantMyShopItems.erase(it);
       } else {
@@ -2710,7 +2710,7 @@ int CSession::CountDistinctCostumeItems() const {
   int count = 0;
   std::vector<std::uint32_t> itemIds;
   for (int i = 0; i < 10; ++i) {
-    const int itemId = this->costumeItems[i].identity[1];
+    const int itemId = this->costumeItems[i].itemIndex;
     if (itemId != ITEMID_NONE && std::find(itemIds.begin(), itemIds.end(), itemId) == itemIds.end()) {
       itemIds.push_back(itemId);
       ++count;
@@ -2726,7 +2726,7 @@ int CSession::CountDistinctEquippedItems() const {
   int count = 0;
   std::vector<std::uint32_t> itemIds;
   for (int i = 0; i < 10; ++i) {
-    const int itemId = this->equippedItems[i].identity[1];
+    const int itemId = this->equippedItems[i].itemIndex;
     if (itemId != ITEMID_NONE && std::find(itemIds.begin(), itemIds.end(), itemId) == itemIds.end()) {
       itemIds.push_back(itemId);
       ++count;

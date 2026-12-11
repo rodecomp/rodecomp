@@ -78,12 +78,13 @@ ITEM_INFO::ITEM_INFO(const ITEM_INFO& other) = default;
 // OFFSET: 0x006D52B0
 // FUNCTION: fn_06569
 __declspec(noinline) ITEM_INFO& ITEM_INFO::operator=(const ITEM_INFO& other) {
-  for (int index = 0; index < 4; ++index) {
-    this->identity[index] = other.identity[index];
-  }
+  this->itemType = other.itemType;
+  this->itemIndex = other.itemIndex;
+  this->location = other.location;
+  this->wearLocation = other.wearLocation;
   this->quantity = other.quantity;
-  this->prices[0] = other.prices[0];
-  this->prices[1] = other.prices[1];
+  this->price = other.price;
+  this->realPrice = other.realPrice;
   memcpy_s(this->cards, sizeof(this->cards), other.cards, sizeof(other.cards));
   this->itemId = other.itemId;
   this->displayName = other.displayName;
@@ -101,10 +102,10 @@ __declspec(noinline) ITEM_INFO& ITEM_INFO::operator=(const ITEM_INFO& other) {
   this->optionCount = other.optionCount;
   memcpy_s(this->options, sizeof(this->options), other.options, sizeof(other.options));
   this->uniqueItem = other.uniqueItem;
-  this->saleData.costume = other.saleData.costume;
-  this->saleData.purchaseCount = other.saleData.purchaseCount;
-  this->saleData.startTime = other.saleData.startTime;
-  this->saleData.endTime = other.saleData.endTime;
+  this->costume = other.costume;
+  this->purchaseCount = other.purchaseCount;
+  this->startTime = other.startTime;
+  this->endTime = other.endTime;
   this->grade = other.grade;
   this->productId = other.productId;
   return *this;
@@ -113,11 +114,11 @@ __declspec(noinline) ITEM_INFO& ITEM_INFO::operator=(const ITEM_INFO& other) {
 // OFFSET: 0x006D5550
 // FUNCTION: fn_06573
 std::uint32_t ITEM_INFO::Assign(const ModeDragState& item) {
-  this->identity[0] = item.type;
-  this->identity[1] = item.id;
+  this->itemType = item.type;
+  this->itemIndex = item.id;
   this->quantity = item.quantity;
-  this->prices[0] = item.itemValue;
-  this->prices[1] = item.price;
+  this->price = item.itemValue;
+  this->realPrice = item.price;
 
   for (int index = 0; index < 4; ++index) {
     std::memcpy(&this->cards[index], &item.cards[index], sizeof(item.cards[index]));
@@ -136,7 +137,7 @@ std::uint32_t ITEM_INFO::Assign(const ModeDragState& item) {
 
   this->grade = item.grade;
   this->uniqueItem = item.uniqueItem;
-  this->identity[2] = item.equipmentLocation;
+  this->location = item.equipmentLocation;
   this->sprite = static_cast<std::uint32_t>(item.viewId);
 
   return this->sprite;
@@ -145,13 +146,13 @@ std::uint32_t ITEM_INFO::Assign(const ModeDragState& item) {
 // OFFSET: 0x006D8A90
 // FUNCTION: fn_06606
 void ITEM_INFO::Reset() {
-  for (int index = 0; index < 4; ++index) {
-    this->identity[index] = 0;
-  }
+  this->itemType = 0;
+  this->itemIndex = 0;
+  this->location = 0;
+  this->wearLocation = 0;
   this->quantity = 0;
-  for (int index = 0; index < 2; ++index) {
-    this->prices[index] = 0;
-  }
+  this->price = 0;
+  this->realPrice = 0;
   std::memset(this->cards, 0, sizeof(this->cards));
   this->itemId = "";
   this->displayName = "";
@@ -168,10 +169,10 @@ void ITEM_INFO::Reset() {
   this->optionCount = 0;
   SecureZeroMemory(this->options, sizeof(this->options));
   this->uniqueItem = 0;
-  this->saleData.costume = 0;
-  this->saleData.startTime = 0;
-  this->saleData.endTime = 0;
-  this->saleData.purchaseCount = 0;
+  this->costume = 0;
+  this->startTime = 0;
+  this->endTime = 0;
+  this->purchaseCount = 0;
   this->grade = 0;
   this->productId = 0;
 }
@@ -203,7 +204,7 @@ ITEM_INFO CSession::LookupClientItemByIdentity(std::uint32_t id) const {
 
   auto it = values.begin();
   for (; it != values.end(); ++it) {
-    if (it->identity[1] == id) {
+    if (it->itemIndex == id) {
       break;
     }
   }
@@ -214,14 +215,14 @@ ITEM_INFO CSession::LookupClientItemByIdentity(std::uint32_t id) const {
 // OFFSET: 0x006D5450
 // FUNCTION: fn_06570
 ITEM_INFO& ITEM_INFO::AssignBasic(const RawItemBasic& item) {
-  this->identity[1] = item.id;
-  this->prices[0] = item.price;
-  this->prices[1] = item.realPrice;
-  this->identity[0] = item.type;
+  this->itemIndex = item.id;
+  this->price = item.price;
+  this->realPrice = item.realPrice;
+  this->itemType = item.type;
   this->identified = item.identified;
   this->itemId = item.itemId;
   this->sprite = item.sprite;
-  this->identity[2] = item.location;
+  this->location = item.location;
   this->uniqueItem = item.id != -1;
   return *this;
 }
@@ -318,19 +319,19 @@ std::uint32_t ITEM_INFO::Deserialize(const std::vector<unsigned char>& data) {
     case ITEM_INFO_TAG_END:
       return offset;
     case ITEM_INFO_TAG_ITEM_TYPE:
-      std::memcpy(&this->identity[0], data.data() + offset, header.bytes);
+      std::memcpy(&this->itemType, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_ITEM_INDEX:
-      std::memcpy(&this->identity[1], data.data() + offset, header.bytes);
+      std::memcpy(&this->itemIndex, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_LOCATION:
-      std::memcpy(&this->identity[2], data.data() + offset, header.bytes);
+      std::memcpy(&this->location, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_WEAR_LOCATION:
-      std::memcpy(&this->identity[3], data.data() + offset, header.bytes);
+      std::memcpy(&this->wearLocation, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_QUANTITY:
@@ -338,11 +339,11 @@ std::uint32_t ITEM_INFO::Deserialize(const std::vector<unsigned char>& data) {
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_PRICE:
-      std::memcpy(&this->prices[0], data.data() + offset, header.bytes);
+      std::memcpy(&this->price, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_REAL_PRICE:
-      std::memcpy(&this->prices[1], data.data() + offset, header.bytes);
+      std::memcpy(&this->realPrice, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case ITEM_INFO_TAG_CARDS:
@@ -416,8 +417,8 @@ int CSession::HasRequiredItems() const {
   auto it = this->m_storageItems.begin();
   while (it != this->m_storageItems.end()) {
     const ITEM_INFO& required = *it;
-    const ITEM_INFO owned = this->LookupClientItemByIdentity(required.identity[1]);
-    if (owned.identity[1] <= 0 || owned.quantity < required.quantity) {
+    const ITEM_INFO owned = this->LookupClientItemByIdentity(required.itemIndex);
+    if (owned.itemIndex <= 0 || owned.quantity < required.quantity) {
       return 0;
     }
     ++it;
@@ -434,7 +435,7 @@ bool CSession::IsSlotItemIdentity(std::uint32_t id) const {
   }
 
   for (int index = 0; index < 10; ++index) {
-    if (this->equippedItems[index].quantity == 1 && this->equippedItems[index].identity[1] == id) {
+    if (this->equippedItems[index].quantity == 1 && this->equippedItems[index].itemIndex == id) {
       return true;
     }
   }
@@ -446,7 +447,7 @@ bool CSession::IsSlotItemIdentity(std::uint32_t id) const {
 // FUNCTION: fn_23589
 bool CSession::HasInventoryItem(std::uint32_t id) const {
   for (const ITEM_INFO& value : this->m_inventoryItems) {
-    if (value.identity[1] == id) {
+    if (value.itemIndex == id) {
       return true;
     }
   }
@@ -458,7 +459,7 @@ bool CSession::HasInventoryItem(std::uint32_t id) const {
 // FUNCTION: fn_23591
 bool CSession::HasItemId(int itemId) const {
   const ITEM_INFO owned = this->LookupClientItemByIdentity(this->equippedArrowIndex);
-  if (owned.identity[1] > 0 && std::atoi(owned.itemId.c_str()) == itemId) {
+  if (owned.itemIndex > 0 && std::atoi(owned.itemId.c_str()) == itemId) {
     return true;
   }
 
@@ -477,7 +478,7 @@ bool CSession::HasItemId(int itemId) const {
 // FUNCTION: fn_23592
 bool CSession::HasItemCount(int itemId, int count) const {
   const ITEM_INFO owned = this->LookupClientItemByIdentity(this->equippedArrowIndex);
-  if (owned.identity[1] > 0 && std::atoi(owned.itemId.c_str()) == itemId) {
+  if (owned.itemIndex > 0 && std::atoi(owned.itemId.c_str()) == itemId) {
     return true;
   }
 
@@ -680,7 +681,7 @@ int ReadItemArray(ITEM_INFO* items, int offset, int size, const std::vector<unsi
 // FUNCTION: fn_23342
 bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh) {
   for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end(); ++it) {
-    if (it->identity[1] == item.identity[1]) {
+    if (it->itemIndex == item.itemIndex) {
       if (type != MERCHANT_MIRROR_VENDING) {
         this->m_merchantMyShopItems.erase(it);
       } else {
@@ -726,7 +727,7 @@ bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigne
 void CSession::RemovePurchaseItem(const ITEM_INFO& item) {
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
     ITEM_INFO& owned = *it;
-    bool same = owned.identity[1] == item.identity[1];
+    bool same = owned.itemIndex == item.itemIndex;
     if (item.uniqueItem == 0) {
       same = owned.itemId == item.itemId;
     }

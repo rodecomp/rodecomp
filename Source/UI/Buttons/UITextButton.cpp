@@ -500,7 +500,7 @@ void UIBasicItemCtrl::OnMouseHover(int, int) {
 
   if (std::atoi(this->m_item.itemId.c_str()) <= 0) {
     text = this->m_tooltip;
-  } else if (this->m_item.identity[1] > 0) {
+  } else if (this->m_item.itemIndex > 0) {
     if (this->m_item.optionCount != 0) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA5), this->m_item.DisplayName(0).c_str(), this->m_item.optionCount, this->m_item.quantity));
     } else {
@@ -2314,7 +2314,7 @@ void UIMemberListBox::Paint() {
 // OFFSET: 0x0087EEC0
 // FUNCTION: fn_45583
 void UIBasicItemCtrl::DrawItemBackground(int x, int y) {
-  const char* name = std::atoi(this->m_item.itemId.c_str()) <= 0 || this->m_item.identity[1] > 0
+  const char* name = std::atoi(this->m_item.itemId.c_str()) <= 0 || this->m_item.itemIndex > 0
     ? "유저인터페이스\\basic_interface\\itemwin_mid.bmp"
     : "유저인터페이스\\ExMacro\\no_item.bmp";
   CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));

@@ -214,12 +214,12 @@ int UIBarterItemPurchaseWnd::GetInventoryItemCount(int itemId) {
 // FUNCTION: fn_18076
 __declspec(noinline) ITEM_INFO BarterMarketItem::ToItemInfo() const {
   ITEM_INFO item;
-  item.identity[0] = this->itemType;
+  item.itemType = this->itemType;
   item.quantity = this->value;
-  item.prices[0] = this->price;
+  item.price = this->price;
   item.itemId = this->name;
   item.identified = 1;
-  item.identity[2] = this->location;
+  item.location = this->location;
   item.sprite = this->viewSprite;
   return item;
 }
@@ -228,14 +228,14 @@ __declspec(noinline) ITEM_INFO BarterMarketItem::ToItemInfo() const {
 // FUNCTION: fn_18077
 __declspec(noinline) ITEM_INFO BarterMarketEntry::ToItemInfo() const {
   ITEM_INFO item;
-  item.identity[0] = this->field_0;
+  item.itemType = this->field_0;
   item.quantity = this->value;
-  item.prices[0] = this->field_8;
+  item.price = this->field_8;
   item.itemId = this->name;
   item.refiningLevel = this->refine;
   item.identified = 1;
   item.priceFactor = static_cast<std::uint16_t>(this->factor);
-  item.identity[2] = this->location;
+  item.location = this->location;
   item.sprite = this->viewSprite;
   return item;
 }

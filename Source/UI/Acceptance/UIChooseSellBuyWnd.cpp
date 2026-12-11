@@ -690,7 +690,7 @@ void UIEquipWnd::Paint() {
     if (this->m_viewOther == 0) {
       if (this->m_page == EQUIPMENT_PAGE_NORMAL) {
         ITEM_INFO dragItem = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
-        if (dragItem.identity[1] > 0) {
+        if (dragItem.itemIndex > 0) {
           this->DrawItemIcon(this->geometry.width / 2 - 25, this->m_contentTop + 44, dragItem, 0);
           this->DrawItemName(this->geometry.width / 2 - 25, this->m_contentTop + 68, 40, &dragItem, 0, 0, 12);
         }
@@ -2096,7 +2096,7 @@ void UIItemCollectionWnd::OnMouseHover(int x, int y) {
   int cardId;
   std::memcpy(&cardId, &this->m_item.cards[index], sizeof(cardId));
   card.identified = 1;
-  card.identity[0] = 6;
+  card.itemType = 6;
   card.refiningLevel = 0;
   card.SetItemId(cardId);
 
@@ -2240,7 +2240,7 @@ ITEM_INFO UIItemParamChangeDisplayWnd::FindEquippedItem(int location) {
 
   for (int index = 0; index < 8; ++index) {
     ITEM_INFO item = g_session.GetEquippedItemAt(index);
-    if (item.identity[1] > 0 && item.quantity == 1 && (item.identity[2] & location) != 0) {
+    if (item.itemIndex > 0 && item.quantity == 1 && (item.location & location) != 0) {
       return item;
     }
   }
@@ -2378,19 +2378,19 @@ void UIEquipWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     break;
   }
 
-  if (item.identity[1] > 0) {
-    switch (item.identity[0]) {
+  if (item.itemIndex > 0) {
+    switch (item.itemType) {
     case TYPE_ARROW:
     case TYPE_AMMO:
     case TYPE_THROWWEAPON:
     case TYPE_CANNONBALL:
-      mode->SendMsg(MM_WEAR_EQUIP_ARROW, drag->id, item.identity[2], 0, 0);
+      mode->SendMsg(MM_WEAR_EQUIP_ARROW, drag->id, item.location, 0, 0);
       break;
     default:
       if (fromStorage == true) {
         mode->SendMsg(MM_SWAP_EQUIPMENT_BY_INDEX, reinterpret_cast<int>(&item), 0, 0, 0);
-      } else if (item.identified && item.identity[2] != 0 && item.identity[3] == 0) {
-        mode->SendMsg(MM_WEAR_EQUIP, drag->id, item.identity[2], 0, 0);
+      } else if (item.identified && item.location != 0 && item.wearLocation == 0) {
+        mode->SendMsg(MM_WEAR_EQUIP, drag->id, item.location, 0, 0);
       }
       break;
     }
@@ -2715,7 +2715,7 @@ void UIItemParamChangeDisplayWnd::SumEquippedStats() {
 
   for (int index = 0; index < 8; ++index) {
     ITEM_INFO item = g_session.GetEquippedItemAt(index);
-    if (item.identity[1] > 0 && item.quantity == 1) {
+    if (item.itemIndex > 0 && item.quantity == 1) {
       const ITEM_DESC& description = FindItemDescription(std::atoi(item.itemId.c_str()));
       if ((description.descriptionFlags & locations) != 0) {
         locations |= description.descriptionFlags;
@@ -2869,7 +2869,7 @@ int UIItemCompositionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     this->m_compositionState = static_cast<int>(a);
     if (a != 0) {
       ITEM_INFO item = g_session.LookupClientItemByIdentity(static_cast<std::uint32_t>(a));
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         this->m_title = static_cast<const std::string&>(FormatOwnedString("%s (%s)", LookupMessage(MSI_ITEM_COMPOUNDING), item.DisplayName(0).c_str()));
       }
     }
@@ -2885,7 +2885,7 @@ int UIItemCompositionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         int found;
         ITEM_INFO item = this->GetItem(this->m_selected, &found);
         if (found != 0) {
-          g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMCOMPOSITION, item.identity[1], this->m_compositionState, 0, 0);
+          g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMCOMPOSITION, item.itemIndex, this->m_compositionState, 0, 0);
         } else {
           g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMCOMPOSITION, -1, -1, 0, 0);
         }
@@ -2972,7 +2972,7 @@ int UIItemIdentifyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         int found;
         ITEM_INFO item = this->GetItem(this->m_selected, &found);
         if (found != 0) {
-          g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMIDENTIFY, item.identity[1], 0, 0, 0);
+          g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMIDENTIFY, item.itemIndex, 0, 0, 0);
         }
         g_windowMgr.CloseWindow(WID_ITEMIDENTIFYWND);
       }
@@ -4538,7 +4538,7 @@ void UInCashWnd::DrawItems() {
     this->DrawWrappedItemName(x - width / 2 + 90, y + 4, width, &*it, 0, 0, 12);
     int length = std::sprintf(text, LookupMessage(MSI_NC_COST));
     this->DrawTextAt(x + 112, y + 64, text, length, 0, 12, 0, 0, 0);
-    length = std::sprintf(text, " %s C", FormatGroupedInteger(static_cast<int>(it->prices[0]), number, 64));
+    length = std::sprintf(text, " %s C", FormatGroupedInteger(static_cast<int>(it->price), number, 64));
     this->DrawRightAlignedText(x + 152, y + 84, text, length, 0, 12, 0, 0);
 
     ++row;
@@ -4569,7 +4569,7 @@ void UInCashWnd::DrawItems() {
     this->DrawWrappedItemName(535 - width / 2, y + 4, width, &*it, 0, 0, 12);
     int length = std::sprintf(text, LookupMessage(MSI_NC_COST));
     this->DrawTextAt(565, y + 24, text, length, 0, 12, 0, 0, 0);
-    length = std::sprintf(text, " %s C", FormatGroupedInteger(static_cast<int>(it->prices[0]), number, 64));
+    length = std::sprintf(text, " %s C", FormatGroupedInteger(static_cast<int>(it->price), number, 64));
     this->DrawTextAt(550, y + 42, text, length, 0, 12, 0, 0, 0);
     length = std::sprintf(text, LookupMessage(MSI_NC_NUM));
     this->DrawTextAt(565, y + 66, text, length, 0, 12, 0, 0, 0);
@@ -6728,7 +6728,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     const int count = g_session.GetInventoryCategorySize(this->m_tab);
     for (int index = 0; index < count; ++index) {
       ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(this->m_tab, index);
-      if (item.identity[1] > 0 && (this->m_tab != NCASH_BUTTON_TAB_BARGAIN || item.bindOnEquip != 0xFFFF)) {
+      if (item.itemIndex > 0 && (this->m_tab != NCASH_BUTTON_TAB_BARGAIN || item.bindOnEquip != 0xFFFF)) {
         this->items.push_back(item);
       }
     }
@@ -6921,7 +6921,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       ITEM_INFO item;
       item.Assign(mode->drag);
       g_session.RemoveItem1720ByName(item);
-      this->m_totalPrice -= item.quantity * item.prices[1];
+      this->m_totalPrice -= item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() == 3) {
         this->m_firstOther = 0;
         this->m_otherScroll->SetPosition(0);
@@ -6966,7 +6966,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       item.Assign(mode->drag);
       item.bindOnEquip = static_cast<std::uint16_t>(this->m_selectedIndex);
       g_session.MergeItem1720ByName(item);
-      this->m_totalPrice += item.quantity * item.prices[1];
+      this->m_totalPrice += item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
         int total;
         if (g_session.GetNumPurchaseItems() == 4) {
@@ -6989,7 +6989,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     const int count = g_session.GetNumPurchaseItems();
     for (int index = 0; index < count; ++index) {
       ITEM_INFO other = g_session.GetPurchaseItemInfoBySequence(index);
-      if (other.identity[1] > 0) {
+      if (other.itemIndex > 0) {
         this->m_otherItems.push_back(other);
       }
     }
@@ -7163,8 +7163,8 @@ void UIEquipWnd::OnLBtnDblClk(int x, int y) {
   }
 
   ITEM_INFO item = this->ItemIconAt(x, y);
-  if (item.identity[1] > 0 && item.quantity > 0) {
-    const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.identity[3]));
+  if (item.itemIndex > 0 && item.quantity > 0) {
+    const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.wearLocation));
     if (this->m_page == EQUIPMENT_PAGE_COSTUME) {
       g_modeMgr.currentMode->SendMsg(MM_TAKE_OFF_EQUIP, std::get<0>(slots), 1, 0, 0);
     } else {
@@ -7176,8 +7176,8 @@ void UIEquipWnd::OnLBtnDblClk(int x, int y) {
 // INLINED
 static void HighlightDraggedItemSlots(UIEquipWnd* window, unsigned int identity) {
   ITEM_INFO item = g_session.LookupClientItemByIdentity(identity);
-  if (item.identity[1] > 0 && item.identity[2] != 0) {
-    const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.identity[2]));
+  if (item.itemIndex > 0 && item.location != 0) {
+    const EquipSlots slots = g_session.GetEquipSlots(static_cast<int>(item.location));
     window->m_highlight[0] = std::get<0>(slots);
     if (std::get<1>(slots) != -1) {
       window->m_highlight[1] = std::get<1>(slots);
@@ -7192,7 +7192,7 @@ static void HighlightDraggedItemSlots(UIEquipWnd* window, unsigned int identity)
 // FUNCTION: fn_12286
 void UIEquipWnd::OnMouseHover(int x, int y) {
   ITEM_INFO item = this->ItemEntryAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     item.identified = 1;
     int tooltipX = 6;
     int tooltipY = (y - this->m_contentTop - 17) / 24 * 26 - 3 + this->m_contentTop;
@@ -7241,7 +7241,7 @@ void UIEquipWnd::OnMouseHover(int x, int y) {
 // FUNCTION: fn_12302
 void UIEquipWnd::OnRBtnDown(int x, int y) {
   ITEM_INFO item = this->ItemEntryAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
   }
 }
@@ -7291,7 +7291,7 @@ void UIExchangeWnd::OnMouseHover(int x, int y) {
   int tooltipY = y;
   ITEM_INFO item = this->ItemAt(x, y);
   this->m_hoverX = static_cast<short>(x);
-  if (item.identity[1] <= 0) {
+  if (item.itemIndex <= 0) {
     return;
   }
 
@@ -7303,7 +7303,7 @@ void UIExchangeWnd::OnMouseHover(int x, int y) {
   this->ToScreen(tooltipX, tooltipY);
 
   CMode* tooltip = g_modeMgr.currentMode;
-  item.identity[0] = TYPE_UNKNOWN_21;
+  item.itemType = TYPE_UNKNOWN_21;
   const bool showOptions = item.identified == 1 && item.optionCount != 0;
   const auto nameColor = g_session.GetItemNameColor(item);
   if (showOptions) {
@@ -7318,7 +7318,7 @@ void UIExchangeWnd::OnMouseHover(int x, int y) {
 // FUNCTION: fn_12303
 void UIExchangeWnd::OnRBtnDown(int x, int y) {
   ITEM_INFO item = this->ItemAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
     }
@@ -7468,7 +7468,7 @@ void UInCashWnd::OnLBtnDown(int x, int y) {
   }
 
   ITEM_INFO item = this->ItemAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (this->m_selected < 0) {
       this->m_selected = ~this->m_selected;
@@ -7484,7 +7484,7 @@ void UInCashWnd::OnLBtnDown(int x, int y) {
 // FUNCTION: fn_12306
 void UInCashWnd::OnRBtnDown(int x, int y) {
   ITEM_INFO item = this->ItemAt(x, y);
-  if (item.identity[1] > 0 && this->m_selected >= 0) {
+  if (item.itemIndex > 0 && this->m_selected >= 0) {
     g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
   }
 }
@@ -8417,7 +8417,7 @@ int UIItemParamChangeDisplayWnd::SendMsg(UIWindow* sender, int message, std::int
     this->equippedSecondParam = 0;
     {
       ITEM_INFO equipped = this->FindEquippedItem(FindItemDescription(std::atoi(this->m_label.c_str())).descriptionFlags);
-      if (equipped.identity[1] > 0) {
+      if (equipped.itemIndex > 0) {
         const ITEM_DESC& equippedDescription = FindItemDescription(std::atoi(equipped.itemId.c_str()));
         if (equippedDescription.descriptionValues.size() == 2) {
           this->equippedParam = equippedDescription.descriptionValues[0];
@@ -8436,7 +8436,7 @@ int UIItemParamChangeDisplayWnd::SendMsg(UIWindow* sender, int message, std::int
     this->equippedSecondParam = 0;
     {
       ITEM_INFO equipped = this->FindEquippedItem(FindItemDescription(std::atoi(this->m_label.c_str())).descriptionFlags);
-      if (equipped.identity[1] > 0) {
+      if (equipped.itemIndex > 0) {
         const ITEM_DESC& equippedDescription = FindItemDescription(std::atoi(equipped.itemId.c_str()));
         if (equippedDescription.descriptionValues.size() == 2) {
           this->equippedParam = equippedDescription.descriptionValues[0];
@@ -9693,7 +9693,7 @@ static __forceinline void AppendItemListReplayRecords(std::vector<unsigned char>
   if (index) {
     const std::list<ITEM_INFO>::const_iterator end = items.end();
     for (std::list<ITEM_INFO>::const_iterator item = items.begin(); item != end; ++item) {
-      *index++ = static_cast<std::int16_t>(item->identity[1]);
+      *index++ = static_cast<std::int16_t>(item->itemIndex);
     }
   }
   AppendReplayRecord(records, MakeFramedMessage(id + 3, packet));
@@ -9998,7 +9998,7 @@ void UIItemCollectionWnd::ShowComparisonCardInfo(int index) {
 
   ITEM_INFO card;
   card.identified = 1;
-  card.identity[0] = 6;
+  card.itemType = 6;
   card.refiningLevel = 0;
   card.SetItemId(this->m_item.cards[index]);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND);
@@ -10230,7 +10230,7 @@ int UIPetEggListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       int found = 0;
       ITEM_INFO item = this->GetItem(this->m_selected, &found);
       if (found) {
-        g_modeMgr.currentMode->SendMsg(MM_PETEGG_SELECT_FROM_LIST, item.identity[1], 0, 0, 0);
+        g_modeMgr.currentMode->SendMsg(MM_PETEGG_SELECT_FROM_LIST, item.itemIndex, 0, 0, 0);
       }
       break;
     }
@@ -10369,7 +10369,7 @@ void UIEquipWnd::DrawEquipSlots() {
       item = g_session.GetAlternateEquippedItemAt(slot);
     }
 
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       if (item.quantity == 1) {
         const int row = slot % 4;
         if (slot < 8) {
@@ -10434,7 +10434,7 @@ void UIItemCollectionWnd::OnRBtnDown(int x, int y) {
 
   ITEM_INFO card;
   card.identified = 1;
-  card.identity[0] = 6;
+  card.itemType = 6;
   card.refiningLevel = 0;
   card.SetItemId(this->m_item.cards[index]);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_COMBINEDCARDITEMCOLLECTIONWND);
@@ -10462,7 +10462,7 @@ void UIItemCollection_ComparisonWnd::OnRBtnDown(int x, int y) {
 
   ITEM_INFO card;
   card.identified = 1;
-  card.identity[0] = 6;
+  card.itemType = 6;
   card.refiningLevel = 0;
   card.SetItemId(this->m_item.cards[index]);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_COMBINEDCARDITEMCOLLECTIONWND);
@@ -10486,13 +10486,13 @@ void UIEquipWnd::OnLBtnDown(int x, int y) {
   }
 
   ITEM_INFO item = this->ItemIconAt(x, y);
-  if (item.identity[1] <= 0) {
+  if (item.itemIndex <= 0) {
     return;
   }
 
   if (item.quantity > 0) {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+    const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
     if (this->m_page == EQUIPMENT_PAGE_COSTUME) {
       mode->BeginDragItem(DRAG_ITEM_EQUIP_COSTUME, item, item.quantity, std::get<0>(slots));
     } else {
@@ -10543,7 +10543,7 @@ UInCashWnd::~UInCashWnd() = default;
 // FUNCTION: fn_12267
 void UInCashWnd::OnLBtnDblClk(int x, int y) {
   ITEM_INFO item = this->ItemAt(x, y);
-  if (item.identity[1] <= 0 || this->m_selected >= 0) {
+  if (item.itemIndex <= 0 || this->m_selected >= 0) {
     return;
   }
 
@@ -10557,7 +10557,7 @@ void UInCashWnd::OnLBtnDblClk(int x, int y) {
   const int count = lists.GetNumPurchaseItems();
   for (int index = 0; index < count; ++index) {
     ITEM_INFO other = g_session.GetPurchaseItemInfoBySequence(index);
-    if (other.identity[1] > 0) {
+    if (other.itemIndex > 0) {
       this->m_otherItems.push_back(other);
     }
   }
@@ -12053,17 +12053,17 @@ void UIEquipWnd::RefreshLook()
   appearance[5] = 0;
   robeId = 0;
   ITEM_INFO middle = GetSlotItem(8);
-  if (middle.identity[1] > 0)
+  if (middle.itemIndex > 0)
     appearance[4] = middle.sprite;
   ITEM_INFO lower = GetSlotItem(9);
-  if (lower.identity[1] > 0 && middle.identity[1] != lower.identity[1])
+  if (lower.itemIndex > 0 && middle.itemIndex != lower.itemIndex)
     appearance[5] = lower.sprite;
   ITEM_INFO upper = GetSlotItem(0);
-  if (upper.identity[1] > 0 && middle.identity[1] != upper.identity[1] && lower.identity[1] != upper.identity[1])
+  if (upper.itemIndex > 0 && middle.itemIndex != upper.itemIndex && lower.itemIndex != upper.itemIndex)
     appearance[3] = upper.sprite;
   ITEM_INFO robe(0);
   robe = GetSlotItem(2);
-  if (robe.identity[1] > 0)
+  if (robe.itemIndex > 0)
     robeId = robe.sprite;
 }
 
@@ -12179,7 +12179,7 @@ int UIFrameWnd::BuildItemName(
 
   if (item->identified) {
     const std::uint32_t* cards = item->cards;
-    if (item->identity[0] == 4 && item->IsApprenticeItem() == true && cards[3] == 1) {
+    if (item->itemType == 4 && item->IsApprenticeItem() == true && cards[3] == 1) {
       *cursor += item->Apprentice(*cursor, capacity, 1);
       breaks->push_back(*cursor);
     }
@@ -13287,7 +13287,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       this->RemoveChild(this->m_withdrawButton, 1);
       this->m_withdrawButton = nullptr;
     }
-    switch (item->identity[2]) {
+    switch (item->location) {
     case EQP_HEAD_LOW:
     case EQP_GARMENT:
     case EQP_HEAD_TOP:

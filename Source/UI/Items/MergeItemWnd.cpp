@@ -166,7 +166,7 @@ void CMergeItemWnd::Paint() {
     UICheckBox* box = this->m_items[first + index];
     if (box != nullptr) {
       ITEM_INFO item = g_session.LookupClientItemByIdentity(box->m_message);
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         box->SetHidden(false);
         box->Move(this->m_checkOffsetX + x, this->m_checkOffsetY + y);
         this->DrawItemAndQuantity(this->m_slotOffsetX + x, this->m_slotOffsetY + y, item, 0, 0
@@ -203,7 +203,7 @@ void CMergeItemWnd::OnMouseHover(int x, int y) {
   int screenY = y;
   int screenX = x;
   ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     this->ToScreen(screenX, screenY);
     const int quantity = item.quantity;
     std::string text = FormatOwnedString(LookupMessage(MSI_EA2), item.DisplayName(0).c_str(), quantity);
@@ -352,7 +352,7 @@ int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std:
   }
   case UM_REFRESH: {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(argument1);
-    g_session.RemoveInventoryItem(item.identity[1], item.quantity);
+    g_session.RemoveInventoryItem(item.itemIndex, item.quantity);
     item.quantity = argument2;
     g_session.AddInventoryItem(item, 1);
     break;

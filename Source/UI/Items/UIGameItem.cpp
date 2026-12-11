@@ -142,7 +142,7 @@ void CUIGameItem::SetItemById(int itemId) {
   }
 
   const ITEM_INFO* item = g_session.FindInventoryItemByItemId(itemId, false);
-  if (item && item->identity[1] > 0) {
+  if (item && item->itemIndex > 0) {
     this->SetItem(*item);
     return;
   }

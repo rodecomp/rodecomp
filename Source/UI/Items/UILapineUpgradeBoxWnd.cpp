@@ -161,7 +161,7 @@ void UILapineUpgradeBoxWnd::Paint() {
   this->DrawCenteredText(35, 47, LookupMessage(MSI_LAPINE_INGREDIENT_TO_COMBINE), 156, 0, 11, 0xCD7A51, 0);
   this->DrawCenteredText(35, 63, this->description.c_str(), 156, 0, 11, 0x844A42, 0);
 
-  if (this->item.identity[1] > 0) {
+  if (this->item.itemIndex > 0) {
     this->DrawItemIcon(101, 165, this->item, 0);
   }
 
@@ -175,7 +175,7 @@ void UILapineUpgradeBoxWnd::Paint() {
 // FUNCTION: fn_04194
 void UILapineUpgradeBoxWnd::DragAndDrop(int x, int y, std::intptr_t value) {
   CGameMode* mode = g_modeMgr.GetGameMode();
-  if (this->item.identity[1] > 0) {
+  if (this->item.itemIndex > 0) {
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
     return;
   }
@@ -203,16 +203,16 @@ void UILapineUpgradeBox_IngredientInfoWnd::Move(int x, int y) {
 // OFFSET: 0x00603DB0
 // FUNCTION: fn_04203
 void UILapineUpgradeBoxWnd::OnLBtnDblClk(int x, int y) {
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.identity[1] != 0) {
-    this->SendMsg(this, UM_DECITEM, this->item.identity[1], 0, 0, 0);
+  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex != 0) {
+    this->SendMsg(this, UM_DECITEM, this->item.itemIndex, 0, 0, 0);
   }
 }
 
 // OFFSET: 0x00603DF0
 // FUNCTION: fn_04204
 void UILapineUpgradeBox_IngredientInfoWnd::OnLBtnDblClk(int x, int y) {
-  if (this->item.identity[1] > 0) {
-    this->parent->SendMsg(this, UM_DECITEM, this->item.identity[1], 0, 0, 0);
+  if (this->item.itemIndex > 0) {
+    this->parent->SendMsg(this, UM_DECITEM, this->item.itemIndex, 0, 0, 0);
   }
 }
 
@@ -222,7 +222,7 @@ void UILapineUpgradeBoxWnd::OnLBtnDown(int x, int y) {
   if (y < 17) {
     UIFrameWnd::OnLBtnDown(x, y);
   }
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.identity[1] > 0) {
+  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex > 0) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_LAPINE_BOX, this->item, 1, -1);
   }
 }
@@ -230,7 +230,7 @@ void UILapineUpgradeBoxWnd::OnLBtnDown(int x, int y) {
 // OFFSET: 0x00603E80
 // FUNCTION: fn_04206
 void UILapineUpgradeBox_IngredientInfoWnd::OnLBtnDown(int x, int y) {
-  if (this->item.identity[1] > 0) {
+  if (this->item.itemIndex > 0) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_LAPINE_INGREDIENT, this->item, this->quantity, -1);
   }
 }
@@ -256,7 +256,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::OnWheel(int argument) {
 // OFFSET: 0x006040E0
 // FUNCTION: fn_04211
 void UILapineUpgradeBoxWnd::OnRBtnDown(int x, int y) {
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.identity[1] > 0) {
+  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex > 0) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
   }
@@ -265,7 +265,7 @@ void UILapineUpgradeBoxWnd::OnRBtnDown(int x, int y) {
 // OFFSET: 0x00604140
 // FUNCTION: fn_04212
 void UILapineUpgradeBox_IngredientInfoWnd::OnRBtnDown(int x, int y) {
-  if (this->item.identity[1] > 0) {
+  if (this->item.itemIndex > 0) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     window->SendMsg(this, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
   }
@@ -341,8 +341,8 @@ int UILapineUpgradeBox_IngredientListWnd::SendMsg(UIWindow* sender, int message,
       }
     }
     for (auto it = this->items.begin(); it != this->items.end(); ++it) {
-      const ITEM_INFO owned = g_session.LookupClientItemByIdentity((*it)->item.identity[1]);
-      if (owned.identity[1] <= 0) {
+      const ITEM_INFO owned = g_session.LookupClientItemByIdentity((*it)->item.itemIndex);
+      if (owned.itemIndex <= 0) {
         (*it)->Show(WINDOW_HIDDEN);
       }
     }
@@ -437,7 +437,7 @@ void UILapineUpgradeBoxWnd::OnProcess() {
       selectButton->Invalidate();
       this->Invalidate();
     }
-  } else if (selectButton->Disabled() == 1 && this->item.identity[1] <= 0) {
+  } else if (selectButton->Disabled() == 1 && this->item.itemIndex <= 0) {
     selectButton->SetDisabled(0);
     selectButton->Invalidate();
     this->Invalidate();
@@ -445,7 +445,7 @@ void UILapineUpgradeBoxWnd::OnProcess() {
 
   if (this->waiting == 0) {
     UIBitmapButton* upgradeButton = this->upgradeButton;
-    if (this->item.identity[1] > 0) {
+    if (this->item.itemIndex > 0) {
       if (upgradeButton->Disabled() == 1) {
         upgradeButton->SetDisabled(0);
         upgradeButton->Invalidate();
@@ -481,7 +481,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::OnMouseHover(int x, int y) {
 void UILapineUpgradeBoxWnd::OnMouseHover(int x, int y) {
   this->OnMouseMove(x, y);
 
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.identity[1] > 0) {
+  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex > 0) {
     int tipX = 101;
     int tipY = 145;
     this->ToScreen(tipX, tipY);
@@ -508,14 +508,14 @@ void UILapineUpgradeBoxWnd::AddMaterial(int id) {
 // FUNCTION: fn_04220
 bool UILapineUpgradeBox_IngredientListWnd::AddIngredient(std::uint32_t identity) {
   ITEM_INFO owned = g_session.LookupClientItemByIdentity(identity);
-  if (owned.identity[1] <= 0) {
+  if (owned.itemIndex <= 0) {
     return false;
   }
   if (this->minRefine > owned.refiningLevel || this->maxRefine < owned.refiningLevel || this->minOptionCount > owned.optionCount) {
     return false;
   }
   const int itemId = std::atoi(owned.itemId.c_str());
-  if ((g_session.IsPetEgg(itemId) == 1 && owned.damaged == 1) || g_session.HasSwapEquipmentItem(owned.identity[1]) == 1) {
+  if ((g_session.IsPetEgg(itemId) == 1 && owned.damaged == 1) || g_session.HasSwapEquipmentItem(owned.itemIndex) == 1) {
     return false;
   }
   const auto material = std::find_if(this->materials.begin(), this->materials.end(), [owned](ITEM_INFO value) {
@@ -526,7 +526,7 @@ bool UILapineUpgradeBox_IngredientListWnd::AddIngredient(std::uint32_t identity)
     return false;
   }
   const auto found = std::find_if(this->items.begin(), this->items.end(), [identity](UILapineUpgradeBox_IngredientInfoWnd* entry) {
-    return identity == entry->item.identity[1];
+    return identity == entry->item.itemIndex;
   });
   if (found != this->items.end()) {
     return true;
@@ -570,7 +570,7 @@ __declspec(noinline) void UILapineUpgradeBox_IngredientInfoWnd::SetItem(std::uin
 // FUNCTION: fn_04222
 bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
   auto entryIt = std::find_if(this->items.begin(), this->items.end(), [identity](UILapineUpgradeBox_IngredientInfoWnd* entry) {
-    return identity == entry->item.identity[1];
+    return identity == entry->item.itemIndex;
   });
   if (entryIt == this->items.end()) {
     return false;
@@ -615,7 +615,7 @@ bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identi
 // INLINED
 static void SelectItem(UILapineUpgradeBoxWnd* window, std::uint32_t identity) {
   ITEM_INFO owned = g_session.LookupClientItemByIdentity(identity);
-  if (owned.identity[1] <= 0) {
+  if (owned.itemIndex <= 0) {
     return;
   }
 
@@ -659,17 +659,17 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     case ID_LAPINE_ADD_INGREDIENT: {
       UILapineUpgradeBox_IngredientInfoWnd* selected = this->ingredientList->FindSelected();
       if (selected) {
-        this->SendMsg(this, UM_ADDITEM, selected->item.identity[1], 0, 0, 0);
+        this->SendMsg(this, UM_ADDITEM, selected->item.itemIndex, 0, 0, 0);
         return 0;
       }
       break;
     }
     case ID_LAPINE_START_UPGRADE:
-      if (this->item.identity[1] != 0) {
+      if (this->item.itemIndex != 0) {
         LapineUpgradeStartPacket packet;
         packet.id = ID_CZ_REQ_RANDOM_UPGRADE_ITEM;
         packet.ingredientId = this->ingredientId;
-        packet.itemId = static_cast<std::int16_t>(this->item.identity[1]);
+        packet.itemId = static_cast<std::int16_t>(this->item.itemIndex);
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
         this->SetWaiting(1);
         return 0;
@@ -678,13 +678,13 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     }
     break;
   case UM_ADDITEM:
-    if (this->item.identity[1] <= 0 && this->ingredientList->CanUseIngredient(static_cast<std::uint32_t>(a)) == 1) {
+    if (this->item.itemIndex <= 0 && this->ingredientList->CanUseIngredient(static_cast<std::uint32_t>(a)) == 1) {
       SelectItem(this, static_cast<std::uint32_t>(a));
       return 0;
     }
     break;
   case UM_DECITEM:
-    if (this->item.identity[1] != 0 && this->item.identity[1] == a) {
+    if (this->item.itemIndex != 0 && this->item.itemIndex == a) {
       ClearItem(this);
       this->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(""), 0, 0, 0);
       this->Invalidate();

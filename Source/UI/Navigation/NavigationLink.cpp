@@ -1274,7 +1274,7 @@ void ShowTextButtonItem(UITextButton* button) {
   const int index = std::atoi(button->GetLine(1).c_str());
   ITEM_INFO item;
   item.identified = 1;
-  item.identity[0] = static_cast<std::uint32_t>(index);
+  item.itemType = static_cast<std::uint32_t>(index);
   item.itemId = itemId;
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
   if (window) {
@@ -1827,7 +1827,7 @@ bool NavigationLinkParser::HasUnownedItemLink(std::string text) {
       continue;
     }
 
-    const bool unowned = !(g_session.LookupClientItem(itemId, 0).identity[1] > 0 || g_session.HasItemId(itemId) ||
+    const bool unowned = !(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.HasItemId(itemId) ||
                            g_session.HasItem1740Number(itemId));
     if (!unowned) {
       offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());

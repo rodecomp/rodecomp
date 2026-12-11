@@ -235,10 +235,10 @@ bool UITagListBox::ItemFromFields(const std::vector<int>& fields, ITEM_INFO& ite
     return false;
   }
 
-  item.identity[2] = fields[0];
+  item.location = fields[0];
   item.SetItemId(fields[2]);
   if (fields[1] != 0) {
-    item.identity[0] = 4;
+    item.itemType = 4;
   }
   if (fields.size() > 3) {
     item.refiningLevel = fields[3];
@@ -789,7 +789,7 @@ __forceinline void UITagListBox::SetTagButtonData(UITagButton* button, std::stri
     if (!button->GetString(1).empty()) {
       id = std::atoi(button->GetString(1).c_str());
     }
-    button->item.identity[0] = id;
+    button->item.itemType = id;
     button->item.identified = 1;
     button->item.refiningLevel = 0;
     button->item.itemId = static_cast<const std::string&>(button->GetString(0));

@@ -408,7 +408,7 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
 
       if (!g_session.IsCostumeLocation(this->m_type) && this->m_info != nullptr) {
         const ITEM_INFO equipped = g_session.GetEquippedItemAt(this->inventoryIndex);
-        if (equipped.identity[1] > 0) {
+        if (equipped.itemIndex > 0) {
           const int key = this->GetValue(2);
           const int level = equipped.refiningLevel;
           if (level > 0) {
@@ -523,7 +523,7 @@ void EquipmentProperties::CEquipment::NotifyProperties(const COLORREF& color, bo
 // FUNCTION: fn_05604
 EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* item) : CEquipment(), m_active(true) {
   this->m_id = std::atoi(item->itemId.c_str());
-  this->m_type = item->identity[3];
+  this->m_type = item->wearLocation;
   this->m_info = CEquipmentPropertiesMgr::GetInstance()->FindEquipmentInfo(this->m_id);
   const EquipSlots slots = g_session.GetEquipSlots(this->m_type);
   this->inventoryIndex = std::get<0>(slots);

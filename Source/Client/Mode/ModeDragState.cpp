@@ -38,16 +38,16 @@ void CGameMode::BeginDragItem(int sourceValue, const ITEM_INFO& item, int quanti
   g_windowMgr.ShowWindowById(WID_ITEMDROPCNTWND, 0);
 
   this->ClearDrag();
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     this->drag.source = sourceValue;
     this->drag.skill = 0;
-    this->drag.id = item.identity[1];
+    this->drag.id = item.itemIndex;
     this->drag.quantity = quantityValue;
     this->drag.resource = g_session.ItemDragResource(item.itemId.c_str(), item.identified);
     this->drag.name = item.itemId.c_str();
-    this->drag.itemValue = item.prices[0];
-    this->drag.price = item.prices[1];
-    this->drag.type = item.identity[0];
+    this->drag.itemValue = item.price;
+    this->drag.price = item.realPrice;
+    this->drag.type = item.itemType;
     this->drag.identified = item.identified;
     this->drag.slot = slotValue;
     this->drag.refine = item.refiningLevel;
@@ -60,7 +60,7 @@ void CGameMode::BeginDragItem(int sourceValue, const ITEM_INFO& item, int quanti
 
     this->drag.grade = static_cast<std::uint16_t>(item.grade);
     this->drag.uniqueItem = item.uniqueItem;
-    this->drag.equipmentLocation = item.identity[2];
+    this->drag.equipmentLocation = item.location;
     this->drag.viewId = item.sprite;
   }
 }

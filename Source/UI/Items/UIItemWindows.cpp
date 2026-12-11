@@ -3185,8 +3185,8 @@ void UIItemWnd::ReleaseSelection(unsigned char keep) {
 // FUNCTION: fn_45727
 bool UIItemStoreSubWnd::FilterItem(ITEM_INFO& item) {
   CItemInfoMgr* itemInfoMgr = g_itemInfoMgr;
-  item.saleData.costume = itemInfoMgr->IsCostume(std::stoi(item.itemId));
-  if (item.saleData.costume != 0) {
+  item.costume = itemInfoMgr->IsCostume(std::stoi(item.itemId));
+  if (item.costume != 0) {
     if (this->tabIndex == STORAGE_ITEM_TAB_COSTUME) {
       return true;
     }
@@ -3246,8 +3246,8 @@ bool UIItemStoreSubWnd::FilterItem(ITEM_INFO& item) {
 // FUNCTION: fn_45728
 bool UIItemStoreWnd::FilterItem(ITEM_INFO& item) {
   CItemInfoMgr* itemInfoMgr = g_itemInfoMgr;
-  item.saleData.costume = itemInfoMgr->IsCostume(std::stoi(item.itemId));
-  if (item.saleData.costume != 0) {
+  item.costume = itemInfoMgr->IsCostume(std::stoi(item.itemId));
+  if (item.costume != 0) {
     if (this->m_sortMode == STORAGE_ITEM_TAB_COSTUME) {
       return true;
     }

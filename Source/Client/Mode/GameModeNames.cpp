@@ -119,7 +119,7 @@ const char* CGameMode::DragItemName() {
   case DRAG_ITEM_EQUIP:
   case DRAG_ITEM_EQUIP_COSTUME: {
     const ITEM_INFO item = g_session.GetEquippedItemAt(this->drag.slot);
-    return item.identity[1] > 0 ? item.itemId.c_str() : nullptr;
+    return item.itemIndex > 0 ? item.itemId.c_str() : nullptr;
   }
   default:
     if (this->drag.name.size() == 0) {

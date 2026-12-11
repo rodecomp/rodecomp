@@ -346,7 +346,7 @@ void UIChangeMaterialWnd::SendChangeMaterial() {
   auto* entry = reinterpret_cast<ChangeMaterialPacketItem*>(packet + 1);
   for (auto it = this->m_materials.begin(); it != this->m_materials.end(); ++it) {
     entry->quantity = static_cast<std::uint16_t>(it->quantity);
-    entry->index = static_cast<std::uint16_t>(it->identity[1]);
+    entry->index = static_cast<std::uint16_t>(it->itemIndex);
     ++entry;
   }
 
@@ -416,7 +416,7 @@ int UIChangeMaterialWnd::SendMsg(
         info.SetItemId(it->itemId);
         info.quantity = it->count;
         const ITEM_INFO stock = g_session.LookupClientItem(it->itemId, 1);
-        info.identity[1] = stock.identity[1];
+        info.itemIndex = stock.itemIndex;
         info.identified = stock.quantity >= it->count;
         this->m_materials.push_back(info);
       }

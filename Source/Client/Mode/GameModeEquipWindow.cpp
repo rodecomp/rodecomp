@@ -40,10 +40,10 @@ void CGameMode::ReceiveEquipWindowMicroscope(const unsigned char* packet) {
   for (int index = 0; index < count; ++index) {
     const EquipWindowRecord* record = &records[index];
     ITEM_INFO item;
-    item.identity[0] = record->type;
-    item.identity[2] = record->location;
-    item.identity[1] = record->index;
-    item.identity[3] = record->wearState;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
     item.quantity = 1;
     std::memcpy(item.cards, record->cards, sizeof(item.cards));
     item.SetItemId(record->itemId);
@@ -55,8 +55,8 @@ void CGameMode::ReceiveEquipWindowMicroscope(const unsigned char* packet) {
     item.sprite = record->sprite;
     item.placeEtcTab = record->etcTab;
 
-    if (item.identity[3] != 0) {
-      if (g_session.IsCostumeLocation(item.identity[3])) {
+    if (item.wearLocation != 0) {
+      if (g_session.IsCostumeLocation(item.wearLocation)) {
         g_session.EquipAlternateCostumeItem(item);
       } else {
         g_session.Equip(item);

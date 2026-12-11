@@ -1887,7 +1887,7 @@ bool CSession::UnequipCostumeItem(int location) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", items[slot].DisplayName(0).c_str(), message).c_str()),
           0xFF, 7, 0, 0);
         ITEM_INFO& item = this->costumeItems[slot];
-        item.identity[3] = 0;
+        item.wearLocation = 0;
         this->AddInventoryItem(item, 1);
         item.Reset();
       }

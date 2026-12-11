@@ -266,10 +266,10 @@ void FetchProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackResu
     for (unsigned int index = 0; index < count; ++index) {
       const Stove::PCSDK::IAP::StovePCProduct& product = products[index];
       ITEM_INFO item;
-      item.identity[1] = 0xFFFFFFFF;
-      item.prices[0] = static_cast<int>(product.GetSalePrice());
-      item.prices[1] = static_cast<int>(product.GetSalePrice());
-      item.identity[0] = 4;
+      item.itemIndex = 0xFFFFFFFF;
+      item.price = static_cast<int>(product.GetSalePrice());
+      item.realPrice = static_cast<int>(product.GetSalePrice());
+      item.itemType = 4;
       item.identified = 1;
       item.damaged = 0;
       item.refiningLevel = 0;
@@ -287,10 +287,10 @@ void FetchProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackResu
       }
       item.bindOnEquip = 8;
       const int guidQuantity = product.GetGuidQuantity();
-      item.saleData.purchaseCount = product.GetPurchaseLimitCount() - guidQuantity;
+      item.purchaseCount = product.GetPurchaseLimitCount() - guidQuantity;
       item.quantity = product.GetPurchaseLimitCount();
-      item.saleData.startTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate()))));
-      item.saleData.endTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate()))));
+      item.startTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate()))));
+      item.endTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate()))));
       g_session.AddInventoryCategoryItem(item, 9);
     }
   } else {
@@ -382,10 +382,10 @@ void CategoryProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackR
       }
 
       ITEM_INFO item;
-      item.identity[1] = 0xFFFFFFFF;
-      item.prices[0] = static_cast<int>(product.GetSalePrice());
-      item.prices[1] = static_cast<int>(product.GetSalePrice());
-      item.identity[0] = 4;
+      item.itemIndex = 0xFFFFFFFF;
+      item.price = static_cast<int>(product.GetSalePrice());
+      item.realPrice = static_cast<int>(product.GetSalePrice());
+      item.itemType = 4;
       item.identified = 1;
       item.damaged = 0;
       item.refiningLevel = 0;
@@ -404,10 +404,10 @@ void CategoryProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackR
         }
         item.bindOnEquip = 8;
         const int guidQuantity = product.GetGuidQuantity();
-        item.saleData.purchaseCount = product.GetPurchaseLimitCount() - guidQuantity;
+        item.purchaseCount = product.GetPurchaseLimitCount() - guidQuantity;
         item.quantity = product.GetPurchaseLimitCount();
-        item.saleData.startTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate()))));
-        item.saleData.endTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate()))));
+        item.startTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate()))));
+        item.endTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate()))));
         g_session.AddInventoryCategoryItem(item, 9);
       } else {
         if (product.GetPurchaseLimitCount() != 0 || 0 != product.GetSaleBeginDate() || 0 != product.GetSaleEndDate()) {
@@ -592,7 +592,7 @@ void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
   for (const ITEM_INFO& item : items) {
     Stove::PCSDK::IAP::StovePCOrderProduct orderProduct;
     orderProduct.SetProductId(item.productId);
-    reinterpret_cast<Stove::PCSDK::IAP::StovePCChargeInfo&>(orderProduct).SetChargeDisplayDeductVal(static_cast<int>(item.prices[0]));
+    reinterpret_cast<Stove::PCSDK::IAP::StovePCChargeInfo&>(orderProduct).SetChargeDisplayDeductVal(static_cast<int>(item.price));
     reinterpret_cast<Stove::PCSDK::IAP::StovePCChargeInfo&>(orderProduct).SetChargeType(item.quantity);
     param.SetOrderProduct(index, &orderProduct);
     ++index;

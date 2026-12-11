@@ -226,11 +226,11 @@ bool UIChatHisBox::ItemFromLinkFields(const std::vector<std::int32_t>& fields, I
     return false;
   }
 
-  item.identity[2] = fields[0];
+  item.location = fields[0];
   item.SetItemId(fields[2]);
 
   if (fields[1] != 0) {
-    item.identity[0] = 4;
+    item.itemType = 4;
   }
 
   item.refiningLevel = fields[3];

@@ -79,19 +79,19 @@ void UISwapEquipmentWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     break;
   }
 
-  if (item.identity[1] > 0) {
-    switch (item.identity[0]) {
+  if (item.itemIndex > 0) {
+    switch (item.itemType) {
     case TYPE_ARROW:
     case TYPE_AMMO:
     case TYPE_THROWWEAPON:
     case TYPE_CANNONBALL:
-      mode->SendMsg(MM_WEAR_SWAP_EQUIP, drag->id, item.identity[2], 0, 0);
+      mode->SendMsg(MM_WEAR_SWAP_EQUIP, drag->id, item.location, 0, 0);
       break;
     default:
       if (equipped == 1) {
         mode->SendMsg(MM_SWAP_EQUIPMENT_BY_INDEX, reinterpret_cast<int>(&item), 0, 0, 0);
-      } else if (item.identity[2] != 0 && item.identified != 0 && item.identity[3] == 0) {
-        mode->SendMsg(MM_WEAR_SWAP_EQUIP, drag->id, item.identity[2], 0, 0);
+      } else if (item.location != 0 && item.identified != 0 && item.wearLocation == 0) {
+        mode->SendMsg(MM_WEAR_SWAP_EQUIP, drag->id, item.location, 0, 0);
       }
       break;
     }
@@ -116,7 +116,7 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
   for (int slot = 0; slot < 10; ++slot) {
     bool fromSwap = true;
     ITEM_INFO item = this->GetSlotItem(slot);
-    if (item.identity[1] <= 0) {
+    if (item.itemIndex <= 0) {
       fromSwap = false;
       if (this->equipmentPage == 2) {
         item = g_session.GetCostumeItemAt(slot);
@@ -125,7 +125,7 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
       }
     }
 
-    if (item.identity[1] <= 0 || item.quantity != 1) {
+    if (item.itemIndex <= 0 || item.quantity != 1) {
       continue;
     }
 
@@ -152,11 +152,11 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
         this->DrawItemName(nameColumns[slot - 8], 30, 70, &item, 0, 0, 12);
       }
     } else {
-      const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+      const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
       int locations[3] = {std::get<0>(slots), std::get<1>(slots), std::get<2>(slots)};
       for (int i = 0; i < 3; ++i) {
         const ITEM_INFO occupant = this->GetSlotItem(locations[i]);
-        fromSwap = occupant.identity[1] > 0;
+        fromSwap = occupant.itemIndex > 0;
       }
 
       char path[128];
@@ -201,7 +201,7 @@ void UISwapEquipmentWnd::DrawEquipmentSlots() {
 // FUNCTION: fn_10400
 void UISwapEquipmentWnd::OnRBtnDown(int x, int y) {
   ITEM_INFO item = this->ItemAtPoint(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
   }
 }
@@ -336,10 +336,10 @@ ITEM_INFO UISwapEquipmentWnd::GetSlotItem(int slot) {
 
   if (this->equipmentPage == 2) {
     ITEM_INFO item = g_session.GetSwapEquippedItem(slot);
-    return item.identity[1] > 0 ? item : ITEM_INFO(0);
+    return item.itemIndex > 0 ? item : ITEM_INFO(0);
   } else {
     ITEM_INFO item = g_session.GetSwapCostumeItem(slot);
-    return item.identity[1] > 0 ? item : ITEM_INFO(0);
+    return item.itemIndex > 0 ? item : ITEM_INFO(0);
   }
 }
 
@@ -420,7 +420,7 @@ void UISwapEquipmentWnd::Paint() {
   ).Draw(false);
 
   ITEM_INFO dragItem = g_session.LookupClientItemByIdentity(g_session.swapArrowIndex);
-  if (dragItem.identity[1] > 0) {
+  if (dragItem.itemIndex > 0) {
     this->DrawItemIcon(this->geometry.width / 2 - 24, 27, dragItem, 0);
     this->DrawFittedItemName(this->geometry.width / 2 - 24, 51, &dragItem, 0, 0, 12, 0);
   }
@@ -434,8 +434,8 @@ void UISwapEquipmentWnd::OnLBtnDblClk(int x, int y) {
   }
 
   ITEM_INFO item = this->ItemAtPoint(x, y);
-  if (item.identity[1] > 0 && item.quantity > 0) {
-    const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  if (item.itemIndex > 0 && item.quantity > 0) {
+    const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
     CMode* mode = g_modeMgr.currentMode;
     if (GetAsyncKeyState(VK_CONTROL)) {
       mode->SendMsg(MM_SWAP_EQUIPMENT_BY_INDEX, reinterpret_cast<int>(&item), 0, 0, 0);
@@ -451,11 +451,11 @@ void UISwapEquipmentWnd::OnLBtnDblClk(int x, int y) {
 // FUNCTION: fn_10398
 void UISwapEquipmentWnd::OnLBtnDown(int x, int y) {
   ITEM_INFO item = this->ItemAtPoint(x, y);
-  if (item.identity[1] <= 0 || item.quantity <= 0) {
+  if (item.itemIndex <= 0 || item.quantity <= 0) {
     return;
   }
 
-  const EquipSlots slots = g_session.GetEquipSlots(item.identity[3]);
+  const EquipSlots slots = g_session.GetEquipSlots(item.wearLocation);
   if (this->equipmentPage == 2) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_SWAP_EQUIP_COSTUME, item, item.quantity, std::get<0>(slots));
   } else {
@@ -484,7 +484,7 @@ void UISwapEquipmentWnd::OnLBtnDown(int x, int y) {
 void UISwapEquipmentWnd::OnMouseHover(int x, int y) {
   {
     ITEM_INFO item = this->ItemAtPoint(x, y);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       int tooltipX = 6;
       int tooltipY = y - (y - 22) % 26 - 19;
       if (x >= 170) {
@@ -529,8 +529,8 @@ void UISwapEquipmentWnd::OnMouseHover(int x, int y) {
     }
 
     ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
-    if (item.identity[1] > 0 && item.identity[2] != 0) {
-      const EquipSlots slots = g_session.GetEquipSlots(item.identity[2]);
+    if (item.itemIndex > 0 && item.location != 0) {
+      const EquipSlots slots = g_session.GetEquipSlots(item.location);
       this->hoverSlot = std::get<0>(slots);
       if (std::get<1>(slots) != -1) {
         this->hoverSecondarySlot = std::get<1>(slots);

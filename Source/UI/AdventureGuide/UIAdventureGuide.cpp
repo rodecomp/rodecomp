@@ -1334,7 +1334,7 @@ void CUIItemInfo::OnRBtnDown(int, int) {
   ITEM_INFO info;
   info.SetItemId(this->itemId);
   info.identified = 1;
-  info.identity[0] = this->type;
+  info.itemType = this->type;
   int location;
   if (this->type == TYPE_WEAPON) {
     location = this->location <= 9 ? 2 : 0x22;
@@ -1377,7 +1377,7 @@ void CUIItemInfo::OnRBtnDown(int, int) {
   } else {
     location = 0;
   }
-  info.identity[2] = location;
+  info.location = location;
 
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
   if (window) {

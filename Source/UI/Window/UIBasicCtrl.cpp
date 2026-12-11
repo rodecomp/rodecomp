@@ -27,7 +27,7 @@ UIBasicSkillCtrl::~UIBasicSkillCtrl() = default;
 void UIBasicItemCtrl::SetItemById(int id, unsigned char identified) {
   this->m_item = g_session.LookupClientItem(id, 0);
   this->m_item.identified = identified;
-  if (this->m_item.identity[1] <= 0) {
+  if (this->m_item.itemIndex <= 0) {
     this->m_item.SetItemId(id);
   }
   this->Invalidate();

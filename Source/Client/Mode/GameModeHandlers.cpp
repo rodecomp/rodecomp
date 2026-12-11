@@ -1017,13 +1017,13 @@ void CGameMode::ReceiveItem1718IndexList(const unsigned char* packet) {
   for (int i = 0; i < count; ++i) {
     const Item1718IndexRecord record = value->items[i];
     ITEM_INFO owned = g_session.LookupClientItemByIdentity(record.index);
-    if (owned.identity[1] > 0 && (owned.placeEtcTab == 0 || g_session.hotkeyAndSortOptions[10] == 0)) {
+    if (owned.itemIndex > 0 && (owned.placeEtcTab == 0 || g_session.hotkeyAndSortOptions[10] == 0)) {
       RawItemBasic item = {};
       item.id = record.index;
       strcpy_s(item.itemId, sizeof(item.itemId), owned.itemId.c_str());
       item.price = record.price;
       item.realPrice = record.realPrice;
-      item.type = owned.identity[0];
+      item.type = owned.itemType;
       item.identified = owned.identified;
       g_session.AddShopItem(item, 1);
     }
@@ -2493,7 +2493,7 @@ void CGameMode::ReceiveServiceRequest(unsigned char type, int value) {
 void CGameMode::ReceiveGradeEnchantResult(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_GRADE_ENCHANT_ACK*>(packet);
   ITEM_INFO item = g_session.LookupClientItemByIdentity(value->index);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     const int result = value->result;
     if (result == ENCHANTGRADE_UPGRADE_SUCCESS) {
       item.refiningLevel = 0;
@@ -2607,7 +2607,7 @@ static void ApplyItemReward(ITEM_INFO reward, std::uint16_t value, unsigned char
   switch (result) {
   case MAIL_ATTACH_SUCCESS:
     g_session.AddStackedItem(reward);
-    g_session.RemoveInventoryItem(reward.identity[1], reward.quantity);
+    g_session.RemoveInventoryItem(reward.itemIndex, reward.quantity);
     g_session.achievementResult = value;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     break;
@@ -2632,10 +2632,10 @@ void CGameMode::ReceiveItemReward2(const unsigned char* data) {
   const ItemRewardPacket2* packet = reinterpret_cast<const ItemRewardPacket2*>(data);
   ITEM_INFO item;
   if (packet->result == MAIL_ATTACH_SUCCESS) {
-    item.identity[1] = packet->index;
+    item.itemIndex = packet->index;
     item.quantity = packet->quantity;
     item.SetItemId(packet->itemId);
-    item.identity[0] = packet->type;
+    item.itemType = packet->type;
     item.identified = packet->identified;
     item.damaged = packet->damaged;
     item.refiningLevel = packet->refine;
@@ -2649,7 +2649,7 @@ void CGameMode::ReceiveItemReward2(const unsigned char* data) {
         ++count;
       }
     }
-    item.identity[2] = packet->expireTime;
+    item.location = packet->expireTime;
     item.optionCount = count;
     for (std::int64_t index = 0; index < item.optionCount; ++index) {
       item.options[index] = packet->options[index];
@@ -2668,10 +2668,10 @@ void CGameMode::ReceiveItemReward(const unsigned char* data) {
   switch (packet->result) {
   case MAIL_ATTACH_SUCCESS: {
     ITEM_INFO item;
-    item.identity[1] = packet->index;
+    item.itemIndex = packet->index;
     item.quantity = packet->quantity;
     item.SetItemId(packet->itemId);
-    item.identity[0] = packet->type;
+    item.itemType = packet->type;
     item.identified = packet->identified;
     item.damaged = packet->damaged;
     item.refiningLevel = packet->refine;
@@ -2681,7 +2681,7 @@ void CGameMode::ReceiveItemReward(const unsigned char* data) {
     const int optionCount = CountItemRandomOptions(packet->options);
     const int expireTime = packet->expireTime;
     item.optionCount = optionCount;
-    item.identity[2] = expireTime;
+    item.location = expireTime;
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = packet->options[index];
     }
@@ -3285,20 +3285,20 @@ void CGameMode::ReceiveTradeItemFilter(const unsigned char* data) {
   const int count = g_session.GetNumInventoryItems();
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = g_session.GetInventoryItemAt(i);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_1 && !this->IsEffectId994Group(std::atoi(item.itemId.c_str()))) {
         continue;
       }
       if (packet->type == TRADE_ITEM_FILTER_ELEMENTAL_ANALYSIS_LEVEL_2 && !this->IsEffectId990Group(std::atoi(item.itemId.c_str()))) {
         continue;
       }
-      if (item.identity[1] == g_session.equippedArrowIndex) {
+      if (item.itemIndex == g_session.equippedArrowIndex) {
         continue;
       }
       RawItemBasic raw = {};
-      raw.id = item.identity[1];
+      raw.id = item.itemIndex;
       strcpy_s(raw.itemId, sizeof(raw.itemId), item.itemId.c_str());
-      raw.type = item.identity[0];
+      raw.type = item.itemType;
       raw.identified = item.identified;
       raw.price = 1;
       raw.realPrice = 2;
@@ -3467,7 +3467,7 @@ void CGameMode::ReceiveSearchStoreItems(const unsigned char* packet) {
     entry.quantity = record.quantity;
     entry.item.SetItemId(record.itemId);
     entry.item.refiningLevel = record.refine;
-    entry.item.identity[0] = record.kind;
+    entry.item.itemType = record.kind;
     entry.item.identified = 1;
     int optionCount = 0;
     for (int j = 0; j < 5; ++j) {
@@ -3516,7 +3516,7 @@ void CGameMode::ReceiveSearchStoreItemsOld(const unsigned char* packet) {
     entry.quantity = record.quantity;
     entry.item.SetItemId(record.itemId);
     entry.item.refiningLevel = record.refine;
-    entry.item.identity[0] = record.kind;
+    entry.item.itemType = record.kind;
     entry.item.identified = 1;
     int optionCount = 0;
     for (int j = 0; j < 5; ++j) {

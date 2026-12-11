@@ -36,7 +36,7 @@ const char g_emptyItemName[] = " ";
 // OFFSET: 0x006D8810
 // FUNCTION: fn_06597
 __declspec(noinline) bool ITEM_INFO::IsEquipment() const {
-  switch (this->identity[0]) {
+  switch (this->itemType) {
   case TYPE_ARMOR:
   case TYPE_WEAPON:
   case TYPE_BOW:
@@ -349,7 +349,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
       }
     } else {
       bool equipment = true;
-      switch (this->identity[0]) {
+      switch (this->itemType) {
       case TYPE_ARMOR:
       case TYPE_WEAPON:
       case TYPE_BOW:
@@ -459,13 +459,13 @@ static void AppendReplayRecord(std::vector<unsigned char>& records, const std::v
 std::vector<unsigned char> ITEM_INFO::Serialize() const {
   std::vector<unsigned char> result;
   AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_BEGIN, nullptr, 0));
-  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_ITEM_TYPE, &this->identity[0], 4));
-  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_ITEM_INDEX, &this->identity[1], 4));
-  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_LOCATION, &this->identity[2], 4));
-  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_WEAR_LOCATION, &this->identity[3], 4));
+  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_ITEM_TYPE, &this->itemType, 4));
+  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_ITEM_INDEX, &this->itemIndex, 4));
+  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_LOCATION, &this->location, 4));
+  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_WEAR_LOCATION, &this->wearLocation, 4));
   AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_QUANTITY, &this->quantity, 4));
-  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_PRICE, &this->prices[0], 4));
-  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_REAL_PRICE, &this->prices[1], 4));
+  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_PRICE, &this->price, 4));
+  AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_REAL_PRICE, &this->realPrice, 4));
   AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_CARDS, this->cards, 16));
   const int id = std::atoi(this->itemId.c_str());
   AppendReplayRecord(result, BuildReplayTaggedRecord(ITEM_INFO_TAG_ITEM_ID, &id, 4));

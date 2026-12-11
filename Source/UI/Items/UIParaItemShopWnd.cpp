@@ -206,7 +206,7 @@ static void SetPriceChange(std::string& text, const std::string& name, const std
 // FUNCTION: fn_13755
 void UIParaResultWnd::OnMouseHover(int x, int y) {
   ITEM_INFO item = this->GetItemAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     const int column = (x - 40) / 32;
     const int row = (y - 17) / 32;
     int tooltipX = column * 32 + 40;
@@ -216,11 +216,11 @@ void UIParaResultWnd::OnMouseHover(int x, int y) {
     std::string text = "";
     char price[64];
     std::memset(price, 0, sizeof(price));
-    if (item.prices[0] != item.prices[1]) {
-      const char* amount = FormatGroupedInteger(static_cast<int>(item.prices[1]), price, sizeof(price));
-      SetPriceChange(text, item.DisplayName(0), item.prices[0], amount);
+    if (item.price != item.realPrice) {
+      const char* amount = FormatGroupedInteger(static_cast<int>(item.realPrice), price, sizeof(price));
+      SetPriceChange(text, item.DisplayName(0), item.price, amount);
     } else {
-      const char* amount = FormatGroupedInteger(static_cast<int>(item.prices[1]), price, sizeof(price));
+      const char* amount = FormatGroupedInteger(static_cast<int>(item.realPrice), price, sizeof(price));
       text = static_cast<const std::string&>(FormatOwnedString("%s %s Zeny", item.DisplayName(0).c_str(), amount));
     }
 
@@ -239,7 +239,7 @@ void UIParaResultWnd::OnRBtnDown(int x, int y) {
   }
 
   ITEM_INFO item = this->GetItemByIndex(this->hovered);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     g_modeMgr.GetGameMode();
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
@@ -464,7 +464,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     const int size = g_session.GetNumPurchaseItems();
     for (int i = 0; i < size; ++i) {
       ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(i);
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         sum += item.realPrice * item.quantity;
         this->items.push_back(item);
       }
@@ -610,7 +610,7 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     const int size = g_session.GetNumShopItems();
     for (int i = 0; i < size; ++i) {
       ITEM_INFO item = g_session.GetShopItemInfoBySequence(i);
-      if (item.identity[1] > 0) {
+      if (item.itemIndex > 0) {
         this->items.push_back(item);
       }
     }
@@ -684,7 +684,7 @@ int UIParaResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     int sum = 0;
     for (auto itemIt = this->items.begin(); itemIt != this->items.end(); ++itemIt) {
       const ITEM_INFO& item = *itemIt;
-      sum += item.prices[1] * item.quantity;
+      sum += item.realPrice * item.quantity;
     }
 
     char text[80];
@@ -802,10 +802,10 @@ void UIParaItemShopWnd::Paint() {
 
     char price[64];
     std::memset(price, 0, sizeof(price));
-    FormatGroupedInteger(static_cast<int>(it->prices[1]), price, sizeof(price));
+    FormatGroupedInteger(static_cast<int>(it->realPrice), price, sizeof(price));
     std::string text = FormatOwnedString(" %s %s", price, currency.c_str());
-    if (it->prices[0] != it->prices[1]) {
-      text = static_cast<const std::string&>(FormatOwnedString(" %d -> %s %s", it->prices[0], price, currency.c_str()));
+    if (it->price != it->realPrice) {
+      text = static_cast<const std::string&>(FormatOwnedString(" %d -> %s %s", it->price, price, currency.c_str()));
     }
 
     this->DrawRightAlignedText(this->geometry.width - 18, top + 12, text.c_str(), text.size(), 0, 12, 0, 0);
@@ -911,10 +911,10 @@ void UIParaResultWnd::Paint() {
     std::memset(text, 0, sizeof(text));
     std::memset(price, 0, sizeof(price));
     int length;
-    if (it->prices[0] != it->prices[1]) {
-      length = sprintf(text, " %d -> %s Z", it->prices[0], FormatGroupedInteger(static_cast<int>(it->prices[1]), price, 64));
+    if (it->price != it->realPrice) {
+      length = sprintf(text, " %d -> %s Z", it->price, FormatGroupedInteger(static_cast<int>(it->realPrice), price, 64));
     } else {
-      length = sprintf(text, " %s Z", FormatGroupedInteger(static_cast<int>(it->prices[0]), price, 64));
+      length = sprintf(text, " %s Z", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
     }
     this->DrawRightAlignedText(this->geometry.width - 18, top + 29, text, length, 0, 12, 0, 0);
 

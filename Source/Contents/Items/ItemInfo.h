@@ -48,13 +48,6 @@ struct ItemOptionRecord {
 };
 #pragma pack(pop)
 
-struct ItemSaleData {
-  /* 0000 */ std::uint32_t costume;
-  /* 0004 */ __time32_t startTime;
-  /* 0008 */ __time32_t endTime;
-  /* 000C */ std::int32_t purchaseCount;
-};
-
 enum ItemInfoTag : std::int16_t {
   ITEM_INFO_TAG_BEGIN = 281,
   ITEM_INFO_TAG_END = 282,
@@ -120,23 +113,13 @@ struct ITEM_INFO {
   const std::vector<const char*>& Description() const;
   std::vector<unsigned char> Serialize() const;
   std::uint32_t Deserialize(const std::vector<unsigned char>& data);
-  union {
-    /* 0000 */ std::uint32_t identity[4];
-    struct {
-      /* 0000 */ std::uint32_t itemType;
-      /* 0004 */ std::uint32_t itemIndex;
-      /* 0008 */ std::uint32_t location;
-      /* 000C */ std::uint32_t wearLocation;
-    };
-  };
+  /* 0000 */ std::uint32_t itemType;
+  /* 0004 */ std::uint32_t itemIndex;
+  /* 0008 */ std::uint32_t location;
+  /* 000C */ std::uint32_t wearLocation;
   /* 0010 */ std::int32_t quantity;
-  union {
-    /* 0014 */ std::uint32_t prices[2];
-    struct {
-      /* 0014 */ std::uint32_t price;
-      /* 0018 */ std::uint32_t realPrice;
-    };
-  };
+  /* 0014 */ std::uint32_t price;
+  /* 0018 */ std::uint32_t realPrice;
   /* 001C */ std::uint32_t cards[4];
   /* 002C */ std::string itemId;
   /* 0044 */ std::string displayName;
@@ -152,12 +135,16 @@ struct ITEM_INFO {
   /* 0075 */ unsigned char selected;
   /* 0076 */ unsigned char flagged;
   /* 0077 */ unsigned char uniqueItem;
-  /* 0078 */ ItemSaleData saleData;
+  /* 0078 */ std::uint32_t costume;
+  /* 007C */ __time32_t startTime;
+  /* 0080 */ __time32_t endTime;
+  /* 0084 */ std::int32_t purchaseCount;
   /* 0088 */ std::int16_t grade;
   /* 0090 */ std::uint64_t productId;
   /* 0098 */ std::int32_t optionCount;
   /* 009C */ ItemOptionRecord options[5];
-  /* 00B8 */ std::uint32_t recordIds[2];
+  /* 00B8 */ std::uint32_t recordLogId;
+  /* 00BC */ std::uint32_t recordQuantity;
   /* 00C0 */ unsigned char recordType;
   /* 00C1 */ unsigned char recordName[24];
   /* 00D9 */ unsigned char recordDate[24];
@@ -175,11 +162,8 @@ int ReadItemArray(ITEM_INFO* items, int offset, int size, const std::vector<unsi
 static_assert(sizeof(ITEM_INFO) == 248);
 static_assert(sizeof(ItemOption) == 6);
 static_assert(sizeof(ItemOptionRecord) == 5);
-static_assert(sizeof(ItemSaleData) == 0x10);
-static_assert(offsetof(ItemSaleData, startTime) == 0x04);
-static_assert(offsetof(ItemSaleData, endTime) == 0x08);
 static_assert(offsetof(ITEM_INFO, expireTime) == 0x68);
-static_assert(offsetof(ITEM_INFO, saleData) == 0x78);
+static_assert(offsetof(ITEM_INFO, costume) == 0x78);
 #endif
 
 extern unsigned char g_digitCharacters[256];

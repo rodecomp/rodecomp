@@ -845,7 +845,7 @@ void UIBasicItemCtrl::DrawItemIcon(int x, int y, int, bool compact) {
     this->DrawBitmap(x, y, bitmap, true);
   }
 
-  if (this->m_item.identity[1] > 0 && this->m_item.quantity != 0) {
+  if (this->m_item.itemIndex > 0 && this->m_item.quantity != 0) {
     const std::string count = FormatOwnedString("%d", this->m_item.quantity);
     FontCache& fonts = g_fontCache;
     if (compact) {
@@ -1035,11 +1035,11 @@ void UIBasicItemCtrl::DragAndDrop(int, int, std::intptr_t argument3) {
   const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(argument3);
   if (!drag->skill && drag->identified == this->m_identified) {
     this->m_item = g_session.LookupClientItemByIdentity(drag->id);
-    if ((this->m_itemType == 21 && g_session.IsConsumableItemType(this->m_item.identity[0])) ||
-        (this->m_itemType == 22 && g_session.IsEquipItemType(this->m_item.identity[0])) ||
-        (this->m_itemType == 23 && g_session.IsMiscItemType(this->m_item.identity[0])) || this->m_item.identity[0] == this->m_itemType ||
+    if ((this->m_itemType == 21 && g_session.IsConsumableItemType(this->m_item.itemType)) ||
+        (this->m_itemType == 22 && g_session.IsEquipItemType(this->m_item.itemType)) ||
+        (this->m_itemType == 23 && g_session.IsMiscItemType(this->m_item.itemType)) || this->m_item.itemType == this->m_itemType ||
         this->m_itemType == -1) {
-      if ((this->m_itemMask == -1 || (this->m_item.identity[2] & this->m_itemMask) != 0) && this->m_item.identity[1] > 0) {
+      if ((this->m_itemMask == -1 || (this->m_item.location & this->m_itemMask) != 0) && this->m_item.itemIndex > 0) {
         if (this->Root()) {
           this->Root()->Invalidate();
           this->Root()->InvalidateChildren();

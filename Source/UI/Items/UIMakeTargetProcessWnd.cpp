@@ -51,7 +51,7 @@ void UIMakeTargetProcessWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     int emptySlot = 3;
     bool hasElementalStone = false;
     for (int index = 0; index < 3; ++index) {
-      if (this->materials[index].identity[1] > 0) {
+      if (this->materials[index].itemIndex > 0) {
         hasElementalStone |= this->materials[index].IsElementalStone();
       } else if (emptySlot == 3) {
         emptySlot = index;
@@ -60,10 +60,10 @@ void UIMakeTargetProcessWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 
     if (emptySlot < 3) {
       ITEM_INFO item = g_session.LookupClientItemByIdentity(drag->id);
-      if (item.identity[1] > 0 && item.IsForgeMaterial() && (!hasElementalStone || !item.IsElementalStone())) {
+      if (item.itemIndex > 0 && item.IsForgeMaterial() && (!hasElementalStone || !item.IsElementalStone())) {
         this->materials[emptySlot] = item;
         this->materials[emptySlot].quantity = 1;
-        g_session.RemoveInventoryItem(item.identity[1], 1);
+        g_session.RemoveInventoryItem(item.itemIndex, 1);
         if (g_windowMgr.itemWnd) {
           static_cast<UIWindow*>(g_windowMgr.itemWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
@@ -135,7 +135,7 @@ void UIMakeTargetProcessWnd::Paint() {
     for (int x = 8; x < 104; ++material, x += 32) {
       auto* bar = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\btnbar_right2.bmp")));
       this->DrawItemSlotFrame(x - 4, this->geometry.height - bar->image.height - 32);
-      if (material->identity[1] > 0) {
+      if (material->itemIndex > 0) {
         this->DrawItemIcon(x, this->geometry.height - bar->image.height - 28, *material, 0);
       }
     }
@@ -162,7 +162,7 @@ void UIMakeTargetProcessWnd::Paint() {
 // FUNCTION: fn_13614
 void UIMakeTargetProcessWnd::OnLBtnDown(int x, int y) {
   ITEM_INFO item = this->GetItemAt(x, y);
-  if (item.identity[1] > 0) {
+  if (item.itemIndex > 0) {
     g_modeMgr.currentMode->SendMsg(MM_BEGIN_DRAG_FROM_METALPROCESSWND, reinterpret_cast<int>(item.itemId.c_str()), 0, 0, 0);
   } else {
     this->UIFrameWnd::OnLBtnDown(x, y);
@@ -198,7 +198,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
   case UM_CLEAR_ITEM: {
     const char* name = reinterpret_cast<const char*>(a);
     for (int index = 2; index >= 0; --index) {
-      if (this->materials[index].identity[1] > 0 && this->materials[index].itemId == name) {
+      if (this->materials[index].itemIndex > 0 && this->materials[index].itemId == name) {
         g_session.AddInventoryItem(this->materials[index], 1);
         this->materials[index].Reset();
         this->Invalidate();
@@ -223,7 +223,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       g_modeMgr.GetGameMode()->SendMsg(MM_REQ_MAKING_ITEM, 0, reinterpret_cast<int>(this->materials), 0, 0);
       bool restored = false;
       for (int index = 0; index < 3; ++index) {
-        if (this->materials[index].identity[1] > 0) {
+        if (this->materials[index].itemIndex > 0) {
           restored = true;
           g_session.AddInventoryItem(this->materials[index], 0);
         }

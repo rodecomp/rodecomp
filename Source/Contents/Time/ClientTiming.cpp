@@ -737,7 +737,7 @@ int CSession::GetPlayerSkillMode() const {
 // FUNCTION: fn_23647
 void CSession::UnflagInventoryItem(int id) {
   for (ITEM_INFO& entry : this->m_inventoryItems) {
-    if (entry.identity[1] == static_cast<std::uint32_t>(id)) {
+    if (entry.itemIndex == static_cast<std::uint32_t>(id)) {
       entry.flagged = 0;
       break;
     }
@@ -748,7 +748,7 @@ void CSession::UnflagInventoryItem(int id) {
 // FUNCTION: fn_23648
 void CSession::UnflagMerchantShopItem(int id) {
   for (ITEM_INFO& entry : this->m_merchantShopItems) {
-    if (entry.identity[1] == static_cast<std::uint32_t>(id)) {
+    if (entry.itemIndex == static_cast<std::uint32_t>(id)) {
       entry.flagged = 0;
       break;
     }
@@ -759,7 +759,7 @@ void CSession::UnflagMerchantShopItem(int id) {
 // FUNCTION: fn_23649
 void CSession::UnflagCartItem(int id) {
   for (ITEM_INFO& entry : this->m_cartItems) {
-    if (entry.identity[1] == static_cast<std::uint32_t>(id)) {
+    if (entry.itemIndex == static_cast<std::uint32_t>(id)) {
       entry.flagged = 0;
       break;
     }

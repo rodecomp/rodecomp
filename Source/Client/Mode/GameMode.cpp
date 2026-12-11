@@ -1377,7 +1377,7 @@ std::string CGameMode::LocationText() {
 // FUNCTION: fn_21284
 bool CGameMode::HasInventoryItem(int id) {
   const ITEM_INFO item = g_session.LookupClientItem(id, 0);
-  return item.identity[1] > 0 && item.quantity > 0;
+  return item.itemIndex > 0 && item.quantity > 0;
 }
 
 // OFFSET: 0x00CD58B0
@@ -1389,27 +1389,27 @@ bool CGameMode::HasResurrectionItem() {
     return false;
   }
 
-  if (item.identity[1] > 0 && item.quantity > 0) {
+  if (item.itemIndex > 0 && item.quantity > 0) {
     return true;
   }
 
   item = g_session.LookupClientItem(6833, 0);
-  if (item.identity[1] > 0 && item.quantity > 0) {
+  if (item.itemIndex > 0 && item.quantity > 0) {
     return true;
   }
 
   item = g_session.LookupClientItem(6316, 0);
-  if (item.identity[1] > 0 && item.quantity > 0) {
+  if (item.itemIndex > 0 && item.quantity > 0) {
     return true;
   }
 
   item = g_session.LookupClientItem(6293, 0);
-  if (item.identity[1] > 0 && item.quantity > 0) {
+  if (item.itemIndex > 0 && item.quantity > 0) {
     return true;
   }
 
   item = g_session.LookupClientItem(25310, 0);
-  return item.identity[1] > 0 && item.quantity > 0;
+  return item.itemIndex > 0 && item.quantity > 0;
 }
 
 // OFFSET: 0x00CD5CD0
@@ -2011,7 +2011,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       for (int i = 0; i < count; ++i) {
         const ITEM_INFO item = g_session.GetStorageItemInfoBySequence(i);
         header[1] = static_cast<std::uint16_t>(item.quantity);
-        header[0] = static_cast<std::uint16_t>(item.identity[1]);
+        header[0] = static_cast<std::uint16_t>(item.itemIndex);
         std::memcpy(packet + 4 + i * 4, header, sizeof(header));
       }
       if (count != 0 && this->isPlayerDead == 0) {
@@ -2038,7 +2038,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::memcpy(packet + 8, &flag, sizeof(flag));
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetStorageItemInfoBySequence(index);
-        entry[0] = static_cast<std::int16_t>(item.identity[1]);
+        entry[0] = static_cast<std::int16_t>(item.itemIndex);
         entry[1] = static_cast<std::int16_t>(item.quantity);
         std::memcpy(packet + 12 + index * 4, entry, sizeof(entry));
       }
@@ -2158,7 +2158,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           PACKET_CZ_NPC_MARKETGEAR_PURCHASE_sub entry;
           entry.amount = item.quantity;
           entry.itemId = std::atoi(item.itemId.c_str());
-          entry.identity = static_cast<std::uint16_t>(item.identity[1]);
+          entry.identity = static_cast<std::uint16_t>(item.itemIndex);
           std::memcpy(packet + 4 + index * sizeof(entry), &entry, sizeof(entry));
         }
         if (this->isPlayerDead == 0) {
@@ -2637,11 +2637,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       } else {
         item = g_session.GetEquippedItemAt(argument1);
       }
-      if (item.identity[1] <= 0 || item.quantity <= 0) {
+      if (item.itemIndex <= 0 || item.quantity <= 0) {
         break;
       }
       this->waitingTakeoffEquipAck = timeGetTime();
-      const PACKET_CZ_REQ_TAKEOFF_EQUIP packet{ID_CZ_REQ_TAKEOFF_EQUIP, static_cast<std::uint16_t>(item.identity[1])};
+      const PACKET_CZ_REQ_TAKEOFF_EQUIP packet{ID_CZ_REQ_TAKEOFF_EQUIP, static_cast<std::uint16_t>(item.itemIndex)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       return 1;
     }
@@ -2702,8 +2702,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DAMAGED_ITEM)), 255, 0, 0, 0);
         break;
       }
-      if (equipped.identity[1] > 0 && equipped.quantity == 1) {
-        g_session.GetEquipSlots(equipped.identity[3]);
+      if (equipped.itemIndex > 0 && equipped.quantity == 1) {
+        g_session.GetEquipSlots(equipped.wearLocation);
       }
       const ITEM_INFO item = g_session.LookupClientItemByIdentity(static_cast<std::uint32_t>(argument1));
       if (item.bindOnEquip == 1) {
@@ -2748,7 +2748,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
           }
         } else {
           ITEM_INFO item = g_session.LookupClientItemByIdentity(this->drag.id);
-          if (item.identity[1] > 0) {
+          if (item.itemIndex > 0) {
             g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_DROP_ITEM_TO_ITEMWND)), 0xFF, 0, 0, 0);
           }
@@ -4210,10 +4210,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       OpenStoreEntry* entry = packet->entries;
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-        if (item.identity[1]) {
-          entry->index = static_cast<std::uint16_t>(item.identity[1]);
+        if (item.itemIndex) {
+          entry->index = static_cast<std::uint16_t>(item.itemIndex);
           entry->amount = static_cast<std::uint16_t>(item.quantity);
-          entry->price = item.prices[1];
+          entry->price = item.realPrice;
           ++entry;
         }
       }
@@ -4239,9 +4239,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::memcpy(packet + 8, &argument2, sizeof(argument2));
       for (int index = 0; index < count; ++index) {
         ITEM_INFO item = g_session.GetMerchantHopeToSellItemInfoBySequence(index);
-        if (item.identity[1] != 0) {
+        if (item.itemIndex != 0) {
           entry[0] = static_cast<std::int16_t>(item.quantity);
-          entry[1] = static_cast<std::int16_t>(item.identity[1]);
+          entry[1] = static_cast<std::int16_t>(item.itemIndex);
           std::memcpy(packet + 12 + index * 4, entry, sizeof(entry));
         }
       }
@@ -5197,10 +5197,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       BuyingStoreEntry* entry = reinterpret_cast<BuyingStoreEntry*>(packet + 0x59);
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-        if (item.identity[1] > 0) {
+        if (item.itemIndex > 0) {
           entry->itemId = std::atoi(item.itemId.c_str());
           entry->count = static_cast<std::uint16_t>(item.quantity);
-          entry->price = item.prices[1];
+          entry->price = item.realPrice;
           entry->count = static_cast<std::uint16_t>(item.quantity);
           ++entry;
         }
@@ -5246,9 +5246,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       std::memcpy(packet + 8, &argument2, 4);
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantHopeToSellItemInfoBySequence(index);
-        if (item.identity[1] != 0) {
+        if (item.itemIndex != 0) {
           PACKET_CZ_REQ_TRADE_BUYING_STORE_sub entry;
-          entry.index = static_cast<std::uint16_t>(item.identity[1]);
+          entry.index = static_cast<std::uint16_t>(item.itemIndex);
           entry.itemId = std::atoi(item.itemId.c_str());
           entry.count = static_cast<std::uint16_t>(item.quantity);
           std::memcpy(packet + 12 + index * sizeof(entry), &entry, sizeof(entry));
@@ -5441,12 +5441,12 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       OpenStoreEntry* entry = packet->entries;
       for (int index = 0; index < count; ++index) {
         const ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-        if (item.identity[1] == 0) {
+        if (item.itemIndex == 0) {
           continue;
         }
-        entry->index = static_cast<std::uint16_t>(item.identity[1]);
+        entry->index = static_cast<std::uint16_t>(item.itemIndex);
         entry->amount = static_cast<std::uint16_t>(item.quantity);
-        entry->price = item.prices[1];
+        entry->price = item.realPrice;
         ++entry;
       }
       GetRagConnection().Send(packet->length, packet);
@@ -5478,12 +5478,12 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       BuyingStoreEntry* entry = packet->entries;
       for (int index = 0; index < count; ++index) {
         ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(index);
-        if (item.identity[1] <= 0) {
+        if (item.itemIndex <= 0) {
           continue;
         }
         entry->itemId = std::atoi(item.itemId.c_str());
         entry->count = static_cast<std::uint16_t>(item.quantity);
-        entry->price = item.prices[1];
+        entry->price = item.realPrice;
         ++entry;
       }
       GetRagConnection().Send(packet->length, packet);
@@ -5534,8 +5534,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         if (!item.identified || item.damaged != 0) {
           break;
         }
-        const bool special = item.identity[1] > 0 &&
-            (item.identity[0] == 10 || item.identity[0] == 16 || item.identity[0] == 17 || item.identity[0] == 19);
+        const bool special = item.itemIndex > 0 &&
+            (item.itemType == 10 || item.itemType == 16 || item.itemType == 17 || item.itemType == 19);
         if (special) {
           if (static_cast<std::uint32_t>(argument1) == g_session.swapArrowIndex) {
             break;
@@ -5550,7 +5550,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             } else {
               equipped = g_session.GetSwapCostumeItem(order[index]);
             }
-            if (static_cast<std::uint32_t>(argument1) == equipped.identity[1]) {
+            if (static_cast<std::uint32_t>(argument1) == equipped.itemIndex) {
               return 0;
             }
           }
@@ -5596,8 +5596,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       } else {
         item = g_session.GetSwapCostumeItem(argument1);
       }
-      if (item.identity[1] && item.quantity > 0) {
-        const PACKET_CZ_REQ_REMOVE_SWQP_EQUIPITEM packet{ID_CZ_REQ_REMOVE_SWQP_EQUIPITEM, static_cast<std::uint16_t>(item.identity[1])};
+      if (item.itemIndex && item.quantity > 0) {
+        const PACKET_CZ_REQ_REMOVE_SWQP_EQUIPITEM packet{ID_CZ_REQ_REMOVE_SWQP_EQUIPITEM, static_cast<std::uint16_t>(item.itemIndex)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       }
       break;
@@ -6020,7 +6020,7 @@ bool CGameMode::IsEffectId994Group(int id) {
 bool CGameMode::ConfirmDraggedItemUse() {
   if (g_session.equippedArrowIndex == this->drag.id) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(this->drag.id);
-    if (item.identity[1] > 0) {
+    if (item.itemIndex > 0) {
       if (g_replayAnimationScaling) {
         this->isDragAllowed = 0;
       }
@@ -11144,7 +11144,7 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
     case EFST_CLIENT_ONLY_EQUIP_ARROW:
       {
         ITEM_INFO item = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
-        if (item.identity[1] > 0) {
+        if (item.itemIndex > 0) {
           extra = static_cast<const std::string&>(FormatOwnedString("%s : %d", item.DisplayName(0).c_str(), item.quantity));
           color = 0xFABEBE;
         }
