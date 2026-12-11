@@ -2714,7 +2714,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   this->m_modeText->SetText(OBFUSCATE_TEXT("그래픽 해상도 설정", 0x5B8F49AF09390D1BULL));
   this->m_modeText->SetFitText(0);
   this->m_modeText->SetAlign(0, 0);
-  this->m_modeText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x3B915119EFD523EFULL)));
+  this->m_modeText->SetFont(std::string(OBFUSCATE_DECRYPT(0x3B915119EFD523EFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("Gulim", 0x3B915119EFD523EFULL))));
   this->m_modeText->SetFontHeight(12);
   this->m_modeText->SetBold(1);
   this->m_modeText->SetColor(0);
