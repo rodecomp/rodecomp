@@ -51,45 +51,58 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     {
       const float dist = slot.distance;
       const float edge = g_fireflyModeTwelve - slot.height[9] * g_attackMotionTimeMultiplier;
-      const float cs = g_cosTable[slot.riseAngle];
-      const float sn = g_sinTable[slot.riseAngle];
+      vector3d* v = vec;
+      v[0].x = dist;
+      v[0].y = slot.height[0];
+      v[0].z = base;
+      v[1].x = dist;
+      v[1].y = slot.height[0];
+      v[1].z = edge;
+      v[2].x = -dist;
+      v[2].y = slot.height[0];
+      v[2].z = edge;
+      v[3].x = -dist;
+      v[3].y = slot.height[0];
+      v[3].z = base;
+      for (int i = 0; i < 4; ++i) {
+        const float x = v[i].x;
+        const float z = v[i].z;
+        v[i].x = x * g_cosTable[slot.riseAngle] - z * g_sinTable[slot.riseAngle];
+        v[i].z = z * g_cosTable[slot.riseAngle] + x * g_sinTable[slot.riseAngle];
+      }
       const int angle = slot.riseAngle + (slot.riseAngle >= 270 ? -270 : 90);
-      const float ox = g_cosTable[angle] * 12.0f;
-      const float oz = g_sinTable[angle] * 12.0f;
-      vec[0].x = dist * cs - base * sn + ox;
-      vec[1].x = dist * cs - edge * sn + ox;
-      vec[2].x = -dist * cs - edge * sn + ox;
-      vec[3].x = -dist * cs - base * sn + ox;
-      vec[0].y = slot.height[0];
-      vec[1].y = slot.height[0];
-      vec[2].y = slot.height[0];
-      vec[3].y = slot.height[0];
-      vec[0].z = base * cs + dist * sn + oz;
-      vec[1].z = edge * cs + dist * sn + oz;
-      vec[2].z = edge * cs + (-dist) * sn + oz;
-      vec[3].z = base * cs + (-dist) * sn + oz;
+      for (int i = 0; i < 4; ++i) {
+        v[i].x += g_cosTable[angle] * 12.0f;
+        v[i].z += g_sinTable[angle] * 12.0f;
+      }
     }
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[0], vec[1], vec[2], vec[3], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
     const float dist = slot.distance;
     const float edge = g_fireflyModeTwelve - slot.height[9] * g_attackMotionTimeMultiplier;
-    const float cs = g_cosTable[slot.riseAngle];
-    const float sn = g_sinTable[slot.riseAngle];
-    const int angle = slot.riseAngle + (slot.riseAngle >= 270 ? -270 : 90);
-    vec[0].x = dist;
-    vec[0].z = edge;
-    vec[1].x = dist;
-    vec[1].z = g_fireflyModeTwelve;
-    vec[2].x = -dist;
-    vec[2].z = g_fireflyModeTwelve;
-    vec[3].x = -dist;
-    vec[3].z = edge;
+    vector3d* v = vec;
+    v[0].x = dist;
+    v[0].y = slot.height[0];
+    v[0].z = edge;
+    v[1].x = dist;
+    v[1].y = slot.height[0];
+    v[1].z = g_fireflyModeTwelve;
+    v[2].x = -dist;
+    v[2].y = slot.height[0];
+    v[2].z = g_fireflyModeTwelve;
+    v[3].x = -dist;
+    v[3].y = slot.height[0];
+    v[3].z = edge;
     for (int i = 0; i < 4; ++i) {
-      const float x = vec[i].x;
-      const float z = vec[i].z;
-      vec[i].x = x * cs - z * sn + g_cosTable[angle] * 12.0f;
-      vec[i].y = slot.height[0];
-      vec[i].z = z * cs + x * sn + g_sinTable[angle] * 12.0f;
+      const float x = v[i].x;
+      const float z = v[i].z;
+      v[i].x = x * g_cosTable[slot.riseAngle] - z * g_sinTable[slot.riseAngle];
+      v[i].z = z * g_cosTable[slot.riseAngle] + x * g_sinTable[slot.riseAngle];
+    }
+    const int angle = slot.riseAngle + (slot.riseAngle >= 270 ? -270 : 90);
+    for (int i = 0; i < 4; ++i) {
+      v[i].x += g_cosTable[angle] * 12.0f;
+      v[i].z += g_sinTable[angle] * 12.0f;
     }
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec[0], vec[1], vec[2], vec[3], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
 
