@@ -2787,9 +2787,9 @@ std::pair<int, int> CSession::GetShopEntry(unsigned int index, int key) {
   if (name != this->m_nameToId.end()) {
     auto shop = this->m_shops.find(name->second);
     if (shop != this->m_shops.end() && shop->second.items.size() > itemIndex) {
-      std::map<int, std::pair<int, int>>& entries = shop->second.items[itemIndex];
-      auto entry = entries.find(key);
-      if (entries.end() != entry) {
+      std::map<int, std::pair<int, int>>* entries[1] = {&shop->second.items[itemIndex]};
+      auto entry = entries[0]->find(key);
+      if (entry != entries[0]->end()) {
         return entry->second;
       }
     }
