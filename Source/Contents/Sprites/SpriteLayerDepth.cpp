@@ -148,33 +148,6 @@ void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, fl
         quad.topRhw = 0.00019f + topDepth;
       }
       break;
-    case ACCESSORY_FLYING_GALAPAGO:
-      if (g_cameraDistance < robeTopLayerThreshold) {
-        quad.bottomRhw = 0.0008f + bottomDepth;
-        quad.topRhw = 0.0008f + topDepth;
-      } else {
-        quad.bottomRhw = 0.00019f + bottomDepth;
-        quad.topRhw = 0.00019f + topDepth;
-      }
-      break;
-    case ACCESSORY_WHISTLE:
-      if (g_cameraDistance < robeTopLayerThreshold) {
-        quad.bottomRhw = 0.0008f + bottomDepth;
-        quad.topRhw = 0.0008f + topDepth;
-      } else {
-        quad.bottomRhw = 0.00019f + bottomDepth;
-        quad.topRhw = 0.00019f + topDepth;
-      }
-      break;
-    case ACCESSORY_C_PORING_SOAP_PIPE:
-      if (g_cameraDistance < robeTopLayerThreshold) {
-        quad.bottomRhw = 0.0008f + bottomDepth;
-        quad.topRhw = 0.0008f + topDepth;
-      } else {
-        quad.bottomRhw = 0.00019f + bottomDepth;
-        quad.topRhw = 0.00019f + topDepth;
-      }
-      break;
     case ACCESSORY_WORG_IN_MOUTH:
       if (g_cameraDistance < robeTopLayerThreshold) {
         quad.bottomRhw = 0.0008f + bottomDepth;
@@ -182,6 +155,17 @@ void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, fl
       } else {
         quad.bottomRhw = 0.00013f + bottomDepth;
         quad.topRhw = 0.00013f + topDepth;
+      }
+      break;
+    case ACCESSORY_FLYING_GALAPAGO:
+    case ACCESSORY_WHISTLE:
+    case ACCESSORY_C_PORING_SOAP_PIPE:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00019f + bottomDepth;
+        quad.topRhw = 0.00019f + topDepth;
       }
       break;
     case ACCESSORY_SURVIVE_ORB:
