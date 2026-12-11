@@ -142,25 +142,21 @@ void GroundGeometry::DrawWaterCell(
 // FUNCTION: fn_46292
 void GroundGeometry::DrawLegacyWaterCell(int row, int column, GroundCell& cell, const float* matrix, const float* ambient) {
   const float level = this->WaterLevel(column, row);
-  float middle;
-  float first;
-  float last;
+  float waterLevel[3];
   if (this->waterHeight != 0.0f) {
     const auto waveHeight = [this, level](int diagonal) {
       const float angle = static_cast<float>(diagonal * this->waterPitch + this->waterWavePhase);
       return ClientSine(static_cast<int>(angle)) * this->waterHeight + level;
     };
     const int diagonal = column + row;
-    middle = waveHeight(diagonal);
-    first = waveHeight(diagonal - 1);
-    last = waveHeight(diagonal + 1);
+    waterLevel[0] = waveHeight(diagonal);
+    waterLevel[1] = waveHeight(diagonal - 1);
+    waterLevel[2] = waveHeight(diagonal + 1);
   } else {
-    middle = level;
-    first = level;
-    last = level;
+    waterLevel[0] = waterLevel[1] = waterLevel[2] = level;
   }
 
-  RenderPrimitive* primitive = BuildWaterPrimitive(*this, cell, matrix, ambient, middle, first, last);
+  RenderPrimitive* primitive = BuildWaterPrimitive(*this, cell, matrix, ambient, waterLevel[0], waterLevel[1], waterLevel[2]);
   if (!primitive) {
     return;
   }
