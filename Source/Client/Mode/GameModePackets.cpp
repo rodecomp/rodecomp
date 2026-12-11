@@ -14953,41 +14953,41 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
   DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
   g_session.SyncServerTime(entry.moveStartTime);
 
-  CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
-  if (actor) {
-    actor->characterLevel = packet->level;
+  if (CGameActor* existingActor = this->scene->GetGameActorByAID(packet->aid)) {
+    existingActor->characterLevel = packet->level;
     const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
-    actor->SendMsg(nullptr, AM_MOVEENTRY2, value, 0, 0, 0, 0, 0);
+    existingActor->SendMsg(nullptr, AM_MOVEENTRY2, value, 0, 0, 0, 0, 0);
     if (packet->objectType == NPC_PET_TYPE) {
       if (g_session.petGid == packet->aid) {
         g_session.petAccessory = entry.accessory;
       }
-      if (entry.accessory && !actor->GetGdid()) {
-        actor->SetActionName(g_session.GetPetAccActName(entry.accessory));
+      if (entry.accessory && !existingActor->GetGdid()) {
+        existingActor->SetActionName(g_session.GetPetAccActName(entry.accessory));
       }
     }
-    if (g_session.GetSiegeMode() && packet->objectType != NPC_PET_TYPE && actor->sceneNameWindow == nullptr) {
-      if (!g_session.IsPlayerJobId(actor->GetEffectiveJob(-1))) {
-        if (g_session.IsGuardianJob(actor->GetEffectiveJob(-1))) {
-          this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+    if (g_session.GetSiegeMode() && packet->objectType != NPC_PET_TYPE && existingActor->sceneNameWindow == nullptr) {
+      if (!g_session.IsPlayerJobId(existingActor->GetEffectiveJob(-1))) {
+        if (g_session.IsGuardianJob(existingActor->GetEffectiveJob(-1))) {
+          this->ShowGuildEmblem(existingActor, packet->guildId, packet->guildVersion);
         }
       } else {
-        this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+        this->ShowGuildEmblem(existingActor, packet->guildId, packet->guildVersion);
       }
     }
-    if (actor->isGroupMemberVisible) {
-      auto member = this->partyPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
+    if (existingActor->isGroupMemberVisible) {
+      auto member = this->partyPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->partyPosList.end()) {
         member->second.x = entry.dstX;
         member->second.y = entry.dstY;
       }
-      member = this->guildPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
+      member = this->guildPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->guildPosList.end()) {
         member->second.x = entry.dstX;
         member->second.y = entry.dstY;
       }
     }
   } else {
+    CGameActor* actor;
     if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job) && packet->objectType != NPC_MERSOL_TYPE) {
       actor = new CPc;
     } else {
@@ -15071,41 +15071,41 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
   DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
   g_session.SyncServerTime(entry.moveStartTime);
 
-  CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
-  if (actor) {
-    actor->characterLevel = packet->level;
-    actor->render.font = packet->font;
-    actor->SendMsg(nullptr, AM_MOVEENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
+  if (CGameActor* existingActor = this->scene->GetGameActorByAID(packet->aid)) {
+    existingActor->characterLevel = packet->level;
+    existingActor->render.font = packet->font;
+    existingActor->SendMsg(nullptr, AM_MOVEENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
     if (packet->objectType == NPC_PET_TYPE) {
       if (g_session.petGid == packet->aid) {
         g_session.petAccessory = entry.accessory;
       }
-      if (entry.accessory && !actor->GetGdid()) {
-        actor->SetActionName(g_session.GetPetAccActName(entry.accessory));
+      if (entry.accessory && !existingActor->GetGdid()) {
+        existingActor->SetActionName(g_session.GetPetAccActName(entry.accessory));
       }
     }
-    if (g_session.GetSiegeMode() && packet->objectType == NPC_PET_TYPE && actor->sceneNameWindow == nullptr) {
-      if (!g_session.IsPlayerJobId(actor->GetEffectiveJob(-1))) {
-        if (g_session.IsGuardianJob(actor->GetEffectiveJob(-1))) {
-          this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+    if (g_session.GetSiegeMode() && packet->objectType == NPC_PET_TYPE && existingActor->sceneNameWindow == nullptr) {
+      if (!g_session.IsPlayerJobId(existingActor->GetEffectiveJob(-1))) {
+        if (g_session.IsGuardianJob(existingActor->GetEffectiveJob(-1))) {
+          this->ShowGuildEmblem(existingActor, packet->guildId, packet->guildVersion);
         }
       } else {
-        this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+        this->ShowGuildEmblem(existingActor, packet->guildId, packet->guildVersion);
       }
     }
-    if (actor->isGroupMemberVisible) {
-      auto member = this->partyPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
+    if (existingActor->isGroupMemberVisible) {
+      auto member = this->partyPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->partyPosList.end()) {
         member->second.x = entry.dstX;
         member->second.y = entry.dstY;
       }
-      member = this->guildPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
+      member = this->guildPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->guildPosList.end()) {
         member->second.x = entry.dstX;
         member->second.y = entry.dstY;
       }
     }
   } else {
+    CGameActor* actor;
     if ((JT_WARPNPC > packet->job || JT_MON_BEGIN <= packet->job) && !IsMonsterOrCompanionJob(packet->job) && packet->objectType != NPC_MERSOL_TYPE) {
       actor = new CPc;
     } else {
