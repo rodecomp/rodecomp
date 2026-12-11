@@ -2819,13 +2819,13 @@ void CEffectPrim::RenderFloorSquare2(matrix& wtm) {
     }
 
     if (slot.flag1[3] == 0) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(corners[0]), static_cast<vector3d&>(corners[1]), static_cast<vector3d&>(corners[2]), static_cast<vector3d&>(corners[3]), wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (slot.flag1[3] == 1) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 0, 0, 1, 80, 255, 80, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(corners[0]), static_cast<vector3d&>(corners[1]), static_cast<vector3d&>(corners[2]), static_cast<vector3d&>(corners[3]), wtm, 0, 0, 1, 80, 255, 80, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (slot.flag1[3] == 2) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 1, 0, 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(corners[0]), static_cast<vector3d&>(corners[1]), static_cast<vector3d&>(corners[2]), static_cast<vector3d&>(corners[3]), wtm, 1, 0, 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     } else if (slot.flag1[3] == 3) {
-      this->RenderTeiRect(&rpCnt, slot.alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 1, 0, 1, 70, 70, 70, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(corners[0]), static_cast<vector3d&>(corners[1]), static_cast<vector3d&>(corners[2]), static_cast<vector3d&>(corners[3]), wtm, 1, 0, 1, 70, 70, 70, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
   }
 }
