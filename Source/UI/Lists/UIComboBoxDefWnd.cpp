@@ -674,19 +674,21 @@ void UITextViewEX::SetText(std::string text) {
       const std::size_t caret = segment.find_first_of("^", offset);
       if (offset == caret) {
         const std::size_t next = segment.find_first_of("^", caret + 1);
-        std::string colored(segment, caret, next - caret + 7);
-        if (colored[0] == '^') {
-          std::string color = colored.substr(1, 6);
-          std::string words = colored.substr(7, colored.size() - 14);
-          std::string red = color.substr(0, 2);
-          std::string green = color.substr(2, 2);
-          std::string blue = color.substr(4, 2);
-          char* stop;
-          const int redValue = std::strtol(red.c_str(), &stop, 16);
-          const int greenValue = std::strtol(green.c_str(), &stop, 16);
-          const int blueValue = std::strtol(blue.c_str(), &stop, 16);
-          attached = this->AddWords(words, attached, redValue, greenValue, blueValue);
-        }
+        do {
+          std::string colored = segment.substr(caret, next - caret + 7);
+          if (colored[0] == '^') {
+            std::string color = colored.substr(1, 6);
+            std::string words = colored.substr(7, colored.size() - 14);
+            std::string red = color.substr(0, 2);
+            std::string green = color.substr(2, 2);
+            std::string blue = color.substr(4, 2);
+            char* stop;
+            const int redValue = std::strtol(red.c_str(), &stop, 16);
+            const int greenValue = std::strtol(green.c_str(), &stop, 16);
+            const int blueValue = std::strtol(blue.c_str(), &stop, 16);
+            attached = this->AddWords(words, attached, redValue, greenValue, blueValue);
+          }
+        } while (false);
 
         offset = next + 7;
         continue;
@@ -699,7 +701,7 @@ void UITextViewEX::SetText(std::string text) {
 
       attached = this->AddWords(segment.substr(offset, caret - offset), attached, 0, 0, 0);
       const std::size_t next = segment.find_first_of("^", caret + 1);
-      std::string colored(segment, caret, next - caret + 7);
+      std::string colored = segment.substr(caret, next - caret + 7);
       if (colored[0] == '^') {
         std::string color = colored.substr(1, 6);
         std::string words = colored.substr(7, colored.size() - 14);
