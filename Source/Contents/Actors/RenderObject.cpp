@@ -4308,14 +4308,17 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
   matrix world;
   world.Compose(rotation, view);
 
-  vector3d position{0.0f, 0.0f, 0.0f};
+  ZeroVector3d position;
   auto* camera = mode->camera;
-  vector3d light{0.0f, 0.0f, 0.0f};
+  ZeroVector3d light;
   camera->Forward(&light.x);
+  const auto transformPoint = [](const matrix& transform, const vector3d& direction, vector3d& point) {
+    point.x = direction.x * transform.values[0] + direction.y * transform.values[3] + direction.z * transform.values[6] + transform.values[9];
+    point.y = direction.x * transform.values[1] + direction.y * transform.values[4] + direction.z * transform.values[7] + transform.values[10];
+    point.z = direction.x * transform.values[2] + direction.y * transform.values[5] + direction.z * transform.values[8] + transform.values[11];
+  };
   const vector3d direction = light;
-  light.x = direction.y * view.values[3] + direction.x * view.values[0] + direction.z * view.values[6] + view.values[9];
-  light.y = direction.y * view.values[4] + direction.x * view.values[1] + direction.z * view.values[7] + view.values[10];
-  light.z = direction.y * view.values[5] + direction.x * view.values[2] + direction.z * view.values[8] + view.values[11];
+  transformPoint(view, direction, light);
   const float scale = 1.0f / SquareRoot(light.y * light.y + light.x * light.x + light.z * light.z);
   light *= scale;
 
@@ -4332,9 +4335,9 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
   bounds[4] = reciprocalDepth;
 
   RenderCommand* command;
+  int triangleCount;
   for (int mesh = 0; mesh < this->model->instance->meshCount; ++mesh) {
     this->model->deformBuffer = this->vertices[mesh];
-    int triangleCount;
     const GrannyPNT332Vertex* source = static_cast<const GrannyPNT332Vertex*>(
       this->model->GetMeshRenderData(mesh, &texture, &indices, &triangleCount, &transform, nullptr)
     );
@@ -4360,7 +4363,8 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
         g_renderer->Project(&position.x, world.values, output);
         output.u = vertex.uv[0];
         output.v = vertex.uv[1];
-        const float shade = light.y * vertex.normal[1] + light.x * vertex.normal[0] + light.z * vertex.normal[2];
+        const float* normal = vertex.normal;
+        const float shade = light.x * normal[0] + light.y * normal[1] + light.z * normal[2];
         const float limited = 1.0f < shade ? 1.0f : shade;
         this->brightness = static_cast<unsigned>((0.0f > limited ? 0.0f : limited) * 100.0f + 155.0f);
         output.diffuse = static_cast<unsigned char>(this->brightness) * 0x10101 + (this->alpha << 24);
@@ -4368,11 +4372,9 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
     }
 
     const vector3d corner = position;
-    position.y = spin.values[4] * corner.y + spin.values[1] * corner.x + spin.values[7] * corner.z + spin.values[10];
-    position.x = spin.values[0] * corner.x + spin.values[3] * corner.y + spin.values[6] * corner.z + spin.values[9] +
-                 static_cast<float>(static_cast<int>(this->placement.position.x) % 5);
-    position.z = spin.values[5] * corner.y + spin.values[2] * corner.x + spin.values[8] * corner.z + spin.values[11] +
-                 static_cast<float>(static_cast<int>(this->placement.position.z) % 5);
+    transformPoint(spin, corner, position);
+    position.x += static_cast<float>(static_cast<int>(this->placement.position.x) % 5);
+    position.z += static_cast<float>(static_cast<int>(this->placement.position.z) % 5);
     this->litPositions.push_back(position);
 
     if (mesh == 1) {
