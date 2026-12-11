@@ -4634,16 +4634,18 @@ void CPc::SetState(int state, int resetPosition) {
     if (weaponView > 105) {
       weaponView = g_session.GetWeaponViewValue(weaponView);
     }
-    bool usesArrow = false;
-    g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", weaponView, &usesArrow);
-    if (usesArrow == true) {
-      if (this->IsArrowEffectSuppressed() == true) {
-        this->SetArrowEffectSuppressed(false);
-        this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
-      } else {
-        CGameMode* mode = g_modeMgr.GetGameMode();
-        mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->render.speed * this->attackMotion, 0);
-        this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+    {
+      bool usesArrow = false;
+      g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", weaponView, &usesArrow);
+      if (usesArrow == true) {
+        if (this->IsArrowEffectSuppressed() == true) {
+          this->SetArrowEffectSuppressed(false);
+          this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+        } else {
+          CGameMode* mode = g_modeMgr.GetGameMode();
+          mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->render.speed * this->attackMotion, 0);
+          this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+        }
       }
     }
 
