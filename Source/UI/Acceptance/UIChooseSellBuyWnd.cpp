@@ -3259,7 +3259,10 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
 
       std::string notice("");
-      const int enabled = g_session.replayPacketMode > 0 ? 1 : 0;
+      bool enabled = false;
+      if (g_session.replayPacketMode > 0) {
+        enabled = true;
+      }
       if (IsRidingPeco(g_session.m_jobFlags)) {
         notice = LookupMessage(g_session.GetDisplayJob() == JT_ROYAL_CHICKEN || g_session.GetDisplayJob() == JT_ROYAL_CHICKEN_H || g_session.GetDisplayJob() == JT_ROYAL_CHICKEN_B
                                  ? MSI_ROYAL_CHIKENOFF
@@ -3287,10 +3290,20 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_EQUIPWND, 0, 0, 0);
         menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
         static_cast<UIMenuWnd*>(menu)->m_menuFlags = 1;
-        const int mouseY = g_mouse.y + 1;
-        const int mouseX = g_mouse.x + 1;
-        const int x = std::min(std::max(mouseX, 1), g_renderer->viewport.width - menu->geometry.width);
-        const int y = std::min(std::max(mouseY, 1), g_renderer->viewport.height - menu->geometry.height);
+        int x = g_mouse.x + 1;
+        int y = g_mouse.y + 1;
+        if (x < 1) {
+          x = 1;
+        }
+        if (x > g_renderer->viewport.width - menu->geometry.width) {
+          x = g_renderer->viewport.width - menu->geometry.width;
+        }
+        if (y < 1) {
+          y = 1;
+        }
+        if (y > g_renderer->viewport.height - menu->geometry.height) {
+          y = g_renderer->viewport.height - menu->geometry.height;
+        }
         menu->Move(x, y);
       } else {
         this->UpdateCharacterView(0);
