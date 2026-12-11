@@ -24128,14 +24128,15 @@ void CGameMode::ReceiveCartItemCountInfo(const unsigned char* data) {
 // FUNCTION: fn_48632
 void CGameMode::ReceiveCompass(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_COMPASS*>(data);
-  if (packet->type == COMPASS_REMOVE) {
-    return this->RemoveMiniMapPing(packet->id);
+  if (packet->type != COMPASS_REMOVE) {
+    this->compassPosList[packet->id].x = packet->xPos;
+    this->compassPosList[packet->id].y = packet->yPos;
+    this->compassPosList[packet->id].color = packet->color | 0xFF000000;
+    this->compassPosList[packet->id].persistent = packet->type;
+    this->compassPosList[packet->id].tick = timeGetTime();
+  } else {
+    this->RemoveMiniMapPing(packet->id);
   }
-  this->compassPosList[packet->id].x = packet->xPos;
-  this->compassPosList[packet->id].y = packet->yPos;
-  this->compassPosList[packet->id].color = packet->color | 0xFF000000;
-  this->compassPosList[packet->id].persistent = packet->type;
-  this->compassPosList[packet->id].tick = timeGetTime();
 }
 
 // OFFSET: 0x00D4E510
@@ -27247,17 +27248,15 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_COMPASS: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_COMPASS*>(g_gameModePacketBuffer);
-      const int type = packet->type;
-      const std::uint32_t id = packet->id;
-      if (type == COMPASS_REMOVE) {
-        this->RemoveMiniMapPing(id);
-        break;
+      if (packet->type != COMPASS_REMOVE) {
+        this->compassPosList[packet->id].x = packet->xPos;
+        this->compassPosList[packet->id].y = packet->yPos;
+        this->compassPosList[packet->id].color = packet->color | 0xFF000000;
+        this->compassPosList[packet->id].persistent = packet->type;
+        this->compassPosList[packet->id].tick = timeGetTime();
+      } else {
+        this->RemoveMiniMapPing(packet->id);
       }
-      this->compassPosList[id].x = packet->xPos;
-      this->compassPosList[id].y = packet->yPos;
-      this->compassPosList[id].color = packet->color | 0xFF000000;
-      this->compassPosList[id].persistent = type;
-      this->compassPosList[id].tick = timeGetTime();
       break;
     }
     case ID_ZC_SHOW_IMAGE: {
