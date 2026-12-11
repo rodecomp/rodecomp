@@ -7388,11 +7388,11 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           count = static_cast<int>(this->items.size());
         }
-        if (count <= index) {
-          return ITEM_INFO(0);
+        if (count > index) {
+          this->m_selected = row;
+          break;
         }
-        this->m_selected = row;
-        break;
+        return ITEM_INFO(0);
       }
       top += rowHeight;
     }
