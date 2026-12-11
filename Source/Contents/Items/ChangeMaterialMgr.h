@@ -3,6 +3,7 @@
 
 #include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 
 struct lua_State;
@@ -54,7 +55,7 @@ struct ChangeMaterialRecipe {
 
 struct ChangeMaterialResult {
   // INLINED
-  ChangeMaterialResult(bool success, const char* message) : success(success), message(message) {
+  ChangeMaterialResult(bool success, std::string_view message) : success(success), message(message) {
   }
 
   /* 0000 */ bool success;
