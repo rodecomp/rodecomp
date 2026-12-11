@@ -5282,7 +5282,10 @@ void CGameMode::ReceiveRefineStatus(const char* playerName, int itemId, unsigned
     itemName = item.DisplayName(0);
   }
 
-  const int messageId = success ? MSI_BROADCASTING_REFINING_SUCCESS_LEVEL_9 : MSI_BROADCASTING_REFINING_FAIL_LEVEL_9;
+  int messageId = MSI_BROADCASTING_REFINING_FAIL_LEVEL_9;
+  if (success) {
+    messageId = MSI_BROADCASTING_REFINING_SUCCESS_LEVEL_9;
+  }
   std::string text = FormatOwnedString(LookupMessage(messageId), name.c_str(), refine, itemName.c_str());
   if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {
     BroadcastBalloonMessage message;
