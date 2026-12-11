@@ -8813,149 +8813,176 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
 // OFFSET: 0x00BD6510
 // FUNCTION: fn_19884
 __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
-  int rpCnt = 0;
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  float    cs1, sn1;
+  vector3d vec1 = {0.0f, 0.0f, 0.0f};
+  vector3d vec2 = {0.0f, 0.0f, 0.0f};
+  vector3d vec3 = {0.0f, 0.0f, 0.0f};
+  vector3d vec4 = {0.0f, 0.0f, 0.0f};
+  int      rpCnt = 0;
+  int Angle;
+  float Rx;
+  int ec;
+  short alpha;
 
-  const float& rectangle130_50 = g_effectIconOuterRadius;
+  for (ec=0 ; ec<4 ; ec++)
+  {
+    alpha = this->state.slots[ec].alphaB;
+    if (this->state.slots[ec].life == 1 && alpha > 0)
+    {
+      Angle=this->state.slots[ec].fullDisplayAngle;
 
-  for (int ec = 0; ec < 4; ++ec) {
-    EffectPrimitiveSlot& slot = this->state.slots[ec];
+      Rx=this->state.slots[ec].distance;
+      Rx+=g_sinTable[int(this->state.slots[ec].height[8])]*this->state.slots[ec].distance*0.05f;
 
-    if (slot.life != 1) {
-      continue;
-    }
-    const short alpha = slot.alphaB;
-    if (alpha <= 0) {
-      continue;
-    }
+      cs1 = g_cosTable[Angle];
+      sn1 = g_sinTable[Angle];
+      vec1.x=cs1*Rx;
+      vec1.z=sn1*Rx;
+      vec1.y=0;
 
-    const float dist = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
-    const float shape = slot.height[10];
-
-    int angle = slot.fullDisplayAngle;
-    vec1.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
-
-    if (shape == static_cast<float>(TEI_QUAD_SQUARE)) {
-      angle -= 90;
-      if (angle < 0) {
-        angle += 360;
+      if (this->state.slots[ec].height[10] == 0)
+      {
+        Angle-=90;
+        if (Angle<0)
+          Angle+=360;
       }
-    } else if (shape == static_cast<float>(TEI_QUAD_RECTANGLE_60_120)) {
-      angle -= 60;
-      if (angle < 0) {
-        angle += 360;
+      else if (this->state.slots[ec].height[10] == 1)
+      {
+        Angle-=60;
+        if (Angle<0)
+          Angle+=360;
       }
-    } else if (shape == rectangle130_50) {
-      angle -= 130;
-      if (angle < 0) {
-        angle += 360;
+      else if (this->state.slots[ec].height[10] == 2)
+      {
+        Angle-=130;
+        if (Angle<0)
+          Angle+=360;
       }
-    }
-    vec2.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
 
-    if (shape == static_cast<float>(TEI_QUAD_SQUARE)) {
-      angle -= 90;
-      if (angle < 0) {
-        angle += 360;
-      }
-    } else if (shape == static_cast<float>(TEI_QUAD_RECTANGLE_60_120)) {
-      angle -= 120;
-      if (angle < 0) {
-        angle += 360;
-      }
-    } else if (shape == rectangle130_50) {
-      angle -= 50;
-      if (angle < 0) {
-        angle += 360;
-      }
-    }
-    vec3.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
+      cs1 = g_cosTable[Angle];
+      sn1 = g_sinTable[Angle];
+      vec2.x=cs1*Rx;
+      vec2.z=sn1*Rx;
+      vec2.y=0;
 
-    if (shape == static_cast<float>(TEI_QUAD_SQUARE)) {
-      angle -= 90;
-      if (angle < 0) {
-        angle += 360;
+      if (this->state.slots[ec].height[10] == 0)
+      {
+        Angle-=90;
+        if (Angle<0)
+          Angle+=360;
       }
-    } else if (shape == static_cast<float>(TEI_QUAD_RECTANGLE_60_120)) {
-      angle -= 60;
-      if (angle < 0) {
-        angle += 360;
+      else if (this->state.slots[ec].height[10] == 1)
+      {
+        Angle-=120;
+        if (Angle<0)
+          Angle+=360;
       }
-    } else if (shape == rectangle130_50) {
-      angle -= 130;
-      if (angle < 0) {
-        angle += 360;
+      else if (this->state.slots[ec].height[10] == 2)
+      {
+        Angle-=50;
+        if (Angle<0)
+          Angle+=360;
       }
-    }
-    vec4.Set(dist * g_cosTable[angle], 0.0f, dist * g_sinTable[angle]);
 
-    const char kind = slot.flag1[2];
-    if (kind == TEI_FACING_OFFSET_WHITE_ALPHA_BLEND) {
-      vec1.x += 3.1f;
-      vec2.x += 3.1f;
-      vec3.x += 3.1f;
-      vec4.x += 3.1f;
-      vec4.z += 6.0f;
-      vec3.z += 6.0f;
-      vec2.z += 6.0f;
-      vec1.z += 6.0f;
-    } else if (kind >= TEI_FACING_RAISED_WHITE && kind <= TEI_FACING_UNKNOWN_31) {
-      vec4.z += 6.0f;
-      vec3.z += 6.0f;
-      vec2.z += 6.0f;
-      vec1.z += 6.0f;
-    }
+      cs1 = g_cosTable[Angle];
+      sn1 = g_sinTable[Angle];
+      vec3.x=cs1*Rx;
+      vec3.z=sn1*Rx;
+      vec3.y=0;
 
-    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+      if (this->state.slots[ec].height[10] == 0)
+      {
+        Angle-=90;
+        if (Angle<0)
+          Angle+=360;
+      }
+      else if (this->state.slots[ec].height[10] == 1)
+      {
+        Angle-=60;
+        if (Angle<0)
+          Angle+=360;
+      }
+      else if (this->state.slots[ec].height[10] == 2)
+      {
+        Angle-=130;
+        if (Angle<0)
+          Angle+=360;
+      }
 
-    const vector3d base = slot.vecBNow;
-    vec1 += base;
-    vec2 += base;
-    vec3 += base;
-    vec4 += base;
+      cs1 = g_cosTable[Angle];
+      sn1 = g_sinTable[Angle];
+      vec4.x=cs1*Rx;
+      vec4.z=sn1*Rx;
+      vec4.y=0;
 
-    switch (kind) {
-    case TEI_FACING_WHITE_ALPHA_BLEND:
-    case TEI_FACING_OFFSET_WHITE_ALPHA_BLEND:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 1, slot.flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
-    case TEI_FACING_PALE_BLUE:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    case TEI_FACING_WHITE_ADDITIVE:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    case TEI_FACING_SOFT_GREEN:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 125, 255, 125, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    case TEI_FACING_GRAY:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 150, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    case TEI_FACING_DARK_GRAY:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 50, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    case TEI_FACING_TEAL:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 51, 153, 153, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
-    case TEI_FACING_OVERHEAD_WHITE:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, slot.flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 3);
-      break;
-    case TEI_FACING_RAISED_WHITE:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
-    case TEI_FACING_RAISED_BLUE_GLOW:
-      this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 155, 155, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
-    case TEI_FACING_RAISED_GREEN_GLOW:
-      this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 5, 255, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 155, 255, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
-    case TEI_FACING_RAISED_RED_GLOW:
-      this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 255, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
-    case TEI_FACING_RED_ADDITIVE:
-      this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, slot.flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      break;
+      if (this->state.slots[ec].flag1[2] == 3)
+      {
+        vec1.x+=3.1f;
+        vec2.x+=3.1f;
+        vec3.x+=3.1f;
+        vec4.x+=3.1f;
+
+        vec4.z+=6.0f;
+        vec3.z+=6.0f;
+        vec2.z+=6.0f;
+        vec1.z+=6.0f;
+      }
+      else if (this->state.slots[ec].flag1[2] >= 17 && this->state.slots[ec].flag1[2] <= 31)
+      {
+        vec4.z+=6.0f;
+        vec3.z+=6.0f;
+        vec2.z+=6.0f;
+        vec1.z+=6.0f;
+      }
+
+      this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->state.slots[0].alphaT,this->state.slots[1].alphaT);
+
+      vec1+=this->state.slots[ec].vecBNow;
+      vec2+=this->state.slots[ec].vecBNow;
+      vec3+=this->state.slots[ec].vecBNow;
+      vec4+=this->state.slots[ec].vecBNow;
+
+      switch (this->state.slots[ec].flag1[2])
+      {
+      case 0:
+      case 3:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, this->state.slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      case 2:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      case 4:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      case 5:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 125, 255, 125, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      case 10:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 150, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      case 12:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 50, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      case 15:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 51, 153, 153, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      case 16:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->state.slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 3);
+        break;
+      case 17:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      case 18:
+        this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 155, 155, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      case 19:
+        this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 5, 255, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 155, 255, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      case 20:
+        this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 255, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      case 32:
+        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        break;
+      }
     }
   }
 }
