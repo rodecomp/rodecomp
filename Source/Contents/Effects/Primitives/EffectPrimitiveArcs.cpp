@@ -958,8 +958,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep33;
-        bend1.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend1.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend1.x = g_cosTable[dir] * 13.0f;
+        bend1.z = g_sinTable[dir] * 13.0f;
       }
       vector3d bend2{};
       if (dist > 46.0f) {
@@ -968,8 +968,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep46;
-        bend2.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend2.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend2.x = g_cosTable[dir] * 13.0f;
+        bend2.z = g_sinTable[dir] * 13.0f;
       }
       vector3d bend3{};
       if (dist > 59.0f) {
@@ -978,8 +978,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep59;
-        bend3.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend3.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend3.x = g_cosTable[dir] * 13.0f;
+        bend3.z = g_sinTable[dir] * 13.0f;
       }
       vector3d bend4{};
       if (dist > 71.0f) {
@@ -998,8 +998,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep84;
-        bend5.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend5.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend5.x = g_cosTable[dir] * 13.0f;
+        bend5.z = g_sinTable[dir] * 13.0f;
       }
       if (dist > g_fireflyGroundOffset) {
         dir += 5;
@@ -1103,8 +1103,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep33;
-        bend1.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend1.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend1.x = g_cosTable[dir] * 13.0f;
+        bend1.z = g_sinTable[dir] * 13.0f;
       }
       vector3d bend2{};
       if (dist > 46.0f) {
@@ -1113,8 +1113,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep46;
-        bend2.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend2.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend2.x = g_cosTable[dir] * 13.0f;
+        bend2.z = g_sinTable[dir] * 13.0f;
       }
       vector3d bend3{};
       if (dist > 59.0f) {
@@ -1123,8 +1123,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep59;
-        bend3.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend3.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend3.x = g_cosTable[dir] * 13.0f;
+        bend3.z = g_sinTable[dir] * 13.0f;
       }
       vector3d bend4{};
       if (dist > 71.0f) {
@@ -1143,8 +1143,8 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         remain = dist - g_fireflyArcStep84;
-        bend5.x = g_cosTable[dir] * g_fireflyModeThirteen;
-        bend5.z = g_sinTable[dir] * g_fireflyModeThirteen;
+        bend5.x = g_cosTable[dir] * 13.0f;
+        bend5.z = g_sinTable[dir] * 13.0f;
       }
       if (dist > firstBendDistance) {
         dir += 5;
