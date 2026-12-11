@@ -2259,15 +2259,11 @@ std::string UIWindow::FitTextToWidth(const std::string& source, int width) {
     }
 
     if (remaining.size() >= 2) {
-      const int size = static_cast<int>(remaining.size());
-      int length;
-      if ((remaining[size - 2] & 0x80) != 0 && (remaining[size - 1] & 0x80) != 0) {
-        length = size - 2;
+      if ((remaining[remaining.size() - 2] & 0x80) != 0 && (remaining[remaining.size() - 1] & 0x80) != 0) {
+        remaining.resize(remaining.size() - 2);
       } else {
-        length = size - 1;
+        remaining.resize(remaining.size() - 1);
       }
-
-      remaining.resize(static_cast<std::size_t>(length));
     }
     text = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
     extent = this->TextWidth(text.c_str(), 0, 0, 12, 0, 0);
