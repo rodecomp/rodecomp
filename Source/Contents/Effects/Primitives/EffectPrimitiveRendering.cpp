@@ -5361,7 +5361,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     vec3.y -= slot.height[20];
     vec4.y -= slot.height[20];
     this->RenderTeiRect(
-      &rpCnt, static_cast<short>(static_cast<int>(slot.height[1])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(slot.height[2]), 0, red, green, blue,
+      &rpCnt, static_cast<short>(static_cast<int>(slot.height[1])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(slot.height[2]), 0, red, green, blue,
       0.0f, 1.0f, 0.0f, 1.0f, 2
     );
 
@@ -5382,7 +5382,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     vec3.y -= slot.height[20];
     vec4.y -= slot.height[20];
     this->RenderTeiRect(
-      &rpCnt, static_cast<short>(static_cast<int>(slot.height[5])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(slot.height[6]), 0, red, green, blue,
+      &rpCnt, static_cast<short>(static_cast<int>(slot.height[5])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(slot.height[6]), 0, red, green, blue,
       0.0f, 1.0f, 0.0f, 1.0f, 2
     );
 
@@ -5403,7 +5403,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     vec3.y -= slot.height[20];
     vec4.y -= slot.height[20];
     this->RenderTeiRect(
-      &rpCnt, static_cast<short>(static_cast<int>(slot.height[9])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(slot.height[10]), 0, red, green, blue,
+      &rpCnt, static_cast<short>(static_cast<int>(slot.height[9])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(slot.height[10]), 0, red, green, blue,
       0.0f, 1.0f, 0.0f, 1.0f, 2
     );
 
@@ -5424,7 +5424,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
     vec3.y -= slot.height[20];
     vec4.y -= slot.height[20];
     this->RenderTeiRect(
-      &rpCnt, static_cast<short>(static_cast<int>(slot.height[13])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(slot.height[14]), 0, red, green, blue,
+      &rpCnt, static_cast<short>(static_cast<int>(slot.height[13])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(slot.height[14]), 0, red, green, blue,
       0.0f, 1.0f, 0.0f, 1.0f, 2
     );
   }
@@ -8128,7 +8128,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
         count = this->state.slots[ec].process;
       }
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(count), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[2]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
+        &rpCnt, static_cast<short>(count), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[2]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
         1.0f, 2
       );
 
@@ -8153,7 +8153,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
         count = this->state.slots[ec].process;
       }
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(count), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[6]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
+        &rpCnt, static_cast<short>(count), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[6]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
         1.0f, 2
       );
 
@@ -8178,7 +8178,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
         count = this->state.slots[ec].process;
       }
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(count), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[10]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
+        &rpCnt, static_cast<short>(count), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[10]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
         1.0f, 2
       );
 
@@ -8203,7 +8203,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
         count = this->state.slots[ec].process;
       }
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(count), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[14]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
+        &rpCnt, static_cast<short>(count), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[14]), 0, red, green, blue, 0.0f, 1.0f, 0.0f,
         1.0f, 2
       );
     }
