@@ -4651,9 +4651,9 @@ void UIFrameWnd::SplitHighlightText(
   points.erase(std::unique(points.begin(), points.end()), points.end());
   auto it = std::find(points.begin(), points.end(), highlight);
   if (it == points.end()) {
-    segments.emplace_back(color, text);
+    segments.emplace_back(color, static_cast<const char*>(text));
   } else if (it + 1 == points.end()) {
-    segments.emplace_back(highlightColor, text);
+    segments.emplace_back(highlightColor, static_cast<const char*>(text));
   } else {
     std::string full(text);
     std::string word = full.substr(*it - text, *(it + 1) - *it);
