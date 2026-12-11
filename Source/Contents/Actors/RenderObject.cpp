@@ -5463,7 +5463,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     if (target != nullptr) {
       if (!this->IsSkillWithoutAction(skillId)) {
         const float speed = static_cast<float>(motionSpeed) / 288.0f;
-        const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
+        const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
         int effect = -1;
         int followEffect = -1;
         switch (skillId) {
@@ -5517,7 +5517,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     g_session.PlaySkillEffect(skillId, hitCount, this, static_cast<CGameActor*>(target));
     if (target != nullptr) {
       if (!this->IsSkillWithoutAction(skillId)) {
-        const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
+        const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
         const auto attackerAid = this->render.accountId;
         message.targetAid = this->hitTargetAid;
         message.action = 0x61;
@@ -5614,7 +5614,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   }
 
-  unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
+  unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
   if (this->GetEffectiveJob(-1) == JT_ARCHER_SKELETON || this->GetEffectiveJob(-1) == JT_G_ARCHER_SKELETON) {
     delay += 0xC0;
   }
