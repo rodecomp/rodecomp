@@ -1228,17 +1228,21 @@ void CPc::ApplyLayerEffects(
 
   if ((this->render.flags & 0x10000) != 0) {
     const short phase = this->render.effectPhase;
-    const short alpha = 255 - phase * 20;
+    short alpha = 255 - phase * 20;
+    if (alpha < 0) {
+      alpha = 0;
+    }
     CGameMode* mode = g_modeMgr.GetGameMode();
     const float rise = g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(phase * 20);
     quad->top = static_cast<float>(box->top) - rise;
     quad->bottom = static_cast<float>(box->bottom) - rise;
-    quad->color = (std::max<short>(alpha, 0) << 24) + 0xFFFFFF;
+    quad->color = (alpha << 24) + 0xFFFFFF;
   }
 
   if ((this->render.flags & 0x20000) != 0) {
     const int riseUnits = (25 - this->render.tintPhase) * 20;
     CGameMode* mode = g_modeMgr.GetGameMode();
+    const float rise = std::max(g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
     short alpha = static_cast<short>((this->render.tintPhase - 10) * 17);
     if (alpha > 255) {
       alpha = 255;
@@ -1246,10 +1250,9 @@ void CPc::ApplyLayerEffects(
     if (alpha < 0) {
       alpha = 0;
     }
-    const float rise = std::max(g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
     quad->top = static_cast<float>(box->top) - rise;
-    quad->color = (alpha << 24) + 0xFFFFFF;
     quad->bottom = static_cast<float>(box->bottom) - rise;
+    quad->color = (alpha << 24) + 0xFFFFFF;
   }
 
   if (hover != 0) {
