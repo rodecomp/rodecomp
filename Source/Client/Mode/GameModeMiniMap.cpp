@@ -221,12 +221,14 @@ void CGameMode::DrawMiniMapMembers(const TextureRegion& view) {
     }
   }
 
-  if (g_session.storeSearchX > -1) {
-    const int y = g_session.storeSearchY;
-    if (y > -1) {
-      this->DrawMiniMapMarker(view, g_session.storeSearchX, y, 4, "유저인터페이스\\basic_interface\\search_store.bmp", MINIMAP_MARKER_TEXTURE, 0, true);
+  [&]() {
+    if (g_session.storeSearchX > -1) {
+      const int y = g_session.storeSearchY;
+      if (y > -1) {
+        this->DrawMiniMapMarker(view, g_session.storeSearchX, y, 4, "유저인터페이스\\basic_interface\\search_store.bmp", MINIMAP_MARKER_TEXTURE, 0, true);
+      }
     }
-  }
+  }();
 }
 
 // OFFSET: 0x00CD0840
