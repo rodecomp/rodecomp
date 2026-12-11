@@ -4263,9 +4263,7 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
         vecB.x += distXR[j + 1];
         vecB.z += distZR[j + 1];
 
-        rx = vecA.x - vecB.x;
-        rz = vecA.z - vecB.z;
-        this->Get_Angle(rx, rz, &angle);
+        this->Get_Angle(vecA.x - vecB.x, vecA.z - vecB.z, &angle);
 
         vecA += this->state.slots[ec].vecBNow;
         vecB += this->state.slots[ec].vecBNow;
@@ -4284,10 +4282,8 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
             rx = tx * g_cosTable[angle];
             rz = tx * g_sinTable[angle];
 
-            vec2 = vecA;
-            vec2.x += rx;
-            vec2.y += ry;
-            vec2.z += rz;
+            vec2 = {rx, ry, rz};
+            vec2 += vecA;
 
             vec4 = vecB;
             vec4.x += rx;
