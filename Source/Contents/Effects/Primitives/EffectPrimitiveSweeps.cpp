@@ -63,22 +63,14 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     vec4.z = radius * g_sinTable[angle4];
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-    vec1.x = slot.vecBNow.x + vec1.x;
-    vec1.z = slot.vecBNow.z + vec1.z;
-    vec2.x = slot.vecBNow.x + vec2.x;
-    vec1.y = slot.vecBNow.y + vec1.y;
-    vec2.y = slot.vecBNow.y + vec2.y;
-    vec2.z = slot.vecBNow.z + vec2.z;
-    vec3.x = slot.vecBNow.x + vec3.x;
-    vec3.y = slot.vecBNow.y + vec3.y;
-    vec3.z = slot.vecBNow.z + vec3.z;
-    vec4.x = slot.vecBNow.x + vec4.x;
-    vec4.y = slot.vecBNow.y + vec4.y;
-    vec4.z = slot.vecBNow.z + vec4.z;
+    vec1 += slot.vecBNow;
+    vec2 += slot.vecBNow;
+    vec3 += slot.vecBNow;
+    vec4 += slot.vecBNow;
 
     for (int drop = 0, turn = 0; drop < 72; drop += 2, ++turn) {
       const short spin = static_cast<short>(static_cast<short>(turn * 45 + slot.process) % 360);
-      const float offsetX = g_cosTable[spin] * g_projectionDepthOffset;
+      const float offsetX = g_cosTable[spin] * 10.0f;
       vector3d corner1;
       vector3d corner2;
       vector3d corner3;
@@ -87,7 +79,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
       corner2.x = offsetX + vec2.x;
       corner3.x = offsetX + vec3.x;
       corner4.x = offsetX + vec4.x;
-      const float offsetZ = g_sinTable[spin] * g_projectionDepthOffset;
+      const float offsetZ = g_sinTable[spin] * 10.0f;
       corner1.z = offsetZ + vec1.z;
       corner2.z = offsetZ + vec2.z;
       corner3.z = offsetZ + vec3.z;
@@ -196,22 +188,10 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
 // OFFSET: 0x00BF27D0
 // FUNCTION: fn_19990
 void CEffectPrim::RenderTrailingArc(matrix& wtm) {
-  vector3d prevT;
-  prevT.x = 0.0f;
-  prevT.y = 0.0f;
-  prevT.z = 0.0f;
-  vector3d prevB;
-  prevB.x = 0.0f;
-  prevB.y = 0.0f;
-  prevB.z = 0.0f;
-  vector3d curB;
-  curB.x = 0.0f;
-  curB.y = 0.0f;
-  curB.z = 0.0f;
-  vector3d curT;
-  curT.x = 0.0f;
-  curT.y = 0.0f;
-  curT.z = 0.0f;
+  ZeroVector3d prevT;
+  ZeroVector3d prevB;
+  ZeroVector3d curB;
+  ZeroVector3d curT;
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
@@ -229,16 +209,25 @@ void CEffectPrim::RenderTrailingArc(matrix& wtm) {
         angle = this->state.slots[ec].rotStart;
       }
 
-      const float baseZ = this->state.slots[ec].distance * g_sinTable[angle];
-      const float baseX = this->state.slots[ec].distance * g_cosTable[angle];
-      const float rise = this->state.slots[ec].height[i];
-      const float riseX = rise * g_cosTable[this->state.slots[ec].riseAngle];
-      curT.y = -(rise * g_sinTable[this->state.slots[ec].riseAngle]);
-      curB.x = baseX - this->state.slots[0].vecTNow.x * 0.75f;
+      const float cosine = g_cosTable[angle];
+      const float sine = g_sinTable[angle];
+      curB.x = cosine * this->state.slots[ec].distance;
+      curB.z = sine * this->state.slots[ec].distance;
       curB.y = 0.0f;
-      curB.z = baseZ - this->state.slots[0].vecTNow.z * 0.75f;
-      curT.z = riseX * g_sinTable[angle] + baseZ - this->state.slots[0].vecTNow.z;
-      curT.x = riseX * g_cosTable[angle] + baseX - this->state.slots[0].vecTNow.x;
+
+      const int riseAngle = this->state.slots[ec].riseAngle;
+      const float height = this->state.slots[ec].height[i];
+      const float radial = g_cosTable[riseAngle] * height;
+      const float vertical = g_sinTable[riseAngle] * height;
+      curT.x = curB.x + cosine * radial;
+      curT.z = curB.z + sine * radial;
+      curT.y = -vertical;
+
+      const vector3d& displacement = this->state.slots[0].vecTNow;
+      curB.x -= displacement.x * 0.75f;
+      curB.z -= displacement.z * 0.75f;
+      curT.x -= displacement.x;
+      curT.z -= displacement.z;
 
       if (i > 0) {
         this->state.size = this->state.slots[ec].vecTPre.x;
