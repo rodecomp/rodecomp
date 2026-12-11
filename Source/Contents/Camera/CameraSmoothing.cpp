@@ -57,29 +57,30 @@ void CView::Smooth() {
     this->camera.yaw = this->camera.yaw + 360.0f;
   }
 
-  this->camera.pitch = (this->camera.desiredPitch - this->camera.pitch) / 10.0f + this->camera.pitch;
-  this->camera.distance = (this->camera.desiredDistance - this->camera.distance) / 10.0f + this->camera.distance;
+  difference = this->camera.desiredPitch - this->camera.pitch;
+  difference /= 10.0f;
+  this->camera.pitch += difference;
+  difference = this->camera.desiredDistance - this->camera.distance;
+  difference /= 10.0f;
+  this->camera.distance += difference;
   const bool immediate = g_serviceOptions.Get(TT_FIXED_CAMERA_ON_OFF) != 0;
-  float next[3] = {this->camera.desiredTarget.x, this->camera.desiredTarget.y, this->camera.desiredTarget.z};
-
+  float x = this->camera.desiredTarget.x;
+  float y = this->camera.desiredTarget.y;
+  float z = this->camera.desiredTarget.z;
   if (!immediate) {
-    for (unsigned axis = 0; axis < 3; ++axis) {
-      next[axis] = (next[axis] - (&this->camera.target.x)[axis]) / 10.0f + (&this->camera.target.x)[axis];
-    }
+    x = (x - this->camera.target.x) / 10.0f + this->camera.target.x;
+    y = (y - this->camera.target.y) / 10.0f + this->camera.target.y;
+    z = (z - this->camera.target.z) / 10.0f + this->camera.target.z;
   }
-
-  this->camera.target.z = next[2];
-  this->camera.target.y = next[1];
-  this->camera.target.x = next[0];
+  this->camera.target.z = z;
+  this->camera.target.y = y;
+  this->camera.target.x = x;
 
   float tangent = ClientSine(static_cast<int>(-this->camera.pitch)) / ClientCosine(static_cast<int>(-this->camera.pitch));
   float cotangent = ClientCosine(static_cast<int>(-this->camera.pitch)) / ClientSine(static_cast<int>(-this->camera.pitch));
-
   g_tangent = tangent * g_projectionScale / g_renderer->UiScaleY();
-  cotangent *= g_projectionScale;
-  g_cotangent = cotangent / g_renderer->UiScaleY();
+  g_cotangent = cotangent * g_projectionScale / g_renderer->UiScaleY();
 
-  const float relativeSine = ClientSine(static_cast<int>(-this->camera.pitch)) / ClientSine(45) * 0.000009f;
-  g_cameraScaleY = (g_cameraBaseDistance / this->camera.distance) * relativeSine;
+  g_cameraScaleY = 0.000009f * (ClientSine(static_cast<int>(-this->camera.pitch)) / ClientSine(45)) * (g_cameraBaseDistance / this->camera.distance);
   g_cameraScaleX = (g_cameraBaseDistance / this->camera.distance) * 0.000036f;
 }
