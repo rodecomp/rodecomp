@@ -266,7 +266,7 @@ void CUIEquipmentPropertiesWnd::OnCreate(int width, int height) {
   {
     CUITitleBar* titleBar = this->titleBar;
     // GLOBAL: gl_25321
-    const std::string right(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x0B7109397F6B1387ULL, char));
+    const std::string right(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x0B7109397F6B1387ULL));
     // GLOBAL: gl_25322
     const std::string middle(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x03772763F96D9DA5ULL, char));
     // GLOBAL: gl_25323
