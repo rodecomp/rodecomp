@@ -7939,7 +7939,7 @@ void CRagEffect::TexturedDescendingRings(const char* name, char flag) {
     this->scene.lastPrim->state.slots[i].distance = 20.0f;
     this->scene.lastPrim->state.slots[i].flag1[2] = 2;
     float height = this->placement.position.y;
-    EffectPrimitiveSlot& slot = this->scene.lastPrim->state.slots[i];
+    EffectPrimitiveSlot* slots = this->scene.lastPrim->state.slots;
     if (i == 0) {
       height -= 30.0f;
     } else if (i == 1) {
@@ -7949,7 +7949,7 @@ void CRagEffect::TexturedDescendingRings(const char* name, char flag) {
     } else {
       height -= 0.0f;
     }
-    slot.vecBPre.y = height;
+    slots[i].vecBPre.y = height;
 
     this->scene.lastPrim->state.slots[i].fullDisplayAngle = 215;
     this->scene.lastPrim->state.slots[i].height[8] = 0.0f;
