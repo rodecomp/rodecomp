@@ -200,13 +200,9 @@ bool CActRes::Load(const char* name) {
         frame.anchors.resize(static_cast<unsigned>(count));
 
         for (int index = 0; index < count; ++index) {
-          struct AnchorRecord {
-            int unused;
-            ActionAnchor anchor;
-          } anchor;
-          file.Read(&anchor, sizeof(anchor));
-          const ActionAnchor value = anchor.anchor;
-          frame.anchors[index] = value;
+          ActionAnchor records[2];
+          file.Read(&records[0].attachmentId, 16);
+          frame.anchors[index] = records[1];
         }
       }
     }
