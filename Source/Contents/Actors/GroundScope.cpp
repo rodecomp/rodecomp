@@ -126,68 +126,74 @@ int CGroundScope::SkillScopeType(int skillId) {
   }
 }
 
+namespace {
+  // INLINED
+  void SetUV(float (&uv)[8], unsigned corner, float u, float v) {
+    uv[2 * corner] = u;
+    uv[2 * corner + 1] = v;
+  }
+}
+
 // OFFSET: 0x00E50000
 // FUNCTION: fn_24292
 void CGroundScope::Render(int argument) {
-  const int cellX = this->m_cellX;
-  const int cellY = this->m_cellY;
+  int cellX = this->m_cellX;
+  int cellY = this->m_cellY;
   g_modeMgr.GetGameMode();
   CGameMode* mode = g_modeMgr.GetGameMode();
   GroundGeometry* ground = mode->scene->ground;
-  const int half = this->m_size / 2;
+  cellX -= this->m_size / 2;
+  cellY -= this->m_size / 2;
   const float center = static_cast<float>(this->m_size) * 0.5f;
-  const int left = cellX - half;
-  const int top = cellY - half;
   const float sine = ClientSin(this->m_angle);
   const float cosine = ClientCos(this->m_angle);
   const std::uint32_t color = (static_cast<unsigned>(sine * 40.0f) << 24) + 0x80FFFFFF;
 
-
   for (int row = 0; row < this->m_size; ++row) {
     for (int column = 0; column < this->m_size; ++column) {
-      const int x = left + column;
-      const int y = top + row;
+      const int x = cellX + column;
+      const int y = cellY + row;
       const float u0 = column + 0 - center;
       const float v0 = row + 0 - center;
       const float u1 = column + 1 - center;
       const float v1 = row + 1 - center;
       float uv[8];
-      uv[0] = (u0 * cosine + v0 * sine + center) / this->m_size;
-      uv[1] = (-u0 * sine + v0 * cosine + center) / this->m_size;
-      uv[2] = (u1 * cosine + v0 * sine + center) / this->m_size;
-      uv[3] = (-u1 * sine + v0 * cosine + center) / this->m_size;
-      uv[4] = (u0 * cosine + v1 * sine + center) / this->m_size;
-      uv[5] = (-u0 * sine + v1 * cosine + center) / this->m_size;
-      uv[6] = (u1 * cosine + v1 * sine + center) / this->m_size;
-      uv[7] = (-u1 * sine + v1 * cosine + center) / this->m_size;
+      SetUV(uv, 0, u0 * cosine + v0 * sine, -u0 * sine + v0 * cosine);
+      SetUV(uv, 1, u1 * cosine + v0 * sine, -u1 * sine + v0 * cosine);
+      SetUV(uv, 2, u0 * cosine + v1 * sine, -u0 * sine + v1 * cosine);
+      SetUV(uv, 3, u1 * cosine + v1 * sine, -u1 * sine + v1 * cosine);
+      SetUV(uv, 0, (uv[0] + center) / this->m_size, (uv[1] + center) / this->m_size);
+      SetUV(uv, 1, (uv[2] + center) / this->m_size, (uv[3] + center) / this->m_size);
+      SetUV(uv, 2, (uv[4] + center) / this->m_size, (uv[5] + center) / this->m_size);
+      SetUV(uv, 3, (uv[6] + center) / this->m_size, (uv[7] + center) / this->m_size);
 
-      const char* name;
-      std::uint32_t tint;
       switch (this->m_skillId) {
         case GC_POISONSMOKE:
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-            name = "effect\\mineffect\\new_poisonsmoke\\new_poisonsmoke_cast\\poi_magic_circle_1.tga";
+            CTexture* texture = g_texMgr.Load("effect\\mineffect\\new_poisonsmoke\\new_poisonsmoke_cast\\poi_magic_circle_1.tga", 0, false, true, false);
+            ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, color, *texture, uv);
           } else {
-            name = "effect\\new_poisonsmoke\\new_poisonsmoke_cast\\poi_magic_circle_1.tga";
+            CTexture* texture = g_texMgr.Load("effect\\new_poisonsmoke\\new_poisonsmoke_cast\\poi_magic_circle_1.tga", 0, false, true, false);
+            ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, color, *texture, uv);
           }
-          tint = color;
           break;
-        case WL_COMET:
-          name = "effect\\new_comet\\new_comet_cast_magicrune\\new_comet_cast_magicrune.tga";
-          tint = color;
+        case WL_COMET: {
+          CTexture* texture = g_texMgr.Load("effect\\new_comet\\new_comet_cast_magicrune\\new_comet_cast_magicrune.tga", 0, false, true, false);
+          ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, color, *texture, uv);
           break;
-        case CD_COMPETENTIA:
-          name = "effect\\competentia\\competentia_cast_bottom\\com_rune_01.tga";
-          tint = static_cast<unsigned char>(static_cast<int>(static_cast<float>(color >> 24) * 0.6f)) << 24 | 0xFFFFFF;
+        }
+        case CD_COMPETENTIA: {
+          const std::uint32_t tint = static_cast<unsigned char>(static_cast<int>(static_cast<float>(color >> 24) * 0.6f)) << 24 | 0xFFFFFF;
+          CTexture* texture = g_texMgr.Load("effect\\competentia\\competentia_cast_bottom\\com_rune_01.tga", 0, false, true, false);
+          ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, tint, *texture, uv);
           break;
-        default:
-          name = "effect\\magic_target.tga";
-          tint = color;
+        }
+        default: {
+          CTexture* texture = g_texMgr.Load("effect\\magic_target.tga", 0, false, true, false);
+          ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, color, *texture, uv);
           break;
+        }
       }
-
-      CTexture* texture = g_texMgr.Load(name, 0, false, true, false);
-      ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, tint, *texture, uv);
     }
   }
 
