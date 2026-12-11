@@ -4313,15 +4313,17 @@ void CGrannyPc::RenderModel(
     int vertexCount = 0;
     for (int triangle = 0; triangle < triangleCount; ++triangle) {
       for (int corner = 3; corner != 0; --corner) {
-        const GrannyPNT332Vertex& vertex = source[meshIndices[vertexCount]];
-        RenderVertex& output = command->vertices[vertexCount];
-        ++vertexCount;
-        position = vector3d{vertex.position[0], vertex.position[1], vertex.position[2]};
+        const int vertexIndex = meshIndices[vertexCount];
+        RenderVertex& output = command->vertices[vertexCount++];
+        const GrannyPNT332Vertex& vertex = source[vertexIndex];
+        position.x = vertex.position[0];
+        position.y = vertex.position[1];
+        position.z = vertex.position[2];
         if (attached == true && mesh > 0) {
           const vector3d point = position;
-          position.x = point.y * transform.values[3] + point.x * transform.values[0] + point.z * transform.values[6] + transform.values[9];
-          position.y = transform.values[4] * point.y + transform.values[1] * point.x + transform.values[7] * point.z + transform.values[10];
-          position.z = transform.values[5] * point.y + transform.values[2] * point.x + transform.values[8] * point.z + transform.values[11];
+          position.x = point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9];
+          position.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
+          position.z = point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11];
         }
 
         g_renderer->Project(&position.x, world.values, output);
