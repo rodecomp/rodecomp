@@ -453,14 +453,10 @@ void CGameMode::DrawMiniMapMarker(
     }
     if (drawY - size < 16.0) {
       drawY = size + 16.0;
-      if (direction == 0) {
-        direction = 3;
-      }
+      direction = direction == 0 ? 3 : direction;
     } else if (drawY + size > 144.0) {
       drawY = 144.0 - size;
-      if (direction == 0) {
-        direction = 4;
-      }
+      direction = direction == 0 ? 4 : direction;
     }
     if (kind != MINIMAP_MARKER_BOSS && direction != 0) {
       const std::string arrow = FormatOwnedString("유저인터페이스\\basic_interface\\quest_arrow%d.bmp", direction);
@@ -519,6 +515,7 @@ void CGameMode::DrawMiniMapMarker(
     vertical.bottom = static_cast<int>(arm + drawY);
     CTexture* white = g_texMgr.Default();
     this->DrawTexture(horizontal, 0, 0.0999f, color, white, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
+    white = g_texMgr.Default();
     this->DrawTexture(vertical, 0, 0.0999f, color, white, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
   } else if (kind == MINIMAP_MARKER_PLAYER) {
     const int angle = static_cast<int>(g_angleDivisor - this->scene->player->render.angle);
