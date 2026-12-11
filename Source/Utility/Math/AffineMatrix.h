@@ -56,7 +56,7 @@ struct RotationQuaternion {
   /* 000C */ float z;
 };
 
-void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQuaternion& first, const RotationQuaternion& second);
+RotationQuaternion SlerpQuaternion(double amount, const RotationQuaternion& first, const RotationQuaternion& second);
 void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation);
 void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion);
 

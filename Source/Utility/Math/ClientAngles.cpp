@@ -285,7 +285,7 @@ void matrix::MakeTransform(const float* rotaxis, float rotangle) {
 
 // OFFSET: 0x005544C0
 // FUNCTION: fn_46340
-void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQuaternion& first, const RotationQuaternion& second) {
+RotationQuaternion SlerpQuaternion(double amount, const RotationQuaternion& first, const RotationQuaternion& second) {
   double dot = second.w * first.w + second.x * first.x + second.y * first.y + second.z * first.z;
   RotationQuaternion end;
   if (0.0 > dot) {
@@ -298,31 +298,28 @@ void SlerpQuaternion(RotationQuaternion& result, double amount, const RotationQu
     end = second;
   }
 
-  const double inverseAmount = 1.0 - amount;
   double firstWeight;
   double secondWeight;
   if (1.0 - dot > 0.00001f) {
     const double angle = std::acos(dot);
     const double sine = ClientSin(static_cast<float>(angle));
-    const float firstSine = ClientSin(static_cast<float>(inverseAmount * angle));
+    const float firstSine = ClientSin(static_cast<float>((1.0 - amount) * angle));
     const float secondSine = ClientSin(static_cast<float>(amount * angle));
     firstWeight = firstSine / sine;
     secondWeight = secondSine / sine;
   } else {
-    firstWeight = inverseAmount;
+    firstWeight = 1.0 - amount;
     secondWeight = amount;
   }
 
   const float secondScale = static_cast<float>(secondWeight);
   const float firstScale = static_cast<float>(firstWeight);
-  float start[4];
-  float finish[4];
-  std::memcpy(start, &first, sizeof(start));
-  std::memcpy(finish, &end, sizeof(finish));
-  for (int component = 0; component < 4; ++component) {
-    start[component] = firstScale * start[component] + secondScale * finish[component];
-  }
-  std::memcpy(&result, start, sizeof(result));
+  RotationQuaternion result;
+  result.w = firstScale * first.w + secondScale * end.w;
+  result.x = firstScale * first.x + secondScale * end.x;
+  result.y = firstScale * first.y + secondScale * end.y;
+  result.z = firstScale * first.z + secondScale * end.z;
+  return result;
 }
 
 // OFFSET: 0x005546F0
