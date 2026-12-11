@@ -74,54 +74,50 @@ const char* monsterSpeechReplacements[26] = {
 // OFFSET: 0x00E12870
 // FUNCTION: fn_23818
 void CSession::FormatMonsterSpeech(char* text, char* output, std::uint32_t aid, int feminine) {
-  char* source = *text == '\t' ? text + 1 : text;
-  std::sprintf(output, source);
-
-  char* cursor = output;
+  if (text[0] == '\t') {
+    text = text + 1;
+  }
+  std::sprintf(output, text);
+  BOOL found = TRUE;
+  char* start = output;
   int offset = 0;
   int length = 0;
-  while (feminine && monsterSpeechReplacementCount != 0) {
-    int index = 0;
-    char* found;
-    do {
-      found = std::strstr(cursor, monsterSpeechReplacements[index]);
-      if (found) {
+  while (found && feminine) {
+    found = FALSE;
+    for (int index = 0; index < monsterSpeechReplacementCount; ++index) {
+      output = std::strstr(output, monsterSpeechReplacements[index]);
+      if (output) {
+        found = TRUE;
+        length = static_cast<int>(std::strlen(monsterSpeechReplacements[index + monsterSpeechReplacementCount]));
+        std::strcpy(output, monsterSpeechReplacements[index + monsterSpeechReplacementCount]);
+        offset = static_cast<int>(output - start);
+        text = text + length + offset;
+        std::strcat(output, text);
+        text = text - length - offset;
+        output = output + length;
         break;
       }
-      ++index;
-      cursor = output + (offset + length);
-    } while (index < monsterSpeechReplacementCount);
-    if (!found) {
-      break;
+      if (!output) {
+        output = start + offset + length;
+      }
     }
-
-    cursor = found;
-    const char* replacement = monsterSpeechReplacements[monsterSpeechReplacementCount + index];
-    length = static_cast<int>(std::strlen(replacement));
-    std::strcpy(cursor, replacement);
-    offset = static_cast<int>(cursor - output);
-    source += offset + length;
-    std::strcat(cursor, source);
-    source -= offset + length;
-    cursor += length;
   }
+  output = start;
 
   const std::string name = g_modeMgr.GetGameMode()->ActorName(aid);
-  const char* speaker;
   if (name.size() > 0) {
-    speaker = name.c_str();
+    std::sprintf(text, "%s : ", name.c_str());
   } else if (aid == g_session.petGid) {
-    speaker = g_session.petName;
+    std::sprintf(text, "%s : ", g_session.petName);
   } else {
-    *output = '\0';
+    std::strcpy(output, "");
     return;
   }
 
-  std::sprintf(source, "%s : ", speaker);
-  std::strcat(source, output);
-  std::strcpy(output, source);
-  const std::size_t end = std::strlen(output) - 1;
-  if (output[end] == '\t') {
-    output[end] = '\0';
+  std::strcat(text, output);
+  std::strcpy(output, text);
+  length = static_cast<int>(std::strlen(output));
+  if (output[length - 1] == '\t') {
+    output[length - 1] = '\0';
   }
 }
