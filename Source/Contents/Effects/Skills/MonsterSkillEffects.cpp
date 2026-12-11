@@ -4215,16 +4215,14 @@ void CSevereRainStorm::SpawnGalaxyStar() {
   if (particle) {
     particle->Load(std::string("SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy_bottom\\ske_twinkling_galaxy_bottom.str"));
     particle->position = position;
-    CEZ2STRParticle* emitter = particle;
-    this->emitters.push_back(std::move(emitter));
+    this->emitters.push_back(std::move(particle));
   }
 
   particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (particle) {
     particle->Load(std::string("SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy\\ske_twinkling_galaxy03.str"));
     particle->position = position;
-    CEZ2STRParticle* emitter = particle;
-    this->emitters.push_back(std::move(emitter));
+    this->emitters.push_back(std::move(particle));
   }
 
   this->AddEvent(EFFECT_EVENT_SOUND, "effect\\SKY_EMPEROR\\ske_star_cannon.wav", this->frame + 1, 0);
