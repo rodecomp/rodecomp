@@ -1645,24 +1645,16 @@ void CNpc::SetState(int state, int) {
       this->placement.position.y -= static_cast<float>(this->ySize * 5);
       break;
     case JT_WARPNPC: {
-      int height = this->ySize;
-      if (height <= 10) {
+      if (this->ySize <= 10) {
         this->ySize = 10;
-        height = 10;
       }
-      int width = this->xSize;
-      if (width <= 10) {
+      if (this->xSize <= 10) {
         this->xSize = 10;
-        width = 10;
       }
-      const float x = this->placement.position.x;
-      const float z = this->placement.position.z;
-      const float halfWidth = static_cast<float>(width / 2);
-      const float halfHeight = static_cast<float>(height / 2);
-      this->boundsLeft = x - halfWidth;
-      this->boundsRight = halfWidth + x;
-      this->boundsTop = z - halfHeight;
-      this->boundsBottom = halfHeight + z;
+      this->boundsLeft = this->placement.position.x - static_cast<float>(this->xSize / 2);
+      this->boundsTop = this->placement.position.z - static_cast<float>(this->ySize / 2);
+      this->boundsRight = this->placement.position.x + static_cast<float>(this->xSize / 2);
+      this->boundsBottom = this->placement.position.z + static_cast<float>(this->ySize / 2);
       if (this->appearanceInitialized == 0 && this->render.enabled) {
         this->appearanceInitialized = 1;
         this->LaunchEffect(EF_WARPZONE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
