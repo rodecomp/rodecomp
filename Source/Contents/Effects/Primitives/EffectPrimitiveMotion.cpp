@@ -133,7 +133,8 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->state.changeAccel3d = {0.0001f, 0.0001f, 0.0001f};
   }
 
-  this->state.speed3d += this->state.deltaPosAccel;
+  const vector3d& accel3d = this->state.deltaPosAccel;
+  this->state.speed3d += accel3d;
   this->state.widthSpeed += this->state.widthAccel;
   this->state.heightSpeed += this->state.heightAccel;
   this->state.longSpeed += this->state.longAccel;
