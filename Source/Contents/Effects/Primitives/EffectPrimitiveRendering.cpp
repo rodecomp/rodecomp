@@ -5596,29 +5596,30 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       continue;
     }
 
-    const float rx = scale * slot.distance;
-
     if (slot.flag1[4] == 1) {
       red = 255;
       green = 20;
       blue = 20;
     }
 
+    const float rx = scale * slot.distance;
+    const float length = 4.0f;
+
     const float firstAngle = slot.height[3];
     const int angle0 = static_cast<int>(firstAngle);
-    const float firstX = g_cosTable[angle0] * g_effectIconRadius;
+    const float firstX = g_cosTable[angle0] * length;
     slot.vecBPre.x = firstX;
-    const float firstZ = g_sinTable[angle0] * g_effectIconRadius;
+    const float firstZ = g_sinTable[angle0] * length;
     slot.vecBPre.z = firstZ;
     const int angle1 = static_cast<int>(slot.height[7]);
-    slot.vecBNow.x = g_cosTable[angle1] * g_effectIconRadius;
-    slot.vecBNow.z = g_sinTable[angle1] * g_effectIconRadius;
+    slot.vecBNow.x = g_cosTable[angle1] * length;
+    slot.vecBNow.z = g_sinTable[angle1] * length;
     const int angle2 = static_cast<int>(slot.height[11]);
-    slot.vecTPre.x = g_cosTable[angle2] * g_effectIconRadius;
-    slot.vecTPre.z = g_sinTable[angle2] * g_effectIconRadius;
+    slot.vecTPre.x = g_cosTable[angle2] * length;
+    slot.vecTPre.z = g_sinTable[angle2] * length;
     const int angle3 = static_cast<int>(slot.height[15]);
-    slot.vecTNow.x = g_cosTable[angle3] * g_effectIconRadius;
-    slot.vecTNow.z = g_sinTable[angle3] * g_effectIconRadius;
+    slot.vecTNow.x = g_cosTable[angle3] * length;
+    slot.vecTNow.z = g_sinTable[angle3] * length;
 
     vec1.Set(rx * g_cosTable[45], 0.0f, rx * g_sinTable[45]);
     vec2.Set(rx * g_cosTable[135], 0.0f, rx * g_sinTable[135]);
@@ -5906,7 +5907,7 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
     float left;
     left = 0;
     if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0) {
-      if (g_projectionDepthOffset <= this->state.slots[ec].height[4]) {
+      if (10.0f <= this->state.slots[ec].height[4]) {
         r = 50;
         g = 50;
         b = 250;
@@ -8307,11 +8308,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
   unsigned char red;
   unsigned char green;
   unsigned char blue;
-  float rdist = 0.0f;
-  const float innerRadius = g_projectionDepthNumerator;
-  const float middleRadius = g_effectIconMidRadius;
-  const float outerRadius = g_effectIconOuterRadius;
-  const float length = g_effectIconRadius;
+  float rdist;
 
   for (int ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1) {
@@ -8321,58 +8318,60 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
     for (int i = 0; i < 3; ++i) {
       if (this->state.slots[ec].flag1[4] == 0) {
         if (i == 0) {
-          rdist = innerRadius;
           red = 100;
           green = 100;
           blue = 255;
+          rdist = 1.0f;
         } else if (i == 1) {
-          rdist = middleRadius;
           red = 0;
           green = 0;
           blue = 120;
+          rdist = 1.2f;
         } else if (i == 2) {
-          rdist = outerRadius;
           red = 0;
           green = 0;
           blue = 120;
+          rdist = 2.0f;
         }
       } else if (this->state.slots[ec].flag1[4] == 1) {
         if (i == 0) {
-          rdist = innerRadius;
           red = 90;
           green = 90;
           blue = 80;
+          rdist = 1.0f;
         } else if (i == 1) {
-          rdist = middleRadius;
           red = 60;
           green = 60;
           blue = 50;
+          rdist = 1.2f;
         } else if (i == 2) {
-          rdist = outerRadius;
           red = 30;
           green = 30;
           blue = 20;
+          rdist = 2.0f;
         }
       } else {
         if (i == 0) {
-          rdist = innerRadius;
           red = 255;
           green = 100;
           blue = 100;
+          rdist = 1.0f;
         } else if (i == 1) {
-          rdist = middleRadius;
           red = 120;
           green = 0;
           blue = 0;
+          rdist = 1.2f;
         } else if (i == 2) {
-          rdist = outerRadius;
           red = 120;
           green = 0;
           blue = 0;
+          rdist = 2.0f;
         }
       }
 
       const float rx = this->state.slots[ec].distance * rdist;
+
+      const float length = 4.0f;
 
       const float angle = this->state.slots[ec].height[3];
       const float bx = g_cosTable[static_cast<int>(angle)] * length;
@@ -8390,7 +8389,9 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
       vec4.Set(g_cosTable[315] * rx, 0.0f, g_sinTable[315] * rx);
 
-      this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+      const short rot0 = this->state.slots[0].alphaT;
+      const short rot1 = this->state.slots[1].alphaT;
+      this->Tei_TowardScreen(vec1, vec2, vec3, vec4, rot0, rot1);
 
       const vector3d vec5{vec1.x, vec1.y, vec1.z};
       const vector3d vec6{vec2.x, vec2.y, vec2.z};
@@ -8399,8 +8400,8 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       int dif;
       int count;
 
-      dif = static_cast<int>(angle - this->state.slots[0].alphaT);
-      if ((this->state.slots[ec].height[2] != 0.0f && this->state.slots[ec].height[2] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[2] == 0.0f || this->state.slots[ec].height[2] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
+      dif = static_cast<int>(angle - rot0);
+      if ((this->state.slots[ec].height[2] != 0.0f && this->state.slots[ec].height[2] != 2.0f && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[2] == 0.0f || this->state.slots[ec].height[2] == 2.0f) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
         vec1 = {vec5.x + bx, vec5.y + this->state.slots[ec].vecBPre.y, vec5.z + this->state.slots[ec].vecBPre.z};
         vec2 = {vec6.x + bx, vec6.y + this->state.slots[ec].vecBPre.y, vec6.z + this->state.slots[ec].vecBPre.z};
         vec3 = {vec7.x + bx, vec7.y + this->state.slots[ec].vecBPre.y, vec7.z + this->state.slots[ec].vecBPre.z};
@@ -8425,7 +8426,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       );
 
       dif = static_cast<int>(this->state.slots[ec].height[7] - this->state.slots[0].alphaT);
-      if ((this->state.slots[ec].height[6] != 0.0f && this->state.slots[ec].height[6] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[6] == 0.0f || this->state.slots[ec].height[6] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
+      if ((this->state.slots[ec].height[6] != 0.0f && this->state.slots[ec].height[6] != 2.0f && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[6] == 0.0f || this->state.slots[ec].height[6] == 2.0f) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
         vec1 = {vec5.x + this->state.slots[ec].vecBNow.x, vec5.y + this->state.slots[ec].vecBNow.y, vec5.z + this->state.slots[ec].vecBNow.z};
         vec2 = {vec6.x + this->state.slots[ec].vecBNow.x, vec6.y + this->state.slots[ec].vecBNow.y, vec6.z + this->state.slots[ec].vecBNow.z};
         vec3 = {vec7.x + this->state.slots[ec].vecBNow.x, vec7.y + this->state.slots[ec].vecBNow.y, vec7.z + this->state.slots[ec].vecBNow.z};
@@ -8450,7 +8451,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       );
 
       dif = static_cast<int>(this->state.slots[ec].height[11] - this->state.slots[0].alphaT);
-      if ((this->state.slots[ec].height[10] != 0.0f && this->state.slots[ec].height[10] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[10] == 0.0f || this->state.slots[ec].height[10] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
+      if ((this->state.slots[ec].height[10] != 0.0f && this->state.slots[ec].height[10] != 2.0f && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[10] == 0.0f || this->state.slots[ec].height[10] == 2.0f) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
         vec1 = {vec5.x + this->state.slots[ec].vecTPre.x, vec5.y + this->state.slots[ec].vecTPre.y, vec5.z + this->state.slots[ec].vecTPre.z};
         vec2 = {vec6.x + this->state.slots[ec].vecTPre.x, vec6.y + this->state.slots[ec].vecTPre.y, vec6.z + this->state.slots[ec].vecTPre.z};
         vec3 = {vec7.x + this->state.slots[ec].vecTPre.x, vec7.y + this->state.slots[ec].vecTPre.y, vec7.z + this->state.slots[ec].vecTPre.z};
@@ -8475,7 +8476,7 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       );
 
       dif = static_cast<int>(this->state.slots[ec].height[15] - this->state.slots[0].alphaT);
-      if ((this->state.slots[ec].height[14] != 0.0f && this->state.slots[ec].height[14] != g_effectIconOuterRadius && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[14] == 0.0f || this->state.slots[ec].height[14] == g_effectIconOuterRadius) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
+      if ((this->state.slots[ec].height[14] != 0.0f && this->state.slots[ec].height[14] != 2.0f && !((dif < 70 && dif > -80) || dif < -270 || dif > 270)) || ((this->state.slots[ec].height[14] == 0.0f || this->state.slots[ec].height[14] == 2.0f) && ((dif < 70 && dif > -80) || dif < -270 || dif > 270))) {
         vec1 = {vec5.x + this->state.slots[ec].vecTNow.x, vec5.y + this->state.slots[ec].vecTNow.y, vec5.z + this->state.slots[ec].vecTNow.z};
         vec2 = {vec6.x + this->state.slots[ec].vecTNow.x, vec6.y + this->state.slots[ec].vecTNow.y, vec6.z + this->state.slots[ec].vecTNow.z};
         vec3 = {vec7.x + this->state.slots[ec].vecTNow.x, vec7.y + this->state.slots[ec].vecTNow.y, vec7.z + this->state.slots[ec].vecTNow.z};
