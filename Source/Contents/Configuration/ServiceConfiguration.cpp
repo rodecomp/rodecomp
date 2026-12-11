@@ -497,9 +497,9 @@ void InitializeServiceConfiguration() {
 // FUNCTION: fn_17818
 void ReadClientInfo(XmlNode* clientInfo) {
   XmlNode* serviceType =
-      clientInfo->FindChild(OBFUSCATE_BYTES_TEXT("servicetype", 0x5B8F49AF09390D1BULL));
+      clientInfo->FindChild(OBFUSCATE_SOURCE_TEXT("servicetype", 0x5B8F49AF09390D1BULL));
   if (serviceType) {
-    if (serviceType->Text() == std::string(OBFUSCATE_BYTES_TEXT("korea", 0x3F557BE333F95F6DULL))) {
+    if (serviceType->Text() == std::string(OBFUSCATE_SOURCE_TEXT("korea", 0x3F557BE333F95F6DULL))) {
       g_serviceType = ServiceKorea;
     } else if (serviceType->Text() == std::string(OBFUSCATE_BYTES_TEXT("america", 0x474DC581D5E98357ULL))) {
       g_serviceType = ServiceAmerica;
@@ -512,7 +512,7 @@ void ReadClientInfo(XmlNode* clientInfo) {
     } else if (serviceType->Text() == std::string(OBFUSCATE_BYTES_TEXT("thai", 0x6DED3DD1CF75AD9BULL))) {
       g_serviceType = ServiceThai;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_BYTES_TEXT("indonesia", 0x91E147EBBD47C39FULL))) {
+               std::string(OBFUSCATE_DECRYPT(0x91E147EBBD47C39FULL, OBFUSCATE_SOURCE_ARRAY_CHAR("indonesia", 0x91E147EBBD47C39FULL)))) {
       g_serviceType = ServiceIndonesia;
     } else if (serviceType->Text() ==
                std::string(OBFUSCATE_BYTES_TEXT("philippine", 0xD1538513DF975701ULL))) {
@@ -548,7 +548,7 @@ void ReadClientInfo(XmlNode* clientInfo) {
       g_serviceType = ServiceEu;
     } else {
       ShowErrorDialog(
-                      OBFUSCATE_TEXT("ServiceType Error !!", 0x8F1B5BFD5F6175B5ULL),
+                      OBFUSCATE_SOURCE_TEXT("ServiceType Error !!", 0x8F1B5BFD5F6175B5ULL),
                       0);
     }
   } else if (!g_clientInfoLoaded) {
