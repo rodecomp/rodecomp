@@ -748,10 +748,11 @@ RenderPrimitive* UIWindow::DrawPrimitive() {
   primitive->quad[0].y = static_cast<float>(this->geometry.y);
   primitive->quad[0].u = g_textureOffsetX / static_cast<float>(textureWidth);
   primitive->quad[0].v = g_textureOffsetY / static_cast<float>(textureHeight);
-  primitive->quad[1].x = static_cast<float>(this->geometry.x + this->geometry.width);
-  primitive->quad[1].y = static_cast<float>(this->geometry.y);
-  primitive->quad[1].u = (static_cast<float>(this->geometry.width) + g_textureOffsetX) / static_cast<float>(textureWidth);
-  primitive->quad[1].v = g_textureOffsetY / static_cast<float>(textureHeight);
+  RenderVertex& topRight = primitive->quad[1];
+  topRight.x = static_cast<float>(this->geometry.x + this->geometry.width);
+  topRight.y = static_cast<float>(this->geometry.y);
+  topRight.u = (static_cast<float>(this->geometry.width) + g_textureOffsetX) / static_cast<float>(textureWidth);
+  topRight.v = g_textureOffsetY / static_cast<float>(textureHeight);
   primitive->quad[2].x = static_cast<float>(this->geometry.x);
   primitive->quad[2].y = static_cast<float>(this->geometry.y + this->geometry.height);
   primitive->quad[2].u = g_textureOffsetX / static_cast<float>(textureWidth);
