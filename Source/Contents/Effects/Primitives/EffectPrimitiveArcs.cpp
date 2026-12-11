@@ -715,42 +715,65 @@ void CEffectPrim::RenderFanWedge(matrix& wtm) {
       continue;
     }
 
-    const int angle = this->state.slots[ec].riseAngle;
-    const float dist = this->state.slots[ec].distance;
-    int leftAngle = angle - 7;
-    if (leftAngle < 0) {
-      leftAngle += 360;
+    int angle = this->state.slots[ec].riseAngle - 7;
+    if (angle < 0) {
+      angle += 360;
     }
-    int rightAngle = angle + 7;
-    if (rightAngle >= 360) {
-      rightAngle -= 360;
+    float cs = g_cosTable[angle];
+    float sn = g_sinTable[angle];
+    left.x = cs * this->state.slots[ec].distance;
+    left.z = sn * this->state.slots[ec].distance;
+    float dist = left.x;
+    cs = g_cosTable[this->state.slots[ec].rotStart];
+    sn = g_sinTable[this->state.slots[ec].rotStart];
+    left.x = cs * dist;
+    left.y = sn * dist;
+    left.y += this->state.slots[ec].height[0];
+
+    angle = this->state.slots[ec].riseAngle + 7;
+    if (angle >= 360) {
+      angle -= 360;
     }
-    int backAngle = angle - 270;
-    if (backAngle < 0) {
-      backAngle += 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    right.x = cs * this->state.slots[ec].distance;
+    right.z = sn * this->state.slots[ec].distance;
+    dist = right.x;
+    cs = g_cosTable[this->state.slots[ec].rotStart];
+    sn = g_sinTable[this->state.slots[ec].rotStart];
+    right.x = cs * dist;
+    right.y = sn * dist;
+    right.y += this->state.slots[ec].height[0];
+
+    angle = this->state.slots[ec].riseAngle - 270;
+    if (angle < 0) {
+      angle += 360;
     }
-    const float leftSpread = dist * g_cosTable[leftAngle];
-    left.z = dist * g_sinTable[leftAngle];
-    const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
-    const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
-    left.y = leftSpread * rotSin + this->state.slots[ec].height[0];
-    left.x = leftSpread * rotCos;
-    const float rightSpread = dist * g_cosTable[rightAngle];
-    right.z = dist * g_sinTable[rightAngle];
-    right.x = rightSpread * rotCos;
-    right.y = rightSpread * rotSin + this->state.slots[ec].height[0];
-    const float backSpread = 7.0f * g_cosTable[backAngle];
-    back.z = 7.0f * g_sinTable[backAngle];
-    back.x = backSpread * rotCos;
-    back.y = backSpread * rotSin + this->state.slots[ec].height[0];
-    int tipAngle = angle - 90;
-    if (tipAngle < 0) {
-      tipAngle += 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    back.x = cs * 7.0f;
+    back.z = sn * 7.0f;
+    dist = back.x;
+    cs = g_cosTable[this->state.slots[ec].rotStart];
+    sn = g_sinTable[this->state.slots[ec].rotStart];
+    back.x = cs * dist;
+    back.y = sn * dist;
+    back.y += this->state.slots[ec].height[0];
+
+    angle = this->state.slots[ec].riseAngle - 90;
+    if (angle < 0) {
+      angle += 360;
     }
-    const float tipSpread = 7.0f * g_cosTable[tipAngle];
-    tip.z = 7.0f * g_sinTable[tipAngle];
-    tip.x = tipSpread * rotCos;
-    tip.y = tipSpread * rotSin + this->state.slots[ec].height[0];
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    tip.x = cs * 7.0f;
+    tip.z = sn * 7.0f;
+    dist = tip.x;
+    cs = g_cosTable[this->state.slots[ec].rotStart];
+    sn = g_sinTable[this->state.slots[ec].rotStart];
+    tip.x = cs * dist;
+    tip.y = sn * dist;
+    tip.y += this->state.slots[ec].height[0];
 
     this->RenderTeiRect(
       &rpCnt, this->state.slots[ec].alphaB, tip, left, right, back, wtm, 0, static_cast<unsigned char>(this->state.slots[ec].height[1]), 0, 105,
@@ -773,33 +796,42 @@ void CEffectPrim::RenderFanSlice(matrix& wtm) {
       continue;
     }
 
-    const int angle = this->state.slots[ec].riseAngle;
-    const float dist = this->state.slots[ec].distance;
-    const float base = this->state.slots[ec].height[0];
-    int leftAngle = angle - 5;
-    if (leftAngle < 0) {
-      leftAngle += 360;
+    int angle = this->state.slots[ec].riseAngle - 5;
+    if (angle < 0) {
+      angle += 360;
     }
-    int rightAngle = angle + 5;
-    if (rightAngle >= 360) {
-      rightAngle -= 360;
+    float cs = g_cosTable[angle];
+    float sn = g_sinTable[angle];
+    left.x = cs * this->state.slots[ec].distance;
+    left.z = sn * this->state.slots[ec].distance;
+    float dist = left.x;
+    cs = g_cosTable[this->state.slots[ec].rotStart];
+    sn = g_sinTable[this->state.slots[ec].rotStart];
+    left.x = cs * dist;
+    left.y = sn * dist;
+    left.y += this->state.slots[ec].height[0];
+
+    angle = this->state.slots[ec].riseAngle + 5;
+    if (angle >= 360) {
+      angle -= 360;
     }
-    const float leftSpread = dist * g_cosTable[leftAngle];
-    left.z = dist * g_sinTable[leftAngle];
-    const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
-    const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
-    left.y = leftSpread * rotSin + base;
-    left.x = leftSpread * rotCos;
-    const float rightSpread = dist * g_cosTable[rightAngle];
-    right.z = dist * g_sinTable[rightAngle];
-    right.y = rightSpread * rotSin + base;
-    right.x = rightSpread * rotCos;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    right.x = cs * this->state.slots[ec].distance;
+    right.z = sn * this->state.slots[ec].distance;
+    dist = right.x;
+    cs = g_cosTable[this->state.slots[ec].rotStart];
+    sn = g_sinTable[this->state.slots[ec].rotStart];
+    right.x = cs * dist;
+    right.y = sn * dist;
+    right.y += this->state.slots[ec].height[0];
+
     center.x = 0.0f;
-    center.y = base;
     center.z = 0.0f;
+    center.y = this->state.slots[ec].height[0];
     center2.x = 0.0f;
-    center2.y = base;
     center2.z = 0.0f;
+    center2.y = this->state.slots[ec].height[0];
 
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, left, right, center, center2, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
   }
