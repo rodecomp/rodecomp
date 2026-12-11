@@ -674,6 +674,7 @@
   "Source/Contents/Map/TownInfoMgr.cpp": 4,
   "Source/Contents/Messenger/ClientMessenger.cpp": 4,
   "Source/Contents/Messenger/EquipmentProperties.cpp": 4,
+  "Source/Contents/Messenger/EquipmentPropertyStore.cpp": 4,
   "Source/Contents/Messenger/MessengerMember.cpp": 4,
   "Source/Contents/Messenger/WhisperBlockMgr.cpp": 4,
   "Source/Contents/Models/ModelActor.cpp": 3,
