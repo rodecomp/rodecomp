@@ -75,6 +75,13 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
 }
 
 // INLINED
+static RagEffectFaceVertex ProjectFaceVertex(const float* view, const vector3d& position) {
+  RagEffectFaceVertex vertex;
+  g_renderer->Project(&position.x, view, reinterpret_cast<RenderVertex&>(vertex));
+  return vertex;
+}
+
+// INLINED
 inline vector3d operator+(const vector3d& a, const vector3d& b) {
   return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
 }
@@ -10299,8 +10306,7 @@ void CRagEffect::SpawnActorHallucination() {
 // FUNCTION: fn_20085
 void CRagEffect::NapalmFragments() {
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-  RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
-  g_renderer->Project(&this->state.parent->placement.position.x, view, vertex);
+  const RagEffectFaceVertex vertex = ProjectFaceVertex(view, this->state.parent->placement.position);
   this->state.tlvertX = vertex.x;
   this->state.tlvertY = vertex.y;
 
