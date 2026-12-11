@@ -408,7 +408,8 @@ bool CGameActor::ProcessState() {
   if (moved != 0) {
   applyHeight:
     this->placement.position.y = world->terrain->Height(this->placement.position.x, this->placement.position.z);
-    this->placement.position += this->positionDelta;
+    const vector3d& delta = this->positionDelta;
+    this->placement.position += delta;
   }
   return true;
 }
