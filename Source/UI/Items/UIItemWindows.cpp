@@ -10097,14 +10097,13 @@ void UIItemWnd::Paint() {
       continue;
     }
 
-    const int column = visible % this->columns * 32;
-    const int top = visible / this->columns * 32;
-    const int x = column + 44;
-    this->DrawItemAndQuantity(x, top + 21, *it, 0, 0);
+    const int itemX = visible % this->columns * 32 + 40;
+    const int itemY = visible / this->columns * 32 + 17;
+    this->DrawItemAndQuantity(itemX + 4, itemY + 4, *it, 0, 0);
 
     if (0 < it->grade) {
       this->DrawBitmap(
-        x, top + 33,
+        itemX + 4, itemY + 16,
         static_cast<CBitmapRes*>(
           ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
@@ -10116,14 +10115,14 @@ void UIItemWnd::Paint() {
       CTexture* background = g_texMgr.Load("유저인터페이스\\swap_equipment\\bg_change.bmp", 0, false, true, false);
       if (background) {
         this->geometry.surface->DrawScaledSurface(
-          x, top + 21, 24, 24, background, background->Width(), background->Height(), 1.0f, 1.0f, 0x22FFFFFF, false, 0, 0, 0, 0
+          itemX + 4, itemY + 4, 24, 24, background, background->Width(), background->Height(), 1.0f, 1.0f, 0x22FFFFFF, false, 0, 0, 0, 0
         );
       }
 
       CTexture* icon = g_texMgr.Load("유저인터페이스\\swap_equipment\\ico_change.bmp", 0, false, true, false);
       if (icon) {
         this->geometry.surface->DrawScaledSurface(
-          x, top + 21, icon->Width(), icon->Height(), icon, icon->Width(), icon->Height(), 1.0f, 1.0f, 0xFFFFFFFF, false, 0, 0, 0, 0
+          itemX + 4, itemY + 4, icon->Width(), icon->Height(), icon, icon->Width(), icon->Height(), 1.0f, 1.0f, 0xFFFFFFFF, false, 0, 0, 0, 0
         );
       }
     }
