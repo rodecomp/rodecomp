@@ -1389,7 +1389,8 @@ std::vector<unsigned char> CSession::BuildShopReplayRecords() {
   std::vector<unsigned char> records;
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_BEGIN, nullptr, 0));
   for (auto it = this->m_nameToId.begin(); it != this->m_nameToId.end(); ++it) {
-    ReplayShopNameRecord value = {0};
+    ReplayShopNameRecord value = {};
+    value.reserved = 0;
     value.shopId = it->second;
     const std::size_t length = (std::min)(it->first.size(), sizeof(value.name));
     std::memcpy(value.name, it->first.c_str(), length);
