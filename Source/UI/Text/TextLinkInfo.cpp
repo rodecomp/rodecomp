@@ -37,7 +37,7 @@ void UIWindow::ExtractTextLinks(const std::string& source, const std::string& be
 
     if (close != -1) {
       std::string display = tail.substr(0, close);
-      const int info = static_cast<int>(display.find(g_infoTagBegin.data(), 0, g_infoTagBegin.size()));
+      const int info = static_cast<int>(display.find(std::string_view(g_infoTagBegin)));
       std::string metadata = "";
 
       if (info != -1) {
