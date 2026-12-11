@@ -2388,10 +2388,10 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
     return;
   }
 
-  const int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator) % 360;
-  const int alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
-  particle->alpha = alpha;
+  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
+  angle %= 360;
   particle->angle = static_cast<float>(angle);
+  particle->alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
 
   matrix rotation;
   rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
@@ -2424,8 +2424,9 @@ void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
   }
 
   particle->scale -= particle->scale / static_cast<float>(alpha);
+  const float fall = particle->speedParameter * g_projectionDepthNumerator;
   particle->offsetX += 0.0f;
-  particle->offsetY -= particle->speedParameter * g_projectionDepthNumerator;
+  particle->offsetY -= fall;
   particle->offsetZ += 0.0f;
 
   particle->position.z = particle->offsetZ + this->position[2];
@@ -2478,15 +2479,17 @@ void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
   matrix yaw;
   yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
 
-  const float offsetX = particle->offsetX;
   const float offsetY = particle->offsetY;
+  const float offsetX = particle->offsetX;
   const float offsetZ = particle->offsetZ;
-  particle->position.x = yaw.values[0] * offsetX + yaw.values[3] * offsetY +
-                         yaw.values[6] * offsetZ + yaw.values[9] + this->position[0];
-  particle->position.y = yaw.values[1] * offsetX + yaw.values[4] * offsetY +
-                         yaw.values[7] * offsetZ + yaw.values[10] + this->position[1];
-  particle->position.z = yaw.values[2] * offsetX + yaw.values[5] * offsetY +
-                         yaw.values[8] * offsetZ + yaw.values[11] + this->position[2];
+  vector3d position;
+  position.x = yaw.values[0] * offsetX + yaw.values[3] * offsetY +
+               yaw.values[6] * offsetZ + yaw.values[9] + this->position[0];
+  position.y = yaw.values[1] * offsetX + yaw.values[4] * offsetY +
+               yaw.values[7] * offsetZ + yaw.values[10] + this->position[1];
+  position.z = yaw.values[2] * offsetX + yaw.values[5] * offsetY +
+               yaw.values[8] * offsetZ + yaw.values[11] + this->position[2];
+  particle->position = position;
 }
 
 // OFFSET: 0x0071EEC0
