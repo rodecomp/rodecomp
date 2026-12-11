@@ -985,7 +985,6 @@ int AiIsMonster(lua_State* state) {
   double result = 0.0;
   if (actor) {
     int job = actor->GetEffectiveJob(-1);
-    bool checkState = false;
     if (((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
          static_cast<unsigned>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) &&
         actor->objectType != NPC_PET_TYPE) {
@@ -997,30 +996,24 @@ int AiIsMonster(lua_State* state) {
         result = 0.0;
         break;
       default:
-        checkState = true;
+        result = 1.0;
         break;
       }
     } else if (g_session.IsPlayerJobId(job)) {
       CWorld* world = mode->scene;
-      int ally;
       if (world->isPKZone || world->isEventPVPMode) {
-        ally = g_session.IsPartyMember(actor->render.accountId, true);
+        if (!g_session.IsPartyMember(actor->render.accountId, true)) {
+          result = 1.0;
+        }
       } else if (world->isSiegeMode) {
-        ally = g_session.IsLocalPlayerAid(actor->GetGdid());
-      } else {
-        ally = 1;
-      }
-      if (!ally) {
-        checkState = true;
+        if (!g_session.IsLocalPlayerAid(actor->GetGdid())) {
+          result = 1.0;
+        }
       }
     }
 
-    if (checkState) {
-      if (IsInvisible(actor->GetStateFlags()) || IsHiding(actor->GetStateFlags()) || IsCloaking(actor->GetStateFlags())) {
-        result = 0.0;
-      } else {
-        result = 1.0;
-      }
+    if (result != 0.0 && (IsInvisible(actor->GetStateFlags()) || IsHiding(actor->GetStateFlags()) || IsCloaking(actor->GetStateFlags()))) {
+      result = 0.0;
     }
   }
 
