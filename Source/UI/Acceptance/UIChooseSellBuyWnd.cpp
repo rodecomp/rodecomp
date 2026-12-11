@@ -1008,10 +1008,10 @@ void UIMonsterDisplayWnd::Paint() {
   const ActionFrame& frame = action->Frame(0, 0);
   const auto* palette = sprite->palette;
   SpriteAtlasRecord record{};
-  int offsetX = 0;
-  int top = 0;
-  int offsetY = 0;
   int left = 0;
+  int top = 0;
+  int offsetX = 0;
+  int offsetY = 0;
   int index;
   for (index = 0; index < frame.cellCount; ++index) {
     const SpriteFrameCell& cell = frame.Cell(index);
@@ -1050,10 +1050,10 @@ void UIMonsterDisplayWnd::Paint() {
     }
 
     int x = cell.x + offsetX + left;
+    int y = cell.y + offsetY + top;
     if (x < 0) {
       x = 0;
     }
-    int y = cell.y + offsetY + top;
     if (y < 0) {
       y = 0;
     }
