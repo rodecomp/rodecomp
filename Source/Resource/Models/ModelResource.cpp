@@ -182,6 +182,11 @@ inline void MatrixMult(ShadeVector& result, const ShadeVector& vertex, const mat
   result.z = vertex.x * transform.values[2] + vertex.y * transform.values[5] + vertex.z * transform.values[8] + transform.values[11];
 }
 
+// INLINED
+static void SortModelFaces(ModelMesh& mesh) {
+  std::sort(mesh.faces, mesh.faces + mesh.faceCount);
+}
+
 // OFFSET: 0x00750B10
 // FUNCTION: fn_07950
 bool C3dModelResV1::Load(const char* name) {
@@ -1267,15 +1272,17 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
     node->model = this;
     node->mesh = new ModelMesh;
     {
-      int bytes = 0;
+      unsigned bytes = 0;
       input.Read(&bytes, 4);
       char name[40]{};
       input.Read(name, bytes);
       node->name = name;
-      bytes = 0;
+    }
+    {
+      unsigned bytes = 0;
       input.Read(&bytes, 4);
 
-      if (bytes > 0) {
+      if (static_cast<int>(bytes) > 0) {
         char parentName[40]{};
         input.Read(parentName, bytes);
         node->parentName = parentName;
@@ -1328,7 +1335,7 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
     }
 
     node->mesh->faces = faces;
-    std::sort(node->mesh->faces, node->mesh->faces + node->mesh->faceCount);
+    SortModelFaces(*node->mesh);
     node->mesh->CalculateNormals();
     node->scaleKeys.Read(input);
     node->rotationKeys.Read(input);
