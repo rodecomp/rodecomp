@@ -677,7 +677,6 @@ void CGameMode::IgnoreRemovedPacket5(const unsigned char*) {
 // FUNCTION: fn_21657
 void CGameMode::ReceiveBossMonsterInfo(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const NamedProgressPacket*>(data);
-  char message[256];
   char name[51] = {};
   std::sprintf(name, "%s", packet->name);
   this->bossMonsterX = -1;
@@ -693,25 +692,28 @@ void CGameMode::ReceiveBossMonsterInfo(const unsigned char* data) {
   case BOSS_INFO_ALIVE_WITHMSG:
     this->bossMonsterX = packet->first;
     this->bossMonsterY = packet->second;
-    if (packet->result != BOSS_INFO_ALIVE_WITHMSG) {
+    if (packet->result == BOSS_INFO_ALIVE_WITHMSG) {
+      char message[256];
+      std::sprintf(message, LookupMessage(MSI_SHOW_POSITION_OF_BOSSMON), name);
+      g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
       return;
     }
-    std::sprintf(message, LookupMessage(MSI_SHOW_POSITION_OF_BOSSMON), name);
     break;
-  case BOSS_INFO_DEAD:
+  case BOSS_INFO_DEAD: {
+    char message[256];
     if (packet->current == 0 && packet->total == 1) {
       std::sprintf(message, LookupMessage(MSI_APPEARANCE_TIME_OF_BOSSMON2), name);
     } else {
       std::sprintf(message, LookupMessage(MSI_APPEARANCE_TIME_OF_BOSSMON), name, packet->current, packet->total);
     }
+    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
     break;
-  default:
-    return;
   }
-
-  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
+  }
 }
 
 namespace {
