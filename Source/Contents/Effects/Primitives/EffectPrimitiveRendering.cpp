@@ -3102,30 +3102,43 @@ __declspec(safebuffers) void CEffectPrim::RenderTrailSquares(matrix& wtm) {
     do {
       const float radius = slot.maxHeight - shrink;
       const int step = index;
-      const int angle1 = slot.rotStart;
-      SetVector(vec1, radius * g_cosTable[angle1], 0.0f, radius * g_sinTable[angle1]);
-      int angle2 = angle1 + (angle1 < 270 ? 90 : -270);
-      SetVector(vec2, radius * g_cosTable[angle2], 0.0f, radius * g_sinTable[angle2]);
-      angle2 += angle2 + 90 < 360 ? 90 : -270;
-      SetVector(vec3, radius * g_cosTable[angle2], 0.0f, radius * g_sinTable[angle2]);
-      const int angle3 = angle2 + (angle2 + 90 < 360 ? 90 : -270);
-      SetVector(vec4, radius * g_cosTable[angle3], 0.0f, radius * g_sinTable[angle3]);
+      int angle = slot.rotStart;
+      SetVector(vec1, radius * g_cosTable[angle], 0.0f, radius * g_sinTable[angle]);
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      SetVector(vec2, radius * g_cosTable[angle], 0.0f, radius * g_sinTable[angle]);
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      SetVector(vec3, radius * g_cosTable[angle], 0.0f, radius * g_sinTable[angle]);
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      SetVector(vec4, radius * g_cosTable[angle], 0.0f, radius * g_sinTable[angle]);
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      vector3d offset;
       if (step == 0) {
-        offset = slot.vecBNow;
+        SetVector(vec1, slot.vecBNow.x + vec1.x, slot.vecBNow.y + vec1.y, slot.vecBNow.z + vec1.z);
+        SetVector(vec2, slot.vecBNow.x + vec2.x, slot.vecBNow.y + vec2.y, slot.vecBNow.z + vec2.z);
+        SetVector(vec3, slot.vecBNow.x + vec3.x, slot.vecBNow.y + vec3.y, slot.vecBNow.z + vec3.z);
+        SetVector(vec4, slot.vecBNow.x + vec4.x, slot.vecBNow.y + vec4.y, slot.vecBNow.z + vec4.z);
       } else if (step == 1) {
-        offset = slot.vecBPre;
+        SetVector(vec1, slot.vecBPre.x + vec1.x, slot.vecBPre.y + vec1.y, slot.vecBPre.z + vec1.z);
+        SetVector(vec2, slot.vecBPre.x + vec2.x, slot.vecBPre.y + vec2.y, slot.vecBPre.z + vec2.z);
+        SetVector(vec3, slot.vecBPre.x + vec3.x, slot.vecBPre.y + vec3.y, slot.vecBPre.z + vec3.z);
+        SetVector(vec4, slot.vecBPre.x + vec4.x, slot.vecBPre.y + vec4.y, slot.vecBPre.z + vec4.z);
       } else {
-        offset = slot.vecTPre;
+        SetVector(vec1, slot.vecTPre.x + vec1.x, slot.vecTPre.y + vec1.y, slot.vecTPre.z + vec1.z);
+        SetVector(vec2, slot.vecTPre.x + vec2.x, slot.vecTPre.y + vec2.y, slot.vecTPre.z + vec2.z);
+        SetVector(vec3, slot.vecTPre.x + vec3.x, slot.vecTPre.y + vec3.y, slot.vecTPre.z + vec3.z);
+        SetVector(vec4, slot.vecTPre.x + vec4.x, slot.vecTPre.y + vec4.y, slot.vecTPre.z + vec4.z);
       }
       ++index;
       const int alpha = slot.alphaB / index;
-      SetVector(vec1, offset.x + vec1.x, offset.y + vec1.y, offset.z + vec1.z);
-      SetVector(vec2, offset.x + vec2.x, offset.y + vec2.y, offset.z + vec2.z);
-      SetVector(vec3, offset.x + vec3.x, offset.y + vec3.y, offset.z + vec3.z);
-      SetVector(vec4, offset.x + vec4.x, offset.y + vec4.y, offset.z + vec4.z);
 
       if (slot.flag1[3] == 0) {
         this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 1, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
