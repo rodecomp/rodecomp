@@ -2805,8 +2805,8 @@ void CEffectPrim::RenderFloorRect(matrix& wtm) {
 // OFFSET: 0x00BE0B40
 // FUNCTION: fn_19913
 void CEffectPrim::RenderRotatedRing(matrix& wtm) {
-  int rpCnt = 0;
   ZeroVector3d corners[4];
+  int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
     const EffectPrimitiveSlot& slot = this->state.slots[ec];
@@ -2815,17 +2815,14 @@ void CEffectPrim::RenderRotatedRing(matrix& wtm) {
       continue;
     }
 
-    const float cs = g_cosTable[slot.rotStart];
-    const float dist = slot.distance;
-    const float sn = g_sinTable[slot.rotStart];
-    const vector3d& center = slot.vecBNow;
-    int angle = slot.riseAngle + (slot.riseAngle < 270 ? 90 : -270);
+    int angle = slot.riseAngle;
+    angle += angle < 270 ? 90 : -270;
 
     for (int index = 0; index < 4; ++index) {
-      const float radial = dist * g_cosTable[angle];
-      corners[index].z = radial * sn + center.z;
-      corners[index].x = cs * radial + center.x;
-      corners[index].y = dist * g_sinTable[angle] + center.y;
+      const float radial = slot.distance * g_cosTable[angle];
+      corners[index].x = g_cosTable[slot.rotStart] * radial + slot.vecBNow.x;
+      corners[index].z = radial * g_sinTable[slot.rotStart] + slot.vecBNow.z;
+      corners[index].y = slot.distance * g_sinTable[angle] + slot.vecBNow.y;
       angle += angle + 90 < 360 ? 90 : -270;
     }
 
