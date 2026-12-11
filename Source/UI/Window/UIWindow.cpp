@@ -1999,13 +1999,17 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
 
   const int totalWidth = this->TextWidth(text, 0, 0, 12, 0, 0);
   const int bytes = static_cast<int>(std::strlen(text));
+  int row = 0;
   if (totalWidth <= 0) {
     return;
   }
 
   int offset = 0;
+  if (bytes <= 0) {
+    return;
+  }
 
-  for (int row = 0; offset < bytes;) {
+  while (offset < bytes) {
     if (row > 1000) {
       return;
     }
