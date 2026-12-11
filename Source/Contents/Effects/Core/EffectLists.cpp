@@ -556,192 +556,475 @@ namespace {
 
 // OFFSET: 0x00B18960
 // FUNCTION: fn_18461
+template <>
+CEffectAllocator<CAMachineEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B189C0
 // FUNCTION: fn_18462
+template <>
+CEffectAllocator<CAcidifiedThrow>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18A20
 // FUNCTION: fn_18463
+template <>
+CEffectAllocator<CAnimatedEmitterEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18A80
 // FUNCTION: fn_18464
+template <>
+CEffectAllocator<CAstralStrikeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18AE0
 // FUNCTION: fn_18465
+template <>
+CEffectAllocator<CAxeBoomerang>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18B40
 // FUNCTION: fn_18466
+template <>
+CEffectAllocator<CBindTrapEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18BA0
 // FUNCTION: fn_18467
+template <>
+CEffectAllocator<CBlastForge>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18C00
 // FUNCTION: fn_18468
+template <>
+CEffectAllocator<CCaneOfEvilEyeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18C60
 // FUNCTION: fn_18469
+template <>
+CEffectAllocator<CCartCannon>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18CC0
 // FUNCTION: fn_18470
+template <>
+CEffectAllocator<CCellRangeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18D20
 // FUNCTION: fn_18471
+template <>
+CEffectAllocator<CChangeSizeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18D80
 // FUNCTION: fn_18472
+template <>
+CEffectAllocator<CChargingPierceEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18DE0
 // FUNCTION: fn_18473
+template <>
+CEffectAllocator<CChargingPierceNewEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18E40
 // FUNCTION: fn_18474
+template <>
+CEffectAllocator<CCherryBlossomEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18EA0
 // FUNCTION: fn_18475
+template <>
+CEffectAllocator<CChopChopClawMarks>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18F00
 // FUNCTION: fn_18476
+template <>
+CEffectAllocator<CClimaxEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18F60
 // FUNCTION: fn_18477
+template <>
+CEffectAllocator<CCloud>::CEffectAllocator() {}
+
 // OFFSET: 0x00B18FC0
 // FUNCTION: fn_18478
+template <>
+CEffectAllocator<CCloudKillEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19020
 // FUNCTION: fn_18479
+template <>
+CEffectAllocator<CCommonFloorEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19080
 // FUNCTION: fn_18480
+template <>
+CEffectAllocator<CCompetentia>::CEffectAllocator() {}
+
 // OFFSET: 0x00B190E0
 // FUNCTION: fn_18481
+template <>
+CEffectAllocator<CCresciveBolt>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19140
 // FUNCTION: fn_18482
+template <>
+CEffectAllocator<CCrimsonArrowEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B191A0
 // FUNCTION: fn_18483
+template <>
+CEffectAllocator<CCurseOfCubeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19200
 // FUNCTION: fn_18484
+template <>
+CEffectAllocator<CCylinderEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19260
 // FUNCTION: fn_18485
+template <>
+CEffectAllocator<CDancingKnifeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B192C0
 // FUNCTION: fn_18486
+template <>
+CEffectAllocator<CEZ2STREffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19320
 // FUNCTION: fn_18487
+template <>
+CEffectAllocator<CEZ2STREffectEx>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19380
 // FUNCTION: fn_18488
+template <>
+CEffectAllocator<CEnergyOrbEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B193E0
 // FUNCTION: fn_18489
+template <>
+CEffectAllocator<CEternalSlashAttackEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19440
 // FUNCTION: fn_18490
+template <>
+CEffectAllocator<CEternalSlashCountEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B194A0
 // FUNCTION: fn_18491
+template <>
+CEffectAllocator<CEvilLandEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19500
 // FUNCTION: fn_18492
+template <>
+CEffectAllocator<CEvilsPawEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19560
 // FUNCTION: fn_18493
+template <>
+CEffectAllocator<CFallenAngelEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B195C0
 // FUNCTION: fn_18494
+template <>
+CEffectAllocator<CFloralFlareRoad>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19620
 // FUNCTION: fn_18495
+template <>
+CEffectAllocator<CFootprintEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19680
 // FUNCTION: fn_18496
+template <>
+CEffectAllocator<CFootprintStrEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B196E0
 // FUNCTION: fn_18497
+template <>
+CEffectAllocator<CFriggSongEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19740
 // FUNCTION: fn_18498
+template <>
+CEffectAllocator<CFromTheAbyssEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B197A0
 // FUNCTION: fn_18499
+template <>
+CEffectAllocator<CFullScreenEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19800
 // FUNCTION: fn_18500
+template <>
+CEffectAllocator<CFuumaShouakuEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19860
 // FUNCTION: fn_18501
+template <>
+CEffectAllocator<CGaleStorm>::CEffectAllocator() {}
+
 // OFFSET: 0x00B198C0
 // FUNCTION: fn_18502
+template <>
+CEffectAllocator<CGravityControlEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19920
 // FUNCTION: fn_18503
+template <>
+CEffectAllocator<CHawkVumerangEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19980
 // FUNCTION: fn_18504
+template <>
+CEffectAllocator<CHealEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B199E0
 // FUNCTION: fn_18505
+template <>
+CEffectAllocator<CItemDropEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19A40
 // FUNCTION: fn_18506
+template <>
+CEffectAllocator<CJupitelThunderHit>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19AA0
 // FUNCTION: fn_18507
+template <>
+CEffectAllocator<CJupitelThunderStormEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19B00
 // FUNCTION: fn_18508
+template <>
+CEffectAllocator<CLevel150Effect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19B60
 // FUNCTION: fn_18509
+template <>
+CEffectAllocator<CLevel150SubEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19BC0
 // FUNCTION: fn_18510
+template <>
+CEffectAllocator<CLightSphereEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19C20
 // FUNCTION: fn_18511
+template <>
+CEffectAllocator<CMeteorEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19C80
 // FUNCTION: fn_18512
+template <>
+CEffectAllocator<CNewCloudKillEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19CE0
 // FUNCTION: fn_18513
+template <>
+CEffectAllocator<CNyanggrassEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19D40
 // FUNCTION: fn_18514
+template <>
+CEffectAllocator<CPetitioEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19DA0
 // FUNCTION: fn_18515
+template <>
+CEffectAllocator<CPneumaticusProcellaEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19E00
 // FUNCTION: fn_18516
+template <>
+CEffectAllocator<CPowderingEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19E60
 // FUNCTION: fn_18517
+template <>
+CEffectAllocator<CRandomHitEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19EC0
 // FUNCTION: fn_18518
+template <>
+CEffectAllocator<CRandomOptEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19F20
 // FUNCTION: fn_18519
+template <>
+CEffectAllocator<CRectUpEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19F80
 // FUNCTION: fn_18520
+template <>
+CEffectAllocator<CRichsCoinEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B19FE0
 // FUNCTION: fn_18521
+template <>
+CEffectAllocator<CRootTwistEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A040
 // FUNCTION: fn_18522
+template <>
+CEffectAllocator<CRotateItemEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A0A0
 // FUNCTION: fn_18523
+template <>
+CEffectAllocator<CRotateLineEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A100
 // FUNCTION: fn_18524
+template <>
+CEffectAllocator<CSavageImpactEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A160
 // FUNCTION: fn_18525
+template <>
+CEffectAllocator<CScatterEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A1C0
 // FUNCTION: fn_18526
+template <>
+CEffectAllocator<CServantWeaponEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A220
 // FUNCTION: fn_18527
+template <>
+CEffectAllocator<CServantWeaponNewEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A280
 // FUNCTION: fn_18528
+template <>
+CEffectAllocator<CSevereRainStorm>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A2E0
 // FUNCTION: fn_18529
+template <>
+CEffectAllocator<CShadowExceed>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A340
 // FUNCTION: fn_18530
+template <>
+CEffectAllocator<CShadowExceedNew>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A3A0
 // FUNCTION: fn_18531
+template <>
+CEffectAllocator<CShowEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A400
 // FUNCTION: fn_18532
+template <>
+CEffectAllocator<CSoulCollectEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A460
 // FUNCTION: fn_18533
+template <>
+CEffectAllocator<CSoulUnityEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A4C0
 // FUNCTION: fn_18534
+template <>
+CEffectAllocator<CSprArrowEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A520
 // FUNCTION: fn_18535
+template <>
+CEffectAllocator<CSpriteEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A580
 // FUNCTION: fn_18536
+template <>
+CEffectAllocator<CSpriteMableEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A5E0
 // FUNCTION: fn_18537
+template <>
+CEffectAllocator<CSquareRangeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A640
 // FUNCTION: fn_18538
+template <>
+CEffectAllocator<CStarEmperorEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A6A0
 // FUNCTION: fn_18539
+template <>
+CEffectAllocator<CStemSpearEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A700
 // FUNCTION: fn_18540
+template <>
+CEffectAllocator<CStormCannonEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A760
 // FUNCTION: fn_18541
+template <>
+CEffectAllocator<CStormKickEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A7C0
 // FUNCTION: fn_18542
+template <>
+CEffectAllocator<CSunStanceEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A820
 // FUNCTION: fn_18543
+template <>
+CEffectAllocator<CSvgSpiritEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A880
 // FUNCTION: fn_18544
+template <>
+CEffectAllocator<CTalismanMarkEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A8E0
 // FUNCTION: fn_18545
+template <>
+CEffectAllocator<CTetraBallEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A940
 // FUNCTION: fn_18546
+template <>
+CEffectAllocator<CThrowItemEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1A9A0
 // FUNCTION: fn_18547
+template <>
+CEffectAllocator<CThunderingOrb>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1AA00
 // FUNCTION: fn_18548
+template <>
+CEffectAllocator<CTriangleShotArrow>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1AA60
 // FUNCTION: fn_18549
+template <>
+CEffectAllocator<CTunaPartyEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1AAC0
 // FUNCTION: fn_18550
+template <>
+CEffectAllocator<CViolentQuakeEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1AB20
 // FUNCTION: fn_18551
+template <>
+CEffectAllocator<CWarningPlaneEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1AB80
 // FUNCTION: fn_18552
+template <>
+CEffectAllocator<CWindBomb>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1ABE0
 // FUNCTION: fn_18553
+template <>
+CEffectAllocator<CWindEffect>::CEffectAllocator() {}
+
 // OFFSET: 0x00B1AC40
 // FUNCTION: fn_18554
+template <>
+CEffectAllocator<EffectResourceSwitcher>::CEffectAllocator() {}
+
+// INLINED
 template <class T>
 CEffectAllocator<T>::CEffectAllocator() {}
 
