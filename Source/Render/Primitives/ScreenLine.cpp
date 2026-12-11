@@ -9,6 +9,7 @@
 #include "UI/Window/WindowBorder.h"
 
 #include "Contents/Map/MapSkyMgr.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/Primitives/AlphaRectangle.h"
 #include "Render/Renderer.h"
 #include "Render/Projection/RenderProjection.h"
@@ -68,7 +69,7 @@ void UIRoMapWnd::DrawDashedArrow(
       const ScreenPoint p1 = {current.x + sideX, current.y + sideY};
       const ScreenPoint p2 = {next.x, next.y};
       const ScreenPoint p3 = {next.x + sideX, next.y + sideY};
-      if (PointDistance(current, visibleEnd) < 100.0f) {
+      if (PointDistance(current, visibleEnd) < g_fireflyArcLength) {
         DrawScreenQuad(p0, p1, p2, p3, body, segmentColor);
         segmentColor += 0x33000000;
       }
