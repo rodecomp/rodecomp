@@ -5194,9 +5194,10 @@ void CRagEffect::TexturedSlashCross(const char* name) {
     this->scene.lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(5)) + (this->placement.position.y - g_projectionDepthOffset);
     this->scene.lastPrim->state.slots[index].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
     this->scene.lastPrim->state.slots[index].riseAngle = static_cast<std::int16_t>(index);
-    this->scene.lastPrim->state.slots[index].height[1] = 1.5f;
-    this->scene.lastPrim->state.slots[index].flag1[0] = 0;
-    this->scene.lastPrim->state.slots[index].flag1[3] = 1;
+    int slot = index;
+    this->scene.lastPrim->state.slots[slot].height[1] = 1.5f;
+    this->scene.lastPrim->state.slots[slot].flag1[0] = 0;
+    this->scene.lastPrim->state.slots[slot].flag1[3] = 1;
   }
 }
 
