@@ -806,16 +806,31 @@ __declspec(noinline) void LoadItemNameTables() {
     for (std::vector<int>::iterator value = moveInfo.begin(); value != moveInfo.end(); value += 9) {
       ItemMoveInfo flags;
       flags.itemId = value[0];
-      flags.drop = value[1] != 0;
-      flags.trade = value[2] != 0;
-      flags.storage = value[3] != 0;
-      flags.cart = value[4] != 0;
-      flags.sellToNpc = value[5] != 0;
-      flags.mail = value[6] != 0;
-      flags.auction = value[7] != 0;
-      flags.guildStorage = value[8] != 0;
-      const std::map<int, ItemMoveInfo>::value_type entry(flags.itemId, flags);
-      g_itemMoveInfo.insert(entry);
+      if (value[1] != 0) {
+        flags.drop = true;
+      }
+      if (value[2] != 0) {
+        flags.trade = true;
+      }
+      if (value[3] != 0) {
+        flags.storage = true;
+      }
+      if (value[4] != 0) {
+        flags.cart = true;
+      }
+      if (value[5] != 0) {
+        flags.sellToNpc = true;
+      }
+      if (value[6] != 0) {
+        flags.mail = true;
+      }
+      if (value[7] != 0) {
+        flags.auction = true;
+      }
+      if (value[8] != 0) {
+        flags.guildStorage = true;
+      }
+      g_itemMoveInfo.insert(std::make_pair(flags.itemId, flags));
     }
   }
 }
