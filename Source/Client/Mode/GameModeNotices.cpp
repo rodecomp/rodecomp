@@ -4446,8 +4446,7 @@ void CGameMode::ReceiveRodexMailList(const unsigned char* packet) {
       mail.type = entry->type;
       mail.title.assign(entry->title, entry->titleLength);
       mail.sender.assign(entry->sender, (std::min)(static_cast<std::size_t>(24), std::strlen(entry->sender)));
-      const __time32_t now = _time32(nullptr);
-      mail.expiresAt = entry->expireTime + now;
+      mail.expiresAt = entry->expireTime + _time32(nullptr);
       if (entry->openType == MAIL_INBOX_NORMAL && !(mail.type & MAIL_TYPE_NPC) && !g_session.HasCharacterName(mail.sender)) {
         mail.isKnownSender = g_session.IsKnownName(mail.sender);
       } else {
