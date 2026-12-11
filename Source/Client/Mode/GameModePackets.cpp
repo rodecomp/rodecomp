@@ -16845,7 +16845,6 @@ void CGameMode::SpawnStateActor(
     this->nameCard.SetName(aid, name);
   }
 
-  entry.aid = aid;
   entry.job = job;
   entry.appearanceVariant = this->SubD07740(entry.job, sex);
   entry.speed = speed;
@@ -16875,6 +16874,7 @@ void CGameMode::SpawnStateActor(
   }
   entry.gid = gid;
   entry.bodyCostume = body;
+  entry.aid = aid;
   entry.cellX = (posDir[0] << 2) | (posDir[1] >> 6);
   entry.cellY = ((posDir[1] & 0x3F) << 4) | (posDir[2] >> 4);
   entry.direction = posDir[2] & 0x0F;
