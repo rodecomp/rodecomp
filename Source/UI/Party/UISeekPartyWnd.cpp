@@ -44,8 +44,7 @@ void UISeekPartyWnd::OnCreate(int, int) {
   if (minimum + 0xF <= currentMax) {
     maximum = minimum + 0xF;
   }
-  const char* message = LookupMessage(MSI_PARTY_BOOKING_REQURT);
-  std::sprintf(text, "%s - %d~%d", message, minimum, maximum);
+  std::sprintf(text, "%s - %d~%d", LookupMessage(MSI_PARTY_BOOKING_REQURT), minimum, maximum);
 
   this->m_label = new UIStaticText();
   this->m_label->SetSize(this->geometry.width - 0x20, 0xF);
