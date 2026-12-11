@@ -40,6 +40,7 @@
 
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, std::size_t, const char* const, std::size_t) noexcept;
 extern template std::string& std::string::operator+=(const char*);
+template __declspec(noinline) std::string& std::string::operator=(const std::string&);
 template __declspec(noinline) std::string std::string::substr(std::string::size_type, std::string::size_type) const;
 template __declspec(noinline) std::string* std::_Move_unchecked<std::string*, std::string*>(std::string*, std::string*, std::string*);
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
