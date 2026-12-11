@@ -8922,18 +8922,15 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     case ID_ITEM_COMPARE:
       Singleton<CGameSettingsMgr>::GetInstance()->ToggleOption(TT_ITEM_COMPARE_ON_OFF);
       break;
-    case ID_TOGGLE_ITEM_TRADE_LOCK: {
-      const char* normal;
-      const char* over;
-      const char* press;
+    case ID_TOGGLE_ITEM_TRADE_LOCK:
       if (g_session.m_blockPrivateTab == 1) {
         if (this->filterWindow) {
           this->SendMsg(this->filterWindow, UM_COMMAND, ID_CLOSE, 0, 0, 0);
         }
         g_session.m_blockPrivateTab = 0;
-        press = "유저인터페이스\\inventory\\bt_itemDeal_lock_press.bmp";
-        over = "유저인터페이스\\inventory\\bt_itemDeal_lock_over.bmp";
-        normal = "유저인터페이스\\inventory\\bt_itemDeal_lock_off.bmp";
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_off.bmp", 0, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_over.bmp", 1, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_press.bmp", 2, 0);
       } else {
         if (!this->filterWindow) {
           this->filterWindow = new UINoticeMessageBox_LockSellItem();
@@ -8942,17 +8939,13 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
           this->AddChild(this->filterWindow);
         }
         g_session.m_blockPrivateTab = 1;
-        press = "유저인터페이스\\inventory\\bt_itemDeal_lock_on_press.bmp";
-        over = "유저인터페이스\\inventory\\bt_itemDeal_lock_on_over.bmp";
-        normal = "유저인터페이스\\inventory\\bt_itemDeal_lock_on.bmp";
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on.bmp", 0, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on_over.bmp", 1, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on_press.bmp", 2, 0);
       }
-      this->dealLockButton->SetBitmap(normal, 0, 0);
-      this->dealLockButton->SetBitmap(over, 1, 0);
-      this->dealLockButton->SetBitmap(press, 2, 0);
       this->dealLockButton->Invalidate();
       this->Invalidate();
       break;
-    }
     case ID_EXTEND_INVENTORY:
       if (CGameMode* mode = g_modeMgr.GetGameMode()) {
         mode->SendMsg(MM_REQ_OPEN_MSGBOX_EXTEND_BODYITEM_SIZE, 0, 0, 0, 0);
