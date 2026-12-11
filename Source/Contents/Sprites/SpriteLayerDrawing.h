@@ -58,7 +58,7 @@ public:
 
   ~SpriteLayerRenderer();
 
-  void Render(const float* matrix, int padding_0030, char blendVariant);
+  void Render(const float* matrix, int blendMode, char blendVariant);
   void QueueQuad(int layer, const SpriteQuad* quad, const std::uint32_t* palette, int blend);
   void DrawLayerOutlines(std::uint32_t color);
   void DrawRobe(bool drawOnTop);

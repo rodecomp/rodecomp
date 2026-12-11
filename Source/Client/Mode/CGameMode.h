@@ -445,7 +445,7 @@ public:
   void ApplySkillUpdatePacket(const void* packet);
   void ReceiveLearnedSkill(
     std::uint16_t id, std::int16_t level, int type, std::uint8_t upgradable, std::int16_t spCost, std::int16_t range,
-    std::int16_t padding_0030
+    std::int16_t learnedLevel
   );
   void ApplyAdditionalSkillPacket(const void* packet);
   std::uint32_t FindChatRoomActorId(std::uint32_t key);
@@ -659,7 +659,7 @@ public:
   void ApplyStatusIcons(int level, unsigned int flags);
   void ReceiveGuildStorageLogItems(const unsigned char* data);
   void ReceiveWhisper2(const unsigned char* data);
-  void ProcessWhisper(int padding_0004, std::string name, std::string text, bool flag);
+  void ProcessWhisper(int shortcutId, std::string name, std::string text, bool flag);
   void SpawnGroundSkill(std::uint32_t aid, std::uint32_t owner, int value, std::int16_t x, std::int16_t y, int type, signed char level, unsigned char visible, unsigned char flags);
   void Zc_Skill_Entry(unsigned char* record);
   void ReceiveStatusChangeEntry(const unsigned char* record);
@@ -1061,12 +1061,12 @@ public:
   void ReceiveActorStateEntryNamedOld(const unsigned char* data);
   void ReceiveActorStateEntryOld(const unsigned char* data);
   void SpawnStandingPc(
-    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short padding_0024, int padding_0028, int padding_002C,
-    short padding_0030, short padding_004C, short padding_0050, short padding_0054, short padding_0058, short robe, std::string name
+    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield,
+    short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short robe, std::string name
   );
   void SpawnStandingPc2(
-    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short padding_0024, int padding_0028, int padding_002C,
-    short padding_0030, short padding_004C, short padding_0050, short padding_0054, short padding_0058, short robe, std::string name, short padding_0078
+    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield,
+    short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short robe, std::string name, short bodyCostume
   );
   void SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y);
   void ReceiveActorMoveEntryOld(const unsigned char* data);

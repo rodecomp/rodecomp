@@ -1160,7 +1160,7 @@ public:
   void LoadExternalSettings();
   void ReloadLanguageTables();
   bool AddInventoryItem(const ITEM_INFO& item, unsigned char refresh);
-  void AddShopItem(const RawItemBasic& item, int quantity, std::uint16_t padding_006C);
+  void AddShopItem(const RawItemBasic& item, int quantity, std::uint16_t priceFactor);
   void AddShopItem(const RawItemBasic& item, int mode);
   bool AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate, unsigned char refresh);
   bool AddMerchantShopItem(const ITEM_INFO& item);

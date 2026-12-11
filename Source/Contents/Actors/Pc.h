@@ -106,7 +106,7 @@ public:
   void DrawBody(int argument, int layer, const float* position, float x, float y, float distanceScale, float scale, float depth);
   void RenderOverlaySprite(const float* matrix, int);
   void UpdateGaugeWindow();
-  void DrawLayers(const float* matrix, int padding_0030, char blendVariant);
+  void DrawLayers(const float* matrix, int blendMode, char blendVariant);
 
   float* GetExtent(float* extent) const override;
 

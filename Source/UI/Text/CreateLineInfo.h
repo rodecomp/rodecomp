@@ -112,7 +112,7 @@ public:
 
   CCreateLineInfo(
     UIWindow* parent, const char* text, int width, int lineSpacing, LineTextStyle style, bool outlineEnabled,
-    int outlineColorValue, bool padding_0030, int shadowColorValue, unsigned char align
+    int outlineColorValue, bool shadow, int shadowColorValue, unsigned char align
   );
   virtual ~CCreateLineInfo();
 

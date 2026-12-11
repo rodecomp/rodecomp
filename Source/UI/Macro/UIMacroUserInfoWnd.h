@@ -34,7 +34,7 @@ struct ActorPickInfo;
 
 struct MacroReporterEntry {
   MacroReporterEntry() = default;
-  MacroReporterEntry(std::string name, int id, short padding_001C);
+  MacroReporterEntry(std::string name, int id, short reportValue);
 
   /* 0000 */ std::string name;
   /* 0018 */ unsigned int id;

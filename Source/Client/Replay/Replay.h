@@ -175,7 +175,7 @@ public:
   void Rewind();
   bool SetHeaderInfo(
     std::uint32_t key0, std::uint32_t key1, const char* characterName, const char* mapName, int accountId, int cellX, int cellY, int playerDirection, int service,
-    int serviceType, int padding_0014
+    int serviceType, int sessionSyncValue
   );
   void IncreaseSpeed();
   void DecreaseSpeed();
