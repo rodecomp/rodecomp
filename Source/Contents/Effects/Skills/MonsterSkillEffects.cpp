@@ -1656,8 +1656,10 @@ void CFromTheAbyssEffect::CreateBall(long long index) {
       static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (emitter) {
     emitter->Load("from_the_abyss\\from_the_abyss_shadowball_create\\from_the_abyss_shadowball_create.str");
-    emitter->m_scale = this->waves[index].scale;
-    emitter->offset = this->waves[index].offset;
+    [&]() {
+      emitter->m_scale = this->waves[index].scale;
+      emitter->offset = this->waves[index].offset;
+    }();
     AbyssParticle& entry = particles[index];
     entry.kind = ABYSS_PARTICLE_CREATE;
     entry.emitter = emitter;
