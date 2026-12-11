@@ -326,6 +326,14 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       }
       }
 
+      if (g_serviceType == ServiceGermany && std::strlen(name) > 24) {
+        return 0;
+      }
+
+      if (std::strcmp(name, g_session.DecodePlayerName()) == 0) {
+        name[0] = '\0';
+      }
+
       bool hasLink = false;
       std::string plain = RemoveTextColors(reinterpret_cast<const char*>(a));
       NavigationLinkParser* parser = g_navigationLinkParser;
@@ -336,14 +344,6 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         WrapPlainText(
           RemoveTextColors(reinterpret_cast<const char*>(a)).c_str(), lines, 0x5E
         );
-      }
-
-      if (g_serviceType == ServiceGermany && std::strlen(name) > 24) {
-        return 0;
-      }
-
-      if (std::strcmp(name, g_session.DecodePlayerName()) == 0) {
-        name[0] = '\0';
       }
 
       bool everyTab = false;
