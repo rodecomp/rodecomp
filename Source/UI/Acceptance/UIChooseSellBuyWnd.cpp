@@ -12334,9 +12334,9 @@ bool UIItemCollectionWnd::WrapText(std::string text, int width, std::list<std::s
     return false;
   }
 
-  const char* start = text.c_str();
-  const char* cursor = start;
-  for (; cursor != text.c_str() + text.size(); ++cursor) {
+  auto start = text.begin();
+  auto cursor = start;
+  for (; cursor != text.end(); ++cursor) {
     if (*cursor == '\n') {
       lines.push_back(std::string(start, cursor));
       start = cursor + 1;
@@ -12354,7 +12354,7 @@ bool UIItemCollectionWnd::WrapText(std::string text, int width, std::list<std::s
     }
   }
 
-  const std::string rest(start, text.c_str() + text.size());
+  const std::string rest(start, text.end());
   if (!rest.empty()) {
     lines.push_back(rest);
   }
