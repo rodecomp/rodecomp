@@ -74,6 +74,11 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
 };
 }
 
+// INLINED
+inline vector3d operator+(const vector3d& a, const vector3d& b) {
+  return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
+}
+
 // OFFSET: 0x00BF84B0
 // FUNCTION: fn_20007
 CRagEffect::CRagEffect() {
@@ -503,10 +508,7 @@ void CRagEffect::FrostDiver(char type) {
   }
 
   const vector3d saved = this->placement.position;
-  this->placement.position = vector3d{
-    this->state.deltaPos3.x + this->placement.position.x, this->state.deltaPos3.y + this->placement.position.y,
-    this->state.deltaPos3.z + this->placement.position.z
-  };
+  this->placement.position = this->state.deltaPos3 + this->placement.position;
 
   if (this->CalcDist(this->state.deltaPos.x, this->state.deltaPos.z) <= 2.5f) {
     this->state.flag = 1;
@@ -529,7 +531,8 @@ void CRagEffect::FrostDiver(char type) {
   drift.y = 30.0f;
   drift.x = sine * distance;
   drift.z = -distance * cosine;
-  this->scene.lastPrim->state.deltaPos2 += this->state.deltaPos3;
+  const vector3d& delta = this->state.deltaPos3;
+  this->scene.lastPrim->state.deltaPos2 += delta;
   this->scene.lastPrim->state.size = static_cast<float>(ClampedRandom(40) + 60) / 100.0f;
   this->scene.lastPrim->state.heightSize = static_cast<float>(ClampedRandom(30) + 150) / g_projectionDepthOffset;
   this->scene.lastPrim->state.longitude = static_cast<float>(ClampedRandom(360));
