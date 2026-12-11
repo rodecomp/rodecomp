@@ -16275,9 +16275,10 @@ bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
       stored()->state.slots[0].riseAngle = 90;
       stored()->state.slots[0].alphaT = 3080;
       stored()->state.slots[0].vecBNow.y = 0.0f;
+      int flagSlot = 0;
       for (int i = 0; i < 21; ++i) {
         stored()->state.slots[0].height[i] = 0.0f;
-        stored()->state.slots[0].flag1[i] = 0;
+        stored()->state.slots[flagSlot].flag1[i] = 0;
       }
 
       stored()->state.slots[1].life = 1;
