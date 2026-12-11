@@ -260,9 +260,9 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec2.y = 0.0f;
     vec3.y = 0.0f;
     vec4.y = 0.0f;
-    const unsigned short red = static_cast<unsigned short>(slot.flag1[10] * g_effectHoverColorScale);
-    const unsigned short green = static_cast<unsigned short>(slot.flag1[11] * g_effectHoverColorScale);
-    const unsigned short blue = static_cast<unsigned short>(slot.flag1[12] * g_effectHoverColorScale);
+    const unsigned short red = static_cast<unsigned short>(slot.flag1[10] * 2.57f);
+    const unsigned short green = static_cast<unsigned short>(slot.flag1[11] * 2.57f);
+    const unsigned short blue = static_cast<unsigned short>(slot.flag1[12] * 2.57f);
     vec1.x = slot.distance * g_cosTable[45];
     vec1.z = slot.distance * g_sinTable[45];
     vec2.x = slot.distance * g_cosTable[135];
@@ -283,11 +283,11 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec3 = Sum(slot.vecBPre, corner3);
     vec4 = Sum(slot.vecBPre, corner4);
     int alpha = 50;
-    if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+    if (vec1.y < -4.0f) {
+      alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
     }
-    if (g_effectHoverUpperY < vec1.y) {
-      alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+    if (-0.5f < vec1.y) {
+      alpha = static_cast<int>(vec1.y * -100.0f);
     }
     if (alpha < 0) {
       alpha = 0;
@@ -301,11 +301,11 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec3 = Sum(slot.vecBNow, corner3);
     vec4 = Sum(slot.vecBNow, corner4);
     alpha = 50;
-    if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+    if (vec1.y < -4.0f) {
+      alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
     }
-    if (g_effectHoverUpperY < vec1.y) {
-      alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+    if (-0.5f < vec1.y) {
+      alpha = static_cast<int>(vec1.y * -100.0f);
     }
     if (alpha < 0) {
       alpha = 0;
@@ -319,11 +319,11 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec3 = Sum(slot.vecTPre, corner3);
     vec4 = Sum(slot.vecTPre, corner4);
     alpha = 50;
-    if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+    if (vec1.y < -4.0f) {
+      alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
     }
-    if (g_effectHoverUpperY < vec1.y) {
-      alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+    if (-0.5f < vec1.y) {
+      alpha = static_cast<int>(vec1.y * -100.0f);
     }
     if (alpha < 0) {
       alpha = 0;
@@ -337,11 +337,11 @@ void CEffectPrim::RenderHoverSquares(matrix& wtm) {
     vec3 = Sum(slot.vecTNow, corner3);
     vec4 = Sum(slot.vecTNow, corner4);
     alpha = 50;
-    if (vec1.y < g_effectHoverLowerY) {
-      alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+    if (vec1.y < -4.0f) {
+      alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
     }
-    if (g_effectHoverUpperY < vec1.y) {
-      alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+    if (-0.5f < vec1.y) {
+      alpha = static_cast<int>(vec1.y * -100.0f);
     }
     if (alpha < 0) {
       alpha = 0;
