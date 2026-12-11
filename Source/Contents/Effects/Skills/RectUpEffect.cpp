@@ -47,13 +47,13 @@ bool CRectUpEffect::IsAlive() {
 // FUNCTION: fn_07102
 void CRectUpEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CParticle* particle = *it;
-    vector3d position = {this->position[0], this->position[1], this->position[2]};
+    CParticle* const particle = *it;
+    const float* origin = this->position;
+    vector3d position = {origin[0], origin[1], origin[2]};
     position += particle->offset;
     particle->position = position;
 
-    int& phase = particle->angleParameter;
-    phase += phase + 1 < 360 ? 1 : -359;
+    particle->angleParameter += particle->angleParameter + 1 < 360 ? 1 : -359;
     if (particle->elapsedFrames > this->particleLifetime) {
       int alpha = particle->alpha - 2;
       if (alpha < 0) {
@@ -62,7 +62,7 @@ void CRectUpEffect::OnProcess() {
       particle->alpha = alpha;
     }
 
-    float height = particle->speedParameter * g_sinTable[phase] * 0.35f + particle->speedParameter * 0.65f;
+    float height = particle->speedParameter * g_sinTable[particle->angleParameter] * 0.35f + particle->speedParameter * 0.65f;
     if (particle->elapsedFrames < 90) {
       height *= g_sinTable[particle->elapsedFrames];
     }
@@ -70,7 +70,7 @@ void CRectUpEffect::OnProcess() {
     this->ProcessParticle(particle);
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
     ++particle->elapsedFrames;
     particle->transform = rotation;
