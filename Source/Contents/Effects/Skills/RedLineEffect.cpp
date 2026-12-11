@@ -307,33 +307,17 @@ void CRedLineEffect::OnProcess() {
   }
 }
 
-// INLINED
-template <bool zeroFirst>
-static __forceinline void RenderRedLineSegment(CParticle* particle) {
+// OFFSET: 0x00B72180
+// FUNCTION: fn_46053
+void CRedLineEffect::RenderSegment(CParticle* particle) {
   if (particle && particle->columnIndex > 0) {
-    int blend;
-    short shade;
-
-    if (zeroFirst) {
-      if (0.0f == particle->animationParameter) {
-        shade = 10;
-        blend = 6;
-      } else {
-        shade = 100;
-        blend = 2;
-      }
+    if (0.0f == particle->animationParameter) {
+      particle->destinationBlend = 6;
+      particle->SetColor(255, 10, 10);
     } else {
-      if (particle->animationParameter == 0.0f) {
-        shade = 10;
-        blend = 6;
-      } else {
-        shade = 100;
-        blend = 2;
-      }
+      particle->destinationBlend = 2;
+      particle->SetColor(255, 100, 100);
     }
-
-    particle->destinationBlend = blend;
-    particle->SetColor(255, shade, shade);
 
     const int segment = particle->columnIndex;
     ParticleQuad quad;
@@ -348,18 +332,12 @@ static __forceinline void RenderRedLineSegment(CParticle* particle) {
   }
 }
 
-// OFFSET: 0x00B72180
-// FUNCTION: fn_46053
-void CRedLineEffect::RenderSegment(CParticle* particle) {
-  RenderRedLineSegment<true>(particle);
-}
-
 // OFFSET: 0x00B72240
 // FUNCTION: fn_19139
 void CRedLineEffect::Render() {
   for (std::vector<CParticle*>::iterator it = this->lines.begin(); it != this->lines.end(); ++it) {
     CParticle* particle = *it;
 
-    RenderRedLineSegment<false>(particle);
+    this->RenderSegment(particle);
   }
 }
