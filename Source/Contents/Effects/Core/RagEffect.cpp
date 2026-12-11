@@ -8341,21 +8341,16 @@ void CRagEffect::SpriteRing(char kind) {
   this->scene.lastPrim->state.pattern |= 0x200u;
   this->scene.lastPrim->state.animSpeed = 2;
   this->scene.lastPrim->state.repeatAnim = 0;
-  this->scene.lastPrim->state.animSpeed = 4;
 
-  const char* sprite;
-  const char* action;
   if (kind == 20) {
-    action = "이팩트\\m_ef05.act";
-    sprite = "이팩트\\m_ef05.spr";
+    this->scene.lastPrim->state.animSpeed = 4;
+    this->scene.lastPrim->SetSpriteName("이팩트\\m_ef05.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\m_ef05.act");
   } else {
-    action = "이팩트\\m_ef03.act";
-    sprite = "이팩트\\m_ef03.spr";
+    this->scene.lastPrim->state.animSpeed = 4;
+    this->scene.lastPrim->SetSpriteName("이팩트\\m_ef03.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\m_ef03.act");
   }
-
-  this->scene.lastPrim->SetSpriteName(sprite);
-  this->scene.lastPrim->SetActionName(action);
-  const float radius = g_fireflyModeFive;
   for (int i = 0; i < 4; ++i) {
     this->scene.lastPrim->state.slots[i].life = 1;
     this->scene.lastPrim->state.slots[i].rotStart =
@@ -8364,8 +8359,8 @@ void CRagEffect::SpriteRing(char kind) {
     this->scene.lastPrim->state.slots[i].vecBNow.x = 0.0f;
     this->scene.lastPrim->state.slots[i].vecBNow.y = -5.0f;
     this->scene.lastPrim->state.slots[i].vecBNow.z = 0.0f;
-    this->scene.lastPrim->state.slots[i].vecBNow.x += g_cosTable[this->scene.lastPrim->state.slots[i].rotStart] * radius;
-    this->scene.lastPrim->state.slots[i].vecBNow.z += g_sinTable[this->scene.lastPrim->state.slots[i].rotStart] * radius;
+    this->scene.lastPrim->state.slots[i].vecBNow.x += g_cosTable[this->scene.lastPrim->state.slots[i].rotStart] * 5.0f;
+    this->scene.lastPrim->state.slots[i].vecBNow.z += g_sinTable[this->scene.lastPrim->state.slots[i].rotStart] * 5.0f;
     if (kind == 9) {
       this->scene.lastPrim->state.slots[i].flag1[0] = 0;
     } else if (kind == 10) {
