@@ -4183,16 +4183,14 @@ void CSevereRainStorm::SpawnStarCannon() {
   if (particle) {
     particle->Load(std::string("SKY_EMPEROR\\SKE_STAR_CANNON\\star_cannon_bottom\\ske_star_cannon_bottom.str"));
     particle->position = position;
-    CEZ2STRParticle* emitter = particle;
-    this->emitters.push_back(std::move(emitter));
+    this->emitters.push_back(std::move(particle));
   }
 
   particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (particle) {
     particle->Load(std::string("SKY_EMPEROR\\SKE_STAR_CANNON\\star_cannon\\ske_star_cannon.str"));
     particle->position = position;
-    CEZ2STRParticle* emitter = particle;
-    this->emitters.push_back(std::move(emitter));
+    this->emitters.push_back(std::move(particle));
   }
 
   this->AddEvent(EFFECT_EVENT_SOUND, "effect\\SKY_EMPEROR\\ske_star_cannon.wav", this->frame + 1, 0);
