@@ -1886,13 +1886,17 @@ __declspec(noinline) void CGameMode::ReceiveMemorialDungeonInfo(const unsigned c
   g_session.memorialDungeonName = p->name;
   g_session.memorialCreationTime = p->creationTime;
   g_session.memorialExpirationTime = p->expirationTime;
-  const int state = p->expirationTime != 0 ? MEMORIAL_DUNGEON_STATE_READY : MEMORIAL_DUNGEON_STATE_IN_PROGRESS;
   const int previous = g_session.memorialDungeonState;
-  g_session.memorialDungeonState = state;
-  if (previous != state || previous != MEMORIAL_DUNGEON_STATE_IN_PROGRESS || g_session.memorialWindowOpen != 0) {
-    if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MEMORIALDUNWND)) {
-      window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-    }
+  if (p->expirationTime != 0) {
+    g_session.memorialDungeonState = MEMORIAL_DUNGEON_STATE_READY;
+  } else {
+    g_session.memorialDungeonState = MEMORIAL_DUNGEON_STATE_IN_PROGRESS;
+  }
+  if (previous == g_session.memorialDungeonState && g_session.memorialDungeonState == MEMORIAL_DUNGEON_STATE_IN_PROGRESS && !g_session.memorialWindowOpen) {
+    return;
+  }
+  if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MEMORIALDUNWND)) {
+    window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
 }
 
