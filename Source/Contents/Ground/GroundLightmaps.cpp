@@ -3,9 +3,7 @@
 #include "Render/Textures/TextureCache.h"
 #include "Resource/World/GroundResource.h"
 
-#include <algorithm>
 #include <array>
-#include <functional>
 
 // OFFSET: 0x00AC3040
 // FUNCTION: fn_17597
@@ -21,6 +19,22 @@ void GroundLightmapSet::Clear() {
 // OFFSET: 0x00AC0360
 // FUNCTION: fn_17565
 void GroundLightmapSet::Build(CGndRes& resource) {
+  const auto setUV = [](float (&uv)[2], float u, float v) {
+    if (u < 0.0f) {
+      uv[0] = 0.0f;
+    } else if (u > 1.0f) {
+      uv[0] = 1.0f;
+    } else {
+      uv[0] = u;
+    }
+    if (v < 0.0f) {
+      uv[1] = 0.0f;
+    } else if (v > 1.0f) {
+      uv[1] = 1.0f;
+    } else {
+      uv[1] = v;
+    }
+  };
   this->Clear();
   const int lightmapCount = resource.lightmapCount;
   this->lightmapCount = lightmapCount;
@@ -47,18 +61,10 @@ void GroundLightmapSet::Build(CGndRes& resource) {
         }
       }
 
-      const float left = static_cast<float>(8 * column + 1) / 256.0f;
-      const float top = static_cast<float>(8 * row + 1) / 256.0f;
-      map.uv[0][0] = std::clamp(left, 1.0f, 0.0f, std::greater<float>());
-      map.uv[0][1] = std::clamp(top, 1.0f, 0.0f, std::greater<float>());
-      const float right = static_cast<float>(8 * column + 7) / 256.0f;
-      map.uv[1][0] = std::clamp(right, 1.0f, 0.0f, std::greater<float>());
-      map.uv[1][1] = std::clamp(top, 1.0f, 0.0f, std::greater<float>());
-      const float bottom = static_cast<float>(8 * row + 7) / 256.0f;
-      map.uv[2][0] = std::clamp(left, 1.0f, 0.0f, std::greater<float>());
-      map.uv[2][1] = std::clamp(bottom, 1.0f, 0.0f, std::greater<float>());
-      map.uv[3][0] = std::clamp(right, 1.0f, 0.0f, std::greater<float>());
-      map.uv[3][1] = std::clamp(bottom, 1.0f, 0.0f, std::greater<float>());
+      setUV(map.uv[0], static_cast<float>(8 * column + 1) / 256.0f, static_cast<float>(8 * row + 1) / 256.0f);
+      setUV(map.uv[1], static_cast<float>(8 * column + 7) / 256.0f, static_cast<float>(8 * row + 1) / 256.0f);
+      setUV(map.uv[2], static_cast<float>(8 * column + 1) / 256.0f, static_cast<float>(8 * row + 7) / 256.0f);
+      setUV(map.uv[3], static_cast<float>(8 * column + 7) / 256.0f, static_cast<float>(8 * row + 7) / 256.0f);
       map.color[0] = decoded[172];
       map.color[1] = decoded[173];
       map.color[2] = decoded[174];
