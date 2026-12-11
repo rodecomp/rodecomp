@@ -1032,50 +1032,47 @@ const void* C3dGrannyModelRes::GetMeshRenderData(
   GrannyModelInstance* model, int mesh, CTexture** texture, std::uint16_t** indices, int* triangleCount, matrix* transform,
   granny_world_pose* pose
 ) {
+  const void* vertices = nullptr;
   if (pose == nullptr) {
     pose = model->worldPose;
   }
 
   const float* matrices = GrannyControlModelsNext(pose);
-  GrannyMeshEntry* meshes = model->meshes;
-  const std::int32_t* boneIndices = GrannyGetMeshBindingToBoneIndices(meshes[mesh].binding);
-  const std::int32_t vertexCount = GrannyGetMeshVertexCount(meshes[mesh].mesh);
-  const granny_tri_material_group* groups = GrannyGetMeshTriangleGroups(meshes[mesh].mesh);
-  GrannyTextureEntry* entry = meshes[mesh].textures[groups->materialIndex];
-  if (entry != nullptr && meshes[mesh].materialCount > groups->materialIndex) {
+  GrannyMeshEntry* meshEntry = &model->meshes[mesh];
+  const std::int32_t* boneIndices = GrannyGetMeshBindingToBoneIndices(meshEntry->binding);
+  const std::int32_t vertexCount = GrannyGetMeshVertexCount(meshEntry->mesh);
+  const granny_tri_material_group* groups = GrannyGetMeshTriangleGroups(meshEntry->mesh);
+  GrannyTextureEntry* entry = meshEntry->textures[groups->materialIndex];
+  if (entry != nullptr && meshEntry->materialCount > groups->materialIndex) {
     *texture = entry->texture;
   } else {
     *texture = nullptr;
   }
 
-  if (GrannyMeshIsRigid(meshes[mesh].mesh)) {
+  if (GrannyMeshIsRigid(meshEntry->mesh)) {
     const float* composite = GrannyGetWorldPoseComposite4x4(model->worldPose, boneIndices[0]);
-    for (int row = 0; row < 4; ++row) {
-      const float* source = composite + row * 4;
-      SetRow(transform->values + row * 3, source[0], source[1], source[2]);
-    }
+    SetRow(transform->values, composite[0], composite[1], composite[2]);
+    SetRow(transform->values + 3, composite[4], composite[5], composite[6]);
+    SetRow(transform->values + 6, composite[8], composite[9], composite[10]);
+    SetRow(transform->values + 9, composite[12], composite[13], composite[14]);
 
-    const void* vertices = meshes[mesh].vertices;
-    *indices = meshes[mesh].indices;
-    *triangleCount = GrannyGetMeshIndexCount(meshes[mesh].mesh) / 3;
-    if (std::strstr(meshes[mesh].mesh->name, "hair_pivot") != nullptr && this->hairPivot != nullptr) {
+    vertices = meshEntry->vertices;
+    *indices = meshEntry->indices;
+    *triangleCount = GrannyGetMeshIndexCount(meshEntry->mesh) / 3;
+    if (std::strstr(meshEntry->mesh->name, "hair_pivot") != nullptr && this->hairPivot != nullptr) {
       this->hairPivot->transform = *transform;
     }
-
-    return vertices;
-  }
-
-  if (meshes[mesh].deformer != nullptr) {
-    GrannyDeformVertices(meshes[mesh].deformer, boneIndices, matrices, vertexCount, GrannyGetMeshVertices(meshes[mesh].mesh), this->deformBuffer);
-    GrannyGetMeshBytesPerIndex(meshes[mesh].mesh);
-    GrannyGetMeshIndices(meshes[mesh].mesh);
-    *indices = meshes[mesh].indices;
-    *triangleCount = GrannyGetMeshIndexCount(meshes[mesh].mesh) / 3;
+  } else if (meshEntry->deformer != nullptr) {
+    GrannyDeformVertices(meshEntry->deformer, boneIndices, matrices, vertexCount, GrannyGetMeshVertices(meshEntry->mesh), this->deformBuffer);
+    GrannyGetMeshBytesPerIndex(meshEntry->mesh);
+    GrannyGetMeshIndices(meshEntry->mesh);
+    vertices = this->deformBuffer;
+    *indices = meshEntry->indices;
+    *triangleCount = GrannyGetMeshIndexCount(meshEntry->mesh) / 3;
     transform->Identity();
-    return this->deformBuffer;
   }
 
-  return nullptr;
+  return vertices;
 }
 
 // OFFSET: 0x0075CD90
@@ -1459,18 +1456,16 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
       input.Read(&bytes, 4);
       std::vector<unsigned char> buffer;
       buffer.resize(bytes);
-      input.Read(buffer.data(), bytes);
+      input.Read(&buffer[0], bytes);
       ModelFaceHeader record;
-      std::memcpy(&record, buffer.data(), sizeof(record));
+      std::memcpy(&record, &buffer[0], sizeof(record));
+      std::memcpy(target.vertices, record.vertices, sizeof(target.vertices));
+      std::memcpy(target.textureVertices, record.textureVertices, sizeof(target.textureVertices));
       target.texture = record.texture;
       target.twoSided = record.twoSided;
-      for (int corner = 0; corner < 3; ++corner) {
-        target.vertices[corner] = record.vertices[corner];
-      }
-      std::memcpy(target.textureVertices, record.textureVertices, sizeof(target.textureVertices));
       const unsigned groups = (buffer.size() - sizeof(record)) / sizeof(std::uint32_t);
       target.smoothing.resize(groups);
-      std::memcpy(target.smoothing.data(), buffer.data() + sizeof(record), groups * sizeof(std::uint32_t));
+      std::memcpy(target.smoothing.data(), &buffer[0] + sizeof(record), groups * sizeof(std::uint32_t));
     }
 
     node->mesh->faces = faces;
