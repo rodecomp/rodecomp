@@ -1426,8 +1426,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       break;
     case ID_PLUS: {
       const int next = this->m_tab + 1;
-      UITabControl* tabs = this->m_tabs;
-      tabs->SelectTab(next != tabs->TabCount() ? next : 0);
+      this->m_tabs->SelectTab(next != this->m_tabs->TabCount() ? next : 0);
       break;
     }
     default: {
