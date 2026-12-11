@@ -3098,24 +3098,20 @@ void UIListBoxTitle::Paint() {
   std::uint32_t color = 0;
 
   for (int index = first; index < static_cast<int>(end); ++index) {
-    bool highlight = index == this->selected;
-    std::uint32_t background;
-    if (highlight) {
-      background = this->selectionColor;
-    } else {
+    if (index != this->selected) {
       const auto titleEnd = g_savedWindowCloseValue;
       const int& id = this->lines[index].id;
-      highlight = std::find(g_windowCloseValue, g_savedWindowCloseValue, id) != titleEnd;
-      if (highlight) {
-        background = this->titleColor;
+      if (std::find(g_windowCloseValue, g_savedWindowCloseValue, id) != titleEnd) {
+        this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->titleColor);
       }
+    } else {
+      this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->selectionColor);
     }
 
-    if (highlight) {
-      this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, background);
-    }
+    const int x = 3 - this->horizontalOffset;
+    const int y = (index - first) * this->lineHeight;
     this->DrawColoredText(
-      3 - this->horizontalOffset, (index - first) * this->lineHeight, this->lines[index].text.c_str(),
+      x, y, this->lines[index].text.c_str(),
       static_cast<unsigned>(this->lines[index].text.size()), color, 0, 12, false
     );
   }
