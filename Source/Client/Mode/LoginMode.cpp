@@ -2795,7 +2795,7 @@ void CLoginMode::PollNetworkStatus() {
       _snprintf(text, sizeof(text), LookupMessage(MSI_SHOUTDOWN_TIME), when.tm_year + 1900, when.tm_mon + 1, when.tm_mday, when.tm_hour, when.tm_min, when.tm_sec);
       g_windowMgr.Confirm(text, 0, true, true, 0, "메시지", 280, 120, 0);
       CPartialShutDownSchedule* schedule = new CPartialShutDownSchedule(
-        static_cast<std::int64_t>(startTime) * 10000000LL, static_cast<std::int64_t>(3600000), SCHEDULE_FIXED_INTERVAL);
+        static_cast<std::uint64_t>(startTime) * 10000000, static_cast<std::int64_t>(3600000), SCHEDULE_FIXED_INTERVAL);
       schedule->SetPeriod(endTime, startTime);
       g_timeScheduler->AddSchedule(schedule);
       break;
