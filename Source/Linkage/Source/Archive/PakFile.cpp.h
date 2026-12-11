@@ -72,7 +72,7 @@ constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry> >
   _Change_array(_Newvec, _Size, _Newcapacity);
 }
 
-template std::pair<std::set<PakUsedBlock>::iterator, bool> std::set<PakUsedBlock>::_Mybase::insert<false, 0>(PakUsedBlock&&);
+template __declspec(noinline) std::pair<std::set<PakUsedBlock>::iterator, bool> std::set<PakUsedBlock>::_Mybase::insert<false, 0>(PakUsedBlock&&);
 
 template <>
 // OFFSET: 0x005F6AC0
