@@ -755,7 +755,8 @@ void UIMessageBox::Configure(
   this->viewer->Configure(inset + 10, 22, width - inset - 20, height - 55, 0);
   unsigned red, green, blue;
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
-  this->viewer->SetBackgroundColor(RGB(red, green, blue) | 0xFF000000u);
+  const COLORREF rgb = RGB(red, green, blue);
+  this->viewer->SetBackgroundColor(rgb | 0xFF000000u);
   this->AddChild(this->viewer);
   this->viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->messageText.data()), static_cast<int>(static_cast<double>(width) / 7.5), 0, 0);
   this->m_message0 = type != MESSAGE_BOX_YES_NO ? ID_CANCEL : ID_NO;
@@ -780,8 +781,8 @@ void UIMessageBox::Configure(
     break;
   }
   case MESSAGE_BOX_OK: {
-    auto* button = new UIBitmapButton();
     int x = width - 46;
+    auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[0][0] + ".bmp").c_str(), 0, 0);
     button->SetBitmap((prefix + names[0][1] + ".bmp").c_str(), 1, 0);
     button->SetBitmap((prefix + names[0][2] + ".bmp").c_str(), 2, 0);
