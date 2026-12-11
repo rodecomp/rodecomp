@@ -9133,13 +9133,14 @@ void CGameMode::ShowActorNameBalloon(std::uint32_t id) {
   }
 
   int& placed = this->isNameBalloonPlaced;
+  std::uint32_t& actorId = this->balloonActorId;
   if (this->HasDifferentBalloonActor(id)) {
     this->balloonActorId = id;
     placed = 1;
     return;
   }
 
-  this->balloonActorId = id;
+  actorId = id;
   CRenderObject* actor = this->scene->GetGameActorByAID(id);
   if (actor) {
     CGameActor* gameActor = static_cast<CGameActor*>(actor);
