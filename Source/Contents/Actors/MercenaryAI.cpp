@@ -804,7 +804,7 @@ int AiTraceAI(lua_State* state) {
   }
   std::strcat(path, "\\TraceAI.txt");
 
-  char* buffer = const_cast<char*>(text);
+  char* buffer;
   if (file.Open(path, 0, true, false)) {
     size = file.GetSize();
     buffer = new char[size];
