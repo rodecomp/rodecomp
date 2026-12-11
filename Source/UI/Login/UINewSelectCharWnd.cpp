@@ -1183,11 +1183,13 @@ void UINewSelectCharWnd::UpdateCharacterInfo() {
   }
 
   if (this->m_slotStatus[current] == 1) {
-    this->m_windowFC->SetDisabled(1);
-    this->m_windowFC->Invalidate();
+    UIButton* button = this->m_windowFC;
+    button->SetDisabled(1);
+    button->Invalidate();
   } else {
-    this->m_windowFC->SetDisabled(0);
-    this->m_windowFC->Invalidate();
+    UIButton* button = this->m_windowFC;
+    button->SetDisabled(0);
+    button->Invalidate();
   }
 
   struct UpdateSlotButtonsInlined {
