@@ -1162,11 +1162,11 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       if (this->m_currentList) {
         this->m_currentList->Refresh(nullptr);
       }
-      return 0;
+      break;
 
     case ID_BUTTON2:
       this->RefreshCurrentList();
-      return 0;
+      break;
 
     case ID_CASHEMOTION_SHORTCUT:
       if (!g_windowMgr.LookupWindow(WID_EMOTIONWND)) {
@@ -1174,11 +1174,11 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       } else {
         g_windowMgr.CloseWindow(WID_EMOTIONWND);
       }
-      return 0;
+      break;
 
     case ID_CLOSE:
       g_windowMgr.CloseWindow(WID_CASHEMOTIONLISTWND);
-      return 0;
+      break;
 
     case ID_RADIOBTN: {
       if (this->m_tab != CASH_EMOTION_TAB_NONE) {
