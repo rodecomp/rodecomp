@@ -1923,7 +1923,8 @@ const char* UIWindow::TruncateText(const char* text, int maxBytes) {
     if (bytes > 0) {
       char* buffer = new char[bytes + 1];
       std::memcpy(buffer, text, bytes);
-      buffer[bytes] = '\0';
+      char* terminator = buffer + bytes;
+      *terminator = '\0';
       // GLOBAL: gl_25070
       static std::string truncated = "";
       truncated = buffer;
