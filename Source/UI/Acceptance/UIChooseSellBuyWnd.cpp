@@ -3490,51 +3490,50 @@ void UIEquipWnd::OnCreate(int width, int height) {
   this->AddMinimizeButton(minimizeTooltip.c_str(), 0);
 
   if (this->m_viewOther == 0) {
-    {
-      std::string prefix("유저인터페이스\\basic_interface\\");
-      const int x = this->geometry.width / 2 - 18;
-      const int bottom = this->geometry.height - this->contentOffset;
-      this->m_viewButton = new UIBitmapButton();
-      this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 0, 0);
-      this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 1, 0);
-      this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 2, 0);
-      this->m_viewButton->SetSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
-      this->m_viewButton->Move(x, IsEquipViewHidden() * 230 + bottom - 40);
-      this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
+    std::string prefix("유저인터페이스\\basic_interface\\");
+    const int x = this->geometry.width / 2 - 18;
+    const int bottom = this->geometry.height - this->contentOffset;
+    this->m_viewButton = new UIBitmapButton();
+    this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 0, 0);
+    this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 1, 0);
+    this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 2, 0);
+    this->m_viewButton->SetSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
+    this->m_viewButton->Move(x, IsEquipViewHidden() * 230 + bottom - 40);
+    this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
 
-      UIBitmapButton* const viewButton = this->m_viewButton;
-      int tooltipId = 0;
-      if (HasFalcon(g_session.m_jobFlags)) {
-        tooltipId = MSI_BIRDOFF;
-      } else if (IsRidingPeco(g_session.m_jobFlags)) {
-        switch (g_session.GetDisplayJob()) {
-        case JT_ROYAL_CHICKEN:
-        case JT_ROYAL_CHICKEN_H:
-        case JT_ROYAL_CHICKEN_B:
-        case JT_IMPERIAL_GUARD_CHICKEN:
-          tooltipId = MSI_ROYAL_CHIKENOFF;
-          break;
-        default:
-          tooltipId = MSI_CHIKENOFF;
-          break;
-        }
-      } else if (IsRidingMadogear(g_session.m_jobFlags)) {
-        tooltipId = MSI_MADOOFF;
-      } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
-        tooltipId = MSI_DRAGONOFF;
+    UIBitmapButton* const viewButton = this->m_viewButton;
+    const char* tooltip = nullptr;
+    if (HasFalcon(g_session.m_jobFlags)) {
+      tooltip = LookupMessage(MSI_BIRDOFF);
+    } else if (IsRidingPeco(g_session.m_jobFlags)) {
+      switch (g_session.GetDisplayJob()) {
+      case JT_ROYAL_CHICKEN:
+      case JT_ROYAL_CHICKEN_H:
+      case JT_ROYAL_CHICKEN_B:
+      case JT_IMPERIAL_GUARD_CHICKEN:
+        tooltip = LookupMessage(MSI_ROYAL_CHIKENOFF);
+        break;
+      default:
+        tooltip = LookupMessage(MSI_CHIKENOFF);
+        break;
       }
-      const char* tooltip = tooltipId != 0 ? LookupMessage(tooltipId) : nullptr;
-      if (g_session.replayPacketMode > 0) {
-        if (tooltip) {
-          tooltip = LookupMessage(MSI_TOOLTIP_OF_OPTIONOFF_BTN);
-        } else {
-          tooltip = LookupMessage(MSI_CARTOFF);
-        }
-      }
-      viewButton->SetTooltip(tooltip);
-      this->AddChild(this->m_viewButton);
+    } else if (IsRidingMadogear(g_session.m_jobFlags)) {
+      tooltip = LookupMessage(MSI_MADOOFF);
+    } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
+      tooltip = LookupMessage(MSI_DRAGONOFF);
     }
+    if (g_session.replayPacketMode > 0) {
+      if (tooltip) {
+        tooltip = LookupMessage(MSI_TOOLTIP_OF_OPTIONOFF_BTN);
+      } else {
+        tooltip = LookupMessage(MSI_CARTOFF);
+      }
+    }
+    viewButton->SetTooltip(tooltip);
+    this->AddChild(this->m_viewButton);
+  }
 
+  if (this->m_viewOther == 0) {
     std::string prefix("유저인터페이스\\basic_interface\\");
     const int x = this->geometry.width / 2 - 14;
     const int bottom = this->geometry.height - this->contentOffset;
