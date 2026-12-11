@@ -888,8 +888,7 @@ void CParticle::Render(bool billboard, float top, float bottom, float left, floa
 
   RenderVertex* output = this->primitive.vertices;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  const matrix* local;
-  matrix placed;
+  matrix world;
   if (!billboard) {
     matrix translation;
     std::memcpy(translation.values, g_identityMatrix, sizeof(g_identityMatrix));
@@ -899,28 +898,27 @@ void CParticle::Render(bool billboard, float top, float bottom, float left, floa
     rotation.AppendYRotation(ToRadians(g_modeMgr.GetGameMode()->camera->camera.yaw));
     matrix facing;
     facing.Compose(rotation, translation);
+    matrix placed;
     placed.Compose(this->transform, facing);
-    local = &placed;
+    world.Compose(placed, view);
   } else {
-    local = &this->transform;
+    world.Compose(this->transform, view);
   }
 
-  matrix world;
-  world.Compose(*local, view);
   for (int i = 0; i < 4; ++i) {
-    vector3d point = {output[i].x, output[i].y, output[i].z};
-    g_renderer->Project(&point.x, world.values, output[i]);
-    const float rhw = this->depthOffset + output[i].rhw;
-    output[i].rhw = rhw;
-    if (0.0f > rhw) {
+    RenderVertex& vertex = output[i];
+    vector3d point = {vertex.x, vertex.y, vertex.z};
+    g_renderer->Project(&point.x, world.values, vertex);
+    vertex.rhw += this->depthOffset;
+    if (0.0f > vertex.rhw) {
       return;
     }
 
     float z = 0.0f;
     if (depth) {
-      z = RhwToDepth(rhw);
+      z = RhwToDepth(vertex.rhw);
     }
-    output[i].z = z;
+    vertex.z = z;
   }
 
   this->primitive.texture = this->texture;
