@@ -1182,7 +1182,8 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
   }
 
   menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
-  menu->Move(g_mouse.x + 1, g_mouse.y + 1);
+  const int y = g_mouse.y + 1;
+  menu->Move(g_mouse.x + 1, y);
 }
 
 // OFFSET: 0x00ACA540
