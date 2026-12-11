@@ -203,20 +203,18 @@ void CRenderObject::ProcessMotion() {
       ++this->render.sequenceIndex;
     }
     if (this->render.sequenceIndex > this->render.sequenceLast) {
-      if (this->render.sequenceLoop == 0) {
-        this->render.sequenceIndex = this->render.sequenceLast;
-        this->render.sequenceFinished = 1;
-      } else {
+      if (this->render.sequenceLoop != 0) {
+
         ++this->render.sequenceTick;
         this->render.sequenceIndex = 0;
         return;
+      } else {
+        this->render.sequenceIndex = this->render.sequenceLast;
+        this->render.sequenceFinished = 1;
       }
     }
     ++this->render.sequenceTick;
-    return;
-  }
-
-  if (this->render.timedSequenceActive != 0) {
+  } else if (this->render.timedSequenceActive != 0) {
     if (this->render.sequenceFinished != 0) {
       this->render.animation = this->render.sequenceFinishAnimation;
       this->render.previousAnimation = this->render.sequenceFinishAnimation + this->Get8Dir(this->render.angle);
@@ -259,10 +257,7 @@ void CRenderObject::ProcessMotion() {
       this->render.sequenceFinished = 1;
     }
     ++this->render.sequenceTick;
-    return;
-  }
-
-  if (this->render.frameSequenceActive != 0) {
+  } else if (this->render.frameSequenceActive != 0) {
     if (this->render.sequenceFinished != 0) {
       this->render.animation = this->render.sequenceFinishAnimation;
       this->render.previousAnimation = this->render.sequenceFinishAnimation + this->Get8Dir(this->render.angle);
@@ -309,54 +304,53 @@ void CRenderObject::ProcessMotion() {
       }
     }
     ++this->render.sequenceTick;
-    return;
-  }
-
-  if (this->render.isMotionFinished || this->render.isMotionFreezed) {
-    const int last = static_cast<int>(action->FrameCount(this->render.previousAnimation)) - 1;
-    if (this->render.curMotion > last) {
-      this->render.curMotion = last;
-    }
-    return;
-  }
-
-  int count;
-  int motion;
-  float progress;
-  switch (this->render.motionType) {
-    case MT_LOOP:
-      this->render.curMotion =
-        static_cast<int>(frame / this->render.speed) % static_cast<int>(action->FrameCount(this->render.previousAnimation));
+  } else {
+    if (this->render.isMotionFinished || this->render.isMotionFreezed) {
+      const int last = static_cast<int>(action->FrameCount(this->render.previousAnimation)) - 1;
+      if (this->render.curMotion > last) {
+        this->render.curMotion = last;
+      }
       return;
-    case MT_ONETIME:
-      count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
-      progress = frame / this->render.speed;
-      motion = static_cast<int>(progress);
-      break;
-    case MT_STATIC: {
-      if (this->render.state != ST_ATTACK) {
+    }
+
+    int count;
+    int motion;
+    float progress;
+    switch (this->render.motionType) {
+      case MT_LOOP:
+        this->render.curMotion =
+          static_cast<int>(frame / this->render.speed) % static_cast<int>(action->FrameCount(this->render.previousAnimation));
         return;
+      case MT_ONETIME:
+        count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+        progress = frame / this->render.speed;
+        motion = static_cast<int>(progress);
+        break;
+      case MT_STATIC: {
+        if (this->render.state != ST_ATTACK) {
+          return;
+        }
+        count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+        float elapsed = frame;
+        motion = static_cast<int>(frame / this->render.speed);
+        if (motion == 2 || motion == 3) {
+          elapsed = this->render.speed * g_effectIconRadius;
+          motion = 4;
+        }
+        progress = elapsed / this->render.speed;
+        break;
       }
-      count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
-      float elapsed = frame;
-      motion = static_cast<int>(frame / this->render.speed);
-      if (motion == 2 || motion == 3) {
-        elapsed = this->render.speed * g_effectIconRadius;
-        motion = 4;
-      }
-      progress = elapsed / this->render.speed;
-      break;
+      default:
+        return;
     }
-    default:
-      return;
-  }
 
-  this->render.curMotion = motion % count;
-  progress /= static_cast<float>(count);
-  if (progress >= g_projectionDepthNumerator) {
-    this->render.curMotion = count - 1;
-    if (progress >= this->render.motionFinishThreshold) {
-      this->render.isMotionFinished = true;
+    this->render.curMotion = motion % count;
+    progress /= static_cast<float>(count);
+    if (progress >= g_projectionDepthNumerator) {
+      this->render.curMotion = count - 1;
+      if (progress >= this->render.motionFinishThreshold) {
+        this->render.isMotionFinished = true;
+      }
     }
   }
 }
