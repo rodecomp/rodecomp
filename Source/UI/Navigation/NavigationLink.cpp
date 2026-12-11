@@ -1626,11 +1626,9 @@ void CCreateLineInfo::ArrangeLines() {
   for (auto lineIt = this->m_lines.begin(); lineIt != this->m_lines.end(); ++lineIt) {
     std::vector<UIWindow*>& line = lineIt->windows;
     unsigned lineHeight = 0;
-    unsigned maxHeight = 0;
-    for (UIWindow* window : line) {
-      lineHeight = static_cast<unsigned>(window->geometry.height) > maxHeight ? window->geometry.height : maxHeight;
-      maxHeight = lineHeight;
-    }
+    std::for_each(line.begin(), line.end(), [&lineHeight](UIWindow* window) {
+      lineHeight = static_cast<unsigned>(window->geometry.height) > lineHeight ? window->geometry.height : lineHeight;
+    });
 
     switch (this->m_align) {
     case TEXT_ALIGN_LEFT: {
