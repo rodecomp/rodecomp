@@ -1964,9 +1964,9 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
   rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   vector3d position;
-  position.y = this->placement.position.y;
-  position.x = this->placement.position.x - 2.0f;
-  position.z = this->placement.position.z - 2.0f;
+  position = this->placement.position;
+  position.x -= 2.0f;
+  position.z -= 2.0f;
   rotation.AppendTranslate(&position.x);
 
   float screenX;
@@ -2025,8 +2025,8 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
     for (int triangle = 0; triangle < triangleCount; ++triangle) {
       for (int corner = 0; corner < 3; ++corner) {
         RenderVertex& output = command->vertices[vertexCount];
-        const GrannyPNT332Vertex& vertex = source[indices[vertexCount]];
-        ++vertexCount;
+        const int vertexIndex = indices[vertexCount++];
+        const GrannyPNT332Vertex& vertex = source[vertexIndex];
         position.x = vertex.position[0];
         position.y = vertex.position[1];
         position.z = vertex.position[2];
