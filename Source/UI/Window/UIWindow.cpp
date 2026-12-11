@@ -2259,14 +2259,15 @@ std::string UIWindow::FitTextToWidth(const std::string& source, int width) {
     }
 
     if (remaining.size() >= 2) {
-      std::size_t length;
-      if ((remaining[remaining.size() - 2] & 0x80) != 0 && (remaining[remaining.size() - 1] & 0x80) != 0) {
-        length = remaining.size() - 2;
+      const int size = static_cast<int>(remaining.size());
+      int length;
+      if ((remaining[size - 2] & 0x80) != 0 && (remaining[size - 1] & 0x80) != 0) {
+        length = size - 2;
       } else {
-        length = remaining.size() - 1;
+        length = size - 1;
       }
 
-      remaining.resize(length);
+      remaining.resize(static_cast<std::size_t>(length));
     }
     text = std::string(ATL::CW2AEX<128>(remaining.c_str(), CP_THREAD_ACP)) + "...";
     extent = this->TextWidth(text.c_str(), 0, 0, 12, 0, 0);
@@ -2311,22 +2312,21 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
 
     const int cellX = static_cast<int>(static_cast<float>(cell->x) * cell->scaleX);
     const int cellWidth = static_cast<int>(static_cast<float>(part->width) * cell->scaleX);
-    const int cellY = static_cast<int>(static_cast<float>(cell->y) * cell->scaleY);
     const int cellHeight = static_cast<int>(static_cast<float>(part->height) * cell->scaleY);
-    if (left > cellX) {
+    if (cellX < left) {
       originX = -cellX;
     }
     left = std::min(left, cellX);
 
-    if (right < cellX + cellWidth) {
+    if (cellX + cellWidth > right) {
       right = cellX + cellWidth;
     }
 
+    const int cellY = static_cast<int>(static_cast<float>(cell->y) * cell->scaleY);
     if (top > cellY) {
       top = cellY;
       originY = -cellY;
     }
-
     if (bottom < cellY + cellHeight) {
       bottom = cellY + cellHeight;
     }
