@@ -7360,9 +7360,11 @@ void CRagEffect::TexturedSpreadFlat(const char* name, char kind) {
     this->scene.lastPrim->state.slots[index].alphaT = 0;
     this->scene.lastPrim->state.slots[index].riseAngle = 90;
 
-    for (unsigned int step = 0; step < 21; ++step) {
-      this->scene.lastPrim->state.slots[index].height[step] = 0.0f;
-      this->scene.lastPrim->state.slots[index].flag1[step] = 0;
+    int heightSlot = index;
+    int flagSlot = index;
+    for (int step = 0; step < 21; ++step) {
+      this->scene.lastPrim->state.slots[heightSlot].height[step] = 0.0f;
+      this->scene.lastPrim->state.slots[flagSlot].flag1[step] = 0;
     }
 
     this->scene.lastPrim->state.slots[index].vecTPre.x = 0.0f;
