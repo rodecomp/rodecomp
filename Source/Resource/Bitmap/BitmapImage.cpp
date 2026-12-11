@@ -341,18 +341,12 @@ struct TgaHeader {
 };
 #pragma pack(pop)
 
-struct TgaPixel {
-  /* 0000 */ std::uint8_t blue;
-  /* 0001 */ std::uint8_t green;
-  /* 0002 */ std::uint8_t red;
-  /* 0003 */ std::uint8_t alpha;
-};
-
 // OFFSET: 0x0074C300
 // FUNCTION: fn_07873
 bool CBitmapRes::DecodeTga(const void* input, int) {
   const auto* source = static_cast<const unsigned char*>(input);
-  const TgaHeader header = *static_cast<const TgaHeader*>(input);
+  TgaHeader header;
+  std::memcpy(&header, source, sizeof(header));
   source += sizeof(header);
   if (header.colorMapType != 0 || (header.imageType != 10 && header.imageType != 2)) {
     return false;
@@ -365,41 +359,59 @@ bool CBitmapRes::DecodeTga(const void* input, int) {
   this->image.width = header.width;
   this->image.height = header.height;
   this->image.pixels = new std::uint32_t[this->image.width * this->image.height];
-  std::uint32_t* row = this->image.pixels + (this->image.height - 1) * this->image.width;
-  TgaPixel pixel = {};
-  pixel.alpha = 255;
-  // INLINED
-  auto read = [&source, &pixel](std::uint8_t bitsPerPixel) {
-    pixel.blue = *source++;
-    pixel.green = *source++;
-    pixel.red = *source++;
-    if (bitsPerPixel == 32) {
-      pixel.alpha = *source++;
-    }
-
-    return Color(pixel.alpha, pixel.red, pixel.green, pixel.blue);
-  };
+  std::uint32_t* row = this->image.pixels + this->image.width * (this->image.height - 1);
+  std::uint32_t red = 0;
+  std::uint32_t green = 0;
+  std::uint32_t blue = 0;
+  unsigned char alpha = 255;
 
   for (int y = 0; y < this->image.height; ++y) {
-    int x = 0;
-
-    while (x < this->image.width) {
+    for (int x = 0; x < this->image.width;) {
       if (header.imageType == 10) {
         const unsigned char packet = *source++;
         std::uint16_t count = (packet & 127) + 1;
         if (packet & 128) {
-          const std::uint32_t value = read(header.bitsPerPixel);
+          std::memcpy(&blue, source, 1);
+          ++source;
+          std::memcpy(&green, source, 1);
+          ++source;
+          std::memcpy(&red, source, 1);
+          ++source;
+          if (header.bitsPerPixel == 32) {
+            std::memcpy(&alpha, source, 1);
+            ++source;
+          }
 
           while (count--) {
-            row[x++] = value;
+            row[x++] = Color(alpha, red & 0xFF, green & 0xFF, blue & 0xFF);
           }
         } else {
           while (count--) {
-            row[x++] = read(header.bitsPerPixel);
+            std::memcpy(&blue, source, 1);
+            ++source;
+            std::memcpy(&green, source, 1);
+            ++source;
+            std::memcpy(&red, source, 1);
+            ++source;
+            if (header.bitsPerPixel == 32) {
+              std::memcpy(&alpha, source, 1);
+              ++source;
+            }
+            row[x++] = Color(alpha, red & 0xFF, green & 0xFF, blue & 0xFF);
           }
         }
       } else {
-        row[x++] = read(header.bitsPerPixel);
+        std::memcpy(&blue, source, 1);
+        ++source;
+        std::memcpy(&green, source, 1);
+        ++source;
+        std::memcpy(&red, source, 1);
+        ++source;
+        if (header.bitsPerPixel == 32) {
+          std::memcpy(&alpha, source, 1);
+          ++source;
+        }
+        row[x++] = Color(alpha, red & 0xFF, green & 0xFF, blue & 0xFF);
       }
     }
 
