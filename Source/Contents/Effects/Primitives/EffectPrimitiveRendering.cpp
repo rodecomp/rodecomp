@@ -695,7 +695,7 @@ void CEffectPrim::Render(int argument) {
           continue;
         }
         const float radius = slot.maxHeight;
-        const float outerRadius = radius * g_effectIconRadius;
+        const float outerRadius = radius * 4.0f;
         for (int i = 0; i <= 10; ++i) {
           std::int16_t angle = static_cast<std::int16_t>(slot.rotStart + 36 * i);
           if (angle >= 360) {
@@ -775,7 +775,7 @@ void CEffectPrim::Render(int argument) {
       float position[3] = {this->placement.position.x, this->placement.position.y, this->placement.position.z};
       RenderTriangleVertex top;
       g_renderer->Project(position, wtm.values, top);
-      position[1] -= g_projectionDepthOffset;
+      position[1] -= 10.0f;
       RenderTriangleVertex bottom;
       g_renderer->Project(position, wtm.values, bottom);
       this->state.triangles[0].vertices[0].x = top.x;
@@ -787,7 +787,7 @@ void CEffectPrim::Render(int argument) {
       this->state.triangles[0].vertices[0].diffuse = 0x9CFFFFFFu;
       this->state.triangles[0].vertices[0].u = 0.0f;
       this->state.triangles[0].vertices[0].v = 0.0f;
-      this->state.triangles[0].vertices[1].x = top.x + g_projectionDepthNumerator;
+      this->state.triangles[0].vertices[1].x = top.x + 1.0f;
       this->state.triangles[0].vertices[1].y = top.y;
       this->state.triangles[0].vertices[1].z = top.z;
       this->state.triangles[0].vertices[1].rhw = 0.999999f;
