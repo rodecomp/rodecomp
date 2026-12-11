@@ -2815,24 +2815,26 @@ void CEffectPrim::RenderRotatedRing(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    const EffectPrimitiveSlot& slot = this->state.slots[ec];
-
-    if (slot.life != 1 || slot.alphaB <= 0) {
+    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
 
-    int angle = slot.riseAngle;
-    angle += angle < 270 ? 90 : -270;
-
+    const float dist = this->state.slots[ec].distance;
+    int angle = this->state.slots[ec].riseAngle;
     for (int index = 0; index < 4; ++index) {
-      const float radial = slot.distance * g_cosTable[angle];
-      corners[index].x = g_cosTable[slot.rotStart] * radial + slot.vecBNow.x;
-      corners[index].z = radial * g_sinTable[slot.rotStart] + slot.vecBNow.z;
-      corners[index].y = slot.distance * g_sinTable[angle] + slot.vecBNow.y;
-      angle += angle + 90 < 360 ? 90 : -270;
+      angle += 90;
+      if (angle >= 360) {
+        angle -= 360;
+      }
+      const float cs = g_cosTable[angle];
+      const float sn = g_sinTable[angle];
+      corners[index].x = g_cosTable[this->state.slots[ec].rotStart] * (cs * dist);
+      corners[index].y = sn * dist;
+      corners[index].z = g_sinTable[this->state.slots[ec].rotStart] * (cs * dist);
+      corners[index] += this->state.slots[ec].vecBNow;
     }
 
-    this->RenderTeiRect(&rpCnt, slot.alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 0, 0, 1, 80, 255, 80, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, corners[0], corners[1], corners[2], corners[3], wtm, 0, 0, 1, 80, 255, 80, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   }
 }
 
@@ -2850,19 +2852,18 @@ void CEffectPrim::RenderFloorSquare(matrix& wtm) {
     }
 
     const float dist = slot.distance;
-    const vector3d& center = slot.vecBNow;
-    const float y = center.y + 0.0f;
-    int angle = slot.rotStart + 45;
-    if (angle >= 360) {
-      angle -= 360;
-    }
-
+    int angle = slot.rotStart - 45;
     for (int index = 0; index < 4; ++index) {
-      corners[index] = {dist * g_cosTable[angle] + center.x, y, dist * g_sinTable[angle] + center.z};
       angle += 90;
       if (angle >= 360) {
         angle -= 360;
       }
+      const float cs = g_cosTable[angle];
+      const float sn = g_sinTable[angle];
+      corners[index].x = cs * dist;
+      corners[index].z = sn * dist;
+      corners[index].y = 0.0f;
+      corners[index] += slot.vecBNow;
     }
 
     if (slot.flag1[1] == 1) {
@@ -2890,16 +2891,18 @@ void CEffectPrim::RenderFloorSquare2(matrix& wtm) {
     }
 
     const float dist = slot.distance;
-    const vector3d& center = slot.vecBNow;
     int angle = slot.riseAngle;
-    angle += angle < 270 ? 90 : -270;
-
     for (int index = 0; index < 4; ++index) {
-      corners[index] = {dist * g_cosTable[angle] + center.x, center.y + g_zeroValue, dist * g_sinTable[angle] + center.z};
       angle += 90;
       if (angle >= 360) {
         angle -= 360;
       }
+      const float cs = g_cosTable[angle];
+      const float sn = g_sinTable[angle];
+      corners[index].x = cs * dist;
+      corners[index].z = sn * dist;
+      corners[index].y = 0.0f;
+      corners[index] += slot.vecBNow;
     }
 
     if (slot.flag1[3] == 0) {
