@@ -131,7 +131,6 @@ void CBash::UpdateRay(CParticle* particle) {
   }
 
   alpha = static_cast<int>(static_cast<float>(alpha) + step);
-  values[0] = step;
   if (alpha < 0.0f) {
     alpha = 0;
   }
@@ -140,39 +139,34 @@ void CBash::UpdateRay(CParticle* particle) {
     alpha = limit;
   }
 
+  values[0] = step;
   particle->alpha = alpha;
 }
 
 // OFFSET: 0x00B42680
 // FUNCTION: fn_45937
 void CBash::UpdateSpark(CParticle* particle) {
-  float* values = particle->animationValues;
-  const int fadeFrame = static_cast<int>(values[8]);
-  const int limit = static_cast<int>(values[6]);
-  const float speed = values[2] + values[1];
-  const float angle = speed + values[0];
-  const float radius = values[5] + values[4];
-  float step = values[7];
-  int alpha = particle->alpha;
+  const int fadeFrame = static_cast<int>(particle->animationValues[8]);
+  const int limit = static_cast<int>(particle->animationValues[6]);
+  const float speed = particle->animationValues[2] + particle->animationValues[1];
+  const float angle = speed + particle->animationValues[0];
+  const float radius = particle->animationValues[5] + particle->animationValues[4];
+  float step = particle->animationValues[7];
+  const int oldAlpha = particle->alpha;
   if (this->frame == fadeFrame) {
-    step = static_cast<float>(-(alpha / (this->effectLifetime - this->frame)));
+    step = static_cast<float>(-(oldAlpha / (this->effectLifetime - this->frame)));
   }
 
-  alpha = static_cast<int>(static_cast<float>(alpha) + step);
-  values[0] = angle;
-  values[1] = speed;
-  values[4] = radius;
-  values[7] = step;
-
-  if (alpha < 0.0f) {
+  int alpha = static_cast<int>(static_cast<float>(oldAlpha) + step);
+  if (static_cast<float>(alpha) < 0.0f) {
     alpha = 0;
   }
 
-  if (alpha > limit) {
-    alpha = limit;
-  }
-
-  particle->alpha = alpha;
+  particle->animationValues[0] = angle;
+  particle->animationValues[1] = speed;
+  particle->animationValues[4] = radius;
+  particle->animationValues[7] = step;
+  particle->alpha = alpha <= limit ? alpha : limit;
 }
 
 // OFFSET: 0x00B42720
