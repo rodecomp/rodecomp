@@ -67,26 +67,6 @@ namespace {
   }
 
   // INLINED
-  __forceinline void ChannelMask(DeviceOwnerDX7::Channel& channel, DWORD mask) {
-    while (mask) {
-      if (mask & 1) {
-        DWORD expansion = 8;
-
-        do {
-          --expansion;
-          mask >>= 1;
-        } while (mask);
-
-        channel.expansion = expansion;
-        return;
-      }
-
-      ++channel.shift;
-      mask >>= 1;
-    }
-  }
-
-  // INLINED
   HRESULT SurfaceError(HRESULT status, unsigned code) {
     return status == DDERR_OUTOFVIDEOMEMORY ? status : DeviceError(code);
   }
@@ -261,22 +241,32 @@ HRESULT DeviceOwnerDX7::CreateSurfaces(const DDSURFACEDESC2* mode, DWORD flags) 
 
   SurfaceDescription(&this->primaryDescription, DDSD_CAPS, 0);
   this->primary->GetSurfaceDesc(&this->primaryDescription);
-  const DWORD alphaBits = this->primaryDescription.ddpfPixelFormat.dwRGBAlphaBitMask;
-  const DWORD greenBits = this->primaryDescription.ddpfPixelFormat.dwGBitMask;
-  const DWORD blueBits = this->primaryDescription.ddpfPixelFormat.dwBBitMask;
-  this->bitDepth = this->primaryDescription.ddpfPixelFormat.dwRGBBitCount;
+  this->red.shift = 0, this->red.expansion = 8;
+  this->green.shift = 0, this->green.expansion = 8;
+  this->blue.shift = 0, this->blue.expansion = 8;
+  this->alpha.shift = 0, this->alpha.expansion = 8;
+  this->alphaMask = this->primaryDescription.ddpfPixelFormat.dwRGBAlphaBitMask;
   this->redMask = this->primaryDescription.ddpfPixelFormat.dwRBitMask;
-  this->red = {0, 8};
-  this->green = {0, 8};
-  this->blue = {0, 8};
-  this->alpha = {0, 8};
-  this->alphaMask = alphaBits;
-  this->greenMask = greenBits;
-  this->blueMask = blueBits;
-  ChannelMask(this->red, this->primaryDescription.ddpfPixelFormat.dwRBitMask);
-  ChannelMask(this->green, greenBits);
-  ChannelMask(this->blue, blueBits);
-  ChannelMask(this->alpha, alphaBits);
+  this->greenMask = this->primaryDescription.ddpfPixelFormat.dwGBitMask;
+  this->blueMask = this->primaryDescription.ddpfPixelFormat.dwBBitMask;
+  this->bitDepth = this->primaryDescription.ddpfPixelFormat.dwRGBBitCount;
+  DWORD mask;
+  for (mask = this->redMask; mask && !(mask & 1); mask >>= 1)
+    this->red.shift++;
+  for (; mask; mask >>= 1)
+    this->red.expansion--;
+  for (mask = this->greenMask; mask && !(mask & 1); mask >>= 1)
+    this->green.shift++;
+  for (; mask; mask >>= 1)
+    this->green.expansion--;
+  for (mask = this->blueMask; mask && !(mask & 1); mask >>= 1)
+    this->blue.shift++;
+  for (; mask; mask >>= 1)
+    this->blue.expansion--;
+  for (mask = this->alphaMask; mask && !(mask & 1); mask >>= 1)
+    this->alpha.shift++;
+  for (; mask; mask >>= 1)
+    this->alpha.expansion--;
   if (flags & 2) {
     this->renderTarget = this->backBuffer;
   } else {
