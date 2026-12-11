@@ -179,7 +179,7 @@ bool DecryptSubXorBlockCipherBody(
 
   const std::size_t encryptedSize = cipher.CiphertextLength(GPakEx::Obfuscated<0x588A4B2C, 0xC5BD051C, std::size_t>(BLOCK_SIZE), true);
   if (input.size() <= GPakEx::Obfuscated<0xF261E719, 0x44AC41ED, std::size_t>(PLAIN_SIZE)) {
-    XorWithKey16(mask, input, destination);
+    XorWithKey16(mask, input, output);
   } else if (input.size() <= GPakEx::Obfuscated<0x31E5270B, 0x85FEE287, std::size_t>(PLAIN_SIZE) + encryptedSize) {
     const std::span<const std::uint8_t> plain = input.subspan(0, GPakEx::Obfuscated<0xE9F8CC60, 0xFED137E0, std::size_t>(PLAIN_SIZE));
     const std::span<std::uint8_t> plainOutput = destination.subspan(0, GPakEx::Obfuscated<0x0BEAF6FA, 0xC6B34342, std::size_t>(PLAIN_SIZE));
