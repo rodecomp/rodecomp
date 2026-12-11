@@ -121,25 +121,24 @@ const std::string& XmlNode::Text() {
 
       if (value == '\r' || value == '\n') {
         ++cursor;
-        continue;
-      }
-
-      std::string& text = this->text;
-      char* next = cursor + 1;
-      if (value == '&') {
-        if (std::strcmp(this->name, "registrationweb") != 0) {
-          text += this->DecodeEntity(next, end);
-          while (cursor != end && *cursor != ';') {
+      } else {
+        std::string& text = this->text;
+        char* next = cursor + 1;
+        if (value == '&') {
+          if (std::strcmp(this->name, "registrationweb") != 0) {
+            text += this->DecodeEntity(next, end);
+            while (cursor != end && *cursor != ';') {
+              ++cursor;
+            }
             ++cursor;
+          } else {
+            text.append(1, '&');
+            cursor = next;
           }
-          ++cursor;
         } else {
-          text.append(1, '&');
+          text.append(1, value);
           cursor = next;
         }
-      } else {
-        text.append(1, value);
-        cursor = next;
       }
     }
   }
