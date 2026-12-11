@@ -1552,7 +1552,10 @@ __declspec(noinline) int CSession::IsDifferentName(const char* name, const char*
   const short secondLength = static_cast<short>(std::strlen(second));
 
   const short difference = firstLength < secondLength ? secondLength - firstLength : firstLength - secondLength;
-  const short length = std::min(firstLength, secondLength);
+  short length = secondLength;
+  if (firstLength < secondLength) {
+    length = firstLength;
+  }
 
   if (firstLength >= secondLength + 2 && firstLength <= secondLength + 4) {
     short matched = 0;
