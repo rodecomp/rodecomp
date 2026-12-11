@@ -1467,11 +1467,11 @@ void UIAchViewWnd::UpdateInfo() {
 
     for (unsigned int index = 0; index < this->info->rewards.size(); ++index) {
       this->conditions[index]->Show(WINDOW_VISIBLE);
-      this->conditions[index]->SetId(this->info->rewards[index].conditionId);
+      this->conditions[index]->SetId((this->info->rewards.begin() + index)->conditionId);
 
       if (this->info->progressMode == 1) {
         const int progress = record.objectives[index];
-        const int target = this->info->rewards[index].targetCount;
+        const int target = (this->info->rewards.begin() + index)->targetCount;
         const std::string text = FormatOwnedString("%s ( %d / %d )", this->info->rewards[index].text.c_str(), progress, target);
         this->conditions[index]->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text.c_str()), 56, 0, 0);
         this->gauges[index]->Show(WINDOW_VISIBLE);
