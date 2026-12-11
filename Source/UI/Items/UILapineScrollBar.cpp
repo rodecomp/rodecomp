@@ -263,10 +263,9 @@ void UILapineBoxWnd::Paint() {
 
   for (unsigned index = 0; index < this->items.size(); ++index) {
     const auto position = this->MaterialPosition(index);
-    auto* shadow = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\shadow_item_off.bmp")));
     const int x = position.first;
     const int y = position.second;
-    this->DrawBitmap(x - 4, y + 11, shadow, true);
+    this->DrawBitmap(x - 4, y + 11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\shadow_item_off.bmp"))), true);
     this->DrawItemAndQuantity(x, y, this->items[index], 0, 0);
   }
 
