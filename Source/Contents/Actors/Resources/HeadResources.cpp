@@ -255,19 +255,20 @@ void CSession::NormalizeHead(int* head, int job) {
 // OFFSET: 0x00BAAB10
 // FUNCTION: fn_19750
 std::string EquipmentResourceMgr::GetHeadPalName(int head, int job, int sex, int palette) {
-  std::string result;
-  std::string sexName;
-  std::string headName;
+  int* const headIndex = &head;
+  std::string result = "";
+  std::string sexName = "";
+  std::string headName = "";
 
   if (g_session.IsDoramJob(job) == true) {
-    if (head < 1 || head >= 11) {
-      head = 10;
+    if (*headIndex < 1 || *headIndex >= 11) {
+      *headIndex = 10;
     }
 
     if (sex == SEX_MALE) {
-      headName = g_session.m_doramMaleHeadNames[head];
+      headName = g_session.m_doramMaleHeadNames[*headIndex];
     } else if (sex == SEX_FEMALE) {
-      headName = g_session.m_doramFemaleHeadNames[head];
+      headName = g_session.m_doramFemaleHeadNames[*headIndex];
     }
 
     if (!ResourceMgr::Instance().Exists(result.c_str())) {
@@ -277,12 +278,12 @@ std::string EquipmentResourceMgr::GetHeadPalName(int head, int job, int sex, int
 
     return result;
   } else {
-    g_session.NormalizeHead(&head, job);
+    g_session.NormalizeHead(headIndex, job);
 
     if (sex == SEX_MALE) {
-      headName = g_session.m_humanMaleHeadNames[head];
+      headName = g_session.m_humanMaleHeadNames[*headIndex];
     } else if (sex == SEX_FEMALE) {
-      headName = g_session.m_humanFemaleHeadNames[head];
+      headName = g_session.m_humanFemaleHeadNames[*headIndex];
     }
 
     sexName = SexNameOf(sex);
