@@ -6168,8 +6168,7 @@ struct GameModeStoredRecord00DA {
   /* 000C */ std::uint16_t cellY;
   /* 000E */ unsigned char sex;
   /* 000F */ std::uint16_t head;
-  /* 0011 */ int weapon;
-  /* 0015 */ int shield;
+  /* 0011 */ std::int64_t weapon;
   /* 0019 */ std::uint16_t accessory;
   /* 001B */ std::uint16_t accessory2;
   /* 001D */ std::uint16_t accessory3;
@@ -6307,7 +6306,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
         const auto* stored = reinterpret_cast<const GameModeStoredRecord00DA*>(record.data());
         this->SpawnStandingPc2(
           stored->aid, stored->job, stored->cellX, stored->cellY, stored->sex, stored->head,
-          stored->weapon, stored->shield, stored->accessory, stored->accessory2, stored->accessory3, stored->headPalette,
+          static_cast<int>(stored->weapon), static_cast<int>(stored->weapon >> 32), stored->accessory, stored->accessory2, stored->accessory3, stored->headPalette,
           stored->bodyPalette, stored->robe, stored->text, stored->bodyCostume
         );
         break;
@@ -7032,9 +7031,7 @@ __forceinline std::vector<char> BuildStoredActorRecord(CGameActor* actor, CGameM
   stored->cellX = static_cast<std::uint16_t>(actor->movementState[5]);
   stored->cellY = static_cast<std::uint16_t>(actor->destCellY);
   stored->head = static_cast<std::uint16_t>(pc->head);
-  const std::int64_t value = actor->GetWeapon();
-  stored->weapon = static_cast<int>(value);
-  stored->shield = static_cast<int>(value >> 32);
+  stored->weapon = actor->GetWeapon();
   stored->accessory = static_cast<std::uint16_t>(pc->accessory);
   stored->accessory2 = static_cast<std::uint16_t>(pc->accessory2);
   stored->accessory3 = static_cast<std::uint16_t>(pc->accessory3);
