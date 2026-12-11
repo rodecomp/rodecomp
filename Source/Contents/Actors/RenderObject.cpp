@@ -4018,9 +4018,9 @@ void CGrannyCorpse3d::Render(int argument) {
   float reciprocalDepth;
   g_renderer->ProjectViewport(&this->position.x, view.values, &screenX, &screenY, &reciprocalDepth);
 
+  int triangleCount;
   for (int mesh = 0; mesh < this->model->instance->meshCount; ++mesh) {
     this->model->deformBuffer = this->vertices[mesh];
-    int triangleCount;
     const GrannyPNT332Vertex* source = static_cast<const GrannyPNT332Vertex*>(
       this->model->GetMeshRenderData(mesh, &texture, &indices, &triangleCount, &transform, nullptr)
     );
@@ -4049,8 +4049,9 @@ void CGrannyCorpse3d::Render(int argument) {
         output.v = vertex.uv[1];
         const float shade = light[0] * vertex.normal[0] + light[1] * vertex.normal[1] + light[2] * vertex.normal[2];
         const float clamped = 1.0f < shade ? 1.0f : shade;
-        this->brightness = static_cast<unsigned>((0.0f > clamped ? 0.0f : clamped) * 100.0f + 155.0f);
-        output.diffuse = (this->alpha << 24) + static_cast<unsigned char>(this->brightness) * 0x10101;
+        const unsigned intensity = static_cast<unsigned>((0.0f > clamped ? 0.0f : clamped) * 100.0f + 155.0f);
+        this->brightness = intensity;
+        output.diffuse = (this->alpha << 24) + static_cast<unsigned char>(intensity) * 0x10101;
       }
     }
 
