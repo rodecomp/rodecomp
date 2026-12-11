@@ -8578,9 +8578,10 @@ void CRagEffect::TexturedQuadRing(std::int16_t baseAlpha, const char* name, char
   this->scene.lastPrim->state.slots[3].vecBNow.y = 0.0f;
 
   for (int i = 0; i < 4; ++i) {
+    int slot = i;
     for (int j = 0; j < 21; ++j) {
-      this->scene.lastPrim->state.slots[i].height[j] = 0.0f;
-      this->scene.lastPrim->state.slots[i].flag1[j] = 0;
+      this->scene.lastPrim->state.slots[slot].height[j] = 0.0f;
+      this->scene.lastPrim->state.slots[slot].flag1[j] = 0;
     }
 
     if (this->state.duration <= 60) {
