@@ -1876,7 +1876,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
     // GLOBAL: gl_25292
     // GLOBAL: gl_25291
     // GLOBAL: gl_25290
-    this->targetList->SetImages(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0xFFABE3D5D1BBEF73ULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_press.bmp", 0x0399459DAF454F0FULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_over.bmp", 0xD5A78DB38D8DAFABULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0x8783C33941E15117ULL));
+    this->targetList->SetImages(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0xFFABE3D5D1BBEF73ULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_press.bmp", 0x0399459DAF454F0FULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_over.bmp", 0xD5A78DB38D8DAFABULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0x8783C33941E15117ULL));
   }
   {
     auto* const list = this->targetList;
@@ -1889,7 +1889,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   {
     // GLOBAL: gl_25295
     // GLOBAL: gl_25294
-    this->targetList->SetScrollBarButtonImages(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\scroll_arrow_up.bmp", 0x271B45771F83DD9FULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\scroll_arrow_dowm.bmp", 0xC70319B5EB61598FULL));
+    this->targetList->SetScrollBarButtonImages(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\EnchantUI\\scroll_arrow_up.bmp", 0x271B45771F83DD9FULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\scroll_arrow_dowm.bmp", 0xC70319B5EB61598FULL));
   }
   {
     // GLOBAL: gl_25296
