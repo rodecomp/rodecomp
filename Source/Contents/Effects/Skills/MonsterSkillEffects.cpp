@@ -509,7 +509,7 @@ void CStemSpearEffect::OnProcess() {
 
       const float x = this->position[0] + emitter->velocity.x;
       const float z = this->position[2] + emitter->velocity.z;
-      const float y = this->position[1] - g_projectionDepthOffset;
+      const float y = this->position[1] - 10.0f;
       emitter->position.x = x;
       emitter->position.z = z;
       emitter->position.y = y;
