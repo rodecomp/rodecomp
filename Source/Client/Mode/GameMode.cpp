@@ -9414,14 +9414,10 @@ int CGameMode::ProcessGroundClick(int result) {
 
   row = -1;
   column = -1;
-  if (!this->PickScreenTerrain(column, row)) {
-    return result;
-  }
-
-  const std::uint32_t& homunAid = g_session.m_homunAid;
-  const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
-  if (g_session.homunAlive != 0) {
-    if (HIBYTE(GetAsyncKeyState(VK_MENU)) && g_mouse.buttons[1] == 1) {
+  if (this->PickScreenTerrain(column, row)) {
+    const std::uint32_t& homunAid = g_session.m_homunAid;
+    const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
+    if (g_session.homunAlive != 0 && HIBYTE(GetAsyncKeyState(VK_MENU)) && g_mouse.buttons[1] == 1) {
       if (g_session.selectHomunEnemy == 0) {
         CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
         if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
@@ -9432,205 +9428,198 @@ int CGameMode::ProcessGroundClick(int result) {
             message.y = row;
             homun->SetResMsg2AI(&message, 0);
           }
-          return result;
+        } else {
+          g_session.homunEnemyX = column;
+          g_session.homunEnemyY = row;
+          g_session.homunEnemyGid = 0;
+          g_session.attackHomunEnemy = 0;
+          if (homun && homun->HasActiveHomunculusAI()) {
+            AiMessage message = {};
+            message.type = MOVE_CMD;
+            message.x = column;
+            message.y = row;
+            homun->SetMsg2AI(&message, 0);
+          }
+          g_session.moveHomunEnemy = 1;
         }
-
-        g_session.homunEnemyX = column;
-        g_session.homunEnemyY = row;
-        g_session.homunEnemyGid = 0;
-        g_session.attackHomunEnemy = 0;
-        if (homun && homun->HasActiveHomunculusAI()) {
-          AiMessage message = {};
-          message.type = MOVE_CMD;
-          message.x = column;
-          message.y = row;
-          homun->SetMsg2AI(&message, 0);
-        }
-        g_session.moveHomunEnemy = 1;
       } else {
         g_session.selectHomunEnemy = 0;
       }
-      return result;
-    }
-
-    if (g_session.homunAlive != 0 && g_mouse.buttons[1] == 1) {
-      g_session.ClearHomunStatus();
-    }
-  }
-
-  if (g_session.mercenaryAlive != 0) {
-    if (HIBYTE(GetAsyncKeyState(VK_MENU)) && g_mouse.buttons[0] == 1) {
-      if (g_session.selectMercenaryEnemy != 0) {
-        g_session.selectMercenaryEnemy = 0;
-        return result;
+    } else {
+      if (g_session.homunAlive != 0 && g_mouse.buttons[1] == 1) {
+        g_session.ClearHomunStatus();
       }
 
-      CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
-      if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-        if (mercenary && mercenary->HasActiveMercenaryAI()) {
-          AiMessage message = {};
-          message.type = MOVE_CMD;
-          message.x = column;
-          message.y = row;
-          mercenary->SetResMsg2AI(&message, 1);
+      if (g_session.mercenaryAlive != 0 && HIBYTE(GetAsyncKeyState(VK_MENU)) && g_mouse.buttons[0] == 1) {
+        if (g_session.selectMercenaryEnemy == 0) {
+          CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+          if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
+            if (mercenary && mercenary->HasActiveMercenaryAI()) {
+              AiMessage message = {};
+              message.type = MOVE_CMD;
+              message.x = column;
+              message.y = row;
+              mercenary->SetResMsg2AI(&message, 1);
+            }
+          } else {
+            g_session.mercenaryEnemyX = column;
+            g_session.mercenaryEnemyY = row;
+            g_session.mercenaryEnemyGid = 0;
+            g_session.attackMercenaryEnemy = 0;
+            if (mercenary && mercenary->HasActiveMercenaryAI()) {
+              AiMessage message = {};
+              message.type = MOVE_CMD;
+              message.x = column;
+              message.y = row;
+              mercenary->SetMsg2AI(&message, 1);
+            }
+            g_session.moveMercenaryEnemy = 1;
+          }
+        } else {
+          g_session.selectMercenaryEnemy = 0;
         }
-        return result;
-      }
-
-      g_session.mercenaryEnemyX = column;
-      g_session.mercenaryEnemyY = row;
-      g_session.mercenaryEnemyGid = 0;
-      g_session.attackMercenaryEnemy = 0;
-      if (mercenary && mercenary->HasActiveMercenaryAI()) {
-        AiMessage message = {};
-        message.type = MOVE_CMD;
-        message.x = column;
-        message.y = row;
-        mercenary->SetMsg2AI(&message, 1);
-      }
-      g_session.moveMercenaryEnemy = 1;
-      return result;
-    }
-
-    if (g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1) {
-      g_session.ResetMercenaryStats();
-      if (this->skillUseType == SUT_TO_GROUND && g_session.IsMercenarySkill(this->skillId)) {
-        CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
-        if (mercenary && mercenary->HasActiveMercenaryAI()) {
-          const std::uint32_t state = mercenary->render.state;
-          if (state == ST_MOVE || state == ST_STAND || state == ST_DAMAGE) {
-            AiMessage message;
-            message.type = SKILL_AREA_CMD;
-            message.x = column;
-            message.y = row;
-            message.skill = this->skillId;
-            message.level = this->skillUseLevel;
-            message.target = 0;
-            mercenary->SetMsg2AI(&message, 1);
-            return MOUSE_INPUT_HANDLED;
+      } else {
+        if (g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1) {
+          g_session.ResetMercenaryStats();
+          if (this->skillUseType == SUT_TO_GROUND && g_session.IsMercenarySkill(this->skillId)) {
+            CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+            if (mercenary && mercenary->HasActiveMercenaryAI()) {
+              const std::uint32_t state = mercenary->render.state;
+              if (state == ST_MOVE || state == ST_STAND || state == ST_DAMAGE) {
+                AiMessage message;
+                message.type = SKILL_AREA_CMD;
+                message.x = column;
+                message.y = row;
+                message.skill = this->skillId;
+                message.level = this->skillUseLevel;
+                message.target = 0;
+                mercenary->SetMsg2AI(&message, 1);
+                return MOUSE_INPUT_HANDLED;
+              }
+            }
           }
         }
+
+        int pickedColumn = column;
+        if (this->skillUseType == SUT_TO_GROUND && g_mouse.buttons[0] == 1 && (result == MOUSE_INPUT_UNHANDLED || result == MOUSE_INPUT_PASS_THROUGH)) {
+          result = MOUSE_INPUT_HANDLED;
+          if (g_session.IsHomunculusSkill(this->skillId) == 1 && g_session.homunAlive == 1) {
+            CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
+            if (homun && homun->HasActiveHomunculusAI() == true) {
+              switch (homun->render.state) {
+              case ST_STAND:
+              case ST_MOVE:
+              case ST_DAMAGE: {
+                AiMessage message;
+                message.type = SKILL_AREA_CMD;
+                message.x = column;
+                message.y = row;
+                message.level = this->skillUseLevel;
+                message.skill = this->skillId;
+                message.target = 0;
+                homun->SetMsg2AI(&message, 0);
+                return MOUSE_INPUT_HANDLED;
+              }
+              }
+            }
+          }
+
+          if (this->scene->player) {
+            const int skill = this->skillId;
+            this->scene->player->SendMsg(nullptr, AM_PROCEEDGROUNDSKILL, skill, pickedColumn, row, 0, 0, 0);
+            const int level = this->skillUseLevel;
+            this->scene->player->SendMsg(nullptr, AM_SET_SKILL_USE_LEVEL, level, 0, 0, 0, 0, 0);
+          }
+        }
+
+        if (HIBYTE(GetAsyncKeyState(VK_CONTROL))) {
+          return result;
+        }
+        if (this->noMove != 0) {
+          return result;
+        }
+        if (result != MOUSE_INPUT_UNHANDLED && result != MOUSE_INPUT_PASS_THROUGH) {
+          return result;
+        }
+        if (this->drag.source != DRAG_NONE) {
+          return result;
+        }
+
+        if (g_session.m_showEffects != 0) {
+          g_groundOverlayA = pickedColumn;
+          g_groundOverlayB = row;
+          g_groundOverlaySkip = 0;
+          int color;
+          int skip = 0;
+          const TerrainHeightCell* cell = pickedColumn >= 0 ? this->scene->terrain->CellAt(pickedColumn, row) : nullptr;
+          if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
+            color = 0xFEFF0000;
+            skip = 1;
+          } else if (cell->type == TERRAIN_CELL_CLIFF) {
+            color = 0xFEFFFF00;
+            skip = 1;
+          } else {
+            color = 0x6600FFAA;
+          }
+          g_groundOverlayC = color;
+          g_groundOverlaySkip = shopSuspended ? 1 : skip;
+        }
+
+        std::uint32_t& clickTick = this->leftBtnClickTick;
+        const DWORD now = timeGetTime();
+        if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2) {
+          if (now <= clickTick + 600) {
+            return result;
+          }
+          if (this->isAutoMoveClickOn == 0) {
+            return result;
+          }
+        } else {
+          if (g_mouse.buttons[0] != 1) {
+            return result;
+          }
+          if (g_mouse.buttons[1] == 2) {
+            return result;
+          }
+        }
+
+        g_windowMgr.UpdateNavigationList();
+        clickTick = timeGetTime();
+        if (HIBYTE(GetAsyncKeyState(VK_SHIFT)) || g_windowMgr.chatRoomWnd || this->scene->player->render.state == ST_SIT) {
+          this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, pickedColumn, row, 0, 0, 0, 0);
+          return result;
+        }
+
+        bool findClosest = true;
+        CPlayer* player = this->scene->player;
+        const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
+        if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF &&
+            (pickedColumn != player->destCellX || row != player->destCellZ)) {
+          int startColumn;
+          int startRow;
+          int startSubColumn;
+          int startSubRow;
+          this->WorldSubcell(player->placement.position.x, player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
+          if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, row) && !this->IsRegisterCell(pickedColumn, row)) {
+            findClosest = false;
+          }
+        }
+
+        if (findClosest) {
+          if (!this->GetClosestValidCell(&column, &row)) {
+            return result;
+          }
+          pickedColumn = column;
+        }
+
+        if (g_windowMgr.menuWnd) {
+          g_windowMgr.CloseWindow(WID_MENUWND);
+        }
+        if (this->scene->player) {
+          this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, pickedColumn, row, 0, 0, 0, 0);
+        }
       }
     }
-  }
-
-  int pickedColumn = column;
-  if (this->skillUseType == SUT_TO_GROUND && g_mouse.buttons[0] == 1 && (result == MOUSE_INPUT_UNHANDLED || result == MOUSE_INPUT_PASS_THROUGH)) {
-    result = MOUSE_INPUT_HANDLED;
-    if (g_session.IsHomunculusSkill(this->skillId) == 1 && g_session.homunAlive == 1) {
-      CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
-      if (homun && homun->HasActiveHomunculusAI() == true) {
-        switch (homun->render.state) {
-        case ST_STAND:
-        case ST_MOVE:
-        case ST_DAMAGE: {
-          AiMessage message;
-          message.type = SKILL_AREA_CMD;
-          message.x = column;
-          message.y = row;
-          message.level = this->skillUseLevel;
-          message.skill = this->skillId;
-          message.target = 0;
-          homun->SetMsg2AI(&message, 0);
-          return MOUSE_INPUT_HANDLED;
-        }
-        }
-      }
-    }
-
-    if (this->scene->player) {
-      const int skill = this->skillId;
-      this->scene->player->SendMsg(nullptr, AM_PROCEEDGROUNDSKILL, skill, pickedColumn, row, 0, 0, 0);
-      const int level = this->skillUseLevel;
-      this->scene->player->SendMsg(nullptr, AM_SET_SKILL_USE_LEVEL, level, 0, 0, 0, 0, 0);
-    }
-  }
-
-  if (HIBYTE(GetAsyncKeyState(VK_CONTROL))) {
-    return result;
-  }
-  if (this->noMove != 0) {
-    return result;
-  }
-  if (result != MOUSE_INPUT_UNHANDLED && result != MOUSE_INPUT_PASS_THROUGH) {
-    return result;
-  }
-  if (this->drag.source != DRAG_NONE) {
-    return result;
-  }
-
-  if (g_session.m_showEffects != 0) {
-    g_groundOverlayA = pickedColumn;
-    g_groundOverlayB = row;
-    g_groundOverlaySkip = 0;
-    int color;
-    int skip = 0;
-    const TerrainHeightCell* cell = pickedColumn >= 0 ? this->scene->terrain->CellAt(pickedColumn, row) : nullptr;
-    if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
-      color = 0xFEFF0000;
-      skip = 1;
-    } else if (cell->type == TERRAIN_CELL_CLIFF) {
-      color = 0xFEFFFF00;
-      skip = 1;
-    } else {
-      color = 0x6600FFAA;
-    }
-    g_groundOverlayC = color;
-    g_groundOverlaySkip = shopSuspended ? 1 : skip;
-  }
-
-  std::uint32_t& clickTick = this->leftBtnClickTick;
-  const DWORD now = timeGetTime();
-  if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2) {
-    if (now <= clickTick + 600) {
-      return result;
-    }
-    if (this->isAutoMoveClickOn == 0) {
-      return result;
-    }
-  } else {
-    if (g_mouse.buttons[0] != 1) {
-      return result;
-    }
-    if (g_mouse.buttons[1] == 2) {
-      return result;
-    }
-  }
-
-  g_windowMgr.UpdateNavigationList();
-  clickTick = timeGetTime();
-  if (HIBYTE(GetAsyncKeyState(VK_SHIFT)) || g_windowMgr.chatRoomWnd || this->scene->player->render.state == ST_SIT) {
-    this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, pickedColumn, row, 0, 0, 0, 0);
-    return result;
-  }
-
-  bool findClosest = true;
-  CPlayer* player = this->scene->player;
-  const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
-  if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF &&
-      (pickedColumn != player->destCellX || row != player->destCellZ)) {
-    int startColumn;
-    int startRow;
-    int startSubColumn;
-    int startSubRow;
-    this->WorldSubcell(player->placement.position.x, player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
-    if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, row) && !this->IsRegisterCell(pickedColumn, row)) {
-      findClosest = false;
-    }
-  }
-
-  if (findClosest) {
-    if (!this->GetClosestValidCell(&column, &row)) {
-      return result;
-    }
-    pickedColumn = column;
-  }
-
-  if (g_windowMgr.menuWnd) {
-    g_windowMgr.CloseWindow(WID_MENUWND);
-  }
-  if (this->scene->player) {
-    this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, pickedColumn, row, 0, 0, 0, 0);
   }
   return result;
 }
