@@ -4942,92 +4942,91 @@ bool CEffectPrim::PrimFloatingBubbles() {
 // OFFSET: 0x00BBEE90
 // FUNCTION: fn_19815
 bool CEffectPrim::PrimPulsingColumns() {
+  int i;
+  int ec;
+
   const CView* view = g_modeMgr.GetGameMode()->camera;
 
   if (this->state.slots[0].flag1[0] == PULSING_COLUMN_CAMERA_ALIGNED_WAVE) {
-    this->state.slots[2].alphaT = static_cast<std::int16_t>(360 - static_cast<int>(view->camera.yaw));
+    this->state.slots[2].alphaT = static_cast<std::int16_t>(view->camera.yaw);
+    this->state.slots[2].alphaT = 360 - this->state.slots[2].alphaT;
   }
 
   this->placement.position = this->state.master->placement.position;
 
-  for (int index = 0; index < 4; ++index) {
-    if (this->state.slots[index].life != 1) {
-      continue;
-    }
+  for (ec = 0; ec < 4; ec++) {
+    if (this->state.slots[ec].life == 1) {
+      this->state.slots[ec].process += 1;
 
-    ++this->state.slots[index].process;
-
-    if (this->state.slots[index].flag1[0] == PULSING_COLUMN_FAST_SPIN) {
-      this->state.slots[index].rotStart += index + 8;
-    } else if (this->state.slots[index].flag1[0] == PULSING_COLUMN_SHORT_PULSE) {
-      this->state.slots[index].rotStart += index < 2 ? index + 4 : index + 2;
-    } else if (this->state.slots[index].flag1[0] == PULSING_COLUMN_SLOWER_SPIN) {
-      this->state.slots[index].rotStart += index + 6;
-    }
-
-    if (this->state.slots[index].rotStart >= 360) {
-      this->state.slots[index].rotStart -= 360;
-    }
-
-    if (this->state.slots[index].process < this->state.slots[index].alphaT || this->state.slots[index].alphaT < 0) {
-      if (this->state.slots[index].process < 16) {
-        if (this->state.slots[index].flag1[0] == PULSING_COLUMN_SHORT_PULSE) {
-          this->state.slots[index].alphaB += 3;
-        } else if (this->state.slots[index].flag1[0] == PULSING_COLUMN_SLOWER_SPIN) {
-          this->state.slots[index].alphaB += 2;
+      if (this->state.slots[ec].flag1[0] == PULSING_COLUMN_FAST_SPIN) {
+        this->state.slots[ec].rotStart += ec + 8;
+      } else if (this->state.slots[ec].flag1[0] == PULSING_COLUMN_SHORT_PULSE) {
+        if (ec < 2) {
+          this->state.slots[ec].rotStart += ec + 4;
         } else {
-          this->state.slots[index].alphaB += 5;
+          this->state.slots[ec].rotStart += ec + 2;
+        }
+      } else if (this->state.slots[ec].flag1[0] == PULSING_COLUMN_SLOWER_SPIN) {
+        this->state.slots[ec].rotStart += ec + 6;
+      }
+
+      if (this->state.slots[ec].rotStart >= 360) {
+        this->state.slots[ec].rotStart -= 360;
+      }
+
+      if (this->state.slots[ec].process >= this->state.slots[ec].alphaT && this->state.slots[ec].alphaT >= 0) {
+        this->state.slots[ec].alphaB -= 2;
+        if (this->state.slots[ec].alphaB < 0) {
+          this->state.slots[ec].alphaB = 0;
+        }
+      } else if (this->state.slots[ec].process < 16) {
+        if (this->state.slots[ec].flag1[0] == PULSING_COLUMN_SHORT_PULSE) {
+          this->state.slots[ec].alphaB += 3;
+        } else if (this->state.slots[ec].flag1[0] == PULSING_COLUMN_SLOWER_SPIN) {
+          this->state.slots[ec].alphaB += 2;
+        } else {
+          this->state.slots[ec].alphaB += 5;
         }
 
-        if (this->state.slots[index].alphaB > 180) {
-          this->state.slots[index].alphaB = 180;
+        if (this->state.slots[ec].alphaB > 180) {
+          this->state.slots[ec].alphaB = 180;
         }
       }
-    } else {
-      this->state.slots[index].alphaB -= 2;
 
-      if (this->state.slots[index].alphaB < 0) {
-        this->state.slots[index].alphaB = 0;
-      }
-    }
+      for (i = 0; i < 21; i++) {
+        int sinLimit;
+        if (this->state.slots[ec].flag1[i] == PULSING_COLUMN_WAVE || this->state.slots[ec].flag1[i] == PULSING_COLUMN_CAMERA_ALIGNED_WAVE) {
+          sinLimit = i * 34;
+          if (ec == 0) {
+            sinLimit += this->state.slots[ec].process * 4;
+          } else if (ec == 1) {
+            sinLimit += this->state.slots[ec].process * 3;
+          } else {
+            sinLimit += this->state.slots[ec].process * 2;
+          }
+          sinLimit %= 360;
 
-    for (int column = 0; column < 21; ++column) {
-      const char kind = this->state.slots[index].flag1[column];
+          this->state.slots[ec].height[i] = ((this->state.slots[ec].maxHeight * 0.75f) + (this->state.slots[ec].maxHeight * 0.25f * g_sinTable[sinLimit]));
 
-      if (kind == PULSING_COLUMN_WAVE || kind == PULSING_COLUMN_CAMERA_ALIGNED_WAVE) {
-        int phase;
+          if (this->state.slots[ec].process <= 90) {
+            this->state.slots[ec].height[i] *= g_sinTable[this->state.slots[ec].process];
+          }
 
-        if (index == 0) {
-          phase = column * 34 + this->state.slots[0].process * 4;
-        } else if (index == 1) {
-          phase = column * 34 + this->state.slots[1].process * 3;
-        } else {
-          phase = (this->state.slots[index].process + column * 17) * 2;
-        }
-
-        this->state.slots[index].height[column] =
-            this->state.slots[index].maxHeight * 0.25f * g_sinTable[phase % 360] + this->state.slots[index].maxHeight * 0.75f;
-
-        if (this->state.slots[index].process <= 90) {
-          this->state.slots[index].height[column] *= g_sinTable[this->state.slots[index].process];
-        }
-
-        if (this->state.slots[index].height[column] < 0.0f) {
-          this->state.slots[index].height[column] = 0.0f;
-        }
-      } else if (kind == PULSING_COLUMN_FAST_SPIN || kind == PULSING_COLUMN_SLOWER_SPIN) {
-        this->state.slots[index].height[column] = this->state.slots[index].maxHeight;
-
-        if (this->state.slots[index].process <= 90) {
-          this->state.slots[index].height[column] *= g_sinTable[this->state.slots[index].process];
-        }
-      } else if (kind == PULSING_COLUMN_SHORT_PULSE) {
-        this->state.slots[index].height[column] = this->state.slots[index].maxHeight;
-
-        if (this->state.slots[index].process <= 45) {
-          this->state.slots[index].height[column] *= g_sinTable[this->state.slots[index].process * 4];
-        } else {
-          this->state.slots[index].height[column] = 0.0f;
+          if (this->state.slots[ec].height[i] < 0) {
+            this->state.slots[ec].height[i] = 0;
+          }
+        } else if (this->state.slots[ec].flag1[i] == PULSING_COLUMN_FAST_SPIN || this->state.slots[ec].flag1[i] == PULSING_COLUMN_SLOWER_SPIN) {
+          this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight;
+          if (this->state.slots[ec].process <= 90) {
+            this->state.slots[ec].height[i] *= g_sinTable[this->state.slots[ec].process];
+          }
+        } else if (this->state.slots[ec].flag1[i] == PULSING_COLUMN_SHORT_PULSE) {
+          this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight;
+          if (this->state.slots[ec].process <= 45) {
+            this->state.slots[ec].height[i] *= g_sinTable[this->state.slots[ec].process * 4];
+          } else {
+            this->state.slots[ec].height[i] = 0;
+          }
         }
       }
     }
