@@ -920,9 +920,11 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       if (this->searchActive == 1) {
         if (this->searchResults.size() > static_cast<std::size_t>((this->page + 1) * 6)) {
           this->ClearChecks();
+          break;
         }
       } else if (RodexMailsOfType(g_rodexMailStore->inboxType)->size() > static_cast<std::size_t>((this->page + 1) * 6)) {
         this->ClearChecks();
+        break;
       }
       break;
     }
@@ -1166,12 +1168,11 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
           for (std::vector<RodexMailEntry>::iterator entry = this->searchResults.begin(); entry != this->searchResults.end(); ++entry) {
             if (entry->first == 0) {
               RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(entry->second);
-              if (mail == g_rodexMailStore->m_mails0.end() || mail->second.isKnownSender > 0) {
-                this->RequestMailAttachments(entry->first, entry->second);
+              if (mail != g_rodexMailStore->m_mails0.end() && mail->second.isKnownSender <= 0) {
+                continue;
               }
-            } else {
-              this->RequestMailAttachments(entry->first, entry->second);
             }
+            this->RequestMailAttachments(entry->first, entry->second);
           }
         } else {
           const int mailType = g_rodexMailStore->inboxType;
