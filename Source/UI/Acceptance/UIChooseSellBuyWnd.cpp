@@ -323,9 +323,14 @@ UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swa
   this->contentOffset = 0;
   this->m_page = EQUIPMENT_PAGE_NORMAL;
   this->m_contentTop = 20;
-  for (int index = 0; index < 8; ++index) {
-    this->appearance[index] = 0;
-  }
+  this->displayJob = 0;
+  this->displaySex = 0;
+  this->displayHead = 0;
+  this->upperHeadgear = 0;
+  this->middleHeadgear = 0;
+  this->lowerHeadgear = 0;
+  this->bodyStyle = 0;
+  this->headPalette = 0;
   this->costumeJob = 0;
   this->swapButton = 0;
   this->m_scrollBar = nullptr;
@@ -658,12 +663,12 @@ void UIEquipWnd::Paint() {
 
     this->DrawEquipSlots();
     this->RefreshLook();
-    const short job = this->appearance[0];
-    const unsigned char sex = static_cast<unsigned char>(this->appearance[1]);
-    const short head = static_cast<short>(this->appearance[2]);
-    const short weapon = static_cast<short>(this->appearance[3]);
-    const short shield = static_cast<short>(this->appearance[4]);
-    const short accessory = static_cast<short>(this->appearance[5]);
+    const short job = this->displayJob;
+    const unsigned char sex = static_cast<unsigned char>(this->displaySex);
+    const short head = static_cast<short>(this->displayHead);
+    const short weapon = static_cast<short>(this->upperHeadgear);
+    const short shield = static_cast<short>(this->middleHeadgear);
+    const short accessory = static_cast<short>(this->lowerHeadgear);
     const short costumeJob = static_cast<short>(this->costumeJob);
     FuncDrawWNDChar(
       this,
@@ -671,7 +676,7 @@ void UIEquipWnd::Paint() {
       149,
       sex,
       job,
-      this->appearance[0],
+      this->displayJob,
       costumeJob,
       head,
       weapon,
@@ -680,8 +685,8 @@ void UIEquipWnd::Paint() {
       this->robeId,
       0,
       g_session.madogearType,
-      this->appearance[6],
-      this->appearance[7],
+      this->bodyStyle,
+      this->headPalette,
       0,
       0,
       this->m_updateTick
@@ -12032,35 +12037,35 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 void UIEquipWnd::RefreshLook()
 {
   if (m_viewOther == 0) {
-    appearance[0] = g_session.GetDisplayJob();
-    appearance[1] = g_session.GetCurrentSex();
-    appearance[2] = g_session.m_head;
-    appearance[6] = g_session.m_bodyStyle;
-    appearance[7] = g_session.m_headPalette;
+    displayJob = g_session.GetDisplayJob();
+    displaySex = g_session.GetCurrentSex();
+    displayHead = g_session.m_head;
+    bodyStyle = g_session.m_bodyStyle;
+    headPalette = g_session.m_headPalette;
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode->scene && mode->scene->player)
       costumeJob = mode->scene->player->GetBodyCostume();
   } else {
-    appearance[0] = g_session.m_equipViewLook[0];
-    appearance[1] = g_session.m_equipViewLook[1];
-    appearance[2] = g_session.m_equipViewLook[2];
-    appearance[6] = g_session.m_equipViewLook[6];
-    appearance[7] = g_session.m_equipViewLook[7];
+    displayJob = g_session.m_equipViewLook[0];
+    displaySex = g_session.m_equipViewLook[1];
+    displayHead = g_session.m_equipViewLook[2];
+    bodyStyle = g_session.m_equipViewLook[6];
+    headPalette = g_session.m_equipViewLook[7];
     costumeJob = g_session.m_equipViewLook[9];
   }
-  appearance[3] = 0;
-  appearance[4] = 0;
-  appearance[5] = 0;
+  upperHeadgear = 0;
+  middleHeadgear = 0;
+  lowerHeadgear = 0;
   robeId = 0;
   ITEM_INFO middle = GetSlotItem(8);
   if (middle.itemIndex > 0)
-    appearance[4] = middle.sprite;
+    middleHeadgear = middle.sprite;
   ITEM_INFO lower = GetSlotItem(9);
   if (lower.itemIndex > 0 && middle.itemIndex != lower.itemIndex)
-    appearance[5] = lower.sprite;
+    lowerHeadgear = lower.sprite;
   ITEM_INFO upper = GetSlotItem(0);
   if (upper.itemIndex > 0 && middle.itemIndex != upper.itemIndex && lower.itemIndex != upper.itemIndex)
-    appearance[3] = upper.sprite;
+    upperHeadgear = upper.sprite;
   ITEM_INFO robe(0);
   robe = GetSlotItem(2);
   if (robe.itemIndex > 0)

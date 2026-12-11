@@ -37,7 +37,14 @@ public:
   /* 00EC */ UITabControl* m_tabs;
   /* 00F0 */ int m_page;
   /* 00F4 */ int m_contentTop;
-  /* 00F8 */ int appearance[8];
+  /* 00F8 */ int displayJob;
+  /* 00FC */ int displaySex;
+  /* 0100 */ int displayHead;
+  /* 0104 */ int upperHeadgear;
+  /* 0108 */ int middleHeadgear;
+  /* 010C */ int lowerHeadgear;
+  /* 0110 */ int bodyStyle;
+  /* 0114 */ int headPalette;
   /* 0118 */ int robeId;
   /* 011C */ int costumeJob;
   /* 0120 */ UIListBoxTitle* m_titleList;
