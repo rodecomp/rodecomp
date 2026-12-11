@@ -15659,8 +15659,9 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
     this->nameCard.SetName(packet->aid, std::string(nameBegin, nameBegin + nameLength));
   }
 
+  const int sex[1] = {packet->sex};
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.appearanceVariant = this->SubD07740(entry.job, sex[0]);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
