@@ -267,9 +267,7 @@ void UITagTextViewer::AddText(const std::string& text) {
     this->m_textWidth = this->geometry.width - this->m_margin - 0xD;
   }
 
-  const int previousCursor = this->m_cursorY;
-  const int spacing = previousCursor > 0 ? this->m_lineSpacing : 0;
-  const int lineStartY = previousCursor + spacing;
+  const int lineStartY = this->m_cursorY + (this->m_cursorY > 0 ? this->m_lineSpacing : 0);
   this->m_cursorY = lineStartY;
 
   CCreateLineInfo info(
