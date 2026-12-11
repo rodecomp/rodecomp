@@ -6,41 +6,46 @@ int MovementRouteInterpolation::Sample(std::uint32_t tick, float* x, float* y, i
   if (this->points.empty()) {
     return -1;
   }
-
-  const auto first = this->points.begin();
-  if (first->tick > tick) {
-    *x = static_cast<float>(first->x);
-    *y = static_cast<float>(first->y);
-    *metadata = (first + 1)->metadata;
+  if (this->points[0].tick > tick) {
+    *x = static_cast<float>(this->points[0].x);
+    *y = static_cast<float>(this->points[0].y);
+    *metadata = this->points[1].metadata;
     return 0;
   }
 
-  std::uint32_t index = this->segment;
-  for (; index < this->points.size() - 1; ++index) {
+  std::uint32_t index;
+  for (index = this->segment; index < this->points.size() - 1; ++index) {
     if (this->points[index].tick <= tick && tick < this->points[index + 1].tick) {
-      const float elapsed = static_cast<float>(static_cast<std::int32_t>(tick - this->points[index].tick));
-      float originX;
+      const int elapsed = tick - this->points[index].tick;
       float deltaX;
       float deltaY;
       if (index == 0) {
-        const PathCell& next = this->points[1];
-        originX = this->startX;
-        deltaX = static_cast<float>(next.x) - originX;
-        deltaY = static_cast<float>(next.y) - this->startY;
+        deltaX = this->points[1].x - this->startX;
+        deltaY = this->points[1].y - this->startY;
       } else {
-        deltaY = static_cast<float>(this->points[index + 1].y - this->points[index].y);
-        originX = static_cast<float>(this->points[index].x);
         deltaX = static_cast<float>(this->points[index + 1].x - this->points[index].x);
+        deltaY = static_cast<float>(this->points[index + 1].y - this->points[index].y);
       }
 
-      const float duration = static_cast<float>(this->points[index + 1].tick - this->points[index].tick);
-      *x = originX + (deltaX * elapsed) / duration;
-      const float yDuration = static_cast<float>(this->points[index + 1].tick - this->points[index].tick);
-      const float originY = index == 0 ? this->startY : static_cast<float>(this->points[index].y);
-      *y = originY + (elapsed * deltaY) / yDuration;
+      const float moveX = deltaX * static_cast<float>(elapsed) / static_cast<float>(this->points[index + 1].tick - this->points[index].tick);
+      if (index == 0) {
+        *x = this->startX + moveX;
+      } else {
+        *x = this->points[index].x + moveX;
+      }
 
-      const std::uint32_t midpoint = this->points[index].tick + ((this->points[index + 1].tick - this->points[index].tick) >> 1);
-      *metadata = tick < midpoint ? this->points[index].metadata : this->points[index + 1].metadata;
+      const float moveY = deltaY * static_cast<float>(elapsed) / static_cast<float>(this->points[index + 1].tick - this->points[index].tick);
+      if (index == 0) {
+        *y = this->startY + moveY;
+      } else {
+        *y = this->points[index].y + moveY;
+      }
+
+      if (tick < this->points[index].tick + (this->points[index + 1].tick - this->points[index].tick) / 2) {
+        *metadata = this->points[index].metadata;
+      } else {
+        *metadata = this->points[index + 1].metadata;
+      }
       this->segment = index;
       return static_cast<int>(index);
     }
