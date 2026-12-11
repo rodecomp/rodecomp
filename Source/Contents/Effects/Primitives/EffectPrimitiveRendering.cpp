@@ -7207,7 +7207,8 @@ void CEffectPrim::RenderPyramid(matrix& wtm) {
     this->state.triangles[rpCnt].texture = this->state.textures[0];
 
     if (this->state.triangles[rpCnt].Visible()) {
-      if (this->state.slots[0].flag1[0] == 3) {
+      const auto& mode = this->state.slots[0].flag1[0];
+      if (mode == 3) {
         this->state.triangles[rpCnt].sourceBlend = 5;
         this->state.triangles[rpCnt].destinationBlend = 2;
         g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 5);
