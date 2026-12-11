@@ -127,7 +127,8 @@ void SpriteLayerRenderer::Render(const float* matrix, int blendMode, char blendV
     }
 
     const std::pair<bool, const ActionFrame*> synced = this->FindSyncedFrame(layer, action);
-    this->DrawLayer(index, layer, synced.first == true ? synced.second : &frame, found.second, stanceAnimation, frameIndex, replaced);
+    const ActionFrame* drawFrame = synced.first == true ? synced.second : &frame;
+    this->DrawLayer(index, layer, drawFrame, found.second, stanceAnimation, frameIndex, replaced);
   }
 
   this->DrawQueuedLayers();
