@@ -5433,7 +5433,15 @@ void CEffectPrim::PrimBubbleSwirl() {
             mode->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
           }
         } else if (this->state.slots[ec].process <= 32) {
-          if (this->state.slots[ec].flag1[4] == 0 || this->state.slots[ec].process <= 24) {
+          if (this->state.slots[ec].flag1[4] == 0) {
+            this->state.slots[ec].fullDisplayAngle -= 15;
+
+            if (this->state.slots[ec].fullDisplayAngle < 0) {
+              this->state.slots[ec].fullDisplayAngle += 360;
+            }
+
+            this->state.slots[ec].vecBPre.y += this->state.slots[ec].height[1];
+          } else if (this->state.slots[ec].process <= 24) {
             this->state.slots[ec].fullDisplayAngle -= 15;
 
             if (this->state.slots[ec].fullDisplayAngle < 0) {
