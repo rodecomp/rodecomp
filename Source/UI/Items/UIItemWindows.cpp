@@ -10626,7 +10626,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     ItemListChunkHeader header;
     std::memcpy(&header, data, sizeof(header));
     unsigned offset = 6;
-    if (header.type == REPLAY_CHUNK_SHOP_MAKE_BEGIN || header.type == REPLAY_CHUNK_BUYING_SHOP_MAKE_BEGIN) {
+    if (REPLAY_CHUNK_SHOP_MAKE_BEGIN == header.type || REPLAY_CHUNK_BUYING_SHOP_MAKE_BEGIN == header.type) {
       while (offset < static_cast<unsigned>(b)) {
         std::memcpy(&header, data + offset, sizeof(header));
         offset += 6;
@@ -10685,8 +10685,11 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       g_session.m_skipPriceWarning = !g_session.m_skipPriceWarning;
       break;
     case ID_RESTORE_STORE_INFO:
-      this->actionButton->SetDisabled(1);
-      this->actionButton->Invalidate();
+      {
+        auto* button = this->actionButton;
+        button->SetDisabled(1);
+        button->Invalidate();
+      }
       g_session.m_storeInfoBackup.Load(g_session.m_aid, g_session.m_gid, std::string(g_session.m_accountName.c_str()), this->mode);
       break;
     case ID_OK: {
@@ -10725,12 +10728,8 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           return 0;
         }
         std::int64_t price = _atoi64(priceText);
-        if (price > 0x7FFFFFFF) {
-          price = 0x7FFFFFFF;
-        }
-        if (price < 0) {
-          price = 0;
-        }
+        price = std::min<std::int64_t>(price, 0x7FFFFFFF);
+        price = std::max<std::int64_t>(price, 0);
         if (this->mode != MERCHANT_SHOP_VENDING) {
           if (this->items.size() <= static_cast<unsigned>(i)) {
             break;
@@ -10751,14 +10750,14 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           }
           ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(i);
           if (this->items.size() > static_cast<unsigned>(i)) {
-            if (item.itemIndex == 0) {
+            if (item.itemIndex <= 0) {
               return 0;
             }
             if (item.identified == 0) {
               g_windowMgr.Confirm(LookupMessage(MSI_CANT_SELL_UNIDENTIFIED_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
               return 0;
             }
-            if (price == 0) {
+            if (0 == price) {
               freeItem = TRUE;
             }
           }
@@ -10856,8 +10855,8 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         std::int64_t total = g_session.m_zeny;
         for (std::int64_t i = 0; i < g_session.GetNumMerchantPurchaseSavedItems(); ++i) {
           ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(static_cast<int>(i));
-          const std::int64_t price = static_cast<int>(item.realPrice);
           const std::int64_t quantity = item.quantity;
+          const std::int64_t price = static_cast<int>(item.realPrice);
           total += price * quantity;
         }
         if (total > 0x7FFFFFFF) {
