@@ -2,6 +2,7 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Sound/SoundConfiguration.h"
 #include "Contents/Sound/SoundMgr.h"
+#include "Contents/Sound/MilesShutdown.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Audio/WaveResource.h"
 #include "Utility/Math/AffineMatrix.h"
@@ -57,21 +58,6 @@ extern "C" __declspec(dllimport) void __stdcall AIL_start_sample(void* sample);
 // STATIC: 0x0138BE7C
 // GLOBAL: gl_24457
 CSoundMgr* g_soundMgr = nullptr;
-
-namespace {
-  // OFFSET: 0x00401090
-  // FUNCTION: fn_45443
-  void ShutdownMilesAtExit() {
-    AIL_shutdown();
-  }
-
-  // OFFSET: 0x00401080
-  // FUNCTION: fn_00020
-  __declspec(noinline) int RegisterMilesShutdown() {
-    std::atexit(&ShutdownMilesAtExit);
-    return 0;
-  }
-}
 
 // OFFSET: 0x00638A90
 // FUNCTION: fn_45421
