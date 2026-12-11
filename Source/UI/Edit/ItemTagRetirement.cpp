@@ -383,29 +383,11 @@ void UIItemTagCtrl::UpdateItemTags() {
         prefix += head;
 
         std::string visible = head;
-        int firstVisible = 0;
+        const unsigned int firstVisible = this->GetVisibleTagPrefix(visible, prefix);
         int x;
-        UIWindow* hover = g_windowMgr.GetHoverWindow();
-        if (hover != nullptr) {
-          switch (hover->geometry.id) {
-          case ID_WHISPER_EDIT:
-          case ID_NPC_TEXT_EDIT:
-          case ID_CHAT_EDIT:
-          case ID_CHATROOM_EDIT:
-            firstVisible = static_cast<UIEditCtrl*>(hover)->firstVisible;
-            break;
-          }
-
-          if (prefix.size() >= static_cast<std::size_t>(firstVisible)) {
-            visible = prefix.substr(firstVisible);
-          }
-
-          if (firstVisible != 0) {
-            x = 1000;
-            if (prefix.size() > static_cast<std::size_t>(firstVisible)) {
-              x = 0;
-            }
-          } else {
+        if (firstVisible != 0) {
+          x = 1000;
+          if (prefix.size() > firstVisible) {
             x = 0;
           }
         } else {
@@ -432,9 +414,9 @@ void UIItemTagCtrl::UpdateItemTags() {
         this->linkedText += g_itemLinkTagBegin;
         this->linkedText += current->link;
         this->linkedText += g_itemLinkTagEnd;
+        remaining = remaining.substr(found + display.size());
         prefix += display;
         entry = ++current;
-        remaining = remaining.substr(found + display.size());
         if (entry == this->tags.end()) {
           break;
         }
