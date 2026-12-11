@@ -2427,13 +2427,9 @@ void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
 
   particle->scale -= particle->scale / static_cast<float>(alpha);
   const float fall = particle->speedParameter * g_projectionDepthNumerator;
-  particle->offsetX += 0.0f;
-  particle->offsetY -= fall;
-  particle->offsetZ += 0.0f;
+  particle->offset = Add(particle->offset, vector3d{0.0f, -fall, 0.0f});
 
-  particle->position.z = particle->offsetZ + this->position[2];
-  particle->position.x = particle->offsetX + this->position[0];
-  particle->position.y = particle->offsetY + this->position[1];
+  particle->position = Add(particle->offset, this->positionVector);
 
   int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
   angle %= 360;
