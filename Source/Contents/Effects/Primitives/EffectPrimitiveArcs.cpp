@@ -1398,7 +1398,6 @@ __declspec(safebuffers) void CEffectPrim::RenderPillarSquares(matrix& wtm) {
 
   for (int ec = 0; ec < 4; ++ec) {
     const int angle = this->state.slots[ec].rotStart;
-    const int opposite = angle + (angle < 180 ? 180 : -180);
     const float height = this->state.slots[ec].height[12] * 0.5f;
 
     const float cosA = g_cosTable[angle];
@@ -1406,6 +1405,7 @@ __declspec(safebuffers) void CEffectPrim::RenderPillarSquares(matrix& wtm) {
     this->state.slots[ec].vecTPre.x = cosA * height - sinA * 0.0f;
     this->state.slots[ec].vecTPre.z = sinA * height + cosA * 0.0f;
     this->state.slots[ec].vecTPre.y = height;
+    const int opposite = angle + (angle < 180 ? 180 : -180);
     const float cosB = g_cosTable[opposite];
     const float sinB = g_sinTable[opposite];
     this->state.slots[ec].vecTNow.y = height;
