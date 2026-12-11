@@ -5147,37 +5147,39 @@ bool CEffectPrim::PrimRippleRings() {
 
 namespace {
   // INLINED
-  __forceinline void FadeColumnHeight(const CEffectPrim& prim, EffectPrimitiveSlot& slot) {
-    const float kind = slot.height[4];
-
-    if (kind >= static_cast<float>(FADING_COLUMN_MOVE_SENSITIVE_BLUE) && slot.process > 200u &&
+  __forceinline void FadeColumnHeight(CEffectPrim& prim, int index) {
+    if (prim.state.slots[index].height[4] >= static_cast<float>(FADING_COLUMN_MOVE_SENSITIVE_BLUE) && prim.state.slots[index].process > 200 &&
         (prim.placement.position.x != prim.state.master->placement.position.x || prim.placement.position.z != prim.state.master->placement.position.z) &&
-        slot.alphaT > 2000) {
-      slot.alphaT = static_cast<std::int16_t>(slot.process);
+        prim.state.slots[index].alphaT > 2000) {
+      prim.state.slots[index].alphaT = static_cast<std::int16_t>(prim.state.slots[index].process);
     }
 
-    if (slot.process > slot.alphaT) {
+    if (prim.state.slots[index].process > prim.state.slots[index].alphaT) {
       int angle;
 
-      if (kind >= static_cast<float>(FADING_COLUMN_MOVE_SENSITIVE_BLUE)) {
-        angle = (slot.alphaT - slot.process + 18) * 5;
-      } else if (kind >= static_cast<float>(FADING_COLUMN_TIMED_BLUE)) {
-        angle = slot.alphaT - slot.process + 90;
-      } else if (kind == static_cast<float>(FADING_COLUMN_TALL_PALE_GREEN)) {
-        angle = 2505 - slot.process;
+      if (prim.state.slots[index].height[4] >= static_cast<float>(FADING_COLUMN_MOVE_SENSITIVE_BLUE)) {
+        angle = (prim.state.slots[index].alphaT - prim.state.slots[index].process + 18) * 5;
+      } else if (prim.state.slots[index].height[4] >= static_cast<float>(FADING_COLUMN_TIMED_BLUE)) {
+        angle = prim.state.slots[index].alphaT - prim.state.slots[index].process + 90;
+      } else if (prim.state.slots[index].height[4] == static_cast<float>(FADING_COLUMN_TALL_PALE_GREEN)) {
+        angle = 2505 - prim.state.slots[index].process;
       } else {
-        angle = 2475 - slot.process;
+        angle = 2475 - prim.state.slots[index].process;
       }
 
       if (angle > 90) {
         angle = 90;
       }
 
-      slot.height[2] = g_sinTable[angle >= 0 ? angle : 0] * slot.maxHeight;
-    } else if (slot.process < 90u) {
-      slot.height[2] = g_sinTable[slot.process] * slot.maxHeight;
+      if (angle < 0) {
+        angle = 0;
+      }
+
+      prim.state.slots[index].height[2] = prim.state.slots[index].maxHeight * g_sinTable[angle];
+    } else if (prim.state.slots[index].process < 90) {
+      prim.state.slots[index].height[2] = prim.state.slots[index].maxHeight * g_sinTable[prim.state.slots[index].process];
     } else {
-      slot.height[2] = slot.maxHeight;
+      prim.state.slots[index].height[2] = prim.state.slots[index].maxHeight;
     }
   }
 }
@@ -5186,41 +5188,41 @@ namespace {
 // FUNCTION: fn_19828
 void CEffectPrim::PrimFadingColumns() {
   for (int index = 0; index < 2; ++index) {
-    EffectPrimitiveSlot& slot = this->state.slots[index];
-
-    if (slot.life != 1) {
+    if (this->state.slots[index].life != 1) {
       continue;
     }
 
-    if (++slot.process > 29000) {
-      slot.process = 29000;
-    } else if (slot.process <= 0) {
+    ++this->state.slots[index].process;
+    if (this->state.slots[index].process > 29000) {
+      this->state.slots[index].process = 29000;
+    }
+    if (this->state.slots[index].process <= 0) {
       continue;
     }
 
-    FadeColumnHeight(*this, slot);
+    FadeColumnHeight(*this, index);
   }
 
   for (int index = 2; index < 4; ++index) {
-    EffectPrimitiveSlot& slot = this->state.slots[index];
-
-    if (slot.life != 1) {
+    if (this->state.slots[index].life != 1) {
       continue;
     }
 
-    if (++slot.process > 29000) {
-      slot.process = 29000;
-    } else if (slot.process <= 0) {
+    ++this->state.slots[index].process;
+    if (this->state.slots[index].process > 29000) {
+      this->state.slots[index].process = 29000;
+    }
+    if (this->state.slots[index].process <= 0) {
       continue;
     }
 
-    slot.distance += 0.5f;
+    this->state.slots[index].distance += 0.5f;
 
-    if (slot.distance > slot.height[0] * 8.0f) {
-      slot.distance -= slot.height[0] * 8.0f;
+    if (this->state.slots[index].distance > this->state.slots[index].height[0] * 8.0f) {
+      this->state.slots[index].distance -= this->state.slots[index].height[0] * 8.0f;
     }
 
-    FadeColumnHeight(*this, slot);
+    FadeColumnHeight(*this, index);
   }
 
   const CRagEffect* master = this->state.master;
