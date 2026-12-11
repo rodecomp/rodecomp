@@ -4171,7 +4171,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
   const vector3d& renderPosition = this->placement.position;
-  vector3d position;
+  ZeroVector3d position;
   position.y = renderPosition.y;
   position.x = renderPosition.x - 2.0f;
   position.z = renderPosition.z - 2.0f;
@@ -4184,15 +4184,18 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
 
   matrix inverse;
   inverse.MakeInverse(view);
-  const auto lightDirection = [&]() -> const vector3d& { return light.direction; };
-  const vector3d& direction = lightDirection();
-  float lightX = direction.x * inverse.values[0] + direction.y * inverse.values[3] + direction.z * inverse.values[6] + inverse.values[9];
-  float lightZ = direction.x * inverse.values[2] + direction.y * inverse.values[5] + direction.z * inverse.values[8] + inverse.values[11];
-  float lightY = direction.x * inverse.values[1] + direction.y * inverse.values[4] + direction.z * inverse.values[7] + inverse.values[10];
-  const float scale = 1.0f / SquareRoot(lightY * lightY + lightX * lightX + lightZ * lightZ);
-  lightX *= scale;
-  lightY *= scale;
-  lightZ *= scale;
+  const auto transformLight = [&](const GrannyActorLight& l) {
+    return vector3d{
+      l.direction.x * inverse.values[0] + l.direction.y * inverse.values[3] + l.direction.z * inverse.values[6] + inverse.values[9],
+      l.direction.x * inverse.values[1] + l.direction.y * inverse.values[4] + l.direction.z * inverse.values[7] + inverse.values[10],
+      l.direction.x * inverse.values[2] + l.direction.y * inverse.values[5] + inverse.values[8] * l.direction.z + inverse.values[11]
+    };
+  };
+  const vector3d direction = transformLight(light);
+  const float scale = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
+  const float lightX = scale * direction.x;
+  const float lightY = scale * direction.y;
+  const float lightZ = scale * direction.z;
 
   float bounds[5];
   bounds[0] = static_cast<float>(g_renderer->viewport.width);
@@ -4227,8 +4230,9 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
       command = this->commands[mesh];
       for (int corner = 0; corner < 3; ++corner) {
         RenderVertex& output = command->vertices[vertexCount];
-        const GrannyPNT332Vertex& vertex = source[index[vertexCount]];
+        const int vertexIndex = index[vertexCount];
         ++vertexCount;
+        const GrannyPNT332Vertex& vertex = source[vertexIndex];
         position.x = vertex.position[0];
         position.y = vertex.position[1];
         position.z = vertex.position[2];
@@ -4245,7 +4249,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
                          ((light.blue + 0x38 + this->brightness) & 0xFF) + (this->alpha << 24);
       }
 
-      this->litPositions.emplace_back(position);
+      this->litPositions.push_back(position);
     }
 
     command->texture = texture;
