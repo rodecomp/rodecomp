@@ -1597,7 +1597,7 @@ void CUIRadioItem::SetChecked(bool checked, bool notify) {
 // OFFSET: 0x009E89C0
 // FUNCTION: fn_45573
 void CUIRadioItem::OnCreate(int width, int height) {
-  this->radioButton = new CUIRadioButton();
+  this->radioButton = new CUIRadioButton(CUIRadioButton::CheckBoxInit);
   this->radioButton->SetSize(12, 12);
   this->radioButton->SetOnSelect([this](CUIRadioButton* button) {
     if (this->parent) {

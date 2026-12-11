@@ -28,6 +28,10 @@ class CUIRadioButton : public CUICheckBox {
 public:
   /* 0150 */ std::function<void(CUIRadioButton*)> onSelect;
 
+  enum CheckBoxInitTag { CheckBoxInit };
+  // INLINED
+  __forceinline CUIRadioButton(CheckBoxInitTag) : CUICheckBox(), onSelect() {
+  }
   CUIRadioButton();
   __declspec(noinline) ~CUIRadioButton() override;
   void SetOnSelect(std::function<void(CUIRadioButton*)> callback);
