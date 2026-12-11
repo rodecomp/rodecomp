@@ -1229,13 +1229,15 @@ int CNavigationManager::AddWrappedRouteLines(int kind, int x, int y, const char*
 
   char line[40] = {};
   const int count = length / 12;
+  int offsetY = 0;
   for (int index = 0; index <= count; ++index) {
     const int limit = 11 * (index + 1);
     const int end = length <= limit ? length : limit;
     std::wstring part(wide + 11 * index, wide + end);
     WideCharToMultiByte(CP_ACP, 0, part.c_str(), -1, line, 40, nullptr, nullptr);
-    NaviRouteLine routeLine(kind, x, y + 14 * index, line, 0xDCDCDC, 0xCB6B54);
+    NaviRouteLine routeLine(kind, x, y + offsetY, line, 0xDCDCDC, 0xCB6B54);
     this->routeLines.push_back(routeLine);
+    offsetY += 14;
   }
 
   this->routeLines[this->routeLines.size() - 1].text += "]";
