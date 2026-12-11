@@ -114,6 +114,12 @@ C3dAnimModelRes::~C3dAnimModelRes() {
   this->Unload();
 }
 
+// OFFSET: 0x00756D60
+// FUNCTION: fn_07997
+AnimatedModelRecord::~AnimatedModelRecord() {
+  delete[] this->names;
+}
+
 // OFFSET: 0x007521F0
 // FUNCTION: fn_07956
 C3dAnimModelRes* C3dAnimModelRes::Create() {

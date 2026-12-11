@@ -89,12 +89,6 @@ static_assert(sizeof(ModelFaceRecord) == 24);
 static_assert(sizeof(ModelVolumeRecordV1) == 36);
 static_assert(sizeof(ModelVolumeRecord) == 40);
 
-// OFFSET: 0x00756D60
-// FUNCTION: fn_07997
-AnimatedModelRecord::~AnimatedModelRecord() {
-  delete[] this->names;
-}
-
 // OFFSET: 0x00755630
 // FUNCTION: fn_07985
 ModelNode::ModelNode() : model(nullptr), parent(nullptr), mesh(nullptr), alpha(255) {
