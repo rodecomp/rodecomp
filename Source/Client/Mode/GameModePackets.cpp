@@ -4950,6 +4950,14 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_DRAGON_KNIGHT_RIDING:
   case JT_DRAGON_KNIGHT_CHICKEN:
     break;
+  case JT_REBELLION:
+  case JT_REBELLION_B:
+  case JT_NIGHT_WATCH:
+    g_effectMgr->Retire(actor->render.accountId, EF_RL_B_TRAP);
+    if (count == 0) {
+      return;
+    }
+    break;
   case JT_ABYSS_CHASER:
     if (0 == count) {
       g_effectMgr->Retire(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT);
@@ -4965,14 +4973,6 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     break;
   case JT_MONK_B:
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI2, 0, 0, 0, 0, 0);
-    if (count == 0) {
-      return;
-    }
-    break;
-  case JT_REBELLION:
-  case JT_REBELLION_B:
-  case JT_NIGHT_WATCH:
-    g_effectMgr->Retire(actor->render.accountId, EF_RL_B_TRAP);
     if (count == 0) {
       return;
     }
@@ -5029,17 +5029,14 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
       return;
     }
     const int current = static_cast<int>(weapons->emitters.size());
-    const int wanted = count;
-    if (current < wanted) {
-      int remaining = wanted - current;
-      do {
+    if (current < count) {
+      for (int i = current; i < count; ++i) {
         weapons->AddWeapon();
-      } while (--remaining != 0);
-    } else if (current > wanted) {
-      int remaining = current - wanted;
-      do {
+      }
+    } else if (current > count) {
+      for (int i = count; i < current; ++i) {
         weapons->Shoot(5202);
-      } while (--remaining != 0);
+      }
     }
     return;
   }
