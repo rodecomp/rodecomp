@@ -15734,10 +15734,9 @@ void CRagEffect::VioletRingCloud(char type) {
     this->scene.lastPrim->state.slots[1].riseAngle = 90;
     this->scene.lastPrim->state.slots[1].alphaT = 1400;
     this->scene.lastPrim->state.slots[1].vecBNow.y = 0.0f;
-    int slot1 = 1;
     for (i = 0; i < 21; ++i) {
-      this->scene.lastPrim->state.slots[slot1].height[i] = 0.0f;
-      this->scene.lastPrim->state.slots[slot1].flag1[i] = 1;
+      this->scene.lastPrim->state.slots[1].height[i] = 0.0f;
+      this->scene.lastPrim->state.slots[1].flag1[i] = 1;
     }
 
     this->scene.lastPrim->state.slots[2].life = 1;
@@ -15845,9 +15844,10 @@ void CRagEffect::VioletRingCloud(char type) {
     this->scene.lastPrim->state.slots[0].distance = 9.0f;
     this->scene.lastPrim->state.slots[0].riseAngle = 90;
     this->scene.lastPrim->state.slots[0].alphaT = 0;
+    int slot6 = 0;
     for (i = 0; i < 21; ++i) {
-      this->scene.lastPrim->state.slots[0].height[i] = 1.5f;
-      this->scene.lastPrim->state.slots[0].flag1[i] = 0;
+      this->scene.lastPrim->state.slots[slot6].height[i] = 1.5f;
+      this->scene.lastPrim->state.slots[slot6].flag1[i] = 0;
     }
 
     this->scene.lastPrim->state.slots[1].life = 1;
@@ -16113,9 +16113,10 @@ void CRagEffect::TexturedRisingRing(const char* name) {
     this->scene.lastPrim->state.slots[3].maxHeight = this->scene.lastPrim->state.slots[3].distance;
     this->scene.lastPrim->state.slots[3].riseAngle = 50;
     this->scene.lastPrim->state.slots[3].vecBNow.y = 0.0f;
+    int slot3 = 3;
     for (int i = 0; i < 21; ++i) {
-      this->scene.lastPrim->state.slots[3].height[i] = 0.0f;
-      this->scene.lastPrim->state.slots[3].flag1[i] = 0;
+      this->scene.lastPrim->state.slots[slot3].height[i] = 0.0f;
+      this->scene.lastPrim->state.slots[slot3].flag1[i] = 0;
     }
   }
 
