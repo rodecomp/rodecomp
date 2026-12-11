@@ -75,6 +75,9 @@ void CSignBoardWnd::ApplyColor() {
         index += 1;
         rest = rest.substr(comma + 1);
         comma = rest.find(",");
+        if (comma == std::string::npos) {
+          break;
+        }
       }
       values[index] = std::atoi(rest.c_str());
     }
