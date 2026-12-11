@@ -153,11 +153,12 @@ void CBash::UpdateSpark(CParticle* particle) {
   const float angle = speed + values[0];
   const float radius = values[5] + values[4];
   float step = values[7];
+  int alpha = particle->alpha;
   if (this->frame == fadeFrame) {
-    step = static_cast<float>(-(particle->alpha / (this->effectLifetime - this->frame)));
+    step = static_cast<float>(-(alpha / (this->effectLifetime - this->frame)));
   }
 
-  int alpha = static_cast<int>(static_cast<float>(particle->alpha) + step);
+  alpha = static_cast<int>(static_cast<float>(alpha) + step);
   values[0] = angle;
   values[1] = speed;
   values[4] = radius;
