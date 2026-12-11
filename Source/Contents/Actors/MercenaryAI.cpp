@@ -846,7 +846,7 @@ int AiTraceValue(lua_State* state) {
 
 // OFFSET: 0x00DA0D90
 // FUNCTION: fn_22351
-__declspec(noinline) void AiSetTableNumber(lua_State* state, int key, int value) {
+void AiSetTableNumber(lua_State* state, int key, int value) {
   lua_pushnumber(state, key);
   lua_pushnumber(state, value);
   lua_settable(state, -3);
@@ -900,30 +900,34 @@ int AiGetMsg(lua_State* state) {
 
   AiMessage message = *actor->GetMsg2AI(index);
   lua_newtable(state);
-  const int type = message.type;
-  lua_pushnumber(state, 1);
-  lua_pushnumber(state, type);
-  lua_settable(state, -3);
+  int key = 1;
+  AiSetTableNumber(state, key, message.type);
   switch (message.type) {
   case MOVE_CMD:
-  case ATTACK_AREA_CMD:
-  case PATROL_CMD:
-    AiSetTableNumber(state, 2, message.x);
-    AiSetTableNumber(state, 3, message.y);
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
     break;
   case ATTACK_OBJECT_CMD:
-    AiSetTableNumber(state, 2, message.target);
+    AiSetTableNumber(state, ++key, message.target);
+    break;
+  case ATTACK_AREA_CMD:
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
+    break;
+  case PATROL_CMD:
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
     break;
   case SKILL_OBJECT_CMD:
-    AiSetTableNumber(state, 2, message.level);
-    AiSetTableNumber(state, 3, message.skill);
-    AiSetTableNumber(state, 4, message.target);
+    AiSetTableNumber(state, ++key, message.level);
+    AiSetTableNumber(state, ++key, message.skill);
+    AiSetTableNumber(state, ++key, message.target);
     break;
   case SKILL_AREA_CMD:
-    AiSetTableNumber(state, 2, message.level);
-    AiSetTableNumber(state, 3, message.skill);
-    AiSetTableNumber(state, 4, message.x);
-    AiSetTableNumber(state, 5, message.y);
+    AiSetTableNumber(state, ++key, message.level);
+    AiSetTableNumber(state, ++key, message.skill);
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
     break;
   }
 
@@ -944,30 +948,34 @@ int AiGetResMsg(lua_State* state) {
 
   AiMessage message = *actor->GetResMsg2AI(index);
   lua_newtable(state);
-  const int type = message.type;
-  lua_pushnumber(state, 1);
-  lua_pushnumber(state, type);
-  lua_settable(state, -3);
+  int key = 1;
+  AiSetTableNumber(state, key, message.type);
   switch (message.type) {
   case MOVE_CMD:
-  case ATTACK_AREA_CMD:
-  case PATROL_CMD:
-    AiSetTableNumber(state, 2, message.x);
-    AiSetTableNumber(state, 3, message.y);
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
     break;
   case ATTACK_OBJECT_CMD:
-    AiSetTableNumber(state, 2, message.target);
+    AiSetTableNumber(state, ++key, message.target);
+    break;
+  case ATTACK_AREA_CMD:
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
+    break;
+  case PATROL_CMD:
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
     break;
   case SKILL_OBJECT_CMD:
-    AiSetTableNumber(state, 2, message.level);
-    AiSetTableNumber(state, 3, message.skill);
-    AiSetTableNumber(state, 4, message.target);
+    AiSetTableNumber(state, ++key, message.level);
+    AiSetTableNumber(state, ++key, message.skill);
+    AiSetTableNumber(state, ++key, message.target);
     break;
   case SKILL_AREA_CMD:
-    AiSetTableNumber(state, 2, message.level);
-    AiSetTableNumber(state, 3, message.skill);
-    AiSetTableNumber(state, 4, message.x);
-    AiSetTableNumber(state, 5, message.y);
+    AiSetTableNumber(state, ++key, message.level);
+    AiSetTableNumber(state, ++key, message.skill);
+    AiSetTableNumber(state, ++key, message.x);
+    AiSetTableNumber(state, ++key, message.y);
     break;
   }
 
