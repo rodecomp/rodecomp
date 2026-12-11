@@ -1460,20 +1460,17 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
       g_soundMgr->PlayWave("버튼소리.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       FILE* file = std::fopen("notice_read.txt", "wb");
       unsigned char position;
-
-      const int index = this->m_index;
-      if (index <= 0 && this->m_scroll <= 255) {
+      if (this->m_index <= 0 && this->m_scroll <= 255) {
         position = static_cast<unsigned char>(this->m_scroll);
-
-        if (position == this->m_bottomPositions[index] - 19) {
+        if ((position & 0xFF) == this->m_bottomPositions[this->m_index] - 19) {
           position = 255;
         } else if (position != 255) {
-          position = static_cast<unsigned char>(this->m_scroll + 19);
-          if (this->m_scroll + 19 > this->m_bottomPositions[index] - 19) {
-            if (this->m_bottomPositions[index] - 19 < 0) {
+          position += 19;
+          if (this->m_scroll + 19 > this->m_bottomPositions[this->m_index] - 19) {
+            if (this->m_bottomPositions[this->m_index] - 19 < 0) {
               position = 0;
             } else {
-              position = static_cast<unsigned char>(this->m_bottomPositions[index] - 19);
+              position = static_cast<unsigned char>(this->m_bottomPositions[this->m_index] - 19);
             }
           }
         }
