@@ -2131,7 +2131,7 @@ bool DecryptXorAesBody080(
   std::memcpy(output.data(), input.data(), input.size());
 
   std::array<std::uint8_t, 16> mask = {};
-  DataHashKeyTransform<GPakEx::IDEA, 0x31>(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), parameters, hash, mask);
+  DataHashKeyTransform<GPakEx::IDEA, 0x31>(name, parameters, hash, mask);
 
   const std::span<const std::uint8_t> key =
     parameters.subspan(GPakEx::Obfuscated<0xBA26A7FC, 0x13D4082C, std::size_t>(44), GPakEx::Obfuscated<0xBA26A7FC, 0x13D4082C, std::size_t>(16));
