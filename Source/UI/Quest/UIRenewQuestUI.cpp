@@ -1047,8 +1047,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   title->SetColor(0);
   title->SetShadow(0, 0xFFFFFF);
   title->SetOutline(0, 0xFFFFFF);
-  this->titleBar->titleText = title;
-  this->titleBar->AddChild(title);
+  CUITitleBar* titleBar = this->titleBar;
+  titleBar->titleText = title;
+  titleBar->AddChild(title);
 
   CUIImageButton* systemButton = new CUIImageButton();
   systemButton->SetSize(11, 11);
