@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <list>
+#include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/Vector3d.h"
 
 class CRes;
@@ -13,17 +14,11 @@ struct CEffectPrim;
 struct EffectActor;
 
 struct RagEffectSegment {
-  RagEffectSegment() {
-    this->header[0] = 0;
-    this->header[1] = 0;
-    this->header[2] = 0;
-    this->header[3] = 0;
-    this->header[4] = 0;
-    this->header[5] = 0;
-  }
-
-  /* 0000 */ std::uint32_t header[6];
-  /* 0018 */ unsigned char unknown_0018[56];
+  /* 0000 */ ZeroVector3d pos;
+  /* 000C */ ZeroVector3d deltaPos;
+  /* 0018 */ float longitude;
+  /* 001C */ float latitude;
+  /* 0020 */ matrix mat;
 };
 
 class CTexture;
