@@ -299,8 +299,8 @@ void CLightSphereEffect::OnProcess() {
       const float radius = particle->scale * g_sinTable[phase] + particle->scale;
       const int yaw = static_cast<int>(particle->angle);
       const float flat = radius * g_cosTable[pitch];
-      const float corner0Z = flat * g_sinTable[yaw];
       const float corner0X = flat * g_cosTable[yaw];
+      const float corner0Z = flat * g_sinTable[yaw];
       const float corner0Y = radius * g_sinTable[pitch] - particle->animationParameter;
       const float baseY = -particle->animationParameter;
 
