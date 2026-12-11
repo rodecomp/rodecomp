@@ -5712,81 +5712,134 @@ bool CEffectPrim::PrimDriftingOrbs() {
   return true;
 }
 
-namespace {
-  // INLINED
-  __forceinline void RespawnFallingPoint(const EffectPrimitiveSlot& slot, vector3d& point) {
-    if (slot.flag1[12] == 0) {
-      point.x = static_cast<float>(ClampedRandom(45) - 22);
-    } else {
-      point.x = static_cast<float>(ClampedRandom(25) - 12);
-    }
-
-    point.y = static_cast<float>(ClampedRandom(30));
-    point.z = static_cast<float>(ClampedRandom(11) - 5);
-
-    if (slot.flag1[11] == 1) {
-      const int x = static_cast<int>(point.x);
-      point.x = point.z;
-      point.z = static_cast<float>(x);
-    }
-  }
-}
-
 // OFFSET: 0x00BC4E70
 // FUNCTION: fn_19846
 void CEffectPrim::PrimFallingPetals() {
   FaceCamera(this->state.slots);
 
-  for (int index = 0; index < 4; ++index) {
-    if (this->state.slots[index].life != 1) {
-      continue;
-    }
+  int ec;
 
-    DriftSlotAngles(this->state.slots[index], 8);
-
-    if (this->state.slots[index].vecBPre.y < 0.0f) {
-      this->state.slots[index].vecBPre.z = g_sinTable[static_cast<int>(this->state.slots[index].height[2])] * 0.01f + this->state.slots[index].vecBPre.z;
-      this->state.slots[index].vecBPre.x = g_sinTable[static_cast<int>(this->state.slots[index].height[0])] * 0.01f + this->state.slots[index].vecBPre.x;
-
-      if (this->state.slots[index].vecBPre.y < -8.0f) {
-        RespawnFallingPoint(this->state.slots[index], this->state.slots[index].vecBPre);
+  for (ec=0;ec<4;ec++)
+  {
+    int i;
+    if (this->state.slots[ec].life == 1)
+    {
+      for (i=0;i<16;i+=2)
+      {
+        if (this->state.slots[ec].height[i+1] > this->state.slots[ec].height[i])
+        {
+          this->state.slots[ec].height[i]+=1;
+          if (this->state.slots[ec].height[i] > 359)
+            this->state.slots[ec].height[i] = 359;
+          if (this->state.slots[ec].height[i] > this->state.slots[ec].height[i+1])
+            this->state.slots[ec].height[i+1] = SafeRandom(int(this->state.slots[ec].height[i]));
+        }
+        else
+        {
+          this->state.slots[ec].height[i]-=1;
+          if (this->state.slots[ec].height[i] < 0)
+            this->state.slots[ec].height[i] = 0;
+          if (this->state.slots[ec].height[i] <= this->state.slots[ec].height[i+1])
+            this->state.slots[ec].height[i+1] = 359 - SafeRandom(int(this->state.slots[ec].height[i]));
+        }
       }
-    }
 
-    this->state.slots[index].vecBPre.y -= this->state.slots[index].maxHeight;
+      if (this->state.slots[ec].vecBPre.y < 0)
+      {
+        this->state.slots[ec].vecBPre.x += 0.01f * g_sinTable[int(this->state.slots[ec].height[0])];
+        this->state.slots[ec].vecBPre.z += 0.01f * g_sinTable[int(this->state.slots[ec].height[2])];
 
-    if (this->state.slots[index].vecBNow.y < 0.0f) {
-      this->state.slots[index].vecBNow.z -= g_sinTable[static_cast<int>(this->state.slots[index].height[6])] * 0.01f;
-      this->state.slots[index].vecBNow.x -= g_sinTable[static_cast<int>(this->state.slots[index].height[4])] * 0.01f;
-
-      if (this->state.slots[index].vecBNow.y < -8.0f) {
-        RespawnFallingPoint(this->state.slots[index], this->state.slots[index].vecBNow);
+        if (this->state.slots[ec].vecBPre.y<-8)
+        {
+          if (this->state.slots[ec].flag1[12] == 0)
+            this->state.slots[ec].vecBPre.x=SafeRandom(45)-22;
+          else
+            this->state.slots[ec].vecBPre.x=SafeRandom(25)-12;
+          this->state.slots[ec].vecBPre.y=SafeRandom(30);
+          this->state.slots[ec].vecBPre.z=SafeRandom(11)-5;
+          if (this->state.slots[ec].flag1[11] == 1)
+          {
+            int temp;
+            temp = this->state.slots[ec].vecBPre.x;
+            this->state.slots[ec].vecBPre.x = this->state.slots[ec].vecBPre.z;
+            this->state.slots[ec].vecBPre.z = temp;
+          }
+        }
       }
-    }
+      this->state.slots[ec].vecBPre.y -= this->state.slots[ec].maxHeight;
 
-    this->state.slots[index].vecBNow.y -= this->state.slots[index].maxHeight;
+      if (this->state.slots[ec].vecBNow.y < 0)
+      {
+        this->state.slots[ec].vecBNow.x -= 0.01f * g_sinTable[int(this->state.slots[ec].height[4])];
+        this->state.slots[ec].vecBNow.z -= 0.01f * g_sinTable[int(this->state.slots[ec].height[6])];
 
-    if (this->state.slots[index].vecTPre.y < 0.0f) {
-      this->state.slots[index].vecTPre.x = g_sinTable[static_cast<int>(this->state.slots[index].height[8])] * 0.01f + this->state.slots[index].vecTPre.x;
-      this->state.slots[index].vecTPre.z -= g_sinTable[static_cast<int>(this->state.slots[index].height[10])] * 0.01f;
-
-      if (this->state.slots[index].vecTPre.y < -8.0f) {
-        RespawnFallingPoint(this->state.slots[index], this->state.slots[index].vecTPre);
+        if (this->state.slots[ec].vecBNow.y<-8)
+        {
+          if (this->state.slots[ec].flag1[12] == 0)
+            this->state.slots[ec].vecBNow.x=SafeRandom(45)-22;
+          else
+            this->state.slots[ec].vecBNow.x=SafeRandom(25)-12;
+          this->state.slots[ec].vecBNow.y=SafeRandom(30);
+          this->state.slots[ec].vecBNow.z=SafeRandom(11)-5;
+          if (this->state.slots[ec].flag1[11] == 1)
+          {
+            int temp;
+            temp = this->state.slots[ec].vecBNow.x;
+            this->state.slots[ec].vecBNow.x = this->state.slots[ec].vecBNow.z;
+            this->state.slots[ec].vecBNow.z = temp;
+          }
+        }
       }
-    }
+      this->state.slots[ec].vecBNow.y -= this->state.slots[ec].maxHeight;
 
-    this->state.slots[index].vecTPre.y -= this->state.slots[index].maxHeight;
+      if (this->state.slots[ec].vecTPre.y < 0)
+      {
+        this->state.slots[ec].vecTPre.x += 0.01f * g_sinTable[int(this->state.slots[ec].height[8])];
+        this->state.slots[ec].vecTPre.z -= 0.01f * g_sinTable[int(this->state.slots[ec].height[10])];
 
-    if (this->state.slots[index].vecTNow.y < 0.0f) {
-      this->state.slots[index].vecTNow.x -= g_sinTable[static_cast<int>(this->state.slots[index].height[12])] * 0.01f;
-      this->state.slots[index].vecTNow.z = g_sinTable[static_cast<int>(this->state.slots[index].height[14])] * 0.01f + this->state.slots[index].vecTNow.z;
-
-      if (this->state.slots[index].vecTNow.y < -8.0f) {
-        RespawnFallingPoint(this->state.slots[index], this->state.slots[index].vecTNow);
+        if (this->state.slots[ec].vecTPre.y<-8)
+        {
+          if (this->state.slots[ec].flag1[12] == 0)
+            this->state.slots[ec].vecTPre.x=SafeRandom(45)-22;
+          else
+            this->state.slots[ec].vecTPre.x=SafeRandom(25)-12;
+          this->state.slots[ec].vecTPre.y=SafeRandom(30);
+          this->state.slots[ec].vecTPre.z=SafeRandom(11)-5;
+          if (this->state.slots[ec].flag1[11] == 1)
+          {
+            int temp;
+            temp = this->state.slots[ec].vecTPre.x;
+            this->state.slots[ec].vecTPre.x = this->state.slots[ec].vecTPre.z;
+            this->state.slots[ec].vecTPre.z = temp;
+          }
+        }
       }
-    }
+      this->state.slots[ec].vecTPre.y -= this->state.slots[ec].maxHeight;
 
-    this->state.slots[index].vecTNow.y -= this->state.slots[index].maxHeight;
+      if (this->state.slots[ec].vecTNow.y < 0)
+      {
+        this->state.slots[ec].vecTNow.x -= 0.01f * g_sinTable[int(this->state.slots[ec].height[12])];
+        this->state.slots[ec].vecTNow.z += 0.01f * g_sinTable[int(this->state.slots[ec].height[14])];
+
+        if (this->state.slots[ec].vecTNow.y<-8)
+        {
+          if (this->state.slots[ec].flag1[12] == 0)
+            this->state.slots[ec].vecTNow.x=SafeRandom(45)-22;
+          else
+            this->state.slots[ec].vecTNow.x=SafeRandom(25)-12;
+          this->state.slots[ec].vecTNow.y=SafeRandom(30);
+          this->state.slots[ec].vecTNow.z=SafeRandom(11)-5;
+          if (this->state.slots[ec].flag1[11] == 1)
+          {
+            int temp;
+            temp = this->state.slots[ec].vecTNow.x;
+            this->state.slots[ec].vecTNow.x = this->state.slots[ec].vecTNow.z;
+            this->state.slots[ec].vecTNow.z = temp;
+          }
+        }
+      }
+      this->state.slots[ec].vecTNow.y -= this->state.slots[ec].maxHeight;
+    }
   }
 }
 
