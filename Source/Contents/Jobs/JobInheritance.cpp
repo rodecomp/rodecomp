@@ -2936,7 +2936,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       if (spawned) {
         spawned->SetDelay(duration);
       }
-      spawned = g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      spawned = g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(duration);
       }
@@ -2946,7 +2946,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       if (spawned) {
         spawned->SetDelay(duration);
       }
-      spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(duration);
       }
@@ -3073,11 +3073,11 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     g_effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     const int duration = static_cast<int>(source->render.speed * 100.0f + 150.0f);
-    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (spawned) {
       spawned->SetDelay(duration);
     }
-    spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (spawned) {
       spawned->SetDelay(duration);
     }
@@ -3123,7 +3123,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NC_VULCANARM: {
     g_effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     g_effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (spawned) {
       spawned->SetAngle(static_cast<float>(clampedRandom(36)) * 10.0f);
     }
