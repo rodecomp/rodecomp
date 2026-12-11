@@ -121,7 +121,7 @@ void UIPlayerGage::Paint() {
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
-                         ratio < g_gageThreshold ? this->colors[6] : this->colors[5]);
+                         ratio < 0.25f ? this->colors[6] : this->colors[5]);
       }
       return;
     case NPC_MERSOL_TYPE:
@@ -134,7 +134,7 @@ void UIPlayerGage::Paint() {
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
-                         ratio < g_gageThreshold ? this->colors[4] : this->colors[2]);
+                         ratio < 0.25f ? this->colors[4] : this->colors[2]);
 
         maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
         curVal = this->m_secondCurrent();
@@ -155,7 +155,7 @@ void UIPlayerGage::Paint() {
         ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(firstDenominator)));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
-                         ratio < g_gageThreshold ? this->colors[4] : this->colors[2]);
+                         ratio < 0.25f ? this->colors[4] : this->colors[2]);
 
         const std::int64_t secondMaximum = MaxIntAndInt64(1, this->m_secondMaximum());
         curVal = this->m_secondCurrent();
@@ -186,7 +186,7 @@ void UIPlayerGage::Paint() {
         ratio = static_cast<float>(num / static_cast<double>(firstDenominator));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
-                         ratio < g_gageThreshold ? this->colors[4] : this->colors[2]);
+                         ratio < 0.25f ? this->colors[4] : this->colors[2]);
       }
       return;
     case NPC_HO_TYPE:
@@ -199,7 +199,7 @@ void UIPlayerGage::Paint() {
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
-                         ratio < g_gageThreshold ? this->colors[4] : this->colors[2]);
+                         ratio < 0.25f ? this->colors[4] : this->colors[2]);
 
         maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
         curVal = this->m_secondCurrent();
@@ -217,7 +217,7 @@ void UIPlayerGage::Paint() {
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 9, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
-                         ratio < g_gageThreshold ? this->colors[6] : this->colors[5]);
+                         ratio < 0.25f ? this->colors[6] : this->colors[5]);
       }
       return;
   }
