@@ -5109,24 +5109,25 @@ bool CEffectPrim::PrimRippleRings() {
               this->state.slots[ec].alphaB = 240;
             }
           }
+        } else if (this->state.slots[3].alphaT == 4) {
+          if (this->state.slots[ec].process < 10) {
+            this->state.slots[ec].alphaB += 4;
+            if (this->state.slots[ec].alphaB > 40) {
+              this->state.slots[ec].alphaB = 40;
+            }
+          }
+        } else if (this->state.slots[3].alphaT == 5) {
+          if (this->state.slots[ec].process < 10) {
+            this->state.slots[ec].alphaB += 24;
+            if (this->state.slots[ec].alphaB > 120) {
+              this->state.slots[ec].alphaB = 120;
+            }
+          }
         } else {
           if (this->state.slots[ec].process < 10) {
-            if (this->state.slots[3].alphaT == 4) {
-              this->state.slots[ec].alphaB += 4;
-
-              if (this->state.slots[ec].alphaB > 40) {
-                this->state.slots[ec].alphaB = 40;
-              }
-            } else {
-              this->state.slots[ec].alphaB += 24;
-
-              if (this->state.slots[3].alphaT == 5) {
-                if (this->state.slots[ec].alphaB > 120) {
-                  this->state.slots[ec].alphaB = 120;
-                }
-              } else if (this->state.slots[ec].alphaB > 240) {
-                this->state.slots[ec].alphaB = 240;
-              }
+            this->state.slots[ec].alphaB += 24;
+            if (this->state.slots[ec].alphaB > 240) {
+              this->state.slots[ec].alphaB = 240;
             }
           }
         }
