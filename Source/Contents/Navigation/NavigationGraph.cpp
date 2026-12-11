@@ -1,5 +1,37 @@
 #include "Contents/Navigation/NavigationManager.h"
 
+// INLINED
+static bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side) {
+  const int type = link->GetType();
+  if (type == NAVIGATION_OBJECT_SERVICE_WARP && !allowGates) {
+    return true;
+  }
+  if (type == NAVIGATION_OBJECT_AIRSHIP && !allowWarps) {
+    return true;
+  }
+  if (type != NAVIGATION_OBJECT_UNKNOWN_202 && type != NAVIGATION_OBJECT_UNKNOWN_203) {
+    if (link->GetLinkedInfo()->IsVisited()) {
+      return true;
+    }
+  } else {
+    if (allowGates != true) {
+      return true;
+    }
+    if (type == NAVIGATION_OBJECT_UNKNOWN_202) {
+      if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_2) {
+        return true;
+      }
+    } else if (type == NAVIGATION_OBJECT_UNKNOWN_203) {
+      if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_1) {
+        return true;
+      }
+    } else {
+      return true;
+    }
+  }
+  return false;
+}
+
 // OFFSET: 0x00B89990
 // FUNCTION: fn_19390
 int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
@@ -19,32 +51,8 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 
   for (std::vector<NaviLink>::iterator it = this->startLinks.begin(); it != this->startLinks.end(); ++it) {
     CNavi_Link* link = it->link;
-    const int type = link->GetType();
-    if (type == NAVIGATION_OBJECT_SERVICE_WARP && !allowGates) {
+    if (IsLinkBlocked(link, allowGates, allowWarps, side)) {
       continue;
-    }
-    if (type == NAVIGATION_OBJECT_AIRSHIP && !allowWarps) {
-      continue;
-    }
-    if (type != NAVIGATION_OBJECT_UNKNOWN_202 && type != NAVIGATION_OBJECT_UNKNOWN_203) {
-      if (link->GetLinkedInfo()->IsVisited()) {
-        continue;
-      }
-    } else {
-      if (allowGates != true) {
-        continue;
-      }
-      if (type == NAVIGATION_OBJECT_UNKNOWN_202) {
-        if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_2) {
-          continue;
-        }
-      } else if (type == NAVIGATION_OBJECT_UNKNOWN_203) {
-        if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_1) {
-          continue;
-        }
-      } else {
-        continue;
-      }
     }
     it->link->SetDepth(0);
     NaviDataEntry entry = {-1, it->link, it->cost};
@@ -113,35 +121,11 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
           continue;
         }
 
-        const int type = next->GetType();
-        if (type == NAVIGATION_OBJECT_SERVICE_WARP && !allowGates) {
+        if (IsLinkBlocked(next, allowGates, allowWarps, side)) {
           continue;
-        }
-        if (type == NAVIGATION_OBJECT_AIRSHIP && !allowWarps) {
-          continue;
-        }
-        if (type != NAVIGATION_OBJECT_UNKNOWN_202 && type != NAVIGATION_OBJECT_UNKNOWN_203) {
-          if (next->GetLinkedInfo()->IsVisited()) {
-            continue;
-          }
-        } else {
-          if (allowGates != true) {
-            continue;
-          }
-          if (type == NAVIGATION_OBJECT_UNKNOWN_202) {
-            if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_2) {
-              continue;
-            }
-          } else if (type == NAVIGATION_OBJECT_UNKNOWN_203) {
-            if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_1) {
-              continue;
-            }
-          } else {
-            continue;
-          }
         }
         next->SetDepth(depth);
-        this->entries.push_back({i, next, this->entries[i].cost + it->cost});
+        this->entries.push_back(static_cast<const NaviDataEntry&>(NaviDataEntry(i, next, this->entries[i].cost + it->cost)));
       }
     }
 
@@ -156,8 +140,8 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 
 found:
   {
-    result = this->range;
     std::vector<CNavi_Link*> path;
+    result = this->range;
     for (int index = best; index != -1; index = this->entries[index].previous) {
       CNavi_Link* link = this->entries[index].link;
       path.push_back(link);
