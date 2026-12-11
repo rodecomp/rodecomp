@@ -6843,8 +6843,7 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     data.insert(data.end(), chunk.begin(), chunk.end());
   }
 
-  auto it = this->scene->skills.begin();
-  while (it != this->scene->skills.end()) {
+  for (auto it = this->scene->skills.begin(); it != this->scene->skills.end(); ++it) {
     CSkill* const& skill = *it;
     SkillEntryPacket packet;
     packet.packetType = ID_ZC_SKILL_ENTRY;
@@ -6863,7 +6862,6 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
 
     const std::vector<unsigned char> chunk = MakeRecordChunk(REPLAY_CHUNK_GROUND_SKILLS_ENTRY, packet);
     data.insert(data.end(), chunk.begin(), chunk.end());
-    ++it;
   }
 
   {
