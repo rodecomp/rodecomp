@@ -932,25 +932,19 @@ void CGameMode::RefreshMiniMapTooltips() {
 // FUNCTION: fn_21254
 void CGameMode::UpdateMiniMapTooltip() {
   int id = this->miniMapIllustration.id;
-  if (id == ILLUSTRATION_CLEAR) {
-    this->RefreshMiniMapTooltips();
-    id = this->miniMapIllustration.id;
-    if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
-      g_windowMgr.CloseWindow(WID_ILLUSTWND);
-    }
-    return;
-  }
-
   if (id > ILLUSTRATION_MULTI_CENTER - 1) {
     this->RefreshMiniMapTooltips();
     id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
     }
-    return;
-  }
-
-  if (this->miniMapIllustration.text.size() != 0) {
+  } else if (id == ILLUSTRATION_CLEAR) {
+    this->RefreshMiniMapTooltips();
+    id = this->miniMapIllustration.id;
+    if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
+      g_windowMgr.CloseWindow(WID_ILLUSTWND);
+    }
+  } else if (this->miniMapIllustration.text.size() != 0) {
     UIWindow* window = g_windowMgr.illustWnd;
     if (window == nullptr) {
       window = g_windowMgr.EnsureWindow(WID_ILLUSTWND);
