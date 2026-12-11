@@ -22,7 +22,7 @@ int UIComboBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       g_windowMgr.CloseWindow(WID_COMBOBOXWND);
     }
 
-    break;
+    return 0;
   case UM_UPPUSH:
     if (this->lines.size() == 0) {
       break;
@@ -42,7 +42,7 @@ int UIComboBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     break;
   case UM_DOWNPUSH:
     if (this->lines.size() == 0) {
-      break;
+      return 0;
     }
 
     ++this->selected;
@@ -60,10 +60,10 @@ int UIComboBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
   case UM_ADDITEM:
     this->AddLine(reinterpret_cast<const char*>(argument1));
     this->Invalidate();
-    return 0;
+    break;
   case UM_SET_CALLER_WID:
     this->targetId = value;
-    return 0;
+    break;
   case UM_SETCURITEM:
     this->selected = value;
     if (value < 0) {
