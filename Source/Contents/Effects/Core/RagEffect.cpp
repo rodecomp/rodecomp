@@ -8196,8 +8196,8 @@ void CRagEffect::FrostSplash(int, int) {
     {
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
-      const float x = this->scene.lastPrim->state.slots[index].vecBPre.x;
       const float z = this->scene.lastPrim->state.slots[index].vecBPre.z;
+      const float x = this->scene.lastPrim->state.slots[index].vecBPre.x;
       this->scene.lastPrim->state.slots[index].vecBPre.x = cosine * x - sine * z;
       this->scene.lastPrim->state.slots[index].vecBPre.z = sine * x + cosine * z;
     }
@@ -8215,8 +8215,8 @@ void CRagEffect::FrostSplash(int, int) {
     {
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
-      const float x = this->scene.lastPrim->state.slots[index].vecBNow.x;
       const float z = this->scene.lastPrim->state.slots[index].vecBNow.z;
+      const float x = this->scene.lastPrim->state.slots[index].vecBNow.x;
       this->scene.lastPrim->state.slots[index].vecBNow.x = cosine * x - sine * z;
       this->scene.lastPrim->state.slots[index].vecBNow.z = sine * x + cosine * z;
     }
