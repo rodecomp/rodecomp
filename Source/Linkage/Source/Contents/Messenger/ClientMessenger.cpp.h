@@ -2613,6 +2613,7 @@ inline void std::list<MessengerMember>::push_back(const MessengerMember& _Val) {
 }
 
 template __declspec(noinline) void std::list<MessengerMember>::push_back(const MessengerMember&);
+template __declspec(noinline) decltype(auto) std::list<unsigned int>::emplace_back<unsigned int&>(unsigned int&);
 
 template <>
 // OFFSET: 0x006B89D0

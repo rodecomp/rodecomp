@@ -6018,8 +6018,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
         continue;
       }
       if (result == 0) {
-        for (const unsigned int& combination : combinations) {
-          this->m_itemCombinations[key].push_back(combination);
+        for (unsigned int& combination : combinations) {
+          this->m_itemCombinations[key].emplace_back(combination);
         }
       }
     }
