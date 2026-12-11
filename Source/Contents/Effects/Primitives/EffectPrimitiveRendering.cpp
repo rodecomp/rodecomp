@@ -2314,11 +2314,17 @@ __declspec(safebuffers) void CEffectPrim::RenderRipple(matrix& wtm) {
       SetVector(vec4, this->state.slots[ec].height[0] + this->state.slots[ec].vecTPre.x, 0.0f, this->state.slots[ec].vecTPre.z);
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      const float drop = kind == RIPPLE_TIGHT_RAISED_LAYERS ? 40.0f : 30.0f;
-      vec1.y -= drop;
-      vec2.y -= drop;
-      vec3.y -= drop;
-      vec4.y -= drop;
+      if (kind == RIPPLE_TIGHT_RAISED_LAYERS) {
+        vec1.y -= 40.0f;
+        vec2.y -= 40.0f;
+        vec3.y -= 40.0f;
+        vec4.y -= 40.0f;
+      } else {
+        vec1.y -= 30.0f;
+        vec2.y -= 30.0f;
+        vec3.y -= 30.0f;
+        vec4.y -= 30.0f;
+      }
 
       const int alpha = static_cast<int>(this->state.slots[ec].height[ring]);
       if (alpha > 0) {
