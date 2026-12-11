@@ -2060,7 +2060,7 @@ void CRenderObject::DrawSpriteEffects(
     }
   }
 
-  if (static_cast<unsigned char>(color >> 24) < 0xFF) {
+  if ((color >> 24) < 0xFF) {
     *blend = 1;
   }
   if ((this->render.flags & 1) != 0) {
@@ -2070,7 +2070,7 @@ void CRenderObject::DrawSpriteEffects(
   this->DrawPulseOutline(*cell, box, offset, bottomRhw, topRhw, palette, image, color);
 
   if ((this->render.flags & 0x800) != 0) {
-    short step = 1;
+    int step = 1;
     for (int distance = 3; distance <= 30; distance += 3, ++step) {
       short alpha;
       if (this->render.effectPhase <= 130) {
