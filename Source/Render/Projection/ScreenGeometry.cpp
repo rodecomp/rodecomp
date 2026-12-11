@@ -34,6 +34,15 @@ static __declspec(noinline) void DrawLineQuad(ScreenPoint p0, ScreenPoint p1, Sc
   g_renderer->Submit(primitive, 513);
 }
 
+// INLINED
+static float PerpendicularAngle(ScreenPoint direction) {
+  float angle = static_cast<float>(std::acos(static_cast<double>(direction.x)));
+  if (direction.y < 0.0f) {
+    angle = 6.283184f - angle;
+  }
+  return angle + 1.570796f;
+}
+
 // OFFSET: 0x0054E2B0
 // FUNCTION: fn_01951
 void DrawScreenLine(ScreenPoint start, ScreenPoint end, int thickness, CTexture* texture, std::uint32_t color) {
@@ -43,11 +52,7 @@ void DrawScreenLine(ScreenPoint start, ScreenPoint end, int thickness, CTexture*
 
   ScreenPoint direction = {end.x - start.x, end.y - start.y};
   NormalizePoint(direction);
-  float angle = static_cast<float>(std::acos(static_cast<double>(direction.x)));
-  if (direction.y < 0.0f) {
-    angle = 6.283184f - angle;
-  }
-  angle += 1.570796f;
+  const float angle = PerpendicularAngle(direction);
   const float width = static_cast<float>(thickness);
   const float offsetY = ClientSin(angle) * width;
   const float offsetX = ClientCos(angle) * width;
