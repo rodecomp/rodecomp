@@ -2658,15 +2658,20 @@ void CUIResizer::OnMouseMove(int x, int y) {
   x = y;
   this->ToScreen(screenX, x);
 
-  const int rows = static_cast<int>(std::round(static_cast<float>(x - this->startPosition.y) / static_cast<float>(this->stepY)) * static_cast<float>(this->stepY));
-  int width = static_cast<int>(std::round(static_cast<float>(screenX - this->startPosition.x) / static_cast<float>(this->stepX)) * static_cast<float>(this->stepX)) + this->startSize.x;
+  const auto snappedDistance = [](int offset, int step) {
+    return static_cast<int>(std::round(static_cast<float>(offset) / step) * step);
+  };
+  Extent delta;
+  delta.y = snappedDistance(x - this->startPosition.y, this->stepY);
+  delta.x = snappedDistance(screenX - this->startPosition.x, this->stepX);
+  int width = this->startSize.x + delta.x;
   if (this->maxWidth < width) {
     width = this->maxWidth;
   } else if (width < this->minWidth) {
     width = this->minWidth;
   }
 
-  int height = rows + this->startSize.y;
+  int height = this->startSize.y + delta.y;
   if (this->maxHeight < height) {
     height = this->maxHeight;
   } else if (height < this->minHeight) {
