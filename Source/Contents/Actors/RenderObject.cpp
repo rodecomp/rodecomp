@@ -359,8 +359,8 @@ void CRenderObject::ProcessMotion() {
 // FUNCTION: fn_21096
 void CRenderObject::PlayFrameSounds() {
   int lastMotion = static_cast<int>(this->render.lastSoundMotion);
-  if (lastMotion != this->render.curMotion || static_cast<std::uint32_t>(this->render.animation) != this->render.lastSoundAnimation) {
-    if (static_cast<std::uint32_t>(this->render.animation) != this->render.lastSoundAnimation) {
+  if (lastMotion != this->render.curMotion || this->render.lastSoundAnimation != static_cast<std::uint32_t>(this->render.animation)) {
+    if (this->render.lastSoundAnimation != static_cast<std::uint32_t>(this->render.animation)) {
       lastMotion = 0;
       this->render.lastSoundMotion = 0;
     }
