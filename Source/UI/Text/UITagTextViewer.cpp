@@ -10,6 +10,14 @@
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/CreateLineInfo.h"
 
+namespace {
+  // INLINED
+  void SetPosition(TagTextViewer::Position& position, float x, float y) {
+    position.x = x;
+    position.y = y;
+  }
+}
+
 // OFFSET: 0x0083E1B0
 // FUNCTION: fn_10515
 UITagTextViewer::UITagTextViewer()
@@ -288,10 +296,7 @@ void UITagTextViewer::AddText(const std::string& text) {
 
   for (std::map<UIWindow*, TagTextViewer::Position>::iterator it = this->m_positions.begin(); it != this->m_positions.end(); ++it) {
     it->first->Move(it->first->geometry.x, it->first->geometry.y - this->m_offsetY + offset);
-    const float y = static_cast<float>(it->first->geometry.y);
-    const float x = static_cast<float>(it->first->geometry.x);
-    it->second.y = y;
-    it->second.x = x;
+    SetPosition(it->second, static_cast<float>(it->first->geometry.x), static_cast<float>(it->first->geometry.y));
   }
   this->m_offsetY = offset;
 
