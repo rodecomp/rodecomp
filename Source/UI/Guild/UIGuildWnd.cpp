@@ -1314,47 +1314,55 @@ void UIGuildSkillWnd::Paint() {
   UIGuildWnd::Paint();
   int drawn = 0;
   int index = 0;
-  for (auto skill = this->m_skills.begin(); skill != this->m_skills.end(); ++skill, ++index) {
+  auto skill = this->m_skills.begin();
+  while (skill != this->m_skills.end()) {
     if (index < this->m_scrollTop * this->m_columns) {
-      continue;
-    }
-
-    const int x = drawn % this->m_columns * 32;
-    const int y = drawn / this->m_columns * 34;
-    if (this->m_hoverIndex == index) {
-      unsigned red, green, blue;
-      g_skinInfo.PaletteChannels(6, 2, red, green, blue);
-      if (skill->level == 0) {
-        g_skinInfo.PaletteChannels(10, 2, red, green, blue);
-      } else if (skill->spCost == 0) {
-        g_skinInfo.PaletteChannels(14, 2, red, green, blue);
-      }
-      this->FillRegion(x + 104, y + 43, 164, 28, RGB(red, green, blue));
-    }
-
-    char text[80];
-    g_session.ItemBitmapPath(skill->name, text);
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
-    this->DrawBitmap(x + 44, y + 45, bitmap, true);
-    unsigned gray;
-    if (skill->level != 0) {
-      std::sprintf(text, g_serviceType == ServiceBrazil ? "Nv : %d" : "Lv : %d", skill->level);
-      this->DrawTextAt(x + 113, y + 58, text, 0, 0, 12, 0, 0, 0);
-      if (skill->type == SKILLTYPE_PASSIVE) {
-        std::sprintf(text, LookupMessage(MSI_PASSIVE));
-      } else {
-        std::sprintf(text, "Sp : %d", skill->spCost);
-      }
-      this->DrawTextAt(x + 212, y + 58, text, 0, 0, 12, 0, 0, 0);
-      gray = 0;
+      ++skill;
+      ++index;
     } else {
-      gray = 120;
-    }
+      const int x = drawn % this->m_columns * 32;
+      const int y = drawn / this->m_columns * 34;
+      if (this->m_hoverIndex == index) {
+        unsigned red, green, blue;
+        g_skinInfo.PaletteChannels(6, 2, red, green, blue);
+        if (skill->level == 0) {
+          g_skinInfo.PaletteChannels(10, 2, red, green, blue);
+        } else if (skill->spCost == 0) {
+          g_skinInfo.PaletteChannels(14, 2, red, green, blue);
+        }
+        this->FillRegion(x + 104, y + 43, 164, 28, RGB(red, green, blue));
+      }
 
-    this->DrawTextAt(x + 112, y + 46, skill->DisplayName(), 0, 0, 12, RGB(gray, gray, gray), 0, 0);
-    ++drawn;
-    if (drawn == this->m_visibleRows * this->m_columns) {
-      break;
+      char text[80];
+      g_session.ItemBitmapPath(skill->name, text);
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+      this->DrawBitmap(x + 44, y + 45, bitmap, true);
+      unsigned gray;
+      if (skill->level != 0) {
+        if (g_serviceType == ServiceBrazil) {
+          std::sprintf(text, "Nv : %d", skill->level);
+        } else {
+          std::sprintf(text, "Lv : %d", skill->level);
+        }
+        this->DrawTextAt(x + 113, y + 58, text, 0, 0, 12, 0, 0, 0);
+        if (skill->type == SKILLTYPE_PASSIVE) {
+          std::sprintf(text, LookupMessage(MSI_PASSIVE));
+        } else {
+          std::sprintf(text, "Sp : %d", skill->spCost);
+        }
+        this->DrawTextAt(x + 212, y + 58, text, 0, 0, 12, 0, 0, 0);
+        gray = 0;
+      } else {
+        gray = 120;
+      }
+
+      this->DrawTextAt(x + 112, y + 46, skill->DisplayName(), 0, 0, 12, RGB(gray, gray, gray), 0, 0);
+      ++drawn;
+      ++skill;
+      ++index;
+      if (drawn == this->m_visibleRows * this->m_columns) {
+        break;
+      }
     }
   }
 
