@@ -13011,15 +13011,9 @@ inline NEO_PACKAGEITEM::CPaidPackageItemMgr* PaidPackageItemMgr() {
 
 // INLINED
 __forceinline bool UIItemCollectionWnd::MatchesItemCards(const ITEM_INFO& item) const {
-  if (item.itemId != this->m_item.itemId || item.refiningLevel != this->m_item.refiningLevel) {
-    return false;
-  }
-  for (unsigned int i = 0; i < 4; ++i) {
-    if (item.cards[i] != this->m_item.cards[i]) {
-      return false;
-    }
-  }
-  return true;
+  return item.itemId == this->m_item.itemId && item.refiningLevel == this->m_item.refiningLevel &&
+         item.cards[0] == this->m_item.cards[0] && item.cards[1] == this->m_item.cards[1] &&
+         item.cards[2] == this->m_item.cards[2] && item.cards[3] == this->m_item.cards[3];
 }
 
 // OFFSET: 0x008DA380
@@ -13078,7 +13072,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       UIWindow* window = g_windowMgr.EnsureWindow(WID_BOOKWND);
       window->SendMsg(nullptr, UM_GETBOOKCONTENTS, reinterpret_cast<std::intptr_t>(this->m_item.itemId.c_str()), argument1, 0, 0);
       file.Close();
-      return 0;
+      break;
     }
     case ID_PREVIEW: {
       UIWindow* window = g_windowMgr.EnsureWindow(WID_PREVIEWEQUIPWND);
@@ -13116,20 +13110,18 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_cardTexts.clear();
     this->m_extraHeight = 0;
     if (this->m_item.identified == 1) {
-      const ItemOptionRecord* options = this->m_item.options;
       for (int index = 0; index < this->m_item.optionCount; ++index) {
-        const ItemOptionRecord& option = options[index];
-        if (option.id == 0) {
+        if (this->m_item.options[index].id == 0) {
           continue;
         }
-        if (option.id == g_itemOptionPlaceholderId) {
+        if (g_itemOptionPlaceholderId == this->m_item.options[index].id) {
           std::list<std::string> lines = {LookupMessage(MSI_NEW_RANDOM_OPTION)};
           this->m_cardTexts.insert(std::make_pair(index, lines));
         } else {
           const char* name = nullptr;
-          if (g_session.m_hotkeyScript->Call("GetVarOptionName", "d>s", static_cast<int>(option.id), &name) && name) {
+          if (g_session.m_hotkeyScript->Call("GetVarOptionName", "d>s", static_cast<int>(this->m_item.options[index].id), &name) && name) {
             std::list<std::string> lines;
-            std::string text = FormatOwnedString(name, static_cast<int>(option.value), option.parameter);
+            std::string text = FormatOwnedString(name, static_cast<int>(this->m_item.options[index].value), this->m_item.options[index].parameter);
             this->WrapText(text, 254, lines);
             this->m_cardTexts.insert(std::make_pair(index, lines));
           }
