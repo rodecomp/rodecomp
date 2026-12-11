@@ -5197,8 +5197,8 @@ struct ShopItemListEntry {
 struct ShopItemListHeader {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
-  /* 0004 */ int value;
-  /* 0008 */ int argument;
+  /* 0004 */ std::uint32_t value;
+  /* 0008 */ std::uint32_t argument;
   /* 000C */ unsigned char myShop;
   /* 000D */ std::uint32_t duration;
 };
@@ -5238,7 +5238,7 @@ void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
     items.push_back(item);
   }
 
-  this->ReceiveShopItemList(items, header->value, 0, header->argument, 0, header->duration, header->myShop);
+  this->ReceiveShopItemList(items, header->value, header->argument, header->duration, header->myShop);
 }
 
 // OFFSET: 0x00D71720

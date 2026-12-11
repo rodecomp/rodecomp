@@ -2820,41 +2820,37 @@ __declspec(noinline) void CGameMode::ReceivePartyDead(const unsigned char* packe
 // OFFSET: 0x00D5AB80
 // FUNCTION: fn_21962
 __declspec(safebuffers) void CGameMode::ReceiveShopItemList(
-  const std::vector<ITEM_INFO>& items, int value, int unused1, int argument, int unused2, std::uint32_t duration, bool myShop
+  const std::vector<ITEM_INFO>& items, std::uint64_t value, std::uint64_t argument, std::uint32_t duration, bool myShop
 ) {
   CSession* lists = &g_session;
   if (myShop == 1) {
     lists->ClearMerchantPurchaseItems();
-    auto end = items.end();
-    for (auto it = items.begin(); it != end; ++it) {
-      ITEM_INFO item = *it;
+    std::for_each(items.begin(), items.end(), [lists](ITEM_INFO item) {
       lists->AddMerchantPurchaseItem(item);
-    }
+    });
 
     if (UIMerchantItemMyShopWnd* window = static_cast<UIMerchantItemMyShopWnd*>(g_windowMgr.EnsureWindow(WID_MERCHANTITEMMYSHOPWND))) {
       window->OpenShop();
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-      window->SendMsg(nullptr, UM_SETNAID, value, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETNAID, static_cast<std::intptr_t>(value), 0, 0, 0);
       window->SetDuration(duration);
     }
   } else {
     lists->ClearMerchantMirrorItems();
     lists->ClearMerchantHopeToSellItems();
-    auto end = items.end();
-    for (auto it = items.begin(); it != end; ++it) {
-      ITEM_INFO item = *it;
+    std::for_each(items.begin(), items.end(), [lists](ITEM_INFO item) {
       lists->AddMerchantMirrorItem(item);
-    }
+    });
 
     if (UIMerchantItemShopWnd* window = static_cast<UIMerchantItemShopWnd*>(g_windowMgr.EnsureWindow(WID_MERCHANTITEMSHOPWND))) {
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-      window->SendMsg(nullptr, UM_SETNAID, value, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETNAID, static_cast<std::intptr_t>(value), 0, 0, 0);
       window->StartTimer(duration);
     }
 
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMPURCHASEWND)) {
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-      window->SendMsg(nullptr, UM_SETNAID, value, argument, 0, 0);
+      window->SendMsg(nullptr, UM_SETNAID, static_cast<std::intptr_t>(value), static_cast<std::intptr_t>(argument), 0, 0);
     }
   }
 
@@ -12955,12 +12951,11 @@ void CGameMode::ReceiveExpChange(const unsigned char* packet) {
     if (g_session.IsAdminSubMode(ADMIN_SUBMODE_EXP_DEBUG)) {
       char text[256];
       std::memset(text, 0, sizeof(text));
-      const int raw = p->value;
-      const std::int64_t value = raw;
-      const std::int64_t gained = value - exp;
-      if (raw != 0 && gained != 0) {
+      const std::int64_t gained = p->value - exp;
+      if (p->value && gained) {
+        const std::int64_t remaining = (nextExp - exp) / gained;
         StringFormat(
-          text, sizeof(text), static_cast<std::size_t>(-1), "%lld : %lld/%lld More : %lld", gained, value, nextExp, (nextExp - exp) / gained
+          text, sizeof(text), static_cast<std::size_t>(-1), "%lld : %lld/%lld More : %lld", p->value - exp, static_cast<std::int64_t>(p->value), nextExp, remaining
         );
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xF51EF5, 0, 0, 0);
       }
