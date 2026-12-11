@@ -933,7 +933,7 @@ void CGameMode::RefreshMiniMapTooltips() {
 // FUNCTION: fn_21254
 void CGameMode::UpdateMiniMapTooltip() {
   int id = this->miniMapIllustration.id;
-  if (id > ILLUSTRATION_MULTI_CENTER - 1) {
+  if (id == ILLUSTRATION_CLEAR) {
     this->RefreshMiniMapTooltips();
     id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
@@ -942,7 +942,7 @@ void CGameMode::UpdateMiniMapTooltip() {
     return;
   }
 
-  if (id == ILLUSTRATION_CLEAR) {
+  if (id > ILLUSTRATION_MULTI_CENTER - 1) {
     this->RefreshMiniMapTooltips();
     id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
