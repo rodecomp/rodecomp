@@ -6057,16 +6057,10 @@ void UIMerchantItemPurchaseWnd::OnCreate(int width, int height) {
   this->AddChild(title);
 
   const std::string prefix("유저인터페이스\\");
-  const char* names[2][3];
-  names[1][0] = "btn_cancel";
-  names[1][1] = "btn_cancel_a";
-  names[1][2] = "btn_cancel_b";
-  int ids[2] = {ID_OK, ID_CANCEL};
-  int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
   if (this->buyingStore) {
-    names[0][0] = "btn_sell";
-    names[0][1] = "btn_sell_a";
-    names[0][2] = "btn_sell_b";
+    const char* names[2][3] = {{"btn_sell", "btn_sell_a", "btn_sell_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
+    int ids[2] = {ID_OK, ID_CANCEL};
+    int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
     for (int index = 0; index < 2; ++index) {
       this->buttons[index] = new UIBitmapButton();
       this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
@@ -6078,9 +6072,9 @@ void UIMerchantItemPurchaseWnd::OnCreate(int width, int height) {
       this->AddChild(this->buttons[index]);
     }
   } else {
-    names[0][0] = "btn_buy";
-    names[0][1] = "btn_buy_a";
-    names[0][2] = "btn_buy_b";
+    const char* names[2][3] = {{"btn_buy", "btn_buy_a", "btn_buy_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
+    int ids[2] = {ID_OK, ID_CANCEL};
+    int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
     for (int index = 0; index < 2; ++index) {
       this->buttons[index] = new UIBitmapButton();
       this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
