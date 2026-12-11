@@ -28,8 +28,6 @@ struct AchievementReward {
   AchievementReward& operator=(AchievementReward&& other) = default;
   // OFFSET: 0x0066CF40
   // FUNCTION: fn_48583
-  // OFFSET: 0x0066CA90
-  // FUNCTION: fn_48614
   ~AchievementReward() = default;
 };
 

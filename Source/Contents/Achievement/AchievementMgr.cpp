@@ -306,13 +306,30 @@ std::pair<bool, std::string> CAchievementMgr::InsertAchieveInfo(int id, std::str
   }
 }
 
+struct HasAchievementRewardText {
+  // INLINED
+  explicit HasAchievementRewardText(const std::string& value) : text(value) {
+  }
+
+  /* 0000 */ std::string text;
+
+  // INLINED
+  bool operator()(const AchievementReward& reward) const {
+    return this->text.compare(reward.text) == 0;
+  }
+
+  // OFFSET: 0x0066CA90
+  // FUNCTION: fn_48614
+  ~HasAchievementRewardText() = default;
+};
+
 // OFFSET: 0x0066F170
 // FUNCTION: fn_05324
 std::pair<bool, std::string> CAchievementMgr::InsertAchieveResource(int id, std::string text, int targetCount, int conditionId) {
   const auto found = this->achievements.find(id);
   if (found != this->achievements.end()) {
     const auto end = found->second.rewards.end();
-    if (end == std::find_if(found->second.rewards.begin(), end, [text](const AchievementReward& reward) { return text.compare(reward.text) == 0; })) {
+    if (end == std::find_if(found->second.rewards.begin(), end, HasAchievementRewardText(text))) {
       found->second.rewards.push_back(AchievementReward(text, targetCount, conditionId));
       return std::make_pair(true, "good");
     } else {
