@@ -16454,42 +16454,43 @@ void CRagEffect::Cloud11Burst(char kind) {
   }
 
   for (int i = 0; i < 4; ++i) {
-    this->scene.lastPrim->state.slots[i].life = 1;
-    this->scene.lastPrim->state.slots[i].process = 0;
-    this->scene.lastPrim->state.slots[i].fullDisplayAngle = 30;
+    int slot = i;
+    this->scene.lastPrim->state.slots[slot].life = 1;
+    this->scene.lastPrim->state.slots[slot].process = 0;
+    this->scene.lastPrim->state.slots[slot].fullDisplayAngle = 30;
 
     if (kind == 1) {
-      this->scene.lastPrim->state.slots[i].maxHeight = static_cast<float>(i) * 2.0f + 3.0f;
+      this->scene.lastPrim->state.slots[slot].maxHeight = static_cast<float>(i) * 2.0f + 3.0f;
     } else if (kind == 2) {
-      this->scene.lastPrim->state.slots[i].maxHeight = 48.0f - static_cast<float>(i) * 5.0f;
+      this->scene.lastPrim->state.slots[slot].maxHeight = 48.0f - static_cast<float>(i) * 5.0f;
     } else if (kind == 3) {
-      this->scene.lastPrim->state.slots[i].maxHeight = 28.0f - static_cast<float>(i) * 5.0f;
+      this->scene.lastPrim->state.slots[slot].maxHeight = 28.0f - static_cast<float>(i) * 5.0f;
     } else {
-      this->scene.lastPrim->state.slots[i].maxHeight = static_cast<float>(i) * 2.0f + 5.0f;
+      this->scene.lastPrim->state.slots[slot].maxHeight = static_cast<float>(i) * 2.0f + 5.0f;
     }
 
-    this->scene.lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(i * 90);
-    this->scene.lastPrim->state.slots[i].alphaB = 0;
+    this->scene.lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(i * 90);
+    this->scene.lastPrim->state.slots[slot].alphaB = 0;
 
     if (kind >= 2) {
-      this->scene.lastPrim->state.slots[i].alphaT = 2;
+      this->scene.lastPrim->state.slots[slot].alphaT = 2;
       if (kind == 2) {
-        this->scene.lastPrim->state.slots[i].distance = 14.0f - static_cast<float>(i) * 2.0f;
+        this->scene.lastPrim->state.slots[slot].distance = 14.0f - static_cast<float>(i) * 2.0f;
       } else if (kind == 3) {
-        this->scene.lastPrim->state.slots[i].distance = 6.0f - static_cast<float>(i);
+        this->scene.lastPrim->state.slots[slot].distance = 6.0f - static_cast<float>(i);
       } else {
-        this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
+        this->scene.lastPrim->state.slots[slot].distance = static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
       }
     } else {
-      this->scene.lastPrim->state.slots[i].alphaT = 1;
-      this->scene.lastPrim->state.slots[i].distance = kind == 1 ? static_cast<float>(ClampedRandomAtZero(101)) * 0.01f + 2.5f : static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
+      this->scene.lastPrim->state.slots[slot].alphaT = 1;
+      this->scene.lastPrim->state.slots[slot].distance = kind == 1 ? static_cast<float>(ClampedRandomAtZero(101)) * 0.01f + 2.5f : static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
     }
 
-    this->scene.lastPrim->state.slots[i].riseAngle = static_cast<std::int16_t>(ClampedRandomAtZero(21) + 80);
+    this->scene.lastPrim->state.slots[slot].riseAngle = static_cast<std::int16_t>(ClampedRandomAtZero(21) + 80);
 
     for (int j = 0; j < 21; ++j) {
-      this->scene.lastPrim->state.slots[i].height[j] = 1.0f;
-      this->scene.lastPrim->state.slots[i].flag1[j] = 0;
+      this->scene.lastPrim->state.slots[slot].height[j] = 1.0f;
+      this->scene.lastPrim->state.slots[slot].flag1[j] = 0;
     }
   }
 }
