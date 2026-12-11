@@ -3055,15 +3055,21 @@ void UIGuildInfoManageWnd::CompressEmblem(const char* name) {
   char path[128];
   std::sprintf(path, "..\\emblem\\%s", name);
   CFile file;
-  if (file.Open(path, 0, true, false)) {
-    CBitmapRes bitmap;
-    const std::uint32_t size = file.GetSize();
-    if (bitmap.Decode(name, file.GetData(), size, false) && bitmap.image.width == 24 && bitmap.image.height == 24) {
-      this->m_emblemSize = compressBound(size);
-      this->m_emblemData = new unsigned char[this->m_emblemSize];
-      compress(this->m_emblemData, &this->m_emblemSize, static_cast<const Bytef*>(file.GetData()), size);
-    }
+  if (!file.Open(path, 0, true, false)) {
+    return;
   }
+
+  CBitmapRes bitmap;
+  const std::uint32_t size = file.GetSize();
+  if (!bitmap.Decode(name, file.GetData(), size, false)) {
+    return;
+  }
+  if (bitmap.image.width != 24 || bitmap.image.height != 24) {
+    return;
+  }
+  this->m_emblemSize = compressBound(size);
+  this->m_emblemData = new unsigned char[this->m_emblemSize];
+  compress(this->m_emblemData, &this->m_emblemSize, static_cast<const Bytef*>(file.GetData()), size);
 }
 
 // OFFSET: 0x009611B0
