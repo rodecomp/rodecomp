@@ -4194,8 +4194,8 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
           return;
         }
         float angle = mode->CameraDesiredYaw() + actor->render.angle;
-        if (angle >= g_fullCircleAngle) {
-          angle -= g_fullCircleAngle;
+        if (angle >= 360.0f) {
+          angle -= 360.0f;
         }
         int effectId = 0;
         if (angle >= 0.0f && angle < 23.0f) {
