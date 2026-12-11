@@ -5812,9 +5812,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const StatusChangeNoticePacket*>(data);
   if (packet->aid != g_session.m_aid) {
     if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->aid)) {
-      const std::int64_t state = packet->state;
-      const std::int64_t type = packet->type;
-      actor->SendMsg(nullptr, AM_STATUS_CHANGE, type, state, 0, 0, 0, 0);
+      actor->SendMsg(nullptr, AM_STATUS_CHANGE, packet->type, packet->state, 0, 0, 0, 0);
     }
   }
 
