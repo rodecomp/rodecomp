@@ -75,7 +75,6 @@ private:
   void RefreshRows();
   void UpdatePagination();
   void ResetSearch();
-  void Search(int trigger);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
