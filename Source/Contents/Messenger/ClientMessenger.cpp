@@ -3010,11 +3010,12 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RemoveExpansion(const int& ki
   }
 
   auto found = this->properties2.find(key);
-  if (this->properties2.end() != found) {
+  auto& expansions = this->properties2;
+  if (expansions.end() != found) {
     this->UnequipItem(found->second->GetId(), true);
     found->second->Clear();
     delete found->second;
-    this->properties2.erase(found);
+    expansions.erase(found);
   }
 
   if (this->notifyWindow != nullptr) {
