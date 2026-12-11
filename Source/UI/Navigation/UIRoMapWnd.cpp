@@ -348,44 +348,54 @@ void UIRoMapWnd::DrawDungeonLinks() {
     int width;
     int height;
     if (!map->fields.empty()) {
-      const WorldViewRecord* selected = this->selectedRecord;
       const CWorldViewField* field = map->fields.front();
+      const WorldViewRecord* selected = this->selectedRecord;
       const int fieldLeft = field->left;
-      isSelected = selected != nullptr && fieldLeft == selected->area.left && field->right == selected->area.right && field->top == selected->area.top &&
-                   field->bottom == selected->area.bottom;
+      if (selected != nullptr) {
+        isSelected = fieldLeft == selected->area.left && field->right == selected->area.right &&
+                     field->top == selected->area.top && field->bottom == selected->area.bottom;
+      } else {
+        isSelected = false;
+      }
+
       width = field->right - field->left;
       height = field->bottom - field->top;
       const int mapWidth = map->right - map->left;
-      const float startX = static_cast<float>(width) * 0.5f + static_cast<float>(fieldLeft);
       const int mapHeight = map->bottom - map->top;
-      const float endX = static_cast<float>(mapWidth) * 0.5f + static_cast<float>(map->left);
+      const float startX = static_cast<float>(width) * 0.5f + static_cast<float>(fieldLeft);
       const float startY = static_cast<float>(height) * 0.5f + static_cast<float>(field->top);
+      const float endX = static_cast<float>(mapWidth) * 0.5f + static_cast<float>(map->left);
       const float endY = static_cast<float>(mapHeight) * 0.5f + static_cast<float>(map->top) + 1.0f;
-      CTexture* const lineTexture = g_texMgr.Default();
-      std::uint32_t color;
+
       if (isSelected) {
+        CTexture* const lineTexture = g_texMgr.Default();
         const alignas(8) ScreenPoint end{endX, endY};
         const alignas(8) ScreenPoint start{startX, startY};
         DrawScreenLine(start, end, 1, lineTexture, (selectColor & 0xFFFFFF) - 0x1000000);
-        color = 0xFFFFFFFF;
+        DrawTexturedRectangle(map->left, map->top, mapWidth, mapHeight, 0xFFFFFFFF, positionTexture);
       } else {
+        CTexture* const lineTexture = g_texMgr.Default();
         const alignas(8) ScreenPoint end{endX, endY};
         const alignas(8) ScreenPoint start{startX, startY};
         DrawScreenLine(start, end, 1, lineTexture, lineColor);
-        color = rectColor;
+        DrawTexturedRectangle(map->left, map->top, mapWidth, mapHeight, rectColor, positionTexture);
       }
 
-      DrawTexturedRectangle(map->left, map->top, mapWidth, mapHeight, color, positionTexture);
       y = field->top;
       x = field->left;
     } else {
       const WorldViewRecord* selected = this->selectedRecord;
       x = map->left;
-      isSelected = selected != nullptr && x == selected->area.left && map->right == selected->area.right && map->top == selected->area.top &&
-                   map->bottom == selected->area.bottom;
+      if (selected != nullptr) {
+        isSelected = x == selected->area.left && map->right == selected->area.right &&
+                     map->top == selected->area.top && map->bottom == selected->area.bottom;
+      } else {
+        isSelected = false;
+      }
+
+      width = map->right - map->left;
+      height = map->bottom - map->top;
       y = map->top;
-      width = map->right - x;
-      height = map->bottom - y;
     }
 
     if (isSelected) {
@@ -460,6 +470,7 @@ void UIRoMapWnd::DrawMarks() {
 void UIRoMapWnd::DrawRecordFaces(int) {
   const std::string mapName = reinterpret_cast<const char*>(g_modeMgr.GetGameMode()->SendMsg(MM_QUERYRSWNAME, 0, 0, 0, 0));
   const int faceSize = g_worldViewMgr.screenScale * 2 + 8;
+  const int diameter = faceSize * 2;
   std::string image = "유저인터페이스\\worldview_interface\\wv_face1.bmp";
   for (std::list<WorldViewRecord>::const_iterator it = this->m_records.begin(); it != this->m_records.end(); ++it) {
     if (g_worldViewMgr.currentWorld != it->worldIndex) {
@@ -477,7 +488,7 @@ void UIRoMapWnd::DrawRecordFaces(int) {
     }
 
     CTexture* texture = g_texMgr.Load(image.c_str(), 0, false, true, false);
-    DrawTexturedRectangle(x, y, faceSize * 2, faceSize * 2, 0xEEFFFFFF, texture);
+    DrawTexturedRectangle(x, y, diameter, diameter, 0xEEFFFFFF, texture);
   }
 }
 
@@ -718,12 +729,14 @@ UIRoMapWnd::UIRoMapWnd() : UIFrameWnd(0), previewTexture(nullptr) {
   this->m_showLabels = 0;
   this->m_lastTime = 0;
   this->m_resetTime = 1;
-  this->m_flyingShipRoute.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
-  this->m_flyingShipRoute.lineColor = 0xAAFFFFFF;
-  this->m_flyingShipRoute.routeType = FLYING_SHIP_ROUTE_EINBROCH;
-  this->m_flyingShipRoute2.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
-  this->m_flyingShipRoute2.lineColor = 0xAAFFFFFF;
-  this->m_flyingShipRoute2.routeType = FLYING_SHIP_ROUTE_IZLUDE;
+  auto& einbrochRoute = this->m_flyingShipRoute;
+  einbrochRoute.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
+  einbrochRoute.lineColor = 0xAAFFFFFF;
+  einbrochRoute.routeType = FLYING_SHIP_ROUTE_EINBROCH;
+  auto& izludeRoute = this->m_flyingShipRoute2;
+  izludeRoute.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
+  izludeRoute.lineColor = 0xAAFFFFFF;
+  izludeRoute.routeType = FLYING_SHIP_ROUTE_IZLUDE;
   this->m_comboHeight = 0x12;
   this->m_mouseX = 0;
   this->m_mouseY = 0;
