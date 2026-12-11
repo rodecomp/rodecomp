@@ -4049,7 +4049,13 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
   int row;
   int subColumn;
   int subRow;
-  this->WorldSubcell(player->placement.position.x, player->placement.position.z, column, row, subColumn, subRow);
+  {
+    int convertedColumn;
+    int convertedRow;
+    this->WorldSubcell(player->placement.position.x, player->placement.position.z, convertedColumn, convertedRow, subColumn, subRow);
+    column = convertedColumn;
+    row = convertedRow;
+  }
   const int deltaX = column - *x;
   const int deltaY = row - *y;
   const int offsets[9][2] = {{0, 0}, {1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
@@ -5109,16 +5115,17 @@ void CSession::InitClientData() {
 // FUNCTION: fn_06203
 void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& mask) {
   this->m_dirty = true;
-  auto found = this->properties1.find(GetEquipLocationIndex(mask));
-  if (this->properties1.end() != found) {
-    CEquipmentWearable* wearable = found->second;
+  auto& wearables = this->properties1;
+  auto found = wearables.find(GetEquipLocationIndex(mask));
+  if (wearables.end() != found) {
+    auto& wearable = found->second;
     for (CEquipmentAttachable& attachable : wearable->GetAttachables()) {
       this->UnequipItem(attachable.GetId(), true);
     }
     this->UnequipItem(wearable->GetId(), true);
     wearable->Clear();
     delete wearable;
-    this->properties1.erase(found);
+    wearables.erase(found);
   }
   if (this->notifyWindow != nullptr) {
     this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
