@@ -4589,11 +4589,12 @@ void CEffectPrim::PrimPulseRing() {
     }
 
     const float mode = slot.height[3];
-    slot.fullDisplayAngle = static_cast<std::int16_t>(slot.fullDisplayAngle + 1);
-    if (slot.fullDisplayAngle >= 360) {
-      slot.fullDisplayAngle = static_cast<std::int16_t>(slot.fullDisplayAngle - 360);
+    const std::int16_t nextAngle = slot.fullDisplayAngle + 1;
+    slot.fullDisplayAngle = nextAngle;
+    if (nextAngle >= 360) {
+      slot.fullDisplayAngle = static_cast<std::int16_t>(nextAngle - 360);
     }
-    const std::int16_t angle = slot.fullDisplayAngle;
+    const int angle = slot.fullDisplayAngle;
 
     if (process > slot.alphaT) {
       slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 2);
@@ -6691,9 +6692,10 @@ bool CEffectPrim::OnProcess() {
         }
 
         slot.process++;
-        slot.rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        const std::int16_t rotation = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        slot.rotStart = rotation;
 
-        if (slot.rotStart >= 360) {
+        if (rotation >= 360) {
           slot.rotStart -= 360;
         }
 
@@ -6710,32 +6712,30 @@ bool CEffectPrim::OnProcess() {
       FollowMaster(*this);
 
       for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1 || ++slot.process <= 0) {
+        if (this->state.slots[index].life != 1 || ++this->state.slots[index].process <= 0) {
           continue;
         }
 
-        if (index < 2) {
-          ++slot.riseAngle;
+        const std::int16_t rise = this->state.slots[index].riseAngle + 1;
+        this->state.slots[index].riseAngle = index < 2 ? rise : this->state.slots[index].riseAngle;
+
+        if (this->state.slots[index].riseAngle >= 360) {
+          this->state.slots[index].riseAngle -= 360;
         }
 
-        if (slot.riseAngle >= 360) {
-          slot.riseAngle -= 360;
+        const std::int16_t rotation = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        this->state.slots[index].rotStart = rotation;
+
+        if (rotation >= 360) {
+          this->state.slots[index].rotStart -= 360;
         }
 
-        slot.rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        const int angle = this->state.slots[index].rotStart + (this->state.slots[index].rotStart < 270 ? 90 : -270);
+        this->state.slots[index].vecTNow.x = g_cosTable[angle] * 5.0f;
+        this->state.slots[index].vecTNow.z = g_sinTable[angle] * 5.0f;
 
-        if (slot.rotStart >= 360) {
-          slot.rotStart -= 360;
-        }
-
-        const int angle = slot.rotStart + (slot.rotStart < 270 ? 90 : -270);
-        slot.vecTNow.x = g_cosTable[angle] * 5.0f;
-        slot.vecTNow.z = g_sinTable[angle] * 5.0f;
-
-        if (slot.alphaB < 40) {
-          slot.alphaB += 5;
+        if (this->state.slots[index].alphaB < 40) {
+          this->state.slots[index].alphaB += 5;
         }
       }
     } break;
@@ -6773,9 +6773,10 @@ bool CEffectPrim::OnProcess() {
           slot.riseAngle -= 360;
         }
 
-        slot.rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        const std::int16_t rotation = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        slot.rotStart = rotation;
 
-        if (slot.rotStart >= 360) {
+        if (rotation >= 360) {
           slot.rotStart -= 360;
         }
 
