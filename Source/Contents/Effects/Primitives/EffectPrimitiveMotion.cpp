@@ -1354,49 +1354,51 @@ bool CEffectPrim::PrimLineLink() {
 
   this->placement.position = this->state.master->placement.position;
 
-  ++this->state.slots[0].process;
+  for (int slot = 0; slot < 1; ++slot) {
+    ++this->state.slots[slot].process;
 
-  this->state.slots[0].vecTNow = this->placement.position;
-  this->state.slots[0].vecTNow.y -= 8.0f;
+    this->state.slots[slot].vecTNow = this->placement.position;
+    this->state.slots[slot].vecTNow.y -= 8.0f;
 
-  if (this->state.slots[0].height[4] == g_effectIconOuterRadius) {
-    if (this->state.slots[0].process > 40) {
-      this->state.slots[0].alphaB -= 3;
+    if (this->state.slots[slot].height[4] == g_effectIconOuterRadius) {
+      if (this->state.slots[slot].process > 40) {
+        this->state.slots[slot].alphaB -= 3;
 
-      if (this->state.slots[0].alphaB < 0) {
-        this->state.slots[0].alphaB = 0;
+        if (this->state.slots[slot].alphaB < 0) {
+          this->state.slots[slot].alphaB = 0;
+        }
+      } else if (this->state.slots[slot].process < 20) {
+        this->state.slots[slot].alphaB += 6;
       }
-    } else if (this->state.slots[0].process < 20) {
-      this->state.slots[0].alphaB += 6;
-    }
-  } else if (this->state.slots[0].height[4] == g_masterReachDistance) {
-    const int phase = this->state.slots[0].process % 360;
+    } else if (this->state.slots[slot].height[4] == g_masterReachDistance) {
+      const int phase = this->state.slots[slot].process % 360;
 
-    if (this->state.slots[0].process <= 80) {
-      ++this->state.slots[0].alphaB;
-    }
+      if (this->state.slots[slot].process <= 80) {
+        ++this->state.slots[slot].alphaB;
+      }
 
-    this->state.slots[0].maxHeight += g_sinTable[phase] * 0.005f;
-  } else if (this->state.slots[0].process % 10 < 5) {
-    this->state.slots[0].alphaB += 2;
-  } else {
-    this->state.slots[0].alphaB -= 2;
-  }
-
-  if (this->state.slots[0].height[0] > 0.0f) {
-    if (this->state.slots[0].height[0] == static_cast<float>(g_session.m_aid)) {
-      target = static_cast<const CRenderObject*>(gameMode->scene->player);
+      this->state.slots[slot].maxHeight += g_sinTable[phase] * 0.005f;
+    } else if (this->state.slots[slot].process % 10 < 5) {
+      this->state.slots[slot].alphaB += 2;
     } else {
-      target = gameMode->scene->GetGameActorByAID(static_cast<std::uint32_t>(this->state.slots[0].height[0]));
+      this->state.slots[slot].alphaB -= 2;
     }
-  }
 
-  if (target == nullptr) {
-    this->state.slots[0].alphaB = 0;
-    this->state.slots[0].life = 0;
-  } else {
-    this->state.slots[0].vecTPre = target->placement.position;
-    this->state.slots[0].vecTPre.y -= 8.0f;
+    if (this->state.slots[slot].height[0] > 0.0f) {
+      if (this->state.slots[slot].height[0] == static_cast<float>(g_session.m_aid)) {
+        target = static_cast<const CRenderObject*>(gameMode->scene->player);
+      } else {
+        target = gameMode->scene->GetGameActorByAID(static_cast<std::uint32_t>(this->state.slots[slot].height[0]));
+      }
+    }
+
+    if (target == nullptr) {
+      this->state.slots[slot].life = 0;
+      this->state.slots[slot].alphaB = 0;
+    } else {
+      this->state.slots[slot].vecTPre = target->placement.position;
+      this->state.slots[slot].vecTPre.y -= 8.0f;
+    }
   }
 
   return true;
