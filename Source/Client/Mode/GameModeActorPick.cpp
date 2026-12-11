@@ -1096,44 +1096,58 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
       CWorld* scene = this->scene;
       if (scene->isSiegeMode != 0) {
         if (actor) {
-        GuildInfo* guildInfo = &g_guildInfo;
-        bool friendly = false;
-        switch (actor->objectType) {
-        case NPC_HO_TYPE:
-        case NPC_MERSOL_TYPE:
-        case NPC_ELEMENTAL_TYPE:
-        case NPC_ABR_TYPE:
-        case NPC_BIONIC_TYPE: {
-          CGameActor* summoner = scene->GetGameActorByAID(actor->emblemVersion);
-          if (summoner) {
-            if (g_session.IsLocalPlayerAid(summoner->GetGdid()) || guildInfo->HasRelatedGuild(summoner->GetGdid())) {
-              friendly = true;
+          GuildInfo* guildInfo = &g_guildInfo;
+
+          switch (actor->objectType) {
+          case NPC_HO_TYPE:
+          case NPC_MERSOL_TYPE:
+          case NPC_ELEMENTAL_TYPE:
+          case NPC_ABR_TYPE:
+          case NPC_BIONIC_TYPE: {
+            CGameActor* summoner = scene->GetGameActorByAID(actor->emblemVersion);
+            if (summoner) {
+              if (g_session.IsLocalPlayerAid(summoner->GetGdid()) || guildInfo->HasRelatedGuild(summoner->GetGdid())) {
+                attack = 0;
+                if (skillMode) {
+                  if (support) {
+                    attack = 1;
+                  }
+                  if ((selfTargetOption || shiftHeld) && optionalSelf == true) {
+                    attack = 1;
+                  }
+                }
+              } else {
+                attack = 1;
+              }
+            } else if (this->scene->player->render.accountId == static_cast<std::uint32_t>(actor->emblemVersion)) {
+              attack = 0;
+              if (skillMode) {
+                if (support) {
+                  attack = 1;
+                }
+                if ((selfTargetOption || shiftHeld) && optionalSelf == true) {
+                  attack = 1;
+                }
+              }
+            }
+            break;
+          }
+          default:
+            if (g_session.IsLocalPlayerAid(actor->GetGdid()) || guildInfo->HasRelatedGuild(actor->GetGdid())) {
+              attack = 0;
+              if (skillMode) {
+                if (support) {
+                  attack = 1;
+                }
+                if ((selfTargetOption || shiftHeld) && optionalSelf == true) {
+                  attack = 1;
+                }
+              }
             } else {
               attack = 1;
             }
-          } else if (this->scene->player->render.accountId == static_cast<std::uint32_t>(actor->emblemVersion)) {
-            friendly = true;
+            break;
           }
-          break;
-        }
-        default:
-          if (g_session.IsLocalPlayerAid(actor->GetGdid()) || guildInfo->HasRelatedGuild(actor->GetGdid())) {
-            friendly = true;
-          } else {
-            attack = 1;
-          }
-          break;
-        }
-
-        if (friendly) {
-          attack = 0;
-          if (skillMode) {
-            attack = support;
-            if ((selfTargetOption || shiftHeld) && optionalSelf == true) {
-              attack = 1;
-            }
-          }
-        }
         }
       } else if (pick->healthState != 0 || scene->isPKZone != 0 || scene->isEventPVPMode != 0 ||
                  g_session.m_isSiegeZone != 0) {
@@ -1141,8 +1155,10 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
           attack = 1;
         }
       }
-    } else if (actor && g_session.playerTeam != actor->render.battleTeam) {
-      attack = 1;
+    } else if (actor) {
+      if (g_session.playerTeam != actor->render.battleTeam) {
+        attack = 1;
+      }
     }
   }
 
