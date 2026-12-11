@@ -3592,8 +3592,11 @@ CUIFrameWnd* CUIRegisterMgr::Create(int key) {
   if (window->m_ownsBackgroundColor) {
     auto position = this->windowPositions.find(key);
     if (this->windowPositions.end() != position) {
-      RECT bounds{0, 0, g_renderer->viewport.width - window->geometry.width, g_renderer->viewport.height - window->geometry.height};
-      if (PtInRect(&bounds, position->second)) {
+      const BOOL onScreen = [&] {
+        RECT bounds{0, 0, g_renderer->viewport.width - window->geometry.width, g_renderer->viewport.height - window->geometry.height};
+        return PtInRect(&bounds, position->second);
+      }();
+      if (onScreen) {
         window->Move(position->second.x, position->second.y);
       }
     }
@@ -3601,7 +3604,7 @@ CUIFrameWnd* CUIRegisterMgr::Create(int key) {
 
   if (window->m_ownsBorderColor) {
     auto size = this->windowSizes.find(key);
-    if (size != this->windowSizes.end()) {
+    if (this->windowSizes.end() != size) {
       window->Grow(size->second.cx - window->geometry.width, size->second.cy - window->geometry.height);
     }
   }
