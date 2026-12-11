@@ -716,7 +716,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   title->SetSize(387, 17);
   title->Move(0, 0);
   title->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0xF14F79170939C7F1ULL),
+    OBFUSCATE_DECRYPT(0xF14F79170939C7F1ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0xF14F79170939C7F1ULL)),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0xA5FD29D7AB6DC59FULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0xDD3913D5D7F97BE1ULL)
   );
@@ -745,7 +745,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   systemButton->disabled = 0;
   systemButton->Invalidate();
   systemButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x83EFBFBB37EDBDBDULL),
+    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x83EFBFBB37EDBDBDULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xBF2B4B31397FF5A7ULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x23BBD58F8B5FF5C9ULL),
     OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xC517FB932D95BB6DULL)
