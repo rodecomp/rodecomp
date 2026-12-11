@@ -1383,17 +1383,17 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       return 0;
     case ID_MINI: {
       std::map<int, SubChatWndInfo>& names = g_session.m_subChatWnds;
-      const auto found = names.find(this->m_index);
-      if (found == names.end()) {
+      std::map<int, SubChatWndInfo>::iterator it = names.find(this->m_index);
+      if (it == names.end()) {
         return 0;
       }
-      const int key = found->first;
-      names.erase(found);
+      const int key = it->first;
+      names.erase(it);
       if (key != static_cast<int>(names.size())) {
-        const std::map<int, SubChatWndInfo> saved(names);
+        std::map<int, SubChatWndInfo> saved(names);
         names.clear();
         int index = 0;
-        for (std::map<int, SubChatWndInfo>::const_iterator it = saved.begin(); it != saved.end(); ++it, ++index) {
+        for (it = saved.begin(); it != saved.end(); ++it, ++index) {
           names[index] = it->second;
         }
       }
