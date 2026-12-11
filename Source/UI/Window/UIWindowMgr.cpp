@@ -2393,9 +2393,9 @@ void UIWindowMgr::DrawLoginOverlay() {
         this->loginDragRegion = 5;
       }
 
-      if (static_cast<float>(g_mouse.y) > static_cast<float>(third) * 2.7f + this->loginBottomPanelOffset.x) {
-        this->loginDragRegion = static_cast<float>(g_mouse.y) < static_cast<float>(third) * g_masterReachDistance + this->loginBottomPanelOffset.x
-                                  ? 4 : this->loginDragRegion;
+      if (static_cast<float>(g_mouse.y) > static_cast<float>(third) * 2.7f + this->loginBottomPanelOffset.x &&
+          static_cast<float>(g_mouse.y) < static_cast<float>(third) * 3.0f + this->loginBottomPanelOffset.x) {
+        this->loginDragRegion = 4;
       }
     }
   }
@@ -2429,22 +2429,20 @@ void UIWindowMgr::DrawLoginOverlay() {
   }
 
   RECT rect = {0, 0, g_renderer->viewport.width, g_renderer->viewport.height};
-  const TextureRegion region = {0.0f, 0.0f, 1.0f, 1.0f};
+  const UnitTextureRegion region;
   if (CTexture* login = g_texMgr.Load("유저인터페이스\\t_login.jpg", 0, false, true, false)) {
     g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, login, region);
   }
 
   const int step = quarter;
-  const float tapeBottom = static_cast<float>(third) * g_masterReachDistance;
-  const float tapeTop = static_cast<float>(third) * 2.5f;
   char tape = 0;
   for (int x = 0; x < step * 4;) {
     ++tape;
     rect.left = x;
     x += step;
     rect.right = x;
-    rect.top = static_cast<int>(this->loginBottomPanelOffset.x + tapeTop);
-    rect.bottom = static_cast<int>(this->loginBottomPanelOffset.x + tapeBottom);
+    rect.top = static_cast<int>(this->loginBottomPanelOffset.x + static_cast<float>(third) * 2.5f);
+    rect.bottom = static_cast<int>(this->loginBottomPanelOffset.x + static_cast<float>(third) * 3.0f);
     this->loginBottomPanelOffset.y = static_cast<short>(rect.top);
     std::sprintf(name, "유저인터페이스\\T_테입%d.tga", tape);
     g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load(name, 0, false, true, false), region);
