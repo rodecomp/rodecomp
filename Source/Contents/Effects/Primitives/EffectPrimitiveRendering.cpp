@@ -2518,8 +2518,9 @@ void CEffectPrim::RenderRing(matrix& wtm) {
 void CEffectPrim::RenderPentagon(matrix& wtm) {
   vector3d vec1 = {0.0f, 0.0f, 0.0f};
   vector3d vec2 = {0.0f, 0.0f, 0.0f};
-  vector3d vec4 = {0.0f, 0.0f, 0.0f};
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
+  vector3d vec4 = {0.0f, 0.0f, 0.0f};
+  vector3d top{};
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
@@ -2527,41 +2528,37 @@ void CEffectPrim::RenderPentagon(matrix& wtm) {
       continue;
     }
 
-    const vector3d& top = this->state.slots[ec].vecTPre;
-    const float topY = top.y;
-    const float radius = this->state.slots[ec].maxHeight;
-    const float topX = top.x;
-    const float topZ = top.z;
+    top = this->state.slots[ec].vecTPre;
+    for (int layer = 0; layer < 1; ++layer) {
+      const float radius = this->state.slots[ec].maxHeight;
 
-    for (int point = 0; point <= 5; ++point) {
-      vec2 = this->state.slots[ec].vecTNow;
-      vec3.x = topX;
-      vec3.y = topY;
-      vec3.z = topZ;
-
-      short angle = static_cast<short>(this->state.slots[ec].rotStart + point * 72);
-      if (angle >= 360) {
-        angle -= 360;
-      }
-
-      const float dx = radius * g_cosTable[angle];
-      const float dz = radius * g_sinTable[angle];
-      vec2.x += dx;
-      vec2.z += dz;
-      vec3.x += dx;
-      vec3.z += dz;
-
-      if (point != 0) {
-        const short alpha = this->state.slots[ec].alphaB;
-        if (this->state.slots[ec].flag1[0] == 13) {
-          this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        } else {
-          this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      for (int point = 0; point <= 5; ++point) {
+        short angle = static_cast<short>(this->state.slots[ec].rotStart + point * 72);
+        if (angle >= 360) {
+          angle -= 360;
         }
-      }
 
-      vec1 = vec2;
-      vec4 = vec3;
+        const float dx = radius * g_cosTable[angle];
+        const float dz = radius * g_sinTable[angle];
+        vec2 = this->state.slots[ec].vecTNow;
+        vec2.x += dx;
+        vec2.z += dz;
+        vec4.x = top.x + dx;
+        vec4.y = top.y;
+        vec4.z = top.z + dz;
+
+        if (point != 0) {
+          const short alpha = this->state.slots[ec].alphaB;
+          if (this->state.slots[ec].flag1[0] == 13) {
+            this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec4, vec3, wtm, 0, 0, 1, 80, 80, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          } else {
+            this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec4, vec3, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          }
+        }
+
+        vec1 = vec2;
+        vec3 = vec4;
+      }
     }
   }
 }
@@ -3004,10 +3001,10 @@ void CEffectPrim::RenderColorPlane(matrix& wtm) {
 void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
   float cs1;
   float sn1;
-  vector3d vec2 = {0.0f, 0.0f, 0.0f};
-  vector3d vec3 = {0.0f, 0.0f, 0.0f};
-  vector3d vec4 = {0.0f, 0.0f, 0.0f};
-  vector3d vec1 = {0.0f, 0.0f, 0.0f};
+  vector3d vec2{};
+  vector3d vec3{};
+  vector3d vec4{};
+  vector3d vec1{};
   int rpCnt = 0;
   float rx;
   float rz;
@@ -3016,13 +3013,13 @@ void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
 
   for (ec = 0; ec < 4; ec++) {
     if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0) {
-
+      const std::int16_t displayAngle = this->state.slots[ec].fullDisplayAngle;
       rx = (this->state.slots[ec].height[1] * this->state.slots[ec].flag1[1]) + this->state.slots[ec].distance;
       ry = this->state.slots[ec].height[1];
       rz = 0;
 
-      cs1 = g_cosTable[this->state.slots[ec].fullDisplayAngle];
-      sn1 = g_sinTable[this->state.slots[ec].fullDisplayAngle];
+      cs1 = g_cosTable[displayAngle];
+      sn1 = g_sinTable[displayAngle];
 
       vec2.x = (cs1 * rx) - (sn1 * ry);
       vec2.y = (sn1 * rx) + (cs1 * ry);
@@ -3039,8 +3036,8 @@ void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
       ry = this->state.slots[ec].height[1];
       rz = 0;
 
-      cs1 = g_cosTable[this->state.slots[ec].fullDisplayAngle];
-      sn1 = g_sinTable[this->state.slots[ec].fullDisplayAngle];
+      cs1 = g_cosTable[displayAngle];
+      sn1 = g_sinTable[displayAngle];
 
       vec3.x = (cs1 * rx) - (sn1 * ry);
       vec3.y = (sn1 * rx) + (cs1 * ry);
@@ -3057,8 +3054,8 @@ void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
       ry = this->state.slots[ec].height[1] * -1;
       rz = 0;
 
-      cs1 = g_cosTable[this->state.slots[ec].fullDisplayAngle];
-      sn1 = g_sinTable[this->state.slots[ec].fullDisplayAngle];
+      cs1 = g_cosTable[displayAngle];
+      sn1 = g_sinTable[displayAngle];
 
       vec4.x = (cs1 * rx) - (sn1 * ry);
       vec4.y = (sn1 * rx) + (cs1 * ry);
@@ -3075,8 +3072,8 @@ void CEffectPrim::RenderRotatedPlate(matrix& wtm) {
       ry = this->state.slots[ec].height[1] * -1;
       rz = 0;
 
-      cs1 = g_cosTable[this->state.slots[ec].fullDisplayAngle];
-      sn1 = g_sinTable[this->state.slots[ec].fullDisplayAngle];
+      cs1 = g_cosTable[displayAngle];
+      sn1 = g_sinTable[displayAngle];
 
       vec1.x = (cs1 * rx) - (sn1 * ry);
       vec1.y = (sn1 * rx) + (cs1 * ry);
@@ -3168,20 +3165,20 @@ __declspec(safebuffers) void CEffectPrim::RenderTrailSquares(matrix& wtm) {
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
       if (step == 0) {
-        SetVector(vec1, slot.vecBNow.x + vec1.x, slot.vecBNow.y + vec1.y, slot.vecBNow.z + vec1.z);
-        SetVector(vec2, slot.vecBNow.x + vec2.x, slot.vecBNow.y + vec2.y, slot.vecBNow.z + vec2.z);
-        SetVector(vec3, slot.vecBNow.x + vec3.x, slot.vecBNow.y + vec3.y, slot.vecBNow.z + vec3.z);
-        SetVector(vec4, slot.vecBNow.x + vec4.x, slot.vecBNow.y + vec4.y, slot.vecBNow.z + vec4.z);
+        vec1 += slot.vecBNow;
+        vec2 += slot.vecBNow;
+        vec3 += slot.vecBNow;
+        vec4 += slot.vecBNow;
       } else if (step == 1) {
-        SetVector(vec1, slot.vecBPre.x + vec1.x, slot.vecBPre.y + vec1.y, slot.vecBPre.z + vec1.z);
-        SetVector(vec2, slot.vecBPre.x + vec2.x, slot.vecBPre.y + vec2.y, slot.vecBPre.z + vec2.z);
-        SetVector(vec3, slot.vecBPre.x + vec3.x, slot.vecBPre.y + vec3.y, slot.vecBPre.z + vec3.z);
-        SetVector(vec4, slot.vecBPre.x + vec4.x, slot.vecBPre.y + vec4.y, slot.vecBPre.z + vec4.z);
+        vec1 += slot.vecBPre;
+        vec2 += slot.vecBPre;
+        vec3 += slot.vecBPre;
+        vec4 += slot.vecBPre;
       } else {
-        SetVector(vec1, slot.vecTPre.x + vec1.x, slot.vecTPre.y + vec1.y, slot.vecTPre.z + vec1.z);
-        SetVector(vec2, slot.vecTPre.x + vec2.x, slot.vecTPre.y + vec2.y, slot.vecTPre.z + vec2.z);
-        SetVector(vec3, slot.vecTPre.x + vec3.x, slot.vecTPre.y + vec3.y, slot.vecTPre.z + vec3.z);
-        SetVector(vec4, slot.vecTPre.x + vec4.x, slot.vecTPre.y + vec4.y, slot.vecTPre.z + vec4.z);
+        vec1 += slot.vecTPre;
+        vec2 += slot.vecTPre;
+        vec3 += slot.vecTPre;
+        vec4 += slot.vecTPre;
       }
       ++index;
       const int alpha = slot.alphaB / index;
