@@ -314,17 +314,14 @@ static __forceinline void UpdateParticleInlined(CSaintCastingEffect* effect, CPa
     static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) +
                      particle->angle) %
     360;
-  const float cosine = g_cosTable[angle];
-  const float sine = g_sinTable[angle];
-  const float spread = radius * g_cosTable[tilt];
+  const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
   const float height = radius * g_sinTable[tilt];
-  const float offsetX = spread * cosine;
-  const float offsetZ = spread * sine;
+  const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
 
   EffectPoint points[2];
-  points[0].x = cosine * particle->scale;
+  points[0].x = g_cosTable[angle] * particle->scale;
   points[0].y = 0.0f;
-  points[0].z = sine * particle->scale;
+  points[0].z = g_sinTable[angle] * particle->scale;
   points[1].x = points[0].x + offsetX;
   points[1].y = points[0].y - height;
   points[1].z = points[0].z + offsetZ;
