@@ -1052,7 +1052,8 @@ void CEffectPrim::PrimBreathingWave() {
   int period = 100;
   int steps = 360;
   int phase = 0;
-  for (int index = 0; index < 4; ++index, phase += 90) {
+  float* heights = this->state.slots[0].height;
+  for (int index = 0; index < 4; ++index, phase += 90, heights += 45) {
     if (this->state.slots[index].life != 1) {
       continue;
     }
@@ -1100,7 +1101,6 @@ void CEffectPrim::PrimBreathingWave() {
     }
 
     const int offset = index * 45;
-    float* heights = this->state.slots[index].height;
     for (int point = 0; point < 21; ++point) {
       const int angle = (offset < 90 ? this->state.slots[index].process + phase : (this->state.slots[index].process + offset) * 2) % steps;
       const float base = this->state.slots[index].maxHeight;
