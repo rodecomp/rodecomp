@@ -1044,8 +1044,7 @@ void CGameMode::ReceivePetAct(unsigned char* packet) {
     return;
   }
 
-  const int kind = pet->data % 10;
-  const int value = pet->data / 10;
+  const auto [kind, value] = std::make_pair(pet->data % 10, pet->data / 10);
   if (kind == PET_ACT_CASH_EMOTION) {
     const std::int64_t emotion = value;
     const std::int64_t basePack = g_cashEmotionMgr->BasePackId();
