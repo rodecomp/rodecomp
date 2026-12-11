@@ -3628,55 +3628,77 @@ void CEffectPrim::RenderTube(matrix& wtm) {
 // OFFSET: 0x00BD4360
 // FUNCTION: fn_19880
 void CEffectPrim::RenderFieldPanel(matrix& wtm) {
-  vector3d vec1{}, vec2{}, vec3{}, vec4{};
+  ZeroVector3d vec1;
+  ZeroVector3d vec2;
+  ZeroVector3d vec3;
+  ZeroVector3d vec4;
   int rpCnt = 0;
+  int angle;
+  float rx;
+  int ec;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  for (ec = 0; ec < 4; ++ec) {
     EffectPrimitiveSlot& slot = this->state.slots[ec];
 
-    if (slot.life != 1 || slot.alphaB <= 0) {
-      continue;
-    }
-
-    const bool field = std::string(g_modeMgr.GetGameMode()->mapName) == "ecl_fild01.rsw";
+    if (slot.life == 1 && slot.alphaB > 0) {
+    const bool field = g_modeMgr.GetGameMode()->MapName() == "ecl_fild01.rsw";
     if (field && slot.alphaB > 100) {
       slot.alphaB = 100;
     }
 
-    float phase = slot.height[8];
-    const int angle1 = slot.fullDisplayAngle;
-    if (g_fullCircleAngle <= phase || phase < 0.0f) {
-      phase = 0.0f;
-      slot.height[8] = phase;
+    angle = slot.fullDisplayAngle;
+    rx = slot.distance;
+
+    if (slot.height[8] >= g_fullCircleAngle || slot.height[8] < 0.0f) {
+      slot.height[8] = 0.0f;
     }
 
-    const float rx = slot.distance * g_sinTable[static_cast<int>(phase)] * g_fireflyNormalDrift + slot.distance;
-    const int angle2 = angle1 + (angle1 < 270 ? 90 : -270);
-    const int angle3 = angle2 + (angle2 + 90 < 360 ? 90 : -270);
-    const int angle4 = angle3 + (angle3 + 90 < 360 ? 90 : -270);
-    vec1.z = rx * g_sinTable[angle1];
-    vec1.x = rx * g_cosTable[angle1];
+    rx += g_sinTable[static_cast<int>(slot.height[8])] * slot.distance * g_fireflyNormalDrift;
+
+    vec1.x = g_cosTable[angle] * rx;
+    vec1.z = g_sinTable[angle] * rx;
     vec1.y = 0.0f;
-    vec2.z = rx * g_sinTable[angle2];
-    vec2.x = rx * g_cosTable[angle2];
+
+    angle += 90;
+    if (angle >= 360) {
+      angle -= 360;
+    }
+
+    vec2.x = g_cosTable[angle] * rx;
+    vec2.z = g_sinTable[angle] * rx;
     vec2.y = 0.0f;
-    vec3.z = rx * g_sinTable[angle3];
-    vec3.x = rx * g_cosTable[angle3];
+
+    angle += 90;
+    if (angle >= 360) {
+      angle -= 360;
+    }
+
+    vec3.x = g_cosTable[angle] * rx;
+    vec3.z = g_sinTable[angle] * rx;
     vec3.y = 0.0f;
-    vec4.z = rx * g_sinTable[angle4];
-    vec4.x = rx * g_cosTable[angle4];
+
+    angle += 90;
+    if (angle >= 360) {
+      angle -= 360;
+    }
+
+    vec4.x = g_cosTable[angle] * rx;
+    vec4.z = g_sinTable[angle] * rx;
     vec4.y = 0.0f;
+
     if (slot.height[9] == g_projectionDepthOffset) {
       vec1.x += g_effectIconRadius;
       vec2.x += g_effectIconRadius;
       vec3.x += g_effectIconRadius;
       vec4.x += g_effectIconRadius;
     }
+
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-    vec2 = slot.vecBNow + vec2;
-    vec3 = slot.vecBNow + vec3;
-    vec1 = slot.vecBNow + vec1;
-    vec4 = slot.vecBNow + vec4;
+
+    vec1 += slot.vecBNow;
+    vec2 += slot.vecBNow;
+    vec3 += slot.vecBNow;
+    vec4 += slot.vecBNow;
 
     switch (this->state.slots[0].flag1[2]) {
       case FIELD_PANEL_WHITE_ALPHA_BLEND:
@@ -3757,6 +3779,7 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
         break;
       default:
         break;
+    }
     }
   }
 }
@@ -8694,12 +8717,14 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
   float temp;
   float temp1;
   float radian[4];
-  matrix mat[4];
+  matrix mat1;
+  matrix mat2;
+  matrix mat3;
+  matrix mat4;
   ZeroVector3d vec1;
   ZeroVector3d vec2;
   ZeroVector3d vec3;
   ZeroVector3d vec4;
-  RenderVertex projected;
   int rpCnt = 0;
   float incU = g_projectionDepthNumerator / (g_fullCircleAngle / this->state.arcAngle);
   float incV = g_projectionDepthNumerator / (g_angleDivisor / this->state.arcAngle);
@@ -8718,43 +8743,37 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
       radian[2] = GetRadian(static_cast<int>(j + this->state.arcAngle + g_gageThreshold + this->state.longitude));
       radian[3] = GetRadian(static_cast<int>(i + this->state.arcAngle));
 
-      mat[2].MakeXRotation(radian[1]);
-      mat[2].AppendYRotation(radian[0]);
-      Forward(vec1, this->state.radius, mat[2].values);
+      mat1.MakeXRotation(radian[1]);
+      mat1.AppendYRotation(radian[0]);
+      MatrixMultRef(vec1, vector3d{0.0f, 0.0f, this->state.radius}, mat1);
 
-      mat[0].MakeXRotation(radian[3]);
-      mat[0].AppendYRotation(radian[0]);
-      Forward(vec2, this->state.radius, mat[0].values);
+      mat2.MakeXRotation(radian[3]);
+      mat2.AppendYRotation(radian[0]);
+      MatrixMultRef(vec2, vector3d{0.0f, 0.0f, this->state.radius}, mat2);
 
-      mat[1].MakeXRotation(radian[1]);
-      mat[1].AppendYRotation(radian[2]);
-      Forward(vec3, this->state.radius, mat[1].values);
+      mat3.MakeXRotation(radian[1]);
+      mat3.AppendYRotation(radian[2]);
+      MatrixMultRef(vec3, vector3d{0.0f, 0.0f, this->state.radius}, mat3);
 
-      mat[3].MakeXRotation(radian[3]);
-      mat[3].AppendYRotation(radian[2]);
-      Forward(vec4, this->state.radius, mat[3].values);
+      mat4.MakeXRotation(radian[3]);
+      mat4.AppendYRotation(radian[2]);
+      MatrixMultRef(vec4, vector3d{0.0f, 0.0f, this->state.radius}, mat4);
       vec4 += this->placement.position;
       vec1 += this->placement.position;
       vec2 += this->placement.position;
       vec3 += this->placement.position;
 
-      projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
-      g_renderer->Project(&vec1.x, wtm.values, projected);
-      this->state.triangles[rpCnt].vertices[0] = projected;
+      this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, vec1);
       this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
       this->state.triangles[rpCnt].vertices[0].u = uVal;
       this->state.triangles[rpCnt].vertices[0].v = vVal;
 
-      projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
-      g_renderer->Project(&vec2.x, wtm.values, projected);
-      this->state.triangles[rpCnt].vertices[1] = projected;
+      this->state.triangles[rpCnt].vertices[1] = ProjectedVertex(wtm, vec2);
       this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
       this->state.triangles[rpCnt].vertices[1].u = uVal;
       this->state.triangles[rpCnt].vertices[1].v = vVal + incV;
 
-      projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
-      g_renderer->Project(&vec3.x, wtm.values, projected);
-      this->state.triangles[rpCnt].vertices[2] = projected;
+      this->state.triangles[rpCnt].vertices[2] = ProjectedVertex(wtm, vec3);
       this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
       this->state.triangles[rpCnt].vertices[2].u = uVal + incU;
       this->state.triangles[rpCnt].vertices[2].v = vVal;
@@ -8764,23 +8783,17 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
         g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 1);
       }
 
-      projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
-      g_renderer->Project(&vec4.x, wtm.values, projected);
-      this->state.triangles[rpCnt].vertices[0] = projected;
+      this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, vec4);
       this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
       this->state.triangles[rpCnt].vertices[0].u = uVal + incU;
       this->state.triangles[rpCnt].vertices[0].v = vVal + incV;
 
-      projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
-      g_renderer->Project(&vec3.x, wtm.values, projected);
-      this->state.triangles[rpCnt].vertices[1] = projected;
+      this->state.triangles[rpCnt].vertices[1] = ProjectedVertex(wtm, vec3);
       this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
       this->state.triangles[rpCnt].vertices[1].u = uVal + incU;
       this->state.triangles[rpCnt].vertices[1].v = vVal;
 
-      projected = {0, 0, 0, 0, 0, 0xFF000000u, 0, 0};
-      g_renderer->Project(&vec2.x, wtm.values, projected);
-      this->state.triangles[rpCnt].vertices[2] = projected;
+      this->state.triangles[rpCnt].vertices[2] = ProjectedVertex(wtm, vec2);
       this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
       this->state.triangles[rpCnt].vertices[2].u = uVal;
       this->state.triangles[rpCnt].vertices[2].v = vVal + incV;
