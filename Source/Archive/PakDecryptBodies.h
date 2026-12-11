@@ -116,7 +116,7 @@ bool DecryptSubXorAesBody(
   }
 
   if (input.size() <= GPakEx::Obfuscated<0xA32C8BB1, 0xFD1FAF65, std::size_t>(PLAIN_SIZE)) {
-    XorWithKey16(mask, input, destination);
+    XorWithKey16(mask, input, output);
   } else if (input.size() <= GPakEx::Obfuscated<0x584C0F94, 0xFF7114A4, std::size_t>(PLAIN_SIZE + (BLOCK_SIZE / 16 + 1) * 16)) {
     const std::span<const std::uint8_t> plain = input.subspan(0, GPakEx::Obfuscated<0x9E1F4D5F, 0x59D8FCEB, std::size_t>(PLAIN_SIZE));
     const std::span<std::uint8_t> plainOutput = destination.subspan(0, GPakEx::Obfuscated<0x5EC52F52, 0x3E0F577A, std::size_t>(PLAIN_SIZE));
