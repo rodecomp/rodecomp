@@ -1232,7 +1232,8 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
 // FUNCTION: fn_23598
 bool CSession::UnequipItem(int location, std::uint32_t identity) {
   if (location == EQP_AMMO) {
-    const ITEM_INFO item = g_session.LookupClientItemByIdentity(identity);
+    const std::uint32_t id = identity;
+    const ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
     if (item.itemIndex > 0) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), LookupMessage(MSI_ITEM_IS_REMOVED)).c_str()), 0xFF, 7, 0, 0);
     }
@@ -1263,11 +1264,11 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
         item.wearLocation = 0;
 
         bool merged = false;
-        for (ITEM_INFO& value : this->m_inventoryItems) {
-          if (value.itemIndex == removed.itemIndex) {
-            value.quantity += removed.quantity;
-            value.selected = removed.selected;
-            value.placeEtcTab = removed.placeEtcTab;
+        for (auto it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
+          if (it->itemIndex == removed.itemIndex) {
+            it->quantity += removed.quantity;
+            it->selected = removed.selected;
+            it->placeEtcTab = removed.placeEtcTab;
             merged = true;
             break;
           }
