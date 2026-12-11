@@ -7260,6 +7260,18 @@ static_assert(offsetof(GameModeUiNavigationMessage, id) == 0x32);
 static_assert(offsetof(GameModeUiDestinationMessage, y) == 0x28);
 static_assert(offsetof(GameModeUiDragMessage, options) == 0x178);
 
+// INLINED
+static void StartReplayNavigation(const GameModeUiNavigationMessage* navigation) {
+  g_navigationManager.StartNavigation(
+    std::string(navigation->name), navigation->kind, navigation->mode, navigation->flag, navigation->x, navigation->y, navigation->id
+  );
+}
+
+// INLINED
+static void SetReplayDestination(const GameModeUiDestinationMessage* destination) {
+  g_navigationManager.SetDestinationMap(std::string(destination->mapName), destination->x, destination->y);
+}
+
 // OFFSET: 0x00CCF680
 // FUNCTION: fn_21244
 void CGameMode::ProcessUiMessage(unsigned char* message) {
@@ -7267,12 +7279,11 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
 
   switch (values->type) {
   case REPLAY_UI_RESPONSE: {
-    if (values->values[1] == ID_OK) {
-      if (values->values[0] == WID_MERCHANTSHOPMAKEWND) {
-        values->values[1] = ID_CANCEL;
-      } else if (values->values[0] == WID_MERCHANTSHOPMAKEWND_MODE_1) {
-        break;
-      }
+    if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND) {
+      values->values[1] = ID_CANCEL;
+    }
+    if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND_MODE_1) {
+      break;
     }
     UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(values->values[0]));
     if (window != nullptr) {
@@ -7338,10 +7349,7 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
     g_windowMgr.EnsureWindow(values->values[0]);
     break;
   case REPLAY_UI_START_NAVIGATION: {
-    const GameModeUiNavigationMessage* navigation = reinterpret_cast<const GameModeUiNavigationMessage*>(message);
-    g_navigationManager.StartNavigation(
-      std::string(navigation->name), navigation->kind, navigation->mode, navigation->flag, navigation->x, navigation->y, navigation->id
-    );
+    StartReplayNavigation(reinterpret_cast<const GameModeUiNavigationMessage*>(message));
     break;
   }
   case REPLAY_UI_NAVIGATION_STATES: {
@@ -7355,17 +7363,15 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
     break;
   }
   case REPLAY_UI_NAVIGATION_DESTINATION: {
-    const GameModeUiDestinationMessage* destination = reinterpret_cast<const GameModeUiDestinationMessage*>(message);
-    g_navigationManager.SetDestinationMap(std::string(destination->mapName, std::strlen(destination->mapName)), destination->x, destination->y);
+    SetReplayDestination(reinterpret_cast<const GameModeUiDestinationMessage*>(message));
     break;
   }
   case REPLAY_UI_WINDOW_VALUES: {
-    if (values->values[1] == ID_OK) {
-      if (values->values[0] == WID_MERCHANTSHOPMAKEWND) {
-        values->values[1] = ID_CANCEL;
-      } else if (values->values[0] == WID_MERCHANTSHOPMAKEWND_MODE_1) {
-        break;
-      }
+    if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND) {
+      values->values[1] = ID_CANCEL;
+    }
+    if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND_MODE_1) {
+      break;
     }
     UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(values->values[0]));
     if (window != nullptr) {
