@@ -523,8 +523,9 @@ std::list<CSkillInfo>& UINewSkillListWnd::SkillList(int tab, bool live) {
 // OFFSET: 0x009B0820
 // FUNCTION: fn_13810
 void UINewSkillListWnd::InitTabs() {
-  const bool noInitialTabs = this->m_tabs->labels.size() == 0;
+  int initialTabCount = this->m_tabs->labels.size();
   const char* defaultTabs[4] = {};
+  const char* jobTabs[4] = {};
   const char* func = OBFUSCATE_ARRAY_TEXT("JobSkillTab_GetTabName", 0x03772763F96D9DA5ULL, char);
   g_session.m_hotkeyScript->Call(func, "d>ssss", 0, &defaultTabs[0], &defaultTabs[1], &defaultTabs[2], &defaultTabs[3]);
 
@@ -740,10 +741,10 @@ void UINewSkillListWnd::InitTabs() {
     break;
   }
 
-  const char* jobTabs[4] = {};
   g_session.m_hotkeyScript->Call(func, "d>ssss", jobKey, &jobTabs[0], &jobTabs[1], &jobTabs[2], &jobTabs[3]);
 
-  for (int i = this->m_tabs->labels.size(); i < 4; ++i) {
+  UITabControl* tabs = this->m_tabs;
+  for (int i = tabs->labels.size(); i < 4; ++i) {
     if (g_session.m_skillBundle.GroupSize(i) > 0) {
       const char* name = jobTabs[i];
       if (!name) {
@@ -754,10 +755,10 @@ void UINewSkillListWnd::InitTabs() {
     }
   }
 
-  if (noInitialTabs) {
-    this->m_tabs->AddTab(LookupMessage(MSI_ETC), "");
+  if (initialTabCount == 0) {
+    tabs->AddTab(LookupMessage(MSI_ETC), "");
   }
-  this->m_tabs->activeTabIndex = this->m_tab;
+  tabs->activeTabIndex = this->m_tab;
 }
 
 // OFFSET: 0x009B0E40
