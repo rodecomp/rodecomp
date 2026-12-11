@@ -3350,20 +3350,20 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
     } else if (mode == g_effectPrimitiveOuterSpan) {
       if (level == 0.0f) {
         green = 105;
-        blue = 255;
         red = 255;
+        blue = 255;
       } else if (level == g_projectionDepthNumerator) {
         green = 5;
-        blue = 255;
         red = 255;
+        blue = 255;
       } else if (level == g_effectIconOuterRadius) {
         green = 55;
-        blue = 255;
         red = 255;
+        blue = 255;
       } else if (level == g_masterReachDistance) {
         green = 155;
-        blue = 255;
         red = 255;
+        blue = 255;
       }
       if (size > 0.0f) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
