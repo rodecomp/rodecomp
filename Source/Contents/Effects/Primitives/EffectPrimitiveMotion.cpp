@@ -5039,105 +5039,102 @@ bool CEffectPrim::PrimPulsingColumns() {
 // OFFSET: 0x00BC0DF0
 // FUNCTION: fn_19826
 bool CEffectPrim::PrimRippleRings() {
-  const CRagEffect* master = this->state.master;
-  this->placement.position = master->placement.position;
+  int i;
+  int ec;
 
-  for (int index = 0; index < 3; ++index) {
-    if (this->state.slots[index].life != 1) {
-      continue;
-    }
+  this->placement.position = this->state.master->placement.position;
 
-    ++this->state.slots[index].process;
-
-    if (index == 0) {
-      ++this->state.slots[3].process;
-    }
-
-    if (this->state.slots[index].process <= 0) {
-      continue;
-    }
-
-    if (this->state.slots[3].alphaT == 3) {
-      this->state.slots[index].distance -= 0.25f;
-
-      if (this->state.slots[index].distance < 7.0f) {
-        if (this->state.slots[index].distance < 0.0f) {
-          this->state.slots[index].distance = 0.0f;
-        }
-
-        this->state.slots[index].alphaB -= 7;
-
-        if (0 > this->state.slots[index].alphaB) {
-          this->state.slots[index].alphaB = 0;
-
-          if (this->state.slots[3].process > 1400) {
-            this->state.slots[index].life = 0;
-          } else {
-            this->state.slots[index].process = 0;
-            this->state.slots[index].distance = 14.0f;
-          }
-        }
+  for (ec = 0; ec < 3; ec++) {
+    if (this->state.slots[ec].life == 1) {
+      this->state.slots[ec].process += 1;
+      if (ec == 0) {
+        this->state.slots[3].process += 1;
       }
-    } else {
-      this->state.slots[index].distance += 0.5f;
 
-      if (this->state.slots[index].distance > 7.0f) {
-        if (this->state.slots[3].alphaT == 4) {
-          this->state.slots[index].alphaB -= 5;
-        } else if (this->state.slots[3].alphaT == 5) {
-          this->state.slots[index].alphaB -= 8;
-        } else {
-          this->state.slots[index].alphaB -= 15;
-        }
+      if (this->state.slots[ec].process > 0) {
+        if (this->state.slots[3].alphaT == 3) {
+          this->state.slots[ec].distance -= 0.25f;
 
-        if (this->state.slots[index].alphaB < 0) {
-          this->state.slots[index].alphaB = 0;
-
-          if ((this->state.slots[3].process > 120 && (this->state.slots[3].alphaT == 1 || this->state.slots[3].alphaT == 4 || this->state.slots[3].alphaT == 5)) || this->state.slots[3].process > 1400) {
-            this->state.slots[index].life = 0;
-          } else {
-            this->state.slots[index].process = 0;
-            this->state.slots[index].distance = 0.0f;
-          }
-        }
-      }
-    }
-
-    if (this->state.slots[3].alphaT != 3) {
-      if (this->state.slots[index].process < 10) {
-        if (this->state.slots[3].alphaT == 4) {
-          this->state.slots[index].alphaB += 4;
-
-          if (this->state.slots[index].alphaB > 40) {
-            this->state.slots[index].alphaB = 40;
-          }
-        } else {
-          this->state.slots[index].alphaB += 24;
-
-          if (this->state.slots[3].alphaT == 5) {
-            if (this->state.slots[index].alphaB > 120) {
-              this->state.slots[index].alphaB = 120;
+          if (this->state.slots[ec].distance < 7.0f) {
+            if (this->state.slots[ec].distance < 0) {
+              this->state.slots[ec].distance = 0;
             }
-          } else if (this->state.slots[index].alphaB > 240) {
-            this->state.slots[index].alphaB = 240;
+
+            this->state.slots[ec].alphaB -= 7;
+            if (this->state.slots[ec].alphaB < 0) {
+              this->state.slots[ec].alphaB = 0;
+
+              if (this->state.slots[3].process > 1400) {
+                this->state.slots[ec].life = 0;
+              } else {
+                this->state.slots[ec].process = 0;
+                this->state.slots[ec].distance = 14.0f;
+              }
+            }
+          }
+        } else {
+          this->state.slots[ec].distance += 0.5f;
+
+          if (this->state.slots[ec].distance > 7.0f) {
+            if (this->state.slots[3].alphaT == 4) {
+              this->state.slots[ec].alphaB -= 5;
+            } else if (this->state.slots[3].alphaT == 5) {
+              this->state.slots[ec].alphaB -= 8;
+            } else {
+              this->state.slots[ec].alphaB -= 15;
+            }
+
+            if (this->state.slots[ec].alphaB < 0) {
+              this->state.slots[ec].alphaB = 0;
+
+              if (this->state.slots[3].process > 120 && (this->state.slots[3].alphaT == 1 || this->state.slots[3].alphaT == 4 || this->state.slots[3].alphaT == 5)) {
+                this->state.slots[ec].life = 0;
+              } else if (this->state.slots[3].process > 1400) {
+                this->state.slots[ec].life = 0;
+              } else {
+                this->state.slots[ec].process = 0;
+                this->state.slots[ec].distance = 0;
+              }
+            }
           }
         }
-      }
-    } else {
-      if (this->state.slots[index].process < 20) {
-        this->state.slots[index].alphaB += 12;
 
-        if (this->state.slots[index].alphaB > 240) {
-          this->state.slots[index].alphaB = 240;
+        if (this->state.slots[3].alphaT == 3) {
+          if (this->state.slots[ec].process < 20) {
+            this->state.slots[ec].alphaB += 12;
+
+            if (this->state.slots[ec].alphaB > 240) {
+              this->state.slots[ec].alphaB = 240;
+            }
+          }
+        } else {
+          if (this->state.slots[ec].process < 10) {
+            if (this->state.slots[3].alphaT == 4) {
+              this->state.slots[ec].alphaB += 4;
+
+              if (this->state.slots[ec].alphaB > 40) {
+                this->state.slots[ec].alphaB = 40;
+              }
+            } else {
+              this->state.slots[ec].alphaB += 24;
+
+              if (this->state.slots[3].alphaT == 5) {
+                if (this->state.slots[ec].alphaB > 120) {
+                  this->state.slots[ec].alphaB = 120;
+                }
+              } else if (this->state.slots[ec].alphaB > 240) {
+                this->state.slots[ec].alphaB = 240;
+              }
+            }
+          }
         }
-      }
-    }
 
-    for (int column = 0; column < 21; ++column) {
-      this->state.slots[index].height[column] = this->state.slots[index].maxHeight;
-
-      if (this->state.slots[index].process <= 10) {
-        this->state.slots[index].height[column] *= g_sinTable[this->state.slots[index].process * 9];
+        for (i = 0; i < 21; i++) {
+          this->state.slots[ec].height[i] = this->state.slots[ec].maxHeight;
+          if (this->state.slots[ec].process <= 10) {
+            this->state.slots[ec].height[i] *= g_sinTable[this->state.slots[ec].process * 9];
+          }
+        }
       }
     }
   }
