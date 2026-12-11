@@ -88,82 +88,87 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
   const ModelFace* faceEnd = this->mesh->faces + this->mesh->faceCount;
   ModelFace* face = this->mesh->faces;
-  ModelFaceState* state = !this->faceState.empty() ? &this->faceState[0] : nullptr;
+  ModelFaceState* state = this->faceState.empty() ? nullptr : &this->faceState[0];
 
   while (face != faceEnd) {
-    RenderVertex* output = vertices;
     const std::uint16_t texture = face->texture;
+    RenderVertex* output;
 
-    while (face != faceEnd && face != nullptr && face->texture == texture) {
-      const RenderVertex& a = legacyProjected[face->vertices[0]];
-      const RenderVertex& b = legacyProjected[face->vertices[1]];
+    for (output = vertices; face != faceEnd; ++face, ++state) {
+      if (face == nullptr) {
+        break;
+      }
+      if (face->texture != texture) {
+        break;
+      }
+
+      const RenderVertex* a = &legacyProjected[face->vertices[0]];
+      const RenderVertex* b = &legacyProjected[face->vertices[1]];
       const RenderVertex& c = legacyProjected[face->vertices[2]];
 
-      if (!clip || ModelTriangleVisible(&a, &b, &c)) {
-        const bool winding = (c.y - a.y) * (b.x - a.x) < (b.y - a.y) * (c.x - a.x);
+      if (clip && !ModelTriangleVisible(a, b, &c)) {
+        continue;
+      }
 
-        if ((winding && reversed == 0) || (!winding && reversed != 0) || face->twoSided != 0) {
-          output[0] = a;
-          output[1] = b;
-          output[2] = c;
+      const bool winding = (c.y - a->y) * (b->x - a->x) < (b->y - a->y) * (c.x - a->x);
+      if (!((winding && reversed == 0) || (!winding && reversed != 0)) && face->twoSided == 0) {
+        continue;
+      }
 
-          for (int corner = 0; corner < 3; ++corner) {
-            output[corner].u = state->uv[corner][0];
-            output[corner].v = state->uv[corner][1];
-          }
+      output[0] = *a;
+      output[1] = *b;
+      output[2] = c;
 
-          if (g_overrideColor) {
-            for (int corner = 0; corner < 3; ++corner) {
-              SpriteColor color = state->colorChannels[corner];
-              color.alpha = alpha;
-              color.red = static_cast<std::uint8_t>(color.red * ambient[0]);
-              color.green = static_cast<std::uint8_t>(color.green * ambient[1]);
-              color.blue = static_cast<std::uint8_t>(color.blue * ambient[2]);
-              output[corner].diffuseChannels = color;
-            }
-          } else if (this->overrideColors) {
-            for (int corner = 0; corner < 3; ++corner) {
-              SpriteColor color = state->colorChannels[corner];
-              color.alpha = 0x80;
-              output[corner].diffuseChannels = color;
-            }
-          } else if (g_weatherEffect.enabled) {
-            const int faceIndex = static_cast<int>(state - (!this->faceState.empty() ? &this->faceState[0] : nullptr));
+      output[0].u = state->uv[0][0];
+      output[0].v = state->uv[0][1];
+      output[1].u = state->uv[1][0];
+      output[1].v = state->uv[1][1];
+      output[2].u = state->uv[2][0];
+      output[2].v = state->uv[2][1];
 
-            for (int corner = 0; corner < 3; ++corner) {
-              const int* values = &this->faceValues[faceIndex * 9 + corner * 3];
-              SpriteColor color;
-              color.alpha = alpha;
-              color.red = static_cast<std::uint8_t>(values[0] * lightColor[0]);
-              color.green = static_cast<std::uint8_t>(values[1] * lightColor[1]);
-              color.blue = static_cast<std::uint8_t>(values[2] * lightColor[2]);
-              output[corner].diffuseChannels = color;
-            }
-          } else {
-            for (int corner = 0; corner < 3; ++corner) {
-              SpriteColor color = state->colorChannels[corner];
-              color.alpha = alpha;
-              color.red = static_cast<std::uint8_t>(color.red * lightColor[0]);
-              color.green = static_cast<std::uint8_t>(color.green * lightColor[1]);
-              color.blue = static_cast<std::uint8_t>(color.blue * lightColor[2]);
-              output[corner].diffuseChannels = color;
-            }
-          }
-
-          output += 3;
+      if (g_overrideColor) {
+        for (int corner = 0; corner < 3; ++corner) {
+          SpriteColor color = state->colorChannels[corner];
+          color.alpha = alpha;
+          color.red = static_cast<std::uint8_t>(color.red * ambient[0]);
+          color.green = static_cast<std::uint8_t>(color.green * ambient[1]);
+          color.blue = static_cast<std::uint8_t>(color.blue * ambient[2]);
+          output[corner].diffuseChannels = color;
+        }
+      } else if (this->overrideColors) {
+        for (int corner = 0; corner < 3; ++corner) {
+          SpriteColor color = state->colorChannels[corner];
+          color.alpha = 0x80;
+          output[corner].diffuseChannels = color;
+        }
+      } else if (g_weatherEffect.enabled) {
+        const int faceIndex = static_cast<int>(state - (this->faceState.empty() ? nullptr : &this->faceState[0]));
+        for (int corner = 0; corner < 3; ++corner) {
+          SpriteColor color = state->colorChannels[corner];
+          color.alpha = alpha;
+          color.red = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor[0]);
+          color.green = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor[1]);
+          color.blue = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor[2]);
+          output[corner].diffuseChannels = color;
+        }
+      } else {
+        for (int corner = 0; corner < 3; ++corner) {
+          SpriteColor color = state->colorChannels[corner];
+          color.alpha = alpha;
+          color.red = static_cast<std::uint8_t>(color.red * lightColor[0]);
+          color.green = static_cast<std::uint8_t>(color.green * lightColor[1]);
+          color.blue = static_cast<std::uint8_t>(color.blue * lightColor[2]);
+          output[corner].diffuseChannels = color;
         }
       }
 
-      ++face;
-      ++state;
+      output += 3;
     }
 
-    const int count = static_cast<int>(output - vertices);
-
-    if (count != 0) {
+    if (output - vertices) {
       RenderCommand* command = g_renderer->AcquireCommand();
       command->vertices = vertices;
-      command->vertexCount = count;
+      command->vertexCount = static_cast<int>(output - vertices);
       command->texture = this->textures[texture % this->textures.size()];
       command->commandMode = commandMode;
 
