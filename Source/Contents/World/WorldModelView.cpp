@@ -61,9 +61,9 @@ int WorldViewSpatial::ClassifyOriented(const OrientedBounds& bounds) const {
 
   for (int plane = 0; plane < 6; ++plane) {
     const PlaneNormal& normal = view.normals[plane];
-    const float second = Absolute(((normal.x * bounds.axes[1][0] + normal.y * bounds.axes[1][1]) + normal.z * bounds.axes[1][2]) * bounds.halfSize[1]);
-    const float first = Absolute(((normal.x * bounds.axes[0][0] + normal.y * bounds.axes[0][1]) + normal.z * bounds.axes[0][2]) * bounds.halfSize[0]);
-    const float third = Absolute(((normal.x * bounds.axes[2][0] + normal.y * bounds.axes[2][1]) + normal.z * bounds.axes[2][2]) * bounds.halfSize[2]);
+    const float second = Absolute(((normal.x * bounds.v.x + normal.y * bounds.v.y) + normal.z * bounds.v.z) * bounds.halfSize[1]);
+    const float first = Absolute(((normal.x * bounds.u.x + normal.y * bounds.u.y) + normal.z * bounds.u.z) * bounds.halfSize[0]);
+    const float third = Absolute(((normal.x * bounds.w.x + normal.y * bounds.w.y) + normal.z * bounds.w.z) * bounds.halfSize[2]);
     const float radius = (second + first) + third;
     const float distance =
       ((view.normals[plane].x * bounds.center[0] + view.normals[plane].y * bounds.center[1]) + view.normals[plane].z * bounds.center[2]) + view.planes[plane][3];
@@ -88,9 +88,9 @@ int ClassifyModelView(const OrientedBounds& bounds, const ModelViewPlanes& plane
 
   for (unsigned plane = 0; plane < 6; ++plane) {
     const PlaneNormal& normal = planes.normals[plane];
-    const float second = Absolute(((bounds.axes[1][0] * normal.x + bounds.axes[1][1] * normal.y) + bounds.axes[1][2] * normal.z) * bounds.halfSize[1]);
-    const float first = Absolute(((bounds.axes[0][0] * normal.x + bounds.axes[0][1] * normal.y) + bounds.axes[0][2] * normal.z) * bounds.halfSize[0]);
-    const float third = Absolute(((bounds.axes[2][0] * normal.x + bounds.axes[2][1] * normal.y) + bounds.axes[2][2] * normal.z) * bounds.halfSize[2]);
+    const float second = Absolute(((bounds.v.x * normal.x + bounds.v.y * normal.y) + bounds.v.z * normal.z) * bounds.halfSize[1]);
+    const float first = Absolute(((bounds.u.x * normal.x + bounds.u.y * normal.y) + bounds.u.z * normal.z) * bounds.halfSize[0]);
+    const float third = Absolute(((bounds.w.x * normal.x + bounds.w.y * normal.y) + bounds.w.z * normal.z) * bounds.halfSize[2]);
     const float radius = (second + first) + third;
     const float distance =
       ((bounds.center[0] * normal.x + bounds.center[1] * normal.y) + bounds.center[2] * normal.z) + planes.planes[plane][3];
@@ -166,9 +166,9 @@ static __forceinline int ClassifyViewPlanes(const OrientedBounds& bounds, const 
     const float x = planes.planes[plane][0];
     const float y = normal.y;
     const float z = normal.z;
-    const float second = Absolute(((bounds.axes[1][0] * x + bounds.axes[1][1] * y) + bounds.axes[1][2] * z) * bounds.halfSize[1]);
-    const float first = Absolute(((bounds.axes[0][0] * x + bounds.axes[0][1] * y) + bounds.axes[0][2] * z) * bounds.halfSize[0]);
-    const float third = Absolute(((bounds.axes[2][0] * x + bounds.axes[2][1] * y) + bounds.axes[2][2] * z) * bounds.halfSize[2]);
+    const float second = Absolute(((bounds.v.x * x + bounds.v.y * y) + bounds.v.z * z) * bounds.halfSize[1]);
+    const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * bounds.halfSize[0]);
+    const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
     const float radius = (second + first) + third;
     const float distance =
       ((bounds.center[0] * normal.x + bounds.center[1] * normal.y) + bounds.center[2] * normal.z) + planes.planes[plane][3];

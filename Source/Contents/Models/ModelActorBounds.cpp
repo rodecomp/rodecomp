@@ -36,14 +36,14 @@ namespace {
   }
 
   // INLINED
-  __forceinline void SetAxis(float* direction, const float* row) {
-    direction[0] = row[0];
-    direction[1] = row[1];
-    direction[2] = row[2];
-    const float inverse = InverseLength((direction[0] * direction[0] + direction[1] * direction[1]) + direction[2] * direction[2]);
-    direction[0] = inverse * direction[0];
-    direction[1] = inverse * direction[1];
-    direction[2] = inverse * direction[2];
+  __forceinline void SetAxis(vector3d& direction, const float* row) {
+    direction.x = row[0];
+    direction.y = row[1];
+    direction.z = row[2];
+    const float inverse = InverseLength((direction.x * direction.x + direction.y * direction.y) + direction.z * direction.z);
+    direction.x = inverse * direction.x;
+    direction.y = inverse * direction.y;
+    direction.z = inverse * direction.z;
   }
 
   // INLINED
@@ -115,9 +115,9 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
   axes.AppendXRotation(Radians(this->rotation.x));
   axes.AppendZRotation(Radians(this->rotation.z));
 
-  SetAxis(this->oriented.axes[0], axes.values);
-  SetAxis(this->oriented.axes[1], axes.values + 3);
-  SetAxis(this->oriented.axes[2], axes.values + 6);
+  SetAxis(this->oriented.u, axes.values);
+  SetAxis(this->oriented.v, axes.values + 3);
+  SetAxis(this->oriented.w, axes.values + 6);
 
   for (std::list<ModelVolume*>::iterator it = this->volumes.begin(); it != this->volumes.end(); ++it) {
     ModelVolume* volume = *it;
