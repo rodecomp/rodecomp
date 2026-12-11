@@ -192,11 +192,12 @@ static int ClampedRandom(int range) {
   return value >= 0 ? value : 0;
 }
 
-struct ProjectedVertex : RenderVertex {
-  // INLINED
-  __forceinline ProjectedVertex() : RenderVertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f} {
-  }
-};
+// INLINED
+static __forceinline RagEffectFaceVertex ProjectToScreen(const matrix& view, const vector3d& position) {
+  RagEffectFaceVertex vertex;
+  g_renderer->Project(&position.x, view.values, reinterpret_cast<RenderVertex&>(vertex));
+  return vertex;
+}
 
 // INLINED
 static std::string GetMapName(const CGameMode* mode) {
@@ -24107,9 +24108,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_FIRESPLASHHIT:
     {
-      const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-      ProjectedVertex vertex;
-      g_renderer->Project(&this->state.parent->placement.position.x, view, vertex);
+      const RagEffectFaceVertex vertex = ProjectToScreen(g_modeMgr.GetGameMode()->camera->frame.view, this->state.parent->placement.position);
       this->state.tlvertX = vertex.x;
       this->state.tlvertY = vertex.y;
       const int roll = rand() % 360;
@@ -24396,9 +24395,7 @@ bool CRagEffect::OnProcess() {
       break;
     case EF_SONICBLOW:
     {
-      const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-      ProjectedVertex vertex;
-      g_renderer->Project(&this->state.parent->placement.position.x, view, vertex);
+      const RagEffectFaceVertex vertex = ProjectToScreen(g_modeMgr.GetGameMode()->camera->frame.view, this->state.parent->placement.position);
       this->state.tlvertX = vertex.x;
       this->state.tlvertY = vertex.y;
       if (this->state.stateCnt == 0) {
