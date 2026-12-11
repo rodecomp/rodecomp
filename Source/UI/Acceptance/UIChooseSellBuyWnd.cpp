@@ -1041,8 +1041,8 @@ void UIMonsterDisplayWnd::Paint() {
       continue;
     }
 
-    record.u0 = 0.0f;
     record.v0 = 0.0f;
+    record.u0 = 0.0f;
     const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
     CTexture* texture;
     if (cell.imageType == 0) {
@@ -1054,6 +1054,8 @@ void UIMonsterDisplayWnd::Paint() {
       texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
     }
 
+    int width = image->width;
+    int height = image->height;
     int x = cell.x + offsetX + left;
     int y = cell.y + offsetY + top;
     if (x < 0) {
@@ -1062,11 +1064,15 @@ void UIMonsterDisplayWnd::Paint() {
     if (y < 0) {
       y = 0;
     }
-    const int drawHeight = y + image->height > 125 ? 125 - y : image->height;
-    const int drawWidth = x + image->width > 75 ? 75 - x : image->width;
+    if (y + height > 125) {
+      height = 125 - y;
+    }
+    if (x + width > 75) {
+      width = 75 - x;
+    }
     this->geometry.surface->DrawSurface(
       x, y, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f),
-      drawWidth, drawHeight,
+      width, height,
       cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
     );
   }
