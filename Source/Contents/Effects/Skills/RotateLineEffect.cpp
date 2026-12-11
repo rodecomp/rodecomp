@@ -98,8 +98,9 @@ void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     }
     const float cosine = g_cosTable[index];
     const float sine = g_sinTable[index];
-    const float tiltCosine = g_cosTable[particle->phaseParameter];
-    const float tiltSine = g_sinTable[particle->phaseParameter];
+    const int tilt = particle->phaseParameter;
+    const float tiltCosine = g_cosTable[tilt];
+    const float tiltSine = g_sinTable[tilt];
     const float offsetX = tiltCosine * cosine;
     const float offsetZ = tiltCosine * sine;
     const float height = particle->animationParameters[0];
