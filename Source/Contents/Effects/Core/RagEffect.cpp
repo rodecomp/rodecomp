@@ -15449,9 +15449,8 @@ void CRagEffect::StatusIconColumn() {
       }
 
       bool known = false;
-      const int* ids = g_session.m_statusIconIds;
-      for (int index = 0; index < foundCount; ++index, ++ids) {
-        if (id == *ids) {
+      for (int index = 0; index < foundCount; ++index) {
+        if (g_session.m_statusIconIds[index] == id) {
           known = true;
           break;
         }
