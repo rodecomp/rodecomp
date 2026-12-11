@@ -1351,7 +1351,7 @@ bool UINavigationV4Wnd::LoadRoute(int index) {
   while (!feof(file)) {
     fgets(line, 1024, file);
     for (char* token = strtok(line, delimiters); token; token = strtok(nullptr, delimiters)) {
-      tokens.emplace_back(std::string(token));
+      tokens.push_back(std::string(token));
     }
     g_navigationManager.AddState(tokens);
     tokens.erase(tokens.begin(), tokens.end());
