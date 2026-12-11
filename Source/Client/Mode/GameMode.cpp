@@ -7651,7 +7651,11 @@ void CGameMode::ChangeZoneServer(std::string mapName, int x, int y, int ip, int 
     g_screenShakeDuration = g_screenShakeMode == SCREEN_SHAKE_ILLUSION ? 10001 : g_screenShakeDuration;
   }
 
-  if (g_replayAnimationScaling == 0) {
+  if (g_replayAnimationScaling != 0) {
+    UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+    waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+    g_windowMgr.modalResponse = ID_CANCEL;
+  } else {
     this->connectionReady = GetRagConnection().Connect(g_zoneServerEndpoint);
     if (this->connectionReady) {
       g_nProtectGameGuardMgr->IncrementCounter();
@@ -7669,18 +7673,16 @@ void CGameMode::ChangeZoneServer(std::string mapName, int x, int y, int ip, int 
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       g_session.SetOption(17, 1);
       GetRagConnection().SetBlock(1);
+      UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+      waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+      g_windowMgr.modalResponse = ID_CANCEL;
     } else {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
         this->SendMsg(MM_QUIT_TO_IDENTRY, 0, 0, 0, 0);
       }
-      return;
     }
   }
-
-  UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
-  waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
-  g_windowMgr.modalResponse = ID_CANCEL;
 }
 
 // OFFSET: 0x00CDD7A0
