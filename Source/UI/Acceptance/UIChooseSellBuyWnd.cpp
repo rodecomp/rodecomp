@@ -13333,7 +13333,11 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     if (this->m_petLevel != -1) {
       text = reinterpret_cast<const char*>(this->m_petName);
       lines.push_back(text);
-      text = this->m_petRenamed != 0 ? "이름 변경됨" : "이름 변경되지않음";
+      if (this->m_petRenamed) {
+        text = "이름 변경됨";
+      } else {
+        text = "이름 변경되지않음";
+      }
       lines.push_back(text);
       char buffer[64];
       _itoa(this->m_petLevel, buffer, 10);
@@ -13348,7 +13352,11 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       text = "친밀도 : ";
       text += buffer;
       lines.push_back(text);
-      text = this->m_petAccessory != 0 ? "악세사리 : 장착됨" : "악세사리 : 장착안됨";
+      if (this->m_petAccessory) {
+        text = "악세사리 : 장착됨";
+      } else {
+        text = "악세사리 : 장착안됨";
+      }
       lines.push_back(text);
     }
     for (unsigned index = 0; index < descriptions.size(); ++index) {
