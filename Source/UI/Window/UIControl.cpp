@@ -1099,7 +1099,8 @@ void CUITab::Select(CUITabButton* button) {
 // OFFSET: 0x009F0FF0
 // FUNCTION: fn_14686
 void CUITab::SelectPage(UIWindow* page) {
-  CUITabButton* button = this->FindButton(page);
+  auto found = std::find_if(this->m_children.begin(), this->m_children.end(), [page](UIWindow* child) { return static_cast<CUITabButton*>(child)->page == page; });
+  CUITabButton* button = found != this->m_children.end() ? static_cast<CUITabButton*>(*found) : nullptr;
   if (this->current == button) {
     return;
   }
