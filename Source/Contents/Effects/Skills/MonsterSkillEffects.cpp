@@ -2394,7 +2394,7 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
   particle->alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
 
   matrix rotation;
-  rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
+  rotation.MakeZRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
   rotation.AppendXRotation(1.570796f);
 
   matrix scale;
