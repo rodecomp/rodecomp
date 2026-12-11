@@ -2740,48 +2740,61 @@ void UISpriteButton::Paint() {
       texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
     }
 
-    int width;
-    int height;
     int x;
     int y;
     if (index == 0) {
+      x = this->geometry.width / 2 - image->width / 2;
+      y = this->geometry.height / 2 - image->height / 2;
       halfWidth = image->width / 2;
-      width = this->geometry.width;
-      x = width / 2 - halfWidth;
       halfHeight = image->height / 2;
-      height = this->geometry.height;
-      y = height / 2 - halfHeight;
       baseX = cell.x;
       baseY = cell.y;
     } else {
-      width = this->geometry.width;
-      x = width / 2 - baseX - halfWidth + cell.x;
-      height = this->geometry.height;
-      y = height / 2 - baseY - halfHeight + cell.y;
+      x = this->geometry.width / 2 - baseX - halfWidth + cell.x;
+      y = this->geometry.height / 2 - baseY - halfHeight + cell.y;
     }
 
     int drawWidth = image->width;
     int drawHeight = image->height;
-    if (drawWidth + x > width) {
-      drawWidth = width - x;
+    int clipX = 0;
+    int clipY = 0;
+    if (x + drawWidth > this->geometry.width) {
+      drawWidth += this->geometry.width - image->width - x;
+    }
+    if (x < 0) {
+      clipX = -x;
+      x = 0;
     }
 
-    const int clipX = x < 0 ? -x : 0;
-    const int left = x >= 0 ? x : 0;
-    if (drawHeight + y > height) {
-      drawHeight = height - y;
+    if (y + drawHeight > this->geometry.height) {
+      drawHeight += this->geometry.height - image->height - y;
+    }
+    if (y < 0) {
+      clipY = -y;
+      y = 0;
     }
 
-    drawWidth -= clipX;
-    const int clipY = y < 0 ? -y : 0;
-    drawHeight -= clipY;
-    const int sourceX = static_cast<int>(record.u0 * 256.0f + clipX);
-    const float sourceY = record.v0 * 256.0f + clipY;
+    int width = drawWidth - clipX;
+    int height = drawHeight - clipY;
+    if (drawWidth - clipX < 0) {
+      width = 0;
+    }
+    if (drawHeight - clipY < 0) {
+      height = 0;
+    }
+
+    int sourceX = static_cast<int>(record.u0 * 256.0f + clipX);
+    int sourceY = static_cast<int>(record.v0 * 256.0f + clipY);
+    if (sourceX < 0) {
+      sourceX = 0;
+    }
+    if (sourceY < 0) {
+      sourceY = 0;
+    }
+
     if (this->geometry.surface) {
-      const int top = static_cast<int>(sourceY);
       this->geometry.surface->DrawSurface(
-        left, y >= 0 ? y : 0, texture, sourceX >= 0 ? sourceX : 0, top >= 0 ? top : 0, drawWidth >= 0 ? drawWidth : 0, drawHeight >= 0 ? drawHeight : 0,
-        cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
+        x, y, texture, sourceX, sourceY, width, height, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
       );
     }
   }
