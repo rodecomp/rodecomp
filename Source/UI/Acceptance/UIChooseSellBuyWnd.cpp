@@ -6553,9 +6553,11 @@ void UInCashWnd::OnCreate(int width, int height) {
     this->m_buttons[index] = button;
     if (index < NCASH_BUTTON_RESET_CART) {
       button->SetBitmap((interfacePrefix + names[index][0] + ".bmp").c_str(), 0, 0);
-      this->m_buttons[index]->SetBitmap((interfacePrefix + names[index][1] + ".bmp").c_str(), 1, 0);
+      UIBitmapButton* hoverButton = this->m_buttons[index];
+      const char* hoverName = names[index][1];
+      hoverButton->SetBitmap((interfacePrefix + hoverName + ".bmp").c_str(), 1, 0);
       this->m_buttons[index]->SetBitmap((interfacePrefix + names[index][2] + ".bmp").c_str(), 2, 0);
-      this->m_buttons[index]->SetBitmap((interfacePrefix + names[index][1] + ".bmp").c_str(), 3, 0);
+      this->m_buttons[index]->SetBitmap((interfacePrefix + hoverName + ".bmp").c_str(), 3, 0);
     } else {
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
       this->m_buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
