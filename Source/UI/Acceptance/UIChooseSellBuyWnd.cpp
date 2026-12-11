@@ -1754,7 +1754,7 @@ void UIStatusWnd::Paint() {
   const std::int64_t points[6] = {traitPoints[0], traitPoints[1], traitPoints[2], traitPoints[3], traitPoints[4], traitPoints[5]};
   const std::int64_t* point = points;
   int index = 0;
-  for (int y = 144; y < 240; y += 16, point += 1, ++index) {
+  for (int y = 144; y < 240; point += 1, ++index, y += 16) {
     const int value = g_session.GetTraitStat(types[index]);
     this->DrawTextAt(36, y, FormatOwnedString("%d", value).c_str(), 0, 1, 14, 0, 0, 0);
     this->DrawRightAlignedText(101, y, FormatOwnedString("%lld", *point).c_str(), 0, 1, 14, 0, 0);
