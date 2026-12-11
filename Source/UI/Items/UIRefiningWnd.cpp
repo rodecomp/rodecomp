@@ -374,7 +374,8 @@ void UIRefiningWnd::ApplyResult() {
   } else {
     bool same = true;
     if (this->materials.size() == count) {
-      for (const RefiningMaterial& material : this->materials) {
+      for (auto it = this->materials.begin(); it != this->materials.end(); ++it) {
+        const RefiningMaterial& material = *it;
         auto found = std::find_if(this->nextMaterials.begin(), this->nextMaterials.end(), [&material](const RefiningMaterial& next) {
           return material.itemId == next.itemId;
         });
