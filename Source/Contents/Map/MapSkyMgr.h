@@ -4,6 +4,7 @@
 #include "Script/LuaScript.h"
 #include "Utility/Math/Vector3d.h"
 
+#include <new>
 #include <string>
 #include <utility>
 #include <vector>
@@ -91,7 +92,16 @@ extern CWeatherEffect g_weatherEffect;
 extern float g_depthAverageHalf;
 extern CMapSkyMgr* g_mapSkyMgr;
 
-CMapSkyMgr* GetMapSkyMgr();
+// OFFSET: 0x00E5CFB0
+// FUNCTION: fn_24375
+inline CMapSkyMgr* GetMapSkyMgr() {
+  if (!g_mapSkyMgr) {
+    g_mapSkyMgr = new (std::nothrow) CMapSkyMgr;
+  }
+
+  return g_mapSkyMgr;
+}
+
 void IgnoreNull();
 
 #endif

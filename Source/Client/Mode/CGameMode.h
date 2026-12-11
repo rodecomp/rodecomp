@@ -271,6 +271,7 @@ public:
   void HandleCameraInfo(const unsigned char* data);
   void InitializeCamera();
   void ReloadScene();
+  void InitNameBalloonPosFromReg();
   void InitializeState();
   __declspec(noinline) std::string GetMapResource(unsigned int index);
   void RequestPlayerAction(int target, int argument);

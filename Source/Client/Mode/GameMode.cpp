@@ -8219,6 +8219,28 @@ std::uint32_t g_gameTickInterval = 12000;
 // GLOBAL: gl_25332
 int g_window315Enabled = 1;
 
+// INLINED
+inline void CGameMode::InitNameBalloonPosFromReg() {
+  char subKey[512];
+  std::strcpy(subKey, g_subKey);
+  std::strcat(subKey, "\\NameBaloon");
+  std::strcat(subKey, "\\");
+  std::strcat(subKey, g_session.m_serverName.c_str());
+  HKEY key;
+  if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_QUERY_VALUE, &key) == ERROR_SUCCESS) {
+    RegCloseKey(key);
+    HKEY valueKey;
+    if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_ALL_ACCESS, &valueKey) == ERROR_SUCCESS) {
+      DWORD position = 0;
+      DWORD type = REG_DWORD;
+      DWORD size = sizeof(position);
+      RegQueryValueExA(valueKey, "POS", nullptr, &type, reinterpret_cast<BYTE*>(&position), &size);
+      g_serviceOptions.Set(TT_NAME_ABOVE_HEAD_ON_OFF, position == 1);
+      RegCloseKey(valueKey);
+    }
+  }
+}
+
 // OFFSET: 0x00CD5E90
 // FUNCTION: fn_21288
 void CGameMode::InitializeState() {
@@ -8337,24 +8359,7 @@ void CGameMode::InitializeState() {
   this->miniMapIllustration.id = ILLUSTRATION_CLEAR;
   this->shownSkillId = -1;
 
-  char subKey[512];
-  std::strcpy(subKey, g_subKey);
-  std::strcat(subKey, "\\NameBaloon");
-  std::strcat(subKey, "\\");
-  std::strcat(subKey, g_session.m_serverName.c_str());
-  HKEY key;
-  if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_QUERY_VALUE, &key) == ERROR_SUCCESS) {
-    RegCloseKey(key);
-    HKEY valueKey;
-    if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_ALL_ACCESS, &valueKey) == ERROR_SUCCESS) {
-      DWORD position = 0;
-      DWORD type = REG_DWORD;
-      DWORD size = sizeof(position);
-      RegQueryValueExA(valueKey, "POS", nullptr, &type, reinterpret_cast<BYTE*>(&position), &size);
-      g_serviceOptions.Set(TT_NAME_ABOVE_HEAD_ON_OFF, position == 1);
-      RegCloseKey(valueKey);
-    }
-  }
+  this->InitNameBalloonPosFromReg();
 
   g_mouse.Reset();
   this->syncAcknowledged = 1;
@@ -8424,12 +8429,7 @@ void CGameMode::InitializeState() {
     }
   }
 
-  CMapSkyMgr* skyMgr = g_mapSkyMgr;
-  if (!skyMgr) {
-    skyMgr = new (std::nothrow) CMapSkyMgr;
-    g_mapSkyMgr = skyMgr;
-  }
-  skyMgr->Apply(this->mapName);
+  GetMapSkyMgr()->Apply(this->mapName);
   if ((g_serviceType == ServiceMalaysia || g_serviceType == ServiceSingapore) && std::strcmp("comodo.rsw", this->mapName) == 0 && g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
     g_weatherEffect.Fireworks();
   }
