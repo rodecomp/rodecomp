@@ -391,13 +391,7 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
         int last = clip->textureCount - 1;
         int frame = static_cast<int>(static_cast<float>(elapsed) * key->transform.anidelta + transform.aniframe);
         int bounce = frame / last;
-        int value;
-        if (bounce & 1) {
-          value = (bounce + 1) * last - frame;
-        } else {
-          value = frame - bounce * last;
-        }
-        transform.aniframe = static_cast<float>(value);
+        transform.aniframe = static_cast<float>((bounce & 1) ? (bounce + 1) * last - frame : frame - bounce * last);
         break;
       }
       case EZ_ANIMATION_FORWARD_LOOP: {
