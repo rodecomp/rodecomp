@@ -16550,7 +16550,6 @@ void CGameMode::SpawnStandingActor(
     this->nameCard.SetName(aid, name);
   }
 
-  entry.aid = aid;
   entry.job = job;
   entry.appearanceVariant = this->SubD07740(entry.job, sex);
   entry.speed = speed;
@@ -16570,10 +16569,11 @@ void CGameMode::SpawnStandingActor(
   entry.headDirection = headDir;
   entry.guildId = guildId;
   entry.honor = honor;
+  entry.shield = static_cast<int>(weapon >> 32);
   entry.virtue = virtue;
+  entry.aid = aid;
   entry.robe = robe;
   entry.guildVersion = guildVersion;
-  entry.shield = static_cast<int>(weapon >> 32);
   if (objectType == PC_TYPE) {
     entry.state = 0;
   } else {
@@ -16608,7 +16608,7 @@ void CGameMode::SpawnStandingActor(
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
     if (objectType == PC_TYPE) {
-      if (this->partyPosList.find(aid) != this->partyPosList.end() || this->guildPosList.find(aid) != this->guildPosList.end()) {
+      if (this->partyPosList.find(entry.aid) != this->partyPosList.end() || this->guildPosList.find(entry.aid) != this->guildPosList.end()) {
         actor->SetGroupMemberVisible(1);
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 2, 0, 0, 0, 0);
