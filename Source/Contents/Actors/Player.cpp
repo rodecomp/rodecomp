@@ -4759,8 +4759,10 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
     for (std::vector<vector3d>::iterator point = this->attachmentPositions.begin(); point != this->attachmentPositions.end(); ++point) {
       const float x = point->x * 0.35f;
       const float y = point->y * 0.35f;
-      const int pixelX = static_cast<int>(x * sine + y * cosine + 17.0f) + offsetX;
-      const int pixelY = static_cast<int>(x * cosine - y * sine + 17.0f) + offsetZ;
+      const float rotatedX = x * sine + y * cosine;
+      const float rotatedY = x * cosine - y * sine;
+      const int pixelX = static_cast<int>(rotatedX + 17.0f) + offsetX;
+      const int pixelY = static_cast<int>(rotatedY + 17.0f) + offsetZ;
       if (pixelX >= 0 && pixelX < 34 && pixelY >= 0 && pixelY < 34) {
         const int index = pixelY * 35 + pixelX;
         g_groundShadowPixels[index + 1] |= 0x2F000000;
@@ -4781,20 +4783,24 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
 
 
   for (int i = 0; i < 5; ++i) {
+    const float row0 = static_cast<float>(i) - 2.5f;
+    const float row1 = static_cast<float>(i + 1) - 2.5f;
     for (int j = 0; j < 5; ++j) {
-      const float row0 = static_cast<float>(i) - 2.5f;
-      const float row1 = static_cast<float>(i + 1) - 2.5f;
       const float column0 = static_cast<float>(j) - 2.5f;
       const float column1 = static_cast<float>(j + 1) - 2.5f;
+      const float x0 = column0 * groundCosine;
+      const float y0 = column0 * groundSine;
+      const float x1 = column1 * groundCosine;
+      const float y1 = column1 * groundSine;
       float uv[8];
-      uv[0] = (row0 * groundSine + column0 * groundCosine + 2.5f) / 5.0f;
-      uv[1] = (row0 * groundCosine - column0 * groundSine + 2.5f) / 5.0f;
-      uv[2] = (row0 * groundSine + column1 * groundCosine + 2.5f) / 5.0f;
-      uv[3] = (row0 * groundCosine - column1 * groundSine + 2.5f) / 5.0f;
-      uv[4] = (row1 * groundSine + column0 * groundCosine + 2.5f) / 5.0f;
-      uv[5] = (row1 * groundCosine - column0 * groundSine + 2.5f) / 5.0f;
-      uv[6] = (row1 * groundSine + column1 * groundCosine + 2.5f) / 5.0f;
-      uv[7] = (row1 * groundCosine - column1 * groundSine + 2.5f) / 5.0f;
+      uv[0] = (row0 * groundSine + x0 + 2.5f) / 5.0f;
+      uv[1] = (row0 * groundCosine - y0 + 2.5f) / 5.0f;
+      uv[2] = (row0 * groundSine + x1 + 2.5f) / 5.0f;
+      uv[3] = (row0 * groundCosine - y1 + 2.5f) / 5.0f;
+      uv[4] = (row1 * groundSine + x0 + 2.5f) / 5.0f;
+      uv[5] = (row1 * groundCosine - y0 + 2.5f) / 5.0f;
+      uv[6] = (row1 * groundSine + x1 + 2.5f) / 5.0f;
+      uv[7] = (row1 * groundCosine - y1 + 2.5f) / 5.0f;
       ground->DrawGridDecal(
         reinterpret_cast<const float*>(argument), column + j, row + i, 0x70FFFFFF, *this->shadowTexture, uv);
     }
