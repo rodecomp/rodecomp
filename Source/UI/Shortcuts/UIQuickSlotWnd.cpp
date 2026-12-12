@@ -242,7 +242,7 @@ int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
         CSkillInfo skill = g_session.m_skillBundle.Lookup(itemId);
         if (skill.available == 0) {
           std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
-          const auto record = std::find_if(records.begin(), records.end(), [&](const ShortcutCooldownRecord& value) { return value.id == itemId; });
+          const auto record = std::find_if(records.begin(), records.end(), [itemId](const ShortcutCooldownRecord& value) { return value.id == itemId; });
           if (record != records.end()) {
             const auto state = std::find_if(record->alternate.begin(), record->alternate.end(), [index](const CooldownState& value) { return value.slot == index; });
             if (state != record->alternate.end()) {
@@ -265,10 +265,10 @@ int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
           this->m_entries[index].id = skillId;
           this->m_entries[index].skill = 1;
           int count;
-          if (g_session.UseLevel(skillId) != 0) {
-            count = value;
-          } else {
+          if (g_session.UseLevel(skillId) == 0) {
             count = skill.level;
+          } else {
+            count = value;
           }
           this->m_entries[index].count = static_cast<std::int16_t>(count);
         }
