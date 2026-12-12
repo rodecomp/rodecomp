@@ -7260,10 +7260,18 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
   vec[3][2].y = -this->state.size;
   vec[3][2].z = 0;
 
-  for (int i = 0; i < 4; ++i) {
-    MatrixMult(rotVec[i][0], vec[i][0], this->state.rotTransform.values);
-    MatrixMult(rotVec[i][1], vec[i][1], this->state.rotTransform.values);
-    MatrixMult(rotVec[i][2], vec[i][2], this->state.rotTransform.values);
+  const float* m = this->state.rotTransform.values;
+
+  for (int i = 0; i != 4; ++i) {
+    rotVec[i][0].x = vec[i][0].x * m[0] + vec[i][0].y * m[3] + vec[i][0].z * m[6] + m[9];
+    rotVec[i][0].y = vec[i][0].x * m[1] + vec[i][0].y * m[4] + vec[i][0].z * m[7] + m[10];
+    rotVec[i][0].z = vec[i][0].x * m[2] + vec[i][0].y * m[5] + vec[i][0].z * m[8] + m[11];
+    rotVec[i][1].x = vec[i][1].x * m[0] + vec[i][1].y * m[3] + vec[i][1].z * m[6] + m[9];
+    rotVec[i][1].y = vec[i][1].x * m[1] + vec[i][1].y * m[4] + vec[i][1].z * m[7] + m[10];
+    rotVec[i][1].z = vec[i][1].x * m[2] + vec[i][1].y * m[5] + vec[i][1].z * m[8] + m[11];
+    rotVec[i][2].x = vec[i][2].x * m[0] + vec[i][2].y * m[3] + vec[i][2].z * m[6] + m[9];
+    rotVec[i][2].y = vec[i][2].x * m[1] + vec[i][2].y * m[4] + vec[i][2].z * m[7] + m[10];
+    rotVec[i][2].z = vec[i][2].x * m[2] + vec[i][2].y * m[5] + vec[i][2].z * m[8] + m[11];
 
     this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[i][0]);
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
