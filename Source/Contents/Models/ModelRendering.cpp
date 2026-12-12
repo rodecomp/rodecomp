@@ -215,14 +215,14 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   }
 
   RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
-  RenderVertex* output = vertices;
   ModelFace* face = this->mesh->faces;
   ModelFace* const faceEnd = face + this->mesh->faceCount;
   ModelFaceState* state = this->faceState.empty() ? nullptr : &this->faceState[0];
 
   while (face != faceEnd) {
-    int flags = 0;
+    RenderVertex* output = vertices;
     const std::uint16_t texture = face->texture;
+    int flags = 0;
 
     while (face != faceEnd && face && face->texture == texture) {
       const RenderVertex& a = projected[face->vertices[0]];
