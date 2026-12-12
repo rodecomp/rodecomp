@@ -460,8 +460,7 @@ void CGameMode::DrawMiniMapMarker(
       direction = direction == 0 ? 4 : direction;
     }
     if (kind != MINIMAP_MARKER_BOSS && direction != 0) {
-      const std::string arrow = FormatOwnedString("유저인터페이스\\basic_interface\\quest_arrow%d.bmp", direction);
-      texture = arrow;
+      texture = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\basic_interface\\quest_arrow%d.bmp", direction));
     }
   } else if (kind != MINIMAP_MARKER_PLAYER) {
     if (drawX - size < left || drawX + size > originX + 64.0 || drawY - size < 16.0 || drawY + size > 144.0) {
