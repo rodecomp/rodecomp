@@ -1862,17 +1862,16 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           this->tabs[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
         }
       }
-      int secondTip;
-      int firstTip;
+      int tips[2];
       if (this->mode == MESSENGER_TAB_FRIEND) {
-        secondTip = MSI_DELETE;
-        firstTip = MSI_FRIEND_SETTING;
+        tips[1] = MSI_DELETE;
+        tips[0] = MSI_FRIEND_SETTING;
       } else {
-        secondTip = MSI_EXPEL;
-        firstTip = MSI_PARTY_SETTING;
+        tips[1] = MSI_EXPEL;
+        tips[0] = MSI_PARTY_SETTING;
       }
-      this->buttons[3]->SetTooltip(LookupMessage(firstTip));
-      this->buttons[4]->SetTooltip(LookupMessage(secondTip));
+      this->buttons[3]->SetTooltip(LookupMessage(tips[0]));
+      this->buttons[4]->SetTooltip(LookupMessage(tips[1]));
       if (this->mode != previous) {
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
