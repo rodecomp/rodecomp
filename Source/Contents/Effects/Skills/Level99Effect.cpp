@@ -49,6 +49,55 @@ static __forceinline void SetIndices(CParticle* particle, int effectId, int colu
   particle->groupIndex = group;
 }
 
+namespace {
+// INLINED
+__forceinline void UpdateRingVerticesInlined(CLevel99Effect* self, CParticle* particle) {
+  if (particle) {
+    const int index = particle->columnIndex;
+    const float radius = g_sinTable[index * 9] * particle->speedParameter;
+    const float baseAngle = particle->angle;
+    const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * index + baseAngle) % 360;
+    const int ringTilt = particle->phaseParameter;
+    const float cosine = g_cosTable[angle];
+    const float sine = g_sinTable[angle];
+    const float offsetX = radius * g_cosTable[ringTilt] * cosine;
+    const float height = radius * g_sinTable[ringTilt];
+    const float offsetZ = radius * g_cosTable[ringTilt] * sine;
+
+    EffectPoint points[2];
+    const float scale = particle->scale;
+    points[0].x = scale * cosine;
+    points[0].z = scale * sine;
+    points[1].x = points[0].x + offsetX;
+    points[1].y = 0.0f - height;
+    points[1].z = offsetZ + points[0].z;
+
+    particle->vertices[3].y = points[0].y;
+    particle->vertices[1].y = points[1].y;
+    particle->vertices[3].x = points[0].x;
+    particle->vertices[3].z = points[0].z;
+    particle->vertices[1].x = points[1].x;
+    particle->vertices[1].z = points[1].z;
+
+    if (index != 0) {
+      particle->vertices[0].x = self->previousRingPoints[1].x;
+      particle->vertices[0].y = self->previousRingPoints[1].y;
+      particle->vertices[0].z = self->previousRingPoints[1].z;
+      particle->vertices[2].x = self->previousRingPoints[0].x;
+      particle->vertices[2].y = self->previousRingPoints[0].y;
+      particle->vertices[2].z = self->previousRingPoints[0].z;
+    }
+
+    self->previousRingPoints[0].x = points[0].x;
+    self->previousRingPoints[0].y = points[0].y;
+    self->previousRingPoints[0].z = points[0].z;
+    self->previousRingPoints[1].x = points[1].x;
+    self->previousRingPoints[1].y = points[1].y;
+    self->previousRingPoints[1].z = points[1].z;
+  }
+}
+}
+
 // OFFSET: 0x00B6A520
 // FUNCTION: fn_19083
 void CLevel99Effect::AddRings() {
@@ -75,7 +124,7 @@ void CLevel99Effect::AddRings() {
       particle->InitParticleQuad(particle->vertices);
       this->sprites.push_back(particle);
 
-      this->UpdateRingVertices(particle);
+      UpdateRingVerticesInlined(this, particle);
     }
 
     ++row;
@@ -107,7 +156,7 @@ __forceinline void CLevel99Effect::AddSparkles() {
 
 // OFFSET: 0x00B6A8C0
 // FUNCTION: fn_46123
-__forceinline void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
+void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex;
     const float radius = g_sinTable[index * 9] * particle->speedParameter;
@@ -116,9 +165,9 @@ __forceinline void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
     const int ringTilt = particle->phaseParameter;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
-    const float offsetX = radius * g_cosTable[ringTilt] * cosine;
-    const float height = radius * g_sinTable[ringTilt];
     const float offsetZ = radius * g_cosTable[ringTilt] * sine;
+    const float height = radius * g_sinTable[ringTilt];
+    const float offsetX = radius * g_cosTable[ringTilt] * cosine;
 
     EffectPoint points[2];
     const float scale = particle->scale;
@@ -128,28 +177,30 @@ __forceinline void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
     points[1].y = 0.0f - height;
     points[1].z = offsetZ + points[0].z;
 
-    particle->vertices[3].y = points[0].y;
-    particle->vertices[1].y = points[1].y;
-    particle->vertices[3].x = points[0].x;
-    particle->vertices[3].z = points[0].z;
-    particle->vertices[1].x = points[1].x;
-    particle->vertices[1].z = points[1].z;
+    auto& vertices = particle->vertices;
+    vertices[3].y = points[0].y;
+    vertices[1].y = points[1].y;
+    vertices[3].x = points[0].x;
+    vertices[3].z = points[0].z;
+    vertices[1].x = points[1].x;
+    vertices[1].z = points[1].z;
 
+    EffectPoint* previous = this->previousRingPoints;
     if (index != 0) {
-      particle->vertices[0].x = this->previousRingPoints[1].x;
-      particle->vertices[0].y = this->previousRingPoints[1].y;
-      particle->vertices[0].z = this->previousRingPoints[1].z;
-      particle->vertices[2].x = this->previousRingPoints[0].x;
-      particle->vertices[2].y = this->previousRingPoints[0].y;
-      particle->vertices[2].z = this->previousRingPoints[0].z;
+      vertices[0].x = previous[1].x;
+      vertices[0].y = previous[1].y;
+      vertices[0].z = previous[1].z;
+      vertices[2].x = previous[0].x;
+      vertices[2].y = previous[0].y;
+      vertices[2].z = previous[0].z;
     }
 
-    this->previousRingPoints[0].x = points[0].x;
-    this->previousRingPoints[0].y = points[0].y;
-    this->previousRingPoints[0].z = points[0].z;
-    this->previousRingPoints[1].x = points[1].x;
-    this->previousRingPoints[1].y = points[1].y;
-    this->previousRingPoints[1].z = points[1].z;
+    previous[0].x = points[0].x;
+    previous[0].y = points[0].y;
+    previous[0].z = points[0].z;
+    previous[1].x = points[1].x;
+    previous[1].y = points[1].y;
+    previous[1].z = points[1].z;
   }
 }
 
