@@ -9429,15 +9429,17 @@ int CGameMode::ProcessGroundClick(int result) {
             homun->SetResMsg2AI(&message, 0);
           }
         } else {
-          g_session.homunEnemyX = column;
-          g_session.homunEnemyY = row;
+          const int x = column;
+          const int y = row;
+          g_session.homunEnemyX = x;
+          g_session.homunEnemyY = y;
           g_session.homunEnemyGid = 0;
           g_session.attackHomunEnemy = 0;
           if (homun && homun->HasActiveHomunculusAI()) {
             AiMessage message = {};
             message.type = MOVE_CMD;
-            message.x = column;
-            message.y = row;
+            message.x = x;
+            message.y = y;
             homun->SetMsg2AI(&message, 0);
           }
           g_session.moveHomunEnemy = 1;
@@ -9462,15 +9464,17 @@ int CGameMode::ProcessGroundClick(int result) {
               mercenary->SetResMsg2AI(&message, 1);
             }
           } else {
-            g_session.mercenaryEnemyX = column;
-            g_session.mercenaryEnemyY = row;
+            const int x = column;
+            const int y = row;
+            g_session.mercenaryEnemyX = x;
+            g_session.mercenaryEnemyY = y;
             g_session.mercenaryEnemyGid = 0;
             g_session.attackMercenaryEnemy = 0;
             if (mercenary && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
               message.type = MOVE_CMD;
-              message.x = column;
-              message.y = row;
+              message.x = x;
+              message.y = y;
               mercenary->SetMsg2AI(&message, 1);
             }
             g_session.moveMercenaryEnemy = 1;
