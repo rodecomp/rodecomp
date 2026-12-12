@@ -51,12 +51,10 @@ public:
   unsigned FrameCount(unsigned animation) const;
   float Speed(unsigned index) const;
   const char* Sound(unsigned index) const;
-
   /* 0110 */ std::vector<ActionAnimation> animations;
   /* 011C */ int maximumCells;
   /* 0120 */ std::vector<std::string> sounds;
   /* 012C */ std::vector<float> speeds;
-
 };
 
 static_assert(sizeof(ActionAnchor) == 12);

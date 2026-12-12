@@ -27,7 +27,6 @@ bool CGndRes::Load(const char* name) {
 
   char magic[4];
   this->m_file.Read(magic, sizeof(magic));
-
   if (std::memcmp(magic, "GRGN", 4) != 0) {
     return false;
   }
@@ -41,7 +40,6 @@ bool CGndRes::Load(const char* name) {
 bool CGndRes::Parse() {
   this->m_file.Read(&this->major, 1);
   this->m_file.Read(&this->minor, 1);
-
   if (this->major != 1 || this->minor <= 6) {
     return false;
   }
@@ -53,7 +51,6 @@ bool CGndRes::Parse() {
   std::uint32_t nameBytes;
   this->m_file.Read(&nameBytes, sizeof(nameBytes));
   this->textureNames.resize(static_cast<std::uint32_t>(this->textureCount));
-
   for (int index = 0; index < this->textureCount; ++index) {
     this->textureNames[index] = static_cast<const char*>(this->m_file.ReadPtr(nameBytes));
   }
@@ -95,7 +92,6 @@ void CGndRes::ReadWater() {
   const float count = static_cast<float>(this->waterWidth * this->waterHeight);
   this->waterHeights.reserve(static_cast<std::uint32_t>(count));
   this->water.reserve(static_cast<std::uint32_t>(count));
-
   if (this->major != 1) {
     return;
   }
@@ -164,7 +160,6 @@ void GroundLegacyLightmap::Decode(unsigned char* output) const {
 void GroundLegacyLightmap::SetSample(int index, unsigned char value) {
   const int shift = (index * 5) % 8;
   const int offset = (index * 5) / 8;
-
   if (shift < 4) {
     this->bits[offset] = static_cast<unsigned char>((this->bits[offset] & (0xFFFFFF07 >> shift)) | ((value & 0xF8) >> shift));
   } else {
@@ -200,7 +195,6 @@ void CGndRes::Lightmap(int index, unsigned char* output) const {
   lightmaps[indices[index].red].Decode(red);
   lightmaps[indices[index].green].Decode(green);
   lightmaps[indices[index].blue].Decode(blue);
-
   for (int i = 0; i < 64; ++i) {
     info->intensity[i % 8][i / 8] = intensity[i];
     info->specular[i % 8][i / 8][0] = red[i];

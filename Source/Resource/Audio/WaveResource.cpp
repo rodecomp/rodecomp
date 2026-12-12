@@ -22,7 +22,6 @@ CWave::CWave() : data(nullptr), milesAllocated(0) {
 
 // INLINED
 CWave::~CWave() = default;
-
 // OFFSET: 0x007613D0
 // FUNCTION: fn_08066
 CWave* CWave::Create() {
@@ -37,19 +36,15 @@ bool CWave::Load(const char* name) {
 
   if (!file.Open(name, 0, true, false)) {
     ShowErrorDialog((std::string("Wave :: Cannot find File : ") + std::string(name)).c_str(), 0);
-
     return false;
   }
 
   const std::uint32_t size = file.GetSize();
   this->Unload();
-
   char* raw = new char[size];
   file.Read(raw, size);
   file.Close();
-
   const int type = AIL_file_type(raw, size);
-
   switch (type) {
   case AILFILETYPE_PCM_WAV:
     this->data = raw;

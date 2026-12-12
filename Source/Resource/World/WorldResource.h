@@ -11,12 +11,7 @@
 
 class CFile;
 
-enum WorldObjectType : int {
-  WORLD_OBJECT_MODEL = 1,
-  WORLD_OBJECT_LIGHT = 2,
-  WORLD_OBJECT_SOUND = 3,
-  WORLD_OBJECT_EFFECT = 4
-};
+enum WorldObjectType : int { WORLD_OBJECT_MODEL = 1, WORLD_OBJECT_LIGHT = 2, WORLD_OBJECT_SOUND = 3, WORLD_OBJECT_EFFECT = 4 };
 
 struct WorldModelRecord {
   WorldModelRecord() : position{0.0f, 0.0f, 0.0f}, rotation{0.0f, 0.0f, 0.0f}, scale{0.0f, 0.0f, 0.0f} {}
@@ -67,7 +62,6 @@ struct WorldLighting {
 extern WorldLighting g_worldLighting;
 
 unsigned char IsUnsupportedWorldVersion(unsigned major, unsigned minor, unsigned build, char* message, unsigned capacity);
-
 class C3dWorldRes : public CRes {
 public:
   C3dWorldRes();
@@ -78,7 +72,6 @@ public:
   C3dWorldRes* Create() override;
   bool Load(const char* name) override;
   void Unload() override;
-
   /* 0110 */ std::list<WorldModelRecord*> models;
   /* 0118 */ std::list<WorldEffectRecord*> effects;
   /* 0120 */ std::list<WorldSoundRecord*> sounds;

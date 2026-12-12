@@ -55,9 +55,8 @@ bool CBitmapRes::LoadAlphaBitmap(const char* name) {
     for (int x = 0; x < this->image.width; ++x) {
       std::uint32_t& pixel = this->image.pixels[y * this->image.width + x];
       const std::uint32_t color = pixel;
-      const std::uint32_t source = x < 0 || x >= mask.image.width || y < 0 || y >= mask.image.height
-                                       ? 0x00FF0000u
-                                       : mask.image.pixels[x + y * mask.image.width];
+      const std::uint32_t source =
+        x < 0 || x >= mask.image.width || y < 0 || y >= mask.image.height ? 0x00FF0000u : mask.image.pixels[x + y * mask.image.width];
       const int red = (source | 0xFF0000u) >> 16;
       const int green = (source | 0xFF00u) >> 8;
       const int blue = source | 0xFFu;
@@ -111,16 +110,12 @@ CBitmapRes::CBitmapRes(const char* extension, const char* prefix) {
 
 // GLOBAL: gl_25549
 CBitmapRes g_tgaPrototype("tga", "texture\\");
-
 // GLOBAL: gl_25550
 CBitmapRes g_jpgPrototype("jpg", "texture\\");
-
 // GLOBAL: gl_25551
 CBitmapRes g_pngPrototype("png", "texture\\");
-
 // GLOBAL: gl_25552
 CBitmapRes g_bmpPrototype("bmp", "texture\\");
-
 namespace {
 #pragma pack(push, 1)
   struct GifHeader {
@@ -156,7 +151,6 @@ namespace {
   static_assert(sizeof(GifScreenDescriptor) == 7);
   static_assert(sizeof(GifImageDescriptor) == 9);
   static_assert(sizeof(GifGraphicControl) == 5);
-
   // INLINED
   bool IsGifSignature(const void* data) {
     constexpr char signature[] = {'G', 'I', 'F'};
@@ -176,7 +170,6 @@ CGifRes::CGifRes() : loopCount(0), unknown_0132(0), currentFrame(0), lastFrameTi
 
 // INLINED
 CGifRes::~CGifRes() = default;
-
 // OFFSET: 0x00749910
 // FUNCTION: fn_07852
 CGifRes* CGifRes::Create() {
@@ -335,7 +328,6 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
   GifHeader header;
   memcpy_s(&header, sizeof(header), start, sizeof(header));
   const unsigned char* cursor = start + sizeof(header);
-
   GifScreenDescriptor screen;
   memcpy_s(&screen, sizeof(screen), cursor, sizeof(screen));
   cursor += sizeof(screen);
@@ -396,7 +388,6 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
           std::uint16_t subBlock;
           memcpy_s(&subBlock, sizeof(subBlock), cursor, sizeof(subBlock));
           cursor += sizeof(subBlock);
-
           std::uint16_t loops;
           memcpy_s(&loops, sizeof(loops), cursor, sizeof(loops));
           this->loopCount = 0 < loops ? loops + 1 : 0;
@@ -415,7 +406,6 @@ bool CGifRes::DecodeGif(const void* data, int bytes, bool iconOnly) {
       GifImageDescriptor descriptor;
       memcpy_s(&descriptor, sizeof(descriptor), cursor, sizeof(descriptor));
       cursor += sizeof(descriptor);
-
       std::uint16_t localCount = 0;
       std::uint32_t* localPalette = nullptr;
       const std::uint8_t localTable = descriptor.flags & GIF_COLOR_TABLE_PRESENT;

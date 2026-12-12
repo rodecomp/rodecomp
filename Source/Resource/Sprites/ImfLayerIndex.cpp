@@ -45,8 +45,7 @@ int CImfRes::LayerPriority(int layer, int action, int motion) const {
 // OFFSET: 0x00750550
 // FUNCTION: fn_07938
 int CImfRes::GetLayer(int priority, int action, int motion) {
-  if (priority >= 15 || action >= this->m_maxAction[priority] ||
-      motion >= this->m_maxMotion[priority][action]) {
+  if (priority >= 15 || action >= this->m_maxAction[priority] || motion >= this->m_maxMotion[priority][action]) {
     return -1;
   }
 

@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <cstdlib>
 
-
 struct BitmapImage {
   /* 0110 */ int alpha;
   /* 0114 */ int width;

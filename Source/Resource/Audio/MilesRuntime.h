@@ -8,11 +8,7 @@
 using MilesProvider = std::uint32_t;
 using MilesEnumeration = std::uint32_t;
 
-enum MilesFileType : int {
-  AILFILETYPE_PCM_WAV = 1,
-  AILFILETYPE_ADPCM_WAV = 2,
-  AILFILETYPE_MPEG_L3_AUDIO = 13
-};
+enum MilesFileType : int { AILFILETYPE_PCM_WAV = 1, AILFILETYPE_ADPCM_WAV = 2, AILFILETYPE_MPEG_L3_AUDIO = 13 };
 
 struct MilesSoundInfo {
   int format;
@@ -32,7 +28,6 @@ public:
   ~MilesRuntime();
   MilesRuntime(const MilesRuntime&) = delete;
   MilesRuntime& operator=(const MilesRuntime&) = delete;
-
   int(__stdcall* startup)();
   void(__stdcall* shutdown)();
   const char*(__stdcall* setRedistDirectory)(const char*);
@@ -47,7 +42,6 @@ public:
   void(__stdcall* setSampleVolume)(void*, int);
   void(__stdcall* startSample)(void*);
   void(__stdcall* endSample)(void*);
-
   void*(__stdcall* openStream)(void*, const char*, int);
   void(__stdcall* closeStream)(void*);
   unsigned(__stdcall* streamStatus)(void*);
@@ -56,7 +50,6 @@ public:
   void(__stdcall* setStreamVolume)(void*, int);
   void(__stdcall* pauseStream)(void*, int);
   void(__stdcall* startStream)(void*);
-
   int(__stdcall* enumerate3DProviders)(MilesEnumeration*, MilesProvider*, const char**);
   int(__stdcall* open3DProvider)(MilesProvider);
   void(__stdcall* close3DProvider)(MilesProvider);
@@ -77,13 +70,11 @@ public:
   void(__stdcall* set3DSampleEffectsLevel)(void*, float);
   void(__stdcall* set3DPosition)(void*, float, float, float);
   void(__stdcall* set3DOrientation)(void*, float, float, float, float, float, float);
-
   int(__stdcall* fileType)(const void*, unsigned);
   int(__stdcall* wavInfo)(const void*, MilesSoundInfo*);
   int(__stdcall* decompressADPCM)(const MilesSoundInfo*, void**, unsigned*);
   int(__stdcall* decompressASI)(const void*, unsigned, const char*, void**, unsigned*, void*);
   void(__stdcall* freeLocked)(void*);
-
 private:
   MilesRuntime();
   HMODULE m_module;
@@ -115,7 +106,6 @@ inline MilesRuntime::MilesRuntime() : m_module(LoadLibraryA("Mss32.dll")) {
   this->setSampleVolume = reinterpret_cast<decltype(this->setSampleVolume)>(GetProcAddress(this->m_module, "_AIL_set_sample_volume@8"));
   this->startSample = reinterpret_cast<decltype(this->startSample)>(GetProcAddress(this->m_module, "_AIL_start_sample@4"));
   this->endSample = reinterpret_cast<decltype(this->endSample)>(GetProcAddress(this->m_module, "_AIL_end_sample@4"));
-
   this->openStream = reinterpret_cast<decltype(this->openStream)>(GetProcAddress(this->m_module, "_AIL_open_stream@12"));
   this->closeStream = reinterpret_cast<decltype(this->closeStream)>(GetProcAddress(this->m_module, "_AIL_close_stream@4"));
   this->streamStatus = reinterpret_cast<decltype(this->streamStatus)>(GetProcAddress(this->m_module, "_AIL_stream_status@4"));
@@ -124,7 +114,6 @@ inline MilesRuntime::MilesRuntime() : m_module(LoadLibraryA("Mss32.dll")) {
   this->setStreamVolume = reinterpret_cast<decltype(this->setStreamVolume)>(GetProcAddress(this->m_module, "_AIL_set_stream_volume@8"));
   this->pauseStream = reinterpret_cast<decltype(this->pauseStream)>(GetProcAddress(this->m_module, "_AIL_pause_stream@8"));
   this->startStream = reinterpret_cast<decltype(this->startStream)>(GetProcAddress(this->m_module, "_AIL_start_stream@4"));
-
   this->enumerate3DProviders = reinterpret_cast<decltype(this->enumerate3DProviders)>(GetProcAddress(this->m_module, "_AIL_enumerate_3D_providers@12"));
   this->open3DProvider = reinterpret_cast<decltype(this->open3DProvider)>(GetProcAddress(this->m_module, "_AIL_open_3D_provider@4"));
   this->close3DProvider = reinterpret_cast<decltype(this->close3DProvider)>(GetProcAddress(this->m_module, "_AIL_close_3D_provider@4"));
@@ -146,13 +135,11 @@ inline MilesRuntime::MilesRuntime() : m_module(LoadLibraryA("Mss32.dll")) {
     reinterpret_cast<decltype(this->set3DSampleEffectsLevel)>(GetProcAddress(this->m_module, "_AIL_set_3D_sample_effects_level@8"));
   this->set3DPosition = reinterpret_cast<decltype(this->set3DPosition)>(GetProcAddress(this->m_module, "_AIL_set_3D_position@16"));
   this->set3DOrientation = reinterpret_cast<decltype(this->set3DOrientation)>(GetProcAddress(this->m_module, "_AIL_set_3D_orientation@28"));
-
   this->fileType = reinterpret_cast<decltype(this->fileType)>(GetProcAddress(this->m_module, "_AIL_file_type@8"));
   this->wavInfo = reinterpret_cast<decltype(this->wavInfo)>(GetProcAddress(this->m_module, "_AIL_WAV_info@8"));
   this->decompressADPCM = reinterpret_cast<decltype(this->decompressADPCM)>(GetProcAddress(this->m_module, "_AIL_decompress_ADPCM@12"));
   this->decompressASI = reinterpret_cast<decltype(this->decompressASI)>(GetProcAddress(this->m_module, "_AIL_decompress_ASI@24"));
   this->freeLocked = reinterpret_cast<decltype(this->freeLocked)>(GetProcAddress(this->m_module, "_AIL_mem_free_lock@4"));
-
   if (!this->startup || !this->shutdown || !this->setRedistDirectory || !this->setPreference || !this->openDigitalDriver || !this->closeDigitalDriver ||
       !this->allocateSample || !this->releaseSample || !this->initSample || !this->setSampleFile || !this->sampleStatus || !this->setSampleVolume ||
       !this->startSample || !this->endSample || !this->openStream || !this->closeStream || !this->streamStatus || !this->setStreamLoopCount ||

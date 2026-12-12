@@ -52,8 +52,7 @@ bool CRmaRes::Load(const char* name) {
       continue;
     }
 
-    if (const auto& token = tokenizer[0];
-        [&] {
+    if (const auto& token = tokenizer[0]; [&] {
           const auto size = token.size();
           const auto* tag = reinterpret_cast<const RmaNameTag*>(token.data());
           return size == 8 && tag->first == 0x78737223u && tag->second == 0x656d616eu;

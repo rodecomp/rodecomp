@@ -8,7 +8,7 @@
 #include <fstream>
 
 namespace {
-// INLINED
+  // INLINED
   jsoncons::json_type NormalizeValueType(const jsoncons::json& value) {
     const jsoncons::json_type type = value.type();
     if (type == jsoncons::json_type::uint64_value) {
@@ -204,12 +204,10 @@ JsonCppLoader::~JsonCppLoader() {
 void JsonCppLoader::Fail(const char* format, ...) {
   char buffer[0x800];
   std::memset(buffer, 0, sizeof(buffer));
-
   va_list arguments;
   va_start(arguments, format);
   vsnprintf_s(buffer, sizeof(buffer), _TRUNCATE, format, arguments);
   va_end(arguments);
-
   this->error.assign(buffer, std::strlen(buffer));
   this->succeeded = false;
 }
@@ -395,7 +393,6 @@ bool JsonCppLoader::GetReputeGroupData(std::map<int, ReputeGroupRecord>* out) {
     this->GetStringValue(node, "ID", &record.id);
     this->GetStringValue(node, "Name", &record.name);
     this->GetIntVectorValue(node, "ReputeList", &record.reputes);
-
     if (!out->insert({std::stoi(name), record}).second) {
       this->Fail("중복키가 입력되었습니다. (name : %s)", name.c_str());
       return false;
@@ -426,7 +423,6 @@ bool JsonCppLoader::GetReputeInfoData(std::map<int, ReputeInfoRecord>* out) {
     this->GetIntValue(node, "MaxPoint_Positive", &record.maxPointPositive);
     this->GetIntValue(node, "MaxPoint_Negative", &record.maxPointNegative);
     this->GetStringValue(node, "Invisible", &record.invisible);
-
     if (!out->insert(std::pair<int, ReputeInfoRecord>(std::stoi(name), record)).second) {
       this->Fail("중복키가 입력되었습니다. (key : %s)", name.c_str());
       return false;

@@ -6,8 +6,7 @@
 
 // INLINED
 std::uint32_t SkinPaletteColor(ResourceMgr& resources, const SkinPaletteCell& cell, bool resolveSkin) {
-  auto* bitmap = static_cast<CBitmapRes*>(
-      resources.Load(resolveSkin ? Resolve("유저인터페이스\\colorchip.bmp") : "유저인터페이스\\colorchip.bmp"));
+  auto* bitmap = static_cast<CBitmapRes*>(resources.Load(resolveSkin ? Resolve("유저인터페이스\\colorchip.bmp") : "유저인터페이스\\colorchip.bmp"));
   if (bitmap) {
     const std::uint32_t color = bitmap->Pixel(4 * cell.column + 2, 4 * cell.row + 2);
     return RGB((color >> 16) & 255, (color >> 8) & 255, color & 255);

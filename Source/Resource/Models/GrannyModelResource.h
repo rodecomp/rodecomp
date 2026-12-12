@@ -114,7 +114,6 @@ struct GrannyPNT332Vertex {
 };
 
 static_assert(sizeof(GrannyPNT332Vertex) == 0x20);
-
 struct granny_system_clock {
   /* 0000 */ std::uint32_t data[4];
 };
@@ -122,7 +121,6 @@ struct granny_system_clock {
 extern "C" {
 __declspec(dllimport) extern const granny_pixel_layout* GrannyRGBA8888PixelFormat;
 __declspec(dllimport) extern granny_data_type_definition* GrannyPNT332VertexType;
-
 __declspec(dllimport) void WINAPI GrannySetControlActive(granny_control* control, bool active);
 __declspec(dllimport) void WINAPI GrannyFreeControl(granny_control* control);
 __declspec(dllimport) bool WINAPI GrannyTextureHasAlpha(const granny_texture* texture);
@@ -140,9 +138,8 @@ __declspec(dllimport) void WINAPI GrannyCopyMeshIndices(const granny_mesh* mesh,
 __declspec(dllimport) std::int32_t WINAPI GrannyGetMeshVertexCount(const granny_mesh* mesh);
 __declspec(dllimport) bool WINAPI GrannyMeshIsRigid(const granny_mesh* mesh);
 __declspec(dllimport) granny_data_type_definition* WINAPI GrannyGetMeshVertexType(const granny_mesh* mesh);
-__declspec(dllimport) granny_mesh_deformer* WINAPI GrannyNewMeshDeformer(
-  const granny_data_type_definition* inputLayout, const granny_data_type_definition* outputLayout, std::int32_t deformationType
-);
+__declspec(dllimport) granny_mesh_deformer* WINAPI
+GrannyNewMeshDeformer(const granny_data_type_definition* inputLayout, const granny_data_type_definition* outputLayout, std::int32_t deformationType);
 __declspec(dllimport) void WINAPI GrannyCopyMeshVertices(const granny_mesh* mesh, const granny_data_type_definition* vertexType, void* vertices);
 __declspec(dllimport) granny_texture* WINAPI GrannyGetMaterialTextureByType(const granny_material* material, std::int32_t type);
 __declspec(dllimport) bool WINAPI GrannyVersionsMatch_(std::int32_t major, std::int32_t minor, std::int32_t customization, std::int32_t build);
@@ -162,8 +159,7 @@ __declspec(dllimport) const granny_tri_material_group* WINAPI GrannyGetMeshTrian
 __declspec(dllimport) const float* WINAPI GrannyGetWorldPoseComposite4x4(const granny_world_pose* pose, std::int32_t bone);
 __declspec(dllimport) const void* WINAPI GrannyGetMeshVertices(const granny_mesh* mesh);
 __declspec(dllimport) void WINAPI GrannyDeformVertices(
-  const granny_mesh_deformer* deformer, const std::int32_t* boneIndices, const float* matrices, std::int32_t vertexCount, const void* source,
-  void* destination
+  const granny_mesh_deformer* deformer, const std::int32_t* boneIndices, const float* matrices, std::int32_t vertexCount, const void* source, void* destination
 );
 __declspec(dllimport) std::int32_t WINAPI GrannyGetMeshBytesPerIndex(const granny_mesh* mesh);
 __declspec(dllimport) const void* WINAPI GrannyGetMeshIndices(const granny_mesh* mesh);
@@ -216,7 +212,6 @@ public:
   granny_file* ReadAnimationFile(const char* name, const char* suffix);
   granny_file* ReadModelFile(const char* name, const char* suffix);
   void SetAnimationDuration(float duration);
-
   /* 0000 */ float animationDuration;
   /* 0004 */ unsigned char padding_0004[0x14C];
   /* 0150 */ granny_file* file;
@@ -258,18 +253,14 @@ public:
   bool ProjectBounds(float* rect, const matrix& view, const matrix& world, const float* eye) const;
   int GetTriangleCount(int mesh) const;
   const void* GetRigidVertices(int mesh) const;
+  const void* GetMeshRenderData(int mesh, CTexture** texture, std::uint16_t** indices, int* triangleCount, matrix* transform, granny_world_pose* pose);
   const void* GetMeshRenderData(
-    int mesh, CTexture** texture, std::uint16_t** indices, int* triangleCount, matrix* transform, granny_world_pose* pose
-  );
-  const void* GetMeshRenderData(
-    GrannyModelInstance* model, int mesh, CTexture** texture, std::uint16_t** indices, int* triangleCount, matrix* transform,
-    granny_world_pose* pose
+    GrannyModelInstance* model, int mesh, CTexture** texture, std::uint16_t** indices, int* triangleCount, matrix* transform, granny_world_pose* pose
   );
   bool FindHairPivot();
   void Release();
   granny_world_pose* Animate(float seconds, granny_model_instance* instance);
   void SetAnimationDuration(float duration);
-
   /* 0110 */ float animationDuration;
   /* 0114 */ unsigned char padding_0114[0x14C];
   /* 0260 */ granny_file* file;
