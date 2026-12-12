@@ -31,13 +31,14 @@ namespace {
       if (goal < angle) {
         goal = Random(angle);
       }
+      target = goal;
     } else {
       angle = std::max(0, angle - 1);
       if (goal >= angle) {
         goal = 360 - Random(angle);
       }
+      target = goal;
     }
-    target = goal;
   }
 
   // INLINED
