@@ -1528,17 +1528,17 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       auto it = this->members.begin();
       while (it != this->members.end()) {
         if (it->valid && !it->offline) {
-          CRenderObject* actor;
+          CGameActor* actor;
           int current;
           int maximum;
           if (it->accountId == g_session.m_aid) {
-            actor = gameMode->scene->player;
             current = g_session.hp;
             maximum = g_session.maxHp;
+            actor = gameMode->scene->player;
           } else {
             actor = gameMode->scene->GetGameActorByAID(it->accountId);
             if (actor) {
-              UIPcGage* gauge = static_cast<UIPcGage*>(static_cast<CPc*>(static_cast<CGameActor*>(actor))->gaugeWindow);
+              UIPcGage* gauge = static_cast<UIPcGage*>(static_cast<CPc*>(actor)->gaugeWindow);
               if (gauge) {
                 current = gauge->current;
                 maximum = gauge->maximum;
