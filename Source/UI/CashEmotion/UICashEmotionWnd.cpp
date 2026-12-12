@@ -1151,7 +1151,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
       this->Move(this->m_placement->x, this->m_placement->y);
     }
-    return 0;
+    break;
 
   case UM_COMMAND:
     switch (argument1) {
@@ -1184,7 +1184,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       if (this->m_tab != CASH_EMOTION_TAB_NONE) {
         auto current = this->m_tabs.find(this->m_tab);
         if (current == this->m_tabs.end() || sender == current->second) {
-          return 0;
+          break;
         }
       }
 
@@ -1198,13 +1198,13 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         }
       }
       this->SetTab(selected);
-      return 0;
+      break;
     }
 
     case ID_CASHEMOTION_BUY: {
       const int packId = g_cashEmotionMgr->selectedPackId;
       if (packId <= 0) {
-        return 0;
+        break;
       }
 
       bool enough;
@@ -1218,23 +1218,23 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       if (enough) {
         const int price = g_cashEmotionMgr->GetPackPrice(packId);
         if (price < 0) {
-          return 0;
+          break;
         }
 
         const bool free = price == 0;
         if (!free && g_session.GetInventoryItemCount(g_cashEmotionMgr->purchaseItemId) < price) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 255, 0, 0, 0);
-          return 0;
+          break;
         }
 
         const char* title = g_cashEmotionMgr->GetPackTitle(packId);
         if (!title) {
-          return 0;
+          break;
         }
 
         const char* format = g_simpleStringMgr->GetString(free ? "EMSG_CASH_EMOTION_FREE_PURCHASE_QUESTION" : "EMSG_CASH_EMOTION_PURCHASE_QUESTION");
         if (!format || std::strlen(format) == 0) {
-          return 0;
+          break;
         }
 
         std::string text;
@@ -1256,14 +1256,14 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
           packet.price = g_cashEmotionMgr->GetPackPrice(packet.packId);
           GetRagConnection().Send(sizeof(packet), &packet);
         }
-        return 0;
+        break;
       }
 
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
-      return 0;
+      break;
     }
     }
-    return 0;
+    break;
 
   case UM_TOGGLEPUSH:
     if (this->m_buyButton) {
@@ -1274,10 +1274,12 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
   case UM_REFRESH:
     this->Invalidate();
-    return 0;
+    break;
+  default:
+    return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 
-  return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
+  return 0;
 }
 
 // OFFSET: 0x007C8800
