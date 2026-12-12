@@ -2334,7 +2334,8 @@ void CGameMode::ReceiveRuneGradeResult(int result, int tagId, int type, std::int
       effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
     } else {
       effect = SpawnRuneGradeEffect(g_effectMgr, type != 0 ? EF_RUNE_ACTIVE_FINISH : EF_RUNESET_ACTIVE);
-      effect->SetWindowOffset(type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
+      const vector3d offset = type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f};
+      effect->SetWindowOffset(offset, 1, WID_RUNESYSTEMWND);
     }
 
     if (RuneSetData* runeSet = g_runeSystemMgr->GetCurRuneSet()) {
