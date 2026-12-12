@@ -875,7 +875,8 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
     backRight.x = backRightX * rotCos;
     backRight.y = backRightX * rotSin + this->state.slots[ec].height[0];
 
-    const int backLeftAngle = side[0] + 180 >= 360 ? side[0] + 180 - 360 : side[0] + 180;
+    const int backLeftRaw = side[0] + 180;
+    const int backLeftAngle = backLeftRaw >= 360 ? backLeftRaw - 360 : backLeftRaw;
     vector3d backLeft;
     const float backLeftX = size * g_cosTable[backLeftAngle];
     backLeft.z = size * g_sinTable[backLeftAngle];
@@ -889,7 +890,7 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
       const float dist = step * this->state.slots[ec].maxHeight + this->state.slots[ec].distance;
       const float offX = dist * dirCos;
       const float offZ = dist * dirSin;
-      if (dist > 100.0f) {
+      if (dist > g_fireflyArcLength) {
         break;
       }
 
