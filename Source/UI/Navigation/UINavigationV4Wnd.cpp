@@ -733,7 +733,7 @@ void UINavigationV4Wnd::Paint() {
     const int count = static_cast<int>(g_navigationManager.routeLines.size());
     int index = 0;
     while (index < count) {
-      if (g_navigationManager.routeLines[index].kind == active) {
+      if (active == g_navigationManager.routeLines[index].kind) {
         const int labelX = g_navigationManager.routeLines[index].position.first;
         const int labelY = g_navigationManager.routeLines[index].position.second;
         this->DrawTextAt(labelX + 1, labelY + 1, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12,
@@ -873,28 +873,31 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         g_windowMgr.EnsureWindow(WID_NAVIGATIONRUIDEWND);
       }
       break;
-    case ID_SELECT_ITEM:
+    case ID_SELECT_ITEM: {
       if (g_replayAnimationScaling == 0) {
         argument2 = this->roadList->selected;
       }
       this->SelectRoute(static_cast<int>(argument2));
-      if (argument2 != -1) {
-        g_navigationManager.selectedPathNode = 0;
-        if (!g_navigationManager.SelectNodeState()) {
-          g_navigationManager.selectedPathNode = 0;
-          g_navigationManager.SelectNodeState();
-        }
-        UIListBox_NaviSearch* list = this->searchList;
-        list->selected = g_navigationManager.selectedPathNode;
-        list->Invalidate();
-        if (g_windowMgr.modal) {
-          g_windowMgr.modal->RefreshWorldMapSelection();
-        }
+      if (argument2 == -1) {
         this->Invalidate();
-        this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
+        break;
+      }
+      g_navigationManager.selectedPathNode = 0;
+      if (!g_navigationManager.SelectNodeState()) {
+        g_navigationManager.selectedPathNode = 0;
+        g_navigationManager.SelectNodeState();
+      }
+      UIListBox_NaviSearch* list = this->searchList;
+      list->selected = g_navigationManager.selectedPathNode;
+      list->Invalidate();
+      if (g_windowMgr.modal) {
+        g_windowMgr.modal->RefreshWorldMapSelection();
       }
       this->Invalidate();
+      this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
+      this->Invalidate();
       break;
+    }
     case NAVI_SEARCH_LIST:
       if (g_replayAnimationScaling == 0) {
         argument2 = this->searchList->selected;
