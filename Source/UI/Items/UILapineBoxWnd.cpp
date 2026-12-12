@@ -199,8 +199,8 @@ __declspec(noinline) std::pair<int, int> UILapineBoxWnd::MaterialPosition(int in
     const unsigned int count = this->items.size();
     if (count >= static_cast<unsigned int>(index)) {
       int columns = 5;
-      int left = count > columns ? 0x19 : 0x21;
-      int top = count > columns ? 0x98 : 0xA2;
+      int left = count > columns ? 25 : 33;
+      int top = count > columns ? 152 : 162;
       if (index >= columns) {
         left = 42;
         top = 183;
@@ -218,7 +218,7 @@ __declspec(noinline) ITEM_INFO UILapineBoxWnd::ReadMaterial(int x, int y) {
   const ITEM_INFO* first = &this->items[0];
   for (unsigned int index = 0, count = this->items.size(); index < count; ++index) {
     const auto position = this->MaterialPosition(index);
-    if (x >= position.first && x <= position.first + 0x18 && y >= position.second && y <= position.second + 0x18) {
+    if (x >= position.first && x <= position.first + 24 && y >= position.second && y <= position.second + 24) {
       return first[index];
     }
   }
@@ -505,7 +505,7 @@ void UILapineBoxWnd::SetIngredient(int id) {
 
     char name[0x104];
     std::memset(name, 0, sizeof(name));
-    int capacity = 0x104;
+    int capacity = 260;
     item.GetIdDisplayName(name, capacity, 0);
     this->title = name;
   }

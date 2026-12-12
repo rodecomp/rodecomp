@@ -368,7 +368,7 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
 
   for (int type = 1; type <= typeCount; ++type) {
     int count = 0;
-    int range = 0x82;
+    int range = 130;
     int red = 0;
     int green = 0;
     int blue = 0;

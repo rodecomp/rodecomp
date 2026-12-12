@@ -70,11 +70,11 @@ void UIMakeTargetResultWnd::Paint() {
   item.refiningLevel = 0;
   item.identified = 1;
 
-  const int firstWidth = this->DrawFittedItemName(16, 2, &item, 0, 0, 0xC, 0);
+  const int firstWidth = this->DrawFittedItemName(16, 2, &item, 0, 0, 12, 0);
   const char* result = LookupMessage(MSI_MAKE_TARGET_FAIL + (this->succeeded == 1));
   this->DrawShadowedText(firstWidth + 16, 2, result, 0, 0, 0xFFFFFF, 0, 12, 0);
 
-  const int secondWidth = this->DrawFittedItemName(16, 42, &item, 0, 0, 0xC, 0);
+  const int secondWidth = this->DrawFittedItemName(16, 42, &item, 0, 0, 12, 0);
   if (this->succeeded == 1) {
     this->DrawShadowedText(secondWidth + 16, 42, LookupMessage(MSI_MAKE_TARGET_SUCCEESS_MSG), 0, 0, 0xFFFFFF, 0, 12, 0);
   } else {

@@ -5865,7 +5865,7 @@ void UIExchangeWnd::OnCreate(int, int) {
   this->zenyEdit = new UIEditCtrl();
   this->zenyEdit->SetSize(88, 16);
   this->zenyEdit->Move(145, 330);
-  this->zenyEdit->maximum = 0xD;
+  this->zenyEdit->maximum = 13;
   this->zenyEdit->Background(0xE8, 0xE8, 0xE8);
   this->zenyEdit->SetText("0");
   this->AddChild(this->zenyEdit);

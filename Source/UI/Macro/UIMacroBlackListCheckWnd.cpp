@@ -126,11 +126,11 @@ void UIMacroBlackListCheckWnd::Paint() {
   this->DrawAlignedText(134, 265, stars.c_str(), 50, 6, 0x4949FF, 0, 0, 12, 0, 0);
 
   for (int i = 0; i < this->codeLength; ++i) {
-    int base = 0x46;
+    int base = 70;
     if (this->codeLength == 4) {
-      base = 0x74;
+      base = 116;
     } else if (this->codeLength == 5 || this->codeLength == 6) {
-      base = 0x5D;
+      base = 93;
     }
 
     this->DrawAlignedText(base + i * 23, this->charColors[i], this->code + i, 0, 0, 0, 0, 0, this->charSizes[i], this->charFlags[i], 0);

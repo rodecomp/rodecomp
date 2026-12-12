@@ -260,7 +260,7 @@ void UIHotKeyWnd::OnLBtnDown(int x, int y) {
       this->ToScreen(screenX, screenY);
       UIBalloonText* target = this->m_balloon;
       const char* text = LookupMessage(MSI_HOTKEYWND_NOTICE1);
-      target->SetText(text, 0x3C);
+      target->SetText(text, 60);
       {
         UIBalloonText* balloon = this->m_balloon;
         balloon->m_textColor = 0xFFFFFF;

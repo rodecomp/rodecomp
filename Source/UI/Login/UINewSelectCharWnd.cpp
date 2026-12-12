@@ -378,8 +378,8 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     if (page != 0) {
       column = index % (page * this->m_slotsPerPage);
     }
-    this->m_charSlotInfos[slot].x = (column % 5) * 0x9D + 0x5A;
-    this->m_charSlotInfos[slot].y = (column / 5) * 0xC3 + 0x9E;
+    this->m_charSlotInfos[slot].x = (column % 5) * 157 + 90;
+    this->m_charSlotInfos[slot].y = (column / 5) * 195 + 158;
     this->m_charSlotInfos[slot].job = character->job;
     this->m_charSlotInfos[slot].robe = character->robe;
     const int action = character->deleteDate > 0 ? 0x10 : 0;
@@ -425,8 +425,8 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     }
     UIStaticText* name = new UIStaticText();
     name->SetSize(100, 20);
-    const int centerX = (column % 5) * 0x9D + 0x58;
-    const int rowY = (column / 5) * 0xC3;
+    const int centerX = (column % 5) * 157 + 88;
+    const int rowY = (column / 5) * 195;
     name->Move(centerX, rowY + 21);
     name->SetFont(0, 11, 1, 0);
     name->SetColor(0x37, 0x41, 0x77);
@@ -753,8 +753,8 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       this->m_characterWindows[column]->SetTextFitted(info->name);
       UIStaticText* name = this->m_characterWindows[column];
       name->Move(
-        (column % 5) * 0x9D - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2 + 0x58,
-        (column / 5) * 0xC3 + 0xBD
+        (column % 5) * 157 - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2 + 88,
+        (column / 5) * 195 + 189
       );
       break;
     }
@@ -858,8 +858,8 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
           this->m_characterWindows[column]->SetTextFitted(characterName);
           UIStaticText* name = this->m_characterWindows[column];
           name->Move(
-            (column % 5) * 0x9D - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2 + 0x58,
-            (column / 5) * 0xC3 + 0xBD
+            (column % 5) * 157 - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2 + 88,
+            (column / 5) * 195 + 189
           );
         }
       }
@@ -922,8 +922,8 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
           this->m_characterWindows[column]->SetTextFitted(characterName);
           UIStaticText* name = this->m_characterWindows[column];
           name->Move(
-            (column % 5) * 0x9D - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2 + 0x58,
-            (column / 5) * 0xC3 + 0xBD
+            (column % 5) * 157 - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2 + 88,
+            (column / 5) * 195 + 189
           );
         }
       }

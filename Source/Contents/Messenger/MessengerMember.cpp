@@ -443,7 +443,7 @@ void UIDragMiniPartyWnd::Paint() {
     sprintf(text, "%d %s(%s)", this->member.level, this->member.name.c_str(), mapName.c_str());
     std::string clipped = this->FitDisplayText(this->geometry.width - 67, text, 0, 12, 1);
     this->DrawTextAt(
-      this->iconPositions[this->iconIndex].x + 0x1C,
+      this->iconPositions[this->iconIndex].x + 28,
       this->iconPositions[this->iconIndex].y + 3,
       clipped.c_str(),
       0,
@@ -459,7 +459,7 @@ void UIDragMiniPartyWnd::Paint() {
       sprintf(hpText, "%d/%d", this->gauge->current, this->gauge->maximum);
       int len = static_cast<int>(strlen(hpText));
       this->DrawTextAt(
-        this->gauge->geometry.x + 0x42,
+        this->gauge->geometry.x + 66,
         this->gauge->geometry.y - 4,
         hpText,
         len,
@@ -2019,7 +2019,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       int height = static_cast<int>(c);
       if (this->iconIndex == 0) {
         width = 273;
-        height = std::max(0x146, height);
+        height = std::max(326, height);
       } else if (this->iconIndex == 1) {
         width = 243;
         if (height < 179) {

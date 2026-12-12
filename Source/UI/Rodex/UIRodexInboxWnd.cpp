@@ -315,7 +315,7 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->searchEdit = new UIEditCtrl();
   this->searchEdit->SetSize(132, 18);
   this->searchEdit->Move(133, 65);
-  this->searchEdit->maximum = 0x10;
+  this->searchEdit->maximum = 16;
   this->searchEdit->flat = 0;
   this->searchEdit->Border(0xAD, 0xAD, 0xAD);
   this->searchEdit->preserveInput = 1;

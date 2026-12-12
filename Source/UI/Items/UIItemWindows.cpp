@@ -4754,7 +4754,7 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
           break;
         }
       }
-      const int index = this->scroll - 0xEF + a;
+      const int index = this->scroll - 239 + a;
       if (g_skillTooltipActive == 0) {
         CSkillInfo skill = this->GetSkillByIndex(index);
         g_skillUpgradeId = skill.id;

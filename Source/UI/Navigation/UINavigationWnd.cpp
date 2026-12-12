@@ -803,7 +803,7 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
           historyWindow->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(it->c_str()), 0, 0, 0);
         }
 
-        const int height = (std::min)(0xA0, count * 0x10);
+        const int height = (std::min)(160, count * 16);
         historyWindow->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
         historyWindow->Resize(160, height);
         historyWindow->SendMsg(nullptr, UM_SET_CALLER_WID, WID_NAVIGATIONV4WND, 0, 0, 0);

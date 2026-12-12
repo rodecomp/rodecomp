@@ -185,8 +185,8 @@ static void SetEditBackground(UIEditCtrl& edit, int red, int green, int blue) {
 // INLINED
 static __forceinline void SetEditMaximum(UIEditCtrl& edit, int value) {
   edit.maximum = value;
-  if (edit.maximum > 0x169) {
-    edit.maximum = 0x169;
+  if (edit.maximum > 361) {
+    edit.maximum = 361;
   }
 
   edit.text.reserve(edit.maximum);

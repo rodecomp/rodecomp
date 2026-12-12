@@ -2054,15 +2054,15 @@ void UIRuneSet_Info::Paint() {
   const std::uint32_t tab = this->m_tab->geometry.state;
   if (tab == RUNESYSTEM_TAB_RUNESET) {
     this->DrawBitmap(
-      0x179, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_desc_title.bmp"))), true
+      377, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_desc_title.bmp"))), true
     );
     this->DrawBitmap(
-      0x179, this->geometry.height - 0x48,
+      377, this->geometry.height - 72,
       static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_desc_down.bmp"))), true
     );
   } else if (tab == RUNESYSTEM_TAB_RUNE) {
     this->DrawBitmap(
-      0x179, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_reward.bmp"))), true
+      377, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_reward.bmp"))), true
     );
     if (1 == this->m_runeSet->m_reward.values[0]) {
       const int rewardX[7] = {0, 417, 505, 559, 559, 505, 417};
@@ -2097,7 +2097,7 @@ void UIRuneSet_Info::Paint() {
     }
   } else {
     this->DrawBitmap(
-      0x179, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_upgrade.bmp"))), true
+      377, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset_upgrade.bmp"))), true
     );
     if (this->m_runeSet->m_grade < 15) {
       const int failValue = CRuneSystemMgr::GetInstance()->GetGradeFailValue(this->m_runeSet);
@@ -2120,9 +2120,9 @@ void UIRuneSet_Info::Paint() {
   this->DrawTextAt(x, 26, title.c_str(), 0, 0, 13, 0x864D43, 1, 0);
   if (this->m_runeSet->m_grade) {
     const std::string grade = FormatOwnedString("+%d", this->m_runeSet->m_grade);
-    this->DrawTextAt(x - (this->m_runeSet->m_grade > 9 ? 5 : 0) - 20, 0x1A, grade.c_str(), 0, 0, 12, 0xFFF0E1, 1, 0
+    this->DrawTextAt(x - (this->m_runeSet->m_grade > 9 ? 5 : 0) - 20, 26, grade.c_str(), 0, 0, 12, 0xFFF0E1, 1, 0
     );
-    this->DrawTextAt(x - (this->m_runeSet->m_grade > 9 ? 5 : 0) - 20, 0x1B, grade.c_str(), 0, 0, 12, 0xEC720F, 1, 0
+    this->DrawTextAt(x - (this->m_runeSet->m_grade > 9 ? 5 : 0) - 20, 27, grade.c_str(), 0, 0, 12, 0xEC720F, 1, 0
     );
   }
 }

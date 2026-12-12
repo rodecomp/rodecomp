@@ -41,8 +41,8 @@ void UISeekPartyWnd::OnCreate(int, int) {
   const int minimum = g_session.m_partyBookingLevelLimit;
   const int currentMax = g_session.m_maxLevel;
   int maximum = currentMax;
-  if (minimum + 0xF <= currentMax) {
-    maximum = minimum + 0xF;
+  if (minimum + 15 <= currentMax) {
+    maximum = minimum + 15;
   }
   std::sprintf(text, "%s - %d~%d", LookupMessage(MSI_PARTY_BOOKING_REQURT), minimum, maximum);
 

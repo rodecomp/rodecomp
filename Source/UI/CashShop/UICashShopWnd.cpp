@@ -436,7 +436,7 @@ void UICashShopWnd::Paint() {
   this->DrawBitmap(0, 0, backgroundBitmap, false);
   if (g_session.m_launchPassCommandLine) {
     this->DrawBitmap(
-      0x218, 0x11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_bg3_cover.bmp"))), false
+      536, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\cashshop\\img_shop_bg3_cover.bmp"))), false
     );
   }
 
@@ -452,12 +452,12 @@ void UICashShopWnd::Paint() {
       const auto source = OBFUSCATE_SOURCE("스토브 구입 리스트", 0x474DC581D5E98357ULL);
       thread_local EncryptedName<sizeof(source), 0x474DC581D5E98357ULL> title(source.data);
       return title.Text();
-    }(), 0xB9, 0, 0xE, 0, 1);
+    }(), 185, 0, 14, 0, 1);
     this->DrawCenteredText(0x219, 0x1A, []() {
       const char source[] = OBFUSCATE_SOURCE_CHARS(19, "스토브 구입 리스트", 0x3F557BE333F95F6DULL);
       thread_local EncryptedName<sizeof(source), 0x3F557BE333F95F6DULL> title(source);
       return title.Text();
-    }(), 0xB9, 0, 0xE, 0xFFFFFF, 1);
+    }(), 185, 0, 14, 0xFFFFFF, 1);
   } else {
     this->DrawCenteredText(538, 27, LookupMessage(MSI_CASHSHOP_BUY_LIST), 185, 0, 14, 0, 1);
     this->DrawCenteredText(537, 26, LookupMessage(MSI_CASHSHOP_BUY_LIST), 185, 0, 14, 0xFFFFFF, 1);
@@ -544,7 +544,7 @@ void UICashShopWnd_Item::Paint() {
       std::string name = this->FitDisplayText(168, this->m_item.displayName.c_str(), 0, 12, 1);
       this->DrawCenteredText(0, 6, name.c_str(), this->geometry.width, 0, 12, 0xA44F3B, 1);
       this->DrawBitmap(
-        5, 0x34,
+        5, 52,
         static_cast<CBitmapRes*>(
           ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourcePath()).c_str()))
         ),
@@ -587,7 +587,7 @@ void UICashShopWnd_Item::Paint() {
       std::string name = this->FitDisplayText(168, this->m_item.displayName.c_str(), 0, 12, 1);
       this->DrawCenteredText(0, 6, name.c_str(), this->geometry.width, 0, 12, 0xA44F3B, 1);
       this->DrawBitmap(
-        5, 0x17,
+        5, 23,
         static_cast<CBitmapRes*>(
           ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\collection\\%s.bmp", this->m_item.ResourcePath()).c_str()))
         ),
@@ -635,7 +635,7 @@ void UICashShopWnd_Banner::OnLBtnUp(int, int) {
 // OFFSET: 0x007D1160
 // FUNCTION: fn_09548
 void UICashShopWnd_CartItem::OnMouseHover(int x, int y) {
-  if (static_cast<unsigned int>(x - 0x30) <= 0x70 && static_cast<unsigned int>(y - 0xC) <= 0xB) {
+  if (static_cast<unsigned int>(x - 48) <= 112 && static_cast<unsigned int>(y - 12) <= 11) {
     int screenX = 0;
     int screenY = -10;
     this->ToScreen(screenX, screenY);
@@ -699,7 +699,7 @@ void UICashShopWnd_Banner::OnProcess() {
 // OFFSET: 0x007D1540
 // FUNCTION: fn_09553
 void UICashShopWnd_CartItem::OnRBtnUp(int x, int) {
-  if (static_cast<unsigned int>(x - 4) <= 0x25) {
+  if (static_cast<unsigned int>(x - 4) <= 37) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window != nullptr) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->m_item), 0, 0, 0);
@@ -710,7 +710,7 @@ void UICashShopWnd_CartItem::OnRBtnUp(int x, int) {
 // OFFSET: 0x007D1590
 // FUNCTION: fn_09554
 void UICashShopWnd_Item::OnRBtnUp(int x, int y) {
-  if (static_cast<unsigned int>(x - 5) <= 0x4B && static_cast<unsigned int>(y - 0x17) <= 0x64) {
+  if (static_cast<unsigned int>(x - 5) <= 75 && static_cast<unsigned int>(y - 23) <= 100) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window != nullptr) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->m_item), 0, 0, 0);
@@ -1029,7 +1029,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       }
 
       const int available = this->m_cashPoints + points;
-      std::array<char, 0x800> text;
+      std::array<char, 2048> text;
       if (points > 0) {
         const char* format = LookupMessage(MSI_BUY_RECONFIRM2_2019);
         FormatMessageBuffer(text.data(), format, price - points, points);

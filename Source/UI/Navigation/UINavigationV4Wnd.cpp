@@ -605,7 +605,7 @@ void UINavigationV4Wnd::Paint() {
     this->DrawTextAt(3, 3, LookupMessage(MSI_NAVIGATION_NAVI), 0, 0, 12, 0, 0, 0);
     if (g_navigationManager.destinationText.size() != 0) {
       this->DrawBitmap(
-        2, 0x12, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\ico_destination.bmp"))), true
+        2, 18, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\ico_destination.bmp"))), true
       );
       this->DrawTextAt(5, 21, g_navigationManager.selectedNodeText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
       this->DrawTextAt(5, 40, g_navigationManager.subDestinationText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
@@ -617,7 +617,7 @@ void UINavigationV4Wnd::Paint() {
   this->DrawButtonBar(0, 0, 1);
   this->FillRegion(0, 43, 272, 1, 0xcccccc);
   this->DrawBitmap(
-    0, this->geometry.height - 0x18,
+    0, this->geometry.height - 24,
     static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\bg_down.bmp"))), false
   );
 
@@ -626,7 +626,7 @@ void UINavigationV4Wnd::Paint() {
     this->DrawMapTexture(3, 46, 266);
     this->DrawTextAt(10, 48, g_navigationManager.destinationTitle.c_str(), 0, 0, 12, 0xffffff, 1, 0);
     this->DrawTextAt(10, 68, g_navigationManager.destinationText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
-    this->DrawTextAt(10, this->geometry.height - 0x2a, g_navigationManager.routeText.c_str(), 0, 0, 12, 0xffffff, 1, 0
+    this->DrawTextAt(10, this->geometry.height - 42, g_navigationManager.routeText.c_str(), 0, 0, 12, 0xffffff, 1, 0
     );
 
     if (g_navigationManager.cells.begin() != g_navigationManager.cells.end()) {
@@ -649,7 +649,7 @@ void UINavigationV4Wnd::Paint() {
       NaviCell view;
       g_navigationManager.MapCellToView(&view, g_session.m_navigationPlayerMap, column, row, 266.0f);
       this->DrawBitmap(
-        view.x - 6, view.y + 0x1d,
+        view.x - 6, view.y + 29,
         static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\ico_location.bmp"))), true
       );
     }
@@ -669,7 +669,7 @@ void UINavigationV4Wnd::Paint() {
       CTexture* background = g_texMgr.Load("유저인터페이스\\navigation_interface3\\back.bmp", 0, false, true, false);
       if (background) {
         this->geometry.surface->DrawScaledSurface(
-          0xc, 0x110, this->geometry.width - 0x18, 0x1e, background, background->Width(), background->Height(), 1.0f, 1.0f, 0x66ffffff, false, 0, 0,
+          12, 272, this->geometry.width - 24, 30, background, background->Width(), background->Height(), 1.0f, 1.0f, 0x66ffffff, false, 0, 0,
           0, 0
         );
       }
@@ -677,14 +677,14 @@ void UINavigationV4Wnd::Paint() {
       CTexture* mouse = g_texMgr.Load("유저인터페이스\\navigation_interface3\\icon_mouse.bmp", 0, false, true, false);
       if (mouse) {
         this->geometry.surface->DrawScaledSurface(
-          0x12, 0x115, mouse->Width(), mouse->Height(), mouse, mouse->Width(), mouse->Height(), 1.0f, 1.0f, 0xffffffff, false, 0, 0, 0, 0
+          18, 277, mouse->Width(), mouse->Height(), mouse, mouse->Width(), mouse->Height(), 1.0f, 1.0f, 0xffffffff, false, 0, 0, 0, 0
         );
       }
 
       std::string message = LookupMessage(MSI_NAVIGATION_V4_HELP);
       std::vector<std::string> lines;
       WrapPlainText(message.c_str(), lines, 38);
-      int y = (0x29 - static_cast<int>(lines.size())) * 7;
+      int y = (41 - static_cast<int>(lines.size())) * 7;
       for (unsigned int index = 0; index < lines.size(); ++index) {
         this->DrawOutlinedText(42, y, lines[index].c_str(), 0, 0xffffff, 0, 0, 11, 1, 0);
         y += 14;
@@ -692,19 +692,19 @@ void UINavigationV4Wnd::Paint() {
     }
 
     const int x = g_mouse.x - this->geometry.x;
-    if (x > 3 && x < 0x10d) {
+    if (x > 3 && x < 269) {
       this->FillRegion(x, 46, 2, 266, 0xffaa2200);
     }
 
     const int y = g_mouse.y - this->geometry.y;
-    if (y > 0x2e && y < 0x138) {
+    if (y > 46 && y < 312) {
       this->FillRegion(3, y, 266, 2, 0xffaa2200);
     }
   } else {
     this->FillRegion(138, 44, 1, 270, 0xcccccc);
     this->FillRegion(139, 242, 132, 1, 0xcccccc);
     this->DrawBitmap(
-      5, 0x2e, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\bg_dot.bmp"))), false
+      5, 46, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\bg_dot.bmp"))), false
     );
 
     int mapX = 155;
@@ -715,7 +715,7 @@ void UINavigationV4Wnd::Paint() {
       mapX = 227;
       mapSize = 40;
       this->DrawTargetSprite(
-        0x93, 0x2d, 0x74, 0x74, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Anibackground.bmp")))
+        147, 45, 116, 116, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Anibackground.bmp")))
       );
       mapY = 120;
     } else if (target.type == NAVIGATION_TARGET_MOB) {
@@ -850,7 +850,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         for (std::vector<std::string>::iterator name = this->routeFiles.begin(); name != this->routeFiles.end(); ++name) {
           history->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(name->c_str()), 0, 0, 0);
         }
-        const int height = (std::min)(0xA0, count * 0x10);
+        const int height = (std::min)(160, count * 16);
         history->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
         history->Resize(160, height);
         history->SendMsg(nullptr, UM_SET_CALLER_WID, WID_NAVIGATIONV4WND, 0, 0, 0);
@@ -1584,7 +1584,7 @@ void UIPrivateAirplaneWnd::OnCreate(int, int) {
 
     char name[260];
     std::memset(name, 0, sizeof(name));
-    int capacity = 0x104;
+    int capacity = 260;
     item.GetIdDisplayName(name, capacity, 0);
     if (std::strlen(name) == 0) {
       continue;

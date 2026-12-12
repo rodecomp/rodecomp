@@ -451,7 +451,7 @@ CNavi_Object* CNavigationManager::ReadTargetObject(const char* record) {
   const int cellX = header->cellX;
   const int cellY = header->cellY;
 
-  std::size_t offset = 0x12;
+  std::size_t offset = 18;
   std::int16_t length = header->nameLength;
   std::string name(record + offset, record + offset + length);
   offset += length;
@@ -522,7 +522,7 @@ __declspec(noinline) std::vector<char> CNavigationManager::WriteObject(CNavi_Obj
     std::string title = object->GetTitle();
     std::string map = object->GetInfo()->GetName();
 
-    buffer.resize(map.size() + 0x16 + title.size() + name.size(), '\0');
+    buffer.resize(map.size() + 22 + title.size() + name.size(), '\0');
 
     reinterpret_cast<NaviObjectRecord*>(buffer.data())->type = type;
     reinterpret_cast<NaviObjectRecord*>(buffer.data())->index = index;
@@ -531,7 +531,7 @@ __declspec(noinline) std::vector<char> CNavigationManager::WriteObject(CNavi_Obj
     std::int16_t length = static_cast<std::int16_t>(name.size());
     reinterpret_cast<NaviObjectRecord*>(buffer.data())->nameLength = length;
     std::memcpy(buffer.data() + 0x12, name.c_str(), length);
-    std::size_t offset = length + 0x12;
+    std::size_t offset = length + 18;
     length = static_cast<std::int16_t>(title.size());
     reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
     offset += 2;
@@ -760,7 +760,7 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
   const int cellX = header->cellX;
   const int cellY = header->cellY;
 
-  std::size_t offset = 0x12;
+  std::size_t offset = 18;
   std::int16_t length = header->nameLength;
   std::string name(record + offset, record + offset + length);
   offset += length;

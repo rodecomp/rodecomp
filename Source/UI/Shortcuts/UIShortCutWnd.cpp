@@ -1258,7 +1258,7 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       std::string local(this->m_edit->Text());
       const int previousWidth = this->m_inputWidth;
       if (local.size() > 0) {
-        if (this->TextWidth(local.c_str(), 0, 0, 12, 0, 0) + 10 < this->geometry.width - 0x32) {
+        if (this->TextWidth(local.c_str(), 0, 0, 12, 0, 0) + 10 < this->geometry.width - 50) {
           this->m_name = local;
           g_session.m_subChatWnds[this->m_index].name = this->m_name;
           const int renamed = this->TextWidth(local.c_str(), 0, 0, 12, 0, 0);
@@ -1268,7 +1268,7 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
           }
         }
       }
-      if (this->TextWidth(local.c_str(), 0, 0, 12, 0, 0) + 10 >= this->geometry.width - 0x32) {
+      if (this->TextWidth(local.c_str(), 0, 0, 12, 0, 0) + 10 >= this->geometry.width - 50) {
         g_windowMgr.Confirm(LookupMessage(MSI_FAILED_CHANGE_TABNAME), 0, true, false, 0, "메시지", 280, 120, 0);
       }
       this->m_edit->Move(-100, -100);
@@ -1279,7 +1279,7 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       RECT rectangle;
       rectangle.left = 0;
       rectangle.top = 0;
-      rectangle.right = (previousWidth < this->m_inputWidth ? this->m_inputWidth : previousWidth) + 0x32;
+      rectangle.right = (previousWidth < this->m_inputWidth ? this->m_inputWidth : previousWidth) + 50;
       rectangle.bottom = this->m_inputHeight + 10;
       this->FillSurface(0xFFFF00FF, &rectangle);
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_BATTLEMSGOPTIONWND)) {
@@ -1343,8 +1343,8 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       if (height < 74) {
         height = 74;
       }
-      width = (width - 280) / 32 * 32 + 0x118;
-      height = (height - 0x4A) / 32 * 32 + 0x4A;
+      width = (width - 280) / 32 * 32 + 280;
+      height = (height - 74) / 32 * 32 + 74;
       if (width != this->geometry.width || height != this->geometry.height) {
         this->Resize(width, height);
         this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);

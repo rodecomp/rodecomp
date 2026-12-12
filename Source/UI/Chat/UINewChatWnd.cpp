@@ -155,7 +155,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
 
     int count = static_cast<int>(g_session.m_noSubChatWnds.size());
     if (this->TextWidth(found->second.name.c_str(), 0, 0, 12, 0, 0) * (count + 1)
-        > this->geometry.width - 0x5A) {
+        > this->geometry.width - 90) {
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_TABSIZE)), 0xFF, 0, 0, 0);
       g_windowMgr.Promote(sender);

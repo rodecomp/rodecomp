@@ -101,7 +101,7 @@ void UISerachStoreInfoWnd::OnCreate(int width, int height) {
   this->m_edits[1] = new UIEditCtrl();
   this->m_edits[1]->SetSize(76, 16);
   this->m_edits[1]->Move(100, 36);
-  this->m_edits[1]->maximum = 0x32;
+  this->m_edits[1]->maximum = 50;
   this->m_edits[1]->Background(0xE8, 0xE8, 0xE8);
   this->m_edits[1]->Border(0xC0, 0xC0, 0xC0);
   this->m_edits[1]->flat = 0;
@@ -110,7 +110,7 @@ void UISerachStoreInfoWnd::OnCreate(int width, int height) {
   this->m_edits[0] = new UIEditCtrl();
   this->m_edits[0]->SetSize(76, 16);
   this->m_edits[0]->Move(187, 36);
-  this->m_edits[0]->maximum = 0x32;
+  this->m_edits[0]->maximum = 50;
   this->m_edits[0]->Background(0xE8, 0xE8, 0xE8);
   this->m_edits[0]->Border(0xC0, 0xC0, 0xC0);
   this->m_edits[0]->flat = 0;
@@ -127,7 +127,7 @@ void UISerachStoreInfoWnd::OnCreate(int width, int height) {
   this->m_edits[2] = new UIEditCtrl();
   this->m_edits[2]->SetSize(76, 16);
   this->m_edits[2]->Move(275, 36);
-  this->m_edits[2]->maximum = 0x32;
+  this->m_edits[2]->maximum = 50;
   this->m_edits[2]->Background(0xE8, 0xE8, 0xE8);
   this->m_edits[2]->Border(0xC0, 0xC0, 0xC0);
   this->m_edits[2]->flat = 0;
@@ -139,7 +139,7 @@ void UISerachStoreInfoWnd::OnCreate(int width, int height) {
   this->m_edits[3] = new UIEditCtrl();
   this->m_edits[3]->SetSize(76, 16);
   this->m_edits[3]->Move(364, 36);
-  this->m_edits[3]->maximum = 0x32;
+  this->m_edits[3]->maximum = 50;
   this->m_edits[3]->Background(0xE8, 0xE8, 0xE8);
   this->m_edits[3]->Border(0xC0, 0xC0, 0xC0);
   this->m_edits[3]->flat = 0;

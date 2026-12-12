@@ -526,15 +526,15 @@ void UISeekPartyListWnd::OnWheel(int delta) {
 // OFFSET: 0x0091BB10
 // FUNCTION: fn_12607
 int UISeekPartyListWnd::HitTestRow(int x, int y) {
-  if (x > this->geometry.width - 0x14 || x < 0x14) {
+  if (x > this->geometry.width - 20 || x < 20) {
     return -1;
   }
 
-  if (y < 0x78 || y > this->geometry.height - 0x1e) {
+  if (y < 120 || y > this->geometry.height - 30) {
     return -1;
   }
 
-  const int row = (y - 120) / 0x28;
+  const int row = (y - 120) / 40;
   int found = 0;
   int index = 0;
   for (auto it = g_session.m_partyBooking.m_entries.begin(); it != g_session.m_partyBooking.m_entries.end(); ++it, ++index) {

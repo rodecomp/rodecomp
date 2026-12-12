@@ -42,8 +42,8 @@ void CFlyingShipRouteInfo::Draw(UIRoMapWnd* wnd) {
   const RoMapMarker& from = this->entries[this->segmentIndex];
   const RoMapMarker& to = this->entries[this->segmentIndex + 1];
   wnd->DrawDashedArrow(
-    from.center, to.center, 0x10, 0x10,
-    g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_Airf.bmp", 0, true, true, false), 0x14,
+    from.center, to.center, 16, 16,
+    g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_Airf.bmp", 0, true, true, false), 20,
     g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_airplen32.bmp", 0, true, true, false), this->segmentProgress, 0xFFFFFFFF, 6
   );
 

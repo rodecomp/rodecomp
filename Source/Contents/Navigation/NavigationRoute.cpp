@@ -944,7 +944,7 @@ std::vector<unsigned char> CNavigationManager::WriteStates() {
     if (info == nullptr) {
       continue;
     }
-    const int size = it->name.size() + 0x24 + offset;
+    const int size = it->name.size() + 36 + offset;
     buffer.resize(size, 0);
     reinterpret_cast<NaviTargetRecord*>(buffer.data() + offset)->type = it->type;
     offset += 4;

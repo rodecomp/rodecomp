@@ -403,7 +403,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->m_nameEdit = new UIEditCtrl2();
   this->m_nameEdit->SetSize(130, 20);
   this->m_nameEdit->Move(435, 268);
-  this->m_nameEdit->maximum = 0x17;
+  this->m_nameEdit->maximum = 23;
   this->AddChild(this->m_nameEdit);
 
   UIDescriptRace* human = new UIDescriptRace(CREATION_RACE_HUMAN);
@@ -738,7 +738,7 @@ int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
           if (index >= 6) {
             return 0;
           }
-        } else if (index >= 0x17) {
+        } else if (index >= 23) {
           return 0;
         }
         this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
