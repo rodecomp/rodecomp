@@ -125,13 +125,13 @@ void CCrimsonArrowEffect::OnProcess() {
   }
 
   CEZ2STRParticle* emitter = this->emitter;
-  const vector3d base = {this->position[0], this->position[1], this->position[2]};
-  const float y = emitter->offset.y + base.y;
-  const float z = emitter->offset.z + base.z;
-  const float x = emitter->offset.x + base.x;
-  emitter->position.y = y;
-  emitter->position.z = z;
-  emitter->position.x = x;
+  vector3d base;
+  base = this->positionVector;
+  vector3d offset;
+  offset = emitter->offset;
+  emitter->position.x = offset.x + base.x;
+  emitter->position.y = offset.y + base.y;
+  emitter->position.z = offset.z + base.z;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
