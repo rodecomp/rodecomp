@@ -4932,7 +4932,8 @@ int SetEquipTempValue(lua_State* state) {
   }
 
   std::unordered_map<int, EquipmentValueC>& displayValues = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDisplayValues();
-  displayValues[args[0]] = EquipmentValueC{static_cast<int>(args[1])};
+  const std::pair<int, EquipmentValueC> entry{args[0], EquipmentValueC{static_cast<int>(args[1])}};
+  displayValues[entry.first] = entry.second;
   return 0;
 }
 
