@@ -45,15 +45,6 @@ struct RouletteQuad {
   __forceinline RouletteQuad() {}
 };
 
-struct RouletteQuads {
-  /* 0000 */ RouletteQuad current;
-  /* 00C0 */ RouletteQuad start;
-  /* 0180 */ RouletteQuad target;
-
-  // INLINED
-  __forceinline RouletteQuads() {}
-};
-
 class RouletteMgr {
 public:
   static bool Create();
@@ -66,7 +57,9 @@ public:
   /* 0010 */ unsigned char m_spinning;
   /* 0014 */ int m_stage;
   /* 0018 */ int resetState;
-  /* 001C */ RouletteQuads m_quads;
+  /* 001C */ RouletteQuad m_currentQuad;
+  /* 00DC */ RouletteQuad m_startQuad;
+  /* 019C */ RouletteQuad m_targetQuad;
   /* 025C */ unsigned long m_lastTick;
   /* 0260 */ unsigned long m_interval;
   /* 0264 */ int m_index;
@@ -104,8 +97,8 @@ extern RouletteMgr* g_rouletteMgr;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RouletteSlot) == 12);
-static_assert(sizeof(RouletteQuads) == 0x240);
-static_assert(offsetof(RouletteMgr, m_quads) == 0x1C);
+static_assert(sizeof(RouletteQuad) == 0xC0);
+static_assert(offsetof(RouletteMgr, m_currentQuad) == 0x1C);
 static_assert(offsetof(RouletteMgr, m_lastTick) == 0x25C);
 static_assert(offsetof(RouletteMgr, m_resultShown) == 0x278);
 static_assert(offsetof(RouletteMgr, m_items) == 0x27C);

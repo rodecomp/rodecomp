@@ -19,11 +19,11 @@ RouletteMgr* g_rouletteMgr = nullptr;
 // FUNCTION: fn_10070
 RouletteMgr::RouletteMgr() {
   this->m_valid = 0;
-  RouletteVertex* current = this->m_quads.current.vertices;
+  RouletteVertex* current = this->m_currentQuad.vertices;
   std::memset(current, 0, sizeof(RouletteVertex) * 6);
-  RouletteVertex* start = this->m_quads.start.vertices;
+  RouletteVertex* start = this->m_startQuad.vertices;
   std::memset(start, 0, sizeof(RouletteVertex) * 6);
-  RouletteVertex* target = this->m_quads.target.vertices;
+  RouletteVertex* target = this->m_targetQuad.vertices;
   std::memset(target, 0, sizeof(RouletteVertex) * 6);
   this->m_serial = 0;
   this->m_frame = 0;
@@ -62,7 +62,7 @@ void RouletteMgr::AddItem(RouletteSlot slot) {
 // OFFSET: 0x0080ABA0
 // FUNCTION: fn_10073
 void RouletteMgr::Reset() {
-  std::memset(&this->m_quads, 0, sizeof(this->m_quads));
+  std::memset(&this->m_currentQuad, 0, sizeof(RouletteQuad) * 3);
   this->m_frame = 0;
   this->m_cycle = 0;
   this->m_stage = 0;
@@ -105,7 +105,7 @@ void RouletteMgr::Destroy() {
 void RouletteMgr::Draw() {
   RenderCommand* command = g_renderer->AcquireCommand();
   command->texture = g_texMgr.Default();
-  command->vertices = this->m_quads.current.vertices;
+  command->vertices = this->m_currentQuad.vertices;
   command->vertexCount = 6;
   g_renderer->Submit(command, 0x201);
 
@@ -134,12 +134,12 @@ void RouletteMgr::SetAdditionItem(int itemId) {
 void RouletteMgr::StartSpin(int x, int y, int originX, int originY) {
   this->SetQuad(x, y, originX, originY);
   for (int i = 0; i < 6; ++i) {
-    this->m_quads.start.vertices[i] = this->m_quads.current.vertices[i];
+    this->m_startQuad.vertices[i] = this->m_currentQuad.vertices[i];
   }
 
   for (int i = 0; i < 6; ++i) {
-    this->m_quads.target.vertices[i] = this->m_quads.current.vertices[i];
-    this->m_quads.target.vertices[i].x = this->m_quads.current.vertices[i].x - (8 - this->m_stage) * 36.0f;
+    this->m_targetQuad.vertices[i] = this->m_currentQuad.vertices[i];
+    this->m_targetQuad.vertices[i].x = this->m_currentQuad.vertices[i].x - (8 - this->m_stage) * 36.0f;
   }
 
   this->m_lastTick = timeGetTime();
@@ -163,7 +163,7 @@ void RouletteMgr::SetQuad(int x, int y, int originX, int originY) {
     originY += 3;
   }
 
-  RenderVertex* vertices = this->m_quads.current.vertices;
+  RenderVertex* vertices = this->m_currentQuad.vertices;
   const float offsetX = static_cast<float>(originX);
   vertices[0].x = x - 18.0f + offsetX;
   vertices[0].y = y + 18.0f + originY + 17.0f;
@@ -202,8 +202,8 @@ void RouletteMgr::SetResult(unsigned short index, unsigned char shown, unsigned 
 // INLINED
 static __forceinline void AdvanceRouletteFrame(RouletteMgr& roulette) {
   for (int index = 0; index < 6; ++index) {
-    if (roulette.m_quads.current.vertices[index].x > roulette.m_quads.target.vertices[index].x) {
-      roulette.m_quads.current.vertices[index].x -= 36.0f;
+    if (roulette.m_currentQuad.vertices[index].x > roulette.m_targetQuad.vertices[index].x) {
+      roulette.m_currentQuad.vertices[index].x -= 36.0f;
     }
   }
 
@@ -251,7 +251,7 @@ void RouletteMgr::Update() {
 
   if (8 - this->m_stage <= this->m_frame) {
     for (int i = 0; i < 6; ++i) {
-      this->m_quads.current.vertices[i] = this->m_quads.start.vertices[i];
+      this->m_currentQuad.vertices[i] = this->m_startQuad.vertices[i];
     }
     const float interval = static_cast<float>(this->m_interval);
     this->m_interval = static_cast<unsigned long>(interval * 0.34f + interval);
