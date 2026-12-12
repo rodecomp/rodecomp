@@ -162,17 +162,15 @@ __forceinline void CMappillarEffect::UpdateParticleTransform(CParticle* particle
       particle->speedParameter = speed < 0.0f ? 0.0f : speed;
     }
 
-    float height;
     if (frame < 200) {
-      height = 0.0f;
+      particle->animationParameter = 0.0f;
     } else if (frame <= 290) {
-      height = g_sinTable[frame - 200] * particle->speedParameter;
+      particle->animationParameter = g_sinTable[frame - 200] * particle->speedParameter;
     } else {
-      height = particle->speedParameter;
+      particle->animationParameter = particle->speedParameter;
     }
 
-    particle->animationParameter = height;
-    if (height < 0.0f) {
+    if (particle->animationParameter < 0.0f) {
       particle->animationParameter = 0.0f;
     }
 
