@@ -1331,7 +1331,7 @@ int LuaScript::TableInteger(std::string table, int keyType, const void* key) {
 // FUNCTION: fn_48594
 std::string LuaScript::TableString(std::string table, int keyType, const void* key) {
   if (!this->m_state) {
-    return std::string();
+    return "";
   }
 
   const char* value = nullptr;
