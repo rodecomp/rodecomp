@@ -942,21 +942,25 @@ bool CExpandedBarterMarketItemMgr::HasRequiredItems()
     std::multimap<int, ITEM_INFO>::iterator it = this->itemInfos.begin();
     bool found = false;
     while (it != this->itemInfos.end()) {
-      if (std::atoi(it->second.itemId.c_str()) == chunk->field_0 && (chunk->field_4 <= 0 || it->second.refiningLevel >= chunk->field_4)) {
-        const int available = it->second.quantity;
-        if (available > required) {
-          it->second.quantity = available - required;
-          found = true;
-          break;
+      if (std::atoi(it->second.itemId.c_str()) == chunk->field_0) {
+        if (chunk->field_4 <= 0 || it->second.refiningLevel >= chunk->field_4) {
+          const int available = it->second.quantity;
+          if (available > required) {
+            it->second.quantity = available - required;
+            found = true;
+            break;
+          }
+          if (available == required) {
+            const std::multimap<int, ITEM_INFO>::const_iterator used = it;
+            this->itemInfos.erase(used);
+            found = true;
+            break;
+          }
+          required -= available;
+          it = this->itemInfos.erase(it);
+        } else {
+          ++it;
         }
-        if (available == required) {
-          const std::multimap<int, ITEM_INFO>::const_iterator used = it;
-          this->itemInfos.erase(used);
-          found = true;
-          break;
-        }
-        required -= available;
-        it = this->itemInfos.erase(it);
       } else {
         ++it;
       }
