@@ -155,7 +155,9 @@ bool CActRes::Load(const char* name) {
               const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
 
               if (image) {
-                this->ReCalcClipXY(&cell, image->width, image->height, image->doubleWidth, image->doubleHeight);
+                const int width = image->width;
+                const int height = image->height;
+                this->ReCalcClipXY(&cell, width, height, image->doubleWidth, image->doubleHeight);
               }
             }
           }
