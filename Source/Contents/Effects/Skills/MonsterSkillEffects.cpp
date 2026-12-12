@@ -4857,8 +4857,9 @@ struct CylinderSlice {
 __declspec(noinline) CylinderEdge CylinderSlice::ComputePoints(double angle) {
   const float baseZ = static_cast<float>(ClientSin(static_cast<float>(angle)) * this->radius);
   const float baseX = static_cast<float>(ClientCos(static_cast<float>(angle)) * this->radius);
-  CylinderEdge edge;
-  edge.bottom = vector3d{baseX, 0.0f, baseZ};
+  vector3d bottom;
+  vector3d top;
+  bottom = vector3d{baseX, 0.0f, baseZ};
   const double azimuthSine = ClientSin(static_cast<float>(angle));
   const double heightForZ = this->height;
   const double projectedHeight = heightForZ * ClientCos(static_cast<float>(this->pitch));
@@ -4867,8 +4868,8 @@ __declspec(noinline) CylinderEdge CylinderSlice::ComputePoints(double angle) {
   const float offsetX =
       static_cast<float>(ClientCos(static_cast<float>(this->pitch)) * this->height * ClientCos(static_cast<float>(angle)));
   const float offsetZ = static_cast<float>(azimuthSine * projectedHeight);
-  edge.top = vector3d{offsetX + edge.bottom.x, offsetY + edge.bottom.y, offsetZ + edge.bottom.z};
-  return CylinderEdge{edge.bottom, edge.top};
+  top = vector3d{offsetX + bottom.x, offsetY + bottom.y, offsetZ + bottom.z};
+  return CylinderEdge{bottom, top};
 }
 
 // OFFSET: 0x0070FE30
