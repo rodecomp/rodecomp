@@ -1720,8 +1720,9 @@ void UIShowInfoWnd::DrawPayments() {
       this->DrawBitmap(this->m_checks[row]->geometry.x, this->m_checks[row]->geometry.y, off, false);
     }
 
-    int itemId = 0;
+    std::uint32_t color = 0xBFBFBF;
     int zeny = 0;
+    int itemId = 0;
     int costumeItemId = 0;
     this->GetPayment(*it, &zeny, &itemId, &costumeItemId);
 
@@ -1735,7 +1736,6 @@ void UIShowInfoWnd::DrawPayments() {
       payable = this->CheckPayment(row, zeny, itemId, none);
     }
 
-    std::uint32_t color = 0xBFBFBF;
     if (payable == true) {
       color = 0x5A5A84;
       if (this->m_checks[row]->geometry.state != CHECKBOX_UNCHECKED) {
