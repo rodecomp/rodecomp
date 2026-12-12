@@ -346,14 +346,6 @@ void CEffectPrim::Tei_TowardScreen(vector3d& vec1, vector3d& vec2, vector3d& vec
   RotatePairY(vec4, rot0);
 }
 
-// OFFSET: 0x00BE7570
-// FUNCTION: fn_19933
-RagEffectFaceVertex TransformVert(const matrix& view, const vector3d& position) {
-  RagEffectFaceVertex vertex;
-  g_renderer->Project(&position.x, view.values, reinterpret_cast<RenderVertex&>(vertex));
-  return vertex;
-}
-
 // OFFSET: 0x00BE8680
 // FUNCTION: fn_19943
 bool CEffectPrim::PrimTextureSpin() {
