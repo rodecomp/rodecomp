@@ -15166,12 +15166,9 @@ void CRagEffect::SendMsg(
       if (sender == nullptr) {
         break;
       }
-      auto it = this->primList.begin();
-      const auto end = this->primList.end();
-      while (it != end) {
-        const auto child = it++;
-        if (static_cast<CGameObject*>(*child) == sender) {
-          this->primList.erase(child);
+      for (auto it = this->primList.begin(), end = this->primList.end(); it != end; ++it) {
+        if (static_cast<CGameObject*>(*it) == sender) {
+          this->primList.erase(it);
           return;
         }
       }
