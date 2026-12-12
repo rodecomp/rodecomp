@@ -37,9 +37,8 @@ struct PACKET_CZ_PARTY_BOOKING_REQ_REGISTER {
 void UISeekPartyMBWnd::LoadSubTypeOptions(int type) {
   this->m_subTypeCombo->Clear();
 
-  const auto& subTypes = this->m_subTypes;
-  auto found = subTypes.find(type);
-  if (found == subTypes.end()) {
+  auto found = this->m_subTypes.find(type);
+  if (found == this->m_subTypes.end()) {
     return;
   }
   const std::vector<SeekPartyMapEntry> entries = found->second;
@@ -152,16 +151,7 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     break;
   case UM_COMBOBOX_SELECTED:
     if (sender == this->m_typeCombo) {
-      const int key = a + 2;
-      this->m_subTypeCombo->Clear();
-      auto found = this->m_subTypes.find(key);
-      if (found != this->m_subTypes.end()) {
-        const std::vector<SeekPartyMapEntry> entries = found->second;
-        for (auto it = entries.begin(), end = entries.end(); it != end; ++it) {
-          SeekPartyMapEntry entry = *it;
-          this->m_subTypeCombo->AddOption(entry.name.c_str(), entry.color);
-        }
-      }
+      this->LoadSubTypeOptions(a + 2);
 
       this->m_type = static_cast<short>(a);
       this->m_subTypeCombo->Select(0);
