@@ -93,39 +93,40 @@ __forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle
   const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
   const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
   const float cosAngle = g_cosTable[angle];
-  const float rise = width * g_sinTable[particle->phaseParameter];
-  const float flat = width * g_cosTable[particle->phaseParameter];
-  float outerX = flat * cosAngle;
   const float sinAngle = g_sinTable[angle];
-  float outerZ = flat * sinAngle;
+  const float flat = width * g_cosTable[particle->phaseParameter];
+  const float rise = width * g_sinTable[particle->phaseParameter];
+  const float offsetX = flat * cosAngle;
+  const float offsetZ = flat * sinAngle;
 
   EffectPoint points[2];
-  float innerX = particle->scale * cosAngle;
-  float innerY = 0.0f;
-  float innerZ = particle->scale * sinAngle;
+  EffectPoint& inner = points[0];
+  EffectPoint& outer = points[1];
+  inner.x = particle->scale * cosAngle;
+  inner.z = particle->scale * sinAngle;
 
   if (1.0f == particle->animationParameter) {
-    innerX *= 1.5f;
-    innerZ *= 1.5f;
+    inner.x *= 1.5f;
+    inner.z *= 1.5f;
   }
 
-  outerX += innerX;
-  float outerY = innerY - rise;
-  outerZ += innerZ;
+  outer.x = offsetX + inner.x;
+  outer.y = inner.y - rise;
+  outer.z = offsetZ + inner.z;
 
-  innerX += particle->offsetX;
-  innerY += particle->offsetY;
-  innerZ += particle->offsetZ;
-  outerX += particle->offsetX;
-  outerY += particle->offsetY;
-  outerZ += particle->offsetZ;
+  inner.x += particle->offsetX;
+  inner.y += particle->offsetY;
+  inner.z += particle->offsetZ;
+  outer.x += particle->offsetX;
+  outer.y += particle->offsetY;
+  outer.z += particle->offsetZ;
 
-  particle->vertices[1].x = outerX;
-  particle->vertices[1].y = outerY;
-  particle->vertices[1].z = outerZ;
-  particle->vertices[3].x = innerX;
-  particle->vertices[3].z = innerZ;
-  particle->vertices[3].y = innerY;
+  particle->vertices[3].x = inner.x;
+  particle->vertices[3].y = inner.y;
+  particle->vertices[3].z = inner.z;
+  particle->vertices[1].x = outer.x;
+  particle->vertices[1].y = outer.y;
+  particle->vertices[1].z = outer.z;
 
   if (segment != 0) {
     particle->vertices[0].x = this->previousPoints[1].x;
@@ -136,12 +137,12 @@ __forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle
     particle->vertices[2].z = this->previousPoints[0].z;
   }
 
-  this->previousPoints[0].x = innerX;
-  this->previousPoints[0].y = innerY;
-  this->previousPoints[0].z = innerZ;
-  this->previousPoints[1].x = outerX;
-  this->previousPoints[1].y = outerY;
-  this->previousPoints[1].z = outerZ;
+  this->previousPoints[0].x = inner.x;
+  this->previousPoints[0].y = inner.y;
+  this->previousPoints[0].z = inner.z;
+  this->previousPoints[1].x = outer.x;
+  this->previousPoints[1].y = outer.y;
+  this->previousPoints[1].z = outer.z;
 }
 
 // OFFSET: 0x00B71940
