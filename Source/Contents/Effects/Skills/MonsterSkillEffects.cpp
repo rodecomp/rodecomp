@@ -32,6 +32,7 @@
 #include "Utility/Text/FormatString.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "Contents/Effects/Particles/EZ2STREffectEx.h"
 #include "Resource/World/TerrainResource.h"
 #include "Script/LuaScript.h"
@@ -1427,32 +1428,33 @@ void CFootprintStrEffect::SpawnFootprint() {
   const std::string& bottom = this->leftFoot ? this->bottomFiles.first : this->bottomFiles.second;
   if (bottom.size() != 0) {
     CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
-    CEZ2STRParticle* emitter = particle;
     if (particle) {
       float angle;
       if (this->adjustAngle) {
-        angle = ScreenAngle(&this->lastPosition.x, &spawn.x, g_modeMgr.GetGameMode()->camera->frame.view.values) + 90.0f;
+        angle = ScreenAngle(&this->lastPosition.x, &spawn.x, g_modeMgr.GetGameMode()->camera->frame.view.values) + g_cameraYawOffset;
       } else {
         angle = 0.0f;
       }
       particle->Open(bottom);
       particle->m_scale = static_cast<float>(this->bottomScale);
       particle->m_angle = angle;
+      CEZ2STRParticle* emitter = particle;
       this->emitters.push_back(std::move(emitter));
     }
   }
 
   const std::string& top = this->leftFoot ? this->topFiles.first : this->topFiles.second;
   if (top.size() != 0) {
-    spawn.y = point.y + static_cast<float>(-this->topHeight);
+    const double height = -this->topHeight;
+    spawn.y = point.y + static_cast<float>(height);
     spawn.x = point.x + 0.0f;
     spawn.z = point.z + 0.0f;
     CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
-    CEZ2STRParticle* emitter = particle;
     if (particle) {
       particle->Open(top);
       particle->m_scale = static_cast<float>(this->topScale);
       particle->depthOffset = 0.000035f;
+      CEZ2STRParticle* emitter = particle;
       this->topEmitters.push_back(std::move(emitter));
     }
   }
