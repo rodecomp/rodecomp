@@ -1482,7 +1482,8 @@ void UIEditCtrl3::DecodeLinkFields(const std::string& link, std::vector<int>& fi
   if (optionCount) {
     fields[cardCount + 8] = optionCount;
     for (unsigned int i = 0; i < options.size(); ++i) {
-      fields[cardCount + 9 + i] = options[i];
+      const int index = cardCount + 9 + i;
+      fields[index] = options[i];
     }
   }
 
