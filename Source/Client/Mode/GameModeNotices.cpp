@@ -5201,7 +5201,7 @@ struct ShopItemListHeader {
 void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
   const auto* header = reinterpret_cast<const ShopItemListHeader*>(data);
   const auto* entries = reinterpret_cast<const ShopItemListEntry*>(data + sizeof(ShopItemListHeader));
-  const unsigned int count = (header->length - sizeof(ShopItemListHeader)) / sizeof(ShopItemListEntry);
+  const int count = (header->length - sizeof(ShopItemListHeader)) / sizeof(ShopItemListEntry);
   std::vector<ITEM_INFO> items;
   items.reserve(count);
   for (long long i = 0; i < count; ++i) {
