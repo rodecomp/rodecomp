@@ -13159,7 +13159,11 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       }
     }
     this->m_item.expireTime = item->expireTime;
-    this->m_compare = this->m_item.identified == 1 && !this->m_item.IsApprenticeItem() && this->m_item.IsEquipment() == true;
+    if (this->m_item.identified == 1 && !this->m_item.IsApprenticeItem() && this->m_item.IsEquipment() == true) {
+      this->m_compare = true;
+    } else {
+      this->m_compare = false;
+    }
     this->m_optionCount = this->m_item.optionCount;
     if (this->m_compare) {
       if (this->geometry.height != 144) {
@@ -13209,8 +13213,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
         }
       }
       if (this->m_item.durationInHours) {
-        const std::div_t duration = std::div(static_cast<int>(this->m_item.expireTime), 24);
-        StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_PACKAGEITEM_TIME), duration.quot, duration.rem);
+        StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_PACKAGEITEM_TIME), this->m_item.expireTime / 24, this->m_item.expireTime % 24);
       }
       this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), color, 0, 0);
     }
@@ -13219,50 +13222,46 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
         std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), descriptions[index]);
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 26, 0, 0);
       } else {
-        this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(descriptions[index]), g_serviceType == ServiceIndonesia ? 24 : 26, 0, 0);
+        if (g_serviceType == ServiceIndonesia) {
+          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(descriptions[index]), 24, 0, 0);
+        } else {
+          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(descriptions[index]), 26, 0, 0);
+        }
       }
     }
     if (g_session.IsPetEgg(std::atoi(item->itemId.c_str())) == 1) {
       std::string state;
       const std::uint32_t* cards = item->cards;
       switch (cards[2]) {
-      case PET_RELATIONSHIP_VERY_AWKWARD: {
-        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_AWKWARD));
-        state = formatted;
+      case PET_RELATIONSHIP_VERY_AWKWARD:
+        state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_AWKWARD)));
         break;
-      }
-      case PET_RELATIONSHIP_AWKWARD: {
-        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_AWKWARD));
-        state = formatted;
+      case PET_RELATIONSHIP_AWKWARD:
+        state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_AWKWARD)));
         break;
-      }
-      case PET_RELATIONSHIP_NORMAL: {
-        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_NORMAL));
-        state = formatted;
+      case PET_RELATIONSHIP_NORMAL:
+        state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_NORMAL)));
         break;
-      }
-      case PET_RELATIONSHIP_FRIENDLY: {
-        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_FRIENDLY));
-        state = formatted;
+      case PET_RELATIONSHIP_FRIENDLY:
+        state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_FRIENDLY)));
         break;
-      }
-      case PET_RELATIONSHIP_VERY_FRIENDLY: {
-        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_FRIENDLY));
-        state = formatted;
+      case PET_RELATIONSHIP_VERY_FRIENDLY:
+        state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_FRIENDLY)));
         break;
-      }
-      default: {
-        const std::string formatted = FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_PET_RELATION_SHIP_UNKNOWN));
-        state = formatted;
+      default:
+        state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_PET_RELATION_SHIP_UNKNOWN)));
         break;
-      }
       }
       if (g_inlineCharset == 1) {
         std::memset(text, 0, sizeof(text));
         std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), state.c_str());
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 26, 0, 0);
       } else {
-        this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(state.c_str()), g_serviceType == ServiceIndonesia ? 24 : 26, 0, 0);
+        if (g_serviceType == ServiceIndonesia) {
+          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(state.c_str()), 24, 0, 0);
+        } else {
+          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(state.c_str()), 26, 0, 0);
+        }
       }
     }
     this->Invalidate();
@@ -13293,7 +13292,8 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     } else if (moveInfo.itemId != ITEMID_NONE) {
       if (this->geometry.height == 120) {
         this->Resize(this->geometry.width, moveHeight + 120);
-        this->m_moveInfo->m_moveIndex = std::atoi(this->m_item.itemId.c_str());
+        UIItemMoveInfo* moveInfoWnd = this->m_moveInfo;
+        moveInfoWnd->m_moveIndex = std::atoi(this->m_item.itemId.c_str());
         this->m_resizer->Move(this->m_resizer->geometry.x, this->m_resizer->geometry.y + moveHeight);
       } else {
         this->SetHeight(this->geometry.height + (lineCount * 9 - 36) * 2);
@@ -13347,6 +13347,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
   case UM_SETTEXT: {
     const std::vector<const char*>& descriptions = this->m_item.Description();
     std::vector<std::string> lines;
+    char buffer[64];
     std::string text;
     if (this->m_petLevel != -1) {
       text = reinterpret_cast<const char*>(this->m_petName);
@@ -13357,7 +13358,6 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
         text = "이름 변경되지않음";
       }
       lines.push_back(text);
-      char buffer[64];
       _itoa(this->m_petLevel, buffer, 10);
       text = "레벨 : ";
       text += buffer;
