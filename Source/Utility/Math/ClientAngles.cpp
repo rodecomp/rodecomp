@@ -587,20 +587,20 @@ void matrix::MakeInverseScaled(const matrix& source) {
 // OFFSET: 0x00556A70
 // FUNCTION: fn_48538
 void matrix::MakeView(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right) {
-  values[0] = right.x;
-  values[3] = right.y;
-  values[6] = right.z;
-  values[1] = up.x;
-  values[4] = up.y;
-  values[7] = up.z;
-  values[2] = viewDir.x;
-  values[5] = viewDir.y;
-  values[8] = viewDir.z;
-  values[9] = DotProduct(right, from);
-  values[10] = DotProduct(up, from);
-  values[11] = DotProduct(viewDir, from);
+  m[0][0] = right.x;
+  m[1][0] = right.y;
+  m[2][0] = right.z;
+  m[0][1] = up.x;
+  m[1][1] = up.y;
+  m[2][1] = up.z;
+  m[0][2] = viewDir.x;
+  m[1][2] = viewDir.y;
+  m[2][2] = viewDir.z;
+  m[3][0] = DotProduct(right, from);
+  m[3][1] = DotProduct(up, from);
+  m[3][2] = DotProduct(viewDir, from);
 
-  values[9] = -values[9];
-  values[10] = -values[10];
-  values[11] = -values[11];
+  m[3][0] = -m[3][0];
+  m[3][1] = -m[3][1];
+  m[3][2] = -m[3][2];
 }

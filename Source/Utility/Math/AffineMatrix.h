@@ -24,7 +24,10 @@ struct ModelRotationKey;
 struct vector3d;
 
 struct matrix {
-  /* 0000 */ float values[12];
+  union {
+    /* 0000 */ float values[12];
+    /* 0000 */ float m[4][3];
+  };
 
   void Identity();
   int IsIdentity() const;
