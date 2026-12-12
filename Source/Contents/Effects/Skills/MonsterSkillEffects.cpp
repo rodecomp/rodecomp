@@ -4262,16 +4262,10 @@ bool CSevereRainStorm::IsAlive() {
   case EF_SKE_TWINKLING_GALAXY:
   case EF_SKE_TWINKLING_GALAXY_STAR:
   case EF_SKE_STAR_CANNON:
-    if (this->ActorExists() != true && this->emitters.size() == 0) {
-      return false;
-    }
-    break;
+    return !(this->ActorExists() != true && this->emitters.size() == 0);
   case EF_NW_GRENADES_DROPPING:
   case EF_NW_MISSION_BOMBARD:
-    if (this->ActorExists() != true && this->emitters.size() <= 0) {
-      return false;
-    }
-    break;
+    return !(this->ActorExists() != true && this->emitters.size() == 0);
   }
   return true;
 }
