@@ -752,7 +752,7 @@ void CNaviInfo::SearchMap(const std::vector<std::string>& keywords, std::vector<
 // FUNCTION: fn_19566
 CNavi_Link* CNavigationManager::ReadObject(const char* record) {
   const NaviObjectRecord* header = reinterpret_cast<const NaviObjectRecord*>(record);
-  if (static_cast<unsigned int>(header->type - NAVIGATION_OBJECT_LINK_RECORD_MIN) > 100) {
+  if (header->type < NAVIGATION_OBJECT_LINK_RECORD_MIN || header->type > NAVIGATION_OBJECT_LINK_RECORD_MIN + 100) {
     return nullptr;
   }
 
@@ -775,8 +775,8 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
   std::string map(record + offset, record + offset + length);
   offset += length;
 
-  const int linkedCellY = reinterpret_cast<const NaviLinkedMapRecord*>(record + offset)->cellY;
   const int linkedCellX = reinterpret_cast<const NaviLinkedMapRecord*>(record + offset)->cellX;
+  const int linkedCellY = reinterpret_cast<const NaviLinkedMapRecord*>(record + offset)->cellY;
   length = reinterpret_cast<const NaviLinkedMapRecord*>(record + offset)->nameLength;
   offset += 10;
   std::string linkedMap(record + offset, record + offset + length);
