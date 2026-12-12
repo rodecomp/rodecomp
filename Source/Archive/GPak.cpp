@@ -489,7 +489,8 @@ namespace {
   template <class T, bool BigEndian> class BlockGetter {
   public:
     // INLINED
-    explicit BlockGetter(const std::uint8_t* block) : m_block(block) {}
+    explicit BlockGetter(const std::uint8_t* block) : m_block(block) {
+    }
 
     // INLINED
     template <class U> BlockGetter& operator()(U& value) {
@@ -511,7 +512,8 @@ namespace {
   template <class T, bool BigEndian> class BlockPutter {
   public:
     // INLINED
-    BlockPutter(const std::uint8_t* xorBlock, std::uint8_t* outBlock) : m_xorBlock(xorBlock), m_outBlock(outBlock) {}
+    BlockPutter(const std::uint8_t* xorBlock, std::uint8_t* outBlock) : m_xorBlock(xorBlock), m_outBlock(outBlock) {
+    }
 
     // INLINED
     template <class U> BlockPutter& operator()(U value) {
@@ -537,7 +539,8 @@ namespace {
   // INLINED
   inline std::uint32_t GostF(std::uint32_t value) {
     using GPakEx::GOST;
-    return GOST::Base::s_sTable[3][value >> 24] ^ GOST::Base::s_sTable[2][(value >> 16) & 0xFF] ^ GOST::Base::s_sTable[1][(value >> 8) & 0xFF] ^ GOST::Base::s_sTable[0][value & 0xFF];
+    return GOST::Base::s_sTable[3][value >> 24] ^ GOST::Base::s_sTable[2][(value >> 16) & 0xFF] ^ GOST::Base::s_sTable[1][(value >> 8) & 0xFF] ^
+           GOST::Base::s_sTable[0][value & 0xFF];
   }
 
   // INLINED
@@ -597,14 +600,10 @@ unsigned int IdeaMulInv(unsigned int x);
 
 // GLOBAL: gl_25481
 const std::uint8_t GPakEx::GOST::Base::s_sbox[8][16] = {
-  {11, 4, 12, 7, 12, 0, 9, 13, 3, 14, 11, 11, 9, 8, 0, 4},
-  {12, 1, 4, 5, 14, 3, 4, 12, 7, 4, 10, 14, 7, 15, 14, 0},
-  {14, 11, 2, 10, 2, 11, 11, 7, 5, 10, 0, 15, 7, 0, 9, 0},
-  {4, 8, 12, 7, 9, 3, 6, 4, 12, 14, 10, 15, 13, 0, 8, 1},
-  {6, 15, 0, 4, 0, 11, 0, 3, 10, 14, 6, 12, 7, 3, 5, 3},
-  {3, 4, 15, 13, 3, 3, 13, 4, 1, 6, 15, 10, 13, 6, 12, 15},
-  {2, 10, 4, 12, 1, 0, 14, 0, 9, 12, 11, 11, 9, 5, 3, 9},
-  {14, 9, 8, 7, 0, 15, 3, 7, 4, 7, 15, 13, 11, 10, 6, 2},
+  {11, 4, 12, 7, 12, 0, 9, 13, 3, 14, 11, 11, 9, 8, 0, 4}, {12, 1, 4, 5, 14, 3, 4, 12, 7, 4, 10, 14, 7, 15, 14, 0},
+  {14, 11, 2, 10, 2, 11, 11, 7, 5, 10, 0, 15, 7, 0, 9, 0}, {4, 8, 12, 7, 9, 3, 6, 4, 12, 14, 10, 15, 13, 0, 8, 1},
+  {6, 15, 0, 4, 0, 11, 0, 3, 10, 14, 6, 12, 7, 3, 5, 3},   {3, 4, 15, 13, 3, 3, 13, 4, 1, 6, 15, 10, 13, 6, 12, 15},
+  {2, 10, 4, 12, 1, 0, 14, 0, 9, 12, 11, 11, 9, 5, 3, 9},  {14, 9, 8, 7, 0, 15, 3, 7, 4, 7, 15, 13, 11, 10, 6, 2},
 };
 
 // GLOBAL: gl_25483
@@ -620,7 +619,9 @@ GPakEx::BlockCipher::~BlockCipher() {
 
 // OFFSET: 0x00642B80
 // FUNCTION: fn_04827
-unsigned int GPakEx::BlockCipher::AdvancedProcessBlocks(const std::uint8_t* inBlocks, const std::uint8_t* xorBlocks, std::uint8_t* outBlocks, unsigned int length, unsigned int flags) const {
+unsigned int GPakEx::BlockCipher::AdvancedProcessBlocks(
+  const std::uint8_t* inBlocks, const std::uint8_t* xorBlocks, std::uint8_t* outBlocks, unsigned int length, unsigned int flags
+) const {
   const unsigned int blockSize = this->BlockSize();
   std::ptrdiff_t increment = blockSize;
   if (flags & ReverseDirection) {
@@ -808,7 +809,10 @@ __declspec(noinline) void GPakEx::CipherModeBase::SetKeyWithIV(std::span<const s
 // FUNCTION: fn_04838
 void GPakEx::XorBuffers(std::uint8_t* output, const std::uint8_t* input, const std::uint8_t* mask, unsigned int length) {
   while (length >= 16) {
-    _mm_storeu_si128(reinterpret_cast<__m128i*>(output), _mm_xor_si128(_mm_loadu_si128(reinterpret_cast<const __m128i*>(input)), _mm_loadu_si128(reinterpret_cast<const __m128i*>(mask))));
+    _mm_storeu_si128(
+      reinterpret_cast<__m128i*>(output),
+      _mm_xor_si128(_mm_loadu_si128(reinterpret_cast<const __m128i*>(input)), _mm_loadu_si128(reinterpret_cast<const __m128i*>(mask)))
+    );
     output += 16;
     input += 16;
     mask += 16;
@@ -823,7 +827,10 @@ void GPakEx::XorBuffers(std::uint8_t* output, const std::uint8_t* input, const s
 // FUNCTION: fn_46736
 void GPakEx::XorBuffers(std::uint8_t* buffer, const std::uint8_t* mask, unsigned int length) {
   while (length >= 16) {
-    _mm_storeu_si128(reinterpret_cast<__m128i*>(buffer), _mm_xor_si128(_mm_loadu_si128(reinterpret_cast<const __m128i*>(buffer)), _mm_loadu_si128(reinterpret_cast<const __m128i*>(mask))));
+    _mm_storeu_si128(
+      reinterpret_cast<__m128i*>(buffer),
+      _mm_xor_si128(_mm_loadu_si128(reinterpret_cast<const __m128i*>(buffer)), _mm_loadu_si128(reinterpret_cast<const __m128i*>(mask)))
+    );
     buffer += 16;
     mask += 16;
     length -= 16;
@@ -1441,11 +1448,14 @@ struct PakArchiveKeyBlock {
 
 static_assert(sizeof(PakArchiveKeyBlock) == 20);
 
-using PakGostDecryption = GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
-using PakGostEncryption = GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::GOST::Enc>, GPakEx::CFB_Decryption>;
+using PakGostDecryption =
+  GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
+using PakGostEncryption =
+  GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::GOST::Enc>, GPakEx::CFB_Decryption>;
 using PakThreeWayEncryption =
   GPakEx::CipherModeFinal<GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::ThreeWay::Enc>, GPakEx::CFB_Decryption>;
-using PakIdeaDecryption = GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
+using PakIdeaDecryption =
+  GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 
 // GLOBAL: gl_26227
 PakDecryptFunctionMap g_pakDecryptFunctions;
@@ -1453,8 +1463,7 @@ PakDecryptFunctionMap g_pakDecryptFunctions;
 PakCrypterMap g_pakCrypters;
 
 // INLINED
-template <std::uint32_t Value, std::uint32_t First, std::uint32_t Second>
-__forceinline std::uint32_t RevealConstant() {
+template <std::uint32_t Value, std::uint32_t First, std::uint32_t Second> __forceinline std::uint32_t RevealConstant() {
   volatile std::uint32_t value = Value ^ First ^ Second;
   value ^= First;
   value ^= Second;
@@ -1465,8 +1474,8 @@ __forceinline std::uint32_t RevealConstant() {
 // FUNCTION: fn_46750
 // VIRTUALIZED: emulated 0x00654257
 __declspec(noinline) bool PakDecryptBody(
-  std::uint16_t cipher, std::string_view name, std::span<const std::uint8_t, 60> key, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
-  std::span<std::uint8_t> output
+  std::uint16_t cipher, std::string_view name, std::span<const std::uint8_t, 60> key, std::span<const std::uint8_t, 16> hash,
+  std::span<const std::uint8_t> input, std::span<std::uint8_t> output
 ) {
   bool result = false;
 
@@ -1607,10 +1616,13 @@ void PakAuxiliary::Initialize() {
 // FUNCTION: fn_05111
 // VIRTUALIZED: emulated 0x02781AA4
 bool PakAuxiliary::Extract(
-  std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize, bool verify
+  std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
+  bool verify
 ) {
   PakAuxiliaryHeader header;
-  if (!this->DecodeHeader(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), const_cast<std::uint8_t*>(data), size, &header)) {
+  if (!this->DecodeHeader(
+        std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), const_cast<std::uint8_t*>(data), size, &header
+      )) {
     return false;
   }
 
@@ -1759,14 +1771,18 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
   std::vector<std::uint8_t> records(block.size);
   if (block.encrypted == 0) {
     constexpr PakArchiveKeyRecord defaultKeys[] = {
-      {1, {0x2c, 0x94, 0x21, 0x96, 0x40, 0x67, 0x35, 0xfe, 0xd0, 0xc6, 0xfc, 0x9e, 0x15, 0xb9, 0x48, 0x06, 0x17, 0x19, 0x6b, 0x53, 0x4e, 0xaf, 0x25, 0xac, 0x03, 0x50, 0x81, 0xf2, 0xb6, 0xd4,
-           0xa3, 0x71, 0x51, 0xcd, 0xaf, 0x68, 0x47, 0x78, 0x6d, 0xd3, 0xe4, 0x04, 0x03, 0x2f, 0x86, 0x03, 0x38, 0x3e, 0xc7, 0x49, 0x20, 0x03, 0x8a, 0x9e, 0x63, 0x04, 0x07, 0x57, 0x7e, 0x0b}},
-      {2, {0x2a, 0x08, 0xda, 0x55, 0x41, 0x0a, 0x5d, 0xd3, 0x4a, 0xb5, 0xc1, 0xa4, 0x04, 0xb1, 0x67, 0xd9, 0xcd, 0x6b, 0x60, 0xe3, 0x49, 0xfa, 0x8a, 0x60, 0x25, 0xbd, 0x0d, 0x28, 0x2c, 0x05,
-           0x50, 0xbd, 0x4c, 0x60, 0x67, 0x59, 0xc3, 0xdc, 0x9e, 0xb2, 0x56, 0xb1, 0x45, 0x5b, 0x74, 0x3e, 0x81, 0xf9, 0xbc, 0x8a, 0x06, 0x6e, 0x76, 0xb6, 0x05, 0x4f, 0x11, 0xc1, 0xa3, 0x01}},
-      {3, {0x1e, 0x5a, 0xb5, 0x22, 0xd9, 0x73, 0x34, 0xc9, 0x9b, 0xe5, 0x41, 0x33, 0x36, 0x17, 0x7a, 0xbe, 0x59, 0xe6, 0x77, 0x8c, 0xe6, 0xd5, 0x4a, 0xa3, 0xdf, 0x2b, 0x26, 0x56, 0xb1, 0x80,
-           0xde, 0xfa, 0xe6, 0x7c, 0x0a, 0x11, 0xf5, 0x54, 0xce, 0x76, 0x15, 0xbf, 0xe6, 0xc4, 0x13, 0x02, 0xfe, 0x05, 0x9c, 0xe0, 0xec, 0x6f, 0x59, 0xec, 0x7e, 0xd3, 0x49, 0x3b, 0x3d, 0x93}},
-      {4, {0x58, 0x15, 0x32, 0x06, 0x74, 0x9f, 0x6d, 0x2a, 0x33, 0xa2, 0x0d, 0x4e, 0x51, 0xc7, 0xf5, 0x65, 0xb3, 0xc8, 0x04, 0xc8, 0xd7, 0x61, 0x71, 0x76, 0x64, 0xdb, 0x6b, 0x81, 0xdd, 0xbf,
-           0x54, 0xe1, 0x4b, 0x07, 0x7c, 0x72, 0x8b, 0xad, 0x59, 0x0a, 0x69, 0xe7, 0x6e, 0xa0, 0xd3, 0x80, 0x5c, 0xcb, 0x17, 0x28, 0x35, 0xd2, 0x1a, 0xa6, 0xec, 0x46, 0xfd, 0x95, 0x29, 0x8c}},
+      {1, {0x2c, 0x94, 0x21, 0x96, 0x40, 0x67, 0x35, 0xfe, 0xd0, 0xc6, 0xfc, 0x9e, 0x15, 0xb9, 0x48, 0x06, 0x17, 0x19, 0x6b, 0x53,
+           0x4e, 0xaf, 0x25, 0xac, 0x03, 0x50, 0x81, 0xf2, 0xb6, 0xd4, 0xa3, 0x71, 0x51, 0xcd, 0xaf, 0x68, 0x47, 0x78, 0x6d, 0xd3,
+           0xe4, 0x04, 0x03, 0x2f, 0x86, 0x03, 0x38, 0x3e, 0xc7, 0x49, 0x20, 0x03, 0x8a, 0x9e, 0x63, 0x04, 0x07, 0x57, 0x7e, 0x0b}},
+      {2, {0x2a, 0x08, 0xda, 0x55, 0x41, 0x0a, 0x5d, 0xd3, 0x4a, 0xb5, 0xc1, 0xa4, 0x04, 0xb1, 0x67, 0xd9, 0xcd, 0x6b, 0x60, 0xe3,
+           0x49, 0xfa, 0x8a, 0x60, 0x25, 0xbd, 0x0d, 0x28, 0x2c, 0x05, 0x50, 0xbd, 0x4c, 0x60, 0x67, 0x59, 0xc3, 0xdc, 0x9e, 0xb2,
+           0x56, 0xb1, 0x45, 0x5b, 0x74, 0x3e, 0x81, 0xf9, 0xbc, 0x8a, 0x06, 0x6e, 0x76, 0xb6, 0x05, 0x4f, 0x11, 0xc1, 0xa3, 0x01}},
+      {3, {0x1e, 0x5a, 0xb5, 0x22, 0xd9, 0x73, 0x34, 0xc9, 0x9b, 0xe5, 0x41, 0x33, 0x36, 0x17, 0x7a, 0xbe, 0x59, 0xe6, 0x77, 0x8c,
+           0xe6, 0xd5, 0x4a, 0xa3, 0xdf, 0x2b, 0x26, 0x56, 0xb1, 0x80, 0xde, 0xfa, 0xe6, 0x7c, 0x0a, 0x11, 0xf5, 0x54, 0xce, 0x76,
+           0x15, 0xbf, 0xe6, 0xc4, 0x13, 0x02, 0xfe, 0x05, 0x9c, 0xe0, 0xec, 0x6f, 0x59, 0xec, 0x7e, 0xd3, 0x49, 0x3b, 0x3d, 0x93}},
+      {4, {0x58, 0x15, 0x32, 0x06, 0x74, 0x9f, 0x6d, 0x2a, 0x33, 0xa2, 0x0d, 0x4e, 0x51, 0xc7, 0xf5, 0x65, 0xb3, 0xc8, 0x04, 0xc8,
+           0xd7, 0x61, 0x71, 0x76, 0x64, 0xdb, 0x6b, 0x81, 0xdd, 0xbf, 0x54, 0xe1, 0x4b, 0x07, 0x7c, 0x72, 0x8b, 0xad, 0x59, 0x0a,
+           0x69, 0xe7, 0x6e, 0xa0, 0xd3, 0x80, 0x5c, 0xcb, 0x17, 0x28, 0x35, 0xd2, 0x1a, 0xa6, 0xec, 0x46, 0xfd, 0x95, 0x29, 0x8c}},
     };
 
     const std::size_t count = (std::min)(std::size(defaultKeys), records.size() / sizeof(PakArchiveKeyRecord));

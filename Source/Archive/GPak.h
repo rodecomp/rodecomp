@@ -68,20 +68,20 @@ namespace myGPack {
 
   struct PakEntryNameLess {
     // INLINED
-    bool operator()(const PakEntry& first, const PakEntry& second) const { return first.name < second.name; }
+    bool operator()(const PakEntry& first, const PakEntry& second) const {
+      return first.name < second.name;
+    }
   };
 
 }
 
-template <class T>
-struct PakObfuscated {
+template <class T> struct PakObfuscated {
   /* 0000 */ std::uint8_t m_mask[5];
   /* 0005 */ std::uint8_t m_data[sizeof(T)];
 
   PakObfuscated() = default;
 
-  struct Zeroed {
-  };
+  struct Zeroed {};
 
   // INLINED
   explicit PakObfuscated(Zeroed) {
@@ -143,7 +143,10 @@ struct PakAuxiliary {
   ~PakAuxiliary();
 
   bool Apply(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary);
-  bool Extract(std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize, bool verify);
+  bool Extract(
+    std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
+    bool verify
+  );
   bool DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t* data, std::uint32_t size, PakAuxiliaryHeader* header);
   void Initialize();
 

@@ -33,10 +33,8 @@ __declspec(noinline) void FillRandomBytes(char* first, char* last, PakUniformRan
 // OFFSET: 0x00656C70
 // FUNCTION: fn_05080
 PakAuxiliary::PakAuxiliary()
-  : m_archiveKeys(),
-    m_headerKey(PakObfuscated<PakKeyMaterial>::Zeroed{}),
-    m_archiveKeyBlockKey(PakObfuscated<PakKeyMaterial>::Zeroed{}),
-    m_streamKey(PakObfuscated<PakKeyMaterial>::Zeroed{}) {
+    : m_archiveKeys(), m_headerKey(PakObfuscated<PakKeyMaterial>::Zeroed{}), m_archiveKeyBlockKey(PakObfuscated<PakKeyMaterial>::Zeroed{}),
+      m_streamKey(PakObfuscated<PakKeyMaterial>::Zeroed{}) {
   this->Initialize();
 }
 

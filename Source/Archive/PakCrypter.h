@@ -80,25 +80,24 @@ namespace GPakEx {
   public:
     virtual int Id() const = 0;
     virtual bool Decrypt(
-      std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
-      std::span<std::uint8_t> output
+      std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash,
+      std::span<const std::uint8_t> input, std::span<std::uint8_t> output
     ) const = 0;
   };
 
   static_assert(sizeof(CrypterBase) == 4);
 
-  class Crypter_SUB_XOR : public CrypterBase {
-  };
+  class Crypter_SUB_XOR : public CrypterBase {};
 
   template <
-    int ID, int AES_MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET, std::size_t PLAIN_SIZE,
-    std::size_t BLOCK_SIZE>
+    int ID, int AES_MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET,
+    std::size_t PLAIN_SIZE, std::size_t BLOCK_SIZE>
   class Crypter_SUB_XOR_AES_A final : public Crypter_SUB_XOR {
   public:
     int Id() const override;
     bool Decrypt(
-      std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
-      std::span<std::uint8_t> output
+      std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash,
+      std::span<const std::uint8_t> input, std::span<std::uint8_t> output
     ) const override;
   };
 
@@ -109,8 +108,8 @@ namespace GPakEx {
   public:
     int Id() const override;
     bool Decrypt(
-      std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
-      std::span<std::uint8_t> output
+      std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash,
+      std::span<const std::uint8_t> input, std::span<std::uint8_t> output
     ) const override;
   };
 

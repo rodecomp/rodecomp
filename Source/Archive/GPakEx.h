@@ -30,20 +30,34 @@ namespace GPakEx {
 
     // OFFSET: 0x006429B0
     // FUNCTION: fn_04822
-    ~SecureByteBuffer() { SecureZeroMemory(this->m_bytes.data(), this->m_bytes.size()); }
+    ~SecureByteBuffer() {
+      SecureZeroMemory(this->m_bytes.data(), this->m_bytes.size());
+    }
 
     // INLINED
-    std::uint8_t* data() { return this->m_bytes.data(); }
+    std::uint8_t* data() {
+      return this->m_bytes.data();
+    }
     // INLINED
-    const std::uint8_t* data() const { return this->m_bytes.data(); }
+    const std::uint8_t* data() const {
+      return this->m_bytes.data();
+    }
     // INLINED
-    unsigned int size() const { return this->m_bytes.size(); }
+    unsigned int size() const {
+      return this->m_bytes.size();
+    }
     // INLINED
-    void resize(unsigned int size) { this->m_bytes.resize(size); }
+    void resize(unsigned int size) {
+      this->m_bytes.resize(size);
+    }
     // INLINED
-    void swap(SecureByteBuffer& other) { this->m_bytes.swap(other.m_bytes); }
+    void swap(SecureByteBuffer& other) {
+      this->m_bytes.swap(other.m_bytes);
+    }
     // INLINED
-    std::uint8_t& operator[](unsigned int index) { return this->m_bytes[index]; }
+    std::uint8_t& operator[](unsigned int index) {
+      return this->m_bytes[index];
+    }
   };
 
   static_assert(sizeof(SecureByteBuffer) == 12);
@@ -54,20 +68,34 @@ namespace GPakEx {
 
     // OFFSET: 0x0064A1C0
     // FUNCTION: fn_47483
-    ~SecureWordBuffer() { SecureZeroMemory(this->m_words.data(), this->m_words.size() * sizeof(std::uint32_t)); }
+    ~SecureWordBuffer() {
+      SecureZeroMemory(this->m_words.data(), this->m_words.size() * sizeof(std::uint32_t));
+    }
 
     // INLINED
-    std::uint32_t* data() { return this->m_words.data(); }
+    std::uint32_t* data() {
+      return this->m_words.data();
+    }
     // INLINED
-    const std::uint32_t* data() const { return this->m_words.data(); }
+    const std::uint32_t* data() const {
+      return this->m_words.data();
+    }
     // INLINED
-    unsigned int size() const { return this->m_words.size(); }
+    unsigned int size() const {
+      return this->m_words.size();
+    }
     // INLINED
-    void resize(unsigned int size) { this->m_words.resize(size); }
+    void resize(unsigned int size) {
+      this->m_words.resize(size);
+    }
     // INLINED
-    std::uint32_t& operator[](unsigned int index) { return this->m_words[index]; }
+    std::uint32_t& operator[](unsigned int index) {
+      return this->m_words[index];
+    }
     // INLINED
-    std::uint32_t operator[](unsigned int index) const { return this->m_words[index]; }
+    std::uint32_t operator[](unsigned int index) const {
+      return this->m_words[index];
+    }
   };
 
   static_assert(sizeof(SecureWordBuffer) == 12);
@@ -77,12 +105,18 @@ namespace GPakEx {
     /* 0000 */ T m_data[N];
 
     // INLINED
-    ~FixedSecureBlock() { SecureZeroMemory(this->m_data, sizeof(this->m_data)); }
+    ~FixedSecureBlock() {
+      SecureZeroMemory(this->m_data, sizeof(this->m_data));
+    }
 
     // INLINED
-    T& operator[](unsigned int index) { return this->m_data[index]; }
+    T& operator[](unsigned int index) {
+      return this->m_data[index];
+    }
     // INLINED
-    const T& operator[](unsigned int index) const { return this->m_data[index]; }
+    const T& operator[](unsigned int index) const {
+      return this->m_data[index];
+    }
   };
 
   class BlockCipher {
@@ -99,7 +133,8 @@ namespace GPakEx {
     virtual unsigned int KeyLength() const = 0;
     virtual void SetKey(std::span<const std::uint8_t> key) = 0;
     virtual void ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const = 0;
-    virtual unsigned int AdvancedProcessBlocks(const std::uint8_t* inBlocks, const std::uint8_t* xorBlocks, std::uint8_t* outBlocks, unsigned int length, unsigned int flags) const;
+    virtual unsigned int
+    AdvancedProcessBlocks(const std::uint8_t* inBlocks, const std::uint8_t* xorBlocks, std::uint8_t* outBlocks, unsigned int length, unsigned int flags) const;
   };
 
   static_assert(sizeof(BlockCipher) == 4);
@@ -117,7 +152,8 @@ namespace GPakEx {
     /* 0014 */ SecureByteBuffer m_buffer;
 
     // INLINED
-    CipherModeBase() : m_cipher(nullptr) {}
+    CipherModeBase() : m_cipher(nullptr) {
+    }
     virtual ~CipherModeBase();
     virtual bool IsForwardTransformation() const = 0;
     virtual void ResizeBuffers();

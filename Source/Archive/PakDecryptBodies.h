@@ -39,7 +39,8 @@ void DataHashBlockTransform(
   std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<std::uint8_t, 16> output
 ) {
   const std::span<const std::uint8_t> iv = parameters.subspan(
-    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET),
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
   );
   std::array<std::uint8_t, 16> key = std::bit_cast<std::array<std::uint8_t, 16>>(XXH3_128bits(name.data(), name.size()));
   GPakEx::CipherModeFinal<CIPHER, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, typename CIPHER::Base>, GPakEx::CBC_Encryption> cipher;
@@ -57,7 +58,8 @@ void DataHashBlockTransform(
   std::string_view name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<std::uint8_t, 16> output
 ) {
   const std::span<const std::uint8_t> iv = parameters.subspan(
-    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET),
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
   );
   std::array<std::uint8_t, 16> key = std::bit_cast<std::array<std::uint8_t, 16>>(XXH3_128bits(name.data(), name.size()));
   GPakEx::CipherModeFinal<CIPHER, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, typename CIPHER::Base>, GPakEx::CBC_Encryption> cipher;
@@ -80,7 +82,8 @@ void DataHashKeyTransform(
   std::span<const std::uint8_t> name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<std::uint8_t, 16> output
 ) {
   const std::span<const std::uint8_t> iv = parameters.subspan(
-    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET),
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
   );
   std::array<std::uint8_t, 16> nameHash = std::bit_cast<std::array<std::uint8_t, 16>>(XXH3_128bits(name.data(), name.size()));
   GPakEx::CipherModeFinal<CIPHER, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, typename CIPHER::Base>, GPakEx::CBC_Encryption> cipher;
@@ -97,7 +100,8 @@ void DataHashKeyTransform(
   std::string_view name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<std::uint8_t, 16> output
 ) {
   const std::span<const std::uint8_t> iv = parameters.subspan(
-    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(IV_OFFSET),
+    GPakEx::Obfuscated<0x53F9360C, 0x3972ED7C, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
   );
   std::array<std::uint8_t, 16> nameHash = std::bit_cast<std::array<std::uint8_t, 16>>(XXH3_128bits(name.data(), name.size()));
   GPakEx::CipherModeFinal<CIPHER, GPakEx::ENCRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, typename CIPHER::Base>, GPakEx::CBC_Encryption> cipher;
@@ -130,7 +134,9 @@ namespace {
 // FUNCTION: fn_46742
 // OFFSET: 0x0064E920
 // FUNCTION: fn_46743
-template <int AES_MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET, std::size_t PLAIN_SIZE, std::size_t BLOCK_SIZE>
+template <
+  int AES_MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET, std::size_t PLAIN_SIZE,
+  std::size_t BLOCK_SIZE>
 bool DecryptSubXorAesBody(
   std::string_view name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
   std::span<std::uint8_t> output
@@ -188,8 +194,8 @@ bool DecryptSubXorAesBody(
 // OFFSET: 0x00653E00
 // FUNCTION: fn_46748
 template <
-  class CIPHER, class MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET, std::size_t PLAIN_SIZE,
-  std::size_t BLOCK_SIZE>
+  class CIPHER, class MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET,
+  std::size_t PLAIN_SIZE, std::size_t BLOCK_SIZE>
 bool DecryptSubXorBlockCipherBody(
   std::string_view name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
   std::span<std::uint8_t> output
@@ -203,7 +209,8 @@ bool DecryptSubXorBlockCipherBody(
     GPakEx::Obfuscated<0x96CFF05E, 0xBA514BF6, std::size_t>(GPakEx::CipherSizes<CIPHER>::DEFAULT_KEYLENGTH)
   );
   const std::span<const std::uint8_t> iv = parameters.subspan(
-    GPakEx::Obfuscated<0x16554CCA, 0x6F209352, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0x16554CCA, 0x6F209352, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
+    GPakEx::Obfuscated<0x16554CCA, 0x6F209352, std::size_t>(IV_OFFSET),
+    GPakEx::Obfuscated<0x16554CCA, 0x6F209352, std::size_t>(GPakEx::CipherSizes<CIPHER>::BLOCKSIZE)
   );
   typename MODE::template Decryption<CIPHER> cipher;
   cipher.SetKeyWithIV(key, iv);

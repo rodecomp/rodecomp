@@ -695,8 +695,7 @@ namespace myGPack {
 
     PakHeaderTable information;
     if (this->m_output.Write(offset, &header, sizeof(header)) && this->m_output.Write(offset + sizeof(header), compressed.data(), compressedLength) &&
-        this->m_output.Write(offset + compressedLength + sizeof(header), auxiliary.data(), auxiliarySize) &&
-        this->m_output.Write(0, "Event Horizon", 14)) {
+        this->m_output.Write(offset + compressedLength + sizeof(header), auxiliary.data(), auxiliarySize) && this->m_output.Write(0, "Event Horizon", 14)) {
       information.tableOffset = offset - kPakHeaderSize;
       information.entryCount = static_cast<std::uint32_t>(this->m_entries.size());
       information.version = kPakVersion;
@@ -740,8 +739,9 @@ namespace myGPack {
 
         entry.dataOffset = offset - kPakHeaderSize;
 
-        auto found = std::lower_bound(this->m_entries.begin(), this->m_entries.end(), entry.name,
-                                      [](const PakEntry& candidate, const PakName& key) { return candidate.name < key; });
+        auto found = std::lower_bound(this->m_entries.begin(), this->m_entries.end(), entry.name, [](const PakEntry& candidate, const PakName& key) {
+          return candidate.name < key;
+        });
         if (found != this->m_entries.end() && found->name == entry.name) {
           *found = entry;
         } else {
