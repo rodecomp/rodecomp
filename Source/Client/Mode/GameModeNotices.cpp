@@ -3830,13 +3830,14 @@ void CGameMode::ReceiveTypedItemList(const unsigned char* data) {
     item.identified = 1;
     item.damaged = 0;
     item.refiningLevel = 0;
-    item.bindOnEquip = packet->type == NCASH_BUTTON_TAB_BARGAIN ? 0xFFFF : packet->type;
+    item.bindOnEquip = NCASH_BUTTON_TAB_BARGAIN == packet->type ? 0xFFFF : packet->type;
     item.SetItemId(entry.itemId);
     int capacity = sizeof(name);
     item.GetIdDisplayName(name, capacity, 0);
     item.SetName(name);
-    if (static_cast<unsigned int>(packet->type) <= 10) {
-      g_session.inventoryCategories[packet->type].push_back(item);
+    const int type = packet->type;
+    if (static_cast<unsigned int>(type) <= 10) {
+      g_session.inventoryCategories[type].push_back(item);
     }
   }
 }
