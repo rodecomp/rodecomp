@@ -382,11 +382,11 @@ int* CWorldViewMgr::LevelAreaAt(int& kind, unsigned int index, bool currentWorld
       kind = base + 5;
       return &this->levels[index].area.left;
     }
-    if (value >= 50) {
+    if (value > 49) {
       kind = base + 4;
       return &this->levels[index].area.left;
     }
-    if (value >= 20 && value < 50) {
+    if (static_cast<unsigned int>(value - 20) <= 29) {
       kind = base + 3;
       return &this->levels[index].area.left;
     }
