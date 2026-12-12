@@ -321,8 +321,12 @@ void UINewSkillListWnd::DrawSkillList() {
       }
 
       const int current = this->SkillAt(index, true).level;
-      const int red = level > current ? 255 : shade;
-      const int green = level > current ? 0 : shade;
+      int red = shade;
+      int green = shade;
+      if (level > current) {
+        red = 255;
+        green = 0;
+      }
       const int textX = x + 112;
       const int textY = y + 47;
       const bool usesLevel = CSkillInfo::UsesLevel(static_cast<int>(it->id));
