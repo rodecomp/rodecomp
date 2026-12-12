@@ -498,21 +498,16 @@ void CStemSpearEffect::OnProcess() {
       this->SetSourceActor(this->sourceActor);
       emitter->angle = static_cast<float>(emitter->angleParameter) - g_modeMgr.GetGameMode()->camera->camera.yaw;
 
-      const float dy = this->sourcePosition[1] - this->position[1];
-      const float dx = this->sourcePosition[0] - this->position[0];
-      const float dz = this->sourcePosition[2] - this->position[2];
-      const float inverse = 1.0f / SquareRoot(dy * dy + dx * dx + dz * dz);
+      vector3d direction{this->sourcePosition[0], this->sourcePosition[1], this->sourcePosition[2]};
+      direction -= this->positionVector;
+      const float inverse = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
 
-      emitter->velocity.x += dx * inverse * emitter->frameDelay;
-      emitter->velocity.z += dz * inverse * emitter->frameDelay;
-      emitter->velocity.y += dy * inverse * emitter->frameDelay;
+      emitter->velocity.x += direction.x * inverse * emitter->frameDelay;
+      emitter->velocity.z += direction.z * inverse * emitter->frameDelay;
+      emitter->velocity.y += direction.y * inverse * emitter->frameDelay;
 
-      const float x = this->position[0] + emitter->velocity.x;
-      const float z = this->position[2] + emitter->velocity.z;
-      const float y = this->position[1] - 10.0f;
-      emitter->position.x = x;
-      emitter->position.z = z;
-      emitter->position.y = y;
+      const vector3d position = {this->position[0] + emitter->velocity.x, this->position[1] - 10.0f, this->position[2] + emitter->velocity.z};
+      emitter->position = position;
 
       if (this->frame >= 10) {
         emitter->alpha -= 40;
@@ -547,15 +542,14 @@ void CSvgSpiritEffect::OnProcess() {
     CSpriteParticle* spirit = this->emitter;
     spirit->angle = static_cast<float>(spirit->angleParameter) - g_modeMgr.GetGameMode()->camera->camera.yaw;
 
-    const float dy = this->sourcePosition[1] - this->position[1];
-    const float dx = this->sourcePosition[0] - this->position[0];
-    const float dz = this->sourcePosition[2] - this->position[2];
-    const float inverse = 1.0f / SquareRoot(dy * dy + dx * dx + dz * dz);
+    vector3d direction{this->sourcePosition[0], this->sourcePosition[1], this->sourcePosition[2]};
+    direction -= this->positionVector;
+    const float inverse = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
 
     CSpriteParticle* emitter = this->emitter;
-    emitter->velocity.x += dx * inverse * emitter->frameDelay;
-    emitter->velocity.y += dy * inverse * emitter->frameDelay;
-    emitter->velocity.z += dz * inverse * emitter->frameDelay;
+    emitter->velocity.x += direction.x * inverse * emitter->frameDelay;
+    emitter->velocity.y += direction.y * inverse * emitter->frameDelay;
+    emitter->velocity.z += direction.z * inverse * emitter->frameDelay;
 
     const vector3d position = {this->position[0] + emitter->velocity.x, this->position[1] - 10.0f, this->position[2] + emitter->velocity.z};
     this->emitter->position = position;
