@@ -38,9 +38,7 @@ int CSession::IsAbracadabraSpecialSkill(int state) const {
 // OFFSET: 0x00E1D700
 // FUNCTION: fn_23851
 bool CSession::HasTrackedAchievement(int id) const {
-  const auto it = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](SessionRecord6178 record) {
-    return id == record.id;
-  });
+  const auto it = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](SessionRecord6178 record) { return id == record.id; });
   return this->trackedAchievements.end() != it;
 }
 
@@ -109,9 +107,7 @@ int CSession::IsCompanionAid(std::uint32_t aid) const {
   if (aid == INVALID_AID) {
     return 0;
   }
-  if (aid == this->m_homunAid ||
-      aid == this->m_mercenaryAid || aid == this->petGid ||
-      aid == static_cast<std::uint32_t>(this->elementalGid)) {
+  if (aid == this->m_homunAid || aid == this->m_mercenaryAid || aid == this->petGid || aid == static_cast<std::uint32_t>(this->elementalGid)) {
     return 1;
   }
   auto it = this->summonHp.find(aid);
@@ -131,7 +127,7 @@ int CSession::IsPetAid(std::uint32_t aid) const {
 }
 
 class CommandPairVector : public std::vector<std::pair<const char*, int>> {
- public:
+public:
   void push_back(const std::pair<const char*, int>& value);
 };
 

@@ -24,8 +24,8 @@
 CMouse g_mouse;
 
 namespace {
-struct PrimitivePoolAccess : RenderPrimitivePool {
-  // INLINED
+  struct PrimitivePoolAccess : RenderPrimitivePool {
+    // INLINED
   inline RenderPrimitive* AcquireLocal() {
     if (this->m_commands.end() == this->m_current) {
       this->m_commands.emplace_back();
@@ -36,10 +36,9 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
     RenderPrimitive* command = &*this->m_current;
     ++this->m_current;
     new (command) RenderPrimitive;
-
     return command;
   }
-};
+  };
 }
 
 // OFFSET: 0x00AD5520
@@ -49,7 +48,6 @@ void CMode::DrawCursor() {
   CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load("cursors.spr"));
   const std::uint32_t ticks = (timeGetTime() - this->cursorTick) / 24;
   action->Speed(this->cursorAction);
-
   unsigned divisor;
   switch (this->cursorAction) {
   case CURSOR_ACTION_BUTTON:
@@ -106,7 +104,6 @@ void CMode::DrawCursor() {
   }
 
   g_windowMgr.SendNotice(UIM_SET_CURSOR_ACTION_FRAME, this->cursorActionFrame, 0, 0, 0, 0);
-
   const int y = static_cast<int>(static_cast<float>(g_mouse.y) + this->cursorOffsetY);
   const int x = static_cast<int>(static_cast<float>(g_mouse.x) + this->cursorOffsetX);
   if (!action || !sprite) {
@@ -128,7 +125,6 @@ void CMode::DrawCursor() {
     const float top = static_cast<float>(cell.y) * cell.scaleY;
     const float right = static_cast<float>(image->width * (image->doubleWidth + 1) - 1 + cell.x);
     const float bottom = static_cast<float>(image->height * (image->doubleHeight + 1) - 1 + cell.y) * cell.scaleY;
-
     CTexture* texture;
     if (cell.imageType == 0) {
       texture = g_renderer->atlas.Find(image, sprite->palette, record);
@@ -154,7 +150,6 @@ void CMode::DrawCursor() {
     const float y0 = static_cast<float>(y) + top + g_depthAverageHalf;
     const float x1 = scaledRight + static_cast<float>(x) + g_depthAverageHalf;
     const float y1 = static_cast<float>(y) + bottom + g_depthAverageHalf;
-
     RenderVertex* quad = primitive->quad;
     quad[0].x = x0;
     quad[0].y = y0;

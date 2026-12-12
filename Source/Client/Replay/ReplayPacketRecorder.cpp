@@ -22,8 +22,8 @@ namespace {
     /* 0000 */ std::uint32_t value;
   };
 #pragma pack(pop)
-static_assert(sizeof(RecordHeader) == 10);
-static_assert(sizeof(ReplayCipherWord) == 4);
+  static_assert(sizeof(RecordHeader) == 10);
+  static_assert(sizeof(ReplayCipherWord) == 4);
 }
 
 // OFFSET: 0x00B86880
@@ -35,7 +35,6 @@ __forceinline bool Replay::Record(std::uint16_t bytes, const void* packet, int e
 
   std::uint16_t id;
   std::memcpy(&id, packet, sizeof(id));
-
   if (ID_CC_REPLAYPACKET != id) {
     if (g_packetLengths.IsRecorded(id) == 0) {
       return false;
@@ -74,7 +73,6 @@ __forceinline bool Replay::Record(std::uint16_t bytes, const void* packet, int e
   }
 
   std::memcpy(record.data() + 10, packet, bytes);
-
   auto* words = reinterpret_cast<ReplayCipherWord*>(record.data() + 10);
   if (words) {
     const std::uint32_t key = this->header.key1 >> 3;
@@ -155,14 +153,12 @@ int UIWindow::RecordData(std::uint16_t type, std::vector<unsigned char> data) {
   std::uint16_t header[6];
   std::vector<unsigned char> record(data.size() + 6);
   std::memcpy(record.data() + 6, data.data(), data.size());
-
   header[0] = ID_CC_REPLAYPACKET;
   header[1] = type;
   const std::size_t bytes = record.size();
   unsigned char* buffer = record.data();
   std::memcpy(buffer, header, 4);
   *reinterpret_cast<std::uint16_t*>(buffer + 4) = static_cast<std::uint16_t>(bytes);
-
   Replay::Instance().RecordPacket(record, 41, 0);
   return static_cast<int>(record.size());
 }

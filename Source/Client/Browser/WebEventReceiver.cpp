@@ -32,7 +32,6 @@ HRESULT __stdcall AdviseBrowserEvents(IUnknown* source, IUnknown* sink, REFIID e
   CComPtr<IConnectionPointContainer> container;
   CComPtr<IConnectionPoint> point;
   HRESULT result = source->QueryInterface(&container);
-
   if (SUCCEEDED(result)) {
     result = container->FindConnectionPoint(events, &point);
     if (SUCCEEDED(result)) {
@@ -53,7 +52,6 @@ __declspec(noinline) HRESULT __stdcall UnadviseBrowserEvents(IUnknown* source, R
   CComPtr<IConnectionPointContainer> container;
   CComPtr<IConnectionPoint> point;
   HRESULT result = source->QueryInterface(&container);
-
   if (SUCCEEDED(result)) {
     result = container->FindConnectionPoint(events, &point);
     if (SUCCEEDED(result)) {
@@ -70,7 +68,6 @@ bool CWebEventReceiver::Register(IWebBrowser2* browser, HWND host) {
   this->m_browser = browser;
   this->m_host = host;
   this->m_browser->AddRef();
-
   return SUCCEEDED(AdviseBrowserEvents(this->m_browser, this, DIID_DWebBrowserEvents2, &this->m_browserCookie));
 }
 
@@ -168,7 +165,6 @@ HRESULT STDMETHODCALLTYPE CWebEventReceiver::Invoke(DISPID id, REFIID, LCID, WOR
     case VK_F4:
     case VK_F11: {
       event->put_keyCode(0);
-
       VARIANT cancelled;
       cancelled.vt = VT_BOOL;
       cancelled.boolVal = VARIANT_FALSE;
@@ -186,8 +182,7 @@ HRESULT STDMETHODCALLTYPE CWebEventReceiver::Invoke(DISPID id, REFIID, LCID, WOR
       break;
     }
 
-    event->put_keyCode(0);
-
+      event->put_keyCode(0);
     VARIANT cancelled;
     cancelled.vt = VT_BOOL;
     cancelled.boolVal = VARIANT_FALSE;
@@ -250,7 +245,6 @@ HRESULT STDMETHODCALLTYPE CWebEventReceiver::Invoke(DISPID id, REFIID, LCID, WOR
     event->Release();
     break;
   }
-
   }
 
   return S_OK;

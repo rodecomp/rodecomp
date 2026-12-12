@@ -32,6 +32,7 @@ template __declspec(noinline) int* std::_Insertion_sort_unchecked<int*, JobTitle
 template __declspec(noinline) void std::_Make_heap_unchecked<int*, JobTitleLess>(int*, int*, JobTitleLess);
 template __declspec(noinline) void std::_Pop_heap_hole_by_index<int*, int, JobTitleLess>(int*, int, const int, int&&, JobTitleLess);
 
+
 // OFFSET: 0x00E05C10
 // FUNCTION: fn_23726
 template <>
@@ -49,9 +50,7 @@ constexpr void std::_Sort_unchecked<int *, JobTitleLess>(int * _First, int * _La
     }
 
     auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
-
     _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
-
     if (_Mid.first - _First < _Last - _Mid.second) {
       _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
       _First = _Mid.second;
@@ -76,7 +75,6 @@ int CSession::AddAchievementJobTitle(int id) {
 
   this->jobTitles.push_back(value);
   std::sort(this->jobTitles.begin(), this->jobTitles.end(), JobTitleLess());
-
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_EQUIPWND)) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
@@ -101,9 +99,7 @@ static SessionRecord6144* FindOrRegisterAchievement(std::map<int, SessionRecord6
 // FUNCTION: fn_23737
 bool CSession::ToggleTrackedAchievement(int id) {
   auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](SessionRecord6178 record) { return id == record.id; });
-
   SessionRecord6144* progress = FindOrRegisterAchievement(this->achievements, id);
-
   if (!progress) {
     return false;
   }
@@ -118,7 +114,6 @@ bool CSession::ToggleTrackedAchievement(int id) {
 
     AchievementInfo info;
     g_achievementMgr->GetAchievement(info, id);
-
     SessionRecord6178 entry;
     entry.id = id;
     entry.completed = progress->completed;
@@ -138,8 +133,8 @@ bool CSession::ToggleTrackedAchievement(int id) {
       } else if (info.progressMode == 1) {
         std::string count = FormatOwnedString("(%d/%d)", progress->objectives[i], info.rewards[i].targetCount);
         if (info.rewards[i].text.size() + count.size() > 40) {
-          objective.text = static_cast<const std::string&>(
-              FormatOwnedString("- %s...%s", info.rewards[i].text.substr(0, 40 - count.size()).c_str(), count.c_str()));
+          objective.text =
+            static_cast<const std::string&>(FormatOwnedString("- %s...%s", info.rewards[i].text.substr(0, 40 - count.size()).c_str(), count.c_str()));
         } else {
           objective.text = static_cast<const std::string&>(FormatOwnedString("- %s %s", info.rewards[i].text.c_str(), count.c_str()));
         }

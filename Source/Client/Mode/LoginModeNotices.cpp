@@ -104,7 +104,6 @@ void CLoginMode::ReceiveNotifyBan(const unsigned char* data) {
   text[0] = '\0';
   const int errorCode = packet->errorCode;
   GetRagConnection().Close();
-
   switch (errorCode) {
   case BAN_UNFAIR:
     strcpy(text, LookupMessage(MSI_BANNED));

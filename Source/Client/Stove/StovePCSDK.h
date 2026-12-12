@@ -7,18 +7,14 @@ namespace Stove::PCSDK {
   struct __declspec(dllimport) Result {
     ~Result();
     Result& operator=(const Result& other);
-
     bool IsSuccessful() const;
-
     /* 0000 */ void* padding_0000[3];
   };
 
   struct __declspec(dllimport) CallbackResult {
     CallbackResult(const CallbackResult& other);
     ~CallbackResult();
-
     Result GetResult() const;
-
     /* 0000 */ std::uint8_t padding_0000[28];
   };
 
@@ -35,7 +31,6 @@ namespace Stove::PCSDK {
     struct __declspec(dllimport) StovePCShutdown {
       StovePCShutdown(const StovePCShutdown& other);
       ~StovePCShutdown();
-
       /* 0000 */ void* padding_0000[3];
     };
 
@@ -44,17 +39,14 @@ namespace Stove::PCSDK {
       ~StovePCInitializeParam();
       void SetEnvironment(const wchar_t* environment);
       void SetApplicationKey(const wchar_t* applicationKey);
-
       /* 0000 */ void* padding_0000[3];
     };
 
     struct __declspec(dllimport) StovePCUser {
       StovePCUser();
       ~StovePCUser();
-
       std::uint64_t GetMemberNumber() const;
       std::uint64_t GetGameUserId() const;
-
       /* 0000 */ void* padding_0000[5];
     };
   }
@@ -69,7 +61,6 @@ namespace Stove::PCSDK {
       StovePCPaymentOption();
       StovePCPaymentOption(const StovePCPaymentOption& other);
       void SetOperation(StovePCPaymentOperation operation);
-
       /* 0000 */ void* padding_0000[6];
     };
 
@@ -83,7 +74,6 @@ namespace Stove::PCSDK {
       void SetCategoryId(const wchar_t* categoryId);
       void SetPageNumber(int pageNumber);
       void SetPageSize(int pageSize);
-
       /* 0000 */ void* padding_0000[3];
     };
 
@@ -102,7 +92,6 @@ namespace Stove::PCSDK {
       StovePCOrderProduct();
       std::int64_t GetProductId() const;
       void SetProductId(std::int64_t productId);
-
       /* 0000 */ void* padding_0000[5];
     };
 
@@ -112,7 +101,6 @@ namespace Stove::PCSDK {
       void CreateOrderProduct(unsigned int count);
       void SetOrderProduct(int index, const StovePCOrderProduct* orderProduct);
       void SetPurchaseOption(StovePCPurchaseOption option);
-
       /* 0000 */ void* padding_0000[10];
     };
 
@@ -131,14 +119,12 @@ namespace Stove::PCSDK {
       int GetPurchaseLimitCount() const;
       std::int64_t GetSaleBeginDate() const;
       std::int64_t GetSaleEndDate() const;
-
       /* 0000 */ std::uint8_t padding_0000[156];
     };
 
     struct __declspec(dllimport) StovePCPurchaseResult {
       StovePCPurchaseResult(const StovePCPurchaseResult& other);
       ~StovePCPurchaseResult();
-
       /* 0000 */ std::uint8_t padding_0000[48];
     };
   }
@@ -154,12 +140,13 @@ void Base_GetShutdown(void (*callback)(Stove::PCSDK::CallbackResult, Stove::PCSD
 Stove::PCSDK::Result IAP_Initialize(const wchar_t* shopKey);
 Stove::PCSDK::Result IAP_UnInitialize();
 Stove::PCSDK::Result Base_UnInitialize();
-void IAP_StartPurchase(const Stove::PCSDK::IAP::StovePCStartPurchaseParam* param,
-                       void (*callback)(Stove::PCSDK::CallbackResult, Stove::PCSDK::IAP::StovePCPurchaseResult));
-void IAP_FetchTermsAgreement(Stove::PCSDK::IAP::StovePCTermsOption* option,
-                             void (*callback)(Stove::PCSDK::CallbackResult, int, const wchar_t*));
-void IAP_FetchProducts(Stove::PCSDK::IAP::StovePCFetchProductParam* param,
-                       void (*callback)(Stove::PCSDK::CallbackResult, const Stove::PCSDK::IAP::StovePCProduct*, unsigned int));
+void IAP_StartPurchase(
+  const Stove::PCSDK::IAP::StovePCStartPurchaseParam* param, void (*callback)(Stove::PCSDK::CallbackResult, Stove::PCSDK::IAP::StovePCPurchaseResult)
+);
+void IAP_FetchTermsAgreement(Stove::PCSDK::IAP::StovePCTermsOption* option, void (*callback)(Stove::PCSDK::CallbackResult, int, const wchar_t*));
+void IAP_FetchProducts(
+  Stove::PCSDK::IAP::StovePCFetchProductParam* param, void (*callback)(Stove::PCSDK::CallbackResult, const Stove::PCSDK::IAP::StovePCProduct*, unsigned int)
+);
 void IAP_ConfirmPurchase(std::int64_t transactionNumber, void (*callback)(Stove::PCSDK::CallbackResult, bool, int, unsigned int, int, int));
 }
 

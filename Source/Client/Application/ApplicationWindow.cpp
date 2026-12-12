@@ -37,7 +37,6 @@ BOOL ClipApplicationCursor() {
   POINT last{rectangle.right, rectangle.bottom};
   ClientToScreen(hWnd, &first);
   ClientToScreen(hWnd, &last);
-
   RECT clip{first.x, first.y, last.x, last.y};
   return ClipCursor(&clip);
 }

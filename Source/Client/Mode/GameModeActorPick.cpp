@@ -1149,8 +1149,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
             break;
           }
         }
-      } else if (pick->healthState != 0 || scene->isPKZone != 0 || scene->isEventPVPMode != 0 ||
-                 g_session.m_isSiegeZone != 0) {
+      } else if (pick->healthState != 0 || scene->isPKZone != 0 || scene->isEventPVPMode != 0 || g_session.m_isSiegeZone != 0) {
         if (!g_session.IsPartyMember(actor->render.accountId, true)) {
           attack = 1;
         }

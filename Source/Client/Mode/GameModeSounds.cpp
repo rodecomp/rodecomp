@@ -22,19 +22,18 @@ struct SoundPacket {
 #pragma pack(pop)
 
 static_assert(sizeof(SoundPacket) == 0x23);
-
 // OFFSET: 0x00D42C20
 // FUNCTION: fn_21830
 void CGameMode::ReceiveSound(const unsigned char* data) {
   const SoundPacket* packet = reinterpret_cast<const SoundPacket*>(data);
-
   switch (packet->act) {
   case SOUND_ACT_PLAY: {
     CRenderObject* actor = this->scene->GetGameActorByAID(packet->npcId);
     if (actor != nullptr) {
       CPlayer* player = this->scene->player;
       g_soundMgr->PlayWave(
-        packet->name, player->placement.position.x - actor->placement.position.x, 0.0f, player->placement.position.z - actor->placement.position.z, 250, 40, 1.0f, 0
+        packet->name, player->placement.position.x - actor->placement.position.x, 0.0f, player->placement.position.z - actor->placement.position.z, 250, 40,
+        1.0f, 0
       );
     } else {
       g_soundMgr->PlayWave(packet->name, 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);

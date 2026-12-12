@@ -608,7 +608,6 @@ static_assert(sizeof(PACKET_ZC_MSG_STATE_CHANGE3) == 0x1D);
 static_assert(sizeof(PACKET_ZC_NOTIFY_EFFECT4) == 0x12);
 static_assert(sizeof(PACKET_ZC_SELECTCART) == 9);
 static_assert(sizeof(PACKET_ZC_NOTIFY_CLAN_CHAT) == 0x1D);
-
 struct GroundSkillSpawnData {
   /* 0000 */ std::uint32_t aid;
   /* 0004 */ std::uint32_t owner;
@@ -620,7 +619,6 @@ struct GroundSkillSpawnData {
 };
 
 static_assert(sizeof(GroundSkillSpawnData) == 0x1C);
-
 struct GroundSkillExtendedData {
   /* 0000 */ GroundSkillSpawnData skill;
   /* 001C */ unsigned flags;
@@ -633,7 +631,6 @@ struct GroundSkillArgumentData {
 
 static_assert(sizeof(GroundSkillExtendedData) == 0x20);
 static_assert(sizeof(GroundSkillArgumentData) == 0x24);
-
 // OFFSET: 0x00D66230
 // FUNCTION: fn_22010
 void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
@@ -927,13 +924,10 @@ void CGameMode::ReceivePendingResult(const unsigned char* packet) {
 void CGameMode::ReceiveItem1718BasicList(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_ITEMLIST2*>(packet);
   g_session.ClearTradeItems();
-
   const std::int64_t count = (static_cast<std::int64_t>(value->packetLength) - 4) / 19;
-
   for (std::int64_t index = 0; index < count; ++index) {
     Item1718BasicRecord record;
     memcpy_s(&record, sizeof(record), &value->items[index], sizeof(record));
-
     RawItemBasic item = {};
     _itoa(record.itemId, item.itemId, 10);
     item.price = record.price;
@@ -1012,7 +1006,6 @@ void CGameMode::ReceiveItem1718Result(const unsigned char* packet) {
 void CGameMode::ReceiveItem1718IndexList(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PC_SELL_ITEMLIST*>(packet);
   g_session.ClearTradeItems();
-
   const int count = (value->packetLength - 4) / sizeof(Item1718IndexRecord);
   for (int i = 0; i < count; ++i) {
     const Item1718IndexRecord record = value->items[i];
@@ -1228,7 +1221,6 @@ void CGameMode::ReceiveHomunculusInfo4(const unsigned char* data) {
   g_session.m_homunLevel = packet->level;
   g_session.homunHunger = packet->hunger;
   g_session.RefreshHomunculusInfo();
-
   int& notified = g_session.m_homunHungerNotified;
   const int state = packet->hunger;
   switch (state) {
@@ -1280,7 +1272,6 @@ void CGameMode::ReceiveHomunculusInfo3(const unsigned char* data) {
   g_session.m_homunLevel = packet->level;
   g_session.homunHunger = packet->hunger;
   g_session.RefreshHomunculusInfo();
-
   int& notified = g_session.m_homunHungerNotified;
   const int state = packet->hunger;
   switch (state) {
@@ -1400,7 +1391,6 @@ void CGameMode::ReceiveBookOpen(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_READ_BOOK*>(packet);
   char number[12];
   _itoa(value->bookId, number, 10);
-
   char path[260];
   if (g_serviceType == ServiceGermany) {
     std::sprintf(path, "%sbook\\%s.txt", g_serverLanguage->servicePrefix.c_str(), number);
@@ -1472,10 +1462,7 @@ void CGameMode::ReceiveBillingInfo(const unsigned char* packet) {
       std::sprintf(text, LookupMessage(MSI_BILLING_1), value->expireTime / 86400 + 1);
       break;
     case BILLING_PLAN_REMAINING_PLAY_TIME:
-      std::sprintf(
-        text, LookupMessage(MSI_BILLING_2), value->remainingTime / 3600,
-        value->remainingTime % 3600 / 60, value->remainingTime % 60
-      );
+      std::sprintf(text, LookupMessage(MSI_BILLING_2), value->remainingTime / 3600, value->remainingTime % 3600 / 60, value->remainingTime % 60);
       break;
     }
   } else {
@@ -1516,8 +1503,8 @@ void CGameMode::ReceiveBillingInfo(const unsigned char* packet) {
           if (*expireTime > now) {
             if (remaining > 0) {
               std::sprintf(
-                period, " (종료일시 : %04d/%02d/%02d , 남은시간 : %d 시간 %d 분 %d 초)", expire->tm_year + 1900, expire->tm_mon + 1,
-                expire->tm_mday, remaining / 3600, value->remainingTime / 60 % 60, value->remainingTime % 60
+                period, " (종료일시 : %04d/%02d/%02d , 남은시간 : %d 시간 %d 분 %d 초)", expire->tm_year + 1900, expire->tm_mon + 1, expire->tm_mday,
+                remaining / 3600, value->remainingTime / 60 % 60, value->remainingTime % 60
               );
             } else if (remaining == 0) {
               std::sprintf(period, " (종료일시 : %04d/%02d/%02d )", expire->tm_year + 1900, expire->tm_mon + 1, expire->tm_mday);
@@ -1535,18 +1522,19 @@ void CGameMode::ReceiveBillingInfo(const unsigned char* packet) {
         if (*expireTime > now) {
           if (remaining > 0) {
             std::sprintf(
-              text, "귀하는 혼합요금제 사용자 입니다. (종료일시 : %04d/%02d/%02d , 남은시간 : %d 시간 %d 분 %d 초)",
-              expire->tm_year + 1900, expire->tm_mon + 1, expire->tm_mday, remaining / 3600, value->remainingTime / 60 % 60, value->remainingTime % 60
+              text, "귀하는 혼합요금제 사용자 입니다. (종료일시 : %04d/%02d/%02d , 남은시간 : %d 시간 %d 분 %d 초)", expire->tm_year + 1900, expire->tm_mon + 1,
+              expire->tm_mday, remaining / 3600, value->remainingTime / 60 % 60, value->remainingTime % 60
             );
           } else if (remaining == 0) {
             std::sprintf(
-              text, "귀하는 정액요금제 사용자 입니다. (종료일시 : %04d 년 %02d 월 %02d 일 %02d 시 %02d 분 %02d 초)",
-              expire->tm_year + 1900, expire->tm_mon + 1, expire->tm_mday, expire->tm_hour, expire->tm_min, expire->tm_sec
+              text, "귀하는 정액요금제 사용자 입니다. (종료일시 : %04d 년 %02d 월 %02d 일 %02d 시 %02d 분 %02d 초)", expire->tm_year + 1900, expire->tm_mon + 1,
+              expire->tm_mday, expire->tm_hour, expire->tm_min, expire->tm_sec
             );
           }
         } else if (remaining > 0) {
           std::sprintf(
-            text, "귀하는 정량요금제 사용자 입니다. (남은시간 : %d 시간 %d 분 %d 초)", remaining / 3600, value->remainingTime / 60 % 60, value->remainingTime % 60
+            text, "귀하는 정량요금제 사용자 입니다. (남은시간 : %d 시간 %d 분 %d 초)", remaining / 3600, value->remainingTime / 60 % 60,
+            value->remainingTime % 60
           );
         }
         break;
@@ -1858,7 +1846,6 @@ void CGameMode::ReceivePackageItemTest(const unsigned char* packet) {
   item.SetItemId(value->itemId);
   int capacity = sizeof(packageName);
   item.GetIdDisplayName(packageName, capacity, 0);
-
   char path[2048];
   std::memset(path, 0, sizeof(path));
   int suffix = 0;
@@ -1974,17 +1961,13 @@ void CGameMode::ReceiveActorNameCard(const unsigned char* packet) {
 
   memcpy_s(name, sizeof(name), value->name, 24);
   name[24] = '\0';
-  this->SetActorNameCard(
-    value->gid, name, value->partyName, value->guildName,
-    value->positionName, value->titleId
-  );
+  this->SetActorNameCard(value->gid, name, value->partyName, value->guildName, value->positionName, value->titleId);
 }
 
 // OFFSET: 0x00D658C0
 // FUNCTION: fn_22005
 void CGameMode::ReceiveClanInfo(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ClanInfoPacket*>(data);
-
   g_clanInfo->Clear();
   g_clanInfo->m_hasClan = true;
   g_clanInfo->m_clanId = packet->clanId;
@@ -1993,7 +1976,6 @@ void CGameMode::ReceiveClanInfo(const unsigned char* data) {
   strcpy_s(clanName, sizeof(clanName), packet->clanName);
   g_clanInfo->m_clanName = clanName;
   this->nameCard.SetValue3(g_session.m_aid, g_clanInfo->m_clanName);
-
   char masterName[24] = {};
   strcpy_s(masterName, sizeof(masterName), packet->masterName);
   g_clanInfo->m_masterName = masterName;
@@ -2074,7 +2056,6 @@ void CGameMode::ReceiveGameOptions(int count, const GameOptionEntry* entries) {
 // FUNCTION: fn_22011
 void CGameMode::ReceiveActorClanName(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ActorClanNamePacket*>(data);
-
   const char* name = packet->name;
   const int length = packet->length - 8;
   const std::uint32_t aid = packet->aid;
@@ -2153,7 +2134,6 @@ void CGameMode::ReceiveDeferredReset(const unsigned char*) {
 // FUNCTION: fn_22017
 void CGameMode::ReceiveClanMemberCount(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ClanMemberCountPacket*>(data);
-
   g_clanInfo->m_connectedMembers = packet->connectedMembers;
   g_clanInfo->m_totalMembers = packet->totalMembers;
 }
@@ -2431,7 +2411,6 @@ void CGameMode::ApplyRuneSetResultWithRequest(int result, int tagId, int runeSet
   }
 
   g_runeSystemMgr->SendRequest(ID_CZ_RUNE_REQ_TAG_INFO, nullptr, tagId);
-
   UIWindow* window = g_windowMgr.LookupWindow(WID_RUNESYSTEMWND);
   if (window) {
     window->SendMsg(window, UM_REFRESH, 0, 0, 0, 0);
@@ -2573,7 +2552,6 @@ void CGameMode::ReceiveAchievementUpdate(
   record.completedAt = completedAt;
   record.rewarded = rewarded;
   g_session.UpdateAchievementRecord(record);
-
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_ACHIEVEMENTWND)) {
     window->SendMsg(nullptr, UM_REFRESH, id, 0, 0, 0);
   }
@@ -2780,7 +2758,8 @@ void CGameMode::RequestWindow169(unsigned char enable) {
 // FUNCTION: fn_22020
 void CGameMode::ShowNoticeText(std::string text) {
   g_windowMgr.SendNotice(
-    UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_RODEX_SPAMOPTION_USERBLOCK), text.c_str()).c_str()), 0x64FFFF, 0, 0, 0
+    UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_RODEX_SPAMOPTION_USERBLOCK), text.c_str()).c_str()), 0x64FFFF,
+    0, 0, 0
   );
 }
 
@@ -2799,7 +2778,6 @@ struct PACKET_ZC_RESULT_DDUKDDAKBOX_TEST {
 #pragma pack(pop)
 
 static_assert(sizeof(PACKET_ZC_RESULT_DDUKDDAKBOX_TEST) == 0x10);
-
 // OFFSET: 0x00D64A90
 // FUNCTION: fn_21997
 void CGameMode::ReceiveDdukddakBoxTest(const unsigned char* packet) {
@@ -2834,14 +2812,12 @@ void CGameMode::ReceiveDdukddakBoxTest(const unsigned char* packet) {
   box.SetItemId(value->itemId);
   int capacity = sizeof(name);
   box.GetIdDisplayName(name, capacity, 0);
-
   SYSTEMTIME time;
   GetLocalTime(&time);
   std::string folder = "DdukddakBoxTest";
   std::string fileName = FormatOwnedString("%d%02d%02d_(%s).txt", time.wYear, time.wMonth, time.wDay, name);
   std::string path = FormatOwnedString("%s\\%s\\%s", g_applicationDirectory, folder.c_str(), fileName.c_str());
   path = static_cast<const std::string&>(CreateUniqueFileName(path));
-
   std::ofstream output(path);
   output << FormatOwnedString("%s\t%s\t%s\t%s\n\n", "ID", "name", "count", "property");
   for (auto item = items.begin(); item != items.end(); ++item) {
@@ -2866,10 +2842,7 @@ void CGameMode::ReceiveDdukddakBoxTest(const unsigned char* packet) {
 void CGameMode::ReceiveBroadcastBalloonNotice(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PCBANG_EFFECT*>(packet);
   std::uint32_t color = 0x62B0FF;
-  std::string text = FormatOwnedString(
-    LookupMessage(MSI_PCBANG_EVENT), value->exp, value->drop,
-    value->death
-  );
+  std::string text = FormatOwnedString(LookupMessage(MSI_PCBANG_EVENT), value->exp, value->drop, value->death);
   if (g_serviceType == ServiceBrazil) {
     text = LookupMessage(MSI_BILLING_2);
   }
@@ -2891,10 +2864,8 @@ void CGameMode::ReceiveBroadcastBalloonNotice(const unsigned char* packet) {
 void CGameMode::ReceivePartyMemberInfoWithCharacterId(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_ADD_MEMBER_TO_GROUP4*>(packet);
   this->UpdatePartyMemberInfo(
-    value->memberName, value->accountId, value->mapName,
-    value->leader, value->offline, value->job,
-    value->level, value->partyName, value->itemPickupRule, value->itemShareRule,
-    value->characterId
+    value->memberName, value->accountId, value->mapName, value->leader, value->offline, value->job, value->level, value->partyName, value->itemPickupRule,
+    value->itemShareRule, value->characterId
   );
 }
 
@@ -2902,33 +2873,21 @@ void CGameMode::ReceivePartyMemberInfoWithCharacterId(const unsigned char* packe
 // FUNCTION: fn_22007
 void CGameMode::ReceiveStatusChangeEntry(const unsigned char* record) {
   const auto* value = reinterpret_cast<const PACKET_ZC_EFST_SET_ENTER2*>(record);
-  this->ApplyStatusChange(
-    value->targetId, 1, value->type,
-    value->remainingTime, value->value1,
-    value->value2, value->value3, 1,
-    value->duration
-  );
+  this->ApplyStatusChange(value->targetId, 1, value->type, value->remainingTime, value->value1, value->value2, value->value3, 1, value->duration);
 }
 
 // OFFSET: 0x00D66810
 // FUNCTION: fn_22014
 void CGameMode::ReceiveStatusChangeEffect2(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_MSG_STATE_CHANGE3*>(packet);
-  this->ApplyStatusChange(
-    value->targetId, value->state, value->type,
-    value->remainingTime, value->value1,
-    value->value2, value->value3, 0,
-    value->duration
-  );
+  this->ApplyStatusChange(value->targetId, value->state, value->type, value->remainingTime, value->value1, value->value2, value->value3, 0, value->duration);
 }
 
 // OFFSET: 0x00D66A30
 // FUNCTION: fn_22018
 void CGameMode::ReceiveActorStatusValuePacket2(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_NOTIFY_EFFECT4*>(packet);
-  this->ReceiveActorStatusValue(
-    value->aid, value->type, value->value
-  );
+  this->ReceiveActorStatusValue(value->aid, value->type, value->value);
 }
 
 // OFFSET: 0x00D676C0
@@ -2952,9 +2911,7 @@ void CGameMode::ReceiveWindow95Data(const unsigned char* packet) {
 // FUNCTION: fn_22036
 void CGameMode::ReceiveActorSkillResult(const unsigned char* packet) {
   const ActorSkillResultPacket& value = *reinterpret_cast<const ActorSkillResultPacket*>(packet);
-  this->NotifySkillCasting(
-    value.source, value.target, value.skill, value.x, value.y, value.tick, value.level, value.flag, value.result
-  );
+  this->NotifySkillCasting(value.source, value.target, value.skill, value.x, value.y, value.tick, value.level, value.flag, value.result);
 }
 
 // OFFSET: 0x00D66400
@@ -3031,7 +2988,6 @@ void CGameMode::Zc_Skill_Entry(unsigned char* record) {
 
   CSkill* skill = this->scene->GetSkillByAID(data.aid);
   if (data.owner != g_session.m_aid && !data.visible) {
-
     const auto found = std::find_if(this->m_skillUnitIds.begin(), this->m_skillUnitIds.end(), [&packet](std::uint32_t id) { return packet.aid == id; });
     if (found != this->m_skillUnitIds.end()) {
       this->m_skillUnitIds.erase(found);
@@ -3331,7 +3287,6 @@ struct PACKET_ZC_PC_CASH_POINT_ITEMLIST {
 
 static_assert(sizeof(Item1718PendingRecord) == 0x0D);
 static_assert(sizeof(PACKET_ZC_PC_CASH_POINT_ITEMLIST) == 0x19);
-
 // OFFSET: 0x00D3BD40
 // FUNCTION: fn_21790
 void CGameMode::ReceivePendingItem1718List(const unsigned char* packet) {
@@ -3386,7 +3341,6 @@ void CGameMode::ReceiveClanChat(const unsigned char* packet) {
 
   std::memset(message, 0, sizeof(message));
   strcpy_s(message, sizeof(message), value->message);
-
   if (g_forbiddenWords.Contains(message) == true) {
     std::string masked("");
     g_forbiddenWords.Mask(message, &masked);
@@ -3442,7 +3396,6 @@ struct SearchStoreItemPacketOld {
 
 static_assert(sizeof(SearchStoreItemPacket) == 0x8E);
 static_assert(sizeof(SearchStoreItemPacketOld) == 0x8D);
-
 // OFFSET: 0x00D3FA20
 // FUNCTION: fn_21814
 void CGameMode::ReceiveSearchStoreItems(const unsigned char* packet) {

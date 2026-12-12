@@ -102,7 +102,6 @@ void CSession::LoadSkillDelayList(int skillId, std::vector<std::map<int, long>>&
   skillFlag = 0;
   this->m_hotkeyScript->Call("GetSkillMaxLv", "d>d", skillId, &maxLevel);
   delays.resize(maxLevel);
-
   lua_State* L = this->m_hotkeyScript->GetState();
   lua_getfield(L, LUA_GLOBALSINDEX, "SKILL_DELAY_LIST");
   if (lua_type(L, -1) == LUA_TTABLE) {
@@ -118,8 +117,7 @@ void CSession::LoadSkillDelayList(int skillId, std::vector<std::map<int, long>>&
           lua_settop(L, -2);
         }
       }
-      lua_settop(L, -2);
-
+          lua_settop(L, -2);
       for (const SkillDelayField& field : g_skillDelayFields) {
         lua_pushstring(L, field.name);
         lua_gettable(L, -2);
@@ -139,8 +137,7 @@ void CSession::LoadSkillDelayList(int skillId, std::vector<std::map<int, long>>&
     }
     lua_settop(L, -2);
   }
-  lua_settop(L, -2);
-
+          lua_settop(L, -2);
   if (skillId == SO_EL_ACTION) {
     if (delays.empty()) {
       delays.resize(1);
@@ -309,7 +306,6 @@ void CSession::SetJob(int job) {
 void CSession::SetSwapArrowIndex(std::uint32_t value) {
   this->swapArrowIndex = value;
   this->InvalidateWindowFrames();
-
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (!mode) {
     return;

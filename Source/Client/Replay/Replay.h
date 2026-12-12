@@ -15,7 +15,6 @@ struct ITEM_INFO;
 
 std::vector<unsigned char> BuildEntryQueueReplayRecords();
 std::vector<unsigned char> BuildRenewQuestReplayRecords();
-
 struct ReplayCachedPacket {
   /* 0000 */ bool enabled;
   /* 0004 */ std::vector<unsigned char> bytes;
@@ -110,7 +109,6 @@ enum ReplayFileMode : int {
 class Replay {
 public:
   static Replay& Instance();
-
   /* 0000 */ std::vector<ReplayCachedPacket> cachedPackets;
   /* 000C */ int state;
   /* 0010 */ std::uint32_t baseFrame;
@@ -132,7 +130,6 @@ public:
   /* 01F8 */ int playbackState;
 
   Replay();
-
   // OFFSET: 0x00B83B90
   // FUNCTION: fn_46522
   ~Replay() {
@@ -174,8 +171,8 @@ public:
   bool AllowsEvent(int event) const;
   void Rewind();
   bool SetHeaderInfo(
-    std::uint32_t key0, std::uint32_t key1, const char* characterName, const char* mapName, int accountId, int cellX, int cellY, int playerDirection, int service,
-    int serviceType, int sessionSyncValue
+    std::uint32_t key0, std::uint32_t key1, const char* characterName, const char* mapName, int accountId, int cellX, int cellY, int playerDirection,
+    int service, int serviceType, int sessionSyncValue
   );
   void IncreaseSpeed();
   void DecreaseSpeed();
@@ -204,7 +201,6 @@ class ReplayFileList {
 public:
   static ReplayFileList& Instance();
   bool SetReplay(Replay* value);
-
   /* 0000 */ int selected;
   /* 0004 */ std::vector<ReplayFileEntry> files;
   /* 0010 */ Replay* replay;
@@ -247,7 +243,6 @@ struct ReplayTaggedRecordHeader {
 #pragma pack(pop)
 
 std::vector<unsigned char> BuildReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes);
-
 // INLINED
 inline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
   std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);
@@ -262,7 +257,6 @@ inline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const
 
 std::vector<unsigned char> MakeFramedMessage(std::uint16_t type, const std::vector<unsigned char>& body);
 std::vector<unsigned char> SerializeItems(const std::list<ITEM_INFO>& items);
-
 extern int g_replayAnimationScaling;
 
 static_assert(sizeof(ReplayCachedPacket) == 0x10);
@@ -287,5 +281,4 @@ static_assert(offsetof(Replay, fileMode) == 0x1D8);
 static_assert(offsetof(Replay, file) == 0x1DC);
 static_assert(offsetof(Replay, cipherIndex) == 0x1E8);
 static_assert(offsetof(Replay, playbackState) == 0x1F8);
-
 #endif

@@ -26,7 +26,6 @@ struct CLanguageBase {
   virtual void ResetState();
   virtual void EndComposition();
   virtual void ResetCandidate();
-
   /* 0004 */ std::deque<unsigned int> fakeInput;
   /* 0018 */ CANDIDATELIST* candidateList;
   /* 001C */ int candidateCount;
@@ -91,8 +90,7 @@ struct CLanguageBase {
 // OFFSET: 0x00ACEEB0
 // FUNCTION: fn_45450
 inline void CLanguageBase::SuggestChatCommand(const char* text) {
-  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit &&
-      g_windowMgr.GetHoverWindow() == ChatWindow()->m_chatEdit) {
+  if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit && g_windowMgr.GetHoverWindow() == ChatWindow()->m_chatEdit) {
     g_cashEmotionMgr->ProcessChatCommand(text);
   }
 }
@@ -139,5 +137,4 @@ static_assert(sizeof(CLanguageTH) == 0x00BC);
 
 void __stdcall SubACDD10();
 int SubACFCE0();
-
 #endif

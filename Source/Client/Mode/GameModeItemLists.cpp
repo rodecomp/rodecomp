@@ -49,7 +49,6 @@ namespace {
 #pragma pack(pop)
 
   static_assert(sizeof(EquipListRecord) == 0x43);
-
   // INLINED
   __forceinline int CountEquipListOptions(const EquipListOption* options) {
     int count = 0;
@@ -197,7 +196,6 @@ namespace {
     g_session.AddMerchantShopItem(item);
   }
 }
-
 
 // OFFSET: 0x00D42FB0
 // FUNCTION: fn_21831

@@ -67,7 +67,6 @@ struct PartyRosterEntry {
 #pragma pack(pop)
 
 static_assert(sizeof(PartyRosterEntry) == 0x36);
-
 #pragma pack(push, 1)
 struct SkillListEntry {
   /* 0000 */ std::uint16_t id;
@@ -81,7 +80,6 @@ struct SkillListEntry {
 #pragma pack(pop)
 
 static_assert(sizeof(SkillListEntry) == 0xF);
-
 struct MapResourceList {
   /* 0000 */ std::string* first;
   /* 0004 */ std::string* last;
@@ -399,8 +397,8 @@ public:
   void ReceiveServiceRequest(unsigned char type, int value);
   void SetClairvoyance(unsigned char enable);
   void ReceiveAchievementUpdate(
-    int score, short achievementLevel, int completed, int total, int id, unsigned char achieved, const std::uint32_t* objectives,
-    __time32_t completedAt, unsigned char rewarded
+    int score, short achievementLevel, int completed, int total, int id, unsigned char achieved, const std::uint32_t* objectives, __time32_t completedAt,
+    unsigned char rewarded
   );
   void ReceiveAchievementResult(unsigned char result, int id);
   void ReceiveRuneRewardPacket(const unsigned char* packet);
@@ -445,8 +443,7 @@ public:
   );
   void ApplySkillUpdatePacket(const void* packet);
   void ReceiveLearnedSkill(
-    std::uint16_t id, std::int16_t level, int type, std::uint8_t upgradable, std::int16_t spCost, std::int16_t range,
-    std::int16_t learnedLevel
+    std::uint16_t id, std::int16_t level, int type, std::uint8_t upgradable, std::int16_t spCost, std::int16_t range, std::int16_t learnedLevel
   );
   void ApplyAdditionalSkillPacket(const void* packet);
   std::uint32_t FindChatRoomActorId(std::uint32_t key);
@@ -596,9 +593,7 @@ public:
   void DrawMiniMap();
   void DrawMiniMapMembers(const TextureRegion& view);
   void DrawMiniMapTriangle(float x, float y, float size, std::uint32_t color);
-  void DrawMiniMapMarker(
-    const TextureRegion& view, int x, int y, int size, std::string texture, int kind, std::uint32_t color, bool clamp
-  );
+  void DrawMiniMapMarker(const TextureRegion& view, int x, int y, int size, std::string texture, int kind, std::uint32_t color, bool clamp);
   void DrawMiniMapCoordinates();
   void RefreshMiniMapTooltips();
   void UpdateMiniMapTooltip();
@@ -752,8 +747,8 @@ public:
   void ReceiveGuildMemberMemoList(const unsigned char* packet);
   void ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, int options);
   void UpdatePartyMemberInfo(
-    const char* first, int second, const char* third, int fourth, unsigned char fifth, std::uint16_t sixth, std::uint16_t seventh,
-    const char* eighth, unsigned char ninth, unsigned char tenth, int eleventh
+    const char* first, int second, const char* third, int fourth, unsigned char fifth, std::uint16_t sixth, std::uint16_t seventh, const char* eighth,
+    unsigned char ninth, unsigned char tenth, int eleventh
   );
   void ReceiveLapineBoxIngredient(int itemId);
   void ActivateMacroBlackListCheck(unsigned char state, int duration);
@@ -870,8 +865,7 @@ public:
   void ApplyCooldownStart(const void* packet);
   void LoadCooldownRecords(const void* packet);
   void NotifySkillCasting(
-    std::uint32_t source, std::uint32_t target, std::uint16_t skill, std::uint16_t x, std::uint16_t y,
-    int tick, int level, unsigned char flag, int result
+    std::uint32_t source, std::uint32_t target, std::uint16_t skill, std::uint16_t x, std::uint16_t y, int tick, int level, unsigned char flag, int result
   );
   void ReceiveItem1718List(const unsigned char* packet);
   void Zc_Spirits2(const unsigned char* data);
@@ -1062,12 +1056,12 @@ public:
   void ReceiveActorStateEntryNamedOld(const unsigned char* data);
   void ReceiveActorStateEntryOld(const unsigned char* data);
   void SpawnStandingPc(
-    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield,
-    short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short robe, std::string name
+    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield, short accessory, short accessory2,
+    short accessory3, short headPalette, short bodyPalette, short robe, std::string name
   );
   void SpawnStandingPc2(
-    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield,
-    short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short robe, std::string name, short bodyCostume
+    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield, short accessory, short accessory2,
+    short accessory3, short headPalette, short bodyPalette, short robe, std::string name, short bodyCostume
   );
   void SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y);
   void ReceiveActorMoveEntryOld(const unsigned char* data);
@@ -1085,28 +1079,27 @@ public:
   void ReceiveActorMoveEntryLegacy(const unsigned char* data);
   void SpawnMovingActor(
     unsigned char objectType, std::uint32_t aid, std::uint32_t gid, short speed, short bodyState, short healthState, int effectState, short job, short head,
-    std::int64_t weapon, short accessory, std::uint32_t moveStartTime, short accessory2, short accessory3, short headPalette, short bodyPalette,
-    short headDir, short robe, int guildId, short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex,
-    const unsigned char* moveData, unsigned char xSize, unsigned char ySize, short level, short font, int maxHp, int hp, unsigned char isBoss,
-    std::string name, short body
+    std::int64_t weapon, short accessory, std::uint32_t moveStartTime, short accessory2, short accessory3, short headPalette, short bodyPalette, short headDir,
+    short robe, int guildId, short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex, const unsigned char* moveData,
+    unsigned char xSize, unsigned char ySize, short level, short font, int maxHp, int hp, unsigned char isBoss, std::string name, short body
   );
   void ReceiveActorStandEntryNamed(const unsigned char* data);
   void ReceiveActorStandEntryNamedBody(const unsigned char* data);
   void ReceiveActorStandEntryLegacy(const unsigned char* data);
   void SpawnStandingActor(
     unsigned char objectType, std::uint32_t aid, std::uint32_t gid, short speed, short bodyState, short healthState, int effectState, short job, short head,
-    std::int64_t weapon, short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short headDir, short robe,
-    int guildId, short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex, const unsigned char* posDir, unsigned char xSize,
-    unsigned char ySize, short level, short font, int maxHp, int hp, unsigned char isBoss, std::string name, short body
+    std::int64_t weapon, short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short headDir, short robe, int guildId,
+    short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex, const unsigned char* posDir, unsigned char xSize, unsigned char ySize,
+    short level, short font, int maxHp, int hp, unsigned char isBoss, std::string name, short body
   );
   void ReceiveActorStateEntryNamed(const unsigned char* data);
   void ReceiveActorStateEntryNamedBody(const unsigned char* data);
   void ReceiveActorStateEntryLegacy(const unsigned char* data);
   void SpawnStateActor(
     unsigned char objectType, std::uint32_t aid, std::uint32_t gid, short speed, short bodyState, short healthState, int effectState, short job, short head,
-    std::int64_t weapon, short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short headDir, short robe,
-    int guildId, short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex, const unsigned char* posDir, unsigned char xSize,
-    unsigned char ySize, unsigned char state, short level, short font, int maxHp, int hp, unsigned char isBoss, std::string name, short body
+    std::int64_t weapon, short accessory, short accessory2, short accessory3, short headPalette, short bodyPalette, short headDir, short robe, int guildId,
+    short guildVersion, short honor, int virtue, unsigned char pkMode, unsigned char sex, const unsigned char* posDir, unsigned char xSize, unsigned char ySize,
+    unsigned char state, short level, short font, int maxHp, int hp, unsigned char isBoss, std::string name, short body
   );
   void ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t sourceAid, std::uint32_t targetAid, bool result);
 };
@@ -1116,7 +1109,6 @@ void LaunchRollingCutterEffect(CGameActor* actor);
 void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* target, std::uint32_t targetAid, std::uint16_t skillId, short x, short y, int delay);
 void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t skillId, int delay, int effectId);
 void DecodeSrcDst(const unsigned char* packed, int* srcX, int* srcY, int* dstX, int* dstY, int* subX, int* subY);
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(CGameMode, mapName) == 0x68);
 static_assert(offsetof(CGameMode, areaBounds) == 0x58);
@@ -1175,7 +1167,6 @@ static_assert(sizeof(CGameMode) == 0x670);
 
 void SendPacketHeader(std::uint16_t packetType);
 void SendPacketHeader2(std::uint16_t packetType);
-
 struct MiniMapEffectMarker {
   /* 0000 */ int count;
   /* 0004 */ int x;
@@ -1192,5 +1183,4 @@ int CountItemRandomOptions(const ItemOptionRecord* entries);
 void TraceSelection(int selection);
 void TraceSelectionRange(int first, int last);
 void WriteMyLog(const char* file, int line, const char* format, ...);
-
 #endif

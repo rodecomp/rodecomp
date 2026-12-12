@@ -48,7 +48,6 @@ const wchar_t g_stoveCategoryIdA[] = L"44C71118750747D";
 // STRING: st_01260
 const wchar_t g_stoveCategoryIdB[] = L"14A6891F90E24D7";
 
-
 // OFFSET: 0x0063EEE0
 // FUNCTION: fn_04800
 void CStoveMgr::FetchAllProducts() {
@@ -62,7 +61,6 @@ void CStoveMgr::FetchAllProducts() {
     Base_RunCallback();
     Sleep(200);
   } while (g_stoveWaitingCallback);
-
   g_session.ClearInventoryCategoryItems(9);
   Stove::PCSDK::IAP::StovePCFetchProductParam categoryParam;
   if (this->m_environment == 2) {
@@ -205,7 +203,6 @@ void OnStoveShutdown(Stove::PCSDK::CallbackResult callbackResult, Stove::PCSDK::
   static_cast<const ShutdownCallback*>(nullptr)->operator()(callbackResult, shutdown);
 }
 
-
 // OFFSET: 0x0063AAE0
 // FUNCTION: fn_04778
 CStoveMgr::CStoveMgr()
@@ -231,8 +228,7 @@ CStoveMgr* g_stoveMgr;
 // FUNCTION: fn_04781
 void ShutdownCallback::operator()(Stove::PCSDK::CallbackResult callbackResult, Stove::PCSDK::Base::StovePCShutdown shutdown) const {
   if (callbackResult.GetResult().IsSuccessful()) {
-    std::string message =
-        EncodeText(CP_ACP, std::wstring(reinterpret_cast<const Stove::PCSDK::Base::StovePCLogEvent&>(shutdown).GetCategory1()));
+    std::string message = EncodeText(CP_ACP, std::wstring(reinterpret_cast<const Stove::PCSDK::Base::StovePCLogEvent&>(shutdown).GetCategory1()));
     if (reinterpret_cast<const Stove::PCSDK::Base::StovePCToken&>(shutdown).GetAccessToken() == nullptr) {
       const char* caption = OBFUSCATE_TEXT("메시지", 0x91E147EBBD47C39FULL);
       MessageBoxA(hWnd, message.c_str(), caption, MB_OK);
@@ -607,7 +603,6 @@ void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
     Base_RunCallback();
     Sleep(200);
   } while (g_stoveWaitingCallback);
-
   if (this->m_purchaseUrl.size() == 0) {
     constexpr auto parametersSourceText = OBFUSCATE_SOURCE("https://cs.onstove.com/service/RAGNAROK_IND", 0x69D345DB950F336DULL);
     const auto& parametersSource = parametersSourceText.data;

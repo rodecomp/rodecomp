@@ -24,8 +24,7 @@ bool CWebBrowser::CreateAddressBar(int width, int requestedHeight) {
   }
 
   HWND combo = CreateWindowExA(
-    WS_EX_CLIENTEDGE, "COMBOBOX", "addressbar", WS_CHILD | WS_VISIBLE | CBS_DROPDOWN, 10, 10, 160, 22, this->rebar, nullptr, GetModuleHandleA(nullptr),
-    nullptr
+    WS_EX_CLIENTEDGE, "COMBOBOX", "addressbar", WS_CHILD | WS_VISIBLE | CBS_DROPDOWN, 10, 10, 160, 22, this->rebar, nullptr, GetModuleHandleA(nullptr), nullptr
   );
 
   REBARBANDINFOA band;
@@ -45,13 +44,10 @@ bool CWebBrowser::CreateAddressBar(int width, int requestedHeight) {
   this->combo = combo;
   HWND edit = GetWindow(combo, GW_CHILD);
   lpPrevWndFunc = reinterpret_cast<WNDPROC>(SetWindowLongPtrA(edit, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(BrowserAddressEditProc)));
-
   RECT rectangle;
   GetClientRect(this->host, &rectangle);
   SetWindowPos(this->rebar, nullptr, 0, 0, rectangle.right - rectangle.left, rectangle.bottom - rectangle.top, SWP_NOMOVE);
   ShowWindow(this->rebar, SW_HIDE);
-
   this->barHeight = this->AddressBarHeight();
-
   return true;
 }

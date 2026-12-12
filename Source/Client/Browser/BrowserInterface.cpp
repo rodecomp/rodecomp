@@ -10,7 +10,6 @@
 bool CWebBrowser::CreateInterface() {
   const HRESULT result =
     CoCreateInstance(CLSID_WebBrowser, nullptr, CLSCTX_INPROC_SERVER | CLSCTX_INPROC_HANDLER, IID_IWebBrowser2, reinterpret_cast<void**>(&this->browser));
-
   if (FAILED(result)) {
     OutputDebugStringA("error : MakeWebBrowserInterface_InProc FAILED \n");
     HLOCAL message = nullptr;
@@ -34,7 +33,6 @@ bool CWebBrowser::CreateInterface() {
 // FUNCTION: fn_45436
 bool CWebBrowser::CreateExternalInterface() {
   const HRESULT result = CoCreateInstance(CLSID_InternetExplorer, nullptr, CLSCTX_LOCAL_SERVER, IID_IWebBrowser2, reinterpret_cast<void**>(&this->browser));
-
   if (FAILED(result)) {
     OutputDebugStringA("error : MakeWebBrowserInterface FAILED \n");
     HLOCAL message = nullptr;
@@ -43,7 +41,6 @@ bool CWebBrowser::CreateExternalInterface() {
       reinterpret_cast<char*>(&message), 0, nullptr
     );
     OutputDebugStringA(static_cast<const char*>(LocalLock(message)));
-
     return false;
   }
 
@@ -58,4 +55,3 @@ bool CWebBrowser::CreateExternalInterface() {
 
   return true;
 }
-

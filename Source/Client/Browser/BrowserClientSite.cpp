@@ -14,19 +14,15 @@ BrowserClientSite::BrowserClientSite(HWND window, IUnknown* browser)
 // OFFSET: 0x00AB1480
 // FUNCTION: fn_17335
 BrowserCommandTarget::~BrowserCommandTarget() = default;
-
 // OFFSET: 0x00AB1490
 // FUNCTION: fn_17336
 BrowserPopupDispatch::~BrowserPopupDispatch() = default;
-
 // OFFSET: 0x00AB14A0
 // FUNCTION: fn_17337
 BrowserDocumentUI::~BrowserDocumentUI() = default;
-
 // OFFSET: 0x00AB14B0
 // FUNCTION: fn_17338
 BrowserInPlaceFrame::~BrowserInPlaceFrame() = default;
-
 // OFFSET: 0x00AB14E0
 // FUNCTION: fn_17339
 BrowserClientSite::~BrowserClientSite() {

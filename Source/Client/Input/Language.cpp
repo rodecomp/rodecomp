@@ -30,7 +30,6 @@
 // FUNCTION: fn_17794
 void CLanguageBase::ResetInput() {
   HIMC context = ImmGetContext(hWnd);
-
   if (context) {
     ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_CANCEL, 0);
     ImmReleaseContext(hWnd, context);
@@ -65,8 +64,6 @@ void CLanguageBase::Insert(const char* value) {
   this->DeleteSelection();
   this->AppendInput(value);
 }
-
-
 
 // OFFSET: 0x00ACF590
 // FUNCTION: fn_17797
@@ -174,9 +171,8 @@ void CLanguageBase::MoveBack() {
     if (this->cursor < 0) {
       this->cursor = 0;
     } else {
-      this->cursor = static_cast<int>(
-        CharPrevExA(static_cast<WORD>(this->codePage), this->text.c_str(), this->text.c_str() + this->cursor, 0) - this->text.c_str()
-      );
+      this->cursor =
+        static_cast<int>(CharPrevExA(static_cast<WORD>(this->codePage), this->text.c_str(), this->text.c_str() + this->cursor, 0) - this->text.c_str());
     }
   }
 }
@@ -457,7 +453,6 @@ CLanguageBase::CLanguageBase()
       language(static_cast<std::uint16_t>(reinterpret_cast<std::uintptr_t>(GetKeyboardLayout(0)))), underlineStart(0),
       underlineEnd(0), servicePrefix("") {
   this->codePage = g_inlineCharset ? LanguageCodePage(this->language) : g_textCodePage;
-
   switch (static_cast<std::uint16_t>(GetUserDefaultLangID() & 0x3FF)) {
   case LANG_ITALIAN:
     this->alternateLanguage = 16;
@@ -502,7 +497,6 @@ CLanguageTH::CLanguageTH() : lexiconLoaded(g_lexiconBoundary.InitializeLexicon()
 // OFFSET: 0x00ACD140
 // FUNCTION: fn_17755
 CLanguageBase::~CLanguageBase() = default;
-
 // OFFSET: 0x00ACDD20
 // FUNCTION: fn_17775
 void CLanguageBase::RefreshComposition() {
@@ -518,8 +512,6 @@ void CLanguageBase::RefreshComposition() {
   const unsigned size = WideCharToMultiByte(this->codePage, 0, wide, bytes >> 1, converted, sizeof(converted), nullptr, nullptr);
   ImmReleaseContext(hWnd, context);
   this->candidate.assign(converted, size);
-
   *fmt::format_to_n(converted, sizeof(converted) - 1, "{}{}", this->text, this->candidate).out = 0;
-
   this->SuggestChatCommand(converted);
 }

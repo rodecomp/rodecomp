@@ -97,7 +97,6 @@ struct SessionRecord6144 {
   }
 
   SessionRecord6144(const struct AchievementRecordPacket& packet);
-
   /* 0000 */ unsigned char registered;
   /* 0001 */ unsigned char completed;
   /* 0004 */ std::uint32_t objectives[10];
@@ -149,7 +148,6 @@ struct MapObjectLightEntry {
 
 static_assert(sizeof(MapObjectLightEntry) == 8);
 static_assert(offsetof(MapObjectLightEntry, enabled) == 4);
-
 struct SessionRecord6178Entry {
   /* 0000 */ std::string text;
   /* 0018 */ bool completed = false;
@@ -223,7 +221,6 @@ struct SearchStoreResult {
 
 static_assert(sizeof(SearchStoreResult) == 0x158);
 static_assert(offsetof(SearchStoreResult, item) == 0x60);
-
 struct SubChatWndInfo {
   /* 0000 */ std::string name;
   /* 0018 */ bool options[25];
@@ -246,7 +243,6 @@ struct PendingActorNames {
   /* 0000 */ std::set<std::uint32_t> ids;
 };
 static_assert(sizeof(PendingActorNames) == 0x8);
-
 enum AdminSubMode : int {
   ADMIN_SUBMODE_MONSTER_ACTION_VALIDATION = 1,
   ADMIN_SUBMODE_EXP_DEBUG = 2,
@@ -1486,7 +1482,6 @@ void SetMemberFlags(std::uint32_t* flags);
 void ClearMemberFlags(std::uint32_t* flags);
 void __fastcall RefreshPartyWindows(CSession* session);
 std::vector<unsigned char> SerializeMessengerMembers(const std::list<MessengerMember>& members);
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(BlockedCharacter) == 0x18);
 static_assert(sizeof(SessionRecord6144) == 0x38);

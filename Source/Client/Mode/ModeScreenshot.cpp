@@ -38,16 +38,13 @@ void CMode::TakeScreenshot() {
     {
       SYSTEMTIME time;
       GetLocalTime(&time);
-
       char text[128];
       std::memset(text, 0, sizeof(text));
-
       const char* dayNames[7] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 
       if (g_serviceType != ServiceKorea) {
         std::sprintf(
-          text, "%d/%02d/%02d/%s  %02d: %02d: %02d", time.wYear, time.wMonth, time.wDay, dayNames[time.wDayOfWeek],
-          time.wHour, time.wMinute, time.wSecond
+          text, "%d/%02d/%02d/%s  %02d: %02d: %02d", time.wYear, time.wMonth, time.wDay, dayNames[time.wDayOfWeek], time.wHour, time.wMinute, time.wSecond
         );
       } else {
         int gid = static_cast<int>(g_session.m_gid);
@@ -93,10 +90,9 @@ void CMode::TakeScreenshot() {
               code[length - 1] = 'W';
             }
           } while (divisor > 0);
-
           std::sprintf(
-            text, "%d/%02d/%02d/%s  %02d: %02d: %02d     %s", time.wYear, time.wMonth, time.wDay,
-            dayNames[time.wDayOfWeek], time.wHour, time.wMinute, time.wSecond, code
+            text, "%d/%02d/%02d/%s  %02d: %02d: %02d     %s", time.wYear, time.wMonth, time.wDay, dayNames[time.wDayOfWeek], time.wHour, time.wMinute,
+            time.wSecond, code
           );
         }
       }
@@ -117,7 +113,6 @@ void CMode::TakeScreenshot() {
     std::string characterName(g_session.m_serverName);
     SanitizeScreenshotName(characterName);
     SanitizeScreenshotName(this->screenshotName);
-
     std::string base = directory + std::string("\\") + this->screenshotName + std::string("screen");
     std::string extension(".jpg");
     base += characterName;

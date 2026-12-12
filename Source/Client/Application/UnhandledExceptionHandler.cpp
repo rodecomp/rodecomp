@@ -22,7 +22,6 @@ CUnhandledExceptionHandler* g_unhandledExceptionHandler = nullptr;
 // STATIC: 0x01389c7c
 // GLOBAL: gl_24470
 int (*g_unhandledExceptionCallback)() = nullptr;
-
 // STATIC: 0x01389c80
 // GLOBAL: gl_24359
 char g_filename[264] = {};
@@ -38,13 +37,11 @@ char g_crashString[8096] = {};
 // OFFSET: 0x00635A70
 // FUNCTION: fn_04701
 CUnhandledExceptionHandler::~CUnhandledExceptionHandler() = default;
-
 // OFFSET: 0x00635990
 // FUNCTION: fn_46503
 CUnhandledExceptionHandler::CUnhandledExceptionHandler(int (*callback)()) {
   g_unhandledExceptionCallback = callback;
   GetModuleFileNameA(nullptr, g_filename, MAX_PATH);
-
   StringFormat(g_moduleBaseName, sizeof(g_moduleBaseName), static_cast<size_t>(-1), "%s", strrchr(g_filename, '\\') ? strrchr(g_filename, '\\') + 1 : g_filename);
 
   if (strrchr(g_filename, '\\')) {
@@ -91,10 +88,8 @@ INT_PTR CALLBACK DialogFunc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) 
     RECT rect = {};
     SetWindowTextA(item, g_crashString);
     GetWindowRect(hDlg, &rect);
-
     int y = GetSystemMetrics(SM_CYSCREEN) / 2 - (rect.bottom - rect.top) / 2;
     int x = GetSystemMetrics(SM_CXSCREEN) / 2 - (rect.right - rect.left) / 2;
-
     MoveWindow(hDlg, x, y, rect.right - rect.left, rect.bottom - rect.top, TRUE);
     break;
   }
@@ -108,7 +103,6 @@ INT_PTR CALLBACK DialogFunc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) 
         } else {
           strcpy(locked, g_crashString);
           GlobalUnWire(memory);
-
           if (OpenClipboard(hDlg)) {
             EmptyClipboard();
             SetClipboardData(CF_TEXT, memory);
@@ -150,13 +144,11 @@ void __cdecl InvalidParameterHandler(const wchar_t* expression, const wchar_t* f
   EXCEPTION_POINTERS exceptionInfo = {&record, &context};
 
   RtlCaptureContext(&context);
-
   record.ExceptionCode = 0xC000000D;
   record.NumberParameters = 3;
   record.ExceptionInformation[0] = reinterpret_cast<ULONG_PTR>(expression);
   record.ExceptionInformation[1] = reinterpret_cast<ULONG_PTR>(file);
   record.ExceptionInformation[2] = static_cast<ULONG_PTR>(line);
-
   ExceptionFilter(&exceptionInfo);
   abort();
 }
@@ -169,7 +161,6 @@ void __cdecl PurecallHandler() {
   EXCEPTION_POINTERS exceptionInfo = {&record, &context};
 
   RtlCaptureContext(&context);
-
   record.ExceptionCode = 0xC0000025;
 
   ExceptionFilter(&exceptionInfo);
@@ -181,22 +172,17 @@ void __cdecl PurecallHandler() {
 LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
   PCONTEXT context = exceptionInfo->ContextRecord;
   HMODULE dbgHelp = LoadLibraryA("dbghelp.dll");
-
   if (dbgHelp != nullptr) {
     auto pStackWalk = reinterpret_cast<BOOL(WINAPI*)(
       DWORD, HANDLE, HANDLE, LPSTACKFRAME, PVOID, PREAD_PROCESS_MEMORY_ROUTINE, PFUNCTION_TABLE_ACCESS_ROUTINE, PGET_MODULE_BASE_ROUTINE,
       PTRANSLATE_ADDRESS_ROUTINE
     )>(GetProcAddress(dbgHelp, "StackWalk"));
-
     auto pGetTimestamp = reinterpret_cast<DWORD(WINAPI*)(HMODULE)>(GetProcAddress(dbgHelp, "GetTimestampForLoadedLibrary"));
-
     auto pEnumerateLoadedModules =
       reinterpret_cast<BOOL(WINAPI*)(HANDLE, PENUMLOADED_MODULES_CALLBACK, PVOID)>(GetProcAddress(dbgHelp, "EnumerateLoadedModules"));
-
     HMODULE module = GetModuleHandleA(nullptr);
     CHAR filename[256];
     GetModuleFileNameA(module, filename, sizeof(filename));
-
     __time32_t timestamp = pGetTimestamp(module);
     sprintf(&g_crashString[strlen(g_crashString)], "Module Name: %s\r\n", filename);
     sprintf(&g_crashString[strlen(g_crashString)], "Time Stamp: 0x%08x - %s\r\n", timestamp, _ctime32(&timestamp));
@@ -204,10 +190,8 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
     sprintf(&g_crashString[strlen(g_crashString)], "\r\n");
     sprintf(&g_crashString[strlen(g_crashString)], "Exception Type: 0x%08x\r\n", static_cast<unsigned int>(exceptionInfo->ExceptionRecord->ExceptionCode));
     sprintf(&g_crashString[strlen(g_crashString)], "\r\n");
-
     HANDLE process = GetCurrentProcess();
     HANDLE thread = GetCurrentThread();
-
     STACKFRAME frame = {0};
     frame.AddrPC.Offset = context->Eip;
     frame.AddrPC.Mode = AddrModeFlat;
@@ -230,7 +214,6 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
       &g_crashString[strlen(g_crashString)], "ebp: 0x%08x\tesp: 0x%08x\r\n", static_cast<unsigned int>(context->Ebp), static_cast<unsigned int>(context->Esp)
     );
     sprintf(&g_crashString[strlen(g_crashString)], "\r\n");
-
     const auto* stack = reinterpret_cast<const unsigned char*>(context->Esp);
     for (int i = 0; i < 512; ++i) {
       if (frame.AddrPC.Offset == 0) {
@@ -254,7 +237,6 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
 
     for (int i = 0; i < 16; ++i) {
       sprintf(&g_crashString[strlen(g_crashString)], "%08X : ", static_cast<unsigned int>(reinterpret_cast<uintptr_t>(stack)));
-
       for (int j = 0; j < 16; ++j) {
         sprintf(&g_crashString[strlen(g_crashString)], "%02X ", *stack);
         ++stack;
@@ -264,7 +246,6 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
     }
 
     sprintf(&g_crashString[strlen(g_crashString)], "\r\nLaunch Info \r\n");
-
     int launchIndex = 0;
 
     for (int k = 0; k < 4; ++k) {
@@ -277,7 +258,6 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
     }
 
     sprintf(&g_crashString[strlen(g_crashString)], "\r\nJob : %s\r\n", g_session.GetJobName(g_session.GetDisplayJob(), -1));
-
     CGameMode* gameMode = g_modeMgr.GetGameMode();
     if (gameMode != nullptr) {
       sprintf(&g_crashString[strlen(g_crashString)], "%s %d %d\r\n", gameMode->MapName().c_str(), g_session.m_playerX, g_session.m_playerY);
@@ -286,7 +266,6 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
     const int64_t startTime = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::duration(g_session.m_startTimeTicks)).count();
     const int64_t loginTime = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::duration(g_session.m_loginTimeTicks)).count();
     sprintf(&g_crashString[strlen(g_crashString)], "\r\n%I64d - %I64d", startTime, loginTime);
-
     int64_t reportTime = std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     PROCESS_MEMORY_COUNTERS_EX memCounters;
     double workingSet = 0.0;
@@ -304,7 +283,6 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
   }
 
   DialogBoxParamA(GetModuleHandleA(nullptr), MAKEINTRESOURCEA(117), nullptr, DialogFunc, 0);
-
   if (g_unhandledExceptionCallback != nullptr) {
     g_unhandledExceptionCallback();
   }

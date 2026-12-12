@@ -101,7 +101,6 @@ namespace {
 std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint16_t packetType) {
   std::vector<char> packet;
   std::string name = this->nameCard.Name(actor->render.accountId);
-
   if (actor->render.state == ST_MOVE) {
     packet.resize(sizeof(ActorMoveEntryPacket), 0);
     ActorMoveEntryPacket* entry = reinterpret_cast<ActorMoveEntryPacket*>(packet.data());
@@ -116,7 +115,6 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     auto& route = actor->route;
     const DWORD now = timeGetTime();
     route.Sample(now, &x, &y, &metadata);
-
     int cellX;
     int subX;
     if (x <= 0.0f) {
@@ -147,7 +145,6 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->moveData[3] = static_cast<std::uint8_t>((destinationX << 2) | ((destinationY >> 8) & 0x03));
     entry->moveData[4] = static_cast<std::uint8_t>(destinationY);
     entry->moveData[5] = static_cast<std::uint8_t>((subX << 4) | (subY & 0x0F));
-
     entry->packetType = packetType;
     entry->packetLength = static_cast<std::uint16_t>(name.size()) + static_cast<std::uint16_t>(packet.size());
     entry->objectType = actor->objectType;
@@ -170,7 +167,6 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->level = actor->characterLevel;
     entry->font = static_cast<std::uint16_t>(actor->render.fontSequenceState);
     entry->bodyPalette = static_cast<std::uint16_t>(actor->render.bodyPalette);
-
     if (actor->objectType == PC_TYPE) {
       CPc* pc = static_cast<CPc*>(actor);
       entry->honor = static_cast<std::uint16_t>(pc->honor);
@@ -198,7 +194,6 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->posDir[0] = static_cast<std::uint8_t>(cellX >> 2);
     entry->posDir[1] = static_cast<std::uint8_t>((cellX << 6) | ((cellY >> 4) & 0x3F));
     entry->posDir[2] = static_cast<std::uint8_t>((cellY << 4) | (direction & 0x0F));
-
     if (actor->render.state == ST_DEAD) {
       entry->state = PCSTATE_DEAD;
     } else if (actor->render.state == ST_SIT) {
@@ -325,7 +320,6 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
       float x = 0.0f;
       float y = 0.0f;
       actor->route.Sample(timeGetTime(), &x, &y, &metadata);
-
       int cellX, cellY, subX, subY;
       SplitMovementCoordinate(x, cellX, subX);
       SplitMovementCoordinate(y, cellY, subY);

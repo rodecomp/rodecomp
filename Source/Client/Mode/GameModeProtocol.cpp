@@ -25,7 +25,6 @@ void SendPacketHeader(std::uint16_t packetType) {
   GetRagConnection().Send(sizeof(packet), packet);
 }
 
-
 // OFFSET: 0x00D08620
 // FUNCTION: fn_21590
 void SendPacketHeader2(std::uint16_t packetType) {
@@ -33,4 +32,3 @@ void SendPacketHeader2(std::uint16_t packetType) {
   packet[0] = packetType;
   GetRagConnection().Send(sizeof(packet), packet);
 }
-

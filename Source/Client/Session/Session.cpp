@@ -109,7 +109,6 @@ public:
   std::string& operator[](int index);
   int TokenCount() const;
   void Parse(const std::string& text);
-
   /* 0000 */ std::vector<std::string> tokens;
 };
 
@@ -684,7 +683,8 @@ const char* CSession::GetBgmFileName(const char* rswName) {
     name.erase(position - 4, 3);
   }
 
-  auto found = std::lower_bound(this->m_bgmFileNames.begin(), this->m_bgmFileNames.end(), name.c_str(),
+  auto found = std::lower_bound(
+    this->m_bgmFileNames.begin(), this->m_bgmFileNames.end(), name.c_str(),
                                 [](const std::pair<const char*, const char*>& entry, const char* value) { return std::strcmp(entry.first, value) < 0; });
   if (found != this->m_bgmFileNames.end() && std::strcmp(found->first, name.c_str()) == 0) {
     return found->second;
@@ -703,8 +703,7 @@ bool CSession::HasMiniPartyRecords() const {
 // FUNCTION: fn_23565
 bool CSession::HasInventorySearchItem(int itemId) const {
   if (!this->inventoryCategories[10].empty()) {
-    for (std::list<ITEM_INFO>::const_iterator item = this->inventoryCategories[10].begin();
-         item != this->inventoryCategories[10].end(); ++item) {
+    for (std::list<ITEM_INFO>::const_iterator item = this->inventoryCategories[10].begin(); item != this->inventoryCategories[10].end(); ++item) {
       if (std::atoi(item->itemId.c_str()) == itemId) {
         return true;
       }
@@ -1094,8 +1093,9 @@ ITEM_INFO CSession::GetInventoryCategoryItemInfoBySequence(int list, int index) 
 // OFFSET: 0x00DDF7B0
 // FUNCTION: fn_23425
 int CSession::GetCommandId(const char* name) const {
-  auto found = std::lower_bound(this->m_commandIds.begin(), this->m_commandIds.end(), name,
-                                [](const std::pair<const char*, int>& entry, const char* value) { return std::strcmp(entry.first, value) < 0; });
+  auto found = std::lower_bound(this->m_commandIds.begin(), this->m_commandIds.end(), name, [](const std::pair<const char*, int>& entry, const char* value) {
+    return std::strcmp(entry.first, value) < 0;
+  });
   if (found != this->m_commandIds.end() && std::strcmp(found->first, name) == 0) {
     return found->second;
   }
@@ -1211,7 +1211,31 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       parts[0] += token;
       parts[0] += " ";
     }
-  } else if ((tokenizer[0] == "/" "\xB0\xC5" "\xB7\xA1" || tokenizer[0] == "/" "r" "j" "f" "o" || tokenizer[0] == "/" "\xB1\xB3" "\xC8\xAF" || tokenizer[0] == "/" "r" "y" "g" "h" "k" "s" || tokenizer[0] == "/" "deal" || tokenizer[0] == "/" "\xA4\xB7" "\xA4\xA7" "\xB9\xCC") && tokenizer.TokenCount() == 2) {
+  } else if ((tokenizer[0] == "/"
+                              "\xB0\xC5"
+                              "\xB7\xA1" ||
+              tokenizer[0] == "/"
+                              "r"
+                              "j"
+                              "f"
+                              "o" ||
+              tokenizer[0] == "/"
+                              "\xB1\xB3"
+                              "\xC8\xAF" ||
+              tokenizer[0] == "/"
+                              "r"
+                              "y"
+                              "g"
+                              "h"
+                              "k"
+                              "s" ||
+              tokenizer[0] == "/"
+                              "deal" ||
+              tokenizer[0] == "/"
+                              "\xA4\xB7"
+                              "\xA4\xA7"
+                              "\xB9\xCC") &&
+             tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_EXCHANGE_ITEM;
     parts[0] = tokenizer[1];
     offset = -1;
@@ -1880,8 +1904,9 @@ bool CSession::IsIndoorMapName(const char* name) const {
     value.erase(position - 4, 3);
   }
 
-  auto found = std::lower_bound(this->m_indoorRswNames.begin(), this->m_indoorRswNames.end(), value.c_str(),
-                                [](const char* left, const char* right) { return std::strcmp(left, right) < 0; });
+  auto found = std::lower_bound(this->m_indoorRswNames.begin(), this->m_indoorRswNames.end(), value.c_str(), [](const char* left, const char* right) {
+    return std::strcmp(left, right) < 0;
+  });
   return found != this->m_indoorRswNames.end() && std::strcmp(*found, value.c_str()) == 0;
 }
 
@@ -1976,7 +2001,6 @@ bool CSession::IsPartyRecommendTarget(std::uint32_t aid) {
   }
 
   CGameActor* actor = g_session.FindGameActor(aid);
-
   if (!actor) {
     return false;
   }
@@ -1986,8 +2010,7 @@ bool CSession::IsPartyRecommendTarget(std::uint32_t aid) {
     return false;
   }
 
-  return 50 >= static_cast<std::int16_t>(actor->characterLevel) && g_session.IsBabyJob(aid) != true &&
-         static_cast<unsigned>(aid - JT_NOVICE_H) > 20;
+  return 50 >= static_cast<std::int16_t>(actor->characterLevel) && g_session.IsBabyJob(aid) != true && static_cast<unsigned>(aid - JT_NOVICE_H) > 20;
 }
 
 // OFFSET: 0x00E2F710
@@ -2103,7 +2126,6 @@ void CSession::IgnoreText(std::string text) {
 // FUNCTION: fn_23616
 void CSession::SaveMiniPartyInfo() {
   std::string text("");
-
   for (auto it = this->miniPartyRecords.begin(); it != this->miniPartyRecords.end(); ++it) {
     char line[512];
     std::memset(line, 0, sizeof(line));
@@ -2190,15 +2212,14 @@ void SetMemberFlags(std::uint32_t* flags) {
 void CSession::SetEquippedArrowIndex(std::uint32_t value) {
   this->equippedArrowIndex = value;
   this->InvalidateWindowFrames();
-
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (!mode) {
     return;
   }
 
-  std::vector<ActiveSkillEffect>::iterator it = std::find_if(
-      g_activeSkillEffects.begin(), g_activeSkillEffects.end(),
-      [](const ActiveSkillEffect& effect) { return effect.id == EFST_CLIENT_ONLY_EQUIP_ARROW; });
+  std::vector<ActiveSkillEffect>::iterator it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
+    return effect.id == EFST_CLIENT_ONLY_EQUIP_ARROW;
+  });
 
   if (it == g_activeSkillEffects.end()) {
     if (value) {
@@ -2418,8 +2439,8 @@ ITEM_INFO CSession::GetCardItemAt(std::size_t index) const {
 // FUNCTION: fn_24177
 bool CSession::IsRequestReady(int requestId) {
   std::list<ShortcutCooldownRecord>::iterator it = std::find_if(this->m_requestTimers.begin(), this->m_requestTimers.end(), [requestId](const ShortcutCooldownRecord& record) {
-    return requestId == record.id || record.id == 0x241;
-  });
+      return requestId == record.id || record.id == 0x241;
+    });
   if (it != this->m_requestTimers.end() && it->end - 100 > timeGetTime()) {
     return false;
   }
@@ -2434,8 +2455,7 @@ void CSession::RefreshHpSpWindows() {
   }
 
   if (g_windowMgr.basicInfoWnd) {
-    if (this->maxHp < this->hp ||
-        this->m_maxSp < this->m_sp) {
+    if (this->maxHp < this->hp || this->m_maxSp < this->m_sp) {
       return;
     }
 
@@ -2553,12 +2573,9 @@ bool CSession::AreInventoryCategoriesEmpty() const {
 // OFFSET: 0x00DFA3C0
 // FUNCTION: fn_23573
 bool CSession::HasItem1740Number(int value) const {
-  std::list<ITEM_INFO>::const_iterator it = std::find_if(
-    this->m_merchantShopItems.begin(), this->m_merchantShopItems.end(),
-    [value](const ITEM_INFO& item) {
-      return value == std::atoi(item.itemId.c_str());
-    }
-  );
+  std::list<ITEM_INFO>::const_iterator it = std::find_if(this->m_merchantShopItems.begin(), this->m_merchantShopItems.end(), [value](const ITEM_INFO& item) {
+    return value == std::atoi(item.itemId.c_str());
+  });
 
   return it != this->m_merchantShopItems.end();
 }
@@ -2641,7 +2658,6 @@ void CSession::FlagCartItem(std::uint32_t id) {
 // FUNCTION: fn_23596
 void CSession::CollectFilteredMerchantMyShopItems() {
   this->m_merchantMyShopItems.erase(this->m_merchantMyShopItems.begin(), this->m_merchantMyShopItems.end());
-
   const int count = static_cast<int>(this->m_inventoryItems.size());
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item = this->GetInventoryItemAt(i);
@@ -2669,7 +2685,6 @@ static std::uint32_t FindListedPrice(const std::list<ITEM_INFO>& items, int item
 // FUNCTION: fn_23597
 void CSession::RefreshMerchantMyShopItems() {
   this->CollectFilteredMerchantMyShopItems();
-
   for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end();) {
     const int itemId = std::atoi(it->itemId.c_str());
     const std::uint32_t value = FindListedPrice(this->m_merchantMirrorItems, itemId);
@@ -2858,7 +2873,6 @@ void CSession::LoadMiniPartyInfo() {
   file.Read(data, size);
   data[size] = '\0';
   file.Close();
-
   enum MiniPartyParseState : int {
     MINI_PARTY_PARSE_ACTIVE = 1,
     MINI_PARTY_PARSE_ID = 2,
@@ -2871,8 +2885,7 @@ void CSession::LoadMiniPartyInfo() {
     record.active = 1;
     switch (data[i]) {
     case ',': {
-      if (_mbsstr(reinterpret_cast<const unsigned char*>(name),
-            reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) != nullptr) {
+      if (_mbsstr(reinterpret_cast<const unsigned char*>(name), reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) != nullptr) {
         if (state == MINI_PARTY_PARSE_ID) {
           ++i;
           record.id = std::atoi(&data[i]);
@@ -2923,12 +2936,10 @@ void CSession::LoadExternalSettings() {
   switch (g_serviceType) {
   case ServiceKorea:
     switch (g_serviceMode) {
-    case ServerSakray:
-      {
+    case ServerSakray: {
         const char* fileName = std::strstr(g_launchServerName, "QmSakray") != nullptr ? "Lua Files\\service_korea\\ExternalSettings_kr_sak_qm" : "Lua Files\\service_korea\\ExternalSettings_kr_sak";
-        this->m_hotkeyScript->Load(fileName, true, false);
-      }
-      break;
+      this->m_hotkeyScript->Load(fileName, true, false);
+    } break;
     case ServerLocal:
       this->m_hotkeyScript->Load("Lua Files\\service_korea\\ExternalSettings_kr_indoor", true, false);
       break;
@@ -3078,32 +3089,20 @@ void CSession::LoadExternalSettings() {
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "JobLevel3rd", &this->m_maxJobLevel3rd);
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "JobLevelExtend2", &this->m_maxJobLevelExtend2);
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "JobLevelUpperJob", &this->m_maxJobLevelUpperJob);
-
-  if (this->m_maxBaseLevel == -1 ||
-      this->m_maxLevel == -1 ||
-      this->m_maxBaseLevelExtend2 == -1 ||
-      this->m_maxBaseLevelUpperJob == -1 ||
-      this->m_maxBaseLevelHomun == -1 ||
-      this->m_maxJobLevelNovice == -1 ||
-      this->m_maxJobLevelSuperNovice == -1 ||
-      this->m_maxJobLevelBase == -1 ||
-      this->m_maxJobLevel2nd == -1 ||
-      this->m_maxJobLevel3rd == -1 ||
-      this->m_maxJobLevelExtend2 == -1 ||
-      this->m_maxJobLevelUpperJob == -1) {
+  if (this->m_maxBaseLevel == -1 || this->m_maxLevel == -1 || this->m_maxBaseLevelExtend2 == -1 || this->m_maxBaseLevelUpperJob == -1 ||
+      this->m_maxBaseLevelHomun == -1 || this->m_maxJobLevelNovice == -1 || this->m_maxJobLevelSuperNovice == -1 || this->m_maxJobLevelBase == -1 ||
+      this->m_maxJobLevel2nd == -1 || this->m_maxJobLevel3rd == -1 || this->m_maxJobLevelExtend2 == -1 || this->m_maxJobLevelUpperJob == -1) {
     ShowErrorDialog(OBFUSCATE_ARRAY_TEXT("Error ExternSettings Value", 0x655DBD856D95E95BULL, char), 0);
   }
 
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "BaseLevel4th", &this->m_maxBaseLevel4th);
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "JobLevel4th", &this->m_maxJobLevel4th);
-
   if (this->m_maxBaseLevel4th == -1 || this->m_maxJobLevel4th == -1) {
     ShowErrorDialog(OBFUSCATE_ARRAY_TEXT("Error ExternSettings Value", 0x9DA96FE53B211987ULL, char), 0);
   }
 
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "BaseLevelDoram", &this->m_maxBaseLevelDoram);
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelTable", "JobLevelDoram", &this->m_maxJobLevelDoram);
-
   if (this->m_maxJobLevelDoram == -1) {
     ShowErrorDialog(OBFUSCATE_ARRAY_TEXT("Error ExternSettings Value", 0xA78387FF5BD35BC1ULL, char), 0);
   }
@@ -3128,7 +3127,6 @@ void CSession::LoadExternalSettings() {
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelAuraTable", "Default185LvAura_sub", &this->m_default185LvAuraSub);
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelAuraTable", "MaxLevelEffect4th", &this->m_maxLevelEffect4th);
   this->m_hotkeyScript->Call("GetTableIntValueForC", "ss>d", "MaxLevelAuraTable", "MaxLevelEffect4th_sub", &this->m_maxLevelEffect4thSub);
-
   if (this->m_maxLevelEffect4th == -1 || this->m_maxLevelEffect4thSub == -1) {
     ShowErrorDialog(OBFUSCATE_ARRAY_TEXT("Error ExternSettings Value", 0x81D175D33BC75123ULL, char), 0);
   }
@@ -3138,10 +3136,10 @@ void CSession::LoadExternalSettings() {
 static int GetSystemMilliseconds() {
   SYSTEMTIME systemTime;
   GetSystemTime(&systemTime);
-  return ((systemTime.wYear & 0xff) * 32140800 + systemTime.wMonth * 2678400 + systemTime.wDay * 86400 + (systemTime.wHour + 9) * 3600 + systemTime.wMinute * 60 +
-          systemTime.wSecond) *
+  return ((systemTime.wYear & 0xff) * 32140800 + systemTime.wMonth * 2678400 + systemTime.wDay * 86400 + (systemTime.wHour + 9) * 3600 +
+          systemTime.wMinute * 60 + systemTime.wSecond) *
            1000 +
-    systemTime.wMilliseconds;
+         systemTime.wMilliseconds;
 }
 
 // OFFSET: 0x00DE3F20
@@ -3154,7 +3152,6 @@ void CSession::Init() {
   GetModuleFileNameA(nullptr, modulePath, MAX_PATH);
   const char* fileName = std::strrchr(modulePath, '\\') + 1;
   std::strncpy(directory, modulePath, std::strlen(modulePath) - std::strlen(fileName));
-
   if (HKEY key; RegCreateKeyExA(HKEY_CURRENT_USER, OBFUSCATE_ARRAY_TEXT("Software\\Gravity\\RagnarokOnline", 0x2FE993D1DDE1F197ULL, char), 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, nullptr) == ERROR_SUCCESS) {
     std::string valueName = OBFUSCATE_ARRAY_TEXT("RagPath", 0xE7978FB5A94DD7FDULL, char);
     if (g_serviceMode == ServerSakray) {
@@ -3185,7 +3182,6 @@ void CSession::Init() {
   this->mapPropertyId = 0;
   g_mapPropertyMgr->Clear();
   g_activeSkillEffects.clear();
-
   this->m_whisperOption1 = 0;
   this->m_petNameModified = 0;
   this->petJob = -1;
@@ -3198,7 +3194,6 @@ void CSession::Init() {
   this->m_petAutoFeed = 0;
   this->m_monsterTalkId = -1;
   std::sprintf(this->petName, "");
-
   std::sprintf(this->m_homunName, "");
   int* homunStats = this->m_homunStats;
   for (int index = 0; index < 8; ++index) {
@@ -3273,10 +3268,8 @@ void CSession::Init() {
   this->m_hotkeyScript = nullptr;
   this->elementalGid = -1;
   this->LoadProhibitionLog();
-
   this->ClearStoreSearchResults();
   this->ClearPairValues(1, 1, 1);
-
   this->m_lockItemDrop = false;
   for (int index = 0; index < 11; ++index) {
     this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
@@ -3312,7 +3305,6 @@ void CSession::Init() {
   this->playerAppearanceState = 0;
   this->m_bodyCostume = 0;
   this->m_lastIntervalTime = timeGetTime();
-
   this->automaticSkillHotkey = 0;
   this->m_currentHotkey = 0;
   this->petGid = INVALID_AID;
@@ -3335,10 +3327,8 @@ void CSession::Init() {
 // FUNCTION: fn_23508
 void CSession::InitVariables() {
   this->replayCharacterValues[1] = SquareRoot(50.0f);
-
   const int roll = std::rand() % 1024;
   const int randomValue = (roll >= 0 ? roll : 0) + 1;
-
   this->m_zeny = 0;
   this->m_exp = 0;
   this->m_jobExp = 0;
@@ -3360,7 +3350,6 @@ void CSession::InitVariables() {
   this->m_jobLevel = randomValue;
 
   std::memcpy(this->m_playerNameKey, "잠이들었던거야", sizeof("잠이들었던거야"));
-
   this->intelligenceBonus = 0;
   this->dexterityBonus = 0;
   this->luckBonus = 0;
@@ -3455,7 +3444,6 @@ void CSession::InitVariables() {
 void CSession::ResetInventoryItems() {
   this->m_inventoryItems.erase(this->m_inventoryItems.begin(), this->m_inventoryItems.end());
   this->m_pingSamples.erase(this->m_pingSamples.begin(), this->m_pingSamples.end());
-
   for (int index = 0; index < 10; ++index) {
     this->equippedItems[index].Reset();
   }
@@ -3467,7 +3455,6 @@ void CSession::ClearItemContainers() {
   this->m_purchaseItems.erase(this->m_purchaseItems.begin(), this->m_purchaseItems.end());
   this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
   this->m_shopItems.erase(this->m_shopItems.begin(), this->m_shopItems.end());
-
   this->exchangeMoney = 0;
 
   for (int index = 0; index < 10; ++index) {
@@ -3481,10 +3468,8 @@ void CSession::ClearItemContainers() {
   }
 
   this->m_cartItems.erase(this->m_cartItems.begin(), this->m_cartItems.end());
-
   g_session.m_skillBundle.skills.clear();
   this->m_friends.erase(this->m_friends.begin(), this->m_friends.end());
-
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode != nullptr) {
     for (std::list<MessengerMember>::iterator it = this->m_partyMembers.begin(); it != this->m_partyMembers.end(); ++it) {
@@ -3513,12 +3498,12 @@ void CSession::ClearStoreSearchResults() {
 }
 
 namespace {
-struct ParameterNameLess {
-  // INLINED
+  struct ParameterNameLess {
+    // INLINED
   bool operator()(const std::pair<std::string, std::vector<std::string>>& entry, const std::string& name) const {
     return std::strcmp(entry.first.c_str(), name.c_str()) < 0;
   }
-};
+  };
 }
 
 template <>
@@ -3528,7 +3513,6 @@ constexpr auto std::lower_bound<std::vector<std::pair<std::string, std::vector<s
   std::_Adl_verify_range(_First, _Last);
   auto _UFirst = std::_Get_unwrapped(_First);
   std::_Iter_diff_t<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator> _Count = std::distance(_UFirst, std::_Get_unwrapped(_Last));
-
   while (0 < _Count) {
     const std::_Iter_diff_t<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator> _Count2 = _Count / 2;
     const auto _UMid = std::next(_UFirst, _Count2);
@@ -3550,7 +3534,6 @@ const std::vector<std::string>* CSession::GetFogParameters(const char* rswName, 
   *found = 0;
   // GLOBAL: gl_24841
   static std::vector<std::string> s_defaultFogParameters(4);
-
   std::string name = rswName;
   const std::size_t position = name.rfind("@");
   if (position != std::string::npos && position >= 4) {
@@ -3573,7 +3556,6 @@ const std::vector<std::string>* CSession::GetMapViewParameters(const char* rswNa
   *found = 0;
   // GLOBAL: gl_24993
   static std::vector<std::string> s_defaultParameters(9);
-
   std::string name = rswName;
   const std::size_t position = name.rfind("@");
   if (position != std::string::npos && position >= 4) {
@@ -3594,7 +3576,6 @@ const std::vector<std::string>* CSession::GetMapViewParameters(const char* rswNa
 // FUNCTION: fn_23509
 BOOL CSession::LoadMapViewParameters() {
   this->m_mapViewParameters.clear();
-
   CFile file;
   if (!file.Open("ViewPointTable.txt", 0, true, false)) {
     return FALSE;
@@ -4131,10 +4112,9 @@ void CSession::InitCommandTables() {
   this->m_commandIds.push_back(std::pair<const char*, int>("/mable", 240));
   this->m_commandIds.push_back(std::pair<const char*, int>(LookupMessage(MSI_EXPAND_SIGHT), 241));
   this->m_commandIds.push_back(std::pair<const char*, int>(LookupMessage(MSI_DRAW_EMBLEM_FRAME_ONOFF), 243));
-  std::stable_sort(this->m_commandIds.begin(), this->m_commandIds.end(),
-                   [](const std::pair<const char*, int>& left, const std::pair<const char*, int>& right) {
-                     return std::strcmp(left.first, right.first) < 0;
-                   });
+  std::stable_sort(this->m_commandIds.begin(), this->m_commandIds.end(), [](const std::pair<const char*, int>& left, const std::pair<const char*, int>& right) {
+    return std::strcmp(left.first, right.first) < 0;
+  });
   this->m_chatCommands.push_back(std::pair<const char*, int>("/taekwon", 152));
   this->m_chatCommands.push_back(std::pair<const char*, int>("/hi", 151));
   this->m_chatCommands.push_back(std::pair<const char*, int>("/blacksmith", 146));
@@ -4228,7 +4208,6 @@ CSession::CSession()
     m_lastReceiveTick(0), m_lastSendTick(0), m_gameOptionFlag(false), m_genderChangeBlocked(false), m_itemSlotActive(true),
     playerSkillMode(0), m_startTimeTicks(0), m_loginTimeTicks(0), sessionIndex(-1) {
   this->skyMapNames.clear();
-
   CItemInfoMgr::Create();
   CSpecialPopupMgr::Create();
   CRuneSystemMgr::Create();
@@ -4288,7 +4267,6 @@ void CSession::LoadLuaDataFiles() {
   this->m_hotkeyScript->Load("Lua Files\\Common", true, false);
   this->m_hotkeyScript->Load("Lua Files\\wndInfo", true, false);
   this->m_hotkeyScript->Load("Lua Files\\HotKey", true, false);
-
   WIN32_FIND_DATAA findData;
   HANDLE find = FindFirstFileA("data", &findData);
   if (find == INVALID_HANDLE_VALUE) {
@@ -4306,7 +4284,6 @@ void CSession::LoadLuaDataFiles() {
   this->m_hotkeyScript->Load("Lua Files\\DataInfo\\AccessoryId", true, false);
   this->m_hotkeyScript->Load("Lua Files\\DataInfo\\accName_F", true, false);
   this->m_hotkeyScript->Load("Lua Files\\DataInfo\\accName", true, false);
-
   std::string chatWndInfo("ChatWndInfo_U");
   chatWndInfo = "SaveData\\ChatWndInfo_U";
   if (!this->m_hotkeyScript->Load(chatWndInfo.c_str(), false, true)) {
@@ -6081,9 +6058,7 @@ constexpr void std::_Sort_unchecked<std::pair<char const *,char const *> *, BgmF
     }
 
     auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
-
     _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
-
     if (_Mid.first - _First < _Last - _Mid.second) {
       _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
       _First = _Mid.second;
@@ -6111,9 +6086,7 @@ constexpr void std::_Sort_unchecked<char * *, RswNameLess>(char * * _First, char
     }
 
     auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
-
     _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
-
     if (_Mid.first - _First < _Last - _Mid.second) {
       _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
       _First = _Mid.second;
@@ -6130,7 +6103,6 @@ void CSession::LoadSessionTables() {
   CSession* session = this;
   ++g_sessionTableLoadCount;
   session->InitJobHitWaveName();
-
   {
     std::vector<char*> tokens;
     session->m_bgmFileNames.clear();
@@ -6144,7 +6116,6 @@ void CSession::LoadSessionTables() {
 
   session->m_tableLoader.LoadTokens(session->m_indoorRswNames, "indoorRswTable.txt", COMMON_OBJECT_TOKENS_HASH);
   std::sort(session->m_indoorRswNames.begin(), session->m_indoorRswNames.end(), RswNameLess());
-
   session->LoadMapViewParameters();
   session->InitSkillEffectIds();
   ImportMessageTable();
@@ -6154,7 +6125,6 @@ void CSession::LoadSessionTables() {
   LoadItemNameTables();
   Sub7739F0();
   g_simpleStringMgr->Init();
-
   constexpr std::array<char, 15> source = OBFUSCATE_SOURCE("Ragnarok Setup", 0x9171997D6963C9F7ULL);
   thread_local EncryptedName<sizeof(source), 0x9171997D6963C9F7ULL> setupName(source);
   if (HWND window = FindWindowA(nullptr, setupName.Text())) {
