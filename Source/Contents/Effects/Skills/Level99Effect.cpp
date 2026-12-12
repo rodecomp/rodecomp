@@ -60,13 +60,15 @@ __forceinline void UpdateRingVerticesInlined(CLevel99Effect* self, CParticle* pa
     const int ringTilt = particle->phaseParameter;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
-    const float offsetX = radius * g_cosTable[ringTilt] * cosine;
+    const float spread = radius * g_cosTable[ringTilt];
     const float height = radius * g_sinTable[ringTilt];
-    const float offsetZ = radius * g_cosTable[ringTilt] * sine;
+    const float offsetX = spread * cosine;
+    const float offsetZ = spread * sine;
 
     EffectPoint points[2];
     const float scale = particle->scale;
     points[0].x = scale * cosine;
+    points[0].y = 0.0f;
     points[0].z = scale * sine;
     points[1].x = points[0].x + offsetX;
     points[1].y = 0.0f - height;
