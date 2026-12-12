@@ -11,47 +11,48 @@ bool CBitmapRes::DecodeJpeg(const void* data, int bytes) {
     return false;
   }
 
-  properties.jpegSize = bytes;
   properties.jpegBytes = const_cast<unsigned char*>(static_cast<const unsigned char*>(data));
+  properties.jpegSize = bytes;
   unsigned char* source;
 
   if (ijlRead(&properties, 1) == 0) {
     this->image.width = properties.jpegWidth;
     this->image.height = properties.jpegHeight;
-    source = new unsigned char[properties.jpegHeight * properties.jpegWidth * 3];
-    this->image.pixels = new std::uint32_t[this->image.height * this->image.width];
-    properties.dibWidth = this->image.width;
-    properties.dibHeight = this->image.height;
+    source = new unsigned char[this->image.width * this->image.height * 3];
+    this->image.pixels = new std::uint32_t[this->image.width * this->image.height];
     properties.dibBytes = source;
     properties.dibColor = 2;
+    properties.dibWidth = this->image.width;
+    properties.dibHeight = this->image.height;
     properties.dibChannels = 3;
     properties.dibPadding = 0;
 
     if (ijlRead(&properties, 3) != 0) {
       delete[] source;
+      source = nullptr;
       delete[] this->image.pixels;
       this->image.pixels = nullptr;
-
       return false;
     }
-  } else {
-    source = reinterpret_cast<unsigned char*>(this);
   }
-
   ijlFree(&properties);
 
   for (int y = 0; y < this->image.height; ++y) {
-    const unsigned char* input = &source[3 * this->image.width * y];
-    std::uint32_t* out = &this->image.pixels[this->image.width * y];
+    const unsigned char* input = source + y * this->image.width * 3;
+    std::uint32_t* out = this->image.pixels + this->image.width * y;
     if (!input) {
       return false;
     }
 
     for (int x = 0; x < this->image.width; ++x) {
-      const unsigned red = input[2];
-      const unsigned green = input[1];
-      const unsigned blue = input[0];
-      *out++ = red >= 254 && green <= 3 && blue >= 254 ? 0x000A0A0Au : (((((0xFFu << 8) + red) << 8) + green) << 8) + blue;
+      int blue = input[0];
+      int green = input[1];
+      int red = input[2];
+      if (red >= 0xFE && red <= 0xFF && green >= 0 && green <= 3 && blue >= 0xFE && blue <= 0xFF) {
+        *out++ = 0x000A0A0Au;
+      } else {
+        *out++ = (0xFFu << 24) | (red << 16) | (green << 8) | blue;
+      }
       input += 3;
     }
   }
