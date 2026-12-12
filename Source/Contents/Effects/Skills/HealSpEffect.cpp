@@ -194,15 +194,13 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
 }
 
 // INLINED
-static void SetMotion(CSpriteParticle* sprite, float angle, float lift, float acceleration, float delay, float fade, const vector3d& velocity) {
+static void SetMotion(CSpriteParticle* sprite, float radius, float angle, float lift, float acceleration, float delay, float fade) {
+  sprite->animationParameter = radius;
   sprite->animationParameters[0] = angle;
   sprite->animationParameters[1] = lift;
   sprite->animationParameters[2] = acceleration;
   sprite->animationParameters[3] = delay;
   sprite->animationParameters[4] = fade;
-  sprite->velocity.x = velocity.x;
-  sprite->velocity.y = velocity.y;
-  sprite->velocity.z = velocity.z;
 }
 
 // OFFSET: 0x00B458E0
@@ -219,8 +217,8 @@ void CHealSp::OnProcess() {
     CSpriteParticle* sprite = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
     sprite->life = 0.5f;
     sprite->scale = 0.55f;
-    sprite->animationParameter = 3.0f;
-    SetMotion(sprite, angle, -1.2f, 0.02666667f, 20.0f, 0.0f, point);
+    SetMotion(sprite, 3.0f, angle, -1.2f, 0.02666667f, 20.0f, 0.0f);
+    sprite->velocity = point;
     sprite->SetSprite("이팩트\\particle2.spr");
     sprite->SetAction("이팩트\\particle2.act");
     sprite->alpha = 254;
