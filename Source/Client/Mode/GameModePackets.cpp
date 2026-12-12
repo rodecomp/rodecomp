@@ -12515,7 +12515,8 @@ void CGameMode::ReceiveMapMove(const unsigned char* data) {
   char name[17];
   std::memcpy(name, packet->mapName, sizeof(packet->mapName));
   name[16] = '\0';
-  std::string mapName(name);
+  std::string mapName;
+  mapName.assign(name);
   mapName.resize(mapName.size() - 4);
 
   if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
