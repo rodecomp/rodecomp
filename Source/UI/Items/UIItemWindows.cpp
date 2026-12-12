@@ -8872,13 +8872,12 @@ void UIMerchantShopMakeWnd::Paint() {
 
     const int column = visible % this->columns * 42;
     const int top = visible / this->columns * 42;
-    const int x = column + 7;
-    this->DrawItemAndQuantity(x, top + 48, *it, 0, 0);
+    this->DrawItemAndQuantity((column + 7), top + 48, *it, 0, 0);
     this->DrawWrappedItemName(column + 39, top + 57, 100, &*it, 0, 0, 12);
 
     if (0 < it->grade) {
       this->DrawBitmap(
-        x, top + 60,
+        (column + 7), top + 60,
         static_cast<CBitmapRes*>(
           ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
         ),
