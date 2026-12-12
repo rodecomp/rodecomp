@@ -5457,9 +5457,10 @@ void CEZ2STREffect::OnProcess() {
     int frame = this->particle->elapsedFrames - 30;
     if (frame >= 0 && frame % 64 == 0) {
       CRenderObject* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave(
-        "effect\\ABC_ABYSS_SQUARE.wav", player->placement.position.x - this->position[0], 0.0f, player->placement.position.z - this->position[2], 250, 40, 1.0f, 0
-      );
+      vector3d offset;
+      offset = player->placement.position;
+      offset -= this->positionVector;
+      g_soundMgr->PlayWave("effect\\ABC_ABYSS_SQUARE.wav", offset.x, 0.0f, offset.z, 250, 40, 1.0f, 0);
     }
   }
 
