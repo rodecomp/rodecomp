@@ -21,22 +21,6 @@ static void TickLiveSlots(EffectPrimitiveSlot* slots) {
   }
 }
 
-// INLINED
-static __forceinline void RotatePairX(vector3d& point, int angle) {
-  const float z = point.z;
-  const float y = point.y;
-  point.z = z * g_cosTable[angle] - y * g_sinTable[angle];
-  point.y = y * g_cosTable[angle] + z * g_sinTable[angle];
-}
-
-// INLINED
-static __forceinline void RotatePairY(vector3d& point, int angle) {
-  const float x = point.x;
-  const float z = point.z;
-  point.x = x * g_cosTable[angle] - z * g_sinTable[angle];
-  point.z = z * g_cosTable[angle] + x * g_sinTable[angle];
-}
-
 namespace {
   // INLINED
   template <typename Retarget>
@@ -331,19 +315,6 @@ bool CEffectPrim::PrimCHOOKGI() {
   }
 
   return true;
-}
-
-// OFFSET: 0x00BE7320
-// FUNCTION: fn_19932
-void CEffectPrim::Tei_TowardScreen(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1) {
-  RotatePairX(vec1, rot1);
-  RotatePairX(vec2, rot1);
-  RotatePairX(vec3, rot1);
-  RotatePairX(vec4, rot1);
-  RotatePairY(vec1, rot0);
-  RotatePairY(vec2, rot0);
-  RotatePairY(vec3, rot0);
-  RotatePairY(vec4, rot0);
 }
 
 // OFFSET: 0x00BE8680
