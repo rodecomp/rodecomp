@@ -251,10 +251,8 @@ void UIMenuIconWnd::OnLBtnUp(int x, int y) {}
 // OFFSET: 0x0084BD40
 // FUNCTION: fn_10620
 void UIMenuIcon::OnMouseMove(int x, int y) {
-  const auto assignTooltip = [this](const std::string& text) { this->m_tooltip = text; };
   int behaviorId = 10041;
   int message = MSI_EMPTY;
-  bool known = true;
   switch (this->geometry.id) {
   case ID_STATUS:
     behaviorId = WID_STATUSWND;
@@ -346,23 +344,21 @@ void UIMenuIcon::OnMouseMove(int x, int y) {
     message = MSI_PROBABILITY_TITLE;
     break;
   default:
-    known = false;
     break;
   }
 
-  if (known) {
+  if (message != MSI_EMPTY) {
     const char* behavior = nullptr;
     g_session.m_hotkeyScript->Call("GetBeHaviorOfWindow", "d>s", behaviorId, &behavior);
     if (std::strlen(behavior) != 0) {
-      assignTooltip(FormatOwnedString("%s (%s)", LookupMessage(message), behavior));
+      this->m_tooltip = static_cast<const std::string&>(FormatOwnedString("%s (%s)", LookupMessage(message), behavior));
     } else {
       this->m_tooltip = LookupMessage(message);
     }
   }
 
   if (this->geometry.id == ID_OPTION) {
-    const std::string text = FormatOwnedString("%s (%s)", LookupMessage(message), "Esc");
-    this->m_tooltip = text;
+    this->m_tooltip = static_cast<const std::string&>(FormatOwnedString("%s (%s)", LookupMessage(message), "Esc"));
   }
 }
 
