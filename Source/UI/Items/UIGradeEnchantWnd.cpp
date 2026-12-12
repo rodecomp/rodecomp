@@ -211,19 +211,19 @@ inline void UIGradeEnchant_BtnStart::InitializeBitmaps() {
 // FUNCTION: fn_09753
 void UIGradeEnchantWnd::OnCreate(int, int) {
   if (UIBitmapButton* close = this->AddCloseButton("", 0)) {
-    close->Move(0x180, 0x14);
+    close->Move(384, 20);
   }
 
   auto* title = new UIBasicButton();
   title->Configure(0x2A, LookupMessage(MSI_BOOK_CLOSE));
-  title->Move(0x159, 299);
+  title->Move(345, 299);
   title->SetId(ID_CANCEL);
   this->AddChild(title);
 
   UIGradeEnchant_BtnStart* start = new UIGradeEnchant_BtnStart();
   this->startButton = start;
   start->InitializeBitmaps();
-  this->startButton->Move(0x23, 0x123);
+  this->startButton->Move(35, 291);
   this->startButton->SetId(ID_OK);
   {
     UIGradeEnchant_BtnStart* button = this->startButton;
@@ -235,7 +235,7 @@ void UIGradeEnchantWnd::OnCreate(int, int) {
   UIGradeEnchant_BtnEnhancedUp* enhancedUp = new UIGradeEnchant_BtnEnhancedUp();
   this->enhancedUpButton = enhancedUp;
   enhancedUp->InitializeBitmaps();
-  this->enhancedUpButton->Move(0x9E, 0xE1);
+  this->enhancedUpButton->Move(158, 225);
   this->enhancedUpButton->SetId(ID_UP);
   {
     UIGradeEnchant_BtnEnhancedUp* button = this->enhancedUpButton;
@@ -247,7 +247,7 @@ void UIGradeEnchantWnd::OnCreate(int, int) {
   UIGradeEnchant_BtnEnhancedDown* enhancedDown = new UIGradeEnchant_BtnEnhancedDown();
   this->enhancedDownButton = enhancedDown;
   enhancedDown->InitializeBitmaps();
-  this->enhancedDownButton->Move(0x9E, 0xF0);
+  this->enhancedDownButton->Move(158, 240);
   this->enhancedDownButton->SetId(ID_DOWN);
   {
     UIGradeEnchant_BtnEnhancedDown* button = this->enhancedDownButton;
@@ -262,7 +262,7 @@ void UIGradeEnchantWnd::OnCreate(int, int) {
   help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", 2, 0);
   help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", 3, 0);
   help->SetSize(help->BitmapWidth(), help->BitmapHeight());
-  help->Move(0x8C, 100);
+  help->Move(140, 100);
   help->SetTooltip(LookupMessage(MSI_CHECK_PROBABILITY));
   help->SetId(GRADEENCHANT_BUTTON_PROBABILITY);
   this->AddChild(help);

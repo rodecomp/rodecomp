@@ -1530,16 +1530,16 @@ void UINoticeWnd::OnWheel(int delta) {
 // OFFSET: 0x008A8AD0
 // FUNCTION: fn_11715
 void UIPayConfirmWnd::Configure(const std::string& text, int itemId) {
-  UIMessageBox::Configure(text.c_str(), 2, 187, 0, LookupMessage(MSI_WARNING), 0xDC, 0x85, 1, nullptr);
+  UIMessageBox::Configure(text.c_str(), 2, 187, 0, LookupMessage(MSI_WARNING), 220, 133, 1, nullptr);
 
-  this->viewer->Resize(0xA5, 0x50);
-  this->viewer->Move(7, 0x17);
+  this->viewer->Resize(165, 80);
+  this->viewer->Move(7, 23);
   this->viewer->SetBackgroundColor(0xFFFF00FF);
 
   auto& children = this->m_children;
   auto accept = std::find_if(children.begin(), children.end(), [](UIWindow* child) { return child->geometry.id == ID_YES; });
   if (children.end() != accept) {
-    (*accept)->Move(0x59, 0x6D);
+    (*accept)->Move(89, 109);
   }
 
   auto cancel = std::find_if(children.begin(), children.end(), [](UIWindow* child) { return child->geometry.id == ID_NO; });
@@ -1549,7 +1549,7 @@ void UIPayConfirmWnd::Configure(const std::string& text, int itemId) {
     button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 1, 0);
     button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 2, 0);
     button->Resize(button->BitmapWidth(), button->BitmapHeight());
-    button->Move(this->geometry.width - 0xE, 3);
+    button->Move(this->geometry.width - 14, 3);
   }
 
   std::string resource(FindItemDescription(itemId).identifiedResource);

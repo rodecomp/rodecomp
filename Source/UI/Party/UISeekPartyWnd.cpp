@@ -47,9 +47,9 @@ void UISeekPartyWnd::OnCreate(int, int) {
   std::sprintf(text, "%s - %d~%d", LookupMessage(MSI_PARTY_BOOKING_REQURT), minimum, maximum);
 
   this->m_label = new UIStaticText();
-  this->m_label->SetSize(this->geometry.width - 0x20, 0xF);
+  this->m_label->SetSize(this->geometry.width - 32, 15);
   this->m_label->SetTextFitted(text);
-  this->m_label->Move(0x10, 2);
+  this->m_label->Move(16, 2);
   this->m_label->shadow = 1;
   this->AddChild(this->m_label);
 
@@ -63,7 +63,7 @@ void UISeekPartyWnd::OnCreate(int, int) {
     this->m_cancelButton->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), 1, 0);
     this->m_cancelButton->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), 2, 0);
     this->m_cancelButton->SetSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
-    this->m_cancelButton->Move(this->geometry.width - 0x2E, this->geometry.height - 0x18);
+    this->m_cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->m_cancelButton->SetId(ID_CLOSE);
     this->AddChild(this->m_cancelButton);
   }
@@ -75,7 +75,7 @@ void UISeekPartyWnd::OnCreate(int, int) {
     this->m_rewriteButton->SetBitmap((path + "btn_rewrite_a" + ".bmp").c_str(), 1, 0);
     this->m_rewriteButton->SetBitmap((path + "btn_rewrite_b" + ".bmp").c_str(), 2, 0);
     this->m_rewriteButton->SetSize(this->m_rewriteButton->BitmapWidth(), this->m_rewriteButton->BitmapHeight());
-    this->m_rewriteButton->Move(this->geometry.width - 0x5C, this->geometry.height - 0x18);
+    this->m_rewriteButton->Move(this->geometry.width - 92, this->geometry.height - 24);
     this->m_rewriteButton->SetId(ID_CHARGE);
     this->AddChild(this->m_rewriteButton);
   }

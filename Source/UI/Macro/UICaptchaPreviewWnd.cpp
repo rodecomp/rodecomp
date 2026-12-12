@@ -36,7 +36,7 @@ void UICaptchaPreviewWnd::AddImageData(const void* data, int size) {
   this->m_imageReceived += size;
 
   if (this->m_imageSize == this->m_imageReceived && this->m_imageData && this->m_imageReceived) {
-    uLongf length = 0x9AB0;
+    uLongf length = 39600;
     Bytef* image = new (std::nothrow) Bytef[0x9AB0];
     uncompress(image, &length, this->m_imageData, this->m_imageReceived);
     this->m_image->m_bitmap.DecodeBitmap(image, length, false);
@@ -55,7 +55,7 @@ void UIMacroDetectorWnd::AddImageData(const void* data, int size) {
 
   if (this->m_imageSize == this->m_imageReceived) {
     if (this->m_imageData && this->m_imageReceived) {
-      uLongf length = 0x9AB0;
+      uLongf length = 39600;
       Bytef* image = new (std::nothrow) Bytef[0x9AB0];
       uncompress(image, &length, this->m_imageData, this->m_imageReceived);
       this->m_image->m_bitmap.DecodeBitmap(image, length, false);

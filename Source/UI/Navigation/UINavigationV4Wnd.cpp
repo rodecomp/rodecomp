@@ -328,7 +328,7 @@ void UIPrivateAirplaneWnd::Paint() {
   );
 
   std::list<std::string> lines;
-  this->WrapText(this->m_text, &lines, 0xa4, 0, 12, 0);
+  this->WrapText(this->m_text, &lines, 164, 0, 12, 0);
 
   std::list<std::string>::iterator it = lines.begin();
   if (it == lines.end()) {
@@ -600,32 +600,32 @@ void UINavigationroadiconWnd::OnCreate(int, int) {
 // FUNCTION: fn_03588
 void UINavigationV4Wnd::Paint() {
   if (g_navigationManager.expandedMap == true) {
-    this->DrawFilledRoundedOutline(0, 0, 0x86, 0x3d, 0xffffff);
-    this->DrawFilledRoundedOutline(1, 0x11, 0x84, 0x2b, 0);
+    this->DrawFilledRoundedOutline(0, 0, 134, 61, 0xffffff);
+    this->DrawFilledRoundedOutline(1, 17, 132, 43, 0);
     this->DrawTextAt(3, 3, LookupMessage(MSI_NAVIGATION_NAVI), 0, 0, 12, 0, 0, 0);
     if (g_navigationManager.destinationText.size() != 0) {
       this->DrawBitmap(
         2, 0x12, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\ico_destination.bmp"))), true
       );
-      this->DrawTextAt(5, 0x15, g_navigationManager.selectedNodeText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
-      this->DrawTextAt(5, 0x28, g_navigationManager.subDestinationText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
+      this->DrawTextAt(5, 21, g_navigationManager.selectedNodeText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
+      this->DrawTextAt(5, 40, g_navigationManager.subDestinationText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
     }
     return;
   }
 
   this->DrawPanelBackground(this->DrawTitleBar(true, LookupMessage(MSI_NAVIGATION_NAVI), 0), 0, "");
   this->DrawButtonBar(0, 0, 1);
-  this->FillRegion(0, 0x2b, 0x110, 1, 0xcccccc);
+  this->FillRegion(0, 43, 272, 1, 0xcccccc);
   this->DrawBitmap(
     0, this->geometry.height - 0x18,
     static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\bg_down.bmp"))), false
   );
 
   if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE && g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE) {
-    this->FillRegion(1, 0x2c, 0x10e, 0x10e, 0xcccccc);
-    this->DrawMapTexture(3, 0x2e, 0x10a);
-    this->DrawTextAt(10, 0x30, g_navigationManager.destinationTitle.c_str(), 0, 0, 12, 0xffffff, 1, 0);
-    this->DrawTextAt(10, 0x44, g_navigationManager.destinationText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
+    this->FillRegion(1, 44, 270, 270, 0xcccccc);
+    this->DrawMapTexture(3, 46, 266);
+    this->DrawTextAt(10, 48, g_navigationManager.destinationTitle.c_str(), 0, 0, 12, 0xffffff, 1, 0);
+    this->DrawTextAt(10, 68, g_navigationManager.destinationText.c_str(), 0, 0, 12, 0xffffff, 1, 0);
     this->DrawTextAt(10, this->geometry.height - 0x2a, g_navigationManager.routeText.c_str(), 0, 0, 12, 0xffffff, 1, 0
     );
 
@@ -657,12 +657,12 @@ void UINavigationV4Wnd::Paint() {
   }
 
   if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_SHARE_MAP) {
-    this->FillRegion(1, 0x2c, 0x10e, 0x10e, 0xcccccc);
-    this->DrawMapTexture(3, 0x2e, 0x10a);
+    this->FillRegion(1, 44, 270, 270, 0xcccccc);
+    this->DrawMapTexture(3, 46, 266);
     CNaviInfo* info = static_cast<CNaviInfo*>(g_navigationManager.GetCurrentTarget().object);
     if (info) {
-      this->DrawOutlinedText(9, 0x32, info->GetTitle(), 0, 0xffffff, 0, 0, 0xb, 1, 0);
-      this->DrawOutlinedText(9, 0x41, info->GetName(), 0, 0xffffff, 0, 0, 0xb, 1, 0);
+      this->DrawOutlinedText(9, 50, info->GetTitle(), 0, 0xffffff, 0, 0, 11, 1, 0);
+      this->DrawOutlinedText(9, 65, info->GetName(), 0, 0xffffff, 0, 0, 11, 1, 0);
     }
 
     if (static_cast<DWORD>(this->noticeUntil) > timeGetTime()) {
@@ -683,49 +683,49 @@ void UINavigationV4Wnd::Paint() {
 
       std::string message = LookupMessage(MSI_NAVIGATION_V4_HELP);
       std::vector<std::string> lines;
-      WrapPlainText(message.c_str(), lines, 0x26);
+      WrapPlainText(message.c_str(), lines, 38);
       int y = (0x29 - static_cast<int>(lines.size())) * 7;
       for (unsigned int index = 0; index < lines.size(); ++index) {
-        this->DrawOutlinedText(0x2a, y, lines[index].c_str(), 0, 0xffffff, 0, 0, 0xb, 1, 0);
-        y += 0xe;
+        this->DrawOutlinedText(42, y, lines[index].c_str(), 0, 0xffffff, 0, 0, 11, 1, 0);
+        y += 14;
       }
     }
 
     const int x = g_mouse.x - this->geometry.x;
     if (x > 3 && x < 0x10d) {
-      this->FillRegion(x, 0x2e, 2, 0x10a, 0xffaa2200);
+      this->FillRegion(x, 46, 2, 266, 0xffaa2200);
     }
 
     const int y = g_mouse.y - this->geometry.y;
     if (y > 0x2e && y < 0x138) {
-      this->FillRegion(3, y, 0x10a, 2, 0xffaa2200);
+      this->FillRegion(3, y, 266, 2, 0xffaa2200);
     }
   } else {
-    this->FillRegion(0x8a, 0x2c, 1, 0x10e, 0xcccccc);
-    this->FillRegion(0x8b, 0xf2, 0x84, 1, 0xcccccc);
+    this->FillRegion(138, 44, 1, 270, 0xcccccc);
+    this->FillRegion(139, 242, 132, 1, 0xcccccc);
     this->DrawBitmap(
       5, 0x2e, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\bg_dot.bmp"))), false
     );
 
-    int mapX = 0x9b;
-    int mapY = 0x3c;
-    int mapSize = 0x64;
+    int mapX = 155;
+    int mapY = 60;
+    int mapSize = 100;
     const NavigationTarget target = g_navigationManager.GetCurrentTarget();
     if (target.type == NAVIGATION_TARGET_NPC) {
-      mapX = 0xe3;
-      mapSize = 0x28;
+      mapX = 227;
+      mapSize = 40;
       this->DrawTargetSprite(
         0x93, 0x2d, 0x74, 0x74, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Anibackground.bmp")))
       );
-      mapY = 0x78;
+      mapY = 120;
     } else if (target.type == NAVIGATION_TARGET_MOB) {
-      mapX = 0xe3;
-      mapSize = 0x28;
+      mapX = 227;
+      mapSize = 40;
       this->DrawActionSprite(
         g_navigationManager.previewSprite, g_navigationManager.previewAction, 0x93, 0x2d, 0x74, 0x74, 0x5dc, true,
         static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Anibackground.bmp")))
       );
-      mapY = 0x78;
+      mapY = 120;
     }
     this->DrawMapTexture(mapX, mapY, mapSize);
 
@@ -854,10 +854,10 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         }
         const int height = (std::min)(0xA0, count * 0x10);
         history->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-        history->Resize(0xA0, height);
+        history->Resize(160, height);
         history->SendMsg(nullptr, UM_SET_CALLER_WID, WID_NAVIGATIONV4WND, 0, 0, 0);
-        int x = this->geometry.width - 0xA5;
-        int y = 0x24;
+        int x = this->geometry.width - 165;
+        int y = 36;
         this->ToScreen(x, y);
         history->Move(x, y);
       }
@@ -956,7 +956,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       break;
     case ID_CLOSE:
       if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
-        if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 0x118, 0x78, 0) == ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
           g_navigationManager.ClearSavedTarget();
@@ -981,8 +981,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     case NAVI_BUTTON_PRIVATE_AIRPLANE:
       if (!g_windowMgr.LookupWindow(WID_WAITWND)) {
         UIPrivateAirplaneWnd* window = new UIPrivateAirplaneWnd();
-        window->SetSize(0xD0, 0x6E);
-        window->Move(static_cast<int>((g_renderer->viewport.width - 0xD0) * 0.5), static_cast<int>((g_renderer->viewport.height - 0x6E) * 0.5));
+        window->SetSize(208, 110);
+        window->Move(static_cast<int>((g_renderer->viewport.width - 208) * 0.5), static_cast<int>((g_renderer->viewport.height - 110) * 0.5));
         g_windowMgr.AddRendered(window);
         if (g_navigationManager.GetCurrentTargetType() == NAVIGATION_TARGET_NPC) {
           window->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PRIVATE_AIRPLANE_WARNNING_SELECT_NPC)), 0, 0, 0);

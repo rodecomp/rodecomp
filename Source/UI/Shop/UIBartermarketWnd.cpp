@@ -854,7 +854,7 @@ void UIBarterItemPurchaseWnd::Paint() {
       unsigned hoverGreen;
       unsigned hoverBlue;
       g_skinInfo.PaletteChannels(6, 2, hoverRed, hoverGreen, hoverBlue);
-      this->FillRegion(x + 72, y + 19, 0xBF, 0x1C, RGB(hoverRed, hoverGreen, hoverBlue));
+      this->FillRegion(x + 72, y + 19, 191, 28, RGB(hoverRed, hoverGreen, hoverBlue));
     }
 
     const ITEM_INFO item = it->ToItemInfo();
@@ -938,7 +938,7 @@ void UIBartermarketWnd::Paint() {
       unsigned hoverGreen;
       unsigned hoverBlue;
       g_skinInfo.PaletteChannels(6, 2, hoverRed, hoverGreen, hoverBlue);
-      this->FillRegion(x + 72, y + 19, this->geometry.width - 0x58, 0x1C, RGB(hoverRed, hoverGreen, hoverBlue));
+      this->FillRegion(x + 72, y + 19, this->geometry.width - 88, 28, RGB(hoverRed, hoverGreen, hoverBlue));
     }
 
     const int iconY = y + 21;

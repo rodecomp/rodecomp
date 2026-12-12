@@ -325,7 +325,7 @@ void UIHotKeyWnd::OnMouseHover(int x, int y) {
   const int row = index % this->m_rowsPerPage;
   int screenX = 0;
   int screenY = 0;
-  const int x0 = this->geometry.width / 2 * column + 0x14;
+  const int x0 = this->geometry.width / 2 * column + 20;
   const int y0 = (row - 1) * this->m_rowHeight + this->m_verticalMargin + this->m_tabHeight + this->m_titleHeight;
   this->ToScreen(screenX, screenY);
 

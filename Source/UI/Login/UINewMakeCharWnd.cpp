@@ -196,7 +196,7 @@ void UIHairBitmap::OnLBtnUp(int x, int y) {
 // FUNCTION: fn_09615
 void UINewMakeCharWnd::Paint() {
   this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\make_character_ver2\\bg_makeBg.bmp"))), false);
-  this->DrawTextAt(0x2C, 0x11, LookupMessage(MSI_MAKECHARWND_TITLE), 0, 0, 0xC, 0x5F5F5F, 1, 0);
+  this->DrawTextAt(44, 17, LookupMessage(MSI_MAKECHARWND_TITLE), 0, 0, 12, 0x5F5F5F, 1, 0);
 
   for (int i = 0; i < 2; ++i) {
     CImfRes* offsets = static_cast<CImfRes*>(ResourceMgr::Instance().Load(this->m_view.imfName.c_str()));
@@ -370,7 +370,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_over.bmp", 1, 0);
   closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_press.bmp", 2, 0);
   closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
-  closeButton->Move(0x300, 9);
+  closeButton->Move(768, 9);
   closeButton->SetId(ID_CANCEL);
   this->AddChild(closeButton);
 
@@ -379,11 +379,11 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", 1, 0);
   makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", 2, 0);
   makeButton->SetSize(makeButton->BitmapWidth(), makeButton->BitmapHeight());
-  makeButton->Move(0x268, 0x17B);
+  makeButton->Move(616, 379);
   makeButton->SetText(LookupMessage(MSI_MAKECHARWND_CREATE));
-  makeButton->AddTextStyle(0, 0xE, 0x313131, 1, 1, -1000, -1000);
-  makeButton->AddTextStyle(1, 0xE, 0x313131, 1, 1, -1000, -1000);
-  makeButton->AddTextStyle(2, 0xE, 0x313131, 1, 1, -1000, -1000);
+  makeButton->AddTextStyle(0, 14, 0x313131, 1, 1, -1000, -1000);
+  makeButton->AddTextStyle(1, 14, 0x313131, 1, 1, -1000, -1000);
+  makeButton->AddTextStyle(2, 14, 0x313131, 1, 1, -1000, -1000);
   makeButton->SetId(ID_OK);
   this->AddChild(makeButton);
 
@@ -392,17 +392,17 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", 1, 0);
   cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", 2, 0);
   cancelButton->SetSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
-  cancelButton->Move(0x19, 0x17B);
+  cancelButton->Move(25, 379);
   cancelButton->SetText(LookupMessage(MSI_MAKECHARWND_CLOSE));
-  cancelButton->AddTextStyle(0, 0xE, 0x313131, 1, 1, -1000, -1000);
-  cancelButton->AddTextStyle(1, 0xE, 0x313131, 1, 1, -1000, -1000);
-  cancelButton->AddTextStyle(2, 0xE, 0x313131, 1, 1, -1000, -1000);
+  cancelButton->AddTextStyle(0, 14, 0x313131, 1, 1, -1000, -1000);
+  cancelButton->AddTextStyle(1, 14, 0x313131, 1, 1, -1000, -1000);
+  cancelButton->AddTextStyle(2, 14, 0x313131, 1, 1, -1000, -1000);
   cancelButton->SetId(ID_CANCEL);
   this->AddChild(cancelButton);
 
   this->m_nameEdit = new UIEditCtrl2();
-  this->m_nameEdit->SetSize(0x82, 0x14);
-  this->m_nameEdit->Move(0x1B3, 0x10C);
+  this->m_nameEdit->SetSize(130, 20);
+  this->m_nameEdit->Move(435, 268);
   this->m_nameEdit->maximum = 0x17;
   this->AddChild(this->m_nameEdit);
 
@@ -411,7 +411,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", 1, 0);
   human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", 2, 0);
   human->SetSize(human->BitmapWidth(), human->BitmapHeight());
-  human->Move(0x15, 0x24);
+  human->Move(21, 36);
   this->m_raceViews[CREATION_RACE_HUMAN] = human;
   this->AddChild(human);
 
@@ -429,7 +429,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   doram->SetBitmap(doramActive, 1, 0);
   doram->SetBitmap(doramActive, 2, 0);
   doram->SetSize(doram->BitmapWidth(), doram->BitmapHeight());
-  doram->Move(0x15, 0xCA);
+  doram->Move(21, 202);
   this->m_raceViews[CREATION_RACE_DORAM] = doram;
   this->AddChild(doram);
 
@@ -438,7 +438,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_over.bmp", 1, 0);
   this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_press.bmp", 2, 0);
   this->m_genderButtons[1]->SetSize(this->m_genderButtons[1]->BitmapWidth(), this->m_genderButtons[1]->BitmapHeight());
-  this->m_genderButtons[1]->Move(0x1B5, 0x3B);
+  this->m_genderButtons[1]->Move(437, 59);
   this->m_genderButtons[1]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[1]);
 
@@ -447,7 +447,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_over.bmp", 1, 0);
   this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_press.bmp", 2, 0);
   this->m_genderButtons[0]->SetSize(this->m_genderButtons[0]->BitmapWidth(), this->m_genderButtons[0]->BitmapHeight());
-  this->m_genderButtons[0]->Move(500, 0x3B);
+  this->m_genderButtons[0]->Move(500, 59);
   this->m_genderButtons[0]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[0]);
 
@@ -462,7 +462,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_over.bmp", 1, 0);
   leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_press.bmp", 2, 0);
   leftTurn->SetSize(leftTurn->BitmapWidth(), leftTurn->BitmapHeight());
-  leftTurn->Move(0x1AA, 0xB3);
+  leftTurn->Move(426, 179);
   leftTurn->SetId(ID_LEFT);
   leftTurn->m_argument = 0;
   leftTurn->SetTooltip(LookupMessage(MSI_CHARACTER_LEFT_ROLL));
@@ -473,18 +473,18 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_over.bmp", 1, 0);
   rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_press.bmp", 2, 0);
   rightTurn->SetSize(rightTurn->BitmapWidth(), rightTurn->BitmapHeight());
-  rightTurn->Move(0x227, 0xB3);
+  rightTurn->Move(551, 179);
   rightTurn->SetId(ID_RIGHT);
   rightTurn->m_argument = 0;
   rightTurn->SetTooltip(LookupMessage(MSI_CHARACTER_RIGHT_ROLL));
   this->AddChild(rightTurn);
 
   UIStaticText* hairStyleTitle = new UIStaticText();
-  hairStyleTitle->SetSize(100, 0xF);
+  hairStyleTitle->SetSize(100, 15);
   hairStyleTitle->SetText(LookupMessage(MSI_MAKECHARWND_HAIR_STYLE), 0);
   hairStyleTitle->SetColor(0x40, 0x40, 0x40);
-  hairStyleTitle->SetFont(0, 0xB, 1, 0);
-  hairStyleTitle->Move(0x261, 0x2E);
+  hairStyleTitle->SetFont(0, 11, 1, 0);
+  hairStyleTitle->Move(609, 46);
   this->AddChild(hairStyleTitle);
 
   for (int index = 0; index < 24; ++index) {
@@ -492,9 +492,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
     this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_normal.bmp", 0, 0);
     this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_over.bmp", 1, 0);
     this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", 2, 0);
-    this->m_hairStyleButtons[index]->SetSize(0x24, 0x25);
+    this->m_hairStyleButtons[index]->SetSize(36, 37);
     this->m_hairStyleButtons[index]->SetId(MAKECHAR_BUTTON_HAIR_STYLE);
-    this->m_hairStyleButtons[index]->Move((index % 4) * 0x26 + 0x25E, (index / 4) * 0x25 + 0x3B);
+    this->m_hairStyleButtons[index]->Move((index % 4) * 38 + 606, (index / 4) * 37 + 59);
     this->AddChild(this->m_hairStyleButtons[index]);
     if (index == 0) {
       this->m_hairStyleButtons[0]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
@@ -502,11 +502,11 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   }
 
   UIStaticText* hairColorTitle = new UIStaticText();
-  hairColorTitle->SetSize(100, 0xF);
+  hairColorTitle->SetSize(100, 15);
   hairColorTitle->SetText(LookupMessage(MSI_MAKECHARWND_HAIR_COLOR), 0);
   hairColorTitle->SetColor(0x40, 0x40, 0x40);
-  hairColorTitle->SetFont(0, 0xB, 1, 0);
-  hairColorTitle->Move(0x261, 0x11F);
+  hairColorTitle->SetFont(0, 11, 1, 0);
+  hairColorTitle->Move(609, 287);
   this->AddChild(hairColorTitle);
 
   char name[128];
@@ -526,7 +526,7 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
       button->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
     }
     button->m_value = 0x1EF;
-    button->Move((index % 5) * 0x1B + 0x26B, (index / 5) * 0x18 + 0x132);
+    button->Move((index % 5) * 27 + 619, (index / 5) * 24 + 306);
     this->m_hairColorButtons[index] = button;
     this->AddChild(button);
   }

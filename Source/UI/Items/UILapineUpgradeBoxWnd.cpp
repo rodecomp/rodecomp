@@ -375,7 +375,7 @@ int UILapineUpgradeBox_IngredientListWnd::SendMsg(UIWindow* sender, int message,
         (*it)->Invalidate();
         it = this->items.erase(it);
       } else {
-        this->MoveScrollChild(*it, 0, row * 0x1E + 7);
+        this->MoveScrollChild(*it, 0, row * 30 + 7);
         (*it)->Invalidate();
         ++row;
         ++it;

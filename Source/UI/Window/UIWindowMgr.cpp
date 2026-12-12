@@ -2300,7 +2300,7 @@ UIWindow* UIWindowMgr::OpenSubChatWindow(int id, int x, int y, int width, int he
     width = 300;
   }
   if (height == 0 || height > g_renderer->viewport.height) {
-    height = 0x5F;
+    height = 95;
   }
   const int posX = x > g_renderer->viewport.width ? g_renderer->viewport.width - width : x;
   const int posY = y > g_renderer->viewport.height ? 100 : y;

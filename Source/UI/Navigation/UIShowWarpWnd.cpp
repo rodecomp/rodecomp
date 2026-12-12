@@ -25,15 +25,15 @@ namespace {
 // FUNCTION: fn_12899
 void UIShowWarpWnd::OnCreate(int width, int height) {
   this->m_list = new UIListBox();
-  int listWidth = width - 0x18;
-  int listHeight = height - 0x32;
-  if (listWidth < 0x14) {
-    listWidth = 0x14;
+  int listWidth = width - 24;
+  int listHeight = height - 50;
+  if (listWidth < 20) {
+    listWidth = 20;
   }
-  if (listHeight < 0x1e) {
-    listHeight = 0x1e;
+  if (listHeight < 30) {
+    listHeight = 30;
   }
-  this->m_list->Configure(0x0c, 0x14, listWidth, listHeight, 0);
+  this->m_list->Configure(12, 20, listWidth, listHeight, 0);
   this->m_list->backgroundRed = 0xf0;
   this->m_list->backgroundGreen = 0xf0;
   this->m_list->backgroundBlue = 0xf0;
@@ -44,8 +44,8 @@ void UIShowWarpWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_list);
 
   const std::string prefix = "유저인터페이스\\";
-  const int closeX = this->geometry.width - 0x2e;
-  const int closeY = this->geometry.height - 0x18;
+  const int closeX = this->geometry.width - 46;
+  const int closeY = this->geometry.height - 24;
   auto* close = new UIBitmapButton();
   close->SetBitmap((prefix + "btn_close" + ".bmp").c_str(), 0, 0);
   close->SetBitmap((prefix + "btn_close_a" + ".bmp").c_str(), 1, 0);

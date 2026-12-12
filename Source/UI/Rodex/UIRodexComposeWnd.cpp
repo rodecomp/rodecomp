@@ -578,8 +578,8 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
 
   this->m_recipientEdit = new UIEditCtrl_Custom();
-  this->m_recipientEdit->SetSize(0x96, 0x12);
-  this->m_recipientEdit->Move(8, 0x1A);
+  this->m_recipientEdit->SetSize(150, 18);
+  this->m_recipientEdit->Move(8, 26);
   this->m_recipientEdit->maximum = 50;
   this->m_recipientEdit->Background(0xFF, 0xFF, 0xFF);
   this->m_recipientEdit->flat = 0;
@@ -590,8 +590,8 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_recipientEdit);
 
   this->m_confirmedRecipientEdit = new UIEditCtrl_Custom();
-  this->m_confirmedRecipientEdit->SetSize(0x96, 0x12);
-  this->m_confirmedRecipientEdit->Move(8, 0x1A);
+  this->m_confirmedRecipientEdit->SetSize(150, 18);
+  this->m_confirmedRecipientEdit->Move(8, 26);
   this->m_confirmedRecipientEdit->maximum = 50;
   this->m_confirmedRecipientEdit->Background(0x110, 0x110, 0x110);
   this->m_confirmedRecipientEdit->flat = 0;
@@ -630,45 +630,45 @@ void UIRodexComposeWnd::OnCreate(int, int) {
     this->m_confirmRecipientButton->AddTextStyle(3, 12, 0xC2C2C2, 0, 0, textX, textY);
   }
   SetButtonText(this->m_confirmRecipientButton, LookupMessage(MSI_RODEX_BUTTON_CONFIRM_ID));
-  this->m_confirmRecipientButton->Move(0xA2, 0x1A);
+  this->m_confirmRecipientButton->Move(162, 26);
   this->m_confirmRecipientButton->SetId(ID_CHECK);
   this->AddChild(this->m_confirmRecipientButton);
 
   this->m_recipientLevelText = new UIStaticText();
-  this->m_recipientLevelText->SetSize(0x100, 0x10);
-  this->m_recipientLevelText->Move(0xAC, 0x19);
+  this->m_recipientLevelText->SetSize(256, 16);
+  this->m_recipientLevelText->Move(172, 25);
   this->m_recipientLevelText->SetColor(0xC6, 0x28, 0x28);
   this->m_recipientLevelText->SetFont(0, 11, 0, 0);
   this->m_recipientLevelText->Show(WINDOW_HIDDEN);
   this->AddChild(this->m_recipientLevelText);
 
   this->m_recipientJobText = new UIStaticText();
-  this->m_recipientJobText->SetSize(0x100, 0x10);
-  this->m_recipientJobText->Move(0xAC, 0x25);
+  this->m_recipientJobText->SetSize(256, 16);
+  this->m_recipientJobText->Move(172, 37);
   this->m_recipientJobText->SetColor(0xC6, 0x28, 0x28);
   this->m_recipientJobText->SetFont(0, 11, 0, 0);
   this->m_recipientJobText->Show(WINDOW_HIDDEN);
   this->AddChild(this->m_recipientJobText);
 
   this->m_recipientIdText = new UIStaticText();
-  this->m_recipientIdText->SetSize(0xFD, 0x10);
-  this->m_recipientIdText->Move(0xAC, 0x31);
+  this->m_recipientIdText->SetSize(253, 16);
+  this->m_recipientIdText->Move(172, 49);
   this->m_recipientIdText->SetColor(0xC6, 0x28, 0x28);
   this->m_recipientIdText->SetFont(0, 11, 0, 0);
   this->m_recipientIdText->Show(WINDOW_HIDDEN);
   this->AddChild(this->m_recipientIdText);
 
   this->m_titleEdit = new UIEditCtrl_Custom();
-  this->m_titleEdit->SetSize(0x9B, 0xE);
-  this->m_titleEdit->Move(6, 0x32);
+  this->m_titleEdit->SetSize(155, 14);
+  this->m_titleEdit->Move(6, 50);
   this->m_titleEdit->maximum = 50;
   this->m_titleEdit->SetText("TITLE");
   this->AddChild(this->m_titleEdit);
 
   this->m_contents = new UIRodexEditCtrl3();
-  this->m_contents->SetSize(0x10B, 0xC0);
+  this->m_contents->SetSize(267, 192);
   this->m_contents->invalidatesParent = 1;
-  this->m_contents->Move(0xF, 0x51);
+  this->m_contents->Move(15, 81);
   this->m_contents->maximum = 1000;
   const bool selected = g_skinInfo.Selected();
   const SkinPaletteCell cell = {1, 2};
@@ -680,16 +680,16 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->m_contents->SetId(ID_RODEX_COMPOSE_EDIT);
 
   this->m_zeny = new UIEditCtrl_Currency();
-  this->m_zeny->SetSize(0x54, 0xE);
+  this->m_zeny->SetSize(84, 14);
   this->m_zeny->invalidatesParent = 0;
-  this->m_zeny->Move(0x2D, 0x15C);
+  this->m_zeny->Move(45, 348);
   this->m_zeny->maximum = 13;
   this->m_zeny->SetText("0");
   this->AddChild(this->m_zeny);
 
   this->m_sendButton = new UIBasicButton();
   this->m_sendButton->Configure(0x46, LookupMessage(MSI_RODEX_BUTTON_SEND));
-  this->m_sendButton->Move(0xE2, 0x178);
+  this->m_sendButton->Move(226, 376);
   this->m_sendButton->SetId(ID_SEND);
   this->AddChild(this->m_sendButton);
 }

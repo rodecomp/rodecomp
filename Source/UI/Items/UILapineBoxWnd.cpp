@@ -123,7 +123,7 @@ void UILapineBoxWnd::OnLBtnDblClk(int x, int y) {
 // OFFSET: 0x00600870
 // FUNCTION: fn_04163
 void UILapineBoxWnd::OnLBtnDown(int x, int y) {
-  if (y < 0x11) {
+  if (y < 17) {
     UIFrameWnd::OnLBtnDown(x, y);
   }
 
@@ -148,7 +148,7 @@ void UILapineBoxWnd::OnMouseHover(int x, int y) {
       if (item.itemIndex == this->items[index].itemIndex) {
         const auto position = this->MaterialPosition(index);
         tipX = position.first;
-        tipY = position.second - 0x14;
+        tipY = position.second - 20;
         break;
       }
     }
@@ -202,8 +202,8 @@ __declspec(noinline) std::pair<int, int> UILapineBoxWnd::MaterialPosition(int in
       int left = count > columns ? 0x19 : 0x21;
       int top = count > columns ? 0x98 : 0xA2;
       if (index >= columns) {
-        left = 0x2A;
-        top = 0xB7;
+        left = 42;
+        top = 183;
       }
       return {left + static_cast<int>(static_cast<unsigned int>(index) % columns) * 0x22, top};
     }
@@ -476,7 +476,7 @@ int UILapineBox_IngredientListWnd::SendMsg(UIWindow* sender, int message, std::i
         entry->Invalidate();
         it = this->items.erase(it);
       } else {
-        this->MoveScrollChild(entry, 0, row * 0x1E + 7);
+        this->MoveScrollChild(entry, 0, row * 30 + 7);
         (*it)->Invalidate();
         ++row;
         ++it;

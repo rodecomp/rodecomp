@@ -62,20 +62,20 @@ void UIEquipWnd::DrawDamageSkinPage() {
       break;
     }
     if (g_session.m_damageSkinIndex == index) {
-      DrawFormattedBitmap(this, slot * 0x44 + 6, 0x3A, true, "유저인터페이스\\showdamage\\btn_damage_pick.bmp");
+      DrawFormattedBitmap(this, slot * 68 + 6, 0x3A, true, "유저인터페이스\\showdamage\\btn_damage_pick.bmp");
     } else if (this->m_hoverSlot == index) {
-      DrawFormattedBitmap(this, slot * 0x44 + 6, 0x3A, true, "유저인터페이스\\showdamage\\btn_damage_press.bmp");
+      DrawFormattedBitmap(this, slot * 68 + 6, 0x3A, true, "유저인터페이스\\showdamage\\btn_damage_press.bmp");
     } else {
-      DrawFormattedBitmap(this, slot * 0x44 + 6, 0x3A, true, "유저인터페이스\\showdamage\\btn_damage.bmp");
+      DrawFormattedBitmap(this, slot * 68 + 6, 0x3A, true, "유저인터페이스\\showdamage\\btn_damage.bmp");
     }
     if (g_session.m_damageSkinIndex == index) {
-      this->DrawCenteredText(slot * 0x44 + 7, 0x45, this->m_damageSkinNames[index].c_str(), 0x40, 0, 14, 0xBABABA, 1);
-      this->DrawCenteredText(slot * 0x44 + 6, 0x44, this->m_damageSkinNames[index].c_str(), 0x40, 0, 14, 0x323232, 1);
+      this->DrawCenteredText(slot * 68 + 7, 69, this->m_damageSkinNames[index].c_str(), 64, 0, 14, 0xBABABA, 1);
+      this->DrawCenteredText(slot * 68 + 6, 68, this->m_damageSkinNames[index].c_str(), 64, 0, 14, 0x323232, 1);
     } else {
-      this->DrawCenteredText(slot * 0x44 + 7, 0x45, this->m_damageSkinNames[index].c_str(), 0x40, 0, 12, 0xBABABA, 0);
-      this->DrawCenteredText(slot * 0x44 + 6, 0x44, this->m_damageSkinNames[index].c_str(), 0x40, 0, 12, 0x323232, 0);
+      this->DrawCenteredText(slot * 68 + 7, 69, this->m_damageSkinNames[index].c_str(), 64, 0, 12, 0xBABABA, 0);
+      this->DrawCenteredText(slot * 68 + 6, 68, this->m_damageSkinNames[index].c_str(), 64, 0, 12, 0x323232, 0);
     }
-    DrawIcon(this, slot * 0x44 + 20, 0x5A, this->m_damageSkinIcons, index);
+    DrawIcon(this, slot * 68 + 20, 0x5A, this->m_damageSkinIcons, index);
   }
 }
 

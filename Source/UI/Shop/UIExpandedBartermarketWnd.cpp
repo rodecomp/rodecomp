@@ -1002,7 +1002,7 @@ void UIExpandedBarterItemPurchaseWnd::Paint() {
       unsigned hoverGreen;
       unsigned hoverBlue;
       g_skinInfo.PaletteChannels(6, 2, hoverRed, hoverGreen, hoverBlue);
-      this->FillRegion(72, y + 19, this->geometry.width - 0x5A, 0x3C, RGB(hoverRed, hoverGreen, hoverBlue));
+      this->FillRegion(72, y + 19, this->geometry.width - 90, 60, RGB(hoverRed, hoverGreen, hoverBlue));
     }
 
     this->DrawItemAndQuantity(44, y + 21, it->ToItemInfo(), 0, 0);
@@ -1095,7 +1095,7 @@ void UIExpandedBartermarketWnd::Paint() {
       unsigned hoverGreen;
       unsigned hoverBlue;
       g_skinInfo.PaletteChannels(6, 2, hoverRed, hoverGreen, hoverBlue);
-      this->FillRegion(72, y + 19, this->geometry.width - 0x5A, 0x3C, RGB(hoverRed, hoverGreen, hoverBlue));
+      this->FillRegion(72, y + 19, this->geometry.width - 90, 60, RGB(hoverRed, hoverGreen, hoverBlue));
     }
 
     if (it->flag_30 == true) {

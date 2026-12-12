@@ -5863,8 +5863,8 @@ void UIExchangeWnd::OnCreate(int, int) {
   }
 
   this->zenyEdit = new UIEditCtrl();
-  this->zenyEdit->SetSize(0x58, 0x10);
-  this->zenyEdit->Move(0x91, 0x14A);
+  this->zenyEdit->SetSize(88, 16);
+  this->zenyEdit->Move(145, 330);
   this->zenyEdit->maximum = 0xD;
   this->zenyEdit->Background(0xE8, 0xE8, 0xE8);
   this->zenyEdit->SetText("0");
@@ -5873,9 +5873,9 @@ void UIExchangeWnd::OnCreate(int, int) {
   this->zenyEdit->SelectAll();
 
   this->screenshotCheckBox = new UICheckBox();
-  this->screenshotCheckBox->SetSize(0x30, 0xC);
+  this->screenshotCheckBox->SetSize(48, 12);
   this->screenshotCheckBox->SetBitmaps("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp");
-  this->screenshotCheckBox->Move(0x69, this->geometry.height - 0x13);
+  this->screenshotCheckBox->Move(105, this->geometry.height - 19);
   this->screenshotCheckBox->SetChecked(this->takeScreenshot);
   this->AddChild(this->screenshotCheckBox);
 
@@ -6793,7 +6793,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
 
         const int count = g_session.GetNumPurchaseItems();
         const unsigned int length = (count + 1) * 10;
-        if (length > 0x800) {
+        if (length > 2048) {
           break;
         }
         header.packetLength = static_cast<std::uint16_t>(length);
@@ -12859,10 +12859,10 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ERASE_PROHIBIT)), 0, 0, 0);
       menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REDUCE_PROHIBIT)), 0, 0, 0);
       menu->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-      menu->Resize(0x82, 0x30);
+      menu->Resize(130, 48);
       menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_PROHIBITLISTWND, 0, 0, 0);
-      int x = 0xA0;
-      int y = 0x2C;
+      int x = 160;
+      int y = 44;
       this->ToScreen(x, y);
       menu->Move(x, y);
       break;
@@ -12886,7 +12886,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         return 0;
       }
       UICntWnd* counter = new UICntWnd();
-      counter->SetSize(0xB6, 0x2E);
+      counter->SetSize(182, 46);
       counter->Move((g_renderer->viewport.width - 640) / 2 + 200, ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
       counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
@@ -12904,7 +12904,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         return 0;
       }
       UICntWnd* counter = new UICntWnd();
-      counter->SetSize(0xB6, 0x2E);
+      counter->SetSize(182, 46);
       counter->Move((g_renderer->viewport.width - 640) / 2 + 200, ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
       counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_PLUS, 0, 0, 0);

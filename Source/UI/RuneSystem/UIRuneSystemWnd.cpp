@@ -119,8 +119,8 @@ int UIRune_Decom::HitTestItem(int x, int y) {
 void UIRune_Info::OnCreate(int, int) {
   this->m_activeWnd = new UIRuneSystem_ActiveWnd();
   this->AddChild(this->m_activeWnd);
-  this->m_activeWnd->SetSize(0xEA, 0x78);
-  this->m_activeWnd->Move(0xC5, 0x159);
+  this->m_activeWnd->SetSize(234, 120);
+  this->m_activeWnd->Move(197, 345);
 
   this->m_activateButton = new UIBitmapButton();
   this->AddChild(this->m_activateButton);
@@ -129,7 +129,7 @@ void UIRune_Info::OnCreate(int, int) {
   this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_pressed.bmp", 2, 0);
   this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_disabled.bmp", 3, 0);
   this->m_activateButton->SetSize(this->m_activateButton->BitmapWidth(), this->m_activateButton->BitmapHeight());
-  this->m_activateButton->Move(0xEE, this->geometry.height - 30);
+  this->m_activateButton->Move(238, this->geometry.height - 30);
   this->m_activateButton->SetId(RUNE_BUTTON_ACTIVATE);
 }
 
@@ -1716,9 +1716,9 @@ void UIRune_Decom::SetItem(int itemId) {
 void UIRune_ViewInfo::OnCreate(int, int) {
   this->m_gauge = new UIGage_Circle();
   this->AddChild(this->m_gauge);
-  this->m_gauge->SetSize(0x89, 0x7F);
-  this->m_gauge->Move(0xC0, 0xF7);
-  this->m_gauge->m_textY = 0x5C;
+  this->m_gauge->SetSize(137, 127);
+  this->m_gauge->Move(192, 247);
+  this->m_gauge->m_textY = 92;
   this->m_gauge->m_value = 0;
   this->m_gauge->m_emptyBitmap = "유저인터페이스\\runesystem\\view_gage_empty.bmp";
   this->m_gauge->m_fullBitmap = "유저인터페이스\\runesystem\\view_gage_full.bmp";
@@ -1730,7 +1730,7 @@ void UIRune_ViewInfo::OnCreate(int, int) {
   int width = this->TextWidth(text.c_str(), text.size(), 0, 12, 0, 0);
   int x = static_cast<int>(261.0f - static_cast<float>(width) * 0.5f);
   title->SetSize(width + 10, 20);
-  title->Move(x, 0x12A);
+  title->Move(x, 298);
   title->SetText(text.c_str(), 1);
   title->SetColor(0xFF, 0xFF, 0xFF);
 
@@ -1740,7 +1740,7 @@ void UIRune_ViewInfo::OnCreate(int, int) {
   width = this->TextWidth(text.c_str(), text.size(), 0, 12, 0, 0);
   x = static_cast<int>(261.0f - static_cast<float>(width) * 0.5f);
   rate->SetSize(width + 10, 20);
-  rate->Move(x, 0x13B);
+  rate->Move(x, 315);
   rate->SetText(text.c_str(), 1);
   rate->SetColor(0xFF, 0xFF, 0xFF);
 }
@@ -1793,14 +1793,14 @@ void UIRune_Decom::OnCreate(int, int) {
   this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_pressed.bmp", 2, 0);
   this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_disabled.bmp", 3, 0);
   this->m_decomButton->SetSize(this->m_decomButton->BitmapWidth(), this->m_decomButton->BitmapHeight());
-  this->m_decomButton->Move(0x102, 0x1ED);
+  this->m_decomButton->Move(258, 493);
   this->m_decomButton->SetId(RUNE_BUTTON_DECOMPOSE);
 
   int index = 0;
-  for (int x = 0xDD; x < 0x1AF; x += 0x69, ++index) {
+  for (int x = 221; x < 431; x += 105, ++index) {
     this->m_radioButtons[index] = new UIRuneSystem_Decom_RadioBtn();
-    this->m_radioButtons[index]->SetSize(0x68, 0x0E);
-    this->m_radioButtons[index]->Move(x, 0x153);
+    this->m_radioButtons[index]->SetSize(104, 14);
+    this->m_radioButtons[index]->Move(x, 339);
     const std::string text = FormatOwnedString(LookupMessage(MSI_DECOM_NUM), CRuneSystemMgr::GetInstance()->GetDecomItem(index));
     this->m_radioButtons[index]->SetText(text.c_str());
     this->m_radioButtons[index]->SendMsg(this, UM_SETSTATE, index, 0, 0, 0);
@@ -1819,28 +1819,28 @@ void UIRune_Decom::OnCreate(int, int) {
 void UIRuneSystemWnd::OnCreate(int, int) {
   this->m_tab = new UIRuneSystemTab();
   this->AddChild(this->m_tab);
-  this->m_tab->SetSize(0x109, 0x1A);
-  this->m_tab->Move(9, 0x12);
+  this->m_tab->SetSize(265, 26);
+  this->m_tab->Move(9, 18);
   this->m_tab->Show(WINDOW_VISIBLE);
   const int top = this->m_tab->geometry.height + this->m_tab->geometry.y;
 
   this->m_equipRuneSet = new UIEquipRuneSetWnd();
   this->AddChild(this->m_equipRuneSet);
-  this->m_equipRuneSet->SetSize(0x11B, 0x52);
+  this->m_equipRuneSet->SetSize(283, 82);
   this->m_equipRuneSet->Move(0, top);
 
   this->m_tagList = new UIRuneSystem_tagListWnd();
   this->AddChild(this->m_tagList);
-  this->m_tagList->SetSize(0x11B, 0x20);
+  this->m_tagList->SetSize(283, 32);
   this->m_tagList->m_firstTag = 0;
 
   this->m_lists[0] = new UIRuneSetList();
   this->AddChild(this->m_lists[0]);
   UIRuneSetList* list = this->m_lists[0];
   list->vertical = SCROLLBAR_VERTICAL;
-  list->UIWindow::Resize(0x11B, 0x159);
-  list->OnCreate(0x11B, 0x159);
-  list->OnSize(0x11B, 0x159);
+  list->UIWindow::Resize(283, 345);
+  list->OnCreate(283, 345);
+  list->OnSize(283, 345);
   this->m_lists[0]->Move(0, this->m_equipRuneSet->geometry.height + this->m_tagList->geometry.height + top);
   int count = CRuneSystemMgr::GetInstance()->GetTag(-1)->GetRuneCount(0);
   this->m_lists[0]->SetRange(std::max(count - 5, 0), 5, count);
@@ -1849,9 +1849,9 @@ void UIRuneSystemWnd::OnCreate(int, int) {
   this->AddChild(this->m_lists[1]);
   list = this->m_lists[1];
   list->vertical = SCROLLBAR_VERTICAL;
-  list->UIWindow::Resize(0x11B, 0x1AB);
-  list->OnCreate(0x11B, 0x1AB);
-  list->OnSize(0x11B, 0x1AB);
+  list->UIWindow::Resize(283, 427);
+  list->OnCreate(283, 427);
+  list->OnSize(283, 427);
   this->m_lists[1]->Move(0, this->m_tagList->geometry.height + top);
   count = CRuneSystemMgr::GetInstance()->GetTag(-1)->GetRuneCount(1);
   this->m_lists[1]->SetRange(std::max(count - 9, 0), 9, count);
@@ -1860,25 +1860,25 @@ void UIRuneSystemWnd::OnCreate(int, int) {
   this->AddChild(this->m_lists[2]);
   list = this->m_lists[2];
   list->vertical = SCROLLBAR_VERTICAL;
-  list->UIWindow::Resize(0x11B, 0x1CB);
-  list->OnCreate(0x11B, 0x1CB);
-  list->OnSize(0x11B, 0x1CB);
+  list->UIWindow::Resize(283, 459);
+  list->OnCreate(283, 459);
+  list->OnSize(283, 459);
   this->m_lists[2]->Move(0, top);
 
   this->m_runeSetInfo = new UIRuneSet_Info();
   this->AddChild(this->m_runeSetInfo);
-  this->m_runeSetInfo->SetSize(0x273, 0x20A);
-  this->m_runeSetInfo->Move(0x11B, 0x11);
+  this->m_runeSetInfo->SetSize(627, 522);
+  this->m_runeSetInfo->Move(283, 17);
 
   this->m_runeInfo = new UIRune_Info();
   this->AddChild(this->m_runeInfo);
-  this->m_runeInfo->SetSize(0x273, 0x20A);
-  this->m_runeInfo->Move(0x11B, 0x11);
+  this->m_runeInfo->SetSize(627, 522);
+  this->m_runeInfo->Move(283, 17);
 
   this->m_runeDecom = new UIRune_Decom();
   this->AddChild(this->m_runeDecom);
-  this->m_runeDecom->SetSize(0x273, 0x20A);
-  this->m_runeDecom->Move(0x11B, 0x11);
+  this->m_runeDecom->SetSize(627, 522);
+  this->m_runeDecom->Move(283, 17);
 
   this->AddCloseButton(LookupMessage(MSI_CLOSE), 0);
   this->SelectTab();
@@ -1890,8 +1890,8 @@ void UIRuneSystemWnd::OnCreate(int, int) {
 void UIRuneSet_Info::OnCreate(int, int) {
   this->m_activeWnd = new UIRuneSystem_ActiveWnd();
   this->AddChild(this->m_activeWnd);
-  this->m_activeWnd->SetSize(0xE6, 0x8C);
-  this->m_activeWnd->Move(0x46, 0x156);
+  this->m_activeWnd->SetSize(230, 140);
+  this->m_activeWnd->Move(70, 342);
 
   this->m_activateButton = new UIBitmapButton();
   this->AddChild(this->m_activateButton);
@@ -1900,7 +1900,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_pressed.bmp", 2, 0);
   this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_disabled.bmp", 3, 0);
   this->m_activateButton->SetSize(this->m_activateButton->BitmapWidth(), this->m_activateButton->BitmapHeight());
-  this->m_activateButton->Move(0x6F, 0x1EC);
+  this->m_activateButton->Move(111, 492);
   this->m_activateButton->SetId(RUNE_BUTTON_ACTIVATE);
 
   this->m_equipButton = new UIBitmapButton();
@@ -1910,7 +1910,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_pressed.bmp", 2, 0);
   this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_disabled.bmp", 3, 0);
   this->m_equipButton->SetSize(this->m_equipButton->BitmapWidth(), this->m_equipButton->BitmapHeight());
-  this->m_equipButton->Move(0x6F, 0x1EC);
+  this->m_equipButton->Move(111, 492);
   this->m_equipButton->SetId(ID_EQUIP);
 
   this->m_unequipButton = new UIBitmapButton();
@@ -1920,35 +1920,35 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_pressed.bmp", 2, 0);
   this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_disabled.bmp", 3, 0);
   this->m_unequipButton->SetSize(this->m_unequipButton->BitmapWidth(), this->m_unequipButton->BitmapHeight());
-  this->m_unequipButton->Move(0x6F, 0x1EC);
+  this->m_unequipButton->Move(111, 492);
   this->m_unequipButton->SetId(RUNE_BUTTON_UNEQUIP);
 
   this->m_tab = new UIRuneSystemTab();
   this->AddChild(this->m_tab);
-  this->m_tab->SetSize(0xC4, 0x1A);
+  this->m_tab->SetSize(196, 26);
   this->m_tab->SendMsg(this->m_tab, UM_TAB, 3, 0, 0, 0);
-  this->m_tab->Move(0x180, 1);
+  this->m_tab->Move(384, 1);
   this->m_tab->m_label = "유저인터페이스\\runesystem\\runeset_tab_%d.bmp";
 
   this->m_gauge = new UIGage_Circle();
   this->AddChild(this->m_gauge);
-  this->m_gauge->SetSize(0x89, 0x7F);
-  this->m_gauge->Move(0x1B1, 0x51);
+  this->m_gauge->SetSize(137, 127);
+  this->m_gauge->Move(433, 81);
 
   this->m_gradeText = new UIStaticText();
   this->AddChild(this->m_gradeText);
-  this->m_gradeText->SetSize(0x89, 0x7F);
+  this->m_gradeText->SetSize(137, 127);
   const std::string gradeTitle = LookupMessage(MSI_RUNESYSTEM_RUNE_UPGRADEPER);
   this->m_gradeText->SetText(gradeTitle.c_str(), 1);
   this->m_gradeText->SetColor(0xFF, 0xFF, 0xFF);
   const int titleWidth = this->TextWidth(gradeTitle.c_str(), 0, 0, 12, 0, 0);
   const int titleX = static_cast<int>(500.0f - static_cast<float>(titleWidth) * 0.5f);
-  this->m_gradeText->Move(titleX, 0x82);
+  this->m_gradeText->Move(titleX, 130);
 
   this->m_gradeItems = new UIRuneSystem_ActiveWnd();
   this->AddChild(this->m_gradeItems);
-  this->m_gradeItems->SetSize(0xE6, 0x8C);
-  this->m_gradeItems->Move(0x17D, 0x130);
+  this->m_gradeItems->SetSize(230, 140);
+  this->m_gradeItems->Move(381, 304);
 
   this->m_gradeButton = new UIBitmapButton();
   this->AddChild(this->m_gradeButton);
@@ -1957,17 +1957,17 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_pressed.bmp", 2, 0);
   this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_disabled.bmp", 3, 0);
   this->m_gradeButton->SetSize(this->m_gradeButton->BitmapWidth(), this->m_gradeButton->BitmapHeight());
-  this->m_gradeButton->Move(0x1BD, this->geometry.height - 0x41);
+  this->m_gradeButton->Move(445, this->geometry.height - 65);
   this->m_gradeButton->SetId(RUNE_BUTTON_GRADE);
 
   this->m_infoList = new UIRuneSetinfoList();
   this->AddChild(this->m_infoList);
   UIRuneSetinfoList* infoList = this->m_infoList;
   infoList->vertical = SCROLLBAR_VERTICAL;
-  infoList->UIWindow::Resize(0xF9, 0x192);
-  infoList->OnCreate(0xF9, 0x192);
-  infoList->OnSize(0xF9, 0x192);
-  this->m_infoList->Move(0x179, 0x48);
+  infoList->UIWindow::Resize(249, 402);
+  infoList->OnCreate(249, 402);
+  infoList->OnSize(249, 402);
+  this->m_infoList->Move(377, 72);
   this->m_infoList->ClearLines();
 
   const int rewardX[6] = {398, 486, 540, 540, 486, 398};
@@ -1999,7 +1999,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_rewards[6]->SendMsg(this, UM_SETINFO, 0, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_l_empty.tga"), 0, 0);
   this->m_rewards[6]->SendMsg(this, UM_SETINFO, 1, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_l_complete.tga"), 0, 0);
   this->m_rewards[6]->SendMsg(this, UM_SETINFO, 2, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_l_disabled_mouseon.tga"), 0, 0);
-  this->m_rewards[6]->Move(0x179, 0xCF);
+  this->m_rewards[6]->Move(377, 207);
   this->m_rewards[6]->SetId(RUNE_BUTTON_REWARD_7);
   this->m_rewards[6]->SendMsg(this, UM_SETID, RUNE_SET_REWARD_EMPTY, 0, 0, 0);
 
@@ -2011,7 +2011,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
 void UIRuneSet_Info::Paint() {
   if (!this->m_runeSet) {
     this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_main.bmp"))), true);
-    this->DrawBitmap(0xF4, 0xB7, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
+    this->DrawBitmap(244, 183, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
     return;
   }
 
@@ -2019,8 +2019,8 @@ void UIRuneSet_Info::Paint() {
   std::string path = FormatOwnedString("유저인터페이스\\runesystem\\runeset\\%s.bmp", this->m_runeSet->GetResName());
   CBitmapRes* runeSetBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
   if (this->m_runeSet->GetActiveState()) {
-    this->DrawBitmap(0x76, 0xBF, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
-    this->DrawBitmap(0x76, 0xBF, static_cast<CBitmapRes*>(runeSetBitmap), true);
+    this->DrawBitmap(118, 191, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
+    this->DrawBitmap(118, 191, static_cast<CBitmapRes*>(runeSetBitmap), true);
     for (int slot = 0; slot < 6; ++slot) {
       if (!this->m_runeSet->m_slots[slot]) {
         this->DrawBitmap(
@@ -2047,8 +2047,8 @@ void UIRuneSet_Info::Paint() {
       }
     }
   } else {
-    this->DrawBitmap(0x76, 0x95, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
-    this->DrawBitmap(0x76, 0x95, static_cast<CBitmapRes*>(runeSetBitmap), true);
+    this->DrawBitmap(118, 149, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
+    this->DrawBitmap(118, 149, static_cast<CBitmapRes*>(runeSetBitmap), true);
   }
 
   const std::uint32_t tab = this->m_tab->geometry.state;
@@ -2089,10 +2089,10 @@ void UIRuneSet_Info::Paint() {
       item.SetItemId(static_cast<int>(this->m_runeSet->m_reward.values[7]));
       const char* resource = item.ResourcePath();
       const std::string collection = std::format("유저인터페이스\\collection\\{}.bmp", resource);
-      this->DrawBitmap(0x188, 0xE1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(collection.c_str()))), true);
+      this->DrawBitmap(392, 225, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(collection.c_str()))), true);
       if (0 != this->m_runeSet->m_reward.values[0]) {
-        this->DrawTextAt(0x1BC, 0x30, LookupMessage(MSI_RUNESYSTEM_REWARD_TITLE), 0, 0, 13, 0xFFF0E1, 1, 0);
-        this->DrawTextAt(0x1BC, 0x31, LookupMessage(MSI_RUNESYSTEM_REWARD_TITLE), 0, 0, 13, 0x864D43, 1, 0);
+        this->DrawTextAt(444, 48, LookupMessage(MSI_RUNESYSTEM_REWARD_TITLE), 0, 0, 13, 0xFFF0E1, 1, 0);
+        this->DrawTextAt(444, 49, LookupMessage(MSI_RUNESYSTEM_REWARD_TITLE), 0, 0, 13, 0x864D43, 1, 0);
       }
     }
   } else {
@@ -2107,7 +2107,7 @@ void UIRuneSet_Info::Paint() {
     }
     const int width = this->TextWidth(path.c_str(), path.size(), 0, 12, 0, 0);
     const int halfWidth = static_cast<int>(static_cast<float>(width) * 0.5f);
-    this->DrawTextAt(0x1F5 - halfWidth, 0x103, path.c_str(), 0, 0, 12, 0, 0, 0);
+    this->DrawTextAt(501 - halfWidth, 259, path.c_str(), 0, 0, 12, 0, 0, 0);
   }
 
   const std::string title = FormatOwnedString(LookupMessage(MSI_RUNESYSTEM_RUNESET_TITLE), this->m_runeSet->GetName());
@@ -2116,8 +2116,8 @@ void UIRuneSet_Info::Paint() {
   if (this->m_runeSet->m_grade) {
     x += this->m_runeSet->m_grade > 9 ? 13 : 10;
   }
-  this->DrawTextAt(x, 0x19, title.c_str(), 0, 0, 13, 0xFFF0E1, 1, 0);
-  this->DrawTextAt(x, 0x1A, title.c_str(), 0, 0, 13, 0x864D43, 1, 0);
+  this->DrawTextAt(x, 25, title.c_str(), 0, 0, 13, 0xFFF0E1, 1, 0);
+  this->DrawTextAt(x, 26, title.c_str(), 0, 0, 13, 0x864D43, 1, 0);
   if (this->m_runeSet->m_grade) {
     const std::string grade = FormatOwnedString("+%d", this->m_runeSet->m_grade);
     this->DrawTextAt(x - (this->m_runeSet->m_grade > 9 ? 5 : 0) - 20, 0x1A, grade.c_str(), 0, 0, 12, 0xFFF0E1, 1, 0
@@ -2131,32 +2131,32 @@ void UIRuneSet_Info::Paint() {
 // FUNCTION: fn_10191
 void UIRune_Decom::Paint() {
   this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_main.bmp"))), true);
-  this->DrawBitmap(0xDD, 0x8E, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\rune_edge_big.bmp"))), true);
+  this->DrawBitmap(221, 142, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\rune_edge_big.bmp"))), true);
   if (!this->m_decomList || this->m_itemImagePath.empty()) {
     return;
   }
 
   this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_main.bmp"))), true);
-  this->DrawBitmap(0xDD, 0x47, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\rune_edge_big.bmp"))), true);
+  this->DrawBitmap(221, 71, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\rune_edge_big.bmp"))), true);
   CTexture* texture = g_texMgr.Load(this->m_itemImagePath.c_str(), 0, false, true, false);
   if (texture) {
     const float scale = 180.0f / static_cast<float>(texture->Width());
-    this->geometry.surface->DrawScaledSurface(0xE1, 0x4B, 0xB4, 0xF0, texture, texture->Width(), texture->Height(), scale, scale, 0xFFFFFFFF, false, 0, 0, 0, 0);
+    this->geometry.surface->DrawScaledSurface(225, 75, 180, 240, texture, texture->Width(), texture->Height(), scale, scale, 0xFFFFFFFF, false, 0, 0, 0, 0);
   }
 
   if (this->m_itemName.size()) {
     const int nameWidth = this->TextWidth(this->m_itemName.c_str(), this->m_itemName.size(), 0, 13, 0, 0);
     const int nameX = static_cast<int>(static_cast<float>(this->geometry.width - nameWidth) * g_depthAverageHalf);
-    this->DrawTextAt(nameX, 0x19, this->m_itemName.c_str(), 0, 0, 13, 0xFFF0E1, 1, 0);
-    this->DrawTextAt(nameX - 1, 0x1A, this->m_itemName.c_str(), 0, 0, 13, 0x864D43, 1, 0);
+    this->DrawTextAt(nameX, 25, this->m_itemName.c_str(), 0, 0, 13, 0xFFF0E1, 1, 0);
+    this->DrawTextAt(nameX - 1, 26, this->m_itemName.c_str(), 0, 0, 13, 0x864D43, 1, 0);
   }
 
-  this->DrawBitmap(200, 0x149, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_radio2.bmp"))), true);
+  this->DrawBitmap(200, 329, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_radio2.bmp"))), true);
   int row = 0;
-  for (int y = 0x177; y < 0x1E3; y += 0x36, ++row) {
+  for (int y = 375; y < 483; y += 54, ++row) {
     const int slotY = y - 6;
     for (int column = 0; column < 4; ++column) {
-      const int x = 0xD8 + column * 0x36;
+      const int x = 216 + column * 54;
       const unsigned int index = row * 4 + column;
       this->DrawBitmap(
         x - 1, slotY, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\iconslot_yellow.bmp"))), true
@@ -2206,13 +2206,13 @@ void UIRune_Decom::Paint() {
       text += "%";
 
       int width = this->TextWidth(text.c_str(), text.size(), 0, 12, 0, 0);
-      this->DrawTextAt(x - width + 0x23, y + 0x13, text.c_str(), 0, 0, 12, 0xFFF7E7, 0, 0);
-      this->DrawTextAt(x - width + 0x22, y + 0x12, text.c_str(), 0, 0, 12, 0x875F51, 0, 0);
+      this->DrawTextAt(x - width + 35, y + 19, text.c_str(), 0, 0, 12, 0xFFF7E7, 0, 0);
+      this->DrawTextAt(x - width + 34, y + 18, text.c_str(), 0, 0, 12, 0x875F51, 0, 0);
 
       text = static_cast<const std::string&>(FormatOwnedString("%d ~ %d", this->m_decomList->data()[index].m_minCount, this->m_decomList->data()[index].m_maxCount));
       width = this->TextWidth(text.c_str(), text.size(), 0, 12, 0, 0);
       const int halfWidth = static_cast<int>(static_cast<float>(width) * 0.5f);
-      this->DrawTextAt(x - halfWidth + 0x13, y + 0x23, text.c_str(), 0, 0, 11, 0x875F51, 0, 0);
+      this->DrawTextAt(x - halfWidth + 19, y + 35, text.c_str(), 0, 0, 11, 0x875F51, 0, 0);
     }
   }
 }
@@ -2440,7 +2440,7 @@ int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 // OFFSET: 0x00814440
 // FUNCTION: fn_10128
 UIDecomlist::UIDecomlist() : UIRuneSetList() {
-  this->m_itemHeight = 0x2D;
+  this->m_itemHeight = 45;
 }
 
 // OFFSET: 0x008144E0
@@ -2458,7 +2458,7 @@ UIGage_Circle::UIGage_Circle()
 // OFFSET: 0x008148A0
 // FUNCTION: fn_10131
 UIRuneList::UIRuneList() : UIRuneSetList() {
-  this->m_itemHeight = 0x2F;
+  this->m_itemHeight = 47;
 }
 
 // OFFSET: 0x00814940
@@ -2484,5 +2484,5 @@ UIRuneSet_Info::UIRuneSet_Info() : UIWindow(0), m_runeSet(nullptr), m_rewards{nu
 // OFFSET: 0x00814B00
 // FUNCTION: fn_10135
 UIRuneSetinfoList::UIRuneSetinfoList() : UIRuneSetList() {
-  this->m_itemHeight = 0x0F;
+  this->m_itemHeight = 15;
 }

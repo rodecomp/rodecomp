@@ -596,7 +596,7 @@ void UINavigationWnd::DrawRouteLabels(int activeLabel) {
 // FUNCTION: fn_12668
 void UINavigationWnd::Paint() {
   this->DrawTitleBar(true, this->m_title.c_str(), 0);
-  this->DrawPanelBackground(0x11, 0, "");
+  this->DrawPanelBackground(17, 0, "");
   if (g_navigationManager.expandedMap) {
     this->DrawTextAt(6, 20, this->m_subtitle.c_str(), 0, 0, 12, 0, 0, 0);
     return;
@@ -609,26 +609,26 @@ void UINavigationWnd::Paint() {
   int mapCellX = g_navigationManager.previewX;
   int mapCellY = g_navigationManager.previewY;
   const int targetType = g_navigationManager.GetCurrentTarget().type;
-  int size = 0x80;
-  this->FillRegion(6, 0x25, 0x82, 0x82, 0x646464);
+  int size = 128;
+  this->FillRegion(6, 37, 130, 130, 0x646464);
 
   if (g_navigationManager.previewType == NAVIGATION_PREVIEW_OBJECT) {
     int markerSize = size;
     if (targetType == NAVIGATION_TARGET_NPC) {
-      markerSize = size - 0x3D;
-      size = 0x3A;
+      markerSize = size - 61;
+      size = 58;
       if (mapCellX > -1 && mapCellY > -1) {
         mapCellX = static_cast<int>(static_cast<float>(mapCellX) * 0.453125f);
         mapCellY = static_cast<int>(static_cast<float>(mapCellY) * 0.453125f);
       }
     } else if (targetType == NAVIGATION_TARGET_MOB) {
-      size = 0x20;
+      size = 32;
     }
-    this->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, 7, 0x26, markerSize, 0x80, 0x5dc, true, nullptr);
+    this->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, 7, 38, markerSize, 128, 0x5dc, true, nullptr);
   }
 
-  const int mapX = 0x87 - size;
-  const int mapY = 0xA6 - size;
+  const int mapX = 135 - size;
+  const int mapY = 166 - size;
   this->FillRegion(mapX, mapY, size, size, 0);
   if (g_navigationManager.previewTexture != nullptr) {
     const float scale = static_cast<float>(size) / static_cast<float>(g_navigationManager.previewTexture->Width());
@@ -805,11 +805,11 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
         const int height = (std::min)(0xA0, count * 0x10);
         historyWindow->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-        historyWindow->Resize(0xA0, height);
+        historyWindow->Resize(160, height);
         historyWindow->SendMsg(nullptr, UM_SET_CALLER_WID, WID_NAVIGATIONV4WND, 0, 0, 0);
 
-        int x = this->geometry.width - 0xA5;
-        int y = 0x24;
+        int x = this->geometry.width - 165;
+        int y = 36;
         this->ToScreen(x, y);
         historyWindow->Move(x, y);
       }

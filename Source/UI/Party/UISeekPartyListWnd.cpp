@@ -36,9 +36,9 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   {
     std::string title(LookupMessage(MSI_SEEK_PARTY_LIST));
     this->m_title = new UIStaticText();
-    this->m_title->SetSize(this->geometry.width - 0x20, 0xF);
+    this->m_title->SetSize(this->geometry.width - 32, 15);
     this->m_title->SetTextFitted(title.c_str());
-    this->m_title->Move(0x10, 2);
+    this->m_title->Move(16, 2);
     this->m_title->shadow = 1;
     this->AddChild(this->m_title);
   }
@@ -48,15 +48,15 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
 
   label = "LEVEL";
   this->m_levelLabel = new UIStaticText();
-  this->m_levelLabel->SetSize(this->geometry.width - 10, 0x1E);
+  this->m_levelLabel->SetSize(this->geometry.width - 10, 30);
   this->m_levelLabel->SetText(label.c_str(), 1);
-  this->m_levelLabel->Move(10, 0x17);
+  this->m_levelLabel->Move(10, 23);
   this->m_levelLabel->shadow = 1;
   this->AddChild(this->m_levelLabel);
 
   this->m_searchEdit = new UIEditCtrl();
-  this->m_searchEdit->SetSize(0x28, 0x10);
-  this->m_searchEdit->Move(0x32, 0x14);
+  this->m_searchEdit->SetSize(40, 16);
+  this->m_searchEdit->Move(50, 20);
   this->m_searchEdit->maximum = 5;
   this->m_searchEdit->Background(0xE8, 0xE8, 0xE8);
   this->m_searchEdit->Border(0x64, 0x64, 0x64);
@@ -65,92 +65,92 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
 
   label = "MAP";
   this->m_mapLabel = new UIStaticText();
-  this->m_mapLabel->SetSize(this->geometry.width - 10, 0x1E);
+  this->m_mapLabel->SetSize(this->geometry.width - 10, 30);
   this->m_mapLabel->SetText(label.c_str(), 1);
-  this->m_mapLabel->Move(10, 0x2D);
+  this->m_mapLabel->Move(10, 45);
   this->m_mapLabel->shadow = 1;
   this->AddChild(this->m_mapLabel);
 
   label = "JOB";
   this->m_jobLabel = new UIStaticText();
-  this->m_jobLabel->SetSize(this->geometry.width - 10, 0x1E);
+  this->m_jobLabel->SetSize(this->geometry.width - 10, 30);
   this->m_jobLabel->SetText(label.c_str(), 1);
-  this->m_jobLabel->Move(10, 0x46);
+  this->m_jobLabel->Move(10, 70);
   this->m_jobLabel->shadow = 1;
   this->AddChild(this->m_jobLabel);
 
   label = LookupMessage(MSI_TALK);
   this->m_footerText = new UIStaticText();
-  this->m_footerText->SetSize(this->geometry.width - 10, 0x1E);
+  this->m_footerText->SetSize(this->geometry.width - 10, 30);
   this->m_footerText->SetText(label.c_str(), 0);
-  this->m_footerText->Move(100, this->geometry.height - 0x14);
+  this->m_footerText->Move(100, this->geometry.height - 20);
   this->AddChild(this->m_footerText);
 
   this->m_filterLabel0 = new UIStaticText();
-  this->m_filterLabel0->SetSize(0x32, 0x14);
+  this->m_filterLabel0->SetSize(50, 20);
   this->m_filterLabel0->SetText(LookupMessage(MSI_TIME), 0);
-  this->m_filterLabel0->Move(0x21, 0x68);
+  this->m_filterLabel0->Move(33, 104);
   this->AddChild(this->m_filterLabel0);
 
   this->m_filterLabel1 = new UIStaticText();
-  this->m_filterLabel1->SetSize(0x32, 0x14);
+  this->m_filterLabel1->SetSize(50, 20);
   this->m_filterLabel1->SetText(LookupMessage(MSI_NAME), 0);
-  this->m_filterLabel1->Move(0x6A, 0x68);
+  this->m_filterLabel1->Move(106, 104);
   this->AddChild(this->m_filterLabel1);
 
   this->m_filterLabel2 = new UIStaticText();
-  this->m_filterLabel2->SetSize(0x32, 0x14);
+  this->m_filterLabel2->SetSize(50, 20);
   this->m_filterLabel2->SetText(LookupMessage(MSI_LEVEL), 0);
-  this->m_filterLabel2->Move(0xDC, 0x68);
+  this->m_filterLabel2->Move(220, 104);
   this->AddChild(this->m_filterLabel2);
 
   this->m_filterLabel3 = new UIStaticText();
-  this->m_filterLabel3->SetSize(0x32, 0x14);
+  this->m_filterLabel3->SetSize(50, 20);
   this->m_filterLabel3->SetText(LookupMessage(MSI_MAP), 0);
-  this->m_filterLabel3->Move(0x16D, 0x68);
+  this->m_filterLabel3->Move(365, 104);
   this->AddChild(this->m_filterLabel3);
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(0x203, 0x78, 1, 200);
+  this->m_scrollBar->Configure(515, 120, 1, 200);
   this->AddChild(this->m_scrollBar);
 
   this->m_jobCategoryCombo = new UIComboBoxDefWnd();
-  this->m_jobCategoryCombo->dropdownHeight = 0x50;
-  this->m_jobCategoryCombo->SetSize(0x96, 0x12);
-  this->m_jobCategoryCombo->Move(0x32, 0x44);
+  this->m_jobCategoryCombo->dropdownHeight = 80;
+  this->m_jobCategoryCombo->SetSize(150, 18);
+  this->m_jobCategoryCombo->Move(50, 68);
   this->m_jobCategoryCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_jobCategoryCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_jobCategoryCombo);
 
   this->m_jobCombo = new UIComboBoxDefWnd();
-  this->m_jobCombo->dropdownHeight = 0x50;
-  this->m_jobCombo->SetSize(200, 0x12);
-  this->m_jobCombo->Move(0xDC, 0x44);
+  this->m_jobCombo->dropdownHeight = 80;
+  this->m_jobCombo->SetSize(200, 18);
+  this->m_jobCombo->Move(220, 68);
   this->m_jobCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_jobCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_jobCombo);
 
   this->m_regionCombo = new UIComboBoxDefWnd();
-  this->m_regionCombo->dropdownHeight = 0x50;
-  this->m_regionCombo->SetSize(0x96, 0x12);
-  this->m_regionCombo->Move(0x32, 0x2B);
+  this->m_regionCombo->dropdownHeight = 80;
+  this->m_regionCombo->SetSize(150, 18);
+  this->m_regionCombo->Move(50, 43);
   this->m_regionCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_regionCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_regionCombo);
 
   this->m_mapCombo = new UIComboBoxDefWnd();
-  this->m_mapCombo->dropdownHeight = 0x50;
-  this->m_mapCombo->SetSize(200, 0x12);
-  this->m_mapCombo->Move(0xDC, 0x2B);
+  this->m_mapCombo->dropdownHeight = 80;
+  this->m_mapCombo->SetSize(200, 18);
+  this->m_mapCombo->Move(220, 43);
   this->m_mapCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_mapCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_mapCombo);
 
   this->m_alarmCheck = new UICheckBox();
-  this->m_alarmCheck->SetSize(0x3C, 0x14);
-  this->m_alarmCheck->SetSize(100, 0xC);
+  this->m_alarmCheck->SetSize(60, 20);
+  this->m_alarmCheck->SetSize(100, 12);
   this->m_alarmCheck->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_ALRAM));
-  this->m_alarmCheck->Move(0x1AE, 0x2B);
+  this->m_alarmCheck->Move(430, 43);
   this->m_alarmCheck->SetChecked(g_session.m_partyBooking.m_alarm);
   this->AddChild(this->m_alarmCheck);
 
@@ -161,7 +161,7 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
     this->m_okButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
     this->m_okButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
     this->m_okButton->SetSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
-    this->m_okButton->Move(this->geometry.width - 0x2D, this->geometry.height - 0x18);
+    this->m_okButton->Move(this->geometry.width - 45, this->geometry.height - 24);
     this->m_okButton->SetId(ID_CLOSE);
     this->AddChild(this->m_okButton);
   }
@@ -173,7 +173,7 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
     this->m_findButton->SetBitmap((path + "btn_find_a" + ".bmp").c_str(), 1, 0);
     this->m_findButton->SetBitmap((path + "btn_find_b" + ".bmp").c_str(), 2, 0);
     this->m_findButton->SetSize(this->m_findButton->BitmapWidth(), this->m_findButton->BitmapHeight());
-    this->m_findButton->Move(0x1E0, 0x25);
+    this->m_findButton->Move(480, 37);
     this->m_findButton->SetId(ID_FIND);
     this->AddChild(this->m_findButton);
   }
@@ -185,7 +185,7 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
     this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), 1, 0);
     this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), 2, 0);
     this->m_chatButton->SetSize(this->m_chatButton->BitmapWidth(), this->m_chatButton->BitmapHeight());
-    this->m_chatButton->Move(0x46, this->geometry.height - 0x18);
+    this->m_chatButton->Move(70, this->geometry.height - 24);
     this->m_chatButton->SetId(ID_WHISPER_PARTY_LEADER);
     this->AddChild(this->m_chatButton);
   }
@@ -194,7 +194,7 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   this->m_refreshButton->Configure(LookupMessage(MSI_PARTY_BOOKING_REQURTING), 0, 0, 0xC, 0, 0);
   this->m_refreshButton->m_hoverColor = 0xEFB700;
   this->m_refreshButton->SetTooltip(LookupMessage(MSI_PARTY_BOOKING_REQURT_TIP));
-  this->m_refreshButton->Move(10, this->geometry.height - 0x16);
+  this->m_refreshButton->Move(10, this->geometry.height - 22);
   this->m_refreshButton->SetId(SEEKPARTY_BUTTON_OPEN_RECRUIT);
   this->AddChild(this->m_refreshButton);
 
@@ -205,7 +205,7 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
     this->m_tabButton->SetBitmap((path + "_a.bmp").c_str(), 1, 0);
     this->m_tabButton->SetBitmap((path + "_b.bmp").c_str(), 2, 0);
     this->m_tabButton->SetSize(this->m_tabButton->BitmapWidth(), this->m_tabButton->BitmapHeight());
-    this->m_tabButton->Move(this->geometry.width - 0x6E, this->geometry.height - 0x18);
+    this->m_tabButton->Move(this->geometry.width - 110, this->geometry.height - 24);
     this->m_tabButton->SetId(ID_HELP);
     this->AddChild(this->m_tabButton);
   }
@@ -534,7 +534,7 @@ int UISeekPartyListWnd::HitTestRow(int x, int y) {
     return -1;
   }
 
-  const int row = (y - 0x78) / 0x28;
+  const int row = (y - 120) / 0x28;
   int found = 0;
   int index = 0;
   for (auto it = g_session.m_partyBooking.m_entries.begin(); it != g_session.m_partyBooking.m_entries.end(); ++it, ++index) {
@@ -555,7 +555,7 @@ int UISeekPartyListWnd::HitTestRow(int x, int y) {
 // OFFSET: 0x00930720
 // FUNCTION: fn_12687
 void UISeekPartyListWnd::OnLBtnDblClk(int x, int y) {
-  if (y < 0x78) {
+  if (y < 120) {
     return;
   }
 
@@ -572,7 +572,7 @@ void UISeekPartyListWnd::OnLBtnDblClk(int x, int y) {
 // OFFSET: 0x00931090
 // FUNCTION: fn_12698
 void UISeekPartyListWnd::OnLBtnDown(int x, int y) {
-  if (y < 0x78) {
+  if (y < 120) {
     UIFrameWnd::OnLBtnDown(x, y);
     return;
   }

@@ -737,7 +737,7 @@ UIRoMapWnd::UIRoMapWnd() : UIFrameWnd(0), previewTexture(nullptr) {
   izludeRoute.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
   izludeRoute.lineColor = 0xAAFFFFFF;
   izludeRoute.routeType = FLYING_SHIP_ROUTE_IZLUDE;
-  this->m_comboHeight = 0x12;
+  this->m_comboHeight = 18;
   this->m_mouseX = 0;
   this->m_mouseY = 0;
   this->m_kafraBounds.top = 0;

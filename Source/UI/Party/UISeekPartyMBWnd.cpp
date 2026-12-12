@@ -299,9 +299,9 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   std::sprintf(title, LookupMessage(MSI_SEEK_PARTY_MEMBER));
 
   this->m_titleText = new UIStaticText();
-  this->m_titleText->SetSize(this->geometry.width - 0x20, 0xF);
+  this->m_titleText->SetSize(this->geometry.width - 32, 15);
   this->m_titleText->SetTextFitted(title);
-  this->m_titleText->Move(0x10, 2);
+  this->m_titleText->Move(16, 2);
   this->m_titleText->shadow = 1;
   this->AddChild(this->m_titleText);
 
@@ -311,25 +311,25 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   std::string label;
   label = "LEVEL";
   this->m_levelText = new UIStaticText();
-  this->m_levelText->SetSize(this->geometry.width - 10, 0x1E);
+  this->m_levelText->SetSize(this->geometry.width - 10, 30);
   this->m_levelText->SetText(label.c_str(), 1);
-  this->m_levelText->Move(10, 0x17);
+  this->m_levelText->Move(10, 23);
   this->m_levelText->shadow = 1;
   this->AddChild(this->m_levelText);
 
   label = "MAP";
   this->typeLabel = new UIStaticText();
-  this->typeLabel->SetSize(this->geometry.width - 10, 0x1E);
+  this->typeLabel->SetSize(this->geometry.width - 10, 30);
   this->typeLabel->SetText(label.c_str(), 1);
-  this->typeLabel->Move(10, 0x2D);
+  this->typeLabel->Move(10, 45);
   this->typeLabel->shadow = 1;
   this->AddChild(this->typeLabel);
 
   label = "JOB";
   this->jobLabel = new UIStaticText();
-  this->jobLabel->SetSize(this->geometry.width - 10, 0x1E);
+  this->jobLabel->SetSize(this->geometry.width - 10, 30);
   this->jobLabel->SetText(label.c_str(), 1);
-  this->jobLabel->Move(10, 0x46);
+  this->jobLabel->Move(10, 70);
   this->jobLabel->shadow = 1;
   this->AddChild(this->jobLabel);
 
@@ -340,7 +340,7 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
     this->confirmButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
     this->confirmButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
     this->confirmButton->SetSize(this->confirmButton->BitmapWidth(), this->confirmButton->BitmapHeight());
-    this->confirmButton->Move(this->geometry.width - 0x5D, this->geometry.height - 0x18);
+    this->confirmButton->Move(this->geometry.width - 93, this->geometry.height - 24);
     this->confirmButton->SetId(ID_OK);
     this->AddChild(this->confirmButton);
   }
@@ -352,7 +352,7 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
     this->cancelButton->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), 1, 0);
     this->cancelButton->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), 2, 0);
     this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
-    this->cancelButton->Move(this->geometry.width - 0x2E, this->geometry.height - 0x18);
+    this->cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->cancelButton->SetId(ID_CANCEL);
     this->AddChild(this->cancelButton);
   }
@@ -360,8 +360,8 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   this->CreateJobChecks();
 
   this->m_levelEdit = new UIEditCtrl();
-  this->m_levelEdit->SetSize(0x28, 0x10);
-  this->m_levelEdit->Move(0x32, 0x14);
+  this->m_levelEdit->SetSize(40, 16);
+  this->m_levelEdit->Move(50, 20);
   this->m_levelEdit->maximum = 5;
   this->m_levelEdit->Background(0xE8, 0xE8, 0xE8);
   this->m_levelEdit->Border(0x64, 0x64, 0x64);
@@ -373,25 +373,25 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_levelEdit);
 
   this->m_jobCategoryCombo = new UIComboBoxDefWnd();
-  this->m_jobCategoryCombo->dropdownHeight = 0x50;
-  this->m_jobCategoryCombo->SetSize(0x96, 0x12);
-  this->m_jobCategoryCombo->Move(0x32, 0x44);
+  this->m_jobCategoryCombo->dropdownHeight = 80;
+  this->m_jobCategoryCombo->SetSize(150, 18);
+  this->m_jobCategoryCombo->Move(50, 68);
   this->m_jobCategoryCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_jobCategoryCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_jobCategoryCombo);
 
   this->m_typeCombo = new UIComboBoxDefWnd();
-  this->m_typeCombo->dropdownHeight = 0x50;
-  this->m_typeCombo->SetSize(0x64, 0x12);
-  this->m_typeCombo->Move(0x32, 0x2B);
+  this->m_typeCombo->dropdownHeight = 80;
+  this->m_typeCombo->SetSize(100, 18);
+  this->m_typeCombo->Move(50, 43);
   this->m_typeCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_typeCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_typeCombo);
 
   this->m_subTypeCombo = new UIComboBoxDefWnd();
-  this->m_subTypeCombo->dropdownHeight = 0x50;
-  this->m_subTypeCombo->SetSize(0xBE, 0x12);
-  this->m_subTypeCombo->Move(0x9B, 0x2B);
+  this->m_subTypeCombo->dropdownHeight = 80;
+  this->m_subTypeCombo->SetSize(190, 18);
+  this->m_subTypeCombo->Move(155, 43);
   this->m_subTypeCombo->SetBorderColor(0x64, 0x64, 0x64);
   this->m_subTypeCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_subTypeCombo);

@@ -103,7 +103,7 @@ void CUIMacroReport::Initialize() {
   this->m_ownsBackgroundColor = false;
   this->m_ownsBorderColor = false;
   this->m_resolveSkin = false;
-  this->Resize(0xE7, 0xBD);
+  this->Resize(231, 189);
   this->Move(0, 0);
   this->OnCreate(this->geometry.width, this->geometry.height);
   this->OnInit();

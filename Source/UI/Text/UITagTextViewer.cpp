@@ -272,7 +272,7 @@ void UITagTextViewer::SetAlign(unsigned char align) {
 void UITagTextViewer::AddText(const std::string& text) {
   this->m_texts.push_back(text);
   if (this->m_textWidth == 0) {
-    this->m_textWidth = this->geometry.width - this->m_margin - 0xD;
+    this->m_textWidth = this->geometry.width - this->m_margin - 13;
   }
 
   const int lineStartY = this->m_cursorY + (this->m_cursorY > 0 ? this->m_lineSpacing : 0);
@@ -324,7 +324,7 @@ void UITagTextViewer::Layout() {
   this->Clear();
   this->m_texts.push_back(joined);
   if (this->m_textWidth == 0) {
-    this->m_textWidth = this->geometry.width - this->m_margin - 0xD;
+    this->m_textWidth = this->geometry.width - this->m_margin - 13;
   }
 
   CCreateLineInfo info(

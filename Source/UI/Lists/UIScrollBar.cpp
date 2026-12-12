@@ -60,7 +60,7 @@
 // OFFSET: 0x0086DDA0
 // FUNCTION: fn_11059
 UIListBoxTitle::UIListBoxTitle() {
-  this->lineHeight = 0xF;
+  this->lineHeight = 15;
   this->titleColor = 0x92C0FA;
 }
 

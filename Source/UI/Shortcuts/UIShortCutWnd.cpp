@@ -1263,13 +1263,13 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
           g_session.m_subChatWnds[this->m_index].name = this->m_name;
           const int renamed = this->TextWidth(local.c_str(), 0, 0, 12, 0, 0);
           this->m_inputWidth = renamed + 10;
-          if (this->m_inputWidth < 0x19) {
-            this->m_inputWidth = 0x19;
+          if (this->m_inputWidth < 25) {
+            this->m_inputWidth = 25;
           }
         }
       }
       if (this->TextWidth(local.c_str(), 0, 0, 12, 0, 0) + 10 >= this->geometry.width - 0x32) {
-        g_windowMgr.Confirm(LookupMessage(MSI_FAILED_CHANGE_TABNAME), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_FAILED_CHANGE_TABNAME), 0, true, false, 0, "메시지", 280, 120, 0);
       }
       this->m_edit->Move(-100, -100);
       this->m_edit->SetText("");
@@ -1331,23 +1331,23 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     if (g_session.m_canDragWnd != 0 && argument1 == 7) {
       int width = static_cast<int>(argument2);
       int height = static_cast<int>(argument3);
-      if (width > 0x200) {
-        width = 0x200;
+      if (width > 512) {
+        width = 512;
       }
-      if (height > 0x180) {
-        height = 0x180;
+      if (height > 384) {
+        height = 384;
       }
-      if (width < 0x118) {
-        width = 0x118;
+      if (width < 280) {
+        width = 280;
       }
-      if (height < 0x4A) {
-        height = 0x4A;
+      if (height < 74) {
+        height = 74;
       }
-      width = (width - 0x118) / 32 * 32 + 0x118;
+      width = (width - 280) / 32 * 32 + 0x118;
       height = (height - 0x4A) / 32 * 32 + 0x4A;
       if (width != this->geometry.width || height != this->geometry.height) {
         this->Resize(width, height);
-        this->m_resizer->Move(this->geometry.width - 0xF, this->geometry.height - 0xF);
+        this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
         this->ApplyButtonLayout();
         return 0;
       }

@@ -10600,7 +10600,7 @@ void CGameMode::ReceivePetChangeState(const unsigned char* data) {
     break;
   case CHANGESTATEPET_DISAPPEAR:
     if (g_serviceOptions.Get(TT_PETINFO_ALERT_ONOFF) == 1) {
-      g_windowMgr.AddMessageBox(LookupMessage(MSI_PET_DISAPPEAR), 0, true, 0, 0, LookupMessage(MSI_TRANSLATE_MESSAGE), 0x118, 0x78, nullptr, false);
+      g_windowMgr.AddMessageBox(LookupMessage(MSI_PET_DISAPPEAR), 0, true, 0, 0, LookupMessage(MSI_TRANSLATE_MESSAGE), 280, 120, nullptr, false);
     }
     break;
   case CHANGESTATEPET_UPDATE_EGG:
@@ -17153,7 +17153,7 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
     unsigned long rgb;
     std::sscanf(head, "%lx", &rgb);
     color = (GetRValue(rgb) << 16) | (GetGValue(rgb) << 8) | GetBValue(rgb);
-    const int bodySize = size - 0x22;
+    const int bodySize = size - 34;
     std::memcpy(body, text + 0x22, bodySize);
     body[size - 0x22] = '\0';
     message = body;
@@ -17209,7 +17209,7 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
   message = parser->DisplayNavigationLink(message);
 
   std::vector<std::string> lines;
-  WrapPlainText(message.c_str(), lines, 0x48);
+  WrapPlainText(message.c_str(), lines, 72);
   if (lines.begin() != lines.end()) {
     if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {
       BroadcastBalloonMessage balloonMessage;

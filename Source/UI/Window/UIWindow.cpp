@@ -1536,10 +1536,10 @@ void UIWindow::DrawAmount(int amount, std::string text, int x, int y) {
     shadow = 0xFF;
   } else if (amount >= 100) {
     color = 0xFFFF00;
-    shadow = 0xFF0000;
+    shadow = 16711680;
   } else if (amount >= 10) {
     color = 0xC800C8;
-    shadow = 0xFF0000;
+    shadow = 16711680;
   } else {
     color = 0xFFFF00;
     shadow = 0;

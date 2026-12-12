@@ -143,7 +143,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     return 0;
   }
   case UM_ATTACH_CHAT_TAB: {
-    if (!g_session.m_canDragWnd || this->m_tabControl->geometry.width + this->m_tabWidth > this->geometry.width - 0x5A) {
+    if (!g_session.m_canDragWnd || this->m_tabControl->geometry.width + this->m_tabWidth > this->geometry.width - 90) {
       return 0;
     }
     int index = static_cast<UISubChatHisWnd*>(sender)->m_index;
@@ -424,12 +424,12 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SEND_TO_CLAN)), 0, 0, 0);
       menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SEND_TO_ALLY)), 0, 0, 0);
       menu->SendMsg(nullptr, UM_SETCURITEM, g_session.m_chatTarget, 0, 0, 0);
-      menu->Resize(0x70, 0x30);
+      menu->Resize(112, 48);
       menu->SendMsg(nullptr, UM_SET_CALLER_WID, 1, 0, 0, 0);
       int y = this->geometry.height - this->m_inputAreaHeight;
-      int x = this->geometry.width - 0x73;
+      int x = this->geometry.width - 115;
       this->ToScreen(x, y);
-      menu->Move(x + 1, y - 0x2F);
+      menu->Move(x + 1, y - 47);
       return 0;
     }
     case ID_WHISPERCOMBO: {
@@ -445,11 +445,11 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         }
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(""), 0, 0, 0);
         int height = (count + 1) * 16;
-        if (height > 0x50) {
-          height = 0x50;
+        if (height > 80) {
+          height = 80;
         }
         menu->SendMsg(nullptr, UM_SETCURITEM, this->m_whisperEdit->historyIndex, 0, 0, 0);
-        menu->Resize(0x70, height);
+        menu->Resize(112, height);
         menu->SendMsg(nullptr, UM_SET_CALLER_WID, 1, 0, 0, 0);
         int x = 0;
         int y = this->geometry.height - this->m_inputAreaHeight;
@@ -552,7 +552,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       int subCount = static_cast<int>(g_session.m_subChatWnds.size());
       const int total = noSubCount + subCount;
       if (total == this->m_maxTabs) {
-        g_windowMgr.Confirm(LookupMessage(MSI_FAILED_ADD_TAB), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_FAILED_ADD_TAB), 0, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
 
@@ -565,7 +565,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       info.name = "NewTab_";
       char number[16];
       info.name += _itoa(total + 1, number, 10);
-      if ((noSubCount + 1) * this->m_tabWidth <= this->geometry.width - 0x5A) {
+      if ((noSubCount + 1) * this->m_tabWidth <= this->geometry.width - 90) {
         g_session.m_noSubChatWnds[noSubCount] = info;
         this->m_tabControl->AddTab(info.name.c_str(), "");
         this->m_tabWidth = this->m_tabControl->geometry.width / g_session.m_noSubChatWnds.size();
@@ -641,7 +641,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     }
   case UM_RESIZE:
     if (a == 2 && g_windowMgr.chatWndStickOn != 0) {
-      const int top = this->m_inputOffsetY + 0x38;
+      const int top = this->m_inputOffsetY + 56;
       if (c >= top) {
         int rows = (c - top) / 14 + 1;
         if (rows > 15) {

@@ -353,13 +353,13 @@ void UISwapEquipmentWnd::OnCreate(int width, int height) {
   this->m_swapButton->SetSize(this->m_swapButton->BitmapWidth(), this->m_swapButton->BitmapHeight());
   this->m_swapButton->SetLabel(LookupMessage(MSI_SWAP_EQUIPITEM_CHANGE));
   this->m_swapButton->m_textColor = 0x172842;
-  this->m_swapButton->Move(0x51, 0x9B);
+  this->m_swapButton->Move(81, 155);
   this->m_swapButton->SetId(SWAPEQUIP_BUTTON_SWAP);
   this->AddChild(this->m_swapButton);
 
   UIBasicButton* close = new (std::nothrow) UIBasicButton();
   close->Configure(0x32, LookupMessage(MSI_CANCEL));
-  close->Move(0xE0, 0x9B);
+  close->Move(224, 155);
   close->SetId(ID_CANCEL);
   this->AddChild(close);
 }

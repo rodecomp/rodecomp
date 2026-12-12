@@ -34,7 +34,7 @@ void CGraffiSkill::BuildTexture() {
   this->m_penY = 0;
 
   this->m_font = g_texMgr.Load("effect\\alpabet.bmp", 0, false, true, false);
-  this->m_canvas = g_texMgr.CreateTexture(0x180, 0x180, 0, false, false);
+  this->m_canvas = g_texMgr.CreateTexture(384, 384, 0, false, false);
 
   int length = static_cast<int>(std::strlen(this->m_text));
   this->m_penY += (0x90 - length) / 24 * 36;
@@ -63,7 +63,7 @@ void CGraffiSkill::BuildTexture() {
         x += 32;
       }
 
-      if (x >= 0x160) {
+      if (x >= 352) {
         this->m_penY += 36;
         this->m_penX = 0;
         x = 0;
@@ -77,7 +77,7 @@ void CGraffiSkill::BuildTexture() {
       width = 16;
     }
 
-    if (width + x >= 0x160) {
+    if (width + x >= 352) {
       this->m_penY += 36;
       this->m_penX = 0;
       x = 0;

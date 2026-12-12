@@ -2469,7 +2469,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             return 0;
           }
           auto* window = new UICntWnd;
-          window->SetSize(0xB6, 0x2E);
+          window->SetSize(182, 46);
           const int y = ScaleByScreenHeight(200);
           const int x = UIWindowMgr::CenterOnViewportX(200);
           window->Move(x, y);
@@ -2484,7 +2484,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
             return 0;
           }
           auto* window = new UICntWnd;
-          window->SetSize(0xB6, 0x2E);
+          window->SetSize(182, 46);
           const int y = ScaleByScreenHeight(200);
           const int x = UIWindowMgr::CenterOnViewportX(200);
           window->Move(x, y);
@@ -3372,7 +3372,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         if (length - 1 <= 0x14F) {
           g_windowMgr.ClearChatInputText();
           this->RecordWhisper(target, reinterpret_cast<const unsigned char*>(message));
-          const std::size_t packetSize = length + 0x1C;
+          const std::size_t packetSize = length + 28;
           unsigned char* packet = static_cast<unsigned char*>(_malloca(packetSize));
           if (packet == nullptr) {
             break;
@@ -5013,11 +5013,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     case MM_SEND_MAIL: {
       const auto& request = *reinterpret_cast<const RodexSendMailRequest*>(argument1);
       if (g_forbiddenWords.Contains(request.title.c_str()) == true) {
-        g_windowMgr.Confirm(LookupMessage(MSI_ERROR_INCLUDE_VALGARISM), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_ERROR_INCLUDE_VALGARISM), 0, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
       if (g_forbiddenWords.Contains(request.body.c_str()) == true) {
-        g_windowMgr.Confirm(LookupMessage(MSI_ERROR_INCLUDE_VALGARISM), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_ERROR_INCLUDE_VALGARISM), 0, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
       g_session.RestoreSelectionItems();
@@ -5236,7 +5236,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       const int count = g_session.GetNumMerchantHopeToSellItems();
       const std::uint32_t size = 12U + static_cast<std::uint32_t>(count) * 8U;
       const std::uint16_t length = static_cast<std::uint16_t>(size);
-      if (size > 0x800) {
+      if (size > 2048) {
         break;
       }
       unsigned char packet[0x800];
