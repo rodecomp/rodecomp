@@ -160,13 +160,12 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
       }
 
       float scale = 1.0f;
-      float height = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
+      points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
         scale *= 0.7f;
       }
 
-      height *= scale;
-      points[index].y = height;
+      points[index].y *= scale;
       points[index].x = g_cosTable[phase] * distance;
       points[index].z = g_sinTable[phase] * distance;
     }
