@@ -173,8 +173,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   }
 
   for (int index = 8; index >= 0; --index) {
-    const int action = this->actionIndex;
-    const int order = GetSpriteLayerOrder(imf, index, action - action % 8, action, this->frameIndex);
+    const int actionBase = this->actionIndex - this->actionIndex % 8;
+    const int order = GetSpriteLayerOrder(imf, index, actionBase, this->actionIndex, this->frameIndex);
     int type = order;
     if (!headSeen) {
       headSeen = order == SPRITE_LAYER_HEAD;
