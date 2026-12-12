@@ -148,18 +148,15 @@ __forceinline void UpdateVerticesInlined(CRotateLineEffect* self, CParticle* par
     if (particleSpread == 360 && segment == 20) {
       index = static_cast<int>(particleAngle);
     }
-    const float cosine = g_cosTable[index];
-    const float sine = g_sinTable[index];
     const int tilt = particle->phaseParameter;
-    const float tiltCosine = g_cosTable[tilt];
     const float tiltSine = g_sinTable[tilt];
-    const float offsetX = tiltCosine * cosine;
-    const float offsetZ = tiltCosine * sine;
+    const float offsetX = g_cosTable[tilt] * g_cosTable[index];
+    const float offsetZ = g_cosTable[tilt] * g_sinTable[index];
     EffectPoint points[2];
     const float height = particle->animationParameters[0];
-    points[0].x = cosine * particle->scale;
+    points[0].x = g_cosTable[index] * particle->scale;
     points[0].y = -particle->animationParameter;
-    points[0].z = sine * particle->scale;
+    points[0].z = g_sinTable[index] * particle->scale;
 
     points[1].x = points[0].x + offsetX;
     points[1].y = height - tiltSine + points[0].y;
