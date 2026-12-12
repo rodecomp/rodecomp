@@ -970,8 +970,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         if (g_windowMgr.modal) {
           this->SendMsg(nullptr, UM_COMMAND, ID_MINI, 0, 0, 0);
         }
-        g_navigationManager.expandedMap = false;
         g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
+        g_navigationManager.expandedMap = false;
         g_navigationManager.Reset(true);
         g_worldViewMgr.ClearMarks();
         g_worldViewMgr.ClearLevels();
