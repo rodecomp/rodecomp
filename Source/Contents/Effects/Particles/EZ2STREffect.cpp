@@ -5475,8 +5475,8 @@ void CEZ2STREffect::OnProcess() {
       actor->ScaleByFadePulse(factor);
     }
     CEZ2STRParticle* particle = this->particle;
-    float extent[2];
-    const float* shift = actor->GetExtent(extent);
+    vector3d extent;
+    const float* shift = actor->GetExtent(&extent.x);
     const float extentY = shift[1];
     particle->m_shiftX = factor * shift[0];
     particle->m_shiftY = factor * extentY;
