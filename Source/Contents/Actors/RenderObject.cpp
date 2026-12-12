@@ -5358,9 +5358,9 @@ void CGameActor::SetBodyPalette(int) {
 // FUNCTION: fn_21196
 void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, int, int) {
   CGameMode* mode = g_modeMgr.GetGameMode();
+  const int skillId = info->skillId;
   int type = info->type;
   int hitCount = info->hitCount;
-  const int skillId = info->skillId;
   const int cellX = info->cellX;
   const int cellY = info->cellY;
   const int attackSpeed = info->attackSpeed;
@@ -5403,10 +5403,9 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     static_cast<CGameActor*>(target)->GetEffectiveJob(-1);
   } else {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
-    targetPos = this->placement.position;
-    targetPos.x -= player->placement.position.x - targetPos.x;
-    targetPos.y -= player->placement.position.y - targetPos.y;
-    targetPos.z -= player->placement.position.z - targetPos.z;
+    targetPos.x = this->placement.position.x - (player->placement.position.x - this->placement.position.x);
+    targetPos.y = this->placement.position.y - (player->placement.position.y - this->placement.position.y);
+    targetPos.z = this->placement.position.z - (player->placement.position.z - this->placement.position.z);
   }
 
   if (type != DMG_MULTI_HIT && type != DMG_MULTI_HIT_ENDURE && type != DMG_MULTI_HIT_CRITICAL) {
