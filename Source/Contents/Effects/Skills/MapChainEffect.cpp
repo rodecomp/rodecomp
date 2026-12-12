@@ -190,14 +190,14 @@ void CMapChainEffect::OnProcess() {
     CParticle* particle = *it;
     (*it)->position = this->positionVector;
     if (particle) {
-      float angle = *static_cast<const float*>(particle->animationParameters) + particle->angle;
+      float angle = particle->animationParameters[0] + particle->angle;
       if (angle >= 360.0f) {
         angle -= 360.0f;
       }
       particle->angle = angle;
 
       if (particle->rowIndex > 5) {
-        int delta = particle->elapsedFrames % 600 <= 250 ? 3 : -3;
+        const int delta = particle->elapsedFrames % 600 <= 250 ? 3 : -3;
         int alpha = particle->alpha + delta;
         if (alpha >= 255) {
           alpha = 255;
@@ -206,7 +206,7 @@ void CMapChainEffect::OnProcess() {
       }
 
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
       particle->transform = rotation;
 
@@ -216,47 +216,43 @@ void CMapChainEffect::OnProcess() {
       MapChainPoint points[4];
 
       const int tilt = particle->phaseParameter;
-      const float sinIndex = g_sinTable[index];
-      const float cosIndex = g_cosTable[index];
-      const float sinTilt = g_sinTable[tilt];
-      const float cosTilt = g_cosTable[tilt];
+      const float centerX = (g_sinTable[tilt] * particle->scale) * g_cosTable[index];
+      const float centerZ = (particle->scale * g_cosTable[tilt]) * g_cosTable[index];
+      const float centerY = particle->scale * g_sinTable[index];
+      const float sideX = particle->speedParameter * g_cosTable[tilt];
+      const float sideZ = -g_sinTable[tilt] * particle->speedParameter;
 
-      const float centerX = (sinTilt * particle->scale) * cosIndex;
-      const float centerZ = (particle->scale * cosTilt) * cosIndex;
-      const float centerY = particle->scale * sinIndex;
-      const float sideX = particle->speedParameter * cosTilt;
-      const float sideZ = -sinTilt * particle->speedParameter;
+      points[1].x = (centerX - sideX) + 0.0f;
+      points[1].y = (centerY - 0.0f) + particle->animationParameter;
+      points[1].z = (centerZ - sideZ) + 0.0f;
+      points[0].x = (sideX + centerX) + 0.0f;
+      points[0].y = (centerY + 0.0f) + particle->animationParameter;
+      points[0].z = (sideZ + centerZ) + 0.0f;
 
-      const float v1x = (centerX - sideX) + 0.0f;
-      const float v1y = (centerY - 0.0f) + particle->animationParameter;
-      const float v1z = (centerZ - sideZ) + 0.0f;
-      const float v3x = (sideX + centerX) + 0.0f;
-      const float v3y = (centerY + 0.0f) + particle->animationParameter;
-      const float v3z = (sideZ + centerZ) + 0.0f;
+      auto& vertices = particle->vertices;
+      vertices[1].x = points[1].x;
+      vertices[1].y = points[1].y;
+      vertices[1].z = points[1].z;
 
-      particle->vertices[1].x = v1x;
-      particle->vertices[1].y = v1y;
-      particle->vertices[1].z = v1z;
-
-      particle->vertices[3].x = v3x;
-      particle->vertices[3].y = v3y;
-      particle->vertices[3].z = v3z;
+      vertices[3].x = points[0].x;
+      vertices[3].y = points[0].y;
+      vertices[3].z = points[0].z;
 
       if (segment != 0) {
-        particle->vertices[0].x = this->corners[1].x;
-        particle->vertices[0].y = this->corners[1].y;
-        particle->vertices[0].z = this->corners[1].z;
-        particle->vertices[2].x = this->corners[0].x;
-        particle->vertices[2].y = this->corners[0].y;
-        particle->vertices[2].z = this->corners[0].z;
+        vertices[0].x = this->corners[1].x;
+        vertices[0].y = this->corners[1].y;
+        vertices[0].z = this->corners[1].z;
+        vertices[2].x = this->corners[0].x;
+        vertices[2].y = this->corners[0].y;
+        vertices[2].z = this->corners[0].z;
       }
 
-      this->corners[0].x = v3x;
-      this->corners[0].y = v3y;
-      this->corners[0].z = v3z;
-      this->corners[1].x = v1x;
-      this->corners[1].y = v1y;
-      this->corners[1].z = v1z;
+      this->corners[0].x = points[0].x;
+      this->corners[0].y = points[0].y;
+      this->corners[0].z = points[0].z;
+      this->corners[1].x = points[1].x;
+      this->corners[1].y = points[1].y;
+      this->corners[1].z = points[1].z;
     }
 
     ++particle->elapsedFrames;
