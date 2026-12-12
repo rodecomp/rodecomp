@@ -186,17 +186,27 @@ void WorldRayQuery::Collect(const float* ray, WorldSpatialTree* root) {
 // OFFSET: 0x00AC7F70
 // FUNCTION: fn_17663
 void WorldRayQuery::CollectNode(WorldSpatialTree* node, int depth) {
+  auto check = [this](WorldSpatialTree* child) -> int {
+    if (!child) {
+      return 0;
+    }
+    return this->Intersects(child->minimum);
+  };
   if (!node) {
     return;
   }
 
   if (depth == 5) {
     this->nodes.push_back(node);
-  } else {
-    for (int index = 0; index < 4; ++index) {
-      if (node->children[index] && this->Intersects(node->children[index]->minimum)) {
-        this->CollectNode(node->children[index], depth + 1);
-      }
+    return;
+  }
+
+  for (int index = 0; index < 4; ++index) {
+    int result = check(node->children[index]);
+    if (result == 0) {
+      continue;
+    } else {
+      this->CollectNode(node->children[index], depth + 1);
     }
   }
 }
