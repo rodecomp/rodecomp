@@ -7436,22 +7436,24 @@ struct PartyRosterListPacket {
 void CGameMode::ReceivePartyInfo2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PartyRosterListPacket*>(data);
   std::vector<PartyRosterEntry> members;
-  const int count = (packet->length - 0x1C) / sizeof(PartyRosterRecord50);
-  for (int index = 0; index < count; ++index) {
-    const PartyRosterRecord50& record = packet->entries[index];
+  const PartyRosterRecord50* entries = packet->entries;
+  int remaining = (packet->length - 0x1C) / sizeof(PartyRosterRecord50);
+  int index = 0;
+  while (remaining >= 1) {
     PartyRosterEntry entry;
     SecureZeroMemory(&entry, sizeof(entry));
-    entry.accountId = record.accountId;
-    std::memcpy(entry.name, record.name, sizeof(entry.name));
-    std::memcpy(entry.mapName, record.mapName, sizeof(entry.mapName));
-    entry.member = record.member;
-    entry.offline = record.offline;
-    entry.x = record.x;
-    entry.y = record.y;
+    entry.accountId = entries[index].accountId;
+    std::memcpy(entry.name, entries[index].name, sizeof(entry.name));
+    std::memcpy(entry.mapName, entries[index].mapName, sizeof(entry.mapName));
+    entry.member = entries[index].member;
+    entry.offline = entries[index].offline;
+    entry.x = entries[index].x;
+    entry.y = entries[index].y;
     members.push_back(entry);
+    ++index;
+    --remaining;
   }
-
-  this->SetPartyMemberList(reinterpret_cast<const char*>(packet->partyName), &members);
+  this->SetPartyMemberList(packet->partyName, &members);
 }
 
 #pragma pack(push, 1)
