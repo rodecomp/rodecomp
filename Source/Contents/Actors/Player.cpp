@@ -4883,12 +4883,11 @@ struct PcMoveEntry {
 void CPc::SendMsg(
   CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
 ) {
-  const int bLow = static_cast<int>(b);
   CGameMode* mode = g_modeMgr.GetGameMode();
   switch (message) {
   case AM_SET_HEAD_DIR:
     if (this->render.state == ST_STAND || this->render.state == ST_SIT) {
-      this->render.curMotion = bLow;
+      this->render.curMotion = static_cast<int>(b);
     }
     break;
   case AM_REMOVEGAGE:
@@ -4903,7 +4902,7 @@ void CPc::SendMsg(
       this->gaugeWindow->SetSize(60, 5);
       g_windowMgr.AddRenderedFront(this->gaugeWindow);
     }
-    this->gaugeWindow->SetValues(bLow, static_cast<int>(c));
+    this->gaugeWindow->SetValues(static_cast<int>(b), static_cast<int>(c));
     this->gaugeWindow->SetLimits(0, 0);
     const int y = ScaleByScreenHeight(12) + this->render.screenY;
     this->gaugeWindow->Move(this->render.screenX - 30, y);
@@ -4991,7 +4990,7 @@ void CPc::SendMsg(
   case AM_CAMPINFO: {
     this->SetSprJob(this->GetEffectiveJob(-1));
     this->SetImfFileName();
-    const std::uint64_t weapon = this->GetWeapon();
+    const std::int64_t weapon = this->GetWeapon();
     if (weapon >= 1 && weapon <= 104) {
       this->SetSprWeapon(static_cast<int>(weapon), static_cast<int>(weapon >> 32));
     } else {
@@ -5313,7 +5312,6 @@ void CGrannyPc::SendMsg(
   CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
 ) {
   CGameMode* mode = g_modeMgr.GetGameMode();
-  const std::uint32_t* partyAid;
   switch (message) {
   case AM_SET_HEAD_DIR:
     if (this->render.state == ST_STAND || this->render.state == ST_SIT) {
@@ -5465,8 +5463,8 @@ void CGrannyPc::SendMsg(
     if (c == 2 && !IsInvisible(this->stateFlags)) {
       this->LaunchEffect(EF_ENTRY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    partyAid = &entry->aid;
-    goto showPartyEffect;
+    this->ShowPartyMemberEffect(entry->aid);
+    break;
   }
   case AM_INITMOVEENTRY: {
     PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
@@ -5496,8 +5494,8 @@ void CGrannyPc::SendMsg(
     } else {
       this->SetState(ST_STAND, 1);
     }
-    partyAid = &entry->aid;
-    goto showPartyEffect;
+    this->ShowPartyMemberEffect(entry->aid);
+    break;
   }
   case AM_INITMOVEENTRY2: {
     PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
@@ -5530,8 +5528,8 @@ void CGrannyPc::SendMsg(
     } else {
       this->SetState(ST_STAND, 1);
     }
-    partyAid = &entry->aid;
-    goto showPartyEffect;
+    this->ShowPartyMemberEffect(entry->aid);
+    break;
   }
   case AM_MOVEENTRY:
   case AM_MOVEENTRY2: {
@@ -5555,8 +5553,8 @@ void CGrannyPc::SendMsg(
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
     }
-    partyAid = &entry->aid;
-    goto showPartyEffect;
+    this->ShowPartyMemberEffect(entry->aid);
+    break;
   }
   case AM_CHANGE_RANK:
     this->pkRank = static_cast<int>(c);
@@ -5568,10 +5566,6 @@ void CGrannyPc::SendMsg(
   case AM_MAKE_BLUR_ACTOR:
     break;
   }
-  return;
-
-showPartyEffect:
-  this->ShowPartyMemberEffect(*partyAid);
 }
 
 // OFFSET: 0x00DAC080
