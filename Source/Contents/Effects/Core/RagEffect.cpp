@@ -18847,7 +18847,8 @@ void CRagEffect::FreezingCircle(char kind) {
       this->scene.lastPrim->state.slots[i].vecBPre.x = static_cast<float>(ClampedRandom(15) - 8);
       this->scene.lastPrim->state.slots[i].vecBPre.z = static_cast<float>(ClampedRandom(15) - 8);
     } else if (kind == 6) {
-      this->scene.lastPrim->state.slots[i].vecBPre.x = static_cast<float>(ClampedRandom(35) - 17);
+      const int offsetX = ClampedRandom(35) - 17;
+      this->scene.lastPrim->state.slots[i].vecBPre.x = static_cast<float>(offsetX);
       this->scene.lastPrim->state.slots[i].vecBPre.z = 0.0f;
     } else {
       this->scene.lastPrim->state.slots[i].vecBPre.x = 0.0f;
