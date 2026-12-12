@@ -2364,22 +2364,22 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     int subColumn;
     int subRow;
     mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
-    const int destX = static_cast<int>(b);
+    const int destY = static_cast<int>(c);
     bool found;
     if (static_cast<int>(d) == 0) {
-      found = this->FindRoute(column, row, subColumn, subRow, destX, static_cast<int>(c), this->isAsuraAttack != 0 ? 55 : 2);
+      found = this->FindRoute(column, row, subColumn, subRow, static_cast<int>(b), destY, this->isAsuraAttack != 0 ? 55 : 2);
     } else {
-      found = this->FindRoute(column, row, subColumn, subRow, destX, static_cast<int>(c), static_cast<int>(d));
+      found = this->FindRoute(column, row, subColumn, subRow, static_cast<int>(b), destY, static_cast<int>(d));
     }
     bool lying = false;
     if (e == 0) {
       lying = true;
     }
     this->movementState[5] = static_cast<int>(b);
-    this->destCellY = static_cast<int>(c);
+    this->destCellY = destY;
     if (found) {
       CGameMode* gameMode = g_modeMgr.GetGameMode();
-      gameMode->CellCenter(static_cast<int>(b), static_cast<int>(c), this->placement.position.x, this->placement.position.z);
+      gameMode->CellCenter(static_cast<int>(b), destY, this->placement.position.x, this->placement.position.z);
       this->placement.position.y =
         gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
       this->UnRegisterPos();
