@@ -1900,18 +1900,22 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         }
         break;
       }
-      case NAVIGATION_REPLAY_CURRENT_TARGET:
-        buffer.resize(header.size + 1, 0);
+      case NAVIGATION_REPLAY_CURRENT_TARGET: {
+        const auto length = header.size + 1;
+        buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.size);
         offset += header.size;
         this->currentTarget = this->ReadTarget(buffer.data(), header.size);
         break;
-      case NAVIGATION_REPLAY_SAVED_TARGET:
-        buffer.resize(header.size + 1, 0);
+      }
+      case NAVIGATION_REPLAY_SAVED_TARGET: {
+        const auto length = header.size + 1;
+        buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.size);
         offset += header.size;
         this->savedTarget = this->ReadTarget(buffer.data(), header.size);
         break;
+      }
       case NAVIGATION_REPLAY_SAVED_CELL_X:
         std::memcpy(&this->savedCellX, data.data() + offset, header.size);
         offset += header.size;
@@ -1936,12 +1940,14 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         std::memcpy(&this->searchType, data.data() + offset, header.size);
         offset += header.size;
         break;
-      case NAVIGATION_REPLAY_SEARCH_TEXT:
-        buffer.resize(header.size + 1, 0);
+      case NAVIGATION_REPLAY_SEARCH_TEXT: {
+        const auto length = header.size + 1;
+        buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.size);
         offset += header.size;
         this->searchText = buffer.data();
         break;
+      }
       case NAVIGATION_REPLAY_PREVIEW_TYPE:
         std::memcpy(&this->previewType, data.data() + offset, header.size);
         offset += header.size;
