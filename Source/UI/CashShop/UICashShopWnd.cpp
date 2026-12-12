@@ -780,7 +780,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       this->m_banner->CreateButtons();
       this->Invalidate();
     }
-    return 0;
+    break;
 
   case UM_SET_CASHSHOP_BALANCE:
   case UM_UPDATE_CASHSHOP_BALANCE: {
@@ -796,13 +796,13 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
     this->m_secondaryPoints = argument2;
     this->m_pointsEdit->SetText(IntToString(0, 0).c_str());
     this->SendMsg(this, UM_COMMAND, ID_RESET_CART, 0, 0, 0);
-    return 0;
+    break;
   }
 
   case UM_SET_CASHSHOP_TOTAL_PRICE:
     this->m_totalPrice = argument1;
     this->Invalidate();
-    return 0;
+    break;
 
   case UM_REFRESHITEM:
     this->m_items.clear();
@@ -819,27 +819,27 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
     }
     this->m_pageCount = this->m_items.size() / this->m_itemsPerPage + (this->m_items.size() % this->m_itemsPerPage != 0);
     this->LayoutPage();
-    return 0;
+    break;
 
   case UM_DEFPUSH:
     if (sender == this->m_searchEdit) {
       this->SendMsg(nullptr, UM_COMMAND, ID_SEARCH, 0, 0, 0);
     }
-    return 0;
+    break;
 
   case UM_ADDITEM:
     this->m_cart->SendMsg(sender, UM_ADDITEM, argument1, 1, 0, 0);
-    return 0;
+    break;
 
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode == nullptr) {
-      return 0;
+      break;
     }
 
     ModeDragState* drag = &mode->drag;
     if (drag == nullptr) {
-      return 0;
+      break;
     }
 
     switch (drag->source) {
@@ -896,7 +896,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
     }
 
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-    return 0;
+    break;
   }
 
   case UM_COMMAND:
@@ -905,13 +905,13 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       this->m_totalPrice = 0;
       ResetCart(this->m_cart);
       this->Invalidate();
-      return 0;
+      break;
     case ID_CLOSE:
       if (g_session.m_launchPassCommandLine) {
         g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_UNKNOWN_5, 0, 0, 0);
       }
       g_windowMgr.CloseWindow(WID_CASHSHOP_WND);
-      return 0;
+      break;
     case ID_RADIOBTN: {
       int selected = this->m_selectedTab;
       for (std::map<int, UIWindow*>::iterator tab = this->m_tabButtons.begin(); tab != this->m_tabButtons.end(); ++tab) {
@@ -941,7 +941,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         RegSetValueExA(key, "NeoCash", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->m_selectedTab), 4);
       }
       RegCloseKey(key);
-      return 0;
+      break;
     }
     case ID_SEARCH: {
       std::string query(this->m_searchEdit->Text());
@@ -981,32 +981,32 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
         g_windowMgr.Confirm(LookupMessage(MSI_NOTHING_SEARCH_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
       }
-      return 0;
+      break;
     }
     case ID_CHARGE:
       ShellExecuteA(nullptr, "OPEN", LookupMessage(MSI_CASHSHOP_CASH_CHARGE_ADDRESS), LookupMessage(MSI_CASHSHOP_CASH_CHARGE_ADDRESS), nullptr, SW_SHOW);
-      return 0;
+      break;
     case ID_FIRST_PAGE:
       this->m_page = 0;
       this->LayoutPage();
-      return 0;
+      break;
     case ID_PREV_PAGE:
       this->m_page = this->m_page - 1 < 0 ? 0 : this->m_page - 1;
       this->LayoutPage();
-      return 0;
+      break;
     case ID_NEXT_PAGE:
       this->m_page = this->m_pageCount <= this->m_page + 1 ? this->m_pageCount - 1 : this->m_page + 1;
       this->LayoutPage();
-      return 0;
+      break;
     case ID_LAST_PAGE:
       this->m_page = this->m_pageCount - 1;
       this->LayoutPage();
-      return 0;
+      break;
     case ID_BUY: {
       std::vector<ITEM_INFO>& cartItems = this->m_cart->m_cartItems;
       const int count = cartItems.size();
       if (cartItems.empty()) {
-        return 0;
+        break;
       }
 
       if (g_session.m_launchPassCommandLine) {
@@ -1014,18 +1014,18 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         const int itemCount = lists.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() + g_session.CountDistinctCostumeItems() + item.quantity;
         if (g_session.m_weight > g_session.m_maxWeight * 0.7f || itemCount > g_session.extraInventorySlots + 100) {
           g_windowMgr.Confirm(LookupMessage(MSI_PICKUP_FAILED_ITEMCREATE), 0, true, false, 0, "메시지", 280, 120, 0);
-          return 0;
+          break;
         }
 
         g_modeMgr.GetGameMode()->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_PURCHASE, 0, 0, 0);
-        return 0;
+        break;
       }
 
       const int points = atoi(this->m_pointsEdit->Text());
       const int price = this->m_totalPrice;
       if (price < points) {
         g_windowMgr.Confirm(LookupMessage(MSI_BUY_CASH_FAIL2), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
 
       const int available = this->m_cashPoints + points;
@@ -1040,16 +1040,16 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
       if (this->m_totalPrice > available) {
         g_windowMgr.Confirm(LookupMessage(MSI_BUY_CASH_FAIL_MONEY), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
 
       if (g_windowMgr.Confirm(text.data(), 2, true, true, 0, "메시지", 280, 120, 0) != ID_YES) {
-        return 0;
+        break;
       }
 
       const unsigned int length = offsetof(PACKET_CZ_SE_PC_BUY_CASHITEM_LIST, items) + count * sizeof(CashItemPurchase);
       if (length > 0x800) {
-        return 0;
+        break;
       }
 
       PACKET_CZ_SE_PC_BUY_CASHITEM_LIST* packet = reinterpret_cast<PACKET_CZ_SE_PC_BUY_CASHITEM_LIST*>(buffer);
@@ -1063,13 +1063,13 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       }
 
       GetRagConnection().Send(static_cast<short>(length), buffer);
-      return 0;
+      break;
     }
     case ID_REFRESH:
       g_modeMgr.GetGameMode()->SendMsg(MM_GET_ACCOUNT_LIMITED_SALE_LIST, 0, 0, 0, 0);
-      return 0;
+      break;
     }
-    return 0;
+    break;
 
   case UM_SELECT_CASHSHOP_TAB:
     if (argument1 != 0 && argument1 != this->m_selectedTab) {
@@ -1085,10 +1085,12 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       this->m_selectedTab = argument1;
       this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     }
-    return 0;
-  }
+    break;
 
-  return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
+  default:
+    return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
+  }
+  return 0;
 }
 
 // OFFSET: 0x007D2C00
