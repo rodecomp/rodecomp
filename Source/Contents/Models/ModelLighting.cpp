@@ -213,8 +213,10 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
       } else {
         for (unsigned corner = 0; corner < 3; ++corner) {
           const ModelTextureVertex& uv = textureVertices[face->textureVertices[corner]];
-          state->uv[corner][0] = u * uv.u;
-          state->uv[corner][1] = v * uv.v;
+          const float scaledU = u * uv.u;
+          const float scaledV = v * uv.v;
+          state->uv[corner][0] = scaledU;
+          state->uv[corner][1] = scaledV;
         }
       }
 
