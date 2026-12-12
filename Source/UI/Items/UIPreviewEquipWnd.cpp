@@ -66,7 +66,8 @@ void UIPreviewEquipWnd::DrawCharacter() {
   eye.z = offset.x * view.values[2] + offset.y * view.values[5] + offset.z * view.values[8] + view.values[11];
 
   vector3d up = this->m_render->cameraUp;
-  view.LookAt(eye, this->m_render->position, up);
+  const auto& target = this->m_render->position;
+  view.LookAt(eye, target, up);
 
   float screenX = 0.0f;
   float screenY = 0.0f;
