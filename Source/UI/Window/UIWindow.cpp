@@ -2650,7 +2650,8 @@ void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int height, co
   scale = 1.0f;
   if (background) {
     const BitmapImage& image = background->image;
-    owner->geometry.surface->Copy(offsetX - image.width / 2 + x, offsetY - image.height / 2 + y, image.width, image.height, image.pixels, true);
+    CDC* surface = owner->geometry.surface;
+    surface->Copy(offsetX - image.width / 2 + x, offsetY - image.height / 2 + y, image.width, image.height, image.pixels, true);
   }
 
   const std::vector<ActionFrame>* bodyFrames = &actions[0]->Animation(0);
