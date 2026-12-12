@@ -24563,10 +24563,7 @@ void CGameMode::ProcessIncomingPackets() {
       if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {
         std::uint32_t color = 0x62B0FF;
         BroadcastBalloonMessage message;
-        {
-          std::string text = FormatOwnedString(OBFUSCATE_TEXT("%d 시간이 경과했습니다.", 0xD97D5DBDBB2F2709ULL), elapsedHours);
-          message.lines.emplace_back(text, std::uint32_t{color});
-        }
+        message.lines.emplace_back(FormatOwnedString(OBFUSCATE_TEXT("%d 시간이 경과했습니다.", 0xD97D5DBDBB2F2709ULL), elapsedHours), color);
         OBFUSCATE_DECLARE("과도한 게임이용은 정상적인 일상생활에 지장을 줄 수 있습니다.", 0xBF2B4B31397FF5A7ULL, warning);
         message.lines.emplace_back(warning.Text(), color);
         balloon->AddMessage(0, message);
