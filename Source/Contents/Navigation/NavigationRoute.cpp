@@ -621,6 +621,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
     return false;
   }
 
+  const NaviCell cell{x, y};
   const char* playerMap = g_session.m_navigationPlayerMap;
   if (std::strchr(playerMap, '@')) {
     if (!IsSameInstanceMap(playerMap, name)) {
@@ -643,7 +644,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   if (type == NAVIGATION_TARGET_MAP) {
     target.object = info;
   } else if (type == NAVIGATION_TARGET_NPC) {
-    CNavi_Object* npc = info->FindNpcAt(x, y);
+    CNavi_Object* npc = info->FindNpcAt(cell.x, cell.y);
     if (!npc) {
       this->ShowRouteResult(NAVIGATION_RESULT_NO_DATA, NAVIGATION_RESULT_DISPLAY_CHAT);
       return false;
@@ -678,7 +679,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   }
 
   {
-    const int result = this->Navigate(x, y);
+    const int result = this->Navigate(cell.x, cell.y);
     this->ShowRouteResult(result, NAVIGATION_RESULT_DISPLAY_CHAT);
     if (result < NAVIGATION_RESULT_SUCCESS) {
       return false;
@@ -714,8 +715,8 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
       record.type = type;
       record.mode = mode;
       record.flag = flag;
-      record.x = x;
-      record.y = y;
+      record.x = cell.x;
+      record.y = cell.y;
       record.id = id;
       std::memcpy(packet, &record, sizeof(record));
 
