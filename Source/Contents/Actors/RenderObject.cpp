@@ -5371,11 +5371,11 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     hitCount = 1;
   }
 
-  bool known = false;
   int level = hitCount;
   if (skillId != KN_PIERCE) {
     level = info->level;
   }
+  bool known = false;
   const int damage = info->damage / hitCount;
   const auto targetAid = info->targetAid;
   this->hitTargetAid = targetAid;
