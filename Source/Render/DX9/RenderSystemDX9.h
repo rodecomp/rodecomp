@@ -28,7 +28,6 @@ public:
   void RestoreDisplayMode() override;
   HRESULT TestDevice() override;
   HRESULT Present(bool option) override;
-
   // INLINED
   DeviceOwnerDX9& Device() {
     return *this->m_device;
@@ -38,7 +37,6 @@ private:
   /* 0004 */ DeviceOwnerDX9* m_device;
   /* 0008 */ std::unique_ptr<CTextureDX9> m_defaultTexture;
   /* 000C */ std::shared_ptr<CSurface> m_backBuffer;
-
 };
 
 #endif

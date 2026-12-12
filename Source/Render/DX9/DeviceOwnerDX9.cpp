@@ -44,10 +44,8 @@ bool DisplayModeSelectorDX9::Select(D3DSCANLINEORDERING ordering) {
   D3DDISPLAYMODEFILTER filter{sizeof(filter), format, ordering};
   UINT refresh = 0;
   const UINT count = this->owner->direct3D->GetAdapterModeCountEx(this->adapter, &filter);
-
   for (UINT index = 0; index < count; ++index) {
     D3DDISPLAYMODEEX mode{sizeof(mode)};
-
     if (SUCCEEDED(this->owner->direct3D->EnumAdapterModesEx(this->adapter, &filter, index, &mode)) && mode.Width == this->width &&
         mode.Height == this->height && mode.RefreshRate >= refresh) {
       refresh = mode.RefreshRate;
@@ -79,7 +77,6 @@ UINT* DeviceOwnerDX9::AdjustTextureDimensions(UINT* output, UINT width, UINT hei
 
   width = std::min<UINT>(width, this->caps.MaxTextureWidth);
   height = std::min<UINT>(height, this->caps.MaxTextureHeight);
-
   if (ratio != 0) {
     if (width / height > ratio) {
       height = width / ratio;
@@ -99,7 +96,6 @@ UINT* DeviceOwnerDX9::AdjustTextureDimensions(UINT* output, UINT width, UINT hei
 // FUNCTION: fn_01914
 HRESULT DeviceOwnerDX9::CreateDevice(UINT selectedAdapter) {
   HRESULT result = Direct3DCreate9Ex(D3D_SDK_VERSION, &this->direct3D);
-
   if (FAILED(result)) {
     return result;
   }
@@ -164,13 +160,11 @@ HRESULT DeviceOwnerDX9::CreateDevice(UINT selectedAdapter) {
 HRESULT DeviceOwnerDX9::AcquireBackBuffer() {
   IDirect3DSurface9* surface = nullptr;
   HRESULT result = this->device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &surface);
-
   if (FAILED(result)) {
     return result;
   }
 
   result = surface->GetDesc(&this->backBufferDescription);
-
   if (FAILED(result)) {
     return result;
   }
@@ -192,7 +186,6 @@ HRESULT DeviceOwnerDX9::Initialize(HWND value, UINT selectedAdapter) {
 
   this->window = value;
   const HRESULT result = this->CreateDevice(selectedAdapter);
-
   if (FAILED(result)) {
     this->Close();
     return result;
@@ -202,7 +195,6 @@ HRESULT DeviceOwnerDX9::Initialize(HWND value, UINT selectedAdapter) {
   this->SetInitialStates();
   this->UpdateMipmapFiltering();
   this->ClipFullscreenCursor();
-
   return D3D_OK;
 }
 
@@ -218,7 +210,6 @@ void DeviceOwnerDX9::SetInitialStates() {
   this->state.SetRenderState(D3DRS_ZWRITEENABLE, 1);
   this->state.SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
   this->state.SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
-
   this->state.SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
   this->state.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
   this->state.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
@@ -231,7 +222,6 @@ void DeviceOwnerDX9::SetInitialStates() {
   this->state.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
   this->state.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
   this->state.SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-
   this->state.SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
   this->state.SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
   this->state.SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
@@ -258,9 +248,7 @@ static void SafeRelease(T*& object) {
 // FUNCTION: fn_01915
 HRESULT DeviceOwnerDX9::Close() {
   SafeRelease(this->backBuffer);
-
   SafeRelease(this->capturedBackBuffer);
-
   ULONG references = 0;
 
   if (this->device) {
@@ -269,7 +257,6 @@ HRESULT DeviceOwnerDX9::Close() {
   }
 
   SafeRelease(this->direct3D);
-
   return references > 0 ? static_cast<HRESULT>(0x8200000Bu) : D3D_OK;
 }
 
@@ -331,4 +318,3 @@ HRESULT DeviceOwnerDX9::Present(unsigned char) {
   this->lastPresent = this->device->Present(nullptr, nullptr, nullptr, nullptr);
   return this->lastPresent;
 }
-

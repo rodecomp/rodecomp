@@ -61,7 +61,6 @@ CTexture* TextureCache::Upload(int width, int height, const std::uint32_t* pixel
   }
 
   CTexture* texture = GetRenderSystemHolder()->CreateTexture(outputWidth, outputHeight, format, dynamic, renderTarget);
-
   if (texture) {
     texture->Upload(0, 0, width, height, pixels, option, 0);
     texture->fullSize = fullSize;
@@ -85,16 +84,13 @@ CTexture* TextureCache::Create(const char* name, int option, bool fullSize, bool
   if (std::strstr(name, ".bik")) {
     if (g_modeMgr.GetGameMode() && g_modeMgr.GetGameMode()->scene) {
       BinkMovies* movies = g_modeMgr.GetGameMode()->scene->movies;
-
       if (movies) {
         NamedBinkMovie* movie = movies->Get(std::string(name), 1);
-
         if (movie) {
           const auto* handle = movie->decoder->Handle();
           const std::uint32_t height = handle->height;
           const std::uint32_t width = handle->width;
           texture = GetRenderSystemHolder()->CreateTexture(width, height, TextureFormat::A8R8G8B8, false, false);
-
           if (texture) {
             return texture;
           }
@@ -105,28 +101,22 @@ CTexture* TextureCache::Create(const char* name, int option, bool fullSize, bool
     transparent = 0;
     const int extent = 1 / g_textureReduction;
     texture = GetRenderSystemHolder()->CreateTexture(extent, extent, TextureFormat::A1R5G5B5, false, false);
-
     if (texture) {
       texture->Upload(0, 0, 1, 1, &transparent, option, 0);
     }
   } else {
     auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
-
     if (bitmap) {
       const auto& image = bitmap->image;
       const auto format = image.alpha != 0 ? TextureFormat::A4R4G4B4 : TextureFormat::A1R5G5B5;
-      texture = this->Upload(
-        image.width, image.height, image.pixels, format, option, fullSize, dynamic, renderTarget
-      );
+      texture = this->Upload(image.width, image.height, image.pixels, format, option, fullSize, dynamic, renderTarget);
       ResourceMgr::Instance().Remove(bitmap);
-
       return texture;
     }
 
     transparent = 0;
     const int extent = 1 / g_textureReduction;
     texture = GetRenderSystemHolder()->CreateTexture(extent, extent, TextureFormat::A1R5G5B5, false, false);
-
     if (texture) {
       texture->Upload(0, 0, 1, 1, &transparent, option, 0);
     }
@@ -162,7 +152,6 @@ CTexture* TextureCache::Load(const char* name, int option, bool fullSize, bool d
   }
 
   texture = this->Create(name, option, fullSize, dynamic, renderTarget);
-
   if (!texture) {
     return this->Default();
   }
@@ -178,7 +167,6 @@ CTexture* TextureCache::Load(const char* name, int option, bool fullSize, bool d
 void TextureCache::Remove(CTexture* texture) {
   if (texture->refCount == 0 && texture != this->Default()) {
     const auto found = this->m_textures.find(texture->m_name);
-
     if (found != this->m_textures.end()) {
       delete found->second;
       this->m_textures.erase(found);
@@ -214,13 +202,11 @@ void TextureCache::ReloadTexture(CTexture* texture, int width, int height, const
 void TextureCache::Reload() {
   for (auto entry = this->m_textures.begin(); entry != this->m_textures.end(); ++entry) {
     auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(entry->first)));
-
     if (!bitmap) {
       continue;
     }
 
     this->ReloadTexture(entry->second, bitmap->image.width, bitmap->image.height, bitmap->image.pixels);
-
     ResourceMgr::Instance().Remove(bitmap);
   }
 }
@@ -229,7 +215,6 @@ void TextureCache::Reload() {
 // FUNCTION: fn_02457
 void TextureCache::ClearUnused() {
   const unsigned threshold = timeGetTime() - g_resourceReuseDelay;
-
   for (auto entry = this->m_textures.begin(); entry != this->m_textures.end();) {
     CTexture* texture = entry->second;
 
@@ -242,6 +227,5 @@ void TextureCache::ClearUnused() {
   }
 
   HeapCompact(GetProcessHeap(), 0);
-
   GetRenderSystemHolder()->RestoreDisplayMode();
 }

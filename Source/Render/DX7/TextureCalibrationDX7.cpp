@@ -46,7 +46,6 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
   this->device->SetTextureStageState(0, D3DTSS_MINFILTER, D3DTFN_LINEAR);
   this->device->SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTFG_LINEAR);
   this->device->SetTexture(0, texture.NativeSurface());
-
   unsigned i = 0, columns = this->width >> 2;
   unsigned rows = this->height >> 2;
   int bestScore = -1024;
@@ -70,7 +69,6 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
       int y = static_cast<int>(j / columns) * 4;
       float tu = static_cast<float>(static_cast<int>(i + j) % 256) * 0.00390625f;
       float tv = static_cast<float>(static_cast<int>(i + j) / 256) * 0.00390625f;
-
       ScreenPoint xy[2] = {ScreenPoint(static_cast<float>(x), static_cast<float>(y)), ScreenPoint(static_cast<float>(x + 4), static_cast<float>(y + 4))};
       ScreenPoint uv[2] = {
         ScreenPoint((tu + 0.0f) / texture.TextureWidth(), (tv + 0.0f) / texture.TextureHeight()),
@@ -87,7 +85,6 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
 
     this->device->EndScene();
     readback.m_surface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_WAIT, nullptr);
-
     locked.dwSize = sizeof(locked);
     ZeroMemory(&locked.dwFlags, sizeof(locked) - 4);
     if (FAILED(readback.m_surface->Lock(nullptr, &locked, DDLOCK_WAIT, nullptr))) {
@@ -133,7 +130,6 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
       }
     }
     readback.m_surface->Unlock(nullptr);
-
     i += columns * rows;
   }
 

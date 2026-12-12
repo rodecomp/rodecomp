@@ -34,14 +34,12 @@ bool CCharacterRender::ProjectCell(
   if (cell.mirrored & 1) {
     left = ((static_cast<short>(image.doubleWidth) + 1) * image.width + cell.x + offsetX) * scaleX + x;
     right = (offsetX + cell.x) * scaleX + x + 1.0;
-
     if (top >= g_renderer->viewport.height || bottom <= 0.0f || right >= g_renderer->viewport.width || left <= 0.0f) {
       return false;
     }
   } else {
     left = (cell.x + offsetX) * scaleX + x;
     right = ((static_cast<short>(image.doubleWidth) + 1) * image.width + cell.x + offsetX) * scaleX + x + 1.0;
-
     if (top >= g_renderer->viewport.height || bottom <= 0.0f || left >= g_renderer->viewport.width || right <= 0.0f) {
       return false;
     }

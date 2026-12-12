@@ -98,8 +98,7 @@ void DrawDashedScreenLine(
     const ScreenPoint p1 = {currentX + sideX, currentY + sideY};
     const ScreenPoint p2 = {nextX, nextY};
     const ScreenPoint p3 = {nextX + sideX, nextY + sideY};
-    DrawLineQuad(p0, p1, p2, p3, texture, color);
-
+  DrawLineQuad(p0, p1, p2, p3, texture, color);
     currentX = halfDashX + nextX;
     currentY = halfDashY + nextY;
     nextX = dashX + currentX;

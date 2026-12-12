@@ -17,10 +17,11 @@ namespace {
   // INLINED
   std::uint16_t PackedColor(const DeviceOwnerDX7* owner, int red, int green, int blue) {
     return owner ? static_cast<std::uint16_t>(
-      (static_cast<std::uint16_t>(blue >> owner->blue.expansion) << owner->blue.shift) +
-      (static_cast<std::uint16_t>(green >> owner->green.expansion) << owner->green.shift) +
-      (static_cast<std::uint16_t>(red >> owner->red.expansion) << owner->red.shift)
-    ) : 0;
+                     (static_cast<std::uint16_t>(blue >> owner->blue.expansion) << owner->blue.shift) +
+                     (static_cast<std::uint16_t>(green >> owner->green.expansion) << owner->green.shift) +
+                     (static_cast<std::uint16_t>(red >> owner->red.expansion) << owner->red.shift)
+                   )
+                 : 0;
   }
 
   // INLINED
@@ -37,7 +38,6 @@ int CRendererDX7::SaveBitmap(const char* filename, CBitmapRes* overlay) {
   }
 
   std::FILE* file = std::fopen(filename, "wb");
-
   if (!file) {
     return false;
   }
@@ -62,7 +62,6 @@ int CRendererDX7::SaveBitmap(const char* filename, CBitmapRes* overlay) {
   information.bmiHeader.biWidth = this->viewport.width;
   information.bmiHeader.biHeight = this->viewport.height;
   std::fwrite(&information, sizeof(BITMAPINFOHEADER), 1, file);
-
   const DeviceOwnerDX7* owner = g_deviceOwnerDX7;
   const DWORD masks[3] = {owner ? owner->redMask : 0, owner ? owner->greenMask : 0, owner ? owner->blueMask : 0};
   const DWORD redShift = owner ? owner->red.shift : 0;
@@ -76,7 +75,6 @@ int CRendererDX7::SaveBitmap(const char* filename, CBitmapRes* overlay) {
 
   for (int y = this->viewport.height - 1; y >= 0;) {
     const unsigned char* source = static_cast<const unsigned char*>(this->backBuffer.pixels) + this->backBuffer.pitch * y;
-
     if (this->backBuffer.bitsPerPixel == 16) {
       for (int x = 0; x < this->viewport.width; ++x) {
         if (x >= this->viewport.width - overlay->image.width && y >= this->viewport.height - overlay->image.height) {
@@ -254,7 +252,6 @@ int CRendererDX7::SaveJpeg(const char* filename, CBitmapRes* overlay) {
 // FUNCTION: fn_02111
 bool CRendererDX7::SaveLogo(std::string filename) {
   auto* logo = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("scr_logo.bmp")));
-
   if (!logo) {
     return false;
   }
@@ -274,7 +271,6 @@ bool CRendererDX7::SaveLogo(std::string filename) {
 
   for (int y = 0; y < locked.dwHeight; ++y) {
     const unsigned char* source = static_cast<const unsigned char*>(locked.lpSurface) + y * locked.lPitch;
-
     for (DWORD x = 0; x < locked.dwWidth; ++x) {
       const int index = 3 * (paddedWidth * y + x);
       const int remaining = size - index;
@@ -320,7 +316,6 @@ bool CRendererDX7::SaveLogo(std::string filename) {
   target->Unlock(nullptr);
   IJL15Properties properties;
   SecureZeroMemory(&properties, sizeof(properties));
-
   if (ijlInit(&properties) != 0) {
     delete[] pixels;
     return false;

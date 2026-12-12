@@ -303,7 +303,6 @@ void UIRoMapWnd::DrawArrow(
     corner.x = (sideEnd.x - sideStart.x) + sideStart.x;
   }
   DrawScreenQuad(start, sideStart, mid, corner, body, color);
-
   ScreenPoint tip;
   ScreenPoint left;
   ScreenPoint right;
@@ -392,14 +391,12 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
   {
     tagRECT area = {x, y, x + 130, y + 130};
     this->FillSurface(0xFFFF00FF, &area);
-
     std::string name = this->selectedRecord->name;
     if (name.size() > 4) {
       name.resize(name.size() - 4);
     }
 
     this->DrawOutlinedText(x + 3, y + 115, name.c_str(), 0, 0xFFFFFF, 0x5C5C5C, 0, 12, 1, 0);
-
     {
       std::string path = "유저인터페이스\\map\\";
       path += name;

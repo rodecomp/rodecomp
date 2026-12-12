@@ -23,11 +23,8 @@ namespace {
   // STATIC: 0x010DD524
   // GLOBAL: gl_13421
   constexpr CellSize cellSizes[25] = {
-    {32, 32}, {32, 64}, {32, 128}, {32, 256}, {32, 512},
-    {64, 32}, {64, 64}, {64, 128}, {64, 256}, {64, 512},
-    {128, 32}, {128, 64}, {128, 128}, {128, 256}, {128, 512},
-    {256, 32}, {256, 64}, {256, 128}, {256, 256}, {256, 512},
-    {512, 32}, {512, 64}, {512, 128}, {512, 256}, {512, 512},
+    {32, 32},   {32, 64},   {32, 128}, {32, 256}, {32, 512},  {64, 32},   {64, 64},   {64, 128}, {64, 256}, {64, 512},  {128, 32},  {128, 64},  {128, 128},
+    {128, 256}, {128, 512}, {256, 32}, {256, 64}, {256, 128}, {256, 256}, {256, 512}, {512, 32}, {512, 64}, {512, 128}, {512, 256}, {512, 512},
   };
 }
 
@@ -52,7 +49,6 @@ void SpriteAtlas::Initialize(unsigned spareCount) {
   this->Clear();
   this->ClearSpare();
   this->m_spare.reserve(spareCount);
-
   for (unsigned i = 0; i < spareCount; ++i) {
     CTexture* texture = g_texMgr.CreateTexture(256, 256, TextureFormat::A1R5G5B5, false, false);
     if (!texture) {
@@ -150,7 +146,6 @@ SpriteAtlasPage* SpriteAtlas::Allocate(unsigned category, unsigned width, unsign
   std::forward_list<SpriteAtlasPage>& pages = this->m_classes[category];
   pages.emplace_front();
   SpriteAtlasPage& page = pages.front();
-
   CTexture* texture;
   if (width <= 256 && height <= 256) {
     if (this->m_spare.empty()) {
@@ -172,7 +167,6 @@ SpriteAtlasPage* SpriteAtlas::Allocate(unsigned category, unsigned width, unsign
   const int columns = width / cellWidth;
   const int rows = height / cellHeight;
   page.records.resize(columns * rows);
-
   for (int y = 0; y < rows; ++y) {
     for (int x = 0; x < columns; ++x) {
       SpriteAtlasRecord& record = page.records[x + y * columns];
@@ -288,11 +282,9 @@ CTexture* SpriteAtlas::Insert(const SpriteRleImage* image, const std::uint32_t* 
 // FUNCTION: fn_02412
 void SpriteAtlas::ClearExpired() {
   const std::uint32_t threshold = timeGetTime() - g_resourceReuseDelay;
-
   for (int index = 0; index < 25; ++index) {
     std::forward_list<SpriteAtlasPage>& pages = this->m_classes[index];
     auto previous = pages.before_begin();
-
     for (auto it = pages.begin(); it != pages.end();) {
       if (it->lastUsed < threshold) {
         for (const SpriteAtlasRecord& record : it->records) {

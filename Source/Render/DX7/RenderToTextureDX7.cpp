@@ -38,7 +38,6 @@ bool CRendererDX7::RenderToTexture(
 ) {
   if (!texture) {
     texture = g_texMgr.CreateTexture(width, height, TextureFormat::A8R8G8B8, false, false);
-
     if (!texture) {
       return false;
     }
@@ -82,7 +81,6 @@ bool CRendererDX7::RenderToTexture(
     (g_deviceOwnerDX7 ? g_deviceOwnerDX7->device : nullptr)->SetRenderState(D3DRENDERSTATE_ZENABLE, D3DZB_FALSE);
     (g_deviceOwnerDX7 ? g_deviceOwnerDX7->device : nullptr)->SetRenderState(D3DRENDERSTATE_FOGENABLE, 0);
     (g_deviceOwnerDX7 ? g_deviceOwnerDX7->device : nullptr)->Clear(0, nullptr, D3DCLEAR_TARGET, 0, 0, 0);
-
     if ((g_deviceOwnerDX7 ? g_deviceOwnerDX7->device : nullptr)->BeginScene() == S_OK) {
       for (auto it = primitives.begin(); it != primitives.end(); ++it) {
         this->SetTexture(0, static_cast<CTextureDX7*>((*it)->texture));

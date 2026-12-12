@@ -16,7 +16,6 @@ struct ScreenDimensions {
 };
 
 ScreenDimensions* DefaultResolution(ScreenDimensions* output);
-
 struct RenderSystemHolder {
   /* 0000 */ CRenderSystemBase* system;
 
@@ -34,7 +33,6 @@ struct RenderSystemHolder {
   std::int32_t Backend() const;
   const char* BackendName() const;
   static const char* BackendNameFor(std::int32_t backend);
-
   // OFFSET: 0x0056A260
   // FUNCTION: fn_46361
   static int PreferredBackend() {
@@ -57,7 +55,6 @@ struct RenderSystemHolder {
   HRESULT Initialize(int backend, HWND window);
   std::shared_ptr<CSurface> BackBufferSurface() const;
 };
-
 
 // OFFSET: 0x0055D340
 // FUNCTION: fn_02102
@@ -84,17 +81,14 @@ public:
   ) override;
   void CopyFrom(int x, int y, int sourceX, int sourceY, int width, int height, const CDCBitmap& source) override;
   void BlendFrom(std::uint32_t x, std::uint32_t y, int width, int height, const CDCBitmap& source) override;
-  void DrawRleSprite(
-    int x, int y, const CSprRes& sprite, const ActionFrame& frame, const std::uint32_t* palette
-  ) override;
+  void DrawRleSprite(int x, int y, const CSprRes& sprite, const ActionFrame& frame, const std::uint32_t* palette) override;
   void DrawSurface(
     int x, int y, CSurface* source, int sourceX, int sourceY, int sourceWidth, int sourceHeight, int mirrored, int scaleX, int scaleY, int filter
   ) override;
   void Fill(const RECT* rectangle, std::uint32_t color) override;
   void Draw(int x, int y, int width, int height, std::uint32_t color) override;
   void DrawScaledSprite(
-    int x, int y, int width, int height, const CSprRes* sprite, const ActionFrame* frame, int offsetX, int offsetY, float scale,
-    const std::uint32_t* palette
+    int x, int y, int width, int height, const CSprRes* sprite, const ActionFrame* frame, int offsetX, int offsetY, float scale, const std::uint32_t* palette
   ) override;
   void DrawScaledSurface(
     int x, int y, int width, int height, CSurface* source, int sourceWidth, int sourceHeight, float scaleX, float scaleY, std::uint32_t color, bool mirrored,
@@ -102,7 +96,6 @@ public:
   ) override;
   void Brighten(int x, int y, int width, int height, int amount) override;
   void Dim(int x, int y, int width, int height, int percent) override;
-
 private:
   /* 0004 */ std::shared_ptr<CSurface> m_surface;
 };

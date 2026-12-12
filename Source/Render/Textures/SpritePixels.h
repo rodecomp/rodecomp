@@ -13,7 +13,6 @@ struct SpriteCellColor {
 };
 
 static_assert(sizeof(SpriteCellColor) == 4);
-
 struct SpriteFrameCell {
   /* 0000 */ std::int32_t x;
   /* 0004 */ std::int32_t y;
@@ -31,7 +30,6 @@ struct SpriteFrameCell {
 static_assert(sizeof(SpriteFrameCell) == 36);
 static_assert(offsetof(SpriteFrameCell, color) == 0x10);
 static_assert(offsetof(SpriteFrameCell, colorChannels) == 0x10);
-
 struct SpriteRleImage {
   /* 0000 */ std::int16_t width;
   /* 0002 */ std::int16_t height;
@@ -44,7 +42,6 @@ struct SpriteRleImage {
 };
 
 __declspec(noinline) void DecodeSprite(const SpriteRleImage& image, const std::uint32_t* palette, void* pixels, int pitch);
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(SpriteFrameCell, imageType) == 0x20);
 static_assert(sizeof(SpriteRleImage) == 0x10);

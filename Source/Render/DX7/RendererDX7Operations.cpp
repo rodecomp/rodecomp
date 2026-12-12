@@ -72,7 +72,6 @@ void CRendererDX7::DrawPrimitive(RenderCommand* primitive) {
   }
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
-
   if (primitive->indexCount > 0) {
     this->device->DrawIndexedPrimitive(
       type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1, primitive->vertices, primitive->vertexCount, primitive->indices,
@@ -91,7 +90,6 @@ void CRendererDX7::DrawLightmappedPrimitive(LightmappedPrimitive* primitive) {
   }
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
-
   if (primitive->indexCount > 0) {
     this->device->DrawIndexedPrimitive(
       type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2, primitive->vertices, primitive->vertexCount, primitive->indices,
@@ -110,7 +108,6 @@ void CRendererDX7::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
   }
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
-
   if (primitive->indexCount > 0) {
     this->device->DrawIndexedPrimitive(
       type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2, primitive->vertices, primitive->vertexCount, primitive->indices,
@@ -140,7 +137,6 @@ unsigned int DeviceOwnerDX7Handle::PackColor(int red, int green, int blue) const
 // FUNCTION: fn_45496
 void CRendererDX7::DrawTopmostQueue() {
   std::sort(this->topmostAlphaQueue.begin(), this->topmostAlphaQueue.end());
-
   for (auto it = this->topmostAlphaQueue.begin(); it != this->topmostAlphaQueue.end(); ++it) {
     RenderCommand* command = it->primitive;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -182,24 +178,19 @@ void CRendererDX7::FlushRenderList() {
   this->DrawOpaqueQueues();
   this->device->SetRenderState(D3DRENDERSTATE_AMBIENT, 0xFFFFFFFF);
   this->device->SetRenderState(D3DRENDERSTATE_CULLMODE, D3DCULL_CW);
-
   if (g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF)) {
     if (g_multitexture) {
       this->device->SetRenderState(D3DRENDERSTATE_COLORKEYENABLE, FALSE);
       this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATEALPHA_ADDCOLOR);
-      std::sort(
-        this->lightmappedFirst.begin(), this->lightmappedFirst.end(),
-        [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
-          const auto first = reinterpret_cast<std::uintptr_t>(left->texture);
+      std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
+        const auto first = reinterpret_cast<std::uintptr_t>(left->texture);
           const auto second = reinterpret_cast<std::uintptr_t>(right->texture);
-
-          if (first != second) {
-            return first < second;
-          }
-
-          return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
+        if (first != second) {
+          return first < second;
         }
-      );
+
+        return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
+      });
 
       for (auto it = this->lightmappedFirst.begin(); it != this->lightmappedFirst.end(); ++it) {
         LightmappedPrimitive* command = *it;
@@ -223,7 +214,6 @@ void CRendererDX7::FlushRenderList() {
       this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
       this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_SRCALPHA);
       std::sort(this->postOpaqueQueue.begin(), this->postOpaqueQueue.end(), RenderCommandTextureLess());
-
       for (auto it = this->postOpaqueQueue.begin(); it != this->postOpaqueQueue.end(); ++it) {
         RenderCommand* command = *it;
         this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -246,7 +236,6 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, 1);
   this->device->SetRenderState(D3DRENDERSTATE_ALPHABLENDENABLE, TRUE);
   this->DrawAuxiliaryQueue();
-
   DWORD fogEnable = 0;
   DWORD zWrite = 0;
   this->device->GetRenderState(D3DRENDERSTATE_FOGENABLE, &fogEnable);
@@ -263,7 +252,6 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_ZENABLE, D3DZB_FALSE);
   this->DrawTopmostQueue();
   this->device->SetRenderState(D3DRENDERSTATE_ZENABLE, D3DZB_TRUE);
-
   {
     DWORD depthWrite = 0;
     DWORD alphaTest = 0;
@@ -291,7 +279,6 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_ONE);
   std::sort(this->depthSortedAdditiveQueue.begin(), this->depthSortedAdditiveQueue.end());
-
   for (auto it = this->depthSortedAdditiveQueue.begin(); it != this->depthSortedAdditiveQueue.end(); ++it) {
     RenderCommand* command = it->primitive;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -302,13 +289,11 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
   this->DrawAlphaQueues();
-
   {
     DWORD reference = 0;
     this->device->GetRenderState(D3DRENDERSTATE_ALPHAREF, &reference);
     this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, 207);
     std::sort(this->highAlphaRefQueue.begin(), this->highAlphaRefQueue.end());
-
     for (auto it = this->highAlphaRefQueue.begin(); it != this->highAlphaRefQueue.end(); ++it) {
       RenderCommand* command = it->primitive;
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -321,7 +306,6 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_ONE);
   std::sort(this->additiveQueue.begin(), this->additiveQueue.end());
-
   for (auto it = this->additiveQueue.begin(); it != this->additiveQueue.end(); ++it) {
     RenderCommand* command = it->primitive;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -329,7 +313,6 @@ void CRendererDX7::FlushRenderList() {
   }
 
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
-
   for (auto it = this->customBlendQueue.begin(); it != this->customBlendQueue.end(); ++it) {
     if (RenderCommand* command = *it) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -346,7 +329,6 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_ONE);
   std::sort(this->noDepthAdditiveQueue.begin(), this->noDepthAdditiveQueue.end());
-
   for (auto it = this->noDepthAdditiveQueue.begin(); it != this->noDepthAdditiveQueue.end(); ++it) {
     RenderCommand* command = it->primitive;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -355,7 +337,6 @@ void CRendererDX7::FlushRenderList() {
 
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
-
   for (auto it = this->noDepthAlphaQueue.begin(); it != this->noDepthAlphaQueue.end(); ++it) {
     RenderCommand* command = it->primitive;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
@@ -366,7 +347,6 @@ void CRendererDX7::FlushRenderList() {
     if (RenderCommand* command = it->primitive) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->SetTextureMode(command->textureMode);
-
       if (it->depth >= 0.99f) {
         this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
         this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);

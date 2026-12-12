@@ -12,8 +12,8 @@
 #include "Utility/Math/AffineMatrix.h"
 
 namespace {
-struct PrimitivePoolAccess : RenderPrimitivePool {
-  // INLINED
+  struct PrimitivePoolAccess : RenderPrimitivePool {
+    // INLINED
   inline RenderPrimitive* AcquireLocal() {
     if (this->m_commands.end() == this->m_current) {
       this->m_commands.emplace_back();
@@ -24,10 +24,9 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
     RenderPrimitive* command = &*this->m_current;
     ++this->m_current;
     new (command) RenderPrimitive;
-
     return command;
   }
-};
+  };
 }
 
 // OFFSET: 0x00AD5A70
@@ -41,7 +40,6 @@ void CMode::DrawActionSprite(
 
   SpriteAtlasRecord record{};
   const ActionFrame& current = action->Frame(animation, frame);
-
   for (int index = 0; index < current.cellCount; ++index) {
     RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
     RenderVertex* vertices = primitive->quad;
@@ -55,7 +53,6 @@ void CMode::DrawActionSprite(
     const float top = cell.y * scale * cell.scaleY;
     const float right = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
     const float bottom = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
-
     CTexture* texture;
     if (cell.imageType == 0) {
       texture = g_renderer->atlas.Find(image, sprite->palette, record);

@@ -11,7 +11,7 @@
 
 namespace {
 
-// INLINED
+  // INLINED
 void BindQueueTexture(CRendererDX9& renderer, UINT stage, CTexture* texture) {
   if (texture) {
     renderer.device->SetTexture(stage, static_cast<CTextureDX9*>(texture)->NativeTexture());
@@ -35,7 +35,6 @@ void CRendererDX9::DrawAuxiliaryQueue() {
   std::sort(queue.begin(), queue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
     const auto first = reinterpret_cast<std::uintptr_t>(left->texture);
     const auto second = reinterpret_cast<std::uintptr_t>(right->texture);
-
     if (first != second) {
       return first < second;
     }
@@ -56,7 +55,6 @@ void CRendererDX9::DrawAuxiliaryQueue() {
   this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
   this->device->SetSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
   this->device->SetSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-
   for (LightmappedCommand*& command : queue) {
     if (command->vertexCount > 0) {
       BindQueueTexture(*this, 0, command->texture);
@@ -138,13 +136,11 @@ inline void CRendererDX9::DrawTopmostAlphaQueue() {
 // FUNCTION: fn_46701
 inline void CRendererDX9::DrawNoDepthCustomBlendQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
-
   for (const DepthPrimitive& entry : this->noDepthCustomBlendQueue) {
     RenderCommand* command = entry.primitive;
     const float depth = entry.depth;
     BindQueueTexture(*this, 0, command->texture);
     this->SetTextureMode(command->textureMode);
-
     if (depth >= 0.99f) {
       this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
       this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
@@ -165,14 +161,11 @@ void CRendererDX9::DrawQueues() {
   this->device->SetRenderState(D3DRS_ALPHABLENDENABLE, 0);
   this->device->SetRenderState(D3DRS_ZENABLE, D3DZB_TRUE);
   this->device->SetRenderState(D3DRS_ZWRITEENABLE, 1);
-
   this->DrawOpaqueQueues();
   this->DrawGroundQueues();
-
   this->device->SetRenderState(D3DRS_ALPHAREF, 1);
   this->device->SetRenderState(D3DRS_ALPHABLENDENABLE, 1);
   this->DrawAuxiliaryQueue();
-
   const auto drawCommand = [&](RenderCommand* const& command) {
     BindQueueTexture(*this, 0, command->texture);
     this->SetTextureMode(command->textureMode);
@@ -184,8 +177,7 @@ void CRendererDX9::DrawQueues() {
   {
     ScopedDeviceStateDX9 restore = this->device->CaptureState();
     this->device->SetRenderState(D3DRS_FOGENABLE, 0);
-    this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
-
+  this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
     for (RenderCommand*& command : this->topmostCustomBlendQueue) {
       if (command) {
         drawCommand(command);
@@ -194,37 +186,26 @@ void CRendererDX9::DrawQueues() {
   }
 
   this->DrawTopmostAlphaQueue();
-
   this->DrawDepthSortedAlphaQueue();
-
   this->DrawDepthSortedAdditiveQueue();
-
   this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
   this->DrawAlphaQueues();
-
   this->DrawHighAlphaRefQueue();
-
-  this->device->SetRenderState(D3DRS_FOGENABLE, 0);
-
+    this->device->SetRenderState(D3DRS_FOGENABLE, 0);
   this->DrawAdditiveQueue();
-
   {
     ScopedDeviceStateDX9 restore = this->device->CaptureState();
     this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
     this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
     this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
-    this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-
+  this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
     for (RenderCommand*& command : this->customBlendQueue) {
       drawCommand(command);
     }
   }
 
   this->device->SetRenderState(D3DRS_ZENABLE, D3DZB_FALSE);
-
   this->DrawNoDepthAdditiveQueue();
-
   this->DrawNoDepthAlphaQueue();
-
   this->DrawNoDepthCustomBlendQueue();
 }

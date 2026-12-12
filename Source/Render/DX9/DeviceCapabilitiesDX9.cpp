@@ -7,6 +7,7 @@ bool DeviceOwnerDX9::CanAutoGenerateMipmaps(D3DFORMAT format) const {
     return false;
   }
 
-  return this->direct3D->CheckDeviceFormat(this->adapter, D3DDEVTYPE_HAL, this->presentation.BackBufferFormat, D3DUSAGE_AUTOGENMIPMAP, D3DRTYPE_TEXTURE, format) ==
-         D3D_OK;
+  return this->direct3D->CheckDeviceFormat(
+           this->adapter, D3DDEVTYPE_HAL, this->presentation.BackBufferFormat, D3DUSAGE_AUTOGENMIPMAP, D3DRTYPE_TEXTURE, format
+         ) == D3D_OK;
 }

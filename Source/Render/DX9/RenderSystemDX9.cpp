@@ -56,7 +56,6 @@ std::uint32_t CRenderSystemDX9::Height() {
 CRenderer* CRenderSystemDX9::CreateRenderer() {
   auto* renderer = new CRendererDX9(*this->m_device);
   renderer->SetSize(this->CRenderSystemDX9::Width(), this->CRenderSystemDX9::Height());
-
   return renderer;
 }
 
@@ -75,8 +74,7 @@ CSurface* CRenderSystemDX9::CreateSurface(std::uint32_t width, std::uint32_t hei
 // OFFSET: 0x0056D510
 // FUNCTION: fn_02361
 CTexture* CRenderSystemDX9::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget) {
-  return new (std::nothrow)
-    CTextureDX9(*this->m_device, width, height, format, dynamic, renderTarget);
+  return new (std::nothrow) CTextureDX9(*this->m_device, width, height, format, dynamic, renderTarget);
 }
 
 // OFFSET: 0x0056D5B0
@@ -93,8 +91,8 @@ CSurface* CRenderSystemDX9::CreateSurfaceOrTexture(std::uint32_t width, std::uin
 // FUNCTION: fn_02369
 CTexture* CRenderSystemDX9::BackBufferTexture() {
   if (!this->m_defaultTexture) {
-      const auto create = [this]() { return std::unique_ptr<CTextureDX9>(new CTextureDX9(*this->m_device)); };
-      this->m_defaultTexture = create();
+    const auto create = [this]() { return std::unique_ptr<CTextureDX9>(new CTextureDX9(*this->m_device)); };
+    this->m_defaultTexture = create();
   }
 
   return this->m_defaultTexture.get();
@@ -104,8 +102,8 @@ CTexture* CRenderSystemDX9::BackBufferTexture() {
 // FUNCTION: fn_02371
 std::shared_ptr<CSurface> CRenderSystemDX9::BackBufferSurface() {
   if (!this->m_backBuffer) {
-      IDirect3DSurface9* backBuffer = this->m_device->backBuffer;
-      this->m_backBuffer = std::make_shared<CSurfaceDX9>(this->m_device, backBuffer);
+    IDirect3DSurface9* backBuffer = this->m_device->backBuffer;
+    this->m_backBuffer = std::make_shared<CSurfaceDX9>(this->m_device, backBuffer);
   }
 
   return this->m_backBuffer;

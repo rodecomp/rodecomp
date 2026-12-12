@@ -41,7 +41,6 @@ void UIRPData::DrawCroppedTexture(int x, int y, CTexture* texture, RECT source, 
   }
   texture->Width();
   texture->Height();
-
   const float textureWidth = static_cast<float>(texture->TextureWidth());
   const float u0 = (static_cast<float>(source.left) + g_textureOffsetX) / textureWidth;
   const float u1 = (static_cast<float>(source.right) + g_textureOffsetX) / textureWidth;
@@ -203,7 +202,6 @@ void UIRPData::DrawNamedScaledRegion(float x, float y, std::string name, std::ui
   const float scale = 100.0f / scalePercent;
   const unsigned textureWidth = texture->TextureWidth();
   const unsigned textureHeight = texture->TextureHeight();
-
   primitive->quad[0].x = x;
   primitive->quad[0].y = y;
   primitive->quad[0].u = static_cast<float>(sourceX) / static_cast<float>(textureWidth);
@@ -220,17 +218,14 @@ void UIRPData::DrawNamedScaledRegion(float x, float y, std::string name, std::ui
   primitive->quad[2].v = height > imageHeight
     ? static_cast<float>(sourceY + imageHeight) / static_cast<float>(textureHeight)
     : static_cast<float>(sourceY + height) / static_cast<float>(textureHeight);
-
   primitive->quad[3].x = static_cast<float>(width) + x;
   primitive->quad[3].y = static_cast<float>(height) + y;
   primitive->quad[3].u = width > imageWidth
     ? static_cast<float>(sourceX + imageWidth) / static_cast<float>(textureWidth)
     : static_cast<float>(sourceX + width) / static_cast<float>(textureWidth);
-
   primitive->quad[3].v = height > imageHeight
     ? static_cast<float>(sourceY + imageHeight) / static_cast<float>(textureHeight)
     : static_cast<float>(sourceY + height) / static_cast<float>(textureHeight);
-
   for (int i = 0; i < 4; ++i) {
     primitive->quad[i].diffuse = color;
   }
@@ -252,7 +247,6 @@ void UIRPData::DrawNamedScaledRegion(float x, float y, std::string name, std::ui
 // FUNCTION: fn_10123
 void UIRPData::SetSolid(int width, int height, std::uint32_t color) {
   this->m_primitives.clear();
-
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   const float right = static_cast<float>(width);
   primitive->texture = nullptr;

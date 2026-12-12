@@ -22,17 +22,14 @@ public:
   ) override;
   void CopyFrom(int x, int y, int sourceX, int sourceY, int width, int height, const CDCBitmap& source) override;
   void BlendFrom(std::uint32_t x, std::uint32_t y, int width, int height, const CDCBitmap& source) override;
-  void DrawRleSprite(
-    int x, int y, const CSprRes& sprite, const ActionFrame& frame, const std::uint32_t* palette
-  ) override;
+  void DrawRleSprite(int x, int y, const CSprRes& sprite, const ActionFrame& frame, const std::uint32_t* palette) override;
   void DrawSurface(
     int x, int y, CSurface* source, int sourceX, int sourceY, int sourceWidth, int sourceHeight, int mirrored, int scaleX, int scaleY, int filter
   ) override;
   void Fill(const RECT* rectangle, std::uint32_t color) override;
   void Draw(int x, int y, int width, int height, std::uint32_t color) override;
   void DrawScaledSprite(
-    int x, int y, int width, int height, const CSprRes* sprite, const ActionFrame* frame, int offsetX, int offsetY, float scale,
-    const std::uint32_t* palette
+    int x, int y, int width, int height, const CSprRes* sprite, const ActionFrame* frame, int offsetX, int offsetY, float scale, const std::uint32_t* palette
   ) override;
   void DrawScaledSurface(
     int x, int y, int width, int height, CSurface* source, int sourceWidth, int sourceHeight, float scaleX, float scaleY, std::uint32_t color, bool mirrored,
@@ -71,5 +68,4 @@ static_assert(sizeof(CDCBitmap) == 44);
 #endif
 
 CDCBitmap* CreateBitmapDC(int width, int height, bool fill);
-
 #endif

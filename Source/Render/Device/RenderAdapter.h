@@ -47,7 +47,6 @@ struct RenderAdapter {
   // FUNCTION: fn_15909
   RenderAdapter& operator=(const RenderAdapter&) = default;
   RenderAdapter& operator=(RenderAdapter&&) = default;
-
   __declspec(noinline) bool Matches(const RenderAdapter& selected) const;
 };
 
@@ -55,7 +54,6 @@ RenderAdapter SelectedRenderAdapter();
 std::vector<RenderAdapter> EnumerateRenderAdapters(int backend);
 std::vector<RenderAdapter> EnumerateAdaptersDX7();
 std::vector<RenderAdapter> EnumerateAdaptersDX9();
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RenderAdapter) == 104);
 static_assert(offsetof(RenderAdapter, ordinal) == 0x0004);

@@ -43,4 +43,3 @@ void CDCBitmap::SetAlpha(unsigned char maxLuminance) {
     }
   }
 }
-

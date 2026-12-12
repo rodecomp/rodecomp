@@ -34,11 +34,9 @@ CTexture::CTexture() {
 // OFFSET: 0x00572370
 // FUNCTION: fn_02464
 CSurface::~CSurface() = default;
-
 // OFFSET: 0x00572380
 // FUNCTION: fn_02465
 CTexture::~CTexture() = default;
-
 // OFFSET: 0x00572460
 // FUNCTION: fn_02469
 std::uint32_t CTexture::Retain() {

@@ -21,7 +21,6 @@ CRendererDX9::CRendererDX9(DeviceOwnerDX9& owner)
 // OFFSET: 0x00564FE0
 // FUNCTION: fn_02210
 CRendererDX9::~CRendererDX9() = default;
-
 // OFFSET: 0x00568360
 // FUNCTION: fn_02238
 void CRendererDX9::SetClearColor(unsigned color) {
@@ -55,11 +54,10 @@ void CRendererDX9::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
   this->device->state.SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2);
-
   if (primitive->indexCount) {
     this->nativeDevice->DrawIndexedPrimitiveUP(
-      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16,
-      primitive->vertices, sizeof(LightmappedVertex)
+      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
+      sizeof(LightmappedVertex)
     );
   } else {
     this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->vertices, sizeof(LightmappedVertex));
@@ -101,7 +99,6 @@ void CRendererDX9::CleanupTextures() {
 // FUNCTION: fn_02237
 bool CRendererDX9::SaveLogo(std::string filename) {
   CTexture* overlay = g_texMgr.Load(Resolve("scr_logo.bmp"), 0, false, true, false);
-
   return this->SaveScreenshot(filename.c_str(), 1, overlay, nullptr);
 }
 

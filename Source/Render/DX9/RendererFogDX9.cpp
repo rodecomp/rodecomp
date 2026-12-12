@@ -34,21 +34,19 @@ void CRendererDX9::ApplyFog() {
     const float start = g_depthStart * 1490.0f + 10.0f;
     const float end = g_depthEnd * 1490.0f + 10.0f;
     D3DMATRIX identity;
-    identity._12 = identity._13 = identity._14 = identity._21 = identity._23 = identity._24 = identity._31 = identity._32 = identity._34 =
-      identity._41 = identity._42 = identity._43 = 0.0f;
+    identity._12 = identity._13 = identity._14 = identity._21 = identity._23 = identity._24 = identity._31 = identity._32 = identity._34 = identity._41 =
+      identity._42 = identity._43 = 0.0f;
     identity._11 = identity._22 = identity._33 = identity._44 = 1.0f;
     D3DMATRIX projection;
     D3DXMatrixPerspectiveFovLH(&projection, 0.2617994f, inverseAspect, 10.0f, 1500.0f);
     this->nativeDevice->SetTransform(D3DTS_WORLD, &identity);
     this->nativeDevice->SetTransform(D3DTS_PROJECTION, &projection);
     this->nativeDevice->SetTransform(D3DTS_VIEW, &identity);
-
     this->device->state.SetRenderState(D3DRS_FOGCOLOR, g_worldOverlayColor);
     this->device->state.SetRenderState(D3DRS_RANGEFOGENABLE, g_fogRange);
     this->device->state.SetRenderState(D3DRS_FOGSTART, FtoDW(start));
     this->device->state.SetRenderState(D3DRS_FOGEND, FtoDW(end));
     this->device->state.SetRenderState(D3DRS_FOGDENSITY, FtoDW(g_fogDensity));
-
     if (supported) {
       this->device->state.SetRenderState(D3DRS_FOGTABLEMODE, D3DFOG_NONE);
       this->device->state.SetRenderState(D3DRS_FOGVERTEXMODE, g_fogVertexMode);

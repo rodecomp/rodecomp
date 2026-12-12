@@ -63,8 +63,8 @@ FontEntry::FontEntry(int family, int height, int charset, unsigned char bold, un
 // OFFSET: 0x0054D980
 // FUNCTION: fn_46419
 bool FontEntry::operator==(const FontEntry& other) const {
-  return this->family == other.family && this->height == other.height && this->charset == other.charset &&
-         this->bold == other.bold && this->italic == other.italic;
+  return this->family == other.family && this->height == other.height && this->charset == other.charset && this->bold == other.bold &&
+         this->italic == other.italic;
 }
 
 // OFFSET: 0x0054D9C0
@@ -90,7 +90,6 @@ bool FontEntry::operator<(const FontEntry& other) const {
 const char* FontEntry::FindSystemFace() const {
   LOGFONTA description = {};
   description.lfCharSet = static_cast<BYTE>(this->charset);
-
   if (EnumFontFamiliesExA(GetDC(nullptr), &description, MatchFont, reinterpret_cast<LPARAM>(primary[this->family]), 0) == 0) {
     return primary[this->family];
   }
@@ -107,8 +106,8 @@ __declspec(noinline) void FontEntry::CreateSystemFont() {
   const DWORD italic = this->italic != 0;
   const int weight = this->bold ? FW_BOLD : FW_NORMAL;
   this->font = CreateFontA(
-    this->height, 0, 0, 0, weight, italic, 0, 0, this->charset, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
-    NONANTIALIASED_QUALITY, DEFAULT_PITCH | FF_DONTCARE, face
+    this->height, 0, 0, 0, weight, italic, 0, 0, this->charset, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, NONANTIALIASED_QUALITY, DEFAULT_PITCH | FF_DONTCARE,
+    face
   );
 }
 
@@ -247,7 +246,6 @@ HFONT FontCache::Get(int family, int height, unsigned charset, unsigned char bol
   }
 
   this->m_fonts.push_back(entry);
-
   std::sort(this->m_fonts.begin(), this->m_fonts.end());
   return entry.font;
 }
@@ -256,7 +254,6 @@ HFONT FontCache::Get(int family, int height, unsigned charset, unsigned char bol
 // FUNCTION: fn_01959
 int FallbackFontIndex(const std::string& name) {
   const char* const* entry = std::begin(fallback);
-
   for (; entry != std::end(fallback); ++entry) {
     if (name == *entry) {
       break;

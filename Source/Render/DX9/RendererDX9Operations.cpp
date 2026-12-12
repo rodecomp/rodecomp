@@ -73,11 +73,10 @@ void CRendererDX9::DrawPrimitive(RenderCommand* primitive) {
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
   this->device->state.SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1);
-
   if (primitive->indexCount) {
     this->nativeDevice->DrawIndexedPrimitiveUP(
-      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16,
-      primitive->vertices, sizeof(RenderVertex)
+      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
+      sizeof(RenderVertex)
     );
   } else {
     this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->vertices, sizeof(RenderVertex));
@@ -93,11 +92,10 @@ void CRendererDX9::DrawLightmappedPrimitive(LightmappedPrimitive* primitive) {
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
   this->device->state.SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2);
-
   if (primitive->indexCount) {
     this->nativeDevice->DrawIndexedPrimitiveUP(
-      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16,
-      primitive->vertices, sizeof(LightmappedVertex)
+      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
+      sizeof(LightmappedVertex)
     );
   } else {
     this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->vertices, sizeof(LightmappedVertex));
@@ -131,7 +129,6 @@ bool CRendererDX9::RenderToTexture(int width, int height, const std::list<Render
     }
 
     CTextureDX9* created = new (std::nothrow) CTextureDX9(*this->device, nativeTexture);
-
     if (!created) {
       return false;
     }
@@ -166,7 +163,6 @@ bool CRendererDX9::RenderToTexture(int width, int height, const std::list<Render
     this->device->SetRenderState(D3DRS_ALPHATESTENABLE, 1);
     this->device->SetRenderState(D3DRS_ALPHABLENDENABLE, 1);
     this->nativeDevice->Clear(0, nullptr, D3DCLEAR_TARGET, 0, 1.0f, 0);
-
     if (SUCCEEDED(this->nativeDevice->BeginScene())) {
       for (const auto& primitive : primitives) {
         if (primitive->texture) {
@@ -181,6 +177,5 @@ bool CRendererDX9::RenderToTexture(int width, int height, const std::list<Render
     }
   }
   this->nativeDevice->SetRenderTarget(0, previous);
-
   return true;
 }

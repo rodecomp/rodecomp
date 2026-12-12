@@ -49,9 +49,7 @@ public:
   RenderCommand* AcquireCommand();
   RenderPrimitive* AcquirePrimitive();
   float* ProjectViewport(const float* position, const float* matrix, float* x, float* y, float* reciprocalDepth);
-  float* ProjectViewportCentered(
-    const float* position, const float* matrix, float* x, float* y, float* reciprocalDepth, float width, float height
-  );
+  float* ProjectViewportCentered(const float* position, const float* matrix, float* x, float* y, float* reciprocalDepth, float width, float height);
   float ScaleDistance(float distance) const;
   float UiScaleX() const;
   float UiScaleY() const;
@@ -66,7 +64,6 @@ public:
   void ReserveQueues(unsigned count);
   void ClearQueues();
   int DrawBackBufferText(int x, int y, const char* text, COLORREF color);
-
   /* 0004 */ RendererViewport viewport;
   /* 0038 */ unsigned frame;
   /* 003C */ float viewDirectionX;
@@ -111,7 +108,6 @@ public:
 extern CRenderer* g_renderer;
 
 int ScaleByScreenHeight(int value);
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CRenderer) == 0x25C);
 static_assert(offsetof(CRenderer, padding_0049) == 0x0049);
