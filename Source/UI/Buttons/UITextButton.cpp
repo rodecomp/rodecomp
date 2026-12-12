@@ -3101,14 +3101,15 @@ void UIListBoxTitle::Paint() {
   std::uint32_t color = 0;
 
   for (int index = first; index < static_cast<int>(end); ++index) {
-    if (index != this->selected) {
+    if (index == this->selected) {
+      this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->selectionColor);
+    } else {
+      const auto titleBegin = g_windowCloseValue;
       const auto titleEnd = g_savedWindowCloseValue;
       const int& id = this->lines[index].id;
-      if (std::find(g_windowCloseValue, g_savedWindowCloseValue, id) != titleEnd) {
+      if (std::find(titleBegin, g_savedWindowCloseValue, id) != titleEnd) {
         this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->titleColor);
       }
-    } else {
-      this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->selectionColor);
     }
 
     const int x = 3 - this->horizontalOffset;
