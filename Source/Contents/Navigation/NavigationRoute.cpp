@@ -1687,13 +1687,13 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
   int y = -1;
   int x = -1;
   CNaviInfo* info;
+  NaviCell cell;
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     if (object->LinkCount() == 0) {
       return false;
     }
     info = object->GetInfo();
-    NaviCell cell;
     const NaviCell* position = object->GetCell(&cell);
     x = position->x;
     y = position->y;
