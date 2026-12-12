@@ -1684,8 +1684,8 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
   std::vector<NaviLink>& endLinks = this->data.endLinks;
   endLinks.clear();
   const int type = this->savedTarget.type;
-  int x = -1;
   int y = -1;
+  int x = -1;
   CNaviInfo* info;
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
@@ -1723,7 +1723,8 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
 
     int cost = 0;
     MovementRouteInterpolation route;
-    for (CNavi_Link*& link : links) {
+    for (CNavi_Link** it = links.data(), **end = it + links.size(); it != end; ++it) {
+      CNavi_Link*& link = *it;
       if (this->savedTarget.type == NAVIGATION_TARGET_CELL) {
         this->pathFinder.Reset();
         cost = 0;
