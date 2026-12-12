@@ -99,7 +99,8 @@ void FuncDrawWNDChar::Draw(bool option) {
         case WNDCHAR_LAYER_HEAD_LOW:
         case WNDCHAR_LAYER_HELM_ROBE: {
           if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).second) {
-            this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).second->Frame(this->m_action, this->m_motion), option);
+            CActRes* headAct = this->Resource(WNDCHAR_LAYER_HEAD).second;
+            this->BodyAnchorOffset(&headAct->Frame(this->m_action, this->m_motion), option);
           }
 
           FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, act);
