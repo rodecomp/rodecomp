@@ -6,6 +6,9 @@
 #include <list>
 #include <string>
 
+struct tagRECT;
+typedef tagRECT RECT;
+
 class CTexture;
 class TextureCache;
 
