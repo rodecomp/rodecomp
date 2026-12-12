@@ -31,8 +31,7 @@ CNProtectGameGuardMgr* g_nProtectGameGuardMgr;
 static const char g_devClientTag[] = "Dev";
 
 // STRING: st_02591
-static const char g_nprotectSource[] =
-    "C:\\repositories\\RagnarokClient\\RagnarokClient\\Security Solution\\nProtectGameGuard\\CNProtectGameGuardMgr.cpp";
+static const char g_nprotectSource[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Security Solution\\nProtectGameGuard\\CNProtectGameGuardMgr.cpp";
 
 class CNPGameLib {
 public:
@@ -227,10 +226,10 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
   switch (code) {
   case NPGAMEMON_SPEEDHACK: {
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    manager->SetError(g_nprotectSource, 0x136, std::string(FormatString(
-      []() {
-        return OBFUSCATE_TEXT("%s(%d)", 0x0F41EBBDA32D1B17ULL);
-      }(), LookupMessage(MSI_SPEEDHACK_DETECT), code)));
+    manager->SetError(
+      g_nprotectSource, 0x136,
+      std::string(FormatString([]() { return OBFUSCATE_TEXT("%s(%d)", 0x0F41EBBDA32D1B17ULL); }(), LookupMessage(MSI_SPEEDHACK_DETECT), code))
+    );
     return 0;
   }
   case NPGAMEMON_COMM_ERROR:
@@ -241,10 +240,10 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
   }
   case NPGAMEMON_INIT_ERROR: {
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    manager->SetError(g_nprotectSource, 0x13F, std::string(FormatString(
-      []() {
-        return OBFUSCATE_TEXT("%s(%d)", 0x176F138D5DD7F365ULL);
-      }(), LookupMessage(MSI_INIT_ERROR), code)));
+    manager->SetError(
+      g_nprotectSource, 0x13F,
+      std::string(FormatString([]() { return OBFUSCATE_TEXT("%s(%d)", 0x176F138D5DD7F365ULL); }(), LookupMessage(MSI_INIT_ERROR), code))
+    );
     return 0;
   }
   case NPGAMEMON_GAMEHACK_KILLED:
@@ -255,10 +254,10 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
   }
   case NPGAMEMON_GAMEHACK_DOUBT: {
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    manager->SetError(g_nprotectSource, 0x151, std::string(FormatString(
-      []() {
-        return OBFUSCATE_TEXT("%s(%d)", 0xFBD599E117C547C1ULL);
-      }(), LookupMessage(MSI_GAMEHACK_DOUBT), code)));
+    manager->SetError(
+      g_nprotectSource, 0x151,
+      std::string(FormatString([]() { return OBFUSCATE_TEXT("%s(%d)", 0xFBD599E117C547C1ULL); }(), LookupMessage(MSI_GAMEHACK_DOUBT), code))
+    );
     return 0;
   }
   case NPGAMEMON_CHECK_CSAUTH2:
@@ -266,7 +265,9 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
     return 1;
   case NPGAMEMON_CHECK_CSAUTH3: {
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    CNProtectGameGuardMgr::lcCSAuthToken token(packet[0], std::vector<unsigned char>(reinterpret_cast<const unsigned char*>(packet + 2), reinterpret_cast<const unsigned char*>(packet + 2) + packet[1]));
+    CNProtectGameGuardMgr::lcCSAuthToken token(
+      packet[0], std::vector<unsigned char>(reinterpret_cast<const unsigned char*>(packet + 2), reinterpret_cast<const unsigned char*>(packet + 2) + packet[1])
+    );
     NSyncObject lock(&manager->m_lock);
     manager->m_tokens.push_back(token);
     break;
