@@ -1002,7 +1002,6 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           return 0;
         }
 
-        char amountText[12];
         int amount = std::atoi(this->quantityEdit->Text());
         if (amount < 0) {
           amount = 0;
@@ -1014,10 +1013,13 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           amount = g_session.GetPurchaseItemTotalPrice();
         }
 
-        _itoa(amount, amountText, 10);
-        g_windowMgr.SetFocus(this->quantityEdit);
-        this->quantityEdit->SetText(amountText);
-        g_windowMgr.SetFocus(nullptr);
+        {
+          char amountText[12];
+          _itoa(amount, amountText, 10);
+          g_windowMgr.SetFocus(this->quantityEdit);
+          this->quantityEdit->SetText(amountText);
+          g_windowMgr.SetFocus(nullptr);
+        }
 
         const int total = g_session.GetPurchaseItemTotalPrice();
         if (g_session.m_pendingGid + g_session.m_pendingAid < total) {
