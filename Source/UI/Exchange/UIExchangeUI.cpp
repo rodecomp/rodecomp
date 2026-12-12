@@ -648,7 +648,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   {
     CUITitleBar* titleBar = this->titleBar;
     // GLOBAL: gl_25394
-    const std::string titleRight(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x17A9E5BF39AD4737ULL));
+    const std::string titleRight(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x17A9E5BF39AD4737ULL));
     // GLOBAL: gl_25395
     const std::string titleMiddle(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x03772763F96D9DA5ULL));
     // GLOBAL: gl_25396
