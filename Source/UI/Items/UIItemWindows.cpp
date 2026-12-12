@@ -9055,7 +9055,9 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
             if (type == TYPE_HEAL || type == TYPE_SCHANGE || type == TYPE_SPECIAL || type == TYPE_CASH_POINT_ITEM) {
               switch (this->usableFilter) {
               case INVENTORY_USABLE_FILTER_HEAL:
-                include = type == TYPE_HEAL;
+                if (type == TYPE_HEAL) {
+                  include = true;
+                }
                 break;
               case INVENTORY_USABLE_FILTER_OTHER:
                 include = type == TYPE_SCHANGE || type == TYPE_SPECIAL;
@@ -9109,7 +9111,9 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
             break;
           case INVENTORY_ITEM_TAB_MISC:
             if (type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-              include = this->miscFilter == INVENTORY_MISC_FILTER_ALL;
+              if (this->miscFilter == INVENTORY_MISC_FILTER_ALL) {
+                include = true;
+              }
             }
             break;
           }
