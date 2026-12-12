@@ -3268,8 +3268,8 @@ void CSession::Init() {
   this->m_producibleSlotCount = 0;
   this->blockedCharacterCount = 0;
   this->m_validSlotCount = 0;
-  this->m_noSubChatWnds.clear();
-  this->m_subChatWnds.clear();
+  this->m_noSubChatWnds.erase(this->m_noSubChatWnds.begin(), this->m_noSubChatWnds.end());
+  this->m_subChatWnds.erase(this->m_subChatWnds.begin(), this->m_subChatWnds.end());
   this->m_hotkeyScript = nullptr;
   this->elementalGid = -1;
   this->LoadProhibitionLog();
