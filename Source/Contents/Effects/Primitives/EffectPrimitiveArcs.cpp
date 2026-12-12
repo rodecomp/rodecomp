@@ -1068,7 +1068,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       if (dist > firstBendDistance) {
         angle += 5;
       }
-      if (dist > 33.0f) {
+      if ((step * size + this->state.slots[ec].height[10]) > 33.0f) {
         angle += 5;
       }
       if (dist > 46.0f) {
