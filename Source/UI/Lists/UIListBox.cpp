@@ -501,8 +501,8 @@ bool UIListBox::CopyText(char* buffer, int length) {
 // OFFSET: 0x00880F60
 // FUNCTION: fn_11292
 int UIListBox::TextLength() {
-  int length = 0;
   const int count = static_cast<int>(this->lines.size());
+  int length = 0;
 
   for (int index = 0; index < count; ++index) {
     length += static_cast<int>(this->lines[index].size());
