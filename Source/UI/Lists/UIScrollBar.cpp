@@ -2078,8 +2078,8 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
   std::string remaining = source;
   std::string result = "";
   unsigned previous = 0;
-  std::vector<UIItemTagButton*> buttons;
   unsigned position = 0;
+  std::vector<UIItemTagButton*> buttons;
   UIItemTagButton* button;
 
   for (;;) {
