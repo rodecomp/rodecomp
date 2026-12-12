@@ -697,12 +697,12 @@ void CEffectPrim::Render(int argument) {
         const float radius = slot.maxHeight;
         const float outerRadius = radius * 4.0f;
         for (int i = 0; i <= 10; ++i) {
+          curB.y = slot.vecTNow.y;
           std::int16_t angle = static_cast<std::int16_t>(slot.rotStart + 36 * i);
           if (angle >= 360) {
             angle -= 360;
           }
           curB.x = g_cosTable[angle] * outerRadius + slot.vecTNow.x;
-          curB.y = slot.vecTNow.y;
           curB.z = outerRadius * g_sinTable[angle] + slot.vecTNow.z;
           curT.x = g_cosTable[angle] * radius + slot.vecTPre.x;
           curT.y = slot.vecTPre.y;
