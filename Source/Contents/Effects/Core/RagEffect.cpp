@@ -20460,22 +20460,7 @@ bool CRagEffect::OnProcess3() {
     this->TexturedSprayKind("유저인터페이스\\item\\수제초콜렛.bmp", 5.0f, 1);
     break;
   case EF_RG_COIN6:
-    if (this->state.stateCnt != 1) {
-      if (this->state.stateCnt != 11) {
-        if (this->state.stateCnt != 21) {
-          if (this->state.stateCnt == 31) {
-            this->placement.position = this->state.parent->placement.position;
-            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-          }
-        } else {
-          this->placement.position = this->state.parent->placement.position;
-          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-        }
-      } else {
-        this->placement.position = this->state.parent->placement.position;
-        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      }
-    } else {
+    if (this->state.stateCnt == 1 || this->state.stateCnt == 11 || this->state.stateCnt == 21 || this->state.stateCnt == 31) {
       this->placement.position = this->state.parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
