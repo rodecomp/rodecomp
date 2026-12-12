@@ -403,14 +403,16 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
       }
 
       offset.first += this->swingX;
+      int offsetY = offset.second;
       if (IsIgnoredRidingState(this->layerViews[layer], this->pc->GetEffectiveJob(-1), this->pc->render.animation, reinterpret_cast<const bool&>(this->pc->isRiding)) == true) {
-        offset.second += SpriteRidingOffset(
+        offsetY += SpriteRidingOffset(
           bodyFrame, this->pc->render.previousAnimation, this->pc->render.curMotion, this->pc->GetEffectiveJob(-1), this->pc->sex,
           this->pc->GetBodyCostume()
         );
       } else {
-        offset.second += this->swingY;
+        offsetY += this->swingY;
       }
+      offset.second = offsetY;
 
       const float projectionDepthNumerator = g_projectionDepthNumerator;
       if (projectionDepthNumerator != cell->scaleX) {
