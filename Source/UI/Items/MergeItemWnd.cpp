@@ -310,9 +310,13 @@ void CMergeItemWnd::FitToGrid(int width, int height) {
   const int left = this->m_gridLeft;
   int columns = width - this->m_marginRight - left;
   columns -= columns % this->m_cellSize;
-  const int clamped = columns + left >= minWidth + left ? columns : minWidth;
-  const int gridWidth = clamped + left <= maxWidth + left ? clamped : maxWidth;
-  const int right = gridWidth + left;
+  if (columns + left < minWidth + left) {
+    columns = minWidth;
+  }
+  if (columns + left > maxWidth + left) {
+    columns = maxWidth;
+  }
+  const int right = columns + left;
 
   int gridHeight = height - this->m_marginBottom - this->m_gridTop;
   gridHeight = gridHeight - gridHeight % this->m_cellSize + this->m_gridTop;
