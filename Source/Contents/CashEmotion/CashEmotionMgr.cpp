@@ -565,6 +565,11 @@ std::vector<int> CCashEmotionMgr::SortOwnedPacks(const char* filter) {
 }
 
 // INLINED
+static __forceinline void AddName(CashEmotionFileNames& names, int id, const std::string& key) {
+  names.emplace(id, key.c_str());
+}
+
+// INLINED
 static __forceinline int AddFileName(
   std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator, std::string& lowered
 ) {
@@ -572,7 +577,7 @@ static __forceinline int AddFileName(
   if (names.find(id) == names.end()) {
     auto inserted = ids.emplace(lowered, id);
     if (inserted.second == true) {
-      names.emplace(id, inserted.first->first.c_str());
+      AddName(names, id, inserted.first->first);
       return id;
     }
   }
