@@ -760,22 +760,26 @@ static int SelectionLength(const CLanguageBase& language) {
 void UIEditCtrl4::PaintText() {
   int x = 3;
   if (this->invalidatesParent == 0 && this->firstVisible != 0) {
-    x -= this->TextWidth(this->text.c_str(), this->firstVisible, 0, 12, 0, 0);
+    const int offset = this->TextWidth(this->text.c_str(), this->firstVisible, 0, 12, 0, 0);
+    x -= offset;
   }
 
   std::string display = "";
-  if (g_windowMgr.GetHoverWindow() == this) {
+  UIWindow* hover = g_windowMgr.GetHoverWindow();
+  if (hover == this) {
     this->Synchronize();
     unsigned begin;
     unsigned end;
     if (this->mask != 0) {
-      display.assign(this->text.size(), static_cast<char>(this->mask));
+      const std::size_t length = this->text.size();
+      display.assign(length, static_cast<char>(this->mask));
       begin = std::min(this->anchor, this->cursor);
       end = std::max(this->anchor, this->cursor);
     } else {
       const char* prefix = g_serverLanguage->Prefix(false);
-      display = prefix + this->text;
-      begin = std::min(this->cursor, this->anchor) + std::strlen(prefix);
+      const std::string& text = this->text;
+      display = prefix + text;
+      begin = std::min(this->anchor, this->cursor) + std::strlen(prefix);
       end = std::max(this->anchor, this->cursor) + g_serverLanguage->candidate.size() + std::strlen(prefix);
     }
 
@@ -792,7 +796,8 @@ void UIEditCtrl4::PaintText() {
     } else if (!g_serverLanguage->candidate.empty()) {
       this->MoveCandidateWindow(left);
       this->MoveReadingWindow(right);
-      if (0 == timeGetTime() / 500 % 2) {
+      const unsigned now = timeGetTime();
+      if (0 == now / 500 % 2) {
         this->DrawSelection(left + x, std::max(right - left, 2));
       }
       if (this->secondColor == 0xFFFFFFFF) {
@@ -806,7 +811,8 @@ void UIEditCtrl4::PaintText() {
       } else {
         this->DrawEmboldenedText(x, this->textY, display.c_str(), this->textColor, this->secondColor, 0, 0, 12);
       }
-      if (0 == timeGetTime() / 500 % 2 && IsInputSuggestionAllowed()) {
+      const unsigned now = timeGetTime();
+      if (0 == now / 500 % 2 && IsInputSuggestionAllowed()) {
         this->DrawTextAt(left + x - 2, this->textY, "|", 0, 0, 12, this->textColor, 0, 0);
       }
       if (this->invalidatesParent != 0 && this->parent) {
@@ -815,7 +821,8 @@ void UIEditCtrl4::PaintText() {
     }
   } else {
     if (this->mask != 0) {
-      display.assign(this->text.size(), static_cast<char>(this->mask));
+      const std::size_t length = this->text.size();
+      display.assign(length, static_cast<char>(this->mask));
     } else {
       display = this->text;
     }
