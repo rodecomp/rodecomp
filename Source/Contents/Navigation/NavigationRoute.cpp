@@ -1538,9 +1538,10 @@ bool CNavigationManager::BuildTargetRouteLines() {
   } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* npc = static_cast<CNavi_Object*>(object);
     this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, 141, 46, npc->GetName());
-    NaviCell cell;
-    const int y = npc->GetCell(&cell)->y;
-    const int x = npc->GetCell(&cell)->x;
+    NaviCell cellY;
+    NaviCell cellX;
+    const int y = npc->GetCell(&cellY)->y;
+    const int x = npc->GetCell(&cellX)->x;
     std::sprintf(text, "( %d %d )", x, y);
     this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 149, text, 0xDCDCDC, 0xCB6B54));
   } else if (type == NAVIGATION_TARGET_MOB) {
@@ -1576,7 +1577,8 @@ bool CNavigationManager::BuildTargetRouteLines() {
     } else {
       message = element == ELE_UNDEAD ? MSI_NAVIGATION_PROPERTY9 : MSI_NAVIGATION_PROPERTY0;
     }
-    std::sprintf(text, LookupMessage(message), propertyLevel);
+    const char* propertyText = LookupMessage(message);
+    std::sprintf(text, propertyText, propertyLevel);
     this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 93, text, 0xDCDCDC, 0xCB6B54));
 
     if (race == RC_UNDEAD) {
