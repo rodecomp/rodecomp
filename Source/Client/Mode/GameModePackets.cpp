@@ -11586,8 +11586,8 @@ void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
       CPlayer* player = sceneRef->player;
       g_soundMgr->PlayWave("effect\\number_change.wav", player->placement.position.x, 0.0f, player->placement.position.z, 250, 40, 1.0f, 0);
     }
-    sceneRef->player->pkTotal = packet->value;
-    sceneRef->player->pkRank = packet->count;
+    static_cast<CPlayer*>(actor)->pkTotal = packet->value;
+    static_cast<CPlayer*>(actor)->pkRank = packet->count;
   } else {
     actor = sceneRef->GetGameActorByAID(packet->aid);
     const std::uint32_t state = actor->GetStateFlags();
