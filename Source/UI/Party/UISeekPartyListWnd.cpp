@@ -239,9 +239,10 @@ void UISeekPartyListWnd::Paint() {
 
   auto& partyBooking = g_session.m_partyBooking;
   if (partyBooking.m_entries.size() != 0) {
+    const int firstRowY = 124;
+    const int rowHeight = 40;
     int drawn = 0;
     int index = 0;
-    int y = 124;
     for (auto it = partyBooking.m_entries.begin(), end = partyBooking.m_entries.end(); it != end; ++it, ++index) {
       if (index < this->m_firstRow * this->m_columnCount) {
         continue;
@@ -253,25 +254,24 @@ void UISeekPartyListWnd::Paint() {
       const PartyBookingEntry entry = it->second;
       const int row = index + 1;
       if (it->second.isEnd) {
-        this->FillRegion(20, y, 510, 40, 0xCECECE);
-        this->FillRegion(21, y + 1, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
-        this->DrawBitmap(22, y + 2, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
+        this->FillRegion(20, firstRowY + drawn * rowHeight, 510, rowHeight, 0xCECECE);
+        this->FillRegion(21, firstRowY + drawn * rowHeight + 1, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
+        this->DrawBitmap(22, firstRowY + drawn * rowHeight + 2, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
       } else {
-        this->FillRegion(20, y, 510, 40, 0xCECECE);
-        this->FillRegion(21, y + 1, 508, (row != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
+        this->FillRegion(20, firstRowY + drawn * rowHeight, 510, rowHeight, 0xCECECE);
+        this->FillRegion(21, firstRowY + drawn * rowHeight + 1, 508, (row != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
         if (this->m_hoverIndex == index) {
-          this->FillRegion(20, y, 510, 40, 0xEF9C73);
+          this->FillRegion(20, firstRowY + drawn * rowHeight, 510, rowHeight, 0xEF9C73);
         }
 
-        const int textY = y + 3;
+        const int textY = firstRowY + drawn * rowHeight + 3;
         this->DrawTextAt(22, textY, entry.time.c_str(), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(76, textY, this->ClipTextToWidth(entry.charName.c_str(), 130, 0, 12, 0), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(215, textY, entry.level.c_str(), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(280, textY, entry.location.c_str(), 0, 0, 12, 0, 0, 0);
-        this->DrawTextAt(22, y + 23, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
+        this->DrawTextAt(22, firstRowY + drawn * rowHeight + 23, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
       }
 
-      y += 40;
       ++drawn;
     }
 
