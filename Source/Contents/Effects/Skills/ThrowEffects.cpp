@@ -9,6 +9,7 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectPoint.h"
 #include "Contents/Effects/Particles/Particle.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/World/World.h"
 #include "Utility/Math/AffineMatrix.h"
 
@@ -46,7 +47,8 @@ void CThrowItemEffect::InitEmptyBottleParticle(CParticle* particle) {
   particle->SetTexture("유저인터페이스\\item\\빈병.bmp");
   particle->scale = 1.5f;
   particle->SetColor(135, 255, 135);
-  particle->angle = 0.0f;
+  float& spin = particle->angle;
+  spin = 0.0f;
   particle->alpha = 255;
   particle->speedParameter = particle->animationParameter / 25.0f;
   particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
@@ -75,7 +77,8 @@ void CThrowItemEffect::InitStoneParticle(CParticle* particle) {
   particle->SetTexture("유저인터페이스\\item\\돌.bmp");
   particle->scale = 1.0f;
   particle->SetColor(255, 255, 255);
-  particle->angle = 0.0f;
+  float& spin = particle->angle;
+  spin = 0.0f;
   particle->speedParameter = 2.0f;
   particle->alpha = 255;
   particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
@@ -377,7 +380,12 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
         particle->SetTexture("effect\\LightningOrb.bmp");
       }
 
-      this->InitOrbParticle(particle);
+      this->effectLifetime = 200;
+      particle->scale = 2.0f;
+      particle->angle = 330.0f;
+      particle->speedParameter = 1.5f;
+      particle->alpha = 255;
+      particle->offset = vector3d{this->position[0], this->position[1] - g_jupitelThunderStormHeightOffset, this->position[2]};
     }
     break;
   }
