@@ -9,7 +9,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline int ClipSlab(const float* ray, float deltaX, float deltaY, float deltaZ, const vector3d& direction, float radius, float& near, float& far) {
+  __forceinline int ClipSlab(const float* ray, float deltaX, float deltaY, float deltaZ, const vector3d& direction, const float& radius, float& near, float& far) {
     const float d0 = direction.x;
     const float d1 = direction.y;
     const float d2 = direction.z;
