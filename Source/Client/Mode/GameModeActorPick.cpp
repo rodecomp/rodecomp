@@ -747,323 +747,320 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     }
   }
 
-  if (g_mouse.buttons[0] != 1 && g_mouse.buttons[1] != 1) {
-    return result;
-  }
-
-  switch (pick->kind) {
-  case ACTOR_PICK_CHARACTER: {
-    if (pick->job == JT_WARPNPC) {
-      return result;
-    }
-
-    if (g_session.IsAllyActor(accountId, pick->job) == 1) {
-      const int state = this->scene->player->render.state;
-      if (state != ST_STAND && state != ST_SIT) {
-        return result;
-      }
-      if (this->IsMenuWindowOpen() == true) {
+  if (g_mouse.buttons[0] == 1 || g_mouse.buttons[1] == 1) {
+    switch (pick->kind) {
+    case ACTOR_PICK_CHARACTER: {
+      if (pick->job == JT_WARPNPC) {
         return result;
       }
 
-      CGameActor* actor = this->scene->GetGameActorByAID(accountId);
-      int column;
-      int row;
-      this->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
-      this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
-      if (g_windowMgr.HasPendingDialog() == true) {
-        g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RETRY_AFTER_PROCESS)), 255, 25, 0, 0);
-        return result;
-      }
-
-      ContactNpcPacket packet;
-      packet.packetType = ID_CZ_CONTACTNPC;
-      packet.npcId = accountId;
-      packet.type = 1;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      return result;
-    }
-
-    const int job = pick->job;
-    if (g_session.IsMonsterClass(job)) {
-      const std::intptr_t mode = this->skillUseType;
-      int attack;
-      if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-        const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        const int support = IsSupportSkill(this->skillId);
-        attack = shift == 0;
-        if (support) {
-          attack = shift;
+      if (g_session.IsAllyActor(accountId, pick->job) == 1) {
+        const int state = this->scene->player->render.state;
+        if (state != ST_STAND && state != ST_SIT) {
+          return result;
         }
-      } else {
-        attack = HIBYTE(GetAsyncKeyState(VK_SHIFT)) == 0;
-      }
-      if (selfTargetOption != 0) {
-        attack = 1;
+        if (this->IsMenuWindowOpen() == true) {
+          return result;
+        }
+
+        CGameActor* actor = this->scene->GetGameActorByAID(accountId);
+        int column;
+        int row;
+        this->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
+        this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
+        if (g_windowMgr.HasPendingDialog() == true) {
+          g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RETRY_AFTER_PROCESS)), 255, 25, 0, 0);
+          return result;
+        }
+
+        ContactNpcPacket packet;
+        packet.packetType = ID_CZ_CONTACTNPC;
+        packet.npcId = accountId;
+        packet.type = 1;
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        return result;
       }
 
-      if (g_session.homunAlive) {
-        if (g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
-          if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
+      const int job = pick->job;
+      if (g_session.IsMonsterClass(job)) {
+        const std::intptr_t mode = this->skillUseType;
+        int attack;
+        if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
+          const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+          const int support = IsSupportSkill(this->skillId);
+          attack = shift == 0;
+          if (support) {
+            attack = shift;
+          }
+        } else {
+          attack = HIBYTE(GetAsyncKeyState(VK_SHIFT)) == 0;
+        }
+        if (selfTargetOption != 0) {
+          attack = 1;
+        }
+
+        if (g_session.homunAlive) {
+          if (g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+            if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
+              CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
+              if (homun != nullptr && homun->HasActiveHomunculusAI()) {
+                AiMessage message = {};
+                message.type = ATTACK_OBJECT_CMD;
+                message.target = accountId;
+                homun->SetResMsg2AI(&message, 0);
+              }
+            } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == accountId) {
+              CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
+              if (homun != nullptr && homun->HasActiveHomunculusAI()) {
+                AiMessage message = {};
+                message.type = ATTACK_OBJECT_CMD;
+                message.target = g_session.homunEnemyGid;
+                homun->SetMsg2AI(&message, 0);
+              }
+              g_session.attackHomunEnemy = 0;
+            } else {
+              this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
+              g_session.homunEnemyGid = accountId;
+              g_session.homunEnemyX = 0;
+              g_session.homunEnemyY = 0;
+              g_session.moveHomunEnemy = 0;
+              g_session.attackHomunEnemy = 1;
+            }
+            g_session.selectHomunEnemy = 1;
+          }
+
+          if (g_session.homunAlive && g_mouse.buttons[0] == 1 && g_session.IsHomunculusSkill(this->skillId)) {
             CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
             if (homun != nullptr && homun->HasActiveHomunculusAI()) {
+              AiMessage message = {};
+              message.type = SKILL_OBJECT_CMD;
+              message.level = this->skillUseLevel;
+              message.skill = this->skillId;
+              message.target = accountId;
+              homun->SetMsg2AI(&message, 0);
+            }
+            return result;
+          }
+        }
+
+        if (g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+          if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
+            CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+            if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
               message.type = ATTACK_OBJECT_CMD;
               message.target = accountId;
-              homun->SetResMsg2AI(&message, 0);
+              mercenary->SetResMsg2AI(&message, 1);
             }
-          } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == accountId) {
-            CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
-            if (homun != nullptr && homun->HasActiveHomunculusAI()) {
+          } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == accountId) {
+            CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+            if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
               message.type = ATTACK_OBJECT_CMD;
-              message.target = g_session.homunEnemyGid;
-              homun->SetMsg2AI(&message, 0);
+              message.target = g_session.mercenaryEnemyGid;
+              mercenary->SetMsg2AI(&message, 1);
             }
-            g_session.attackHomunEnemy = 0;
+            g_session.attackMercenaryEnemy = 0;
           } else {
             this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
-            g_session.homunEnemyGid = accountId;
-            g_session.homunEnemyX = 0;
-            g_session.homunEnemyY = 0;
-            g_session.moveHomunEnemy = 0;
-            g_session.attackHomunEnemy = 1;
+            g_session.mercenaryEnemyGid = accountId;
+            g_session.mercenaryEnemyX = 0;
+            g_session.mercenaryEnemyY = 0;
+            g_session.moveMercenaryEnemy = 0;
+            g_session.attackMercenaryEnemy = 1;
           }
-          g_session.selectHomunEnemy = 1;
+          g_session.selectMercenaryEnemy = 1;
         }
 
-        if (g_session.homunAlive && g_mouse.buttons[0] == 1 && g_session.IsHomunculusSkill(this->skillId)) {
-          CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
-          if (homun != nullptr && homun->HasActiveHomunculusAI()) {
+        if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
+          CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+          if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
             AiMessage message = {};
             message.type = SKILL_OBJECT_CMD;
             message.level = this->skillUseLevel;
             message.skill = this->skillId;
             message.target = accountId;
-            homun->SetMsg2AI(&message, 0);
+            mercenary->SetMsg2AI(&message, 1);
           }
           return result;
         }
-      }
 
-      if (g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
-        if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-          CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
-          if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
-            AiMessage message = {};
-            message.type = ATTACK_OBJECT_CMD;
-            message.target = accountId;
-            mercenary->SetResMsg2AI(&message, 1);
+        if (g_mouse.buttons[0] == 1 && attack && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
+          this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
+          this->lastLockOnMonGid = accountId;
+          this->lastMonGid = accountId;
+          this->isAutoMoveClickOn = 0;
+          int forced;
+          int confirm;
+          if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
+            forced = 1;
+            confirm = 0;
+          } else {
+            forced = 0;
+            confirm = 1;
           }
-        } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == accountId) {
-          CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
-          if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
-            AiMessage message = {};
-            message.type = ATTACK_OBJECT_CMD;
-            message.target = g_session.mercenaryEnemyGid;
-            mercenary->SetMsg2AI(&message, 1);
-          }
-          g_session.attackMercenaryEnemy = 0;
-        } else {
-          this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
-          g_session.mercenaryEnemyGid = accountId;
-          g_session.mercenaryEnemyX = 0;
-          g_session.mercenaryEnemyY = 0;
-          g_session.moveMercenaryEnemy = 0;
-          g_session.attackMercenaryEnemy = 1;
+          this->RequestPlayerAction(accountId, confirm);
+          this->forcedAttack = forced;
+          return result;
         }
-        g_session.selectMercenaryEnemy = 1;
+
+        if (this->forcedAttack == 0 && g_mouse.buttons[0] == 3) {
+          this->lastMonGid = 0;
+        }
+        return result;
       }
 
-      if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
-        CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
-        if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
+      if (!g_session.IsPlayerJob(job)) {
+        break;
+      }
+
+      const std::intptr_t mode = this->skillUseType;
+      int attack;
+      if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
+        const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        attack = shift;
+        if (IsSupportSkill(this->skillId)) {
+          attack = shift == 0;
+        }
+      } else {
+        attack = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+      }
+      if (pick->healthState != 0 || this->scene->isPKZone != 0 || siegeMode != 0) {
+        attack = 1;
+      }
+      if (selfTargetOption != 0) {
+        attack = 1;
+      }
+
+      if (attack && g_mouse.buttons[0] == 1) {
+        int index = 0;
+        CGameActor* companion;
+        bool active = false;
+        if (g_session.IsHomunculusSkill(this->skillId) && g_session.homunAlive) {
+          companion = this->scene->GetGameActorByAID(homunAid);
+          active = companion != nullptr && companion->HasActiveHomunculusAI();
+        } else if (g_session.IsMercenarySkill(this->skillId) && g_session.mercenaryAlive) {
+          companion = this->scene->GetGameActorByAID(mercenaryAid);
+          if (companion != nullptr && companion->HasActiveMercenaryAI()) {
+            index = 1;
+            active = true;
+          }
+        }
+        if (active) {
           AiMessage message = {};
           message.type = SKILL_OBJECT_CMD;
           message.level = this->skillUseLevel;
           message.skill = this->skillId;
           message.target = accountId;
-          mercenary->SetMsg2AI(&message, 1);
-        }
-        return result;
-      }
-
-      if (g_mouse.buttons[0] == 1 && attack && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
-        this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-        this->lastLockOnMonGid = accountId;
-        this->lastMonGid = accountId;
-        this->isAutoMoveClickOn = 0;
-        int forced;
-        int confirm;
-        if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
-          forced = 1;
-          confirm = 0;
-        } else {
-          forced = 0;
-          confirm = 1;
-        }
-        this->RequestPlayerAction(accountId, confirm);
-        this->forcedAttack = forced;
-        return result;
-      }
-
-      if (this->forcedAttack == 0 && g_mouse.buttons[0] == 3) {
-        this->lastMonGid = 0;
-      }
-      return result;
-    }
-
-    if (!g_session.IsPlayerJob(job)) {
-      break;
-    }
-
-    const std::intptr_t mode = this->skillUseType;
-    int attack;
-    if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-      const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-      attack = shift;
-      if (IsSupportSkill(this->skillId)) {
-        attack = shift == 0;
-      }
-    } else {
-      attack = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-    }
-    if (pick->healthState != 0 || this->scene->isPKZone != 0 || siegeMode != 0) {
-      attack = 1;
-    }
-    if (selfTargetOption != 0) {
-      attack = 1;
-    }
-
-    if (attack && g_mouse.buttons[0] == 1) {
-      int index = 0;
-      CGameActor* companion;
-      bool active = false;
-      if (g_session.IsHomunculusSkill(this->skillId) && g_session.homunAlive) {
-        companion = this->scene->GetGameActorByAID(homunAid);
-        active = companion != nullptr && companion->HasActiveHomunculusAI();
-      } else if (g_session.IsMercenarySkill(this->skillId) && g_session.mercenaryAlive) {
-        companion = this->scene->GetGameActorByAID(mercenaryAid);
-        if (companion != nullptr && companion->HasActiveMercenaryAI()) {
-          index = 1;
-          active = true;
+          companion->SetMsg2AI(&message, index);
+          return result;
         }
       }
-      if (active) {
-        AiMessage message = {};
-        message.type = SKILL_OBJECT_CMD;
-        message.level = this->skillUseLevel;
-        message.skill = this->skillId;
-        message.target = accountId;
-        companion->SetMsg2AI(&message, index);
-        return result;
-      }
-    }
 
-    const bool self = accountId == g_session.m_aid;
-    if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
-      return result;
-    }
-
-    this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-    this->lastLockOnMonGid = accountId;
-    this->lastMonGid = accountId;
-    this->isAutoMoveClickOn = 0;
-    if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
-      this->RequestPlayerAction(accountId, 0);
-      this->forcedAttack = 1;
-      return result;
-    }
-    this->RequestPlayerAction(accountId, 1);
-    this->forcedAttack = 0;
-    return result;
-  }
-  case ACTOR_PICK_GROUND_SKILL:
-    switch (pick->job) {
-    case UNT_ICEWALL:
-    case UNT_BLASTMINE:
-    case UNT_CLAYMORETRAP:
-    case UNT_REVERBERATION:
-    case UNT_NETHERWORLD:
-    case UNT_WALLOFTHORN:
-    case UNT_DEEPBLINDTRAP:
-    case UNT_SOLIDTRAP:
-    case UNT_SWIFTTRAP:
-    case UNT_FLAMETRAP: {
-      const int skill = this->skillId;
-      if (skill == RG_STRIPWEAPON || skill == RG_STRIPSHIELD || skill == RG_STRIPARMOR || skill == RG_STRIPHELM) {
+      const bool self = accountId == g_session.m_aid;
+      if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
         return result;
       }
 
       this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
+      this->lastLockOnMonGid = accountId;
+      this->lastMonGid = accountId;
       this->isAutoMoveClickOn = 0;
-      const int skillUse = reinterpret_cast<int>(&this->skillUseType);
-      if (!HIBYTE(GetAsyncKeyState(VK_CONTROL)) && forceOption == 0) {
-        this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 1, 0, 0, 0);
-        this->forcedAttack = 0;
-      } else {
-        this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
+      if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
+        this->RequestPlayerAction(accountId, 0);
         this->forcedAttack = 1;
+        return result;
       }
+      this->RequestPlayerAction(accountId, 1);
+      this->forcedAttack = 0;
       return result;
     }
-    default:
-      if (this->skillUseType == SUT_TO_SKILL) {
-        const long long skillUse = static_cast<long long>(reinterpret_cast<int>(this)) + offsetof(CGameMode, skillUseType);
-        this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
-      }
-      return result;
-    }
-  case ACTOR_PICK_PET:
-    this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-    return MOUSE_INPUT_UNHANDLED;
-  case ACTOR_PICK_ITEM:
-    if (g_mouse.buttons[0] == 1 && this->skillUseType == SUT_NOSKILL) {
-      this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, accountId, 0, 0, 0, 0, 0);
-    }
-    break;
-  case ACTOR_PICK_COMPANION: {
-    this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-    if (g_session.IsMercenaryJob(pick->job)) {
-      CWorld* scene = this->scene;
-      if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(accountId))) {
-        if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(accountId)) {
-          this->SetCursorAction(CURSOR_ACTION_ATTACK);
+    case ACTOR_PICK_GROUND_SKILL:
+      switch (pick->job) {
+      case UNT_ICEWALL:
+      case UNT_BLASTMINE:
+      case UNT_CLAYMORETRAP:
+      case UNT_REVERBERATION:
+      case UNT_NETHERWORLD:
+      case UNT_WALLOFTHORN:
+      case UNT_DEEPBLINDTRAP:
+      case UNT_SOLIDTRAP:
+      case UNT_SWIFTTRAP:
+      case UNT_FLAMETRAP: {
+        const int skill = this->skillId;
+        if (skill == RG_STRIPWEAPON || skill == RG_STRIPSHIELD || skill == RG_STRIPARMOR || skill == RG_STRIPHELM) {
+          return result;
         }
-        this->RequestPlayerAction(accountId, 1);
-        this->forcedAttack = 0;
-        return MOUSE_INPUT_UNHANDLED;
+
+        this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
+        this->isAutoMoveClickOn = 0;
+        const int skillUse = reinterpret_cast<int>(&this->skillUseType);
+        if (!HIBYTE(GetAsyncKeyState(VK_CONTROL)) && forceOption == 0) {
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 1, 0, 0, 0);
+          this->forcedAttack = 0;
+        } else {
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
+          this->forcedAttack = 1;
+        }
+        return result;
+      }
+      default:
+        if (this->skillUseType == SUT_TO_SKILL) {
+          const long long skillUse = static_cast<long long>(reinterpret_cast<int>(this)) + offsetof(CGameMode, skillUseType);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
+        }
+        return result;
+      }
+    case ACTOR_PICK_PET:
+      this->SetCursorAction(CURSOR_ACTION_DEFAULT);
+      return MOUSE_INPUT_UNHANDLED;
+    case ACTOR_PICK_ITEM:
+      if (g_mouse.buttons[0] == 1 && this->skillUseType == SUT_NOSKILL) {
+        this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, accountId, 0, 0, 0, 0, 0);
       }
       break;
-    }
-
-    result = MOUSE_INPUT_UNHANDLED;
-    const std::intptr_t mode = this->skillUseType;
-    int attack;
-    if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-      const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-      attack = shift;
-      const int support = IsSupportSkill(this->skillId);
-      if (support) {
-        attack = shift == 0;
+    case ACTOR_PICK_COMPANION: {
+      this->SetCursorAction(CURSOR_ACTION_DEFAULT);
+      if (g_session.IsMercenaryJob(pick->job)) {
+        CWorld* scene = this->scene;
+        if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(accountId))) {
+          if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(accountId)) {
+            this->SetCursorAction(CURSOR_ACTION_ATTACK);
+          }
+          this->RequestPlayerAction(accountId, 1);
+          this->forcedAttack = 0;
+          return MOUSE_INPUT_UNHANDLED;
+        }
+        break;
       }
-    } else {
-      attack = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-    }
-    if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) {
-      attack = 1;
-    }
 
-    const bool self = accountId == mercenaryAid;
-    if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
+      result = MOUSE_INPUT_UNHANDLED;
+      const std::intptr_t mode = this->skillUseType;
+      int attack;
+      if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
+        const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        attack = shift;
+        const int support = IsSupportSkill(this->skillId);
+        if (support) {
+          attack = shift == 0;
+        }
+      } else {
+        attack = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+      }
+      if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) {
+        attack = 1;
+      }
+
+      const bool self = accountId == mercenaryAid;
+      if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
+        return result;
+      }
+      this->RequestPlayerAction(accountId, 1);
       return result;
     }
-    this->RequestPlayerAction(accountId, 1);
-    return result;
+    }
   }
-  }
-
   return result;
 }
 
