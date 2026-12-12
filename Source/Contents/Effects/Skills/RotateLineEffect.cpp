@@ -120,20 +120,22 @@ __forceinline void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     particle->vertices[1].x = points[1].x;
     particle->vertices[1].y = points[1].y;
     particle->vertices[1].z = points[1].z;
+
+    EffectPoint* previous = this->previous;
     if (segment != 0) {
-      particle->vertices[0].x = this->previous[1].x;
-      particle->vertices[0].y = this->previous[1].y;
-      particle->vertices[0].z = this->previous[1].z;
-      particle->vertices[2].x = this->previous[0].x;
-      particle->vertices[2].y = this->previous[0].y;
-      particle->vertices[2].z = this->previous[0].z;
+      particle->vertices[0].x = previous[1].x;
+      particle->vertices[0].y = previous[1].y;
+      particle->vertices[0].z = previous[1].z;
+      particle->vertices[2].x = previous[0].x;
+      particle->vertices[2].y = previous[0].y;
+      particle->vertices[2].z = previous[0].z;
     }
-    this->previous[0].x = points[0].x;
-    this->previous[0].y = points[0].y;
-    this->previous[0].z = points[0].z;
-    this->previous[1].x = points[1].x;
-    this->previous[1].y = points[1].y;
-    this->previous[1].z = points[1].z;
+    previous[0].x = points[0].x;
+    previous[0].y = points[0].y;
+    previous[0].z = points[0].z;
+    previous[1].x = points[1].x;
+    previous[1].y = points[1].y;
+    previous[1].z = points[1].z;
   }
 }
 
