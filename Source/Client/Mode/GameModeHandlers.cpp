@@ -636,8 +636,8 @@ static_assert(sizeof(GroundSkillArgumentData) == 0x24);
 void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_GROUP_LIST3*>(packet);
   std::vector<PartyRosterEntry> members;
-  int remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
   const PartyRosterEntry* entries = value->members;
+  int remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
   if (remaining >= 1) {
     do {
       members.emplace_back(*entries);
