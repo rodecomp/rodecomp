@@ -46,9 +46,9 @@ void CThrowItemEffect::InitEmptyBottleParticle(CParticle* particle) {
   particle->SetTexture("유저인터페이스\\item\\빈병.bmp");
   particle->scale = 1.5f;
   particle->SetColor(135, 255, 135);
-  particle->angle = 0;
-  particle->speedParameter = particle->animationParameter / 25.0f;
+  particle->angle = 0.0f;
   particle->alpha = 255;
+  particle->speedParameter = particle->animationParameter / 25.0f;
   particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
   particle->destinationBlend = 6;
 }
@@ -377,18 +377,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
         particle->SetTexture("effect\\LightningOrb.bmp");
       }
 
-      this->effectLifetime = 200;
-      particle->scale = 2.0f;
-      particle->angle = 330.0f;
-      particle->speedParameter = 1.5f;
-      particle->alpha = 255;
-      vector3d offset;
-      offset.x = this->position[0];
-      offset.y = this->position[1] - 15.0f;
-      offset.z = this->position[2];
-      particle->offsetX = offset.x;
-      particle->offsetY = offset.y;
-      particle->offsetZ = offset.z;
+      this->InitOrbParticle(particle);
     }
     break;
   }
