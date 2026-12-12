@@ -61,8 +61,10 @@ namespace {
     const float scaleV = static_cast<float>(tile.texture->ImageHeight()) / static_cast<float>(tile.texture->TextureHeight());
 
     for (int corner = 0; corner < 4; ++corner) {
-      tile.vertices[corner].u = scaleU * tileRecord.u[corner];
-      tile.vertices[corner].v = scaleV * tileRecord.v[corner];
+      const float u = scaleU * tileRecord.u[corner];
+      const float v = scaleV * tileRecord.v[corner];
+      tile.vertices[corner].u = u;
+      tile.vertices[corner].v = v;
     }
 
     GroundLightmap* lightmap = &lightmapSet.lightmaps[tileRecord.lightmap];
