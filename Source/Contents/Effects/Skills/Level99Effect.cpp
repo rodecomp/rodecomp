@@ -114,24 +114,23 @@ __forceinline void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
     const float baseAngle = particle->angle;
     const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * index + baseAngle) % 360;
     const int ringTilt = particle->phaseParameter;
-    const float spread = radius * g_cosTable[ringTilt];
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
+    const float offsetX = radius * g_cosTable[ringTilt] * cosine;
     const float height = radius * g_sinTable[ringTilt];
-    const float offsetX = spread * cosine;
-    const float offsetZ = spread * sine;
+    const float offsetZ = radius * g_cosTable[ringTilt] * sine;
 
     EffectPoint points[2];
-    points[1].y = 0.0f - height;
-    particle->vertices[3].y = points[0].y;
-
     const float scale = particle->scale;
     points[0].x = scale * cosine;
     points[0].z = scale * sine;
-    particle->vertices[1].y = points[1].y;
     points[1].x = points[0].x + offsetX;
-    particle->vertices[3].x = points[0].x;
+    points[1].y = 0.0f - height;
     points[1].z = offsetZ + points[0].z;
+
+    particle->vertices[3].y = points[0].y;
+    particle->vertices[1].y = points[1].y;
+    particle->vertices[3].x = points[0].x;
     particle->vertices[3].z = points[0].z;
     particle->vertices[1].x = points[1].x;
     particle->vertices[1].z = points[1].z;
