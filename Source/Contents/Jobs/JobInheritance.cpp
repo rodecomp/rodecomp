@@ -3165,14 +3165,14 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       effectId = EF_NEW_POWERSWING_01;
     }
     g_effectMgr->Spawn(target->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    g_effectMgr->Spawn(target->render.accountId, EF_NEW_POWERSWING_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    g_effectMgr->Spawn(target->render.accountId, EF_NEW_POWERSWING_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     break;
   }
   case NC_AXEBOOMERANG:
     g_effectMgr->Spawn(
       source->render.accountId, EF_NEW_AXEBOOMERANG, source->placement.position, target->render.accountId, -1, 0, 0
     );
-    g_effectMgr->Spawn(target->render.accountId, EF_NEW_AXEBOOMERANG_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    g_effectMgr->Spawn(target->render.accountId, EF_NEW_AXEBOOMERANG_HIT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     break;
   case SR_GENTLETOUCH_QUIET:
     source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
