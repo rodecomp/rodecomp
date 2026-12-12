@@ -2069,71 +2069,72 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     return HOTKEY_ASSIGN_IGNORE;
   }
 
+  int& primary = this->keyCode;
   if (key == VK_PROCESSKEY && keyData == KEYDOWN_Q) {
-    this->keyCode = 'Q';
+    primary = 'Q';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_W) {
-    this->keyCode = 'W';
+    primary = 'W';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_E) {
-    this->keyCode = 'E';
+    primary = 'E';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_R) {
-    this->keyCode = 'R';
+    primary = 'R';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_T) {
-    this->keyCode = 'T';
+    primary = 'T';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_Y) {
-    this->keyCode = 'Y';
+    primary = 'Y';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_U) {
-    this->keyCode = 'U';
+    primary = 'U';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_I) {
-    this->keyCode = 'I';
+    primary = 'I';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_O) {
-    this->keyCode = 'O';
+    primary = 'O';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_P) {
-    this->keyCode = 'P';
+    primary = 'P';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_A) {
-    this->keyCode = 'A';
+    primary = 'A';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_S) {
-    this->keyCode = 'S';
+    primary = 'S';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_D) {
-    this->keyCode = 'D';
+    primary = 'D';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_F) {
-    this->keyCode = 'F';
+    primary = 'F';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_G) {
-    this->keyCode = 'G';
+    primary = 'G';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_H) {
-    this->keyCode = 'H';
+    primary = 'H';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_J) {
-    this->keyCode = 'J';
+    primary = 'J';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_K) {
-    this->keyCode = 'K';
+    primary = 'K';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_L) {
-    this->keyCode = 'L';
+    primary = 'L';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_Z) {
-    this->keyCode = 'Z';
+    primary = 'Z';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_X) {
-    this->keyCode = 'X';
+    primary = 'X';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_C) {
-    this->keyCode = 'C';
+    primary = 'C';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_V) {
-    this->keyCode = 'V';
+    primary = 'V';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_B) {
-    this->keyCode = 'B';
+    primary = 'B';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_N) {
-    this->keyCode = 'N';
+    primary = 'N';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_M) {
-    this->keyCode = 'M';
+    primary = 'M';
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_COMMA) {
-    this->keyCode = VK_OEM_COMMA;
+    primary = VK_OEM_COMMA;
   } else if (key == VK_PROCESSKEY && keyData == KEYDOWN_PERIOD) {
-    this->keyCode = VK_OEM_PERIOD;
+    primary = VK_OEM_PERIOD;
   } else {
-    this->keyCode = key;
+    primary = key;
   }
   this->modifierKey = 0;
   if (key == VK_ESCAPE) {
     return HOTKEY_ASSIGN_ACCEPT;
   }
 
-  int& primary = this->keyCode;
+  const int& pressed = primary;
   if (HIBYTE(GetAsyncKeyState(VK_MENU)) && primary != VK_MENU) {
     this->modifierKey = VK_MENU;
   } else if (HIBYTE(GetAsyncKeyState(VK_SHIFT)) && primary != VK_SHIFT) {
@@ -2145,7 +2146,6 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
   }
 
   const int modifier = this->modifierKey;
-  const int pressed = primary;
   if (modifier == 0) {
     if (pressed == VK_TAB || pressed == VK_MENU || pressed == VK_CONTROL || pressed == VK_SHIFT) {
       return HOTKEY_ASSIGN_INCOMPLETE;
