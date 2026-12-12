@@ -1490,23 +1490,21 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   case UM_SCROLLVERTPAGEUP:
   case UM_SCROLLVERTPAGEDOWN: {
     const int previous = this->m_scroll;
+    int& scroll = this->m_scroll;
     if (message == UM_SCROLLVERTPAGEUP) {
-      this->m_scroll = previous - 1;
+      scroll = previous - 1;
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
-      this->m_scroll = previous + 1;
+      scroll = previous + 1;
     } else {
-      this->m_scroll = previous + static_cast<int>(a);
+      scroll = previous + static_cast<int>(a);
     }
 
-    const int index = this->m_index;
-    const int bottom = this->m_bottomPositions[index] - 19;
-    if (this->m_scroll > bottom) {
-      this->m_scroll = bottom;
+    if (scroll > this->m_bottomPositions[this->m_index] - 19) {
+      scroll = this->m_bottomPositions[this->m_index] - 19;
     }
 
-    const int top = this->m_scrollPositions[index];
-    if (this->m_scroll < top) {
-      this->m_scroll = top;
+    if (scroll < this->m_scrollPositions[this->m_index]) {
+      scroll = this->m_scrollPositions[this->m_index];
     }
 
     this->LoadNotice();
