@@ -1157,7 +1157,8 @@ int CNaviData::ParseSearchKind(std::vector<std::string>& tokens) {
         minimum.assign(token.c_str() + prefixLength, separator);
         maximum.assign(separator + std::strlen(LookupMessage(MSI_NAVIGATION_ZZLIMIT)), token.c_str() + token.size());
         if (maximum.size() == 0) {
-          maximum = "500";
+          const char* defaultMaximum = "500";
+          maximum = defaultMaximum;
         }
       }
       int low = std::atoi(minimum.c_str());
