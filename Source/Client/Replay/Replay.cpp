@@ -1036,15 +1036,15 @@ std::vector<unsigned char> BuildSkillInfoListPacket(std::uint16_t id, const std:
   header->bytes = static_cast<std::uint16_t>(bytes);
   ReplaySkillInfo* records = reinterpret_cast<ReplaySkillInfo*>(header + 1);
   int index = 0;
-  for (auto skill = skills.begin(); skill != skills.end(); ++skill) {
+  for (const CSkillInfo& skill : skills) {
     ReplaySkillInfo& record = records[index];
-    record.id = static_cast<std::uint16_t>(skill->id);
-    record.type = skill->type;
-    record.level = static_cast<std::int16_t>(skill->level);
-    record.spCost = static_cast<std::int16_t>(skill->spCost);
-    record.upgradable = skill->upgradable != 0;
-    record.range = static_cast<std::int16_t>(skill->range);
-    const char* name = skill->name;
+    record.id = static_cast<std::uint16_t>(skill.id);
+    record.type = skill.type;
+    record.level = static_cast<std::int16_t>(skill.level);
+    record.spCost = static_cast<std::int16_t>(skill.spCost);
+    record.upgradable = skill.upgradable != 0;
+    record.range = static_cast<std::int16_t>(skill.range);
+    const char* name = skill.name;
     std::memcpy(record.name, name, (std::min)(sizeof(record.name), std::strlen(name)));
     record.name[sizeof(record.name) - 1] = 0;
     ++index;
