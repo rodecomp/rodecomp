@@ -63,18 +63,20 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
     if (begin != std::string::npos) {
       do {
         position += static_cast<unsigned>(begin);
-        remaining = remaining.substr(begin + g_itemLinkTagBegin.size());
+        const std::size_t beginSize = g_itemLinkTagBegin.size();
+        remaining = remaining.substr(begin + beginSize);
         begin = remaining.find(g_itemLinkTagBegin);
         close = remaining.find(g_itemLinkTagEnd);
 
         if (begin != std::string::npos) {
-          position += static_cast<unsigned>(g_itemLinkTagBegin.size());
+          position += static_cast<unsigned>(beginSize);
         }
       } while (begin != std::string::npos);
 
       encoded = remaining;
       remaining = original;
-      std::string name("", 0);
+      std::string name;
+      name.assign("", 0);
 
       if (!this->Name(encoded, name)) {
         position += static_cast<unsigned>(encoded.size()) + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
