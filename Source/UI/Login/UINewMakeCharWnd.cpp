@@ -539,6 +539,216 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_09625
 int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   switch (message) {
+  case UM_COMMAND:
+    switch (argument1) {
+    case ID_OK: {
+      for (int index = 0; index < 2; ++index) {
+        if ((g_session.m_makeableDoram || index != CREATION_RACE_DORAM) && sender == this->m_raceViews[index]) {
+          return 0;
+        }
+      }
+
+      if (this->m_nameEdit->Length() < 4) {
+        g_windowMgr.Confirm(LookupMessage(MSI_ENTER_NAME_MORE_THAN_4_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
+      } else if (_mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_makeCharItemLinkOpen.c_str())) != nullptr ||
+          _mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_makeCharItemLinkClose.c_str())) != nullptr) {
+        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+      } else {
+        int valid = TRUE;
+        if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(this->m_nameEdit->Text())) {
+          valid = FALSE;
+        }
+        int allowed = g_forbiddenWords.Allows(this->m_nameEdit->Text());
+        bool hasControlCharacter = false;
+        if (g_session.HasControlCharacter(this->m_nameEdit->Text())) {
+          hasControlCharacter = true;
+        }
+        int blank = g_session.IsBlankString(this->m_nameEdit->Text());
+
+        if (!hasControlCharacter && allowed == TRUE && valid == TRUE && blank == FALSE) {
+          if (this->m_nameEdit->Length() >= 24) {
+            g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
+            this->m_nameEdit->SetText("");
+            return 0;
+          }
+
+          char name[24] = {};
+          strcpy(name, this->m_nameEdit->Text());
+          memcpy(this->m_character.name, name, sizeof(this->m_character.name));
+          memcpy_s(&g_charInfo, sizeof(g_charInfo), &this->m_character, sizeof(g_charInfo));
+          if (strstr(g_charInfo.name, "\xB1\xD7\xB6\xF3\xBA\xF1\xC6\xBC") != nullptr) {
+            return 0;
+          }
+          _strlwr(name);
+          if (strstr(name, "gravity") != nullptr) {
+            return 0;
+          }
+          if ((name[0] == '[' && name[1] == 'g' && name[2] == 'm') || (name[1] == '[' && name[2] == 'g' && name[3] == 'm') ||
+              (name[2] == '[' && name[3] == 'g' && name[4] == 'm')) {
+            return 0;
+          }
+
+          g_modeMgr.currentMode->SendMsg(LMM_SENDCHARINFO, 0, 0, 0, 0);
+          g_windowMgr.Schedule(this);
+        } else {
+          if (hasControlCharacter || !allowed) {
+            g_windowMgr.Confirm(LookupMessage(MSI_BAD_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+          }
+          if (!valid) {
+            g_windowMgr.Confirm(LookupMessage(MSI_ENGLISHONLY), 0, true, false, 0, "메시지", 280, 120, 0);
+          }
+          if (blank == TRUE) {
+            g_windowMgr.Confirm(LookupMessage(MSI_NO_SPACE_IN_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+          }
+        }
+
+        {
+        CMode* mode = g_modeMgr.currentMode;
+        mode->SendMsg(LMM_SET_MAKING_CHAR_NAME, reinterpret_cast<int>(this->m_nameEdit->Text()), 0, 0, 0);
+        int payload[8];
+        payload[0] = this->m_character.stats[0];
+        payload[1] = this->m_character.stats[1];
+        payload[2] = this->m_character.stats[2];
+        payload[3] = this->m_character.stats[3];
+        payload[4] = this->m_character.stats[4];
+        payload[5] = this->m_character.stats[5];
+        payload[6] = this->m_character.headPalette;
+        payload[7] = this->m_character.head;
+        mode->SendMsg(LMM_SET_CHAR_PARAM, reinterpret_cast<int>(payload), 0, 0, 0);
+        }
+      }
+      return 0;
+    }
+
+    case ID_CANCEL:
+      g_windowMgr.Schedule(this);
+      g_modeMgr.currentMode->SendMsg(MM_COMMAND, LMM_SELECTCHARACTER, 0, 0, 0);
+      return 0;
+
+    case ID_SLOT:
+      if (g_session.m_makeableDoram || sender != this->m_raceViews[CREATION_RACE_DORAM]) {
+        for (int index = 0; index < 2; ++index) {
+          if (sender == this->m_raceViews[index]) {
+            this->m_race = index;
+            this->m_raceViews[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+          } else {
+            this->m_raceViews[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+          }
+          this->m_raceViews[index]->Invalidate();
+        }
+
+        if (sender == this->m_raceViews[this->m_race]) {
+          this->m_character.head = 1;
+          for (int index = 0; index < 24; ++index) {
+            if (index == 0) {
+              this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+            } else {
+              this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+            }
+            this->m_hairStyleButtons[index]->m_race = this->m_race;
+            this->m_hairStyleButtons[index]->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
+          }
+
+          switch (this->m_race) {
+          case CREATION_RACE_HUMAN:
+            this->m_character.job = 0;
+            break;
+          case CREATION_RACE_DORAM:
+            this->m_character.job = JT_DO_SUMMONER;
+            break;
+          }
+          this->UpdatePreviewResources();
+        }
+      }
+      return 0;
+
+    case ID_RADIOBTN:
+      if (argument2 == 0x1EF) {
+        for (int index = 0; index < 9; ++index) {
+          if (sender == this->m_hairColorButtons[index]) {
+            this->m_hairColorButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+            this->m_character.headPalette = static_cast<short>(index);
+            if (0 > this->m_character.headPalette) {
+              this->m_character.headPalette = 8;
+            }
+            this->UpdatePreviewResources();
+          } else {
+            this->m_hairColorButtons[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+          }
+        }
+      }
+      return 0;
+
+    case ID_RIGHT:
+      if (argument2 == 0) {
+        --this->m_view.action;
+        if (this->m_view.action < this->m_view.actionBase) {
+          this->m_view.action = this->m_view.actionBase + 7;
+        }
+        this->Invalidate();
+      }
+      break;
+
+    case MAKECHAR_BUTTON_GENDER:
+      for (int index = 0; index < 2; ++index) {
+        if (sender == this->m_genderButtons[index]) {
+          if (index == this->m_character.sex) {
+            return 0;
+          }
+          this->m_character.sex = static_cast<unsigned char>(index);
+          if (index == 1) {
+            this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", 0, 0);
+          } else if (index == 0) {
+            this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", 0, 0);
+          }
+        } else if (index == 1) {
+          this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", 0, 0);
+        } else if (this->m_character.sex == 0) {
+          this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", 0, 0);
+        }
+        this->m_genderButtons[index]->Invalidate();
+      }
+
+      for (int index = 0; index < 24; ++index) {
+        this->m_hairStyleButtons[index]->m_sex = this->m_character.sex;
+        this->m_hairStyleButtons[index]->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
+      }
+      this->UpdatePreviewResources();
+      return 0;
+
+    case MAKECHAR_BUTTON_HAIR_STYLE:
+      for (int index = 0; index < 24; ++index) {
+        if (sender == this->m_hairStyleButtons[index]) {
+          if (g_session.IsDoramJob(this->m_character.job) == true) {
+            if (index >= 6) {
+              return 0;
+            }
+          } else if (index >= 23) {
+            return 0;
+          }
+          this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+          this->m_character.head = static_cast<short>(index + 1);
+          if (this->m_character.head < 0) {
+            this->m_character.head = 0;
+          }
+          this->UpdatePreviewResources();
+        } else {
+          this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+        }
+      }
+      return 0;
+
+    case ID_LEFT:
+      if (argument2 == 0) {
+        ++this->m_view.action;
+        if (this->m_view.action >= this->m_view.actionBase + 8) {
+          this->m_view.action = this->m_view.actionBase;
+        }
+        this->Invalidate();
+      }
+      return 0;
+    }
+    break;
   case UM_DEFPUSH: {
     char name[25] = {};
     strcpy(name, this->m_nameEdit->Text());
@@ -546,222 +756,11 @@ int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
     this->SendMsg(nullptr, UM_COMMAND, this->m_message0, 0, 0, 0);
     return 0;
   }
-  case UM_COMMAND:
-    break;
   case UM_SETSTATE:
     this->m_race = static_cast<int>(argument1);
     [[fallthrough]];
   default:
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
-  }
-
-  switch (argument1) {
-  case ID_OK: {
-    for (int index = 0; index < 2; ++index) {
-      if ((g_session.m_makeableDoram || index != CREATION_RACE_DORAM) && sender == this->m_raceViews[index]) {
-        return 0;
-      }
-    }
-
-    if (this->m_nameEdit->Length() < 4) {
-      g_windowMgr.Confirm(LookupMessage(MSI_ENTER_NAME_MORE_THAN_4_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
-    } else if (_mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_makeCharItemLinkOpen.c_str())) != nullptr ||
-        _mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_makeCharItemLinkClose.c_str())) != nullptr) {
-      g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
-    } else {
-      int valid = TRUE;
-      if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(this->m_nameEdit->Text())) {
-        valid = FALSE;
-      }
-      int allowed = g_forbiddenWords.Allows(this->m_nameEdit->Text());
-      bool hasControlCharacter = false;
-      if (g_session.HasControlCharacter(this->m_nameEdit->Text())) {
-        hasControlCharacter = true;
-      }
-      int blank = g_session.IsBlankString(this->m_nameEdit->Text());
-
-      if (!hasControlCharacter && allowed == TRUE && valid == TRUE && blank == FALSE) {
-        if (this->m_nameEdit->Length() >= 24) {
-          g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
-          this->m_nameEdit->SetText("");
-          return 0;
-        }
-
-        char name[24] = {};
-        strcpy(name, this->m_nameEdit->Text());
-        memcpy(this->m_character.name, name, sizeof(this->m_character.name));
-        memcpy_s(&g_charInfo, sizeof(g_charInfo), &this->m_character, sizeof(g_charInfo));
-        if (strstr(g_charInfo.name, "\xB1\xD7\xB6\xF3\xBA\xF1\xC6\xBC") != nullptr) {
-          return 0;
-        }
-        _strlwr(name);
-        if (strstr(name, "gravity") != nullptr) {
-          return 0;
-        }
-        if ((name[0] == '[' && name[1] == 'g' && name[2] == 'm') || (name[1] == '[' && name[2] == 'g' && name[3] == 'm') ||
-            (name[2] == '[' && name[3] == 'g' && name[4] == 'm')) {
-          return 0;
-        }
-
-        g_modeMgr.currentMode->SendMsg(LMM_SENDCHARINFO, 0, 0, 0, 0);
-        g_windowMgr.Schedule(this);
-      } else {
-        if (hasControlCharacter || !allowed) {
-          g_windowMgr.Confirm(LookupMessage(MSI_BAD_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
-        }
-        if (!valid) {
-          g_windowMgr.Confirm(LookupMessage(MSI_ENGLISHONLY), 0, true, false, 0, "메시지", 280, 120, 0);
-        }
-        if (blank == TRUE) {
-          g_windowMgr.Confirm(LookupMessage(MSI_NO_SPACE_IN_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
-        }
-      }
-
-      {
-      CMode* mode = g_modeMgr.currentMode;
-      mode->SendMsg(LMM_SET_MAKING_CHAR_NAME, reinterpret_cast<int>(this->m_nameEdit->Text()), 0, 0, 0);
-      int payload[8];
-      payload[0] = this->m_character.stats[0];
-      payload[1] = this->m_character.stats[1];
-      payload[2] = this->m_character.stats[2];
-      payload[3] = this->m_character.stats[3];
-      payload[4] = this->m_character.stats[4];
-      payload[5] = this->m_character.stats[5];
-      payload[6] = this->m_character.headPalette;
-      payload[7] = this->m_character.head;
-      mode->SendMsg(LMM_SET_CHAR_PARAM, reinterpret_cast<int>(payload), 0, 0, 0);
-      }
-    }
-    return 0;
-  }
-
-  case ID_CANCEL:
-    g_windowMgr.Schedule(this);
-    g_modeMgr.currentMode->SendMsg(MM_COMMAND, LMM_SELECTCHARACTER, 0, 0, 0);
-    return 0;
-
-  case ID_SLOT:
-    if (g_session.m_makeableDoram || sender != this->m_raceViews[CREATION_RACE_DORAM]) {
-      for (int index = 0; index < 2; ++index) {
-        if (sender == this->m_raceViews[index]) {
-          this->m_race = index;
-          this->m_raceViews[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-        } else {
-          this->m_raceViews[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-        }
-        this->m_raceViews[index]->Invalidate();
-      }
-
-      if (sender == this->m_raceViews[this->m_race]) {
-        this->m_character.head = 1;
-        for (int index = 0; index < 24; ++index) {
-          if (index == 0) {
-            this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-          } else {
-            this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-          }
-          this->m_hairStyleButtons[index]->m_race = this->m_race;
-          this->m_hairStyleButtons[index]->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-        }
-
-        switch (this->m_race) {
-        case CREATION_RACE_HUMAN:
-          this->m_character.job = 0;
-          break;
-        case CREATION_RACE_DORAM:
-          this->m_character.job = JT_DO_SUMMONER;
-          break;
-        }
-        this->UpdatePreviewResources();
-      }
-    }
-    return 0;
-
-  case ID_RADIOBTN:
-    if (argument2 == 0x1EF) {
-      for (int index = 0; index < 9; ++index) {
-        if (sender == this->m_hairColorButtons[index]) {
-          this->m_hairColorButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-          this->m_character.headPalette = static_cast<short>(index);
-          if (0 > this->m_character.headPalette) {
-            this->m_character.headPalette = 8;
-          }
-          this->UpdatePreviewResources();
-        } else {
-          this->m_hairColorButtons[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-        }
-      }
-    }
-    return 0;
-
-  case ID_RIGHT:
-    if (argument2 == 0) {
-      --this->m_view.action;
-      if (this->m_view.action < this->m_view.actionBase) {
-        this->m_view.action = this->m_view.actionBase + 7;
-      }
-      this->Invalidate();
-    }
-    break;
-
-  case MAKECHAR_BUTTON_GENDER:
-    for (int index = 0; index < 2; ++index) {
-      if (sender == this->m_genderButtons[index]) {
-        if (index == this->m_character.sex) {
-          return 0;
-        }
-        this->m_character.sex = static_cast<unsigned char>(index);
-        if (index == 1) {
-          this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", 0, 0);
-        } else if (index == 0) {
-          this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", 0, 0);
-        }
-      } else if (index == 1) {
-        this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", 0, 0);
-      } else if (this->m_character.sex == 0) {
-        this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", 0, 0);
-      }
-      this->m_genderButtons[index]->Invalidate();
-    }
-
-    for (int index = 0; index < 24; ++index) {
-      this->m_hairStyleButtons[index]->m_sex = this->m_character.sex;
-      this->m_hairStyleButtons[index]->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-    }
-    this->UpdatePreviewResources();
-    return 0;
-
-  case MAKECHAR_BUTTON_HAIR_STYLE:
-    for (int index = 0; index < 24; ++index) {
-      if (sender == this->m_hairStyleButtons[index]) {
-        if (g_session.IsDoramJob(this->m_character.job) == true) {
-          if (index >= 6) {
-            return 0;
-          }
-        } else if (index >= 23) {
-          return 0;
-        }
-        this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-        this->m_character.head = static_cast<short>(index + 1);
-        if (this->m_character.head < 0) {
-          this->m_character.head = 0;
-        }
-        this->UpdatePreviewResources();
-      } else {
-        this->m_hairStyleButtons[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-      }
-    }
-    return 0;
-
-  case ID_LEFT:
-    if (argument2 == 0) {
-      ++this->m_view.action;
-      if (this->m_view.action >= this->m_view.actionBase + 8) {
-        this->m_view.action = this->m_view.actionBase;
-      }
-      this->Invalidate();
-    }
-    return 0;
   }
 
   return 0;
