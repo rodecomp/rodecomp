@@ -80,17 +80,17 @@ void DrawDashedScreenLine(
   const float sideY = ClientSin(angle) * width;
   const float sideX = ClientCos(angle) * width;
   const float dash = static_cast<float>(dashLength);
-  const float dashY = dash * direction.y;
   float currentX = start.x;
-  const float dashX = dash * direction.x;
   float currentY = start.y;
-  float nextY = dashY + currentY;
-  float nextX = dashX + currentX;
+  float nextY = dash * direction.y + currentY;
+  float nextX = dash * direction.x + currentX;
   float distance = PointDistance(start, ScreenPoint(nextX, nextY));
   if (!(length > distance)) {
     return;
   }
 
+  const float dashX = dash * direction.x;
+  const float dashY = dash * direction.y;
   const float halfDashX = dashX * g_depthAverageHalf;
   const float halfDashY = dashY * g_depthAverageHalf;
   do {
