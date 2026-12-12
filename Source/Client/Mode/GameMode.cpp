@@ -10768,8 +10768,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
     break;
   }
   case TT_VIEW_CAMERAINFO_ON_OFF: {
-    TalkCameraPacket packet;
-    packet.view = TalkCameraView{};
+    TalkCameraPacket packet{};
     packet.id = ID_CZ_VIEW_CAMERAINFO;
     packet.action = 1;
     GetRagConnection().Send(sizeof(packet), &packet);
@@ -10869,13 +10868,11 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
       std::string name(FormatString("ProbabilityLog(%02d-%02d-%02d).txt", time.wYear, time.wMonth, time.wDay));
       FILE* file = std::fopen(name.c_str(), "a");
       if (file) {
-        for (const auto& entry : this->itemPickupCounts) {
-          int itemId = entry.first;
-          int count = entry.second;
+        for (std::pair<int, int> entry : this->itemPickupCounts) {
           ITEM_INFO item;
-          item.SetItemId(itemId);
+          item.SetItemId(entry.first);
           item.identified = 1;
-          std::string line = std::format("ID : {}, {}, {}개 \n", itemId, item.DisplayName(0).c_str(), count);
+          std::string line = std::format("ID : {}, {}, {}개 \n", entry.first, item.DisplayName(0).c_str(), entry.second);
           std::fprintf(file, line.c_str());
         }
         std::fprintf(file, "끝 : %02d-%02d-%02d %02d:%02d:%02d \n\n", time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond);
