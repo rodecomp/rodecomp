@@ -178,10 +178,10 @@ int UIPetEvolutionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     break;
 
   case UM_SET_PET_EVOLUTION_MATERIALS: {
-    this->m_materials.clear();
     this->m_petEggId = argument1;
     this->m_evolvedEggId = argument2;
-    std::pair<bool, std::vector<std::pair<int, int>>> result = g_petEvolutionMgr->GetMaterials(argument1, argument2);
+    this->m_materials.clear();
+    std::pair<bool, std::vector<std::pair<int, int>>> result = g_petEvolutionMgr->GetMaterials(this->m_petEggId, this->m_evolvedEggId);
     if (result.first) {
       this->m_materials = result.second;
     }
