@@ -1698,13 +1698,14 @@ void UIShowInfoWnd::DrawPayments() {
       positions[i][1] = this->m_paymentLayout.textYOffset + this->geometry.height / 8 * i;
     }
   } else {
-    for (int i = 0; i < 4; ++i) {
-      positions[i * 2][0] = this->m_paymentLayout.textX - 4;
-      positions[i * 2][1] = i != 0 ? this->geometry.height / 8 * i + this->m_paymentLayout.textYOffset
-                                   : this->m_paymentLayout.textYOffset;
-      positions[i * 2 + 1][0] = this->m_paymentLayout.textX + 101;
-      positions[i * 2 + 1][1] = i != 0 ? this->geometry.height / 8 * i + this->m_paymentLayout.textYOffset
-                                       : this->m_paymentLayout.textYOffset;
+    int (*position)[2] = positions;
+    for (int i = 0; i < 4; ++i, position += 2) {
+      position[0][0] = this->m_paymentLayout.textX - 4;
+      position[0][1] = i != 0 ? this->geometry.height / 8 * i + this->m_paymentLayout.textYOffset
+                              : this->m_paymentLayout.textYOffset;
+      position[1][0] = this->m_paymentLayout.textX + 101;
+      position[1][1] = i != 0 ? this->geometry.height / 8 * i + this->m_paymentLayout.textYOffset
+                              : this->m_paymentLayout.textYOffset;
     }
   }
 
