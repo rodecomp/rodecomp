@@ -1181,19 +1181,31 @@ void CLoginMode::OpenAccountRegistration() {
   case ServiceKorea:
     if (g_session.m_channelCopId == CHANNEL_COP_HANGAME) {
       const char* url = LookupMessage(MSI_SETTLE_WEB_URL_HANGAME);
-      constexpr std::array<char, 5> source = OBFUSCATE_SOURCE("open", 0xCFF3899D95AF355FULL);
-      ShellExecuteA(hWnd, OBFUSCATE_DECRYPT(0xCFF3899D95AF355FULL, source), url, nullptr, nullptr, SW_SHOWNORMAL);
+      ShellExecuteA(hWnd, []() {
+        constexpr auto crypted = OBFUSCATE_SOURCE("open", 0xCFF3899D95AF355FULL);
+        constexpr std::array<char, sizeof(crypted.data)> source = crypted;
+        thread_local EncryptedName<sizeof(source), 0xCFF3899D95AF355FULL> name(source);
+        return name.Text();
+      }(), url, nullptr, nullptr, SW_SHOWNORMAL);
     } else {
       const char* url = LookupMessage(MSI_SETTLE_WEB_URL);
-      constexpr std::array<char, 5> source = OBFUSCATE_SOURCE("open", 0xE52DF30DCBAF7125ULL);
-      ShellExecuteA(hWnd, OBFUSCATE_DECRYPT(0xE52DF30DCBAF7125ULL, source), url, nullptr, nullptr, SW_SHOWNORMAL);
+      ShellExecuteA(hWnd, []() {
+        constexpr auto crypted = OBFUSCATE_SOURCE("open", 0xE52DF30DCBAF7125ULL);
+        constexpr std::array<char, sizeof(crypted.data)> source = crypted;
+        thread_local EncryptedName<sizeof(source), 0xE52DF30DCBAF7125ULL> name(source);
+        return name.Text();
+      }(), url, nullptr, nullptr, SW_SHOWNORMAL);
     }
     break;
   case ServiceAmerica: {
     constexpr std::array<char, 61> urlSource = OBFUSCATE_SOURCE("https://iro.ragnarokonline.com/member/memberjoin1.asp?mNum=1", 0x13E33FA1A591AB67ULL);
     const char* file = OBFUSCATE_DECRYPT(0x13E33FA1A591AB67ULL, urlSource);
-    constexpr std::array<char, 5> source = OBFUSCATE_SOURCE("open", 0x17A9E5BF39AD4737ULL);
-    ShellExecuteA(hWnd, OBFUSCATE_DECRYPT(0x17A9E5BF39AD4737ULL, source), file, nullptr, nullptr, SW_SHOWNORMAL);
+    ShellExecuteA(hWnd, []() {
+      constexpr auto crypted = OBFUSCATE_SOURCE("open", 0x17A9E5BF39AD4737ULL);
+      constexpr std::array<char, sizeof(crypted.data)> source = crypted;
+      thread_local EncryptedName<sizeof(source), 0x17A9E5BF39AD4737ULL> name(source);
+      return name.Text();
+    }(), file, nullptr, nullptr, SW_SHOWNORMAL);
     break;
   }
   case ServiceJapan:
