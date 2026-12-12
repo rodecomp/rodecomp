@@ -1430,20 +1430,18 @@ int UITreeView::LayoutNodes(std::list<UITreeNode*>& nodes, int x, int y) {
         const int height = label->geometry.height;
         if (maxWidth != label->geometry.width && std::strcmp(label->label.c_str(), "") != 0) {
           label->displayText = label->label;
-          int width;
           if (label->geometry.width > maxWidth) {
             const char* fitted = label->ClipTextToWidth(label->label.c_str(), maxWidth - 2, label->m_fontFamily, label->m_fontHeight, label->m_outlined);
             label->displayText = fitted;
-            width = label->m_border ? maxWidth + 2 : maxWidth;
+            int width = label->m_border ? maxWidth + 2 : maxWidth;
+            label->UIWindow::Resize(width, height);
           } else {
-            width = label->TextWidth(label->label.c_str(), 0, label->m_fontFamily, label->m_fontHeight,
-                      label->m_outlined, 0
-                    ) +
-                    2;
-            int& bordered = width;
-            bordered = !label->m_border ? width : width + 2;
+            int width = label->TextWidth(label->label.c_str(), 0, label->m_fontFamily, label->m_fontHeight, label->m_outlined, 0) + 2;
+            if (label->m_border) {
+              width += 2;
+            }
+            label->UIWindow::Resize(width, height);
           }
-          label->UIWindow::Resize(width, height);
         }
 
         if (this->editNode == *it) {
