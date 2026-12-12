@@ -178,10 +178,11 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
       if (StartsWithWord(current, *it)) {
         std::strcpy(matchedWord, *it);
         LowercaseMatchedWord(matchedWord);
+        const char* character = matchedWord;
+        const char* end = character + std::strlen(character);
         advance = 0;
-        const char* end = matchedWord + std::strlen(matchedWord);
-
-        for (const char* character = matchedWord; character < end; character = CharNextExA(static_cast<WORD>(g_textCodePage), character, 0)) {
+        while (character < end) {
+          character = CharNextExA(static_cast<WORD>(g_textCodePage), character, 0);
           ++advance;
         }
 
