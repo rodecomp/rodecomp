@@ -191,8 +191,8 @@ CWorldViewMap* CWorldViewWorld::FindMapAt(unsigned int& mapIndex, int x, int y) 
 // OFFSET: 0x00613AB0
 // FUNCTION: fn_04352
 CWorldViewField* CWorldViewWorld::FieldAt(unsigned int& mapIndex, int x, int y) {
-  const unsigned int count = this->maps.size();
-  for (unsigned int index = 0; index < count; ++index) {
+  CWorldViewField* result = nullptr;
+  for (unsigned int index = 0; index < this->maps.size(); ++index) {
     bool hit;
     if (this->maps[index]->id < 100 && !this->maps[index]->fields.empty()) {
       const CWorldViewField* first = this->maps[index]->fields.front();
@@ -200,24 +200,16 @@ CWorldViewField* CWorldViewWorld::FieldAt(unsigned int& mapIndex, int x, int y) 
     } else {
       hit = AreaContains(this->maps[index]->left, this->maps[index]->top, this->maps[index]->right, this->maps[index]->bottom, x, y);
     }
-
     if (hit) {
       mapIndex = index;
       CWorldViewMap* found = this->maps[index];
-      if (!found) {
-        return nullptr;
+      if (found) {
+        result = found->FieldAt(x, y);
       }
-      for (std::vector<CWorldViewField*>::iterator it = found->fields.begin(); it != found->fields.end(); ++it) {
-        CWorldViewField* field = *it;
-        if (AreaContains(field->left, field->top, field->right, field->bottom, x, y)) {
-          return field;
-        }
-      }
-      return nullptr;
+      break;
     }
   }
-
-  return nullptr;
+  return result;
 }
 
 // OFFSET: 0x00613B80
