@@ -50,7 +50,7 @@ void FuncDrawWNDChar::Draw(bool option) {
   this->LoadResources(layers);
   for (std::list<int>::iterator it = layers.begin(); it != layers.end(); ++it) {
     int layer = *it;
-    const auto& resource = this->Resource(layer);
+    const auto resource = this->Resource(layer);
     CSprRes* sprite = resource.first;
     CActRes* act = resource.second;
     if (!sprite || !act) {
@@ -90,8 +90,8 @@ void FuncDrawWNDChar::Draw(bool option) {
         continue;
       }
 
-      offset.y += body.y;
       offset.x += body.x;
+      offset.y += body.y;
     } else {
       switch (layer) {
         case WNDCHAR_LAYER_HEAD_MID:
