@@ -87,7 +87,7 @@ bool CRotateLineEffect::IsAlive() {
 
 // OFFSET: 0x00B74C20
 // FUNCTION: fn_46216
-void CRotateLineEffect::UpdateVertices(CParticle* particle) {
+__forceinline void CRotateLineEffect::UpdateVertices(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     const int& particleSpread = particle->angleParameter;
@@ -184,11 +184,49 @@ __forceinline void UpdateVerticesInlined(CRotateLineEffect* self, CParticle* par
     self->previous[1].z = points[1].z;
   }
 }
+
+// INLINED
+__forceinline void UpdateParticleInlined(CRotateLineEffect* self, CParticle* particle) {
+  if (particle) {
+    if (particle->columnIndex == 0) {
+      self->angle = static_cast<int>(particle->angle);
+      self->spread = particle->angleParameter;
+      self->alpha = particle->alpha;
+      self->scale = particle->scale;
+      self->started = true;
+    } else if (!self->started) {
+      return;
+    }
+
+    self->angle += 5;
+    particle->angle = static_cast<float>(self->angle % 360);
+    self->spread += 3;
+    if (self->spread > 180) {
+      self->spread = 180;
+    }
+    particle->angleParameter = self->spread;
+
+    if (particle->elapsedFrames <= 12) {
+      particle->alpha = ++self->alpha;
+    } else {
+      self->scale += 0.1f;
+      particle->scale = self->scale;
+      if (particle->elapsedFrames > 50) {
+        if (--self->alpha < 0) {
+          self->alpha = 0;
+        }
+        particle->alpha = self->alpha;
+      }
+    }
+
+    UpdateVerticesInlined(self, particle);
+  }
+}
 }
 
 // OFFSET: 0x00B74870
 // FUNCTION: fn_46214
-__forceinline void CRotateLineEffect::UpdateParticle(CParticle* particle) {
+void CRotateLineEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     if (particle->columnIndex == 0) {
       this->angle = static_cast<int>(particle->angle);
@@ -221,7 +259,7 @@ __forceinline void CRotateLineEffect::UpdateParticle(CParticle* particle) {
       }
     }
 
-    UpdateVerticesInlined(this, particle);
+    this->UpdateVertices(particle);
   }
 }
 
@@ -234,7 +272,7 @@ void CRotateLineEffect::OnProcess() {
     particlePosition.x = this->position[0];
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
-    this->UpdateParticle(particle);
+    UpdateParticleInlined(this, particle);
     ++particle->elapsedFrames;
   }
 }
