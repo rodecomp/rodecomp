@@ -8894,10 +8894,10 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
       mat4.MakeXRotation(radian[3]);
       mat4.AppendYRotation(radian[2]);
       MatrixMultRef(vec4, vector3d{0.0f, 0.0f, this->state.radius}, mat4);
-      vec4 += this->placement.position;
       vec1 += this->placement.position;
       vec2 += this->placement.position;
       vec3 += this->placement.position;
+      vec4 += this->placement.position;
 
       this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, vec1);
       this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
