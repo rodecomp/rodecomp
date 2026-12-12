@@ -6,6 +6,17 @@
 #include <windows.h>
 #include <timeapi.h>
 
+namespace {
+  // INLINED
+  void ToLower(char* text) {
+    unsigned char* temp = reinterpret_cast<unsigned char*>(text);
+    while (*temp) {
+      *temp = g_lowercaseTable[*temp];
+      ++temp;
+    }
+  }
+}
+
 // OFFSET: 0x00AEF940
 // FUNCTION: fn_18182
 bool ResourceMgr::Exists(std::string name) {
@@ -14,15 +25,9 @@ bool ResourceMgr::Exists(std::string name) {
       return false;
     }
 
-    char normalized[260] = {};
+    char normalized[260] = "";
     strncpy_s(normalized, sizeof(normalized), text, _TRUNCATE);
-
-    char* current = normalized;
-    char character = *current;
-    while (character) {
-      *current++ = g_lowercaseTable[static_cast<unsigned char>(character)];
-      character = *current;
-    }
+    ToLower(normalized);
 
     const char* dot = ReverseFindChar(normalized, '.');
     const int type = this->FindType(dot ? dot + 1 : nullptr);
