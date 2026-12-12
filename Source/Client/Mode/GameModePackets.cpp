@@ -6851,40 +6851,36 @@ void CGameMode::ApplyStatusChange(
         } else {
           actor = this->scene->GetGameActorByAID(aid);
         }
-        if (!actor) {
-          break;
-        }
-
-        if (value1 == MADOGEAR_TYPE_ARMOR) {
-          actor->SetMadogearType(MADOGEAR_TYPE_ARMOR);
-          if (aid == g_session.m_aid) {
-            g_session.madogearType = MADOGEAR_TYPE_ARMOR;
+        if (actor) {
+          if (value1 == MADOGEAR_TYPE_ARMOR) {
+            actor->SetMadogearType(MADOGEAR_TYPE_ARMOR);
+            if (aid == g_session.m_aid) {
+              g_session.madogearType = MADOGEAR_TYPE_ARMOR;
+            }
+          } else {
+            actor->SetMadogearType(MADOGEAR_TYPE_GEAR);
+            if (aid == g_session.m_aid) {
+              g_session.madogearType = MADOGEAR_TYPE_GEAR;
+            }
           }
-        } else {
-          actor->SetMadogearType(MADOGEAR_TYPE_GEAR);
-          if (aid == g_session.m_aid) {
-            g_session.madogearType = MADOGEAR_TYPE_GEAR;
-          }
+          actor->SendMsg(nullptr, AM_MAKE_CHICKEN, 0, 0, 0, 0, 0, 0);
         }
-        actor->SendMsg(nullptr, AM_MAKE_CHICKEN, 0, 0, 0, 0, 0, 0);
         break;
       }
       case EFST_SPELLFIST:
       {
         CRenderObject* actor = this->scene->GetGameActorByAidIncludeMe(aid);
-        if (!actor) {
-          break;
-        }
-
-        const int element = value3 & 0xFF;
-        if (element == MG_FIREBOLT) {
-          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        } else if (element == MG_LIGHTNINGBOLT) {
-          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        } else if (element == MG_COLDBOLT) {
-          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (actor) {
+          const int element = value3 & 0xFF;
+          if (element == MG_FIREBOLT) {
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          } else if (element == MG_LIGHTNINGBOLT) {
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          } else if (element == MG_COLDBOLT) {
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          }
         }
         break;
       }
