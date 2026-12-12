@@ -1279,20 +1279,20 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     }
     case ITEM_DROP_COUNT_PARA_SHOP: {
       const int owned = g_session.GetPurchaseItemNumByItemId(mode->drag.name.c_str());
-      if (owned == 0) {
+      if (owned != 0) {
+        if (quantity <= 0) {
+          mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+        }
+        if (quantity > owned) {
+          quantity = owned;
+        }
+        mode->drag.quantity = quantity;
+        UIParaItemShopWnd* shop = dynamic_cast<UIParaItemShopWnd*>(g_windowMgr.LookupWindow(WID_PARAITEMSHOPWND));
+        if (shop) {
+          shop->SendMsg(nullptr, UM_DROP, 0, 0, 0, 0);
+        }
+      } else {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        break;
-      }
-      if (quantity <= 0) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-      }
-      if (quantity > owned) {
-        quantity = owned;
-      }
-      mode->drag.quantity = quantity;
-      UIParaItemShopWnd* shop = dynamic_cast<UIParaItemShopWnd*>(g_windowMgr.LookupWindow(WID_PARAITEMSHOPWND));
-      if (shop) {
-        shop->SendMsg(nullptr, UM_DROP, 0, 0, 0, 0);
       }
       break;
     }
@@ -1439,71 +1439,71 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     case ITEM_DROP_COUNT_NPC_SELL:
     case ITEM_DROP_COUNT_NPC_SELL2: {
       const int owned = g_session.GetShopItemNum(mode->drag.id);
-      if (owned == 0) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        break;
-      }
-      if (quantity <= 0) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-      }
-      if (quantity > owned) {
-        quantity = owned;
-      }
-      mode->drag.quantity = quantity;
-      if (this->geometry.state == ITEM_DROP_COUNT_NPC_SELL) {
-        window = g_windowMgr.itemSellWnd;
-      } else if (this->geometry.state == ITEM_DROP_COUNT_NPC_SELL2) {
-        window = g_windowMgr.itemSellWnd2;
+      if (owned != 0) {
+        if (quantity <= 0) {
+          mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+        }
+        if (quantity > owned) {
+          quantity = owned;
+        }
+        mode->drag.quantity = quantity;
+        if (this->geometry.state == ITEM_DROP_COUNT_NPC_SELL) {
+          window = g_windowMgr.itemSellWnd;
+        } else if (this->geometry.state == ITEM_DROP_COUNT_NPC_SELL2) {
+          window = g_windowMgr.itemSellWnd2;
+        } else {
+          break;
+        }
+        if (window) {
+          window->SendMsg(nullptr, UM_DROP, 0, 0, 0, 0);
+        }
       } else {
-        break;
-      }
-      if (window) {
-        window->SendMsg(nullptr, UM_DROP, 0, 0, 0, 0);
+        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       }
       break;
     }
     case ITEM_DROP_COUNT_NPC_SHOP: {
       const int owned = g_session.GetPurchaseItemNumByItemId(mode->drag.name.c_str());
-      if (owned == 0) {
+      if (owned != 0) {
+        if (quantity <= 0) {
+          mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+        }
+        if (quantity > owned) {
+          quantity = owned;
+        }
+        mode->drag.quantity = quantity;
+        window = g_windowMgr.itemShopWnd;
+        if (window) {
+          window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_INVENTORY, 0, 0, 0);
+        }
+      } else {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        break;
-      }
-      if (quantity <= 0) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-      }
-      if (quantity > owned) {
-        quantity = owned;
-      }
-      mode->drag.quantity = quantity;
-      window = g_windowMgr.itemShopWnd;
-      if (window) {
-        window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_INVENTORY, 0, 0, 0);
       }
       break;
     }
     case ITEM_DROP_COUNT_STORAGE_SHOP:
     case ITEM_DROP_COUNT_STORAGE_SHOP2: {
       const int owned = g_session.GetStorageItemNum(mode->drag.id);
-      if (owned == 0) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        break;
-      }
-      if (quantity <= 0) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-      }
-      if (quantity > owned) {
-        quantity = owned;
-      }
-      mode->drag.quantity = quantity;
-      if (this->geometry.state == ITEM_DROP_COUNT_STORAGE_SHOP) {
-        window = g_windowMgr.itemShopWnd;
-      } else if (this->geometry.state == ITEM_DROP_COUNT_STORAGE_SHOP2) {
-        window = g_windowMgr.itemShopWnd2;
+      if (owned != 0) {
+        if (quantity <= 0) {
+          mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+        }
+        if (quantity > owned) {
+          quantity = owned;
+        }
+        mode->drag.quantity = quantity;
+        if (this->geometry.state == ITEM_DROP_COUNT_STORAGE_SHOP) {
+          window = g_windowMgr.itemShopWnd;
+        } else if (this->geometry.state == ITEM_DROP_COUNT_STORAGE_SHOP2) {
+          window = g_windowMgr.itemShopWnd2;
+        } else {
+          break;
+        }
+        if (window) {
+          window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_STORAGE, 0, 0, 0);
+        }
       } else {
-        break;
-      }
-      if (window) {
-        window->SendMsg(nullptr, UM_DROP, ITEM_SHOP_DROP_STORAGE, 0, 0, 0);
+        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       }
       break;
     }
