@@ -1709,79 +1709,80 @@ void UIShowInfoWnd::DrawPayments() {
     }
   }
 
-  this->m_buyable = true;
+  UIShowInfoWnd* const owner = this;
+  owner->m_buyable = true;
   int totalZeny = 0;
   int row = 0;
-  for (std::list<int>::iterator it = this->m_list.begin(); it != this->m_list.end(); ++it, ++row) {
+  for (std::list<int>::iterator it = owner->m_list.begin(); it != owner->m_list.end(); ++it, ++row) {
     const int x = positions[row][0];
     const int y = positions[row][1];
-    CBitmapRes* off = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_offBitmap)));
+    CBitmapRes* off = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(owner->m_offBitmap)));
     if (off) {
-      this->DrawBitmap(this->m_checks[row]->geometry.x, this->m_checks[row]->geometry.y, off, false);
+      owner->DrawBitmap(owner->m_checks[row]->geometry.x, owner->m_checks[row]->geometry.y, off, false);
     }
 
     std::uint32_t color = 0xBFBFBF;
     int zeny = 0;
     int itemId = 0;
     int costumeItemId = 0;
-    this->GetPayment(*it, &zeny, &itemId, &costumeItemId);
+    owner->GetPayment(*it, &zeny, &itemId, &costumeItemId);
 
     bool payable;
     if (zeny) {
       const int total = zeny + totalZeny;
       const int none = 0;
-      payable = this->CheckPayment(row, total, itemId, none);
+      payable = owner->CheckPayment(row, total, itemId, none);
     } else {
       const int none = 0;
-      payable = this->CheckPayment(row, zeny, itemId, none);
+      payable = owner->CheckPayment(row, zeny, itemId, none);
     }
 
     if (payable == true) {
       color = 0x5A5A84;
-      if (this->m_checks[row]->geometry.state != CHECKBOX_UNCHECKED) {
+      if (owner->m_checks[row]->geometry.state != CHECKBOX_UNCHECKED) {
         totalZeny += zeny;
       }
-      this->m_checks[row]->SetChecked(CHECKBOX_CHECKED);
+      owner->m_checks[row]->SetChecked(CHECKBOX_CHECKED);
     } else {
-      this->m_buyable = false;
-      this->m_checks[row]->SetChecked(CHECKBOX_UNCHECKED);
+      owner->m_buyable = false;
+      owner->m_checks[row]->SetChecked(CHECKBOX_UNCHECKED);
     }
 
     if (zeny) {
-      this->DrawPaymentItem(*it, zeny, itemId, payable, row);
+      owner->DrawPaymentItem(*it, zeny, itemId, payable, row);
       char text[16] = {};
       std::sprintf(text, "%d\tZeny", zeny);
       if (!payable) {
-        const int width = this->TextWidth(text, this->paymentFontSize, 0, 12, 0, 0);
-        this->FillRegion(x - 2, y + 5, width + 2, 1, color);
+        const int width = owner->TextWidth(text, owner->paymentFontSize, 0, 12, 0, 0);
+        owner->FillRegion(x - 2, y + 5, width + 2, 1, color);
       }
-      this->DrawTextAt(x, y, text, 0, 0, this->paymentFontSize, color, 0, 0);
+      owner->DrawTextAt(x, y, text, 0, 0, owner->paymentFontSize, color, 0, 0);
     } else if (itemId) {
-      this->DrawPaymentItem(*it, zeny, itemId, payable, row);
+      owner->DrawPaymentItem(*it, zeny, itemId, payable, row);
       if (!payable) {
-        this->m_checks[row]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_NEED_COUPON));
+        owner->m_checks[row]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_NEED_COUPON));
         if (costumeItemId) {
           const int noZeny = 0;
           const int noItem = 0;
-          const bool costumePayable = this->CheckPayment(row, noZeny, noItem, costumeItemId);
+          const bool costumePayable = owner->CheckPayment(row, noZeny, noItem, costumeItemId);
           if (costumePayable == true) {
-            this->DrawPaymentItem(*it, zeny, itemId, true, row);
-            this->m_checks[row]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_OPEN_COUPON));
+            owner->DrawPaymentItem(*it, zeny, itemId, true, row);
+            owner->m_checks[row]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_OPEN_COUPON));
             ITEM_DESC description = FindItemDescription(costumeItemId);
-            this->DrawTextAt(x, y, description.identifiedName, 0, 0, this->paymentFontSize, color, 0, 0);
+            owner->DrawTextAt(x, y, description.identifiedName, 0, 0, owner->paymentFontSize, color, 0, 0);
           } else {
             ITEM_DESC description = FindItemDescription(itemId);
             if (!costumePayable) {
               const int width =
-                  this->TextWidth(description.identifiedName, this->paymentFontSize, 0, 12, 0, 0);
-              this->FillRegion(x - 2, y + 5, width + 2, 1, color);
+                  owner->TextWidth(description.identifiedName, owner->paymentFontSize, 0, 12, 0, 0);
+              owner->FillRegion(x - 2, y + 5, width + 2, 1, color);
             }
-            this->DrawTextAt(x, y, description.identifiedName, 0, 0, this->paymentFontSize, color, 0, 0);
+            owner->DrawTextAt(x, y, description.identifiedName, 0, 0, owner->paymentFontSize, color, 0, 0);
           }
         }
       } else {
         ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(itemId));
-        this->DrawTextAt(x, y, description.identifiedName, 0, 0, this->paymentFontSize, color, 0, 0);
+        owner->DrawTextAt(x, y, description.identifiedName, 0, 0, owner->paymentFontSize, color, 0, 0);
       }
     } else {
       char text[260];
@@ -1795,31 +1796,31 @@ void UIShowInfoWnd::DrawPayments() {
         StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), "%d\tZeny", zeny);
       }
 
-      if (this->showPaymentItems == 1) {
-        this->DrawBitmap(this->m_paymentLayout.iconX, this->geometry.height / 8 * row + this->m_paymentLayout.iconYOffset, icon, false);
+      if (owner->showPaymentItems == 1) {
+        owner->DrawBitmap(owner->m_paymentLayout.iconX, owner->geometry.height / 8 * row + owner->m_paymentLayout.iconYOffset, icon, false);
       }
-      this->DrawTextAt(x, y, text, 0, 0, this->paymentFontSize, 0x5A5A84, 0, 0);
+      owner->DrawTextAt(x, y, text, 0, 0, owner->paymentFontSize, 0x5A5A84, 0, 0);
     }
   }
 
-  if (this->m_list.size() < 8) {
-    for (int i = static_cast<int>(this->m_list.size()); i < 8; ++i) {
-      this->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
+  if (owner->m_list.size() < 8) {
+    for (int i = static_cast<int>(owner->m_list.size()); i < 8; ++i) {
+      owner->m_checks[i]->SetChecked(CHECKBOX_UNCHECKED);
     }
   }
 
-  if (this->m_list.size() == 0) {
+  if (owner->m_list.size() == 0) {
     for (int i = 0; i < 8; ++i) {
-      positions[i][0] = this->m_paymentLayout.textX;
-      positions[i][1] = this->m_paymentLayout.textYOffset + this->geometry.height / 8 * i;
+      positions[i][0] = owner->m_paymentLayout.textX;
+      positions[i][1] = owner->m_paymentLayout.textYOffset + owner->geometry.height / 8 * i;
     }
-    this->m_buyable = false;
+    owner->m_buyable = false;
 
-    if (this->showPayments == 1) {
+    if (owner->showPayments == 1) {
       std::vector<std::string> lines;
-      this->WrapPixelText(LookupMessage(MSI_STYLING_SHOP_OPENING_COMMENT), lines, this->geometry.width - 20);
+      owner->WrapPixelText(LookupMessage(MSI_STYLING_SHOP_OPENING_COMMENT), lines, owner->geometry.width - 20);
       for (unsigned int i = 0; i < lines.size(); ++i) {
-        this->DrawTextAt(20, positions[i][1], lines[i].c_str(), 0, 0, 11, 0, 0, 0);
+        owner->DrawTextAt(20, positions[i][1], lines[i].c_str(), 0, 0, 11, 0, 0, 0);
       }
     }
   }
@@ -1854,7 +1855,7 @@ void UIShowInfoWnd::DrawPayments() {
   }
 
   if (!favoriteVisible) {
-    if (!this->m_buyable) {
+    if (!owner->m_buyable) {
       shop->m_buyButton->m_argument = 1;
       shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 0, 0);
       shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 1, 0);
