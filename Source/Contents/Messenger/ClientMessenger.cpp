@@ -5058,7 +5058,12 @@ HANDLE g_embedFontFiles;
 void CSession::InitClientData() {
   if (!g_itemInfoMgr->Load()) {
     const char* caption = OBFUSCATE_TEXT("Error", 0xCD8F077123FB7D6FULL);
-    const char* message = OBFUSCATE_TEXT("ItemInfo file Init", 0x23BBD58F8B5FF5C9ULL);
+    const char* message = []() {
+      constexpr auto crypted = OBFUSCATE_SOURCE("ItemInfo file Init", 0x23BBD58F8B5FF5C9ULL);
+      constexpr std::array<char, sizeof(crypted.data)> source = crypted;
+      thread_local EncryptedName<sizeof(source), 0x23BBD58F8B5FF5C9ULL> name(source);
+      return name.Text();
+    }();
     MessageBoxA(nullptr, message, caption, 0);
   }
 
