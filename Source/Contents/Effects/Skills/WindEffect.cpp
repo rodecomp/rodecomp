@@ -18,12 +18,13 @@ namespace {
 }
 
 // INLINED
-static EffectPoint TransformPoint(const matrix& transform, const EffectPoint& point) {
-  EffectPoint result;
-  result.x = point.y * transform.values[3] + point.x * transform.values[0] + point.z * transform.values[6] + transform.values[9];
-  result.y = point.y * transform.values[4] + point.x * transform.values[1] + point.z * transform.values[7] + transform.values[10];
-  result.z = point.y * transform.values[5] + point.x * transform.values[2] + point.z * transform.values[8] + transform.values[11];
-  return result;
+static void TransformPoint(const matrix& transform, EffectPoint& result) {
+  const float x = result.x;
+  const float y = result.y;
+  const float z = result.z;
+  result.x = y * transform.values[3] + x * transform.values[0] + z * transform.values[6] + transform.values[9];
+  result.y = y * transform.values[4] + x * transform.values[1] + z * transform.values[7] + transform.values[10];
+  result.z = y * transform.values[5] + x * transform.values[2] + z * transform.values[8] + transform.values[11];
 }
 
 // OFFSET: 0x00730210
@@ -152,8 +153,11 @@ __forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
   transform.AppendZRotation(this->rotation.z / g_angleDivisor * 3.141592f);
   transform.AppendTranslate(this->position);
 
-  const EffectPoint bottom = TransformPoint(transform, points[0]);
-  const EffectPoint top = TransformPoint(transform, points[1]);
+  for (int i = 0; i < 2; ++i) {
+    TransformPoint(transform, points[i]);
+  }
+  const EffectPoint& bottom = points[0];
+  const EffectPoint& top = points[1];
   particle->vertices[1].x = top.x;
   particle->vertices[3].y = bottom.y;
   particle->vertices[1].y = top.y;
