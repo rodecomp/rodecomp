@@ -5323,8 +5323,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
 
                 for (auto it = definition->functions.cbegin(); it != definition->functions.cend(); ++it) {
                   std::string text = fmt::format("{0}", *it);
-                  for (const auto& condition : conditions) {
-                    text = fmt::format("{0} arg{1}:{2}", text, condition.first, condition.second);
+                  for (auto condition = conditions.cbegin(); condition != conditions.cend(); ++condition) {
+                    text = fmt::format("{0} arg{1}:{2}", text, condition->first, condition->second);
                   }
                   const std::uint64_t nameKey = HashName(text.c_str());
                   valid = this->m_definitionsByName.find(nameKey) == this->m_definitionsByName.end();
