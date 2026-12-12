@@ -307,10 +307,11 @@ static __forceinline void UpdateRibbonVerticesInlined(CMapMagicZoneEffect* effec
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
     const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
     const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
-    const float flat = wave * g_cosTable[particle->phaseParameter];
+    float flat = wave * g_cosTable[particle->phaseParameter];
     const float rise = wave * g_sinTable[particle->phaseParameter];
-    const float offsetX = flat * g_cosTable[angle];
-    const float offsetZ = flat * g_sinTable[angle];
+    float offsetX = flat * g_cosTable[angle];
+    float& offsetZ = flat;
+    offsetZ *= g_sinTable[angle];
 
     EffectPoint points[2];
     const float innerX = particle->scale * g_cosTable[angle];
