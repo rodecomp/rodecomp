@@ -151,7 +151,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       return;
     }
 
-    switch (item.itemType) {
+    const auto itemType = item.itemType;
+    switch (itemType) {
     case TYPE_EVENT:
     case TYPE_ARROW:
     case TYPE_AMMO:
@@ -173,7 +174,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     }
     }
 
-    switch (item.itemType) {
+    switch (itemType) {
     case TYPE_ARMOR:
     case TYPE_WEAPON:
     case TYPE_BOW:
