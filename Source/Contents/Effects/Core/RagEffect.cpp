@@ -7983,20 +7983,20 @@ void CRagEffect::TexturedQuadSpiral(const char* name) {
   this->scene.lastPrim->state.size = TEI_RECT_WHITE_ALPHA_BLEND;
 
   for (long long i = 0; i < 4; ++i) {
-    this->scene.lastPrim->state.slots[i].life = 1;
-    this->scene.lastPrim->state.slots[i].process = 0;
-    this->scene.lastPrim->state.slots[i].fullDisplayAngle = 360;
-    this->scene.lastPrim->state.slots[i].maxHeight = 25.0f;
-    this->scene.lastPrim->state.slots[i].riseAngle = 80;
-    this->scene.lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(i * 90);
-    this->scene.lastPrim->state.slots[i].alphaB = 0;
-    this->scene.lastPrim->state.slots[i].alphaT = 5;
-    this->scene.lastPrim->state.slots[i].distance = static_cast<float>(i) + g_projectionDepthNumerator;
-    this->scene.lastPrim->state.slots[i].vecBNow.y = 0.0f;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].life = 1;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].process = 0;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].fullDisplayAngle = 360;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].maxHeight = 25.0f;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].riseAngle = 80;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].rotStart = static_cast<std::int16_t>(i * 90);
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].alphaB = 0;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].alphaT = 5;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].distance = static_cast<float>(i) + g_projectionDepthNumerator;
+    this->scene.lastPrim->state.slots[static_cast<int>(i)].vecBNow.y = 0.0f;
     this->scene.lastPrim->state.accel = 99.0f;
     for (long long j = 0; j < 21; ++j) {
-      this->scene.lastPrim->state.slots[i].height[j] = 0.0f;
-      this->scene.lastPrim->state.slots[i].flag1[j] = 0;
+      this->scene.lastPrim->state.slots[static_cast<int>(i)].height[j] = 0.0f;
+      this->scene.lastPrim->state.slots[static_cast<int>(i)].flag1[j] = 0;
     }
   }
 }
