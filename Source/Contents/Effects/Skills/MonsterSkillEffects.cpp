@@ -1555,18 +1555,16 @@ void CFromTheAbyssEffect::OnProcess() {
 
 // INLINED
 static __forceinline void FollowAbyssOwner(const CFromTheAbyssEffect* effect, CEZ2STRParticle* emitter) {
-  const vector3d origin = *&effect->positionVector;
+  const vector3d origin = effect->positionVector;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  const vector3d viewPosition = {origin.x * view.values[0] + origin.y * view.values[3] + origin.z * view.values[6] + view.values[9],
-                                 origin.x * view.values[1] + origin.y * view.values[4] + origin.z * view.values[7] + view.values[10],
-                                 origin.x * view.values[2] + origin.y * view.values[5] + origin.z * view.values[8] + view.values[11]};
+  vector3d viewPosition = {origin.x * view.values[0] + origin.y * view.values[3] + origin.z * view.values[6] + view.values[9],
+                           origin.x * view.values[1] + origin.y * view.values[4] + origin.z * view.values[7] + view.values[10],
+                           origin.x * view.values[2] + origin.y * view.values[5] + origin.z * view.values[8] + view.values[11]};
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-  const float viewX = viewPosition.x + emitter->offset.x;
-  const float viewY = viewPosition.y + emitter->offset.y;
-  const float viewZ = viewPosition.z + emitter->offset.z;
-  const vector3d world = {viewX * inverse.values[0] + viewY * inverse.values[3] + viewZ * inverse.values[6] + inverse.values[9],
-                          viewX * inverse.values[1] + viewY * inverse.values[4] + viewZ * inverse.values[7] + inverse.values[10],
-                          viewX * inverse.values[2] + viewY * inverse.values[5] + viewZ * inverse.values[8] + inverse.values[11]};
+  viewPosition += emitter->offset;
+  const vector3d world = {viewPosition.x * inverse.values[0] + viewPosition.y * inverse.values[3] + viewPosition.z * inverse.values[6] + inverse.values[9],
+                          viewPosition.x * inverse.values[1] + viewPosition.y * inverse.values[4] + viewPosition.z * inverse.values[7] + inverse.values[10],
+                          viewPosition.x * inverse.values[2] + viewPosition.y * inverse.values[5] + viewPosition.z * inverse.values[8] + inverse.values[11]};
   emitter->position = world;
 }
 
