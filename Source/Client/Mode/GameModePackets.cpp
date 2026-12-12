@@ -13607,7 +13607,8 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       pc->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->scene->objects.push_back(pc);
       this->scene->actors.push_back(actor);
-      this->spriteMirrorActorIds.push_back(aid);
+      const std::uint32_t mirrorId = aid;
+      this->spriteMirrorActorIds.push_back(mirrorId);
       return;
     }
 
@@ -16847,11 +16848,12 @@ void CGameMode::SpawnStateActor(
   entry.headPalette = headPalette;
   entry.bodyPalette = bodyPalette;
   entry.headDirection = headDir;
+  const int shield = static_cast<int>(weapon >> 32);
   entry.guildId = guildId;
   entry.honor = honor;
   entry.virtue = virtue;
   entry.robe = robe;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.shield = shield;
   entry.guildVersion = guildVersion;
   if (objectType != PC_TYPE) {
     entry.shieldAppearance = entry.guildVersion;
