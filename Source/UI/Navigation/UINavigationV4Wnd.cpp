@@ -776,10 +776,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       this->Invalidate();
       int result = g_navigationManager.SaveCurrentTarget();
       if (result == 0) {
-        {
-          const NavigationTarget target = g_navigationManager.GetSavedTarget();
-          result = g_navigationManager.Navigate(target.cell.first, target.cell.second);
-        }
+        const auto navigate = [](const NavigationTarget& target) { return g_navigationManager.Navigate(target.cell.first, target.cell.second); };
+        result = navigate(g_navigationManager.GetSavedTarget());
         if (result >= 0) {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
           g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
@@ -942,13 +940,17 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         } else {
           const NavigationTarget target = g_navigationManager.GetCurrentTarget();
           CNavi_Object* object = static_cast<CNavi_Object*>(target.object);
-          int y = 1000;
           int x = 1000;
+          int y = 1000;
           if (type == NAVIGATION_TARGET_NPC) {
-            NaviCell cell;
-            x = object->GetCell(&cell)->x;
-            NaviCell other;
-            y = object->GetCell(&other)->y;
+            {
+              NaviCell cell;
+              x = object->GetCell(&cell)->x;
+            }
+            {
+              NaviCell cell;
+              y = object->GetCell(&cell)->y;
+            }
           }
           this->InsertNavigationLink(object->GetInfo()->GetName(), x, y);
         }
@@ -1043,7 +1045,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     break;
 
   case UM_DEFPUSH:
-    if (sender == this->searchEdit && this->searchEdit->Length() > 0) {
+    if (this->searchEdit == sender && this->searchEdit->Length() > 0) {
       this->SendMsg(this->searchEdit, UM_COMMAND, ID_SEARCH, 0, 0, 0);
     }
     break;
