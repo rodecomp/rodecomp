@@ -813,8 +813,7 @@ void CVolcanoEffect::OnProcess() {
 
       int alpha = particle->alpha;
       if (particle->elapsedFrames > 10) {
-        const int faded = alpha - fadeOut;
-        alpha = faded > 0 ? faded : 0;
+        alpha = std::max(0, alpha - fadeOut);
       } else {
         alpha += fadeIn;
       }
