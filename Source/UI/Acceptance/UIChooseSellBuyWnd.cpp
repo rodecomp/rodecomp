@@ -6650,14 +6650,14 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       this->m_placement->Reset();
     }
     this->Move(this->m_placement->x, this->m_placement->y);
-    return 0;
+    break;
 
   case UM_UPDATE_CASHSHOP_BALANCE:
     this->m_pointBalance = argument1;
     this->m_cashBalance = argument2;
     this->m_pointEdit->SetText("0");
     this->SendMsg(this, UM_COMMAND, ID_RESET_CART, 0, 0, 0);
-    return 0;
+    break;
 
   case UM_SET_CASHSHOP_BALANCE: {
     char key[512];
@@ -6690,7 +6690,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     this->m_pointBalance = argument1;
     this->m_cashBalance = argument2;
     this->SendMsg(this, UM_REFRESH_PAGES, 0, 0, 0, 0);
-    return 0;
+    break;
   }
 
   case UM_REFRESH_PAGES:
@@ -6700,11 +6700,11 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     }
     this->m_page = 1;
     this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
-    return 0;
+    break;
 
   case UM_SCROLLVERT:
     if (g_session.GetNumPurchaseItems() < 4) {
-      return 0;
+      break;
     }
     if (argument1 < 0) {
       --this->m_firstOther;
@@ -6719,7 +6719,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     }
     this->m_otherScroll->SetPosition(this->m_firstOther);
     this->m_otherScroll->Invalidate();
-    return 0;
+    break;
 
   case UM_SCROLLVERTPAGEUP:
     --this->m_firstOther;
@@ -6728,7 +6728,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     }
     this->m_otherScroll->SetPosition(this->m_firstOther);
     this->m_otherScroll->Invalidate();
-    return 0;
+    break;
 
   case UM_SCROLLVERTPAGEDOWN:
     ++this->m_firstOther;
@@ -6737,7 +6737,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     }
     this->m_otherScroll->SetPosition(this->m_firstOther);
     this->m_otherScroll->Invalidate();
-    return 0;
+    break;
 
   case UM_REFRESH: {
     this->items.erase(this->items.begin(), this->items.end());
@@ -6749,7 +6749,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       }
     }
     this->Invalidate();
-    return 0;
+    break;
   }
 
   case UM_COMMAND:
@@ -6763,21 +6763,21 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       this->m_otherScroll->Invalidate();
       this->m_otherScroll->Show(WINDOW_HIDDEN);
       this->Invalidate();
-      return 0;
+      break;
 
     case ID_BUY: {
       if (this->m_totalPrice > 0) {
         if (std::atoi(this->m_pointEdit->Text()) > this->m_cashBalance) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
         if (this->m_totalPrice > std::atoi(this->m_pointEdit->Text()) + this->m_pointBalance) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
         if (std::atoi(this->m_pointEdit->Text()) > this->m_totalPrice) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL2)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
         NCashBuyHeader header = {};
         header.packetType = ID_CZ_SE_PC_BUY_CASHITEM_LIST;
@@ -6813,9 +6813,9 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
           std::memcpy(buffer + sizeof(header) + index * sizeof(entry), &entry, sizeof(entry));
         }
         GetRagConnection().Send(static_cast<short>(length), buffer);
-        return 0;
+        break;
       }
-      return 0;
+      break;
     }
 
     case ID_CLOSE: {
@@ -6823,7 +6823,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       packet.packetType = ID_CZ_SE_CASHSHOP_CLOSE;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       g_windowMgr.CloseWindow(WID_NCASHWND);
-      return 0;
+      break;
     }
 
     case ID_FIND: {
@@ -6846,30 +6846,30 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         this->m_searchEdit->SetText("");
         this->SendMsg(this, UM_COMMAND, ID_CASHSHOP_TAB_SEARCH, 0, 0, 0);
       }
-      return 0;
+      break;
     }
 
     case ID_FIRST_PAGE:
       this->m_page = 1;
-      return 0;
+      break;
 
     case ID_PREV_PAGE:
       if (this->m_page > 1) {
         --this->m_page;
-        return 0;
+        break;
       }
       break;
 
     case ID_NEXT_PAGE:
       if (this->m_page < this->m_pageCount) {
         ++this->m_page;
-        return 0;
+        break;
       }
       break;
 
     case ID_LAST_PAGE:
       this->m_page = this->m_pageCount;
-      return 0;
+      break;
 
     case ID_REFRESH:
       if (this->items.begin() != this->items.end()) {
@@ -6880,7 +6880,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
           packet.itemId = std::atoi(it->itemId.c_str());
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         }
-        return 0;
+        break;
       }
       break;
     case ID_CASHSHOP_TAB_NEW:
@@ -6924,11 +6924,11 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         RegCloseKey(handle);
       }
       this->SendMsg(this, UM_REFRESH_PAGES, 0, 0, 0, 0);
-      return 0;
+      break;
     }
 
     }
-    return 0;
+    break;
 
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
@@ -7011,7 +7011,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       }
     }
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-    return 0;
+    break;
   }
 
   default:
