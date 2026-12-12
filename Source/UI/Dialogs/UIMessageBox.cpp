@@ -1494,7 +1494,7 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     if (message == UM_SCROLLVERTPAGEUP) {
       scroll = previous - 1;
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
-      scroll = previous + 1;
+      scroll = this->m_scroll + 1;
     } else {
       scroll = previous + static_cast<int>(a);
     }
