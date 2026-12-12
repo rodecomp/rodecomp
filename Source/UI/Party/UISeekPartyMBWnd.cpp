@@ -118,6 +118,7 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
         const char* format = LookupMessage(MSI_PARTY_BOOKING_ERR5R2);
         StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), format, maximum);
         g_windowMgr.Confirm(text, 0, true, false, 0, "메시지", 280, 120, 0);
+        return 0;
       }
       break;
     }
