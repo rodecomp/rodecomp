@@ -175,10 +175,11 @@ inline void DrawDayLabel(UIWindow* window, int x, int y, int day) {
 // FUNCTION: fn_09640
 void UICheckAttendanceWnd::Paint() {
 
-  const char* backgroundName = this->m_banner->HasEntries() ? "유저인터페이스\\check_attendance\\attendance_bg_ad.bmp"
-                                                                     : "유저인터페이스\\check_attendance\\attendance_bg.bmp";
-  CBitmapRes* background = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(backgroundName)));
-  this->DrawBitmap(0, 0, background, false);
+  if (this->m_banner->HasEntries()) {
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\attendance_bg_ad.bmp"))), false);
+  } else {
+    this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\check_attendance\\attendance_bg.bmp"))), false);
+  }
 
   this->DrawCenteredText(0, 41, FormatOwnedString(LookupMessage(MSI_CHECK_ATTENDANCE_REWARD), g_session.m_serverName.c_str()).c_str(), this->geometry.width, 0, 13, 0x203F66, 1);
 
@@ -193,7 +194,10 @@ void UICheckAttendanceWnd::Paint() {
     0x3950A4, 1
   );
 
-  const int bannerHeight = this->BannerHeight();
+  int bannerHeight = 0;
+  if (this->m_banner->HasEntries()) {
+    bannerHeight = 42;
+  }
   this->DrawCenteredText(345, bannerHeight + 289, LookupMessage(MSI_CHECK_ATTENDANCE_DDAY), 109, 0, 14, 0x595939, 1);
   if (this->m_daysLeft > 0) {
     this->DrawCenteredText(368, bannerHeight + 309, IntToString(this->m_daysLeft, 0).c_str(), 54, 0, 22, 0xFFFFFF, 1);
