@@ -767,6 +767,7 @@ static void ResetCart(UICashShopWnd_Cart* cart) {
 int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   CSession& itemLists = g_session;
   const CSession& lists = g_session;
+  char buffer[0x800];
   switch (message) {
   case UM_SETINFO:
     if (g_session.m_launchPassCommandLine) {
@@ -1028,14 +1029,13 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       }
 
       const int available = this->m_cashPoints + points;
-      char buffer[0x800];
-      char text[0x800];
+      std::array<char, 0x800> text;
       if (points > 0) {
         const char* format = LookupMessage(MSI_BUY_RECONFIRM2_2019);
-        FormatMessageBuffer(text, format, price - points, points);
+        FormatMessageBuffer(text.data(), format, price - points, points);
       } else {
         const char* format = LookupMessage(MSI_BUY_RECONFIRM1_2019);
-        FormatMessageBuffer(text, format, price);
+        FormatMessageBuffer(text.data(), format, price);
       }
 
       if (this->m_totalPrice > available) {
@@ -1043,7 +1043,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         return 0;
       }
 
-      if (g_windowMgr.Confirm(text, 2, true, true, 0, "메시지", 0x118, 0x78, 0) != ID_YES) {
+      if (g_windowMgr.Confirm(text.data(), 2, true, true, 0, "메시지", 0x118, 0x78, 0) != ID_YES) {
         return 0;
       }
 
