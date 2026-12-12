@@ -450,7 +450,8 @@ const float g_spritePoenitentiaDoramLift = 13.7f;
 // OFFSET: 0x00B79780
 // FUNCTION: fn_19200
 void CSpriteEffect::OnProcess() {
-  for (CSpriteParticle* particle : this->particles) {
+  for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
+    CSpriteParticle* particle = *it;
     ++particle->elapsedFrames;
 
     switch (this->id) {
@@ -551,7 +552,7 @@ void CSpriteEffect::OnProcess() {
       }
 
       const float height = actor->GetNameOffset();
-      const float lift = g_session.IsDoramJob(actor->GetEffectiveJob(-1)) ? height + g_spritePoenitentiaDoramLift : height + g_spritePoenitentiaLift;
+      const float lift = height + (g_session.IsDoramJob(actor->GetEffectiveJob(-1)) ? g_spritePoenitentiaDoramLift : g_spritePoenitentiaLift);
       const vector3d offset = {0.0f, -lift, 0.0f};
       SetOffsetPosition(particle->position, this->position, offset);
       break;
@@ -572,23 +573,17 @@ void CSpriteEffect::OnProcess() {
       particle->applyActorLift = 1;
       particle->screenOffsetY = -105.0f;
       particle->screenOffsetX = 0.0f;
-      particle->position.x = this->position[0];
-      particle->position.y = this->position[1];
-      particle->position.z = this->position[2];
+      particle->position = this->positionVector;
       break;
     case EF_C_2025ROSFESTA:
       particle->applyActorExtent = 1;
       particle->applyActorLift = 1;
       particle->screenOffsetY = 0.0f;
       particle->screenOffsetX = 0.0f;
-      particle->position.x = this->position[0];
-      particle->position.y = this->position[1];
-      particle->position.z = this->position[2];
+      particle->position = this->positionVector;
       break;
     default:
-      particle->position.x = this->position[0];
-      particle->position.y = this->position[1];
-      particle->position.z = this->position[2];
+      particle->position = this->positionVector;
       break;
     }
   }
