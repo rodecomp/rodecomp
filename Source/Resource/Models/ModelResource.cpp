@@ -234,10 +234,10 @@ bool C3dModelResV1::Load(const char* name) {
 
     for (int index = 0; index < textureCount; ++index) {
       file.Read(textureName, sizeof(textureName));
-      textureNames.push_back(textureName);
+      textureNames.push_back(std::string(textureName));
 
       if (std::strstr(textureName, ".bik")) {
-        this->movieNames.push_back(textureName);
+        this->movieNames.push_back(std::string(textureName));
       }
     }
   }
@@ -354,7 +354,7 @@ bool C3dModelResV1::Load(const char* name) {
     }
   }
 
-  this->rootNames.push_back(rootName);
+  this->rootNames.push_back(std::string(rootName));
   int volumeCount = 0;
   file.Read(&volumeCount, 4);
 
