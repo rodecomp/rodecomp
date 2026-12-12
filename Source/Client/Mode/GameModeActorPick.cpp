@@ -727,8 +727,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                 break;
               }
             }
-            result = MOUSE_INPUT_HANDLED;
             this->SetCursorAction(CURSOR_ACTION_ATTACK);
+            result = MOUSE_INPUT_HANDLED;
             this->lastMonGid = accountId;
           }
         }
