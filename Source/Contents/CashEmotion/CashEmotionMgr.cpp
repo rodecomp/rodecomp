@@ -564,6 +564,22 @@ std::vector<int> CCashEmotionMgr::SortOwnedPacks(const char* filter) {
   return this->SortPacks(this->m_ownedPacks, filter);
 }
 
+// INLINED
+static __forceinline int AddFileName(
+  std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator, std::string& lowered
+) {
+  int id = generator();
+  if (names.end() == names.find(id)) {
+    auto inserted = ids.emplace(lowered, id);
+    if (inserted.second == true) {
+      names.emplace(id, inserted.first->first.c_str());
+      return id;
+    }
+  }
+
+  return -1;
+}
+
 // OFFSET: 0x0059A220
 // FUNCTION: fn_02957
 int CCashEmotionMgr::RegisterFileName(
@@ -578,15 +594,7 @@ int CCashEmotionMgr::RegisterFileName(
   }
 
   if (add == true) {
-    std::function<int()> generator = nextId;
-    int id = generator();
-    if (names.end() == names.find(id)) {
-      auto inserted = ids.emplace(lowered, id);
-      if (inserted.second == true) {
-        names.emplace(id, inserted.first->first.c_str());
-        return id;
-      }
-    }
+    return AddFileName(ids, names, nextId, lowered);
   }
 
   return -1;
