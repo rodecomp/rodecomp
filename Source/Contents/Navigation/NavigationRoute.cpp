@@ -1890,7 +1890,8 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
 
       switch (header.tag) {
       case NAVIGATION_REPLAY_STATE_TARGET: {
-        buffer.resize(header.size + 1, 0);
+        const auto length = header.size + 1;
+        buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.size);
         offset += header.size;
         NavigationTarget target = this->ReadTarget(buffer.data(), header.size);
@@ -1958,7 +1959,8 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         offset += header.size;
         break;
       case NAVIGATION_REPLAY_ROUTE_ENDPOINTS: {
-        buffer.resize(header.size + 1, 0);
+        const auto length = header.size + 1;
+        buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.size);
         offset += header.size;
         const int* route = reinterpret_cast<const int*>(buffer.data());
@@ -2007,7 +2009,8 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         break;
       }
       case NAVIGATION_REPLAY_NODE: {
-        buffer.resize(header.size + 1, 0);
+        const auto length = header.size + 1;
+        buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.size);
         offset += header.size;
         CNavi_Link* node = this->ReadObject(buffer.data());
