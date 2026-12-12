@@ -395,7 +395,8 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       return 0;
     }
 
-    const NormalItemSlot* slot = this->m_slots[a + 9 * b];
+    const int index = a + 9 * b;
+    const NormalItemSlot* slot = this->m_slots[index];
     if (slot->itemId == ITEMID_NONE) {
       return 0;
     }
