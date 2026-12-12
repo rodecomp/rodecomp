@@ -2663,7 +2663,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       this->m_button->Move(-200, -200);
     }
     this->Invalidate();
-    return 0;
+    break;
   }
   case UM_COMMAND:
     switch (a1) {
@@ -2677,7 +2677,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         button->SetDisabled(1);
         button->Invalidate();
         this->m_buttonTime = timeGetTime();
-        return 0;
+        break;
       }
       break;
     case ID_OPEN_MEMBER_POS_COMBO:
@@ -2711,16 +2711,16 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         int y = (this->m_rowSpacing + 36) * row + this->m_rowSpacing + 101;
         this->ToScreen(x, y);
         menu->Move(x + 1, y + 1);
-        return 0;
+        break;
       }
       break;
     case ID_CLOSE:
       g_windowMgr.CloseWindow(WID_GUILDWND);
-      return 0;
+      break;
     case ID_CHECK:
       g_session.m_guildMemberListSort = !g_session.m_guildMemberListSort;
       this->Invalidate();
-      return 0;
+      break;
     }
     break;
   case UM_SCROLLVERT:
@@ -2798,7 +2798,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       int y = std::max(1, g_mouse.y + 1);
       y = std::min(g_renderer->viewport.height - menu->geometry.height, y);
       menu->Move(x, y);
-      return 0;
+      break;
     }
     break;
   case UM_MENU_SELECTED: {
@@ -2806,7 +2806,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     if ((this->GetMember(this->m_hoverRow, member) && member.name.find(g_guildNamelessTag, 0) != std::string::npos) ||
         !g_playerNameDictionary->Contains(member.characterId)) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CALLING_USERNAME)), 0xFF, 0, 0, 0);
-      return 0;
+      break;
     }
     GuildInfo::Member target;
     switch (this->memberMenuEntries[a1].value) {
@@ -2889,7 +2889,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       this->m_button->Move(-200, -200);
     }
     this->UpdateScroll();
-    return 0;
+    break;
   }
   case UM_SET_DISABLE: {
     this->m_members = g_guildInfo.m_members;
@@ -2920,7 +2920,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       const GuildInfo::Member member = *it;
       g_guildInfo.AddMember(member);
     }
-    return 0;
+    break;
   }
   default:
     return UIGuildWnd::SendMsg(sender, message, a1, a2, a3, a4);
