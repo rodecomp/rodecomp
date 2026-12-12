@@ -9008,31 +9008,32 @@ void CRagEffect::ScatterItemIcons(char kind) {
   }
 
   for (int i = 0; i < 4; ++i) {
-    this->scene.lastPrim->state.slots[i].life = 1;
-    this->scene.lastPrim->state.slots[i].process = 0;
-    this->scene.lastPrim->state.slots[i].height[7] = 3.0f;
-    this->scene.lastPrim->state.slots[i].fullDisplayAngle = static_cast<std::int16_t>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[i].alphaB = 0;
-    this->scene.lastPrim->state.slots[i].flag1[0] = 0;
-    this->scene.lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(static_cast<std::int16_t>(this->state.duration) - 50);
-    this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(160) - 80);
-    this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandom(160) - 80);
+    int slot = i;
+    this->scene.lastPrim->state.slots[slot].life = 1;
+    this->scene.lastPrim->state.slots[slot].process = 0;
+    this->scene.lastPrim->state.slots[slot].height[7] = 3.0f;
+    this->scene.lastPrim->state.slots[slot].fullDisplayAngle = static_cast<std::int16_t>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[slot].alphaB = 0;
+    this->scene.lastPrim->state.slots[slot].flag1[0] = 0;
+    this->scene.lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(static_cast<std::int16_t>(this->state.duration) - 50);
+    this->scene.lastPrim->state.slots[slot].vecBNow.x = static_cast<float>(ClampedRandom(160) - 80);
+    this->scene.lastPrim->state.slots[slot].vecBNow.z = static_cast<float>(ClampedRandom(160) - 80);
     C3dAttr* terrain = g_modeMgr.GetGameMode()->scene->terrain;
     const int drop = ClampedRandom(66);
-    this->scene.lastPrim->state.slots[i].vecBNow.y =
+    this->scene.lastPrim->state.slots[slot].vecBNow.y =
       terrain->Height(
-        this->scene.lastPrim->state.slots[i].vecBNow.x + this->placement.position.x, this->scene.lastPrim->state.slots[i].vecBNow.z + this->placement.position.z
+        this->scene.lastPrim->state.slots[slot].vecBNow.x + this->placement.position.x, this->scene.lastPrim->state.slots[slot].vecBNow.z + this->placement.position.z
       ) -
       g_fireflyModeFive - static_cast<float>(drop);
-    this->scene.lastPrim->state.slots[i].vecBNow.x = this->placement.position.x + this->scene.lastPrim->state.slots[i].vecBNow.x;
-    this->scene.lastPrim->state.slots[i].vecBNow.z = this->placement.position.z + this->scene.lastPrim->state.slots[i].vecBNow.z;
-    this->scene.lastPrim->state.slots[i].height[0] = static_cast<float>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[i].height[1] = static_cast<float>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[i].height[3] = static_cast<float>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandom(11)) * 0.1f + 3.0f;
-    this->scene.lastPrim->state.slots[i].height[8] = static_cast<float>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[i].flag1[2] = FIELD_PANEL_REVERSED_WHITE;
+    this->scene.lastPrim->state.slots[slot].vecBNow.x = this->placement.position.x + this->scene.lastPrim->state.slots[slot].vecBNow.x;
+    this->scene.lastPrim->state.slots[slot].vecBNow.z = this->placement.position.z + this->scene.lastPrim->state.slots[slot].vecBNow.z;
+    this->scene.lastPrim->state.slots[slot].height[0] = static_cast<float>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[slot].height[1] = static_cast<float>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[slot].height[2] = static_cast<float>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[slot].height[3] = static_cast<float>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[slot].distance = static_cast<float>(ClampedRandom(11)) * 0.1f + 3.0f;
+    this->scene.lastPrim->state.slots[slot].height[8] = static_cast<float>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[slot].flag1[2] = FIELD_PANEL_REVERSED_WHITE;
   }
 }
 
