@@ -147,8 +147,14 @@ void CSteal::UpdateParticle(CSpriteParticle* particle) {
   rotation.MakeYRotation(GetRadian(static_cast<int>(particle->animationParameters[0])));
 
   EffectPoint& offset = this->offsets[index];
-  const float moveX = 0.0f * rotation.values[3] + 0.0f * rotation.values[0] + distance * rotation.values[6] + rotation.values[9];
-  const float moveZ = 0.0f * rotation.values[5] + 0.0f * rotation.values[2] + distance * rotation.values[8] + rotation.values[11];
+  float moveX = 0.0f * rotation.values[3];
+  moveX += 0.0f * rotation.values[0];
+  moveX += distance * rotation.values[6];
+  moveX += rotation.values[9];
+  float moveZ = 0.0f * rotation.values[5];
+  moveZ += 0.0f * rotation.values[2];
+  moveZ += distance * rotation.values[8];
+  moveZ += rotation.values[11];
   this->offsets[index].y += lift;
   offset.z += moveZ;
   offset.x += moveX;
@@ -160,8 +166,7 @@ void CSteal::UpdateParticle(CSpriteParticle* particle) {
   const float newScale = scaleStep + scale;
 
   if (lift > 0.0f) {
-    CGameMode* mode = g_modeMgr.GetGameMode();
-    if (position.y > mode->scene->terrain->Height(position.x, position.z)) {
+    if (position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z)) {
       lift /= -1.5f;
     }
   }
