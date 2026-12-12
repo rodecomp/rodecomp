@@ -165,8 +165,8 @@ void CMagnumBreak::OnProcess() {
     ++ring->elapsedFrames;
   }
 
-  for (std::vector<CParticle*>::iterator it = this->waves.begin(); it != this->waves.end();) {
-    CParticle* wave = *it++;
+  for (std::vector<CParticle*>::iterator it = this->waves.begin(); it != this->waves.end(); ++it) {
+    CParticle* wave = *it;
     this->AdvanceWave(wave);
     ++wave->elapsedFrames;
   }
