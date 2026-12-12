@@ -565,13 +565,14 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
     zeny = g_session.otherExchangeMoney;
   }
 
+  const std::int64_t amount = zeny;
   char text[24];
   FormatGroupedInteger(zeny, text, sizeof(text));
   highlight->SetText(text);
   label->SetText(text);
   shadow->SetText(text);
 
-  const std::uint32_t color = PriceColor(zeny).primary;
+  const std::uint32_t color = PriceColor(amount).primary;
   highlight->SetColor(color);
   label->SetColor(color);
 }
