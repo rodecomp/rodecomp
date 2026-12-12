@@ -361,7 +361,7 @@ __declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* partic
   if (segment >= 1 && segment <= 18) {
     const float radius = particle->speedParameter;
     const float horizontal = radius * g_cosTable[strand * 120];
-    const float vertical = radius * g_sinTable[strand * 120];
+    const float vertical = radius * g_sinTable[particle->groupIndex * 120];
     const float offsetZ = horizontal * g_sinTable[this->angle];
     const float offsetX = horizontal * g_cosTable[this->angle];
 
