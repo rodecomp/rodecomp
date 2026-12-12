@@ -518,7 +518,7 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
     }
     this->m_lines.push_back(name.c_str());
     this->textHeight = std::max(
-      this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+      this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
     );
   } else {
     if (info.partyName[0] == '\0') {
@@ -537,7 +537,7 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
       std::sprintf(line, "%s [%s]", info.guildName.c_str(), info.clanName.c_str());
       this->m_lines.push_back(line);
       this->textHeight = std::max(
-        this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+        this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
       );
     }
   }
