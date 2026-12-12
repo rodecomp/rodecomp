@@ -100,14 +100,14 @@ std::string EquipmentResourceMgr::GetAccessoryResourceName(int type, int job, in
   }
 
   if (g_session.IsDoramJob(job) == true) {
-    path = FormatOwnedString("악세사리\\%s_doram\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type]);
+    path.assign(static_cast<const std::string&>(FormatOwnedString("악세사리\\%s_doram\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])));
 
     if (ResourceMgr::Instance().Exists(path.c_str()) == true) {
       return path;
     }
   }
 
-  path = FormatOwnedString("악세사리\\%s\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type]);
+  path.assign(static_cast<const std::string&>(FormatOwnedString("악세사리\\%s\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])));
   return path;
 }
 
