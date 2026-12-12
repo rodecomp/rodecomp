@@ -3747,80 +3747,80 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
 
     switch (this->state.slots[0].flag1[2]) {
       case FIELD_PANEL_WHITE_ALPHA_BLEND:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PALE_BLUE:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 150, 150, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 150, 150, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_REVERSED_BLUE:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_MUTED_YELLOW:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 200, 200, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 200, 200, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PALE_GREEN:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 135, 255, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 135, 255, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_SELECTED_TINT: {
         const char tint = this->state.slots[0].flag1[3];
         if (tint == FIELD_PANEL_TINT_RED) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 135, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 135, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else if (tint == FIELD_PANEL_TINT_ORANGE) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 205, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 205, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else if (tint == FIELD_PANEL_TINT_YELLOW) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else if (tint == FIELD_PANEL_TINT_WHITE_ALPHA_BLEND) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else if (tint == FIELD_PANEL_TINT_BLUE) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 135, 135, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 135, 135, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         } else if (tint == FIELD_PANEL_TINT_WHITE_ADDITIVE) {
-          this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         }
         break;
       }
       case FIELD_PANEL_REVERSED_WHITE_ALPHA_BLEND:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PALE_YELLOW:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 250, 250, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 250, 250, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PALE_MINT:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 220, 250, 220, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 220, 250, 220, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PEACH:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 252, 171, 143, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 252, 171, 143, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_SOFT_RED:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_DARK_RED:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 94, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 94, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PALE_MAGENTA:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 200, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 200, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_BLACK:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 0, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 0, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_PALE_RED:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_HALF_ALPHA_WHITE:
-        this->RenderTeiRect(&rpCnt, static_cast<short>(slot.alphaB / 2), vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, static_cast<short>(slot.alphaB / 2), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_INDIGO:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 63, 72, 204, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 63, 72, 204, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_LOWERED_WHITE:
         vec1.y -= 110.0f;
         vec2.y -= 110.0f;
         vec3.y -= 110.0f;
         vec4.y -= 110.0f;
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       case FIELD_PANEL_REVERSED_WHITE:
       case FIELD_PANEL_ANIMATED_WHITE:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec3), wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       default:
         break;
