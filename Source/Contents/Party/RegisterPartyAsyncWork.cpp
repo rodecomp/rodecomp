@@ -74,13 +74,13 @@ bool CRegisterPartyAsyncWork::Execute() {
   const std::string name = CCURLMgr::GetInstance()->ToUtf8(std::string(g_session.DecodePlayerName()));
   const std::string memo = CCURLMgr::GetInstance()->ToUtf8(this->m_info.memo);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x2F2701A7E56D3D89ULL), account, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x6B3301E1A3079125ULL), character, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0x71B7691737C5A1AFULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0xC39FB559A17D3963ULL), world, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("CharName", 0x2B8725D7E95325F5ULL), name, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("MinLV", 0x899D11BB83695B0DULL), minimum, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("MaxLV", 0xBDADDD87C5A50B6BULL), maximum, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("AID", 0x2F2701A7E56D3D89ULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0x2F2701A7E56D3D89ULL> name(source); return name.Text(); }(), account, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("GID", 0x6B3301E1A3079125ULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0x6B3301E1A3079125ULL> name(source); return name.Text(); }(), character, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("AuthToken", 0x71B7691737C5A1AFULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0x71B7691737C5A1AFULL> name(source); return name.Text(); }(), this->m_token, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("WorldName", 0xC39FB559A17D3963ULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0xC39FB559A17D3963ULL> name(source); return name.Text(); }(), world, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("CharName", 0x2B8725D7E95325F5ULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0x2B8725D7E95325F5ULL> name(source); return name.Text(); }(), name, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("MinLV", 0x899D11BB83695B0DULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0x899D11BB83695B0DULL> name(source); return name.Text(); }(), minimum, 4);
+  handler.AddField([]() { constexpr auto crypted = OBFUSCATE_SOURCE("MaxLV", 0xBDADDD87C5A50B6BULL); constexpr std::array<std::uint8_t, sizeof(crypted.data)> source = crypted; thread_local EncryptedName<sizeof(source), 0xBDADDD87C5A50B6BULL> name(source); return name.Text(); }(), maximum, 4);
   handler.AddField(
     OBFUSCATE_BYTES_TEXT("Tanker", 0x7989830DE73B9DBDULL),
     this->m_info.tanker ? std::string(OBFUSCATE_BYTES_TEXT("1", 0x5FFD7FABB5D1EF57ULL)) : std::string(OBFUSCATE_BYTES_TEXT("0", 0xA7471985F93F9BDFULL)), 4
