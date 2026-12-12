@@ -7,6 +7,7 @@
 #include "Utility/Text/FormatString.h"
 
 #include <algorithm>
+#include <cstring>
 #include <iterator>
 #include <new>
 #include <optional>
@@ -44,9 +45,10 @@ int InsertIntro(lua_State* state) {
 
   const double id = lua_tonumber(state, -4);
   const std::string_view name = lua_tostring(state, -3);
-  const std::string_view title = lua_tostring(state, -2);
+  const char* title = lua_tostring(state, -2);
+  const std::size_t titleLength = std::strlen(title);
   const std::string_view text = lua_tostring(state, -1);
-  g_adventureGuideMgr->SetIntroTitle(title);
+  g_adventureGuideMgr->SetIntroTitle({title, titleLength});
   const AdventureGuideResult result = g_adventureGuideMgr->InsertGuideMenu(0, static_cast<int>(id), name, text);
 
   if (!result.ok) {
