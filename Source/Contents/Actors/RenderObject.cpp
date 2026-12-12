@@ -1368,7 +1368,7 @@ static bool HasEffectOfType(const std::list<CRagEffect*>& effects, int type) {
 
 // OFFSET: 0x00CC2E50
 // FUNCTION: fn_21153
-void CGameActor::SetState(int state, int resetPosition) {
+void CGameActor::SetState(int state, bool resetPosition) {
   g_session.m_homunActionState = ST_STAND;
   g_session.m_mercenaryActionState = ST_STAND;
 
@@ -1377,7 +1377,7 @@ void CGameActor::SetState(int state, int resetPosition) {
   }
 
   CGameMode* mode = g_modeMgr.GetGameMode();
-  if (this->render.state == ST_DAMAGE && static_cast<unsigned char>(resetPosition) == 1) {
+  if (this->render.state == ST_DAMAGE && resetPosition == true) {
     this->placement.position.x = this->damageDestX;
     this->placement.position.z = this->damageDestZ;
     this->placement.position.y = mode->scene->terrain->Height(this->damageDestX, this->damageDestZ);

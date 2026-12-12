@@ -192,7 +192,7 @@ public:
 
   std::uint32_t GetStateFlags() override;
   virtual bool ProcessState();
-  virtual void SetState(int first, int second);
+  virtual void SetState(int first, bool second);
   virtual void RegisterPos();
   virtual void UnRegisterPos();
   virtual void SetSprAct(int first, int second, int third);

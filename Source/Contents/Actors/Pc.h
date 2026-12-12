@@ -41,7 +41,7 @@ public:
   void UpdateFootprints(int kind);
 
   bool ProcessState() override;
-  void SetState(int state, int resetPosition) override;
+  void SetState(int state, bool resetPosition) override;
   void SetSprRobe(int first, int second) override;
   void SetSprActFull(
     int first, int second, int third, std::int64_t weapon, int sixth, int seventh, int eighth, int ninth, int tenth, int eleventh
@@ -232,7 +232,7 @@ public:
   float AdjustFollowDistance(CGameActor* target, float distance);
   void UpdatePendingAction();
   void Initialize();
-  void SetState(int state, int resetPosition) override;
+  void SetState(int state, bool resetPosition) override;
 
   /* 04F8 */ int destCellX;
   /* 04FC */ int destCellZ;
@@ -281,7 +281,7 @@ public:
   void SetAction(unsigned animation, int motion, int repeat) override;
   void ProcessMotion() override;
   bool ProcessState() override;
-  void SetState(int first, int second) override;
+  void SetState(int first, bool second) override;
   void SetSprActFull(int first, int second, int third, std::int64_t weapon, int sixth, int seventh, int eighth, int ninth, int tenth, int eleventh) override;
   void SetSprAct2(int first, int second, int third, std::int64_t weapon, int sixth, int seventh, int eighth, int ninth, int tenth, int eleventh) override;
   void SetSprJob(int value) override;

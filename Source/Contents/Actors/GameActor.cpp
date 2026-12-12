@@ -1138,16 +1138,6 @@ void CGameActor::ResetTransformJobs() {
   this->transformPriority = 0;
 }
 
-// OFFSET: 0x00CADC90
-// FUNCTION: fn_21065
-__declspec(noinline) bool CSession::IsMonsterClass(int job) {
-  if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
-      static_cast<unsigned int>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
-    return true;
-  }
-  return false;
-}
-
 // OFFSET: 0x00CADC80
 // FUNCTION: fn_46345
 int CGameActor::IsBladeStopped() const {

@@ -18,7 +18,7 @@ public:
     CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
   ) override;
   void Render(int argument) override;
-  void SetState(int state, int unused) override;
+  void SetState(int state, bool unused) override;
   void RegisterPos() override;
   void UnRegisterPos() override;
   void SetSprAct(int job, int value, int unused) override;

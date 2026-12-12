@@ -412,13 +412,13 @@ void CGrannyPc::SetSprWeapon(int weaponLow32, int weaponHigh32) {
 
 // OFFSET: 0x00DB3C30
 // FUNCTION: fn_22650
-void CGrannyPc::SetState(int state, int resetPosition) {
+void CGrannyPc::SetState(int state, bool resetPosition) {
   const int current = this->render.state;
   if (current == ST_DEAD || this->isTrickDead != 0) {
     return;
   }
 
-  if (current == ST_DAMAGE && static_cast<char>(resetPosition) == 1) {
+  if (current == ST_DAMAGE && resetPosition == true) {
     this->placement.position.x = this->damageDestX;
     this->placement.position.z = this->damageDestZ;
   }
@@ -4453,7 +4453,7 @@ void CPlayer::Initialize() {
 
 // OFFSET: 0x00DB4290
 // FUNCTION: fn_22651
-void CPc::SetState(int state, int resetPosition) {
+void CPc::SetState(int state, bool resetPosition) {
   int current = this->render.state;
   if (current == ST_DEAD || this->isTrickDead != 0) {
     return;
@@ -4474,7 +4474,7 @@ void CPc::SetState(int state, int resetPosition) {
     current = this->render.state;
   }
 
-  if (current == ST_DAMAGE && static_cast<char>(resetPosition) == 1) {
+  if (current == ST_DAMAGE && resetPosition == true) {
     this->placement.position.x = this->damageDestX;
     this->placement.position.z = this->damageDestZ;
   }
@@ -5706,7 +5706,7 @@ bool CPc::ProcessState() {
 
 // OFFSET: 0x00DBA5D0
 // FUNCTION: fn_22673
-void CPlayer::SetState(int state, int resetPosition) {
+void CPlayer::SetState(int state, bool resetPosition) {
   if (this->render.state == ST_DEAD) {
     return;
   }
