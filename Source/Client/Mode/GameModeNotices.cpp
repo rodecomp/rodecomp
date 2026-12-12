@@ -4077,10 +4077,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         const int cellX = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
         const int cellY = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
         const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
-        for (const auto& offset : offsets) {
+        for (int i = 0; i < 8; ++i) {
           float x;
           float z;
-          mode->CellCenter(offset[0] + cellX, offset[1] + cellY, x, z);
+          mode->CellCenter(offsets[i][0] + cellX, offsets[i][1] + cellY, x, z);
           const float y = mode->scene->terrain->Height(x, z);
           vector3d target = {x, y, z};
           mode->SpawnArrowEffectToPosition(source, &target, 18.0f);
@@ -4130,17 +4130,17 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         }
         for (int index = 0; index < count; ++index) {
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-            if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position.x, position.y, position.z, 0, -1, 0, 0)) {
+            if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position, 0, -1, 0, 0)) {
               effect->SetDelay(index * 500);
             }
-            if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position.x, position.y, position.z, 0, -1, 0, 0)) {
+            if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
               effect->SetDelay(index * 500);
             }
           } else {
-            if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position.x, position.y, position.z, 0, -1, 0, 0)) {
+            if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position, 0, -1, 0, 0)) {
               effect->SetDelay(index * 500);
             }
-            if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position.x, position.y, position.z, 0, -1, 0, 0)) {
+            if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
               effect->SetDelay(index * 500);
             }
           }
@@ -4331,17 +4331,17 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
     }
     for (int index = 0; index < count; ++index) {
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-        if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position.x, position.y, position.z, 0, -1, 0, 0)) {
+        if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position, 0, -1, 0, 0)) {
           effect->SetDelay(index * 500);
         }
-        if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position.x, position.y, position.z, 0, -1, 0, 0)) {
+        if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
           effect->SetDelay(index * 500);
         }
       } else {
-        if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position.x, position.y, position.z, 0, -1, 0, 0)) {
+        if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position, 0, -1, 0, 0)) {
           effect->SetDelay(index * 500);
         }
-        if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position.x, position.y, position.z, 0, -1, 0, 0)) {
+        if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
           effect->SetDelay(index * 500);
         }
       }
