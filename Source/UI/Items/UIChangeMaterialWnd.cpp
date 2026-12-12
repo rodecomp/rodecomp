@@ -262,7 +262,9 @@ void UIChangeMaterialWnd_List::UpdateScrollBar() {
 // FUNCTION: fn_03891
 void UIChangeMaterialWnd_List::ApplyFilter(std::string text) {
   const int rowHeight = this->rowHeight;
-  this->m_pageSize = this->geometry.height / rowHeight;
+  const int height = this->geometry.height;
+  const int pageSize = height / rowHeight;
+  this->m_pageSize = pageSize;
   this->m_selectedIndex = 0;
   this->m_scrollOffset = 0;
   this->m_previousScrollOffset = 0;
@@ -275,10 +277,14 @@ void UIChangeMaterialWnd_List::ApplyFilter(std::string text) {
   int index = 0;
   for (auto entryIt = this->m_entries.begin(); entryIt != this->m_entries.end(); ++entryIt, ++index) {
     const MaterialListEntry& entry = *entryIt;
-    std::string name = ItemDisplayName(entry.results.front().itemId);
+    const auto& results = entry.results;
+    const auto& product = results.front();
+    const int itemId = product.itemId;
+    std::string name = ItemDisplayName(itemId);
     std::transform(name.begin(), name.end(), name.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
 
-    if (name.find(filter) == std::string::npos) {
+    const std::size_t found = name.find(filter);
+    if (found == std::string::npos) {
       continue;
     }
 
