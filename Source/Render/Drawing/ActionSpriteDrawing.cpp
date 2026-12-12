@@ -78,16 +78,14 @@ void CMode::DrawActionSprite(
     if (angle != 0.0f) {
       const float cosine = ClientCosine(static_cast<int>(angle));
       const float sine = ClientSine(static_cast<int>(angle));
-      const float originX = static_cast<float>(x);
-      const float originY = static_cast<float>(y);
-      x0 = originX + (left * cosine - top * sine);
-      y0 = originY + (left * sine + top * cosine);
-      x1 = originX + (right * cosine - top * sine);
-      y1 = originY + (right * sine + top * cosine);
-      x2 = originX + (right * cosine - bottom * sine);
-      y2 = originY + (right * sine + bottom * cosine);
-      x3 = originX + (left * cosine - bottom * sine);
-      y3 = originY + (left * sine + bottom * cosine);
+      x0 = left * cosine - top * sine + x;
+      y0 = left * sine + top * cosine + y;
+      x1 = right * cosine - top * sine + x;
+      y1 = right * sine + top * cosine + y;
+      x2 = right * cosine - bottom * sine + x;
+      y2 = right * sine + bottom * cosine + y;
+      x3 = left * cosine - bottom * sine + x;
+      y3 = left * sine + bottom * cosine + y;
     } else {
       const float first = !(cell.mirrored & 1) ? left : right;
       const float second = !(cell.mirrored & 1) ? right : left;
