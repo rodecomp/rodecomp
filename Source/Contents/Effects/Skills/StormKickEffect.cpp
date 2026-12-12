@@ -380,11 +380,9 @@ __forceinline void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     const float radius = particle->animationParameter;
     const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
     const int tilt = particle->phaseParameter;
-    const float horizontal = radius * g_cosTable[tilt];
+    const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
     const float vertical = radius * g_sinTable[tilt];
-
-    const float offsetX = horizontal * g_cosTable[angle];
-    const float offsetZ = horizontal * g_sinTable[angle];
+    const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
 
     EffectPoint corners[4];
     const float innerX = g_cosTable[angle] * particle->scale;
