@@ -1120,25 +1120,21 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       return -1;
     }
 
-    const ITEM_INFO& item = *reinterpret_cast<const ITEM_INFO*>(argument1);
+    const ITEM_INFO* item = reinterpret_cast<const ITEM_INFO*>(argument1);
     if (argument2 == 0) {
       g_windowMgr.Confirm(LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_DONT_MOVE_CART), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
       return -1;
     }
 
-    auto it = this->m_cartItems.begin();
-    const auto end = this->m_cartItems.end();
-    for (; it != end; ++it) {
-      const int itemId = atoi(it->itemId.c_str());
-      if (itemId == atoi(item.itemId.c_str())) {
-        break;
-      }
-    }
+    auto it = std::find_if(this->m_cartItems.begin(), this->m_cartItems.end(), [item](const ITEM_INFO& entry) {
+      const int itemId = atoi(entry.itemId.c_str());
+      return itemId == atoi(item->itemId.c_str());
+    });
 
     if (this->m_cartItems.end() == it) {
       if (g_session.m_launchPassCommandLine && !this->m_cartItems.empty()) {
         const int result =
-          g_windowMgr.Confirm(FormatOwnedString(CashShopReplaceCartItemText()().Text(), item.displayName.c_str()).c_str(), 2, true, false, 0, "메시지", 0x118, 0x78, 0);
+          g_windowMgr.Confirm(FormatOwnedString(CashShopReplaceCartItemText()().Text(), item->displayName.c_str()).c_str(), 2, true, false, 0, "메시지", 0x118, 0x78, 0);
         if (result != ID_YES) {
           break;
         }
@@ -1150,7 +1146,7 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         return -1;
       }
 
-      ITEM_INFO entry(item);
+      ITEM_INFO entry(*item);
       if (entry.purchaseCount != 0) {
         if (argument2 > entry.purchaseCount) {
           g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), entry.purchaseCount).c_str(), 0, true, false, 0, "메시지", 0x118, 0x78, 0);
