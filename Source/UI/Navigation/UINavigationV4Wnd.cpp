@@ -919,15 +919,17 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
             g_navigationManager.SelectNodeState();
           }
         }
-      } else if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE ||
-                 (g_navigationManager.displayMode == NAVIGATION_DISPLAY_SHARE_MAP && g_navigationManager.viewMode != NAVIGATION_VIEW_ROUTE)) {
-        g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
-        g_navigationManager.SelectNodeState();
-        this->RefreshLayout();
       } else {
-        g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
-        g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
+        if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE ||
+            (g_navigationManager.displayMode == NAVIGATION_DISPLAY_SHARE_MAP && g_navigationManager.viewMode != NAVIGATION_VIEW_ROUTE)) {
+          g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
+          g_navigationManager.SelectNodeState();
+        } else {
+          g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
+          g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
+        }
         this->RefreshLayout();
+        break;
       }
       break;
     case ID_PREVIEW:
