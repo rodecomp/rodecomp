@@ -1101,10 +1101,11 @@ std::vector<unsigned char> CSession::BuildSkillListReplayPacket(short id) {
 // OFFSET: 0x00B86440
 // FUNCTION: fn_19329
 void Replay::CachePacket(std::uint16_t id, std::uint16_t size, const unsigned char* data) {
+  const int index = static_cast<short>(id);
   if (0 < size && 3142 >= id && data != nullptr) {
-    if (this->cachedPackets[static_cast<short>(id)].enabled) {
-      this->cachedPackets[static_cast<short>(id)].bytes.resize(size);
-      this->cachedPackets[static_cast<short>(id)].bytes.assign(data, data + size);
+    if (this->cachedPackets[index].enabled) {
+      this->cachedPackets[index].bytes.resize(size);
+      this->cachedPackets[index].bytes.assign(data, data + size);
     }
   }
 }
