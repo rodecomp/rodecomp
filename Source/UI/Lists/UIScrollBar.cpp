@@ -2079,12 +2079,12 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
   std::string result = "";
   unsigned previous = 0;
   std::vector<UIItemTagButton*> buttons;
-  unsigned position;
+  unsigned position = 0;
   UIItemTagButton* button;
 
   for (;;) {
     std::string encoded = "";
-    position = previous;
+    previous = position;
     if (!this->Next(remaining, encoded, position, source.c_str())) {
       break;
     }
@@ -2101,12 +2101,12 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
         break;
       }
     }
-    result.append(prefix.data(), prefix.size());
+    result += prefix;
 
     if (encoded.substr(0, 6) == "00000T") {
       const int titleId = g_navigationLinkParser->ItemLinkMessageId(encoded);
       if (g_itemTagOwner->maxTipId >= titleId) {
-        std::string label = "";
+        std::string label;
         const std::string title = g_itemTagOwner->Title(titleId, &label, 17);
         if (!title.empty() && (button = this->CreateItemTagButton(title, label, titleId, this, 0x7F00E4)) != nullptr) {
           buttons.push_back(button);
@@ -2115,7 +2115,6 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
           result += ItemTagButtonLabel(button);
         }
         position += static_cast<unsigned>(encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size());
-        previous = position;
         continue;
       }
     }
@@ -2152,10 +2151,9 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
       buttons.push_back(button);
       button->line = static_cast<int>(this->lines.size());
       button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->horizontalOffset;
-      result.append(label.data(), label.size());
+      result += label;
       position += static_cast<unsigned>(encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size());
     }
-    previous = position;
   }
 
   if (result.size() < std::strlen(lineText)) {
