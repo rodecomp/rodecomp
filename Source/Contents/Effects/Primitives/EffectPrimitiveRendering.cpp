@@ -938,7 +938,8 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     this->state.triangles[*rpCnt].vertices[2].x = vertex.x + width;
 
     for (int index = 0; index < 3; ++index) {
-      this->state.triangles[*rpCnt].vertices[index].y += static_cast<float>(-30 * g_renderer->viewport.height / 480) * this->render.distanceScale;
+      RenderTriangle& triangle = this->state.triangles[*rpCnt];
+      triangle.vertices[index].y += static_cast<float>(-30 * g_renderer->viewport.height / 480) * this->render.distanceScale;
     }
 
     for (int index = 0; index < 3; ++index) {
