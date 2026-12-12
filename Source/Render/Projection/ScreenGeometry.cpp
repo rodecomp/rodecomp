@@ -75,21 +75,14 @@ void DrawDashedScreenLine(
 
   ScreenPoint direction = {end.x - start.x, end.y - start.y};
   NormalizePoint(direction);
-  const float directionX = direction.x;
-  const float directionY = direction.y;
-  float angle = static_cast<float>(std::acos(static_cast<double>(directionX)));
-  if (0.0f > directionY) {
-    angle = 6.283184f - angle;
-  }
-
-  angle += 1.570796f;
+  const float angle = PerpendicularAngle(direction);
   const float width = static_cast<float>(thickness);
   const float sideY = ClientSin(angle) * width;
   const float sideX = ClientCos(angle) * width;
   const float dash = static_cast<float>(dashLength);
-  const float dashY = dash * directionY;
+  const float dashY = dash * direction.y;
   float currentX = start.x;
-  const float dashX = dash * directionX;
+  const float dashX = dash * direction.x;
   float currentY = start.y;
   float nextY = dashY + currentY;
   float nextX = dashX + currentX;
