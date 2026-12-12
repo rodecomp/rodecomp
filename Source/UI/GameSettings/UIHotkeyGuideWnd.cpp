@@ -86,6 +86,28 @@ static HotkeyGuideKey MakeKey(int x, int y, unsigned char align, unsigned char w
   return key;
 }
 
+// INLINED
+static __declspec(noinline) HotkeyGuideKey BuildKey(int x, int y, unsigned char align, unsigned char width, unsigned char padding, unsigned char height) {
+  HotkeyGuideKey key;
+  key.valid = true;
+  key.align = align;
+  key.width = width;
+  key.padding = padding;
+  key.height = height;
+  key.x = x;
+  key.y = y;
+  return key;
+}
+
+// INLINED
+static __declspec(noinline) HotkeyGuideKey BuildEmptyKey() {
+  HotkeyGuideKey key;
+  key.valid = false;
+  key.x = 0;
+  key.y = 0;
+  return key;
+}
+
 // OFFSET: 0x00966C70
 // FUNCTION: fn_13164
 void UIHotkeyGuideWnd::OnCreate(int, int) {
@@ -130,69 +152,69 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   this->m_labels[68] = HotkeyGuideLabel("D", MakeKey(177, 171, 6, 36, 0, 36), HotkeyGuideKey());
   std::string text69;
   text69 = "E";
-  this->m_labels[69] = HotkeyGuideLabel(text69, HotkeyGuideKey(157, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[70] = HotkeyGuideLabel("F", HotkeyGuideKey(216, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[71] = HotkeyGuideLabel("G", HotkeyGuideKey(255, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[72] = HotkeyGuideLabel("H", HotkeyGuideKey(294, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[73] = HotkeyGuideLabel("I", HotkeyGuideKey(352, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[74] = HotkeyGuideLabel("J", HotkeyGuideKey(333, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[75] = HotkeyGuideLabel("K", HotkeyGuideKey(372, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[76] = HotkeyGuideLabel("L", HotkeyGuideKey(411, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[77] = HotkeyGuideLabel("M", HotkeyGuideKey(352, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[78] = HotkeyGuideLabel("N", HotkeyGuideKey(313, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[79] = HotkeyGuideLabel("O", HotkeyGuideKey(391, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[80] = HotkeyGuideLabel("P", HotkeyGuideKey(430, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[81] = HotkeyGuideLabel("Q", HotkeyGuideKey(79, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[82] = HotkeyGuideLabel("R", HotkeyGuideKey(196, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[83] = HotkeyGuideLabel("S", HotkeyGuideKey(138, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[84] = HotkeyGuideLabel("T", HotkeyGuideKey(235, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[85] = HotkeyGuideLabel("U", HotkeyGuideKey(313, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[86] = HotkeyGuideLabel("V", HotkeyGuideKey(235, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[87] = HotkeyGuideLabel("W", HotkeyGuideKey(118, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[88] = HotkeyGuideLabel("X", HotkeyGuideKey(157, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[89] = HotkeyGuideLabel("Y", HotkeyGuideKey(274, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[90] = HotkeyGuideLabel("Z", HotkeyGuideKey(118, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[93] = HotkeyGuideLabel("▤", HotkeyGuideKey(508, 249, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[96] = HotkeyGuideLabel("0", HotkeyGuideKey(759, 249, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[97] = HotkeyGuideLabel("1", HotkeyGuideKey(759, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[98] = HotkeyGuideLabel("2", HotkeyGuideKey(798, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[99] = HotkeyGuideLabel("3", HotkeyGuideKey(837, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[100] = HotkeyGuideLabel("4", HotkeyGuideKey(759, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[101] = HotkeyGuideLabel("5", HotkeyGuideKey(798, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[102] = HotkeyGuideLabel("6", HotkeyGuideKey(837, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[103] = HotkeyGuideLabel("7", HotkeyGuideKey(759, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[104] = HotkeyGuideLabel("8", HotkeyGuideKey(798, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[105] = HotkeyGuideLabel("9", HotkeyGuideKey(837, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[106] = HotkeyGuideLabel("*", HotkeyGuideKey(837, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[107] = HotkeyGuideLabel("+", HotkeyGuideKey(876, 132, 6, 36, 0, 75), HotkeyGuideKey());
-  this->m_labels[109] = HotkeyGuideLabel("-", HotkeyGuideKey(876, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[110] = HotkeyGuideLabel("Del", HotkeyGuideKey(837, 249, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[111] = HotkeyGuideLabel("/", HotkeyGuideKey(798, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[112] = HotkeyGuideLabel("F1", HotkeyGuideKey(83, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[113] = HotkeyGuideLabel("F2", HotkeyGuideKey(122, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[114] = HotkeyGuideLabel("F3", HotkeyGuideKey(161, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[115] = HotkeyGuideLabel("F4", HotkeyGuideKey(200, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[116] = HotkeyGuideLabel("F5", HotkeyGuideKey(267, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[117] = HotkeyGuideLabel("F6", HotkeyGuideKey(306, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[118] = HotkeyGuideLabel("F7", HotkeyGuideKey(345, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[119] = HotkeyGuideLabel("F8", HotkeyGuideKey(384, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[120] = HotkeyGuideLabel("F9", HotkeyGuideKey(450, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[121] = HotkeyGuideLabel("F10", HotkeyGuideKey(489, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[122] = HotkeyGuideLabel("F11", HotkeyGuideKey(528, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[123] = HotkeyGuideLabel("F12", HotkeyGuideKey(567, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[144] = HotkeyGuideLabel("Num", HotkeyGuideKey(759, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[145] = HotkeyGuideLabel("Scroll", HotkeyGuideKey(663, 46, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[186] = HotkeyGuideLabel(";", HotkeyGuideKey(450, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[187] = HotkeyGuideLabel("=", HotkeyGuideKey(489, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[188] = HotkeyGuideLabel(",", HotkeyGuideKey(391, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[189] = HotkeyGuideLabel("-", HotkeyGuideKey(450, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[190] = HotkeyGuideLabel(".", HotkeyGuideKey(430, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[191] = HotkeyGuideLabel("/", HotkeyGuideKey(469, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[192] = HotkeyGuideLabel("`", HotkeyGuideKey(21, 93, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[219] = HotkeyGuideLabel("[", HotkeyGuideKey(469, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[220] = HotkeyGuideLabel("\\", HotkeyGuideKey(547, 132, 0, 56, 11, 36), HotkeyGuideKey());
-  this->m_labels[221] = HotkeyGuideLabel("]", HotkeyGuideKey(508, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[222] = HotkeyGuideLabel("'", HotkeyGuideKey(489, 171, 6, 36, 0, 36), HotkeyGuideKey());
+  this->m_labels[69] = HotkeyGuideLabel(text69, BuildKey(157, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[70] = HotkeyGuideLabel("F", BuildKey(216, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[71] = HotkeyGuideLabel("G", BuildKey(255, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[72] = HotkeyGuideLabel("H", BuildKey(294, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[73] = HotkeyGuideLabel("I", BuildKey(352, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[74] = HotkeyGuideLabel("J", BuildKey(333, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[75] = HotkeyGuideLabel("K", BuildKey(372, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[76] = HotkeyGuideLabel("L", BuildKey(411, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[77] = HotkeyGuideLabel("M", BuildKey(352, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[78] = HotkeyGuideLabel("N", BuildKey(313, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[79] = HotkeyGuideLabel("O", BuildKey(391, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[80] = HotkeyGuideLabel("P", BuildKey(430, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[81] = HotkeyGuideLabel("Q", BuildKey(79, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[82] = HotkeyGuideLabel("R", BuildKey(196, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[83] = HotkeyGuideLabel("S", BuildKey(138, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[84] = HotkeyGuideLabel("T", BuildKey(235, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[85] = HotkeyGuideLabel("U", BuildKey(313, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[86] = HotkeyGuideLabel("V", BuildKey(235, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[87] = HotkeyGuideLabel("W", BuildKey(118, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[88] = HotkeyGuideLabel("X", BuildKey(157, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[89] = HotkeyGuideLabel("Y", BuildKey(274, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[90] = HotkeyGuideLabel("Z", BuildKey(118, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[93] = HotkeyGuideLabel("▤", BuildKey(508, 249, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[96] = HotkeyGuideLabel("0", BuildKey(759, 249, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[97] = HotkeyGuideLabel("1", BuildKey(759, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[98] = HotkeyGuideLabel("2", BuildKey(798, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[99] = HotkeyGuideLabel("3", BuildKey(837, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[100] = HotkeyGuideLabel("4", BuildKey(759, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[101] = HotkeyGuideLabel("5", BuildKey(798, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[102] = HotkeyGuideLabel("6", BuildKey(837, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[103] = HotkeyGuideLabel("7", BuildKey(759, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[104] = HotkeyGuideLabel("8", BuildKey(798, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[105] = HotkeyGuideLabel("9", BuildKey(837, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[106] = HotkeyGuideLabel("*", BuildKey(837, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[107] = HotkeyGuideLabel("+", BuildKey(876, 132, 6, 36, 0, 75), BuildEmptyKey());
+  this->m_labels[109] = HotkeyGuideLabel("-", BuildKey(876, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[110] = HotkeyGuideLabel("Del", BuildKey(837, 249, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[111] = HotkeyGuideLabel("/", BuildKey(798, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[112] = HotkeyGuideLabel("F1", BuildKey(83, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[113] = HotkeyGuideLabel("F2", BuildKey(122, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[114] = HotkeyGuideLabel("F3", BuildKey(161, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[115] = HotkeyGuideLabel("F4", BuildKey(200, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[116] = HotkeyGuideLabel("F5", BuildKey(267, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[117] = HotkeyGuideLabel("F6", BuildKey(306, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[118] = HotkeyGuideLabel("F7", BuildKey(345, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[119] = HotkeyGuideLabel("F8", BuildKey(384, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[120] = HotkeyGuideLabel("F9", BuildKey(450, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[121] = HotkeyGuideLabel("F10", BuildKey(489, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[122] = HotkeyGuideLabel("F11", BuildKey(528, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[123] = HotkeyGuideLabel("F12", BuildKey(567, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[144] = HotkeyGuideLabel("Num", BuildKey(759, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[145] = HotkeyGuideLabel("Scroll", BuildKey(663, 46, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[186] = HotkeyGuideLabel(";", BuildKey(450, 171, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[187] = HotkeyGuideLabel("=", BuildKey(489, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[188] = HotkeyGuideLabel(",", BuildKey(391, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[189] = HotkeyGuideLabel("-", BuildKey(450, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[190] = HotkeyGuideLabel(".", BuildKey(430, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[191] = HotkeyGuideLabel("/", BuildKey(469, 210, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[192] = HotkeyGuideLabel("`", BuildKey(21, 93, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[219] = HotkeyGuideLabel("[", BuildKey(469, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[220] = HotkeyGuideLabel("\\", BuildKey(547, 132, 0, 56, 11, 36), BuildEmptyKey());
+  this->m_labels[221] = HotkeyGuideLabel("]", BuildKey(508, 132, 6, 36, 0, 36), BuildEmptyKey());
+  this->m_labels[222] = HotkeyGuideLabel("'", BuildKey(489, 171, 6, 36, 0, 36), BuildEmptyKey());
 
   int hotkeys[18] = {47, 1, 2, 9, 5, 10, 3, 8, 42, -1, 46, 38, 51, 49, 6, 37, 17, 12};
   int messages[18] = {105, 104, 283, 106, 103, 3134, 1317, 2859, 2353, 265, 3135, 2350, 3136, 2646, 3225, 3137, 574, 3138};
