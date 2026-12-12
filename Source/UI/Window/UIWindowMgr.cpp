@@ -1979,26 +1979,22 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
       break;
     }
     if (this->chatWnd != nullptr) {
-      if (b == 0) {
-        b = 0xFFFFFF;
-      }
+      const std::intptr_t color = b == 0 ? 0xFFFFFF : b;
       if (std::strcmp(text, "No Msg") != 0 && std::strcmp(text, "NO MSG") != 0) {
         if (selector == UIM_PUSHINTOCHATHISTORY2) {
-          this->chatWnd->SendMsg(nullptr, UM_ADDCHAT2, a, b, c, d);
+          this->chatWnd->SendMsg(nullptr, UM_ADDCHAT2, a, color, c, d);
         } else {
-          this->chatWnd->SendMsg(nullptr, UM_ADDCHAT, a, b, c, d);
+          this->chatWnd->SendMsg(nullptr, UM_ADDCHAT, a, color, c, d);
         }
       }
     } else {
-      if (b == 0) {
-        b = 0xFFFFFF;
-      }
+      const std::intptr_t color = b == 0 ? 0xFFFFFF : b;
       std::vector<std::string> lines;
       WrapPlainText(text, lines, 94);
       for (unsigned int index = 0; index < lines.size(); ++index) {
         WindowTextEntry entry;
         entry.text = lines[index];
-        entry.color = static_cast<std::uint32_t>(b);
+        entry.color = static_cast<std::uint32_t>(color);
         this->pendingNoticeLines.push_back(entry);
       }
     }
