@@ -1097,24 +1097,24 @@ std::string UIEditCtrl3::PlaceLineLinks(const char* line, std::string& text, con
     ITEM_INFO item;
     if (this->DecodeItemLink(fields, item)) {
       const std::string name = this->BracketFittedText(item.DisplayName(0));
-      if (name.size() + result.size() > std::strlen(line)) {
+      if (name.size() + result.size() <= std::strlen(line)) {
+        UIItemTagButton* button = new (std::nothrow) UIItemTagButton();
+        button->item = item;
+        button->Configure(name.c_str(), 0x82F2E1, 0, 12, 0, 0);
+        button->m_tooltip = item.DisplayName(0).c_str();
+        button->m_hoverColor = 0x82F2E1;
+        button->SetId(ID_ITEM_TAG);
+        button->ResizeToTextClipped(this->TextWidth(name.c_str(), 0, 0, 12, 0, 0) + 1, button->geometry.height);
+        this->AddChild(button);
+        buttons.push_back(button);
+        button->line = *lineIndex;
+        button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->textY;
+        result += name;
+        position += static_cast<int>(link.size() + g_itemLinkClose.size() + g_itemLinkOpen.size());
+      } else {
         start = previous + static_cast<int>(chunk.size());
         break;
       }
-
-      UIItemTagButton* button = new (std::nothrow) UIItemTagButton();
-      button->item = item;
-      button->Configure(name.c_str(), 0x82F2E1, 0, 12, 0, 0);
-      button->m_tooltip = item.DisplayName(0).c_str();
-      button->m_hoverColor = 0x82F2E1;
-      button->SetId(ID_ITEM_TAG);
-      button->ResizeToTextClipped(this->TextWidth(name.c_str(), 0, 0, 12, 0, 0) + 1, button->geometry.height);
-      this->AddChild(button);
-      buttons.push_back(button);
-      button->line = *lineIndex;
-      button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->textY;
-      result += name;
-      position += static_cast<int>(link.size() + g_itemLinkClose.size() + g_itemLinkOpen.size());
     }
   }
 
