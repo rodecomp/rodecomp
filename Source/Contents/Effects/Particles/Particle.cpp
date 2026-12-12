@@ -841,18 +841,11 @@ void CParticle::SetQuad(RenderVertex* vertices, float top, float bottom, float l
 // OFFSET: 0x00B3FC80
 // FUNCTION: fn_18837
 void CParticle::InitParticleQuad(RenderVertex* vertices) {
-  vertices[0].x = -1.0f;
-  vertices[0].y = 1.0f;
-  vertices[0].z = 1.0f;
-  vertices[1].x = 1.0f;
-  vertices[1].y = 1.0f;
-  vertices[1].z = 1.0f;
-  vertices[2].x = -1.0f;
-  vertices[2].y = -1.0f;
-  vertices[2].z = 1.0f;
-  vertices[3].x = 1.0f;
-  vertices[3].y = -1.0f;
-  vertices[3].z = 1.0f;
+  for (int i = 0; i < 4; ++i) {
+    vertices[i].x = (i % 2 == 0) ? -1.0f : 1.0f;
+    vertices[i].y = (i < 2) ? 1.0f : -1.0f;
+    vertices[i].z = 1.0f;
+  }
 }
 
 // OFFSET: 0x00B3FCE0
