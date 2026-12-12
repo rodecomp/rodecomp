@@ -219,7 +219,8 @@ void UIOngoingQuestScrollWnd::OnWheel(int delta) {
 // OFFSET: 0x007F9CB0
 // FUNCTION: fn_09946
 void UIOngoingQuestScrollWnd::RefreshHuntTexts() {
-  const RenewQuestOngoingInfo& quest = g_renewQuestMgr->GetOngoingQuest(this->m_questId);
+  CRenewQuestMgr* manager = g_renewQuestMgr;
+  const RenewQuestOngoingInfo& quest = manager->GetOngoingQuest(this->m_questId);
   TextContext context(*this->geometry.surface);
   context.SetFont(0, 12, 1, 0);
 
@@ -237,8 +238,11 @@ void UIOngoingQuestScrollWnd::RefreshHuntTexts() {
         text = static_cast<const std::string&>(FormatOwnedString("%s Lv.%d~Lv.%d", name, quest.m_huntMinLevel[index], quest.m_huntMaxLevel[index]));
       }
     } else {
+      const int maxLevel = quest.m_huntMaxLevel[index];
+      const int minLevel = quest.m_huntMinLevel[index];
+      manager = g_renewQuestMgr;
       text = static_cast<const std::string&>(
-        g_renewQuestMgr->GetMonsterConditionText(quest.m_huntConditionFlags[index], quest.m_huntMinLevel[index], quest.m_huntMaxLevel[index]));
+        manager->GetMonsterConditionText(quest.m_huntConditionFlags[index], minLevel, maxLevel));
     }
 
     if (quest.m_huntMaxCount[index] > 0) {
