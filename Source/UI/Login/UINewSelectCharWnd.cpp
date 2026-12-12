@@ -1182,9 +1182,10 @@ void UINewSelectCharWnd::UpdateCharacterInfo() {
     }
   }
 
-  if (this->m_slotStatus[current] == 1) {
+  const char status = this->m_slotStatus[current];
+  if (status == 1) {
     UIButton* button = this->m_windowFC;
-    button->SetDisabled(1);
+    button->SetDisabled(status);
     button->Invalidate();
   } else {
     UIButton* button = this->m_windowFC;
@@ -1204,10 +1205,12 @@ void UINewSelectCharWnd::UpdateCharacterInfo() {
         static_cast<UISlotBmpButton*>(self->m_slotButtons2[index])->SetSlot(self->m_slotStatus[slot] ? -1 : slot, slot);
         if (slot >= g_session.m_producibleSlotCount) {
           self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
-        } else if (self->m_slotStatus[slot] != 1) {
-          self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
-        } else if (slot < g_session.m_validSlotCount) {
-          self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 0, 0, 0, 0);
+        } else if (self->m_slotStatus[slot] == 1) {
+          if (slot < g_session.m_validSlotCount) {
+            self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 0, 0, 0, 0);
+          } else {
+            self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
+          }
         } else {
           self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
         }
