@@ -651,7 +651,6 @@ int UIParaResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     return 0;
   case UM_RESIZE:
     if (a == RESIZE_BOTTOM_RIGHT) {
-      const int& currentHeight = this->geometry.height;
       int width = b <= 320 ? b : 320;
       int height = c <= 336 ? c : 336;
       if (width < 232) {
@@ -663,19 +662,20 @@ int UIParaResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 
       const int newWidth = (width - 280) / 32 * 32 + 280;
       const int newHeight = (height - 120) / 32 * 32 + 120;
-      if (newWidth != this->geometry.width || newHeight != currentHeight) {
+      if (newWidth != this->geometry.width || newHeight != this->geometry.height) {
         this->Resize(newWidth, newHeight);
         this->columns = 1;
         this->visibleRows = (newHeight - this->headerHeight - this->footerHeight - 17) / 32;
-        this->resizer->Move(this->geometry.width - 15, currentHeight - 15);
+        this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
         this->scrollBar->Move(this->geometry.width - 15, 14);
-        this->scrollBar->Resize(this->scrollBar->geometry.width, currentHeight - this->headerHeight - this->footerHeight - 17);
+        this->scrollBar->Resize(this->scrollBar->geometry.width, this->geometry.height - this->headerHeight - this->footerHeight - 17);
         this->UpdateScrollBar();
       }
 
-      this->total->Move(12, currentHeight - 20);
-      this->buttons[0]->Move(this->geometry.width - 61, currentHeight - 24);
-      this->Move(g_renderer->viewport.width / 2 - this->geometry.width / 2, g_renderer->viewport.height / 2 - currentHeight / 2);
+      this->total->Move(12, this->geometry.height - 20);
+      this->buttons[0]->Move(this->geometry.width - 61, this->geometry.height - 24);
+      const auto& viewport = g_renderer->viewport;
+      this->Move(viewport.width / 2 - this->geometry.width / 2, viewport.height / 2 - this->geometry.height / 2);
       g_windowMgr.StoreSnapRectangle(this);
       return 0;
     }
