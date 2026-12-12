@@ -4280,22 +4280,20 @@ int CLuaInstance::GetFieldUIntMap(std::map<unsigned int, unsigned int>& values, 
 int CLuaInstance::GetFieldStringMap(std::map<unsigned int, std::string>& values, const char* name) {
   lua_pushstring(this->m_state, name);
   lua_gettable(this->m_state, -2);
-  int type = lua_type(this->m_state, -1);
-  int result;
+  const int type = lua_type(this->m_state, -1);
+  int result = 0;
   if (type == LUA_TTABLE) {
     lua_pushnil(this->m_state);
-    result = 0;
     for (; lua_next(this->m_state, -2) != 0; lua_settop(this->m_state, -2)) {
-      type = lua_type(this->m_state, -2);
-      if (type != LUA_TNUMBER) {
-        result = (type != LUA_TNIL) + 1;
+      unsigned int key;
+      result = ReadUnsigned(*this, key, -2);
+      if (result != 0) {
         break;
       }
-      const unsigned int key = static_cast<unsigned int>(lua_tonumber(this->m_state, -2));
       std::string value;
-      type = lua_type(this->m_state, -1);
-      if (type != LUA_TSTRING) {
-        result = (type != LUA_TNIL) + 1;
+      const int valueType = lua_type(this->m_state, -1);
+      if (valueType != LUA_TSTRING) {
+        result = (valueType != LUA_TNIL) + 1;
         break;
       }
       value = lua_tostring(this->m_state, -1);
@@ -4934,9 +4932,7 @@ int SetEquipTempValue(lua_State* state) {
   }
 
   std::unordered_map<int, EquipmentValueC>& displayValues = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDisplayValues();
-  const int key = args[0];
-  const EquipmentValueC value{static_cast<int>(args[1])};
-  displayValues[key] = value;
+  displayValues[args[0]] = EquipmentValueC{static_cast<int>(args[1])};
   return 0;
 }
 
