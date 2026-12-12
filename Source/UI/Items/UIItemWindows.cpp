@@ -985,7 +985,11 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       } else {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(this->cashShopMode ? MSI_BUY_CASH_FAIL_MONEY : MSI_INSUFFICIENT_MONEY)), 0xFF, 0, 0, 0);
+        if (this->cashShopMode) {
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
+        } else {
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INSUFFICIENT_MONEY)), 0xFF, 0, 0, 0);
+        }
       }
     }
 
@@ -1022,32 +1026,31 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         }
 
         const int total = g_session.GetPurchaseItemTotalPrice();
-        if (g_session.m_pendingGid + g_session.m_pendingAid < total) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
-          return 0;
-        }
-
-        if (amount == 0 && g_session.m_pendingAid < total) {
-          if (g_windowMgr.Confirm(LookupMessage(MSI_BUY_TO_FREE_POINT), 0, true, false, 0, "메시지", 280, 120, 0)) {
-            return 0;
+        if (g_session.m_pendingGid + g_session.m_pendingAid >= total) {
+          if (amount == 0 && g_session.m_pendingAid < total) {
+            if (g_windowMgr.Confirm(LookupMessage(MSI_BUY_TO_FREE_POINT), 0, true, false, 0, "메시지", 280, 120, 0)) {
+              return 0;
+            }
           }
-        }
 
-        std::string confirm;
-        const int price = g_session.GetPurchaseItemTotalPrice();
-        if (amount > 0) {
-          const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM2_2019), price - amount, amount);
-          confirm = text;
+          std::string confirm;
+          const int price = g_session.GetPurchaseItemTotalPrice();
+          if (amount > 0) {
+            const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM2_2019), price - amount, amount);
+            confirm = text;
+          } else {
+            const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM1_2019), price);
+            confirm = text;
+          }
+
+          if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
+            g_windowMgr.SetFocus(this->quantityEdit);
+            this->quantityEdit->SetText("0");
+            mode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
+            this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+          }
         } else {
-          const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM1_2019), price);
-          confirm = text;
-        }
-
-        if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
-          g_windowMgr.SetFocus(this->quantityEdit);
-          this->quantityEdit->SetText("0");
-          mode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
-          this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
         }
         return 0;
       } else {
