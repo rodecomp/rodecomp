@@ -2612,11 +2612,9 @@ void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int height, co
   }
 
   CNavi_Object* target = static_cast<CNavi_Object*>(g_navigationManager.GetCurrentTarget().object);
-  const NaviNpcLook& appearance = target->look;
-  NavigationTargetLook look{
-    appearance.job, appearance.sex, appearance.bodyPalette, appearance.head, appearance.headPalette,
-    appearance.accessory0, appearance.accessory1, appearance.accessory2, appearance.robe
-  };
+  NavigationTargetLook look;
+  static_assert(sizeof(look) == sizeof(target->look));
+  std::memcpy(&look, &target->look, sizeof(look));
   if (!look.job) {
     owner->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, x, y, width, height, 1500, true, background);
     return;
