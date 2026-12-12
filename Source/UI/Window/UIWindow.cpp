@@ -2337,22 +2337,28 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
   const int spanX = std::abs(left - right);
   const int spanY = std::abs(top - bottom);
   bool horizontal = true;
-  float fit;
   if (spanX < spanY) {
     horizontal = false;
-    fit = height < spanY ? static_cast<float>(height) / static_cast<float>(spanY) : 1.0f;
+    if (height < spanY) {
+      *scale = static_cast<float>(height) / static_cast<float>(spanY);
+    } else {
+      *scale = 1.0f;
+    }
   } else {
-    fit = width < spanX ? static_cast<float>(width) / static_cast<float>(spanX) : 1.0f;
+    if (width < spanX) {
+      *scale = static_cast<float>(width) / static_cast<float>(spanX);
+    } else {
+      *scale = 1.0f;
+    }
   }
 
-  *scale = fit;
   if (1.0 == *scale) {
     *x = originX - static_cast<int>(static_cast<float>(width - spanX) * -0.5f);
     *y = originY - static_cast<int>(static_cast<float>(height - spanY) * -0.5f);
     return true;
   }
 
-  *x = static_cast<int>(static_cast<float>(originX) * fit);
+  *x = static_cast<int>(static_cast<float>(originX) * *scale);
   *y = static_cast<int>(static_cast<float>(originY) * *scale);
   if (horizontal) {
     *y -= static_cast<int>((static_cast<float>(height) - static_cast<float>(spanY) * *scale) * -0.5f);
