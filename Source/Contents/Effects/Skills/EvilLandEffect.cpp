@@ -39,7 +39,7 @@ void CEvilLandEffect::Open() {
   const float textureStepV = static_cast<float>(texture->ImageHeight()) / static_cast<float>(texture->TextureHeight()) / textureEffectLevel;
 
   CTexture* alpha = g_texMgr.Load("effect\\EVILLAND\\demonground_alpha_translucent.tga", 0, false, true, false);
-  const float alphaEffectLevel = static_cast<float>(effectLevel);
+  const float alphaEffectLevel = static_cast<float>(this->effectLevel);
   const float alphaStepU = static_cast<float>(alpha->ImageWidth()) / static_cast<float>(alpha->TextureWidth()) / alphaEffectLevel;
   const float alphaStepV = static_cast<float>(alpha->ImageHeight()) / static_cast<float>(alpha->TextureHeight()) / alphaEffectLevel;
 
