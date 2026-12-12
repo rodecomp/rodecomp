@@ -3818,8 +3818,9 @@ void CGameMode::ReceiveTypedItemList(const unsigned char* data) {
     return;
   }
 
+  const TypedItemEntry* entries = packet->entries;
   for (int i = 0; i < packet->count; ++i) {
-    const TypedItemEntry entry = packet->entries[i];
+    const TypedItemEntry entry = entries[i];
     char name[256];
     ITEM_INFO item;
     item.itemIndex = -1;
