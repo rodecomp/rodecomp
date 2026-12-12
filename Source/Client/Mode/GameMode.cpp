@@ -11050,6 +11050,24 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
   }
 }
 
+// INLINED
+static __forceinline void FormatArrowTooltip(std::string& extra, std::uint32_t& color) {
+  ITEM_INFO item = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
+  if (item.itemIndex > 0) {
+    extra = static_cast<const std::string&>(FormatOwnedString("%s : %d", item.DisplayName(0).c_str(), item.quantity));
+    color = 0xFABEBE;
+  }
+}
+
+// INLINED
+static __forceinline void FormatOverheatTooltip(std::string& extra) {
+  if (timeGetTime() - g_session.nameValidationTick > 10000) {
+    g_session.minimumNameLength = 0;
+  } else if (g_session.minimumNameLength != 0) {
+    extra = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_OVERHEAT_LIMIT_POINT), g_session.minimumNameLength));
+  }
+}
+
 // OFFSET: 0x00CFE510
 // FUNCTION: fn_21434
 void CGameMode::ProcessStatusIconTooltip(int x, int y) {
@@ -11128,13 +11146,7 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
     std::uint32_t color = 0;
     switch (id) {
     case EFST_CLIENT_ONLY_EQUIP_ARROW:
-      {
-        ITEM_INFO item = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
-        if (item.itemIndex > 0) {
-          extra = static_cast<const std::string&>(FormatOwnedString("%s : %d", item.DisplayName(0).c_str(), item.quantity));
-          color = 0xFABEBE;
-        }
-      }
+      FormatArrowTooltip(extra, color);
 
       if (extra.size() != 0) {
         this->statusIconTooltip->SetLine(extra.c_str(), color);
@@ -11172,12 +11184,7 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
       }
 
       if (id == EFST_OVERHEAT) {
-        if (timeGetTime() - g_session.nameValidationTick > 10000) {
-          g_session.minimumNameLength = 0;
-        } else if (g_session.minimumNameLength != 0) {
-          const std::string& formatted = FormatOwnedString(LookupMessage(MSI_OVERHEAT_LIMIT_POINT), g_session.minimumNameLength);
-          extra = formatted;
-        }
+        FormatOverheatTooltip(extra);
 
         if (extra.size() != 0) {
           this->statusIconTooltip->AddLine(extra.c_str(), 0);
