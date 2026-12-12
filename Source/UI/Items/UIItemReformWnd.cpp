@@ -395,8 +395,8 @@ void UIItemReformWnd::SelectItem(ITEM_INFO* item) {
   this->resultItem.refiningLevel = this->selectedItem->refiningLevel + static_cast<int>(info->changeRefineValue);
   SecureZeroMemory(this->resultItem.options, sizeof(this->resultItem.options));
   if (info->randomOptionCode.size() == 0) {
-    this->resultItem.optionCount = this->selectedItem->optionCount;
     memcpy_s(this->resultItem.options, sizeof(this->resultItem.options), this->selectedItem->options, this->selectedItem->optionCount * 5);
+    this->resultItem.optionCount = this->selectedItem->optionCount;
   } else if (info->randomOptionCode != "G0") {
     this->resultItem.optionCount = 1;
     this->resultItem.options[0].id = g_itemOptionPlaceholderId;
