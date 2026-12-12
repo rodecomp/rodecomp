@@ -954,12 +954,11 @@ void UIWindowMgr::Shutdown() {
       continue;
     }
     if (this->HasModalWindow()) {
-      const auto end = this->modalWindows.end();
-      if (std::find(this->modalWindows.begin(), end, *it) != end) {
+      if (std::find(this->modalWindows.begin(), this->modalWindows.end(), *it) != this->modalWindows.end()) {
         continue;
       }
     }
-    if (this->persistentWindows.count(*it)) {
+    if (this->persistentWindows.find(*it) != this->persistentWindows.end()) {
       this->persistentWindows.erase(*it);
     }
     (*it)->StoreInfo();
