@@ -287,19 +287,15 @@ int UIWindowMgr::ProcessMouse() {
     }
 
     if (g_mouse.buttons[0] == 1) {
-      if (!window) {
-        this->keyboardCommandRootWnd = window;
-      } else {
-        UIWindow* root = window;
-        while (root->parent) {
-          root = root->parent;
-        }
-        this->keyboardCommandRootWnd = root;
+      UIWindow* root = window;
+      while (root && root->parent) {
+        root = root->parent;
       }
+      this->keyboardCommandRootWnd = root;
     }
 
     if (window) {
-      handled = static_cast<int>(window->IsTransmitMouseInput()) + 1;
+      handled = window->IsTransmitMouseInput() ? 2 : 1;
       int left;
       int top;
       WindowScreenPosition(window, left, top);
