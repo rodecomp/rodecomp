@@ -11431,9 +11431,9 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
 
     if (kind == 0) {
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) != 0) {
-        this->scene.lastPrim->state.slots[ec].maxHeight = 10.0f;
+        this->scene.lastPrim->state.slots[ec].maxHeight = g_projectionDepthOffset;
       } else {
-        this->scene.lastPrim->state.slots[ec].maxHeight = 50.0f;
+        this->scene.lastPrim->state.slots[ec].maxHeight = g_effectHoverBaseAlpha;
       }
       this->scene.lastPrim->state.slots[ec].rotStart = 0;
       this->scene.lastPrim->state.slots[ec].alphaB = 30;
@@ -11450,8 +11450,8 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
     } else if (kind == 2) {
       this->scene.lastPrim->state.slots[ec].maxHeight = 32.0f;
       this->scene.lastPrim->state.slots[ec].rotStart = 0;
-      this->scene.lastPrim->state.slots[ec].alphaT = 29999;
       this->scene.lastPrim->state.slots[ec].alphaB = 30;
+      this->scene.lastPrim->state.slots[ec].alphaT = 29999;
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
     } else if (kind == 3) {
@@ -11460,12 +11460,13 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
     } else if (kind == 4) {
-      this->scene.lastPrim->state.slots[ec].rotStart = 0;
       this->scene.lastPrim->state.slots[ec].maxHeight = 16.0f;
+      this->scene.lastPrim->state.slots[ec].rotStart = 0;
       this->scene.lastPrim->state.slots[ec].alphaB = 120;
       this->scene.lastPrim->state.slots[ec].alphaT = 1880;
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
+      this->scene.lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
     } else {
       this->scene.lastPrim->state.slots[ec].rotStart = 0;
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
@@ -11474,10 +11475,6 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
 
     this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
     this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(kind);
-    if (kind == 4) {
-      this->scene.lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
-    }
-
     this->scene.lastPrim->state.slots[ec].height[5] = 0.0f;
     this->scene.lastPrim->state.slots[ec].height[6] = 0.0f;
   }
