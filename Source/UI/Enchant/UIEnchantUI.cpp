@@ -1095,7 +1095,7 @@ void CUIEnchantUI::SetEnchantGroup(uint64_t group) {
   this->textViewer->AddLine(this->enchantInfo->caution);
   for (int itemId : this->enchantInfo->targetItems) {
     const std::vector<int> indices = g_session.FindInventoryIndicesByItemId(itemId, 1);
-    for (const int& index : indices) {
+    for (int index : indices) {
       if (g_session.HasSwapEquipmentItem(index)) {
         continue;
       }
@@ -1109,7 +1109,7 @@ void CUIEnchantUI::SetEnchantGroup(uint64_t group) {
       if (!this->enchantInfo->approveRandomOption && target.optionCount > 0) {
         continue;
       }
-      this->targetList->data.push_back(target);
+      this->targetList->AddData(target, false);
     }
     this->targetList->UpdateScrollBar();
   }
