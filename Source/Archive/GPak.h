@@ -100,9 +100,10 @@ template <class T> struct PakObfuscated {
     FillRandomBytes(reinterpret_cast<char*>(this->m_mask), reinterpret_cast<char*>(this->m_mask) + sizeof(this->m_mask), random);
 
     const std::uint8_t* bytes = reinterpret_cast<const std::uint8_t*>(&value);
+    const std::uint8_t* mask = this->m_mask;
     for (std::size_t i = 0; i < sizeof(T); ++i) {
       const std::size_t index = i % 4;
-      this->m_data[i] = this->m_mask[index] ^ this->m_mask[index + 1] ^ bytes[i];
+      this->m_data[i] = mask[index] ^ mask[index + 1] ^ bytes[i];
     }
 
     return *this;
