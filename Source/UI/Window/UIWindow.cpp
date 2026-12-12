@@ -644,12 +644,11 @@ bool UIWindow::Update(int redraw) {
     return false;
   }
 
-  UIWindow* parentWindow = this->parent;
-  if (!parentWindow) {
+  if (!this->parent) {
     return false;
   }
 
-  if (parentWindow->m_cached == 0) {
+  if (this->parent->m_cached == 0) {
     if (redraw != 1 && changed != true) {
       return false;
     }
@@ -666,29 +665,30 @@ bool UIWindow::Update(int redraw) {
         sourceX = 0;
       }
 
-      if (parentWindow->geometry.width < (x + width)) {
-        width = (parentWindow->geometry.width - x);
+      if (this->parent->geometry.width < (x + width)) {
+        width = (this->parent->geometry.width - x);
       }
 
-      const int y = this->geometry.y < 0 ? 0 : this->geometry.y;
+      int y = this->geometry.y;
       int height = this->geometry.height;
       int sourceY;
-      if (this->geometry.y < 0) {
-        height += this->geometry.y;
-        sourceY = -this->geometry.y;
+      if (y < 0) {
+        height += y;
+        sourceY = -y;
+        y = 0;
       } else {
         sourceY = 0;
       }
 
-      if (parentWindow->geometry.height < (y + height)) {
-        height = (parentWindow->geometry.height - y);
+      if (this->parent->geometry.height < (y + height)) {
+        height = (this->parent->geometry.height - y);
       }
 
       if (width > 0 && height > 0) {
-        parentWindow->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *static_cast<CDCBitmap*>(this->geometry.surface));
+        this->parent->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *static_cast<CDCBitmap*>(this->geometry.surface));
       }
     } else {
-      parentWindow->geometry.surface->BlendFrom(this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *static_cast<CDCBitmap*>(this->geometry.surface));
+      this->parent->geometry.surface->BlendFrom(this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *static_cast<CDCBitmap*>(this->geometry.surface));
     }
     return true;
   }
