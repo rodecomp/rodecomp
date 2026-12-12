@@ -87,9 +87,6 @@ bool UISelectReplayDataWnd::UpdateInfo() {
       case ServerPvp:
         service = "PVP";
         break;
-      case ServerPk:
-        service = "PK";
-        break;
       default:
         service = "Data Error";
         this->m_texts[0]->SetTextFitted("");
@@ -98,6 +95,9 @@ bool UISelectReplayDataWnd::UpdateInfo() {
         this->m_texts[3]->SetTextFitted("");
         this->m_texts[4]->SetTextFitted("");
         return false;
+      case ServerPk:
+        service = "PK";
+        break;
       }
 
       std::sprintf(buffer, LookupMessage(MSI_REPLAY_CHRVICEINFO), service.c_str());
