@@ -57,6 +57,27 @@ static short HeadingFromVector(float x, float z) {
   return HeadingOf(nx, nz);
 }
 
+// INLINED
+static __forceinline void UpdateBoltPath(CElectricEffect* effect, CParticle* particle, int segment) {
+  for (int index = 0; index < 2; ++index) {
+    vector3d& point = effect->path[index];
+    const float bend = particle->animationValues[segment + index];
+    const float radius = bend / 90.0f * particle->scale;
+    point.x = radius * g_cosTable[particle->phaseParameter];
+    point.y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
+    point.z = radius * g_sinTable[particle->phaseParameter];
+
+    const float jitterZ = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
+    const float jitterY = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
+    const float jitterX = static_cast<float>(ClampedRandom(7)) * 0.1f - 2.3f;
+    Shift(point, jitterX, jitterY, jitterZ);
+  }
+
+  short heading;
+  effect->SetHeadingFromVector(effect->path[0].x - effect->path[1].x, effect->path[0].z - effect->path[1].z, &heading);
+  effect->angle = static_cast<short>((heading + 90) % 360);
+}
+
 // OFFSET: 0x00B4E7A0
 // FUNCTION: fn_45993
 EmptyElectricEffectDestructor::~EmptyElectricEffectDestructor() {
@@ -138,27 +159,7 @@ void CElectricEffect::UpdateParticle(CParticle* particle) {
   EffectPoint points[2];
 
   if (strand == 0) {
-    const float* arc = &particle->animationParameter;
-    for (int index = 0; index < 2; ++index) {
-      const float bend = arc[segment + index];
-      const float radius = bend / 90.0f * particle->scale;
-      this->path[index].x = radius * g_cosTable[particle->phaseParameter];
-      this->path[index].y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
-      this->path[index].z = radius * g_sinTable[particle->phaseParameter];
-
-      const int jitterZ = rand() % 7;
-      const int jitterY = rand() % 7;
-      const int jitterX = rand() % 7;
-      this->path[index].x += static_cast<float>(jitterX >= 0 ? jitterX : 0) * 0.1f - 2.3f;
-      this->path[index].y += static_cast<float>(jitterY >= 0 ? jitterY : 0) * 0.1f - 0.3f;
-      this->path[index].z += static_cast<float>(jitterZ >= 0 ? jitterZ : 0) * 0.1f - 0.3f;
-    }
-
-    const float dz = this->path[0].z - this->path[1].z;
-    const float dx = this->path[0].x - this->path[1].x;
-    short heading;
-    this->SetHeadingFromVector(dx, dz, &heading);
-    this->angle = static_cast<short>((heading + 90) % 360);
+    UpdateBoltPath(this, particle, segment);
   }
 
   if (segment >= 1 && segment <= 18) {
@@ -354,31 +355,7 @@ __declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* partic
     EffectPoint points[2];
   }
   if (strand == 0) {
-    const float* arc = &particle->animationParameter;
-    for (int index = 0; index < 2; ++index) {
-      const float bend = arc[segment + index];
-      const float radius = bend / 90.0f * particle->scale;
-      this->path[index].x = radius * g_cosTable[particle->phaseParameter];
-      this->path[index].y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
-      this->path[index].z = radius * g_sinTable[particle->phaseParameter];
-
-      const int jitterZ = rand() % 7;
-      const int jitterY = rand() % 7;
-      const int jitterX = rand() % 7;
-      this->path[index].x += static_cast<float>(jitterX >= 0 ? jitterX : 0) * 0.1f - 2.3f;
-      this->path[index].y += static_cast<float>(jitterY >= 0 ? jitterY : 0) * 0.1f - 0.3f;
-      this->path[index].z += static_cast<float>(jitterZ >= 0 ? jitterZ : 0) * 0.1f - 0.3f;
-    }
-
-    const float dz = this->path[0].z - this->path[1].z;
-    const float dx = this->path[0].x - this->path[1].x;
-    const float length = SquareRoot(dx * dx + dz * dz);
-    const float nz = dz / length;
-    const float nx = dx / length;
-
-    const short heading = HeadingOf(nx, nz);
-
-    this->angle = static_cast<short>((heading + 90) % 360);
+    UpdateBoltPath(this, particle, segment);
   }
 
   if (segment >= 1 && segment <= 18) {
