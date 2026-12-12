@@ -1139,10 +1139,10 @@ void UIEditCtrl_Currency::OnProcess() {
 
   const int length = static_cast<int>(this->text.size());
   const int totalSeparators = length / 4;
-  const int afterAnchor = (length - anchor) / 4;
-  const int afterCursor = (length - cursor) / 4;
-  anchor += totalSeparators - afterAnchor - separators;
-  cursor += totalSeparators - afterCursor - separators;
+  const int anchorCount = totalSeparators - (length - anchor) / 4;
+  const int cursorCount = totalSeparators - (length - cursor) / 4;
+  anchor += anchorCount - separators;
+  cursor += cursorCount - separators;
 
   if (digits.empty()) {
     cursor = 1;
