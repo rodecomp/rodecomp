@@ -133,11 +133,12 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
 
   const float width = this->state.widthSize;
   const float height = this->state.heightSize;
+  const float left = -width;
   float top = -height;
   vert[0].Set(0.0f, top, width);
-  vert[1].Set(0.0f, top, -width);
+  vert[1].Set(0.0f, top, left);
   vert[2].Set(0.0f, height, width);
-  vert[3].Set(0.0f, height, -width);
+  vert[3].Set(0.0f, height, left);
 
   if ((this->state.pattern & 0x80u) != 0) {
     vert[2].y = 0.0f;
