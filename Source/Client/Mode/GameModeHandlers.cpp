@@ -638,10 +638,11 @@ void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
   std::vector<PartyRosterEntry> members;
   int remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
   const PartyRosterEntry* entries = value->members;
-  while (remaining > 0) {
-    members.emplace_back(*entries);
-    ++entries;
-    --remaining;
+  if (remaining >= 1) {
+    do {
+      members.emplace_back(*entries);
+      ++entries;
+    } while (--remaining != 0);
   }
   this->SetPartyMemberList(value->partyName, &members);
 }
