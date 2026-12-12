@@ -2483,50 +2483,48 @@ void UIMerchantShopMakeWnd::OnProcess() {
   }
 
   if (this->editIndex == index) {
-    if (index == -1) {
-      return;
-    }
-
-    const int length = this->priceEdits[index]->Length();
-    if (length == this->previousPriceLength) {
-      return;
-    }
-    this->previousPriceLength = length;
-    if (!length) {
-      return;
-    }
-
-    UIEditCtrl* edit = this->priceEdits[index];
-    char text[24];
-    std::sprintf(text, "%s ", edit->Text());
-    if (!g_session.IsNumberWithCommas(text)) {
-      g_windowMgr.Confirm(LookupMessage(MSI_CAN_INPUT_NUMBER_ONLY), 0, true, false, 0, "메시지", 280, 120, 0);
-      edit->SetText(this->previousPriceText.c_str());
-      g_windowMgr.SetFocus(edit);
-      return;
-    }
-
-    std::int64_t price = _atoi64(text);
-    if (price < 0) {
-      price = 0;
-    } else if (price > 1000000000) {
-      if (g_windowMgr.Confirm(LookupMessage(MSI_OVERPRICE_MAX), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        price = 1000000000;
-        edit->SetText(_itoa(static_cast<int>(price), text, 10));
-      } else {
-        price = 1000000000;
-        edit->SetText(_itoa(static_cast<int>(price), text, 10));
-        g_windowMgr.SetFocus(edit);
+    if (index != -1) {
+      const int length = this->priceEdits[index]->Length();
+      if (length == this->previousPriceLength) {
+        return;
       }
-    }
+      this->previousPriceLength = length;
+      if (!length) {
+        return;
+      }
 
-    const PriceColors colors = PriceColor(price);
-    edit->TextColor(GetRValue(colors.primary), GetGValue(colors.primary), GetBValue(colors.primary), colors.secondary);
-    FormatGroupedInteger(price, text, sizeof(text));
-    edit->SetText(text);
-    this->previousPriceText = this->priceEdits[index]->Text();
-    this->previousPriceLength = this->priceEdits[index]->Length();
-    edit->SetCursor(edit->Length());
+      UIEditCtrl* edit = this->priceEdits[index];
+      char text[24];
+      std::sprintf(text, "%s ", edit->Text());
+      if (!g_session.IsNumberWithCommas(text)) {
+        g_windowMgr.Confirm(LookupMessage(MSI_CAN_INPUT_NUMBER_ONLY), 0, true, false, 0, "메시지", 280, 120, 0);
+        edit->SetText(this->previousPriceText.c_str());
+        g_windowMgr.SetFocus(edit);
+        return;
+      }
+
+      std::int64_t price = _atoi64(text);
+      if (price < 0) {
+        price = 0;
+      } else if (price > 1000000000) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_OVERPRICE_MAX), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+          price = 1000000000;
+          edit->SetText(_itoa(static_cast<int>(price), text, 10));
+        } else {
+          price = 1000000000;
+          edit->SetText(_itoa(static_cast<int>(price), text, 10));
+          g_windowMgr.SetFocus(edit);
+        }
+      }
+
+      const PriceColors colors = PriceColor(price);
+      edit->TextColor(GetRValue(colors.primary), GetGValue(colors.primary), GetBValue(colors.primary), colors.secondary);
+      FormatGroupedInteger(price, text, sizeof(text));
+      edit->SetText(text);
+      this->previousPriceText = this->priceEdits[index]->Text();
+      this->previousPriceLength = this->priceEdits[index]->Length();
+      edit->SetCursor(edit->Length());
+    }
   } else {
     if (index != -1) {
       this->previousPriceText = this->priceEdits[index]->Text();
