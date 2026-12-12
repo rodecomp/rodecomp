@@ -2353,22 +2353,19 @@ void UIWindowMgr::DrawLoginOverlay() {
     this->gradeImageHeight = grade->Height();
   }
 
-  int gradeLeft = this->gradeImageX;
-  if (gradeLeft == 0) {
-    gradeLeft = g_renderer->viewport.width - this->gradeImageWidth - 10;
-    this->gradeImageX = gradeLeft;
+  if (this->gradeImageX == 0) {
+    this->gradeImageX = g_renderer->viewport.width - this->gradeImageWidth - 10;
   }
 
-  int gradeTop = this->gradeImageY;
-  if (gradeTop == 0) {
+  if (this->gradeImageY == 0) {
     this->gradeImageY = 10;
-    gradeTop = 10;
   }
 
   if (g_mouse.buttons[0] == 1) {
     if (!this->inputWindow) {
       this->loginDragRegion = 0;
-      if (g_mouse.x > gradeLeft && g_mouse.x < this->gradeImageWidth + gradeLeft && g_mouse.y > gradeTop && g_mouse.y < this->gradeImageHeight + gradeTop) {
+      if (g_mouse.x > this->gradeImageX && g_mouse.x < this->gradeImageWidth + this->gradeImageX &&
+          g_mouse.y > this->gradeImageY && g_mouse.y < this->gradeImageHeight + this->gradeImageY) {
         this->loginDragRegion = 3;
       }
 
