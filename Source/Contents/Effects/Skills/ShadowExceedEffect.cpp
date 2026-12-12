@@ -68,7 +68,8 @@ void CShadowExceed::Open() {
     return;
   }
 
-  const int direction = actor->render.previousAnimation % 8;
+  const int animation = actor->render.previousAnimation;
+  const int direction = animation % 8;
   if (static_cast<unsigned int>(direction - 2) <= 3) {
     CEZ2STRParticle* shadow = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
     shadow->Load(std::string("shadow_exceed\\shadow_exceed\\shadow_exceed_b_shadow.str"));
