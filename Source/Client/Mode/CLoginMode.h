@@ -279,7 +279,7 @@ struct ServerAddress {
   /* 0004 */ std::int16_t port;
   /* 0006 */ char name[20];
   /* 001A */ std::uint16_t userCount;
-  /* 001C */ std::int16_t state;
+  /* 001C */ std::uint16_t state;
   /* 001E */ std::int16_t property;
 };
 

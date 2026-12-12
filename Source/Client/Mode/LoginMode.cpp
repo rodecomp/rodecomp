@@ -3522,40 +3522,42 @@ void CLoginMode::OnChangeState(int value) {
         std::sprintf(text, LookupMessage(MSI_SERVER_PROPERTY_NEW));
       }
       std::sprintf(text + std::strlen(text), server.address.name);
-      std::string status;
-      std::string green = "^00B509";
-      std::string orange = "^FF7800";
-      std::string red = "^FF0000";
-      std::string purple = "^BA00FF";
-      switch (server.address.userCount) {
-      case SERVER_LOAD_NICE:
-        status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", green.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NICE), text));
-        break;
-      case SERVER_LOAD_NORMAL:
-        status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", orange.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NORMAL), text));
-        break;
-      case SERVER_LOAD_BUSY:
-        status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", red.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_BUSY), text));
-        break;
-      case SERVER_LOAD_VERY_BUSY:
-        status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", purple.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_VERY_BUSY), text));
-        break;
-      }
+      {
+        std::string status;
+        std::string green = "^00B509";
+        std::string orange = "^FF7800";
+        std::string red = "^FF0000";
+        std::string purple = "^BA00FF";
+        switch (server.address.userCount) {
+        case SERVER_LOAD_NICE:
+          status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", green.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NICE), text));
+          break;
+        case SERVER_LOAD_NORMAL:
+          status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", orange.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NORMAL), text));
+          break;
+        case SERVER_LOAD_BUSY:
+          status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", red.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_BUSY), text));
+          break;
+        case SERVER_LOAD_VERY_BUSY:
+          status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", purple.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_VERY_BUSY), text));
+          break;
+        }
 
-      switch (server.address.state) {
-      case SERVER_ACCESS_ADULT:
-        status.append(LookupMessage(MSI_SERVER_PROPERTY_ADULT_NO_COUNT));
-        break;
-      case SERVER_ACCESS_PAY:
-        status.append(LookupMessage(MSI_SERVER_PROPERTY_PAY_NO_COUNT));
-        break;
-      case SERVER_ACCESS_FREE:
-        status.append(LookupMessage(MSI_SERVER_PROPERTY_FREE_NO_COUNT));
-        break;
-      }
+        switch (server.address.state) {
+        case SERVER_ACCESS_ADULT:
+          status.append(LookupMessage(MSI_SERVER_PROPERTY_ADULT_NO_COUNT));
+          break;
+        case SERVER_ACCESS_PAY:
+          status.append(LookupMessage(MSI_SERVER_PROPERTY_PAY_NO_COUNT));
+          break;
+        case SERVER_ACCESS_FREE:
+          status.append(LookupMessage(MSI_SERVER_PROPERTY_FREE_NO_COUNT));
+          break;
+        }
 
-      if (!status.empty()) {
-        strcpy_s(text, sizeof(text), status.c_str());
+        if (!status.empty()) {
+          strcpy_s(text, sizeof(text), status.c_str());
+        }
       }
       window->m_serverList->AddLine(text);
     }
