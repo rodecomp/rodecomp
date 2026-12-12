@@ -960,7 +960,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("한 번에 10개 이상 구매 할 수 없습니다."), 0xFF, 0, 0, 0);
         return 0;
       }
-      budget = g_session.m_pendingGid + g_session.m_pendingAid;
+      budget = g_session.m_pendingAid + g_session.m_pendingGid;
     }
 
     total += drag.quantity * drag.price;
@@ -972,8 +972,9 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       }
     }
 
-    if (owned + item.quantity > 30000) {
-      item.quantity += 30000 - (owned + item.quantity);
+    owned += item.quantity;
+    if (owned > 30000) {
+      item.quantity += 30000 - owned;
       std::sprintf(limitText, LookupMessage(MSI_LIMIT_BUY_ITEM2), 30000);
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(limitText), 0xFF, 0, 0, 0);
