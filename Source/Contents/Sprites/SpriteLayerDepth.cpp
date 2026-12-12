@@ -53,7 +53,17 @@ void CCharacterRender::OffsetLayerDepth(int layer, SpriteQuad& quad, float botto
 void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) const {
   switch (layer) {
   case SPRITE_LAYER_HEAD:
-    if (this->upperHeadgear != ACCESSORY_RABBIT_HEAD_DRESS) {
+    switch (this->upperHeadgear) {
+    case ACCESSORY_RABBIT_HEAD_DRESS:
+      if (g_cameraDistance < 32.0f) {
+        quad.bottomRhw = bottomDepth - 0.000008f;
+        quad.topRhw = topDepth - 0.000008f;
+      } else {
+        quad.bottomRhw = bottomDepth - 0.0000005f;
+        quad.topRhw = topDepth - 0.0000005f;
+      }
+      break;
+    default:
       if (g_cameraDistance < robeTopLayerThreshold) {
         quad.bottomRhw = bottomDepth + 0.000025f;
         quad.topRhw = topDepth + 0.000025f;
@@ -61,12 +71,7 @@ void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, fl
         quad.bottomRhw = bottomDepth;
         quad.topRhw = topDepth;
       }
-    } else if (g_cameraDistance < 32.0f) {
-      quad.bottomRhw = bottomDepth - 0.000008f;
-      quad.topRhw = topDepth - 0.000008f;
-    } else {
-      quad.bottomRhw = bottomDepth - 0.0000005f;
-      quad.topRhw = topDepth - 0.0000005f;
+      break;
     }
     break;
   case SPRITE_LAYER_HEAD_TOP:
