@@ -6,7 +6,6 @@
 #include <cstddef>
 #include <winsock2.h>
 
-
 struct ConnectionEndpoint {
   /* 0000 */ char address[16];
   /* 0010 */ int port;
@@ -31,7 +30,6 @@ public:
   void ResetDeferred();
   void ResetQueue();
   void SetBlock(unsigned char value);
-
   // INLINED
   SOCKET NativeSocket() const {
     return this->m_socket;
@@ -63,12 +61,10 @@ public:
   short GetPacketType(const char* packet);
   int GetPacketSize(int id);
   bool CheckConnectionRuntime();
-
   /* 006C */ unsigned char m_replayMode;
 };
 
 CRagConnection& GetRagConnection();
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(ConnectionEndpoint, port) == 0x10);
 static_assert(offsetof(ConnectionEndpoint, overrideAddress) == 0x14);

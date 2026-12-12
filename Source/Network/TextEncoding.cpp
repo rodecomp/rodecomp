@@ -21,19 +21,16 @@ std::string CCURLMgr::ToUtf8(std::string text) {
   std::string result;
   int wideLength = MultiByteToWideChar(g_textCodePage, 0, text.c_str(), lstrlenA(text.c_str()), nullptr, 0);
   BSTR wide = SysAllocStringLen(nullptr, wideLength);
-
   if (wide) {
     MultiByteToWideChar(g_textCodePage, 0, text.c_str(), lstrlenA(text.c_str()), wide, wideLength);
     int length = WideCharToMultiByte(CP_UTF8, 0, wide, -1, nullptr, 0, nullptr, nullptr);
     char* converted = static_cast<char*>(_malloca(length + 1));
-
     if (converted) {
       WideCharToMultiByte(CP_UTF8, 0, wide, -1, converted, length, nullptr, nullptr);
     }
 
     result = converted;
     _freea(converted);
-
     SysFreeString(wide);
   }
 
@@ -48,8 +45,7 @@ std::string CCURLMgr::FromUtf8(std::string text) {
   BSTR wide = SysAllocStringLen(nullptr, wideLength);
   MultiByteToWideChar(CP_UTF8, 0, text.c_str(), lstrlenA(text.c_str()) + 1, wide, wideLength);
   int length = WideCharToMultiByte(g_textCodePage, 0, wide, -1, nullptr, 0, nullptr, nullptr);
-  char* converted = static_cast<char*>(_malloca(length + 1));
-
+    char* converted = static_cast<char*>(_malloca(length + 1));
   if (converted) {
     WideCharToMultiByte(g_textCodePage, 0, wide, -1, converted, length, nullptr, nullptr);
     result.assign(converted, std::strlen(converted));
@@ -162,4 +158,3 @@ std::wstring LowercaseWide(const std::string& text) {
 int FindSubstring(std::string_view text, std::string_view pattern) {
   return static_cast<int>(LowercaseWide(text.data()).find(LowercaseWide(pattern.data())));
 }
-

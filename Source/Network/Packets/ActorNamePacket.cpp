@@ -13,7 +13,8 @@
 // OFFSET: 0x00D1DFB0
 // FUNCTION: fn_21632
 void CGameMode::ReceiveActorNameAll(const ActorNameAllPacket* packet) {
-  this->nameCard.Set(packet->actorId, std::string(packet->name, packet->name + sizeof(packet->name)).c_str(),
+  this->nameCard.Set(
+    packet->actorId, std::string(packet->name, packet->name + sizeof(packet->name)).c_str(),
     std::string(packet->partyName, packet->partyName + sizeof(packet->partyName)).c_str(),
     std::string(packet->guildName, packet->guildName + sizeof(packet->guildName)).c_str(),
     std::string(packet->positionName, packet->positionName + sizeof(packet->positionName)).c_str(), "", "", 0);
@@ -22,8 +23,7 @@ void CGameMode::ReceiveActorNameAll(const ActorNameAllPacket* packet) {
 // OFFSET: 0x00D1E3D0
 // FUNCTION: fn_21633
 void CGameMode::ReceiveActorNameTitle(const ActorNameTitlePacket* packet) {
-  this->nameCard.Set(packet->actorId, std::string(packet->name, packet->name + sizeof(packet->name)).c_str(), "", "", "", "",
-    packet->title, packet->groupId);
+  this->nameCard.Set(packet->actorId, std::string(packet->name, packet->name + sizeof(packet->name)).c_str(), "", "", "", "", packet->title, packet->groupId);
 
   if (packet->actorId == g_session.petGid) {
     std::sprintf(g_session.petName, packet->name);
@@ -38,7 +38,7 @@ void CGameMode::ReceiveActorNameTitle(const ActorNameTitlePacket* packet) {
 void CGameMode::ReceivePlayerNameUpdate(const PlayerNameUpdatePacket* packet) {
   if (packet->type == PLAYER_NAME_UPDATE_NAMELESS || packet->type == PLAYER_NAME_UPDATE_NAMED) {
     std::string name = packet->type == PLAYER_NAME_UPDATE_NAMELESS ? std::string(LookupMessage(MSI_NAMELESS_USER))
-                                                                 : std::string(std::string(packet->name, packet->name + sizeof(packet->name)).c_str());
+                                                                   : std::string(std::string(packet->name, packet->name + sizeof(packet->name)).c_str());
     SetPlayerName(packet->characterId, name);
   }
 }

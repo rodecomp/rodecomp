@@ -28,12 +28,10 @@ void CGameMode::SendSyncRequest(bool force) {
   g_nProtectGameGuardMgr->Tick();
   this->syncAcknowledged = 0;
   this->syncRequestTick = timeGetTime();
-
   GameTickPacket packet;
   packet.id = ID_CZ_REQUEST_TIME2;
   packet.tick = timeGetTime();
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-
   if (g_pingLogEnabled) {
     g_pingLogTicks.push_back(timeGetTime());
     if (g_pingLogFirstTick == 0) {

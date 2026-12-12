@@ -41,7 +41,6 @@ CConnection::CConnection() : m_socket(INVALID_SOCKET), m_deferred(0), m_sendDead
 // OFFSET: 0x00C7C280
 // FUNCTION: fn_20384
 CConnection::~CConnection() = default;
-
 // OFFSET: 0x00C7C1C0
 // FUNCTION: fn_20383
 CRagConnection::CRagConnection() : m_replayMode(0) {
@@ -50,7 +49,6 @@ CRagConnection::CRagConnection() : m_replayMode(0) {
 // INLINED
 CRagConnection::~CRagConnection() {
 }
-
 
 namespace {
   // INLINED
@@ -90,11 +88,9 @@ namespace {
 // STATIC: 0x016FDC8C
 // GLOBAL: gl_24391
 int(WSAAPI* g_connectionSend)(SOCKET, const char*, int, int);
-
 // STATIC: 0x016FDC90
 // GLOBAL: gl_24392
 int(WSAAPI* g_connectionReceive)(SOCKET, char*, int, int);
-
 // OFFSET: 0x00C7C400
 // FUNCTION: fn_20387
 bool CRagConnection::CheckConnectionRuntime() {
@@ -127,12 +123,10 @@ void Cleanup() {
 // FUNCTION: fn_20389
 bool CConnection::Connect(const ConnectionEndpoint& endpoint) {
   this->SetBlock(0);
-
   this->m_input.Init(0xA000);
   this->m_output.Init(0xA000);
   this->m_pending.Init(0xA000);
   this->m_socket = socket(AF_INET, SOCK_STREAM, 0);
-
   if (this->m_socket == INVALID_SOCKET) {
     return false;
   }
@@ -188,7 +182,6 @@ bool CConnection::Receive() {
     FD_ZERO(&readable);
     FD_SET(this->m_socket, &readable);
     const int ready = select(0, &readable, nullptr, nullptr, &timeout);
-
     if (ready == SOCKET_ERROR || ready <= 0) {
       return true;
     }
@@ -228,7 +221,6 @@ bool CConnection::Flush() {
     FD_ZERO(&writable);
     FD_SET(this->m_socket, &writable);
     const int ready = select(0, nullptr, &writable, nullptr, &timeout);
-
     if (ready != SOCKET_ERROR) {
       if (ready <= 0) {
         return true;
@@ -405,19 +397,20 @@ bool InitializeConnections() {
   g_connectionSend = reinterpret_cast<decltype(g_connectionSend)>(GetProcAddress(ws2Module, OBFUSCATE_TEXT("send", 0x3FA3AFA7035DE3FFULL)));
   g_connectionReceive = reinterpret_cast<decltype(g_connectionReceive)>(GetProcAddress(ws2Module, OBFUSCATE_TEXT("recv", 0x114901C7E37F6D49ULL)));
   if (g_connectionSend == nullptr) {
-    MessageBoxA(nullptr, OBFUSCATE_TEXT("GetProcAddress(\"send\") Failed.", 0x7D5D0F110B6B8371ULL),
-                OBFUSCATE_TEXT("Module Hooking Error", 0xADC51BF9C98B413DULL), MB_OK);
+    MessageBoxA(
+      nullptr, OBFUSCATE_TEXT("GetProcAddress(\"send\") Failed.", 0x7D5D0F110B6B8371ULL), OBFUSCATE_TEXT("Module Hooking Error", 0xADC51BF9C98B413DULL), MB_OK
+    );
     g_connectionSend = send;
   }
 
   if (g_connectionReceive == nullptr) {
-    MessageBoxA(nullptr, OBFUSCATE_TEXT("GetProcAddress(\"recv\") Failed.", 0xDF8117FF49CFF551ULL),
-                OBFUSCATE_TEXT("Module Hooking Error", 0x6BDF334F2BFDAD51ULL), MB_OK);
+    MessageBoxA(
+      nullptr, OBFUSCATE_TEXT("GetProcAddress(\"recv\") Failed.", 0xDF8117FF49CFF551ULL), OBFUSCATE_TEXT("Module Hooking Error", 0x6BDF334F2BFDAD51ULL), MB_OK
+    );
     g_connectionReceive = recv;
   }
 
   GetRagConnection().CheckConnectionRuntime();
-
   return true;
 }
 

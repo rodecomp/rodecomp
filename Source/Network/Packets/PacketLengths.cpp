@@ -1,7 +1,6 @@
 #include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/PacketId.h"
 
-
 // GLOBAL: gl_24489
 PacketLengths g_packetLengths;
 
@@ -23,7 +22,6 @@ __declspec(noinline) PacketLengthResult PacketLengths::Lookup(int id) const {
 
   return {1, entry->second.length};
 }
-
 
 // OFFSET: 0x00B08F60
 // FUNCTION: fn_46729
@@ -249,7 +247,6 @@ PacketLengths::PacketLengths() {
 }
 
 PacketLengths::~PacketLengths() = default;
-
 // OFFSET: 0x00B02100
 // FUNCTION: fn_18385
 __declspec(noinline) void PacketLengths::Register(int id, int length, int variable, int record) {
