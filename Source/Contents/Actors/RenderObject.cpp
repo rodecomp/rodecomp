@@ -3737,8 +3737,10 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
   float z;
   if (target == nullptr) {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
-    x = this->placement.position.x - (player->placement.position.x - this->placement.position.x);
-    z = this->placement.position.z - (player->placement.position.z - this->placement.position.z);
+    x = this->placement.position.x;
+    z = this->placement.position.z;
+    x -= player->placement.position.x - x;
+    z -= player->placement.position.z - z;
   } else {
     x = target->placement.position.x;
     z = target->placement.position.z;
