@@ -184,7 +184,6 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
 
   for (int ec = 0; ec < 4; ++ec) {
     EffectPrimitiveSlot& slot = this->state.slots[ec];
-    const vector3d& vecBPre = slot.vecBPre;
     const vector3d& vecBNow = slot.vecBNow;
     if (slot.life > 0 && this->state.alpha > 0.0f) {
       for (int seg = 0; seg < this->state.numSegment; ++seg) {
@@ -206,8 +205,9 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
 
           const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
           const double scale = this->state.records[seg].scale;
-          const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
-          const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
+          const double distance = distanceScale;
+          const float top = static_cast<float>(cell.y * scale * cell.scaleY * distance + screenY);
+          const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distance + screenY);
           if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
             continue;
           }
@@ -215,24 +215,24 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           float left;
           float right;
           if ((cell.mirrored & 1) != 0) {
-            left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
-            right = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
+            left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
+            right = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
             if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
               continue;
             }
           } else {
-            left = static_cast<float>(cell.x * scale * cell.scaleX * distanceScale + screenX);
-            right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distanceScale + screenX);
+            left = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
+            right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
             if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
               continue;
             }
           }
 
           SpriteQuad quad;
-          quad.bottom = vecBPre.y + bottom;
-          quad.top = vecBPre.y + top;
-          quad.right = vecBPre.x + right;
-          quad.left = vecBPre.x + left;
+          quad.left = slot.vecBPre.x + left;
+          quad.right = slot.vecBPre.x + right;
+          quad.top = slot.vecBPre.y + top;
+          quad.bottom = slot.vecBPre.y + bottom;
           quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
@@ -241,13 +241,13 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
           const float glowTop = top - 2.0f;
-          quad.top = vecBPre.y + glowTop;
+          quad.top = slot.vecBPre.y + glowTop;
           const float glowBottom = bottom + 2.0f;
-          quad.bottom = vecBPre.y + glowBottom;
+          quad.bottom = slot.vecBPre.y + glowBottom;
           const float glowLeft = left - 2.0f;
-          quad.left = glowLeft + vecBPre.x;
+          quad.left = glowLeft + slot.vecBPre.x;
           const float glowRight = right + 2.0f;
-          quad.right = glowRight + vecBPre.x;
+          quad.right = glowRight + slot.vecBPre.x;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
           if (slot.flag1[0] == 2) {
@@ -259,10 +259,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
-          quad.bottom = vecBNow.y + bottom;
-          quad.top = vecBNow.y + top;
-          quad.right = vecBNow.x + right;
           quad.left = vecBNow.x + left;
+          quad.right = vecBNow.x + right;
+          quad.top = vecBNow.y + top;
+          quad.bottom = vecBNow.y + bottom;
           quad.color = ((((((static_cast<short>(alpha) / 2) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
@@ -285,10 +285,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
-          quad.bottom = slot.vecTPre.y + bottom;
-          quad.top = slot.vecTPre.y + top;
-          quad.right = slot.vecTPre.x + right;
           quad.left = slot.vecTPre.x + left;
+          quad.right = slot.vecTPre.x + right;
+          quad.top = slot.vecTPre.y + top;
+          quad.bottom = slot.vecTPre.y + bottom;
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
           quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
