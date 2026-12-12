@@ -53,9 +53,10 @@ __forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) 
   points[0].x = particle->scale * cosine;
   points[0].y = 0.0f;
   points[0].z = particle->scale * sine;
-  points[1].x = points[0].x + offsetX;
-  points[1].y = points[0].y - height;
-  points[1].z = points[0].z + offsetZ;
+  const EffectPoint inner = points[0];
+  points[1].x = inner.x + offsetX;
+  points[1].y = inner.y - height;
+  points[1].z = inner.z + offsetZ;
 
   if (particle->columnIndex >= 1 && particle->columnIndex <= 20) {
     particle->vertices[1].x = points[1].x;
