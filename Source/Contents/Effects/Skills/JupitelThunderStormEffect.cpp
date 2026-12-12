@@ -72,14 +72,13 @@ void CJupitelThunderStormEffect::Close() {
 void CJupitelThunderStormEffect::Open() {
   const float* origin = this->position;
   const float* target = this->sourcePosition;
-  const float dx = target[0] - origin[0];
-  const float dy = target[1] - origin[1];
-  const float dz = target[2] - origin[2];
-  const float distance = SquareRoot(dy * dy + dx * dx + dz * dz);
+  const vector3d delta = {target[0] - origin[0], target[1] - origin[1], target[2] - origin[2]};
+  const float distance = SquareRoot(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
   const float speed = distance / static_cast<float>(this->duration);
 
   this->step = vector3d{target[0] - origin[0], target[1] - origin[1], target[2] - origin[2]};
-  const float scale = 1.0f / SquareRoot(this->step.x * this->step.x + this->step.y * this->step.y + this->step.z * this->step.z);
+  const vector3d& direction = this->step;
+  const float scale = 1.0f / SquareRoot(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
   this->step = this->step * scale * speed;
 
   const float angle = ScreenAngle(origin, target, g_modeMgr.GetGameMode()->camera->frame.view.values);
