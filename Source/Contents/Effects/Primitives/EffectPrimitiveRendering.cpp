@@ -5469,7 +5469,10 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
       vec3 += this->state.slots[ec].vecBNow;
       vec4 += this->state.slots[ec].vecBNow;
 
-      const short pw = this->state.isChangeProcessed == DRIFTING_ORB_DISPERSING ? 0 : 10;
+      short pw = 10;
+      if (this->state.isChangeProcessed == DRIFTING_ORB_DISPERSING) {
+        pw = 0;
+      }
 
       if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_BROWN_GLOW) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 68, 42, 30, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -8292,6 +8295,10 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
   ZeroVector3d vec2;
   ZeroVector3d vec3;
   ZeroVector3d vec4;
+  ZeroVector3d vec5;
+  ZeroVector3d vec6;
+  ZeroVector3d vec7;
+  ZeroVector3d vec8;
   int rpCnt = 0;
   unsigned char red;
   unsigned char green;
@@ -8375,10 +8382,10 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       vec4.Set(g_cosTable[315] * rx, 0.0f, g_sinTable[315] * rx);
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      const vector3d vec5{vec1.x, vec1.y, vec1.z};
-      const vector3d vec6{vec2.x, vec2.y, vec2.z};
-      const vector3d vec7{vec3.x, vec3.y, vec3.z};
-      const vector3d vec8{vec4.x, vec4.y, vec4.z};
+      vec5 = vec1;
+      vec6 = vec2;
+      vec7 = vec3;
+      vec8 = vec4;
       int dif;
       int count;
 
@@ -9065,10 +9072,10 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       }
       else if (this->state.slots[ec].flag1[2] >= 17 && this->state.slots[ec].flag1[2] <= 31)
       {
-        vec4.z+=6.0f;
-        vec3.z+=6.0f;
-        vec2.z+=6.0f;
         vec1.z+=6.0f;
+        vec2.z+=6.0f;
+        vec3.z+=6.0f;
+        vec4.z+=6.0f;
       }
 
       this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->state.slots[0].alphaT,this->state.slots[1].alphaT);
