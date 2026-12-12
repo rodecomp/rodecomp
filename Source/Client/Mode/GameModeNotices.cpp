@@ -5831,8 +5831,9 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
   char message[256];
   std::memset(message, 0, sizeof(message));
 
-  std::uint32_t color;
-  if (packet->state) {
+  const bool active = packet->state != 0;
+  std::uint32_t color = active ? 0xFFFF00 : 0xFF;
+  if (active) {
     if (packet->aid == g_session.m_aid) {
       ActiveSkillEffect effect;
       effect.expiration = 999999;
@@ -5850,7 +5851,6 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       g_activeSkillEffects.push_back(effect);
     }
 
-    color = 0xFFFF00;
     switch (packet->type) {
     case EFST_TWOHANDQUICKEN:
     case EFST_ATTHASTE_POTION1:
@@ -6322,7 +6322,6 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       }
     }
 
-    color = 0xFF;
     switch (packet->type) {
     case EFST_TWOHANDQUICKEN:
     case EFST_ATTHASTE_POTION1:
@@ -7100,8 +7099,6 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
         if (action.text) {
           color = action.color;
           StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", action.text);
-        } else {
-          color = 0xFF;
         }
         break;
       }
