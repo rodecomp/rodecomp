@@ -6079,7 +6079,11 @@ void CGameMode::ApplyStatusChange(
         if (type != EFST_DAILYSENDMAILCNT) {
           ActiveSkillEffect effect;
           effect.id = type;
-          effect.expiration = remaining == 9999 ? 999999 : now + remaining;
+          int expiration = now + remaining;
+          if (remaining == 9999) {
+            expiration = 999999;
+          }
+          effect.expiration = expiration;
           if (type >= EFST_SUMMON1 && type <= EFST_SUMMON5) {
             effect.value1 = value1 & 3;
           } else if (type == EFST_ROLLINGCUTTER || type == EFST_HEAD_EQUIPMENT_EFFECT || type == EFST_MADOGEAR_TYPE) {
@@ -6260,9 +6264,11 @@ void CGameMode::ApplyStatusChange(
             g_effectMgr->Retire(player->render.accountId, EF_NEW_ROLLINGCUTTER_COUNT_01 + i);
             g_effectMgr->Retire(player->render.accountId, EF_MINEFFECT_ROLLINGCUTTER_01 + i);
           }
-          g_effectMgr->Spawn(
-            player->render.accountId, g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? value1 + (EF_MINEFFECT_ROLLINGCUTTER_01 - 1) : value1 + (EF_NEW_ROLLINGCUTTER_COUNT_01 - 1), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
-          );
+          if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+            g_effectMgr->Spawn(player->render.accountId, value1 + (EF_MINEFFECT_ROLLINGCUTTER_01 - 1), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          } else {
+            g_effectMgr->Spawn(player->render.accountId, value1 + (EF_NEW_ROLLINGCUTTER_COUNT_01 - 1), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          }
           std::sprintf(message, "");
         }
         break;
@@ -6736,11 +6742,12 @@ void CGameMode::ApplyStatusChange(
         const int minutes = remaining / kMsPerMinute;
         if (minutes > 0) {
           const int hours = minutes / 60;
-          if (hours > 0) {
-            const std::string text = FormatOwnedString(LookupMessage(MSI_RECEIVEITEM_VALUE_1), hours, minutes % 60, value1);
+          const int rest = minutes % 60;
+          if (hours <= 0) {
+            const std::string text = FormatOwnedString(LookupMessage(MSI_RECEIVEITEM_VALUE), minutes, value1);
             std::strcpy(message, text.c_str());
           } else {
-            const std::string text = FormatOwnedString(LookupMessage(MSI_RECEIVEITEM_VALUE), minutes, value1);
+            const std::string text = FormatOwnedString(LookupMessage(MSI_RECEIVEITEM_VALUE_1), hours, rest, value1);
             std::strcpy(message, text.c_str());
           }
         } else {
@@ -7580,7 +7587,11 @@ void CGameMode::ApplyStatusChange(
       char text[512];
       std::sprintf(text, "%s%s", name, message);
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), color, std::strlen(name) > 1 ? 10 : 8, 0, 0);
+      if (std::strlen(name) > 1) {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), color, 10, 0, 0);
+      } else {
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), color, 8, 0, 0);
+      }
     }
 
     if (aid == g_session.m_aid) {
@@ -17634,15 +17645,18 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
         effect->SetLifeTime(delay);
       }
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_TETRA_CORE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_TETRA_VORTEX_CORE_GROUND, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_TETRA_VORTEX_CORE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    }
-    if (effect) {
-      effect->SetLifeTime(delay);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     }
     return;
   case WL_COMET:
@@ -17652,15 +17666,18 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
         effect->SetLifeTime(delay);
       }
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_COMET_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_COMET_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_COMET_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    }
-    if (effect) {
-      effect->SetLifeTime(delay);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     }
     return;
   case WL_JACKFROST:
@@ -17795,15 +17812,18 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
         effect->SetLifeTime(delay);
       }
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_CART_CANNON_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_CART_CANNON_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_CART_CANNON_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    }
-    if (effect) {
-      effect->SetLifeTime(delay);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     }
     return;
   case NPC_RAYOFGENESIS:
@@ -18097,7 +18117,8 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     return;
   case CD_COMPETENTIA: {
     if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effect = g_effectMgr->Spawn(actor->render.accountId, EF_COMPETENTIA_EFFECT, actor->placement.position, 0, -1, 0, 0);
+      EffectLists* effects = g_effectMgr;
+      effect = effects->Spawn(actor->render.accountId, EF_COMPETENTIA_EFFECT, actor->placement.position, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
