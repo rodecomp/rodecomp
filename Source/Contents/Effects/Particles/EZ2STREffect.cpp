@@ -1598,41 +1598,39 @@ static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
 // OFFSET: 0x00B51A60
 // FUNCTION: fn_19032
 bool CEZ2STREffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
-  if (this->headAttached != 1 && this->IsAttachedToHead() != true) {
-    return false;
-  }
+  if (this->headAttached == 1 || this->IsAttachedToHead() == true) {
+    CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor));
+    if (!actor) {
+      return false;
+    }
 
-  CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor));
-  if (!actor) {
-    return false;
-  }
+    float offsetX = GetHatEffectOffsetX(this->id, particle->m_name.c_str());
+    float offsetY = static_cast<float>(GetHatEffectOffsetY(this->id, actor));
+    if (this->jobScaled == 1 && g_session.IsDoramJob(actor->GetEffectiveJob(-1)) == true) {
+      offsetY -= 3.0f;
+    }
 
-  float offsetX = GetHatEffectOffsetX(this->id, particle->m_name.c_str());
-  float offsetY = static_cast<float>(GetHatEffectOffsetY(this->id, actor));
-  if (this->jobScaled == 1 && g_session.IsDoramJob(actor->GetEffectiveJob(-1)) == true) {
-    offsetY -= 3.0f;
-  }
+    float factor = g_session.GetSkillFactor(actor->GetEffectiveJob(-1));
+    if (static_cast<bool>((actor->render.flags >> 4) & 1) && this->fadePulse == 1) {
+      float scale = 1.0f;
+      actor->ScaleByFadePulse(scale);
+      factor = scale * factor;
+    }
 
-  float factor = g_session.GetSkillFactor(actor->GetEffectiveJob(-1));
-  if (static_cast<bool>((actor->render.flags >> 4) & 1) && this->fadePulse == 1) {
-    float scale = 1.0f;
-    actor->ScaleByFadePulse(scale);
-    factor = scale * factor;
-  }
-
-  float shiftY = factor * offsetY;
-  float shiftX = offsetX * factor;
-  if (shiftX >= 0.0f || shiftY >= 0.0f) {
-    vector3d position = particle->position;
-    const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-    const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
-    vector3d viewPosition;
-    TransformToView(viewPosition, position, view);
-    viewPosition.x += shiftX;
-    viewPosition.y -= shiftY;
-    MatrixMult(position, viewPosition, inverse);
-    particle->position = position;
-    return true;
+    float shiftY = factor * offsetY;
+    float shiftX = offsetX * factor;
+    if (shiftY >= 0.0f || shiftX >= 0.0f) {
+      vector3d position = particle->position;
+      const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
+      const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
+      vector3d viewPosition;
+      TransformToView(viewPosition, position, view);
+      viewPosition.x += shiftX;
+      viewPosition.y -= shiftY;
+      MatrixMult(position, viewPosition, inverse);
+      particle->position = position;
+      return true;
+    }
   }
 
   return false;
