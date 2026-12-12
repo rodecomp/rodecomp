@@ -174,7 +174,7 @@ ReplaySection::~ReplaySection() {
 
 // OFFSET: 0x00B83540
 // FUNCTION: fn_19300
-Replay::Replay() : cipherIndex(0), cipherBase(0), cipherKey(0), recordingState(0), playbackState(0) {
+Replay::Replay() {
   this->state = REPLAY_STATE_IDLE;
   this->baseFrame = 0;
   this->started = 0;
@@ -193,8 +193,8 @@ Replay::Replay() : cipherIndex(0), cipherBase(0), cipherKey(0), recordingState(0
   this->file = nullptr;
   this->fileOffset = 0;
   this->previousTick = timeGetTime();
-  this->playbackState = 0;
-  this->recordingState = 0;
+  this->cipherState.playbackState = 0;
+  this->cipherState.recordingState = 0;
   this->cachedPackets.resize(3143, ReplayCachedPacket{});
   this->cachedPackets[2459].enabled = true;
   this->cachedPackets[470].enabled = true;
@@ -211,16 +211,16 @@ static __forceinline std::size_t WriteReplaySection(Replay& replay, int id, std:
 
   const std::uint32_t sectionBytes = replay.sections[id].bytes;
   if (sectionBytes != 0) {
-    replay.cipherBase = replay.header.key0 >> 5;
+    replay.cipherState.cipherBase = replay.header.key0 >> 5;
     const int count = sectionBytes / 4;
-    replay.cipherIndex = 0;
-    replay.cipherKey = replay.header.key1 >> 3;
+    replay.cipherState.cipherIndex = 0;
+    replay.cipherState.cipherKey = replay.header.key1 >> 3;
 
     for (int index = 0; index < count; ++index) {
-      ++replay.cipherIndex;
+      ++replay.cipherState.cipherIndex;
       std::uint32_t word;
       std::memcpy(&word, data + index * sizeof(word), sizeof(word));
-      word ^= (replay.cipherBase + replay.cipherIndex) * replay.cipherKey;
+      word ^= (replay.cipherState.cipherBase + replay.cipherState.cipherIndex) * replay.cipherState.cipherKey;
       std::memcpy(data + index * sizeof(word), &word, sizeof(word));
     }
   }
@@ -386,14 +386,14 @@ __declspec(noinline) bool Replay::Cipher(std::uint32_t bytes, void* data) {
   }
 
   auto* words = static_cast<std::uint32_t*>(data);
-  this->cipherBase = this->header.key0 >> 5;
+  this->cipherState.cipherBase = this->header.key0 >> 5;
   const int count = bytes / 4;
-  this->cipherIndex = 0;
-  this->cipherKey = this->header.key1 >> 3;
+  this->cipherState.cipherIndex = 0;
+  this->cipherState.cipherKey = this->header.key1 >> 3;
 
   for (int index = 0; index < count; ++index) {
-    ++this->cipherIndex;
-    words[index] ^= (this->cipherBase + this->cipherIndex) * this->cipherKey;
+    ++this->cipherState.cipherIndex;
+    words[index] ^= (this->cipherState.cipherBase + this->cipherState.cipherIndex) * this->cipherState.cipherKey;
   }
 
   return true;
@@ -409,13 +409,13 @@ static bool Decipher(Replay& replay, std::uint32_t bytes, void* data) {
   const std::uint32_t key = replay.header.key1 >> 3;
   const int count = bytes / 4;
   const std::uint32_t base = replay.header.key0 >> 5;
-  replay.cipherKey = key;
-  replay.cipherIndex = 0;
-  replay.cipherBase = base;
+  replay.cipherState.cipherKey = key;
+  replay.cipherState.cipherIndex = 0;
+  replay.cipherState.cipherBase = base;
 
   for (int index = 0; index < count; ++index) {
-    ++replay.cipherIndex;
-    words[index] ^= (replay.cipherBase + replay.cipherIndex) * replay.cipherKey;
+    ++replay.cipherState.cipherIndex;
+    words[index] ^= (replay.cipherState.cipherBase + replay.cipherState.cipherIndex) * replay.cipherState.cipherKey;
   }
 
   return true;

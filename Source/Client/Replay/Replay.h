@@ -123,11 +123,16 @@ public:
   /* 01DC */ std::FILE* file;
   /* 01E0 */ std::uint32_t fileOffset;
   /* 01E4 */ std::uint32_t records;
-  /* 01E8 */ std::uint32_t cipherIndex;
-  /* 01EC */ std::uint32_t cipherBase;
-  /* 01F0 */ std::uint32_t cipherKey;
-  /* 01F4 */ int recordingState;
-  /* 01F8 */ int playbackState;
+  struct ReplayCipherState {
+    /* 0000 */ std::uint32_t cipherIndex;
+    /* 0004 */ std::uint32_t cipherBase;
+    /* 0008 */ std::uint32_t cipherKey;
+    /* 000C */ int recordingState;
+    /* 0010 */ int playbackState;
+    // INLINED
+    ReplayCipherState() : cipherIndex(0), cipherBase(0), cipherKey(0), recordingState(0), playbackState(0) {}
+  };
+  /* 01E8 */ ReplayCipherState cipherState;
 
   Replay();
   // OFFSET: 0x00B83B90
@@ -279,6 +284,6 @@ static_assert(offsetof(Replay, header) + offsetof(ReplayHeader, options) + offse
 static_assert(offsetof(Replay, sections) == 0xD2);
 static_assert(offsetof(Replay, fileMode) == 0x1D8);
 static_assert(offsetof(Replay, file) == 0x1DC);
-static_assert(offsetof(Replay, cipherIndex) == 0x1E8);
-static_assert(offsetof(Replay, playbackState) == 0x1F8);
+static_assert(offsetof(Replay, cipherState) == 0x1E8);
+static_assert(offsetof(Replay, cipherState) + 0x10 == 0x1F8);
 #endif

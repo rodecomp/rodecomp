@@ -2472,8 +2472,8 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     this->UpdateRecordTime();
     return 0;
   case UM_SETPOS:
-    Replay::Instance().recordingState = this->geometry.x;
-    Replay::Instance().playbackState = this->geometry.y;
+    Replay::Instance().cipherState.recordingState = this->geometry.x;
+    Replay::Instance().cipherState.playbackState = this->geometry.y;
     return 0;
   case UM_REFRESH:
     this->Invalidate();

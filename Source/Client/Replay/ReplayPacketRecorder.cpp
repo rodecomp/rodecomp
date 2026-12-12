@@ -78,12 +78,12 @@ __forceinline bool Replay::Record(std::uint16_t bytes, const void* packet, int e
     const std::uint32_t key = this->header.key1 >> 3;
     const int count = bytes / 4;
     const std::uint32_t base = this->header.key0 >> 5;
-    this->cipherKey = key;
-    this->cipherIndex = 0;
-    this->cipherBase = base;
+    this->cipherState.cipherKey = key;
+    this->cipherState.cipherIndex = 0;
+    this->cipherState.cipherBase = base;
     for (int index = 0; index < count; ++index) {
-      ++this->cipherIndex;
-      words[index].value ^= (this->cipherBase + this->cipherIndex) * this->cipherKey;
+      ++this->cipherState.cipherIndex;
+      words[index].value ^= (this->cipherState.cipherBase + this->cipherState.cipherIndex) * this->cipherState.cipherKey;
     }
   }
 

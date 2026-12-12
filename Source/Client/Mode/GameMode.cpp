@@ -8317,7 +8317,7 @@ void CGameMode::InitializeState() {
   if (replayState == REPLAY_STATE_RECORDING_MAP_CHANGE) {
     Replay::Instance().SetState(REPLAY_STATE_RECORDING);
     g_windowMgr.EnsureWindow(WID_REPLAYRECCONTROLWND);
-    g_windowMgr.replayRecordControlWnd->Move(Replay::Instance().recordingState, Replay::Instance().playbackState);
+    g_windowMgr.replayRecordControlWnd->Move(Replay::Instance().cipherState.recordingState, Replay::Instance().cipherState.playbackState);
     g_windowMgr.replayRecordControlWnd->SendMsg(nullptr, UM_REPLAY_FRAMED_DATA, 0, 0, 0, 0);
   } else if (replayState == REPLAY_STATE_PLAYING_MAP_CHANGE) {
     Replay::Instance().SetState(REPLAY_STATE_PLAYING);
