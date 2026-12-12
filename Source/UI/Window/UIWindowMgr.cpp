@@ -958,12 +958,13 @@ void UIWindowMgr::Shutdown() {
         continue;
       }
     }
-    if (this->persistentWindows.find(*it) != this->persistentWindows.end()) {
-      this->persistentWindows.erase(*it);
+    UIWindow*& window = *it;
+    if (this->persistentWindows.count(window)) {
+      this->persistentWindows.erase(window);
     }
-    (*it)->StoreInfo();
-    delete *it;
-    *it = nullptr;
+    window->StoreInfo();
+    delete window;
+    window = nullptr;
   }
 
   for (std::map<HWND, CWebBrowser*>::iterator entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {
