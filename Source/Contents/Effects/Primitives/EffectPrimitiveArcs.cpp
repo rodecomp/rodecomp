@@ -355,8 +355,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
   for (int ec = 0; ec < 4; ++ec) {
     for (int seg = 0; seg < this->state.numSegment; ++seg) {
       const EffectPrimitiveRecord& record = this->state.records[seg];
-      vector3d position = record.position;
-      position += this->state.slots[ec].vecBNow;
+      vector3d position = record.position + this->state.slots[ec].vecBNow;
       const float depth = position.y * wtm.values[5] + position.x * wtm.values[2] + position.z * wtm.values[8] + wtm.values[11];
 
       float screenX;
@@ -396,13 +395,13 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
           }
         }
 
+        short alpha = static_cast<short>(cell.colorChannels.alpha * g_segmentSpriteAlphaScale);
         SpriteQuad quad;
         quad.top = top;
         quad.left = left;
         quad.bottom = bottom;
         quad.right = right;
         quad.image = image;
-        short alpha = static_cast<short>(cell.colorChannels.alpha * 0.85f);
         quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
         quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
         if ((this->state.pattern & 0x200) != 0) {
