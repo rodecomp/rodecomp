@@ -3489,10 +3489,14 @@ const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family
   if (width > maxWidth) {
     int bytes = 0;
     int total = 0;
-    const char* source = text;
     const char* current = text;
     const char* end = text + std::strlen(text);
 
+    if (current >= end) {
+      return text;
+    }
+
+    maxWidth -= ellipsisWidth;
     while (current < end) {
       const int previous = bytes;
       const char* start = current;
@@ -3501,7 +3505,7 @@ const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family
       const int stepWidth = MeasureTextWidth(this, start, step, family, height, bold, 0);
       bytes += step;
       total += stepWidth;
-      if (total > maxWidth - ellipsisWidth) {
+      if (total > maxWidth) {
         bytes = previous;
         break;
       }
@@ -3509,10 +3513,10 @@ const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family
 
     if (bytes > 0) {
       char* buffer = new char[bytes + 1];
-      std::memcpy(buffer, source, bytes);
+      std::memcpy(buffer, text, bytes);
       buffer[bytes] = '\0';
       // GLOBAL: gl_24797
-      static std::string clipped;
+      static std::string clipped = "";
       clipped = buffer + std::string("...");
       delete[] buffer;
       return clipped.c_str();
