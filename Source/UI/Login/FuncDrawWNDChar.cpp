@@ -126,13 +126,13 @@ void FuncDrawWNDChar::Draw(bool option) {
     }
 
     const std::uint32_t* palette = sprite->palette;
-    switch (layer - WNDCHAR_LAYER_BODY) {
-      case SPRITE_LAYER_BODY:
+    switch (layer) {
+      case WNDCHAR_LAYER_BODY:
         if (this->m_bodyStyle > 0) {
           palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->bodyPaletteName))->palette;
         }
         break;
-      case SPRITE_LAYER_HEAD:
+      case WNDCHAR_LAYER_HEAD:
         if (this->m_headPalette > 0) {
           palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->headPaletteName))->palette;
         }
