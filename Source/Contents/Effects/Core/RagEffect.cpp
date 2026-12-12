@@ -46,6 +46,7 @@
 #include "Render/DeviceContext/DCSurface.h"
 #include <algorithm>
 #include <atomic>
+#include <bit>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -15157,8 +15158,10 @@ __declspec(safebuffers) void CRagEffect::SandScatter() {
 void CRagEffect::SendMsg(
   CGameObject* sender, int messageLow, int messageHigh, std::int64_t first, int secondLow, int secondHigh, int thirdLow, int thirdHigh
 ) {
-  const std::int64_t message = static_cast<std::int64_t>(static_cast<std::uint64_t>(static_cast<std::uint32_t>(messageHigh)) << 32 | static_cast<std::uint32_t>(messageLow));
-  const std::int64_t second = static_cast<std::int64_t>(static_cast<std::uint64_t>(static_cast<std::uint32_t>(secondHigh)) << 32 | static_cast<std::uint32_t>(secondLow));
+  const int messageParts[] = {messageLow, messageHigh};
+  const std::int64_t message = std::bit_cast<std::int64_t>(messageParts);
+  const int secondParts[] = {secondLow, secondHigh};
+  const std::int64_t second = std::bit_cast<std::int64_t>(secondParts);
 
   switch (message) {
   case AM_CHILD_DEAD:
