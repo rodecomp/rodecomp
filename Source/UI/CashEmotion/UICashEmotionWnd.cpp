@@ -1141,7 +1141,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
   switch (message) {
   case UM_DEFPUSH:
     this->RefreshCurrentList();
-    return 0;
+    break;
 
   case UM_SETINFO:
     this->m_placement = reinterpret_cast<CashEmotionListWndInfo*>(argument1);
@@ -1181,20 +1181,22 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       break;
 
     case ID_RADIOBTN: {
+      std::map<char, UIWindow*>::iterator current;
       if (this->m_tab != CASH_EMOTION_TAB_NONE) {
-        auto current = this->m_tabs.find(this->m_tab);
+        current = this->m_tabs.find(this->m_tab);
         if (current == this->m_tabs.end() || sender == current->second) {
           break;
         }
       }
 
       char selected = 0;
-      for (const auto [id, button] : this->m_tabs) {
-        if (sender == button) {
-          button->SendMsg(nullptr, UM_SETSTATE, 1, 0, 0, 0);
-          selected = id;
+      for (auto it = this->m_tabs.begin(), end = this->m_tabs.end(); it != end; ++it) {
+        const auto tab = *it;
+        if (sender == tab.second) {
+          tab.second->SendMsg(nullptr, UM_SETSTATE, 1, 0, 0, 0);
+          selected = tab.first;
         } else {
-          button->SendMsg(nullptr, UM_SETSTATE, 0, 0, 0, 0);
+          tab.second->SendMsg(nullptr, UM_SETSTATE, 0, 0, 0, 0);
         }
       }
       this->SetTab(selected);
@@ -1232,7 +1234,8 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
           break;
         }
 
-        const char* format = g_simpleStringMgr->GetString(free ? "EMSG_CASH_EMOTION_FREE_PURCHASE_QUESTION" : "EMSG_CASH_EMOTION_PURCHASE_QUESTION");
+        CSimpleStringMgr* strings = g_simpleStringMgr;
+        const char* format = strings->GetString(free ? "EMSG_CASH_EMOTION_FREE_PURCHASE_QUESTION" : "EMSG_CASH_EMOTION_PURCHASE_QUESTION");
         if (!format || std::strlen(format) == 0) {
           break;
         }
