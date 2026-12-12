@@ -38,13 +38,11 @@ __declspec(noinline) UISeekPartyWnd::~UISeekPartyWnd() {
 // FUNCTION: fn_12651
 void UISeekPartyWnd::OnCreate(int, int) {
   char text[0x80] = {};
-  const int minimum = g_session.m_partyBookingLevelLimit;
-  const int currentMax = g_session.m_maxLevel;
-  int maximum = currentMax;
-  if (minimum + 15 <= currentMax) {
-    maximum = minimum + 15;
+  if (g_session.m_partyBookingLevelLimit + 15 > g_session.m_maxLevel) {
+    std::sprintf(text, "%s - %d~%d", LookupMessage(MSI_PARTY_BOOKING_REQURT), g_session.m_partyBookingLevelLimit, g_session.m_maxLevel);
+  } else {
+    std::sprintf(text, "%s - %d~%d", LookupMessage(MSI_PARTY_BOOKING_REQURT), g_session.m_partyBookingLevelLimit, g_session.m_partyBookingLevelLimit + 15);
   }
-  std::sprintf(text, "%s - %d~%d", LookupMessage(MSI_PARTY_BOOKING_REQURT), minimum, maximum);
 
   this->m_label = new UIStaticText();
   this->m_label->SetSize(this->geometry.width - 32, 15);
