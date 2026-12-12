@@ -3,7 +3,6 @@
 template <>
 constexpr std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >& std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> >::append(const size_type _Count, const wchar_t _Ch);
 
-
 #include <vector>
 
 struct MacroReporterEntry;
@@ -61,6 +60,7 @@ constexpr void std::vector<UIButton*>::push_back(const value_type& _Val) {
 template __forceinline UIButton** std::allocator<UIButton*>::allocate(const std::size_t);
 template __forceinline void std::vector<UIButton*>::_Change_array(UIButton** const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x007EE0A0
@@ -73,14 +73,12 @@ constexpr auto std::vector<UIButton *,std::allocator<UIButton *> >::_Emplace_rea
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -121,7 +119,6 @@ constexpr void std::vector<MacroReporterRecord,std::allocator<MacroReporterRecor
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -212,14 +209,12 @@ constexpr auto std::vector<std::pair<UIBitmapButton *,UITextButton *>,std::alloc
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -257,14 +252,12 @@ constexpr auto std::vector<MacroReporterEntry,std::allocator<MacroReporterEntry>
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

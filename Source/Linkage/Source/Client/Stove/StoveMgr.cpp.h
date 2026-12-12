@@ -67,12 +67,13 @@ constexpr std::wstring& std::wstring::assign(const wchar_t* const _Ptr, const si
   }
 
   return _Reallocate_for(
-      _Count,
-      [](wchar_t* const _New_ptr, const size_type _Count, const wchar_t* const _Ptr) {
-        traits_type::copy(_New_ptr, _Ptr, _Count);
-        traits_type::assign(_New_ptr[_Count], wchar_t());
-      },
-      _Ptr);
+    _Count,
+    [](wchar_t* const _New_ptr, const size_type _Count, const wchar_t* const _Ptr) {
+      traits_type::copy(_New_ptr, _Ptr, _Count);
+      traits_type::assign(_New_ptr[_Count], wchar_t());
+    },
+    _Ptr
+  );
 }
 
 template <>

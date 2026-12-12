@@ -13,7 +13,7 @@
 template <>
 // OFFSET: 0x006F67E0
 // FUNCTION: fn_06848
-inline CEZ2STRParticle * & std::map<int,CEZ2STRParticle *,std::less<int>,std::allocator<std::pair<int const ,CEZ2STRParticle *> > >::operator[](int && _Keyval) {
+inline CEZ2STRParticle*& std::map<int, CEZ2STRParticle*, std::less<int>, std::allocator<std::pair<int const, CEZ2STRParticle*>>>::operator[](int&& _Keyval) {
   return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
 }
 

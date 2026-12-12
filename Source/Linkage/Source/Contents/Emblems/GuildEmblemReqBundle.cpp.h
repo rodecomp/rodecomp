@@ -6,6 +6,7 @@
 template void std::deque<CGuildEmblemReqBundle::Recent>::push_back(CGuildEmblemReqBundle::Recent&&);
 template void std::deque<CGuildEmblemReqBundle::Recent>::_Emplace_back_internal(CGuildEmblemReqBundle::Recent&&);
 
+
 // OFFSET: 0x0065C6C0
 // FUNCTION: fn_05151
 template <>
@@ -38,7 +39,6 @@ inline void std::deque<CGuildEmblemReqBundle::Recent,std::allocator<CGuildEmblem
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -77,7 +77,6 @@ inline void std::deque<std::pair<unsigned int,unsigned int>,std::allocator<std::
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;

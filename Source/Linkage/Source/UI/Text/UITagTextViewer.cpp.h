@@ -32,7 +32,6 @@ std::map<UIWindow*, TagTextViewer::Position>::_Mybase::~_Tree() noexcept {
 #include <vector>
 
 extern template std::string::basic_string(const char*);
-
 template <>
 // OFFSET: 0x0083FC00
 // FUNCTION: fn_10534
@@ -131,17 +130,14 @@ constexpr void std::vector<LineWindows,std::allocator<LineWindows> >::_Tidy() no
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
   }
 }
-
 
 #include "UI/Text/UITagTextViewer.h"
 #include "UI/Window/UIEnums.h"

@@ -12,7 +12,6 @@
 
 template __declspec(noinline) std::_Tree_find_result<std::map<unsigned, const char*>::_Mybase::_Nodeptr>
 std::map<unsigned, const char*>::_Mybase::_Find_lower_bound<unsigned>(const unsigned&) const;
-
 template <>
 // OFFSET: 0x00CA2FA0
 // FUNCTION: fn_20917
@@ -22,6 +21,7 @@ constexpr void std::vector<int,std::allocator<int> >::resize(const size_type _Ne
 
 template __declspec(noinline) const char** std::allocator<const char*>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
+
 
 template <>
 template <>
@@ -38,7 +38,6 @@ constexpr void std::vector<char const *,std::allocator<char const *> >::_Resize_
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

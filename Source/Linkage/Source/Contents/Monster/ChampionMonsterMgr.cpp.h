@@ -23,7 +23,9 @@ extern "C" {
 template std::vector<int>::~vector();
 template void std::vector<int>::_Tidy() noexcept;
 
+
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+
 
 template <>
 // OFFSET: 0x00ADE7C0

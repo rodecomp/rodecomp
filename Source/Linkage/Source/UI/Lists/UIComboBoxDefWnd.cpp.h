@@ -72,7 +72,6 @@ extern template std::size_t std::_Traits_find<std::char_traits<char>>(const char
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __declspec(noinline) std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 
-
 #include "UI/Window/WindowId.h"
 #include "Contents/Sprites/SpriteLayerOrder.h"
 #include "UI/Window/UIEnums.h"
@@ -123,14 +122,12 @@ constexpr auto std::vector<std::vector<UIString *,std::allocator<UIString *> >,s
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -168,14 +165,12 @@ constexpr auto std::vector<UIString *,std::allocator<UIString *> >::_Emplace_rea
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

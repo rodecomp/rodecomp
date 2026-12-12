@@ -53,14 +53,12 @@ constexpr auto std::vector<UICheckBox *,std::allocator<UICheckBox *> >::_Emplace
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -85,7 +83,6 @@ constexpr auto std::vector<UICheckBox *,std::allocator<UICheckBox *> >::_Emplace
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
 
 #include "UI/Window/WindowId.h"
 #include "Contents/Skin/SkinMgr.h"
@@ -132,14 +129,12 @@ constexpr auto std::vector<unsigned short,std::allocator<unsigned short> >::_Emp
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -205,25 +200,21 @@ template <>
 constexpr void std::vector<char,std::allocator<char> >::_Insert_range<char *>(const_iterator _Where, char * _First, char * _Last, std::forward_iterator_tag) {
   const pointer _Whereptr = _Where._Ptr;
   const auto _Count = std::_Convert_size<size_type>(static_cast<size_t>(std::distance(_First, _Last)));
-
   auto& _My_data = _Mypair._Myval2;
   pointer& _Mylast = _My_data._Mylast;
 
   const pointer _Oldfirst = _My_data._Myfirst;
   const pointer _Oldlast = _Mylast;
   const auto _Unused_capacity = static_cast<size_type>(_My_data._Myend - _Oldlast);
-
   if (_Count == 0) {
   } else if (_Count > _Unused_capacity) {
     const auto _Oldsize = static_cast<size_type>(_Oldlast - _Oldfirst);
-
     if (_Count > max_size() - _Oldsize) {
       _Xlength();
     }
 
     const size_type _Newsize = _Oldsize + _Count;
-    const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
     const pointer _Newvec = _Getal().allocate(_Newcapacity);
     const auto _Whereoff = static_cast<size_type>(_Whereptr - _Oldfirst);
     const pointer _Constructed_last = _Newvec + _Whereoff + _Count;
@@ -249,12 +240,10 @@ constexpr void std::vector<char,std::allocator<char> >::_Insert_range<char *>(co
     _Change_array(_Newvec, _Newsize, _Newcapacity);
   } else {
     const auto _Affected_elements = static_cast<size_type>(_Oldlast - _Whereptr);
-
     if (_Count < _Affected_elements) {
       _Mylast = _Umove(_Oldlast - _Count, _Oldlast, _Oldlast);
       std::_Move_backward_unchecked(_Whereptr, _Oldlast - _Count, _Oldlast);
       _Destroy(_Whereptr, _Whereptr + _Count);
-
       _TRY_BEGIN
       _Ucopy(_First, _Last, _Whereptr);
       _CATCH_ALL
@@ -277,7 +266,6 @@ constexpr void std::vector<char,std::allocator<char> >::_Insert_range<char *>(co
       const pointer _Relocated = _Whereptr + _Count;
       _Mylast = _Umove(_Whereptr, _Oldlast, _Relocated);
       _Destroy(_Whereptr, _Oldlast);
-
       _TRY_BEGIN
       _Ucopy(_First, _Last, _Whereptr);
       _CATCH_ALL
@@ -303,3 +291,4 @@ constexpr void std::vector<char,std::allocator<char> >::_Insert_range<char *>(co
 
 template __forceinline char* std::vector<char>::_Umove(char*, char*, char*);
 template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
+

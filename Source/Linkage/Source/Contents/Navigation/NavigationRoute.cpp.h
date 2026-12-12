@@ -4,7 +4,6 @@ struct NaviRouteLine;
 template <>
 constexpr void std::_Destroy_range<std::allocator<NaviRouteLine> >(NaviRouteLine* _First, NaviRouteLine* const _Last, std::allocator<NaviRouteLine>& _Al) noexcept;
 
-
 #include <cstddef>
 #include <string>
 #include "Contents/Navigation/NavigationManager.h"
@@ -64,6 +63,7 @@ template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(co
 template __declspec(noinline) void std::vector<NavigationTarget>::push_back(const NavigationTarget&);
 template __forceinline void std::_Destroy_range(NavigationTarget*, NavigationTarget* const, std::allocator<NavigationTarget>&) noexcept;
 
+
 template <>
 template <>
 // OFFSET: 0x005BEE70
@@ -79,7 +79,6 @@ constexpr void std::vector<char,std::allocator<char> >::_Resize_reallocate<char>
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -99,6 +98,7 @@ constexpr void std::vector<char,std::allocator<char> >::_Resize_reallocate<char>
 template __declspec(noinline) CNavi_Link** std::allocator<CNavi_Link*>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<CNavi_Link*>::_Change_array(CNavi_Link** const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00B87830
@@ -111,14 +111,12 @@ constexpr auto std::vector<CNavi_Link *,std::allocator<CNavi_Link *> >::_Emplace
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -161,11 +159,9 @@ constexpr void std::vector<NaviLink,std::allocator<NaviLink> >::_Tidy() noexcept
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -184,14 +180,12 @@ constexpr auto std::vector<NaviRouteLine,std::allocator<NaviRouteLine> >::_Empla
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -223,7 +217,6 @@ template <>
 constexpr void std::vector<NaviRouteLine,std::allocator<NaviRouteLine> >::push_back(value_type&& _Val) {
   emplace_back(std::move(_Val));
 }
-
 
 #include "Contents/Navigation/NavigationManager.h"
 #include "Client/Mode/GameModeEnums.h"
@@ -269,6 +262,7 @@ constexpr void std::vector<NaviRouteLine,std::allocator<NaviRouteLine> >::push_b
 template __declspec(noinline) NaviLink* std::allocator<NaviLink>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<NaviLink>::_Change_array(NaviLink* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00B90CF0
@@ -281,14 +275,12 @@ constexpr auto std::vector<NaviLink,std::allocator<NaviLink> >::_Emplace_realloc
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -385,14 +377,12 @@ constexpr auto std::vector<char,std::allocator<char> >::_Emplace_reallocate<char
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -427,6 +417,7 @@ constexpr __declspec(allocator) std::string* std::allocator<std::string>::alloca
 
 template __declspec(noinline) std::string* std::allocator<std::string>::allocate(const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0099AD50
@@ -439,20 +430,18 @@ constexpr auto std::vector<NaviCell>::_Emplace_reallocate<const NaviCell&>(const
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<NaviCell const &>(_Val));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<NaviCell const&>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
@@ -473,6 +462,7 @@ constexpr auto std::vector<NaviCell>::_Emplace_reallocate<const NaviCell&>(const
 }
 
 template __declspec(noinline) NaviCell* std::vector<NaviCell>::_Emplace_reallocate<const NaviCell&>(NaviCell* const, const NaviCell&);
+
 
 template <>
 // OFFSET: 0x00B90AF0

@@ -23,7 +23,6 @@ constexpr void std::vector<C3dAttr::Cell,std::allocator<C3dAttr::Cell> >::_Resiz
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

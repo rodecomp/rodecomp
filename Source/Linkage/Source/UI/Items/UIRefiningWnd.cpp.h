@@ -4,6 +4,7 @@
 
 template std::string& std::string::operator=(std::string&&) noexcept;
 
+
 #include <vector>
 #include "UI/Items/UIRefiningWnd.h"
 #include "UI/Login/UINewSelectCharWnd.h"
@@ -61,11 +62,9 @@ constexpr void std::vector<RefiningMaterial,std::allocator<RefiningMaterial> >::
   }
 
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

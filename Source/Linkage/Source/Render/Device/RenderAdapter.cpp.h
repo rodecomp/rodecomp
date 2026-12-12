@@ -15,7 +15,6 @@
 #include <vector>
 
 extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
-
 template <>
 // OFFSET: 0x0056E710
 // FUNCTION: fn_02388
@@ -25,9 +24,7 @@ constexpr void std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Reall
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -57,14 +54,12 @@ constexpr auto std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Empla
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

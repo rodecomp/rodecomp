@@ -47,6 +47,7 @@ template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](int&&);
 template __declspec(noinline) std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
 template __declspec(noinline) MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
 
+
 template <>
 // OFFSET: 0x00942130
 // FUNCTION: fn_12801
@@ -189,6 +190,7 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,Entry
 template __declspec(noinline) std::string* std::allocator<std::string>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0090E7E0
@@ -201,14 +203,12 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -246,14 +246,12 @@ constexpr auto std::vector<std::pair<char const *,int>,std::allocator<std::pair<
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -278,7 +276,6 @@ constexpr auto std::vector<std::pair<char const *,int>,std::allocator<std::pair<
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
 
 #include "UI/Window/WindowId.h"
 #include "Contents/Effects/Core/EffectMessageId.h"
@@ -331,14 +328,12 @@ constexpr auto std::vector<std::pair<std::basic_string<char,std::char_traits<cha
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

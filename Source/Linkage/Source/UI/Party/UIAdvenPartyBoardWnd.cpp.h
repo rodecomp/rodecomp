@@ -46,8 +46,8 @@
 
 extern template std::string std::operator+(std::string&&, const char* const);
 extern template std::string& std::string::operator=(std::string&&) noexcept;
-
 template std::string std::operator+(std::string&&, const char* const);
+
 
 template <>
 // OFFSET: 0x007C2480
@@ -59,17 +59,14 @@ constexpr void std::vector<CAdvenPartyInfo,std::allocator<CAdvenPartyInfo> >::_T
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
   }
 }
-
 
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Window/UIEnums.h"

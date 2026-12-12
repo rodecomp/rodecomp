@@ -45,6 +45,7 @@ template const char* EncryptedName<10, 0x050DF16FC75B25B9ULL>::Text();
 template const char* EncryptedName<18, 0x6D05D5271B5D65C3ULL>::Text();
 template const char* EncryptedName<18, 0x3D8387EF97A37DCFULL>::Text();
 
+
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/GameSettings/TalkType.h"
@@ -112,14 +113,12 @@ constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> 
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

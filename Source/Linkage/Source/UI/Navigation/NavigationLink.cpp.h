@@ -3,7 +3,6 @@
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const char _Ch, const size_type _Off) const noexcept;
 
-
 #include <cstddef>
 #include <regex>
 #include <string>
@@ -14,6 +13,7 @@ std::string::find(const std::string&, std::string::size_type) const noexcept;
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __forceinline std::regex::~basic_regex() noexcept;
 template __forceinline std::smatch::const_reference std::smatch::operator[](std::smatch::size_type) const noexcept;
+
 
 #include "UI/Text/CreateLineInfo.h"
 #include <atlbase.h>
@@ -97,14 +97,12 @@ constexpr auto std::vector<UIWindow *,std::allocator<UIWindow *> >::_Emplace_rea
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -142,14 +140,12 @@ constexpr auto std::vector<LineWindows,std::allocator<LineWindows> >::_Emplace_r
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -187,14 +183,12 @@ constexpr auto std::vector<LineTextSegment,std::allocator<LineTextSegment> >::_E
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -223,6 +217,7 @@ constexpr auto std::vector<LineTextSegment,std::allocator<LineTextSegment> >::_E
 template __declspec(noinline) void std::vector<LineFontState>::_Umove_if_noexcept(LineFontState*, LineFontState*, LineFontState*);
 template __declspec(noinline) LineFontState* std::vector<LineFontState>::_Umove(LineFontState*, LineFontState*, LineFontState*);
 
+
 template <>
 template <>
 // OFFSET: 0x00836380
@@ -235,14 +230,12 @@ constexpr auto std::vector<LineFontState,std::allocator<LineFontState> >::_Empla
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -278,6 +271,7 @@ constexpr std::vector<std::sub_match<std::_String_const_iterator<std::_String_va
 template __forceinline std::string* std::allocator<std::string>::allocate(const std::size_t);
 template __forceinline void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x005B7300
@@ -290,14 +284,12 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -325,6 +317,7 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
 template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00831EB0
@@ -337,14 +330,12 @@ constexpr auto std::vector<char,std::allocator<char> >::_Emplace_reallocate<char
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -384,3 +375,4 @@ template <>
 inline std::smatch::match_results() : _Org(), _Ready(false) {}
 
 template __declspec(noinline) std::smatch::match_results();
+

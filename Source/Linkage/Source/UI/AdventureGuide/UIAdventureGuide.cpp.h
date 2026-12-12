@@ -24,10 +24,9 @@ inline void std::regex::_Tidy() noexcept;
 
 #include <string>
 template <>
-constexpr size_t std::_Traits_find_first_not_of<std::char_traits<char> >(const char* const _Haystack,
-  const size_t _Hay_size, const size_t _Start_at, const char* const _Needle,
-  const size_t _Needle_size, std::true_type) noexcept;
-
+constexpr size_t std::_Traits_find_first_not_of<std::char_traits<char>>(
+  const char* const _Haystack, const size_t _Hay_size, const size_t _Start_at, const char* const _Needle, const size_t _Needle_size, std::true_type
+) noexcept;
 
 #include "Client/Session/Session.h"
 #include "UI/Window/UIEnums.h"
@@ -137,13 +136,14 @@ inline void std::_Func_class<void,AdventureGuide::CUITab *>::_Swap(_Func_class& 
 }
 
 using StatusRequestTree = std::_Tree<std::_Tset_traits<unsigned int, std::less<unsigned int>, std::allocator<unsigned int>, false>>;
-extern template std::_Tree_find_result<std::_Tree_node<unsigned int, void*>*>
-StatusRequestTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
+extern template std::_Tree_find_result<std::_Tree_node<unsigned int, void*>*> StatusRequestTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 extern template AdventureGuide::CUIQuestInfo** std::allocator<AdventureGuide::CUIQuestInfo*>::allocate(std::size_t);
 extern template void std::_List_node<AdventureGuide::CItemData, void*>::_Free_non_head(
-  std::allocator<std::_List_node<AdventureGuide::CItemData, void*>>&, std::_List_node<AdventureGuide::CItemData, void*>*) noexcept;
+  std::allocator<std::_List_node<AdventureGuide::CItemData, void*>>&, std::_List_node<AdventureGuide::CItemData, void*>*
+) noexcept;
 extern template void std::_List_node<AdventureGuide::CQuestInfo, void*>::_Free_non_head(
-  std::allocator<std::_List_node<AdventureGuide::CQuestInfo, void*>>&, std::_List_node<AdventureGuide::CQuestInfo, void*>*) noexcept;
+  std::allocator<std::_List_node<AdventureGuide::CQuestInfo, void*>>&, std::_List_node<AdventureGuide::CQuestInfo, void*>*
+) noexcept;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<unsigned int, void*>*>
 StatusRequestTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 template __declspec(noinline) std::string std::sub_match<std::string::const_iterator>::str() const;
@@ -165,6 +165,7 @@ template __forceinline std::_List_node<AdventureGuide::CUITab*, void*>* std::all
 
 template bool CUIListBox<AdventureGuide::CUISubTab>::SelectFirstItem();
 template bool CUIListBox<AdventureGuide::CUITab>::SelectFirstItem();
+
 
 // OFFSET: 0x009D88B0
 // FUNCTION: fn_14261
@@ -206,11 +207,9 @@ constexpr void std::vector<std::_Tgt_state_t<std::_String_const_iterator<std::_S
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -239,7 +238,6 @@ constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Resize_
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -307,6 +305,7 @@ inline std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> 
 
 template __declspec(noinline) std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_Begin_capture_group(unsigned int);
 
+
 template <>
 // OFFSET: 0x004F7C00
 // FUNCTION: fn_00539
@@ -325,6 +324,7 @@ inline void std::_Builder<const char *,char,std::regex_traits<char> >::_End_grou
 
 template __declspec(noinline) void std::_Builder<const char *,char,std::regex_traits<char> >::_End_group(std::_Node_base*);
 
+
 template <>
 // OFFSET: 0x004F89F0
 // FUNCTION: fn_00564
@@ -334,6 +334,7 @@ inline std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> 
 
 template __declspec(noinline) std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_New_node(std::_Node_type);
 
+
 template <>
 // OFFSET: 0x004F7DC0
 // FUNCTION: fn_00541
@@ -342,6 +343,7 @@ inline void std::_Parser<const char *,char,std::regex_traits<char> >::_Error(std
 }
 
 template __declspec(noinline) void std::_Parser<const char *,char,std::regex_traits<char> >::_Error(std::regex_constants::error_type);
+
 
 template <>
 // OFFSET: 0x004F6A80
@@ -371,22 +373,22 @@ inline void std::_Parser<const char *,char,std::regex_traits<char> >::_Disjuncti
 
 template __declspec(noinline) void std::_Parser<const char *,char,std::regex_traits<char> >::_Disjunction();
 
+
 template <>
 // OFFSET: 0x004F94B0
 // FUNCTION: fn_00579
 inline void std::regex::_Tidy() noexcept {
-    if (_Rep && _MT_DECR(reinterpret_cast<_Atomic_counter_t&>(_Rep->_Refs)) == 0) {
-        std::_Destroy_node(_Rep);
-    }
+  if (_Rep && _MT_DECR(reinterpret_cast<_Atomic_counter_t&>(_Rep->_Refs)) == 0) {
+    std::_Destroy_node(_Rep);
+  }
 
-    _Rep = nullptr;
+  _Rep = nullptr;
 }
 
 template <>
 // OFFSET: 0x004F9170
 // FUNCTION: fn_00575
 inline std::string::const_iterator std::_Matcher<std::string::const_iterator,char,std::regex_traits<char>,std::string::const_iterator>::_Skip(std::string::const_iterator _First_arg, std::string::const_iterator _Last, std::_Node_base* _Node_arg) {
-
 
     _Node_base* _Nx = _Node_arg ? _Node_arg : _Rep;
 
@@ -410,7 +412,6 @@ inline std::string::const_iterator std::_Matcher<std::string::const_iterator,cha
 
         case _N_eol:
             return _STD find(_First_arg, _Last, _Meta_nl);
-
         case _N_str:
             {
                 _Node_str<char>* _Node = static_cast<_Node_str<char>*>(_Nx);
@@ -461,7 +462,6 @@ inline std::string::const_iterator std::_Matcher<std::string::const_iterator,cha
                     }
 
                     const bool _Negated = (_Node->_Flags & _Fl_negate) != 0;
-
                     if (_Found != _Negated) {
                         return _First_arg;
                     }
@@ -488,7 +488,6 @@ inline std::string::const_iterator std::_Matcher<std::string::const_iterator,cha
         case _N_if:
             {
                 _Node_if* _Node = static_cast<_Node_if*>(_Nx);
-
                 for (; _First_arg != _Last && _Node; _Node = _Node->_Child) {
                     _Last = _Skip(_First_arg, _Last, _Node->_Next);
                 }

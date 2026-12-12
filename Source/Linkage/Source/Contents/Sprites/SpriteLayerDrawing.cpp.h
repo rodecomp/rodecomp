@@ -191,7 +191,6 @@ inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerResources,std::less<int>
   return _Result;
 }
 
-
 template <>
 template <>
 // OFFSET: 0x0063F0C0
@@ -218,13 +217,13 @@ inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std:
 template <>
 // OFFSET: 0x0063F340
 // FUNCTION: fn_04805
-inline auto std::map<int,int,std::less<int>,std::allocator<std::pair<int const ,int> > >::operator[](key_type&& _Keyval) -> mapped_type& {
+inline auto std::map<int, int, std::less<int>, std::allocator<std::pair<int const, int>>>::operator[](key_type&& _Keyval) -> mapped_type& {
   return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
 }
 
 template <>
 // OFFSET: 0x0063F420
 // FUNCTION: fn_04806
-inline auto std::map<int,int,std::less<int>,std::allocator<std::pair<int const ,int> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+inline auto std::map<int, int, std::less<int>, std::allocator<std::pair<int const, int>>>::operator[](const key_type& _Keyval) -> mapped_type& {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }

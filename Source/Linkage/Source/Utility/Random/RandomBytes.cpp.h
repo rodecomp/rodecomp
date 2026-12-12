@@ -10,6 +10,7 @@ inline unsigned int std::mersenne_twister<unsigned int,32,624,397,31,0x9908b0df,
 
 template __declspec(noinline) std::mt19937::mersenne_twister_engine(std::mt19937::result_type);
 
+
 template <>
 // OFFSET: 0x0061D210
 // FUNCTION: fn_04428
@@ -39,7 +40,6 @@ template <>
 inline unsigned int std::_Rng_from_urng<unsigned int,std::mt19937>::_Get_bits() {
   for (;;) {
     unsigned int _Val = _Ref() - (std::mt19937::min)();
-
     if (_Val <= _Bmask) {
       return _Val;
     }

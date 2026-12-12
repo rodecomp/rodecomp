@@ -25,4 +25,5 @@
 
 template __declspec(noinline) std::list<ProbabilityTable::CItemData>::iterator std::next(std::list<ProbabilityTable::CItemData>::iterator, std::ptrdiff_t);
 template __declspec(noinline) void std::_List_node<ProbabilityTable::CItemData, void*>::_Free_non_head(
-  std::allocator<std::_List_node<ProbabilityTable::CItemData, void*>>&, std::_List_node<ProbabilityTable::CItemData, void*>*) noexcept;
+  std::allocator<std::_List_node<ProbabilityTable::CItemData, void*>>&, std::_List_node<ProbabilityTable::CItemData, void*>*
+) noexcept;

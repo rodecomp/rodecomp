@@ -21,6 +21,7 @@ template __declspec(noinline) std::string::basic_string(const char* const);
 using TextureMap = std::map<const char*, CTexture*, TextureNameLess>;
 template TextureMap::iterator TextureMap::_Mybase::find(const char* const&);
 
+
 template <>
 template <>
 // OFFSET: 0x005710A0
@@ -126,7 +127,6 @@ std::_Tree<std::_Tmap_traits<char const *,CTexture *,TextureNameLess,std::alloca
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
-
 
 template <>
 template <>

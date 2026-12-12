@@ -40,7 +40,6 @@
 #include <vector>
 
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
-
 extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 template std::map<int, int>::map(const std::map<int, int>&);
@@ -48,6 +47,7 @@ template std::vector<int>::~vector() noexcept;
 template std::vector<const char*>::~vector() noexcept;
 template std::pair<bool, BarterMarketItem> std::make_pair<bool, BarterMarketItem&>(bool&&, BarterMarketItem&);
 template __forceinline std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEntry&>(bool&&, BarterMarketEntry&);
+
 
 template <>
 // OFFSET: 0x00849F80
@@ -59,11 +59,9 @@ constexpr void std::vector<BarterMarketEntry,std::allocator<BarterMarketEntry> >
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

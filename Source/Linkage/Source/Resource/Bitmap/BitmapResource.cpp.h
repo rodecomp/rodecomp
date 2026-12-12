@@ -4,7 +4,6 @@ template <>
 template <>
 constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Construct<const unsigned char*>(const unsigned char* _First, const unsigned char* const _Last, std::input_iterator_tag);
 
-
 #include <string>
 
 template __declspec(noinline) void std::string::reserve(const std::size_t);
@@ -34,14 +33,12 @@ constexpr auto std::vector<std::pair<unsigned short,unsigned int *>,std::allocat
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

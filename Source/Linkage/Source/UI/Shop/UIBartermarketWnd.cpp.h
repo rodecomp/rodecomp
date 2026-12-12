@@ -39,12 +39,13 @@ extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 // OFFSET: 0x00840010
 // FUNCTION: fn_10537
-template <>
-inline std::map<int, int>::map(const map& _Right) : _Mybase(_Right, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {}
+template <> inline std::map<int, int>::map(const map& _Right) : _Mybase(_Right, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {
+}
 template std::vector<int>::~vector() noexcept;
 template std::vector<const char*>::~vector() noexcept;
 template __forceinline std::pair<bool, BarterMarketItem> std::make_pair<bool, BarterMarketItem&>(bool&&, BarterMarketItem&);
 template std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEntry&>(bool&&, BarterMarketEntry&);
+
 
 #include "UI/Shop/UIBartermarketWnd.h"
 #include "Contents/Skin/SkinMgr.h"
@@ -85,6 +86,7 @@ template std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEnt
 
 template __declspec(noinline) void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
 
+
 template <>
 // OFFSET: 0x00844B40
 // FUNCTION: fn_10566
@@ -105,7 +107,6 @@ constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::vector(cons
 
   _Proxy._Release();
 }
-
 
 template <>
 template <>

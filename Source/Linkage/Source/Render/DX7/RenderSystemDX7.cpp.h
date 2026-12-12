@@ -4,7 +4,6 @@ class CSurface;
 template <>
 inline std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(shared_ptr&& _Right) noexcept;
 
-
 #include "Render/Device/RenderAdapter.h"
 
 #include <vector>
@@ -21,6 +20,7 @@ inline std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(shared_pt
 extern template std::vector<RenderAdapter>::~vector();
 template __declspec(noinline) std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(std::shared_ptr<CSurface>&&) noexcept;
 template __declspec(noinline) std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=<CSurfaceDX7>(std::shared_ptr<CSurfaceDX7>&&) noexcept;
+
 
 template <>
 // OFFSET: 0x0056B3F0

@@ -23,7 +23,9 @@ extern template std::string::basic_string(const std::string&);
 extern template std::string& std::string::replace(std::string::size_type, std::string::size_type, const char*, std::string::size_type);
 template std::string& std::string::operator=(std::string&&) noexcept;
 
+
 template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
+
 
 template <>
 // OFFSET: 0x00638940
@@ -34,9 +36,7 @@ constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Realloc
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL

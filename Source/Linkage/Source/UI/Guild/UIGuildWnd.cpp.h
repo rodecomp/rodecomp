@@ -53,7 +53,7 @@ inline GuildPositionEntry & std::map<int,GuildPositionEntry,std::less<int>,std::
 template <>
 // OFFSET: 0x00955710
 // FUNCTION: fn_13018
-inline unsigned long & std::map<int,unsigned long,std::less<int>,std::allocator<std::pair<int const ,unsigned long> > >::operator[](int const & _Keyval) {
+inline unsigned long& std::map<int, unsigned long, std::less<int>, std::allocator<std::pair<int const, unsigned long>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -69,7 +69,6 @@ constexpr std::vector<MiniPartyInfoEntry>::iterator std::vector<MiniPartyInfoEnt
 
   if (_Firstptr != _Lastptr) {
     _Orphan_range(_Firstptr, _Mylast);
-
     const pointer _Newlast = std::_Move_unchecked(_Lastptr, _Mylast, _Firstptr);
     _Destroy(_Newlast, _Mylast);
     _Mylast = _Newlast;

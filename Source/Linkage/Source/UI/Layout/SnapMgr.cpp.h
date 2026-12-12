@@ -9,6 +9,7 @@
 
 template __declspec(noinline) void std::list<SnapObject*>::push_back(SnapObject* const&);
 
+
 template <>
 // OFFSET: 0x007E3700
 // FUNCTION: fn_09722

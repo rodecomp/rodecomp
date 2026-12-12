@@ -2,8 +2,7 @@
 
 #include <vector>
 template <>
-constexpr void std::vector<float,std::allocator<float> >::_Change_array(
-  const pointer _Newvec, const size_type _Newsize, const size_type _Newcapacity);
+constexpr void std::vector<float, std::allocator<float>>::_Change_array(const pointer _Newvec, const size_type _Newsize, const size_type _Newcapacity);
 #include <xmemory>
 template <>
 constexpr float* std::allocator<float>::allocate(const size_t _Count);
@@ -36,14 +35,12 @@ constexpr auto std::vector<float,std::allocator<float> >::_Emplace_reallocate<fl
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -71,6 +68,7 @@ constexpr auto std::vector<float,std::allocator<float> >::_Emplace_reallocate<fl
 
 template __declspec(noinline) void std::vector<GroundWater>::_Umove_if_noexcept(GroundWater*, GroundWater*, GroundWater*);
 
+
 template <>
 template <>
 // OFFSET: 0x0074DE80
@@ -83,14 +81,12 @@ constexpr auto std::vector<GroundWater,std::allocator<GroundWater> >::_Emplace_r
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -131,7 +127,6 @@ constexpr void std::vector<char const *,std::allocator<char const *> >::_Resize_
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -157,9 +152,7 @@ constexpr void std::vector<float,std::allocator<float> >::_Reallocate_exactly(co
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -179,9 +172,7 @@ constexpr void std::vector<GroundWater,std::allocator<GroundWater> >::_Reallocat
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -203,7 +194,6 @@ constexpr void std::vector<float,std::allocator<float> >::_Change_array(
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));

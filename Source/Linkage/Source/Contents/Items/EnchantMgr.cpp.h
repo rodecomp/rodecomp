@@ -56,6 +56,7 @@ template EnchantInfo& std::map<uint64_t, EnchantInfo>::operator[](uint64_t&&);
 template __forceinline std::map<int, EnchantPerfectInfo>& std::map<int, std::map<int, EnchantPerfectInfo>>::operator[](const int&);
 template __forceinline std::map<std::string, int>::~map() noexcept;
 
+
 template <>
 // OFFSET: 0x006859A0
 // FUNCTION: fn_05560
@@ -280,11 +281,9 @@ constexpr void std::vector<int,std::allocator<int> >::_Clear_and_reserve_geometr
   }
 
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -292,7 +291,6 @@ constexpr void std::vector<int,std::allocator<int> >::_Clear_and_reserve_geometr
 
   _Buy_raw(_Newcapacity);
 }
-
 
 #include "Contents/Items/EnchantMgr.h"
 #include <jsoncons/json.hpp>
@@ -317,6 +315,7 @@ constexpr void std::vector<int,std::allocator<int> >::_Clear_and_reserve_geometr
 
 template __forceinline void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0067EE70
@@ -329,14 +328,12 @@ constexpr auto std::vector<int,std::allocator<int> >::_Emplace_reallocate<int>(c
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -378,13 +375,11 @@ inline auto std::map<std::basic_string<char,std::char_traits<char>,std::allocato
   }
 
   _Mybase::_Check_grow_by_1();
-
   const auto _Scary = _Mybase::_Get_scary();
   const auto _Inserted = std::_Tree_temp_node<_Alnode>(_Mybase::_Getal(), _Scary->_Myhead, std::piecewise_construct,
       std::forward_as_tuple(std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(_Keyval)),
       std::forward_as_tuple())
                              ._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 

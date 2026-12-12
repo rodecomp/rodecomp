@@ -5,7 +5,6 @@
 #include <list>
 
 extern template void std::list<RenderPrimitive*>::push_back(RenderPrimitive* const&);
-
 template <>
 // OFFSET: 0x00812620
 // FUNCTION: fn_10115

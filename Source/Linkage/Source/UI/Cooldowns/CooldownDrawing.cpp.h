@@ -10,6 +10,7 @@
 
 template __forceinline void std::vector<RenderCommand*>::_Change_array(RenderCommand** const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00CA5A40
@@ -22,14 +23,12 @@ constexpr auto std::vector<RenderCommand *,std::allocator<RenderCommand *> >::_E
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

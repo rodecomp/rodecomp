@@ -101,6 +101,7 @@ template std::vector<std::string>::vector(const std::size_t, const std::allocato
 template void std::vector<std::string>::_Buy_nonzero(const std::size_t);
 template __forceinline void std::vector<std::string>::_Buy_raw(const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00DA7080
@@ -116,7 +117,6 @@ constexpr void std::vector<CActRes *,std::allocator<CActRes *> >::_Resize_reallo
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -148,7 +148,6 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -332,6 +331,7 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 template __declspec(noinline) vector3d* std::allocator<vector3d>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<vector3d>::_Change_array(vector3d* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00CC4D40
@@ -344,14 +344,12 @@ constexpr auto std::vector<vector3d,std::allocator<vector3d> >::_Emplace_realloc
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

@@ -18,6 +18,7 @@ template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(co
 template __declspec(noinline) void std::list<std::string>::push_back(std::string&&);
 template __declspec(noinline) std::string std::operator+(std::string&&, std::string&&);
 
+
 template <>
 // OFFSET: 0x0075D510
 // FUNCTION: fn_08034

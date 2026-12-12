@@ -79,14 +79,12 @@ constexpr auto std::vector<NavigationTarget,std::allocator<NavigationTarget> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -140,7 +138,6 @@ constexpr void std::vector<char,std::allocator<char> >::resize(const size_type _
   _Resize(_Newsize, _Val);
 }
 
-
 #include "Contents/Navigation/NavigationManager.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
@@ -159,6 +156,7 @@ constexpr void std::vector<char,std::allocator<char> >::resize(const size_type _
 
 template __declspec(noinline) std::vector<int>* std::allocator<std::vector<int>>::allocate(const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x005117A0
@@ -171,14 +169,12 @@ constexpr auto std::vector<std::vector<int,std::allocator<int> >,std::allocator<
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -216,14 +212,12 @@ constexpr auto std::vector<std::basic_string<wchar_t,std::char_traits<wchar_t>,s
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -259,11 +253,9 @@ __declspec(noinline) constexpr void std::vector<std::vector<int>>::_Tidy() noexc
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

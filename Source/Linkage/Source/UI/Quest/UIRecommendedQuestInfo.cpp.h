@@ -23,7 +23,6 @@ using RenewQuestRecommendedTree = std::_Tree<std::_Tmap_traits<
   unsigned int, RenewQuestRecommendedInfo, std::less<unsigned int>, std::allocator<std::pair<const unsigned int, RenewQuestRecommendedInfo>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const unsigned int, RenewQuestRecommendedInfo>, void*>*>
 RenewQuestRecommendedTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
-
 template <>
 template <>
 // OFFSET: 0x00A56690
@@ -36,14 +35,12 @@ constexpr auto std::vector<RecommendedQuestInfo::CUIQuestInfo *,std::allocator<R
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

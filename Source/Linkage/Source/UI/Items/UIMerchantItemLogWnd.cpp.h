@@ -8,7 +8,8 @@
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __forceinline void std::_List_node<ITEM_INFO, void*>::_Free_non_head<std::allocator<std::_List_node<ITEM_INFO, void*>>>(
-  std::allocator<std::_List_node<ITEM_INFO, void*>>&, std::_List_node<ITEM_INFO, void*>*) noexcept;
+  std::allocator<std::_List_node<ITEM_INFO, void*>>&, std::_List_node<ITEM_INFO, void*>*
+) noexcept;
 
 #include <vector>
 #include "UI/Items/UIMerchantItemLogWnd.h"
@@ -62,14 +63,12 @@ constexpr auto std::vector<UIMerchantItemLogWnd::lcData,std::allocator<UIMerchan
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

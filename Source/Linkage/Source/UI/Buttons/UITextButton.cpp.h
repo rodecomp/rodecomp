@@ -99,12 +99,11 @@ extern template std::_Tree_node<std::pair<int const ,IdListLine>,void *> * std::
 extern template std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ExtendedListLine> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> *>,std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> * const) noexcept;
 extern template std::_List_node<UIWindow*, void*>* std::list<UIWindow*>::_Emplace<UIWindow* const&>(std::_List_node<UIWindow*, void*>* const, UIWindow* const&);
 using IntIntTree = std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<const int, int>>, false>>;
-extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, int>, void*>*>
-IntIntTree::_Find_lower_bound<int>(const int&) const;
+extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, int>, void*>*> IntIntTree::_Find_lower_bound<int>(const int&) const;
 using IdListLineTree = std::_Tree<std::_Tmap_traits<int, IdListLine, std::less<int>, std::allocator<std::pair<const int, IdListLine>>, false>>;
-extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, IdListLine>, void*>*>
-IdListLineTree::_Find_lower_bound<int>(const int&) const;
-using ExtendedListLineTree = std::_Tree<std::_Tmap_traits<int, ExtendedListLine, std::less<int>, std::allocator<std::pair<const int, ExtendedListLine>>, false>>;
+extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, IdListLine>, void*>*> IdListLineTree::_Find_lower_bound<int>(const int&) const;
+using ExtendedListLineTree =
+  std::_Tree<std::_Tmap_traits<int, ExtendedListLine, std::less<int>, std::allocator<std::pair<const int, ExtendedListLine>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, ExtendedListLine>, void*>*>
 ExtendedListLineTree::_Find_lower_bound<int>(const int&) const;
 extern template UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
@@ -117,7 +116,6 @@ template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<c
 IdListLineTree::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ExtendedListLine>, void*>*>
 ExtendedListLineTree::_Find_lower_bound<int>(const int&) const;
-
 template <>
 template <>
 // OFFSET: 0x0086B2B0
@@ -130,14 +128,12 @@ constexpr auto std::vector<UIBmpRadioBtnText,std::allocator<UIBmpRadioBtnText> >
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -312,11 +308,9 @@ constexpr void std::vector<UIString*>::_Tidy() noexcept {
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

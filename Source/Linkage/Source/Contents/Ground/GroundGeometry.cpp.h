@@ -2,7 +2,6 @@
 
 #include <vector>
 
-
 template <>
 constexpr auto std::vector<std::array<float,3>,std::allocator<std::array<float,3> > >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;
 
@@ -38,7 +37,6 @@ constexpr void std::vector<std::array<float,3>,std::allocator<std::array<float,3
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -70,7 +68,6 @@ constexpr void std::vector<GroundCell,std::allocator<GroundCell> >::_Resize_real
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -102,7 +99,6 @@ constexpr void std::vector<GroundQuad,std::allocator<GroundQuad> >::_Resize_real
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

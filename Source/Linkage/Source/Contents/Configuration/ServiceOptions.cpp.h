@@ -88,6 +88,7 @@ template __forceinline void std::fill(GameSettingsActionIterator* const, GameSet
 template __forceinline void std::fill(GameSettingsFunctionIterator* const, GameSettingsFunctionIterator* const, const GameSettingsFunctionIterator&);
 template __declspec(noinline) std::list<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>::~list() noexcept;
 
+
 template <>
 // OFFSET: 0x006C2B10
 // FUNCTION: fn_06326
@@ -219,7 +220,6 @@ constexpr void std::vector<GameSettingsOption,std::allocator<GameSettingsOption>
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

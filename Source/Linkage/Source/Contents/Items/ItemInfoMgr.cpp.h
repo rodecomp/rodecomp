@@ -17,6 +17,7 @@ extern "C" {
 
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
 
+
 template <>
 template <>
 // OFFSET: 0x00ADF490

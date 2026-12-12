@@ -4,6 +4,7 @@
 
 template __forceinline MapInfo& std::map<std::string, MapInfo>::operator[](const std::string&);
 
+
 // OFFSET: 0x006CD990
 // FUNCTION: fn_06477
 template <>

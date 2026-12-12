@@ -63,8 +63,8 @@ inline EnchantUI::CUISlot * & std::map<int,EnchantUI::CUISlot *,std::less<int>,s
 extern template char* std::_UIntegral_to_buff<char, unsigned int>(char*, unsigned int);
 extern template std::vector<int>::~vector();
 template __declspec(noinline) std::map<int, EnchantPerfectInfo>::iterator std::map<int, EnchantPerfectInfo>::_Mybase::find(const int&);
-template __declspec(noinline) std::map<int, std::map<int, EnchantPerfectInfo>>::iterator std::map<int, std::map<int, EnchantPerfectInfo>>::_Mybase::find(
-    const int&);
+template __declspec(noinline) std::map<int, std::map<int, EnchantPerfectInfo>>::iterator
+std::map<int, std::map<int, EnchantPerfectInfo>>::_Mybase::find(const int&);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::OnCreate(int, int);
 template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::OnCreate(int, int);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::Paint();
@@ -78,6 +78,7 @@ template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::ClearItems();
 template __declspec(noinline) int CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddData(const EnchantUI::CEnchantItemData&, bool);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::ClearData();
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::UpdateScrollBar();
+
 
 // OFFSET: 0x009F7D40
 // FUNCTION: fn_14776
@@ -142,7 +143,6 @@ constexpr void std::vector<EnchantUI::CUIEnchantItem *,std::allocator<EnchantUI:
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -174,7 +174,6 @@ constexpr void std::vector<EnchantUI::CUITargetItem *,std::allocator<EnchantUI::
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

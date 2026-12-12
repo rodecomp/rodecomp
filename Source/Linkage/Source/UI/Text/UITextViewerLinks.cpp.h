@@ -21,8 +21,10 @@
 
 template __declspec(noinline) std::string std::string::substr(std::string::size_type, std::string::size_type) const;
 
+
 template __declspec(noinline) UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<UITextButton*>::_Change_array(UITextButton** const, const std::size_t, const std::size_t);
+
 
 template <>
 template <>
@@ -36,14 +38,12 @@ constexpr auto std::vector<UITextButton *,std::allocator<UITextButton *> >::_Emp
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

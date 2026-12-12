@@ -102,7 +102,7 @@ constexpr __declspec(allocator) AdventureGuide::CUIQuestInfo * * std::allocator<
 template <>
 // OFFSET: 0x009E1990
 // FUNCTION: fn_14398
-inline unsigned int & std::map<int,unsigned int,std::less<int>,std::allocator<std::pair<int const ,unsigned int> > >::operator[](int && _Keyval) {
+inline unsigned int& std::map<int, unsigned int, std::less<int>, std::allocator<std::pair<int const, unsigned int>>>::operator[](int&& _Keyval) {
   return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
 }
 
@@ -139,14 +139,14 @@ inline void std::_Func_class<void,CUIRadioButton *>::_Swap(_Func_class& _Right) 
 template <>
 // OFFSET: 0x009EC850
 // FUNCTION: fn_14560
-inline unsigned int & std::map<int,unsigned int,std::less<int>,std::allocator<std::pair<int const ,unsigned int> > >::operator[](int const & _Keyval) {
+inline unsigned int& std::map<int, unsigned int, std::less<int>, std::allocator<std::pair<int const, unsigned int>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
 template <>
 // OFFSET: 0x009F0000
 // FUNCTION: fn_14654
-inline CBitmapRes * & std::map<int,CBitmapRes *,std::less<int>,std::allocator<std::pair<int const ,CBitmapRes *> > >::operator[](int const & _Keyval) {
+inline CBitmapRes*& std::map<int, CBitmapRes*, std::less<int>, std::allocator<std::pair<int const, CBitmapRes*>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -171,7 +171,6 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned 
     std::allocator<std::_Tree_node<std::pair<const int,unsigned int>,void *>>::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
-
 
 template __declspec(noinline) char* std::allocator<char>::allocate(const std::size_t);
 template <>
@@ -203,6 +202,7 @@ template __forceinline std::map<int, CBitmapRes*>::~map() noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, unsigned int>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const int, unsigned int>, void*>>&, std::_Tree_node<std::pair<const int, unsigned int>, void*>*) noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CBitmapRes*>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>>&, std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>*) noexcept;
 template __forceinline bool std::_Func_class<bool, CUITabButton*, CUITabButton*>::operator()(CUITabButton*, CUITabButton*) const;
+
 
 template <>
 // OFFSET: 0x009D6E80
@@ -747,7 +747,6 @@ constexpr void std::vector<AdventureGuide::CUIItemInfo *,std::allocator<Adventur
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -779,7 +778,6 @@ constexpr void std::vector<AdventureGuide::CUIMonsterInfo *,std::allocator<Adven
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -811,7 +809,6 @@ constexpr void std::vector<AdventureGuide::CUIQuestInfo *,std::allocator<Adventu
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -843,7 +840,6 @@ constexpr void std::vector<AdventureGuide::CUITabInfo *,std::allocator<Adventure
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

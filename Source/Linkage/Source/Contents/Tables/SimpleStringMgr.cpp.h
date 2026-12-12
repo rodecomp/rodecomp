@@ -43,7 +43,6 @@ inline void std::_Hash<std::_Umap_traits<CSimpleStringMgr::STR_TYPE,std::unorder
 
   _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
   const _Unchecked_iterator _End = _Unchecked_end();
-
   _Vec._Assign_grow(_Buckets << 1, _End);
   _Mask = _Buckets - 1;
   _Maxidx = _Buckets;
@@ -51,16 +50,13 @@ inline void std::_Hash<std::_Umap_traits<CSimpleStringMgr::STR_TYPE,std::unorder
   _Clear_guard _Guard{this};
 
   _Unchecked_iterator _Inserted = _Unchecked_begin();
-
   for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
     ++_Next_inserted;
 
     auto& _Inserted_key = std::_Umap_traits<CSimpleStringMgr::STR_TYPE,std::unordered_map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,std::_Uhash_compare<CSimpleStringMgr::STR_TYPE,CSimpleStringMgr::StrTypeHash,std::equal_to<CSimpleStringMgr::STR_TYPE> >,std::allocator<std::pair<CSimpleStringMgr::STR_TYPE const ,std::unordered_map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > >,0>::_Kfn(*_Inserted);
     const size_type _Bucket = bucket(_Inserted_key);
-
     _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
     _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
-
     if (_Bucket_lo == _End) {
       _Bucket_lo = _Inserted;
       _Bucket_hi = _Inserted;

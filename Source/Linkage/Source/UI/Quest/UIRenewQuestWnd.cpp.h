@@ -55,9 +55,11 @@ inline RenewQuestRecommendedInfo & std::map<unsigned int,RenewQuestRecommendedIn
 }
 
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
-extern template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int, RenewQuestOngoingInfo>>>, std::_Iterator_base0>&
+extern template std::_Tree_unchecked_const_iterator<
+  std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int, RenewQuestOngoingInfo>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int, RenewQuestOngoingInfo>>>, std::_Iterator_base0>::operator++() noexcept;
 template __forceinline std::string std::operator+(const char* const, const std::string&);
+
 
 template <>
 // OFFSET: 0x007FC2C0
@@ -79,14 +81,12 @@ constexpr auto std::vector<UIStaticText *,std::allocator<UIStaticText *> >::_Emp
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -115,6 +115,7 @@ constexpr auto std::vector<UIStaticText *,std::allocator<UIStaticText *> >::_Emp
 template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00637350
@@ -127,14 +128,12 @@ constexpr auto std::vector<unsigned int,std::allocator<unsigned int> >::_Emplace
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

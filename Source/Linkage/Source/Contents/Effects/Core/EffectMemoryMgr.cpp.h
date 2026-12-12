@@ -5,10 +5,11 @@
 
 namespace {
 
-template class CEffectMemoryPool<CParticle>;
-template class CEffectMemoryPool<CEZ2STRParticle>;
-template void CEffectMemoryPool<CSpriteParticle>::Free(CParticle* particle);
+  template class CEffectMemoryPool<CParticle>;
+  template class CEffectMemoryPool<CEZ2STRParticle>;
+  template void CEffectMemoryPool<CSpriteParticle>::Free(CParticle* particle);
 template void CEffectMemoryPool<CMultiTexParticle>::Free(CParticle* particle);
+
 
 }
 
@@ -62,7 +63,6 @@ inline void std::deque<CEZ2STRParticle *,std::allocator<CEZ2STRParticle *> >::_G
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -101,7 +101,6 @@ inline void std::deque<CMultiTexParticle *,std::allocator<CMultiTexParticle *> >
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -140,7 +139,6 @@ inline void std::deque<CParticle *,std::allocator<CParticle *> >::_Growmap(size_
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -179,7 +177,6 @@ inline void std::deque<CSpriteParticle *,std::allocator<CSpriteParticle *> >::_G
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;

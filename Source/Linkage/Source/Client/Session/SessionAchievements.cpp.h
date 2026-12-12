@@ -44,14 +44,12 @@ constexpr auto std::vector<SessionRecord6178,std::allocator<SessionRecord6178> >
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -89,14 +87,12 @@ constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -121,7 +117,6 @@ constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
 
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
@@ -149,7 +144,6 @@ constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<SessionRecord6178Entry *, SessionRecord6178Entry*>::_Trivially_copyable>,
                     std::_Uses_default_construct<_Alty, SessionRecord6178Entry*, decltype(*_First)>,
                     std::_Uses_default_destroy<_Alty, SessionRecord6178Entry*>>) {
@@ -162,7 +156,6 @@ constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
     return;
   }
   auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Newsize > _Oldsize) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {
@@ -180,7 +173,6 @@ constexpr void std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
     _Mylast = _Newlast;
   }
 }
-
 
 template <>
 template <>
@@ -236,6 +228,5 @@ inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,st
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,SessionRecord6144>>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }

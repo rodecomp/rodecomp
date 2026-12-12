@@ -7,10 +7,9 @@ struct ActionFrame;
 template <>
 constexpr auto std::vector<float,std::allocator<float> >::_Ufill(pointer _Dest, const size_type _Count, const value_type& _Val) -> pointer;
 template <>
-constexpr auto std::vector<ActionAnimation,std::allocator<ActionAnimation> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+constexpr auto std::vector<ActionAnimation, std::allocator<ActionAnimation>>::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
 template <>
 constexpr auto std::vector<ActionFrame,std::allocator<ActionFrame> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
-
 #include <string>
 #include <vector>
 #include "Client/Application/ErrorDialog.h"
@@ -28,6 +27,7 @@ constexpr auto std::vector<ActionFrame,std::allocator<ActionFrame> >::_Ufill(poi
 template __declspec(noinline) void std::vector<std::string>::resize(const std::vector<std::string>::size_type);
 template std::string std::operator+(std::string&&, std::string&&);
 
+
 template <>
 template <>
 // OFFSET: 0x007453D0
@@ -43,7 +43,6 @@ constexpr void std::vector<float,std::allocator<float> >::_Resize_reallocate<flo
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -75,7 +74,6 @@ constexpr void std::vector<ActionAnimation,std::allocator<ActionAnimation> >::_R
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -107,7 +105,6 @@ constexpr void std::vector<ActionAnchor,std::allocator<ActionAnchor> >::_Resize_
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -139,7 +136,6 @@ constexpr void std::vector<ActionFrame,std::allocator<ActionFrame> >::_Resize_re
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -171,7 +167,6 @@ constexpr void std::vector<SpriteFrameCell,std::allocator<SpriteFrameCell> >::_R
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -264,3 +259,4 @@ constexpr std::vector<ActionAnimation>::~vector() noexcept {
 }
 
 template __declspec(noinline) std::vector<ActionAnimation>::~vector() noexcept;
+

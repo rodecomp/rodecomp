@@ -20,8 +20,9 @@ template void CJobCodeForItem::AddJobCode(unsigned long, JobId, JobId, JobId, Jo
 template void CJobCodeForItem::AddJobCode(unsigned long, JobId, JobId, JobId);
 template void CJobCodeForItem::AddJobCode(unsigned long, JobId, JobId);
 template void CJobCodeForItem::AddJobCode(unsigned long, JobId);
-template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId,
-                                            JobId, JobId, JobId);
+template void CJobCodeForItem::AddJobGroup(
+  unsigned int, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId
+);
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId);
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, JobId, JobId, JobId, JobId, JobId);
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, JobId, JobId, JobId, JobId);
@@ -30,6 +31,7 @@ template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, Jo
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId, JobId);
 template void CJobCodeForItem::AddJobGroup(unsigned int, JobId, JobId, JobId);
 template CJobCodeForItem* Singleton<CJobCodeForItem>::GetInstance();
+
 
 template <>
 // OFFSET: 0x006CA8A0

@@ -29,6 +29,7 @@ extern template int std::_Traits_compare<std::char_traits<char>>(const char*, st
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template CEZ2STREffectMgr* Singleton<CEZ2STREffectMgr>::GetInstance();
 
+
 template <>
 // OFFSET: 0x00701160
 // FUNCTION: fn_06992
@@ -150,7 +151,6 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Buy_n
 
   _Buy_raw(_Newcapacity);
 }
-
 
 template <>
 template <>

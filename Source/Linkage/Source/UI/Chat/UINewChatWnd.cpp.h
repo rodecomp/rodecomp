@@ -48,6 +48,7 @@ template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() no
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>& std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>::operator++() noexcept;
 template __declspec(noinline) std::string::size_type std::string::find(const char, const std::string::size_type) const noexcept;
 
+
 template <>
 // OFFSET: 0x00943800
 // FUNCTION: fn_12828

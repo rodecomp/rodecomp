@@ -7,3 +7,4 @@
 
 template __declspec(noinline) std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(std::shared_ptr<CSurface>&&) noexcept;
 template __declspec(noinline) std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=<CSurfaceDX9>(std::shared_ptr<CSurfaceDX9>&&) noexcept;
+

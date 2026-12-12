@@ -98,11 +98,10 @@
 extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::vector<std::string>::~vector();
 template std::_Tree_find_result<std::_Tree_node<UIWindow*, void*>*>
-std::_Tree<std::_Tset_traits<UIWindow*, std::less<UIWindow*>, std::allocator<UIWindow*>, false>>::_Find_lower_bound<UIWindow*>(
-  UIWindow* const&
-) const;
+std::_Tree<std::_Tset_traits<UIWindow*, std::less<UIWindow*>, std::allocator<UIWindow*>, false>>::_Find_lower_bound<UIWindow*>(UIWindow* const&) const;
 template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+
 
 // OFFSET: 0x00A79CC0
 // FUNCTION: fn_16915
@@ -224,11 +223,9 @@ constexpr void std::vector<CActRes*>::_Tidy() noexcept {
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -245,11 +242,9 @@ constexpr void std::vector<CSprRes*>::_Tidy() noexcept {
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

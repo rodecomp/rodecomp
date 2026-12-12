@@ -18,11 +18,12 @@ extern "C" {
 template <>
 // OFFSET: 0x007A7660
 // FUNCTION: fn_09049
-inline PopupData & std::map<int,PopupData,std::less<int>,std::allocator<std::pair<int const ,PopupData> > >::operator[](int const & _Keyval) {
+inline PopupData& std::map<int, PopupData, std::less<int>, std::allocator<std::pair<int const, PopupData>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+
 
 template <>
 template <>

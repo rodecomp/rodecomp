@@ -8,10 +8,10 @@ extern template void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator
 
 #include "Archive/GPakEx.h"
 
-using PakAuxiliaryCipherGostDecryption = GPakEx::CipherModeFinal<
-  GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
-using PakAuxiliaryCipherIdea = GPakEx::CipherModeFinal<
-  GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
+using PakAuxiliaryCipherGostDecryption =
+  GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
+using PakAuxiliaryCipherIdea =
+  GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 
 template <>
 // OFFSET: 0x006564D0

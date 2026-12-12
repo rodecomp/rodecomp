@@ -8,5 +8,5 @@ extern template std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> *
 // FUNCTION: fn_11000
 template <>
 template <>
-constexpr std::pair<int const ,ExtendedListLine>::pair(std::piecewise_construct_t, std::tuple<int &&> _Val1, std::tuple<> _Val2)
+constexpr std::pair<int const, ExtendedListLine>::pair(std::piecewise_construct_t, std::tuple<int&&> _Val1, std::tuple<> _Val2)
     : pair(_Val1, _Val2, std::index_sequence_for<int &&>{}, std::index_sequence_for<>{}) {}

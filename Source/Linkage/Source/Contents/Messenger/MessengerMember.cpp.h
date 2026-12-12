@@ -2,13 +2,15 @@
 struct MiniPartyInfoEntry;
 #include <xmemory>
 template <>
-constexpr MiniPartyInfoEntry* std::_Uninitialized_move<MiniPartyInfoEntry*,std::allocator<MiniPartyInfoEntry> >(
-  MiniPartyInfoEntry* const _First, MiniPartyInfoEntry* const _Last, MiniPartyInfoEntry* _Dest, std::allocator<MiniPartyInfoEntry>& _Al);
+
+constexpr MiniPartyInfoEntry* std::_Uninitialized_move<MiniPartyInfoEntry*, std::allocator<MiniPartyInfoEntry>>(
+  MiniPartyInfoEntry* const _First, MiniPartyInfoEntry* const _Last, MiniPartyInfoEntry* _Dest, std::allocator<MiniPartyInfoEntry>& _Al
+);
 
 #include <string>
 template <>
-constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const basic_string& _Right, const size_type _Off) const noexcept;
 
+constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const basic_string& _Right, const size_type _Off) const noexcept;
 
 #include <vector>
 struct MiniPartyInfoEntry;
@@ -75,7 +77,9 @@ constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry>
 
 template <>
 
+
 template <>
+
 // OFFSET: 0x00739680
 // FUNCTION: fn_07691
 constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::_Emplace_reallocate<MiniPartyInfoEntry>(const pointer _Whereptr, MiniPartyInfoEntry&& _Val0) -> pointer {
@@ -86,14 +90,12 @@ constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry>
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -120,6 +122,7 @@ constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry>
 }
 
 template <>
+
 // OFFSET: 0x0073FEF0
 // FUNCTION: fn_07724
 constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::push_back(value_type&& _Val) {
@@ -131,6 +134,7 @@ extern template std::vector<unsigned char>::vector(std::size_t, const unsigned c
 template __declspec(noinline) std::vector<unsigned char>::vector(const std::size_t, const unsigned char&, const std::allocator<unsigned char>&);
 template __declspec(noinline) std::vector<unsigned char>::vector(const std::vector<unsigned char>&);
 
+
 // OFFSET: 0x00739F60
 // FUNCTION: fn_07699
 template <>
@@ -139,7 +143,9 @@ constexpr std::vector<MiniPartyInfoEntry, std::allocator<MiniPartyInfoEntry>>::~
 }
 
 template <>
+
 template <>
+
 // OFFSET: 0x007398E0
 // FUNCTION: fn_07692
 inline void std::_List_node<MessengerMember,void *>::_Free_non_head<std::allocator<std::_List_node<MessengerMember,void *> > >(std::allocator<std::_List_node<MessengerMember,void *> > & _Al, _Nodeptr _Head) noexcept {
@@ -153,6 +159,7 @@ inline void std::_List_node<MessengerMember,void *>::_Free_non_head<std::allocat
 }
 
 template <>
+
 // OFFSET: 0x0073FFA0
 // FUNCTION: fn_07725
 constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::size() const noexcept -> size_type {
@@ -161,6 +168,7 @@ constexpr auto std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry>
 }
 
 template <>
+
 // OFFSET: 0x0073FDF0
 // FUNCTION: fn_07720
 constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry> >::_Destroy(pointer _First, pointer _Last) {
@@ -168,6 +176,7 @@ constexpr void std::vector<MiniPartyInfoEntry,std::allocator<MiniPartyInfoEntry>
 }
 
 template <>
+
 // OFFSET: 0x0073FEB0
 // FUNCTION: fn_07723
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::size_type std::basic_string<char,std::char_traits<char>,std::allocator<char> >::find(const basic_string& _Right, const size_type _Off) const noexcept {
@@ -176,6 +185,7 @@ constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::
 }
 
 template <>
+
 // OFFSET: 0x00739960
 // FUNCTION: fn_07693
 constexpr MiniPartyInfoEntry* std::_Uninitialized_move<MiniPartyInfoEntry*,std::allocator<MiniPartyInfoEntry> >(

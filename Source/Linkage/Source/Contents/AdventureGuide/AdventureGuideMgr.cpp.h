@@ -22,6 +22,7 @@ inline AdventureGuideContents & std::map<int,AdventureGuideContents,std::less<in
 
 template __declspec(noinline) bool std::string_view::_Equal(std::string_view) const noexcept;
 
+
 template <>
 // OFFSET: 0x00661A40
 // FUNCTION: fn_47472
@@ -398,7 +399,6 @@ inline void std::_List_node<AdventureGuideEpisode,void *>::_Free_non_head<std::a
   }
 }
 
-
 #include "Contents/AdventureGuide/AdventureGuideMgr.h"
 #include "Resource/Json/JsonCppLoader.h"
 #include "Client/Session/Session.h"
@@ -413,6 +413,7 @@ inline void std::_List_node<AdventureGuideEpisode,void *>::_Free_non_head<std::a
 
 template __declspec(noinline) void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0065F860
@@ -425,14 +426,12 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

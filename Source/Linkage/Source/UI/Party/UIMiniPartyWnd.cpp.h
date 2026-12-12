@@ -5,7 +5,6 @@
 template <>
 template <>
 constexpr void std::vector<int,std::allocator<int> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, const std::_Value_init_tag& _Val);
-
 #include <vector>
 
 template <>
@@ -23,7 +22,6 @@ constexpr void std::vector<int>::_Resize_reallocate<std::_Value_init_tag>(const 
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -40,3 +38,4 @@ constexpr void std::vector<int>::_Resize_reallocate<std::_Value_init_tag>(const 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
 template __declspec(noinline) void std::vector<int>::_Resize_reallocate<std::_Value_init_tag>(const std::size_t, const std::_Value_init_tag&);
+

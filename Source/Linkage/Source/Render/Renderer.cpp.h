@@ -4,7 +4,6 @@ struct SpriteAtlasPage;
 template <>
 inline std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~forward_list() noexcept;
 
-
 #include "Render/Primitives/RenderVertexPool.h"
 #include "Render/Textures/SpriteAtlas.h"
 #include <list>
@@ -34,7 +33,7 @@ inline std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~for
 #include <windows.h>
 #include <deque>
 
-extern template std::deque<RenderPrimitive,std::allocator<RenderPrimitive> >::~deque() noexcept;
+extern template std::deque<RenderPrimitive, std::allocator<RenderPrimitive>>::~deque() noexcept;
 template <>
 // OFFSET: 0x00561C60
 // FUNCTION: fn_47691
@@ -45,6 +44,7 @@ inline std::list<std::pair<const SpriteAtlas::Key, SpriteAtlasRecord*>>::~list()
 // FUNCTION: fn_47690
 template std::unordered_map<SpriteAtlas::Key, SpriteAtlasRecord*, SpriteAtlas::Hash>::~unordered_map();
 template __declspec(noinline) std::vector<RenderVertexPool::Vertex>::~vector();
+
 
 template <>
 // OFFSET: 0x00562370
@@ -111,7 +111,6 @@ inline void std::deque<RenderCommand,std::allocator<RenderCommand> >::_Growmap(s
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -157,7 +156,6 @@ inline void std::deque<LightmappedPrimitive>::_Growmap(size_type _Count) {
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -184,6 +182,7 @@ inline void std::deque<LightmappedPrimitive>::_Growmap(size_type _Count) {
 
 template __declspec(noinline) void std::deque<LightmappedPrimitive>::_Growmap(std::size_t);
 
+
 template <>
 // OFFSET: 0x00561B90
 // FUNCTION: fn_02168
@@ -192,3 +191,4 @@ inline std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~for
 }
 
 template __declspec(noinline) std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~forward_list() noexcept;
+

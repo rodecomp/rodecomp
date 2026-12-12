@@ -58,6 +58,7 @@ std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListIte
 template __declspec(noinline) std::list<ITEM_INFO>::~list() noexcept;
 template __declspec(noinline) std::list<SelectPackageItemBox::CTabInfoData>::~list() noexcept;
 
+
 // OFFSET: 0x00A68CD0
 // FUNCTION: fn_16651
 template <>
@@ -101,7 +102,6 @@ constexpr void std::vector<SelectPackageItemBox::CUIItemInfo *,std::allocator<Se
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -133,7 +133,6 @@ constexpr void std::vector<SelectPackageItemBox::CUITabInfo *,std::allocator<Sel
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

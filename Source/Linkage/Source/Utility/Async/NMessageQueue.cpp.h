@@ -17,7 +17,6 @@ inline void std::deque<NMessageQueue::Record,std::allocator<NMessageQueue::Recor
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;
@@ -47,7 +46,6 @@ template <>
 // FUNCTION: fn_07626
 inline void std::deque<NMessageQueue::Record,std::allocator<NMessageQueue::Record> >::_Tidy() noexcept {
   _Orphan_all();
-
   _Alpty _Almap(_Getal());
   while (!empty()) {
     pop_back();

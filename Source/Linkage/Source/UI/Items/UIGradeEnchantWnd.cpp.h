@@ -36,7 +36,6 @@
 #include <vector>
 
 extern template std::string::~basic_string();
-
 template <>
 // OFFSET: 0x007E9A40
 // FUNCTION: fn_09772
@@ -51,11 +50,9 @@ constexpr void std::vector<GradeEnchantMaterial,std::allocator<GradeEnchantMater
   }
 
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

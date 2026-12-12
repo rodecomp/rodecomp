@@ -21,7 +21,6 @@ constexpr std::string* std::vector<std::string>::_Ufill(std::string* _Dest, cons
 #include <vector>
 
 extern template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
-
 template <>
 template <>
 // OFFSET: 0x005BB050
@@ -37,7 +36,6 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

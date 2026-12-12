@@ -21,14 +21,12 @@ constexpr auto std::vector<Json::PathArgument,std::allocator<Json::PathArgument>
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -66,14 +64,12 @@ constexpr auto std::vector<Json::PathArgument,std::allocator<Json::PathArgument>
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -113,9 +109,7 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL

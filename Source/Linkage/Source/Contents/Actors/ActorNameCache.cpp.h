@@ -6,14 +6,14 @@
 #include <map>
 #include <vector>
 
-using ActorNameCardTree = std::_Tree<std::_Tmap_traits<
-  std::uint32_t, CActorNameCard, std::less<std::uint32_t>,
-  std::allocator<std::pair<const std::uint32_t, CActorNameCard>>, false>>;
+using ActorNameCardTree =
+  std::_Tree<std::_Tmap_traits<std::uint32_t, CActorNameCard, std::less<std::uint32_t>, std::allocator<std::pair<const std::uint32_t, CActorNameCard>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const std::uint32_t, CActorNameCard>, void*>*>
 ActorNameCardTree::_Find_lower_bound<std::uint32_t>(const std::uint32_t&) const;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const std::uint32_t, CActorNameCard>, void*>*>
 ActorNameCardTree::_Find_lower_bound<std::uint32_t>(const std::uint32_t&) const;
-template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint32_t, CActorNameCard>>>, std::_Iterator_base0>&
+template __declspec(noinline)
+std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint32_t, CActorNameCard>>>, std::_Iterator_base0>&
 std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint32_t, CActorNameCard>>>, std::_Iterator_base0>::operator++() noexcept;
 
 template <>
@@ -99,11 +99,9 @@ constexpr void std::vector<char,std::allocator<char> >::_Clear_and_reserve_geome
   }
 
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

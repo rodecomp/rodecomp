@@ -76,6 +76,7 @@ template std::string fmt::format<int&>(fmt::format_string<int&>, int&);
 template std::vector<CashEmotionEntry>::~vector();
 template void std::vector<CashEmotionEntry>::_Tidy() noexcept;
 
+
 template <>
 // OFFSET: 0x007C44D0
 // FUNCTION: fn_09357
@@ -86,11 +87,9 @@ constexpr void std::vector<UICashEmotionPiece*>::_Tidy() noexcept {
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -106,6 +105,7 @@ constexpr std::vector<UICashEmotionPiece *, std::allocator<UICashEmotionPiece *>
 
 template __forceinline void std::vector<UICashEmotionPiece*>::_Change_array(UICashEmotionPiece** const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x007C3BF0
@@ -118,14 +118,12 @@ constexpr auto std::vector<UICashEmotionPiece *,std::allocator<UICashEmotionPiec
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -160,9 +158,7 @@ constexpr void std::vector<UICashEmotionPiece *,std::allocator<UICashEmotionPiec
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -192,14 +188,12 @@ constexpr auto std::vector<UICashEmotionPack *,std::allocator<UICashEmotionPack 
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

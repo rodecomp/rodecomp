@@ -8,8 +8,6 @@ constexpr std::vector<std::string>* std::allocator<std::vector<std::string>>::al
 #include <vector>
 
 extern template void std::vector<std::string>::_Tidy() noexcept;
-
-
 #include "Contents/Guild/GuildTip.h"
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
@@ -30,14 +28,12 @@ constexpr auto std::vector<std::vector<std::basic_string<char,std::char_traits<c
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

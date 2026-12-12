@@ -40,7 +40,6 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 }
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,CActorNameCard> > >,std::_Iterator_base0>::operator++() noexcept;
 
-
 template <>
 template <>
 // OFFSET: 0x005BED80
@@ -57,7 +56,6 @@ template <>
 // FUNCTION: fn_03521
 inline void std::deque<CActorNameCardHolder::Request,std::allocator<CActorNameCardHolder::Request> >::_Tidy() noexcept {
   _Orphan_all();
-
   _Alpty _Almap(_Getal());
   while (!empty()) {
     pop_back();

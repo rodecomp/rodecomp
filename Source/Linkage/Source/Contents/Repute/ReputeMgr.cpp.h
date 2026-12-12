@@ -21,7 +21,6 @@
 #include <utility>
 
 extern template std::vector<int>::vector(const std::vector<int>&);
-
 template <>
 // OFFSET: 0x0060EA40
 // FUNCTION: fn_04303
@@ -297,11 +296,9 @@ constexpr void std::vector<unsigned __int64,std::allocator<unsigned __int64> >::
   }
 
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -309,7 +306,6 @@ constexpr void std::vector<unsigned __int64,std::allocator<unsigned __int64> >::
 
   _Buy_raw(_Newcapacity);
 }
-
 
 #include "Contents/Repute/ReputeMgr.h"
 #include "UI/Window/UIEnums.h"
@@ -339,14 +335,12 @@ constexpr auto std::vector<ReputeInfo const *,std::allocator<ReputeInfo const *>
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -376,5 +370,5 @@ constexpr auto std::vector<ReputeInfo const *,std::allocator<ReputeInfo const *>
 // FUNCTION: fn_04273
 template <>
 template <>
-constexpr std::pair<unsigned __int64 const ,ReputeGroup>::pair(std::piecewise_construct_t, std::tuple<unsigned __int64 &&> _Val1, std::tuple<> _Val2)
+constexpr std::pair<unsigned __int64 const, ReputeGroup>::pair(std::piecewise_construct_t, std::tuple<unsigned __int64&&> _Val1, std::tuple<> _Val2)
     : pair(_Val1, _Val2, std::index_sequence_for<unsigned __int64 &&>{}, std::index_sequence_for<>{}) {}

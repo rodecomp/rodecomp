@@ -74,11 +74,9 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -104,7 +102,6 @@ inline void std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_tr
 
   _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
   const _Unchecked_iterator _End = _Unchecked_end();
-
   _Vec._Assign_grow(_Buckets << 1, _End);
   _Mask = _Buckets - 1;
   _Maxidx = _Buckets;
@@ -112,16 +109,13 @@ inline void std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_tr
   _Clear_guard _Guard{this};
 
   _Unchecked_iterator _Inserted = _Unchecked_begin();
-
   for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
     ++_Next_inserted;
 
     auto& _Inserted_key = std::_Umap_traits<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::_Uhash_compare<int,MessageIdHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0>::_Kfn(*_Inserted);
     const size_type _Bucket = bucket(_Inserted_key);
-
     _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
     _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
-
     if (_Bucket_lo == _End) {
       _Bucket_lo = _Inserted;
       _Bucket_hi = _Inserted;

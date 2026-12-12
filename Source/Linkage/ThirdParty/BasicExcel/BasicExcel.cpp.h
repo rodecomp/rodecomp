@@ -1,5 +1,8 @@
 #pragma once
-namespace YExcel { struct LargeString; class BasicExcelCell; }
+namespace YExcel {
+  struct LargeString;
+  class BasicExcelCell;
+}
 #include <xmemory>
 template <>
 constexpr void std::_Destroy_range<std::allocator<YExcel::LargeString> >(YExcel::LargeString* _First, YExcel::LargeString* const _Last, std::allocator<YExcel::LargeString>& _Al) noexcept;
@@ -31,9 +34,7 @@ constexpr void std::vector<YExcel::Worksheet::CellTable::RowBlock::CellBlock,std
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -53,9 +54,7 @@ constexpr void std::vector<YExcel::Worksheet::CellTable::RowBlock,std::allocator
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -75,9 +74,7 @@ constexpr void std::vector<YExcel::BasicExcelWorksheet,std::allocator<YExcel::Ba
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -98,11 +95,9 @@ constexpr void std::vector<YExcel::Worksheet::CellTable::RowBlock::CellBlock::Mu
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -119,11 +114,9 @@ constexpr void std::vector<std::vector<YExcel::BasicExcelCell,std::allocator<YEx
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

@@ -41,9 +41,11 @@ inline std::function<void __cdecl(SkillDelayInfo::CUIDelayItem *,SkillDelayInfo:
 
 extern template std::string std::operator+(std::string&&, const char* const);
 template void std::_List_node<SkillDelayInfo::CDelayItemData, void*>::_Free_non_head(
-  std::allocator<std::_List_node<SkillDelayInfo::CDelayItemData, void*>>&, std::_List_node<SkillDelayInfo::CDelayItemData, void*>*) noexcept;
+  std::allocator<std::_List_node<SkillDelayInfo::CDelayItemData, void*>>&, std::_List_node<SkillDelayInfo::CDelayItemData, void*>*
+) noexcept;
 template __declspec(noinline) std::list<SkillDelayInfo::CDelayItemData>::~list() noexcept;
 template std::vector<std::string>::~vector() noexcept;
+
 
 // OFFSET: 0x00A715F0
 // FUNCTION: fn_16802
@@ -64,14 +66,12 @@ constexpr auto std::vector<SkillDelayInfo::CUITime *,std::allocator<SkillDelayIn
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -112,7 +112,6 @@ constexpr void std::vector<SkillDelayInfo::CUIDelayItem *,std::allocator<SkillDe
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

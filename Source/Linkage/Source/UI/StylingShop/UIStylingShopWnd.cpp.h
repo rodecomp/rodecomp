@@ -47,7 +47,7 @@
 
 template __declspec(noinline) std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __declspec(noinline) std::string& std::string::operator=(std::string&&) noexcept;
-template __forceinline bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const char* const);
+template __forceinline bool std::operator== <char, std::char_traits<char>, std::allocator<char>>(const std::string&, const char* const);
 template std::vector<int>::~vector() noexcept;
 template __forceinline std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<const int, int>>, false>>::iterator std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<const int, int>>, false>>::find(const int&);
 
@@ -140,14 +140,12 @@ constexpr auto std::vector<UIStaticBitmap *,std::allocator<UIStaticBitmap *> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -185,14 +183,12 @@ constexpr auto std::vector<UIButton *,std::allocator<UIButton *> >::_Emplace_rea
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

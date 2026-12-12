@@ -18,6 +18,7 @@ template std::string::basic_string(const std::string&);
 template __declspec(noinline) std::string::size_type std::string::find_last_of(const char* const, const std::string::size_type) const noexcept;
 template __declspec(noinline) std::string std::string::substr(const std::string::size_type, const std::string::size_type) const;
 
+
 template <>
 template <>
 // OFFSET: 0x0057DCC0
@@ -30,14 +31,12 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

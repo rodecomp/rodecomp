@@ -35,6 +35,7 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::
 template __declspec(noinline) std::pair<std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Nodeptr, bool> std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Emplace<std::pair<const int, std::vector<SeekPartyMapEntry>>>(std::pair<const int, std::vector<SeekPartyMapEntry>>&&);
 template __declspec(noinline) bool std::operator==(const std::string&, const char* const);
 
+
 template <>
 template <>
 // OFFSET: 0x0090EF60
@@ -47,14 +48,12 @@ constexpr auto std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> >
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -125,6 +124,5 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int const ,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> > >>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }

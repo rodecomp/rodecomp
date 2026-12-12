@@ -5,6 +5,7 @@
 
 template __declspec(noinline) std::map<int, PathNode*>::_Mybase::~_Tree() noexcept;
 
+
 // OFFSET: 0x00AD83D0
 // FUNCTION: fn_17863
 template <>

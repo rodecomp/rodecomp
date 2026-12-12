@@ -3,7 +3,6 @@
 template <>
 constexpr std::vector<bool,std::allocator<bool> >::iterator std::vector<bool,std::allocator<bool> >::erase(const_iterator _Where_arg) noexcept;
 
-
 #include "UI/Window/UIEnums.h"
 #include "Client/Input/InputCharset.h"
 #include "UI/Window/UIEnums.h"
@@ -34,8 +33,8 @@ constexpr std::vector<bool,std::allocator<bool> >::iterator std::vector<bool,std
 extern template void std::vector<unsigned int>::_Tidy() noexcept;
 extern template std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
 template __declspec(noinline) std::vector<bool>::iterator std::vector<bool>::erase(std::vector<bool>::const_iterator) noexcept;
-template __declspec(noinline) std::size_t std::_Traits_find<std::char_traits<char>>(
-    const char* const, std::size_t, std::size_t, const char* const, std::size_t) noexcept;
+template __declspec(noinline) std::size_t
+std::_Traits_find<std::char_traits<char>>(const char* const, std::size_t, std::size_t, const char* const, std::size_t) noexcept;
 
 template <>
 // OFFSET: 0x00850C50
@@ -50,11 +49,10 @@ template <>
 constexpr std::vector<bool,std::allocator<bool> >::iterator std::vector<bool,std::allocator<bool> >::erase(const_iterator _Where_arg) noexcept {
     iterator _Where      = _Make_iter(_Where_arg);
     difference_type _Off = _Where - begin();
-
     std::copy(_Next_iter(_Where), end(), _Where);
-
     _Trim(this->_Mysize - 1);
     return begin() + _Off;
 }
 
 template __declspec(noinline) std::vector<bool,std::allocator<bool> >::iterator std::vector<bool,std::allocator<bool> >::erase(const_iterator) noexcept;
+

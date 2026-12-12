@@ -45,6 +45,7 @@ constexpr auto std::vector<int,std::allocator<int> >::_Ufill(pointer _Dest, cons
 
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
 
+
 template <>
 // OFFSET: 0x00768AC0
 // FUNCTION: fn_08163
@@ -347,14 +348,12 @@ constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int> 
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -392,14 +391,12 @@ constexpr auto std::vector<Decom_ItemInfo,std::allocator<Decom_ItemInfo> >::_Emp
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -437,14 +434,12 @@ constexpr auto std::vector<RuneData *,std::allocator<RuneData *> >::_Emplace_rea
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -485,7 +480,6 @@ constexpr void std::vector<int,std::allocator<int> >::_Resize_reallocate<int>(co
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -501,7 +495,6 @@ constexpr void std::vector<int,std::allocator<int> >::_Resize_reallocate<int>(co
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-
 
 #include "Contents/RuneSystem/RuneSystem.h"
 #include "Client/Application/ApplicationWindow.h"
@@ -536,14 +529,12 @@ constexpr auto std::vector<CTagData *,std::allocator<CTagData *> >::_Emplace_rea
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

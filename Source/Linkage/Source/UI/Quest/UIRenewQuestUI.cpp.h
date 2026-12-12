@@ -44,8 +44,8 @@ inline std::function<void __cdecl(RenewQuestUI::CUIQuestItem *,unsigned long con
   return *this;
 }
 
-using RenewQuestOngoingTree = std::_Tree<std::_Tmap_traits<
-  unsigned int, RenewQuestOngoingInfo, std::less<unsigned int>, std::allocator<std::pair<const unsigned int, RenewQuestOngoingInfo>>, false>>;
+using RenewQuestOngoingTree = std::_Tree<
+  std::_Tmap_traits<unsigned int, RenewQuestOngoingInfo, std::less<unsigned int>, std::allocator<std::pair<const unsigned int, RenewQuestOngoingInfo>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const unsigned int, RenewQuestOngoingInfo>, void*>*>
 RenewQuestOngoingTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 using RenewQuestRecommendedTree = std::_Tree<std::_Tmap_traits<
@@ -54,6 +54,7 @@ extern template std::_Tree_find_result<std::_Tree_node<std::pair<const unsigned 
 RenewQuestRecommendedTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 extern template std::function<void()>& std::function<void()>::operator=(const std::function<void()>&);
 template void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::ClearData();
+
 
 template const char* EncryptedName<6, 0xE33F2FF779878559ULL>::Text();
 template const char* EncryptedName<6, 0xB7AFBD2FD9FD7501ULL>::Text();
@@ -84,6 +85,7 @@ template const char* EncryptedName<50, 0x85E1F5A7A5755B7FULL>::Text();
 template const char* EncryptedName<51, 0xAD6153019F93A527ULL>::Text();
 template const char* EncryptedName<52, 0xBFF5C517A1A77F59ULL>::Text();
 
+
 // OFFSET: 0x00A59EA0
 // FUNCTION: fn_16369
 template <>
@@ -110,14 +112,12 @@ constexpr auto std::vector<RenewQuestUI::CUIQuestList *,std::allocator<RenewQues
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -158,7 +158,6 @@ constexpr void std::vector<RenewQuestUI::CUIQuestItem *,std::allocator<RenewQues
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

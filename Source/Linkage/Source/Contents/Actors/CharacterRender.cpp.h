@@ -3,7 +3,6 @@
 struct SpriteLayerQuad;
 template <>
 inline std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std::allocator<std::pair<int const ,SpriteLayerQuad> >,0> >::~_Tree() noexcept;
-
 #include "Contents/Actors/CharacterRender.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
@@ -79,6 +78,7 @@ template std::vector<CSprRes*>::~vector() noexcept;
 template void std::list<CharacterRenderDrawItem>::push_back(const CharacterRenderDrawItem&);
 template __declspec(noinline) std::pair<std::map<int, SpriteLayerQuad>::iterator, bool> std::map<int, SpriteLayerQuad>::_Mybase::emplace<std::pair<int, SpriteLayerQuad>>(std::pair<int, SpriteLayerQuad>&&);
 template std::map<int, SpriteLayerQuad>::_Mybase::~_Tree() noexcept;
+
 
 template <>
 // OFFSET: 0x008126D0

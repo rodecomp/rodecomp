@@ -31,7 +31,6 @@ extern template void std::deque<CMCStoreInfoBackupSaveAsyncWork*>::push_back(CMC
 extern template void std::deque<CMCStoreInfoBackupLoadAsyncWork*>::push_back(CMCStoreInfoBackupLoadAsyncWork*&&);
 extern template void std::deque<CRegisterPartyAsyncWork*>::push_back(CRegisterPartyAsyncWork*&&);
 extern template void std::deque<CStopRecruitingAsyncWork*>::push_back(CStopRecruitingAsyncWork*&&);
-
 // OFFSET: 0x005772C0
 // FUNCTION: fn_02532
 template <>
@@ -47,7 +46,6 @@ template <>
 constexpr __declspec(allocator) std::_List_node<NRecycleObject *,void *>* std::allocator<std::_List_node<NRecycleObject *,void *> >::allocate(const size_t _Count) {
   return static_cast<std::_List_node<NRecycleObject *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
-
 
 template <>
 template <>
@@ -85,6 +83,7 @@ template __forceinline bool stdext::hash_compare<std::string, std::less<std::str
 template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template __forceinline std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
 template __forceinline int std::string::compare(const std::string&) const noexcept;
+
 
 template <>
 // OFFSET: 0x0057B720

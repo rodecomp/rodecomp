@@ -4,11 +4,9 @@ struct UITreeNode;
 template <>
 template <>
 inline auto std::list<UITreeNode *,std::allocator<UITreeNode *> >::_Emplace<UITreeNode * const &>(const _Nodeptr _Where, UITreeNode * const & _Val0) -> _Nodeptr;
-
 #include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >* std::_Move_unchecked<std::basic_string<char,std::char_traits<char>,std::allocator<char> >*,std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>(std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _First, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Last, std::basic_string<char,std::char_traits<char>,std::allocator<char> >* _Dest);
-
 
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/WindowId.h"
@@ -92,11 +90,9 @@ constexpr void std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *>
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -251,6 +247,7 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
 template __declspec(noinline) UINaviLinkButton** std::allocator<UINaviLinkButton*>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<UINaviLinkButton*>::_Change_array(UINaviLinkButton** const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0086B7B0
@@ -263,14 +260,12 @@ constexpr auto std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *>
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -295,7 +290,6 @@ constexpr auto std::vector<UINaviLinkButton *,std::allocator<UINaviLinkButton *>
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
 
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/WindowId.h"
@@ -391,6 +385,7 @@ constexpr void std::vector<bool>::push_back(const bool& _Val) {
 }
 
 template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
+
 
 template <>
 // OFFSET: 0x0086BCB0

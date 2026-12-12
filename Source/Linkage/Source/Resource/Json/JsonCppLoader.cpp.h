@@ -1,22 +1,21 @@
 #pragma once
 #include <string>
 template <>
-constexpr int std::_Traits_compare<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
-  const char* const _Right, const size_t _Right_size) noexcept;
+constexpr int
+std::_Traits_compare<std::char_traits<char>>(const char* const _Left, const size_t _Left_size, const char* const _Right, const size_t _Right_size) noexcept;
 #include <string>
 template <>
-constexpr bool std::_Traits_equal<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
-  const char* const _Right, const size_t _Right_size) noexcept;
+constexpr bool
+std::_Traits_equal<std::char_traits<char>>(const char* const _Left, const size_t _Left_size, const char* const _Right, const size_t _Right_size) noexcept;
 #include <string>
 template <>
 inline char* std::_UIntegral_to_buff<char,unsigned int>(char* _RNext, unsigned int _UVal);
 #include <string>
 template <>
-constexpr std::basic_string_view<char,std::char_traits<char> >::const_pointer std::basic_string_view<char,std::char_traits<char> >::data() const noexcept;
+constexpr std::basic_string_view<char, std::char_traits<char>>::const_pointer std::basic_string_view<char, std::char_traits<char>>::data() const noexcept;
 #include <string>
 template <>
 constexpr std::basic_string_view<char,std::char_traits<char> >::size_type std::basic_string_view<char,std::char_traits<char> >::length() const noexcept;
-
 #include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const basic_string& _Right);
@@ -80,11 +79,9 @@ constexpr void std::vector<char,std::allocator<char> >::_Tidy() noexcept {
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -101,11 +98,9 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Tidy(
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -122,11 +117,9 @@ constexpr void std::vector<jsoncons::basic_json<char,jsoncons::sorted_policy,std
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -149,6 +142,7 @@ constexpr __declspec(allocator) int * std::allocator<int>::allocate(const size_t
 
 template __declspec(noinline) jsoncons::json& jsoncons::json::at(const jsoncons::json::string_view_type&);
 template jsoncons::range<jsoncons::json::object_iterator, jsoncons::json::const_object_iterator> jsoncons::json::object_range();
+
 
 template <>
 // OFFSET: 0x0051C1E0
@@ -517,7 +511,6 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Resiz
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -533,7 +526,6 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Resiz
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-
 
 #include "Resource/Json/JsonCppLoader.h"
 #include <jsoncons_ext/bson/bson.hpp>
@@ -554,14 +546,12 @@ constexpr auto std::vector<unsigned char,std::allocator<unsigned char> >::_Empla
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -638,7 +628,6 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
@@ -658,7 +647,6 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
@@ -666,7 +654,9 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
 // FUNCTION: fn_00972
 template <>
 template <>
-constexpr std::pair<int const ,ReputeInfoRecord>::pair(std::pair<int,ReputeInfoRecord>&& _Right) noexcept(std::is_nothrow_constructible_v<int const, int> && std::is_nothrow_constructible_v<ReputeInfoRecord, ReputeInfoRecord>)
+constexpr std::pair<int const, ReputeInfoRecord>::pair(
+  std::pair<int, ReputeInfoRecord>&& _Right
+) noexcept(std::is_nothrow_constructible_v<int const, int> && std::is_nothrow_constructible_v<ReputeInfoRecord, ReputeInfoRecord>)
     : first(std::forward<int>(_Right.first)), second(std::forward<ReputeInfoRecord>(_Right.second)) {}
 
 template <>
@@ -832,7 +822,6 @@ template <>
 constexpr int std::_Traits_compare<std::char_traits<char> >(const char* const _Left, const size_t _Left_size,
   const char* const _Right, const size_t _Right_size) noexcept {
   const int _Ans = std::char_traits<char>::compare(_Left, _Right, (std::min)(_Left_size, _Right_size));
-
   if (_Ans != 0) {
     return _Ans;
   }
@@ -861,7 +850,6 @@ template <>
 // FUNCTION: fn_00255
 inline char* std::_UIntegral_to_buff<char,unsigned int>(char* _RNext, unsigned int _UVal) {
   auto _UVal_trunc = static_cast<unsigned long>(_UVal);
-
   do {
     *--_RNext = static_cast<char>('0' + _UVal_trunc % 10);
     _UVal_trunc /= 10;
@@ -899,7 +887,6 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
@@ -919,7 +906,6 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
@@ -932,7 +918,6 @@ inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::code
 
     const size_t _Id         = std::codecvt<char,char,_Mbstatet>::id;
     const std::locale::facet* _Pf = _Loc._Getfacet(_Id);
-
     if (!_Pf) {
         if (_Psave) {
             _Pf = _Psave;
@@ -941,9 +926,7 @@ inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::code
         } else {
             auto _Pfmod = const_cast<std::locale::facet*>(_Psave);
             std::unique_ptr<std::_Facet_base> _Psave_guard(static_cast<std::_Facet_base*>(_Pfmod));
-
             std::_Facet_Register(_Pfmod);
-
             _Pfmod->_Incref();
             std::_Facetptr<std::codecvt<char,char,_Mbstatet>>::_Psave = _Psave;
             _Pf                       = _Psave;
@@ -958,6 +941,7 @@ inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::code
 
 template __declspec(noinline) const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::codecvt<char,char,_Mbstatet>>(const std::locale&);
 
+
 template <>
 // OFFSET: 0x0051DAB0
 // FUNCTION: fn_01041
@@ -968,11 +952,9 @@ constexpr void std::vector<int>::_Tidy() noexcept {
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;

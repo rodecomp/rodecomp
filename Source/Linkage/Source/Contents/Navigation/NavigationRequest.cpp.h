@@ -50,3 +50,4 @@ constexpr std::vector<NaviLink,std::allocator<NaviLink> >::vector(const vector& 
 }
 
 template __declspec(noinline) NaviLink* std::allocator<NaviLink>::allocate(const std::size_t);
+

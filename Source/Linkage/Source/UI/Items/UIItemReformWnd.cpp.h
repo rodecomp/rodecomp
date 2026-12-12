@@ -43,7 +43,6 @@ class UIWindow;
 #include <string>
 
 extern template std::vector<int>::~vector();
-
 template <>
 // OFFSET: 0x005FEB20
 // FUNCTION: fn_04133
@@ -54,11 +53,9 @@ constexpr void std::vector<UIWindow *,std::allocator<UIWindow *>>::_Tidy() noexc
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -77,14 +74,12 @@ constexpr auto std::vector<ITEM_INFO,std::allocator<ITEM_INFO> >::_Emplace_reall
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -122,14 +117,12 @@ constexpr auto std::vector<UIItemReformWnd_Item *,std::allocator<UIItemReformWnd
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -154,7 +147,6 @@ constexpr auto std::vector<UIItemReformWnd_Item *,std::allocator<UIItemReformWnd
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
 
 #include "UI/Window/WindowId.h"
 #include "Contents/Items/ItemId.h"

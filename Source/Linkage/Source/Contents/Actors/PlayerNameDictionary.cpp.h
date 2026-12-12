@@ -15,7 +15,6 @@
 template __declspec(noinline) void std::deque<std::uint32_t>::pop_front() noexcept;
 template __declspec(noinline) std::map<std::uint32_t, CPlayerNameDictionary::Entry>::_Mybase::iterator
 std::map<std::uint32_t, CPlayerNameDictionary::Entry>::_Mybase::find(const std::uint32_t&);
-
 template <>
 // OFFSET: 0x0060B820
 // FUNCTION: fn_04268
@@ -90,7 +89,6 @@ template <>
 // FUNCTION: fn_04269
 inline void std::deque<CPlayerNameDictionary::Request,std::allocator<CPlayerNameDictionary::Request> >::_Tidy() noexcept {
   _Orphan_all();
-
   _Alpty _Almap(_Getal());
   while (!empty()) {
     pop_back();
@@ -125,7 +123,6 @@ inline void std::deque<CPlayerNameDictionary::Request,std::allocator<CPlayerName
     _Newsize *= 2;
   }
   _Count = _Newsize - _Mapsize();
-
   size_type _Myboff = _Myoff() / _Block_size;
   _Mapptr _Newmap = _Almap.allocate(_Mapsize() + _Count);
   _Mapptr _Myptr = _Newmap + _Myboff;

@@ -11,6 +11,7 @@
 
 template decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, std::uint32_t&>(std::string&, std::uint32_t&);
 
+
 template <>
 // OFFSET: 0x007C3590
 // FUNCTION: fn_09339

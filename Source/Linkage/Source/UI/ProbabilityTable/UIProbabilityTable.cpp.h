@@ -40,6 +40,7 @@ inline std::function<void __cdecl(ProbabilityTable::CUIItem *,ProbabilityTable::
 
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 
+
 // OFFSET: 0x00A48350
 // FUNCTION: fn_16110
 template <>
@@ -83,7 +84,6 @@ constexpr void std::vector<ProbabilityTable::CUIItem *,std::allocator<Probabilit
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

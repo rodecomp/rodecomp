@@ -22,7 +22,7 @@ inline CPlayerSkillBundle::lcEXCInfo & std::map<int,CPlayerSkillBundle::lcEXCInf
 template <>
 // OFFSET: 0x00770B40
 // FUNCTION: fn_08262
-inline bool & std::map<int,bool,std::less<int>,std::allocator<std::pair<int const ,bool> > >::operator[](int const & _Keyval) {
+inline bool& std::map<int, bool, std::less<int>, std::allocator<std::pair<int const, bool>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 

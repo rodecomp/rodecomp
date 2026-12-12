@@ -4,7 +4,6 @@ struct AchievementReward;
 template <>
 constexpr std::vector<AchievementReward,std::allocator<AchievementReward> >::~vector() noexcept;
 
-
 #include <vector>
 struct AchievementReward;
 template <>
@@ -29,7 +28,7 @@ constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >
 template <>
 // OFFSET: 0x0066CF90
 // FUNCTION: fn_05307
-inline AchievementInfo & std::map<int,AchievementInfo,std::less<int>,std::allocator<std::pair<int const ,AchievementInfo> > >::operator[](int const & _Keyval) {
+inline AchievementInfo& std::map<int, AchievementInfo, std::less<int>, std::allocator<std::pair<int const, AchievementInfo>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -57,11 +56,9 @@ constexpr void std::vector<AchievementReward,std::allocator<AchievementReward> >
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -147,7 +144,6 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInf
   return _Newnode;
 }
 
-
 #include "Contents/Achievement/AchievementMgr.h"
 #include "Client/Session/Session.h"
 #include "Script/NLuaState.h"
@@ -175,7 +171,6 @@ constexpr void std::vector<AchievementReward,std::allocator<AchievementReward> >
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<AchievementReward *, AchievementReward*>::_Trivially_copyable>,
                     std::_Uses_default_construct<_Alty, AchievementReward*, decltype(*_First)>,
                     std::_Uses_default_destroy<_Alty, AchievementReward*>>) {
@@ -188,7 +183,6 @@ constexpr void std::vector<AchievementReward,std::allocator<AchievementReward> >
     return;
   }
   auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Newsize > _Oldsize) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {
@@ -219,14 +213,12 @@ constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -251,7 +243,6 @@ constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
 
 template <>
 template <>

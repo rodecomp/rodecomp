@@ -6,6 +6,7 @@
 
 template __declspec(noinline) HotkeyInfo& std::map<int, HotkeyInfo>::operator[](const int&);
 
+
 template <>
 // OFFSET: 0x00942340
 // FUNCTION: fn_12802
@@ -112,6 +113,6 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,HotkeyIn
 template <>
 // OFFSET: 0x00914C40
 // FUNCTION: fn_12547
-inline auto std::map<int,HotkeyInfo,std::less<int>,std::allocator<std::pair<int const ,HotkeyInfo> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+inline auto std::map<int, HotkeyInfo, std::less<int>, std::allocator<std::pair<int const, HotkeyInfo>>>::operator[](const key_type& _Keyval) -> mapped_type& {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }

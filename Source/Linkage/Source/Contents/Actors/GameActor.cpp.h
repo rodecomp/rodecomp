@@ -6,7 +6,6 @@
 class CGameObject;
 
 extern template void std::list<CGameObject*>::push_back(CGameObject*&&);
-
 template <>
 // OFFSET: 0x00CC4900
 // FUNCTION: fn_21167

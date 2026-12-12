@@ -18,4 +18,3 @@ template <>
 inline void std::list<WorldSoundRecord *,std::allocator<WorldSoundRecord *> >::push_back(const value_type& _Val) {
   _Emplace(_Mypair._Myval2._Myhead, _Val);
 }
-

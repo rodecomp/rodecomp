@@ -22,6 +22,7 @@ std::map<int, std::vector<PartyBookingMapInfo>>::_Mybase::_Find_lower_bound<int>
 template __declspec(noinline) std::vector<PartyBookingMapInfo>::vector(const std::vector<PartyBookingMapInfo>&);
 template __declspec(noinline) std::string std::operator+(const std::string&, const char* const);
 
+
 template <>
 // OFFSET: 0x00B16530
 // FUNCTION: fn_18438
@@ -108,7 +109,6 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
-
 
 template <>
 template <>

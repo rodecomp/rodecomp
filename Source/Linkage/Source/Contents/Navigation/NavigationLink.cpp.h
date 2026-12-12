@@ -5,6 +5,7 @@
 
 template void std::vector<NaviLink>::_Tidy() noexcept;
 
+
 template <>
 template <>
 // OFFSET: 0x00B8AD50
@@ -17,14 +18,12 @@ constexpr auto std::vector<CNavi_Object *,std::allocator<CNavi_Object *> >::_Emp
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -52,6 +51,7 @@ constexpr auto std::vector<CNavi_Object *,std::allocator<CNavi_Object *> >::_Emp
 
 template __declspec(noinline) NaviLink* std::allocator<NaviLink>::allocate(const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00B8AF20
@@ -64,14 +64,12 @@ constexpr auto std::vector<NaviLink,std::allocator<NaviLink> >::_Emplace_realloc
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

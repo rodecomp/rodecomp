@@ -115,6 +115,7 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
 template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
 
+
 template <>
 template <>
 // OFFSET: 0x0090E960
@@ -127,14 +128,12 @@ constexpr auto std::vector<UIChatHisBox *,std::allocator<UIChatHisBox *> >::_Emp
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -172,7 +171,6 @@ constexpr void std::vector<SkillInfoEntry,std::allocator<SkillInfoEntry> >::_Ass
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<SkillInfoEntry *, SkillInfoEntry*>::_Trivially_copyable>,
                     std::_Uses_default_construct<_Alty, SkillInfoEntry*, decltype(*_First)>,
                     std::_Uses_default_destroy<_Alty, SkillInfoEntry*>>) {
@@ -185,7 +183,6 @@ constexpr void std::vector<SkillInfoEntry,std::allocator<SkillInfoEntry> >::_Ass
     return;
   }
   auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Newsize > _Oldsize) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {
@@ -207,7 +204,7 @@ constexpr void std::vector<SkillInfoEntry,std::allocator<SkillInfoEntry> >::_Ass
 template <>
 // OFFSET: 0x00914B30
 // FUNCTION: fn_12546
-inline auto std::map<int,UIWindow *,std::less<int>,std::allocator<std::pair<int const ,UIWindow *> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+inline auto std::map<int, UIWindow*, std::less<int>, std::allocator<std::pair<int const, UIWindow*>>>::operator[](const key_type& _Keyval) -> mapped_type& {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 

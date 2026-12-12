@@ -10,6 +10,7 @@ template __declspec(noinline) void std::vector<ModelPositionKey>::_Umove_if_noex
 template __declspec(noinline) ModelPositionKey* std::vector<ModelPositionKey>::_Umove(ModelPositionKey*, ModelPositionKey*, ModelPositionKey*);
 template __declspec(noinline) void std::vector<ModelPositionKey>::_Change_array(ModelPositionKey* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0053F660
@@ -22,14 +23,12 @@ constexpr auto std::vector<ModelPositionKey,std::allocator<ModelPositionKey> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -60,6 +59,7 @@ template __declspec(noinline) void std::vector<ModelScaleKey>::_Umove_if_noexcep
 template __declspec(noinline) ModelScaleKey* std::vector<ModelScaleKey>::_Umove(ModelScaleKey*, ModelScaleKey*, ModelScaleKey*);
 template __declspec(noinline) void std::vector<ModelScaleKey>::_Change_array(ModelScaleKey* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0053F8F0
@@ -72,14 +72,12 @@ constexpr auto std::vector<ModelScaleKey,std::allocator<ModelScaleKey> >::_Empla
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -114,6 +112,7 @@ template __declspec(noinline) ModelRotationKey* std::allocator<ModelRotationKey>
 template __declspec(noinline) void std::vector<ModelRotationKey>::_Umove_if_noexcept(ModelRotationKey*, ModelRotationKey*, ModelRotationKey*);
 template __declspec(noinline) void std::vector<ModelRotationKey>::_Change_array(ModelRotationKey* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0053F790
@@ -126,14 +125,12 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -158,4 +155,3 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-

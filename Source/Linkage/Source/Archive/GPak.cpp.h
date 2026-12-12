@@ -1,10 +1,12 @@
 #pragma once
 #include <vector>
 namespace myGPack {
-struct PakEntry;
+  struct PakEntry;
 }
 #include <vector>
-namespace myGPack { struct PakEntry; }
+namespace myGPack {
+  struct PakEntry;
+}
 template <>
 constexpr std::vector<myGPack::PakEntry>::~vector() noexcept;
 
@@ -47,21 +49,24 @@ constexpr std::vector<myGPack::PakEntry>::~vector() noexcept;
 
 using PakDecryptCallable = bool (*)(std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>);
 using PakDecryptImpl = std::_Func_impl_no_alloc<
-  PakDecryptCallable, bool, std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>>;
+  PakDecryptCallable, bool, std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>,
+  std::span<std::uint8_t>>;
 using PakCrypterNode = std::_List_node<PakCrypterMap::value_type, void*>;
 using PakCipherAliasMap = std::unordered_map<std::uint16_t, std::uint16_t>;
 using PakAuxiliaryRandom = std::_Rng_from_urng<unsigned int, std::ranlux24>;
 using PakRanluxBase = std::_Swc_base<unsigned int, 10, 24, std::_Swc_traits<unsigned int, 16777216, 24>>;
-using PakAuxiliaryCipherGostDecryption = GPakEx::CipherModeFinal<
-  GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
-using PakAuxiliaryCipherGostEncryption = GPakEx::CipherModeFinal<
-  GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::GOST::Enc>, GPakEx::CFB_Decryption>;
-using PakAuxiliaryCipherThreeWay = GPakEx::CipherModeFinal<
-  GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::ThreeWay::Enc>, GPakEx::CFB_Decryption>;
-using PakAuxiliaryCipherIdea = GPakEx::CipherModeFinal<
-  GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
+using PakAuxiliaryCipherGostDecryption =
+  GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::GOST::Dec>, GPakEx::CBC_Decryption>;
+using PakAuxiliaryCipherGostEncryption =
+  GPakEx::CipherModeFinal<GPakEx::GOST, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::GOST::Enc>, GPakEx::CFB_Decryption>;
+using PakAuxiliaryCipherThreeWay =
+  GPakEx::CipherModeFinal<GPakEx::ThreeWay, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::ENCRYPTION, GPakEx::ThreeWay::Enc>, GPakEx::CFB_Decryption>;
+using PakAuxiliaryCipherIdea =
+  GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 template <class Map>
-using PakTraitsOf = std::_Umap_traits<typename Map::key_type, typename Map::mapped_type, std::_Uhash_compare<typename Map::key_type, typename Map::hasher, typename Map::key_equal>, typename Map::allocator_type, false>;
+using PakTraitsOf = std::_Umap_traits<
+  typename Map::key_type, typename Map::mapped_type, std::_Uhash_compare<typename Map::key_type, typename Map::hasher, typename Map::key_equal>,
+  typename Map::allocator_type, false>;
 template <class Map>
 using PakHashOf = std::_Hash<PakTraitsOf<Map>>;
 
@@ -209,7 +214,6 @@ void PakHashOf<PakCrypterMap>::_Forced_rehash(size_type _Buckets) {
 
   _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
   const _Unchecked_iterator _End = _Unchecked_end();
-
   _Vec._Assign_grow(_Buckets << 1, _End);
   _Mask = _Buckets - 1;
   _Maxidx = _Buckets;
@@ -217,16 +221,13 @@ void PakHashOf<PakCrypterMap>::_Forced_rehash(size_type _Buckets) {
   _Clear_guard _Guard{this};
 
   _Unchecked_iterator _Inserted = _Unchecked_begin();
-
   for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
     ++_Next_inserted;
 
     auto& _Inserted_key = PakTraitsOf<PakCrypterMap>::_Kfn(*_Inserted);
     const size_type _Bucket = bucket(_Inserted_key);
-
     _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
     _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
-
     if (_Bucket_lo == _End) {
       _Bucket_lo = _Inserted;
       _Bucket_hi = _Inserted;
@@ -273,7 +274,6 @@ void PakHashOf<PakDecryptFunctionMap>::_Forced_rehash(size_type _Buckets) {
 
   _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
   const _Unchecked_iterator _End = _Unchecked_end();
-
   _Vec._Assign_grow(_Buckets << 1, _End);
   _Mask = _Buckets - 1;
   _Maxidx = _Buckets;
@@ -281,16 +281,13 @@ void PakHashOf<PakDecryptFunctionMap>::_Forced_rehash(size_type _Buckets) {
   _Clear_guard _Guard{this};
 
   _Unchecked_iterator _Inserted = _Unchecked_begin();
-
   for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
     ++_Next_inserted;
 
     auto& _Inserted_key = PakTraitsOf<PakDecryptFunctionMap>::_Kfn(*_Inserted);
     const size_type _Bucket = bucket(_Inserted_key);
-
     _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
     _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
-
     if (_Bucket_lo == _End) {
       _Bucket_lo = _Inserted;
       _Bucket_hi = _Inserted;
@@ -704,65 +701,61 @@ template <>
 // OFFSET: 0x0065A2A0
 // FUNCTION: fn_05131
 void PakHashOf<PakArchiveKeyMap>::_Forced_rehash(size_type _Buckets) {
-      const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
-      const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
-      if (_Buckets > _Max_storage_buckets) {
-        _Xlength_error("invalid hash bucket count");
+  const unsigned long _Max_storage_buckets_log2 = _Floor_of_log_2(static_cast<size_t>(_Vec.max_size() >> 1));
+  const auto _Max_storage_buckets = static_cast<size_type>(1) << _Max_storage_buckets_log2;
+  if (_Buckets > _Max_storage_buckets) {
+    _Xlength_error("invalid hash bucket count");
+  }
+
+  _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
+  const _Unchecked_iterator _End = _Unchecked_end();
+  _Vec._Assign_grow(_Buckets << 1, _End);
+  _Mask = _Buckets - 1;
+  _Maxidx = _Buckets;
+
+  _Clear_guard _Guard{this};
+
+  _Unchecked_iterator _Inserted = _Unchecked_begin();
+  for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
+    ++_Next_inserted;
+
+    auto& _Inserted_key = PakTraitsOf<PakArchiveKeyMap>::_Kfn(*_Inserted);
+    const size_type _Bucket = bucket(_Inserted_key);
+    _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
+    _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
+    if (_Bucket_lo == _End) {
+      _Bucket_lo = _Inserted;
+      _Bucket_hi = _Inserted;
+      continue;
+    }
+
+    _Unchecked_const_iterator _Insert_before = _Bucket_hi;
+    if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakArchiveKeyMap>::_Kfn(*_Insert_before))) {
+      ++_Insert_before;
+      if (_Insert_before != _Inserted) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
       }
 
-      _Buckets = static_cast<size_type>(1) << _Ceiling_of_log_2(static_cast<size_t>(_Buckets));
-      const _Unchecked_iterator _End = _Unchecked_end();
+      _Bucket_hi = _Inserted;
+      continue;
+    }
 
-      _Vec._Assign_grow(_Buckets << 1, _End);
-      _Mask = _Buckets - 1;
-      _Maxidx = _Buckets;
-
-      _Clear_guard _Guard{this};
-
-      _Unchecked_iterator _Inserted = _Unchecked_begin();
-
-      for (_Unchecked_iterator _Next_inserted = _Inserted; _Inserted != _End; _Inserted = _Next_inserted) {
-        ++_Next_inserted;
-
-        auto& _Inserted_key = PakTraitsOf<PakArchiveKeyMap>::_Kfn(*_Inserted);
-        const size_type _Bucket = bucket(_Inserted_key);
-
-        _Unchecked_iterator& _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1];
-        _Unchecked_iterator& _Bucket_hi = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1];
-
-        if (_Bucket_lo == _End) {
-          _Bucket_lo = _Inserted;
-          _Bucket_hi = _Inserted;
-          continue;
-        }
-
-        _Unchecked_const_iterator _Insert_before = _Bucket_hi;
-        if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakArchiveKeyMap>::_Kfn(*_Insert_before))) {
-          ++_Insert_before;
-          if (_Insert_before != _Inserted) {
-            _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
-          }
-
-          _Bucket_hi = _Inserted;
-          continue;
-        }
-
-        for (;;) {
-          if (_Bucket_lo == _Insert_before) {
-            _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
-            _Bucket_lo = _Inserted;
-            break;
-          }
-
-          if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakArchiveKeyMap>::_Kfn(*--_Insert_before))) {
-            ++_Insert_before;
-            _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
-            break;
-          }
-        }
+    for (;;) {
+      if (_Bucket_lo == _Insert_before) {
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        _Bucket_lo = _Inserted;
+        break;
       }
 
-      _Guard._Target = nullptr;
+      if (!_Traitsobj(_Inserted_key, PakTraitsOf<PakArchiveKeyMap>::_Kfn(*--_Insert_before))) {
+        ++_Insert_before;
+        _Mylist::_Scary_val::_Unchecked_splice(_Insert_before._Ptr, _Inserted._Ptr, _Next_inserted._Ptr);
+        break;
+      }
+    }
+  }
+
+  _Guard._Target = nullptr;
 }
 template <>
 // OFFSET: 0x0065A440
@@ -789,8 +782,6 @@ inline PakKeyMaterial PakObfuscated<PakKeyMaterial>::Unmask() const {
 
   return std::bit_cast<PakKeyMaterial>(bytes);
 }
-
-
 
 template <>
 // OFFSET: 0x00AE9640
@@ -1257,6 +1248,7 @@ template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x102, GPakEx::RC5, GPakEx:
 template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x101, GPakEx::RC5, GPakEx::OFB_Mode, 32, 16, GPakEx::IDEA, false, 0x31, 0, 1024>;
 template class GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x100, GPakEx::TEA, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, false, 0x31, 1024, 1024>;
 
+
 template void DataHashBlockTransform<GPakEx::IDEA, 0x34>(std::span<const std::uint8_t>, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<std::uint8_t, 16>);
 template void DataHashBlockTransform<GPakEx::IDEA, 0x33>(std::span<const std::uint8_t>, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<std::uint8_t, 16>);
 template void DataHashBlockTransform<GPakEx::IDEA, 0x32>(std::span<const std::uint8_t>, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<std::uint8_t, 16>);
@@ -1303,9 +1295,7 @@ constexpr void std::_Sort_unchecked<myGPack::PakEntry *, myGPack::PakEntryNameLe
     }
 
     auto _Mid = _Partition_by_median_guess_unchecked(_First, _Last, _Pred);
-
     _Ideal = (_Ideal >> 1) + (_Ideal >> 2);
-
     if (_Mid.first - _First < _Last - _Mid.second) {
       _Sort_unchecked(_First, _Mid.first, _Ideal, _Pred);
       _First = _Mid.second;
@@ -1331,7 +1321,6 @@ constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Resize_
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

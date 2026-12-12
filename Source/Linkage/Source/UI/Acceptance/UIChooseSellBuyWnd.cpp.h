@@ -15,7 +15,7 @@ extern template std::_Tree_node<std::pair<int const ,IdListLine>,void *> * std::
 template <>
 // OFFSET: 0x00872120
 // FUNCTION: fn_11114
-inline IdListLine & std::map<int,IdListLine,std::less<int>,std::allocator<std::pair<int const ,IdListLine> > >::operator[](int const & _Keyval) {
+inline IdListLine& std::map<int, IdListLine, std::less<int>, std::allocator<std::pair<int const, IdListLine>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -29,11 +29,9 @@ constexpr void std::vector<std::pair<int,std::basic_string<char,std::char_traits
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -229,8 +227,9 @@ class UIBitmapButton;
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Edit/ItemDropCountMode.h"
 
-template <> template <> std::_Hash_find_last_result<FrameTextCache::_Nodeptr>
-FrameTextCache::_Mybase::_Find_last<FrameTextKey>(const FrameTextKey& key, const std::size_t hash) const;
+template <>
+template <>
+std::_Hash_find_last_result<FrameTextCache::_Nodeptr> FrameTextCache::_Mybase::_Find_last<FrameTextKey>(const FrameTextKey& key, const std::size_t hash) const;
 
 template <>
 // OFFSET: 0x0090B910
@@ -332,14 +331,12 @@ constexpr auto std::vector<char const *,std::allocator<char const *> >::_Emplace
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -375,11 +372,9 @@ constexpr void std::vector<std::vector<std::pair<int,std::basic_string<char,std:
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -398,14 +393,12 @@ constexpr auto std::vector<std::pair<int,std::basic_string<char,std::char_traits
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -443,14 +436,12 @@ constexpr auto std::vector<TipBoxAnimation,std::allocator<TipBoxAnimation> >::_E
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -488,14 +479,12 @@ constexpr auto std::vector<TipBoxDot,std::allocator<TipBoxDot> >::_Emplace_reall
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -533,14 +522,12 @@ constexpr auto std::vector<UIBitmapButton *,std::allocator<UIBitmapButton *> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -600,7 +587,6 @@ template <>
 constexpr void std::vector<char const *,std::allocator<char const *> >::push_back(const value_type& _Val) {
   emplace_back(_Val);
 }
-
 
 #include "UI/Acceptance/AcceptanceEnums.h"
 #include "UI/Dialogs/TipBoxImageKind.h"
@@ -797,7 +783,6 @@ constexpr void std::vector<std::vector<std::pair<int,std::basic_string<char,std:
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > *, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >*>::_Trivially_copyable>,
                     std::_Uses_default_construct<_Alty, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >*, decltype(*_First)>,
                     std::_Uses_default_destroy<_Alty, std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >*>>) {
@@ -810,7 +795,6 @@ constexpr void std::vector<std::vector<std::pair<int,std::basic_string<char,std:
     return;
   }
   auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Newsize > _Oldsize) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {
@@ -904,6 +888,5 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::list<std::basic_string<char,st
 
   _Check_grow_by_1();
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,std::list<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >>(_Val))._Release();
-
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }

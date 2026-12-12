@@ -10,7 +10,6 @@ class C3dAttr;
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::string::basic_string(const std::string&);
-
 template <>
 // OFFSET: 0x00AD9E60
 // FUNCTION: fn_17893

@@ -22,7 +22,6 @@ inline std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
 #include <vector>
 
 extern template std::string& std::string::insert(std::string::size_type, const char*, std::string::size_type);
-
 template <>
 // OFFSET: 0x005FB650
 // FUNCTION: fn_04088
@@ -242,14 +241,12 @@ constexpr auto std::vector<unsigned __int64,std::allocator<unsigned __int64> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

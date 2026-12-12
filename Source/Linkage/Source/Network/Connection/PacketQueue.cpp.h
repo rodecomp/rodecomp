@@ -8,6 +8,7 @@
 template __declspec(noinline) char* std::allocator<char>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x008C61D0
@@ -23,7 +24,6 @@ constexpr void std::vector<char,std::allocator<char> >::_Resize_reallocate<std::
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

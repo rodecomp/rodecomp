@@ -43,11 +43,9 @@ constexpr void std::vector<TipBoxImage,std::allocator<TipBoxImage> >::_Tidy() no
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -62,6 +60,7 @@ constexpr __declspec(allocator) TipBoxImage * std::allocator<TipBoxImage>::alloc
 }
 
 template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+
 
 // OFFSET: 0x007ABD40
 // FUNCTION: fn_09117
@@ -111,11 +110,9 @@ constexpr void std::vector<TipBoxImage,std::allocator<TipBoxImage> >::_Clear_and
   }
 
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -123,7 +120,6 @@ constexpr void std::vector<TipBoxImage,std::allocator<TipBoxImage> >::_Clear_and
 
   _Buy_raw(_Newcapacity);
 }
-
 
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Client/Input/InputCharset.h"
@@ -161,7 +157,6 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<std::basic_string<char,std::char_traits<char>,std::allocator<char> > *, std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>::_Trivially_copyable>,
                     std::_Uses_default_construct<_Alty, std::basic_string<char,std::char_traits<char>,std::allocator<char> >*, decltype(*_First)>,
                     std::_Uses_default_destroy<_Alty, std::basic_string<char,std::char_traits<char>,std::allocator<char> >*>>) {
@@ -174,7 +169,6 @@ constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::al
     return;
   }
   auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Newsize > _Oldsize) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {

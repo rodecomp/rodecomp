@@ -9,7 +9,6 @@ __declspec(noinline) constexpr auto std::vector<PathCell,std::allocator<PathCell
 #include <map>
 #include "Contents/Movement/MovementRouteInterpolation.h"
 
-
 template <>
 // OFFSET: 0x00AD8740
 // FUNCTION: fn_17866
@@ -43,6 +42,7 @@ inline std::map<int, PathNode*>::_Mybase::~_Tree() noexcept {
 }
 template __declspec(noinline) std::map<int, PathNode*>::_Mybase::~_Tree() noexcept;
 
+
 template <>
 template <>
 // OFFSET: 0x00AD7AD0
@@ -58,7 +58,6 @@ constexpr void std::vector<PathCell,std::allocator<PathCell> >::_Resize_realloca
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;

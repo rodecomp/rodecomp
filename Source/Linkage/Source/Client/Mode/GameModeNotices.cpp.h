@@ -5,7 +5,6 @@ template <>
 template <>
 inline auto std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::_Emplace<char const *, int>(const _Nodeptr _Where, char const *&& _Val0, int&& _Val1) -> _Nodeptr;
 
-
 #include "UI/Chat/UINewChatWnd.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -323,7 +322,6 @@ constexpr void std::vector<GuildStorageLogEntry,std::allocator<GuildStorageLogEn
   _Mylast = _Myfirst;
 }
 
-
 #include <atlbase.h>
 #include <statreg.h>
 #include "Client/Mode/GameModeEnums.h"
@@ -454,6 +452,7 @@ constexpr void std::vector<GuildStorageLogEntry,std::allocator<GuildStorageLogEn
 template __forceinline void std::vector<std::pair<unsigned int, unsigned int>>::_Buy_raw(const std::size_t);
 template __declspec(noinline) std::pair<unsigned int, unsigned int>* std::allocator<std::pair<unsigned int, unsigned int>>::allocate(const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x00D00FF0
@@ -466,7 +465,6 @@ constexpr void std::vector<std::pair<unsigned int,unsigned int>,std::allocator<s
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if constexpr (std::conjunction_v<std::bool_constant<std::_Ptr_copy_cat<std::pair<unsigned int,unsigned int> *, std::pair<unsigned int,unsigned int>*>::_Trivially_copyable>,
                     std::_Uses_default_construct<_Alty, std::pair<unsigned int,unsigned int>*, decltype(*_First)>,
                     std::_Uses_default_destroy<_Alty, std::pair<unsigned int,unsigned int>*>>) {
@@ -479,7 +477,6 @@ constexpr void std::vector<std::pair<unsigned int,unsigned int>,std::allocator<s
     return;
   }
   auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Newsize > _Oldsize) {
     const auto _Oldcapacity = static_cast<size_type>(_Myend - _Myfirst);
     if (_Newsize > _Oldcapacity) {

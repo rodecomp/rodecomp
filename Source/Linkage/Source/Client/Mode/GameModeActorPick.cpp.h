@@ -127,3 +127,4 @@ template void std::_Tree<std::_Tmap_traits<std::uint32_t, MiniMapMember, std::le
 template std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>* std::allocator<std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>>::allocate(const std::size_t);
 template std::_List_node<UIWindow*, void*>* std::allocator<std::_List_node<UIWindow*, void*>>::allocate(const std::size_t);
 template BarterChunk16* std::allocator<BarterChunk16>::allocate(const std::size_t);
+

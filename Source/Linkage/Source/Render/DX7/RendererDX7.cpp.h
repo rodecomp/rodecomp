@@ -13,9 +13,7 @@ constexpr void std::vector<RenderCommand *,std::allocator<RenderCommand *> >::_R
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -35,9 +33,7 @@ constexpr void std::vector<LightmappedPrimitive *,std::allocator<LightmappedPrim
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -50,6 +46,7 @@ constexpr void std::vector<LightmappedPrimitive *,std::allocator<LightmappedPrim
 
 template __declspec(noinline) LightmappedCommand** std::allocator<LightmappedCommand*>::allocate(const std::size_t);
 
+
 template <>
 // OFFSET: 0x00560290
 // FUNCTION: fn_02137
@@ -59,9 +56,7 @@ constexpr void std::vector<LightmappedCommand *,std::allocator<LightmappedComman
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL
@@ -75,6 +70,7 @@ constexpr void std::vector<LightmappedCommand *,std::allocator<LightmappedComman
 template __declspec(noinline) DepthPrimitive* std::allocator<DepthPrimitive>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<DepthPrimitive>::_Umove_if_noexcept(DepthPrimitive*, DepthPrimitive*, DepthPrimitive*);
 
+
 template <>
 // OFFSET: 0x00560380
 // FUNCTION: fn_02138
@@ -84,9 +80,7 @@ constexpr void std::vector<DepthPrimitive,std::allocator<DepthPrimitive> >::_Rea
   pointer& _Mylast = _My_data._Mylast;
 
   const auto _Size = static_cast<size_type>(_Mylast - _Myfirst);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
-
   _TRY_BEGIN
   _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
   _CATCH_ALL

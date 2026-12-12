@@ -8,7 +8,6 @@ inline auto std::_Tree<std::_Tmap_traits<int,RobeAlpha,std::less<int>,std::alloc
 #include <vector>
 #include <map>
 
-
 extern template std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::pair<int,int> > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> *>,std::_Tree_node<std::pair<int const ,std::pair<int,int> >,void *> * const) noexcept;
 template <>
 constexpr auto std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > >,std::allocator<std::map<int,std::pair<int,int>,std::less<int>,std::allocator<std::pair<int const ,std::pair<int,int> > > > > >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
@@ -54,7 +53,6 @@ template std::vector<CNaviInfo*>::size_type std::vector<CNaviInfo*>::size() cons
 extern template SessionRecord6178Entry* std::vector<SessionRecord6178Entry>::_Ucopy<SessionRecord6178Entry*>(SessionRecord6178Entry*, SessionRecord6178Entry*, SessionRecord6178Entry*);
 template __declspec(noinline) SessionRecord6178Entry* std::allocator<SessionRecord6178Entry>::allocate(std::size_t);
 extern template std::vector<AchievementReward>::~vector() noexcept;
-
 template <>
 // OFFSET: 0x00E02B70
 // FUNCTION: fn_23666
@@ -159,14 +157,12 @@ constexpr auto std::vector<CNaviInfo *,std::allocator<CNaviInfo *> >::_Emplace_r
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -207,7 +203,6 @@ constexpr void std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
 
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Getal().allocate(_Newcapacity);
   const pointer _Appended_first = _Newvec + _Oldsize;
   pointer _Appended_last = _Appended_first;
@@ -234,11 +229,9 @@ constexpr void std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
   pointer& _Myend = _My_data._Myend;
 
   _My_data._Orphan_all();
-
   if (_Myfirst) {
     _Destroy(_Myfirst, _Mylast);
     _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-
     _Myfirst = nullptr;
     _Mylast = nullptr;
     _Myend = nullptr;
@@ -283,7 +276,7 @@ constexpr auto std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
 template <>
 // OFFSET: 0x00DC7110
 // FUNCTION: fn_22787
-inline auto std::map<int,SessionShop,std::less<int>,std::allocator<std::pair<int const ,SessionShop> > >::operator[](const key_type& _Keyval) -> mapped_type& {
+inline auto std::map<int, SessionShop, std::less<int>, std::allocator<std::pair<int const, SessionShop>>>::operator[](const key_type& _Keyval) -> mapped_type& {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 

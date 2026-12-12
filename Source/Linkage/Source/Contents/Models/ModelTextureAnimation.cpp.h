@@ -100,6 +100,7 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<ModelTextureKey,std::al
 
 template __declspec(noinline) void std::vector<ModelRotationKey>::_Umove_if_noexcept(ModelRotationKey*, ModelRotationKey*, ModelRotationKey*);
 
+
 template <>
 template <>
 // OFFSET: 0x0053EAC0
@@ -112,14 +113,12 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -150,6 +149,7 @@ template __declspec(noinline) void std::vector<ModelTextureKey>::_Umove_if_noexc
 template __declspec(noinline) ModelTextureKey* std::vector<ModelTextureKey>::_Umove(ModelTextureKey*, ModelTextureKey*, ModelTextureKey*);
 template __declspec(noinline) void std::vector<ModelTextureKey>::_Change_array(ModelTextureKey* const, const std::size_t, const std::size_t);
 
+
 template <>
 template <>
 // OFFSET: 0x0053EC20
@@ -162,14 +162,12 @@ constexpr auto std::vector<ModelTextureKey,std::allocator<ModelTextureKey> >::_E
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
@@ -207,14 +205,12 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
 
   const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
   const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-
   if (_Oldsize == max_size()) {
     _Xlength();
   }
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
   const pointer _Newvec = _Al.allocate(_Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;

@@ -13,7 +13,6 @@ inline std::array<char,2048> & std::map<int,std::array<char,2048>,std::less<int>
 }
 
 extern template std::string& std::string::insert(std::string::size_type, std::string::size_type, char);
-
 template <>
 template <>
 // OFFSET: 0x00733EB0

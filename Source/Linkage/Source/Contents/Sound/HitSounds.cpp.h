@@ -10,6 +10,7 @@
 
 template __declspec(noinline) void std::vector<std::string>::resize(size_type, const std::string&);
 
+
 template <>
 // OFFSET: 0x00E040C0
 // FUNCTION: fn_23712
