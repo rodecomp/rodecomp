@@ -3386,13 +3386,15 @@ void GameSettingsUI::CUIListPage::LoadOptions(int tab) {
 // OFFSET: 0x00A43BF0
 // FUNCTION: fn_16047
 void GameSettingsUI::CUIListPage::RefreshOptions() {
-  for (CUIOptionItem* item : this->m_optionList->items) {
-    if (!item->geometry.visible) {
-      continue;
+  if (!this->m_optionList->items.empty()) {
+    for (CUIOptionItem* item : this->m_optionList->items) {
+      if (!item->geometry.visible) {
+        continue;
+      }
+      CUICheckBox* check = item->m_check;
+      check->checked = IsServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
+      check->Invalidate();
     }
-    CUICheckBox* check = item->m_check;
-    check->checked = IsServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
-    check->Invalidate();
   }
   this->RefreshHotkeyLabels();
 }
