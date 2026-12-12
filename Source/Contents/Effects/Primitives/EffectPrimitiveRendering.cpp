@@ -3416,15 +3416,15 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   vec4.x = g_cosTable[315] * rx;
   vec4.z = g_sinTable[315] * rx;
   this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
-  const vector3d p1{slot.vecBNow.x + vec1.x, slot.vecBNow.y + vec1.y, slot.vecBNow.z + vec1.z};
-  const vector3d p2{slot.vecBNow.x + vec2.x, slot.vecBNow.y + vec2.y, slot.vecBNow.z + vec2.z};
-  const vector3d p3{slot.vecBNow.x + vec3.x, slot.vecBNow.y + vec3.y, slot.vecBNow.z + vec3.z};
-  const vector3d p4{slot.vecBNow.x + vec4.x, slot.vecBNow.y + vec4.y, slot.vecBNow.z + vec4.z};
+  vec1 += slot.vecBNow;
+  vec2 += slot.vecBNow;
+  vec3 += slot.vecBNow;
+  vec4 += slot.vecBNow;
   this->state.renderFlag = 5;
   const vector3d offset{0.0f, 0.0f, 0.01f};
   matrix glowTm = wtm;
   glowTm.AppendTranslate(&offset.x);
-  this->RenderTeiRect(&rpCnt, slot.alphaB, p1, p2, p3, p4, glowTm, 0, 0, 0, 180, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), glowTm, 0, 0, 0, 180, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
   rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
   vec1.y = 0.0f;
@@ -3440,12 +3440,12 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   vec4.x = g_cosTable[315] * rx;
   vec4.z = g_sinTable[315] * rx;
   this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
-  const vector3d q1{slot.vecBNow.x + vec1.x, slot.vecBNow.y + vec1.y, slot.vecBNow.z + vec1.z};
-  const vector3d q2{slot.vecBNow.x + vec2.x, slot.vecBNow.y + vec2.y, slot.vecBNow.z + vec2.z};
-  const vector3d q3{slot.vecBNow.x + vec3.x, slot.vecBNow.y + vec3.y, slot.vecBNow.z + vec3.z};
-  const vector3d q4{slot.vecBNow.x + vec4.x, slot.vecBNow.y + vec4.y, slot.vecBNow.z + vec4.z};
+  vec1 += slot.vecBNow;
+  vec2 += slot.vecBNow;
+  vec3 += slot.vecBNow;
+  vec4 += slot.vecBNow;
   this->state.renderFlag = 257;
-  this->RenderTeiRect(&rpCnt, 255, q1, q2, q3, q4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  this->RenderTeiRect(&rpCnt, 255, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 }
 
 // OFFSET: 0x00BD8080
