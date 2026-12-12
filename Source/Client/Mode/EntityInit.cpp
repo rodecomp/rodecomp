@@ -137,7 +137,8 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       subY = static_cast<int>(static_cast<float>(position - cellY) * 16.0f);
     }
 
-    const int destinationX = actor->movementState[5];
+    auto& destCellX = actor->movementState[5];
+    const int destinationX = destCellX;
     const int destinationY = actor->destCellY;
     entry->moveData[0] = static_cast<std::uint8_t>(cellX >> 2);
     entry->moveData[1] = static_cast<std::uint8_t>((cellX << 6) | ((cellY >> 4) & 0x3F));
@@ -189,7 +190,8 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->isBoss = actor->hpGaugeFlags;
 
     const int direction = (static_cast<int>(actor->render.angle) + 180) / 45 % 8;
-    const int cellX = actor->movementState[5];
+    auto& destCellX = actor->movementState[5];
+    const int cellX = destCellX;
     const int cellY = actor->destCellY;
     entry->posDir[0] = static_cast<std::uint8_t>(cellX >> 2);
     entry->posDir[1] = static_cast<std::uint8_t>((cellX << 6) | ((cellY >> 4) & 0x3F));
