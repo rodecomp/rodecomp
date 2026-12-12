@@ -269,13 +269,12 @@ void CGameMode::DrawMiniMap() {
     const CPlayer* player = this->scene->player;
     const float worldX = player->placement.position.x;
     const float worldZ = player->placement.position.z;
-    int row;
-    int column;
-    this->WorldCell(worldX, worldZ, column, row);
+    int cell[2];
+    this->WorldCell(worldX, worldZ, cell[0], cell[1]);
 
     const float half = 1.0f / (g_windowMgr.minimapZoom * 2.0f);
-    const float u = static_cast<float>(column) / static_cast<float>(width);
-    const float v = static_cast<float>(height - row) / static_cast<float>(height);
+    const float u = static_cast<float>(cell[0]) / static_cast<float>(width);
+    const float v = static_cast<float>(height - cell[1]) / static_cast<float>(height);
     view.left = u - half;
     view.top = v - half;
     view.right = u + half;
@@ -319,7 +318,7 @@ void CGameMode::DrawMiniMap() {
     rect.bottom = 144;
     this->DrawTexture(rect, 0, 0.0998f, g_windowMgr.minimapColor, texture, view);
 
-    this->DrawMiniMapMarker(view, column, row, 5, "유저인터페이스\\map\\map_arrow.bmp", MINIMAP_MARKER_PLAYER, 0xFFFFFFFF, false);
+    this->DrawMiniMapMarker(view, cell[0], cell[1], 5, "유저인터페이스\\map\\map_arrow.bmp", MINIMAP_MARKER_PLAYER, 0xFFFFFFFF, false);
   }
 
   for (auto it = g_miniMapEffectMarkers.begin(); it != g_miniMapEffectMarkers.end();) {
