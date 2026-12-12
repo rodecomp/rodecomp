@@ -784,11 +784,13 @@ int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type) {
   }
   case CashEmotionSpecial::Dice: {
     CashEmotionSpecial specialType = type;
-    int emotionId;
+    int emotionId = -1;
     {
       std::string key("ET_DICE1");
       auto it = this->m_emotionIds.find(key);
-      emotionId = it != this->m_emotionIds.end() ? it->second : -1;
+      if (it != this->m_emotionIds.end()) {
+        emotionId = it->second;
+      }
     }
     return RegisterSpecialEmotion(this->m_specials, specialType, emotionId);
   }
