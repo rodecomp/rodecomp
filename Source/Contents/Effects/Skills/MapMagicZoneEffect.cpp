@@ -206,11 +206,8 @@ void CMapMagicZoneEffect::OnProcess() {
 
   for (std::vector<CParticle*>::iterator it = this->ribbon.begin(); it != this->ribbon.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
     ++particle->elapsedFrames;
+    particle->position = this->positionVector;
     this->UpdateRibbon(particle);
   }
 }
