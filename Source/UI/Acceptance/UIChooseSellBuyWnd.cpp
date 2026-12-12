@@ -3245,7 +3245,8 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
     const int height = this->contentOffset + 167;
     const int viewButtonY = height - this->contentOffset - 40;
-    this->m_viewButton->Move(this->geometry.width / 2 - 18, IsEquipViewHidden() * 230 + viewButtonY);
+    const int width = this->geometry.width;
+    this->m_viewButton->Move(width / 2 - 18, IsEquipViewHidden() * 230 + viewButtonY);
     this->m_otherButton->Move(this->geometry.width / 2 - 14, height - this->contentOffset + (g_session.replayPacketMode > 0 ? -60 : 170));
     this->Invalidate();
     break;
@@ -3269,8 +3270,8 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         break;
       }
 
-      std::string notice("");
       bool enabled = false;
+      std::string notice("");
       if (g_session.replayPacketMode > 0) {
         enabled = true;
       }
@@ -3426,8 +3427,9 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
       packet.packetType = ID_CZ_REQ_TAKEOFF_EQUIP_ALL2;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      this->unequipButton->SetDisabled(1);
-      this->unequipButton->Invalidate();
+      UIBitmapButton* button = this->unequipButton;
+      button->SetDisabled(1);
+      button->Invalidate();
       break;
     }
     case ID_EQUIPMENT_PROPERTIES:
@@ -3443,7 +3445,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         UIBitmapButton* button = this->unequipButton;
         button->SetDisabled(g_session.CountDistinctCostumeItems() == 0);
         button->Invalidate();
-        break;
+        return 0;
       }
       if (this->m_page == EQUIPMENT_PAGE_NORMAL) {
         UIBitmapButton* button = this->unequipButton;
