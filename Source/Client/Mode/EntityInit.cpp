@@ -113,8 +113,9 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     int metadata = 0;
     float x = 0.0f;
     float y = 0.0f;
+    auto& route = actor->route;
     const DWORD now = timeGetTime();
-    actor->route.Sample(now, &x, &y, &metadata);
+    route.Sample(now, &x, &y, &metadata);
 
     int cellX;
     int subX;
@@ -148,7 +149,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->moveData[5] = static_cast<std::uint8_t>((subX << 4) | (subY & 0x0F));
 
     entry->packetType = packetType;
-    entry->packetLength = static_cast<std::uint16_t>(packet.size() + name.size());
+    entry->packetLength = static_cast<std::uint16_t>(name.size()) + static_cast<std::uint16_t>(packet.size());
     entry->objectType = actor->objectType;
     entry->accountId = actor->render.accountId;
     entry->speed = static_cast<std::uint16_t>(actor->moveSpeed);
@@ -207,7 +208,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     }
 
     entry->packetType = packetType;
-    entry->packetLength = static_cast<std::uint16_t>(packet.size() + name.size());
+    entry->packetLength = static_cast<std::uint16_t>(name.size()) + static_cast<std::uint16_t>(packet.size());
     entry->objectType = actor->objectType;
     entry->accountId = actor->render.accountId;
     entry->speed = static_cast<std::uint16_t>(actor->moveSpeed);
