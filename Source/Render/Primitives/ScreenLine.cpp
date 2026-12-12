@@ -262,10 +262,10 @@ void UIRoMapWnd::DrawArrow(
   const float offsetX = static_cast<float>(bodyWidth) * normalX;
   const float normalY = normal * sine;
   const float offsetY = static_cast<float>(bodyWidth) * normalY;
-  ScreenPoint end = {to.x, to.y};
+  ScreenPoint end = to;
   ScreenPoint sideStart = {offsetX + from.x, offsetY + from.y};
   ScreenPoint sideEnd = {offsetX + to.x, offsetY + to.y};
-  ScreenPoint start = {from.x, from.y};
+  ScreenPoint start = from;
 
   while (start.x > startMin.x && startMax.x > start.x && start.y > startMin.y && startMax.y > start.y) {
     start.x += dirX;
