@@ -11140,7 +11140,8 @@ void UIStorePasswordInputWnd::Paint() {
         while (placed != 10) {
           if (used[slot] == 0) {
             used[slot] = 1;
-            button->Move(positions[slot][0], positions[slot][1]);
+            const auto& position = positions[slot];
+            button->Move(position[0], position[1]);
             ++placed;
             break;
           }
