@@ -333,8 +333,8 @@ static int ClampedRandom(int range) {
 // INLINED
 static void SetCloudColor(CCloud* cloud, unsigned char red, unsigned char green, unsigned char blue) {
   cloud->red = red;
-  cloud->blue = blue;
   cloud->green = green;
+  cloud->blue = blue;
 }
 
 // INLINED
