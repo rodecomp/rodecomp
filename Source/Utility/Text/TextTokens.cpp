@@ -1,5 +1,7 @@
 #include "Utility/Text/TextTokens.h"
 
+#include "UI/Lists/UITagListBox.h"
+
 #include <cstring>
 
 // GLOBAL: gl_24548
@@ -39,7 +41,7 @@ bool IsHexColorToken(const char* text, const char* end) {
 
 // OFFSET: 0x009BA740
 // FUNCTION: fn_13883
-std::string __stdcall StripColorTokens(TextSpan text) {
+std::string UITagListBox::StripColorTokens(TextSpan text) {
   const char* current = text.data;
   std::string result;
   result.reserve(text.size);

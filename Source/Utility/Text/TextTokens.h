@@ -16,6 +16,4 @@ struct TextSpan {
   std::size_t size;
 };
 
-std::string __stdcall StripColorTokens(TextSpan text);
-
 #endif

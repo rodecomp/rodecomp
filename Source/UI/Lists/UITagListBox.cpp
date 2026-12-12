@@ -710,10 +710,10 @@ void UITagListBox::AppendTaggedLines(std::string text, std::vector<STagInfoV2>& 
 // OFFSET: 0x009BB7A0
 // FUNCTION: fn_45779
 std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineCount) {
+  const std::string* text = this->lines.data();
   std::pair<unsigned int, int> position;
   position.second = 0;
   position.first = 0;
-  const std::string* text = this->lines.data();
   const unsigned int count = static_cast<unsigned int>(this->lines.size());
   int bytes = 0;
   for (unsigned int index = count - lineCount; index < count; ++index) {
@@ -721,7 +721,7 @@ std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineC
     bytes += length;
     if (bytes > offset) {
       const int prefixLength = length - bytes + offset;
-      const std::string stripped = StripColorTokens(TextSpan{text[index].c_str(), static_cast<std::size_t>(prefixLength)});
+      const std::string stripped = this->StripColorTokens(TextSpan{text[index].c_str(), static_cast<std::size_t>(prefixLength)});
       position.first = index;
       position.second = this->TextWidth(stripped.substr(0, prefixLength).c_str(), 0, 0, 12, 0, 0) + 2;
       break;
