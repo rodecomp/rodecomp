@@ -18117,19 +18117,17 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     }
 
     CGroundScope* scope = new (std::nothrow) CGroundScope;
-    if (!scope) {
-      return;
+    if (scope) {
+      int column;
+      int row;
+      g_modeMgr.GetGameMode()->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
+      scope->SendMsg(nullptr, AM_SETMASTERGID, static_cast<std::uint32_t>(actor->render.accountId), 0, 0, 0, 0, 0);
+      scope->SendMsg(nullptr, AM_SETPOS, column, row, 0, 0, 0, 0);
+      scope->SendMsg(nullptr, AM_SETTIME, static_cast<std::uint32_t>(timeGetTime() + delay), 0, 0, 0, 0, 0);
+      const int id = skillId;
+      scope->SendMsg(nullptr, AM_SET_SKILL, id, 0, 0, 0, 0, 0);
+      g_modeMgr.GetGameMode()->scene->objects.push_back(scope);
     }
-
-    int column;
-    int row;
-    g_modeMgr.GetGameMode()->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
-    scope->SendMsg(nullptr, AM_SETMASTERGID, static_cast<std::uint32_t>(actor->render.accountId), 0, 0, 0, 0, 0);
-    scope->SendMsg(nullptr, AM_SETPOS, column, row, 0, 0, 0, 0);
-    scope->SendMsg(nullptr, AM_SETTIME, static_cast<std::uint32_t>(timeGetTime() + delay), 0, 0, 0, 0, 0);
-    const int id = skillId;
-    scope->SendMsg(nullptr, AM_SET_SKILL, id, 0, 0, 0, 0, 0);
-    g_modeMgr.GetGameMode()->scene->objects.push_back(scope);
     return;
   }
   case AG_CRYSTAL_IMPACT:
