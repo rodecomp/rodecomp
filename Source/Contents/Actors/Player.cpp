@@ -423,7 +423,6 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
     this->placement.position.z = this->damageDestZ;
   }
 
-
   switch (state) {
   case ST_BEGIN_SKILL:
     this->RegisterPos();
@@ -493,12 +492,14 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
     }
     CGameActor::SetState(attackState, resetPosition);
     this->attackMotion = g_session.AttackMotionLength(this->GetEffectiveJob(-1), this->sex, this->weapon, weaponAllowed);
-    bool usesArrow = false;
-    g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", this->weapon, &usesArrow);
-    if (usesArrow == true) {
-      CGameMode* mode = g_modeMgr.GetGameMode();
-      mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
-      this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+    {
+      bool usesArrow = false;
+      g_session.m_hotkeyScript->Call("IsItemUsingArrow", "d>b", this->weapon, &usesArrow);
+      if (usesArrow == true) {
+        CGameMode* mode = g_modeMgr.GetGameMode();
+        mode->SpawnArrowEffect(&this->placement.position, this->hitTargetAid, this->attackMotion * this->render.speed, 0);
+        this->attackMotion = 8.0f / this->render.speed + this->attackMotion;
+      }
     }
     break;
   }
@@ -4759,8 +4760,10 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
     for (std::vector<vector3d>::iterator point = this->attachmentPositions.begin(); point != this->attachmentPositions.end(); ++point) {
       const float x = point->x * 0.35f;
       const float y = point->y * 0.35f;
-      const float rotatedX = x * sine + y * cosine;
-      const float rotatedY = x * cosine - y * sine;
+      float rotatedX = x * sine;
+      rotatedX += y * cosine;
+      float rotatedY = x * cosine;
+      rotatedY -= y * sine;
       const int pixelX = static_cast<int>(rotatedX + 17.0f) + offsetX;
       const int pixelY = static_cast<int>(rotatedY + 17.0f) + offsetZ;
       if (pixelX >= 0 && pixelX < 34 && pixelY >= 0 && pixelY < 34) {
@@ -4781,7 +4784,6 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
   const float groundSine = ClientSin(0.0f);
   const float groundCosine = ClientCos(0.0f);
 
-
   for (int i = 0; i < 5; ++i) {
     const float row0 = static_cast<float>(i) - 2.5f;
     const float row1 = static_cast<float>(i + 1) - 2.5f;
@@ -4790,17 +4792,21 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
       const float column1 = static_cast<float>(j + 1) - 2.5f;
       const float x0 = column0 * groundCosine;
       const float y0 = column0 * groundSine;
+      const float row0Sine = row0 * groundSine;
+      const float row0Cosine = row0 * groundCosine;
       const float x1 = column1 * groundCosine;
       const float y1 = column1 * groundSine;
+      const float row1Sine = row1 * groundSine;
+      const float row1Cosine = row1 * groundCosine;
       float uv[8];
-      uv[0] = (row0 * groundSine + x0 + 2.5f) / 5.0f;
-      uv[1] = (row0 * groundCosine - y0 + 2.5f) / 5.0f;
-      uv[2] = (row0 * groundSine + x1 + 2.5f) / 5.0f;
-      uv[3] = (row0 * groundCosine - y1 + 2.5f) / 5.0f;
-      uv[4] = (row1 * groundSine + x0 + 2.5f) / 5.0f;
-      uv[5] = (row1 * groundCosine - y0 + 2.5f) / 5.0f;
-      uv[6] = (row1 * groundSine + x1 + 2.5f) / 5.0f;
-      uv[7] = (row1 * groundCosine - y1 + 2.5f) / 5.0f;
+      uv[0] = (row0Sine + x0 + 2.5f) / 5.0f;
+      uv[1] = (row0Cosine - y0 + 2.5f) / 5.0f;
+      uv[2] = (row0Sine + x1 + 2.5f) / 5.0f;
+      uv[3] = (row0Cosine - y1 + 2.5f) / 5.0f;
+      uv[4] = (row1Sine + x0 + 2.5f) / 5.0f;
+      uv[5] = (row1Cosine - y0 + 2.5f) / 5.0f;
+      uv[6] = (row1Sine + x1 + 2.5f) / 5.0f;
+      uv[7] = (row1Cosine - y1 + 2.5f) / 5.0f;
       ground->DrawGridDecal(
         reinterpret_cast<const float*>(argument), column + j, row + i, 0x70FFFFFF, *this->shadowTexture, uv);
     }
