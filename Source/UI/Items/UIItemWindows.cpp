@@ -1796,13 +1796,13 @@ void UIMerchantShopMakeWnd::OnCreate(int width, int height) {
   int y = 54;
   for (int index = 0; index < this->slotCount; ++index, y += 42) {
     if (this->mode != MERCHANT_SHOP_VENDING) {
-      this->quantityEdits[index] = new UIEditCtrlWheel();
-      this->quantityEdits[index]->SetSize(42, 16);
-      this->quantityEdits[index]->Move(this->geometry.width - 231, y);
-      this->quantityEdits[index]->maximum = 5;
-      this->quantityEdits[index]->SetText("0");
-      this->quantityEdits[index]->Background(232, 232, 232);
-      this->AddChild(this->quantityEdits[index]);
+      this->quantityEdits[static_cast<long long>(index)] = new UIEditCtrlWheel();
+      this->quantityEdits[static_cast<long long>(index)]->SetSize(42, 16);
+      this->quantityEdits[static_cast<long long>(index)]->Move(this->geometry.width - 231, y);
+      this->quantityEdits[static_cast<long long>(index)]->maximum = 5;
+      this->quantityEdits[static_cast<long long>(index)]->SetText("0");
+      this->quantityEdits[static_cast<long long>(index)]->Background(232, 232, 232);
+      this->AddChild(this->quantityEdits[static_cast<long long>(index)]);
     }
 
     this->priceEdits[index] = new UIEditCtrlWheel();
