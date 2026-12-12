@@ -758,8 +758,7 @@ void CVolcanoEffect::OnProcess() {
     particlePosition.z = this->position[2];
 
     if (particle) {
-      const float scale = Grow(this->id == EF_GUMGANG2 ? 0.1f : 0.3f, particle->scale);
-      particle->scale = scale;
+      particle->scale = Grow(this->id == EF_GUMGANG2 ? 0.1f : 0.3f, particle->scale);
 
       int tilt = particle->phaseParameter - 1;
       if (this->id == EF_GUMGANG2) {
@@ -816,16 +815,16 @@ void CVolcanoEffect::OnProcess() {
       const float sine = g_sinTable[angle];
       const float spread = radius * g_cosTable[tilt];
       const float height = radius * g_sinTable[tilt];
-      const float spreadZ = spread * sine;
       const float spreadX = spread * cosine;
+      const float spreadZ = spread * sine;
 
       EffectPoint corners[2];
-      corners[0].x = scale * cosine;
+      corners[0].x = particle->scale * cosine;
       corners[0].y = 0.0f;
-      corners[0].z = scale * sine;
+      corners[0].z = particle->scale * sine;
       corners[1].x = corners[0].x + spreadX;
+      corners[1].y = corners[0].y - height;
       corners[1].z = corners[0].z + spreadZ;
-      corners[1].y = 0.0f - height;
 
       particle->vertices[3].x = corners[0].x;
       particle->vertices[3].y = corners[0].y;
