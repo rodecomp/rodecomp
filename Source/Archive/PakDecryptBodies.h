@@ -14,7 +14,6 @@
 #include <string_view>
 
 void XorWithKey16(std::span<const std::uint8_t, 16> key, std::span<const std::uint8_t> input, std::span<std::uint8_t> output);
-
 namespace {
 
   // INLINED
@@ -144,7 +143,6 @@ bool DecryptSubXorAesBody(
   const std::span<std::uint8_t> destination = output;
   std::array<std::uint8_t, 16> mask = {};
   DataHashTransform<MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET>(name, parameters, hash, mask);
-
   const std::span<const std::uint8_t> key =
     parameters.subspan(GPakEx::Obfuscated<0x4CBFFD22, 0x71C77F8A, std::size_t>(KEY_OFFSET), GPakEx::Obfuscated<0x4CBFFD22, 0x71C77F8A, std::size_t>(16));
   const std::span<const std::uint8_t> iv =
@@ -203,7 +201,6 @@ bool DecryptSubXorBlockCipherBody(
   const std::span<std::uint8_t> destination = output;
   std::array<std::uint8_t, 16> mask = {};
   DataHashTransform<MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET>(name, parameters, hash, mask);
-
   const std::span<const std::uint8_t> key = parameters.subspan(
     GPakEx::Obfuscated<0x96CFF05E, 0xBA514BF6, std::size_t>(KEY_OFFSET),
     GPakEx::Obfuscated<0x96CFF05E, 0xBA514BF6, std::size_t>(GPakEx::CipherSizes<CIPHER>::DEFAULT_KEYLENGTH)
@@ -214,7 +211,6 @@ bool DecryptSubXorBlockCipherBody(
   );
   typename MODE::template Decryption<CIPHER> cipher;
   cipher.SetKeyWithIV(key, iv);
-
   const std::size_t encryptedSize = cipher.CiphertextLength(GPakEx::Obfuscated<0x588A4B2C, 0xC5BD051C, std::size_t>(BLOCK_SIZE), true);
   if (input.size() <= GPakEx::Obfuscated<0xF261E719, 0x44AC41ED, std::size_t>(PLAIN_SIZE)) {
     XorWithKey16(mask, input, output);
