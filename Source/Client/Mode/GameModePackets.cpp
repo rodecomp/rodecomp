@@ -24647,24 +24647,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_GUILD_POSITIONNAME:
       this->ReceiveActorClanName(g_gameModePacketBuffer);
       break;
-    case ID_ZC_VIEW_CAMERAINFO: {
-      const auto* packet = reinterpret_cast<const CameraInfoPacket*>(g_gameModePacketBuffer);
-      if (packet->action == 1) {
-        UIWindow *window = g_windowMgr.LookupWindow(WID_VIEWCAMERAINFOWND);
-        if (!window) {
-          window = g_windowMgr.EnsureWindow(WID_VIEWCAMERAINFOWND);
-        }
-        g_session.showCameraInfo = !g_session.showCameraInfo;
-        g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_session.showCameraInfo == true ? "Camera Info On" : "Camera Info Off"), 0x64FFFF, 0, 0, 0);
-        window->Show(g_session.showCameraInfo);
-      } else if (CView *camera = this->camera) {
-        camera->camera.desiredDistance = packet->distance;
-        this->camera->camera.desiredYaw = packet->yaw;
-        this->camera->camera.desiredPitch = packet->pitch;
-      }
+    case ID_ZC_VIEW_CAMERAINFO:
+      this->HandleCameraInfo(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_REASSEMBLY_AUTH01: {
       std::uint16_t packet[1];
       packet[0] = ID_CZ_REASSEMBLY_AUTH01;
