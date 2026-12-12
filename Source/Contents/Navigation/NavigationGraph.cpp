@@ -18,16 +18,15 @@ static bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, in
       return true;
     }
     if (type == NAVIGATION_OBJECT_UNKNOWN_202) {
-      if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_2) {
-        return true;
+      if (side == NAVIGATION_ROUTE_SIDE_UNKNOWN_2) {
+        return false;
       }
     } else if (type == NAVIGATION_OBJECT_UNKNOWN_203) {
-      if (side != NAVIGATION_ROUTE_SIDE_UNKNOWN_1) {
-        return true;
+      if (side == NAVIGATION_ROUTE_SIDE_UNKNOWN_1) {
+        return false;
       }
-    } else {
-      return true;
     }
+    return true;
   }
   return false;
 }
