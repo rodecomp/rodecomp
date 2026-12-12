@@ -359,10 +359,10 @@ std::string RenewQuestOngoingInfo::GetHuntText(int index) const {
   const short goal = this->m_huntMaxCount[index];
   if (0 < goal) {
     const short count = this->m_huntKillCount[index];
-    if (count == goal) {
+    if (count == this->m_huntMaxCount[index]) {
       text = std::format("{} ( {} )", text, LookupMessage(MSI_COMPLETE_HUNTING_QUEST));
     } else {
-      text = std::format("{} ( {} / {} )", text, count, goal);
+      text = std::format("{} ( {} / {} )", text, count, this->m_huntMaxCount[index]);
     }
   }
 
