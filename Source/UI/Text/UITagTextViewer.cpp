@@ -282,7 +282,8 @@ void UITagTextViewer::AddText(const std::string& text) {
     this, text.c_str(), this->m_textWidth, this->m_lineSpacing, this->m_font, this->m_outlined, this->m_outlineColor,
     false, 0xFFFFFF, this->m_horizontalAlign
   );
-  this->m_cursorY += info.m_height;
+  const int currentY = this->m_cursorY;
+  this->m_cursorY = currentY + info.m_height;
 
   int offset = std::max(this->m_topMargin, 0);
   if (this->geometry.height > this->m_topMargin + this->m_cursorY) {
