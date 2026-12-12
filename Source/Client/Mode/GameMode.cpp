@@ -11154,16 +11154,13 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
       break;
     default:
       for (;;) {
-        const char* text;
-        int red;
-        int green;
-        int blue;
-        do {
-          text = nullptr;
-          red = 0;
-          green = 0;
-          blue = 0;
-        } while (!g_session.m_hotkeyScript->Call("GetStateIconDescript", "dd>sddd", activeId, line, &text, &red, &green, &blue));
+        const char* text = nullptr;
+        int red = 0;
+        int green = 0;
+        int blue = 0;
+        if (!g_session.m_hotkeyScript->Call("GetStateIconDescript", "dd>sddd", activeId, line, &text, &red, &green, &blue)) {
+          continue;
+        }
 
         std::string description(text);
         if (description.size() == 0) {
@@ -11195,13 +11192,12 @@ void CGameMode::ProcessStatusIconTooltip(int x, int y) {
 
     if (this->statusIconTooltip->GetLine(0) != " ") {
       this->statusIconTooltip->Show(WINDOW_VISIBLE);
-      const UITransBalloonText* tooltip = this->statusIconTooltip;
-      const int left = (slot / rows) * -45 - tooltip->geometry.width + (right - 30);
-      const int top = (slot % rows) * 35 + 171;
-      const int windowHeight = tooltip->geometry.height;
-      const int viewportHeight = g_renderer->viewport.height;
-      const int windowY = top + windowHeight <= viewportHeight ? top : viewportHeight - windowHeight;
-      this->statusIconTooltip->Move(left, windowY);
+      const int left = right - 30 - (slot / rows) * 45 - this->statusIconTooltip->geometry.width;
+      int top = (slot % rows) * 35 + 171;
+      if (top + this->statusIconTooltip->geometry.height > g_renderer->viewport.height) {
+        top = g_renderer->viewport.height - this->statusIconTooltip->geometry.height;
+      }
+      this->statusIconTooltip->Move(left, top);
     }
 
     this->hoveredStatusIconId = id;
