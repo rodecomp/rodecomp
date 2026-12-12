@@ -2639,7 +2639,11 @@ void CLoginMode::PollNetworkStatus() {
         g_windowMgr.Confirm(LookupMessage(MSI_FR_INVALID_MONEY), 0, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
-      this->pendingCursorType = GetRagConnection().NativeSocket() != INVALID_SOCKET ? LOGIN_STATE_SELECT_CHARACTER : LOGIN_STATE_LOGIN;
+      if (GetRagConnection().NativeSocket() != INVALID_SOCKET) {
+        this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
+      } else {
+        this->pendingCursorType = LOGIN_STATE_LOGIN;
+      }
       break;
     case ID_ZC_ACCEPT_ENTER2:
       this->Zc_Accept_Enter3(reinterpret_cast<const AcceptEnterPositionPacket*>(g_gameModePacketBuffer));
