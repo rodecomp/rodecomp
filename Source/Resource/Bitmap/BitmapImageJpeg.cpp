@@ -51,7 +51,7 @@ bool CBitmapRes::DecodeJpeg(const void* data, int bytes) {
       if (red >= 0xFE && red <= 0xFF && green >= 0 && green <= 3 && blue >= 0xFE && blue <= 0xFF) {
         *out++ = 0x000A0A0Au;
       } else {
-        *out++ = (0xFFu << 24) | (red << 16) | (green << 8) | blue;
+        *out++ = (0xFFu << 24) + (red << 16) + (green << 8) + blue;
       }
       input += 3;
     }
