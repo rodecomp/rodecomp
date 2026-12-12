@@ -507,33 +507,38 @@ void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool st
     }
   }
 
-  char line[256];
   if (g_serviceFlag05) {
     if (info.clanName[0] == '\0') {
       this->textHeight = 0;
     } else {
       this->m_lines.push_back(info.clanName.c_str());
-      const int height = this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06);
-      this->textHeight = std::max(height + 8, 32);
+      this->textHeight = std::max(
+        this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
+      );
     }
     this->m_lines.push_back(name.c_str());
-    const int nameHeight = this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06);
-    this->textHeight = std::max(nameHeight + 8, this->textHeight);
+    this->textHeight = std::max(
+      this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+    );
   } else {
     if (info.partyName[0] == '\0') {
       this->m_lines.push_back(name.c_str());
     } else {
+      char line[256];
       std::sprintf(line, "%s (%s)", name.c_str(), info.partyName.c_str());
       this->m_lines.push_back(line);
     }
-    const int firstHeight = this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06);
-    this->textHeight = std::max(firstHeight + 8, 32);
+    this->textHeight = std::max(
+      this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
+    );
 
     if (info.guildName[0] != '\0') {
+      char line[256];
       std::sprintf(line, "%s [%s]", info.guildName.c_str(), info.clanName.c_str());
       this->m_lines.push_back(line);
-      const int guildHeight = this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06);
-      this->textHeight = std::max(guildHeight + 8, this->textHeight);
+      this->textHeight = std::max(
+        this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+      );
     }
   }
 
