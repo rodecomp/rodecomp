@@ -1776,14 +1776,15 @@ void CNavigationManager::CancelRoute() {
 // OFFSET: 0x00B97B90
 // FUNCTION: fn_19602
 __declspec(noinline) int CNavigationManager::Navigate(int cellX, int cellY) {
-  if (this->savedTarget.object != nullptr) {
-    int x = cellX;
-    int y = cellY;
+  void* target = this->savedTarget.object;
+  int x = cellX;
+  int y = cellY;
+  if (target != nullptr) {
     const int type = this->savedTarget.type;
     CNaviInfo* info;
     NaviCell cell;
     if (type == NAVIGATION_TARGET_NPC) {
-      CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
+      CNavi_Object* object = static_cast<CNavi_Object*>(target);
       info = object->GetInfo();
       const NaviCell* position = object->GetCell(&cell);
       x = position->x;
@@ -1791,7 +1792,7 @@ __declspec(noinline) int CNavigationManager::Navigate(int cellX, int cellY) {
     } else if (type == NAVIGATION_TARGET_MOB || type == NAVIGATION_TARGET_MAP || type != NAVIGATION_TARGET_CELL) {
       goto request;
     } else {
-      info = static_cast<CNaviInfo*>(this->savedTarget.object);
+      info = static_cast<CNaviInfo*>(target);
     }
 
     bool sameMap = std::strcmp(info->GetName(), g_session.m_navigationPlayerMap) == 0;
