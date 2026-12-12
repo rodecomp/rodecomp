@@ -1066,6 +1066,8 @@ const ActionFrame& CPc::SelectStanceFrame(int layer, CActRes* actRes, int* anima
       *animation = 0;
     } else if (this->render.previousAnimation >= 98 && this->render.previousAnimation <= 99) {
       *animation = 6;
+    } else if (this->render.previousAnimation >= 100 && this->render.previousAnimation <= 101) {
+      *animation = 2;
     } else {
       *animation = 2;
     }
