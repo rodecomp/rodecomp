@@ -356,17 +356,16 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
   int layer, const SpriteFrameCell* cell, int cellIndex, CSprRes* sprite, CActRes*, const ActionFrame* frame,
   const SpriteRleImage* image, int animation, int frameIndex, bool replaced
 ) {
-  int offsetY = 0;
-  int offsetX = 0;
+  std::pair<int, int> offset{0, 0};
   switch (layer) {
     case SPRITE_LAYER_HEAD: {
       const ActionFrame& body = static_cast<CActRes*>(this->pc->GetEquipAction(0))->Frame(this->pc->render.previousAnimation, this->pc->render.curMotion);
       if (frame->anchorCount > 0 && body.anchorCount > 0) {
         if (frame->anchors[0].attachmentId == body.anchors[0].attachmentId) {
-          offsetX = body.anchors[0].x - frame->anchors[0].x;
-          offsetY = body.anchors[0].y - frame->anchors[0].y;
-          this->swingX = offsetX;
-          this->swingY = offsetY;
+          offset.first = body.anchors[0].x - frame->anchors[0].x;
+          offset.second = body.anchors[0].y - frame->anchors[0].y;
+          this->swingX = offset.first;
+          this->swingY = offset.second;
         }
       }
       break;
@@ -398,27 +397,27 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
 
       if (frame->anchorCount > 0 && bodyFrame->anchorCount > 0) {
         if (frame->anchors[0].attachmentId == bodyFrame->anchors[0].attachmentId) {
-          offsetX = bodyFrame->anchors[0].x - frame->anchors[0].x;
-          offsetY = bodyFrame->anchors[0].y - frame->anchors[0].y;
+          offset.first = bodyFrame->anchors[0].x - frame->anchors[0].x;
+          offset.second = bodyFrame->anchors[0].y - frame->anchors[0].y;
         }
       }
 
-      offsetX += this->swingX;
+      offset.first += this->swingX;
       if (IsIgnoredRidingState(this->layerViews[layer], this->pc->GetEffectiveJob(-1), this->pc->render.animation, reinterpret_cast<const bool&>(this->pc->isRiding)) == true) {
-        offsetY += SpriteRidingOffset(
+        offset.second += SpriteRidingOffset(
           bodyFrame, this->pc->render.previousAnimation, this->pc->render.curMotion, this->pc->GetEffectiveJob(-1), this->pc->sex,
           this->pc->GetBodyCostume()
         );
       } else {
-        offsetY += this->swingY;
+        offset.second += this->swingY;
       }
 
       const float projectionDepthNumerator = g_projectionDepthNumerator;
       if (projectionDepthNumerator != cell->scaleX) {
-        offsetX = static_cast<int>(static_cast<float>(offsetX) / cell->scaleX);
+        offset.first = static_cast<int>(static_cast<float>(offset.first) / cell->scaleX);
       }
       if (projectionDepthNumerator != cell->scaleY) {
-        offsetY = static_cast<int>(static_cast<float>(offsetY) / cell->scaleY);
+        offset.second = static_cast<int>(static_cast<float>(offset.second) / cell->scaleY);
       }
       break;
     }
@@ -426,9 +425,9 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
 
   SpriteLayerCell result;
   result.image = image;
-  result.offsetY = offsetY;
+  result.offsetY = offset.second;
   result.cell = cell;
-  result.offsetX = offsetX;
+  result.offsetX = offset.first;
   return result;
 }
 
