@@ -275,10 +275,8 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
   for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     CEZ2STRParticle* light = *it;
     if (light) {
-      vector3d from;
-      from.x = this->position[0] + light->originX;
-      from.y = light->originY + this->position[1];
-      from.z = light->originZ + this->position[2];
+      vector3d from = {light->originX, light->originY, light->originZ};
+      from += this->positionVector;
 
       float toReciprocalDepth = 0.0f;
       float fromReciprocalDepth = 0.0f;
