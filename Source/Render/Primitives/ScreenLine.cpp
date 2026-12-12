@@ -95,9 +95,8 @@ void UIRoMapWnd::DrawDashedArrow(
     const ScreenPoint p0 = {tipBaseX - headX * normal.x, tipBaseY - headX * normal.y};
     const ScreenPoint p1 = {tipBaseX + headX * normal.x, tipBaseY + headX * normal.y};
     const float doubledStepX = headX * direction.x + headX * direction.x;
-    const float doubledStepY = headX * direction.y + headX * direction.y;
-    const ScreenPoint p2 = {doubledStepX + p0.x, doubledStepY + p0.y};
-    const ScreenPoint p3 = {p1.x + doubledStepX, p1.y + doubledStepY};
+    const ScreenPoint p2 = {doubledStepX + p0.x, (headX * direction.y + headX * direction.y) + p0.y};
+    const ScreenPoint p3 = {p1.x + doubledStepX, p1.y + (headX * direction.y + headX * direction.y)};
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
