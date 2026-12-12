@@ -639,10 +639,10 @@ static_assert(sizeof(GroundSkillArgumentData) == 0x24);
 void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_GROUP_LIST3*>(packet);
   std::vector<PartyRosterEntry> members;
-  auto remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
+  int remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
   const PartyRosterEntry* entries = value->members;
-  while (remaining != 0) {
-    members.push_back(*entries);
+  while (remaining >= 1) {
+    members.emplace_back(*entries);
     ++entries;
     --remaining;
   }
