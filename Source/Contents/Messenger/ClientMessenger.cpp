@@ -5268,202 +5268,202 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
               if (functionCount == 0) {
                 ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has 0 value", categoryName, order), 0);
               }
-              if (!this->loadValid) {
-                break;
-              }
+              if (this->loadValid) {
+                const std::size_t functionCountMax = definition->functions.size();
+                this->loadValid &= functionCountMax <= 2;
+                if (functionCountMax > 2) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has more than 2 values", categoryName, order), 0);
+                }
+                if (!this->loadValid) {
+                  break;
+                }
 
-              const std::size_t functionCountMax = definition->functions.size();
-              this->loadValid &= functionCountMax <= 2;
-              if (functionCountMax > 2) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has more than 2 values", categoryName, order), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
+                std::map<unsigned int, unsigned int> values;
+                result = script->GetFieldUIntMap(values, "val");
+                this->loadValid &= result == 0;
+                if (result != 0) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'val' table({2})", categoryName, order, static_cast<int>(result)), 0);
+                }
+                if (!this->loadValid) {
+                  break;
+                }
 
-              std::map<unsigned int, unsigned int> values;
-              result = script->GetFieldUIntMap(values, "val");
-              this->loadValid &= result == 0;
-              if (result != 0) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'val' table({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
+                this->loadValid &= values.size() == 1;
+                if (values.size() != 1) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table has too many key-value pair", categoryName, order), 0);
+                }
+                if (!this->loadValid) {
+                  break;
+                }
 
-              this->loadValid &= values.size() == 1;
-              if (values.size() != 1) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table has too many key-value pair", categoryName, order), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
+                for (const auto& value : values) {
+                  definition->functionMode = value.first;
+                  definition->mode = value.second;
+                  if (!hasValue) {
+                    this->loadValid &= value.second == EQUIP_PROPERTY_ONE;
+                    if (definition->mode != EQUIP_PROPERTY_ONE) {
+                      ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table must have 'ONE' type", categoryName, order), 0);
+                    }
+                    if (!this->loadValid) {
+                      break;
+                    }
+                  }
+                }
 
-              for (const auto& value : values) {
-                definition->functionMode = value.first;
-                definition->mode = value.second;
-                if (!hasValue) {
-                  this->loadValid &= value.second == EQUIP_PROPERTY_ONE;
-                  if (definition->mode != EQUIP_PROPERTY_ONE) {
-                    ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table must have 'ONE' type", categoryName, order), 0);
+                std::map<unsigned int, unsigned int> conditions;
+                result = script->GetFieldUIntMap(conditions, "cond");
+                bool valid = result == 0 || result == 1;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'cond' table({2})", categoryName, order, static_cast<int>(result)), 0);
+                }
+                if (!this->loadValid) {
+                  break;
+                }
+
+                for (auto it = definition->functions.cbegin(); it != definition->functions.cend(); ++it) {
+                  std::string text = fmt::format("{0}", *it);
+                  for (const auto& condition : conditions) {
+                    text = fmt::format("{0} arg{1}:{2}", text, condition.first, condition.second);
+                  }
+                  const std::uint64_t nameKey = HashName(text.c_str());
+                  valid = this->m_definitionsByName.find(nameKey) == this->m_definitionsByName.end();
+                  this->loadValid &= valid;
+                  if (!valid) {
+                    ShowErrorDialog(fmt::format("string:{0} cause hash collision", static_cast<const std::string&>(text)), 0);
                   }
                   if (!this->loadValid) {
                     break;
                   }
+                  this->m_definitionsByName.insert({nameKey, definition});
                 }
-              }
 
-              std::map<unsigned int, unsigned int> conditions;
-              result = script->GetFieldUIntMap(conditions, "cond");
-              bool valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'cond' table({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
-
-              for (auto it = definition->functions.cbegin(); it != definition->functions.cend(); ++it) {
-                std::string text = fmt::format("{0}", *it);
-                for (const auto& condition : conditions) {
-                  text = fmt::format("{0} arg{1}:{2}", text, condition.first, condition.second);
-                }
-                const std::uint64_t nameKey = HashName(text.c_str());
-                valid = this->m_definitionsByName.find(nameKey) == this->m_definitionsByName.end();
                 this->loadValid &= valid;
                 if (!valid) {
-                  ShowErrorDialog(fmt::format("string:{0} cause hash collision", static_cast<const std::string&>(text)), 0);
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'cond' table has some error", categoryName, order), 0);
                 }
                 if (!this->loadValid) {
                   break;
                 }
-                this->m_definitionsByName.insert({nameKey, definition});
-              }
 
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'cond' table has some error", categoryName, order), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
+                result = script->GetFieldStringArray(definition->signLabels, "sym");
+                valid = result == 0 || result == 1;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
+                }
+                valid = definition->signLabels.size() == 0 || definition->signLabels.size() == 2;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
+                }
+                for (std::string& symbolText : definition->signLabels) {
+                  symbolText = static_cast<const std::string&>(FromUtf8(symbolText, g_textCodePage));
+                }
 
-              result = script->GetFieldStringArray(definition->signLabels, "sym");
-              valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
-              }
-              valid = definition->signLabels.size() == 0 || definition->signLabels.size() == 2;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
-              }
-              for (std::string& symbolText : definition->signLabels) {
-                symbolText = static_cast<const std::string&>(FromUtf8(symbolText, g_textCodePage));
-              }
-
-              std::map<unsigned int, std::string> separators;
-              result = script->GetFieldStringMap(separators, "sep");
-              valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'sep' table({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
-
-              if (result == 0) {
-                this->loadValid &= separators.size() == 1;
-                if (separators.size() != 1) {
-                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'sep' table has too many key-value pair", categoryName, order), 0);
+                std::map<unsigned int, std::string> separators;
+                result = script->GetFieldStringMap(separators, "sep");
+                valid = result == 0 || result == 1;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'sep' table({2})", categoryName, order, static_cast<int>(result)), 0);
                 }
                 if (!this->loadValid) {
                   break;
                 }
-                for (const auto& separator : separators) {
-                  definition->separatorMode = separator.first;
-                  definition->separator = separator.second;
+
+                if (result == 0) {
+                  this->loadValid &= separators.size() == 1;
+                  if (separators.size() != 1) {
+                    ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'sep' table has too many key-value pair", categoryName, order), 0);
+                  }
+                  if (!this->loadValid) {
+                    break;
+                  }
+                  for (const auto& separator : separators) {
+                    definition->separatorMode = separator.first;
+                    definition->separator = separator.second;
+                  }
                 }
-              }
 
-              int randomOption;
-              result = script->GetFieldInt(randomOption, "rndOpt");
-              valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'rndOpt' field({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
-
-              if (result == 0) {
-                valid = this->randomOptionDefinitions.find(randomOption) == this->randomOptionDefinitions.end();
+                int randomOption;
+                result = script->GetFieldInt(randomOption, "rndOpt");
+                valid = result == 0 || result == 1;
                 this->loadValid &= valid;
                 if (!valid) {
-                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s rndOpt value is already defined: {2}", category, order,
-                                              static_cast<unsigned int>(randomOption)),
-                                  0);
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'rndOpt' field({2})", categoryName, order, static_cast<int>(result)), 0);
                 }
                 if (!this->loadValid) {
-                  continue;
+                  break;
                 }
-                this->randomOptionDefinitions[randomOption] = definition;
-              }
 
-              result = script->GetFieldString(definition->uniqueGroup, "uniq1");
-              valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'uniq1' field({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
-
-              result = script->GetFieldInt(definition->uniqueKeyMode, "uniq2");
-              valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'uniq2' field({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
-                break;
-              }
-
-              lua_pushstring(this->script.GetState(), "valOpt");
-              lua_gettable(this->script.GetState(), -2);
-              type = lua_type(this->script.GetState(), -1);
-              if (type == LUA_TTABLE) {
-                result = 0;
-                lua_pushnil(this->script.GetState());
-                while (lua_next(this->script.GetState(), -2) != 0) {
-                  int optionKey;
-                  int optionValue;
-                  result = script->GetInt(optionKey, -2);
-                  if (result != 0) {
-                    break;
+                if (result == 0) {
+                  valid = this->randomOptionDefinitions.find(randomOption) == this->randomOptionDefinitions.end();
+                  this->loadValid &= valid;
+                  if (!valid) {
+                    ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s rndOpt value is already defined: {2}", category, order,
+                                                static_cast<unsigned int>(randomOption)),
+                                    0);
                   }
-                  result = script->GetInt(optionValue, -1);
-                  if (result != 0) {
-                    break;
+                  if (!this->loadValid) {
+                    continue;
                   }
-                  definition->formatOptions[optionKey] = optionValue;
-                  lua_settop(this->script.GetState(), -2);
+                  this->randomOptionDefinitions[randomOption] = definition;
+                }
+
+                result = script->GetFieldString(definition->uniqueGroup, "uniq1");
+                valid = result == 0 || result == 1;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'uniq1' field({2})", categoryName, order, static_cast<int>(result)), 0);
+                }
+                if (!this->loadValid) {
+                  break;
+                }
+
+                result = script->GetFieldInt(definition->uniqueKeyMode, "uniq2");
+                valid = result == 0 || result == 1;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'uniq2' field({2})", categoryName, order, static_cast<int>(result)), 0);
+                }
+                if (!this->loadValid) {
+                  break;
+                }
+
+                lua_pushstring(this->script.GetState(), "valOpt");
+                lua_gettable(this->script.GetState(), -2);
+                type = lua_type(this->script.GetState(), -1);
+                if (type == LUA_TTABLE) {
+                  result = 0;
+                  lua_pushnil(this->script.GetState());
+                  while (lua_next(this->script.GetState(), -2) != 0) {
+                    int optionKey;
+                    int optionValue;
+                    result = script->GetInt(optionKey, -2);
+                    if (result != 0) {
+                      break;
+                    }
+                    result = script->GetInt(optionValue, -1);
+                    if (result != 0) {
+                      break;
+                    }
+                    definition->formatOptions[optionKey] = optionValue;
+                    lua_settop(this->script.GetState(), -2);
+                  }
+                } else {
+                  result = (type != LUA_TNIL) + 1;
+                }
+                lua_settop(this->script.GetState(), -2);
+                valid = result == 0 || result == 1;
+                this->loadValid &= valid;
+                if (!valid) {
+                  ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'rndOpt' field({2})", categoryName, order, static_cast<int>(result)), 0);
+                }
+                if (!this->loadValid) {
+                  break;
                 }
               } else {
-                result = (type != LUA_TNIL) + 1;
-              }
-              lua_settop(this->script.GetState(), -2);
-              valid = result == 0 || result == 1;
-              this->loadValid &= valid;
-              if (!valid) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'rndOpt' field({2})", categoryName, order, static_cast<int>(result)), 0);
-              }
-              if (!this->loadValid) {
                 break;
               }
             }
