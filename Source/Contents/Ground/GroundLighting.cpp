@@ -52,19 +52,20 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
 
   if (g_overrideColor) {
     for (int corner = 0; corner < 4; ++corner) {
-      vertices[corner].u = quad.vertices[corner].u;
-      vertices[corner].v = quad.vertices[corner].v;
-      lightUV[corner][0] = quad.vertices[corner].lightU;
-      lightUV[corner][1] = quad.vertices[corner].lightV;
+      int slot = corner;
+      vertices[slot].u = quad.vertices[slot].u;
+      vertices[slot].v = quad.vertices[slot].v;
+      lightUV[slot][0] = quad.vertices[slot].lightU;
+      lightUV[slot][1] = quad.vertices[slot].lightV;
 
-      SpriteColor channels = quad.vertices[corner].colorChannels;
+      SpriteColor channels = quad.vertices[slot].colorChannels;
       channels.red = static_cast<std::uint8_t>(channels.red * scales[0]);
       channels.green = static_cast<std::uint8_t>(channels.green * scales[1]);
       channels.blue = static_cast<std::uint8_t>(channels.blue * scales[2]);
-      vertices[corner].diffuseChannels = channels;
+      vertices[slot].diffuseChannels = channels;
     }
   } else if (quad.selected != 0) {
-    for (int corner = 0; corner < 4; ++corner) {
+    for (unsigned corner = 0; corner < 4; ++corner) {
       vertices[corner].u = quad.vertices[corner].u;
       vertices[corner].v = quad.vertices[corner].v;
       lightUV[corner][0] = quad.vertices[corner].lightU;
