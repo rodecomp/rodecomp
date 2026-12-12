@@ -1695,7 +1695,8 @@ __forceinline std::vector<unsigned char> MakeDataChunk(std::int16_t type, const 
   header->type = type;
   header->size = payload.size();
   if (payload.size() != 0) {
-    std::memcpy(chunk.data() + sizeof(GameModeChunkHeader), payload.data(), payload.size());
+    const Element* source = payload.data();
+    std::memcpy(chunk.data() + sizeof(GameModeChunkHeader), source, payload.size());
   }
   return chunk;
 }
@@ -6949,7 +6950,8 @@ std::vector<unsigned char> CGameMode::SaveNameCardState() {
 
   std::vector<char> buffer;
   std::vector<std::string> names;
-  if (static_cast<int>(this->nameCard.Save(buffer)) > 0) {
+  const int saved = static_cast<int>(this->nameCard.Save(buffer));
+  if (saved > 0) {
     AppendChunk(data, MakeDataChunk(REPLAY_CHUNK_NAME_CARD_DATA, buffer));
   }
 
