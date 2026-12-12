@@ -91,9 +91,8 @@ void CMode::DrawCursor() {
     }
     break;
   case CURSOR_ACTION_INTERACT: {
-    const unsigned frame = ticks / divisor;
-    this->cursorActionFrame = frame % action->FrameCount(this->cursorAction);
-    if (frame / action->FrameCount(this->cursorAction) >= 1) {
+    this->cursorActionFrame = (ticks / divisor) % action->FrameCount(this->cursorAction);
+    if ((ticks / divisor) / action->FrameCount(this->cursorAction) >= 1) {
       this->cursorActionFrame = action->FrameCount(this->cursorAction) - 1;
     }
     break;
