@@ -32,7 +32,7 @@ static void SetTextureRegion(RenderPrimitive* primitive, float left, float top, 
 
 // OFFSET: 0x00812ED0
 // FUNCTION: fn_45595
-void UIRPData::DrawCroppedTexture(int x, int y, CTexture* texture, int sourceLeft, int sourceTop, int sourceRight, int sourceBottom, std::uint32_t color) {
+void UIRPData::DrawCroppedTexture(int x, int y, CTexture* texture, RECT source, std::uint32_t color) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   if (!texture) {
     primitive->texture = g_texMgr.Default();
@@ -43,13 +43,13 @@ void UIRPData::DrawCroppedTexture(int x, int y, CTexture* texture, int sourceLef
   texture->Height();
 
   const float textureWidth = static_cast<float>(texture->TextureWidth());
-  const float u0 = (static_cast<float>(sourceLeft) + g_textureOffsetX) / textureWidth;
-  const float u1 = (static_cast<float>(sourceRight) + g_textureOffsetX) / textureWidth;
+  const float u0 = (static_cast<float>(source.left) + g_textureOffsetX) / textureWidth;
+  const float u1 = (static_cast<float>(source.right) + g_textureOffsetX) / textureWidth;
   const float textureHeight = static_cast<float>(texture->TextureHeight());
-  const float v0 = (static_cast<float>(sourceTop) + g_textureOffsetY) / textureHeight;
-  const float v1 = (static_cast<float>(sourceBottom) + g_textureOffsetY) / textureHeight;
-  const int right = sourceRight - sourceLeft + x;
-  const int bottom = sourceBottom - sourceTop + y;
+  const float v0 = (static_cast<float>(source.top) + g_textureOffsetY) / textureHeight;
+  const float v1 = (static_cast<float>(source.bottom) + g_textureOffsetY) / textureHeight;
+  const int right = source.right - source.left + x;
+  const int bottom = source.bottom - source.top + y;
   primitive->quad[0].x = static_cast<float>(x);
   primitive->quad[0].y = static_cast<float>(y);
   primitive->quad[0].u = u0;
