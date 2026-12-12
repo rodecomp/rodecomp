@@ -835,7 +835,8 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
   toEye.y = eye[1];
   toEye.z = eye[2];
   toEye -= source;
-  const float inverse = 1.0f / SquareRoot(toEye.x * toEye.x + toEye.y * toEye.y + toEye.z * toEye.z);
+  const float length = SquareRoot(toEye.x * toEye.x + toEye.y * toEye.y + toEye.z * toEye.z);
+  const float inverse = 1.0f / length;
   toEye.x *= inverse;
   toEye.y *= inverse;
   toEye.z *= inverse;
@@ -846,8 +847,10 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
   }
 
   const float height = this->topHeight - (this->topHeight - this->baseHeight) * toEye.y;
-  const float halfWidth = SquareRoot(this->baseHeight * this->baseHeight * 0.5f);
-  const float halfHeight = SquareRoot(height * height * 0.5f);
+  const float widthSquared = this->baseHeight * this->baseHeight * 0.5f;
+  const float halfWidth = SquareRoot(widthSquared);
+  const float heightSquared = height * height * 0.5f;
+  const float halfHeight = SquareRoot(heightSquared);
   float x = projected.x - halfWidth;
   float y = projected.y - halfHeight;
   rect[4] = 1.0f / projected.z;
