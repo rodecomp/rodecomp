@@ -196,6 +196,16 @@ struct ContactNpcPacket {
 };
 #pragma pack(pop)
 
+// INLINED
+static int ScreenCenterX(int x) {
+  return (g_renderer->viewport.width - 640) / 2 + x;
+}
+
+// INLINED
+static int ScreenRatioY(int y) {
+  return g_renderer->viewport.height * y / 480;
+}
+
 // OFFSET: 0x00CE18A0
 // FUNCTION: fn_21332
 void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor* actor) {
@@ -434,8 +444,7 @@ void CGameMode::UpdateBalloons() {
       }
 
       this->skillBalloon->SetText(text.c_str(), 35);
-      const int width = this->skillBalloon->geometry.width;
-      this->skillBalloon->Move((g_renderer->viewport.width - 640) / 2 - width / 2 + 320, 46 * g_renderer->viewport.height / 480);
+      this->skillBalloon->Move(ScreenCenterX(320 - this->skillBalloon->geometry.width / 2), ScreenRatioY(46));
       this->skillBalloon->SetColors(0x32FF32, 0);
     }
 
@@ -444,7 +453,7 @@ void CGameMode::UpdateBalloons() {
       this->skillHintBalloon->SetSize(8, 8);
       g_windowMgr.AddRendered(this->skillHintBalloon);
       this->skillHintBalloon->SetText(LookupMessage(MSI_SELECTTARGET), 35);
-      this->skillHintBalloon->Move((g_renderer->viewport.width - 640) / 2 - this->skillHintBalloon->geometry.width / 2 + 320, 400 * g_renderer->viewport.height / 480);
+      this->skillHintBalloon->Move(ScreenCenterX(320 - this->skillHintBalloon->geometry.width / 2), ScreenRatioY(400));
       this->skillHintBalloon->SetColors(0x32FF32, 0);
     }
   }
@@ -453,7 +462,7 @@ void CGameMode::UpdateBalloons() {
     CPlayer* player = this->scene->player;
     const int x = player->render.screenX - 30;
     const int y = player->render.screenY;
-    const int offset = static_cast<int>(static_cast<float>(12 * g_renderer->viewport.height / 480) * player->render.distanceScale);
+    const int offset = static_cast<int>(static_cast<float>(ScreenRatioY(12)) * player->render.distanceScale);
     if (g_session.IsScreenShakeActive()) {
       this->itemWindow->Move(x, y - offset);
     } else {
