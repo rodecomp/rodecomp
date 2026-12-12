@@ -1435,6 +1435,7 @@ int CCashEmotionMgr::InsertPackInfo(lua_State* state) {
   }
 
   const int limited = luaL_checkinteger(state, 10);
-  g_cashEmotionMgr->AddPack(packId, name, price, startTime, endTime, period, limited);
+  CCashEmotionMgr* manager = g_cashEmotionMgr;
+  manager->AddPack(packId, name, price, startTime, endTime, period, limited);
   return 1;
 }
