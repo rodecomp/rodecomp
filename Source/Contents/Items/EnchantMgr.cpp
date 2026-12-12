@@ -131,11 +131,11 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
     }
 
     if (ID_CZ_REQUEST_RESET_ENCHANT == this->m_request.packetType) {
-      for (const int slot : enchant->second.slots) {
+      std::for_each(enchant->second.slots.begin(), enchant->second.slots.end(), [&item](const int slot) {
         if (static_cast<uint32_t>(slot) < 4) {
           item.cards[slot] = 0;
         }
-      }
+      });
     } else {
       if (static_cast<uint16_t>(this->m_request.slot) > 3) {
         return;
