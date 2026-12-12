@@ -869,6 +869,15 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
   return true;
 }
 
+// INLINED
+static __forceinline vector3d TransformAnimatedPosition(const float* matrix, const std::array<float, 3>& position) {
+  return vector3d{
+    position[0] * matrix[0] + position[1] * matrix[3] + position[2] * matrix[6] + matrix[9],
+    position[0] * matrix[1] + position[1] * matrix[4] + position[2] * matrix[7] + matrix[10],
+    position[0] * matrix[2] + position[1] * matrix[5] + position[2] * matrix[8] + matrix[11]
+  };
+}
+
 // OFFSET: 0x00757850
 // FUNCTION: fn_08007
 void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const float* light, const float* diffuse, const float* ambient, int shadeType, int alpha) {
@@ -877,14 +886,6 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
   // GLOBAL: gl_24736
   static ShadeVector vertexNormals[30000];
   std::list<int> groups[32];
-
-  auto transform = [matrix](const std::array<float, 3>& position) {
-    return vector3d{
-      position[0] * matrix[0] + position[1] * matrix[3] + position[2] * matrix[6] + matrix[9],
-      position[0] * matrix[1] + position[1] * matrix[4] + position[2] * matrix[7] + matrix[10],
-      position[0] * matrix[2] + position[1] * matrix[5] + position[2] * matrix[8] + matrix[11]
-    };
-  };
 
   int faceIndex = 0;
   switch (shadeType) {
@@ -901,9 +902,9 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
     for (; faceIndex < this->faceCount; ++faceIndex) {
       const AnimatedModelFace& face = this->faces[faceIndex];
       const AnimatedModelVertex* vertices = this->frames[frame].vertices;
-      const vector3d v0 = transform(vertices[face.vertices[0]].position);
-      const vector3d v1 = transform(vertices[face.vertices[1]].position);
-      const vector3d v2 = transform(vertices[face.vertices[2]].position);
+      const vector3d v0 = TransformAnimatedPosition(matrix, vertices[face.vertices[0]].position);
+      const vector3d v1 = TransformAnimatedPosition(matrix, vertices[face.vertices[1]].position);
+      const vector3d v2 = TransformAnimatedPosition(matrix, vertices[face.vertices[2]].position);
       const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
       const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
       const float nx = b.y * a.z - b.z * a.y;
@@ -928,15 +929,16 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
     break;
   }
   case ANIMATED_MODEL_SHADE_SMOOTH: {
-    for (; faceIndex < this->faceCount; ++faceIndex) {
+    ShadeVector* nextNormal = faceNormals;
+    for (; faceIndex < this->faceCount; ++faceIndex, ++nextNormal) {
       const AnimatedModelFace& face = this->faces[faceIndex];
       const AnimatedModelVertex* vertices = this->frames[frame].vertices;
-      const vector3d v0 = transform(vertices[face.vertices[0]].position);
-      const vector3d v1 = transform(vertices[face.vertices[1]].position);
-      const vector3d v2 = transform(vertices[face.vertices[2]].position);
+      const vector3d v0 = TransformAnimatedPosition(matrix, vertices[face.vertices[0]].position);
+      const vector3d v1 = TransformAnimatedPosition(matrix, vertices[face.vertices[1]].position);
+      const vector3d v2 = TransformAnimatedPosition(matrix, vertices[face.vertices[2]].position);
       const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
       const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
-      ShadeVector& normal = faceNormals[faceIndex];
+      ShadeVector& normal = *nextNormal;
       normal.x = b.y * a.z - b.z * a.y;
       normal.y = a.x * b.z - b.x * a.z;
       normal.z = b.x * a.y - a.x * b.y;
@@ -961,9 +963,10 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
         for (int index = 0; index < this->faceCount; ++index) {
           const AnimatedModelFace& face = this->faces[index];
           if (face.smoothGroup == group && (face.vertices[0] == vertex || face.vertices[1] == vertex || face.vertices[2] == vertex)) {
-            normal.x = faceNormals[index].x + normal.x;
-            normal.y = faceNormals[index].y + normal.y;
-            normal.z = normal.z + faceNormals[index].z;
+            const ShadeVector& faceNormal = faceNormals[index];
+            normal.x += faceNormal.x;
+            normal.y += faceNormal.y;
+            normal.z += faceNormal.z;
           }
         }
 
