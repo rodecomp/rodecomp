@@ -1499,12 +1499,14 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     }
 
     const int index = this->m_index;
-    if (this->m_scroll > this->m_bottomPositions[index] - 19) {
-      this->m_scroll = this->m_bottomPositions[index] - 19;
+    const int bottom = this->m_bottomPositions[index] - 19;
+    if (this->m_scroll > bottom) {
+      this->m_scroll = bottom;
     }
 
-    if (this->m_scroll < this->m_scrollPositions[index]) {
-      this->m_scroll = this->m_scrollPositions[index];
+    const int top = this->m_scrollPositions[index];
+    if (this->m_scroll < top) {
+      this->m_scroll = top;
     }
 
     this->LoadNotice();
