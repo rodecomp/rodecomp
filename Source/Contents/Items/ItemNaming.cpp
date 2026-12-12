@@ -365,7 +365,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         equipment = false;
         break;
       }
-      if (detailed == 0 && !equipment) {
+      if (!equipment && detailed == 0) {
         AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
       } else {
         if (this->refiningLevel > 0) {
