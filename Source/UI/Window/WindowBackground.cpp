@@ -106,7 +106,8 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
   SpriteAtlasRecord record{};
   record.u0 = 0.0f;
   record.v0 = 0.0f;
-  const SpriteRleImage* image = sprite->images[imageType][cell.image];
+  const int imageIndex = cell.image;
+  const SpriteRleImage* image = sprite->images[imageType][imageIndex];
   CTexture* texture;
   if (imageType == 0) {
     texture = g_renderer->atlas.Find(image, sprite->palette, record);
