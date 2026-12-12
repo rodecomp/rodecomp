@@ -26,7 +26,7 @@ public:
   /* 00D4 */ EffectPoint offsets[10];
 
 private:
-  __declspec(noinline) void UpdateParticle(CSpriteParticle* particle);
+  void UpdateParticle(CSpriteParticle* particle);
   __declspec(noinline) void RenderParticle(CSpriteParticle* particle);
 };
 
