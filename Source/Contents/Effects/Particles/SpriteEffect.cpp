@@ -456,8 +456,9 @@ void CSpriteEffect::OnProcess() {
 
     switch (this->id) {
     case EF_BAKURETSU_HADOU: {
+      CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor));
       int height = 8;
-      if (CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
+      if (actor) {
         height = static_cast<int>(actor->GetNameOffset() + 8.0f);
       }
 
