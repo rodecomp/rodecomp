@@ -425,11 +425,10 @@ void CRenewQuestMgr::WriteOngoingQuests(char* buffer) {
 
   for (auto it = this->m_ongoingQuests.begin(); it != this->m_ongoingQuests.end(); ++it) {
     const RenewQuestOngoingInfo& info = it->second;
-    const char huntCount = info.m_huntCount;
 
     RenewQuestOngoingRecord record = {};
     record.state = info.m_state;
-    record.huntCount = huntCount;
+    record.huntCount = info.m_huntCount;
     record.year = info.m_year;
     record.month = info.m_month;
     record.day = info.m_day;
@@ -439,9 +438,8 @@ void CRenewQuestMgr::WriteOngoingQuests(char* buffer) {
     *reinterpret_cast<RenewQuestOngoingRecord*>(buffer + offset) = record;
     offset += sizeof(RenewQuestOngoingRecord);
 
-    if (huntCount > 0) {
-      RenewQuestHuntRecord* huntDestination = reinterpret_cast<RenewQuestHuntRecord*>(buffer + offset);
-      for (int index = 0; index < huntCount; ++index) {
+    if (record.huntCount > 0) {
+      for (int index = 0; index < record.huntCount; ++index) {
         RenewQuestHuntRecord hunt;
         SecureZeroMemory(&hunt, sizeof(hunt));
         hunt.killCount = info.m_huntKillCount[index];
@@ -452,9 +450,9 @@ void CRenewQuestMgr::WriteOngoingQuests(char* buffer) {
         hunt.monsterId = info.m_huntMobId[index];
         hunt.monsterCondition = info.m_huntConditionFlags[index];
         strncpy_s(hunt.name, sizeof(hunt.name), info.m_huntName[index], _TRUNCATE);
-        *huntDestination++ = hunt;
+        *reinterpret_cast<RenewQuestHuntRecord*>(buffer + offset) = hunt;
+        offset += sizeof(RenewQuestHuntRecord);
       }
-      offset += static_cast<int>(huntCount) * sizeof(RenewQuestHuntRecord);
     }
   }
 }
