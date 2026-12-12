@@ -8,13 +8,11 @@
 
 namespace utility {
 
-  template <std::size_t Length>
-  struct CryptedText {
+  template <std::size_t Length> struct CryptedText {
     char data[Length];
 
     // INLINED
-    template <typename Element>
-    constexpr operator std::array<Element, Length>() const {
+    template <typename Element> constexpr operator std::array<Element, Length>() const {
       std::array<Element, Length> out{};
       for (std::size_t index = 0; index < Length; ++index) {
         out[index] = static_cast<Element>(this->data[index]);
@@ -24,8 +22,7 @@ namespace utility {
   };
 
   // INLINED
-  template <std::uint64_t Key, std::size_t Length>
-  consteval char CryptChar(const char (&text)[Length], std::size_t index) {
+  template <std::uint64_t Key, std::size_t Length> consteval char CryptChar(const char (&text)[Length], std::size_t index) {
     return static_cast<char>(static_cast<std::uint8_t>(text[index]) ^ static_cast<std::uint8_t>(Key >> (8 * (index & 7))));
   }
 
@@ -36,8 +33,7 @@ namespace utility {
   }
 
   // INLINED
-  template <std::uint64_t Key, std::size_t Length>
-  consteval CryptedText<Length> CryptText(const char (&text)[Length]) {
+  template <std::uint64_t Key, std::size_t Length> consteval CryptedText<Length> CryptText(const char (&text)[Length]) {
     return CryptText<Key>(text, std::make_index_sequence<Length>{});
   }
 
@@ -45,7 +41,7 @@ namespace utility {
 
 #define CRYPT_NAME(text, key) (::utility::CryptText<key>(text))
 
-#define CRYPT_CHAR_(text, key, index) \
+#define CRYPT_CHAR_(text, key, index)                                                                                                                          \
   ([]() consteval { return static_cast<char>(static_cast<unsigned char>((text)[index]) ^ static_cast<unsigned char>((key) >> (8 * ((index) & 7)))); }())
 #define CRYPT_CHARS_1_(text, key) CRYPT_CHAR_(text, key, 0)
 #define CRYPT_CHARS_2_(text, key) CRYPT_CHARS_1_(text, key), CRYPT_CHAR_(text, key, 1)
@@ -113,7 +109,7 @@ namespace utility {
 #define CRYPT_CHARS_64_(text, key) CRYPT_CHARS_63_(text, key), CRYPT_CHAR_(text, key, 63)
 #define CRYPT_CHARS(length, text, key) {CRYPT_CHARS_##length##_(text, key)}
 
-#define CRYPT_BYTE_(text, key, index) \
+#define CRYPT_BYTE_(text, key, index)                                                                                                                          \
   ([]() consteval { return static_cast<std::uint8_t>(static_cast<unsigned char>((text)[index]) ^ static_cast<unsigned char>((key) >> (8 * ((index) & 7)))); }())
 #define CRYPT_BYTES_1_(text, key) CRYPT_BYTE_(text, key, 0)
 #define CRYPT_BYTES_2_(text, key) CRYPT_BYTES_1_(text, key), CRYPT_BYTE_(text, key, 1)

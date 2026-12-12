@@ -21,7 +21,9 @@ bool CGPak::Extract(const myGPack::PakEntry* entry, void* buffer) {
     return false;
   }
   if (static_cast<signed char>(entry->flags) < 0) {
-    return this->m_auxiliary.Extract(entry->name.m_name, mapped, entry->alignedSize, std::span<const std::uint8_t>(this->m_scratch), buffer, entry->originalSize, false);
+    return this->m_auxiliary.Extract(
+      entry->name.m_name, mapped, entry->alignedSize, std::span<const std::uint8_t>(this->m_scratch), buffer, entry->originalSize, false
+    );
   }
 
   int decodedLength = 0;
@@ -175,8 +177,7 @@ std::string FormatDecimal(double value, int precision, bool trimZeros) {
 // OFFSET: 0x0058B170
 // FUNCTION: fn_02765
 std::vector<std::string> Split(std::string_view text, std::string_view delimiter) {
-  auto parts = text | std::views::split(delimiter)
-    | std::views::transform([](auto&& part) { return std::string_view(part.begin(), part.end()); });
+  auto parts = text | std::views::split(delimiter) | std::views::transform([](auto&& part) { return std::string_view(part.begin(), part.end()); });
   std::vector<std::string> result(parts.begin(), parts.end());
   return result;
 }

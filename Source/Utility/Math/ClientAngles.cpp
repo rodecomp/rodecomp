@@ -164,7 +164,9 @@ void matrix::Compose(const matrix& first, const matrix& second) {
 // OFFSET: 0x00554920
 // FUNCTION: fn_02027
 void matrix::MakeInverse(const matrix& source) {
-  const float determinant = ((source.values[4] * source.values[8] - source.values[5] * source.values[7]) * source.values[0] - (source.values[3] * source.values[8] - source.values[6] * source.values[5]) * source.values[1]) + (source.values[3] * source.values[7] - source.values[6] * source.values[4]) * source.values[2];
+  const float determinant = ((source.values[4] * source.values[8] - source.values[5] * source.values[7]) * source.values[0] -
+                             (source.values[3] * source.values[8] - source.values[6] * source.values[5]) * source.values[1]) +
+                            (source.values[3] * source.values[7] - source.values[6] * source.values[4]) * source.values[2];
   const float inverse = g_projectionDepthNumerator / determinant;
   const float negative = -inverse;
   const float firstX = (source.values[4] * source.values[8] - source.values[5] * source.values[7]) * inverse;
@@ -198,12 +200,10 @@ void matrix::MakeInverse(const matrix& source) {
 // FUNCTION: fn_02026
 int matrix::IsIdentity() const {
   const float tolerance = 1.0e-5f;
-  if (std::fabs(this->values[0] - 1.0f) > tolerance || std::fabs(this->values[4] - 1.0f) > tolerance ||
-      std::fabs(this->values[8] - 1.0f) > tolerance || std::fabs(this->values[1]) > tolerance ||
-      std::fabs(this->values[2]) > tolerance || std::fabs(this->values[3]) > tolerance ||
-      std::fabs(this->values[5]) > tolerance || std::fabs(this->values[6]) > tolerance ||
-      std::fabs(this->values[7]) > tolerance || std::fabs(this->values[9]) > tolerance ||
-      std::fabs(this->values[10]) > tolerance || std::fabs(this->values[11]) > tolerance) {
+  if (std::fabs(this->values[0] - 1.0f) > tolerance || std::fabs(this->values[4] - 1.0f) > tolerance || std::fabs(this->values[8] - 1.0f) > tolerance ||
+      std::fabs(this->values[1]) > tolerance || std::fabs(this->values[2]) > tolerance || std::fabs(this->values[3]) > tolerance ||
+      std::fabs(this->values[5]) > tolerance || std::fabs(this->values[6]) > tolerance || std::fabs(this->values[7]) > tolerance ||
+      std::fabs(this->values[9]) > tolerance || std::fabs(this->values[10]) > tolerance || std::fabs(this->values[11]) > tolerance) {
     return 0;
   }
   return 1;
@@ -549,9 +549,12 @@ void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion) {
 // OFFSET: 0x005560D0
 // FUNCTION: fn_48537
 void matrix::MakeInverseScaled(const matrix& source) {
-  const float firstScale = g_projectionDepthNumerator / (source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
-  const float secondScale = g_projectionDepthNumerator / (source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
-  const float thirdScale = g_projectionDepthNumerator / (source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
+  const float firstScale =
+    g_projectionDepthNumerator / (source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
+  const float secondScale =
+    g_projectionDepthNumerator / (source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
+  const float thirdScale =
+    g_projectionDepthNumerator / (source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
 
   values[0] = source.values[0];
   values[3] = source.values[1];

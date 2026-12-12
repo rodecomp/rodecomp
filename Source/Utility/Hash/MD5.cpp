@@ -7,8 +7,10 @@
 namespace {
   // INLINED
   __forceinline unsigned int FoldDigest(const unsigned char* digest) {
-    return MAKELONG(MAKEWORD(digest[7] ^ digest[6] ^ digest[5] ^ digest[4], digest[3] ^ digest[2] ^ digest[1] ^ digest[0]),
-                    MAKEWORD(digest[11] ^ digest[10] ^ digest[9] ^ digest[8], digest[15] ^ digest[14] ^ digest[13] ^ digest[12]));
+    return MAKELONG(
+      MAKEWORD(digest[7] ^ digest[6] ^ digest[5] ^ digest[4], digest[3] ^ digest[2] ^ digest[1] ^ digest[0]),
+      MAKEWORD(digest[11] ^ digest[10] ^ digest[9] ^ digest[8], digest[15] ^ digest[14] ^ digest[13] ^ digest[12])
+    );
   }
 
   // INLINED
@@ -58,10 +60,11 @@ int MD5::Initialize() {
 #define MD5_F2(x, y, z) ((y) ^ ((z) & ((x) ^ (y))))
 #define MD5_F3(x, y, z) ((x) ^ (y) ^ (z))
 #define MD5_F4(x, y, z) ((y) ^ ((x) | ~(z)))
-#define MD5_STEP(f, a, b, c, d, x, s, t) do { \
-  (a) += f((b), (c), (d)) + (x) + (t); \
-  (a) = (((a) << (s)) | ((a) >> (32 - (s)))) + (b); \
-} while (0)
+#define MD5_STEP(f, a, b, c, d, x, s, t)                                                                                                                       \
+  do {                                                                                                                                                         \
+    (a) += f((b), (c), (d)) + (x) + (t);                                                                                                                       \
+    (a) = (((a) << (s)) | ((a) >> (32 - (s)))) + (b);                                                                                                          \
+  } while (0)
 
 // OFFSET: 0x00401CD0
 // FUNCTION: fn_00125

@@ -7,13 +7,13 @@ int __stdcall MatchLexicon(const unsigned char* data, int, const unsigned char* 
   const unsigned char* entry;
   bool failed = false;
   union {
-     int offset;
-     struct {
-       unsigned char b0;
-       unsigned char b1;
-       unsigned char b2;
-       unsigned char b3;
-     } offsetBytes;
+    int offset;
+    struct {
+      unsigned char b0;
+      unsigned char b1;
+      unsigned char b2;
+      unsigned char b3;
+    } offsetBytes;
   };
   unsigned char letter;
   int accepted = 0;

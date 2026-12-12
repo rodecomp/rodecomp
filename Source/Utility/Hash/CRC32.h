@@ -6,12 +6,7 @@
 
 class CRC32 {
 public:
-  enum Error : DWORD {
-    InvalidArgument = 1,
-    FileOpenFailed = 2,
-    FileReadFailed = 3,
-    FileSeekFailed = 4
-  };
+  enum Error : DWORD { InvalidArgument = 1, FileOpenFailed = 2, FileReadFailed = 3, FileSeekFailed = 4 };
 
   /* 0000 */ DWORD m_table[256];
   /* 0400 */ DWORD m_error;

@@ -8,7 +8,9 @@ namespace utility {
   // OFFSET: 0x0057C870
   // FUNCTION: fn_02605
   int DecompressLz4(std::span<const std::uint8_t> input, void* output, std::uint32_t outputSize) {
-    const int result = LZ4_decompress_safe(reinterpret_cast<const char*>(input.data()), static_cast<char*>(output), static_cast<int>(input.size()), static_cast<int>(outputSize));
+    const int result = LZ4_decompress_safe(
+      reinterpret_cast<const char*>(input.data()), static_cast<char*>(output), static_cast<int>(input.size()), static_cast<int>(outputSize)
+    );
     return result < 0 ? -1 : result;
   }
 

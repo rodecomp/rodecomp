@@ -9,7 +9,8 @@ class NInter {
 public:
   virtual void Receive(std::uint32_t argumentLow, std::uint32_t argumentHigh, std::uint32_t id) = 0;
   // INLINED
-  virtual ~NInter() {}
+  virtual ~NInter() {
+  }
 };
 
 class NMessageMgr {

@@ -15,8 +15,7 @@
 CGGHashMgr* g_ggHashMgr = nullptr;
 
 // STRING: st_02588
-static const char g_ggHashMgrSource[] =
-    "C:\\repositories\\RagnarokClient\\RagnarokClient\\Security Solution\\GGHash\\CGGHashMgr.cpp";
+static const char g_ggHashMgrSource[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Security Solution\\GGHash\\CGGHashMgr.cpp";
 
 // STRING: st_02589
 static const char g_ggHashErrorFormat[] = "%s ( %d )";
@@ -77,8 +76,7 @@ bool CGGHashMgr::VerifyFile(const char* filename) {
 
   const DWORD error = this->m_hash->GetError();
   CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-  manager->SetError(g_ggHashMgrSource, 0x8C,
-                    std::string(FormatString(g_ggHashErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
+  manager->SetError(g_ggHashMgrSource, 0x8C, std::string(FormatString(g_ggHashErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
   return false;
 }
 
@@ -92,8 +90,7 @@ bool CGGHashMgr::VerifyBuffer(const char* name, const unsigned char* buf, unsign
 
   const DWORD error = this->m_hash->GetError();
   CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-  manager->SetError(g_ggHashMgrSource, 0x64,
-                    std::string(FormatString(g_ggHashErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
+  manager->SetError(g_ggHashMgrSource, 0x64, std::string(FormatString(g_ggHashErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
   return false;
 }
 
@@ -108,8 +105,7 @@ void CGGHashMgr::VerifyPendingFiles() {
       if (!this->m_hash->VerifyFile(filename)) {
         const DWORD error = this->m_hash->GetError();
         CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-        manager->SetError(g_ggHashMgrSource, 0x8C,
-                          std::string(FormatString(g_ggHashErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
+        manager->SetError(g_ggHashMgrSource, 0x8C, std::string(FormatString(g_ggHashErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
       }
     }
     g_session.skyMapNames.clear();

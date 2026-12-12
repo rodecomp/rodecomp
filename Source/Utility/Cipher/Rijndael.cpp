@@ -453,8 +453,8 @@ void CRijndael::MakeKey(const char* key, const char* chain, int keyLength, int b
       }
 
       tt = this->tk[KC / 2 - 1];
-      this->tk[KC / 2] ^= (sm_S[tt & 0xFF] & 0xFF) ^ (sm_S[(tt >> 8) & 0xFF] & 0xFF) << 8 ^ (sm_S[(tt >> 16) & 0xFF] & 0xFF) << 16 ^
-                          (sm_S[(tt >> 24) & 0xFF] & 0xFF) << 24;
+      this->tk[KC / 2] ^=
+        (sm_S[tt & 0xFF] & 0xFF) ^ (sm_S[(tt >> 8) & 0xFF] & 0xFF) << 8 ^ (sm_S[(tt >> 16) & 0xFF] & 0xFF) << 16 ^ (sm_S[(tt >> 24) & 0xFF] & 0xFF) << 24;
 
       for (j = KC / 2, i = j + 1; i < KC;) {
         this->tk[i++] ^= this->tk[j++];

@@ -361,7 +361,7 @@ const int CAES::sm_U4[256] = {
 
 // GLOBAL: gl_24951
 const signed char CAES::sm_rcon[30] = {1,  2,  4,   8,  16,  32,   64, -128, 27,  54,  108, -40, -85, 77,  -102,
-                                            47, 94, -68, 99, -58, -105, 53, 106,  -44, -77, 125, -6,  -17, -59, -111};
+                                       47, 94, -68, 99, -58, -105, 53, 106,  -44, -77, 125, -6,  -17, -59, -111};
 
 // OFFSET: 0x00B0A0E0
 // FUNCTION: fn_18390
@@ -567,8 +567,8 @@ void CAES::DecryptBlock(const char* in, char* result) {
 
   for (int r = 1; r < this->m_iROUNDS; ++r) {
     for (i = 0; i < BC; ++i) {
-      this->a[i] = (sm_T5[(this->t[i] >> 24) & 0xFF] ^ sm_T6[(this->t[(i + s1) % BC] >> 16) & 0xFF] ^
-                    sm_T7[(this->t[(i + s2) % BC] >> 8) & 0xFF] ^ sm_T8[this->t[(i + s3) % BC] & 0xFF]) ^
+      this->a[i] = (sm_T5[(this->t[i] >> 24) & 0xFF] ^ sm_T6[(this->t[(i + s1) % BC] >> 16) & 0xFF] ^ sm_T7[(this->t[(i + s2) % BC] >> 8) & 0xFF] ^
+                    sm_T8[this->t[(i + s3) % BC] & 0xFF]) ^
                    this->m_Kd[r][i];
     }
 
@@ -744,8 +744,8 @@ void CAES::EncryptBlock(const char* in, char* result) {
 
   for (int r = 1; r < this->m_iROUNDS; ++r) {
     for (i = 0; i < BC; ++i) {
-      this->a[i] = (sm_T1[(this->t[i] >> 24) & 0xFF] ^ sm_T2[(this->t[(i + s1) % BC] >> 16) & 0xFF] ^
-                    sm_T3[(this->t[(i + s2) % BC] >> 8) & 0xFF] ^ sm_T4[this->t[(i + s3) % BC] & 0xFF]) ^
+      this->a[i] = (sm_T1[(this->t[i] >> 24) & 0xFF] ^ sm_T2[(this->t[(i + s1) % BC] >> 16) & 0xFF] ^ sm_T3[(this->t[(i + s2) % BC] >> 8) & 0xFF] ^
+                    sm_T4[this->t[(i + s3) % BC] & 0xFF]) ^
                    this->m_Ke[r][i];
     }
 

@@ -13,12 +13,18 @@ namespace {
   // OFFSET: 0x0061AD10
   // FUNCTION: fn_04416
   unsigned Position(unsigned char value) {
-    if (value >= 'A' && value <= 'Z') return value - 'A';
-    else if (value >= 'a' && value <= 'z') return value - 'a' + ('Z' - 'A') + 1;
-    else if (value >= '0' && value <= '9') return value - '0' + ('Z' - 'A') + ('z' - 'a') + 2;
-    else if (value == '+' || value == '-') return 62;
-    else if (value == '/' || value == '_') return 63;
-    else return value;
+    if (value >= 'A' && value <= 'Z')
+      return value - 'A';
+    else if (value >= 'a' && value <= 'z')
+      return value - 'a' + ('Z' - 'A') + 1;
+    else if (value >= '0' && value <= '9')
+      return value - '0' + ('Z' - 'A') + ('z' - 'a') + 2;
+    else if (value == '+' || value == '-')
+      return 62;
+    else if (value == '/' || value == '_')
+      return 63;
+    else
+      return value;
   }
 }
 
@@ -39,7 +45,8 @@ std::string InsertLinebreaks(std::string text, unsigned int distance) {
 // OFFSET: 0x006195C0
 // FUNCTION: fn_04411
 std::string DecodeBase64(std::string encoded, bool removeLinebreaks) {
-  if (encoded.empty()) return std::string();
+  if (encoded.empty())
+    return std::string();
 
   if (removeLinebreaks) {
     std::string copy(encoded);

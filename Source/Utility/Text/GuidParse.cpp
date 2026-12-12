@@ -31,7 +31,8 @@ int ParseGuid(const char* text, std::size_t bytes, GUID& output, bool braced) {
 // OFFSET: 0x00AF75B0
 // FUNCTION: fn_18259
 int FormatGuid(char* text, std::size_t bytes, const GUID& value, bool braced) {
-  const char* format = braced ? "{%08X-%04hX-%04hX-%02hhX%02hhX-%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX}" : "%08X-%04hX-%04hX-%02hhX%02hhX-%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX";
+  const char* format =
+    braced ? "{%08X-%04hX-%04hX-%02hhX%02hhX-%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX}" : "%08X-%04hX-%04hX-%02hhX%02hhX-%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX";
   return StringFormat(
     text, bytes, static_cast<std::size_t>(-1), format, value.Data1, value.Data2, value.Data3, value.Data4[0], value.Data4[1], value.Data4[2], value.Data4[3],
     value.Data4[4], value.Data4[5], value.Data4[6], value.Data4[7]

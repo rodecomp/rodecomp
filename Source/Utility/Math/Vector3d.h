@@ -61,7 +61,8 @@ struct ZeroVector3d : vector3d {
   }
 
   // INLINED
-  ZeroVector3d(const vector3d& position) : vector3d(position) {}
+  ZeroVector3d(const vector3d& position) : vector3d(position) {
+  }
 
   using vector3d::operator=;
 

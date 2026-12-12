@@ -10,8 +10,8 @@ static const unsigned char g_md5Padding[64] = {0x80};
 #define MD5_G(x, y, z) (((x) & (z)) | ((y) & ~(z)))
 #define MD5_H(x, y, z) ((x) ^ (y) ^ (z))
 #define MD5_I(x, y, z) ((y) ^ ((x) | ~(z)))
-#define MD5_SET(f, a, b, c, d, k, s, Ti) \
-  t = (a) + f((b), (c), (d)) + X[k] + (Ti); \
+#define MD5_SET(f, a, b, c, d, k, s, Ti)                                                                                                                       \
+  t = (a) + f((b), (c), (d)) + X[k] + (Ti);                                                                                                                    \
   (a) = MD5_ROTATE_LEFT(t, s) + (b)
 
 // OFFSET: 0x00C7E440
