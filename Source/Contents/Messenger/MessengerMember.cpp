@@ -404,7 +404,7 @@ void UIDragMiniPartyWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
   std::string prefix = "유저인터페이스\\renewalparty\\";
   if (this->member.valid) {
-    const int job = this->member.job;
+    int yOffset = this->member.leader ? 0 : 2;
     int dead = 0;
     if (this->member.dead == 1) {
       dead = 1;
@@ -413,14 +413,12 @@ void UIDragMiniPartyWnd::Paint() {
         dead = 1;
       }
     }
-
-    int yOffset = this->member.leader ? 0 : 2;
     const char* jobFmt = "%sicon_jobs_%d.bmp";
     if (dead) {
       jobFmt = "%sicon_jobs_%d_die.bmp";
     }
     char path[256];
-    sprintf(path, jobFmt, prefix.c_str(), job);
+    sprintf(path, jobFmt, prefix.c_str(), this->member.job);
     this->DrawBitmap(
       this->iconPositions[this->iconIndex].x,
       this->iconPositions[this->iconIndex].y + yOffset,
@@ -457,10 +455,12 @@ void UIDragMiniPartyWnd::Paint() {
     if (this->gauge) {
       char hpText[128];
       sprintf(hpText, "%d/%d", this->gauge->current, this->gauge->maximum);
-      int len = static_cast<int>(strlen(hpText));
+      const int len = static_cast<int>(strlen(hpText));
+      const int hpY = this->gauge->geometry.y - 4;
+      const int hpX = this->gauge->geometry.x + 66;
       this->DrawTextAt(
-        this->gauge->geometry.x + 66,
-        this->gauge->geometry.y - 4,
+        hpX,
+        hpY,
         hpText,
         len,
         0,
