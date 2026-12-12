@@ -227,10 +227,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
 
             SpriteQuad quad;
             quad.image = image;
-            quad.left = slot.vecBPre.x + left;
-            quad.right = slot.vecBPre.x + right;
             quad.top = slot.vecBPre.y + top;
             quad.bottom = slot.vecBPre.y + bottom;
+            quad.left = slot.vecBPre.x + left;
+            quad.right = slot.vecBPre.x + right;
             quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
             quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
             quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
