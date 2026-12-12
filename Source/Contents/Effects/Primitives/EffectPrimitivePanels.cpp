@@ -80,7 +80,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
         v[i].z += shiftSin * 12.0f;
       }
     }
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec[0], vec[1], vec[2], vec[3], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[2]), static_cast<vector3d&>(vec[3]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
     const float dist = slot.distance;
     const float edge = g_fireflyModeTwelve - slot.height[9] * g_attackMotionTimeMultiplier;
@@ -112,7 +112,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
       v[i].x += shiftCos * 12.0f;
       v[i].z += shiftSin * 12.0f;
     }
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec[0], vec[1], vec[2], vec[3], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
+    this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[2]), static_cast<vector3d&>(vec[3]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
 
     int bend = angle - 20;
     if (bend < 0) {
@@ -124,7 +124,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[0].z = g_sinTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[1].z;
     vec[3].x = g_cosTable[bend] * (rest * g_fogDepthOffset) + vec[2].x;
     vec[3].z = g_sinTable[bend] * (rest * g_fogDepthOffset) + vec[2].z;
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
     vector3d mid1;
     vector3d mid2;
@@ -136,7 +136,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[3].x = g_cosTable[bend] * g_fogDepthOffset + vec[2].x;
     vec[1] = mid1;
     vec[2] = mid2;
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
+    this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
 
     bend -= 20;
     if (bend < 0) {
@@ -152,7 +152,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[3].x = g_cosTable[bend] * (rest * g_fogDepthOffset) + vec[3].x;
     vec[1] = mid1;
     vec[2] = mid2;
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
     mid1 = vec[0];
     mid2 = vec[3];
@@ -162,7 +162,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     vec[0].z = g_sinTable[bend] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[1] = mid1;
     vec[2] = mid2;
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec[1], vec[0], vec[3], vec[2], wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
+    this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
     base = g_ribbonNegativeTwelve;
   }
 }
