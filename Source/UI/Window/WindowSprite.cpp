@@ -31,11 +31,13 @@ void UIWindow::AddSpriteCellOverlay(
   const SpriteRleImage* rle = image;
   const SpriteFrameCell* frame = cell;
 
+  const int cellX = frame->x;
+  const int cellY = frame->y;
   record.u0 = record.v0 = 0.0f;
-  float left = static_cast<float>(frame->x) * scale * frame->scaleX;
-  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + (frame->x - 1)) * scale * frame->scaleX * extentScale;
-  float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + frame->y) * scale * frame->scaleY * extentScale;
-  float top = static_cast<float>(frame->y) * scale * frame->scaleY;
+  float left = static_cast<float>(cellX) * scale * frame->scaleX;
+  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + (cellX - 1)) * scale * frame->scaleX * extentScale;
+  float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + cellY) * scale * frame->scaleY * extentScale;
+  float top = static_cast<float>(cellY) * scale * frame->scaleY;
   CTexture* texture;
   if (frame->imageType == 0) {
     texture = g_renderer->atlas.Find(rle, palette, record);
