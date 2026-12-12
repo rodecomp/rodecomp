@@ -4993,7 +4993,7 @@ void CPc::SendMsg(
     this->SetSprJob(this->GetEffectiveJob(-1));
     this->SetImfFileName();
     const std::int64_t weapon = this->GetWeapon();
-    if (weapon >= 1 && weapon <= 104) {
+    if (static_cast<std::uint64_t>(weapon - 1) <= 103) {
       this->SetSprWeapon(static_cast<int>(weapon), static_cast<int>(weapon >> 32));
     } else {
       this->SetSprWeapon2(weapon);
@@ -5275,18 +5275,17 @@ void CPc::SendMsg(
     case JT_WOLF_WINDHAWK:
       effectId = MAKETYPE_WINDHAWK_WOLF_EFFECT;
       break;
+    case JT_RANGER_2ND:
+      if (g_session.IsBabyJob(this->GetEffectiveJob(-1)) == true) {
+        effectId = MAKETYPE_BABY_WARG_EFFECT;
+        break;
+      }
+      [[fallthrough]];
     case JT_RANGER:
     case JT_RANGER_H:
     case JT_WOLF_RANGER:
     case JT_WOLF_RANGER_H:
       effectId = MAKETYPE_WARG_EFFECT;
-      break;
-    case JT_RANGER_2ND:
-      if (g_session.IsBabyJob(this->GetEffectiveJob(-1)) == true) {
-        effectId = MAKETYPE_BABY_WARG_EFFECT;
-      } else {
-        effectId = MAKETYPE_WARG_EFFECT;
-      }
       break;
     default:
       return;
