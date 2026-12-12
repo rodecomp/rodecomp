@@ -569,7 +569,7 @@ static __forceinline int AddFileName(
   std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator, std::string& lowered
 ) {
   int id = generator();
-  if (names.end() == names.find(id)) {
+  if (names.find(id) == names.end()) {
     auto inserted = ids.emplace(lowered, id);
     if (inserted.second == true) {
       names.emplace(id, inserted.first->first.c_str());
@@ -586,7 +586,11 @@ int CCashEmotionMgr::RegisterFileName(
   std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> nextId, const char* name, bool add
 ) {
   std::string lowered(name);
-  std::transform(lowered.begin(), lowered.end(), lowered.begin(), [](unsigned char c) { return static_cast<char>(tolower(c)); });
+  char* data = lowered.data();
+  const std::size_t count = lowered.size();
+  for (std::size_t i = 0; i < count; ++i) {
+    data[i] = static_cast<char>(tolower(static_cast<unsigned char>(data[i])));
+  }
 
   auto found = ids.find(name);
   if (ids.end() != found) {
