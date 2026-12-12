@@ -229,6 +229,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           }
 
           SpriteQuad quad;
+          quad.image = image;
           quad.left = slot.vecBPre.x + left;
           quad.right = slot.vecBPre.x + right;
           quad.top = slot.vecBPre.y + top;
@@ -237,7 +238,6 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
           quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          quad.image = image;
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
           const float glowTop = top - 2.0f;
@@ -259,6 +259,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
+          quad.image = image;
           quad.left = vecBNow.x + left;
           quad.right = vecBNow.x + right;
           quad.top = vecBNow.y + top;
@@ -267,7 +268,6 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
           quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          quad.image = image;
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
           quad.bottom = vecBNow.y + glowBottom;
@@ -285,6 +285,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.image = image;
           this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
+          quad.image = image;
           quad.left = slot.vecTPre.x + left;
           quad.right = slot.vecTPre.x + right;
           quad.top = slot.vecTPre.y + top;
@@ -293,7 +294,6 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
           quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
           quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          quad.image = image;
           this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
           quad.top = slot.vecTPre.y + glowTop;
