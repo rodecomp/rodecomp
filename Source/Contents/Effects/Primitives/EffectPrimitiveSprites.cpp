@@ -208,108 +208,106 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           const double distance = distanceScale;
           const float top = static_cast<float>(cell.y * scale * cell.scaleY * distance + screenY);
           const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distance + screenY);
-          if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
-            continue;
-          }
-
-          float left;
-          float right;
-          if ((cell.mirrored & 1) != 0) {
-            left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
-            right = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
-            if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
-              continue;
+          if (!(top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f)) {
+            float left;
+            float right;
+            if ((cell.mirrored & 1) != 0) {
+              left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
+              right = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
+              if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
+                continue;
+              }
+            } else {
+              left = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
+              right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
+              if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
+                continue;
+              }
             }
-          } else {
-            left = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
-            right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
-            if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
-              continue;
+
+            SpriteQuad quad;
+            quad.image = image;
+            quad.left = slot.vecBPre.x + left;
+            quad.right = slot.vecBPre.x + right;
+            quad.top = slot.vecBPre.y + top;
+            quad.bottom = slot.vecBPre.y + bottom;
+            quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+            quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+            quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
+            quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+            this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
+
+            const float glowTop = top - 2.0f;
+            quad.top = slot.vecBPre.y + glowTop;
+            const float glowBottom = bottom + 2.0f;
+            quad.bottom = slot.vecBPre.y + glowBottom;
+            const float glowLeft = left - 2.0f;
+            quad.left = glowLeft + slot.vecBPre.x;
+            const float glowRight = right + 2.0f;
+            quad.right = glowRight + slot.vecBPre.x;
+            quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+            quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+            if (slot.flag1[0] == 2) {
+              quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
+            } else {
+              quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
             }
+            quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+            quad.image = image;
+            this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
+
+            quad.image = image;
+            quad.left = vecBNow.x + left;
+            quad.right = vecBNow.x + right;
+            quad.top = vecBNow.y + top;
+            quad.bottom = vecBNow.y + bottom;
+            quad.color = ((((((static_cast<short>(alpha) / 2) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+            quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+            quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
+            quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+            this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
+
+            quad.bottom = vecBNow.y + glowBottom;
+            quad.top = vecBNow.y + glowTop;
+            if (slot.flag1[0] == 2) {
+              quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
+            } else {
+              quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
+            }
+            quad.right = vecBNow.x + glowRight;
+            quad.left = vecBNow.x + glowLeft;
+            quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+            quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+            quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+            quad.image = image;
+            this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
+
+            quad.image = image;
+            quad.left = slot.vecTPre.x + left;
+            quad.right = slot.vecTPre.x + right;
+            quad.top = slot.vecTPre.y + top;
+            quad.bottom = slot.vecTPre.y + bottom;
+            quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
+            quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
+            quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
+            quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+            this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
+
+            quad.top = slot.vecTPre.y + glowTop;
+            quad.bottom = slot.vecTPre.y + glowBottom;
+            quad.left = slot.vecTPre.x + glowLeft;
+            if (slot.flag1[0] == 2) {
+              quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
+            } else {
+              quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
+            }
+            quad.right = slot.vecTPre.x + glowRight;
+            quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+            quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
+            quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
+            quad.image = image;
+            this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
           }
-
-          SpriteQuad quad;
-          quad.image = image;
-          quad.left = slot.vecBPre.x + left;
-          quad.right = slot.vecBPre.x + right;
-          quad.top = slot.vecBPre.y + top;
-          quad.bottom = slot.vecBPre.y + bottom;
-          quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
-          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
-          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
-          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
-
-          const float glowTop = top - 2.0f;
-          quad.top = slot.vecBPre.y + glowTop;
-          const float glowBottom = bottom + 2.0f;
-          quad.bottom = slot.vecBPre.y + glowBottom;
-          const float glowLeft = left - 2.0f;
-          quad.left = glowLeft + slot.vecBPre.x;
-          const float glowRight = right + 2.0f;
-          quad.right = glowRight + slot.vecBPre.x;
-          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
-          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
-          if (slot.flag1[0] == 2) {
-            quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
-          } else {
-            quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
-          }
-          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          quad.image = image;
-          this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
-
-          quad.image = image;
-          quad.left = vecBNow.x + left;
-          quad.right = vecBNow.x + right;
-          quad.top = vecBNow.y + top;
-          quad.bottom = vecBNow.y + bottom;
-          quad.color = ((((((static_cast<short>(alpha) / 2) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
-          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
-          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
-          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
-
-          quad.bottom = vecBNow.y + glowBottom;
-          quad.top = vecBNow.y + glowTop;
-          if (slot.flag1[0] == 2) {
-            quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
-          } else {
-            quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
-          }
-          quad.right = vecBNow.x + glowRight;
-          quad.left = vecBNow.x + glowLeft;
-          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
-          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
-          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          quad.image = image;
-          this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
-
-          quad.image = image;
-          quad.left = slot.vecTPre.x + left;
-          quad.right = slot.vecTPre.x + right;
-          quad.top = slot.vecTPre.y + top;
-          quad.bottom = slot.vecTPre.y + bottom;
-          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
-          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
-          quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
-          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
-
-          quad.top = slot.vecTPre.y + glowTop;
-          quad.bottom = slot.vecTPre.y + glowBottom;
-          quad.left = slot.vecTPre.x + glowLeft;
-          if (slot.flag1[0] == 2) {
-            quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
-          } else {
-            quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
-          }
-          quad.right = slot.vecTPre.x + glowRight;
-          quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
-          quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
-          quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-          quad.image = image;
-          this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
         }
       }
     }
