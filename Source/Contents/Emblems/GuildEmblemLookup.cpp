@@ -1,7 +1,19 @@
+#include "Client/Application/Launcher.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Session/Session.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
 #include "Contents/Guild/GuildMgr.h"
+#include "File/FileEnumeration.h"
 #include "Resource/ResourceMgr.h"
+#include "Utility/Text/FormatString.h"
+
+#include <cstdio>
+#include <direct.h>
+#include <io.h>
+#include <list>
+#include <sstream>
+#include <sys/stat.h>
+#include <zlib.h>
 
 // OFFSET: 0x0065E450
 // FUNCTION: fn_05174
@@ -27,6 +39,57 @@ int CGuildMgr::GetEmblemVersion(std::uint32_t guildId) const {
     return 0;
   }
   return it->second.m_emblemVersion;
+}
+
+// OFFSET: 0x0065E890
+// FUNCTION: fn_05177
+void CGuildMgr::StoreEmblem(const void* bytes, std::uint32_t size, std::uint32_t guild, std::uint32_t revision) {
+  const std::string directory = FormatOwnedString("%s\\_tmpEmblem\\", g_applicationDirectory);
+  const std::string filename = g_guildMgr->EmblemFilename(guild, revision);
+  uLongf compressedSize = compressBound(size);
+  Bytef* compressed = new Bytef[compressedSize];
+
+  if (compress(compressed, &compressedSize, static_cast<const Bytef*>(bytes), size) == Z_OK) {
+    if (_access(directory.c_str(), 0) != 0 && _mkdir(directory.c_str()) == -1) {
+      return;
+    }
+
+    {
+      std::stringstream stream;
+      stream << g_session.m_accountName << "_" << guild << "_*.ebm";
+      std::string path = stream.str();
+      std::list<std::string> names;
+      EnumerateFileNames(names, directory.c_str(), path.c_str());
+
+      for (auto nameIt = names.begin(); nameIt != names.end(); ++nameIt) {
+        const std::string& name = *nameIt;
+        path = directory + name;
+        _chmod(path.c_str(), _S_IWRITE);
+        _unlink(path.c_str());
+      }
+    }
+
+    const std::string path = directory + filename;
+    FILE* file = std::fopen(path.c_str(), "wb");
+
+    if (file) {
+      std::fwrite(compressed, compressedSize, 1, file);
+      std::fclose(file);
+    }
+  } else {
+    CGuildMgr* manager = g_guildMgr;
+    manager->MarkInvalidEmblem(filename);
+  }
+
+  delete compressed;
+}
+
+// OFFSET: 0x0065ED00
+// FUNCTION: fn_05178
+std::string CGuildMgr::EmblemFilename(std::uint32_t guild, std::uint32_t revision) const {
+  std::stringstream name;
+  name << g_session.m_accountName << "_" << guild << "_" << (revision + 0x7FFFFFFFu) << ".ebm";
+  return name.str();
 }
 
 // OFFSET: 0x0065EEA0
