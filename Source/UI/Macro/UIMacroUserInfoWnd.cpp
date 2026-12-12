@@ -182,7 +182,8 @@ void UIMacroUserInfoWnd::OnCreate(int, int) {
 void UIMacroReporterWnd::Paint() {
   if (this->m_mode == MACRO_REPORT_MODE_CHARACTER || this->m_mode == MACRO_REPORT_MODE_CELL) {
     if (this->m_entries.size() == 0) {
-      UIButton* button = this->m_reportButton;
+      auto& reportButton = this->m_reportButton;
+      UIButton* button = reportButton;
       button->SetDisabled(1);
       button->Invalidate();
     } else {
