@@ -5419,6 +5419,7 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 // OFFSET: 0x008FAF50
 // FUNCTION: fn_12344
 int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  std::int64_t limited;
   switch (message) {
   case UM_SET_EXCHANGE_CHAR_NAME:
     this->partnerName = reinterpret_cast<const char*>(a);
@@ -5454,7 +5455,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         }
 
         const std::int64_t value = _atoi64(text);
-        const std::int64_t limited = value > 0x7FFFFFFF ? 0x7FFFFFFF : value;
+        limited = value > 0x7FFFFFFF ? 0x7FFFFFFF : value;
         int amount = static_cast<int>(MaxInt64(limited, 0));
         if (amount < 0) {
           amount = 0;
