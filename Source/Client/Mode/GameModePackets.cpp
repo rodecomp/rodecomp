@@ -12525,8 +12525,7 @@ void CGameMode::ReceiveMapMove(const unsigned char* data) {
   char name[17];
   std::memcpy(name, packet->mapName, sizeof(packet->mapName));
   name[16] = '\0';
-  std::string mapName;
-  mapName.assign(name);
+  std::string mapName(name);
   mapName.resize(mapName.size() - 4);
 
   if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
@@ -12537,7 +12536,6 @@ void CGameMode::ReceiveMapMove(const unsigned char* data) {
     Replay::Instance().SetState(REPLAY_STATE_PLAYING_MAP_CHANGE);
   }
 
-  unsigned char sameMap;
   if (std::strcmp(mapName.c_str(), g_session.m_navigationPlayerMap) != 0) {
     g_session.SetNavigationPlayerMap(mapName.c_str());
     g_session.m_loginTimeTicks = _Xtime_get_ticks();
@@ -12547,14 +12545,13 @@ void CGameMode::ReceiveMapMove(const unsigned char* data) {
     waitWnd->SetMessage(LookupMessage(MSI_PLEASE_BE_PATIENT), 17, 1);
     g_windowMgr.modalResponse = ID_CANCEL;
     g_session.ClearStoreSearchResults();
-    sameMap = 0;
+    this->sameMapMove = 0;
   } else {
     this->ReloadScene();
     this->InitializeState();
     this->FadeOutMode(0);
-    sameMap = 1;
+    this->sameMapMove = 1;
   }
-  this->sameMapMove = sameMap;
 
   for (std::vector<ActiveSkillEffect>::iterator it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end(); ++it) {
     if (it->id == EFST_RG_CCONFINE_M || it->id == EFST_RG_CCONFINE_S || it->id == EFST_HIDING) {
