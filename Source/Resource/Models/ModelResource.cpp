@@ -1600,12 +1600,10 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
       input.Read(buffer.data(), size);
       ModelFaceHeader record;
       std::memcpy(&record, buffer.data(), sizeof(record));
+      std::memcpy(target.vertices, record.vertices, sizeof(target.vertices));
+      std::memcpy(target.textureVertices, record.textureVertices, sizeof(target.textureVertices));
       target.texture = record.texture;
       target.twoSided = record.twoSided;
-      for (int corner = 0; corner < 3; ++corner) {
-        target.vertices[corner] = record.vertices[corner];
-      }
-      std::memcpy(target.textureVertices, record.textureVertices, sizeof(target.textureVertices));
       const unsigned groups = (buffer.size() - sizeof(record)) / sizeof(std::uint32_t);
       target.smoothing.resize(groups);
       std::memcpy(target.smoothing.data(), buffer.data() + sizeof(record), groups * sizeof(std::uint32_t));
