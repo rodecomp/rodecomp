@@ -38,17 +38,6 @@ namespace {
     }
     return text;
   }
-
-  // INLINED
-  __forceinline void NormalizeResourceName(char (&normalized)[260], const char* name) {
-    StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
-    char* current = normalized;
-    int character = *current++;
-    while (character) {
-      current[-1] = g_lowercaseTable[static_cast<unsigned char>(character)];
-      character = *current++;
-    }
-  }
 }
 
 // OFFSET: 0x00AEDA40
@@ -134,7 +123,7 @@ bool ResourceMgr::Exists(const char* name) {
     return false;
   }
 
-  char normalized[260] = {};
+  char normalized[260] = "";
   strncpy_s(normalized, sizeof(normalized), name, _TRUNCATE);
   ToLower(normalized);
   const char* dot = ReverseFindChar(normalized, '.');
@@ -161,8 +150,9 @@ __forceinline CRes* ResourceMgr::LoadNamed(const char* name) {
   std::string resolved;
   {
     CSyncObject lock(&this->m_lock);
-    char normalized[260] = {};
-    NormalizeResourceName(normalized, name);
+    char normalized[260] = "";
+    StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
+    ToLower(normalized);
     const char* dot = ReverseFindChar(normalized, '.');
     const int type = this->FindType(dot ? dot + 1 : nullptr);
     if (type < 0) {
@@ -213,8 +203,9 @@ CRes* ResourceMgr::Load(const char* name) {
   std::string resolved;
   {
     CSyncObject lock(&this->m_lock);
-    char normalized[260] = {};
-    NormalizeResourceName(normalized, name);
+    char normalized[260] = "";
+    StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
+    ToLower(normalized);
     const char* dot = ReverseFindChar(normalized, '.');
     const int type = this->FindType(dot ? dot + 1 : nullptr);
     if (type < 0) {
