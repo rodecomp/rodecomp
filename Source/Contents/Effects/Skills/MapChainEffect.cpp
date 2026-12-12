@@ -216,17 +216,18 @@ void CMapChainEffect::OnProcess() {
       MapChainPoint points[4];
 
       const int tilt = particle->phaseParameter;
-      const float centerX = (g_sinTable[tilt] * particle->scale) * g_cosTable[index];
       const float centerZ = (particle->scale * g_cosTable[tilt]) * g_cosTable[index];
+      const float centerX = (g_sinTable[tilt] * particle->scale) * g_cosTable[index];
       const float centerY = particle->scale * g_sinTable[index];
       const float sideX = particle->speedParameter * g_cosTable[tilt];
       const float sideZ = -g_sinTable[tilt] * particle->speedParameter;
 
+      const float animation = particle->animationParameter;
       points[1].x = (centerX - sideX) + 0.0f;
-      points[1].y = (centerY - 0.0f) + particle->animationParameter;
+      points[1].y = (centerY - 0.0f) + animation;
       points[1].z = (centerZ - sideZ) + 0.0f;
       points[0].x = (sideX + centerX) + 0.0f;
-      points[0].y = (centerY + 0.0f) + particle->animationParameter;
+      points[0].y = (centerY + 0.0f) + animation;
       points[0].z = (sideZ + centerZ) + 0.0f;
 
       auto& vertices = particle->vertices;
