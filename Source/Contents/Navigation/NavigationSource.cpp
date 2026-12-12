@@ -888,12 +888,13 @@ int CNavigationManager::RouteFromPlayer() {
       this->drawRoute = true;
       this->routeFlag = true;
       this->drawDestination = true;
-      if (targetType == NAVIGATION_TARGET_CELL) {
+      if (targetType != NAVIGATION_TARGET_CELL) {
+        if (targetType == NAVIGATION_TARGET_NPC) {
+          this->viewMode = NAVIGATION_VIEW_ROUTE;
+          return result;
+        }
+      } else {
         result = NAVIGATION_RESULT_SAME_TARGET;
-        this->viewMode = NAVIGATION_VIEW_ROUTE;
-        return result;
-      }
-      if (targetType == NAVIGATION_TARGET_NPC) {
         this->viewMode = NAVIGATION_VIEW_ROUTE;
         return result;
       }
