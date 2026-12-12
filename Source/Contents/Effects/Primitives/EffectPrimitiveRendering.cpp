@@ -5837,19 +5837,19 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
       vec4.y -= this->state.slots[ec].height[2];
 
       this->RenderTeiRect(
-        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec2, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
+        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
         1.0f, 0
       );
       this->RenderTeiRect(
-        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, vec4, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
+        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec2), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
         1.0f, 0
       );
       this->RenderTeiRect(
-        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, vec3, vec4, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
+        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
         1.0f, 0
       );
       this->RenderTeiRect(
-        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTPre, this->state.slots[ec].vecBPre, vec1, vec3, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
+        &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTPre, this->state.slots[ec].vecBPre, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec3), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f,
         1.0f, 0
       );
     }
@@ -5859,14 +5859,14 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
     float left;
     left = 0;
     if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0) {
-      if (10.0f <= this->state.slots[ec].height[4]) {
-        r = 50;
-        g = 50;
-        b = 250;
-      } else {
+      if (this->state.slots[ec].height[4] < 10.0f) {
         r = 150;
         g = 250;
         b = 150;
+      } else {
+        r = 50;
+        g = 50;
+        b = 250;
       }
 
       this->state.slots[ec].vecBPre.x = this->state.slots[ec].height[0];
@@ -5937,42 +5937,42 @@ void CEffectPrim::RenderRectUp2(matrix& wtm) {
 
       if (this->state.slots[ec].distance < (this->state.slots[ec].height[0] * 2)) {
         this->RenderTeiRect(
-          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec2, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
           0.0f, 1.0f, 0
         );
         if (left > 0)
           this->RenderTeiRect(
-            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, vec4, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec2), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
             0.0f, 1.0f, 0
           );
       } else if (this->state.slots[ec].distance < (this->state.slots[ec].height[0] * 4)) {
         this->RenderTeiRect(
-          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, vec4, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBNow, this->state.slots[ec].vecTNow, static_cast<vector3d&>(vec4), static_cast<vector3d&>(vec2), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
           0.0f, 1.0f, 0
         );
         if (left > 0)
           this->RenderTeiRect(
-            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, vec3, vec4, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
             0.0f, 1.0f, 0
           );
       } else if (this->state.slots[ec].distance < (this->state.slots[ec].height[0] * 6)) {
         this->RenderTeiRect(
-          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, vec3, vec4, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTNow, this->state.slots[ec].vecTPre, static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
           0.0f, 1.0f, 0
         );
         if (left > 0)
           this->RenderTeiRect(
-            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTPre, this->state.slots[ec].vecBPre, vec1, vec3, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTPre, this->state.slots[ec].vecBPre, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec3), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
             0.0f, 1.0f, 0
           );
       } else {
         this->RenderTeiRect(
-          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTPre, this->state.slots[ec].vecBPre, vec1, vec3, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+          &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecTPre, this->state.slots[ec].vecBPre, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec3), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
           0.0f, 1.0f, 0
         );
         if (left > 0)
           this->RenderTeiRect(
-            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec2, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
+            &rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec1), wtm, p, 0, 0, r, g, b, 0.0f, 1.0f,
             0.0f, 1.0f, 0
           );
       }
