@@ -9,8 +9,8 @@
 #include <windows.h>
 
 enum GifExtensionLabel : std::uint8_t {
-  GIF_EXTENSION_GRAPHIC_CONTROL = 0xF9,
-  GIF_EXTENSION_APPLICATION = 0xFF,
+  GIF_EXTENSION_GRAPHIC_CONTROL = 249,
+  GIF_EXTENSION_APPLICATION = 255,
 };
 
 enum GifPackedFieldFlags : std::uint8_t {

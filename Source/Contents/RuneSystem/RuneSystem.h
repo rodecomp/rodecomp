@@ -18,7 +18,7 @@ enum RuneGradeUpdateResult : int {
 };
 
 enum RuneRewardEffectCommand : int {
-  RUNE_REWARD_EFFECT_PLAY = 0xE0,
+  RUNE_REWARD_EFFECT_PLAY = 224,
 };
 
 // VTABLE: vt_00501
