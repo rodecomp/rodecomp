@@ -58,7 +58,8 @@ bool CActRes::Load(const char* name) {
   RECT range2;
 
   if (!file.Open(name, 0, true, false)) {
-    ShowErrorDialog((std::string("Cannot find File : ") + std::string(name)).c_str(), 0);
+    const char* message = "Cannot find File : ";
+    ShowErrorDialog((std::string(message) + std::string(name)).c_str(), 0);
     return false;
   }
 
