@@ -1482,10 +1482,10 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
       std::fwrite(&position, 1, 1, file);
       std::fclose(file);
       g_windowMgr.CloseWindow(WID_NOTICEWND);
-      return 0;
+      break;
     }
     }
-    break;
+    return 0;
   case UM_SCROLLVERT:
   case UM_SCROLLVERTPAGEUP:
   case UM_SCROLLVERTPAGEDOWN: {
@@ -1513,8 +1513,6 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   default:
     return UIFrameWnd::SendMsg(sender, message, a, b, c, d);
   }
-
-  return 0;
 }
 
 // OFFSET: 0x008BB070
