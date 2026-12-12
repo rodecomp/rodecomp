@@ -2037,7 +2037,8 @@ void CLoginMode::ShowLoginError(int code, int argument) {
     if (g_launchPassCommandLine) {
       std::string url;
       if (g_stoveMgr->m_environment == 1) {
-        url = "https://member.gate8.com/auth/login/by_game?redirect_url=https%3A%2F%2Fro.game.gate8.com%2Faccount%2Fingamepopup&access_token=";
+        const char* loginUrl = "https://member.gate8.com/auth/login/by_game?redirect_url=https%3A%2F%2Fro.game.gate8.com%2Faccount%2Fingamepopup&access_token=";
+        url = loginUrl;
       } else {
         url.assign("https://member.onstove.com/auth/login/by_game?redirect_url=https://ro.game.onstove.com/account/ingamepopup/&access_token=", 121);
       }
