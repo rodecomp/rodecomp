@@ -94,54 +94,55 @@ void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, fl
         quad.bottomRhw += bottomDepth;
         quad.topRhw = 0.00015f + topDepth;
       }
-    } else {
-      switch (this->middleHeadgear) {
-      case ACCESSORY_LOVE_CHEEK:
-        if (g_cameraDistance < robeTopLayerThreshold) {
-          quad.bottomRhw = 0.00025f + bottomDepth;
-          quad.topRhw = 0.0001f + topDepth;
-        } else {
-          quad.bottomRhw = 0.00005f + bottomDepth;
-          quad.topRhw = 0.00005f + topDepth;
-        }
-        break;
-      case ACCESSORY_CHARLESTON_ANTENNA:
-        if (g_cameraDistance < robeTopLayerThreshold) {
-          quad.bottomRhw = bottomDepth + 0.00009f;
-          quad.topRhw = topDepth - 0.00005f;
-        } else {
-          quad.bottomRhw = bottomDepth;
-          quad.topRhw = topDepth;
-        }
-        break;
-      case ACCESSORY_LITTLE_AQUARIUM:
-        if (g_cameraDistance < robeTopLayerThreshold) {
-          quad.bottomRhw = bottomDepth + 0.000027f + 0.0004f;
-          quad.topRhw = topDepth + 0.000027f + 0.0007f;
-        } else {
-          quad.bottomRhw = bottomDepth + 0.00007f;
-          quad.topRhw = topDepth + 0.00017f;
-        }
-        break;
-      case ACCESSORY_C_BLACK_CAT:
-        if (g_cameraDistance < robeTopLayerThreshold) {
-          quad.bottomRhw = bottomDepth + 0.0002f;
-          quad.topRhw = topDepth + 0.0002f;
-        } else {
-          quad.bottomRhw = bottomDepth + 0.00004f;
-          quad.topRhw = topDepth + 0.00006f;
-        }
-        break;
-      default:
-        if (g_cameraDistance < robeTopLayerThreshold) {
-          quad.bottomRhw = bottomDepth + 0.00003f;
-          quad.topRhw = topDepth + 0.00003f;
-        } else {
-          quad.bottomRhw = bottomDepth;
-          quad.topRhw = topDepth;
-        }
-        break;
+      break;
+    }
+
+    switch (this->middleHeadgear) {
+    case ACCESSORY_LOVE_CHEEK:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.00025f + bottomDepth;
+        quad.topRhw = 0.0001f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00005f + bottomDepth;
+        quad.topRhw = 0.00005f + topDepth;
       }
+      break;
+    case ACCESSORY_CHARLESTON_ANTENNA:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.00009f;
+        quad.topRhw = topDepth - 0.00005f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    case ACCESSORY_LITTLE_AQUARIUM:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.000027f + 0.0004f;
+        quad.topRhw = topDepth + 0.000027f + 0.0007f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00007f;
+        quad.topRhw = topDepth + 0.00017f;
+      }
+      break;
+    case ACCESSORY_C_BLACK_CAT:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.0002f;
+        quad.topRhw = topDepth + 0.0002f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00004f;
+        quad.topRhw = topDepth + 0.00006f;
+      }
+      break;
+    default:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.00003f;
+        quad.topRhw = topDepth + 0.00003f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
     }
     break;
   case SPRITE_LAYER_HEAD_LOW:
