@@ -2,15 +2,113 @@
 #include "UI/GameSettings/TalkType.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
+#include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Messenger/MessengerMember.h"
+#include "Contents/Messenger/MessengerWindows.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/WindowManagerWindows.h"
 #include "UI/Clan/UIClanWnd.h"
+#include "UI/Dialogs/UIMenuWnd.h"
 #include "UI/Guild/UIGuildWnd.h"
+#include "UI/Login/UIChangeNameWnd.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "UI/Login/UISelCharForUServerWnd.h"
+#include "UI/Login/UIWaitDBSaveWnd.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
+#include "UI/Party/UIMiniPartyWnd.h"
 
 #include <algorithm>
+
+// OFFSET: 0x00A96090
+// FUNCTION: fn_17183
+void UIWindowMgr::RebuildMiniPartyWindows() {
+  auto entry = this->snapExcluded.begin();
+  while (entry != this->snapExcluded.end()) {
+    UIWindow* window = *entry;
+    if (window == this->newSelectCharWnd) {
+      this->newSelectCharWnd = nullptr;
+    }
+
+    if (window == this->selCharForUServerWnd) {
+      this->selCharForUServerWnd = nullptr;
+    }
+
+    if (window == this->changeNameWnd) {
+      this->changeNameWnd = nullptr;
+    }
+
+    if (window == this->previousMouseWnd) {
+      this->previousMouseWnd = nullptr;
+    }
+
+    if (window == this->waitDBSaveWnd) {
+      this->waitDBSaveWnd = nullptr;
+    }
+
+    this->retired.push_back(window);
+    entry = this->snapExcluded.erase(entry);
+  }
+  this->snapExcluded.clear();
+
+  const int count = g_session.PartyCount();
+  std::list<SessionRecord0734> records;
+  for (int index = 0; index < count; ++index) {
+    MessengerMember member = g_session.PartyAt(index);
+    if (member.valid == 0) {
+      continue;
+    }
+
+    const SessionRecord0734 record = g_session.FindMiniPartyRecord(member.accountId);
+    if (record.active == 0) {
+      continue;
+    }
+
+    records.push_back(record);
+  }
+
+  g_session.ClearMiniPartyRecords();
+
+  for (auto recordIt = records.begin(); recordIt != records.end(); ++recordIt) {
+    const SessionRecord0734& record = *recordIt;
+    MessengerMember member = g_session.PartyByAccount(record.id);
+    if (member.valid == 0) {
+      continue;
+    }
+
+    UIMiniPartyWnd* window = new UIMiniPartyWnd();
+    window->SetSize(174, 52);
+    window->m_cell = record.cell;
+    this->AddMiniPartyWindow(window);
+    window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&member), 0, 0, 0);
+    g_session.AddMiniPartyRecord(record.id, record.cell);
+
+    UIMenuWnd* drag = this->menuWnd;
+    if (drag != nullptr) {
+      if (drag->m_menuId != WID_MINIPARTYWND) {
+        continue;
+      }
+      if (drag->m_targetWindowId == record.cell) {
+        const int x = drag->geometry.x;
+        const int y = drag->geometry.y;
+        window->SendMsg(nullptr, UM_MAKEMENU, 0, 0, 0, 0);
+        this->menuWnd->Move(x, y);
+      }
+    }
+  }
+
+  if (this->transientWnd != nullptr) {
+    UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
+    if (transient != nullptr && transient->member.valid != 0 && transient->geometry.state == 0) {
+      this->Promote(transient);
+    }
+  }
+
+  if (this->menuWnd != nullptr) {
+    this->Promote(this->menuWnd);
+  }
+}
 
 // OFFSET: 0x00A966E0
 // FUNCTION: fn_17184
@@ -96,7 +194,7 @@ void UIWindowMgr::UpdateSnapRectangles() {
 }
 
 // INLINED
-static void RaiseEntry(UIWindowMgr* mgr, std::list<UIWindow*>::iterator entry) {
+static __forceinline void RaiseEntry(UIWindowMgr* mgr, std::list<UIWindow*>::iterator entry) {
   UIWindow* window = *entry;
   mgr->rendered.erase(entry);
   mgr->rendered.push_back(window);
@@ -104,7 +202,7 @@ static void RaiseEntry(UIWindowMgr* mgr, std::list<UIWindow*>::iterator entry) {
 
 // OFFSET: 0x00A976C0
 // FUNCTION: fn_17206
-void UIWindowMgr::Promote(UIWindow* window) {
+__forceinline void UIWindowMgr::Promote(UIWindow* window) {
   if (!window || (this->modal != nullptr && this->navigationWnd != window)) {
     return;
   }
@@ -113,12 +211,13 @@ void UIWindowMgr::Promote(UIWindow* window) {
     return;
   }
 
+  const int id = window->geometry.id;
   int companion = -1;
 
-  if (window->geometry.id == WID_ITEMCOLLECTIONWND) {
+  if (id == WID_ITEMCOLLECTIONWND) {
     companion = 234;
   }
-  if (window->geometry.id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+  if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
     companion = 250;
   }
 
