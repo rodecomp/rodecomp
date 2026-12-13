@@ -129,8 +129,9 @@ void UIRPData::DrawNamed(int x, int y, std::string name, std::uint32_t color, in
     width = texture->Width();
   }
 
-  if (!height) {
-    height = texture->Height();
+  int drawHeight = height;
+  if (!drawHeight) {
+    drawHeight = texture->Height();
   }
 
   const int textureWidth = static_cast<int>(texture->TextureWidth());
@@ -145,16 +146,16 @@ void UIRPData::DrawNamed(int x, int y, std::string name, std::uint32_t color, in
     (width > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(width) + g_textureOffsetX) / textureWidth;
   primitive->quad[1].v = g_textureOffsetY / textureHeight;
   primitive->quad[2].x = static_cast<float>(x);
-  primitive->quad[2].y = static_cast<float>(height + y);
+  primitive->quad[2].y = static_cast<float>(drawHeight + y);
   primitive->quad[2].u = g_textureOffsetX / textureWidth;
   primitive->quad[2].v =
-    (height > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(height) + g_textureOffsetX) / textureHeight;
+    (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
   primitive->quad[3].x = static_cast<float>(width + x);
-  primitive->quad[3].y = static_cast<float>(height + y);
+  primitive->quad[3].y = static_cast<float>(drawHeight + y);
   primitive->quad[3].u =
     (width > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(width) + g_textureOffsetX) / textureWidth;
   primitive->quad[3].v =
-    (height > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(height) + g_textureOffsetX) / textureHeight;
+    (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
 
   for (int i = 0; i < 4; ++i) {
     primitive->quad[i].diffuse = color;
