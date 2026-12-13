@@ -154,11 +154,12 @@ bool CGameMode::AppendGuildEmblem(std::vector<char>& output, std::vector<std::st
     return false;
   }
 
-  output.resize(file.GetSize() + 4 + name.size(), 0);
+  std::vector<char>& emblem = output;
+  emblem.resize(file.GetSize() + 4 + name.size(), 0);
   const std::uint32_t length = name.size();
-  std::memcpy(output.data(), &length, 4);
-  std::memcpy(output.data() + 4, name.c_str(), length);
-  file.Read(output.data() + name.size() + 4, file.GetSize());
+  std::memcpy(emblem.data(), &length, 4);
+  std::memcpy(emblem.data() + 4, name.c_str(), length);
+  file.Read(emblem.data() + name.size() + 4, file.GetSize());
   file.Close();
   names.push_back(name);
   return true;
