@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_FUUMASHOUAKUEFFECT_H
 
 #include "Contents/Effects/Core/Effect.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <cstddef>
 
@@ -20,9 +21,7 @@ public:
 
   /* 00CC */ CEZ2STRParticle* first;
   /* 00D0 */ CEZ2STRParticle* second;
-  /* 00D4 */ float velocityX;
-  /* 00D8 */ float velocityY;
-  /* 00DC */ float velocityZ;
+  /* 00D4 */ vector3d velocity;
   /* 00E0 */ int travelFrames;
 };
 

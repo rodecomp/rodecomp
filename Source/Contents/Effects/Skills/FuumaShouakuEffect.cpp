@@ -12,6 +12,11 @@
 
 #include <string>
 
+// INLINED
+static vector3d operator+(const vector3d& a, const vector3d& b) {
+  return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
+}
+
 // OFFSET: 0x00702960
 // FUNCTION: fn_46186
 __declspec(noinline) CFuumaShouakuEffect::~CFuumaShouakuEffect() {
@@ -20,7 +25,7 @@ __declspec(noinline) CFuumaShouakuEffect::~CFuumaShouakuEffect() {
 // OFFSET: 0x007028C0
 // FUNCTION: fn_07007
 CFuumaShouakuEffect::CFuumaShouakuEffect()
-    : CEffect(EF_SS_FUUMASHOUAKU), first(nullptr), second(nullptr), velocityX(0), velocityY(0), velocityZ(0), travelFrames(0) {
+    : CEffect(EF_SS_FUUMASHOUAKU), first(nullptr), second(nullptr), velocity{0, 0, 0}, travelFrames(0) {
 }
 
 // OFFSET: 0x00702A20
@@ -57,19 +62,19 @@ void CFuumaShouakuEffect::Open() {
   const float velocityX = target[0] - origin[0];
   const float velocityY = target[1] - origin[1];
   const float velocityZ = target[2] - origin[2];
-  this->velocityX = velocityX;
-  this->velocityY = velocityY;
-  this->velocityZ = velocityZ;
+  this->velocity.x = velocityX;
+  this->velocity.y = velocityY;
+  this->velocity.z = velocityZ;
   float lengthSquared = velocityX * velocityX;
   lengthSquared += velocityY * velocityY;
   lengthSquared += velocityZ * velocityZ;
   const float scale = 1.0f / SquareRoot(lengthSquared);
-  this->velocityX = scale * this->velocityX;
-  this->velocityY = scale * this->velocityY;
-  this->velocityZ = scale * this->velocityZ;
-  this->velocityY *= 2.0f;
-  this->velocityX *= 2.0f;
-  this->velocityZ *= 2.0f;
+  this->velocity.x = scale * this->velocity.x;
+  this->velocity.y = scale * this->velocity.y;
+  this->velocity.z = scale * this->velocity.z;
+  this->velocity.y *= 2.0f;
+  this->velocity.x *= 2.0f;
+  this->velocity.z *= 2.0f;
 
   this->first->m_angle = ScreenAngle(origin, target, g_modeMgr.GetGameMode()->camera->frame.view.values);
 }
@@ -100,13 +105,7 @@ void CFuumaShouakuEffect::OnProcess() {
       this->frame = this->travelFrames;
     }
   } else if (this->first) {
-    CEZ2STRParticle* particle = this->first;
-    const float x = particle->position.x + this->velocityX;
-    const float z = particle->position.z + this->velocityZ;
-    const float y = particle->position.y + this->velocityY;
-    particle->position.x = x;
-    particle->position.z = z;
-    particle->position.y = y;
+    this->first->position = this->first->position + this->velocity;
   }
 
   if (this->first) {
