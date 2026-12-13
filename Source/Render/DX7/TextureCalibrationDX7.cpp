@@ -117,18 +117,16 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         const DWORD green = this->UnpackGreen(sample);
         const DWORD blue = this->UnpackBlue(sample);
         const DWORD red = this->UnpackRed(sample);
-        const DWORD intensity = green + blue + red;
         if (pattern[k]) {
-          bright += intensity;
+          bright += green + blue + red;
         } else {
-          dark += intensity;
+          dark += green + blue + red;
         }
       }
 
       if (bright >= 0x1680 && dark <= 0x180) {
-        int difference = bright - dark;
-        if (difference > bestScore) {
-          bestScore = difference;
+        if (bright - dark > bestScore) {
+          bestScore = bright - dark;
           best = static_cast<int>(i + j);
         }
       }
