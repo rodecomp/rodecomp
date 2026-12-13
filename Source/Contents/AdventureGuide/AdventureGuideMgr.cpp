@@ -48,7 +48,7 @@ int InsertIntro(lua_State* state) {
   const char* title = lua_tostring(state, -2);
   const std::size_t titleLength = std::strlen(title);
   const std::string_view text = lua_tostring(state, -1);
-  g_adventureGuideMgr->SetIntroTitle({title, titleLength});
+  g_adventureGuideMgr->SetIntroTitle(std::string_view(title, titleLength));
   const AdventureGuideResult result = g_adventureGuideMgr->InsertGuideMenu(0, static_cast<int>(id), name, text);
 
   if (!result.ok) {
