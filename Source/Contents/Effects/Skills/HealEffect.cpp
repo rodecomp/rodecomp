@@ -570,8 +570,7 @@ static __forceinline void UpdateSparkParticle(CParticle* particle, const int& ef
       spark->SetTexture("effect\\pok1.tga");
     }
   }
-  alpha -= 3;
-  spark->alpha = alpha >= 0 ? alpha : 0;
+  spark->alpha = alpha < 3 ? 0 : alpha - 3;
 
   const vector3d offset = {spark->offsetX - 0.0f, spark->offsetY - spark->animationParameter, spark->offsetZ - 0.0f};
   spark->offset = offset;
