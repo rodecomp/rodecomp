@@ -2455,9 +2455,10 @@ void UIWindowMgr::DrawLoginOverlay() {
   char row = -2;
   for (int column = this->loginGridX; column < this->loginGridX + step * 2; column += step) {
     ++row;
-    int y = static_cast<int>(this->loginGridY + static_cast<float>(third) * 0.1f);
+    const short& gridY = this->loginGridY;
+    int y = static_cast<int>(gridY + static_cast<float>(third) * 0.1f);
     float top = static_cast<float>(y);
-    if (this->loginGridY + (static_cast<float>(third) + static_cast<float>(third)) > top) {
+    if (gridY + (static_cast<float>(third) + static_cast<float>(third)) > top) {
       const int left = static_cast<int>(static_cast<float>(step) * 0.05f + column);
       char index = row;
       do {
