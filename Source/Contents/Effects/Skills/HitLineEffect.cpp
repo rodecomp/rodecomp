@@ -209,9 +209,9 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
         }
       }
 
-      ++corner;
       this->previous[0] = edge[0];
       this->previous[1] = edge[1];
+      ++corner;
     }
   }
 }
