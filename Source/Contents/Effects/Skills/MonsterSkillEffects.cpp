@@ -5126,7 +5126,8 @@ void CHawkVumerangEffect::Open() {
   this->startTime = timeGetTime();
   this->targetPosition = this->positionVector;
   this->originPosition = this->sourcePositionVector;
-  this->orbitCenter = Add(this->originPosition, this->targetPosition) * 0.5f;
+  this->orbitCenter = Add(this->originPosition, this->targetPosition);
+  this->orbitCenter *= 0.5f;
 
   const vector3d delta = Subtract(this->originPosition, this->targetPosition);
   const float radius = SquareRoot(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 0.5f;
