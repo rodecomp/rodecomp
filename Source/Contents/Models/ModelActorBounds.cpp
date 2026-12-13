@@ -44,10 +44,6 @@ namespace {
     direction.z = inverse * direction.z;
   }
 
-  // INLINED
-  float Coordinate(const float* point, const float* matrix, unsigned axis) {
-    return ((point[0] * matrix[axis] + point[1] * matrix[axis + 3]) + point[2] * matrix[axis + 6]) + matrix[axis + 9];
-  }
 }
 
 // INLINED
@@ -73,9 +69,9 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
   const BoundsCorner* point = points;
   for (unsigned corner = 0; corner < 8; ++corner) {
     float* stored = output->values;
-    stored[0] = Coordinate(point->values, this->transform.values, 0);
-    stored[1] = Coordinate(point->values, this->transform.values, 1);
-    stored[2] = Coordinate(point->values, this->transform.values, 2);
+    stored[0] = ((point->values[0] * this->transform.values[0] + point->values[1] * this->transform.values[3]) + point->values[2] * this->transform.values[6]) + this->transform.values[9];
+    stored[1] = ((point->values[0] * this->transform.values[1] + point->values[1] * this->transform.values[4]) + point->values[2] * this->transform.values[7]) + this->transform.values[10];
+    stored[2] = ((point->values[0] * this->transform.values[2] + point->values[1] * this->transform.values[5]) + point->values[2] * this->transform.values[8]) + this->transform.values[11];
 
     for (unsigned axis = 0; axis < 3; ++axis) {
       if (this->minimum[axis] > stored[axis]) {
