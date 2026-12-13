@@ -951,7 +951,8 @@ void UIWindowMgr::Shutdown() {
       continue;
     }
     if (this->HasModalWindow()) {
-      if (std::find(this->modalWindows.begin(), this->modalWindows.end(), *it) != this->modalWindows.end()) {
+      auto found = std::find(this->modalWindows.begin(), this->modalWindows.end(), *it);
+      if (this->modalWindows.end() != found) {
         continue;
       }
     }
@@ -2489,7 +2490,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
     if (this->modifierKey == 0) {
       if (UIWindow* window = this->LookupWindow(WID_ROMAPWND)) {
         window->SendMsg(nullptr, UM_COMMAND, ID_MAP, 0, 0, 0);
-        return false;
+        break;
       }
     }
     break;
@@ -2512,12 +2513,12 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       UINewChatWnd* suggestions = this->chatWnd;
       if (suggestions && suggestions->SuggestionsVisible()) {
         suggestions->ShowSuggestions(0);
-        return false;
+        break;
       }
 
       this->inputSuggestionsEnabled = 0;
       this->chatWnd->ApplyInputLayout();
-      return false;
+      break;
     }
 
     if (this->chatWnd && this->hoverWindow) {
@@ -2533,23 +2534,24 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
         };
         if (parent == this->chatWnd->m_tabControl || isRetained(parent)) {
           parent->SendMsg(this->hoverWindow, UM_DEFPUSH, 1, 0, 0, 0);
-          return false;
+          break;
         }
       }
     }
 
     if (this->HasModalWindow()) {
       this->modalResponse = ID_NO;
-      return false;
+      break;
     }
 
     const auto historyIt = this->windowHistory.begin();
     const int id = historyIt != this->windowHistory.end() ? *historyIt : -1;
     const int replaying = g_replayAnimationScaling;
     if (replaying != 0 && (static_cast<unsigned int>(id) > 10040 || this->policy[id].actions[3] == 0)) {
-      return false;
+      break;
     }
 
+    bool handled = false;
     if (UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(id))) {
       switch (id) {
       case WID_BATTLEMSGOPTIONWND:
@@ -2557,7 +2559,8 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       case WID_NCASHWND:
       case WID_NAVIGATIONV4WND:
         window->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
-        return false;
+        handled = true;
+        break;
       case WID_ITEMSHOPWND:
       case WID_ITEMPURCHASEWND:
       case WID_ITEMSELLWND:
@@ -2567,19 +2570,24 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       case WID_ITEMSELLWND2:
       case WID_MERCHANTSHOPMAKEWND_MODE_1:
       case WID_MERCHANTITEMPURCHASEWND_MODE_1:
-        if (replaying != 0) {
-          return false;
+        if (replaying == 0) {
+          window->SendMsg(nullptr, UM_COMMAND, ID_CANCEL, replaying, replaying, replaying);
         }
-        window->SendMsg(nullptr, UM_COMMAND, ID_CANCEL, replaying, replaying, replaying);
-        return false;
+        handled = true;
+        break;
       case WID_STYLINGSHOPWND:
       case WID_REQUESTJOINPARTYWND:
         window->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
-        return false;
+        handled = true;
+        break;
       case WID_BALLOONOPENBTN:
       case WID_WAITDBSAVEWND:
-        return false;
+        handled = true;
+        break;
       }
+    }
+    if (handled) {
+      break;
     }
 
     if (id == -1) {
@@ -2593,46 +2601,46 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
           g_worldViewMgr.ResetSelection();
           g_windowMgr.CloseWindow(WID_NAVIGATIONRUIDEWND);
         }
-        return false;
+        break;
       }
     } else if (this->CloseWindow(id) == true) {
-      return false;
+      break;
     }
 
     if (g_modalImmediate != 0 || g_modeMgr.running == 0) {
-      return false;
+      break;
     }
 
     if (this->LookupWindow(WID_SAYDIALOGWND) || this->LookupWindow(WID_SAYDIALOGWND_OVERLAY)) {
-      return false;
+      break;
     }
 
     if (g_modeMgr.GetGameMode()) {
       if (g_replayAnimationScaling != 0) {
-        return false;
+        break;
       }
 
       UIWindow* window = this->LookupWindow(WID_WAITDBSAVEWND);
       if (this->CloseWindow(WID_ESCOPTIONWND) || window) {
-        return false;
+        break;
       }
 
       this->EnsureWindow(WID_ESCOPTIONWND);
-      return false;
+      break;
     }
 
     if (this->LookupWindow(WID_NEWSELECTCHARWND) && g_session.m_loginModeFlag == 1) {
       if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_WANT_TO_BACK_LOGINWND), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(LMM_GOTO_LOGIN, 0, 0, 0, 0);
       }
-      return false;
+      break;
     }
 
     if (this->Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
       GetRagConnection().Close();
       g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
     }
-    return false;
+    break;
   }
 
   case VK_TAB:
@@ -2643,12 +2651,12 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
     if (this->modifierKey == 0) {
       if (UIWindow* window = this->LookupWindow(WID_ROMAPWND)) {
         window->SendMsg(nullptr, UM_COMMAND, ID_STATUS, 0, 0, 0);
-        return false;
+        break;
       }
 
       if (UIWindow* window = this->LookupWindow(WID_SKILLLISTWND)) {
         window->SendMsg(nullptr, UM_COMMAND, ID_PLUS, 0, 0, 0);
-        return false;
+        break;
       }
     }
 
@@ -2664,11 +2672,11 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       } else {
         this->FocusNext();
       }
-      return false;
+      break;
     }
 
     this->RestoreInput();
-    return false;
+    break;
 
   case VK_RETURN:
     if (pressed) {
@@ -2679,52 +2687,52 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
   case VK_PRIOR:
     if (this->keyboardCommandRootWnd) {
       this->keyboardCommandRootWnd->BroadcastMsg3();
-      return false;
+      break;
     }
     break;
 
   case VK_NEXT:
     if (this->keyboardCommandRootWnd) {
       this->keyboardCommandRootWnd->BroadcastMsg4();
-      return false;
+      break;
     }
     break;
 
   case VK_UP:
     this->ConfirmActiveDialog();
-    return false;
+    break;
 
   case VK_DOWN:
     this->SubmitActiveDialog();
-    return false;
+    break;
 
   case VK_LEFT:
     this->CancelActiveDialog();
-    return false;
+    break;
 
   case VK_RIGHT:
     this->BroadcastMessage21();
-    return false;
+    break;
 
   case VK_SNAPSHOT:
   case VK_SCROLL:
     if (pressed) {
       g_modeMgr.currentMode->SendMsg(MM_SCREENSHOT, 0, 0, 0, 0);
-      return false;
+      break;
     }
     break;
 
   case 'F':
     if (HIBYTE(GetAsyncKeyState(VK_CONTROL)) && this->keyboardCommandRootWnd) {
       this->keyboardCommandRootWnd->SendMsg(nullptr, UM_FINDPUSH, 0, 0, 0, 0);
-      return false;
+      break;
     }
     break;
 
   case VK_HOME:
     if (this->keyboardCommandRootWnd) {
       this->keyboardCommandRootWnd->SendMsg(nullptr, UM_HOMEPUSH, 0, 0, 0, 0);
-      return false;
+      break;
     }
     break;
 
