@@ -1253,8 +1253,12 @@ void UINewSkillListWnd::UpdateScrollBar() {
   if (maxScroll < 0) {
     maxScroll = 0;
   }
-  this->m_scrollable = maxScroll != 0;
   if (maxScroll != 0) {
+    this->m_scrollable = 1;
+  } else {
+    this->m_scrollable = 0;
+  }
+  if (this->m_scrollable) {
     this->m_scrollBar->SetRange(maxScroll, visibleRows, total);
     if (this->m_firstRow < 0) {
       this->m_firstRow = 0;
