@@ -144,6 +144,9 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       g_session.AssignShortcut(1, 0, 0, value.slot, static_cast<int>(bank));
       Refresh(window);
     }
+
+    g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+    return;
   } else if (value.source != DRAG_ITEM_STORAGE && value.source != DRAG_ITEM_MERCHANT_INVENTORY) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(value.id);
     if (item.itemIndex <= 0 || item.identified == 0) {
