@@ -8168,14 +8168,6 @@ void CRagEffect::FrostSplash(int, int) {
     this->scene.lastPrim->state.slots[index].fullDisplayAngle = static_cast<std::int16_t>(static_cast<int>(this->state.param[1]));
     this->scene.lastPrim->state.slots[index].fullDisplayAngle %= 360;
     const std::int16_t angle = this->scene.lastPrim->state.slots[index].fullDisplayAngle;
-    const auto rotate = [angle](vector3d& point) {
-      const float cosine = g_cosTable[angle];
-      const float sine = g_sinTable[angle];
-      const float z = point.z;
-      const float x = point.x;
-      point.x = cosine * x - sine * z;
-      point.z = sine * x + cosine * z;
-    };
 
     if (this->state.param[0] < 10.0f) {
       this->state.param[0] = 10.0f;
@@ -8206,7 +8198,14 @@ void CRagEffect::FrostSplash(int, int) {
     this->scene.lastPrim->state.slots[index].vecBPre.x = scale * this->scene.lastPrim->state.slots[index].vecBPre.x;
     this->scene.lastPrim->state.slots[index].vecBPre.z = scale * this->scene.lastPrim->state.slots[index].vecBPre.z;
     this->scene.lastPrim->state.slots[index].vecBPre.y = scale * this->scene.lastPrim->state.slots[index].vecBPre.y;
-    rotate(this->scene.lastPrim->state.slots[index].vecBPre);
+    {
+      const float z = this->scene.lastPrim->state.slots[index].vecBPre.z;
+      const float x = this->scene.lastPrim->state.slots[index].vecBPre.x;
+      const float cosValue = g_cosTable[angle];
+      const float sinValue = g_sinTable[angle];
+      this->scene.lastPrim->state.slots[index].vecBPre.x = cosValue * x - sinValue * z;
+      this->scene.lastPrim->state.slots[index].vecBPre.z = sinValue * x + cosValue * z;
+    }
 
     this->scene.lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(45) - 22);
     this->scene.lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(30));
@@ -8218,7 +8217,14 @@ void CRagEffect::FrostSplash(int, int) {
     this->scene.lastPrim->state.slots[index].vecBNow.x = scale * this->scene.lastPrim->state.slots[index].vecBNow.x;
     this->scene.lastPrim->state.slots[index].vecBNow.z = scale * this->scene.lastPrim->state.slots[index].vecBNow.z;
     this->scene.lastPrim->state.slots[index].vecBNow.y = scale * this->scene.lastPrim->state.slots[index].vecBNow.y;
-    rotate(this->scene.lastPrim->state.slots[index].vecBNow);
+    {
+      const float z = this->scene.lastPrim->state.slots[index].vecBNow.z;
+      const float x = this->scene.lastPrim->state.slots[index].vecBNow.x;
+      const float cosValue = g_cosTable[angle];
+      const float sinValue = g_sinTable[angle];
+      this->scene.lastPrim->state.slots[index].vecBNow.x = cosValue * x - sinValue * z;
+      this->scene.lastPrim->state.slots[index].vecBNow.z = sinValue * x + cosValue * z;
+    }
 
     this->scene.lastPrim->state.slots[index].vecTPre.x = static_cast<float>(ClampedRandom(45) - 22);
     this->scene.lastPrim->state.slots[index].vecTPre.y = static_cast<float>(ClampedRandom(30));
@@ -8235,8 +8241,8 @@ void CRagEffect::FrostSplash(int, int) {
       const float sinValue = g_sinTable[angle];
       const float z = this->scene.lastPrim->state.slots[index].vecTPre.z;
       const float x = this->scene.lastPrim->state.slots[index].vecTPre.x;
-      this->scene.lastPrim->state.slots[index].vecTPre.x = x * cosValue - z * sinValue;
-      this->scene.lastPrim->state.slots[index].vecTPre.z = x * sinValue + z * cosValue;
+      this->scene.lastPrim->state.slots[index].vecTPre.x = cosValue * x - sinValue * z;
+      this->scene.lastPrim->state.slots[index].vecTPre.z = sinValue * x + cosValue * z;
     }
 
     this->scene.lastPrim->state.slots[index].vecTNow.x = static_cast<float>(ClampedRandom(45) - 22);
@@ -8254,8 +8260,8 @@ void CRagEffect::FrostSplash(int, int) {
       const float sinValue = g_sinTable[angle];
       const float z = this->scene.lastPrim->state.slots[index].vecTNow.z;
       const float x = this->scene.lastPrim->state.slots[index].vecTNow.x;
-      this->scene.lastPrim->state.slots[index].vecTNow.x = x * cosValue - z * sinValue;
-      this->scene.lastPrim->state.slots[index].vecTNow.z = x * sinValue + z * cosValue;
+      this->scene.lastPrim->state.slots[index].vecTNow.x = cosValue * x - sinValue * z;
+      this->scene.lastPrim->state.slots[index].vecTNow.z = sinValue * x + cosValue * z;
     }
 
     this->scene.lastPrim->state.slots[index].flag1[0] = 2;
