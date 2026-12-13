@@ -6781,16 +6781,19 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL2)), 0xFF, 0, 0, 0);
           break;
         }
-        NCashBuyHeader header = {};
-        header.packetType = ID_CZ_SE_PC_BUY_CASHITEM_LIST;
-        header.points = std::atoi(this->m_pointEdit->Text());
-        char text[0x800];
-        if (header.points != 0) {
-          FormatMessageBuffer(text, LookupMessage(MSI_BUY_RECONFIRM2_2019), this->m_totalPrice - header.points, header.points);
+        union {
+          NCashBuyHeader header;
+          NCashBuyItem entry;
+        } packet = {};
+        packet.header.packetType = ID_CZ_SE_PC_BUY_CASHITEM_LIST;
+        packet.header.points = std::atoi(this->m_pointEdit->Text());
+        std::array<char, 0x800> text;
+        if (packet.header.points != 0) {
+          FormatMessageBuffer(text.data(), LookupMessage(MSI_BUY_RECONFIRM2_2019), this->m_totalPrice - packet.header.points, packet.header.points);
         } else {
-          FormatMessageBuffer(text, LookupMessage(MSI_BUY_RECONFIRM1_2019), this->m_totalPrice);
+          FormatMessageBuffer(text.data(), LookupMessage(MSI_BUY_RECONFIRM1_2019), this->m_totalPrice);
         }
-        if (g_windowMgr.Confirm(text, 2, true, true, 0, "메시지", 280, 120, 0) != ID_YES) {
+        if (g_windowMgr.Confirm(text.data(), 2, true, true, 0, "메시지", 280, 120, 0) != ID_YES) {
           break;
         }
 
@@ -6799,20 +6802,19 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         if (length > 2048) {
           break;
         }
-        header.packetLength = static_cast<std::uint16_t>(length);
-        header.count = static_cast<std::uint16_t>(count);
+        packet.header.packetLength = static_cast<std::uint16_t>(length);
+        packet.header.count = static_cast<std::uint16_t>(count);
         char buffer[0x800];
-        std::memcpy(buffer, &header, sizeof(header));
-        if (count == 0) {
-          break;
-        }
+        std::memcpy(buffer, &packet.header, sizeof(packet.header));
         for (int index = 0; index < count; ++index) {
           ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(index);
-          NCashBuyItem entry;
-          entry.itemId = std::atoi(item.itemId.c_str());
-          entry.quantity = item.quantity;
-          entry.tab = item.bindOnEquip;
-          std::memcpy(buffer + sizeof(header) + index * sizeof(entry), &entry, sizeof(entry));
+          packet.entry.quantity = item.quantity;
+          packet.entry.itemId = std::atoi(item.itemId.c_str());
+          packet.entry.tab = item.bindOnEquip;
+          std::memcpy(buffer + sizeof(packet.header) + index * sizeof(packet.entry), &packet.entry, sizeof(packet.entry));
+        }
+        if (count == 0) {
+          break;
         }
         GetRagConnection().Send(static_cast<short>(length), buffer);
         break;
