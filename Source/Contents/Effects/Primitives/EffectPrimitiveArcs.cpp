@@ -891,8 +891,8 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
     backLeft.x = backLeftX * rotCos;
     backLeft.y = backLeftX * rotSin + this->state.slots[ec].height[0];
 
-    const float dirCos = g_cosTable[angle];
     const float dirSin = g_sinTable[angle];
+    const float dirCos = g_cosTable[angle];
 
     for (short step = 0; step < 6; ++step) {
       const float dist = step * this->state.slots[ec].maxHeight + this->state.slots[ec].distance;
