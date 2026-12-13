@@ -2201,11 +2201,9 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     }
     link = link.substr(0, end + g_naviLinkTagEnd.size());
 
-    NavigationLinkParser* const parser = g_navigationLinkParser;
-    const std::string name = parser->FormatNavigationLink(link, false);
+    const std::string name = g_navigationLinkParser->FormatNavigationLink(link, false);
     std::string label(linkOpenTag);
-    const int width = this->geometry.width / 2;
-    label += this->FitTextToWidth(name, width);
+    label += this->FitTextToWidth(name, this->geometry.width / 2);
     label += linkCloseTag;
 
     std::string tail;
@@ -2240,7 +2238,7 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     remaining = source;
   }
 
-  if (buttons.size() != 0) {
+  if (!buttons.empty()) {
     this->naviLinks.push_back(buttons);
   }
   return result;
