@@ -7261,14 +7261,14 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
 
     this->state.triangles[rpCnt].vertices[2] = ProjectedVertex(wtm, this->placement.position + rotVec[static_cast<long long>(i)][2]);
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
-    uVal += 0.2f;
-    this->state.triangles[rpCnt].vertices[2].u = uVal;
+    this->state.triangles[rpCnt].vertices[2].u = uVal + 0.2f;
     this->state.triangles[rpCnt].vertices[2].v = 1.0f;
     this->state.triangles[rpCnt].texture = this->state.textures[0];
 
     if (this->state.triangles[rpCnt].Visible()) {
       g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 1);
     }
+    uVal += 0.2f;
   }
 }
 
