@@ -316,6 +316,26 @@ void UIWindow::RecordDrop(int x, int y, const ModeDragState& drag, int target) {
   Replay::Instance().Record(packet.bytes, &packet, 42, 0);
 }
 
+// OFFSET: 0x00A83180
+// FUNCTION: fn_17001
+int UIWindow::RecordData(std::uint16_t type, std::vector<unsigned char> data) {
+  if (Replay::Instance().state != REPLAY_STATE_RECORDING || data.empty()) {
+    return 0;
+  }
+
+  std::uint16_t header[6];
+  std::vector<unsigned char> record(data.size() + 6, 0);
+  std::memcpy(record.data() + 6, data.data(), data.size());
+  header[0] = ID_CC_REPLAYPACKET;
+  header[1] = type;
+  const std::size_t bytes = record.size();
+  unsigned char* buffer = record.data();
+  std::memcpy(buffer, header, 4);
+  *reinterpret_cast<std::uint16_t*>(buffer + 4) = static_cast<std::uint16_t>(bytes);
+  Replay::Instance().RecordPacket(record, 41, 0);
+  return static_cast<int>(record.size());
+}
+
 // OFFSET: 0x00A83300
 // FUNCTION: fn_17002
 void UIWindow::RecordValues(int value, int argument1, int argument2, int argument3, int argument4) {
