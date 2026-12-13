@@ -12451,9 +12451,10 @@ int UIChooseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
         const int previousWidth = this->m_list->geometry.width;
         if (previousWidth < this->m_list->contentWidth + 15) {
           this->m_list->Resize(this->m_list->contentWidth + 15, this->m_list->geometry.height);
-          this->Resize(this->geometry.width + this->m_list->geometry.width - previousWidth, this->geometry.height);
-          this->m_okButton->Move(this->geometry.width - 92, this->geometry.height - 24);
-          this->m_cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
+          const WindowGeometry& frame = this->geometry;
+          this->Resize(frame.width + this->m_list->geometry.width - previousWidth, frame.height);
+          this->m_okButton->Move(frame.width - 92, frame.height - 24);
+          this->m_cancelButton->Move(frame.width - 46, frame.height - 24);
         }
       }
     }
