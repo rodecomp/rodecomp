@@ -215,7 +215,8 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
     g_renderer->Project(meshVertices[index].data(), combined.values, projected[index]);
   }
 
-  RenderVertex* vertices = g_renderer->vertices.Acquire(static_cast<unsigned>(this->mesh->faceCount) * 3u);
+  const unsigned outputVertexCount = static_cast<unsigned>(this->mesh->faceCount) * 3u;
+  RenderVertex* vertices = g_renderer->vertices.Acquire(outputVertexCount);
   ModelFace* face = this->mesh->faces;
   ModelFace* const faceEnd = face + this->mesh->faceCount;
   ModelFaceState* state = this->faceState.empty() ? nullptr : &this->faceState[0];
@@ -256,9 +257,9 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<int>(color.red * ambient[0]);
-              color.green = static_cast<int>(color.green * ambient[1]);
-              color.blue = static_cast<int>(color.blue * ambient[2]);
+              color.red = static_cast<std::uint8_t>(color.red * ambient[0]);
+              color.green = static_cast<std::uint8_t>(color.green * ambient[1]);
+              color.blue = static_cast<std::uint8_t>(color.blue * ambient[2]);
               output[corner].diffuseChannels = color;
             }
           } else if (this->overrideColors) {
@@ -271,21 +272,20 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             const int faceIndex = static_cast<int>(state - (this->faceState.empty() ? nullptr : &this->faceState[0]));
 
             for (int corner = 0; corner < 3; ++corner) {
-              const int* values = &this->faceValues[faceIndex * 9 + corner * 3];
-              SpriteColor color;
+              SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<int>(values[0] * lightColor[0]);
-              color.green = static_cast<int>(values[1] * lightColor[1]);
-              color.blue = static_cast<int>(values[2] * lightColor[2]);
+              color.red = static_cast<int>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor[0]);
+              color.green = static_cast<int>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor[1]);
+              color.blue = static_cast<int>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor[2]);
               output[corner].diffuseChannels = color;
             }
           } else {
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<int>(color.red * lightColor[0]);
-              color.green = static_cast<int>(color.green * lightColor[1]);
-              color.blue = static_cast<int>(color.blue * lightColor[2]);
+              color.red = static_cast<std::uint8_t>(color.red * lightColor[0]);
+              color.green = static_cast<std::uint8_t>(color.green * lightColor[1]);
+              color.blue = static_cast<std::uint8_t>(color.blue * lightColor[2]);
               output[corner].diffuseChannels = color;
             }
           }
