@@ -4455,7 +4455,8 @@ void CPlayer::Initialize() {
 // OFFSET: 0x00DB4290
 // FUNCTION: fn_22651
 void CPc::SetState(int state, bool resetPosition) {
-  int current = this->render.state;
+  const auto& renderState = this->render.state;
+  int current = renderState;
   if (current == ST_DEAD || this->isTrickDead != 0) {
     return;
   }
