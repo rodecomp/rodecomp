@@ -858,8 +858,9 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
     const int leftAngle = side[0] < 0 ? side[0] + 360 : side[0];
 
     vector3d left;
-    const float leftX = size * g_cosTable[leftAngle];
+    left.x = size * g_cosTable[leftAngle];
     left.z = size * g_sinTable[leftAngle];
+    const float leftX = left.x;
     const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
     const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
     left.x = leftX * rotCos;
@@ -867,23 +868,26 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
 
     const int rightAngle = side[1] >= 360 ? side[1] - 360 : side[1];
     vector3d right;
-    const float rightX = size * g_cosTable[rightAngle];
+    right.x = size * g_cosTable[rightAngle];
     right.z = size * g_sinTable[rightAngle];
+    const float rightX = right.x;
     right.x = rightX * rotCos;
     right.y = rightX * rotSin + this->state.slots[ec].height[0];
 
     const int backRightAngle = side[1] - 180 < 0 ? side[1] - 180 + 360 : side[1] - 180;
     vector3d backRight;
-    const float backRightX = size * g_cosTable[backRightAngle];
+    backRight.x = size * g_cosTable[backRightAngle];
     backRight.z = size * g_sinTable[backRightAngle];
+    const float backRightX = backRight.x;
     backRight.x = backRightX * rotCos;
     backRight.y = backRightX * rotSin + this->state.slots[ec].height[0];
 
     const int backLeftRaw = side[0] + 180;
     const int backLeftAngle = backLeftRaw >= 360 ? backLeftRaw - 360 : backLeftRaw;
     vector3d backLeft;
-    const float backLeftX = size * g_cosTable[backLeftAngle];
+    backLeft.x = size * g_cosTable[backLeftAngle];
     backLeft.z = size * g_sinTable[backLeftAngle];
+    const float backLeftX = backLeft.x;
     backLeft.x = backLeftX * rotCos;
     backLeft.y = backLeftX * rotSin + this->state.slots[ec].height[0];
 
