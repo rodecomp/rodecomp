@@ -272,7 +272,8 @@ bool C3dModelResV1::Load(const char* name) {
     file.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
     node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
     for (int index = 0; index < vertexCount; ++index) {
-      vertices[index] = MatrixMult(vertices[index], transform);
+      ShadeVector& vertex = vertices[index];
+      vertex = MatrixMult(vertex, transform);
     }
 
     int textureVertexCount = 0;
