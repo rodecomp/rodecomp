@@ -2475,16 +2475,13 @@ void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
   matrix yaw;
   yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
 
-  const float offsetY = particle->offsetY;
-  const float offsetX = particle->offsetX;
-  const float offsetZ = particle->offsetZ;
   vector3d position;
-  position.x = yaw.values[0] * offsetX + yaw.values[3] * offsetY +
-               yaw.values[6] * offsetZ + yaw.values[9] + this->position[0];
-  position.y = yaw.values[1] * offsetX + yaw.values[4] * offsetY +
-               yaw.values[7] * offsetZ + yaw.values[10] + this->position[1];
-  position.z = yaw.values[2] * offsetX + yaw.values[5] * offsetY +
-               yaw.values[8] * offsetZ + yaw.values[11] + this->position[2];
+  position.x = particle->offsetX * yaw.values[0] + particle->offsetY * yaw.values[3] +
+               particle->offsetZ * yaw.values[6] + yaw.values[9] + this->position[0];
+  position.y = particle->offsetX * yaw.values[1] + particle->offsetY * yaw.values[4] +
+               particle->offsetZ * yaw.values[7] + yaw.values[10] + this->position[1];
+  position.z = particle->offsetX * yaw.values[2] + particle->offsetY * yaw.values[5] +
+               particle->offsetZ * yaw.values[8] + yaw.values[11] + this->position[2];
   particle->position = position;
 }
 
