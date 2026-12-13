@@ -20002,7 +20002,10 @@ bool CRagEffect::OnProcess3() {
       PlayEffectWaveAt(*this, "effect\\mon_맹룡과강.wav", 0.0f);
     }
     {
-      const int count = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? 6 : 20;
+      int count = 20;
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        count = 6;
+      }
       for (int index = 0; index < count; ++index) {
         this->TexturedScatter("effect\\alpha_center.tga", 2);
       }
@@ -20953,9 +20956,11 @@ bool CRagEffect::OnProcess3() {
     if (this->state.stateCnt == 5 || this->state.stateCnt == 20 || this->state.stateCnt == 35 || this->state.stateCnt == 50 || this->state.stateCnt == 65) {
       this->placement.position = this->state.parent->placement.position;
       g_modeMgr.GetGameMode();
-      g_soundMgr->PlayWave(
-        "effect\\T_날라차기.wav", 0.0f, this->state.stateCnt <= 50 ? static_cast<float>(5 - this->state.stateCnt) : -50.0f, 0.0f, 250, 40, 1.0f, 0
-      );
+      if (this->state.stateCnt <= 50) {
+        g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, static_cast<float>(5 - this->state.stateCnt), 0.0f, 250, 40, 1.0f, 0);
+      } else {
+        g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, -50.0f, 0.0f, 250, 40, 1.0f, 0);
+      }
     }
     break;
   case EF_POTION_BERSERK2:
@@ -22247,9 +22252,11 @@ bool CRagEffect::OnProcess3() {
     if (this->state.stateCnt == 5 || this->state.stateCnt == 20 || this->state.stateCnt == 35 || this->state.stateCnt == 50 || this->state.stateCnt == 65) {
       this->placement.position = this->state.parent->placement.position;
       g_modeMgr.GetGameMode();
-      g_soundMgr->PlayWave(
-        "effect\\T_날라차기.wav", 0.0f, this->state.stateCnt <= 50 ? static_cast<float>(5 - this->state.stateCnt) : -50.0f, 0.0f, 250, 40, 1.0f, 0
-      );
+      if (this->state.stateCnt <= 50) {
+        g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, static_cast<float>(5 - this->state.stateCnt), 0.0f, 250, 40, 1.0f, 0);
+      } else {
+        g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, -50.0f, 0.0f, 250, 40, 1.0f, 0);
+      }
     }
     this->TexturedSlashLevel("effect\\270바람.tga", 0);
     this->TexturedSlashLevel("effect\\270바람.tga", 1);
@@ -22656,9 +22663,11 @@ bool CRagEffect::OnProcess3() {
     if (this->state.stateCnt == 5 || this->state.stateCnt == 20 || this->state.stateCnt == 35 || this->state.stateCnt == 50 || this->state.stateCnt == 65) {
       this->placement.position = this->state.parent->placement.position;
       g_modeMgr.GetGameMode();
-      g_soundMgr->PlayWave(
-        "effect\\T_날라차기.wav", 0.0f, this->state.stateCnt <= 50 ? static_cast<float>(5 - this->state.stateCnt) : -50.0f, 0.0f, 250, 40, 1.0f, 0
-      );
+      if (this->state.stateCnt <= 50) {
+        g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, static_cast<float>(5 - this->state.stateCnt), 0.0f, 250, 40, 1.0f, 0);
+      } else {
+        g_soundMgr->PlayWave("effect\\T_날라차기.wav", 0.0f, -50.0f, 0.0f, 250, 40, 1.0f, 0);
+      }
     }
     this->TexturedSlashLevel("effect\\270바람.tga", 4);
     this->TexturedSlashLevel("effect\\270바람.tga", 5);
@@ -22776,7 +22785,10 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt % 40 == 0) {
         for (int index = 1; index < 4; ++index) {
-          const int distance = std::max(rand() % 17, 5);
+          int distance = rand() % 17;
+          if (distance < 5) {
+            distance = 5;
+          }
           matrix rotation;
           rotation.MakeYRotation(static_cast<float>(index) * 5.0f * 20.0f / 180.0f * 3.141592f);
           const float* m = rotation.values;
@@ -22785,17 +22797,17 @@ bool CRagEffect::OnProcess3() {
             m[1] * static_cast<float>(distance) + m[4] * offset.x + m[7] * offset.x + m[10] + this->placement.position.y,
             m[2] * static_cast<float>(distance) + m[5] * offset.x + m[8] * offset.x + m[11] + this->placement.position.z,
           };
-          int effectId = EF_NEW_JACKFROST_RUNE;
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-            effectId = EF_MINEFFECT_JACKFROST_RUNE;
+            g_effectMgr->Spawn(0, EF_MINEFFECT_JACKFROST_RUNE, position, 0, -1, 0, 0);
+          } else {
+            g_effectMgr->Spawn(0, EF_NEW_JACKFROST_RUNE, position, 0, -1, 0, 0);
           }
-          g_effectMgr->Spawn(0, effectId, position, 0, -1, 0, 0);
         }
       }
       if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, offset);
-        this->scene.lastPrim->state.pattern |= 0x800;
+        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
         this->scene.lastPrim->state.duration = this->state.duration;
+        this->scene.lastPrim->state.pattern |= 0x800;
         this->scene.lastPrim->state.longitude = 0.0f;
         this->scene.lastPrim->state.longSpeed = 2.5f;
         this->scene.lastPrim->state.roll = 90.0f;
@@ -23294,15 +23306,19 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_FORCE_ANIM_27:
-    if (this->state.stateCnt == 5) {
+    switch (this->state.stateCnt) {
+    case 5: {
       EffectActor* parent = this->state.parent;
       this->placement.position = parent->placement.position;
       parent->render.state = ST_A_JUMPKICK;
       this->state.parent->SetFrameSequence(96, 5, 5, 96, 5, 1, 25, 0);
-    } else if (this->state.stateCnt == 35) {
+      break;
+    }
+    case 35:
       if (this->state.parent->render.state == ST_A_JUMPKICK) {
         this->state.parent->render.state = ST_ATTACK;
       }
+      break;
     }
     break;
   case EF_HEAL_BLUE_2:
