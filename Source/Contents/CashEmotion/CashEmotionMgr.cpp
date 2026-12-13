@@ -560,8 +560,7 @@ int CCashEmotionMgr::RegisterFileName(
 ) {
   std::string lowered(name);
   char* data = lowered.data();
-  const std::size_t count = lowered.size();
-  for (std::size_t i = 0; i < count; ++i) {
+  for (std::size_t i = 0, count = lowered.size(); i != count; ++i) {
     data[i] = static_cast<char>(tolower(static_cast<unsigned char>(data[i])));
   }
 
