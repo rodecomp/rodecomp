@@ -4681,7 +4681,8 @@ void UIFrameWnd::SplitHighlightText(
     segments.emplace_back(highlightColor, static_cast<const char*>(text));
   } else {
     std::string full(text);
-    std::string word = full.substr(*it - text, *(it + 1) - *it);
+    const int start = *it - text;
+    std::string word = full.substr(start, *(it + 1) - *it);
     if (g_inlineCharset) {
       std::string::size_type marker = 0;
       while ((marker = full.find('|', marker)) != std::string::npos) {
