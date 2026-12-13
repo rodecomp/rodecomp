@@ -699,11 +699,12 @@ void CDCBitmap::DrawRleSprite(int x, int y, const CSprRes& sprite, const ActionF
 
     const SpriteRleImage* image = sprite.images[cell.imageType][cell.image];
     const int left = x - image->width / 2;
-    const std::int16_t imageHeight = image->height;
-    const int top = y - imageHeight / 2;
+    const int top = y - image->height / 2;
 
     const int copyWidth = static_cast<int>(std::min(static_cast<std::uint32_t>(left + image->width), this->m_bitmap.width)) - std::max(left, 0);
-    const int copyHeight = static_cast<int>(std::min(static_cast<std::uint32_t>(top + imageHeight), this->m_bitmap.height)) - std::max(top, 0);
+    const int copyHeight = [&]() {
+      return static_cast<int>(std::min(static_cast<std::uint32_t>(top + image->height), this->m_bitmap.height)) - std::max(top, 0);
+    }();
     const int rowSkip = image->width - copyWidth;
     const int sourceSkip = std::max(-top, 0) * image->width + std::max(-left, 0);
     int keyCount = 0;
