@@ -126,7 +126,7 @@ struct RenewQuestRecommendedInfo : RenewQuestInfo {
 };
 
 struct RenewQuestFilter {
-  RenewQuestFilter(const char* name, std::size_t length, std::list<std::string>&& icons) : m_name(name, length), m_icons(std::move(icons)) {}
+  RenewQuestFilter(std::string_view name, std::list<std::string>&& icons) : m_name(name), m_icons(std::move(icons)) {}
 
   /* 0000 */ std::string m_name;
   /* 0018 */ std::list<std::string> m_icons;
