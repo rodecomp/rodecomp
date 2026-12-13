@@ -4456,13 +4456,11 @@ void CPlayer::Initialize() {
 // OFFSET: 0x00DB4290
 // FUNCTION: fn_22651
 void CPc::SetState(int state, bool resetPosition) {
-  const auto& renderState = this->render.state;
-  int current = renderState;
-  if (current == ST_DEAD || this->isTrickDead != 0) {
+  if (this->render.state == ST_DEAD || this->isTrickDead != 0) {
     return;
   }
 
-  if (state != ST_DEAD && current == ST_NATURE_PROTECTION) {
+  if (state != ST_DEAD && this->render.state == ST_NATURE_PROTECTION) {
     return;
   }
 
@@ -4474,9 +4472,9 @@ void CPc::SetState(int state, bool resetPosition) {
     const int job = this->GetEffectiveJob(g_session.BaseJob(this->job));
     this->LoadEquipAction(SPRITE_LAYER_BODY, g_session.GetBodyActionResourceName(job, this->sex, this->bodyStyle, this->GetMadogearType()).c_str());
     this->LoadEquipSprite(SPRITE_LAYER_BODY, g_session.GetBodySprName(job, this->sex, this->bodyStyle, this->GetMadogearType()).c_str());
-    current = this->render.state;
   }
 
+  const int current = this->render.state;
   if (current == ST_DAMAGE && resetPosition == true) {
     this->placement.position.x = this->damageDestX;
     this->placement.position.z = this->damageDestZ;
