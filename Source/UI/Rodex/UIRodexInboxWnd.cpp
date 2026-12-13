@@ -852,6 +852,31 @@ void UIRodexInboxWnd::RequestAllMailActions() {
   }
 }
 
+// INLINED
+static void RequestAllAttachments(UIRodexInboxWnd* window) {
+  if (window->searchActive == 1) {
+    for (std::vector<RodexMailEntry>::iterator entry = window->searchResults.begin(); entry != window->searchResults.end(); ++entry) {
+      if (entry->first == 0) {
+        RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(entry->second);
+        if (mail != g_rodexMailStore->m_mails0.end() && mail->second.isKnownSender <= 0) {
+          continue;
+        }
+      }
+      window->RequestMailAttachments(entry->first, entry->second);
+    }
+  } else {
+    const int mailType = g_rodexMailStore->inboxType;
+    RodexMailMap* mails = RodexMailsOfType(mailType);
+    if (mails != nullptr) {
+      for (RodexMailMap::iterator mail = mails->begin(); mail != mails->end(); ++mail) {
+        if (mail->second.isKnownSender > 0) {
+          window->RequestMailAttachments(mailType, mail->first);
+        }
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00807AA0
 // FUNCTION: fn_10055
 int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
@@ -1164,27 +1189,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
       const std::string confirmation = FormatOwnedString(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_ALL), type.c_str());
       if (g_windowMgr.Confirm(confirmation.c_str(), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        if (this->searchActive == 1) {
-          for (std::vector<RodexMailEntry>::iterator entry = this->searchResults.begin(); entry != this->searchResults.end(); ++entry) {
-            if (entry->first == 0) {
-              RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(entry->second);
-              if (mail != g_rodexMailStore->m_mails0.end() && mail->second.isKnownSender <= 0) {
-                continue;
-              }
-            }
-            this->RequestMailAttachments(entry->first, entry->second);
-          }
-        } else {
-          const int mailType = g_rodexMailStore->inboxType;
-          RodexMailMap* mails = RodexMailsOfType(mailType);
-          if (mails != nullptr) {
-            for (RodexMailMap::iterator mail = mails->begin(); mail != mails->end(); ++mail) {
-              if (mail->second.isKnownSender > 0) {
-                this->RequestMailAttachments(mailType, mail->first);
-              }
-            }
-          }
-        }
+        RequestAllAttachments(this);
       }
       break;
     }
