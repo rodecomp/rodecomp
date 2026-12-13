@@ -514,8 +514,7 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   height = (std::max)(height, 0.0f);
 
   const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
-  int angle = static_cast<int>(step * segment + particle->angle);
-  angle %= 360;
+  const int angle = static_cast<int>(step * segment + particle->angle) % 360;
 
   SetHealSegment(particle, this->coneEdge, segment, angle, height);
 }
