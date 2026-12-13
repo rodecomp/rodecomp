@@ -763,7 +763,7 @@ void UINewSkillListWnd::InitTabs() {
   if (initialTabCount == 0) {
     tabs->AddTab(LookupMessage(MSI_ETC), "");
   }
-  tabs->activeTabIndex = this->m_tab;
+  this->m_tabs->activeTabIndex = this->m_tab;
 }
 
 // OFFSET: 0x009B0E40
