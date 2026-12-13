@@ -520,7 +520,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
 
       if (this->m_whisperEdit->Length() != 0 && buffer[0] != '/') {
         g_windowMgr.chatInputText = buffer;
-        g_modeMgr.currentMode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(this->m_whisperEdit->Text()), 0, 0, 0);
+        CMode* mode = g_modeMgr.currentMode;
+        mode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(this->m_whisperEdit->Text()), 0, 0, 0);
         return 0;
       }
 
