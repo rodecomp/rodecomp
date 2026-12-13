@@ -189,6 +189,7 @@ void CDCBitmap::CopyFrom(int x, int y, int sourceX, int sourceY, int copyWidth, 
 // OFFSET: 0x00547840
 // FUNCTION: fn_01844
 void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int copyHeight, const CDCBitmap& source) {
+  const auto& sourceBitmap = source.m_bitmap;
   std::uint32_t* pixels = this->m_bitmap.pixels;
   if (!pixels) {
     return;
@@ -214,8 +215,8 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
 
   this->m_bitmap.dirty = true;
   std::uint32_t* destination = pixels + (y * width + x);
-  const std::uint32_t* input = source.m_bitmap.pixels;
-  const std::uint32_t sourceWidth = source.m_bitmap.width;
+  const std::uint32_t* input = sourceBitmap.pixels;
+  const std::uint32_t sourceWidth = sourceBitmap.width;
 
   for (int row = 0; row < copyHeight; ++row) {
     if (!destination || !input) {
