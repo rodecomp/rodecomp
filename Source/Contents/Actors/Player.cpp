@@ -5498,14 +5498,14 @@ void CGrannyPc::SendMsg(
     this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
+    int state = ST_STAND;
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
-      this->SetState(ST_MOVE, 1);
+      state = ST_MOVE;
       this->pathStartCell = 0;
-    } else {
-      this->SetState(ST_STAND, 1);
     }
+    this->SetState(state, 1);
     break;
   }
   case AM_INITMOVEENTRY2: {
@@ -5531,14 +5531,14 @@ void CGrannyPc::SendMsg(
     this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
+    int state = ST_STAND;
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
-      this->SetState(ST_MOVE, 1);
+      state = ST_MOVE;
       this->pathStartCell = 0;
-    } else {
-      this->SetState(ST_STAND, 1);
     }
+    this->SetState(state, 1);
     break;
   }
   case AM_MOVEENTRY:
