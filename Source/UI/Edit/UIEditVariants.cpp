@@ -57,12 +57,12 @@ int UIEditCtrl2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_DEFPUSH:
-    if (this->multiline == 0 || HIBYTE(GetKeyState(VK_SHIFT)) != 0 || this->multiline == 0) {
+    if ((this->multiline && HIBYTE(GetKeyState(VK_SHIFT))) || !this->multiline) {
       char newline[3] = {'\r', '\n', '\0'};
       g_serverLanguage->Insert(newline);
-      return 0;
+    } else {
+      this->UIWindow::SendMsg(sender, UM_DEFPUSH, a, b, c, d);
     }
-    this->UIWindow::SendMsg(sender, UM_DEFPUSH, a, b, c, d);
     return 0;
   case UM_SCROLLVERT:
   case UM_SCROLLVERTPAGEUP:
@@ -109,11 +109,9 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
         this->movingDown = 0;
         int width = 0;
         const char* const end = current + std::strlen(current);
-
         int bytes = 0;
         if (this->previousLineLength != 0) {
           while (current < end) {
-            const int previousBytes = bytes;
             const char* const start = current;
             current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
             const int length = static_cast<int>(current - start);
@@ -128,7 +126,7 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 
             if (width > this->caretPixelX) {
               if (width - this->caretPixelX > this->caretPixelX - previousWidth) {
-                bytes = previousBytes;
+                bytes -= length;
               }
               break;
             }
@@ -160,10 +158,9 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
         int width = 0;
         if (this->wrappedLines.size() > 1 && static_cast<unsigned>(this->textY) < this->wrappedLines.size() - 1) {
           const char* current = this->nextLineText;
-          const char* const end = current + std::strlen(current);
+          const char* const end = this->nextLineText + std::strlen(this->nextLineText);
 
           while (current < end) {
-            const int previousBytes = bytes;
             const char* const start = current;
             current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
             const int length = static_cast<int>(current - start);
@@ -178,7 +175,7 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 
             if (width > this->caretPixelX) {
               if (width - this->caretPixelX > this->caretPixelX - previousWidth) {
-                bytes = previousBytes;
+                bytes -= length;
               }
               break;
             }
