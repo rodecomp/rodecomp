@@ -1476,12 +1476,14 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
             }
           }
         }
+        std::fwrite(&position, 1, 1, file);
+        std::fclose(file);
       } else {
         position = 255;
+        std::fwrite(&position, 1, 1, file);
+        std::fclose(file);
       }
 
-      std::fwrite(&position, 1, 1, file);
-      std::fclose(file);
       g_windowMgr.CloseWindow(WID_NOTICEWND);
       break;
     }
@@ -4044,7 +4046,9 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
     this->FillRegion(left, top, innerWidth, height - 28, RGB(red, green, blue));
   }
 
-  const int columns = TileCount(innerWidth, 14);
+  const std::div_t columnTiles = std::div(innerWidth, 14);
+  const int columnExtra = columnTiles.rem != 0;
+  const int columns = columnTiles.quot + columnExtra;
   for (int i = 0; i < columns; ++i) {
     auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "mu.bmp").c_str())));
     this->DrawBitmap(left + i * 14, y, bitmap, false);
