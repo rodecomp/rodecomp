@@ -123,38 +123,43 @@ void UIRPData::DrawNamed(int x, int y, std::string name, std::uint32_t color, in
 
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   primitive->texture = texture;
+  RenderVertex* quad = primitive->quad;
   const int imageWidth = texture->Width();
   const int imageHeight = texture->Height();
+  int drawWidth;
   if (!width) {
-    width = texture->Width();
+    drawWidth = texture->Width();
+  } else {
+    drawWidth = width;
   }
 
-  int drawHeight = height;
-  if (!drawHeight) {
+  int drawHeight;
+  if (!height) {
     drawHeight = texture->Height();
+  } else {
+    drawHeight = height;
   }
 
   const int textureWidth = static_cast<int>(texture->TextureWidth());
   const int textureHeight = static_cast<int>(texture->TextureHeight());
-  RenderVertex* quad = primitive->quad;
   quad[0].y = static_cast<float>(y);
   quad[0].x = static_cast<float>(x);
   quad[0].u = g_textureOffsetX / textureWidth;
   quad[0].v = g_textureOffsetY / textureHeight;
   quad[1].y = static_cast<float>(y);
-  quad[1].x = static_cast<float>(width + x);
+  quad[1].x = static_cast<float>(drawWidth + x);
   quad[1].u =
-    (width > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(width) + g_textureOffsetX) / textureWidth;
+    (drawWidth > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(drawWidth) + g_textureOffsetX) / textureWidth;
   quad[1].v = g_textureOffsetY / textureHeight;
   quad[2].x = static_cast<float>(x);
   quad[2].y = static_cast<float>(drawHeight + y);
   quad[2].u = g_textureOffsetX / textureWidth;
   quad[2].v =
     (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
-  quad[3].x = static_cast<float>(width + x);
+  quad[3].x = static_cast<float>(drawWidth + x);
   quad[3].y = static_cast<float>(drawHeight + y);
   quad[3].u =
-    (width > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(width) + g_textureOffsetX) / textureWidth;
+    (drawWidth > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(drawWidth) + g_textureOffsetX) / textureWidth;
   quad[3].v =
     (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
 
