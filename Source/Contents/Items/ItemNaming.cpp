@@ -392,7 +392,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         } else if (g_serviceType == ServiceRussia) {
           result += this->Star(text, capacity, 0) <= 0 ? "" : text;
           result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
-          result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+          result += this->Element(text, capacity, 0) > 0 ? text : "";
           result += this->Creator(text, capacity, 0) > 0 ? text : "";
         } else {
           result += this->Star(text, capacity, 0) <= 0 ? "" : text;
