@@ -695,8 +695,8 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
 
   const int innerWidth = width - 28;
   const int innerHeight = height - 28;
-  const std::uint32_t pixel = bitmap->Pixel(1, 1);
   const int left = x + 14;
+  const std::uint32_t pixel = bitmap->Pixel(1, 1);
   const int top = y + 14;
   this->FillRegion(left, top, innerWidth, innerHeight, pixel);
   if (customColor) {
