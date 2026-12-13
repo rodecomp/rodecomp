@@ -756,8 +756,14 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
     return nullptr;
   }
 
-  NaviObjectRecord head;
-  std::memcpy(&head, record, offsetof(NaviObjectRecord, nameLength));
+  struct Head {
+    int type;
+    int index;
+    int cellX;
+    int cellY;
+  };
+  Head head;
+  std::memcpy(&head, record, sizeof(head));
 
   std::size_t offset = 18;
   std::int16_t length = header->nameLength;
