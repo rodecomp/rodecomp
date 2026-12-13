@@ -20,7 +20,8 @@ namespace {
       return 0;
     }
 
-    return (std::ranges::max)(rand() % range, 0);
+    const int value = rand() % range;
+    return value >= 0 ? value : 0;
   }
 
   // INLINED
@@ -28,16 +29,10 @@ namespace {
     int goal = target;
     if (goal > angle) {
       angle = std::min(360, angle + 1);
-      if (goal < angle) {
-        goal = Random(angle);
-      }
-      target = goal;
+      target = goal < angle ? Random(angle) : goal;
     } else {
       angle = std::max(0, angle - 1);
-      if (goal >= angle) {
-        goal = 360 - Random(angle);
-      }
-      target = goal;
+      target = goal >= angle ? 360 - Random(angle) : goal;
     }
   }
 
