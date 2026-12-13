@@ -211,7 +211,8 @@ void CTipBoxMgr::Sub7ACF50() {
   if (found != std::string::npos) {
     this->m_image.path = this->m_currentEntry.bitmapName + ".bmp";
 
-    const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_image.path.c_str())));
+    const char* path = Resolve(this->m_image.path.c_str());
+    const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(path));
     if (!bitmap) {
       return;
     }
