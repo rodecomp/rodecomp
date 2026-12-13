@@ -1040,10 +1040,10 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           const int price = g_session.GetPurchaseItemTotalPrice();
           if (amount > 0) {
             const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
-            confirm = FormatOwnedString(message, price - amount, amount);
+            confirm = static_cast<const std::string&>(FormatOwnedString(message, price - amount, amount));
           } else {
             const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
-            confirm = FormatOwnedString(message, price);
+            confirm = static_cast<const std::string&>(FormatOwnedString(message, price));
           }
 
           if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
