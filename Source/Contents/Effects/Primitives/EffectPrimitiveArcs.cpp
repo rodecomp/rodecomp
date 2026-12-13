@@ -355,10 +355,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
   for (int ec = 0; ec < 4; ++ec) {
     for (int seg = 0; seg < this->state.numSegment; ++seg) {
       const EffectPrimitiveRecord& record = this->state.records[seg];
-      vector3d position;
-      position.y = record.position.y + this->state.slots[ec].vecBNow.y;
-      position.x = record.position.x + this->state.slots[ec].vecBNow.x;
-      position.z = record.position.z + this->state.slots[ec].vecBNow.z;
+      vector3d position = record.position + this->state.slots[ec].vecBNow;
       float yDepth = position.y;
       float xDepth = position.x;
       yDepth *= wtm.values[5];
@@ -405,8 +402,8 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         short alpha = static_cast<short>(cell.colorChannels.alpha * g_segmentSpriteAlphaScale);
         SpriteQuad quad;
         quad.top = top;
-        quad.left = left;
         quad.bottom = bottom;
+        quad.left = left;
         quad.right = right;
         quad.image = image;
         quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
@@ -423,11 +420,12 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
         this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
-        quad.top -= 4.0f;
-        quad.bottom += 4.0f;
-        quad.left -= 4.0f;
-        quad.right += 4.0f;
-        alpha = static_cast<short>(cell.colorChannels.alpha * 0.5f);
+        alpha = static_cast<short>(cell.colorChannels.alpha * g_depthAverageHalf);
+        quad.image = image;
+        quad.top -= g_effectIconRadius;
+        quad.bottom += g_effectIconRadius;
+        quad.left -= g_effectIconRadius;
+        quad.right += g_effectIconRadius;
         quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + g_trailGlowBias;
         quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + g_trailGlowBias;
         if ((this->state.pattern & 0x200) != 0) {
@@ -440,7 +438,6 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
           quad.color = record.color;
         }
         quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-        quad.image = image;
         this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
       }
     }
