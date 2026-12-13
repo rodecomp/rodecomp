@@ -788,8 +788,7 @@ void CVolcanoEffect::OnProcess() {
       }
       particle->phaseParameter = tilt;
 
-      float& spin = particle->angle;
-      spin = static_cast<float>(static_cast<int>(spin) + (this->id != EF_GUMGANG2) * 2 + 3);
+      particle->angle = static_cast<float>(static_cast<int>(particle->angle) + (this->id != EF_GUMGANG2) * 2 + 3);
 
       switch (this->id) {
       case EF_GANBANTEIN:
@@ -830,7 +829,7 @@ void CVolcanoEffect::OnProcess() {
       const int segment = particle->columnIndex;
       const float radius = g_sinTable[segment * 9] * particle->speedParameter;
       const int angle =
-        static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) + spin) % 360;
+        static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) + particle->angle) % 360;
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
       const float spread = radius * g_cosTable[tilt];
