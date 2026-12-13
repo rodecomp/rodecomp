@@ -53,6 +53,81 @@ public:
   RenderPrimitive* DrawShadow(const float* matrix, float scale) const;
   RenderPrimitive* BuildSpriteQuad(const SpriteQuad& quad, const std::uint32_t* palette, int blend, float offsetX, float offsetY) const;
 
+  // INLINED
+  int GetSex() const {
+    return this->appearance[0];
+  }
+
+  // INLINED
+  int GetJob() const {
+    return this->job;
+  }
+
+  // INLINED
+  int GetHeadJob() const {
+    return this->headJob;
+  }
+
+  // INLINED
+  int GetBodyCostume() const {
+    return this->bodyCostume;
+  }
+
+  // INLINED
+  int GetHead() const {
+    return this->appearance[1];
+  }
+
+  // INLINED
+  int GetLowerHeadgear() const {
+    return this->lowerHeadgear;
+  }
+
+  // INLINED
+  int GetUpperHeadgear() const {
+    return this->upperHeadgear;
+  }
+
+  // INLINED
+  int GetMiddleHeadgear() const {
+    return this->middleHeadgear;
+  }
+
+  // INLINED
+  int GetRobe() const {
+    return this->robe;
+  }
+
+  // INLINED
+  unsigned char GetRiding() const {
+    return this->riding;
+  }
+
+  // INLINED
+  int GetMadogearType() const {
+    return this->madogearType;
+  }
+
+  // INLINED
+  int GetBodyStyle() const {
+    return this->appearance[2];
+  }
+
+  // INLINED
+  int GetHeadPalette() const {
+    return this->appearance[3];
+  }
+
+  // INLINED
+  int GetActionIndex() const {
+    return this->actionIndex;
+  }
+
+  // INLINED
+  int GetFrameIndex() const {
+    return this->frameIndex;
+  }
+
   /* 0004 */ vector3d position;
   /* 0010 */ int job;
   /* 0014 */ int headJob;
