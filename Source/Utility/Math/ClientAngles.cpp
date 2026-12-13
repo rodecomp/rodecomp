@@ -139,9 +139,11 @@ void matrix::AppendScale(float x, float y, float z) {
 // OFFSET: 0x00552CA0
 // FUNCTION: fn_02015
 void matrix::AppendTranslate(const float* position) {
+  matrix temp;
   matrix translation;
   translation.MakeTranslate(position[0], position[1], position[2]);
-  Rotate(this->values, translation);
+  temp.Compose(*this, translation);
+  *this = temp;
 }
 
 // OFFSET: 0x005554B0
