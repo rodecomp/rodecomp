@@ -169,10 +169,12 @@ void C3dModelRes::Unload() {
 }
 
 // INLINED
-inline void MatrixMult(ShadeVector& result, const ShadeVector& vertex, const matrix& transform) {
+inline ShadeVector MatrixMult(const ShadeVector& vertex, const matrix& transform) {
+  ShadeVector result;
   result.x = vertex.x * transform.values[0] + vertex.y * transform.values[3] + vertex.z * transform.values[6] + transform.values[9];
   result.y = vertex.x * transform.values[1] + vertex.y * transform.values[4] + vertex.z * transform.values[7] + transform.values[10];
   result.z = vertex.x * transform.values[2] + vertex.y * transform.values[5] + vertex.z * transform.values[8] + transform.values[11];
+  return result;
 }
 
 // INLINED
@@ -270,8 +272,7 @@ bool C3dModelResV1::Load(const char* name) {
     file.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
     node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
     for (int index = 0; index < vertexCount; ++index) {
-      const ShadeVector vertex = vertices[index];
-      MatrixMult(vertices[index], vertex, transform);
+      vertices[index] = MatrixMult(vertices[index], transform);
     }
 
     int textureVertexCount = 0;
