@@ -1331,13 +1331,13 @@ CMsgEffect* CGameMode::SpawnDamageMsgEffect(const vector3d* position, std::uint3
 // OFFSET: 0x00CD3580
 // FUNCTION: fn_21267
 const char* CSession::GetDamageSkinAuxiliaryName() const {
-  return this->damageSkinAuxiliaryName.c_str();
+  return damageSkinAuxiliaryName.c_str();
 }
 
 // OFFSET: 0x00CD35A0
 // FUNCTION: fn_21268
 const char* CSession::GetDamageSpriteName() const {
-  return this->damageSpriteName.c_str();
+  return damageSpriteName.c_str();
 }
 
 // INLINED

@@ -100,18 +100,6 @@ const CActorNameCard& CGameMode::LookupNameCard(std::uint32_t id) {
   return this->nameCard.Lookup(id);
 }
 
-// OFFSET: 0x00CD3580
-// FUNCTION: fn_21267
-const char* CSession::GetDamageSkinAuxiliaryName() const {
-  return this->damageSkinAuxiliaryName.c_str();
-}
-
-// OFFSET: 0x00CD35A0
-// FUNCTION: fn_21268
-const char* CSession::GetDamageSpriteName() const {
-  return this->damageSpriteName.c_str();
-}
-
 // OFFSET: 0x00CD3A30
 // FUNCTION: fn_21272
 const char* CGameMode::DragItemName() {

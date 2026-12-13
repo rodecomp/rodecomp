@@ -558,7 +558,7 @@ std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage *, std::less<int>, std
 template __declspec(noinline) std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage*, std::less<int>, std::allocator<std::pair<int const, AdventureGuide::CUIPage*>>, 0>>::~_Tree() noexcept;
 // OFFSET: 0x009D9FA0
 // FUNCTION: fn_48633
-std::map<int, AdventureGuide::CUIPage*>::~map() noexcept {}
+inline __declspec(noinline) std::map<int, AdventureGuide::CUIPage*>::~map() noexcept {}
 
 // OFFSET: 0x009E1200
 // FUNCTION: fn_14393
