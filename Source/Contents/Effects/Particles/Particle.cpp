@@ -330,17 +330,27 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
     }
 
     EZeffectTransform& transform = this->m_transforms[i];
-    if ((clip->frameCount == 1 && key->frame == this->m_frame)
-        || (clip->frameCount != 1
-            && (this->m_cursors[i] + 1 < clip->frameCount ? key[1].frame == this->m_frame && elapsed != 0
-                                                           : key->frame == this->m_frame))) {
+    bool advance = false;
+    if (clip->frameCount == 1) {
+      if (key->frame == this->m_frame) {
+        advance = true;
+      }
+    } else if (this->m_cursors[i] + 1 < clip->frameCount) {
+      if (elapsed != 0 && key[1].frame == this->m_frame) {
+        advance = true;
+      }
+    } else if (key->frame == this->m_frame) {
+      advance = true;
+    }
+
+    if (advance) {
       const int cursor = this->m_cursors[i] + 1;
       this->m_cursors[i] = cursor;
-      if (clip->frameCount - 1 > cursor) {
-        ++key;
-      } else {
+      if (clip->frameCount - 1 <= cursor) {
         this->m_cursors[i] = -1;
         ++this->m_finishedClips;
+      } else {
+        ++key;
       }
     }
 
