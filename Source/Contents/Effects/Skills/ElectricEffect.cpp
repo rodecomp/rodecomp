@@ -57,27 +57,6 @@ static short HeadingFromVector(float x, float z) {
   return HeadingOf(nx, nz);
 }
 
-// INLINED
-static __forceinline void UpdateBoltPath(CElectricEffect* effect, CParticle* particle, int segment) {
-  for (int index = 0; index < 2; ++index) {
-    vector3d& point = effect->path[index];
-    const float bend = particle->animationValues[segment + index];
-    const float radius = bend / 90.0f * particle->scale;
-    point.x = radius * g_cosTable[particle->phaseParameter];
-    point.y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
-    point.z = radius * g_sinTable[particle->phaseParameter];
-
-    const float jitterZ = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
-    const float jitterY = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
-    const float jitterX = static_cast<float>(ClampedRandom(7)) * 0.1f - 2.3f;
-    Shift(point, jitterX, jitterY, jitterZ);
-  }
-
-  short heading;
-  effect->SetHeadingFromVector(effect->path[0].x - effect->path[1].x, effect->path[0].z - effect->path[1].z, &heading);
-  effect->angle = static_cast<short>((heading + 90) % 360);
-}
-
 // OFFSET: 0x00B4E7A0
 // FUNCTION: fn_45993
 EmptyElectricEffectDestructor::~EmptyElectricEffectDestructor() {
@@ -159,32 +138,50 @@ void CElectricEffect::UpdateParticle(CParticle* particle) {
   EffectPoint points[2];
 
   if (strand == 0) {
-    UpdateBoltPath(this, particle, segment);
+    for (int index = 0; index < 2; ++index) {
+      vector3d& point = this->path[index];
+      const float bend = particle->animationValues[segment + index];
+      const float radius = bend / 90.0f * particle->scale;
+      point.x = radius * g_cosTable[particle->phaseParameter];
+      point.y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
+      point.z = radius * g_sinTable[particle->phaseParameter];
+
+      const float jitterZ = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
+      const float jitterY = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
+      const float jitterX = static_cast<float>(ClampedRandom(7)) * 0.1f - 2.3f;
+      point.x += jitterX;
+      point.y += jitterY;
+      point.z += jitterZ;
+    }
+
+    short heading;
+    this->SetHeadingFromVector(this->path[0].x - this->path[1].x, this->path[0].z - this->path[1].z, &heading);
+    this->angle = static_cast<short>((heading + 90) % 360);
   }
 
   if (segment >= 1 && segment <= 18) {
     const float radius = particle->speedParameter;
     const float horizontal = radius * g_cosTable[strand * 120];
-    const float vertical = radius * g_sinTable[particle->groupIndex * 120];
+    const float vertical = radius * g_sinTable[strand * 120];
     const float offsetZ = horizontal * g_sinTable[this->angle];
     const float offsetX = horizontal * g_cosTable[this->angle];
 
-    vector3d first;
-    vector3d second;
-    first.y = vertical + this->path[0].y;
-    first.z = offsetZ + this->path[0].z;
-    second.x = offsetX + this->path[1].x;
-    second.y = vertical + this->path[1].y;
-    second.z = offsetZ + this->path[1].z;
-    first.x = offsetX + this->path[0].x;
+    vector3d edge[2];
+    edge[0].y = vertical + this->path[0].y;
+    edge[0].z = offsetZ + this->path[0].z;
+    edge[1].x = offsetX + this->path[1].x;
+    edge[1].y = vertical + this->path[1].y;
+    edge[1].z = offsetZ + this->path[1].z;
+    edge[0].x = offsetX + this->path[0].x;
 
-    particle->vertices[1].y = first.y;
-    particle->vertices[1].z = first.z;
-    particle->vertices[3].x = second.x;
-    particle->vertices[3].y = second.y;
-    particle->vertices[1].x = first.x;
-    particle->vertices[3].z = second.z;
-    if (particle->groupIndex != 0) {
+    particle->vertices[1].x = edge[0].x;
+    particle->vertices[1].y = edge[0].y;
+    particle->vertices[1].z = edge[0].z;
+    particle->vertices[3].x = edge[1].x;
+    particle->vertices[3].y = edge[1].y;
+    particle->vertices[3].z = edge[1].z;
+
+    if (strand != 0) {
       particle->vertices[0].x = this->lastEdge[0].x;
       particle->vertices[0].y = this->lastEdge[0].y;
       particle->vertices[0].z = this->lastEdge[0].z;
@@ -192,8 +189,9 @@ void CElectricEffect::UpdateParticle(CParticle* particle) {
       particle->vertices[2].y = this->lastEdge[1].y;
       particle->vertices[2].z = this->lastEdge[1].z;
     }
-    this->lastEdge[0] = first;
-    this->lastEdge[1] = second;
+
+    this->lastEdge[0] = edge[0];
+    this->lastEdge[1] = edge[1];
   }
 }
 
@@ -362,33 +360,50 @@ __declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* partic
     EffectPoint points[2];
   }
   if (strand == 0) {
-    UpdateBoltPath(this, particle, segment);
+    for (int index = 0; index < 2; ++index) {
+      vector3d& point = this->path[index];
+      const float bend = particle->animationValues[segment + index];
+      const float radius = bend / 90.0f * particle->scale;
+      point.x = radius * g_cosTable[particle->phaseParameter];
+      point.y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
+      point.z = radius * g_sinTable[particle->phaseParameter];
+
+      const float jitterZ = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
+      const float jitterY = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
+      const float jitterX = static_cast<float>(ClampedRandom(7)) * 0.1f - 2.3f;
+      point.x += jitterX;
+      point.y += jitterY;
+      point.z += jitterZ;
+    }
+
+    short heading;
+    this->SetHeadingFromVector(this->path[0].x - this->path[1].x, this->path[0].z - this->path[1].z, &heading);
+    this->angle = static_cast<short>((heading + 90) % 360);
   }
 
   if (segment >= 1 && segment <= 18) {
     const float radius = particle->speedParameter;
     const float horizontal = radius * g_cosTable[strand * 120];
-    const float vertical = radius * g_sinTable[particle->groupIndex * 120];
+    const float vertical = radius * g_sinTable[strand * 120];
     const float offsetZ = horizontal * g_sinTable[this->angle];
     const float offsetX = horizontal * g_cosTable[this->angle];
 
-    vector3d first;
-    vector3d second;
-    first.y = vertical + this->path[0].y;
-    first.z = offsetZ + this->path[0].z;
-    second.x = offsetX + this->path[1].x;
-    second.y = vertical + this->path[1].y;
-    second.z = offsetZ + this->path[1].z;
-    first.x = offsetX + this->path[0].x;
+    vector3d edge[2];
+    edge[0].y = vertical + this->path[0].y;
+    edge[0].z = offsetZ + this->path[0].z;
+    edge[1].x = offsetX + this->path[1].x;
+    edge[1].y = vertical + this->path[1].y;
+    edge[1].z = offsetZ + this->path[1].z;
+    edge[0].x = offsetX + this->path[0].x;
 
-    particle->vertices[1].y = first.y;
-    particle->vertices[1].z = first.z;
-    particle->vertices[3].x = second.x;
-    particle->vertices[3].y = second.y;
-    particle->vertices[1].x = first.x;
-    particle->vertices[3].z = second.z;
+    particle->vertices[1].x = edge[0].x;
+    particle->vertices[1].y = edge[0].y;
+    particle->vertices[1].z = edge[0].z;
+    particle->vertices[3].x = edge[1].x;
+    particle->vertices[3].y = edge[1].y;
+    particle->vertices[3].z = edge[1].z;
 
-    if (particle->groupIndex != 0) {
+    if (strand != 0) {
       particle->vertices[0].x = this->lastEdge[0].x;
       particle->vertices[0].y = this->lastEdge[0].y;
       particle->vertices[0].z = this->lastEdge[0].z;
@@ -397,8 +412,8 @@ __declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* partic
       particle->vertices[2].z = this->lastEdge[1].z;
     }
 
-    this->lastEdge[0] = first;
-    this->lastEdge[1] = second;
+    this->lastEdge[0] = edge[0];
+    this->lastEdge[1] = edge[1];
   }
 }
 
