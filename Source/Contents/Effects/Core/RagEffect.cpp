@@ -11472,6 +11472,8 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
       this->scene.lastPrim->state.slots[ec].alphaT = 1880;
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
+      this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
+      this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(kind);
       this->scene.lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
     } else {
       this->scene.lastPrim->state.slots[ec].rotStart = 0;
