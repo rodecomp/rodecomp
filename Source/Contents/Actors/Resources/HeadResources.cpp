@@ -252,46 +252,6 @@ void CSession::NormalizeHead(int* head, int job) {
   }
 }
 
-// OFFSET: 0x00BAAB10
-// FUNCTION: fn_19750
-std::string EquipmentResourceMgr::GetHeadPalName(int head, int job, int sex, int palette) {
-  int* const headIndex = &head;
-  std::string result = "";
-  std::string sexName = "";
-  std::string headName = "";
-
-  if (g_session.IsDoramJob(job) == true) {
-    if (*headIndex < 1 || *headIndex >= 11) {
-      *headIndex = 10;
-    }
-
-    if (sex == SEX_MALE) {
-      headName = g_session.m_doramMaleHeadNames[*headIndex];
-    } else if (sex == SEX_FEMALE) {
-      headName = g_session.m_doramFemaleHeadNames[*headIndex];
-    }
-
-    if (!ResourceMgr::Instance().Exists(result.c_str())) {
-      sexName = SexNameOf(sex);
-      result = static_cast<const std::string&>(FormatOwnedString("%s\\머리\\머리%s_%s_%d.pal", this->GetBodyRacePrefix(job).c_str(), headName.c_str(), sexName.c_str(), palette));
-    }
-
-    return result;
-  } else {
-    g_session.NormalizeHead(headIndex, job);
-
-    if (sex == SEX_MALE) {
-      headName = g_session.m_humanMaleHeadNames[*headIndex];
-    } else if (sex == SEX_FEMALE) {
-      headName = g_session.m_humanFemaleHeadNames[*headIndex];
-    }
-
-    sexName = SexNameOf(sex);
-    result = static_cast<const std::string&>(FormatOwnedString("머리\\머리%s_%s_%d.pal", headName.c_str(), sexName.c_str(), palette));
-    return result;
-  }
-}
-
 // OFFSET: 0x00DDCD50
 // FUNCTION: fn_23373
 std::string CSession::GetHeadActName(int job, int sex, int* head) {
