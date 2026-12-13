@@ -698,9 +698,10 @@ UIMerchantShopMakeWnd::UIMerchantShopMakeWnd(int mode) : UIFrameWnd(0), mode(mod
 // OFFSET: 0x00990090
 // FUNCTION: fn_13427
 int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  char text[200];
+
   switch (message) {
   case UM_SETTITLE: {
-    char text[200];
     if (this->buyingShop != 0) {
       std::sprintf(text, "%s : %s", LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_TITLE), g_session.storeTitle.c_str());
     } else {
@@ -836,9 +837,10 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     return 0;
   }
   case UM_SET_BUYING_SHOP_ZENY: {
-    char texts[2][80];
-    std::sprintf(texts[1], LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_LIMITZENY), FormatGroupedInteger(static_cast<int>(a), texts[0], 80));
-    this->notice->SetTextAutoWidth(texts[1]);
+    char* grouped = text + sizeof(text) - 160;
+    char* noticeText = text + sizeof(text) - 80;
+    std::sprintf(noticeText, LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_LIMITZENY), FormatGroupedInteger(static_cast<int>(a), grouped, 80));
+    this->notice->SetTextAutoWidth(noticeText);
     this->notice->Move(12, this->geometry.height - 26);
     this->buyingZeny = static_cast<int>(a);
     return 0;
