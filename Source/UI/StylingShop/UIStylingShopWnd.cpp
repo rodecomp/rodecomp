@@ -1830,14 +1830,10 @@ void UIShowInfoWnd::DrawPayments() {
     return;
   }
 
-  bool favoriteVisible = false;
-  const auto first = shop->m_tabs.begin();
-  const auto end = shop->m_tabs.end();
-  for (auto it = first; it != end; ++it) {
+  for (auto it = shop->m_tabs.begin(); it != shop->m_tabs.end(); ++it) {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
-      favoriteVisible = it->second->geometry.visible != 0;
-      if (favoriteVisible) {
-        for (auto tab = first; tab != shop->m_tabs.end(); ++tab) {
+      if (it->second->geometry.visible) {
+        for (auto tab = shop->m_tabs.begin(); tab != shop->m_tabs.end(); ++tab) {
           if (tab->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
             UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(tab->second);
             bool buyable;
@@ -1849,25 +1845,25 @@ void UIShowInfoWnd::DrawPayments() {
             shop->SetBuyEnabled(buyable);
           }
         }
+        shop->Invalidate();
+        return;
       }
       break;
     }
   }
 
-  if (!favoriteVisible) {
-    if (!owner->m_buyable) {
-      shop->m_buyButton->m_argument = 1;
-      shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 0, 0);
-      shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 1, 0);
-      shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 2, 0);
-    } else {
-      shop->m_buyButton->m_argument = 0;
-      shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", 0, 0);
-      shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", 1, 0);
-      shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", 2, 0);
-    }
-    shop->m_buyButton->Invalidate();
+  if (!owner->m_buyable) {
+    shop->m_buyButton->m_argument = 1;
+    shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 0, 0);
+    shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 1, 0);
+    shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 2, 0);
+  } else {
+    shop->m_buyButton->m_argument = 0;
+    shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", 0, 0);
+    shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", 1, 0);
+    shop->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", 2, 0);
   }
+  shop->m_buyButton->Invalidate();
   shop->Invalidate();
 }
 
