@@ -115,9 +115,9 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     break;
   case UM_SET_ITEM_MOVE_TOOLTIP:
     if (argument1 != 0) {
-      std::string longest;
-      int lines = 0;
       std::string text = "";
+      int lines = 0;
+      std::string longest = "";
 
       this->viewer->Clear();
       const ItemMoveInfo info = FindItemMoveInfo(static_cast<int>(argument1));
@@ -129,7 +129,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       if (info.storage) {
-        if (!text.empty()) {
+        if (text != "") {
           text += "\n";
         }
         text += LookupMessage(MSI_ITEMMOVEINFO_STORE);
@@ -140,7 +140,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       if (info.cart) {
-        if (!text.empty()) {
+        if (text != "") {
           text += "\n";
         }
         text += LookupMessage(MSI_ITEMMOVEINFO_CART);
@@ -151,7 +151,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       if (info.mail) {
-        if (!text.empty()) {
+        if (text != "") {
           text += "\n";
         }
         text += LookupMessage(MSI_ITEMMOVEINFO_MAIL);
@@ -162,7 +162,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       if (info.trade) {
-        if (!text.empty()) {
+        if (text != "") {
           text += "\n";
         }
         text += LookupMessage(MSI_ITEMMOVEINFO_EXCHANGEWND);
@@ -173,7 +173,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       if (info.guildStorage) {
-        if (!text.empty()) {
+        if (text != "") {
           text += "\n";
         }
         text += LookupMessage(MSI_ITEMMOVEINFO_STOREOFGUILD);
@@ -184,7 +184,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       }
 
       if (info.sellToNpc) {
-        if (!text.empty()) {
+        if (text != "") {
           text += "\n";
         }
         text += LookupMessage(MSI_ITEMMOVEINFO_TONPC);
@@ -194,7 +194,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         ++lines;
       }
 
-      if (text.empty()) {
+      if (text == "") {
         g_windowMgr.ShowWindowById(WID_ROUNDBOXTOOLTIPWND, 0);
         return 0;
       }
@@ -204,8 +204,7 @@ int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       this->viewer->Resize(width + 15, static_cast<int>(
         static_cast<float>(this->TextHeight(text.c_str(), 0, 0, 12, 0, 0) * lines + 10) +
         static_cast<float>(lines - 1) * 4.8f + 1.0f));
-      const int height = this->viewer->geometry.height + 2;
-      this->Resize(this->viewer->geometry.width + 2, height);
+      this->Resize(this->viewer->Width() + 2, this->viewer->Height() + 2);
       this->Move(g_mouse.x + 26, g_mouse.y);
       this->viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text.c_str()), 0, 0, 0);
     }
