@@ -57,12 +57,13 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       std::string candidates[9];
       int info[4];
       const int first = g_serverLanguage->selection - g_serverLanguage->selection % 9;
-      const int last = g_serverLanguage->candidateCount < first + 9 ? g_serverLanguage->candidateCount : first + 9;
+      const int last = first + 9 < g_serverLanguage->candidateCount ? first + 9 : g_serverLanguage->candidateCount;
+      const int count = last - first;
       info[0] = g_serverLanguage->selection % 9;
       info[1] = (g_serverLanguage->selection + 8) / 9;
       info[2] = (g_serverLanguage->candidateCount + 8) / 9;
-      info[3] = last - first;
-      for (int i = 0; i < info[3]; ++i) {
+      info[3] = count;
+      for (int i = 0; i < count; ++i) {
         candidates[i] = g_serverLanguage->Candidate(first + i);
       }
       g_windowMgr.EnsureWindow(WID_CANDIDATEWND)->SendMsg(nullptr, UM_IME_SET_CANDIDATE, reinterpret_cast<std::intptr_t>(candidates), reinterpret_cast<std::intptr_t>(info), 0, 0);
@@ -99,7 +100,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     }
     break;
   case WM_ACTIVATE: {
-    const WORD state = LOWORD(wParam);
+    const int state = LOWORD(wParam);
     if (WA_INACTIVE == state) {
       if (g_mouse.active) {
         g_mouse.Reset();
@@ -127,6 +128,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
 
     if (g_isAppActive == 1) {
       g_restoreSurfaces = 1;
+      return 1;
     }
     return 1;
   }
