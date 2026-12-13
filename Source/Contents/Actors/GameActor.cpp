@@ -592,13 +592,12 @@ void CGameActor::UpdateGaugePositions() {
         this->render.screenX - 30,
         static_cast<int>(static_cast<float>(this->render.screenY) - s_gaugeOffsetY * this->render.distanceScale)
       );
-      const std::uint32_t total = this->skillRechargeEndTick - this->skillRechargeStartTick;
-      const std::uint32_t elapsed = timeGetTime() - this->skillRechargeStartTick;
+      const std::int64_t total = this->skillRechargeEndTick - this->skillRechargeStartTick;
+      std::int64_t elapsed = timeGetTime() - this->skillRechargeStartTick;
       if (elapsed > total) {
-        static_cast<UIRechargeGage*>(this->actorWindows[3])->SetValues(total, total);
-      } else {
-        static_cast<UIRechargeGage*>(this->actorWindows[3])->SetValues(elapsed, total);
+        elapsed = total;
       }
+      static_cast<UIRechargeGage*>(this->actorWindows[3])->SetValues(static_cast<int>(elapsed), static_cast<int>(total));
     }
   }
 
