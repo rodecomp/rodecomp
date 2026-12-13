@@ -118,3 +118,34 @@ bool CCashEmotionAction_SelectedUnPurchasedPack::Execute(int packId, int) {
   return true;
 }
 
+// OFFSET: 0x00592290
+// FUNCTION: fn_02849
+CashEmotionCommand::CashEmotionCommand(const std::string& name, int packId, int emotionId) : name(name) {
+  this->Append(packId, emotionId);
+}
+
+// OFFSET: 0x005923D0
+// FUNCTION: fn_02850
+void CashEmotionCommand::Add(int packId, int emotionId) {
+  if (packId < 0 || emotionId < 0) {
+    return;
+  }
+
+  this->entries.emplace_back(packId, emotionId);
+}
+
+// OFFSET: 0x00592420
+// FUNCTION: fn_02851
+__declspec(noinline) CashEmotionEntry CashEmotionCommand::Get(int index) const {
+  if (index < 0 || static_cast<std::size_t>(index) >= this->entries.size()) {
+    return CashEmotionEntry(-1, -1);
+  }
+
+  return this->entries[index];
+}
+
+// OFFSET: 0x00592520
+// FUNCTION: fn_02856
+CashEmotionData::CashEmotionData(int id, int subId, const char* name, int actionIndex, int frameIndex, int actId, int sprId)
+    : id(id), subId(subId), name(name), actionIndex(actionIndex), frameIndex(frameIndex), actId(actId), sprId(sprId) {
+}
