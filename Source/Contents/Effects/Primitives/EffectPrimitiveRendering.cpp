@@ -7258,27 +7258,27 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
   const float* m = this->state.rotTransform.values;
 
   for (int i = 0; i != 4; ++i) {
-    rotVec[i][0].x = vec[i][0].x * m[0] + vec[i][0].y * m[3] + vec[i][0].z * m[6] + m[9];
-    rotVec[i][0].y = vec[i][0].x * m[1] + vec[i][0].y * m[4] + vec[i][0].z * m[7] + m[10];
-    rotVec[i][0].z = vec[i][0].x * m[2] + vec[i][0].y * m[5] + vec[i][0].z * m[8] + m[11];
-    rotVec[i][1].x = vec[i][1].x * m[0] + vec[i][1].y * m[3] + vec[i][1].z * m[6] + m[9];
-    rotVec[i][1].y = vec[i][1].x * m[1] + vec[i][1].y * m[4] + vec[i][1].z * m[7] + m[10];
-    rotVec[i][1].z = vec[i][1].x * m[2] + vec[i][1].y * m[5] + vec[i][1].z * m[8] + m[11];
-    rotVec[i][2].x = vec[i][2].x * m[0] + vec[i][2].y * m[3] + vec[i][2].z * m[6] + m[9];
-    rotVec[i][2].y = vec[i][2].x * m[1] + vec[i][2].y * m[4] + vec[i][2].z * m[7] + m[10];
-    rotVec[i][2].z = vec[i][2].x * m[2] + vec[i][2].y * m[5] + vec[i][2].z * m[8] + m[11];
+    rotVec[static_cast<long long>(i)][0].x = vec[i][0].x * m[0] + vec[i][0].y * m[3] + vec[i][0].z * m[6] + m[9];
+    rotVec[static_cast<long long>(i)][0].y = vec[i][0].x * m[1] + vec[i][0].y * m[4] + vec[i][0].z * m[7] + m[10];
+    rotVec[static_cast<long long>(i)][0].z = vec[i][0].x * m[2] + vec[i][0].y * m[5] + vec[i][0].z * m[8] + m[11];
+    rotVec[static_cast<long long>(i)][1].x = vec[i][1].x * m[0] + vec[i][1].y * m[3] + vec[i][1].z * m[6] + m[9];
+    rotVec[static_cast<long long>(i)][1].y = vec[i][1].x * m[1] + vec[i][1].y * m[4] + vec[i][1].z * m[7] + m[10];
+    rotVec[static_cast<long long>(i)][1].z = vec[i][1].x * m[2] + vec[i][1].y * m[5] + vec[i][1].z * m[8] + m[11];
+    rotVec[static_cast<long long>(i)][2].x = vec[i][2].x * m[0] + vec[i][2].y * m[3] + vec[i][2].z * m[6] + m[9];
+    rotVec[static_cast<long long>(i)][2].y = vec[i][2].x * m[1] + vec[i][2].y * m[4] + vec[i][2].z * m[7] + m[10];
+    rotVec[static_cast<long long>(i)][2].z = vec[i][2].x * m[2] + vec[i][2].y * m[5] + vec[i][2].z * m[8] + m[11];
 
-    this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[i][0]);
+    this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[static_cast<long long>(i)][0]);
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[0].u = uVal;
     this->state.triangles[rpCnt].vertices[0].v = 1.0f;
 
-    this->state.triangles[rpCnt].vertices[1] = ProjectedVertex(wtm, this->placement.position + rotVec[i][1]);
+    this->state.triangles[rpCnt].vertices[1] = ProjectedVertex(wtm, this->placement.position + rotVec[static_cast<long long>(i)][1]);
     this->state.triangles[rpCnt].vertices[1].diffuse = this->state.argb;
     this->state.triangles[rpCnt].vertices[1].u = uVal;
     this->state.triangles[rpCnt].vertices[1].v = 0.0f;
 
-    this->state.triangles[rpCnt].vertices[2] = ProjectedVertex(wtm, this->placement.position + rotVec[i][2]);
+    this->state.triangles[rpCnt].vertices[2] = ProjectedVertex(wtm, this->placement.position + rotVec[static_cast<long long>(i)][2]);
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
     uVal += 0.2f;
     this->state.triangles[rpCnt].vertices[2].u = uVal;
