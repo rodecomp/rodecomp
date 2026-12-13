@@ -639,16 +639,22 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       break;
     }
 
-    int width = b <= 320 ? static_cast<int>(b) : 320;
-    int height = c <= 336 ? static_cast<int>(c) : 336;
+    int width = static_cast<int>(b);
+    int height = static_cast<int>(c);
+    if (width > 320) {
+      width = 320;
+    }
+    if (height > 336) {
+      height = 336;
+    }
     if (width < 232) {
       width = 232;
     }
     if (height < 120) {
       height = 120;
     }
-    height = (height - 120) / 32 * 32 + 120;
     width = (width - 280) / 32 * 32 + 280;
+    height = (height - 120) / 32 * 32 + 120;
 
     if (width != this->geometry.width || height != this->geometry.height) {
       this->Resize(width, height);
