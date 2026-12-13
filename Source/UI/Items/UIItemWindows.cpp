@@ -8905,13 +8905,14 @@ void UIMerchantShopMakeWnd::Paint() {
 // FUNCTION: fn_13426
 int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
-  case UM_SETINFO:
+  case UM_SETINFO: {
     this->saved = reinterpret_cast<ItemWndInfo*>(a);
     if (this->saved->IsValid() == 0) {
       this->saved->Reset();
     }
     this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->expandedHeight, 0);
-    this->categoryFilter = this->saved->selectedTab;
+    int& categoryFilter = this->categoryFilter;
+    categoryFilter = this->saved->selectedTab;
     this->usableFilter = INVENTORY_USABLE_FILTER_ALL;
     this->equipmentFilter = INVENTORY_EQUIPMENT_FILTER_ALL;
     this->miscFilter = INVENTORY_MISC_FILTER_ALL;
@@ -8923,6 +8924,7 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     }
     this->Move(this->saved->x, this->saved->y);
     break;
+  }
   case UM_COMMAND:
     switch (a) {
     case ID_ITEM_COMPARE:
@@ -9018,9 +9020,11 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
       height = tabHeight + 38;
     }
     const int rowsHeight = tabHeight + (height - tabHeight - 38) / 32 * 32;
-    const int newWidth = (width - 280) / 32 * 32 + 280;
-    if (newWidth != this->geometry.width || rowsHeight + 38 != this->geometry.height) {
-      this->Resize(newWidth, rowsHeight + 38);
+    const int newHeight = rowsHeight + 38;
+    const int columnsWidth = (width - 280) / 32 * 32;
+    const int newWidth = columnsWidth + 280;
+    if (newWidth != this->geometry.width || newHeight != this->geometry.height) {
+      this->Resize(newWidth, newHeight);
       this->columns = (newWidth - 40) / 32;
       this->visibleRows = rowsHeight / 32;
       this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
@@ -9070,7 +9074,9 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
                 }
                 break;
               case INVENTORY_USABLE_FILTER_OTHER:
-                include = type == TYPE_SCHANGE || type == TYPE_SPECIAL;
+                if (type == TYPE_SCHANGE || type == TYPE_SPECIAL) {
+                  include = true;
+                }
                 break;
               case INVENTORY_USABLE_FILTER_ALL:
                 include = true;
