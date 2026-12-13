@@ -229,7 +229,19 @@ static __forceinline void UpdateFlowerSegment(CFlowerCastingEffect* effect, CPar
 
   const int age = particle->elapsedFrames;
   int alpha = particle->alpha;
-  if (age > 110) {
+  if constexpr (segmentReference) {
+    if (age < 111) {
+      if (age < 20) {
+        alpha += 5;
+        if (alpha > 180) {
+          alpha = 180;
+        }
+      }
+    } else {
+      const int faded = alpha - 1;
+      alpha = faded >= 0 ? faded : 0;
+    }
+  } else if (age > 110) {
     const int faded = alpha - 1;
     alpha = faded >= 0 ? faded : 0;
   } else if (age < 20) {
