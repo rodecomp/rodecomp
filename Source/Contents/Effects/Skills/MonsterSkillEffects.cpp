@@ -1575,9 +1575,8 @@ static __forceinline void FollowAbyssOwner(const CFromTheAbyssEffect* effect, CE
                            origin.x * view.values[2] + origin.y * view.values[5] + origin.z * view.values[8] + view.values[11]};
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
   viewPosition += emitter->offset;
-  const vector3d world = {viewPosition.x * inverse.values[0] + viewPosition.y * inverse.values[3] + viewPosition.z * inverse.values[6] + inverse.values[9],
-                          viewPosition.x * inverse.values[1] + viewPosition.y * inverse.values[4] + viewPosition.z * inverse.values[7] + inverse.values[10],
-                          viewPosition.x * inverse.values[2] + viewPosition.y * inverse.values[5] + viewPosition.z * inverse.values[8] + inverse.values[11]};
+  vector3d world;
+  TransformPoint(world, inverse, viewPosition);
   emitter->position = world;
 }
 
