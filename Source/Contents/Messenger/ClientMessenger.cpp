@@ -5254,24 +5254,24 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 ReplaceAll(definition->formatText, "{sym}", "{0}");
               }
 
-              result = script->GetFieldStringArray(definition->functions, "func");
-              this->loadValid &= result == 0;
-              if (result != 0) {
-                ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'func' field({2})", categoryName, order, static_cast<int>(result)), 0);
+              int fieldResult = script->GetFieldStringArray(definition->functions, "func");
+              this->loadValid &= fieldResult == 0;
+              if (fieldResult != 0) {
+                ShowErrorDialog(fmt::format("Category({0})'s order[{1}] has invaild 'func' field({2})", categoryName, order, static_cast<int>(fieldResult)), 0);
               }
               if (!this->loadValid) {
                 break;
               }
 
-              const std::size_t functionCount = definition->functions.size();
-              this->loadValid &= functionCount != 0;
-              if (functionCount == 0) {
+              const bool hasFunctions = definition->functions.size() != 0;
+              this->loadValid &= hasFunctions;
+              if (hasFunctions == false) {
                 ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has 0 value", categoryName, order), 0);
               }
               if (this->loadValid) {
-                const std::size_t functionCountMax = definition->functions.size();
-                this->loadValid &= functionCountMax <= 2;
-                if (functionCountMax > 2) {
+                const bool fewFunctions = definition->functions.size() <= 2;
+                this->loadValid &= fewFunctions;
+                if (fewFunctions == false) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has more than 2 values", categoryName, order), 0);
                 }
                 if (!this->loadValid) {
@@ -5288,8 +5288,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                   break;
                 }
 
-                this->loadValid &= values.size() == 1;
-                if (values.size() != 1) {
+                const bool singleValue = values.size() == 1;
+                this->loadValid &= singleValue;
+                if (singleValue == false) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table has too many key-value pair", categoryName, order), 0);
                 }
                 if (!this->loadValid) {
@@ -5297,8 +5298,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 }
 
                 for (const auto& value : values) {
-                  definition->functionMode = value.first;
                   definition->mode = value.second;
+                  definition->functionMode = value.first;
                   if (!hasValue) {
                     this->loadValid &= value.second == EQUIP_PROPERTY_ONE;
                     if (definition->mode != EQUIP_PROPERTY_ONE) {
@@ -5352,9 +5353,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 if (!valid) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
                 }
-                valid = definition->signLabels.size() == 0 || definition->signLabels.size() == 2;
-                this->loadValid &= valid;
-                if (!valid) {
+                const bool validSignLabels = definition->signLabels.size() == 0 || definition->signLabels.size() == 2;
+                this->loadValid &= validSignLabels;
+                if (!validSignLabels) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s value table has invaild 'sym' field", categoryName, order), 0);
                 }
                 for (std::string& symbolText : definition->signLabels) {
@@ -5373,16 +5374,17 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 }
 
                 if (result == 0) {
-                  this->loadValid &= separators.size() == 1;
-                  if (separators.size() != 1) {
+                  const bool singleSeparator = separators.size() == 1;
+                  this->loadValid &= singleSeparator;
+                  if (singleSeparator == false) {
                     ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'sep' table has too many key-value pair", categoryName, order), 0);
                   }
                   if (!this->loadValid) {
                     break;
                   }
                   for (const auto& separator : separators) {
-                    definition->separatorMode = separator.first;
                     definition->separator = separator.second;
+                    definition->separatorMode = separator.first;
                   }
                 }
 
