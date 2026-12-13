@@ -208,31 +208,25 @@ void CSprArrowEffect::OnProcess() {
     const float dx = this->sourcePosition[0] - this->spriteParticle->position.x;
     const float dy = this->sourcePosition[1] - this->spriteParticle->position.y;
     const float dz = this->sourcePosition[2] - this->spriteParticle->position.z;
-    const vector3d velocity{dx * 0.125f, dy * 0.125f, dz * 0.125f};
-    this->velocityX = velocity.x;
-    this->velocityZ = velocity.z;
-    this->velocityY = velocity.y;
+    this->velocity = vector3d{dx, dy, dz} * 0.125f;
 
     const float lengthSquared = dy * dy + dx * dx + dz * dz;
     const float length = SquareRoot(lengthSquared);
     if (length < 40.0f) {
       this->travelSpeedScale = 40.0f / length;
-      this->velocityX *= this->travelSpeedScale;
-      this->velocityY *= this->travelSpeedScale;
-      this->velocityZ *= this->travelSpeedScale;
+      this->velocity *= this->travelSpeedScale;
     }
 
-    float angle = 0.0f;
-    if (dx != 0.0f || dz != 0.0f) {
-      angle = static_cast<float>(std::atan2(static_cast<double>(-dx), static_cast<double>(-dz))) / 3.141592f * 180.0f;
-      if (angle < 0.0f) {
-        angle += 360.0f;
-      }
+    if (0.0f != dx || 0.0f != dz) {
+      const float angle = static_cast<float>(std::atan2(static_cast<double>(-dx), static_cast<double>(-dz))) / 3.141592f * 180.0f;
+      this->heading = angle < 0.0f ? angle + 360.0f : angle;
+    } else {
+      this->heading = 0.0f;
     }
-    this->heading = angle;
 
     const float inverse = 1.0f / SquareRoot(lengthSquared);
-    this->spriteParticle->position += vector3d{inverse * dx * 2.5f, inverse * dy * 2.5f, inverse * dz * 2.5f};
+    const vector3d offset{inverse * dx * 2.5f, inverse * dy * 2.5f, inverse * dz * 2.5f};
+    this->spriteParticle->position += offset;
     delay = this->delayFrames;
   }
 
@@ -245,8 +239,8 @@ void CSprArrowEffect::OnProcess() {
 
   CSpriteParticle* particle = this->spriteParticle;
   particle->angle = this->heading - g_modeMgr.GetGameMode()->camera->camera.yaw;
-  const vector3d travelled{time * this->velocityX + this->startX, this->velocityY * time + this->startY,
-                           this->velocityZ * time + this->startZ};
+  const vector3d travelled{this->velocity.x * time + this->start.x, this->velocity.y * time + this->start.y,
+                           this->velocity.z * time + this->start.z};
   CSpriteParticle* sprite = this->spriteParticle;
   auto& position = sprite->position;
   position.x = travelled.x + sprite->velocity.x;
@@ -4828,9 +4822,9 @@ void CSprArrowEffect::Open() {
   particle->position.y = position->y;
   particle->position.z = position->z;
   this->startTick = static_cast<int>(timeGetTime());
-  this->startX = position->x;
-  this->startY = position->y;
-  this->startZ = position->z;
+  this->start.x = position->x;
+  this->start.y = position->y;
+  this->start.z = position->z;
 }
 
 struct CylinderEdge {

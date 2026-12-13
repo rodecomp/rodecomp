@@ -52,8 +52,8 @@ public:
 class CSprArrowEffect : public CEffect {
 public:
   CSprArrowEffect()
-      : CEffect(EF_SPR_ARROW), spriteParticle(nullptr), startTick(0), startX(0), startY(0), startZ(0), velocityX(0),
-        velocityY(0), velocityZ(0), travelSpeedScale(1.0f), heading(0), delayFrames(0), spriteFrame(0), launched(0),
+      : CEffect(EF_SPR_ARROW), spriteParticle(nullptr), startTick(0), start{0.0f, 0.0f, 0.0f}, velocity{0.0f, 0.0f, 0.0f},
+        travelSpeedScale(1.0f), heading(0), delayFrames(0), spriteFrame(0), launched(0),
         alive(1) {}
 
   void Open() override;
@@ -65,12 +65,8 @@ public:
   void SetBulletSprite(int job);
   /* 00CC */ CSpriteParticle* spriteParticle;
   /* 00D0 */ int startTick;
-  /* 00D4 */ float startX;
-  /* 00D8 */ float startY;
-  /* 00DC */ float startZ;
-  /* 00E0 */ float velocityX;
-  /* 00E4 */ float velocityY;
-  /* 00E8 */ float velocityZ;
+  /* 00D4 */ vector3d start;
+  /* 00E0 */ vector3d velocity;
   /* 00EC */ float travelSpeedScale;
   /* 00F0 */ float heading;
   /* 00F4 */ float delayFrames;
