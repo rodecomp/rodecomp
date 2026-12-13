@@ -139,28 +139,29 @@ bool CSession::IsPetAccessory(int itemId) {
 // OFFSET: 0x00E19BB0
 // FUNCTION: fn_23847
 void CSession::InitPetActionTable() {
-  const int hng = g_cashEmotionMgr->FindEmotionId("ET_HNG");
-  const int kik = g_cashEmotionMgr->FindEmotionId("ET_KIK");
-  const int fret = g_cashEmotionMgr->FindEmotionId("ET_FRET");
-  const int cry = g_cashEmotionMgr->FindEmotionId("ET_CRY");
-  const int sweat = g_cashEmotionMgr->GetSpecialEmotion(CashEmotionSpecial::Sweat);
-  const int scratch = g_cashEmotionMgr->FindEmotionId("ET_SCRATCH");
-  const int ok = g_cashEmotionMgr->FindEmotionId("ET_OK");
-  const int aha = g_cashEmotionMgr->FindEmotionId("ET_AHA");
-  const int smile = g_cashEmotionMgr->FindEmotionId("ET_SMILE");
-  const int delight = g_cashEmotionMgr->FindEmotionId("ET_DELIGHT");
-  const int thanks = g_cashEmotionMgr->FindEmotionId("ET_THANKS");
-  const int profuselySweat = g_cashEmotionMgr->FindEmotionId("ET_PROFUSELY_SWEAT");
-  const int throb = g_cashEmotionMgr->FindEmotionId("ET_THROB");
-  const int best = g_cashEmotionMgr->FindEmotionId("ET_BEST");
-  const int bigthrob = g_cashEmotionMgr->FindEmotionId("ET_BIGTHROB");
-  const int stareAbout = g_cashEmotionMgr->FindEmotionId("ET_STARE_ABOUT");
-  const int think = g_cashEmotionMgr->FindEmotionId("ET_THINK");
-  const int huk = g_cashEmotionMgr->FindEmotionId("ET_HUK");
-  const int help = g_cashEmotionMgr->FindEmotionId("ET_HELP");
-  const int chup = g_cashEmotionMgr->GetSpecialEmotion(CashEmotionSpecial::Chup);
-  g_cashEmotionMgr->FindEmotionId("ET_MONEY");
-  const int surprise = g_cashEmotionMgr->FindEmotionId("ET_SURPRISE");
+  CCashEmotionMgr*& emotionMgr = g_cashEmotionMgr;
+  const int hng = emotionMgr->FindEmotionId("ET_HNG");
+  const int kik = emotionMgr->FindEmotionId("ET_KIK");
+  const int fret = emotionMgr->FindEmotionId("ET_FRET");
+  const int cry = emotionMgr->FindEmotionId("ET_CRY");
+  const int sweat = emotionMgr->GetSpecialEmotion(CashEmotionSpecial::Sweat);
+  const int scratch = emotionMgr->FindEmotionId("ET_SCRATCH");
+  const int ok = emotionMgr->FindEmotionId("ET_OK");
+  const int aha = emotionMgr->FindEmotionId("ET_AHA");
+  const int smile = emotionMgr->FindEmotionId("ET_SMILE");
+  const int delight = emotionMgr->FindEmotionId("ET_DELIGHT");
+  const int thanks = emotionMgr->FindEmotionId("ET_THANKS");
+  const int profuselySweat = emotionMgr->FindEmotionId("ET_PROFUSELY_SWEAT");
+  const int throb = emotionMgr->FindEmotionId("ET_THROB");
+  const int best = emotionMgr->FindEmotionId("ET_BEST");
+  const int bigthrob = emotionMgr->FindEmotionId("ET_BIGTHROB");
+  const int stareAbout = emotionMgr->FindEmotionId("ET_STARE_ABOUT");
+  const int think = emotionMgr->FindEmotionId("ET_THINK");
+  const int huk = emotionMgr->FindEmotionId("ET_HUK");
+  const int help = emotionMgr->FindEmotionId("ET_HELP");
+  const int chup = emotionMgr->GetSpecialEmotion(CashEmotionSpecial::Chup);
+  emotionMgr->FindEmotionId("ET_MONEY");
+  const int surprise = emotionMgr->FindEmotionId("ET_SURPRISE");
 
   this->m_petActionTable[0][0][0] = hng;
   this->m_petActionTable[0][0][1] = hng;
