@@ -404,13 +404,14 @@ void UIDragMiniPartyWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
   std::string prefix = "유저인터페이스\\renewalparty\\";
   if (this->member.valid) {
+    const int job = this->member.job;
     int yOffset = this->member.leader ? 0 : 2;
-    int dead = 0;
+    bool dead = false;
     if (this->member.dead == 1) {
-      dead = 1;
+      dead = true;
     } else if (g_session.m_aid == this->member.accountId) {
       if (g_modeMgr.GetGameMode()->isPlayerDead == 1) {
-        dead = 1;
+        dead = true;
       }
     }
     const char* jobFmt = "%sicon_jobs_%d.bmp";
@@ -418,7 +419,7 @@ void UIDragMiniPartyWnd::Paint() {
       jobFmt = "%sicon_jobs_%d_die.bmp";
     }
     char path[256];
-    sprintf(path, jobFmt, prefix.c_str(), this->member.job);
+    sprintf(path, jobFmt, prefix.c_str(), job);
     this->DrawBitmap(
       this->iconPositions[this->iconIndex].x,
       this->iconPositions[this->iconIndex].y + yOffset,
@@ -428,12 +429,8 @@ void UIDragMiniPartyWnd::Paint() {
 
     if (this->member.leader == 0) {
       sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
-      this->DrawBitmap(
-        this->iconPositions[this->iconIndex].x + 2,
-        0,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
-        true
-      );
+      CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      this->DrawBitmap(this->iconPositions[this->iconIndex].x + 2, 0, crownBmp, true);
     }
 
     const std::string mapName = g_session.GetMapDisplayName(this->member.map.c_str());
@@ -484,12 +481,8 @@ void UIDragMiniPartyWnd::Paint() {
 
     CBitmapRes* statusBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
     if (this->gauge) {
-      this->DrawBitmap(
-        static_cast<int>(this->geometry.width * 0.8f),
-        this->gauge->geometry.y - 5,
-        statusBmp,
-        true
-      );
+      const int statusY = this->gauge->geometry.y - 5;
+      this->DrawBitmap(static_cast<int>(this->geometry.width * 0.8f), statusY, statusBmp, true);
     }
   }
 }
