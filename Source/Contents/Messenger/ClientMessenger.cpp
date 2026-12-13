@@ -5400,7 +5400,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 }
 
                 if (result == 0) {
-                  valid = this->randomOptionDefinitions.find(randomOption) == this->randomOptionDefinitions.end();
+                  const std::unordered_map<int, EquipmentPropertyDefinition*>& options = this->randomOptionDefinitions;
+                  valid = options.end() == options.find(randomOption);
                   this->loadValid &= valid;
                   if (!valid) {
                     ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s rndOpt value is already defined: {2}", category, order,
