@@ -299,39 +299,37 @@ void CLightSphereEffect::OnProcess() {
       const float radius = particle->scale * g_sinTable[phase] + particle->scale;
       const int yaw = static_cast<int>(particle->angle);
       const float flat = radius * g_cosTable[pitch];
-      const float corner0X = flat * g_cosTable[yaw];
-      const float corner0Z = flat * g_sinTable[yaw];
-      const float corner0Y = radius * g_sinTable[pitch] - particle->animationParameter;
-      const float baseY = -particle->animationParameter;
+      points[0].x = flat * g_cosTable[yaw];
+      points[0].y = radius * g_sinTable[pitch] - particle->animationParameter;
+      points[0].z = flat * g_sinTable[yaw];
+      points[2].y = -particle->animationParameter;
 
-      float corner1X;
-      float corner1Z;
-      float corner2X;
-      float corner2Z;
       if (0.0f == particle->animationParameters[0]) {
-        corner2X = g_depthAverageHalf;
-        corner1Z = 0.0f;
-        corner2Z = 0.0f;
-        corner1X = g_effectHoverUpperY;
+        points[1].x = 0.5f;
+        points[1].y = -particle->animationParameter;
+        points[1].z = 0.0f;
+        points[2].x = -0.5f;
+        points[2].z = 0.0f;
       } else {
-        corner2X = 0.0f;
-        corner1Z = g_effectHoverUpperY;
-        corner2Z = g_depthAverageHalf;
-        corner1X = 0.0f;
+        points[1].x = 0.0f;
+        points[1].y = -particle->animationParameter;
+        points[1].z = 0.5f;
+        points[2].x = 0.0f;
+        points[2].z = -0.5f;
       }
 
-      particle->vertices[0].z = corner0Z;
-      particle->vertices[1].z = corner0Z;
-      particle->vertices[0].x = corner0X;
-      particle->vertices[0].y = corner0Y;
-      particle->vertices[1].x = corner0X;
-      particle->vertices[1].y = corner0Y;
-      particle->vertices[2].x = corner1X;
-      particle->vertices[2].y = baseY;
-      particle->vertices[2].z = corner1Z;
-      particle->vertices[3].x = corner2X;
-      particle->vertices[3].y = baseY;
-      particle->vertices[3].z = corner2Z;
+      particle->vertices[0].x = points[0].x;
+      particle->vertices[0].y = points[0].y;
+      particle->vertices[0].z = points[0].z;
+      particle->vertices[1].x = points[0].x;
+      particle->vertices[1].y = points[0].y;
+      particle->vertices[1].z = points[0].z;
+      particle->vertices[2].x = points[2].x;
+      particle->vertices[2].y = points[2].y;
+      particle->vertices[2].z = points[2].z;
+      particle->vertices[3].x = points[1].x;
+      particle->vertices[3].y = points[1].y;
+      particle->vertices[3].z = points[1].z;
     }
 
     ++particle->elapsedFrames;
