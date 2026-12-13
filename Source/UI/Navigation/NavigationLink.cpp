@@ -1203,11 +1203,19 @@ UITextButton* CCreateLineInfo::CreateLinkWindow(const std::string& text, const s
   }
 
   const int width = MeasureText(this->m_parent, text, style).cx;
-  const std::uint32_t color = type == LINE_SEGMENT_URL ? 0xE6A300 : 0xF4934A;
-  const std::uint32_t hoverColor = type == LINE_SEGMENT_URL ? 0xEFB700 : 0xFF7864;
+  std::pair<std::uint32_t, std::uint32_t> colors;
+  switch (type) {
+  case LINE_SEGMENT_URL:
+    colors = std::make_pair(0xE6A300u, 0xEFB700u);
+    break;
+  default:
+    colors = std::make_pair(0xF4934Au, 0xFF7864u);
+    break;
+  }
+
   UITextButton* button = new UITextButton();
-  button->Configure(text.c_str(), color, 0, 12, 0, 1);
-  button->m_hoverColor = hoverColor;
+  button->Configure(text.c_str(), colors.first, 0, 12, 0, 1);
+  button->m_hoverColor = colors.second;
   button->SetId(type);
   button->ResizeToTextClipped(width + 1, button->geometry.height);
 
