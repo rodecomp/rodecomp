@@ -556,24 +556,25 @@ void CHealEffect::ProcessCone(CParticle* particle) {
 
 // INLINED
 static __forceinline void UpdateSparkParticle(CParticle* particle, const int& effectId, const int& age, const int& segment) {
-  particle->angleParameter += particle->angleParameter - 5 >= 0 ? -5 : 355;
+  CParticle*& spark = particle;
+  spark->angleParameter += spark->angleParameter - 5 >= 0 ? -5 : 355;
 
-  int alpha = particle->alpha;
+  int alpha = spark->alpha;
   if (age <= 10) {
     alpha += 15;
   } else if (effectId != EF_HEAL) {
     if ((5 - segment) * 7 == age ||
         36 - segment * 7 == age) {
-      particle->SetTexture("effect\\pok3.tga");
+      spark->SetTexture("effect\\pok3.tga");
     } else {
-      particle->SetTexture("effect\\pok1.tga");
+      spark->SetTexture("effect\\pok1.tga");
     }
   }
   alpha -= 3;
-  particle->alpha = alpha >= 0 ? alpha : 0;
+  spark->alpha = alpha >= 0 ? alpha : 0;
 
-  const vector3d offset = {particle->offsetX - 0.0f, particle->offsetY - particle->animationParameter, particle->offsetZ - 0.0f};
-  particle->offset = offset;
+  const vector3d offset = {spark->offsetX - 0.0f, spark->offsetY - spark->animationParameter, spark->offsetZ - 0.0f};
+  spark->offset = offset;
 }
 
 // OFFSET: 0x00B69060
