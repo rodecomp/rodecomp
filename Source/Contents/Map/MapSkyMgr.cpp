@@ -322,12 +322,11 @@ void CWeatherEffect::StopLightning() {
 
 // INLINED
 static int ClampedRandom(int range) {
-  int result = 0;
-  if (range != 0) {
-    const int value = rand() % range;
-    result = value >= 0 ? value : 0;
+  if (range == 0) {
+    return 0;
   }
-  return result;
+  const int value = rand() % range;
+  return value >= 0 ? value : 0;
 }
 
 // INLINED
@@ -359,13 +358,12 @@ static void SetCloudScriptParameters(CCloud* cloud, int integerA, int integerB, 
 // FUNCTION: fn_03436
 void CMapSkyMgr::CreateClouds(const std::string& mapName) {
   int typeCount = 0;
-  auto& script = this->m_script;
-  script->Call("GetCloudTypeNum", "s>d", mapName.c_str(), &typeCount);
+  this->m_script->Call("GetCloudTypeNum", "s>d", mapName.c_str(), &typeCount);
 
-  const int mapWidth =
-    g_modeMgr.GetGameMode()->scene->terrain->width * g_modeMgr.GetGameMode()->scene->terrain->cellSize;
-  const int mapHeight =
-    g_modeMgr.GetGameMode()->scene->terrain->height * g_modeMgr.GetGameMode()->scene->terrain->cellSize;
+  const float mapWidth = static_cast<float>(
+    g_modeMgr.GetGameMode()->scene->terrain->width * g_modeMgr.GetGameMode()->scene->terrain->cellSize);
+  const float mapHeight = static_cast<float>(
+    g_modeMgr.GetGameMode()->scene->terrain->height * g_modeMgr.GetGameMode()->scene->terrain->cellSize);
 
   for (int type = 1; type <= typeCount; ++type) {
     int count = 0;
@@ -386,7 +384,7 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
     double param7 = 0.0;
     unsigned char flag = 1;
 
-    script->Call(
+    this->m_script->Call(
       "GetCloudInfo",
       "sd>dddddlllddlddlllb",
       mapName.c_str(),
@@ -410,15 +408,15 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
       &flag
     );
 
-    const float spanX = static_cast<float>(mapWidth) / static_cast<float>(count + 1);
-    const float spanZ = static_cast<float>(mapHeight) / static_cast<float>(count + 1);
+    const float spanX = mapWidth / static_cast<float>(count + 1);
+    const float spanZ = mapHeight / static_cast<float>(count + 1);
     for (int index = 0; index < count; ++index) {
       const int signX = ClampedRandom(2);
-      const int offsetX = ClampedRandom(static_cast<int>(static_cast<float>(mapWidth) * 0.5f));
+      const int offsetX = ClampedRandom(static_cast<int>(mapWidth * 0.5f));
       const float x = static_cast<float>((1 - 2 * signX) * offsetX);
 
       const int signZ = ClampedRandom(2);
-      const int offsetZ = ClampedRandom(static_cast<int>(static_cast<float>(mapHeight) * 0.5f));
+      const int offsetZ = ClampedRandom(static_cast<int>(mapHeight * 0.5f));
       const float z = static_cast<float>((1 - 2 * signZ) * offsetZ);
       const float y = static_cast<float>(posY);
 
