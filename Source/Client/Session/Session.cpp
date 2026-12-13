@@ -1114,6 +1114,7 @@ static bool IsTalkCommand(const std::string& token) {
 // OFFSET: 0x00DE1010
 // FUNCTION: fn_23478
 int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
+  std::string* const out = parts;
   int offset = 0;
   if (text == nullptr) {
     *talkType = TT_UNKNOWN;
@@ -1175,9 +1176,9 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       const int volumeValue = g_soundMgr->sampleVolume;
       char volume[36];
       _itoa(volumeValue, volume, 10);
-      parts[0] = volume;
+      out[0] = volume;
     } else {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     }
     offset = -1;
   } else if (tokenizer[0] == "/" "bv" || tokenizer[0] == "/" "\xA4\xD0" "\xA4\xBD") {
@@ -1186,30 +1187,30 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
       const int volumeValue = g_soundMgr->Volume();
       char volume[36];
       _itoa(volumeValue, volume, 10);
-      parts[0] = volume;
+      out[0] = volume;
     } else {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     }
     offset = -1;
   } else if ((tokenizer[0] == "/" "gc" || tokenizer[0] == "/" "g" "u" "i" "l" "d" "c" "h" "a" "t") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_GUILD_CHAT;
-    parts[0] = text + (tokenizer[0] != "/" "gc" ? 11 : 4);
+    out[0] = text + (tokenizer[0] != "/" "gc" ? 11 : 4);
     offset = -1;
   } else if ((tokenizer[0] == "/ex" || tokenizer[0] == "/\xC2\xF7\xB4\xDC") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_EX;
-    parts[0] = text + (tokenizer[0] == "/ex" ? 4 : 6);
+    out[0] = text + (tokenizer[0] == "/ex" ? 4 : 6);
     offset = -1;
   } else if ((tokenizer[0] == "/in" || tokenizer[0] == "/\xC7\xD8\xC1\xA6") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_IN;
-    parts[0] = text + (tokenizer[0] == "/in" ? 4 : 6);
+    out[0] = text + (tokenizer[0] == "/in" ? 4 : 6);
     offset = -1;
   } else if (tokenizer[0] == "/red") {
     *talkType = TT_IS_REDCELL;
     offset = -1;
     for (int index = 1; index < tokenizer.TokenCount(); ++index) {
       const std::string& token = tokenizer[index];
-      parts[0] += token;
-      parts[0] += " ";
+      out[0] += token;
+      out[0] += " ";
     }
   } else if ((tokenizer[0] == "/"
                               "\xB0\xC5"
@@ -1237,23 +1238,23 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
                               "\xB9\xCC") &&
              tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_EXCHANGE_ITEM;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if ((tokenizer[0] == "/\xB1\xE6\xB5\xE5" || tokenizer[0] == "/rlfem" || tokenizer[0] == "/guild") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_MAKE_GUILD;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if ((tokenizer[0] == "/" "\xC7\xD8" "\xC3\xBC" || tokenizer[0] == "/gocp" || tokenizer[0] == "/breakguild") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_BREAK_GUILD;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if ((tokenizer[0] == "/결성" || tokenizer[0] == "/ruftjd" || tokenizer[0] == "/organize") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_MAKE_GROUP;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if ((tokenizer[0] == "/몬스터" || tokenizer[0] == "/아이템" || tokenizer[0] == "/item" || tokenizer[0] == "/monster") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_ITEM_CREATE;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     if (tokenizer.TokenCount() > 2) {
       std::string joined;
       for (int index = 1; index < tokenizer.TokenCount(); ++index) {
@@ -1263,26 +1264,26 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
           joined.append(tokenizer[index]);
         }
       }
-      parts[0] = joined;
+      out[0] = joined;
     }
     offset = -1;
   } else if ((tokenizer[0] == "/맵이동" || tokenizer[0] == "/mapmove" || tokenizer[0] == "/mm") && tokenizer.TokenCount() > 1) {
     *talkType = TT_REQ_MOVETO_MAP;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
     if (tokenizer.TokenCount() == 4) {
-      parts[1] = tokenizer[2];
-      parts[2] = tokenizer[3];
+      out[1] = tokenizer[2];
+      out[2] = tokenizer[3];
     } else {
-      parts[1] = parts[2] = "0";
+      out[1] = out[2] = "0";
     }
   } else if ((tokenizer[0] == "/제명" || tokenizer[0] == "/wpaud" || tokenizer[0] == "/expel") && tokenizer.TokenCount() == 2) {
     *talkType = TT_REQ_EXPEL_GROUP_MEMBER;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/sm" && tokenizer.TokenCount() == 2) {
     *talkType = TT_TEST_SHOW_IMAGE;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/resetstate") {
     *talkType = TT_REQ_RESETSTATE;
@@ -1290,16 +1291,16 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
   } else if (tokenizer[0] == "/resetskill") {
     *talkType = TT_REQ_RESETSKILL;
     if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     } else {
-      parts[0] = "1";
+      out[0] = "1";
     }
     offset = -1;
   } else if ((tokenizer[0] == "/changemaptype" || tokenizer[0] == "/cmt") && tokenizer.TokenCount() == 4) {
     *talkType = TT_CHANGE_MAPTYPE;
-    parts[0] = tokenizer[1];
-    parts[1] = tokenizer[2];
-    parts[2] = tokenizer[3];
+    out[0] = tokenizer[1];
+    out[1] = tokenizer[2];
+    out[2] = tokenizer[3];
     offset = -1;
   } else if (tokenizer[0] == "/emblem" || tokenizer[0] == "/엠블렘" || tokenizer[0] == "/앰블렘" || tokenizer[0] == "/dpaqmffpa" || tokenizer[0] == "/doaqmffpa") {
     *talkType = TT_SHOW_EMBLEM_ON_OFF;
@@ -1315,29 +1316,29 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if (tokenizer[0] == "/remove" && tokenizer.TokenCount() == 2) {
     *talkType = TT_REMOVE;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/summon" && tokenizer.TokenCount() == 2) {
     *talkType = TT_RECALL_GID;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/shift") {
     *talkType = TT_SHIFT;
     for (int index = 0; index < tokenizer.TokenCount() - 1; ++index) {
-      parts[index] = tokenizer[index + 1];
+      out[index] = tokenizer[index + 1];
     }
     offset = -1;
   } else if (tokenizer[0] == "/recall" && tokenizer.TokenCount() == 2) {
     *talkType = TT_RECALL_AID;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/check" && tokenizer.TokenCount() == 2) {
     *talkType = TT_CHECK_ID;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/rc" && tokenizer.TokenCount() == 2) {
     *talkType = TT_RC_ID;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
     offset = -1;
   } else if (tokenizer[0] == "/요금") {
     *talkType = TT_BILLING_INFO;
@@ -1386,7 +1387,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     message = "";
     *talkType = TT_EX_HI;
     if (tokenizer.TokenCount() > 1) {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
       for (int index = 1; index < tokenizer.TokenCount(); ++index) {
         message.append(tokenizer[index]);
         message.append(" ");
@@ -1399,7 +1400,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     std::string command(text);
     const std::size_t space = command.find(" ", 0);
     if (space != std::string::npos) {
-      parts[0] = command.erase(0, space + 1);
+      out[0] = command.erase(0, space + 1);
     } else {
       g_windowMgr.SetChatInputText(LookupMessage(MSI_PARTY_INVITE));
     }
@@ -1409,31 +1410,31 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     std::string command(text);
     const std::size_t space = command.find(" ", 0);
     if (space != std::string::npos) {
-      parts[0] = command.erase(0, space + 1);
+      out[0] = command.erase(0, space + 1);
     } else {
       g_windowMgr.SetChatInputText(LookupMessage(MSI_GUILD_INVITE));
     }
     offset = -1;
   } else if (tokenizer[0] == "/web" && tokenizer.TokenCount() >= 2) {
     *talkType = TT_WEB_BROWSER;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
   } else if ((tokenizer[0] == "/navi" || tokenizer[0] == "/navigation") && tokenizer.TokenCount() >= 3) {
     *talkType = TT_NAVIGATION;
     offset = -1;
-    parts[0] = tokenizer[1];
-    parts[1] = tokenizer[2];
+    out[0] = tokenizer[1];
+    out[1] = tokenizer[2];
   } else if ((tokenizer[0] == "/navi2" || tokenizer[0] == "/navigation2") && tokenizer.TokenCount() >= 4) {
     *talkType = TT_NAVIGATION2;
     offset = -1;
-    parts[0] = tokenizer[1];
-    parts[1] = tokenizer[2];
-    parts[2] = tokenizer[3];
+    out[0] = tokenizer[1];
+    out[1] = tokenizer[2];
+    out[2] = tokenizer[3];
   } else if (tokenizer[0] == "/naviopen") {
     *talkType = TT_NAVIGATION3;
     offset = -1;
   } else if ((tokenizer[0] == "/cl" || tokenizer[0] == "/clanchat") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_CLAN_CHAT;
-    parts[0] = text + (tokenizer[0] != "/cl" ? 10 : 4);
+    out[0] = text + (tokenizer[0] != "/cl" ? 10 : 4);
     offset = -1;
   } else if (tokenizer[0] == LookupMessage(MSI_BARGAINSALE_TOOLWND_CALL)) {
     *talkType = TT_REQ_BARGAINSALE;
@@ -1457,21 +1458,21 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     *talkType = TT_MACRO_PREVIEW;
     offset = -1;
     if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     }
   } else if (tokenizer[0] == "/매크로신고" || tokenizer[0] == "/macro_detector" || tokenizer[0] == "/md") {
     *talkType = TT_MACRO_DETECTOR;
     offset = -1;
     if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     }
   } else if (tokenizer[0] == "/setcamera" && tokenizer.TokenCount() > 2) {
     *talkType = TT_SET_CAMERA;
-    parts[0] = tokenizer[1];
-    parts[1] = tokenizer[2];
+    out[0] = tokenizer[1];
+    out[1] = tokenizer[2];
     offset = -1;
     if (tokenizer.TokenCount() == 4) {
-      parts[2] = tokenizer[3];
+      out[2] = tokenizer[3];
     }
   } else if (tokenizer[0] == "/resetcooltime" || tokenizer[0] == "/rct") {
     *talkType = TT_RESET_COOLTIME;
@@ -1488,7 +1489,7 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
   } else if (tokenizer[0] == "/prison") {
     *talkType = TT_PRISON_USER;
     if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     }
     offset = -1;
   } else if (tokenizer[0] == "/계정한정" || tokenizer[0] == "/accountlimitedtool") {
@@ -1499,19 +1500,19 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if (tokenizer[0] == "/removeon") {
     *talkType = TT_REMOVE_ON;
-    parts[0] = tokenizer.TokenCount() >= 2 ? tokenizer[1] : std::string("0");
-    parts[1] = tokenizer.TokenCount() >= 3 ? tokenizer[2] : std::string("0");
+    out[0] = tokenizer.TokenCount() >= 2 ? tokenizer[1] : std::string("0");
+    out[1] = tokenizer.TokenCount() >= 3 ? tokenizer[2] : std::string("0");
     offset = -1;
   } else if (tokenizer[0] == "/removeoff") {
     *talkType = TT_REMOVE_OFF;
     if (tokenizer.TokenCount() >= 2) {
-      parts[0] = tokenizer[1];
+      out[0] = tokenizer[1];
     }
     offset = -1;
   } else if ((tokenizer[0] == "/MacroChecker" || tokenizer[0] == "/macrochecker") && tokenizer.TokenCount() > 1) {
     *talkType = TT_MACRO_CHECKER_MAP;
     offset = -1;
-    parts[0] = tokenizer[1];
+    out[0] = tokenizer[1];
   } else if (tokenizer[0] == "/ProbabilityTest" || tokenizer[0] == "/확률테스트") {
     *talkType = TT_PROBABILITY_TEST;
     offset = -1;
