@@ -5813,13 +5813,13 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
 
   char message[256];
   std::memset(message, 0, sizeof(message));
-  const bool active = packet->state != 0;
-  std::uint32_t color = active ? 0xFFFF00 : 0xFF;
-  if (active) {
+  std::uint32_t color;
+  bool colorSet = false;
+  if (packet->state != 0) {
     if (packet->aid == g_session.m_aid) {
       ActiveSkillEffect effect;
-      effect.expiration = 999999;
       effect.id = packet->type;
+      effect.expiration = 999999;
       if (!this->IsExcludedSkillEffectId(packet->type)) {
         for (std::vector<ActiveSkillEffect>::iterator it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end();) {
           if (it->id == packet->type) {
@@ -6286,11 +6286,15 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       break;
     case EFST_ALL_STAT_DOWN:
       color = 0xFF;
+      colorSet = true;
       std::sprintf(message, LookupMessage(MSI_NPC_ALL_STAT_DOWN));
       break;
     default:
       this->RefreshStatusStateEffect(packet->aid);
       return;
+    }
+    if (!colorSet) {
+      color = 0xFFFF00;
     }
   } else {
     if (packet->aid == g_session.m_aid) {
@@ -6941,6 +6945,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       break;
     case EFST_ALL_STAT_DOWN:
       color = 0xFFFF00;
+      colorSet = true;
       std::sprintf(message, LookupMessage(MSI_NPC_ALL_STAT_DOWN_RESET));
       break;
     case EFST_SOULCURSE:
@@ -7077,12 +7082,16 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
         const EfstActionMessage action = CSkillActionMgr::GetInstance()->GetEfstEndMessage(packet->type);
         if (action.text) {
           color = action.color;
+          colorSet = true;
           StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", action.text);
         }
         break;
       }
       this->RefreshStatusStateEffect(packet->aid);
       return;
+    }
+    if (!colorSet) {
+      color = 0xFF;
     }
   }
 
