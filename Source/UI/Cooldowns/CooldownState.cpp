@@ -82,49 +82,29 @@ void CooldownState::UpdateSegment(std::uint32_t progress) {
     } else {
       this->angle = static_cast<float>((static_cast<double>(progress) / static_cast<double>(this->duration)) * 360.0);
     }
-    int backwardCount = 0;
-    int forwardCount = 0;
     if (this->angle >= 0 && this->angle < 45) {
       this->segment = 0;
-      backwardCount = 24;
-      forwardCount = 3;
     } else if (this->angle >= 45 && this->angle < 90) {
       this->segment = 1;
-      backwardCount = 21;
-      forwardCount = 6;
     } else if (this->angle >= 90 && this->angle < 135) {
       this->segment = 2;
-      backwardCount = 18;
-      forwardCount = 9;
     } else if (this->angle >= 135 && this->angle < 180) {
       this->segment = 3;
-      backwardCount = 15;
-      forwardCount = 12;
     } else if (this->angle >= 180 && this->angle < 225) {
       this->segment = 4;
-      backwardCount = 12;
-      forwardCount = 15;
     } else if (this->angle >= 225 && this->angle < 270) {
       this->segment = 5;
-      backwardCount = 9;
-      forwardCount = 18;
     } else if (this->angle >= 270 && this->angle < 315) {
       this->segment = 6;
-      backwardCount = 6;
-      forwardCount = 21;
     } else {
       this->segment = 7;
-      backwardCount = 3;
-      forwardCount = 24;
     }
 
-    if (this->reverse != 0) {
-      this->vertexCount = forwardCount;
+    if (this->reverse == 0) {
+      this->vertexCount = 24 - this->segment * 3;
     } else {
-      this->vertexCount = backwardCount;
+      this->vertexCount = 3 + this->segment * 3;
     }
-  }
-  if (this->duration != 0) {
     this->angle = 90.0f - (this->angle - static_cast<float>(this->segment) * 45.0f);
   }
 }
