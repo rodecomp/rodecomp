@@ -2364,31 +2364,36 @@ void CLoginMode::PollNetworkStatus() {
       break;
     case ID_HC_REFUSE_ENTER:
       GetRagConnection().Close();
-      switch (reinterpret_cast<const ResultPacket*>(g_gameModePacketBuffer)->result) {
-      case REFUSE_ENTER_ID_MISMATCH:
-        g_windowMgr.Confirm(LookupMessage(MSI_ID_MISMATCH), 0, true, true, 0, "메시지", 280, 120, 0);
+      {
+        int messageId;
+        bool yesNo;
+        switch (reinterpret_cast<const ResultPacket*>(g_gameModePacketBuffer)->result) {
+        case REFUSE_ENTER_ID_MISMATCH:
+          messageId = MSI_ID_MISMATCH;
+          yesNo = true;
+          break;
+        case REFUSE_ENTER_OVER_CONNECT_USER:
+          messageId = MSI_OVER_CONNECT_USER;
+          yesNo = false;
+          break;
+        case REFUSE_ENTER_RESTRICTED_MAKE_CHAR:
+          g_windowMgr.Confirm(LookupMessage(MSI_BAN_THAI_GGT_RESTRICTED_MAKE_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
+          this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+          continue;
+        case REFUSE_ENTER_LIMIT_USER:
+          g_windowMgr.Confirm(LookupMessage(MSI_LIMIT_USER_MSG), 0, true, false, 0, "메시지", 280, 120, 0);
+          this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
+          continue;
+        case REFUSE_ENTER_ACCESS_DENIED:
+        default:
+          messageId = MSI_ACCESS_DENIED;
+          yesNo = false;
+          break;
+        }
+        const char* message = LookupMessage(messageId);
+        g_windowMgr.Confirm(message, 0, true, yesNo, 0, "메시지", 280, 120, 0);
         g_charServerAccountIdPending = 0;
         this->pendingCursorType = LOGIN_STATE_LOGIN;
-        break;
-      case REFUSE_ENTER_OVER_CONNECT_USER:
-        g_windowMgr.Confirm(LookupMessage(MSI_OVER_CONNECT_USER), 0, true, false, 0, "메시지", 280, 120, 0);
-        g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
-        break;
-      case REFUSE_ENTER_RESTRICTED_MAKE_CHAR:
-        g_windowMgr.Confirm(LookupMessage(MSI_BAN_THAI_GGT_RESTRICTED_MAKE_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
-        break;
-      case REFUSE_ENTER_LIMIT_USER:
-        g_windowMgr.Confirm(LookupMessage(MSI_LIMIT_USER_MSG), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
-        break;
-      case REFUSE_ENTER_ACCESS_DENIED:
-      default:
-        g_windowMgr.Confirm(LookupMessage(MSI_ACCESS_DENIED), 0, true, false, 0, "메시지", 280, 120, 0);
-        g_charServerAccountIdPending = 0;
-        this->pendingCursorType = LOGIN_STATE_LOGIN;
-        break;
       }
       break;
     case ID_HC_REFUSE_MAKECHAR: {
@@ -2403,11 +2408,11 @@ void CLoginMode::PollNetworkStatus() {
       case CHARACTER_CREATE_DELETE_LIMIT:
         message = LookupMessage(MSI_LIMIT_CHAR_DELETE);
         break;
-      case CHARACTER_CREATE_INVALID_SLOT:
-        message = LookupMessage(MSI_FR_ERR_MKCHAR_INVALID_SLOT);
-        break;
       case CHARACTER_CREATE_PREMIUM_REQUIRED:
         message = LookupMessage(MSI_NEED_PREMIUM_SERVICE);
+        break;
+      case CHARACTER_CREATE_INVALID_SLOT:
+        message = LookupMessage(MSI_FR_ERR_MKCHAR_INVALID_SLOT);
         break;
       case CHARACTER_CREATE_INVALID_NAME:
         message = LookupMessage(MSI_CHARACTERNAME_ERROR);
@@ -2785,8 +2790,10 @@ void CLoginMode::PollNetworkStatus() {
       break;
     case ID_HC_ACK_CHANGE_CHARACTER_SLOT:
     case ID_HC_ACK_CHANGE_CHARACTER_SLOT2:
-      if (reinterpret_cast<const SecondPasswordStatePacket*>(g_gameModePacketBuffer)->result == 1) {
+      switch (reinterpret_cast<const SecondPasswordStatePacket*>(g_gameModePacketBuffer)->result) {
+      case 1:
         g_windowMgr.Confirm(LookupMessage(MSI_CHANGE_CHARACTER_SLOT_FAILED), 0, true, false, 0, "메시지", 280, 120, 0);
+        break;
       }
       break;
     case ID_CH_ACK_CHANGE_CHARACTERNAME:
