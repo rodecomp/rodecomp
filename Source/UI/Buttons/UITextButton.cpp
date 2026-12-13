@@ -2868,12 +2868,13 @@ void UIItemTagOnChat::PlaceTagButton(UIWindow* button, const std::string& name, 
 // OFFSET: 0x00884870
 // FUNCTION: fn_11311
 void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, const int&, const int&) {
-  if (!g_windowMgr.rodexComposeWnd) {
+  UIRodexComposeWnd* compose = g_windowMgr.rodexComposeWnd;
+  if (!compose) {
     return;
   }
 
-  const int top = g_windowMgr.rodexComposeWnd->m_contents->geometry.y;
-  const int left = g_windowMgr.rodexComposeWnd->m_contents->geometry.x;
+  const int left = compose->m_contents->geometry.x;
+  const int top = compose->m_contents->geometry.y;
   const int lineHeight = g_windowMgr.rodexComposeWnd->m_contents->lineHeight;
   unsigned line = 0;
   int consumed = 0;
@@ -2893,7 +2894,7 @@ void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, 
     }
   }
 
-  UIRodexComposeWnd* compose = g_windowMgr.rodexComposeWnd;
+  compose = g_windowMgr.rodexComposeWnd;
   const int width = compose->MeasureText(name.c_str(), 0);
   const int row = static_cast<int>(line) - firstLine;
   if (row < 0 || static_cast<int>(line) >= firstLine + visibleLines) {
