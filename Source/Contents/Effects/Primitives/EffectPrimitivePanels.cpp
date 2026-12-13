@@ -82,19 +82,18 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     }
     this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[2]), static_cast<vector3d&>(vec[3]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
-    const float dist = slot.distance;
     const float edge = g_fireflyModeTwelve - slot.height[9] * g_attackMotionTimeMultiplier;
     vector3d* v = vec;
-    v[0].x = dist;
+    v[0].x = slot.distance;
     v[0].y = slot.height[0];
     v[0].z = edge;
-    v[1].x = dist;
+    v[1].x = slot.distance;
     v[1].y = slot.height[0];
     v[1].z = g_fireflyModeTwelve;
-    v[2].x = -dist;
+    v[2].x = -slot.distance;
     v[2].y = slot.height[0];
     v[2].z = g_fireflyModeTwelve;
-    v[3].x = -dist;
+    v[3].x = -slot.distance;
     v[3].y = slot.height[0];
     v[3].z = edge;
     const float cosine = g_cosTable[slot.riseAngle];
