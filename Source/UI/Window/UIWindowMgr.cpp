@@ -1032,12 +1032,13 @@ void UIWindowMgr::ClearMapWindows() {
         g_session.memorialWindowY = window->geometry.y;
       }
 
-      if (!this->modalWindows.empty() && this->modalWindows.back() && this->persistentWindows.count(window)) {
+      if ((this->modalWindows.empty() ? nullptr : this->modalWindows.back()) &&
+          this->persistentWindows.count(window)) {
         this->retainedPersistentWindow = true;
         ++entry;
         continue;
       }
-      if (!this->modalWindows.empty() && this->modalWindows.back() &&
+      if ((this->modalWindows.empty() ? nullptr : this->modalWindows.back()) &&
           ContainsValue(this->modalWindows, window)) {
         ++entry;
         continue;
