@@ -180,12 +180,12 @@ void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
     points[1].z = offsetZ + points[0].z;
 
     auto& vertices = particle->vertices;
-    vertices[3].y = points[0].y;
-    vertices[1].y = points[1].y;
-    vertices[3].x = points[0].x;
-    vertices[3].z = points[0].z;
     vertices[1].x = points[1].x;
+    vertices[1].y = points[1].y;
     vertices[1].z = points[1].z;
+    vertices[3].x = points[0].x;
+    vertices[3].y = points[0].y;
+    vertices[3].z = points[0].z;
 
     EffectPoint* previous = this->previousRingPoints;
     if (index != 0) {
