@@ -186,48 +186,56 @@ void UIRPData::DrawNamedScaledRegion(float x, float y, std::string name, std::ui
 
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   primitive->texture = texture;
+  RenderVertex* quad = primitive->quad;
   const int imageWidth = texture->Width();
   const int imageHeight = texture->Height();
+  int drawWidth;
   if (!width) {
-    width = texture->Width();
+    drawWidth = texture->Width();
+  } else {
+    drawWidth = width;
   }
+
+  int drawHeight;
   if (!height) {
-    height = texture->Height();
+    drawHeight = texture->Height();
+  } else {
+    drawHeight = height;
   }
 
   const float scale = 100.0f / scalePercent;
-  const unsigned textureWidth = texture->TextureWidth();
-  const unsigned textureHeight = texture->TextureHeight();
-  primitive->quad[0].x = x;
-  primitive->quad[0].y = y;
-  primitive->quad[0].u = static_cast<float>(sourceX) / static_cast<float>(textureWidth);
-  primitive->quad[0].v = static_cast<float>(sourceY) / static_cast<float>(textureHeight);
-  primitive->quad[1].x = static_cast<float>(width) + x;
-  primitive->quad[1].v = static_cast<float>(sourceY) / static_cast<float>(textureHeight);
-  primitive->quad[1].y = y;
-  primitive->quad[1].u = width > imageWidth
-    ? static_cast<float>(sourceX + imageWidth) / static_cast<float>(textureWidth)
-    : static_cast<float>(sourceX + width) / static_cast<float>(textureWidth);
-  primitive->quad[2].x = x;
-  primitive->quad[2].y = static_cast<float>(height) + y;
-  primitive->quad[2].u = static_cast<float>(sourceX) / static_cast<float>(textureWidth);
-  primitive->quad[2].v = height > imageHeight
-    ? static_cast<float>(sourceY + imageHeight) / static_cast<float>(textureHeight)
-    : static_cast<float>(sourceY + height) / static_cast<float>(textureHeight);
-  primitive->quad[3].x = static_cast<float>(width) + x;
-  primitive->quad[3].y = static_cast<float>(height) + y;
-  primitive->quad[3].u = width > imageWidth
-    ? static_cast<float>(sourceX + imageWidth) / static_cast<float>(textureWidth)
-    : static_cast<float>(sourceX + width) / static_cast<float>(textureWidth);
-  primitive->quad[3].v = height > imageHeight
-    ? static_cast<float>(sourceY + imageHeight) / static_cast<float>(textureHeight)
-    : static_cast<float>(sourceY + height) / static_cast<float>(textureHeight);
+  const float textureWidth = static_cast<float>(texture->TextureWidth());
+  const float textureHeight = static_cast<float>(texture->TextureHeight());
+  quad[0].x = x;
+  quad[0].y = y;
+  quad[0].u = static_cast<float>(sourceX) / textureWidth;
+  quad[0].v = static_cast<float>(sourceY) / textureHeight;
+  quad[1].x = static_cast<float>(drawWidth) + x;
+  quad[1].v = static_cast<float>(sourceY) / textureHeight;
+  quad[1].y = y;
+  quad[1].u = drawWidth > imageWidth
+    ? static_cast<float>(sourceX + imageWidth) / textureWidth
+    : static_cast<float>(sourceX + drawWidth) / textureWidth;
+  quad[2].x = x;
+  quad[2].y = static_cast<float>(drawHeight) + y;
+  quad[2].u = static_cast<float>(sourceX) / textureWidth;
+  quad[2].v = drawHeight > imageHeight
+    ? static_cast<float>(sourceY + imageHeight) / textureHeight
+    : static_cast<float>(sourceY + drawHeight) / textureHeight;
+  quad[3].x = static_cast<float>(drawWidth) + x;
+  quad[3].y = static_cast<float>(drawHeight) + y;
+  quad[3].u = drawWidth > imageWidth
+    ? static_cast<float>(sourceX + imageWidth) / textureWidth
+    : static_cast<float>(sourceX + drawWidth) / textureWidth;
+  quad[3].v = drawHeight > imageHeight
+    ? static_cast<float>(sourceY + imageHeight) / textureHeight
+    : static_cast<float>(sourceY + drawHeight) / textureHeight;
   for (int i = 0; i < 4; ++i) {
-    primitive->quad[i].diffuse = color;
-    primitive->quad[i].z = 0.000001f;
-    primitive->quad[i].rhw = 0.999999f;
-    primitive->quad[i].u *= scale;
-    primitive->quad[i].v *= scale;
+    quad[i].diffuse = color;
+    quad[i].z = 0.000001f;
+    quad[i].rhw = 0.999999f;
+    quad[i].u *= scale;
+    quad[i].v *= scale;
   }
 
   this->m_primitives.push_back(primitive);
