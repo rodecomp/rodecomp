@@ -149,8 +149,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
   int objectType;
   int objectIndex;
   POINT cell = {0, 0};
-  int linkedX = 0;
-  int linkedY = 0;
+  POINT linkedCell = {0, 0};
   int targetId = -1;
   int cost = 0;
   int index = 1;
@@ -225,14 +224,14 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
     title = nullptr;
     name = nullptr;
     mapName = nullptr;
-    linkedY = 0;
-    linkedX = 0;
+    linkedCell.y = 0;
+    linkedCell.x = 0;
     cell.y = 0;
     cell.x = 0;
     objectIndex = 0;
     if (!script->Call(
-          "queryNavi_LinkInfo", "d>sdddssddsdd", index, &mapName, &id, &objectType, &objectIndex, &name, &title, &cell.x, &cell.y, &linkedMap, &linkedX,
-          &linkedY
+          "queryNavi_LinkInfo", "d>sdddssddsdd", index, &mapName, &id, &objectType, &objectIndex, &name, &title, &cell.x, &cell.y, &linkedMap, &linkedCell.x,
+          &linkedCell.y
         )) {
       std::sprintf(message, "Link 루아 읽기 실패 %d", index);
       MessageBoxA(hWnd, message, "Error", 0);
@@ -244,21 +243,21 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
     CNaviInfo* info = this->FindObject(mapName);
     CNaviInfo* linked = this->FindObject(linkedMap);
     if (info && linked) {
-      CNavi_Link* link = new CNavi_Link(objectType, objectIndex, name, title, cell.x, cell.y, info, linked, linkedX, linkedY);
+      CNavi_Link* link = new CNavi_Link(objectType, objectIndex, name, title, cell.x, cell.y, info, linked, linkedCell.x, linkedCell.y);
       link->SetId(id);
       info->AddLink(link);
     }
   }
 
-  int sex = 0;
   int job = 0;
+  int sex = 0;
+  int bodyPalette = 0;
+  int head = 0;
+  int headPalette = 0;
   int accessory0 = 0;
   int accessory1 = 0;
   int accessory2 = 0;
   int robe = 0;
-  int bodyPalette = 0;
-  int head = 0;
-  int headPalette = 0;
   for (index = 1; index < 9999; ++index) {
     mapName = nullptr;
     cell.y = 0;
@@ -387,11 +386,11 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
   for (index = 1; index < 200; ++index) {
     linkedMap = nullptr;
     name = nullptr;
-    linkedY = 0;
-    linkedX = 0;
+    linkedCell.y = 0;
+    linkedCell.x = 0;
     objectIndex = 0;
     id = 0;
-    if (!script->Call("queryNavi_Scroll", "d>sddsdd", index, &name, &id, &objectIndex, &linkedMap, &linkedX, &linkedY)) {
+    if (!script->Call("queryNavi_Scroll", "d>sddsdd", index, &name, &id, &objectIndex, &linkedMap, &linkedCell.x, &linkedCell.y)) {
       char text[260];
       std::memset(text, 0, sizeof(text));
       std::sprintf(text, "Scroll 정보 읽기 실패 %d", index);
@@ -405,7 +404,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
     if (!info) {
       continue;
     }
-    CNavi_Link* link = new CNavi_Link(400, objectIndex, name, nullptr, 0, 0, nullptr, info, linkedX, linkedY);
+    CNavi_Link* link = new CNavi_Link(400, objectIndex, name, nullptr, 0, 0, nullptr, info, linkedCell.x, linkedCell.y);
     if (link) {
       link->SetId(id);
       this->data.AddObject(link);
