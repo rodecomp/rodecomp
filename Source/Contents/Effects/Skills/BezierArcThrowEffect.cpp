@@ -53,7 +53,7 @@ static vector3d TransformToWorld(const matrix& inverse, const vector3d& point) {
 }
 
 // INLINED
-static vector3d TransformPoint(const matrix& transform, const vector3d& point) {
+static vector3d TransformPoint(matrix transform, vector3d point) {
   vector3d result;
   result.x = point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9];
   result.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
