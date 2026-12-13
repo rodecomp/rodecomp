@@ -161,7 +161,8 @@ void CSteal::UpdateParticle(CSpriteParticle* particle) {
 
   position += origin;
   position.x += offset.x;
-  position.y += offset.y;
+  const float& offsetY = offset.y;
+  position.y += offsetY;
   position.z += offset.z;
   const float newScale = scaleStep + scale;
 
