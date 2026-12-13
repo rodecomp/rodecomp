@@ -1261,7 +1261,8 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   case NPC_MAGMA_ERUPTION:
   case NC_MAGMA_ERUPTION: {
     vector3d position{x, height, z};
-    mode->LaunchDummyEffect(&position, EF_CRASHEARTH, EffectLifetime(EF_CRASHEARTH) + 10, 0);
+    const int lifetime = EffectLifetime(EF_CRASHEARTH) + 10;
+    mode->LaunchDummyEffect(&position, EF_CRASHEARTH, lifetime, 0);
     return;
   }
   case RL_HAMMER_OF_GOD: {
