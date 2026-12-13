@@ -158,7 +158,8 @@ __forceinline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
       const int index = (angle + corner * 90) % 360;
       const float radius = (g_sinTable[particle->phaseParameter] + 1.0f) * (particle->scale * 0.1f) + particle->scale * 0.8f;
       corners[corner].x = radius * g_cosTable[index];
-      corners[corner].y = particle->animationParameter;
+      const float& height = particle->animationParameter;
+      corners[corner].y = height;
       corners[corner].z = radius * g_sinTable[index];
     }
 
