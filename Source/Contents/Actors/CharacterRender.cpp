@@ -391,8 +391,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       }
       default: {
         CharacterRenderDrawItem item;
-        item.command = this->BuildSpriteQuad(quad, palette, blend, 0.0f, 0.0f);
         item.flags = blend;
+        item.command = this->BuildSpriteQuad(quad, palette, blend, 0.0f, 0.0f);
         commands.push_back(item);
         break;
       }
