@@ -166,7 +166,7 @@ __forceinline void CRotateBgEffect::UpdateRing(CParticle* particle) {
 }
 
 // INLINED
-template <bool inlineForm>
+template <int form>
 static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex;
@@ -218,7 +218,7 @@ static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CPa
 
 // INLINED
 template <>
-__forceinline void UpdateSegmentVerticesBody<false>(CRotateBgEffect* effect, CParticle* particle) {
+__forceinline void UpdateSegmentVerticesBody<0>(CRotateBgEffect* effect, CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex;
     const int span = particle->angleParameter;
@@ -268,7 +268,60 @@ __forceinline void UpdateSegmentVerticesBody<false>(CRotateBgEffect* effect, CPa
 
 
 // INLINED
-template <bool inlineForm>
+template <>
+__forceinline void UpdateSegmentVerticesBody<2>(CRotateBgEffect* effect, CParticle* particle) {
+  if (particle) {
+    const int index = particle->columnIndex;
+    const int span = particle->angleParameter;
+    const float rotation = particle->angle;
+    int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(span) / 21.0f) * index) + rotation) % 360;
+    if (span == 360 && index == 20) {
+      angle = static_cast<int>(rotation);
+    }
+
+    const float cosine = g_cosTable[angle];
+    const float sine = g_sinTable[angle];
+    const int tilt = particle->phaseParameter;
+    const float phaseCosine = g_cosTable[tilt];
+    const float phaseSine = g_sinTable[tilt];
+    const float tiltX = phaseCosine * cosine;
+    const float tiltZ = phaseCosine * sine;
+    EffectPoint edge[2];
+    const float scale = particle->scale;
+    edge[0].x = scale * cosine;
+    edge[0].y = -particle->animationParameter;
+    edge[0].z = scale * sine;
+    particle->vertices[3].x = edge[0].x;
+    particle->vertices[3].y = edge[0].y;
+    particle->vertices[3].z = edge[0].z;
+    edge[1].x = edge[0].x + tiltX;
+    edge[1].y = edge[0].y - phaseSine;
+    edge[1].z = edge[0].z + tiltZ;
+    particle->vertices[1].x = edge[1].x;
+    particle->vertices[1].y = edge[1].y;
+    particle->vertices[1].z = edge[1].z;
+    if (index != 0) {
+      particle->vertices[0].x = effect->previousPoints[1].x;
+      particle->vertices[0].y = effect->previousPoints[1].y;
+      particle->vertices[0].z = effect->previousPoints[1].z;
+      particle->vertices[2].x = effect->previousPoints[0].x;
+      particle->vertices[2].y = effect->previousPoints[0].y;
+      particle->vertices[2].z = effect->previousPoints[0].z;
+    }
+
+    effect->previousPoints[0].x = edge[0].x;
+    effect->previousPoints[0].y = edge[0].y;
+    effect->previousPoints[0].z = edge[0].z;
+    effect->previousPoints[1].x = edge[1].x;
+    effect->previousPoints[1].y = edge[1].y;
+    effect->previousPoints[1].z = edge[1].z;
+  }
+}
+
+
+
+// INLINED
+template <int form>
 static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* particle) {
   if (particle) {
     if (particle->columnIndex == 0) {
@@ -305,7 +358,7 @@ static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* 
       }
     }
 
-    UpdateSegmentVerticesBody<inlineForm>(effect, particle);
+    UpdateSegmentVerticesBody<form>(effect, particle);
   }
 }
 
@@ -313,13 +366,13 @@ static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* 
 // OFFSET: 0x00B73690
 // FUNCTION: fn_46068
 void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
-  UpdateSegmentVerticesBody<false>(this, particle);
+  UpdateSegmentVerticesBody<0>(this, particle);
 }
 
 // OFFSET: 0x00B73250
 // FUNCTION: fn_46065
 void CRotateBgEffect::UpdateSegment(CParticle* particle) {
-  UpdateSegmentBody<false>(this, particle);
+  UpdateSegmentBody<2>(this, particle);
 }
 
 // OFFSET: 0x00B729F0
@@ -336,7 +389,7 @@ void CRotateBgEffect::OnProcess() {
   for (auto it = this->segmentParticles.begin(); it != this->segmentParticles.end(); ++it) {
     CParticle* particle = *it;
     particle->position = this->positionVector;
-    UpdateSegmentBody<true>(this, particle);
+    UpdateSegmentBody<1>(this, particle);
 
     ++particle->elapsedFrames;
   }
