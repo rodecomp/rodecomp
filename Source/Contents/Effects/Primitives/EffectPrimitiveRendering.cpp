@@ -7240,7 +7240,7 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
 
   const float* m = this->state.rotTransform.values;
 
-  for (int i = 0; i != 4; ++i) {
+  for (int i = 0; i < 4; ++i) {
     rotVec[static_cast<long long>(i)][0].x = vec[i][0].x * m[0] + vec[i][0].y * m[3] + vec[i][0].z * m[6] + m[9];
     rotVec[static_cast<long long>(i)][0].y = vec[i][0].x * m[1] + vec[i][0].y * m[4] + vec[i][0].z * m[7] + m[10];
     rotVec[static_cast<long long>(i)][0].z = vec[i][0].x * m[2] + vec[i][0].y * m[5] + vec[i][0].z * m[8] + m[11];
