@@ -7407,15 +7407,14 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     return ITEM_INFO(0);
   }
 
-  const CSession& lists = g_session;
-  int top = this->m_listTop;
-  const int rowHeight = this->m_rowHeight;
   if (x < 252) {
+    int top = this->m_listTop;
+    const int rowHeight = this->m_rowHeight;
     int index = 0;
     for (int row = 0; row < 4; ++row) {
       if (y >= top && y <= top + rowHeight) {
         index = row + (this->m_page - 1) * 8;
-        int count = lists.GetInventoryCategorySize(this->m_tab);
+        int count = g_session.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           count = static_cast<int>(this->items.size());
         }
@@ -7433,11 +7432,13 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
   } else if (x < 444) {
+    int top = this->m_listTop;
+    const int rowHeight = this->m_rowHeight;
     int index = 0;
     for (int row = 0; row < 4; ++row) {
       if (y >= top && y <= top + rowHeight) {
         index = this->m_page * 8 - 4 + row;
-        int count = lists.GetInventoryCategorySize(this->m_tab);
+        int count = g_session.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
           count = static_cast<int>(this->items.size());
         }
@@ -7455,12 +7456,14 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
   } else {
+    int top = this->m_listTop;
+    const int rowHeight = this->m_rowHeight;
     int index = this->m_selected;
     for (int row = 0; row < 4; ++row) {
       if (y >= top && y <= top + rowHeight) {
         index = this->m_firstOther + row;
         this->m_selected = index;
-        if (lists.GetNumPurchaseItems() <= index) {
+        if (g_session.GetNumPurchaseItems() <= index) {
           return ITEM_INFO(0);
         }
         break;
