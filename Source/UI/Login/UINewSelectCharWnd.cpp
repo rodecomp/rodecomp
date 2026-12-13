@@ -424,8 +424,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     UIStaticText* name = new UIStaticText();
     name->SetSize(100, 20);
     const int centerX = (column % 5) * 157 + 88;
-    const int rowY = (column / 5) * 195;
-    name->Move(centerX, rowY + 21);
+    name->Move(centerX, (column / 5) * 195 + 21);
     name->SetFont(0, 11, 1, 0);
     name->SetColor(0x37, 0x41, 0x77);
     this->AddChild(name);
@@ -434,7 +433,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     const CharacterInfo* character = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
     if (character != nullptr) {
       name->SetTextFitted(character->name);
-      name->Move(centerX - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2, rowY + 189);
+      name->Move(centerX - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2, (column / 5) * 195 + 189);
     }
   }
 
