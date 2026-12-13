@@ -657,7 +657,9 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
   }
 
   const int innerWidth = width - 28;
-  const int columns = TileCount(innerWidth, 14);
+  const std::div_t columnTiles = std::div(innerWidth, 14);
+  const int columnExtra = columnTiles.rem != 0;
+  const int columns = columnTiles.quot + columnExtra;
   std::string path = prefix + "mu.bmp";
   for (int i = 0; i < columns; ++i) {
     auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
@@ -696,13 +698,16 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
   bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
   this->DrawBitmap(x - bitmap->image.width + width, y - bitmap->image.height + height, bitmap, false);
 
-  this->FillRegion(x + 14, y + 14, innerWidth, innerHeight, bitmap->Pixel(1, 1));
+  const std::uint32_t pixel = bitmap->Pixel(1, 1);
+  const int left = x + 14;
+  const int top = y + 14;
+  this->FillRegion(left, top, innerWidth, innerHeight, pixel);
   if (customColor) {
-    this->FillRegion(x + 14, y + 14, innerWidth, innerHeight, color);
+    this->FillRegion(left, top, innerWidth, innerHeight, color);
   } else {
     unsigned red, green, blue;
     g_skinInfo.PaletteChannels(2, 2, red, green, blue);
-    this->FillRegion(x + 14, y + 14, innerWidth, innerHeight, RGB(red, green, blue));
+    this->FillRegion(left, top, innerWidth, innerHeight, RGB(red, green, blue));
   }
 }
 
