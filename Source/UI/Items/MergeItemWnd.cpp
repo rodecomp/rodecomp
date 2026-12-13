@@ -302,35 +302,44 @@ void CMergeItemWnd::FitToGrid(int width, int height) {
     return;
   }
 
-  const int maxWidth = this->m_cellSize * 10;
-  const int minHeight = this->m_gridTop + this->m_cellSize * 3;
-  const int maxHeight = this->m_gridTop + this->m_cellSize * 6;
-  const int minWidth = this->m_cellSize * 5;
+  SIZE minSize, maxSize;
+  minSize.cx = this->m_cellSize * 5;
+  minSize.cy = this->m_cellSize * 3;
+  maxSize.cx = this->m_cellSize * 10;
+  maxSize.cy = this->m_cellSize * 6;
 
   const int left = this->m_gridLeft;
-  int columns = width - this->m_marginRight - left;
-  columns -= columns % this->m_cellSize;
-  if (columns + left < minWidth + left) {
-    columns = minWidth;
-  }
-  if (columns + left > maxWidth + left) {
-    columns = maxWidth;
-  }
-  const int right = columns + left;
+  const int top = this->m_gridTop;
+  minSize.cx += left;
+  minSize.cy += top;
+  maxSize.cx += left;
+  maxSize.cy += top;
 
-  int gridHeight = height - this->m_marginBottom - this->m_gridTop;
-  gridHeight = gridHeight - gridHeight % this->m_cellSize + this->m_gridTop;
-  gridHeight = gridHeight < minHeight ? minHeight : gridHeight;
-  gridHeight = gridHeight > maxHeight ? maxHeight : gridHeight;
-
-  if (right != this->geometry.width || gridHeight != this->geometry.height) {
-    this->Resize(this->m_marginRight + right, this->m_marginBottom + gridHeight);
-    const int visibleColumns = (this->geometry.width - this->m_marginRight - this->m_gridLeft) / this->m_cellSize;
-    const int visibleRows = (this->geometry.height - this->m_marginBottom - this->m_gridTop) / this->m_cellSize;
-    this->m_columns = visibleColumns;
-    this->m_rows = visibleRows;
-    this->m_visibleCount = visibleRows * visibleColumns;
+  const int gridWidth = width - this->m_marginRight - left;
+  int right = gridWidth - gridWidth % this->m_cellSize + left;
+  if (right < minSize.cx) {
+    right = minSize.cx;
   }
+  if (right > maxSize.cx) {
+    right = maxSize.cx;
+  }
+
+  const int gridHeight = height - this->m_marginBottom - top;
+  int bottom = gridHeight - gridHeight % this->m_cellSize + top;
+  if (bottom < minSize.cy) {
+    bottom = minSize.cy;
+  }
+  if (bottom > maxSize.cy) {
+    bottom = maxSize.cy;
+  }
+
+  if (right != this->geometry.width || bottom != this->geometry.height) {
+    this->Resize(this->m_marginRight + right, this->m_marginBottom + bottom);
+    this->m_columns = (this->geometry.width - this->m_marginRight - this->m_gridLeft) / this->m_cellSize;
+    this->m_rows = (this->geometry.height - this->m_marginBottom - this->m_gridTop) / this->m_cellSize;
+    this->m_visibleCount = this->m_rows * this->m_columns;
+  }
+
   g_windowMgr.StoreSnapRectangle(this);
 }
 
