@@ -1236,15 +1236,17 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     const int index = argument1 + this->m_scrollIndex;
     if (index >= 0 && index <= maximum) {
       this->m_scrollIndex = index;
+      this->m_scrollBar->SetRange(maximum, this->m_visibleCount, this->m_cartItems.size());
+      this->m_scrollBar->SetPosition(this->m_scrollIndex);
     } else if (index > maximum) {
       this->m_scrollIndex = maximum;
+      this->m_scrollBar->SetRange(maximum, this->m_visibleCount, this->m_cartItems.size());
+      this->m_scrollBar->SetPosition(this->m_scrollIndex);
     } else {
       this->Invalidate();
       break;
     }
 
-    this->m_scrollBar->SetRange(maximum, this->m_visibleCount, this->m_cartItems.size());
-    this->m_scrollBar->SetPosition(this->m_scrollIndex);
     this->Invalidate();
     break;
   }
