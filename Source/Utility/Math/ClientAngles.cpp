@@ -93,7 +93,13 @@ void matrix::AppendXRotation(float radians) {
 void matrix::AppendYRotation(float radians) {
   matrix temp;
   matrix rotation;
-  rotation.MakeYRotation(radians);
+  rotation.Identity();
+  const float cosine = ClientCos(radians);
+  const float sine = ClientSin(radians);
+  rotation.values[0] = cosine;
+  rotation.values[8] = cosine;
+  rotation.values[2] = -sine;
+  rotation.values[6] = sine;
   temp.Compose(*this, rotation);
   *this = temp;
 }
