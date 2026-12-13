@@ -43,7 +43,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
   if (includeObjects) {
     for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
       (*it)->SetDepth(0);
-      NaviDataEntry entry = {-1, *it, 1};
+      NaviDataEntry entry(-1, *it, 1);
       this->entries.push_back(entry);
     }
   }
@@ -54,7 +54,7 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
       continue;
     }
     it->link->SetDepth(0);
-    NaviDataEntry entry = {-1, it->link, it->cost};
+    NaviDataEntry entry(-1, it->link, it->cost);
     this->entries.push_back(entry);
   }
 
