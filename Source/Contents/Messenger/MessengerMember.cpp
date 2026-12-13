@@ -1554,8 +1554,11 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           dead = 1;
         }
         std::string prefix = "유저인터페이스\\renewalparty\\";
-        const char* format = dead ? "%sicon_jobs_%d_die.bmp" : "%sicon_jobs_%d.bmp";
-        sprintf(path, format, prefix.c_str(), it->job);
+        if (!dead) {
+          sprintf(path, "%sicon_jobs_%d.bmp", prefix.c_str(), it->job);
+        } else {
+          sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), it->job);
+        }
         this->jobIcons[index]->SetBitmap(path, 0, 0);
         this->jobIcons[index]->SetBitmap(path, 1, 0);
         this->jobIcons[index]->SetBitmap(path, 2, 0);
@@ -1851,16 +1854,13 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           this->tabs[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
         }
       }
-      int tips[2];
       if (this->mode == MESSENGER_TAB_FRIEND) {
-        tips[1] = MSI_DELETE;
-        tips[0] = MSI_FRIEND_SETTING;
+        this->buttons[3]->SetTooltip(LookupMessage(MSI_FRIEND_SETTING));
+        this->buttons[4]->SetTooltip(LookupMessage(MSI_DELETE));
       } else {
-        tips[1] = MSI_EXPEL;
-        tips[0] = MSI_PARTY_SETTING;
+        this->buttons[3]->SetTooltip(LookupMessage(MSI_PARTY_SETTING));
+        this->buttons[4]->SetTooltip(LookupMessage(MSI_EXPEL));
       }
-      this->buttons[3]->SetTooltip(LookupMessage(tips[0]));
-      this->buttons[4]->SetTooltip(LookupMessage(tips[1]));
       if (this->mode != previous) {
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
