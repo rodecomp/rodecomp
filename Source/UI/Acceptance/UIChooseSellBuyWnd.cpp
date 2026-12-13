@@ -663,13 +663,13 @@ void UIEquipWnd::Paint() {
 
     this->DrawEquipSlots();
     this->RefreshLook();
-    const short job = this->displayJob;
-    const unsigned char sex = static_cast<unsigned char>(this->displaySex);
-    const short head = static_cast<short>(this->displayHead);
-    const short weapon = static_cast<short>(this->upperHeadgear);
-    const short shield = static_cast<short>(this->middleHeadgear);
     const short accessory = static_cast<short>(this->lowerHeadgear);
+    const short shield = static_cast<short>(this->middleHeadgear);
+    const short weapon = static_cast<short>(this->upperHeadgear);
     const short costumeJob = static_cast<short>(this->costumeJob);
+    const short head = static_cast<short>(this->displayHead);
+    const unsigned char sex = static_cast<unsigned char>(this->displaySex);
+    const short job = this->displayJob;
     FuncDrawWNDChar(
       this,
       this->geometry.width / 2 + 1,
