@@ -119,9 +119,9 @@ void CMode::DrawCursor() {
     }
 
     const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
+    const float top = static_cast<float>(cell.y) * cell.scaleY;
     const float scaleX = cell.scaleX;
     const float left = static_cast<float>(cell.x);
-    const float top = static_cast<float>(cell.y) * cell.scaleY;
     const float right = static_cast<float>(image->width * (image->doubleWidth + 1) - 1 + cell.x);
     const float bottom = static_cast<float>(image->height * (image->doubleHeight + 1) - 1 + cell.y) * cell.scaleY;
     CTexture* texture;
