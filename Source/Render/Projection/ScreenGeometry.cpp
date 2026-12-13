@@ -76,36 +76,35 @@ void DrawDashedScreenLine(
   float dy = end.y - start.y;
   float dx = end.x - start.x;
   const float inverse = 1.0f / SquareRoot(dx * dx + dy * dy);
-  dy = inverse * dy;
   dx = inverse * dx;
+  dy = inverse * dy;
   const float angle = PerpendicularAngle(ScreenPoint(dx, dy));
   const float width = static_cast<float>(thickness);
-  const float sideY = ClientSin(angle) * width;
-  const float sideX = ClientCos(angle) * width;
+  ScreenPoint side;
+  side.y = ClientSin(angle) * width;
+  side.x = ClientCos(angle) * width;
   const float dash = static_cast<float>(dashLength);
   float currentX = start.x;
   float currentY = start.y;
-  const float dashX = dash * dx;
-  const float dashY = dash * dy;
-  float nextY = dashY + currentY;
-  float nextX = dashX + currentX;
+  const ScreenPoint dashStep = {dash * dx, dash * dy};
+  float nextY = dashStep.y + currentY;
+  float nextX = dashStep.x + currentX;
   float distance = PointDistance(start, ScreenPoint(nextX, nextY));
   if (!(length > distance)) {
     return;
   }
 
-  const float halfDashX = dashX * g_depthAverageHalf;
-  const float halfDashY = dashY * g_depthAverageHalf;
+  const ScreenPoint halfDash = {dashStep.x * g_depthAverageHalf, dashStep.y * g_depthAverageHalf};
   do {
     const ScreenPoint p0 = {currentX, currentY};
-    const ScreenPoint p1 = {currentX + sideX, currentY + sideY};
+    const ScreenPoint p1 = {currentX + side.x, currentY + side.y};
     const ScreenPoint p2 = {nextX, nextY};
-    const ScreenPoint p3 = {nextX + sideX, nextY + sideY};
+    const ScreenPoint p3 = {nextX + side.x, nextY + side.y};
     DrawLineQuad(p0, p1, p2, p3, texture, color);
-    currentX = halfDashX + nextX;
-    currentY = halfDashY + nextY;
-    nextX = dashX + currentX;
-    nextY = dashY + currentY;
+    currentX = halfDash.x + nextX;
+    currentY = halfDash.y + nextY;
+    nextX = dashStep.x + currentX;
+    nextY = dashStep.y + currentY;
     distance = PointDistance(start, ScreenPoint(nextX, nextY));
   } while (length > distance);
 }
