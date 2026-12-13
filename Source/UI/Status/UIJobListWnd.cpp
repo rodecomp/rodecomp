@@ -114,20 +114,19 @@ int UIJobListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     int index = 0;
     const auto end = g_partyBookingJobs.end();
     for (auto it = g_partyBookingJobs.begin(); it != end; ++it, ++index) {
-      bool enabled = false;
-      UIWindow* check = this->m_jobChecks[index];
-      int job = -1;
-      if (check != nullptr) {
-        if (check->geometry.state != CHECKBOX_UNCHECKED) {
+      if (this->m_jobChecks[index] != nullptr) {
+        if (this->m_jobChecks[index]->geometry.state != CHECKBOX_UNCHECKED) {
           ++selected;
-          enabled = true;
-          job = static_cast<std::uint16_t>(it->first);
+          packet.jobs[index] = static_cast<std::int16_t>(it->first);
+          it->second = true;
         } else {
-          job = -1;
+          packet.jobs[index] = -1;
+          it->second = false;
         }
+      } else {
+        packet.jobs[index] = -1;
+        it->second = false;
       }
-      packet.jobs[index] = job;
-      it->second = enabled;
     }
 
     if (selected == 0) {
