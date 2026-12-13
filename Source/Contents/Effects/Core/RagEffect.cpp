@@ -11430,6 +11430,7 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
   this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
   this->scene.lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
   this->scene.lastPrim->state.size = 1.0f;
+  int type = kind;
   for (int ec = 0; ec < 1; ++ec) {
     this->scene.lastPrim->state.slots[ec].life = 1;
     this->scene.lastPrim->state.slots[ec].process = 0;
@@ -11473,7 +11474,7 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
-      this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(kind);
+      this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
       this->scene.lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
     } else {
       this->scene.lastPrim->state.slots[ec].rotStart = 0;
@@ -11482,7 +11483,7 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
     }
 
     this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
-    this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(kind);
+    this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
     this->scene.lastPrim->state.slots[ec].height[5] = 0.0f;
     this->scene.lastPrim->state.slots[ec].height[6] = 0.0f;
   }
