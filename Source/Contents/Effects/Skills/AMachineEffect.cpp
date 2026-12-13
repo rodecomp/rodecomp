@@ -17,9 +17,10 @@ namespace {
 
 // INLINED
 static void TransformToView(vector3d& result, const vector3d& v, const float* view) {
-  const float y = v.y;
-  const float x = v.x;
-  const float z = v.z;
+  const vector3d& point = v;
+  const float y = point.y;
+  const float x = point.x;
+  const float z = point.z;
 
   const float xFromY = y * view[3];
   result.x = x * view[0];
