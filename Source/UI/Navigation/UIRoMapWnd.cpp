@@ -970,7 +970,8 @@ bool CFlyingShipRouteInfo::UpdateRoute(WorldViewRecord* record) {
     this->routeReset = 1;
     this->segmentIndex = 0;
     this->travelledDistance = 0.0f;
-    this->routeState = 0;
+    this->m_moving = 0;
+    this->m_routeBuilt = 0;
   }
   return false;
 }

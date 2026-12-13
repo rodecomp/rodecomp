@@ -46,6 +46,7 @@ constexpr std::vector<RoMapMarker,std::allocator<RoMapMarker> >::~vector() noexc
 template __declspec(noinline) std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string*, std::string*, std::string*);
+template __forceinline std::basic_string<char>::~basic_string() noexcept;
 // OFFSET: 0x0090FAE0
 // FUNCTION: fn_12486
 template <>
