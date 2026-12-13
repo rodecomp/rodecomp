@@ -340,29 +340,28 @@ std::string RenewQuestOngoingInfo::GetHuntText(int index) const {
   const short minLevel = this->m_huntMinLevel[index];
   const short maxLevel = this->m_huntMaxLevel[index];
   if (this->m_huntMobId[index] == QUEST_HUNT_CONDITIONAL_MONSTER) {
-    text = static_cast<const std::string&>(g_renewQuestMgr->GetMonsterConditionText(this->m_huntConditionFlags[index], minLevel, maxLevel));
+    CRenewQuestMgr* manager = g_renewQuestMgr;
+    const int maxLevelValue = maxLevel;
+    const int minLevelValue = minLevel;
+    text = static_cast<const std::string&>(manager->GetMonsterConditionText(this->m_huntConditionFlags[index], minLevelValue, maxLevelValue));
   } else {
     const char* name = this->m_huntName[index];
-    if (-1 < minLevel && -1 < maxLevel && (0 != minLevel || 0 != maxLevel)) {
-      if (0 == minLevel) {
-        text = std::format("{} Lv.{}▼", name, maxLevel);
-      } else if (0 == maxLevel) {
-        text = std::format("{} Lv.{}▲", name, minLevel);
-      } else {
-        text = std::format("{} Lv.{}~Lv.{}", name, minLevel, maxLevel);
-      }
-    } else {
+    if (-1 >= minLevel || -1 >= maxLevel || (0 == minLevel && 0 == maxLevel)) {
       text = name;
+    } else if (0 == minLevel && 0 != maxLevel) {
+      text = std::format("{} Lv.{}▼", name, maxLevel);
+    } else if (0 != minLevel && 0 == maxLevel) {
+      text = std::format("{} Lv.{}▲", name, minLevel);
+    } else {
+      text = std::format("{} Lv.{}~Lv.{}", name, minLevel, maxLevel);
     }
   }
 
-  const short goal = this->m_huntMaxCount[index];
-  if (0 < goal) {
-    const short count = this->m_huntKillCount[index];
-    if (count == this->m_huntMaxCount[index]) {
+  if (0 < this->m_huntMaxCount[index]) {
+    if (this->m_huntKillCount[index] == this->m_huntMaxCount[index]) {
       text = std::format("{} ( {} )", text, LookupMessage(MSI_COMPLETE_HUNTING_QUEST));
     } else {
-      text = std::format("{} ( {} / {} )", text, count, this->m_huntMaxCount[index]);
+      text = std::format("{} ( {} / {} )", text, this->m_huntKillCount[index], this->m_huntMaxCount[index]);
     }
   }
 
