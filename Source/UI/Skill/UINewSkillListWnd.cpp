@@ -1238,10 +1238,8 @@ void UINewSkillListWnd::UpdateScrollBar() {
   } else {
     int maxKey = 0;
     for (auto skillIt = list.begin(); skillIt != list.end(); ++skillIt) {
-      const CSkillInfo& skill = *skillIt;
-      const int key = static_cast<int>(skill.treePosition);
-      if (key > maxKey) {
-        maxKey = key;
+      if (static_cast<int>(skillIt->treePosition) > maxKey) {
+        maxKey = static_cast<int>(skillIt->treePosition);
       }
     }
 
