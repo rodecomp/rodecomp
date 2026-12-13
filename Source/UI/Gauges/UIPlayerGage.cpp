@@ -127,18 +127,14 @@ void UIPlayerGage::Paint() {
     case NPC_MERSOL_TYPE:
     case NPC_ELEMENTAL_TYPE:
       if (this->m_firstCurrent && this->m_firstMaximum && this->m_secondCurrent && this->m_secondMaximum) {
-        std::int64_t maxVal = MaxIntAndInt64(1, this->m_firstMaximum());
-        std::int64_t curVal = this->m_firstCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(this->m_firstCurrent(), MaxIntAndInt64(1, this->m_firstMaximum()));
         num = static_cast<double>(this->m_firstCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          ratio < 0.25f ? this->colors[4] : this->colors[2]);
 
-        maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
-        curVal = this->m_secondCurrent();
-        denInt = static_cast<int>((std::max)(curVal, maxVal));
+        denInt = static_cast<int>((std::max)(this->m_secondCurrent(), MaxIntAndInt64(1, this->m_secondMaximum())));
         num = static_cast<double>(this->m_secondCurrent());
         ratio = static_cast<float>(num / static_cast<double>(denInt));
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
@@ -149,8 +145,8 @@ void UIPlayerGage::Paint() {
     default:
       if (this->m_firstCurrent && this->m_firstMaximum && this->m_secondCurrent && this->m_secondMaximum) {
         const std::int64_t firstMaximum = MaxIntAndInt64(1, this->m_firstMaximum());
-        std::int64_t curVal = this->m_firstCurrent();
-        const std::int64_t& firstDenominator = (std::max)(curVal, firstMaximum);
+        const std::int64_t firstCurrent = this->m_firstCurrent();
+        const std::int64_t& firstDenominator = (std::max)(firstCurrent, firstMaximum);
         num = static_cast<double>(this->m_firstCurrent());
         ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(firstDenominator)));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
@@ -158,11 +154,11 @@ void UIPlayerGage::Paint() {
                          ratio < 0.25f ? this->colors[4] : this->colors[2]);
 
         const std::int64_t secondMaximum = MaxIntAndInt64(1, this->m_secondMaximum());
-        curVal = this->m_secondCurrent();
-        const std::int64_t& secondDenominator = (std::max)(curVal, secondMaximum);
         const std::int64_t secondCurrent = this->m_secondCurrent();
+        const std::int64_t& secondDenominator = (std::max)(secondCurrent, secondMaximum);
+        const std::int64_t secondValue = this->m_secondCurrent();
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
-        ratio = static_cast<float>(static_cast<double>(secondCurrent) / static_cast<double>(static_cast<int>(secondDenominator)));
+        ratio = static_cast<float>(static_cast<double>(secondValue) / static_cast<double>(static_cast<int>(secondDenominator)));
         this->FillRegion(1, 5, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          this->colors[3]);
 
@@ -192,27 +188,21 @@ void UIPlayerGage::Paint() {
     case NPC_HO_TYPE:
       if (this->m_firstCurrent && this->m_firstMaximum && this->m_secondCurrent && this->m_secondMaximum &&
           this->m_thirdCurrent && this->m_thirdMaximum) {
-        std::int64_t maxVal = MaxIntAndInt64(1, this->m_firstMaximum());
-        std::int64_t curVal = this->m_firstCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(this->m_firstCurrent(), MaxIntAndInt64(1, this->m_firstMaximum()));
         num = static_cast<double>(this->m_firstCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          ratio < 0.25f ? this->colors[4] : this->colors[2]);
 
-        maxVal = MaxIntAndInt64(1, this->m_secondMaximum());
-        curVal = this->m_secondCurrent();
-        den = (std::max)(curVal, maxVal);
+        den = (std::max)(this->m_secondCurrent(), MaxIntAndInt64(1, this->m_secondMaximum()));
         num = static_cast<double>(this->m_secondCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 5, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          this->colors[3]);
 
-        maxVal = MaxIntAndInt64(1, this->m_thirdMaximum());
-        curVal = this->m_thirdCurrent();
-        den = (std::max)(maxVal, curVal);
+        den = (std::max)(this->m_thirdCurrent(), MaxIntAndInt64(1, this->m_thirdMaximum()));
         num = static_cast<double>(this->m_thirdCurrent());
         ratio = static_cast<float>(num / static_cast<double>(den));
         this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
