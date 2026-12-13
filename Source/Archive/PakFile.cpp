@@ -539,9 +539,9 @@ namespace myGPack {
     std::uint64_t position = 0;
     this->m_freeBlocks.clear();
 
-    for (auto block = used.begin(); block != used.end(); ++block) {
-      const std::uint32_t size = block->second;
-      const std::uint64_t offset = block->first;
+    for (const PakUsedBlock& block : used) {
+      const std::uint64_t offset = block.first;
+      const std::uint32_t size = block.second;
       if (position < offset) {
         const std::uint64_t gap = offset - position;
         this->m_freeBlocks.insert({static_cast<std::uint32_t>(gap), position});
@@ -610,8 +610,8 @@ namespace myGPack {
       return this->m_output.GetSize();
     }
 
-    const std::uint64_t offset = found->offset;
-    const std::uint32_t remaining = found->size - size;
+    const std::uint64_t offset = found->second;
+    const std::uint32_t remaining = found->first - size;
     if (remaining != 0) {
       this->m_freeBlocks.insert({remaining, offset + size});
     }
