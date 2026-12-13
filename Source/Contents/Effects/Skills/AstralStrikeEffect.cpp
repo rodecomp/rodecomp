@@ -13,7 +13,8 @@
 namespace {
 // INLINED
 __forceinline int RandomIndex(int range) {
-  return std::ranges::max(rand() % range, 0);
+  const int value = rand() % range;
+  return value >= 0 ? value : 0;
 }
 // INLINED
 __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
