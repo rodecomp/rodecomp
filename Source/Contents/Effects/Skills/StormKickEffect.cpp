@@ -342,9 +342,9 @@ __forceinline void CStormKickEffect::AdvanceStorm(CParticle* particle) {
   }
 }
 
-// OFFSET: 0x00B7C560
-// FUNCTION: fn_46022
-__forceinline void CStormKickEffect::AdvanceCloud(CParticle* particle) {
+// INLINED
+template <bool verticalFirst>
+static __forceinline void AdvanceCloudBody(CStormKickEffect* effect, CParticle* particle) {
   if (particle) {
     float& rotation = particle->angle;
     const float nextRotation = static_cast<float>(static_cast<int>(rotation + g_fireflyModeFive) % 360);
@@ -354,7 +354,7 @@ __forceinline void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     int alpha = particle->alpha;
     rotation = nextRotation;
 
-    if (this->id == EF_STORMKICK8) {
+    if (effect->id == EF_STORMKICK8) {
       if (frame > 30) {
         alpha -= 3;
         if (alpha < 0) {
@@ -380,9 +380,18 @@ __forceinline void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     const float radius = particle->animationParameter;
     const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
     const int tilt = particle->phaseParameter;
-    const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
-    const float vertical = radius * g_sinTable[tilt];
-    const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
+    float offsetX;
+    float vertical;
+    float offsetZ;
+    if constexpr (verticalFirst) {
+      vertical = radius * g_sinTable[tilt];
+      offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
+      offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
+    } else {
+      offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
+      vertical = radius * g_sinTable[tilt];
+      offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
+    }
 
     EffectPoint corners[4];
     const float innerX = g_cosTable[angle] * particle->scale;
@@ -406,21 +415,27 @@ __forceinline void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     particle->vertices[1].y = corners[1].y;
     particle->vertices[1].z = corners[1].z;
     if (segment != 0) {
-      particle->vertices[0].x = this->lastPoints[1].x;
-      particle->vertices[0].y = this->lastPoints[1].y;
-      particle->vertices[0].z = this->lastPoints[1].z;
-      particle->vertices[2].x = this->lastPoints[0].x;
-      particle->vertices[2].y = this->lastPoints[0].y;
-      particle->vertices[2].z = this->lastPoints[0].z;
+      particle->vertices[0].x = effect->lastPoints[1].x;
+      particle->vertices[0].y = effect->lastPoints[1].y;
+      particle->vertices[0].z = effect->lastPoints[1].z;
+      particle->vertices[2].x = effect->lastPoints[0].x;
+      particle->vertices[2].y = effect->lastPoints[0].y;
+      particle->vertices[2].z = effect->lastPoints[0].z;
     }
 
-    this->lastPoints[0].x = corners[3].x;
-    this->lastPoints[0].y = corners[3].y;
-    this->lastPoints[0].z = corners[3].z;
-    this->lastPoints[1].x = corners[1].x;
-    this->lastPoints[1].y = corners[1].y;
-    this->lastPoints[1].z = corners[1].z;
+    effect->lastPoints[0].x = corners[3].x;
+    effect->lastPoints[0].y = corners[3].y;
+    effect->lastPoints[0].z = corners[3].z;
+    effect->lastPoints[1].x = corners[1].x;
+    effect->lastPoints[1].y = corners[1].y;
+    effect->lastPoints[1].z = corners[1].z;
   }
+}
+
+// OFFSET: 0x00B7C560
+// FUNCTION: fn_46022
+void CStormKickEffect::AdvanceCloud(CParticle* particle) {
+  AdvanceCloudBody<true>(this, particle);
 }
 
 // OFFSET: 0x00B7BF70
@@ -442,7 +457,7 @@ void CStormKickEffect::OnProcess() {
     particlePosition.x = this->position[0];
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
-    this->AdvanceCloud(particle);
+    AdvanceCloudBody<false>(this, particle);
     ++particle->elapsedFrames;
   }
 
