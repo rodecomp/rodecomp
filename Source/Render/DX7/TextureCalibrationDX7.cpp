@@ -38,6 +38,7 @@ DWORD DeviceOwnerDX7::UnpackRed(std::uint16_t pixel) const {
 bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
   std::uint32_t pattern[16] = {0, 0, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0, 0xFFFFFFFF, 0xFFFFFFFF, 0, 0};
   CSurfaceDX7 readback(*this, this->width, this->height);
+  auto& surface = readback.m_surface;
   CTextureDX7 texture(*this, 4, 4, TextureFormat::A1R5G5B5);
   texture.Upload(0, 0, 4, 4, pattern, 0, 0);
   this->device->SetRenderState(D3DRENDERSTATE_ALPHATESTENABLE, 0);
@@ -84,10 +85,10 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
     }
 
     this->device->EndScene();
-    readback.m_surface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_WAIT, nullptr);
+    surface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_WAIT, nullptr);
     locked.dwSize = sizeof(locked);
     ZeroMemory(&locked.dwFlags, sizeof(locked) - 4);
-    if (FAILED(readback.m_surface->Lock(nullptr, &locked, DDLOCK_WAIT, nullptr))) {
+    if (FAILED(surface->Lock(nullptr, &locked, DDLOCK_WAIT, nullptr))) {
       return false;
     }
 
@@ -129,7 +130,7 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         }
       }
     }
-    readback.m_surface->Unlock(nullptr);
+    surface->Unlock(nullptr);
     i += columns * rows;
   }
 
