@@ -19,6 +19,11 @@ public:
   ~CUICheckBox() override;
 
   void SetOnCheck(std::function<void(bool)> callback);
+  // INLINED
+  void SetChecked(bool value) {
+    this->checked = value;
+    this->Invalidate();
+  }
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnUp(int x, int y) override;

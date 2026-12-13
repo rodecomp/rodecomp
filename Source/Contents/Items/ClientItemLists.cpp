@@ -288,7 +288,7 @@ static __forceinline void AddMerchantShopPacketItem(std::int16_t index, int amou
 struct ActiveQuestPacket {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t questId;
-  /* 0006 */ unsigned char active;
+  /* 0006 */ bool active;
 };
 #pragma pack(pop)
 

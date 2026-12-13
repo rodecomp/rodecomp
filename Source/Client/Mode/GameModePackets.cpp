@@ -9094,13 +9094,13 @@ void CGameMode::ReceiveActorMessage34(const unsigned char* packet) {
 struct AddQuestPacket {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned int questId;
-  /* 0006 */ char state;
+  /* 0006 */ bool state;
   /* 0007 */ __time32_t startTime;
   /* 000B */ __time32_t endTime;
   /* 000F */ std::int16_t huntCount;
 
   // INLINED
-  unsigned char State() const {
+  bool State() const {
     return this->state;
   }
 };
@@ -22787,7 +22787,7 @@ struct PACKET_ZC_DEL_QUEST {
 struct PACKET_ZC_ACTIVE_QUEST {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t questId;
-  /* 0006 */ unsigned char active;
+  /* 0006 */ bool active;
 };
 
 struct PACKET_ZC_NOTIFY_BIND_ON_EQUIP {

@@ -26,7 +26,7 @@ enum QuestFilterMode : int {
 struct lua_State;
 
 struct RenewQuestInfo {
-  /* 0000 */ unsigned char m_state;
+  /* 0000 */ bool m_state;
   /* 0004 */ std::string m_title;
   /* 001C */ std::string m_icon;
   /* 0034 */ std::string m_iconTooltip;
@@ -181,7 +181,7 @@ public:
   bool IsNewQuest(unsigned int id);
   bool IsInFilter(int filter, std::string_view icon);
   void SendQuestStatusRequest();
-  bool SetOngoingQuestState(unsigned int id, unsigned char state);
+  bool SetOngoingQuestState(unsigned int id, bool state);
   bool SetRecommendedQuestActive(unsigned int id, bool active);
   bool SetOngoingSimpleView(unsigned int id, bool simpleView);
   void SetParameter(int key, int value);

@@ -720,16 +720,13 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned int
 
     const RenewQuestRecommendedInfo& info = found->second;
     item->icon->SetImage(std::format("유저인터페이스\\renew_questui\\{}", info.m_icon.empty() ? std::string("ico_nq.bmp") : info.m_icon));
-    item->icon->tooltip = info.m_iconTooltip;
+    item->icon->SetTooltip(info.m_iconTooltip);
     item->titleText->SetText(info.m_title);
     item->descriptionText->SetText(info.summary);
     item->simpleViewCheckBox->Show(WINDOW_HIDDEN);
     item->activeCheckBox->Show(WINDOW_VISIBLE);
-    CUICheckBox* activeCheckBox = item->activeCheckBox;
-    activeCheckBox->checked = info.m_state;
-    activeCheckBox->Invalidate();
-    std::string tooltip = LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP2_ITEM);
-    activeCheckBox->tooltip = tooltip;
+    item->activeCheckBox->SetChecked(info.m_state);
+    item->activeCheckBox->SetTooltip(LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP2_ITEM));
   } else {
     auto& quests = g_renewQuestMgr->m_ongoingQuests;
     auto found = quests.find(questId);
@@ -739,20 +736,14 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned int
 
     const RenewQuestOngoingInfo& info = found->second;
     item->icon->SetImage(std::format("유저인터페이스\\renew_questui\\{}", info.m_icon.empty() ? std::string("ico_nq.bmp") : info.m_icon));
-    item->icon->tooltip = info.m_iconTooltip;
+    item->icon->SetTooltip(info.m_iconTooltip);
     item->titleText->SetText(info.m_title);
     item->descriptionText->SetText(info.summary);
     item->simpleViewCheckBox->Show(this->type != RENEW_QUEST_LIST_WAIT);
-    CUICheckBox* simpleViewCheckBox = item->simpleViewCheckBox;
-    simpleViewCheckBox->checked = info.m_simpleView;
-    simpleViewCheckBox->Invalidate();
+    item->simpleViewCheckBox->SetChecked(info.m_simpleView);
     item->activeCheckBox->Show(this->type != RENEW_QUEST_LIST_WAIT);
-    CUICheckBox* activeCheckBox = item->activeCheckBox;
-    activeCheckBox->checked = info.m_state;
-    activeCheckBox->Invalidate();
-    CUICheckBox* tooltipTarget = item->activeCheckBox;
-    std::string tooltip = LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP1_ITEM);
-    tooltipTarget->tooltip = tooltip;
+    item->activeCheckBox->SetChecked(info.m_state);
+    item->activeCheckBox->SetTooltip(LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP1_ITEM));
   }
 }
 

@@ -38,7 +38,7 @@ struct RenewQuestReplayHeader {
 
 struct RenewQuestOngoingRecord {
   /* 0000 */ unsigned int questId;
-  /* 0004 */ unsigned char state;
+  /* 0004 */ bool state;
   /* 0005 */ unsigned char padding_0005;
   /* 0006 */ short huntCount;
   /* 0008 */ short year;
@@ -97,7 +97,7 @@ CRenewQuestMgr* g_renewQuestMgr;
 // OFFSET: 0x006765C0
 // FUNCTION: fn_05420
 RenewQuestInfo::RenewQuestInfo()
-    : m_state(1), m_title(""), m_icon(""), m_iconTooltip(""), summary(""), unknown_0064(""), npcSprite(""), destinationMap(""),
+    : m_state(true), m_title(""), m_icon(""), m_iconTooltip(""), summary(""), unknown_0064(""), npcSprite(""), destinationMap(""),
       destinationX(0), destinationY(0) {}
 
 // OFFSET: 0x00676770
@@ -691,7 +691,7 @@ void CRenewQuestMgr::SendQuestStatusRequest() {
 
 // OFFSET: 0x0067B800
 // FUNCTION: fn_05462
-bool CRenewQuestMgr::SetOngoingQuestState(unsigned int id, unsigned char state) {
+bool CRenewQuestMgr::SetOngoingQuestState(unsigned int id, bool state) {
   const auto found = this->m_ongoingQuests.find(id);
   if (this->m_ongoingQuests.end() != found) {
     found->second.m_state = state;
@@ -733,9 +733,9 @@ void CRenewQuestMgr::ReadOngoingQuests(const char* buffer, unsigned int) {
   for (unsigned int index = 0; index < count; ++index) {
     const RenewQuestOngoingRecord record = *reinterpret_cast<const RenewQuestOngoingRecord*>(buffer + offset);
     offset += sizeof(RenewQuestOngoingRecord);
-    if (!this->SetOngoingQuestState(record.questId, static_cast<unsigned char>(record.state))) {
+    if (!this->SetOngoingQuestState(record.questId, record.state)) {
       RenewQuestOngoingInfo info;
-      info.m_state = static_cast<unsigned char>(record.state);
+      info.m_state = record.state;
       info.m_year = record.year;
       info.m_month = record.month;
       info.m_day = record.day;

@@ -153,6 +153,10 @@ public:
     }
   }
   void SetOnClick(std::function<void()> handler);
+  // INLINED
+  void SetTooltip(const std::string& text) {
+    this->tooltip = text;
+  }
 
   /* 0080 */ int state;
   /* 0084 */ unsigned char disabled;
@@ -300,6 +304,10 @@ public:
   void LoadSkin(bool resolveSkin) override;
 
   void SetImage(const std::string& name);
+  // INLINED
+  void SetTooltip(const std::string& text) {
+    this->tooltip = text;
+  }
 
   /* 0080 */ CResPtr<CBitmapRes> image;
   /* 0084 */ std::string tooltip;

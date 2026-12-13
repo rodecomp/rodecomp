@@ -5028,7 +5028,7 @@ struct OngoingQuestListPacket {
 
 struct OngoingQuestEntry {
   /* 0000 */ unsigned int questId;
-  /* 0004 */ unsigned char state;
+  /* 0004 */ bool state;
   /* 0005 */ int startTime;
   /* 0009 */ int endTime;
   /* 000D */ std::int16_t huntCount;
@@ -5058,7 +5058,7 @@ struct OngoingQuestHunt2 {
 #pragma pack(pop)
 
 // INLINED
-static unsigned char QuestState(const OngoingQuestEntry* entry) {
+static bool QuestState(const OngoingQuestEntry* entry) {
   return entry->state;
 }
 
