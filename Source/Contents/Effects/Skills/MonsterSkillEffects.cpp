@@ -1410,18 +1410,17 @@ bool CFootprintStrEffect::IsAlive() {
 // OFFSET: 0x00713960
 // FUNCTION: fn_07251
 void CFootprintStrEffect::SpawnFootprint() {
-  vector3d direction;
-  direction.x = this->position[0] - this->lastPosition.x;
+  CEZ2STRParticle* emitter = nullptr;
+  vector3d direction = Subtract(this->positionVector, this->lastPosition);
   direction.y = 0.0f;
-  direction.z = this->position[2] - this->lastPosition.z;
   const float inverse = 1.0f / SquareRoot(direction.x * direction.x + g_zeroValue + direction.z * direction.z);
+  const float side = static_cast<float>((this->leftFoot != 0) * 2 - 1);
   direction.x = inverse * direction.x;
   direction.y = inverse * direction.y;
   direction.z = inverse * direction.z;
 
   matrix rotation;
   rotation.MakeYRotation(1.570796f);
-  const float side = static_cast<float>((this->leftFoot != 0) * 2 - 1);
   const float gap = static_cast<float>(this->footGap);
   vector3d point;
   point.x =
@@ -1446,7 +1445,7 @@ void CFootprintStrEffect::SpawnFootprint() {
       particle->Open(bottom);
       particle->m_scale = static_cast<float>(this->bottomScale);
       particle->m_angle = angle;
-      CEZ2STRParticle* emitter = particle;
+      emitter = particle;
       this->emitters.push_back(std::move(emitter));
     }
   }
@@ -1454,15 +1453,15 @@ void CFootprintStrEffect::SpawnFootprint() {
   const std::string& top = this->leftFoot ? this->topFiles.first : this->topFiles.second;
   if (top.size() != 0) {
     const double height = -this->topHeight;
-    spawn.y = point.y + static_cast<float>(height);
     spawn.x = point.x + 0.0f;
+    spawn.y = point.y + static_cast<float>(height);
     spawn.z = point.z + 0.0f;
     CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
     if (particle) {
       particle->Open(top);
       particle->m_scale = static_cast<float>(this->topScale);
       particle->depthOffset = 0.000035f;
-      CEZ2STRParticle* emitter = particle;
+      emitter = particle;
       this->topEmitters.push_back(std::move(emitter));
     }
   }
