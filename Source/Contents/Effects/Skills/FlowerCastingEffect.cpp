@@ -235,8 +235,9 @@ static __forceinline void UpdateFlowerSegment(CFlowerCastingEffect* effect, CPar
   const int age = particle->elapsedFrames;
   int alpha = particle->alpha;
   if constexpr (segmentReference) {
-    if (age <= 110) {
-      if (age < 20) {
+    const unsigned int ageU = static_cast<unsigned int>(age);
+    if (ageU <= 110) {
+      if (ageU < 20) {
         alpha = alpha + 5 > 180 ? 180 : alpha + 5;
       }
     } else {
@@ -271,10 +272,9 @@ void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
 void CFlowerCastingEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = particle->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particle->position.x = this->position[0];
+    particle->position.y = this->position[1];
+    particle->position.z = this->position[2];
 
     UpdateFlowerSegment<true>(this, particle);
     ++particle->elapsedFrames;
