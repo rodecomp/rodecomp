@@ -28,9 +28,9 @@ static void SetIndices(CParticle* particle, int effectId, int column, int row, i
   particle->groupIndex = group;
 }
 
-// OFFSET: 0x00B4BA10
-// FUNCTION: fn_45990
-__forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
+// INLINED
+template <bool copyOuter>
+static __forceinline void UpdateParticleInlined(CMappillarEffect* effect, CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -53,9 +53,16 @@ __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
   points[0].x = particle->scale * cosine;
   points[0].y = 0.0f;
   points[0].z = particle->scale * sine;
-  points[1].x = points[0].x + spreadX;
-  points[1].y = points[0].y - height;
-  points[1].z = points[0].z + spreadZ;
+  if (copyOuter) {
+    points[1] = points[0];
+    points[1].x += spreadX;
+    points[1].y -= height;
+    points[1].z += spreadZ;
+  } else {
+    points[1].x = points[0].x + spreadX;
+    points[1].y = points[0].y - height;
+    points[1].z = points[0].z + spreadZ;
+  }
 
   if (particle->columnIndex >= 1 && particle->columnIndex <= 20) {
     particle->vertices[1].x = points[1].x;
@@ -64,19 +71,25 @@ __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
     particle->vertices[3].x = points[0].x;
     particle->vertices[3].y = points[0].y;
     particle->vertices[3].z = points[0].z;
-    particle->vertices[0].x = this->lastPoints[1].x;
-    particle->vertices[0].y = this->lastPoints[1].y;
-    particle->vertices[0].z = this->lastPoints[1].z;
-    particle->vertices[2].x = this->lastPoints[0].x;
-    particle->vertices[2].y = this->lastPoints[0].y;
-    particle->vertices[2].z = this->lastPoints[0].z;
+    particle->vertices[0].x = effect->lastPoints[1].x;
+    particle->vertices[0].y = effect->lastPoints[1].y;
+    particle->vertices[0].z = effect->lastPoints[1].z;
+    particle->vertices[2].x = effect->lastPoints[0].x;
+    particle->vertices[2].y = effect->lastPoints[0].y;
+    particle->vertices[2].z = effect->lastPoints[0].z;
   }
 
   for (int i = 0; i < 2; ++i) {
-    this->lastPoints[i].x = points[i].x;
-    this->lastPoints[i].y = points[i].y;
-    this->lastPoints[i].z = points[i].z;
+    effect->lastPoints[i].x = points[i].x;
+    effect->lastPoints[i].y = points[i].y;
+    effect->lastPoints[i].z = points[i].z;
   }
+}
+
+// OFFSET: 0x00B4BA10
+// FUNCTION: fn_45990
+void CMappillarEffect::UpdateParticle(CParticle* particle) {
+  UpdateParticleInlined<true>(this, particle);
 }
 
 // OFFSET: 0x00B4BBB0
@@ -125,7 +138,7 @@ __forceinline void CMappillarEffect::InitializeParticle(CParticle* particle) {
   particle->animationValues[row] = 0.0f;
   particle->elapsedFrames = particle->rowIndex * 30;
 
-  this->UpdateParticle(particle);
+  UpdateParticleInlined<false>(this, particle);
 }
 
 // OFFSET: 0x00B4C0B0
