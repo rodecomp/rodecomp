@@ -1590,22 +1590,20 @@ void CGameActor::SetState(int state, bool resetPosition) {
     break;
   case ST_A_COUNTER: {
     this->render.sequenceInterval = 4;
-    int frames[5];
-    if (this->GetEffectiveJob(-1) == JT_LINKER || this->GetEffectiveJob(-1) == JT_LINKER_B || this->GetEffectiveJob(-1) == JT_SOUL_REAPER ||
-        this->GetEffectiveJob(-1) == JT_SOUL_REAPER_B) {
-      frames[0] = 4;
-      frames[1] = 5;
-      frames[2] = 6;
-      frames[3] = 7;
-      frames[4] = 2;
-    } else {
-      frames[0] = 2;
-      frames[1] = 3;
-      frames[2] = 4;
-      frames[3] = 4;
-      frames[4] = 4;
+    int frame0 = 4;
+    int frame1 = 5;
+    int frame2 = 6;
+    int frame3 = 7;
+    int frame4 = 2;
+    if (this->GetEffectiveJob(-1) != JT_LINKER && this->GetEffectiveJob(-1) != JT_LINKER_B && this->GetEffectiveJob(-1) != JT_SOUL_REAPER &&
+        this->GetEffectiveJob(-1) != JT_SOUL_REAPER_B) {
+      frame0 = 2;
+      frame1 = 3;
+      frame2 = 4;
+      frame3 = 4;
+      frame4 = 4;
     }
-    this->SetAnimationSequence(action, frames[0], action, frames[1], action, frames[2], action, frames[3], action, frames[4], 1, 500, 0);
+    this->SetAnimationSequence(action, frame0, action, frame1, action, frame2, action, frame3, action, frame4, 1, 500, 0);
     break;
   }
   case ST_R_DODGE:
