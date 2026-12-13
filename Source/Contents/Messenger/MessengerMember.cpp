@@ -1207,22 +1207,18 @@ void UIMessengerGroupWnd::OnLBtnDown(int x, int y) {
   if (previous != this->selected) {
     this->Invalidate();
   }
-  if (!member.valid || member.offline != 0) {
-    return;
-  }
+  if (member.valid && member.offline == 0) {
+    CGameMode* gameMode = g_modeMgr.GetGameMode();
+    if (gameMode) {
+      gameMode->TargetActorByAid(member.accountId);
+      MessengerMember selectedMember = this->MemberAtIndex(this->selected);
+      if (this->mode != MESSENGER_TAB_PARTY || g_session.m_lockMouse == true || g_windowMgr.HasMiniPartyMember(selectedMember.accountId) == true) {
+        return;
+      }
 
-  CGameMode* gameMode = g_modeMgr.GetGameMode();
-  if (!gameMode) {
-    return;
-  }
-
-  gameMode->TargetActorByAid(member.accountId);
-  MessengerMember selectedMember = this->MemberAtIndex(this->selected);
-  if (this->mode == MESSENGER_TAB_PARTY && g_session.m_lockMouse != true && g_windowMgr.HasMiniPartyMember(selectedMember.accountId) != true) {
-    gameMode->SetDragIds(DRAG_MESSENGER_MEMBER, this->selected);
-    if (!g_windowMgr.transientWnd) {
-      UIDragMiniPartyWnd* window = new (std::nothrow) UIDragMiniPartyWnd(selectedMember);
-      {
+      gameMode->SetDragIds(DRAG_MESSENGER_MEMBER, this->selected);
+      if (!g_windowMgr.transientWnd) {
+        UIDragMiniPartyWnd* window = new (std::nothrow) UIDragMiniPartyWnd(selectedMember);
         window->SetSize(this->geometry.width, this->rowHeight);
         window->Move(-1000, -1000);
         g_windowMgr.ShowTransient(window);
