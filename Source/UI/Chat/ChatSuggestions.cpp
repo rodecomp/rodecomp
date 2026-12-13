@@ -141,6 +141,7 @@ void UINewChatWnd::ResizeRows(int count) {
   }
 
   UIWindow& chat = *this;
+  auto& headerButton = this->m_headerButton;
   if (g_windowMgr.Capture() == &chat) {
     return;
   }
@@ -171,7 +172,7 @@ void UINewChatWnd::ResizeRows(int count) {
 
     chat.Invalidate();
     LayoutInputEdits(this, chat);
-    this->m_headerButton->Move(this->m_tabWidth * 2 + 4, 4);
+    headerButton->Move(this->m_tabWidth * 2 + 4, 4);
     this->m_chatModeButton->Move(this->m_tabWidth * 2 + 19, 4);
     this->m_tabControl->Move(3, 0);
     LayoutInputButtons(this, chat);
@@ -185,7 +186,7 @@ void UINewChatWnd::ResizeRows(int count) {
     }
 
     LayoutInputEdits(this, chat);
-    this->m_headerButton->Move(-100, -100);
+    headerButton->Move(-100, -100);
     this->m_chatModeButton->Move(-100, -100);
     this->m_tabControl->Move(-100, -100);
     LayoutInputButtons(this, chat);
