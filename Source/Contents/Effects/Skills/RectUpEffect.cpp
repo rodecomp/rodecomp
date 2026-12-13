@@ -69,11 +69,13 @@ void CRectUpEffect::OnProcess() {
     particle->animationParameter = height;
     this->ProcessParticle(particle);
 
-    matrix rotation;
-    rotation.Identity();
-    rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
-    ++particle->elapsedFrames;
-    particle->transform = rotation;
+    {
+      matrix rotation;
+      rotation.Identity();
+      rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
+      ++particle->elapsedFrames;
+      particle->transform = rotation;
+    }
   }
 }
 
