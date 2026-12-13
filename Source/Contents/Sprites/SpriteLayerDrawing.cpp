@@ -356,6 +356,7 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
   int layer, const SpriteFrameCell* cell, int cellIndex, CSprRes* sprite, CActRes*, const ActionFrame* frame,
   const SpriteRleImage* image, int animation, int frameIndex, bool replaced
 ) {
+  const SpriteFrameCell* resolvedCell = cell;
   std::pair<int, int> offset{0, 0};
   switch (layer) {
     case SPRITE_LAYER_HEAD: {
@@ -374,31 +375,31 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
     case SPRITE_LAYER_HEAD_TOP:
     case SPRITE_LAYER_HEAD_MID:
     case SPRITE_LAYER_ROBE: {
+      const ActionFrame* resolvedFrame = frame;
       int syncedFrame = 0;
       const ActionFrame* synced = g_session.GetSyncedFrame(
         static_cast<CActRes*>(this->pc->GetEquipAction(1)), static_cast<CActRes*>(this->pc->GetEquipAction(layer)),
         this->pc->render.previousAnimation, this->pc->render.curMotion, this->pc->render.motionStartTime, &syncedFrame
       );
       if (synced && syncedFrame != this->pc->render.curMotion) {
-        frame = synced;
-        cell = &synced->Cell(cellIndex);
-        if (cell->image != -1) {
-          image = sprite->images[cell->imageType][cell->image];
+        resolvedFrame = synced;
+        resolvedCell = &synced->Cell(cellIndex);
+        if (resolvedCell->image != -1) {
+          image = sprite->images[resolvedCell->imageType][resolvedCell->image];
         }
       }
 
-      CActRes* body = static_cast<CActRes*>(this->pc->GetEquipAction(1));
       const ActionFrame* bodyFrame;
       if (replaced == true) {
-        bodyFrame = &body->Frame(animation, frameIndex);
+        bodyFrame = &static_cast<CActRes*>(this->pc->GetEquipAction(1))->Frame(animation, frameIndex);
       } else {
-        bodyFrame = &body->Frame(this->pc->render.previousAnimation, this->pc->render.curMotion);
+        bodyFrame = &static_cast<CActRes*>(this->pc->GetEquipAction(1))->Frame(this->pc->render.previousAnimation, this->pc->render.curMotion);
       }
 
-      if (frame->anchorCount > 0 && bodyFrame->anchorCount > 0) {
-        if (frame->anchors[0].attachmentId == bodyFrame->anchors[0].attachmentId) {
-          offset.first = bodyFrame->anchors[0].x - frame->anchors[0].x;
-          offset.second = bodyFrame->anchors[0].y - frame->anchors[0].y;
+      if (resolvedFrame->anchorCount > 0 && bodyFrame->anchorCount > 0) {
+        if (resolvedFrame->anchors[0].attachmentId == bodyFrame->anchors[0].attachmentId) {
+          offset.first = bodyFrame->anchors[0].x - resolvedFrame->anchors[0].x;
+          offset.second = bodyFrame->anchors[0].y - resolvedFrame->anchors[0].y;
         }
       }
 
@@ -415,11 +416,11 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
       offset.second = offsetY;
 
       const float projectionDepthNumerator = g_projectionDepthNumerator;
-      if (projectionDepthNumerator != cell->scaleX) {
-        offset.first = static_cast<int>(static_cast<float>(offset.first) / cell->scaleX);
+      if (projectionDepthNumerator != resolvedCell->scaleX) {
+        offset.first = static_cast<int>(static_cast<float>(offset.first) / resolvedCell->scaleX);
       }
-      if (projectionDepthNumerator != cell->scaleY) {
-        offset.second = static_cast<int>(static_cast<float>(offset.second) / cell->scaleY);
+      if (projectionDepthNumerator != resolvedCell->scaleY) {
+        offset.second = static_cast<int>(static_cast<float>(offset.second) / resolvedCell->scaleY);
       }
       break;
     }
@@ -428,7 +429,7 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
   SpriteLayerCell result;
   result.image = image;
   result.offsetY = offset.second;
-  result.cell = cell;
+  result.cell = resolvedCell;
   result.offsetX = offset.first;
   return result;
 }
