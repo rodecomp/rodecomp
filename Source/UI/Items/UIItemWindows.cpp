@@ -958,7 +958,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       if (g_session.GetNumPurchaseItems() == 10) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("한 번에 10개 이상 구매 할 수 없습니다."), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
       budget = g_session.m_pendingAid + g_session.m_pendingGid;
     }
@@ -995,7 +995,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
 
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-    return 0;
+    break;
   }
   case UM_COMMAND: {
     this->RecordResponse(static_cast<int>(a), b, c, d);
@@ -1037,11 +1037,11 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           std::string confirm;
           const int price = g_session.GetPurchaseItemTotalPrice();
           if (amount > 0) {
-            const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM2_2019), price - amount, amount);
-            confirm = text;
+            const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
+            confirm = FormatOwnedString(message, price - amount, amount);
           } else {
-            const std::string text = FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM1_2019), price);
-            confirm = text;
+            const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
+            confirm = FormatOwnedString(message, price);
           }
 
           if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
@@ -1134,8 +1134,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     break;
   case UM_REFRESHITEM: {
     this->items.erase(this->items.begin(), this->items.end());
-    const int size = g_session.GetNumPurchaseItems();
     int total = 0;
+    const int size = g_session.GetNumPurchaseItems();
     for (int i = 0; i < size; ++i) {
       ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(i);
       if (item.itemIndex > 0) {
