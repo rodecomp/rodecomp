@@ -10325,14 +10325,10 @@ int UIItemStoreFindWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     return 0;
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    ModeDragState& drag = mode->drag;
-    switch (drag.source) {
-    case DRAG_ITEM_INVENTORY:
-      mode->SendMsg(MM_ADD_ITEM_TO_STORE, drag.id, drag.quantity, 0, 0);
-      break;
-    case DRAG_ITEM_MERCHANT_INVENTORY:
-      mode->SendMsg(MM_MOVE_ITEM_FROM_CART_TO_STORE, drag.id, drag.quantity, 0, 0);
-      break;
+    if (mode->drag.source == DRAG_ITEM_INVENTORY) {
+      mode->SendMsg(MM_ADD_ITEM_TO_STORE, mode->drag.id, mode->drag.quantity, 0, 0);
+    } else if (mode->drag.source == DRAG_ITEM_MERCHANT_INVENTORY) {
+      mode->SendMsg(MM_MOVE_ITEM_FROM_CART_TO_STORE, mode->drag.id, mode->drag.quantity, 0, 0);
     }
 
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
