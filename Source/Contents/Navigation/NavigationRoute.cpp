@@ -984,8 +984,8 @@ CNavi_Object::~CNavi_Object() {
   this->index = -1;
   this->name.clear();
   this->title.clear();
-  this->cellX = 0;
-  this->cellY = 0;
+  this->cell.first = 0;
+  this->cell.second = 0;
   this->info = nullptr;
   this->links.erase(this->links.begin(), this->links.end());
 }

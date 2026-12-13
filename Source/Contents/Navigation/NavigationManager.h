@@ -244,8 +244,7 @@ public:
   /* 0010 */ std::string name;
   /* 0028 */ std::string title;
   /* 0040 */ CNaviInfo* info;
-  /* 0044 */ int cellX;
-  /* 0048 */ int cellY;
+  /* 0044 */ std::pair<int, int> cell;
   /* 004C */ std::vector<NaviLink> links;
   /* 0058 */ NaviNpcLook look;
 
@@ -280,8 +279,7 @@ public:
 class CNavi_Link : public CNavi_Object {
 public:
   /* 007C */ CNaviInfo* linkedInfo;
-  /* 0080 */ int linkedCellX;
-  /* 0084 */ int linkedCellY;
+  /* 0080 */ std::pair<int, int> linkedCell;
   /* 0088 */ int depth;
   /* 008C */ std::vector<NaviLink> linkedLinks;
 
@@ -665,7 +663,7 @@ static_assert(offsetof(CNavi_Object, id) == 0x04);
 static_assert(offsetof(CNavi_Object, name) == 0x10);
 static_assert(offsetof(CNavi_Object, title) == 0x28);
 static_assert(offsetof(CNavi_Object, info) == 0x40);
-static_assert(offsetof(CNavi_Object, cellX) == 0x44);
+static_assert(offsetof(CNavi_Object, cell) == 0x44);
 static_assert(offsetof(CNavi_Object, links) == 0x4C);
 static_assert(sizeof(CNaviInfo) == 0x68);
 static_assert(offsetof(CNaviInfo, name) == 0x08);

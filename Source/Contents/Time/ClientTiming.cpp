@@ -33,12 +33,12 @@ int g_serviceMode;
 // OFFSET: 0x00B8C870
 // FUNCTION: fn_19426
 CNavi_Object::CNavi_Object()
-    : cellX(0), cellY(0) {
+    : cell(0, 0) {
   this->id = -1;
   this->type = NAVIGATION_OBJECT_NPC;
   this->index = 0;
-  this->cellX = 0;
-  this->cellY = 0;
+  this->cell.first = 0;
+  this->cell.second = 0;
   this->info = nullptr;
 }
 
@@ -51,7 +51,7 @@ NaviNpcLook::NaviNpcLook()
 // OFFSET: 0x00B8C710
 // FUNCTION: fn_19425
 CNavi_Object::CNavi_Object(int type, int index, const char* name, const char* title, int cellX, int cellY, CNaviInfo* info)
-    : cellX(0), cellY(0) {
+    : cell(0, 0) {
   this->type = type;
   this->id = -1;
   this->index = index;
@@ -61,18 +61,18 @@ CNavi_Object::CNavi_Object(int type, int index, const char* name, const char* ti
   if (title) {
     this->title = title;
   }
-  this->cellX = cellX;
-  this->cellY = cellY;
+  this->cell.first = cellX;
+  this->cell.second = cellY;
   this->info = info;
 }
 
 // OFFSET: 0x00B8C520
 // FUNCTION: fn_19423
-CNavi_Link::CNavi_Link() : linkedCellX(0), linkedCellY(0) {
+CNavi_Link::CNavi_Link() : linkedCell(0, 0) {
   this->type = NAVIGATION_OBJECT_PORTAL;
   this->linkedInfo = nullptr;
-  this->linkedCellX = 0;
-  this->linkedCellY = 0;
+  this->linkedCell.first = 0;
+  this->linkedCell.second = 0;
   this->depth = -1;
 }
 
@@ -81,7 +81,7 @@ CNavi_Link::CNavi_Link() : linkedCellX(0), linkedCellY(0) {
 CNavi_Link::CNavi_Link(
   int type, int index, const char* name, const char* title, int cellX, int cellY, CNaviInfo* info, CNaviInfo* linkedInfo, int linkedCellX, int linkedCellY
 )
-    : linkedCellX(0), linkedCellY(0) {
+    : linkedCell(0, 0) {
   this->type = type;
   this->index = index;
   if (name) {
@@ -90,12 +90,12 @@ CNavi_Link::CNavi_Link(
   if (title) {
     this->title = title;
   }
-  this->cellX = cellX;
-  this->cellY = cellY;
+  this->cell.first = cellX;
+  this->cell.second = cellY;
   this->info = info;
   this->linkedInfo = linkedInfo;
-  this->linkedCellX = linkedCellX;
-  this->linkedCellY = linkedCellY;
+  this->linkedCell.first = linkedCellX;
+  this->linkedCell.second = linkedCellY;
   this->depth = 0;
 }
 

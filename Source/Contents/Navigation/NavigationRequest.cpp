@@ -51,7 +51,7 @@ const char* CNavi_Object::GetName() const {
 // OFFSET: 0x00B8E7F0
 // FUNCTION: fn_19484
 NaviCell* CNavi_Object::GetCell(NaviCell* out) const {
-  const NaviCell cell = {this->cellX, this->cellY};
+  const NaviCell cell = {this->cell.first, this->cell.second};
   *out = cell;
   return out;
 }
@@ -297,7 +297,7 @@ CNavi_Object* CNaviInfo::FindNpc(unsigned int key, bool byId) {
 // FUNCTION: fn_19479
 CNavi_Object* CNaviInfo::FindNpcAt(int cellX, int cellY) {
   for (CNavi_Object* npc : this->npcs) {
-    if (npc->cellX == cellX && npc->cellY == cellY) {
+    if (npc->cell.first == cellX && npc->cell.second == cellY) {
       return npc;
     }
   }
@@ -315,11 +315,11 @@ static CNavi_Link* FindSameLink(CNavi_Link target, const std::vector<CNavi_Link*
   const auto end = links.end();
   for (auto it = links.begin(); it != end; ++it) {
     CNavi_Link* candidate = *it;
-    if (candidate->cellX == target.cellX && candidate->cellY == target.cellY && candidate->linkedCellX == target.linkedCellX &&
-        candidate->linkedCellY == target.linkedCellY && candidate->info != nullptr &&
+    if (candidate->cell.first == target.cell.first && candidate->cell.second == target.cell.second && candidate->linkedCell.first == target.linkedCell.first &&
+        candidate->linkedCell.second == target.linkedCell.second && candidate->info != nullptr &&
         std::strcmp(candidate->info->name.c_str(), target.info->name.c_str()) == 0 && candidate->linkedInfo != nullptr &&
         std::strcmp(candidate->linkedInfo->name.c_str(), target.linkedInfo->name.c_str()) == 0) {
-      return candidate;
+      return *it;
     }
   }
   return nullptr;

@@ -27,7 +27,7 @@ const char* CNavi_Link::GetName() const {
 // OFFSET: 0x00B8E7D0
 // FUNCTION: fn_19483
 NaviCell* CNavi_Link::GetCell(NaviCell* out) const {
-  const NaviCell cell = {this->cellX, this->cellY};
+  const NaviCell cell = {this->cell.first, this->cell.second};
   *out = cell;
   return out;
 }
@@ -194,7 +194,7 @@ CNavi_Link* CNavi_Object::FindLinkAt(std::pair<int, int> target) {
 CNavi_Link* CNavi_Link::FindLinkTo(int x, int y) {
   for (std::vector<NaviLink>::iterator it = this->links.begin(); it != this->links.end(); ++it) {
     CNavi_Link* link = it->link;
-    if (link->linkedCellX == x && link->linkedCellY == y) {
+    if (link->linkedCell.first == x && link->linkedCell.second == y) {
       return link;
     }
   }
@@ -207,7 +207,7 @@ CNavi_Link* CNavi_Link::FindLinkTo(int x, int y) {
 CNavi_Link* CNavi_Object::FindLinkTo(int x, int y) {
   for (std::vector<NaviLink>::iterator it = this->links.begin(); it != this->links.end(); ++it) {
     CNavi_Link* link = it->link;
-    if (link->linkedCellX == x && link->linkedCellY == y) {
+    if (link->linkedCell.first == x && link->linkedCell.second == y) {
       return link;
     }
   }
@@ -267,8 +267,8 @@ const char* CNavi_Link::GetLinkedName() const {
 // FUNCTION: fn_19491
 NaviCell CNavi_Link::GetLinkedCell() const {
   NaviCell cell;
-  cell.x = this->linkedCellX;
-  cell.y = this->linkedCellY;
+  cell.x = this->linkedCell.first;
+  cell.y = this->linkedCell.second;
   return cell;
 }
 
