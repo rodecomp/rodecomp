@@ -2680,61 +2680,65 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
 // OFFSET: 0x00A259E0
 // FUNCTION: fn_15395
 void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
-  this->m_title = new CUIStaticText();
-  this->m_title->SetSize(130, 13);
-  this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("그래픽 장치 설정", 0xCB3FBD4183DB8323ULL));
-  this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x7FCD77F9C7CBD14DULL)));
-  this->m_title->SetFontHeight(12);
-  this->m_title->SetBold(1);
-  this->m_title->SetColor(0);
-  this->m_title->SetShadow(0, 0xFFFFFF);
-  this->m_title->SetOutline(0, 0xFFFFFF);
-  this->AddChild(this->m_title);
+  auto& title = this->m_title;
+  title = new CUIStaticText();
+  title->SetSize(130, 13);
+  title->Move(19, 12);
+  title->SetText(OBFUSCATE_TEXT("그래픽 장치 설정", 0xCB3FBD4183DB8323ULL));
+  title->SetFitText(0);
+  title->SetAlign(0, 0);
+  title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x7FCD77F9C7CBD14DULL)));
+  title->SetFontHeight(12);
+  title->SetBold(1);
+  title->SetColor(0);
+  title->SetShadow(0, 0xFFFFFF);
+  title->SetOutline(0, 0xFFFFFF);
+  this->AddChild(title);
 
-  this->m_adapterCombo = new CUIComboBox<CUIComboItem, RenderAdapter>();
-  this->m_adapterCombo->Create(162, 16, 5);
-  this->m_adapterCombo->SetButton(
+  auto& adapterCombo = this->m_adapterCombo;
+  adapterCombo = new CUIComboBox<CUIComboItem, RenderAdapter>();
+  adapterCombo->Create(162, 16, 5);
+  adapterCombo->SetButton(
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x0753A7E1EFA9E139ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x7FC1015DFFCF6D19ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x474DC581D5E98357ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x3F557BE333F95F6DULL));
-  this->m_adapterCombo->Move(150, 9);
-  this->m_adapterCombo->SetOnSelect([this](CUIComboItem* item, const RenderAdapter& adapter) { this->OnAdapterSelect(item, adapter); });
-  this->m_adapterCombo->SetItemBinder([this](CUIComboItem* item, const RenderAdapter& adapter) {
+  adapterCombo->Move(150, 9);
+  adapterCombo->SetOnSelect([this](CUIComboItem* item, const RenderAdapter& adapter) { this->OnAdapterSelect(item, adapter); });
+  adapterCombo->SetItemBinder([this](CUIComboItem* item, const RenderAdapter& adapter) {
     this->BindAdapterItem(item, adapter);
   });
-  this->AddChild(this->m_adapterCombo);
+  this->AddChild(adapterCombo);
 
-  this->m_modeText = new CUIStaticText();
-  this->m_modeText->SetSize(130, 13);
-  this->m_modeText->Move(19, 44);
-  this->m_modeText->SetText(OBFUSCATE_TEXT("그래픽 해상도 설정", 0x5B8F49AF09390D1BULL));
-  this->m_modeText->SetFitText(0);
-  this->m_modeText->SetAlign(0, 0);
-  this->m_modeText->SetFont(std::string(OBFUSCATE_DECRYPT(0x3B915119EFD523EFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("Gulim", 0x3B915119EFD523EFULL))));
-  this->m_modeText->SetFontHeight(12);
-  this->m_modeText->SetBold(1);
-  this->m_modeText->SetColor(0);
-  this->m_modeText->SetShadow(0, 0xFFFFFF);
-  this->m_modeText->SetOutline(0, 0xFFFFFF);
-  this->AddChild(this->m_modeText);
+  auto& modeText = this->m_modeText;
+  modeText = new CUIStaticText();
+  modeText->SetSize(130, 13);
+  modeText->Move(19, 44);
+  modeText->SetText(OBFUSCATE_TEXT("그래픽 해상도 설정", 0x5B8F49AF09390D1BULL));
+  modeText->SetFitText(0);
+  modeText->SetAlign(0, 0);
+  modeText->SetFont(std::string(OBFUSCATE_DECRYPT(0x3B915119EFD523EFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("Gulim", 0x3B915119EFD523EFULL))));
+  modeText->SetFontHeight(12);
+  modeText->SetBold(1);
+  modeText->SetColor(0);
+  modeText->SetShadow(0, 0xFFFFFF);
+  modeText->SetOutline(0, 0xFFFFFF);
+  this->AddChild(modeText);
 
-  this->m_modeCombo = new CUIComboBox<CUIComboItem, DisplayMode>();
-  this->m_modeCombo->Create(162, 16, 5);
-  this->m_modeCombo->SetButton(
+  auto& modeCombo = this->m_modeCombo;
+  modeCombo = new CUIComboBox<CUIComboItem, DisplayMode>();
+  modeCombo->Create(162, 16, 5);
+  modeCombo->SetButton(
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x6DED3DD1CF75AD9BULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x49C3759B77DBD3C1ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x1BF915E1F37DFDFDULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x01FF9313695DD9DFULL));
-  this->m_modeCombo->Move(150, 41);
-  this->m_modeCombo->SetOnSelect([this](CUIComboItem* item, const DisplayMode& mode) { this->OnModeSelect(item, mode); });
-  this->m_modeCombo->SetItemBinder([this](CUIComboItem* item, const DisplayMode& mode) {
+  modeCombo->Move(150, 41);
+  modeCombo->SetOnSelect([this](CUIComboItem* item, const DisplayMode& mode) { this->OnModeSelect(item, mode); });
+  modeCombo->SetItemBinder([this](CUIComboItem* item, const DisplayMode& mode) {
     this->BindModeItem(item, mode);
   });
-  this->AddChild(this->m_modeCombo);
+  this->AddChild(modeCombo);
 }
 
 // OFFSET: 0x00A27130
