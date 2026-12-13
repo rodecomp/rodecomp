@@ -8799,7 +8799,8 @@ void UIMerchantShopMakeWnd::Paint() {
     this->DrawTextAt(5, this->geometry.height - barHeight + 5, LookupMessage(MSI_BUYINGSTORE_MAKEWND_LIMITZENY), 0, 0, 12, 0, 0, 0);
     const int unitY = this->geometry.height - barHeight;
     const int unitX = this->zenyLimitEdit->geometry.width + (this->zenyLimitEdit->geometry.x + 5);
-    this->DrawTextAt(unitX, unitY + 5, "Zeny", 0, 0, 12, 0, 0, 0);
+    const int unitTextY = unitY + 5;
+    this->DrawTextAt(unitX, unitTextY, "Zeny", 0, 0, 12, 0, 0, 0);
 
     char grouped[16] = {};
     char text[32] = {};
@@ -8821,7 +8822,8 @@ void UIMerchantShopMakeWnd::Paint() {
 
     this->DrawTextAt(5, this->geometry.height - 72, LookupMessage(MSI_WARNING_METCHANT_SHOP_BUY), 0, 0, 12, 0xFF, 0, 0);
   } else {
-    for (int i = 0, y = 72; i < this->visibleRows; ++i, y += 42) {
+    for (int i = 0; i < this->visibleRows; ++i) {
+      int y = 72 + i * 42;
       this->DrawTextAt(this->geometry.width - 165, y - 15, LookupMessage(MSI_SELLPRICE), 0, 0, 12, 0, 0, 0);
       this->DrawItemSlotFrame(3, y - 18);
       if (i >= this->slotCount) {
@@ -8863,7 +8865,8 @@ void UIMerchantShopMakeWnd::Paint() {
   int visible = 0;
   int index = 0;
   for (auto it = this->items.begin(); it != this->items.end(); ++it, ++index) {
-    if (index < this->scroll * this->columns) {
+    auto& scrollRef = this->scroll;
+    if (index < scrollRef * this->columns) {
       continue;
     }
 
