@@ -86,6 +86,13 @@ static vector3d Add(const vector3d& left, const vector3d& right) {
 }
 
 // INLINED
+static __forceinline void TransformPoint(vector3d& result, const matrix& transform, const vector3d point) {
+  result = {point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9],
+            point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10],
+            point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11]};
+}
+
+// INLINED
 static void SetIndices(CParticle* particle, int effectId, int group, int column, int row) {
   particle->effectId = effectId;
   particle->columnIndex = column;
@@ -4771,20 +4778,15 @@ void CCurseOfCubeEffect::OnProcess() {
       if (emitter) {
         const vector3d position = *&this->positionVector;
         const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-        const vector3d viewPosition = {
-            position.x * view.values[0] + position.y * view.values[3] + position.z * view.values[6] + view.values[9],
-            position.x * view.values[1] + position.y * view.values[4] + position.z * view.values[7] + view.values[10],
-            position.x * view.values[2] + position.y * view.values[5] + position.z * view.values[8] + view.values[11]};
+        vector3d viewPosition;
+        TransformPoint(viewPosition, view, position);
         const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
 
-        const float vx = viewPosition.x + this->viewOffsetX;
-        const float vy = viewPosition.y + this->viewOffsetY;
-        const float vz = viewPosition.z + this->viewOffsetZ;
+        viewPosition.x += this->viewOffsetX;
+        viewPosition.y += this->viewOffsetY;
+        viewPosition.z += this->viewOffsetZ;
 
-        const vector3d world = {vy * inverse.values[3] + vx * inverse.values[0] + vz * inverse.values[6] + inverse.values[9],
-                                vy * inverse.values[4] + vx * inverse.values[1] + vz * inverse.values[7] + inverse.values[10],
-                                vy * inverse.values[5] + vx * inverse.values[2] + vz * inverse.values[8] + inverse.values[11]};
-        emitter->position = world;
+        TransformPoint(emitter->position, inverse, viewPosition);
         emitter->Process(0.0f, 0.0f, 0.0f);
       }
       ++it;
