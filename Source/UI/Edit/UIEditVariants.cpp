@@ -556,7 +556,8 @@ void UIEditCtrl3::PaintText() {
     std::strcpy(buffer, this->wrappedLines[line].c_str());
     buffer[length] = '\0';
     if (buffer[length - 2] == '\r') {
-      buffer[length - 2] = '\0';
+      const int end = length - 2;
+      buffer[end] = '\0';
     }
 
     this->DrawTextAt(x, tagOffset + y, buffer, 0, 0, 12, color, 0, 0);
@@ -631,7 +632,8 @@ void UIEditCtrl3::PaintText() {
       readingColumn -= 2;
     }
 
-    const int readingX = readingColumn != 0 ? this->TextWidth(this->wrappedLines[this->textY].c_str(), readingColumn, 0, 12, 0, 0) : 0;
+    const std::string& readingLine = this->wrappedLines[this->textY];
+    const int readingX = readingColumn != 0 ? this->TextWidth(readingLine.c_str(), readingColumn, 0, 12, 0, 0) : 0;
 
     if (g_serverLanguage->candidate.size() != 0) {
       int gap = readingX - caretX;
