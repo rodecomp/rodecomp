@@ -744,7 +744,10 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         } else {
           this->saleAlarm->Move(12, this->geometry.height - 18);
         }
-        this->buttons[0]->Move(this->geometry.width - 61, this->geometry.height - 24);
+        const int positions[1][2] = {{this->geometry.width - 61, this->geometry.height - 24}};
+        for (int i = 0; i < 1; ++i) {
+          this->buttons[i]->Move(positions[i][0], positions[i][1]);
+        }
         if (this->actionButton) {
           this->actionButton->Move(this->geometry.width - this->actionButton->geometry.width - 66, this->geometry.height - 24);
         }
@@ -10285,8 +10288,11 @@ int UIItemStoreFindWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
       this->SortReversed();
     }
     if (!this->searchText.empty()) {
-      this->FilterByName(this->searchText);
-      this->Invalidate();
+      if (this->FilterByName(this->searchText)) {
+        this->Invalidate();
+      } else {
+        this->Invalidate();
+      }
       this->UpdateScrollBar();
       return 0;
     }
@@ -10327,10 +10333,14 @@ int UIItemStoreFindWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     return 0;
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    if (mode->drag.source == DRAG_ITEM_INVENTORY) {
-      mode->SendMsg(MM_ADD_ITEM_TO_STORE, mode->drag.id, mode->drag.quantity, 0, 0);
-    } else if (mode->drag.source == DRAG_ITEM_MERCHANT_INVENTORY) {
-      mode->SendMsg(MM_MOVE_ITEM_FROM_CART_TO_STORE, mode->drag.id, mode->drag.quantity, 0, 0);
+    const ModeDragState& drag = mode->drag;
+    switch (drag.source) {
+    case DRAG_ITEM_INVENTORY:
+      mode->SendMsg(MM_ADD_ITEM_TO_STORE, drag.id, drag.quantity, 0, 0);
+      break;
+    case DRAG_ITEM_MERCHANT_INVENTORY:
+      mode->SendMsg(MM_MOVE_ITEM_FROM_CART_TO_STORE, drag.id, drag.quantity, 0, 0);
+      break;
     }
 
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
