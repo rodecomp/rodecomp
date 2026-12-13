@@ -479,6 +479,7 @@ void CGameMode::UpdateBalloons() {
 // OFFSET: 0x00CE2880
 // FUNCTION: fn_21334
 int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
+  CPlayer*& player = this->scene->player;
   const std::uint32_t& accountId = pick->accountId;
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
@@ -755,7 +756,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       if (g_session.IsAllyActor(accountId, pick->job) == 1) {
-        const int state = this->scene->player->render.state;
+        const int state = player->render.state;
         if (state != ST_STAND && state != ST_SIT) {
           return result;
         }
@@ -767,7 +768,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         int column;
         int row;
         this->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
-        this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
+        player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
         if (g_windowMgr.HasPendingDialog() == true) {
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RETRY_AFTER_PROCESS)), 255, 25, 0, 0);
@@ -997,10 +998,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         this->isAutoMoveClickOn = 0;
         const int skillUse = reinterpret_cast<int>(&this->skillUseType);
         if (!HIBYTE(GetAsyncKeyState(VK_CONTROL)) && forceOption == 0) {
-          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 1, 0, 0, 0);
+          player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 1, 0, 0, 0);
           this->forcedAttack = 0;
         } else {
-          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
+          player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
           this->forcedAttack = 1;
         }
         return result;
@@ -1008,7 +1009,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       default:
         if (this->skillUseType == SUT_TO_SKILL) {
           const long long skillUse = static_cast<long long>(reinterpret_cast<int>(this)) + offsetof(CGameMode, skillUseType);
-          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
+          player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, accountId, skillUse, 0, 0, 0, 0);
         }
         return result;
       }
@@ -1017,7 +1018,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       return MOUSE_INPUT_UNHANDLED;
     case ACTOR_PICK_ITEM:
       if (g_mouse.buttons[0] == 1 && this->skillUseType == SUT_NOSKILL) {
-        this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, accountId, 0, 0, 0, 0, 0);
+        player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, accountId, 0, 0, 0, 0, 0);
       }
       break;
     case ACTOR_PICK_COMPANION: {
