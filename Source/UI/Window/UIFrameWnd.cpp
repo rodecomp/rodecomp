@@ -145,18 +145,6 @@ void UIFrameWnd::MoveFromOrigin(int dx, int dy) {
   this->geometry.y = this->m_originY + dy;
 }
 
-// OFFSET: 0x00A7D870
-// FUNCTION: fn_16956
-void UIWindow::ToScreen(int& x, int& y) const {
-  x += this->geometry.x;
-  y += this->geometry.y;
-
-  for (const UIWindow* node = this->parent; node; node = node->parent) {
-    x += node->geometry.x;
-    y += node->geometry.y;
-  }
-}
-
 // INLINED
 static __forceinline void RaiseWindow(UIWindow* window) {
   if (g_windowMgr.lastWindowId != window->geometry.id) {
@@ -194,13 +182,12 @@ void UIFrameWnd::OnMouseMove(int x, int y) {
     return;
   }
 
-  int screen[2];
-  screen[1] = x;
-  screen[0] = y;
+  int screenX = x;
+  int screenY = y;
   int ownX, ownY;
-  this->ToScreen(screen[1], screen[0]);
-  const int dx = screen[1] - this->m_dragX;
-  const int dy = screen[0] - this->m_dragY;
+  this->ToScreen(screenX, screenY);
+  const int dx = screenX - this->m_dragX;
+  const int dy = screenY - this->m_dragY;
 
   if (!g_snapMgr.Contains(this)) {
     this->Move(this->m_originX + dx, this->m_originY + dy);

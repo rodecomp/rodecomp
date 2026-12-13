@@ -822,6 +822,18 @@ void UIWindow::AddChildFront(UIWindow* child) {
   this->m_children.push_front(child);
 }
 
+// OFFSET: 0x00A7D870
+// FUNCTION: fn_16956
+void UIWindow::ToScreen(int& x, int& y) const {
+  x += this->geometry.x;
+  y += this->geometry.y;
+
+  for (const UIWindow* node = this->parent; node; node = node->parent) {
+    x += node->geometry.x;
+    y += node->geometry.y;
+  }
+}
+
 // OFFSET: 0x00A7AA90
 // FUNCTION: fn_16925
 void UIWindow::PlaceBeside(UIWindow* anchor) {
