@@ -581,7 +581,7 @@ public:
   int GetSelectedNode() const;
   CNavi_Link* GetNode(int index) const;
   void ResetCurrentTarget();
-  int AddWrappedRouteLines(int kind, int x, int y, const char* text);
+  int AddWrappedRouteLines(int kind, std::pair<int, int> position, const char* text);
   bool SelectState(int index);
   bool SelectNodeState();
   bool SetDestinationMap(std::string mapName, int x, int y);
