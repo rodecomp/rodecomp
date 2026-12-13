@@ -57,7 +57,7 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
 // OFFSET: 0x00B40B60
 // FUNCTION: fn_18861
 CSpriteParticle::CSpriteParticle(vector3d position, int flags)
-  : CParticle(position, flags), applyActorExtent(0), applyActorLift(0), velocity({0.0f, 0.0f, 0.0f}), sprite(nullptr), action(nullptr) {
+  : CParticle(position, flags), velocity({0.0f, 0.0f, 0.0f}), sprite(nullptr), action(nullptr) {
   this->Reset();
 }
 
@@ -88,8 +88,7 @@ void CSpriteParticle::Reset() {
   this->animation = 0;
   this->frame = 0;
   this->loopMode = MT_LOOP;
-  this->applyActorExtent = 0;
-  this->applyActorLift = 0;
+  this->applyActorExtentLift = {false, false};
   this->screenOffsetX = 0;
   this->screenOffsetY = 0;
   this->actorId = 0;
@@ -270,13 +269,13 @@ void CSpriteParticle::Draw(char mode) {
       float offsetY = this->screenOffsetY;
       CGameActor* actor = static_cast<CGameActor*>(renderObject);
       if (actor->GetMonsterTransformJob() <= 0) {
-        if (this->applyActorExtent != 0) {
+        if (this->applyActorExtentLift.first) {
           float extent[2];
           float* p = actor->GetExtent(extent);
           offsetX += p[0];
           offsetY += p[1];
         }
-        if (this->applyActorLift != 0) {
+        if (this->applyActorExtentLift.second) {
           offsetY -= static_cast<float>(static_cast<double>(renderObject->hover.offset));
         }
       }
