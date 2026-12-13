@@ -4265,7 +4265,7 @@ int CLuaInstance::GetFieldUIntMap(std::map<unsigned int, unsigned int>& values, 
       if (result != 0) {
         break;
       }
-      values[key] = value;
+      values[static_cast<unsigned int>(key)] = value;
       lua_settop(this->m_state, -2);
     }
   } else {
