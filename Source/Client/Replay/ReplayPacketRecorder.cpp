@@ -29,7 +29,10 @@ namespace {
 // OFFSET: 0x00B86880
 // FUNCTION: fn_19332
 __forceinline bool Replay::Record(std::uint16_t bytes, const void* packet, int event, std::uint32_t delay) {
-  if (0 == bytes || !packet) {
+  if (0 == bytes) {
+    return false;
+  }
+  if (!packet) {
     return false;
   }
 
