@@ -2051,17 +2051,17 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
     int extent = 0;
     int count = 0;
     const char* begin = text + offset;
-    const char* current = begin;
+    const char* current = text + offset;
     const char* end = text + std::strlen(begin) + offset;
     bool newline = false;
 
     for (; current < end;) {
-      newline = false;
       const int previous = count;
       if (step > 1000) {
         break;
       }
       ++step;
+      newline = false;
       const char* glyphStart = current;
       current = g_serverLanguage->NextChar(glyphStart, static_cast<int>(end - glyphStart));
       const int length = static_cast<int>(current - glyphStart);
@@ -2081,10 +2081,16 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
       }
 
       if (*glyphStart == '^') {
-        const unsigned char blue = static_cast<unsigned char>(g_hexDigits[glyphStart[5]] * 16 + g_hexDigits[glyphStart[6]]);
-        const unsigned char green = static_cast<unsigned char>(g_hexDigits[glyphStart[3]] * 16 + g_hexDigits[glyphStart[4]]);
-        const unsigned char red = static_cast<unsigned char>(g_hexDigits[glyphStart[1]] * 16 + g_hexDigits[glyphStart[2]]);
-        const std::uint32_t color = (((blue << 8) | green) << 8) | red;
+        struct Rgb {
+          unsigned char red;
+          unsigned char green;
+          unsigned char blue;
+        };
+        Rgb rgb;
+        rgb.blue = static_cast<unsigned char>(g_hexDigits[glyphStart[5]] * 16 + g_hexDigits[glyphStart[6]]);
+        rgb.green = static_cast<unsigned char>(g_hexDigits[glyphStart[3]] * 16 + g_hexDigits[glyphStart[4]]);
+        rgb.red = static_cast<unsigned char>(g_hexDigits[glyphStart[1]] * 16 + g_hexDigits[glyphStart[2]]);
+        const unsigned int color = (((rgb.blue << 8) | rgb.green) << 8) | rgb.red;
 
         if (color != 0) {
           extent = (extent - this->TextWidth("^000000", 7, 0, 12, 0, 0));
@@ -2130,7 +2136,11 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
     char* buffer = new char[count + 1];
     std::memcpy(buffer, begin, count);
 
-    buffer[newline ? count - 1 : count] = '\0';
+    if (newline) {
+      buffer[count - 1] = '\0';
+    } else {
+      buffer[count] = '\0';
+    }
     if (newline && std::strlen(buffer) == 0) {
       lines.push_back(" ");
     } else {
