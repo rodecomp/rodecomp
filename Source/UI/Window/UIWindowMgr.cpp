@@ -4785,8 +4785,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->basicInfoWnd->SendMsg(this->basicInfoWnd, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->basicInfoWndInfo), 0, 0, 0);
       g_snapMgr.SetRoot(window);
       if (UIWindow* navigation = g_windowMgr.EnsureWindow(WID_MENUICONWND)) {
-        int y = 0;
         int x = 0;
+        int y = 0;
         window->ToScreen(x, y);
         navigation->Move(x, window->geometry.height + y);
       }
@@ -6401,8 +6401,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_NAVIGATIONRUIDEWND:
     if (this->LookupWindow(WID_NAVIGATIONRUIDEWND) == nullptr) {
-      int y = 200;
       int x = 200;
+      int y = 200;
       if (this->navigationWnd) {
         x = this->navigationWnd->geometry.x;
         y = this->navigationWnd->geometry.y;
@@ -7062,8 +7062,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_VIEWCAMERAINFOWND:
     window = this->LookupWindow(WID_VIEWCAMERAINFOWND);
     if (window == nullptr) {
-      int y = 200;
       int x = g_renderer->viewport.width - 200;
+      int y = 200;
       window = new UIViewCameraInfoWnd();
       window->SetSize(150, 100);
       if (this->miniMapWnd) {
