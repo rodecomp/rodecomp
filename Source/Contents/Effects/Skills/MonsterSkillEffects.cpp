@@ -4050,10 +4050,11 @@ void CSevereRainStorm::SpawnGrenades() {
   const long long spread = ranges[std::min(static_cast<unsigned int>(this->effectLevel), 5u) - 1] * 50;
   for (int count = 0; count < (this->effectLevel + 1) / 2; ++count) {
     vector3d position = Add(this->positionVector, vector3d{0.0f, -15.0f, 0.0f});
+    const float baseZ = position.z;
     const int randomRange = static_cast<int>(spread) + 1;
     const float half = static_cast<float>(spread) * 0.5f;
     position.x = (static_cast<float>(ClampedRandom(randomRange)) - half) * 0.1f + position.x;
-    position.z = (static_cast<float>(ClampedRandom(randomRange)) - half) * 0.1f + position.z;
+    position.z = (static_cast<float>(ClampedRandom(randomRange)) - half) * 0.1f + baseZ;
 
     CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
     if (particle) {
