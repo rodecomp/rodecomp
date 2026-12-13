@@ -514,7 +514,8 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   height = (std::max)(height, 0.0f);
 
   const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
-  const int angle = static_cast<int>(step * segment + particle->angle) % 360;
+  int angle = static_cast<int>(step * segment + particle->angle);
+  angle %= 360;
 
   SetHealSegment(particle, this->coneEdge, segment, angle, height);
 }
@@ -611,7 +612,7 @@ void CHealEffect::OnProcess() {
       particle->alpha = alpha;
 
       const int segment = particle->columnIndex;
-      float height = particle->speedParameter * g_gageThreshold * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * 0.75f;
+      float height = particle->speedParameter * 0.25f * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * 0.75f;
       if (particle->elapsedFrames <= 90) {
         height *= g_sinTable[particle->elapsedFrames];
       }
@@ -681,7 +682,7 @@ void CHealEffect::OnProcess() {
       particle->alpha = alpha;
 
       const int segment = particle->columnIndex;
-      float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
+      float height = particle->speedParameter * 0.25f * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
       if (age <= 90) {
         height *= g_sinTable[age];
       }
