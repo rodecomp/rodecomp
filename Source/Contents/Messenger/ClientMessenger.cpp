@@ -5862,7 +5862,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (stats[index].value == 0) {
             continue;
           }
-          int variable;
+          unsigned int variable;
           switch (index) {
           case 2:
             variable = SP_ATK1;
@@ -5918,9 +5918,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           default:
             continue;
           }
-          auto found = this->statVariables.find(variable);
+          auto found = this->statVariables.find(static_cast<unsigned int>(variable));
           if (this->statVariables.end() == found) {
-            ShowErrorDialog(fmt::format("Not available stat type: {0}", variable), 0);
+            ShowErrorDialog(fmt::format("Not available stat type: {0}", static_cast<int>(variable)), 0);
           } else {
             info.statProperties.try_emplace(std::move(reinterpret_cast<int&>(found->second)), std::move(stats[index]));
           }
