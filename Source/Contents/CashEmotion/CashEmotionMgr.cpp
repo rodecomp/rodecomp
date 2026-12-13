@@ -765,9 +765,7 @@ int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type) {
       auto it = this->m_emotionIds.find(key);
       emotionId = it != this->m_emotionIds.end() ? it->second : -1;
     }
-    int specialId = emotionId;
-    CashEmotionSpecial specialType = type;
-    this->m_specials.emplace(specialType, specialId);
+    this->m_specials.emplace(type, emotionId);
     return emotionId;
   }
   case CashEmotionSpecial::Sweat:
