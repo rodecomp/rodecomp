@@ -98,7 +98,7 @@ void CFlowerCastingEffect::AddRing(int kind) {
 }
 
 // INLINED
-template <bool framesFirst, typename Segment>
+template <bool framesFirst, bool heightFirst, typename Segment>
 static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effect, CParticle* particle, Segment segment) {
   if (!particle) {
     return;
@@ -133,6 +133,11 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
     spread = radius * g_cosTable[tilt];
     offsetZ = spread * sine;
     offsetX = spread * cosine;
+  } else if constexpr (heightFirst) {
+    height = radius * g_sinTable[tilt];
+    spread = radius * g_cosTable[tilt];
+    offsetX = spread * cosine;
+    offsetZ = spread * sine;
   } else {
     spread = radius * g_cosTable[tilt];
     height = radius * g_sinTable[tilt];
@@ -184,7 +189,7 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
 // OFFSET: 0x00B66AA0
 // FUNCTION: fn_46003
 void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
-  UpdateFlowerSegmentVertices<true>(this, particle, particle ? particle->columnIndex : 0);
+  UpdateFlowerSegmentVertices<true, false>(this, particle, particle ? particle->columnIndex : 0);
 }
 
 // OFFSET: 0x00B66C60
@@ -252,9 +257,9 @@ static __forceinline void UpdateFlowerSegment(CFlowerCastingEffect* effect, CPar
   }
   particle->alpha = alpha;
   if constexpr (segmentReference) {
-    UpdateFlowerSegmentVertices<false, const int&>(effect, particle, particle->columnIndex);
+    UpdateFlowerSegmentVertices<false, false, const int&>(effect, particle, particle->columnIndex);
   } else {
-    UpdateFlowerSegmentVertices<false, int>(effect, particle, particle->columnIndex);
+    UpdateFlowerSegmentVertices<false, true, int>(effect, particle, particle->columnIndex);
   }
 }
 
