@@ -46,6 +46,7 @@ FuncDrawWNDChar::FuncDrawWNDChar(
 // OFFSET: 0x007E3E60
 // FUNCTION: fn_09727
 void FuncDrawWNDChar::Draw(bool option) {
+  int key = 0;
   std::list<int> layers = this->DrawOrder();
   this->LoadResources(layers);
   for (std::list<int>::iterator it = layers.begin(); it != layers.end(); ++it) {
@@ -57,7 +58,7 @@ void FuncDrawWNDChar::Draw(bool option) {
       continue;
     }
 
-    int key = layer;
+    key = layer;
     FuncDrawOffset offset;
     if (g_session.IsDoramJob(this->m_job) == true) {
       int turn = 0;
