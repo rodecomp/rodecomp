@@ -864,10 +864,9 @@ int CNavigationManager::RouteFromPlayer() {
 
   if (this->data.GetInfo() == info) {
     NaviCell destination;
-    const int type = this->savedTarget.type;
-    if (type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_CELL) {
-      int code = type != NAVIGATION_TARGET_MAP ? NAVIGATION_RESULT_FAIL_ROUTE : NAVIGATION_RESULT_MAP_TO_MAP_SUCCESS;
-      if (type == NAVIGATION_TARGET_MOB) {
+    if (this->savedTarget.type != NAVIGATION_TARGET_NPC && this->savedTarget.type != NAVIGATION_TARGET_CELL) {
+      int code = this->savedTarget.type != NAVIGATION_TARGET_MAP ? NAVIGATION_RESULT_FAIL_ROUTE : NAVIGATION_RESULT_MAP_TO_MAP_SUCCESS;
+      if (this->savedTarget.type == NAVIGATION_TARGET_MOB) {
         code = NAVIGATION_RESULT_MOB_TO_MAP_SUCCESS;
       }
       this->CancelRoute();
@@ -888,13 +887,12 @@ int CNavigationManager::RouteFromPlayer() {
       this->selectedNode = -1;
       this->currentTarget = this->savedTarget;
       this->LoadTargetPreview();
-      const int targetType = this->savedTarget.type;
-      result = targetType != NAVIGATION_TARGET_NPC ? NAVIGATION_RESULT_FAIL_ROUTE : NAVIGATION_RESULT_NPC_TO_MAP_SUCCESS;
+      result = this->savedTarget.type != NAVIGATION_TARGET_NPC ? NAVIGATION_RESULT_FAIL_ROUTE : NAVIGATION_RESULT_NPC_TO_MAP_SUCCESS;
       this->drawRoute = true;
       this->routeFlag = true;
       this->drawDestination = true;
-      if (targetType != NAVIGATION_TARGET_CELL) {
-        if (targetType == NAVIGATION_TARGET_NPC) {
+      if (this->savedTarget.type != NAVIGATION_TARGET_CELL) {
+        if (this->savedTarget.type == NAVIGATION_TARGET_NPC) {
           this->viewMode = NAVIGATION_VIEW_ROUTE;
           return result;
         }
