@@ -47,19 +47,18 @@ namespace {
 __declspec(noinline) int Intersects(const float* ray, const OrientedBounds& bounds) {
   float near = -999999.0f;
   float far = 999999.0f;
-  const float deltaZ = bounds.center[2] - ray[2];
   const float deltaX = bounds.center[0] - ray[0];
   const float deltaY = bounds.center[1] - ray[1];
 
-  if (!ClipSlab(ray, deltaX, deltaY, deltaZ, bounds.u, bounds.halfSize[0], near, far)) {
+  if (!ClipSlab(ray, deltaX, deltaY, bounds.center[2] - ray[2], bounds.u, bounds.halfSize[0], near, far)) {
     return 0;
   }
 
-  if (!ClipSlab(ray, deltaX, deltaY, deltaZ, bounds.v, bounds.halfSize[1], near, far)) {
+  if (!ClipSlab(ray, deltaX, deltaY, bounds.center[2] - ray[2], bounds.v, bounds.halfSize[1], near, far)) {
     return 0;
   }
 
-  if (!ClipSlab(ray, deltaX, deltaY, deltaZ, bounds.w, bounds.halfSize[2], near, far)) {
+  if (!ClipSlab(ray, deltaX, deltaY, bounds.center[2] - ray[2], bounds.w, bounds.halfSize[2], near, far)) {
     return 0;
   }
 
