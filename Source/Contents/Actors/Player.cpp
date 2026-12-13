@@ -5506,7 +5506,6 @@ void CGrannyPc::SendMsg(
     } else {
       this->SetState(ST_STAND, 1);
     }
-    this->ShowPartyMemberEffect(entry->aid);
     break;
   }
   case AM_INITMOVEENTRY2: {
@@ -5540,7 +5539,6 @@ void CGrannyPc::SendMsg(
     } else {
       this->SetState(ST_STAND, 1);
     }
-    this->ShowPartyMemberEffect(entry->aid);
     break;
   }
   case AM_MOVEENTRY:
@@ -5565,7 +5563,6 @@ void CGrannyPc::SendMsg(
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
     }
-    this->ShowPartyMemberEffect(entry->aid);
     break;
   }
   case AM_CHANGE_RANK:
