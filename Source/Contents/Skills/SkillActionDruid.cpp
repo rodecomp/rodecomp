@@ -586,23 +586,17 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
   );
 
   EffectLists* effects = g_effectMgr;
-  float angleOffset = 0.0f;
+  float angleOffset[1] = {0.0f};
   if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(effectName), ZeroVector3d(), 0, -1, 0, 0)) {
     effect->SetDelay(static_cast<int>(scale));
     if (horizontal) {
-      if (!flag) {
-        angleOffset = -180.0f;
-      }
       effect->SetFlipX(flag);
+      angleOffset[0] = flag ? 0.0f : -180.0f;
     } else {
-      if (flag) {
-        angleOffset = -90.0f;
-      } else {
-        angleOffset = -270.0f;
-      }
       effect->SetFlipY(flag);
+      angleOffset[0] = flag ? -90.0f : -270.0f;
     }
-    const int rotation = (static_cast<int>(angle + angleOffset) + 360) % 360;
+    const int rotation = (static_cast<int>(angle + angleOffset[0]) + 360) % 360;
     effect->SetAngle(static_cast<float>(rotation));
   }
 
