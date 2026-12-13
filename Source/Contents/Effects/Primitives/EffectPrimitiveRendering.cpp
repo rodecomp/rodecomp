@@ -134,19 +134,22 @@ void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
   const float width = this->state.widthSize;
   const float height = this->state.heightSize;
   const float left = -width;
-  float top = -height;
-  vert[0].Set(0.0f, top, width);
-  vert[1].Set(0.0f, top, left);
+  vert[0].Set(0.0f, -height, width);
+  vert[1].Set(0.0f, -height, left);
   vert[2].Set(0.0f, height, width);
   vert[3].Set(0.0f, height, left);
 
   if ((this->state.pattern & 0x80u) != 0) {
-    vert[2].y = 0.0f;
-    vert[3].y = 0.0f;
-    top = top + top;
+    vert[0].Set(0.0f, -height * 2.0f, width);
+    vert[1].Set(0.0f, -height * 2.0f, left);
+    vert[2].Set(0.0f, 0.0f, width);
+    vert[3].Set(0.0f, 0.0f, left);
+  } else {
+    vert[0].Set(0.0f, -height, width);
+    vert[1].Set(0.0f, -height, left);
+    vert[2].Set(0.0f, height, width);
+    vert[3].Set(0.0f, height, left);
   }
-  vert[0].y = top;
-  vert[1].y = top;
 
   if ((this->state.pattern & 8u) != 0) {
     vert[2].y = 0.0f;
