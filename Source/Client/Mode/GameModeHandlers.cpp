@@ -361,13 +361,6 @@ struct GroundSkillPacketExtended {
   /* 0017 */ char text[1];
 };
 
-struct PACKET_ZC_GROUP_LIST3 {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::int16_t packetLength;
-  /* 0004 */ char partyName[24];
-  /* 001C */ PartyRosterEntry members[1];
-};
-
 struct PACKET_ZC_PARTY_BOOKING_ACK_DELETE {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::int16_t result;
@@ -580,7 +573,6 @@ static_assert(sizeof(ItemRewardPacket2) == 0x40);
 static_assert(sizeof(ActorSkillResultPacket) == 0x1D);
 #endif
 
-static_assert(sizeof(PACKET_ZC_GROUP_LIST3) == 0x52);
 static_assert(sizeof(PACKET_ZC_PARTY_BOOKING_ACK_DELETE) == 4);
 static_assert(sizeof(PACKET_ZC_PARTY_BOOKING_ACK_REGISTER) == 4);
 static_assert(sizeof(PACKET_ZC_PARTY_BOOKING_ACK_SEARCH) == 0x35);
@@ -631,21 +623,6 @@ struct GroundSkillArgumentData {
 
 static_assert(sizeof(GroundSkillExtendedData) == 0x20);
 static_assert(sizeof(GroundSkillArgumentData) == 0x24);
-// OFFSET: 0x00D66230
-// FUNCTION: fn_22010
-void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
-  const auto* value = reinterpret_cast<const PACKET_ZC_GROUP_LIST3*>(packet);
-  std::vector<PartyRosterEntry> members;
-  const PartyRosterEntry* entries = value->members;
-  int remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
-  if (remaining >= 1) {
-    do {
-      members.emplace_back(*entries);
-      ++entries;
-    } while (--remaining != 0);
-  }
-  this->SetPartyMemberList(value->partyName, &members);
-}
 
 // OFFSET: 0x00D40E40
 // FUNCTION: fn_21822

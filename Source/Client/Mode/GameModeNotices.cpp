@@ -7409,6 +7409,17 @@ struct PartyRosterListPacket {
   /* 001C */ PartyRosterRecord50 entries[1];
 };
 
+#pragma pack(push, 1)
+struct PACKET_ZC_GROUP_LIST3 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::int16_t packetLength;
+  /* 0004 */ char partyName[24];
+  /* 001C */ PartyRosterEntry members[1];
+};
+#pragma pack(pop)
+
+static_assert(sizeof(PACKET_ZC_GROUP_LIST3) == 0x52);
+
 // OFFSET: 0x00D59FD0
 // FUNCTION: fn_21960
 void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEntry>* members) {
@@ -7450,6 +7461,22 @@ void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEnt
   g_session.LoadMiniPartyInfo();
   g_windowMgr.RestoreMiniPartyWindows();
   RefreshPartyWindows(&g_session);
+}
+
+// OFFSET: 0x00D66230
+// FUNCTION: fn_22010
+void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
+  const auto* value = reinterpret_cast<const PACKET_ZC_GROUP_LIST3*>(packet);
+  std::vector<PartyRosterEntry> members;
+  int remaining = (value->packetLength - offsetof(PACKET_ZC_GROUP_LIST3, members)) / sizeof(PartyRosterEntry);
+  const PartyRosterEntry* entries = value->members;
+  if (remaining >= 1) {
+    do {
+      members.push_back(*entries);
+      ++entries;
+    } while (--remaining != 0);
+  }
+  this->SetPartyMemberList(value->partyName, &members);
 }
 
 // OFFSET: 0x00D6F900
