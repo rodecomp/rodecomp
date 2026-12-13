@@ -28,8 +28,9 @@ void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int wi
     return;
   }
 
+  CRenderer* renderer = g_renderer;
   if (stretched == true) {
-    RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+    RenderPrimitive* primitive = renderer->AcquirePrimitive();
     primitive->texture = texture;
     const int right = x + width;
     const int bottom = y + height;
@@ -62,8 +63,8 @@ void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int wi
     primitive->quad[3].rhw = 0.999999f;
     primitive->quad[3].diffuse = color;
     this->m_primitives.push_back(primitive);
-  } else {
-    RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  } else if (!stretched) {
+    RenderPrimitive* primitive = renderer->AcquirePrimitive();
     primitive->texture = texture;
     RenderVertex* quad = primitive->quad;
     const int imageWidth = texture->Width();
