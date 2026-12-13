@@ -14,25 +14,6 @@
 #include <list>
 #include <utility>
 
-namespace {
-struct PrimitivePoolAccess : RenderPrimitivePool {
-  // INLINED
-  inline RenderPrimitive* AcquireLocal() {
-    if (this->m_commands.end() == this->m_current) {
-      this->m_commands.emplace_back();
-      this->m_current = this->m_commands.end();
-      return &this->m_commands.back();
-    }
-
-    RenderPrimitive* command = &*this->m_current;
-    ++this->m_current;
-    new (command) RenderPrimitive;
-
-    return command;
-  }
-};
-}
-
 // OFFSET: 0x009AC800
 // FUNCTION: fn_45752
 void UIScrollWnd::InitializeScrollWindow(int width, int height) {
@@ -279,7 +260,7 @@ RenderPrimitive* UIScrollWnd::DrawPrimitive() {
 // OFFSET: 0x009AD100
 // FUNCTION: fn_13782
 RenderPrimitive* UIScrollWnd::BuildPrimitive(int x, int y, int sourceX, int sourceY, int width, int height, CTexture* texture, std::uint32_t color) {
-  RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
+  RenderPrimitive* primitive = g_renderer->primitives.Acquire();
   primitive->texture = texture;
   const std::int32_t textureWidth = static_cast<std::int32_t>(texture->TextureWidth());
   const std::int32_t textureHeight = static_cast<std::int32_t>(texture->TextureHeight());

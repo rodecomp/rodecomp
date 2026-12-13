@@ -80,7 +80,19 @@ RenderPrimitive::RenderPrimitive() : RenderCommand(0) {
 
 // OFFSET: 0x00569120
 // FUNCTION: fn_02249
-RenderPrimitive::RenderPrimitive(const RenderPrimitive& other) : RenderPrimitive() {
+RenderPrimitive::RenderPrimitive(const RenderPrimitive& other) : RenderCommand(0) {
+  this->vertexCount = 4;
+  this->vertices = this->quad;
+  this->texture = nullptr;
+  this->indices = nullptr;
+  this->indexCount = 0;
+  this->depthTest = 1;
+  this->commandMode = 0;
+  this->sourceBlend = 0;
+  this->destinationBlend = 0;
+  this->textureMode = TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA;
+  new (this->quad) QuadVertex[4];
+  this->primitiveType = D3DPT_TRIANGLESTRIP;
   *this = other;
 }
 
