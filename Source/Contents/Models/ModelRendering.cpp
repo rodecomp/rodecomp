@@ -53,11 +53,10 @@ __forceinline void TransformModelUV(float& u, float& v, const ModelTextureTransf
   const float resultU = rotatedU * transform.values[2] + g_depthAverageHalf + transform.values[0];
   const float cosineV = ClientCos(transform.values[4]) * (v - g_depthAverageHalf);
   const float rotatedV = ClientSin(transform.values[4]) * (u - g_depthAverageHalf) + cosineV;
-  const float resultV = rotatedV * transform.values[3] + g_depthAverageHalf;
-  const float offsetV = transform.values[1];
+  const float resultV = rotatedV * transform.values[3] + g_depthAverageHalf + transform.values[1];
 
   u = resultU;
-  v = resultV + offsetV;
+  v = resultV;
 }
 
 // OFFSET: 0x00AB7D40
@@ -248,8 +247,8 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             const auto found = uvTransforms.find(face->texture);
 
             if (found != uvTransforms.end()) {
-              TransformModelUV(output[corner].u, output[corner].v, found->second);
               flags = 0x20;
+              TransformModelUV(output[corner].u, output[corner].v, found->second);
             }
           }
 
@@ -307,10 +306,10 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
       command->texture = this->textures[texture % this->textures.size()];
       command->commandMode = commandMode;
 
-      if (alpha == 255 && command->texture->Format() != TextureFormat::A4R4G4B4) {
-        g_renderer->Submit(command, flags);
-      } else {
+      if (alpha < 255 || command->texture->Format() == TextureFormat::A4R4G4B4) {
         g_renderer->Submit(command, flags | 1);
+      } else {
+        g_renderer->Submit(command, flags);
       }
       vertices = output;
     }
@@ -318,7 +317,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
   this->overrideColors = 0;
 
-  for (std::list<C3dNode*>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
-    (*it)->Draw(combined.values, reversed, clip, commandMode);
+  for (C3dNode* child : this->children) {
+    child->Draw(combined.values, reversed, clip, commandMode);
   }
 }
