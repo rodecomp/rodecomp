@@ -237,6 +237,7 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
             quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
             this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
+            quad.image = image;
             const float glowTop = top - 2.0f;
             quad.top = slot.vecBPre.y + glowTop;
             const float glowBottom = bottom + 2.0f;
@@ -244,8 +245,8 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
             const float glowLeft = left - 2.0f;
             quad.left = glowLeft + slot.vecBPre.x;
             const float glowRight = right + 2.0f;
-            quad.right = glowRight + slot.vecBPre.x;
             quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
+            quad.right = glowRight + slot.vecBPre.x;
             quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
             if (slot.flag1[0] == 2) {
               quad.color = (static_cast<short>(alpha) << 24) + 0x0AFF0A;
@@ -253,14 +254,13 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
               quad.color = (static_cast<short>(alpha) << 24) + 0x64FF64;
             }
             quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
-            quad.image = image;
             this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
             quad.image = image;
-            quad.left = vecBNow.x + left;
-            quad.right = vecBNow.x + right;
             quad.top = vecBNow.y + top;
             quad.bottom = vecBNow.y + bottom;
+            quad.left = vecBNow.x + left;
+            quad.right = vecBNow.x + right;
             quad.color = ((((((static_cast<short>(alpha) / 2) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
             quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
             quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
@@ -283,10 +283,10 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
             this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
 
             quad.image = image;
-            quad.left = slot.vecTPre.x + left;
-            quad.right = slot.vecTPre.x + right;
             quad.top = slot.vecTPre.y + top;
             quad.bottom = slot.vecTPre.y + bottom;
+            quad.left = slot.vecTPre.x + left;
+            quad.right = slot.vecTPre.x + right;
             quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0001f;
             quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0001f;
             quad.color = (((((static_cast<short>(alpha) << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
