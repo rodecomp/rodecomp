@@ -753,8 +753,9 @@ __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameAc
     return false;
   }
 
-  if (g_effectMgr->HasAllocator(effectId)) {
-    CEffect* effect = g_effectMgr->Spawn(source->render.accountId, effectId, vector3d(source->placement.position), target->render.accountId, -1, 0, 0);
+  auto& effectMgr = g_effectMgr;
+  if (effectMgr->HasAllocator(effectId)) {
+    CEffect* effect = effectMgr->Spawn(source->render.accountId, effectId, vector3d(source->placement.position), target->render.accountId, -1, 0, 0);
     if (!effect) {
       return false;
     }
@@ -764,7 +765,7 @@ __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameAc
     }
 
     if (effectId == EF_THROWITEM4) {
-      g_effectMgr->Spawn(source->render.accountId, EF_THROWITEM4_1, source->placement.position,
+      effectMgr->Spawn(source->render.accountId, EF_THROWITEM4_1, source->placement.position,
                          target->render.accountId, -1, 0, 0);
     }
     return true;
