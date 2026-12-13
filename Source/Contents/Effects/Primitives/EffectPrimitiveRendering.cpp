@@ -1630,62 +1630,130 @@ void CEffectPrim::RenderRiseArc(matrix& wtm) {
   }
 }
 
-// INLINED
-template <typename AlphaType>
-static __forceinline void RenderFacingQuad(
-  CEffectPrim& prim, int* rpCnt, const EffectPrimitiveSlot& slot, vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, const vector3d& corner1,
-  const vector3d& corner2, const vector3d& corner3, const vector3d& corner4, const vector3d& position, char alphaValue, matrix& wtm
-) {
-  vec1 = {position.x + corner1.x, position.y + corner1.y, position.z + corner1.z};
-  vec2 = {position.x + corner2.x, position.y + corner2.y, position.z + corner2.z};
-  vec3 = {position.x + corner3.x, position.y + corner3.y, position.z + corner3.z};
-  vec4 = {position.x + corner4.x, position.y + corner4.y, position.z + corner4.z};
-  const int doubled = alphaValue * 2;
-  const AlphaType alpha = static_cast<AlphaType>(doubled >= 0 ? doubled : 0);
-
-  if (slot.flag1[5] == FACING_QUAD_PINK_RED) {
-    prim.RenderTeiRect(rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[5] == FACING_QUAD_YELLOW) {
-    prim.RenderTeiRect(rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[5] == FACING_QUAD_WHITE) {
-    prim.RenderTeiRect(rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else {
-    prim.RenderTeiRect(rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  }
-}
-
 // OFFSET: 0x00BE67E0
 // FUNCTION: fn_19929
 __declspec(safebuffers) void CEffectPrim::RenderFacingQuads(matrix& wtm) {
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  float cs1;
+  float sn1;
+  vector3d vec1 = {0.0f, 0.0f, 0.0f};
+  vector3d vec2 = {0.0f, 0.0f, 0.0f};
+  vector3d vec3 = {0.0f, 0.0f, 0.0f};
+  vector3d vec4 = {0.0f, 0.0f, 0.0f};
+  vector3d vec5;
+  vector3d vec6;
+  vector3d vec7;
+  vector3d vec8;
   int rpCnt = 0;
+  int count;
+  int angle;
+  float rx;
+  int ec;
 
-  for (int ec = 0; ec < 4; ++ec) {
-    const EffectPrimitiveSlot& slot = this->state.slots[ec];
+  angle = 45;
 
-    if (slot.life != 1) {
-      continue;
+  for (ec = 0; ec < 4; ec++) {
+    if (this->state.slots[ec].life == 1) {
+      rx = this->state.slots[ec].distance;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec1.x = cs1 * rx;
+      vec1.z = sn1 * rx;
+      vec1.y = 0;
+
+      cs1 = g_cosTable[angle + 90];
+      sn1 = g_sinTable[angle + 90];
+      vec2.x = cs1 * rx;
+      vec2.z = sn1 * rx;
+      vec2.y = 0;
+
+      cs1 = g_cosTable[angle + 180];
+      sn1 = g_sinTable[angle + 180];
+      vec3.x = cs1 * rx;
+      vec3.z = sn1 * rx;
+      vec3.y = 0;
+
+      cs1 = g_cosTable[angle + 270];
+      sn1 = g_sinTable[angle + 270];
+      vec4.x = cs1 * rx;
+      vec4.z = sn1 * rx;
+      vec4.y = 0;
+
+      this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+
+      vec5 = vec1;
+      vec6 = vec2;
+      vec7 = vec3;
+      vec8 = vec4;
+
+      vec1 = vec5 + this->state.slots[ec].vecBPre;
+      vec2 = vec6 + this->state.slots[ec].vecBPre;
+      vec3 = vec7 + this->state.slots[ec].vecBPre;
+      vec4 = vec8 + this->state.slots[ec].vecBPre;
+
+      count = this->state.slots[ec].flag1[11] * 2;
+      if (count < 0)
+        count = 0;
+      if (this->state.slots[ec].flag1[5] == FACING_QUAD_PINK_RED)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_YELLOW)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_WHITE)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+
+      vec1 = vec5 + this->state.slots[ec].vecBNow;
+      vec2 = vec6 + this->state.slots[ec].vecBNow;
+      vec3 = vec7 + this->state.slots[ec].vecBNow;
+      vec4 = vec8 + this->state.slots[ec].vecBNow;
+
+      count = this->state.slots[ec].flag1[12] * 2;
+      if (count < 0)
+        count = 0;
+      if (this->state.slots[ec].flag1[5] == FACING_QUAD_PINK_RED)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_YELLOW)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_WHITE)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+
+      vec1 = vec5 + this->state.slots[ec].vecTPre;
+      vec2 = vec6 + this->state.slots[ec].vecTPre;
+      vec3 = vec7 + this->state.slots[ec].vecTPre;
+      vec4 = vec8 + this->state.slots[ec].vecTPre;
+
+      count = this->state.slots[ec].flag1[13] * 2;
+      if (count < 0)
+        count = 0;
+      if (this->state.slots[ec].flag1[5] == FACING_QUAD_PINK_RED)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_YELLOW)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_WHITE)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+
+      vec1 = vec5 + this->state.slots[ec].vecTNow;
+      vec2 = vec6 + this->state.slots[ec].vecTNow;
+      vec3 = vec7 + this->state.slots[ec].vecTNow;
+      vec4 = vec8 + this->state.slots[ec].vecTNow;
+
+      count = this->state.slots[ec].flag1[14] * 2;
+      if (count < 0)
+        count = 0;
+      if (this->state.slots[ec].flag1[5] == FACING_QUAD_PINK_RED)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_YELLOW)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else if (this->state.slots[ec].flag1[5] == FACING_QUAD_WHITE)
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      else
+        this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 70, 120, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
     }
-
-    const float size = slot.distance;
-    vec1.Set(size * g_cosTable[45], 0.0f, size * g_sinTable[45]);
-    vec2.Set(size * g_cosTable[135], 0.0f, size * g_sinTable[135]);
-    vec3.Set(size * g_cosTable[225], 0.0f, size * g_sinTable[225]);
-    vec4.Set(size * g_cosTable[315], 0.0f, size * g_sinTable[315]);
-    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
-
-    const vector3d corner1{vec1.x, vec1.y, vec1.z};
-    const vector3d corner2{vec2.x, vec2.y, vec2.z};
-    const vector3d corner3{vec3.x, vec3.y, vec3.z};
-    const vector3d corner4{vec4.x, vec4.y, vec4.z};
-
-    RenderFacingQuad<int>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecBPre, slot.flag1[11], wtm);
-    RenderFacingQuad<short>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecBNow, slot.flag1[12], wtm);
-    RenderFacingQuad<short>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecTPre, slot.flag1[13], wtm);
-    RenderFacingQuad<int>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecTNow, slot.flag1[14], wtm);
   }
 }
 
