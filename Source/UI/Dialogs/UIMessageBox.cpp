@@ -656,14 +656,11 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
     height = this->geometry.height;
   }
 
-  const int innerWidth = width - 28;
-  const std::div_t columnTiles = std::div(innerWidth, 14);
-  const int columnExtra = columnTiles.rem != 0;
-  const int columns = columnTiles.quot + columnExtra;
+  const int columns = (width - 28) / 14 + ((width - 28) % 14 != 0);
   std::string path = prefix + "mu.bmp";
   for (int i = 0; i < columns; ++i) {
     auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-    this->DrawBitmap(x + 14 + i * 14, y, bitmap, false);
+    this->DrawBitmap(x + (i + 1) * 14, y, bitmap, false);
   }
 
   path = prefix + "lu.bmp";
@@ -671,33 +668,33 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
   this->DrawBitmap(x, y, bitmap, false);
   path = prefix + "ru.bmp";
   bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-  this->DrawBitmap(x - bitmap->image.width + width, y, bitmap, false);
+  this->DrawBitmap(x + width - bitmap->image.width, y, bitmap, false);
 
   path = prefix + "lm.bmp";
-  const int innerHeight = height - 28;
-  const int rows = TileCount(innerHeight, 14);
-  for (int i = 0; i < rows; ++i) {
+  for (int i = 0; i < (height - 28) / 14 + ((height - 28) % 14 != 0); ++i) {
     bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-    this->DrawBitmap(x, y + 14 + i * 14, bitmap, false);
+    this->DrawBitmap(x, y + (i + 1) * 14, bitmap, false);
   }
   path = prefix + "rm.bmp";
-  for (int i = 0; i < rows; ++i) {
+  for (int i = 0; i < (height - 28) / 14 + ((height - 28) % 14 != 0); ++i) {
     bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-    this->DrawBitmap(x - bitmap->image.width + width, y + 14 + i * 14, bitmap, false);
+    this->DrawBitmap(x + width - bitmap->image.width, y + (i + 1) * 14, bitmap, false);
   }
   path = prefix + "md.bmp";
-  for (int i = 0; i < columns; ++i) {
+  for (int i = 0; i < (width - 28) / 14 + ((width - 28) % 14 != 0); ++i) {
     bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-    this->DrawBitmap(x + 14 + i * 14, y - bitmap->image.height + height, bitmap, false);
+    this->DrawBitmap(x + (i + 1) * 14, y + height - bitmap->image.height, bitmap, false);
   }
 
   path = prefix + "ld.bmp";
   bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-  this->DrawBitmap(x, y - bitmap->image.height + height, bitmap, false);
+  this->DrawBitmap(x, y + height - bitmap->image.height, bitmap, false);
   path = prefix + "rd.bmp";
   bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
-  this->DrawBitmap(x - bitmap->image.width + width, y - bitmap->image.height + height, bitmap, false);
+  this->DrawBitmap(x + width - bitmap->image.width, y + height - bitmap->image.height, bitmap, false);
 
+  const int innerWidth = width - 28;
+  const int innerHeight = height - 28;
   const std::uint32_t pixel = bitmap->Pixel(1, 1);
   const int left = x + 14;
   const int top = y + 14;
