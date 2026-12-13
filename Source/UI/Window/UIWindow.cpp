@@ -685,9 +685,7 @@ bool UIWindow::Update(int redraw) {
         sourceX = 0;
       }
 
-      if (this->parent->geometry.width < (x + width)) {
-        width = (this->parent->geometry.width - x);
-      }
+      width = std::min(width, this->parent->geometry.width - x);
 
       int y = this->geometry.y;
       int height = this->geometry.height;
