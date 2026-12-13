@@ -808,10 +808,10 @@ void UIAchListWnd::UpdateScroll() {
     UIButton* button = this->buttons[index];
     if (static_cast<size_t>(this->firstRow + index) >= this->achievementList->size()) {
       button->SetDisabled(1);
-      button->Invalidate();
+      this->buttons[index]->Invalidate();
     } else {
       button->SetDisabled(0);
-      button->Invalidate();
+      this->buttons[index]->Invalidate();
     }
   }
 }
