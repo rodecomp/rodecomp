@@ -537,7 +537,7 @@ public:
   bool BuildRoute(int startX, int startY, int destX, int destY, bool collectCells);
   void RequestPrivateAirship(std::string mapName, int itemId);
   bool SavedTargetText(char* out, int size);
-  int RequestRoute(int cellX, int cellY);
+  int RequestRoute(std::pair<int, int> cell);
   NaviCell* MapCellToView(NaviCell* out, const char* mapName, int cellX, int cellY, float size);
   std::string RouteText();
   __declspec(noinline) void ShowRouteResult(int result, int mode);
@@ -591,7 +591,7 @@ public:
   void DrawRoute(const float* matrix);
   void CheckArrival(int cellX, int cellY);
   int RouteFromPlayer();
-  int Navigate(int cellX, int cellY);
+  int Navigate(std::pair<int, int> cell);
   int LoadReplayState(const std::vector<unsigned char>& data);
   void ResumeRoute();
 

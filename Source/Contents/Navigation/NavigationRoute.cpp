@@ -679,7 +679,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   }
 
   {
-    const int result = this->Navigate(cell.x, cell.y);
+    const int result = this->Navigate(std::make_pair(cell.x, cell.y));
     this->ShowRouteResult(result, NAVIGATION_RESULT_DISPLAY_CHAT);
     if (result < NAVIGATION_RESULT_SUCCESS) {
       return false;
@@ -1778,10 +1778,10 @@ void CNavigationManager::CancelRoute() {
 
 // OFFSET: 0x00B97B90
 // FUNCTION: fn_19602
-__declspec(noinline) int CNavigationManager::Navigate(int cellX, int cellY) {
+__declspec(noinline) int CNavigationManager::Navigate(std::pair<int, int> targetCell) {
   void* target = this->savedTarget.object;
-  int y = cellY;
-  int x = cellX;
+  int y = targetCell.second;
+  int x = targetCell.first;
   if (target != nullptr) {
     const int type = this->savedTarget.type;
     CNaviInfo* info;
@@ -1817,10 +1817,10 @@ __declspec(noinline) int CNavigationManager::Navigate(int cellX, int cellY) {
   }
 
 request:
-  if (this->RequestRoute(cellX, cellY) != NAVIGATION_RESULT_NOT_SAME_MAP) {
+  if (this->RequestRoute(targetCell) != NAVIGATION_RESULT_NOT_SAME_MAP) {
     return this->RouteFromPlayer();
   }
-  if (!this->RouteToSavedTarget(cellX, cellY)) {
+  if (!this->RouteToSavedTarget(targetCell.first, targetCell.second)) {
     return NAVIGATION_RESULT_FAIL_TARGET;
   }
   if (!this->CollectStartLinks()) {

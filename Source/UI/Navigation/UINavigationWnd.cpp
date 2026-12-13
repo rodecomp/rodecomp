@@ -672,7 +672,7 @@ void UINavigationWnd::Paint() {
 
 // INLINED
 static int NavigateTo(const NavigationTarget& target) {
-  return g_navigationManager.Navigate(target.cell.first, target.cell.second);
+  return g_navigationManager.Navigate(target.cell);
 }
 
 // OFFSET: 0x00935A00
