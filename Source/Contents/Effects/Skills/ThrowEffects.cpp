@@ -277,9 +277,21 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
   }
 
   switch (this->id) {
-  case EF_THROWITEM:
-    this->InitEmptyBottleParticle(particle);
+  case EF_THROWITEM: {
+    this->effectLifetime = 300;
+    this->arcHeight = 30.0f;
+    this->InitTrajectory(particle);
+    particle->SetTexture("유저인터페이스\\item\\빈병.bmp");
+    particle->scale = 1.5f;
+    float& spin = particle->angle;
+    particle->SetColor(135, 255, 135);
+    spin = 0.0f;
+    particle->speedParameter = particle->animationParameter / 25.0f;
+    particle->alpha = 255;
+    particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
+    particle->destinationBlend = 6;
     break;
+  }
   case EF_THROWITEM2:
     particle->SetTexture("유저인터페이스\\item\\빈포션병.bmp");
     this->InitPotionParticle(particle, this->effectArgument == -1 ? 1 : this->effectArgument);
