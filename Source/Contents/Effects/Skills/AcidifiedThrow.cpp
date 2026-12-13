@@ -221,16 +221,15 @@ void CAcidifiedThrow::OnProcess() {
 
   __int64 activeCount = 0;
   for (__int64 i = 0; i < 3; ++i) {
-    CEZ2STRParticle* emitter = this->impactEmitters[i];
-    if (emitter) {
-      if (IsParticleActive(emitter) != true) {
-        FreeParticle(emitter);
+    if (this->impactEmitters[i]) {
+      if (!IsParticleActive(this->impactEmitters[i])) {
+        FreeParticle(this->impactEmitters[i]);
         this->impactEmitters[i] = nullptr;
       } else {
         vector3d position = this->impactPosition;
         position.x -= g_projectionDepthNumerator;
         position.y -= 14.0f;
-        emitter->position = position;
+        this->impactEmitters[i]->position = position;
         this->impactEmitters[i]->Process(0.0f, 0.0f, 0.0f);
         ++activeCount;
       }
