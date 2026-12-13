@@ -756,9 +756,8 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
     return nullptr;
   }
 
-  const int index = header->index;
-  const int cellX = header->cellX;
-  const int cellY = header->cellY;
+  NaviObjectRecord head;
+  std::memcpy(&head, record, offsetof(NaviObjectRecord, nameLength));
 
   std::size_t offset = 18;
   std::int16_t length = header->nameLength;
@@ -786,7 +785,7 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
     CNaviInfo* linkedInfo = this->FindObject(linkedMap.c_str());
     if (linkedInfo != nullptr) {
       CNavi_Link* link = info->FindMatchingLink(
-        CNavi_Link(header->type, index, name.c_str(), title.c_str(), cellX, cellY, info, linkedInfo, linkedCellX, linkedCellY)
+        CNavi_Link(head.type, head.index, name.c_str(), title.c_str(), head.cellX, head.cellY, info, linkedInfo, linkedCellX, linkedCellY)
       );
       if (link != nullptr) {
         return link;
