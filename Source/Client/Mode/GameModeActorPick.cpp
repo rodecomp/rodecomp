@@ -559,7 +559,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
           const int state = actor != nullptr ? actor->render.state : ST_DEAD;
           if (attack && state != ST_DEAD) {
-            this->SetCursorAction(skillMode ? CURSOR_ACTION_SKILL_TARGET : CURSOR_ACTION_ATTACK);
+            this->SetCursorAction(!skillMode ? CURSOR_ACTION_ATTACK : CURSOR_ACTION_SKILL_TARGET);
             result = MOUSE_INPUT_HANDLED;
             this->lastPcGid = pick->accountId;
           } else {
