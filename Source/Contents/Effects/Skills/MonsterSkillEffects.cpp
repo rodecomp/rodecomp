@@ -93,6 +93,13 @@ static __forceinline void TransformPoint(vector3d& result, const matrix& transfo
 }
 
 // INLINED
+static __forceinline vector3d Transformed(const matrix& transform, const vector3d& point) {
+  return {point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9],
+          point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10],
+          point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11]};
+}
+
+// INLINED
 static void SetIndices(CParticle* particle, int effectId, int group, int column, int row) {
   particle->effectId = effectId;
   particle->columnIndex = column;
@@ -4784,7 +4791,7 @@ void CCurseOfCubeEffect::OnProcess() {
         viewPosition.y += this->viewOffsetY;
         viewPosition.z += this->viewOffsetZ;
 
-        TransformPoint(emitter->position, inverse, viewPosition);
+        emitter->position = Transformed(inverse, viewPosition);
         emitter->Process(0.0f, 0.0f, 0.0f);
       }
       ++it;
