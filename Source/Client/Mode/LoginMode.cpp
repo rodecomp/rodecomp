@@ -3534,11 +3534,11 @@ void CLoginMode::OnChangeState(int value) {
       }
       std::sprintf(text + std::strlen(text), server.address.name);
       {
-        std::string status;
         std::string green = "^00B509";
         std::string orange = "^FF7800";
         std::string red = "^FF0000";
         std::string purple = "^BA00FF";
+        std::string status;
         switch (server.address.userCount) {
         case SERVER_LOAD_NICE:
           status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", green.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NICE), text));
@@ -3862,8 +3862,12 @@ void CLoginMode::OnChangeState(int value) {
     g_windowMgr.EnsureWindow(WID_SELCHARFORUSERVERWND);
     break;
   case LOGIN_STATE_REPLAY_WARNING: {
-    if (g_serviceType == ServiceIndonesia || g_serviceType == ServiceGermany || g_serviceType == ServiceBrazil) {
+    switch (g_serviceType) {
+    case ServiceIndonesia:
+    case ServiceGermany:
+    case ServiceBrazil:
       g_serviceOptions.Set(TT_BOLD_NAME_TYPE_ON_OFF, 0);
+      break;
     }
     const unsigned char flags = g_serviceOptions.Get(TT_BOLD_NAME_TYPE_ON_OFF);
     g_session.SetServiceFlags(flags, flags);
