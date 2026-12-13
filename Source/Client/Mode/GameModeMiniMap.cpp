@@ -413,10 +413,10 @@ void CGameMode::DrawMiniMapMarker(
   const int height = this->scene->terrain->height;
   const double originX = static_cast<double>(g_renderer->viewport.width - 144) + 64.0;
   const float widthF = static_cast<float>(width);
-  const float heightF = static_cast<float>(height);
   const int longest = width >= height ? width : height;
   const float longestF = static_cast<float>(longest);
   const double mapWidth = widthF * scale / longestF;
+  const float heightF = static_cast<float>(height);
   const double mapHeight = heightF * scale / longestF;
   const float yF = static_cast<float>(y);
   if (xF < 0.0f || yF < 0.0f) {
@@ -430,8 +430,8 @@ void CGameMode::DrawMiniMapMarker(
   const double offsetX = (xF * static_cast<float>(mapWidth) / widthF + marginX) / viewWidth;
   const float viewHeight = view.bottom - view.top;
   const float viewTop = view.top * scale / viewHeight;
-  const double offsetY = (mapHeight - static_cast<double>(yF * static_cast<float>(mapHeight) / heightF) + marginY) / viewHeight;
   const double left = originX - 64.0;
+  const double offsetY = (mapHeight - static_cast<double>(yF * static_cast<float>(mapHeight) / heightF) + marginY) / viewHeight;
   double drawX = (left - viewLeft) + offsetX;
   double drawY = (16.0 - viewTop) + offsetY;
   if (clamp) {
