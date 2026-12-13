@@ -346,12 +346,13 @@ static void SetCloudVelocity(CCloud* cloud, float x, float y, float z) {
 
 // INLINED
 static void SetCloudScriptParameters(CCloud* cloud, int integerA, int integerB, float floatA, int integerC, int integerD, float floatB) {
-  cloud->fadeInBase = integerA;
-  cloud->fadeInRange = integerB;
-  cloud->fadeOutRange = integerD;
-  cloud->fadeOutBase = integerC;
-  cloud->fadeInStep = floatA;
-  cloud->fadeOutStep = floatB;
+  auto& target = cloud;
+  target->fadeInBase = integerA;
+  target->fadeInRange = integerB;
+  target->fadeOutRange = integerD;
+  target->fadeOutBase = integerC;
+  target->fadeInStep = floatA;
+  target->fadeOutStep = floatB;
 }
 
 // OFFSET: 0x005B90F0
