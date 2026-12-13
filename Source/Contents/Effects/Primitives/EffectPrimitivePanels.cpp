@@ -49,7 +49,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     const unsigned char shade = slot.height[3] == g_projectionDepthNumerator ? 30 : 155;
 
     {
-      const float dist = slot.distance;
+      const float& dist = slot.distance;
       const float edge = g_fireflyModeTwelve - slot.height[9] * g_attackMotionTimeMultiplier;
       vector3d* v = vec;
       v[0].x = dist;
@@ -65,7 +65,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
       v[3].y = slot.height[0];
       v[3].z = base;
       const float cosine = g_cosTable[slot.riseAngle];
-      const float sine = g_sinTable[slot.riseAngle];
+      const float& sine = g_sinTable[slot.riseAngle];
       for (int i = 0; i < 4; ++i) {
         const float x = v[i].x;
         const float z = v[i].z;
@@ -97,7 +97,7 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     v[3].y = slot.height[0];
     v[3].z = edge;
     const float cosine = g_cosTable[slot.riseAngle];
-    const float sine = g_sinTable[slot.riseAngle];
+    const float& sine = g_sinTable[slot.riseAngle];
     for (int i = 0; i < 4; ++i) {
       const float x = v[i].x;
       const float z = v[i].z;
