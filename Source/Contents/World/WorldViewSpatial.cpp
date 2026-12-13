@@ -61,9 +61,12 @@ void WorldViewSpatial::Collect(float horizontal, float vertical, const float* ma
     out[2] = plane.x * matrix[6] + plane.y * matrix[7] + plane.z * matrix[8];
     out[3] = plane.x * matrix[9] + plane.y * matrix[10] + plane.z * matrix[11] + plane.w;
 
-    this->planes.normals[i].x = out[0];
-    this->planes.normals[i].y = out[1];
-    this->planes.normals[i].z = out[2];
+    PlaneNormal& normal = this->planes.normals[i];
+    const float ny = this->planes.planes[i][1];
+    const float nz = this->planes.planes[i][2];
+    normal.x = this->planes.planes[i][0];
+    normal.y = ny;
+    normal.z = nz;
   }
 
   this->CollectNode(&root, 0, false);
