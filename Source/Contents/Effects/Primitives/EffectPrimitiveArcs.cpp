@@ -860,11 +860,11 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
     left.x = size * g_cosTable[leftAngle];
     left.z = size * g_sinTable[leftAngle];
     const float leftX = left.x;
+    left.x = leftX * g_cosTable[this->state.slots[ec].rotStart];
+    left.y = leftX * g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].height[0];
+
     const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
     const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
-    left.x = leftX * rotCos;
-    left.y = leftX * rotSin + this->state.slots[ec].height[0];
-
     const int rightAngle = side[1] >= 360 ? side[1] - 360 : side[1];
     vector3d right;
     right.x = size * g_cosTable[rightAngle];
@@ -890,8 +890,8 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
     backLeft.x = backLeftX * rotCos;
     backLeft.y = backLeftX * rotSin + this->state.slots[ec].height[0];
 
-    const float dirSin = g_sinTable[angle];
     const float dirCos = g_cosTable[angle];
+    const float dirSin = g_sinTable[angle];
 
     for (short step = 0; step < 6; ++step) {
       const float dist = step * this->state.slots[ec].maxHeight + this->state.slots[ec].distance;
