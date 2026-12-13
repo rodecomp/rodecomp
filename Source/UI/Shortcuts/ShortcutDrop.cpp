@@ -207,8 +207,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
 
         const std::uint32_t itemId = item.GetItemId();
         g_session.AssignShortcut(0, itemId, 0, index, static_cast<int>(bank));
-        if (value.slot != index) {
-          RemoveFirst(g_session.m_requestTimers, index);
+        if (value.slot != (9 * g_session.m_hotkeyPage + column)) {
+          RemoveFirst(g_session.m_requestTimers, (9 * g_session.m_hotkeyPage + column));
         }
 
         Refresh(window);
