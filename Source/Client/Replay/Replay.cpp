@@ -1013,23 +1013,22 @@ std::vector<unsigned char> CSession::BuildStatusReplayPacket() {
 
 // OFFSET: 0x00E31240
 // FUNCTION: fn_24172
-std::vector<unsigned char> BuildSkillInfoListPacket(std::uint16_t id, const std::list<CSkillInfo>& skills) {
+std::vector<unsigned char> BuildSkillInfoListPacket(int id, const std::list<CSkillInfo>& skills) {
   const int bytes = static_cast<int>(skills.size()) * sizeof(ReplaySkillInfo) + sizeof(ReplaySkillInfoListHeader);
   std::vector<unsigned char> packet(bytes, 0);
   ReplaySkillInfoListHeader* header = reinterpret_cast<ReplaySkillInfoListHeader*>(packet.data());
-  header->id = id;
+  header->id = static_cast<std::uint16_t>(id);
   header->bytes = static_cast<std::uint16_t>(bytes);
-  ReplaySkillInfo* records = reinterpret_cast<ReplaySkillInfo*>(header + 1);
   int index = 0;
-  for (const CSkillInfo& skill : skills) {
-    ReplaySkillInfo& record = records[index];
-    record.id = static_cast<std::uint16_t>(skill.id);
-    record.type = skill.type;
-    record.level = static_cast<std::int16_t>(skill.level);
-    record.spCost = static_cast<std::int16_t>(skill.spCost);
-    record.upgradable = skill.upgradable != 0;
-    record.range = static_cast<std::int16_t>(skill.range);
-    const char* name = skill.name;
+  for (auto it = skills.begin(); it != skills.end(); ++it) {
+    ReplaySkillInfo& record = reinterpret_cast<ReplaySkillInfo*>(header + 1)[index];
+    record.id = static_cast<std::uint16_t>(it->id);
+    record.type = it->type;
+    record.level = static_cast<std::int16_t>(it->level);
+    record.spCost = static_cast<std::int16_t>(it->spCost);
+    record.upgradable = it->upgradable != 0;
+    record.range = static_cast<std::int16_t>(it->range);
+    const char* name = it->name;
     std::memcpy(record.name, name, (std::min)(sizeof(record.name), std::strlen(name)));
     record.name[sizeof(record.name) - 1] = 0;
     ++index;
@@ -1086,11 +1085,10 @@ std::vector<unsigned char> CSession::BuildSkillListReplayPacket(short id) {
 // OFFSET: 0x00B86440
 // FUNCTION: fn_19329
 void Replay::CachePacket(std::uint16_t id, std::uint16_t size, const unsigned char* data) {
-  const int index = static_cast<short>(id);
-  if (0 < size && 3142 >= id && data != nullptr) {
-    if (this->cachedPackets[index].enabled) {
-      this->cachedPackets[index].bytes.resize(size);
-      this->cachedPackets[index].bytes.assign(data, data + size);
+  if (0 < size && 0 <= static_cast<short>(id) && static_cast<short>(id) <= 3142 && data != nullptr) {
+    if (this->cachedPackets[static_cast<short>(id)].enabled) {
+      this->cachedPackets[static_cast<short>(id)].bytes.resize(size);
+      this->cachedPackets[static_cast<short>(id)].bytes.assign(data, data + size);
     }
   }
 }
