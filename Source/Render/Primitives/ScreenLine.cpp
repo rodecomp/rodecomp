@@ -276,8 +276,7 @@ void UIRoMapWnd::DrawArrow(
   ScreenPoint mid;
   ScreenPoint corner;
   while (start.x > startMin.x && startMax.x > start.x && start.y > startMin.y && startMax.y > start.y) {
-    start.x += dirX;
-    start.y += dirY;
+    start = {start.x + dirX, start.y + dirY};
   }
   while (end.x > endMin.x && endMax.x > end.x && end.y > endMin.y && endMax.y > end.y) {
     end.x -= dirX;
