@@ -8,29 +8,22 @@
 #include <bit>
 #include <cstring>
 
-namespace {
-  // INLINED
-  unsigned Component(unsigned pixel, DWORD mask, const DeviceOwnerDX7::Channel& channel) {
-    return ((pixel & mask) >> channel.shift) << channel.expansion;
-  }
-}
-
 // OFFSET: 0x0054A740
 // FUNCTION: fn_45916
 DWORD DeviceOwnerDX7::UnpackBlue(std::uint16_t pixel) const {
-  return Component(pixel, this->blueMask, this->blue);
+  return ((pixel & this->blueMask) >> this->blue.shift) << this->blue.expansion;
 }
 
 // OFFSET: 0x0054A770
 // FUNCTION: fn_45917
 DWORD DeviceOwnerDX7::UnpackGreen(std::uint16_t pixel) const {
-  return Component(pixel, this->greenMask, this->green);
+  return ((pixel & this->greenMask) >> this->green.shift) << this->green.expansion;
 }
 
 // OFFSET: 0x0054A7A0
 // FUNCTION: fn_45918
 DWORD DeviceOwnerDX7::UnpackRed(std::uint16_t pixel) const {
-  return Component(pixel, this->redMask, this->red);
+  return ((pixel & this->redMask) >> this->red.shift) << this->red.expansion;
 }
 
 // OFFSET: 0x0054B040
