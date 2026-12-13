@@ -41,7 +41,7 @@ bool UIChatHisBox::Name(const std::string& encoded, std::string& output) {
 // OFFSET: 0x0087FD70
 // FUNCTION: fn_11275
 bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& position, const char* original) {
-  std::size_t close = remaining.find(g_itemLinkTagEnd);
+  std::size_t close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
 
   if (close == std::string::npos) {
     return false;
@@ -49,7 +49,7 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
 
   while (close != std::string::npos) {
     remaining = remaining.substr(0, close);
-    std::size_t begin = remaining.find(g_itemLinkTagBegin);
+    std::size_t begin = remaining.find(g_itemLinkTagBegin.c_str(), 0, g_itemLinkTagBegin.size());
 
     if (close != std::string::npos && begin == std::string::npos) {
       position += static_cast<unsigned>(g_itemLinkTagEnd.size());
@@ -58,33 +58,29 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
       return true;
     }
 
-    close = remaining.find(g_itemLinkTagEnd);
+    close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
 
-    if (begin != std::string::npos) {
-      do {
-        position += static_cast<unsigned>(begin);
-        const std::size_t beginSize = g_itemLinkTagBegin.size();
-        remaining = remaining.substr(begin + beginSize);
-        begin = remaining.find(g_itemLinkTagBegin);
-        close = remaining.find(g_itemLinkTagEnd);
+    while (begin != std::string::npos) {
+      position += static_cast<unsigned>(begin);
+      remaining = remaining.substr(begin + g_itemLinkTagBegin.size());
+      begin = remaining.find(g_itemLinkTagBegin.c_str(), 0, g_itemLinkTagBegin.size());
+      close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
 
-        if (begin != std::string::npos) {
-          position += static_cast<unsigned>(beginSize);
+      if (begin == std::string::npos) {
+        encoded = remaining;
+        remaining = original;
+        std::string name("");
+
+        if (!this->Name(encoded, name)) {
+          position += static_cast<unsigned>(encoded.size()) + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
+          remaining = remaining.substr(position);
+          return true;
         }
-      } while (begin != std::string::npos);
 
-      encoded = remaining;
-      remaining = original;
-      std::string name;
-      name.assign("", 0);
-
-      if (!this->Name(encoded, name)) {
-        position += static_cast<unsigned>(encoded.size()) + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
-        remaining = remaining.substr(position);
-        return true;
+        remaining = remaining.substr(position + encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size());
+      } else {
+        position += static_cast<unsigned>(g_itemLinkTagBegin.size());
       }
-
-      remaining = remaining.substr(position + encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size());
     }
   }
 
