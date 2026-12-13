@@ -199,10 +199,8 @@ void CMapChainEffect::OnProcess() {
       if (particle->rowIndex > 5) {
         const int delta = particle->elapsedFrames % 600 <= 250 ? 3 : -3;
         int alpha = particle->alpha + delta;
-        if (alpha >= 255) {
-          alpha = 255;
-        }
-        particle->alpha = alpha > 0 ? alpha : 0;
+        alpha = std::min(alpha, 255);
+        particle->alpha = std::max(alpha, 0);
       }
 
       matrix rotation;
