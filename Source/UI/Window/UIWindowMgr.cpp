@@ -984,11 +984,12 @@ void UIWindowMgr::Shutdown() {
   this->messageBoxes.erase(this->messageBoxes.begin(), this->messageBoxes.end());
   this->ResetWindows();
 
-  for (std::list<UIWindow*>::iterator it = this->snapExcluded.begin(); it != this->snapExcluded.end(); ++it) {
+  std::list<UIWindow*>& excluded = this->snapExcluded;
+  for (std::list<UIWindow*>::iterator it = excluded.begin(); it != excluded.end(); ++it) {
     this->Destroy(*it);
     *it = nullptr;
   }
-  this->snapExcluded.clear();
+  excluded.clear();
 }
 
 bool ContainsValue(const std::deque<UIWindow*>& values, UIWindow* const& value);
