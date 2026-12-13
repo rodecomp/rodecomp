@@ -51,70 +51,54 @@ void UIWindow::AddSpriteCellOverlay(
   }
   primitive->texture = texture;
 
-  float xs[4];
-  float ys[4];
+  RenderVertex* vertices = primitive->quad;
   if (angle != 0.0f) {
     const float cosine = ClientCosine(static_cast<int>(angle));
     const float sine = ClientSine(static_cast<int>(angle));
     const float upper = static_cast<float>(frame->y) * scale + static_cast<float>(y);
-    const float lower = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height + frame->y) * scale + static_cast<float>(y);
+    const float lower = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height + frame->y) * scale + static_cast<float>(y) + 1.0f;
     float startX;
     float endX;
     if (frame->mirrored & 1) {
       startX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x);
-      endX = static_cast<float>(frame->x) * scale + static_cast<float>(x);
+      endX = static_cast<float>(frame->x) * scale + static_cast<float>(x) + 1.0f;
     } else {
       startX = static_cast<float>(frame->x) * scale + static_cast<float>(x);
-      endX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x);
+      endX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x) + 1.0f;
     }
-    const float halfHeight = (lower + 1.0f - upper) * 0.5f;
-    const float halfWidth = (endX + 1.0f - startX) * 0.5f;
+    const float halfHeight = (lower - upper) * 0.5f;
+    const float halfWidth = (endX - startX) * 0.5f;
     const float centerX = startX + halfWidth;
-    const float centerY = upper + halfHeight;
-    const float rightSin = halfWidth * sine;
-    const float leftCos = -halfWidth * cosine;
-    const float bottomCos = halfHeight * cosine;
-    const float topSin = -halfHeight * sine;
-    const float topCos = -halfHeight * cosine;
-    const float rightCos = halfWidth * cosine;
-    const float bottomSin = halfHeight * sine;
-
-    xs[0] = leftCos - topSin + centerX;
-    ys[0] = topCos - rightSin + centerY;
-    xs[1] = rightCos - topSin + centerX;
-    ys[1] = rightSin - bottomCos + centerY;
-    xs[2] = leftCos - bottomSin + centerX;
-    ys[2] = bottomCos - rightSin + centerY;
-    xs[3] = rightCos - bottomSin + centerX;
-    ys[3] = bottomCos + rightSin + centerY;
-  } else {
-    if (!(frame->mirrored & 1)) {
-      xs[0] = left;
-      xs[1] = right;
-    } else {
-      xs[0] = right;
-      xs[1] = left;
+    const float centerY = halfHeight + upper;
+    const float corners[4][2] = {
+      {-halfWidth, -halfHeight},
+      {halfWidth, -halfHeight},
+      {-halfWidth, halfHeight},
+      {halfWidth, halfHeight},
+    };
+    for (unsigned int i = 0; i < 4; ++i) {
+      vertices[i].x = cosine * corners[i][0] - sine * corners[i][1] + centerX + 0.5f;
+      vertices[i].y = cosine * corners[i][1] + sine * corners[i][0] + centerY + 0.5f;
     }
-    xs[0] += static_cast<float>(x);
-    ys[0] = static_cast<float>(y) + top;
-    xs[1] += static_cast<float>(x);
-    ys[1] = ys[0];
-    xs[2] = xs[0];
-    ys[2] = static_cast<float>(y) + bottom;
-    xs[3] = xs[1];
-    ys[3] = ys[2];
+  } else {
+    float first;
+    float second;
+    if (!(frame->mirrored & 1)) {
+      first = left;
+      second = right;
+    } else {
+      first = right;
+      second = left;
+    }
+    vertices[0].x = first + static_cast<float>(x) + 0.5f;
+    vertices[0].y = static_cast<float>(y) + top + 0.5f;
+    vertices[1].x = second + static_cast<float>(x) + 0.5f;
+    vertices[1].y = static_cast<float>(y) + top + 0.5f;
+    vertices[2].x = first + static_cast<float>(x) + 0.5f;
+    vertices[2].y = static_cast<float>(y) + bottom + 0.5f;
+    vertices[3].x = second + static_cast<float>(x) + 0.5f;
+    vertices[3].y = static_cast<float>(y) + bottom + 0.5f;
   }
-
-  RenderVertex* vertices = primitive->quad;
-  const float halfPixel = 0.5f;
-  vertices[0].x = xs[0] + halfPixel;
-  vertices[0].y = ys[0] + halfPixel;
-  vertices[1].x = xs[1] + halfPixel;
-  vertices[1].y = ys[1] + halfPixel;
-  vertices[2].x = xs[2] + halfPixel;
-  vertices[2].y = ys[2] + halfPixel;
-  vertices[3].x = xs[3] + halfPixel;
-  vertices[3].y = ys[3] + halfPixel;
 
   vertices[0].z = 0.000001f;
   vertices[0].rhw = 0.999999f;
