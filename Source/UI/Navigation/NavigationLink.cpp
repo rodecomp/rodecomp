@@ -853,7 +853,8 @@ int CCreateLineInfo::LayoutEmotion(int x, const std::string& text) {
           emotion->m_animation = data->actionIndex;
           emotion->Invalidate();
           emotion->m_maxLoops = loops;
-          emotion->m_loops = 1;
+          unsigned& currentLoops = emotion->m_loops;
+          currentLoops = 1;
           int position = x;
           if (emotion->geometry.width + position > this->m_width) {
             this->NewLine();
