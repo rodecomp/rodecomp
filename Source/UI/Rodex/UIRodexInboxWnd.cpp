@@ -880,8 +880,6 @@ static void RequestAllAttachments(UIRodexInboxWnd* window) {
 // OFFSET: 0x00807AA0
 // FUNCTION: fn_10055
 int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
-  PACKET_CZ_RODEX_RETURN returnPacket;
-
   if (g_windowMgr.rodexComposeWnd != nullptr || g_windowMgr.rodexContentsWnd != nullptr) {
     return 0;
   }
@@ -1097,6 +1095,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
     case ID_REPORT_RODEX:
       if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
+        PACKET_CZ_RODEX_RETURN returnPacket;
         RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
         if (mail != g_rodexMailStore->m_mails0.end()) {
           returnPacket.packetType = ID_CZ_RODEX_RETURN;
