@@ -22,6 +22,12 @@ const float g_jupitelThunderStormHeightOffset = 15.0f;
 // GLOBAL: gl_26013
 const int g_jupitelThunderStormCorners[4][2] = {{-1, 1}, {1, 1}, {-1, -1}, {1, -1}};
 
+namespace {
+struct Corners {
+  int values[4][2];
+};
+}
+
 // INLINED
 static __forceinline bool ParticleAlive(const CParticle* particle) {
   if (0.0f == particle->life) {
@@ -89,8 +95,7 @@ void CJupitelThunderStormEffect::Open() {
     static_cast<CEZ2STRParticle*>(this->particle)->m_angle = angle;
   }
 
-  int corners[4][2];
-  std::memcpy(corners, g_jupitelThunderStormCorners, sizeof(corners));
+  const Corners corners = *reinterpret_cast<const Corners*>(g_jupitelThunderStormCorners);
   int index = 0;
   const int level = this->effectLevel - 1;
   const int rings = level / 4;
@@ -105,19 +110,19 @@ void CJupitelThunderStormEffect::Open() {
       float offsetZ;
       if (range == 0) {
         offsetX = 0;
-        offsetZ = static_cast<float>(corners[corner][1]) * 0.5f;
+        offsetZ = static_cast<float>(corners.values[corner][1]) * g_depthAverageHalf;
       } else {
         const int randomZ = rand() % range;
         const int randomX = rand() % range;
         offsetX = randomX >= 0 ? randomX : 0;
-        offsetZ = (static_cast<float>(randomZ >= 0 ? randomZ : 0) + 0.5f) * static_cast<float>(corners[corner][1]);
+        offsetZ = (static_cast<float>(randomZ >= 0 ? randomZ : 0) + g_depthAverageHalf) * static_cast<float>(corners.values[corner][1]);
       }
 
       const int variant = rand() % 3;
       LoadFormatted(bolt, "HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm\\jupitel_thunder_storm_%02d.str", variant >= 0 ? variant : 0);
       const float z = offsetZ + target[2];
-      const float x = static_cast<float>(corners[corner][0]) * (static_cast<float>(offsetX) + 0.5f) + target[0];
-      const float y = target[1] - 15.0f;
+      const float x = static_cast<float>(corners.values[corner][0]) * (static_cast<float>(offsetX) + g_depthAverageHalf) + target[0];
+      const float y = target[1] - g_jupitelThunderStormHeightOffset;
       bolt->position.z = z;
       bolt->position.y = y;
       bolt->position.x = x;
