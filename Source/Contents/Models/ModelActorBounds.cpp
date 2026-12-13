@@ -147,10 +147,11 @@ void C3dActorV1::UpdateBounds() {
   matrix identity;
   std::memcpy(identity.values, g_identityMatrix, sizeof(identity.values));
   this->root->AccumulateBounds(&bounds.minimum.x, identity);
-  this->offset.x = -(bounds.maximum.x + bounds.minimum.x) * 0.5f;
-  this->offset.y = -bounds.maximum.y;
-  this->offset.z = -(bounds.maximum.z + bounds.minimum.z) * 0.5f;
-  this->transform.MakeTranslate(this->offset.x, this->offset.y, this->offset.z);
+  vector3d& offset = this->offset;
+  offset.x = -(bounds.maximum.x + bounds.minimum.x) * 0.5f;
+  offset.y = -bounds.maximum.y;
+  offset.z = -(bounds.maximum.z + bounds.minimum.z) * 0.5f;
+  this->transform.MakeTranslate(offset.x, offset.y, offset.z);
   this->transform.AppendScale(this->scale.x, this->scale.y, this->scale.z);
   this->transform.AppendYRotation(Radians(this->rotation.y));
   this->transform.AppendXRotation(Radians(this->rotation.x));
