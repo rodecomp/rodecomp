@@ -92,6 +92,12 @@ inline void CCharacterLinkedUserDataMgr::SaveHomunSkillLevel(Json::Value& data) 
   }
 }
 
+// OFFSET: 0x005E6030
+// FUNCTION: fn_03926
+std::string CCharacterLinkedUserDataMgr::SaveUrl() const {
+  return this->m_saveUrl;
+}
+
 // OFFSET: 0x005E6EF0
 // FUNCTION: fn_03933
 void CCharacterLinkedUserDataMgr::Save() {
