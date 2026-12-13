@@ -7019,7 +7019,7 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB = 0;
         }
 
-        if (slot.distance < 4.0f) {
+        if (slot.distance < g_effectIconRadius) {
           if (slot.alphaT == 22) {
             slot.alphaB += 5;
           } else {
@@ -7142,7 +7142,7 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB = 0;
         }
 
-        if (slot.distance < slot.vecTNow.x + 1.0f) {
+        if (slot.distance < slot.vecTNow.x + g_projectionDepthNumerator) {
           slot.alphaB += 10;
 
           if (slot.alphaB > 200) {
@@ -7670,8 +7670,8 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        if (this->state.deltaPos2.x > 50.0f) {
-          const float limit = 200.0f - (this->state.deltaPos2.x - 50.0f) * 5.0f;
+        if (this->state.deltaPos2.x > g_effectHoverBaseAlpha) {
+          const float limit = 200.0f - (this->state.deltaPos2.x - g_effectHoverBaseAlpha) * g_fireflyModeFive;
 
           if (limit < slot.alphaB) {
             slot.alphaB = static_cast<std::int16_t>(limit);
@@ -7734,7 +7734,7 @@ bool CEffectPrim::OnProcess() {
           continue;
         }
 
-        if (slot.height[4] == 5.0f) {
+        if (slot.height[4] == g_fireflyModeFive) {
           if (slot.process > 20) {
             slot.alphaB -= 2;
 
@@ -7744,14 +7744,8 @@ bool CEffectPrim::OnProcess() {
           } else {
             slot.alphaB += 8;
           }
-        } else if (slot.process < 6) {
-          if (slot.height[4] == 2.0f) {
-            slot.alphaB += 2;
-          } else {
-            slot.alphaB += 8;
-          }
-        } else {
-          if (slot.height[4] == 2.0f) {
+        } else if (slot.process > 5) {
+          if (slot.height[4] == g_effectIconOuterRadius) {
             slot.alphaB -= 1;
           } else {
             slot.alphaB -= 4;
@@ -7759,6 +7753,12 @@ bool CEffectPrim::OnProcess() {
 
           if (slot.alphaB < 0) {
             slot.alphaB = 0;
+          }
+        } else {
+          if (slot.height[4] == g_effectIconOuterRadius) {
+            slot.alphaB += 2;
+          } else {
+            slot.alphaB += 8;
           }
         }
 
@@ -7789,13 +7789,13 @@ bool CEffectPrim::OnProcess() {
           continue;
         }
 
-        if (slot.height[4] == 4.0f) {
+        if (slot.height[4] == g_effectIconRadius) {
           slot.rotStart += 6;
 
           if (slot.rotStart >= 360) {
             slot.rotStart -= 360;
           }
-        } else if (slot.height[4] == 10.0f || slot.height[4] == 11.0f || slot.height[4] == 12.0f) {
+        } else if (slot.height[4] == g_projectionDepthOffset || slot.height[4] == 11.0f || slot.height[4] == g_fireflyModeTwelve) {
           slot.rotStart += 3;
 
           if (slot.rotStart >= 360) {
@@ -7803,15 +7803,15 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        if (slot.height[4] == 2.0f) {
+        if (slot.height[4] == g_effectIconOuterRadius) {
           ++slot.riseAngle;
-        } else if (slot.height[4] == 10.0f) {
+        } else if (slot.height[4] == g_projectionDepthOffset) {
           if (slot.rotStart < 181) {
             slot.distance -= 0.3f;
           } else {
             slot.distance += 0.3f;
           }
-        } else if (slot.height[4] != 11.0f && slot.height[4] != 12.0f) {
+        } else if (slot.height[4] != 11.0f && slot.height[4] != g_fireflyModeTwelve) {
           slot.riseAngle += 3;
         }
 
