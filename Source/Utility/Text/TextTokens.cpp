@@ -42,14 +42,16 @@ bool IsHexColorToken(const char* text, const char* end) {
 // OFFSET: 0x009BA740
 // FUNCTION: fn_13883
 std::string UITagListBox::StripColorTokens(TextSpan text) {
-  const char* current = text.data;
+  const TextSpan span = text;
+  const std::size_t size = span.size;
+  const char* current = span.data;
   std::string result;
-  result.reserve(text.size);
+  result.reserve(size);
   if (current == nullptr) {
     return result;
   }
 
-  const char* end = text.data + text.size;
+  const char* end = span.data + size;
   while (current < end) {
     if (IsHexColorToken(current, end)) {
       current += 7;
