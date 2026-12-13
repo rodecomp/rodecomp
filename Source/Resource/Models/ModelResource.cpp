@@ -332,7 +332,8 @@ bool C3dModelResV1::Load(const char* name) {
     if (!node->parentName.empty()) {
       ModelNode* parent = this->FindNode(node->parentName.c_str());
       node->parent = parent;
-      parent->children.push_back(*it);
+      ModelNode* child = *it;
+      parent->children.push_back(child);
     }
   }
 
