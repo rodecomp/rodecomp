@@ -165,17 +165,24 @@ void CElectricEffect::UpdateParticle(CParticle* particle) {
   if (segment >= 1 && segment <= 18) {
     const float radius = particle->speedParameter;
     const float horizontal = radius * g_cosTable[strand * 120];
+    const float vertical = radius * g_sinTable[particle->groupIndex * 120];
     const float offsetZ = horizontal * g_sinTable[this->angle];
     const float offsetX = horizontal * g_cosTable[this->angle];
-    const float vertical = radius * g_sinTable[particle->groupIndex * 120];
-    const vector3d first = {offsetX + this->path[0].x, vertical + this->path[0].y, offsetZ + this->path[0].z};
-    const vector3d second = {offsetX + this->path[1].x, vertical + this->path[1].y, offsetZ + this->path[1].z};
 
-    particle->vertices[1].x = first.x;
+    vector3d first;
+    vector3d second;
+    first.y = vertical + this->path[0].y;
+    first.z = offsetZ + this->path[0].z;
+    second.x = offsetX + this->path[1].x;
+    second.y = vertical + this->path[1].y;
+    second.z = offsetZ + this->path[1].z;
+    first.x = offsetX + this->path[0].x;
+
     particle->vertices[1].y = first.y;
     particle->vertices[1].z = first.z;
-    particle->vertices[3].y = second.y;
     particle->vertices[3].x = second.x;
+    particle->vertices[3].y = second.y;
+    particle->vertices[1].x = first.x;
     particle->vertices[3].z = second.z;
     if (particle->groupIndex != 0) {
       particle->vertices[0].x = this->lastEdge[0].x;
