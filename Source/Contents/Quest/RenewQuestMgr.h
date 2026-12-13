@@ -41,6 +41,9 @@ struct RenewQuestInfo {
   // OFFSET: 0x006764E0
   // FUNCTION: fn_05419
   RenewQuestInfo(const RenewQuestInfo&) = default;
+  // OFFSET: 0x006762A0
+  // FUNCTION: fn_05418
+  RenewQuestInfo(RenewQuestInfo&&) = default;
   // OFFSET: 0x00D05570
   // FUNCTION: fn_21567
   RenewQuestInfo& operator=(const RenewQuestInfo&) = default;
