@@ -8346,6 +8346,8 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
 // OFFSET: 0x00BD5730
 // FUNCTION: fn_19883
 __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
+  float cs1;
+  float sn1;
   ZeroVector3d vec1;
   ZeroVector3d vec2;
   ZeroVector3d vec3;
@@ -8355,12 +8357,19 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
   ZeroVector3d vec7;
   ZeroVector3d vec8;
   int rpCnt = 0;
+  int count;
+  int angle;
+  float rx;
+  int ec;
+  int dif;
   unsigned char red;
   unsigned char green;
   unsigned char blue;
   float rdist;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  angle = 0;
+
+  for (ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life != 1) {
       continue;
     }
@@ -8419,8 +8428,10 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
         }
       }
 
-      const float rx = this->state.slots[ec].distance * rdist;
-      const float length = 4.0f;
+      rx = this->state.slots[ec].distance * rdist;
+
+      float length;
+      length = 4.0f;
 
       this->state.slots[ec].vecBPre.x = g_cosTable[static_cast<int>(this->state.slots[ec].height[3])] * length;
       this->state.slots[ec].vecBPre.z = g_sinTable[static_cast<int>(this->state.slots[ec].height[3])] * length;
@@ -8431,18 +8442,50 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
       this->state.slots[ec].vecTNow.x = g_cosTable[static_cast<int>(this->state.slots[ec].height[15])] * length;
       this->state.slots[ec].vecTNow.z = g_sinTable[static_cast<int>(this->state.slots[ec].height[15])] * length;
 
-      vec1.Set(g_cosTable[45] * rx, 0.0f, g_sinTable[45] * rx);
-      vec2.Set(g_cosTable[135] * rx, 0.0f, g_sinTable[135] * rx);
-      vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
-      vec4.Set(g_cosTable[315] * rx, 0.0f, g_sinTable[315] * rx);
+      angle = 45;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec1.x = cs1 * rx;
+      vec1.z = sn1 * rx;
+      vec1.y = 0;
+
+      angle += 90;
+      if (angle >= 360)
+        angle -= 360;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec2.x = cs1 * rx;
+      vec2.z = sn1 * rx;
+      vec2.y = 0;
+
+      angle += 90;
+      if (angle >= 360)
+        angle -= 360;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec3.x = cs1 * rx;
+      vec3.z = sn1 * rx;
+      vec3.y = 0;
+
+      angle += 90;
+      if (angle >= 360)
+        angle -= 360;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec4.x = cs1 * rx;
+      vec4.z = sn1 * rx;
+      vec4.y = 0;
+
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
       vec5 = vec1;
       vec6 = vec2;
       vec7 = vec3;
       vec8 = vec4;
-      int dif;
-      int count;
 
       dif = static_cast<int>(this->state.slots[ec].height[3] - this->state.slots[0].alphaT);
       if (this->state.slots[ec].height[2] == 0.0f || this->state.slots[ec].height[2] == 2.0f) {
