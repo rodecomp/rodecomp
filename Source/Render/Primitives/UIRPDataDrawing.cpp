@@ -136,34 +136,35 @@ void UIRPData::DrawNamed(int x, int y, std::string name, std::uint32_t color, in
 
   const int textureWidth = static_cast<int>(texture->TextureWidth());
   const int textureHeight = static_cast<int>(texture->TextureHeight());
-  primitive->quad[0].y = static_cast<float>(y);
-  primitive->quad[0].x = static_cast<float>(x);
-  primitive->quad[0].u = g_textureOffsetX / textureWidth;
-  primitive->quad[0].v = g_textureOffsetY / textureHeight;
-  primitive->quad[1].y = static_cast<float>(y);
-  primitive->quad[1].x = static_cast<float>(width + x);
-  primitive->quad[1].u =
+  RenderVertex* quad = primitive->quad;
+  quad[0].y = static_cast<float>(y);
+  quad[0].x = static_cast<float>(x);
+  quad[0].u = g_textureOffsetX / textureWidth;
+  quad[0].v = g_textureOffsetY / textureHeight;
+  quad[1].y = static_cast<float>(y);
+  quad[1].x = static_cast<float>(width + x);
+  quad[1].u =
     (width > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(width) + g_textureOffsetX) / textureWidth;
-  primitive->quad[1].v = g_textureOffsetY / textureHeight;
-  primitive->quad[2].x = static_cast<float>(x);
-  primitive->quad[2].y = static_cast<float>(drawHeight + y);
-  primitive->quad[2].u = g_textureOffsetX / textureWidth;
-  primitive->quad[2].v =
+  quad[1].v = g_textureOffsetY / textureHeight;
+  quad[2].x = static_cast<float>(x);
+  quad[2].y = static_cast<float>(drawHeight + y);
+  quad[2].u = g_textureOffsetX / textureWidth;
+  quad[2].v =
     (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
-  primitive->quad[3].x = static_cast<float>(width + x);
-  primitive->quad[3].y = static_cast<float>(drawHeight + y);
-  primitive->quad[3].u =
+  quad[3].x = static_cast<float>(width + x);
+  quad[3].y = static_cast<float>(drawHeight + y);
+  quad[3].u =
     (width > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(width) + g_textureOffsetX) / textureWidth;
-  primitive->quad[3].v =
+  quad[3].v =
     (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
 
   for (int i = 0; i < 4; ++i) {
-    primitive->quad[i].diffuse = color;
+    quad[i].diffuse = color;
   }
 
   for (int i = 0; i < 4; ++i) {
-    primitive->quad[i].z = 0.000001f;
-    primitive->quad[i].rhw = 0.999999f;
+    quad[i].z = 0.000001f;
+    quad[i].rhw = 0.999999f;
   }
 
   this->m_primitives.push_back(primitive);
