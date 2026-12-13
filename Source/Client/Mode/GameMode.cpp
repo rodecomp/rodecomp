@@ -6751,7 +6751,7 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     const int y = static_cast<int>(row);
     packet.x = static_cast<std::int16_t>(x);
     packet.y = static_cast<std::int16_t>(y);
-    const std::vector<unsigned char> chunk = MakeRecordChunk(REPLAY_CHUNK_GROUND_SKILLS_ENTRY, packet);
+    const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_GROUND_SKILLS_ENTRY, packet);
     data.insert(data.end(), chunk.begin(), chunk.end());
   }
 
