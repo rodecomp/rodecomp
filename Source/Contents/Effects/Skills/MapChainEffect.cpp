@@ -223,20 +223,18 @@ void CMapChainEffect::OnProcess() {
       const float sideZ = -g_sinTable[tilt] * particle->speedParameter;
 
       const float animation = particle->animationParameter;
-      points[1].x = (centerX - sideX) + 0.0f;
-      points[1].y = (centerY - 0.0f) + animation;
-      points[1].z = (centerZ - sideZ) + 0.0f;
-      points[0].x = (sideX + centerX) + 0.0f;
-      points[0].y = (centerY + 0.0f) + animation;
-      points[0].z = (sideZ + centerZ) + 0.0f;
-
       auto& vertices = particle->vertices;
+      points[1].x = (centerX - sideX) + 0.0f;
       vertices[1].x = points[1].x;
+      points[1].y = (centerY - 0.0f) + animation;
       vertices[1].y = points[1].y;
+      points[1].z = (centerZ - sideZ) + 0.0f;
       vertices[1].z = points[1].z;
-
+      points[0].x = (sideX + centerX) + 0.0f;
       vertices[3].x = points[0].x;
+      points[0].y = (centerY + 0.0f) + animation;
       vertices[3].y = points[0].y;
+      points[0].z = (sideZ + centerZ) + 0.0f;
       vertices[3].z = points[0].z;
 
       if (segment != 0) {
