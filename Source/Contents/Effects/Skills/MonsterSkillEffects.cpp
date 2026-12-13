@@ -4852,7 +4852,7 @@ __declspec(noinline) CylinderEdge CylinderSlice::ComputePoints(double angle) {
   bottom = vector3d{baseX, 0.0f, baseZ};
   const double azimuthSine = ClientSin(static_cast<float>(angle));
   const double heightForZ = this->height;
-  const double projectedHeight = heightForZ * ClientCos(static_cast<float>(this->pitch));
+  const double& projectedHeight = heightForZ * ClientCos(static_cast<float>(this->pitch));
   const double heightForY = this->height;
   const float offsetY = static_cast<float>(heightForY * -ClientSin(static_cast<float>(this->pitch)));
   const float offsetX =
