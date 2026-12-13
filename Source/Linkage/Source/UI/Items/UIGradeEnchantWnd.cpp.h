@@ -21,6 +21,7 @@
 #include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/ModeResultEnums.h"
 #include "Resource/ResourceMgr.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBasicButton.h"
@@ -35,7 +36,6 @@
 #include <timeapi.h>
 #include <vector>
 
-extern template std::string::~basic_string();
 template <>
 // OFFSET: 0x007E9A40
 // FUNCTION: fn_09772

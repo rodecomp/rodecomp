@@ -20,6 +20,7 @@
 #include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/ModeResultEnums.h"
 #include "Resource/ResourceMgr.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBasicButton.h"
@@ -748,50 +749,48 @@ void UIGradeEnchantWnd::SetResult(int state, int result) {
 // FUNCTION: fn_09748
 void UIGradeEnchantWnd::UpdateEnchantMessages() {
   this->messageIds.clear();
-  if (this->state != GRADEENCHANT_STATE_READY) {
-    return;
-  }
+  if (this->state == GRADEENCHANT_STATE_READY) {
+    std::string message;
+    if (this->baseSuccessRate == 0) {
+      this->messageIds.push_back(MSI_GRADE_ENCHANT_REFINING_LEVEL_LACK);
+      return;
+    }
 
-  std::string message;
-  if (this->baseSuccessRate == 0) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_REFINING_LEVEL_LACK);
-    return;
-  }
-
-  if (this->selectedMaterial != -1 && this->materials[this->selectedMaterial].breakOnFailure == 0) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_UNBREAKABLE);
-  }
-
-  if (this->selectedMaterial == -1) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_SOURCE_NOT_SELECT);
-  }
-
-  if (this->selectedMaterial != -1 &&
-      g_session.LookupClientItem(this->materials[this->selectedMaterial].itemId, 0).quantity <
-        this->materials[this->selectedMaterial].amount) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_SOURCE_ENOUGH);
-  }
-
-  if (g_session.m_zeny < this->SelectedMaterialZeny()) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_MONEY_ENOUGH);
-  }
-
-  if (static_cast<float>(g_session.m_weight) > static_cast<float>(g_session.m_maxWeight) * 0.7f ||
-      g_session.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() +
-          g_session.CountDistinctCostumeItems() >=
-        g_session.extraInventorySlots + 100) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_INVENTORY_ENOUGH);
-  }
-
-  if (this->selectedMaterial != -1 && this->materials[this->selectedMaterial].breakOnFailure == 1) {
-    if (this->SuccessRate() < 100) {
-      this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_NOT_PROTECT);
-    } else {
+    if (this->selectedMaterial != -1 && this->materials[this->selectedMaterial].breakOnFailure == 0) {
       this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_UNBREAKABLE);
     }
-  }
 
-  if (this->selectedMaterial != -1 && this->materials[this->selectedMaterial].downgradeAmount > 0) {
-    this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_DOWNGRADE);
+    if (this->selectedMaterial == -1) {
+      this->messageIds.push_back(MSI_GRADE_ENCHANT_SOURCE_NOT_SELECT);
+    }
+
+    if (this->selectedMaterial != -1 &&
+        g_session.LookupClientItem(this->materials[this->selectedMaterial].itemId, 0).quantity <
+          this->materials[this->selectedMaterial].amount) {
+      this->messageIds.push_back(MSI_GRADE_ENCHANT_SOURCE_ENOUGH);
+    }
+
+    if (g_session.m_zeny < this->SelectedMaterialZeny()) {
+      this->messageIds.push_back(MSI_GRADE_ENCHANT_MONEY_ENOUGH);
+    }
+
+    if (static_cast<float>(g_session.m_weight) > static_cast<float>(g_session.m_maxWeight) * 0.7f ||
+        g_session.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() +
+            g_session.CountDistinctCostumeItems() >=
+          g_session.extraInventorySlots + 100) {
+      this->messageIds.push_back(MSI_GRADE_ENCHANT_INVENTORY_ENOUGH);
+    }
+
+    if (this->selectedMaterial != -1 && this->materials[this->selectedMaterial].breakOnFailure == 1) {
+      if (this->SuccessRate() < 100) {
+        this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_NOT_PROTECT);
+      } else {
+        this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_UNBREAKABLE);
+      }
+    }
+
+    if (this->selectedMaterial != -1 && this->materials[this->selectedMaterial].downgradeAmount > 0) {
+      this->messageIds.push_back(MSI_GRADE_ENCHANT_ITEM_DOWNGRADE);
+    }
   }
 }
