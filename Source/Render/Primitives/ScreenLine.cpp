@@ -265,8 +265,8 @@ void UIRoMapWnd::DrawArrow(
   const float cosine = ClientCos(angle);
   const float normal = 1.0f / SquareRoot(cosine * cosine + sine * sine);
   const float normalX = normal * cosine;
-  const float offsetX = static_cast<float>(bodyWidth) * normalX;
   const float normalY = normal * sine;
+  const float offsetX = static_cast<float>(bodyWidth) * normalX;
   const float offsetY = static_cast<float>(bodyWidth) * normalY;
   end = to;
   sideStart = {offsetX + from.x, offsetY + from.y};
@@ -297,8 +297,8 @@ void UIRoMapWnd::DrawArrow(
     corner.x = mid.x + offsetX;
     corner.y = mid.y + offsetY;
   } else {
-    corner.y = (sideEnd.y - sideStart.y) + sideStart.y;
     corner.x = (sideEnd.x - sideStart.x) + sideStart.x;
+    corner.y = (sideEnd.y - sideStart.y) + sideStart.y;
   }
   DrawScreenQuad(start, sideStart, mid, corner, body, color);
   ScreenPoint tip;
