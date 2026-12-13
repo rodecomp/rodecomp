@@ -658,7 +658,10 @@ void UINavigationV4Wnd::Paint() {
 
   if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_SHARE_MAP) {
     this->FillRegion(1, 44, 270, 270, 0xcccccc);
-    this->DrawMapTexture(3, 46, 266);
+    int mapX = 3;
+    int mapY = 46;
+    int mapSize = 266;
+    this->DrawMapTexture(mapX, mapY, mapSize);
     CNaviInfo* info = static_cast<CNaviInfo*>(g_navigationManager.GetCurrentTarget().object);
     if (info) {
       this->DrawOutlinedText(9, 50, info->GetTitle(), 0, 0xffffff, 0, 0, 11, 1, 0);
@@ -692,13 +695,13 @@ void UINavigationV4Wnd::Paint() {
     }
 
     const int x = g_mouse.x - this->geometry.x;
-    if (x > 3 && x < 269) {
-      this->FillRegion(x, 46, 2, 266, 0xffaa2200);
+    if (x > mapX && x < mapX + mapSize) {
+      this->FillRegion(x, mapY, 2, mapSize, 0xffaa2200);
     }
 
     const int y = g_mouse.y - this->geometry.y;
-    if (y > 46 && y < 312) {
-      this->FillRegion(3, y, 266, 2, 0xffaa2200);
+    if (y > mapY && y < mapY + mapSize) {
+      this->FillRegion(mapX, y, mapSize, 2, 0xffaa2200);
     }
   } else {
     this->FillRegion(138, 44, 1, 270, 0xcccccc);
