@@ -96,54 +96,6 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 
     return this->firstVisibleLine - previous;
   }
-  case UM_UPPUSH: {
-    this->caretAtLineEnd = 0;
-
-    const unsigned count = this->wrappedLines.size();
-    if (count > 1 || (count == 1 && this->lineBreaks[0])) {
-      g_serverLanguage->Selection(this->anchor, this->cursor);
-      if (this->verticalCursorStep > 0 && this->previousCursor == this->cursor && this->movingUp == 0) {
-        g_serverLanguage->RetreatCursor(this->verticalCursorStep);
-      } else {
-        const char* current = this->previousLineText;
-        this->movingDown = 0;
-        int width = 0;
-        const char* const end = current + std::strlen(current);
-        int bytes = 0;
-        if (this->previousLineLength != 0) {
-          while (current < end) {
-            const char* const start = current;
-            current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
-            const int length = static_cast<int>(current - start);
-            const int previousWidth = width;
-            width += this->TextWidth(start, length, 0, 12, 0, 0);
-            bytes += length;
-
-            if (length == 1 && *start == '\n') {
-              --bytes;
-              break;
-            }
-
-            if (width > this->caretPixelX) {
-              if (width - this->caretPixelX > this->caretPixelX - previousWidth) {
-                bytes -= length;
-              }
-              break;
-            }
-          }
-        }
-
-        this->verticalCursorStep = this->previousLineLength - bytes + static_cast<int>(std::strlen(this->previousLineText));
-        g_serverLanguage->RetreatCursor(this->verticalCursorStep);
-      }
-
-      this->movingUp = 1;
-      this->caretAtLineEnd = 1;
-      g_serverLanguage->Selection(this->anchor, this->cursor);
-      this->previousCursor = this->cursor;
-    }
-    break;
-  }
   case UM_DOWNPUSH: {
     this->caretAtLineEnd = 0;
 
@@ -187,6 +139,55 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
       }
 
       this->movingDown = 1;
+      g_serverLanguage->Selection(this->anchor, this->cursor);
+      this->previousCursor = this->cursor;
+    }
+    break;
+  }
+  case UM_UPPUSH: {
+    this->caretAtLineEnd = 0;
+
+    const unsigned count = this->wrappedLines.size();
+    if (count > 1 || (count == 1 && this->lineBreaks[0])) {
+      g_serverLanguage->Selection(this->anchor, this->cursor);
+      if (this->verticalCursorStep > 0 && this->previousCursor == this->cursor && this->movingUp == 0) {
+        g_serverLanguage->RetreatCursor(this->verticalCursorStep);
+      } else {
+        this->movingDown = 0;
+        int bytes;
+        int width;
+        bytes = width = 0;
+        const char* current = this->previousLineText;
+        const char* const end = current + std::strlen(current);
+        if (this->previousLineLength != 0) {
+          while (current < end) {
+            const char* const start = current;
+            current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
+            const int length = static_cast<int>(current - start);
+            const int previousWidth = width;
+            width += this->TextWidth(start, length, 0, 12, 0, 0);
+            bytes += length;
+
+            if (length == 1 && *start == '\n') {
+              --bytes;
+              break;
+            }
+
+            if (width > this->caretPixelX) {
+              if (width - this->caretPixelX > this->caretPixelX - previousWidth) {
+                bytes -= length;
+              }
+              break;
+            }
+          }
+        }
+
+        this->verticalCursorStep = this->previousLineLength - bytes + static_cast<int>(std::strlen(this->previousLineText));
+        g_serverLanguage->RetreatCursor(this->verticalCursorStep);
+      }
+
+      this->movingUp = 1;
+      this->caretAtLineEnd = 1;
       g_serverLanguage->Selection(this->anchor, this->cursor);
       this->previousCursor = this->cursor;
     }
