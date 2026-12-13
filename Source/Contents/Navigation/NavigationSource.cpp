@@ -303,8 +303,7 @@ void CNavigationManager::Reset(bool clearAll) {
   this->routeSide = NAVIGATION_ROUTE_SIDE_NONE;
   this->previewType = NAVIGATION_PREVIEW_NONE;
   this->previewTexture = nullptr;
-  this->previewX = -1;
-  this->previewY = -1;
+  this->previewCell = std::pair<int, int>(-1, -1);
   this->cells.clear();
   this->previewAction = nullptr;
   this->previewSprite = nullptr;

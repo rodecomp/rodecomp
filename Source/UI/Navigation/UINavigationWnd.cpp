@@ -615,8 +615,8 @@ void UINavigationWnd::Paint() {
     return;
   }
 
-  int mapCellX = g_navigationManager.previewX;
-  int mapCellY = g_navigationManager.previewY;
+  int mapCellX = g_navigationManager.previewCell.first;
+  int mapCellY = g_navigationManager.previewCell.second;
   const int targetType = g_navigationManager.GetCurrentTarget().type;
   int size = 128;
   this->FillRegion(6, 37, 130, 130, 0x646464);

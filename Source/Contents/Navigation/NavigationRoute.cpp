@@ -1362,8 +1362,7 @@ bool CNavigationManager::SetDestinationMap(std::string mapName, int x, int y) {
 // OFFSET: 0x00B9FBB0
 // FUNCTION: fn_19632
 bool CNavigationManager::LoadTargetPreview() {
-  this->previewX = -1;
-  this->previewY = -1;
+  this->previewCell = std::pair<int, int>(-1, -1);
   this->previewSprite = nullptr;
   this->previewAction = nullptr;
   this->previewTexture = nullptr;
@@ -1417,31 +1416,34 @@ bool CNavigationManager::LoadTargetPreview() {
       char actionName[128];
       std::memset(spriteName, 0, sizeof(spriteName));
       std::memset(actionName, 0, sizeof(actionName));
-      bool found = false;
       if (this->currentTarget.type == NAVIGATION_TARGET_NPC) {
         std::sprintf(spriteName, "npc\\%s.spr", g_session.GetJobName(target->GetIndex(), -1));
         std::sprintf(actionName, "npc\\%s.act", g_session.GetJobName(target->GetIndex(), -1));
         if (ResourceMgr::Instance().Exists(spriteName) && ResourceMgr::Instance().Exists(actionName)) {
-          found = true;
+          this->previewSprite = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load(spriteName));
+          this->previewAction = dynamic_cast<CActRes*>(ResourceMgr::Instance().Load(actionName));
         } else {
           std::sprintf(spriteName, "몬스터\\%s.spr", g_session.GetJobName(target->GetIndex(), -1));
           std::sprintf(actionName, "몬스터\\%s.act", g_session.GetJobName(target->GetIndex(), -1));
-          found = ResourceMgr::Instance().Exists(spriteName) && ResourceMgr::Instance().Exists(actionName);
+          if (ResourceMgr::Instance().Exists(spriteName) && ResourceMgr::Instance().Exists(actionName)) {
+            this->previewSprite = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load(spriteName));
+            this->previewAction = dynamic_cast<CActRes*>(ResourceMgr::Instance().Load(actionName));
+          }
         }
       } else if (this->currentTarget.type == NAVIGATION_TARGET_MOB) {
         std::sprintf(spriteName, "몬스터\\%s.spr", g_session.GetJobName(target->GetIndex(), -1));
         std::sprintf(actionName, "몬스터\\%s.act", g_session.GetJobName(target->GetIndex(), -1));
         if (ResourceMgr::Instance().Exists(spriteName) && ResourceMgr::Instance().Exists(actionName)) {
-          found = true;
+          this->previewSprite = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load(spriteName));
+          this->previewAction = dynamic_cast<CActRes*>(ResourceMgr::Instance().Load(actionName));
         } else {
           std::sprintf(spriteName, "npc\\%s.spr", g_session.GetJobName(target->GetIndex(), -1));
           std::sprintf(actionName, "npc\\%s.act", g_session.GetJobName(target->GetIndex(), -1));
-          found = ResourceMgr::Instance().Exists(spriteName) && ResourceMgr::Instance().Exists(actionName);
+          if (ResourceMgr::Instance().Exists(spriteName) && ResourceMgr::Instance().Exists(actionName)) {
+            this->previewSprite = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load(spriteName));
+            this->previewAction = dynamic_cast<CActRes*>(ResourceMgr::Instance().Load(actionName));
+          }
         }
-      }
-      if (found) {
-        this->previewSprite = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load(spriteName));
-        this->previewAction = dynamic_cast<CActRes*>(ResourceMgr::Instance().Load(actionName));
       }
     }
     this->previewType = NAVIGATION_PREVIEW_OBJECT;
@@ -1459,33 +1461,33 @@ bool CNavigationManager::LoadTargetPreview() {
     this->previewTexture = g_texMgr.Load(path, 0, false, true, false);
     if (this->previewTexture) {
       const int targetType = this->currentTarget.type;
-      if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE) {
-        CNavi_Object* target = static_cast<CNavi_Object*>(this->currentTarget.object);
-        NaviCell cellY;
-        NaviCell cellX;
-        const int cellRow = target->GetCell(&cellY)->y;
-        const int cellColumn = target->GetCell(&cellX)->x;
-        CNaviInfo* info = target->GetInfo();
-        int viewX = -1;
-        int viewY = -1;
-        if (info) {
-          int offsetX;
-          int offsetY;
-          const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), 126.0f);
-          viewX = static_cast<int>(cellColumn * scale + offsetX);
-          viewY = static_cast<int>(126.0f - (cellRow * scale + offsetY));
-        }
-        this->previewX = viewX;
-        this->previewY = viewY;
-      } else if (targetType == NAVIGATION_TARGET_CELL) {
-        if (this->currentTarget.cell.first < 0) {
+      if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE || targetType == NAVIGATION_TARGET_CELL) {
+        int viewX;
+        int viewY;
+        if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE) {
+          CNavi_Object* target = static_cast<CNavi_Object*>(this->currentTarget.object);
+          NaviCell cellY;
+          NaviCell cellX;
+          const int cellRow = target->GetCell(&cellY)->y;
+          const int cellColumn = target->GetCell(&cellX)->x;
+          CNaviInfo* info = target->GetInfo();
+          viewX = -1;
+          viewY = -1;
+          if (info) {
+            int offsetX;
+            int offsetY;
+            const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), 126.0f);
+            viewX = static_cast<int>(cellColumn * scale + offsetX);
+            viewY = static_cast<int>(126.0f - (cellRow * scale + offsetY));
+          }
+        } else if (this->currentTarget.cell.first < 0) {
           NaviCell cellY;
           NaviCell cellX;
           const int cellRow = this->data.GetCell(&cellY)->y;
           const int cellColumn = this->data.GetCell(&cellX)->x;
           CNaviInfo* info = this->data.GetInfo();
-          int viewX = -1;
-          int viewY = -1;
+          viewX = -1;
+          viewY = -1;
           if (info) {
             int offsetX;
             int offsetY;
@@ -1493,14 +1495,12 @@ bool CNavigationManager::LoadTargetPreview() {
             viewX = static_cast<int>(cellColumn * scale + offsetX);
             viewY = static_cast<int>(126.0f - (cellRow * scale + offsetY));
           }
-          this->previewY = viewY;
-          this->previewX = viewX;
         } else {
           const int cellColumn = this->currentTarget.cell.first;
           const int cellRow = this->currentTarget.cell.second;
           CNaviInfo* info = static_cast<CNaviInfo*>(this->currentTarget.object);
-          int viewY = -1;
-          int viewX = -1;
+          viewX = -1;
+          viewY = -1;
           if (info) {
             int offsetX;
             int offsetY;
@@ -1508,9 +1508,9 @@ bool CNavigationManager::LoadTargetPreview() {
             viewX = static_cast<int>(cellColumn * scale + offsetX);
             viewY = static_cast<int>(126.0f - (cellRow * scale + offsetY));
           }
-          this->previewY = viewY;
-          this->previewX = viewX;
         }
+        this->previewCell.second = viewY;
+        this->previewCell.first = viewX;
       }
     }
   }
