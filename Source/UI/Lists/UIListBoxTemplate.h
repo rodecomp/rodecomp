@@ -360,11 +360,10 @@ public:
   // INLINED
   bool SelectIndex(int index) {
     this->scrollBar->SetPosition(this->rowHeight * index);
-    for (T* item : this->items) {
-      if (item->index == index) {
-        this->SelectItem(item);
-        return true;
-      }
+    auto it = std::find_if(this->items.begin(), this->items.end(), [index](T* item) { return index == item->index; });
+    if (it != this->items.end()) {
+      this->SelectItem(*it);
+      return true;
     }
     return false;
   }
