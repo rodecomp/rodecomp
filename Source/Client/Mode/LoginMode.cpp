@@ -3411,8 +3411,8 @@ void CLoginMode::OnChangeState(int value) {
 
   switch (value) {
   case LOGIN_STATE_WARNING: {
-    constexpr std::array<char, 44> koreanSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0xF3CB6F7711A71B6DULL);
-    constexpr std::array<char, 43> defaultSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL);
+    alignas(16) constexpr std::array<char, 44> koreanSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0xF3CB6F7711A71B6DULL);
+    alignas(16) constexpr std::array<char, 43> defaultSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL);
     this->wallpaperName = g_serviceType == ServiceKorea ? std::string(OBFUSCATE_DECRYPT(0xF3CB6F7711A71B6DULL, koreanSource))
                                                         : std::string(OBFUSCATE_DECRYPT(0x839B27DF8F5967B3ULL, defaultSource));
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
@@ -3430,9 +3430,9 @@ void CLoginMode::OnChangeState(int value) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_SAYDIALOGWND);
     window->Resize(400, 300);
     window->Move((g_renderer->viewport.width - 640) / 2 + 120, (g_renderer->viewport.height - 480) / 2 + 90);
-    constexpr std::array<char, 13> disagreeSource = OBFUSCATE_SOURCE("btn_disagree", 0x9FED7DA189490D5DULL);
+    alignas(16) constexpr std::array<char, 13> disagreeSource = OBFUSCATE_SOURCE("btn_disagree", 0x9FED7DA189490D5DULL);
     window->SendMsg(nullptr, UM_ADD_BUTTON, ID_CLOSE, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x9FED7DA189490D5DULL, disagreeSource)), 0, 0);
-    constexpr std::array<char, 10> agreeSource = OBFUSCATE_SOURCE("btn_agree", 0x452FEF0D7FC95565ULL);
+    alignas(16) constexpr std::array<char, 10> agreeSource = OBFUSCATE_SOURCE("btn_agree", 0x452FEF0D7FC95565ULL);
     window->SendMsg(nullptr, UM_ADD_BUTTON, ID_NEXT, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x452FEF0D7FC95565ULL, agreeSource)), 0, 0);
     if (g_serviceType == ServiceIndonesia) {
       window->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(GetLicenceText()), 0, 53, 0);
@@ -3447,23 +3447,21 @@ void CLoginMode::OnChangeState(int value) {
     this->SendMsg(LMM_RESET_TO_LOGIN, 0, 0, 0, 0);
     break;
   case LOGIN_STATE_CONNECT_AGENCY: {
-    ConnectionEndpoint endpoint;
-    std::memset(&endpoint, 0, sizeof(endpoint));
+    ConnectionEndpoint endpoint{};
     if (!std::strstr(g_session.m_launchServerName, "Dev")) {
       const int port = rand() % 3 + 6951;
       alignas(8) constexpr std::array<char, 26> hostSource = OBFUSCATE_SOURCE("kro-agency.ragnarok.co.kr", 0x7941D76335CFA14FULL);
       const char* hostText = OBFUSCATE_DECRYPT(0x7941D76335CFA14FULL, hostSource);
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s:%d", 0x7321C3814F8799E1ULL), hostText, port);
     } else {
-      constexpr std::array<char, 34> hostSource = OBFUSCATE_SOURCE("kro-qm-agency.ragnarok.co.kr:6951", 0x7115D9F973F913C9ULL);
+      alignas(16) constexpr std::array<char, 34> hostSource = OBFUSCATE_SOURCE("kro-qm-agency.ragnarok.co.kr:6951", 0x7115D9F973F913C9ULL);
       const char* hostText = OBFUSCATE_DECRYPT(0x7115D9F973F913C9ULL, hostSource);
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0xCB1D253B7FE1F563ULL), hostText);
     }
 
     this->connectionReady = GetRagConnection().Connect(endpoint);
     if (this->connectionReady) {
-      ZoneLoginPacket packet;
-      std::memset(&packet, 0, sizeof(packet));
+      ZoneLoginPacket packet{};
       packet.id = ID_CT_AUTH;
       const std::array<std::uint8_t, 5> codeSource = OBFUSCATE_SOURCE_BYTES(5, "0011", 0x793F370985ED674FULL);
       thread_local EncryptedName<sizeof(codeSource), 0x793F370985ED674FULL> code(codeSource);
