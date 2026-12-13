@@ -10617,7 +10617,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->scroll = previous + this->minimumRows - 1;
     } else {
-      this->scroll = previous + static_cast<int>(a);
+      this->scroll += static_cast<int>(a);
     }
     if (previous != this->scroll) {
       this->UpdateScrollBar();

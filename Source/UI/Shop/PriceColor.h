@@ -7,6 +7,12 @@
 struct PriceColors {
   /* 0000 */ std::uint32_t primary;
   /* 0004 */ std::uint32_t secondary;
+
+  PriceColors& operator=(const PriceColors& other) {
+    this->primary = other.primary;
+    this->secondary = other.secondary;
+    return *this;
+  }
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

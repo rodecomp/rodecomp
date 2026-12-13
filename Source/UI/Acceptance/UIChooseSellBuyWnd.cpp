@@ -13021,8 +13021,8 @@ void UIExchangeWnd::Paint() {
   this->DrawRightAlignedText(220, 331, amount, length, 1, 16, textColor, 0);
   this->DrawRightAlignedText(220, 332, amount, length, 1, 16, 0x323232, 0);
   length = std::sprintf(amount, "%s", FormatGroupedInteger(g_session.otherExchangeMoney, grouped, sizeof(grouped)));
-  const PriceColors otherColors = PriceColor(g_session.otherExchangeMoney);
-  textColor = RGB(GetRValue(otherColors.primary), GetGValue(otherColors.primary), GetBValue(otherColors.primary));
+  colors = PriceColor(g_session.otherExchangeMoney);
+  textColor = RGB(GetRValue(colors.primary), GetGValue(colors.primary), GetBValue(colors.primary));
   this->DrawRightAlignedText(499, 331, amount, length, 1, 16, textColor, 0);
   this->DrawRightAlignedText(500, 331, amount, length, 1, 16, textColor, 0);
   this->DrawRightAlignedText(500, 332, amount, length, 1, 16, 0x323232, 0);
