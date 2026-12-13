@@ -329,13 +329,14 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
       continue;
     }
 
+    EZeffectTransform& transform = this->m_transforms[i];
     if ((clip->frameCount == 1 && key->frame == this->m_frame)
         || (clip->frameCount != 1
-            && (this->m_cursors[i] + 1 < clip->frameCount ? elapsed != 0 && key[1].frame == this->m_frame
+            && (this->m_cursors[i] + 1 < clip->frameCount ? key[1].frame == this->m_frame && elapsed != 0
                                                            : key->frame == this->m_frame))) {
       const int cursor = this->m_cursors[i] + 1;
       this->m_cursors[i] = cursor;
-      if (cursor < clip->frameCount - 1) {
+      if (clip->frameCount - 1 > cursor) {
         ++key;
       } else {
         this->m_cursors[i] = -1;
@@ -343,7 +344,6 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
       }
     }
 
-    EZeffectTransform& transform = this->m_transforms[i];
     if (key->type == 0) {
       transform = key->transform;
       if (this->m_cursors[i] != -1 && clip->frameCount > 1) {
@@ -391,7 +391,12 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
         int last = clip->textureCount - 1;
         int frame = static_cast<int>(static_cast<float>(elapsed) * key->transform.anidelta + transform.aniframe);
         int bounce = frame / last;
-        transform.aniframe = static_cast<float>((bounce & 1) ? (bounce + 1) * last - frame : frame - bounce * last);
+        if (bounce & 1) {
+          frame = (bounce + 1) * last - frame;
+        } else {
+          frame -= bounce * last;
+        }
+        transform.aniframe = static_cast<float>(frame);
         break;
       }
       case EZ_ANIMATION_FORWARD_LOOP: {
