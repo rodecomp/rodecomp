@@ -198,12 +198,12 @@ __declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* parti
   outer.y += particle->offsetY;
   outer.z += particle->offsetZ;
 
-  particle->vertices[3].y = inner.y;
   particle->vertices[3].x = inner.x;
-  particle->vertices[1].y = outer.y;
-  particle->vertices[1].z = outer.z;
+  particle->vertices[3].y = inner.y;
   particle->vertices[3].z = inner.z;
   particle->vertices[1].x = outer.x;
+  particle->vertices[1].y = outer.y;
+  particle->vertices[1].z = outer.z;
 
   if (segment != 0) {
     particle->vertices[0].x = this->previousPoints[1].x;
