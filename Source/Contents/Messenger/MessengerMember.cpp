@@ -403,87 +403,92 @@ void UIDragMiniPartyWnd::OnCreate(int, int) {
 void UIDragMiniPartyWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
   std::string prefix = "유저인터페이스\\renewalparty\\";
-  if (this->member.valid) {
-    const int job = this->member.job;
-    int yOffset = this->member.leader ? 0 : 2;
-    bool dead = false;
-    if (this->member.dead == 1) {
-      dead = true;
-    } else if (g_session.m_aid == this->member.accountId) {
-      if (g_modeMgr.GetGameMode()->isPlayerDead == 1) {
-        dead = true;
-      }
+  if (!this->member.valid) {
+    return;
+  }
+  const int job = this->member.job;
+  int yOffset = 0;
+  int dead = 0;
+  if (this->member.dead == 1) {
+    dead = 1;
+  } else if (g_session.m_aid == this->member.accountId) {
+    if (g_modeMgr.GetGameMode()->isPlayerDead == 1) {
+      dead = 1;
     }
-    const char* jobFmt = "%sicon_jobs_%d.bmp";
-    if (dead) {
-      jobFmt = "%sicon_jobs_%d_die.bmp";
-    }
-    char path[256];
-    sprintf(path, jobFmt, prefix.c_str(), job);
-    this->DrawBitmap(
-      this->iconPositions[this->iconIndex].x,
-      this->iconPositions[this->iconIndex].y + yOffset,
-      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
-      true
-    );
+  }
+  if (this->member.leader == 0) {
+    yOffset = 2;
+  }
+  char path[256];
+  if (!dead) {
+    sprintf(path, "%sicon_jobs_%d.bmp", prefix.c_str(), job);
+  } else {
+    sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), job);
+  }
+  this->DrawBitmap(
+    this->iconPositions[this->iconIndex].x,
+    this->iconPositions[this->iconIndex].y + yOffset,
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
+    true
+  );
 
-    if (this->member.leader == 0) {
-      sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
-      CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-      this->DrawBitmap(this->iconPositions[this->iconIndex].x + 2, 0, crownBmp, true);
-    }
+  if (this->member.leader == 0) {
+    sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
+    CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+    this->DrawBitmap(this->iconPositions[this->iconIndex].x + 2, 0, crownBmp, true);
+  }
 
-    const std::string mapName = g_session.GetMapDisplayName(this->member.map.c_str());
-    char text[256];
-    sprintf(text, "%d %s(%s)", this->member.level, this->member.name.c_str(), mapName.c_str());
-    std::string clipped = this->FitDisplayText(this->geometry.width - 67, text, 0, 12, 1);
+  const std::string mapName = g_session.GetMapDisplayName(this->member.map.c_str());
+  char text[256];
+  sprintf(text, "%d %s(%s)", this->member.level, this->member.name.c_str(), mapName.c_str());
+  std::string clipped = this->FitDisplayText(this->geometry.width - 67, text, 0, 12, 1);
+  this->DrawTextAt(
+    this->iconPositions[this->iconIndex].x + 28,
+    this->iconPositions[this->iconIndex].y + 3,
+    clipped.c_str(),
+    0,
+    0,
+    12,
+    0x00B07F72,
+    1,
+    0
+  );
+
+  if (this->gauge) {
+    char hpText[128];
+    sprintf(hpText, "%d/%d", this->gauge->current, this->gauge->maximum);
+    const int len = static_cast<int>(strlen(hpText));
+    const int hpY = this->gauge->geometry.y - 4;
+    const int hpX = this->gauge->geometry.x + 66;
     this->DrawTextAt(
-      this->iconPositions[this->iconIndex].x + 28,
-      this->iconPositions[this->iconIndex].y + 3,
-      clipped.c_str(),
+      hpX,
+      hpY,
+      hpText,
+      len,
+      0,
+      10,
       0,
       0,
-      12,
-      0x00B07F72,
-      1,
       0
     );
+  }
 
-    if (this->gauge) {
-      char hpText[128];
-      sprintf(hpText, "%d/%d", this->gauge->current, this->gauge->maximum);
-      const int len = static_cast<int>(strlen(hpText));
-      const int hpY = this->gauge->geometry.y - 4;
-      const int hpX = this->gauge->geometry.x + 66;
-      this->DrawTextAt(
-        hpX,
-        hpY,
-        hpText,
-        len,
-        0,
-        10,
-        0,
-        0,
-        0
-      );
-    }
-
-    memset(text, 0, 0x100);
-    if (this->member.offline == 0) {
-      if (this->member.accountId == g_session.m_aid) {
-        sprintf(text, "%sicon_party_me.bmp", prefix.c_str());
-      } else {
-        sprintf(text, "%sicon_party_on.bmp", prefix.c_str());
-      }
+  memset(text, 0, 0x100);
+  if (this->member.offline == 0) {
+    if (this->member.accountId == g_session.m_aid) {
+      sprintf(text, "%sicon_party_me.bmp", prefix.c_str());
     } else {
-      sprintf(text, "%sicon_party_off.bmp", prefix.c_str());
+      sprintf(text, "%sicon_party_on.bmp", prefix.c_str());
     }
+  } else {
+    sprintf(text, "%sicon_party_off.bmp", prefix.c_str());
+  }
 
-    CBitmapRes* statusBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
-    if (this->gauge) {
-      const int statusY = this->gauge->geometry.y - 5;
-      this->DrawBitmap(static_cast<int>(this->geometry.width * 0.8f), statusY, statusBmp, true);
-    }
+  CBitmapRes* statusBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
+  if (this->gauge) {
+    const int statusY = this->gauge->geometry.y - 5;
+    const int statusX = static_cast<int>(this->geometry.width * 0.8f);
+    this->DrawBitmap(statusX, statusY, statusBmp, true);
   }
 }
 
