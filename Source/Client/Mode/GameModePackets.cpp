@@ -183,7 +183,9 @@
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Utility/Math/ClientAngles.h"
+#include "Security/ReassemblyPacketMgr.h"
 #include <new>
+#include <winsock2.h>
 
 constexpr int kMsPerMinute = 60000;
 constexpr int kMsPerHour = 60 * kMsPerMinute;
@@ -2097,6 +2099,88 @@ void CGameMode::IgnorePacket478(const unsigned char*) {
 // FUNCTION: fn_21775
 void CGameMode::ClearMovementRestriction(const unsigned char*) {
   this->noMove = 0;
+}
+
+#pragma pack(push, 1)
+struct ZoneEnterPacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t aid;
+  /* 0006 */ std::uint32_t gid;
+  /* 000A */ int authCode;
+  /* 000E */ unsigned char padding_000E[4];
+  /* 0012 */ std::uint32_t clientTime;
+  /* 0016 */ unsigned char sex;
+};
+#pragma pack(pop)
+
+static_assert(sizeof(ZoneEnterPacket) == 0x17);
+static_assert(offsetof(ZoneEnterPacket, clientTime) == 0x12);
+static_assert(offsetof(ZoneEnterPacket, sex) == 0x16);
+
+// OFFSET: 0x00D06CB0
+// FUNCTION: fn_21579
+void CGameMode::ChangeZoneServer(std::string mapName, int x, int y, int ip, int port, std::string host) {
+  g_session.m_startTimeTicks = std::chrono::system_clock::now().time_since_epoch().count();
+  g_session.m_loginTimeTicks = std::chrono::system_clock::now().time_since_epoch().count();
+  g_session.SetOption(20, 1);
+  this->nameCard.Clear();
+  g_session.ClearStoreSearchResults();
+  g_session.ClearShortcutSlots();
+  g_session.ClearSecondaryShortcutSlots();
+  g_session.playerAppearanceState = 0;
+  g_session.ResetInventoryItems();
+  g_session.ClearPartyMembers();
+  std::string name = mapName;
+  name.resize(name.size() - 4);
+  g_session.SetNavigationPlayerMap(name.c_str());
+  g_session.m_playerX = x;
+  g_session.m_playerY = y;
+
+  in_addr address;
+  address.s_addr = static_cast<ULONG>(ip);
+  StringFormat(g_zoneServerEndpoint.address, sizeof(g_zoneServerEndpoint.address), static_cast<std::size_t>(-1), inet_ntoa(address));
+  g_zoneServerEndpoint.port = port;
+  StringFormat(g_zoneServerEndpoint.overrideAddress, sizeof(g_zoneServerEndpoint.overrideAddress), static_cast<std::size_t>(-1), "%s", host.c_str());
+  GetRagConnection().Close();
+  g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
+  this->noMove = 1;
+  this->noMoveStartTick = timeGetTime();
+  this->scene->player->SendMsg(nullptr, AM_FREEZE, 0, 0, 0, 0, 0, 0);
+  if (g_screenShakeDuration > 0) {
+    g_screenShakeDuration = g_screenShakeMode == SCREEN_SHAKE_ILLUSION ? 10001 : g_screenShakeDuration;
+  }
+
+  if (g_replayAnimationScaling != 0) {
+    UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+    waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+    g_windowMgr.modalResponse = ID_CANCEL;
+  } else {
+    this->connectionReady = GetRagConnection().Connect(g_zoneServerEndpoint);
+    if (this->connectionReady) {
+      g_nProtectGameGuardMgr->IncrementCounter();
+      g_packetReassembler->Notify(1);
+      CRagConnection& connection = GetRagConnection();
+      connection.SendDeadline() = timeGetTime() + 1000;
+      ZoneEnterPacket packet;
+      packet.packetType = ID_CZ_ENTER2;
+      packet.clientTime = timeGetTime();
+      packet.aid = g_session.m_aid;
+      packet.gid = g_session.m_gid;
+      packet.authCode = g_session.m_authCode;
+      packet.sex = static_cast<unsigned char>(g_session.GetCurrentSex());
+      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+      g_session.SetOption(17, 1);
+      GetRagConnection().SetBlock(1);
+      UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+      waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+      g_windowMgr.modalResponse = ID_CANCEL;
+    } else {
+      GetRagConnection().Close();
+      if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+        this->SendMsg(MM_QUIT_TO_IDENTRY, 0, 0, 0, 0);
+      }
+    }
+  }
 }
 
 #pragma pack(push, 1)
