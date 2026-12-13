@@ -311,10 +311,7 @@ bool EffectLists::Init() {
 CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
   CEffect* effect = nullptr;
 
-  bool special = id < 0;
-  if (!special) {
-    special = id > kEffectIdLimit;
-  }
+  bool special = id < 0 || id > kEffectIdLimit;
   if (special) {
     switch (id) {
     case EF_READYPORTAL:
@@ -362,7 +359,7 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
     case EF_EARTHSHAKER_BODY:
       break;
     default:
-      return effect;
+      return nullptr;
     }
   } else if (id == EF_LEVEL150 || id == EF_LEVEL150_SUB) {
     if (this->Find(actor, EF_LEVEL99)) {
