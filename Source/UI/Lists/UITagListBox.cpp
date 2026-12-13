@@ -441,7 +441,6 @@ std::vector<STagString> ExtractTextTags(std::string text) {
       }
 
       std::size_t end = remaining.find(prototype->closing);
-      std::size_t advance;
 
       if (end != std::string::npos) {
         end += prototype->closing.size();
@@ -451,13 +450,11 @@ std::vector<STagString> ExtractTextTags(std::string text) {
         tag.text = remaining.substr(begin, end - begin);
         tags.push_back(tag);
         remaining.erase(0, end);
-        advance = end;
+        offset += end;
       } else {
-        advance = prototype->opening.size();
-        remaining.erase(0, advance);
+        offset += prototype->opening.size();
+        remaining.erase(0, prototype->opening.size());
       }
-
-      offset += advance;
     }
   }
 
