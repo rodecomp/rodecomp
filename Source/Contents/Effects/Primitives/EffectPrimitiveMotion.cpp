@@ -3052,53 +3052,53 @@ bool CEffectPrim::PrimAcidDemon() {
   const int m2 = 90 / middle;
 
   for (int ec = 0; ec < 4; ++ec) {
-    auto& slotsRef = this->state.slots;
-    if (slotsRef[ec].life == 1) {
-      slotsRef[ec].process += 1;
+  auto& slots = this->state.slots;
+    if (slots[ec].life == 1) {
+      slots[ec].process += 1;
 
       if (ec == 3) {
-        slotsRef[ec].rotStart = static_cast<std::int16_t>(slotsRef[3].rotStart + (2 + ClampedRandom(2)));
+        slots[ec].rotStart = static_cast<std::int16_t>(slots[3].rotStart + (2 + ClampedRandom(2)));
       } else {
-        slotsRef[ec].rotStart = static_cast<std::int16_t>(slotsRef[ec].rotStart + (4 + ClampedRandom(3)));
+        slots[ec].rotStart = static_cast<std::int16_t>(slots[ec].rotStart + (4 + ClampedRandom(3)));
       }
 
-      if (slotsRef[ec].rotStart >= 360) {
-        slotsRef[ec].rotStart -= 360;
+      if (slots[ec].rotStart >= 360) {
+        slots[ec].rotStart -= 360;
       }
 
-      if (slotsRef[ec].process >= 40) {
-        slotsRef[ec].alphaB -= 15;
-        if (slotsRef[ec].alphaB < 0) {
-          slotsRef[ec].alphaB = 0;
+      if (slots[ec].process >= 40) {
+        slots[ec].alphaB -= 15;
+        if (slots[ec].alphaB < 0) {
+          slots[ec].alphaB = 0;
         }
-      } else if (slotsRef[ec].process < 20) {
-        slotsRef[ec].alphaB += 5;
-        if (slotsRef[ec].alphaB > 80) {
-          slotsRef[ec].alphaB = 80;
+      } else if (slots[ec].process < 20) {
+        slots[ec].alphaB += 5;
+        if (slots[ec].alphaB > 80) {
+          slots[ec].alphaB = 80;
         }
       }
 
       if (ec == 3) {
-        slotsRef[ec].maxHeight *= 1.025f;
+        slots[ec].maxHeight *= 1.025f;
       } else {
-        slotsRef[ec].maxHeight *= 1.005f;
+        slots[ec].maxHeight *= 1.005f;
       }
 
       for (int i = 0; i < 21; ++i) {
         const int sinLimit = 90 + (i - middle) * m2;
 
-        if (slotsRef[ec].process <= 90) {
-          slotsRef[ec].height[i] = g_sinTable[sinLimit] * slotsRef[ec].maxHeight * g_sinTable[slotsRef[ec].process];
+        if (slots[ec].process <= 90) {
+          slots[ec].height[i] = g_sinTable[sinLimit] * slots[ec].maxHeight * g_sinTable[slots[ec].process];
         } else {
-          slotsRef[ec].flag1[i] = 1;
+          slots[ec].flag1[i] = 1;
         }
 
-        if (slotsRef[ec].height[i] > g_sinTable[sinLimit] * slotsRef[ec].maxHeight) {
-          slotsRef[ec].flag1[i] = 1;
+        if (slots[ec].height[i] > g_sinTable[sinLimit] * slots[ec].maxHeight) {
+          slots[ec].flag1[i] = 1;
         }
 
-        if (slotsRef[ec].height[i] < 0.0f) {
-          slotsRef[ec].height[i] = 0.0f;
+        if (slots[ec].height[i] < 0.0f) {
+          slots[ec].height[i] = 0.0f;
         }
       }
     }
@@ -6123,31 +6123,32 @@ namespace {
 // OFFSET: 0x00BB4F00
 // FUNCTION: fn_19771
 bool CEffectPrim::PrimFloatingMotes() {
-  FaceCamera(this->state.slots);
+  auto& slots = this->state.slots;
+  FaceCamera(slots);
 
   const CRagEffect* master = this->state.master;
   this->placement.position = master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
-    if (this->state.slots[index].life != 1) {
+    if (slots[index].life != 1) {
       continue;
     }
 
-    DriftSlotAngles(this->state.slots[index], 8, 3.0f, 2.0f);
+    DriftSlotAngles(slots[index], 8, 3.0f, 2.0f);
     MoveFloatingMote(
-      this->state.slots[index], this->state.slots[index].vecBPre, 0, 2, this->state.slots[index].flag1[1], false, true, false, false,
+      slots[index], slots[index].vecBPre, 0, 2, slots[index].flag1[1], false, true, false, false,
       true
     );
     MoveFloatingMote(
-      this->state.slots[index], this->state.slots[index].vecBNow, 4, 6, this->state.slots[index].flag1[2], false, true, true, true,
+      slots[index], slots[index].vecBNow, 4, 6, slots[index].flag1[2], false, true, true, true,
       false
     );
     MoveFloatingMote(
-      this->state.slots[index], this->state.slots[index].vecTPre, 8, 10, this->state.slots[index].flag1[3], false, true, false,
+      slots[index], slots[index].vecTPre, 8, 10, slots[index].flag1[3], false, true, false,
       true, false
     );
     MoveFloatingMote(
-      this->state.slots[index], this->state.slots[index].vecTNow, 12, 14, this->state.slots[index].flag1[4], true, false, true,
+      slots[index], slots[index].vecTNow, 12, 14, slots[index].flag1[4], true, false, true,
       false, false
     );
   }
