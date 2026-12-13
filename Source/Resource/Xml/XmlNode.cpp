@@ -94,13 +94,13 @@ XmlNode* XmlNode::FindSibling(const char* name) {
 // FUNCTION: fn_18298
 const std::string& XmlNode::Text() {
   if (this->text.size() == 0) {
-    char* cursor = this->sourceBegin;
-    while (*cursor != '>' && *cursor != '\0') {
-      ++cursor;
+    char* start = this->sourceBegin;
+    while (*start != '>' && *start != '\0') {
+      ++start;
     }
 
+    char* cursor = start + 1;
     char* end = this->sourceEnd;
-    ++cursor;
     while (cursor != end) {
       for (XmlNode* node = this->child; node != nullptr; node = node->child) {
         if (cursor == node->sourceBegin) {
@@ -114,30 +114,28 @@ const std::string& XmlNode::Text() {
         }
       }
 
-      const char value = *cursor;
-      if (value == '<') {
+      if (*cursor == '<') {
         break;
       }
 
-      if (value == '\r' || value == '\n') {
+      if (*cursor == '\r' || *cursor == '\n') {
         ++cursor;
       } else {
         std::string& text = this->text;
-        char* next = cursor + 1;
-        if (value == '&') {
+        if (*cursor == '&') {
           if (std::strcmp(this->name, "registrationweb") != 0) {
-            text += this->DecodeEntity(next, end);
+            this->text += this->DecodeEntity(cursor + 1, end);
             while (cursor != end && *cursor != ';') {
               ++cursor;
             }
             ++cursor;
           } else {
             text.append(1, '&');
-            cursor = next;
+            ++cursor;
           }
         } else {
-          text.append(1, value);
-          cursor = next;
+          text.append(1, *cursor);
+          ++cursor;
         }
       }
     }
