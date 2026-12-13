@@ -37,9 +37,7 @@ namespace {
 
   // INLINED
   __forceinline void SetAxis(vector3d& direction, const float* row) {
-    direction.x = row[0];
-    direction.y = row[1];
-    direction.z = row[2];
+    std::memcpy(&direction, row, sizeof(direction));
     const float inverse = InverseLength((direction.x * direction.x + direction.y * direction.y) + direction.z * direction.z);
     direction.x = inverse * direction.x;
     direction.y = inverse * direction.y;
@@ -54,13 +52,12 @@ namespace {
 
 // INLINED
 __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
-  for (unsigned axis = 0; axis < 3; ++axis) {
-    this->minimum[axis] = 100000;
-  }
-
-  for (unsigned axis = 0; axis < 3; ++axis) {
-    this->maximum[axis] = -100000;
-  }
+  this->minimum[0] = 100000;
+  this->minimum[1] = 100000;
+  this->minimum[2] = 100000;
+  this->maximum[0] = -100000;
+  this->maximum[1] = -100000;
+  this->maximum[2] = -100000;
 
   BoundsCorner points[8];
   points[0].Set(bounds[0], bounds[1], bounds[2]);
@@ -119,7 +116,7 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
   SetAxis(this->oriented.v, axes.values + 3);
   SetAxis(this->oriented.w, axes.values + 6);
 
-  for (std::list<ModelVolume*>::iterator it = this->volumes.begin(); it != this->volumes.end(); ++it) {
+  for (std::list<ModelVolume*>::iterator it = this->volumes.begin(); it != this->volumes.end(); it++) {
     ModelVolume* volume = *it;
     volume->transform.MakeXRotation(Radians(volume->rotation.values[0]));
     volume->transform.AppendYRotation(Radians(volume->rotation.values[1]));
