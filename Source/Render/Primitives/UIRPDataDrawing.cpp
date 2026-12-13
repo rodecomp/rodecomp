@@ -218,14 +218,8 @@ void UIRPData::DrawNamedScaledRegion(float x, float y, std::string name, std::ui
     : static_cast<float>(sourceY + height) / static_cast<float>(textureHeight);
   for (int i = 0; i < 4; ++i) {
     primitive->quad[i].diffuse = color;
-  }
-
-  for (int i = 0; i < 4; ++i) {
     primitive->quad[i].z = 0.000001f;
     primitive->quad[i].rhw = 0.999999f;
-  }
-
-  for (int i = 0; i < 4; ++i) {
     primitive->quad[i].u *= scale;
     primitive->quad[i].v *= scale;
   }
