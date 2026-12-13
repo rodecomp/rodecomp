@@ -27,7 +27,7 @@ namespace {
   // INLINED
   __forceinline void RemoveFirst(std::list<ShortcutCooldownRecord>& cooldowns, int slot) {
     for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
-      for (std::list<CooldownState>::iterator state = record->main.begin(); state != record->main.end(); ++state) {
+      for (std::list<CooldownState>::iterator state = record->main.begin(), stop = record->main.end(); state != stop; ++state) {
         if (state->slot == slot) {
           record->main.erase(state);
           return;
