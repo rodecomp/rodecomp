@@ -228,8 +228,10 @@ void UIBattleMsgOptionWnd::Paint() {
 
   int row = 1;
   int y = 22;
-  for (; it != this->messages.end(); ++it, ++index) {
+  for (; it != this->messages.end();) {
     if (std::strcmp(LookupMessage(MSI_VIEW_SEEK_PARTY), *it) == 0 || index < this->scrollPosition) {
+      ++it;
+      ++index;
       continue;
     }
 
@@ -252,6 +254,8 @@ void UIBattleMsgOptionWnd::Paint() {
     }
     y += 20;
     ++row;
+    ++it;
+    ++index;
   }
 }
 
