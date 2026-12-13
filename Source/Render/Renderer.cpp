@@ -191,15 +191,20 @@ void CRenderer::DrawOverlays() {
     s_screenShakeStep = 2;
   }
 
-  const int lastRow = this->viewport.height - 1;
-  for (int y = lastRow; y >= 0; --y) {
-    char* row = static_cast<char*>(this->backBuffer.pixels) + this->backBuffer.pitch * y;
-    const unsigned char period = s_screenShakeStep > 10 ? 20 - s_screenShakeStep : s_screenShakeStep;
-    if (lastRow == y) {
+  for (int y = this->viewport.height - 1; y >= 0; --y) {
+    char* row = static_cast<char*>(this->backBuffer.pixels) + y * this->backBuffer.pitch;
+    unsigned char period;
+    if (s_screenShakeStep <= 10) {
+      period = static_cast<unsigned char>(s_screenShakeStep);
+    } else {
+      period = static_cast<unsigned char>(20 - s_screenShakeStep);
+    }
+
+    if (y == this->viewport.height - 1) {
       std::memcpy(line, row, this->backBuffer.pitch);
     }
 
-    if (static_cast<unsigned>(y) % period == 0) {
+    if (y % period == 0) {
       std::memcpy(line, row, this->backBuffer.pitch);
     } else {
       const int offset = std::rand() % 8 * 16;
@@ -214,11 +219,13 @@ void CRenderer::DrawOverlays() {
   s_screenShakeStep += 2;
   if (s_screenShakeStep < 2) {
     s_screenShakeStep = 2;
-  } else if (s_screenShakeStep > 16) {
-    if (--g_screenShakeDuration < 0) {
+  }
+  if (s_screenShakeStep > 16) {
+    s_screenShakeStep = 2;
+    --g_screenShakeDuration;
+    if (g_screenShakeDuration < 0) {
       g_screenShakeDuration = 0;
     }
-    s_screenShakeStep = 2;
   }
 
   std::free(line);
