@@ -761,7 +761,8 @@ void UINewSkillListWnd::InitTabs() {
   }
 
   if (initialTabCount == 0) {
-    tabs->AddTab(LookupMessage(MSI_ETC), "");
+    const char* etcName = LookupMessage(MSI_ETC);
+    tabs->AddTab(etcName, "");
   }
   this->m_tabs->activeTabIndex = this->m_tab;
 }
