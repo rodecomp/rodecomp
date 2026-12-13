@@ -108,7 +108,7 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         int y = top + k / 4;
         DWORD pixel;
         if (pixelBytes == 2) {
-          pixel = *reinterpret_cast<WORD*>(static_cast<BYTE*>(locked.lpSurface) + y * locked.lPitch + x * 2);
+          pixel = *reinterpret_cast<WORD*>(static_cast<BYTE*>(locked.lpSurface) + y * locked.lPitch + x * pixelBytes);
         } else {
           pixel = *reinterpret_cast<DWORD*>(static_cast<BYTE*>(locked.lpSurface) + y * locked.lPitch + x * pixelBytes);
         }
