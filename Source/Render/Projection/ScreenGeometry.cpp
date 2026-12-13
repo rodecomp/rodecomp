@@ -73,17 +73,20 @@ void DrawDashedScreenLine(
     return;
   }
 
-  ScreenPoint direction = {end.x - start.x, end.y - start.y};
-  NormalizePoint(direction);
-  const float angle = PerpendicularAngle(direction);
+  float dy = end.y - start.y;
+  float dx = end.x - start.x;
+  const float inverse = 1.0f / SquareRoot(dx * dx + dy * dy);
+  dy = inverse * dy;
+  dx = inverse * dx;
+  const float angle = PerpendicularAngle(ScreenPoint(dx, dy));
   const float width = static_cast<float>(thickness);
   const float sideY = ClientSin(angle) * width;
   const float sideX = ClientCos(angle) * width;
   const float dash = static_cast<float>(dashLength);
   float currentX = start.x;
   float currentY = start.y;
-  const float dashX = dash * direction.x;
-  const float dashY = dash * direction.y;
+  const float dashX = dash * dx;
+  const float dashY = dash * dy;
   float nextY = dashY + currentY;
   float nextX = dashX + currentX;
   float distance = PointDistance(start, ScreenPoint(nextX, nextY));
