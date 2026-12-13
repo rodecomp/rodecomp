@@ -2307,14 +2307,17 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
     return false;
   }
 
-  int left = static_cast<int>(static_cast<float>(first->x) * first->scaleX);
-  int top = static_cast<int>(static_cast<float>(first->y) * first->scaleY);
-  int right = static_cast<int>(static_cast<float>(image->width) * first->scaleX) + left;
-  int bottom = static_cast<int>(static_cast<float>(image->height) * first->scaleY) + top;
+  const float firstScaleX = first->scaleX;
+  const float firstScaleY = first->scaleY;
+  int left = static_cast<int>(static_cast<float>(first->x) * firstScaleX);
+  int top = static_cast<int>(static_cast<float>(first->y) * firstScaleY);
+  int right = static_cast<int>(static_cast<float>(image->width) * firstScaleX) + left;
+  int bottom = static_cast<int>(static_cast<float>(image->height) * firstScaleY) + top;
   int originX = -left;
   int originY = -top;
 
-  for (int index = 1; index < frame->cellCount; ++index) {
+  const int cellCount = frame->cellCount;
+  for (int index = 1; index < cellCount; ++index) {
     const SpriteFrameCell* cell = &frame->Cell(index);
     if (!cell || cell->image == -1) {
       continue;
