@@ -1005,8 +1005,8 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         for (int i = 0; i < 6; ++i) {
           UICheckBox* check = this->checks[i];
           if (check->geometry.visible == 1 && check->geometry.state != CHECKBOX_UNCHECKED && check->m_message != -1) {
-            const RodexMailEntry& result = this->searchResults[firstRow + i];
-            selected.push_back(RodexMailEntry(result.first, result.second));
+            const int index = firstRow + i;
+            selected.push_back(RodexMailEntry(this->searchResults[index].first, this->searchResults[index].second));
           }
         }
 
@@ -1137,8 +1137,8 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         for (int i = 0; i < 6; ++i) {
           UICheckBox* check = this->checks[i];
           if (check->geometry.visible == 1 && check->geometry.state != CHECKBOX_UNCHECKED && check->m_message != -1) {
-            const RodexMailEntry& result = this->searchResults[firstRow + i];
-            selected.push_back(RodexMailEntry(result.first, result.second));
+            const int index = firstRow + i;
+            selected.push_back(RodexMailEntry(this->searchResults[index].first, this->searchResults[index].second));
           }
         }
 
