@@ -195,12 +195,13 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
 
 // INLINED
 static void SetMotion(CSpriteParticle* sprite, float radius, float angle, float lift, float acceleration, float delay, float fade) {
-  sprite->animationParameter = radius;
-  sprite->animationParameters[0] = angle;
-  sprite->animationParameters[1] = lift;
-  sprite->animationParameters[2] = acceleration;
-  sprite->animationParameters[3] = delay;
-  sprite->animationParameters[4] = fade;
+  auto& particle = sprite;
+  particle->animationParameter = radius;
+  particle->animationParameters[0] = angle;
+  particle->animationParameters[1] = lift;
+  particle->animationParameters[2] = acceleration;
+  particle->animationParameters[3] = delay;
+  particle->animationParameters[4] = fade;
 }
 
 // OFFSET: 0x00B458E0
