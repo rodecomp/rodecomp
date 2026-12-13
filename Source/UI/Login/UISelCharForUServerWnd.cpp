@@ -121,7 +121,8 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
           g_session.GetBodyPalName(info->job, g_session.GetCurrentSex(), bodyPalette, info->bodyCostume, 0, 0));
       }
 
-      this->m_slots[slotIndex].headPalette = info->headPalette;
+      CharSlotInfo* const slots = this->m_slots;
+      slots[slotIndex].headPalette = info->headPalette;
       if (this->m_slots[slotIndex].headPalette != 0) {
         this->m_slots[slotIndex].headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(head, info->job, g_session.GetCurrentSex(), this->m_slots[slotIndex].headPalette));
       }
