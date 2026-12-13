@@ -1328,6 +1328,23 @@ CMsgEffect* CGameMode::SpawnDamageMsgEffect(const vector3d* position, std::uint3
   return effect;
 }
 
+// OFFSET: 0x00CD3580
+// FUNCTION: fn_21267
+const char* CSession::GetDamageSkinAuxiliaryName() const {
+  return this->damageSkinAuxiliaryName.c_str();
+}
+
+// OFFSET: 0x00CD35A0
+// FUNCTION: fn_21268
+const char* CSession::GetDamageSpriteName() const {
+  return this->damageSpriteName.c_str();
+}
+
+// INLINED
+static int GetDamageSkinIndex(const CSession& session) {
+  return session.m_damageSkinIndex;
+}
+
 // OFFSET: 0x00CDA580
 // FUNCTION: fn_21309
 CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, std::uint32_t accountId, bool visible) {
@@ -1514,7 +1531,8 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
     type = MET_SILENCE_EFFECT;
     break;
   case MAKETYPE_ANGELUS_EFFECT: {
-    names.sprite = static_cast<const std::string&>(FormatOwnedString("%s.spr", g_session.GetDamageSpriteName())), names.action = static_cast<const std::string&>(FormatOwnedString("%s.act", g_session.GetDamageSpriteName()));
+    names.sprite = static_cast<const std::string&>(FormatOwnedString("%s.spr", g_session.GetDamageSpriteName()));
+    names.action = static_cast<const std::string&>(FormatOwnedString("%s.act", g_session.GetDamageSpriteName()));
     animation = 1;
     type = MET_ANGELUS_EFFECT;
     break;
@@ -1535,7 +1553,7 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
   }
   case MAKETYPE_BLUE_EFFECT: {
     names.sprite = static_cast<const std::string&>(FormatOwnedString("%s.spr", g_session.GetDamageSkinAuxiliaryName()));
-    if (g_session.m_damageSkinIndex == 0) {
+    if (GetDamageSkinIndex(g_session) == 0) {
       names.action = "이팩트\\msg.act";
     } else {
       names.action = static_cast<const std::string&>(FormatOwnedString("%s.act", g_session.GetDamageSkinAuxiliaryName()));
@@ -1574,22 +1592,22 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
     names.action = "이팩트\\emotion.act";
     if (effectId == MAKETYPE_QUEST_MARKER_0) {
       animation = 80;
-      type = effectId - (static_cast<int>(MAKETYPE_QUEST_MARKER_0) - MET_UNKNOWN_28);
+      type = MET_UNKNOWN_28;
     } else if (effectId == MAKETYPE_QUEST_MARKER_1) {
       animation = 81;
-      type = effectId - (static_cast<int>(MAKETYPE_QUEST_MARKER_1) - MET_UNKNOWN_28);
+      type = MET_UNKNOWN_28;
     } else if (effectId == MAKETYPE_QUEST_MARKER_2) {
       animation = 82;
-      type = effectId - (static_cast<int>(MAKETYPE_QUEST_MARKER_2) - MET_UNKNOWN_29);
+      type = MET_UNKNOWN_29;
     } else if (effectId == MAKETYPE_QUEST_MARKER_3) {
       animation = 83;
-      type = effectId - (static_cast<int>(MAKETYPE_QUEST_MARKER_3) - MET_UNKNOWN_29);
+      type = MET_UNKNOWN_29;
     } else if (effectId == MAKETYPE_QUEST_MARKER_4) {
       animation = 84;
-      type = effectId - (static_cast<int>(MAKETYPE_QUEST_MARKER_4) - MET_UNKNOWN_30);
+      type = MET_UNKNOWN_30;
     } else if (effectId == MAKETYPE_QUEST_MARKER_5) {
       animation = 85;
-      type = effectId - (static_cast<int>(MAKETYPE_QUEST_MARKER_5) - MET_UNKNOWN_30);
+      type = MET_UNKNOWN_30;
     }
     break;
   case MAKETYPE_QUEST_MARKER_6:
