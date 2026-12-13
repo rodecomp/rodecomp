@@ -291,7 +291,8 @@ void CView::Render() {
     this->scene->ground->DrawGrid(matrix, g_groundOverlayA, g_groundOverlayB, g_groundOverlayC);
   }
 
-  if (g_session.homunAlive != 0 && g_session.homunEnemyX != 0 && g_session.homunEnemyY != 0) {
+  bool hasHomunTarget = g_session.homunAlive != 0 && g_session.homunEnemyX != 0 && g_session.homunEnemyY != 0;
+  if (hasHomunTarget) {
     this->scene->ground->DrawGrid(matrix, g_session.homunEnemyX, g_session.homunEnemyY, 0xfeff0000);
   }
 
