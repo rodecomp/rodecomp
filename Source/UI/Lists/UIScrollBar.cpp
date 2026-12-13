@@ -2141,8 +2141,9 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
       if (label.find(namelessUserName) != std::string::npos) {
         std::uint32_t creator[2];
         std::memcpy(creator, &item.cards[2], sizeof(creator));
-        button->tipId = creator[0] + (creator[1] << 16);
-        g_session.AddPendingActorName(button->tipId);
+        const std::uint32_t creatorId = creator[0] + (creator[1] << 16);
+        button->tipId = creatorId;
+        g_session.AddPendingActorName(creatorId);
       }
 
       this->AddChild(button);
