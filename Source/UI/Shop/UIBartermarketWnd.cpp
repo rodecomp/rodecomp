@@ -924,9 +924,9 @@ void UIBartermarketWnd::Paint() {
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
   this->FillRegion(72, 17, columns * 32 - 32, rows * 32, RGB(red, green, blue));
 
+  int visible = 0;
   int index = 0;
   std::list<BarterMarketItem> items = *g_barterMarketItemMgr->GetItems();
-  int visible = 0;
   for (std::list<BarterMarketItem>::iterator it = items.begin(); it != items.end(); ++it, ++index) {
     if (index < this->scroll * this->columns) {
       continue;
@@ -957,10 +957,10 @@ void UIBartermarketWnd::Paint() {
       this->DrawRightAlignedText(this->geometry.width - 25, y + 29, amount, bytes, 0, 12, 0, 0);
     }
 
-    if (++visible == this->visibleRows * this->columns) {
-      ++index;
+    if (visible + 1 == this->visibleRows * this->columns) {
       break;
     }
+    ++visible;
   }
 }
 
