@@ -68,9 +68,9 @@ void CooldownState::AddEdge(unsigned key, float origin, int radius, unsigned cha
 // FUNCTION: fn_45875
 float CooldownState::EdgePosition(float origin, int radius, unsigned char increasing) const {
   const float radians = this->angle * 0.017453292f;
-  const float tangent = static_cast<float>(std::tan(static_cast<double>(radians)));
-  const float distance = static_cast<float>(radius) / tangent;
-  return increasing != 0 ? distance + origin : origin - distance;
+  return increasing != 0
+      ? static_cast<float>(radius) / static_cast<float>(std::tan(static_cast<double>(radians))) + origin
+      : origin - static_cast<float>(radius) / static_cast<float>(std::tan(static_cast<double>(radians)));
 }
 
 // OFFSET: 0x00CA5600
@@ -114,7 +114,8 @@ void CooldownState::UpdateSegment(std::uint32_t progress) {
 float CooldownState::Update() {
   std::uint32_t progress;
   if (g_replayAnimationScaling != 0) {
-    progress = this->elapsed - this->start + Replay::Instance().elapsed;
+    const std::uint32_t& elapsed = this->elapsed;
+    progress = elapsed - this->start + Replay::Instance().elapsed;
   } else {
     progress = this->elapsed - this->start + timeGetTime();
   }
