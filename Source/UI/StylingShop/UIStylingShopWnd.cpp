@@ -1895,16 +1895,14 @@ void UIShowInfoWnd::Paint() {
 // OFFSET: 0x00824EE0
 // FUNCTION: fn_10318
 bool UIShowInfoWnd::SendStyleChange() {
-  char packet[2048];
   StyleChangeHeader header = {ID_CZ_REQ_STYLE_CHANGE_V3, 0, 0};
   SecureZeroMemory(&header, sizeof(header));
   header.packetType = ID_CZ_REQ_STYLE_CHANGE_V3;
-  const unsigned short count = static_cast<unsigned short>(this->m_list.size());
-  header.packetLength = count * 8 + 6;
+  header.count = static_cast<unsigned short>(this->m_list.size());
+  header.packetLength = header.count * 8 + sizeof(header);
 
-  memset(&packet[sizeof(header)], 0, sizeof(packet) - sizeof(header));
-  memcpy(packet, &header, offsetof(StyleChangeHeader, count));
-  reinterpret_cast<StyleChangeHeader*>(packet)->count = count;
+  char packet[2048] = {};
+  memcpy_s(packet, sizeof(packet), &header, sizeof(header));
 
   bool changed = false;
   int index = 0;
