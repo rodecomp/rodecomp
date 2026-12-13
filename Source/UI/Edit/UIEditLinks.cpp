@@ -1,3 +1,4 @@
+#include "Resource/Json/JsonCppLoader.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Input/InputCharset.h"
