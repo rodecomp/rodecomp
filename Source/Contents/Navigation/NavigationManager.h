@@ -10,6 +10,8 @@
 #include <utility>
 #include <vector>
 
+struct tagPOINT;
+
 enum NavigationTargetType : int {
   NAVIGATION_TARGET_NONE = -1,
   NAVIGATION_TARGET_CELL = 0,
@@ -294,7 +296,7 @@ public:
   void ClearLinkedLinks();
   int LinkedLinkCount() const;
   CNavi_Link();
-  CNavi_Link(int type, int index, const char* name, const char* title, int cellX, int cellY, CNaviInfo* info, CNaviInfo* linkedInfo, int linkedCellX, int linkedCellY);
+  CNavi_Link(int type, int index, const char* name, const char* title, tagPOINT cell, CNaviInfo* info, CNaviInfo* linkedInfo, tagPOINT linkedCell);
 
   ~CNavi_Link() override;
   int GetId() const override;

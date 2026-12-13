@@ -79,7 +79,7 @@ CNavi_Link::CNavi_Link() : linkedCell(0, 0) {
 // OFFSET: 0x00B8C2B0
 // FUNCTION: fn_19422
 CNavi_Link::CNavi_Link(
-  int type, int index, const char* name, const char* title, int cellX, int cellY, CNaviInfo* info, CNaviInfo* linkedInfo, int linkedCellX, int linkedCellY
+  int type, int index, const char* name, const char* title, tagPOINT cell, CNaviInfo* info, CNaviInfo* linkedInfo, tagPOINT linkedCell
 )
     : linkedCell(0, 0) {
   this->type = type;
@@ -90,12 +90,12 @@ CNavi_Link::CNavi_Link(
   if (title) {
     this->title = title;
   }
-  this->cell.first = cellX;
-  this->cell.second = cellY;
+  this->cell.first = cell.x;
+  this->cell.second = cell.y;
   this->info = info;
   this->linkedInfo = linkedInfo;
-  this->linkedCell.first = linkedCellX;
-  this->linkedCell.second = linkedCellY;
+  this->linkedCell.first = linkedCell.x;
+  this->linkedCell.second = linkedCell.y;
   this->depth = 0;
 }
 
@@ -243,7 +243,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
     CNaviInfo* info = this->FindObject(mapName);
     CNaviInfo* linked = this->FindObject(linkedMap);
     if (info && linked) {
-      CNavi_Link* link = new CNavi_Link(objectType, objectIndex, name, title, cell.x, cell.y, info, linked, linkedCell.x, linkedCell.y);
+      CNavi_Link* link = new CNavi_Link(objectType, objectIndex, name, title, cell, info, linked, linkedCell);
       link->SetId(id);
       info->AddLink(link);
     }
@@ -404,7 +404,7 @@ bool CNavigationManager::LoadScript(LuaScript* script) {
     if (!info) {
       continue;
     }
-    CNavi_Link* link = new CNavi_Link(400, objectIndex, name, nullptr, 0, 0, nullptr, info, linkedCell.x, linkedCell.y);
+    CNavi_Link* link = new CNavi_Link(400, objectIndex, name, nullptr, POINT{0, 0}, nullptr, info, linkedCell);
     if (link) {
       link->SetId(id);
       this->data.AddObject(link);

@@ -752,9 +752,6 @@ void CNaviInfo::SearchMap(const std::vector<std::string>& keywords, std::vector<
 // FUNCTION: fn_19566
 CNavi_Link* CNavigationManager::ReadObject(const char* record) {
   const NaviObjectRecord* header = reinterpret_cast<const NaviObjectRecord*>(record);
-  if (header->type < NAVIGATION_OBJECT_LINK_RECORD_MIN || header->type > NAVIGATION_OBJECT_LINK_RECORD_MIN + 100) {
-    return nullptr;
-  }
 
   struct Head {
     int type;
@@ -763,7 +760,13 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
     int cellY;
   };
   Head head;
-  std::memcpy(&head, record, sizeof(head));
+  head.type = header->type;
+  if (head.type < NAVIGATION_OBJECT_LINK_RECORD_MIN || head.type > NAVIGATION_OBJECT_LINK_RECORD_MIN + 100) {
+    return nullptr;
+  }
+  head.index = header->index;
+  head.cellX = header->cellX;
+  head.cellY = header->cellY;
 
   std::size_t offset = 18;
   std::int16_t length = header->nameLength;
@@ -791,7 +794,7 @@ CNavi_Link* CNavigationManager::ReadObject(const char* record) {
     CNaviInfo* linkedInfo = this->FindObject(linkedMap.c_str());
     if (linkedInfo != nullptr) {
       CNavi_Link* link = info->FindMatchingLink(
-        CNavi_Link(head.type, head.index, name.c_str(), title.c_str(), head.cellX, head.cellY, info, linkedInfo, linkedCellX, linkedCellY)
+        CNavi_Link(head.type, head.index, name.c_str(), title.c_str(), POINT{head.cellX, head.cellY}, info, linkedInfo, POINT{linkedCellX, linkedCellY})
       );
       if (link != nullptr) {
         return link;
