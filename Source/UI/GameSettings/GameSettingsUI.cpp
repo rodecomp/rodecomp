@@ -2788,22 +2788,23 @@ void GameSettingsUI::CUIGroupLogInOut::OnCreate(int width, int height) {
   this->m_title->SetShadow(0, 0xFFFFFF);
   this->m_title->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_title);
-  this->m_onButton = new CUIRadioButton();
-  this->m_onButton->SetSize(12, 12);
-  this->m_onButton->Move(110, 12);
-  this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
+  auto& onButton = this->m_onButton;
+  onButton = new CUIRadioButton();
+  onButton->SetSize(12, 12);
+  onButton->Move(110, 12);
+  onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
     auto* const onButton = this->m_onButton;
     onButton->disabled = 0;
     onButton->Invalidate();
   }
-  this->m_onButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x7321C3814F8799E1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x7941D76335CFA14FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x33133B977BCD03CDULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x2FEB8739E5975BD1ULL)));
+  onButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x7321C3814F8799E1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x7941D76335CFA14FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x33133B977BCD03CDULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x2FEB8739E5975BD1ULL)));
   {
     auto* const onButton = this->m_onButton;
     onButton->checked = false;
     onButton->Invalidate();
   }
-  this->AddChild(this->m_onButton);
+  this->AddChild(onButton);
   this->m_onText = new CUIStaticText();
   this->m_onText->SetSize(100, 12);
   this->m_onText->Move(127, 12);
@@ -2817,22 +2818,23 @@ void GameSettingsUI::CUIGroupLogInOut::OnCreate(int width, int height) {
   this->m_onText->SetShadow(0, 0xFFFFFF);
   this->m_onText->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->m_onText);
-  this->m_offButton = new CUIRadioButton();
-  this->m_offButton->SetSize(12, 12);
-  this->m_offButton->Move(205, 12);
-  this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
+  auto& offButton = this->m_offButton;
+  offButton = new CUIRadioButton();
+  offButton->SetSize(12, 12);
+  offButton->Move(205, 12);
+  offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   {
     auto* const offButton = this->m_offButton;
     offButton->disabled = 0;
     offButton->Invalidate();
   }
-  this->m_offButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x234977DDB54BC71DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0xEF6D1D893F2B2DC5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x39A39F87DD5F535BULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x6FE153231D879777ULL)));
+  offButton->SetImages(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x234977DDB54BC71DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0xEF6D1D893F2B2DC5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x39A39F87DD5F535BULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x6FE153231D879777ULL)));
   {
     auto* const offButton = this->m_offButton;
     offButton->checked = false;
     offButton->Invalidate();
   }
-  this->AddChild(this->m_offButton);
+  this->AddChild(offButton);
   this->m_offText = new CUIStaticText();
   this->m_offText->SetSize(100, 12);
   this->m_offText->Move(222, 12);
