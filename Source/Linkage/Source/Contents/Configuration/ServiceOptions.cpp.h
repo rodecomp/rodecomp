@@ -88,7 +88,6 @@ template __forceinline void std::fill(GameSettingsActionIterator* const, GameSet
 template __forceinline void std::fill(GameSettingsFunctionIterator* const, GameSettingsFunctionIterator* const, const GameSettingsFunctionIterator&);
 template __declspec(noinline) std::list<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>::~list() noexcept;
 
-
 template <>
 // OFFSET: 0x006C2B10
 // FUNCTION: fn_06326
@@ -196,15 +195,6 @@ std::list<std::pair<const int, std::function<void()>>>::~list() noexcept {
   _Tidy();
 }
 
-// OFFSET: 0x006C32F0
-// FUNCTION: fn_06336
-template <>
-template <>
-std::function<void()>& std::function<void()>::operator=<void (&)(), 0>(void (&_Func)()) {
-  function(std::forward<void (&)()>(_Func)).swap(*this);
-  return *this;
-}
-
 template <>
 template <>
 // OFFSET: 0x006BF910
@@ -238,28 +228,6 @@ constexpr void std::vector<GameSettingsOption,std::allocator<GameSettingsOption>
 
 template <>
 template <>
-// OFFSET: 0x006C3800
-// FUNCTION: fn_06344
-inline auto std::_Hash<std::_Umap_traits<int,std::function<void __cdecl(void)>,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::function<void __cdecl(void)> > >,0> >::_Try_emplace<int>(int&& _Keyval_arg) -> std::pair<_Nodeptr, bool> {
-  const auto& _Keyval = _Keyval_arg;
-  const auto _Hashval = _Traitsobj(_Keyval);
-  auto _Target = _Find_last(_Keyval, _Hashval);
-  if (_Target._Duplicate) {
-    return {_Target._Duplicate, false};
-  }
-
-  _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int>(_Keyval_arg)), std::forward_as_tuple());
-  if (_Check_rehash_required_1()) {
-    _Rehash_for_1();
-    _Target = _Find_last(std::_Umap_traits<int,std::function<void __cdecl(void)>,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::function<void __cdecl(void)> > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
-  }
-
-  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
-}
-
-template <>
-template <>
 // OFFSET: 0x006BFB10
 // FUNCTION: fn_06297
 inline auto std::_Hash<std::_Umap_traits<int,bool,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,bool> >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
@@ -280,50 +248,11 @@ inline auto std::_Hash<std::_Umap_traits<int,bool,std::_Uhash_compare<int,std::h
   return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
 }
 
-// OFFSET: 0x006C3B00
-// FUNCTION: fn_06347
-template <>
-std::string std::format<const char*, const char*, int&, int&>(const std::_Fmt_string<const char*, const char*, int&, int&> _Fmt, const char*&& _Arg0, const char*&& _Arg1, int& _Arg2, int& _Arg3) {
-  return std::vformat(_Fmt._Str, std::make_format_args(_Arg0, _Arg1, _Arg2, _Arg3));
-}
-
 template <>
 // OFFSET: 0x006BF7A0
 // FUNCTION: fn_06294
 constexpr void std::_Destroy_range<std::allocator<GameSettingsOption> >(std::_Alloc_ptr_t<std::allocator<GameSettingsOption> > _First, const std::_Alloc_ptr_t<std::allocator<GameSettingsOption> > _Last, std::allocator<GameSettingsOption>& _Al) noexcept {
   for (; _First != _Last; ++_First) {
     std::allocator_traits<std::allocator<GameSettingsOption> >::destroy(_Al, std::_Unfancy(_First));
-  }
-}
-
-template <>
-// OFFSET: 0x006C6C40
-// FUNCTION: fn_06407
-inline void std::_Func_class<void>::_Swap(_Func_class& _Right) noexcept {
-  if (!_Local() && !_Right._Local()) {
-    _Ptrt* _Temp = _Getimpl();
-    _Set(_Right._Getimpl());
-    _Right._Set(_Temp);
-  } else {
-    _Func_class _Temp;
-    _Temp._Reset_move(std::move(*this));
-    _Reset_move(std::move(_Right));
-    _Right._Reset_move(std::move(_Temp));
-  }
-}
-
-template <>
-// OFFSET: 0x006C6DA0
-// FUNCTION: fn_06408
-inline void std::_Func_class<void,int,bool,bool,int,int>::_Swap(_Func_class& _Right) noexcept {
-  if (!_Local() && !_Right._Local()) {
-    _Ptrt* _Temp = _Getimpl();
-    _Set(_Right._Getimpl());
-    _Right._Set(_Temp);
-  } else {
-    _Func_class _Temp;
-    _Temp._Reset_move(std::move(*this));
-    _Reset_move(std::move(_Right));
-    _Right._Reset_move(std::move(_Temp));
   }
 }

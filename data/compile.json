@@ -489,6 +489,7 @@
   "Source/Contents/Configuration/OptionWriter.cpp": 4,
   "Source/Contents/Configuration/ScriptOptions.cpp": 4,
   "Source/Contents/Configuration/ServiceConfiguration.cpp": 4,
+  "Source/Contents/Configuration/ServiceOptionActions.cpp": 4,
   "Source/Contents/Configuration/ServiceOptions.cpp": 4,
   "Source/Contents/Effects/Core/CellRangeEffect.cpp": 4,
   "Source/Contents/Effects/Core/ChangeSizeEffect.cpp": 4,

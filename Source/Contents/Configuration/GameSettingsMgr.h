@@ -64,6 +64,8 @@ private:
 
 using GameSettings = CGameSettingsMgr;
 
+void ApplyServiceOption(int id, bool value, bool notify, int enabledMessage, int disabledMessage);
+
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(GameSettingsOption) == 0x64);
 static_assert(offsetof(GameSettingsOption, defaultValue) == 0x58);
