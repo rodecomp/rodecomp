@@ -17506,49 +17506,6 @@ void CGameMode::ReceivePartyMemberList(const unsigned char* data) {
   }
 }
 
-// OFFSET: 0x00D59FD0
-// FUNCTION: fn_21960
-void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEntry>* members) {
-  g_session.ClearPartyMembers();
-  char partyName[25] = "";
-  std::memcpy(partyName, value, 24);
-  partyName[24] = '\0';
-  if (g_forbiddenWords.Contains(partyName)) {
-    std::string masked("");
-    g_forbiddenWords.Mask(partyName, &masked);
-  }
-  g_session.partyName = partyName;
-
-  for (auto iter = members->begin(); iter != members->end(); ++iter) {
-    const PartyRosterEntry& entry = *iter;
-    char name[25] = "";
-    char map[17] = "";
-    std::memcpy(name, entry.name, sizeof(entry.name));
-    name[24] = '\0';
-    std::memcpy(map, entry.mapName, sizeof(entry.mapName));
-    map[16] = '\0';
-    MessengerMember member;
-    member.accountId = entry.accountId;
-    member.characterId = entry.characterId;
-    member.name = name;
-    member.map = map;
-    member.leader = entry.member;
-    member.offline = entry.offline;
-    member.job = static_cast<std::uint16_t>(entry.x);
-    member.level = static_cast<std::uint16_t>(entry.y);
-    member.color = member.offline == 0 ? 0x493A37 : 0xA38A86;
-    if (member.accountId == g_session.m_aid && member.leader == 0) {
-      member.color = 0x6F3007;
-      g_session.partyLeader = 1;
-    }
-    g_session.AddPartyMember(member);
-  }
-
-  g_session.LoadMiniPartyInfo();
-  g_windowMgr.RestoreMiniPartyWindows();
-  RefreshPartyWindows(&g_session);
-}
-
 // OFFSET: 0x00D5EEF0
 // FUNCTION: fn_21968
 void CGameMode::UpdatePartyMemberInfo(

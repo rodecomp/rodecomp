@@ -7409,27 +7409,70 @@ struct PartyRosterListPacket {
   /* 001C */ PartyRosterRecord50 entries[1];
 };
 
+// OFFSET: 0x00D59FD0
+// FUNCTION: fn_21960
+void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEntry>* members) {
+  g_session.ClearPartyMembers();
+  char partyName[25] = "";
+  std::memcpy(partyName, value, 24);
+  partyName[24] = '\0';
+  if (g_forbiddenWords.Contains(partyName)) {
+    std::string masked("");
+    g_forbiddenWords.Mask(partyName, &masked);
+  }
+  g_session.partyName = partyName;
+
+  for (auto iter = members->begin(); iter != members->end(); ++iter) {
+    const PartyRosterEntry& entry = *iter;
+    char name[25] = "";
+    char map[17] = "";
+    std::memcpy(name, entry.name, sizeof(entry.name));
+    name[24] = '\0';
+    std::memcpy(map, entry.mapName, sizeof(entry.mapName));
+    map[16] = '\0';
+    MessengerMember member;
+    member.accountId = entry.accountId;
+    member.characterId = entry.characterId;
+    member.name = name;
+    member.map = map;
+    member.leader = entry.member;
+    member.offline = entry.offline;
+    member.job = static_cast<std::uint16_t>(entry.x);
+    member.level = static_cast<std::uint16_t>(entry.y);
+    member.color = member.offline == 0 ? 0x493A37 : 0xA38A86;
+    if (member.accountId == g_session.m_aid && member.leader == 0) {
+      member.color = 0x6F3007;
+      g_session.partyLeader = 1;
+    }
+    g_session.AddPartyMember(member);
+  }
+
+  g_session.LoadMiniPartyInfo();
+  g_windowMgr.RestoreMiniPartyWindows();
+  RefreshPartyWindows(&g_session);
+}
+
 // OFFSET: 0x00D6F900
 // FUNCTION: fn_22124
 void CGameMode::ReceivePartyInfo2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PartyRosterListPacket*>(data);
+  int remaining = (packet->length - 0x1C) / sizeof(PartyRosterRecord50);
   std::vector<PartyRosterEntry> members;
   const PartyRosterRecord50* entries = packet->entries;
-  int remaining = (packet->length - 0x1C) / sizeof(PartyRosterRecord50);
-  int index = 0;
-  while (remaining >= 1) {
-    PartyRosterEntry entry;
-    SecureZeroMemory(&entry, sizeof(entry));
-    entry.accountId = entries[index].accountId;
-    std::memcpy(entry.name, entries[index].name, sizeof(entry.name));
-    std::memcpy(entry.mapName, entries[index].mapName, sizeof(entry.mapName));
-    entry.member = entries[index].member;
-    entry.offline = entries[index].offline;
-    entry.x = entries[index].x;
-    entry.y = entries[index].y;
-    members.push_back(entry);
-    ++index;
-    --remaining;
+  if (remaining >= 1) {
+    do {
+      PartyRosterEntry entry;
+      SecureZeroMemory(&entry, sizeof(entry));
+      entry.accountId = entries->accountId;
+      std::memcpy(entry.name, entries->name, sizeof(entry.name));
+      std::memcpy(entry.mapName, entries->mapName, sizeof(entry.mapName));
+      entry.member = entries->member;
+      entry.offline = entries->offline;
+      entry.x = entries->x;
+      entry.y = entries->y;
+      members.push_back(entry);
+      ++entries;
+    } while (--remaining != 0);
   }
   this->SetPartyMemberList(packet->partyName, &members);
 }
@@ -7632,7 +7675,16 @@ void CGameMode::ReceiveRankingList(const unsigned char* data) {
 struct GuildStorageLogItem {
   /* 0000 */ ITEM_INFO item;
   /* 00F8 */ unsigned char highlighted;
+
+  GuildStorageLogItem(const ITEM_INFO& itemValue, const unsigned char& highlightedValue)
+      : item(itemValue), highlighted(highlightedValue) {}
 };
+
+// INLINED
+template <typename T1, typename T2>
+static inline GuildStorageLogItem MakeGuildStorageLogItem(T1&& item, T2&& highlighted) {
+  return GuildStorageLogItem(std::forward<T1>(item), std::forward<T2>(highlighted));
+}
 
 #pragma pack(push, 1)
 struct GuildStorageLogItemRecord {
@@ -7689,7 +7741,7 @@ void CGameMode::ReceiveGuildStorageLogItems(const unsigned char* data) {
       item.cards[2] = record.card2;
       item.cards[3] = record.card3;
       item.grade = record.grade;
-      items.push_back({item, record.highlighted});
+      items.push_back(MakeGuildStorageLogItem(item, record.highlighted));
     }
   }
 
