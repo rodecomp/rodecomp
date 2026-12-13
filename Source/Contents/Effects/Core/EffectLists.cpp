@@ -310,14 +310,9 @@ bool EffectLists::Init() {
 // FUNCTION: fn_18774
 CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
   CEffect* effect = nullptr;
+  bool allowed = true;
 
-  if (id >= 0 && id <= kEffectIdLimit) {
-    if (id == EF_LEVEL150 || id == EF_LEVEL150_SUB) {
-      if (this->Find(actor, EF_LEVEL99)) {
-        return nullptr;
-      }
-    }
-  } else {
+  if (id < 0 || id > kEffectIdLimit) {
     switch (id) {
     case EF_READYPORTAL:
     case EF_PORTAL:
@@ -364,45 +359,51 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
     case EF_EARTHSHAKER_BODY:
       break;
     default:
-      return nullptr;
+      allowed = false;
+    }
+  } else if (id == EF_LEVEL150 || id == EF_LEVEL150_SUB) {
+    if (this->Find(actor, EF_LEVEL99)) {
+      allowed = false;
     }
   }
 
-  if (actor) {
-    effect = this->Find(actor, instance, id);
-    if (effect) {
-      if (instance > 0) {
-        return nullptr;
+  if (allowed) {
+    if (actor) {
+      effect = this->Find(actor, instance, id);
+      if (effect) {
+        if (instance > 0) {
+          return nullptr;
+        }
+        if (effect->retained || reuse) {
+          return effect;
+        }
       }
-      if (effect->retained || reuse) {
-        return effect;
+    }
+
+    int key;
+    key = id;
+    const auto allocator = this->allocators.find(key);
+    if (allocator == this->allocators.end()) {
+      effect = nullptr;
+    } else {
+      effect = allocator->second->Create();
+      if (effect) {
+        effect->SetActor(actor);
+        effect->SetSourceActor(sourceActor);
+        effect->positionVector = position;
+        effect->SetId(id);
+        if (frame != -1) {
+          effect->effectLevel = frame;
+        }
+        if (instance > 0) {
+          effect->instanceId = instance;
+          effect->retained = 1;
+        }
+        effect->Open();
+        effect->InitEvents();
+        this->Add(actor, effect);
       }
     }
-  }
-
-  int key;
-  key = id;
-  const auto allocator = this->allocators.find(key);
-  if (allocator == this->allocators.end()) {
-    return nullptr;
-  }
-
-  effect = allocator->second->Create();
-  if (effect) {
-    effect->SetActor(actor);
-    effect->SetSourceActor(sourceActor);
-    effect->positionVector = position;
-    effect->SetId(id);
-    if (frame != -1) {
-      effect->effectLevel = frame;
-    }
-    if (instance > 0) {
-      effect->instanceId = instance;
-      effect->retained = 1;
-    }
-    effect->Open();
-    effect->InitEvents();
-    this->Add(actor, effect);
   }
 
   return effect;
