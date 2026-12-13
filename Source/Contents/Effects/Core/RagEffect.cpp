@@ -16446,8 +16446,8 @@ void CRagEffect::Cloud11Burst(char kind) {
     this->scene.lastPrim->state.size = TEI_RECT_WHITE_ADDITIVE;
   }
 
-  for (int i = 0; i < 4; ++i) {
-    int slot = i;
+  int slot = 0;
+  for (int i = 0; i < 4; ++i, ++slot) {
     this->scene.lastPrim->state.slots[slot].life = 1;
     this->scene.lastPrim->state.slots[slot].process = 0;
     this->scene.lastPrim->state.slots[slot].fullDisplayAngle = 30;
