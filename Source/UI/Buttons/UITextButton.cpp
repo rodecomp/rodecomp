@@ -126,10 +126,9 @@ void UITextButton::Configure(const char* text, std::uint32_t color, int family, 
   this->m_underline = underline;
   const auto extent = static_cast<std::uint32_t>(height) * static_cast<std::uint32_t>(std::strlen(text));
   const int newHeight = height + 2;
-  const int width = static_cast<int>(extent / 2) + 4 * outline + 12;
-  this->UIWindow::Resize(width, newHeight);
-  this->OnCreate(width, newHeight);
-  this->OnSize(width, newHeight);
+  this->UIWindow::Resize(static_cast<int>(extent / 2) + 4 * outline + 12, newHeight);
+  this->OnCreate(static_cast<int>(extent / 2) + 4 * outline + 12, newHeight);
+  this->OnSize(static_cast<int>(extent / 2) + 4 * outline + 12, newHeight);
 }
 
 // OFFSET: 0x0088F820
