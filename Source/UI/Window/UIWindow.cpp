@@ -2307,17 +2307,19 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
     return false;
   }
 
-  const float firstScaleX = first->scaleX;
-  const float firstScaleY = first->scaleY;
-  int left = static_cast<int>(static_cast<float>(first->x) * firstScaleX);
-  int top = static_cast<int>(static_cast<float>(first->y) * firstScaleY);
-  int right = static_cast<int>(static_cast<float>(image->width) * firstScaleX) + left;
-  int bottom = static_cast<int>(static_cast<float>(image->height) * firstScaleY) + top;
-  int originX = -left;
-  int originY = -top;
+  int bounds[4];
+  const int firstX = static_cast<int>(static_cast<float>(first->x) * first->scaleX);
+  const int firstWidth = static_cast<int>(static_cast<float>(image->width) * first->scaleX);
+  const int firstY = static_cast<int>(static_cast<float>(first->y) * first->scaleY);
+  const int firstHeight = static_cast<int>(static_cast<float>(image->height) * first->scaleY);
+  bounds[0] = firstX;
+  bounds[1] = firstX + firstWidth;
+  bounds[2] = firstY;
+  bounds[3] = firstY + firstHeight;
+  int originX = -firstX;
+  int originY = -firstY;
 
-  const int cellCount = frame->cellCount;
-  for (int index = 1; index < cellCount; ++index) {
+  for (int index = 1; index < frame->cellCount; ++index) {
     const SpriteFrameCell* cell = &frame->Cell(index);
     if (!cell || cell->image == -1) {
       continue;
@@ -2330,28 +2332,26 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
 
     const int cellX = static_cast<int>(static_cast<float>(cell->x) * cell->scaleX);
     const int cellWidth = static_cast<int>(static_cast<float>(part->width) * cell->scaleX);
-    const int cellHeight = static_cast<int>(static_cast<float>(part->height) * cell->scaleY);
-    if (cellX < left) {
-      originX = -cellX;
-    }
-    left = std::min(left, cellX);
-
-    if (cellX + cellWidth > right) {
-      right = cellX + cellWidth;
-    }
-
     const int cellY = static_cast<int>(static_cast<float>(cell->y) * cell->scaleY);
-    if (top > cellY) {
-      top = cellY;
-      originY = -cellY;
+    const int cellHeight = static_cast<int>(static_cast<float>(part->height) * cell->scaleY);
+    if (bounds[0] > cellX) {
+      bounds[0] = cellX;
+      originX = -bounds[0];
     }
-    if (bottom < cellY + cellHeight) {
-      bottom = cellY + cellHeight;
+    if (bounds[1] < cellX + cellWidth) {
+      bounds[1] = cellX + cellWidth;
+    }
+    if (bounds[2] > cellY) {
+      bounds[2] = cellY;
+      originY = -bounds[2];
+    }
+    if (bounds[3] < cellY + cellHeight) {
+      bounds[3] = cellY + cellHeight;
     }
   }
 
-  const int spanX = std::abs(left - right);
-  const int spanY = std::abs(top - bottom);
+  const int spanX = std::abs(bounds[0] - bounds[1]);
+  const int spanY = std::abs(bounds[2] - bounds[3]);
   bool horizontal = true;
   if (spanX < spanY) {
     horizontal = false;
@@ -2369,15 +2369,15 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
   }
 
   if (1.0 == *scale) {
-    *x = originX - static_cast<int>(static_cast<float>(width - spanX) * -0.5f);
-    *y = originY - static_cast<int>(static_cast<float>(height - spanY) * -0.5f);
+    *x = originX + static_cast<int>(static_cast<float>(width - spanX) * 0.5f);
+    *y = originY + static_cast<int>(static_cast<float>(height - spanY) * 0.5f);
     return true;
   }
 
   *x = static_cast<int>(static_cast<float>(originX) * *scale);
   *y = static_cast<int>(static_cast<float>(originY) * *scale);
   if (horizontal) {
-    *y -= static_cast<int>((static_cast<float>(height) - static_cast<float>(spanY) * *scale) * -0.5f);
+    *y += static_cast<int>((static_cast<float>(height) - static_cast<float>(spanY) * *scale) * 0.5f);
   } else {
     *x += static_cast<int>((static_cast<float>(width) - static_cast<float>(spanX) * *scale) * 0.5f);
   }
@@ -2499,16 +2499,18 @@ void UIWindow::DrawActionSprite(
 
   const int count = static_cast<int>(frames->size());
   int index;
-  if (interval > 0) {
-    const float elapsed = static_cast<float>(timeGetTime() % static_cast<unsigned>(interval));
-    const int scaledFrame = static_cast<int>(elapsed * (static_cast<float>(count) / static_cast<float>(interval)));
-    const int frame = scaledFrame >= 0 ? scaledFrame : 0;
-    index = count - 1;
-    if (count > frame) {
-      index = frame;
-    }
-  } else {
+  if (interval <= 0) {
     index = 0;
+  } else {
+    const float elapsed = static_cast<float>(timeGetTime() % static_cast<unsigned>(interval));
+    int frame = static_cast<int>(elapsed * (static_cast<float>(count) / static_cast<float>(interval)));
+    if (frame < 0) {
+      frame = 0;
+    }
+    if (count <= frame) {
+      frame = count - 1;
+    }
+    index = frame;
   }
 
   if (frames->size() > static_cast<unsigned>(index)) {
