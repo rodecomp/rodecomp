@@ -148,7 +148,7 @@ bool DecryptSubXorAesBody(
   const std::span<const std::uint8_t> iv =
     parameters.subspan(GPakEx::Obfuscated<0xEDF22406, 0x7F5C93BE, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0xEDF22406, 0x7F5C93BE, std::size_t>(16));
   AES aes;
-  if (!aes.Initialize(MutableBytes(key), MutableBytes(iv), AES_MODE)) {
+  if (!aes.Initialize(MutableBytes(key), iv, AES_MODE)) {
     return false;
   }
 

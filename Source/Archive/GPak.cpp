@@ -1898,7 +1898,7 @@ bool GPakEx::Crypter_SUB_XOR_AES_A<ID, AES_MODE, KEY_OFFSET, IV_OFFSET, MASK_CIP
   const std::span<const std::uint8_t> iv =
     parameters.subspan(Obfuscated<0xA101B199, 0x9F068E6D, std::size_t>(IV_OFFSET), Obfuscated<0xA101B199, 0x9F068E6D, std::size_t>(16));
   AES aes;
-  if (!aes.Initialize(MutableBytes(key), MutableBytes(iv), AES_MODE)) {
+  if (!aes.Initialize(MutableBytes(key), iv, AES_MODE)) {
     return false;
   }
 
@@ -2125,7 +2125,7 @@ bool DecryptXorAesBody080(
   const std::span<const std::uint8_t> iv =
     parameters.subspan(GPakEx::Obfuscated<0x646AC844, 0x99182514, std::size_t>(28), GPakEx::Obfuscated<0x646AC844, 0x99182514, std::size_t>(16));
   AES aes;
-  if (!aes.Initialize(MutableBytes(key), MutableBytes(iv), AES::CBC)) {
+  if (!aes.Initialize(MutableBytes(key), iv, AES::CBC)) {
     return false;
   }
 

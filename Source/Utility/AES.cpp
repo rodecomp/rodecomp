@@ -39,9 +39,7 @@ ULONG AES::Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR 
 
 // OFFSET: 0x0061B1A0
 // FUNCTION: fn_04419
-bool AES::Initialize(std::span<UCHAR> secret, std::span<UCHAR> iv, int mode) {
-  UCHAR* ivData = iv.data();
-  const ULONG ivSize = iv.size();
+bool AES::Initialize(std::span<UCHAR> secret, std::span<const UCHAR> iv, int mode) {
   if (m_key != nullptr) {
     BCryptDestroyKey(m_key);
     m_key = nullptr;
@@ -51,7 +49,7 @@ bool AES::Initialize(std::span<UCHAR> secret, std::span<UCHAR> iv, int mode) {
     m_algorithm = nullptr;
   }
 
-  if (ivSize != 16 || !SetIV(std::span<UCHAR>(ivData, ivSize))) {
+  if (!SetIV(iv)) {
     return false;
   }
   if (BCryptOpenAlgorithmProvider(&m_algorithm, BCRYPT_AES_ALGORITHM, nullptr, 0) < 0) {
@@ -67,7 +65,10 @@ bool AES::Initialize(std::span<UCHAR> secret, std::span<UCHAR> iv, int mode) {
   if (BCryptGenerateSymmetricKey(m_algorithm, &m_key, m_keyObject.data(), m_keyObject.size(), secret.data(), secret.size(), 0) < 0) {
     return false;
   }
-  return SetMode(mode);
+  if (!SetMode(mode)) {
+    return false;
+  }
+  return true;
 }
 
 // OFFSET: 0x0061B3C0
