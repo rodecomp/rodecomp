@@ -98,13 +98,12 @@ void CFlowerCastingEffect::AddRing(int kind) {
 }
 
 // INLINED
-template <bool framesFirst>
-static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effect, CParticle* particle) {
+template <bool framesFirst, typename Segment>
+static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effect, CParticle* particle, Segment segment) {
   if (!particle) {
     return;
   }
 
-  const int segment = particle->columnIndex;
   float radius;
   if (framesFirst) {
     const int frames = particle->elapsedFrames;
@@ -167,7 +166,7 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
 // OFFSET: 0x00B66AA0
 // FUNCTION: fn_46003
 void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
-  UpdateFlowerSegmentVertices<true>(this, particle);
+  UpdateFlowerSegmentVertices<true>(this, particle, particle ? particle->columnIndex : 0);
 }
 
 // OFFSET: 0x00B66C60
@@ -199,9 +198,9 @@ bool CFlowerCastingEffect::IsAlive() {
   return !this->IsFinished();
 }
 
-// OFFSET: 0x00B66F90
-// FUNCTION: fn_46004
-__forceinline void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
+// INLINED
+template <bool segmentReference>
+static __forceinline void UpdateFlowerSegment(CFlowerCastingEffect* effect, CParticle* particle) {
   if (!particle || particle->elapsedFrames <= 0) {
     return;
   }
@@ -222,7 +221,17 @@ __forceinline void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
     }
   }
   particle->alpha = alpha;
-  UpdateFlowerSegmentVertices<false>(this, particle);
+  if constexpr (segmentReference) {
+    UpdateFlowerSegmentVertices<false, const int&>(effect, particle, particle->columnIndex);
+  } else {
+    UpdateFlowerSegmentVertices<false, int>(effect, particle, particle->columnIndex);
+  }
+}
+
+// OFFSET: 0x00B66F90
+// FUNCTION: fn_46004
+void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
+  UpdateFlowerSegment<false>(this, particle);
 }
 
 // OFFSET: 0x00B66D30
@@ -235,7 +244,7 @@ void CFlowerCastingEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
 
-    this->UpdateSegment(particle);
+    UpdateFlowerSegment<true>(this, particle);
     ++particle->elapsedFrames;
   }
 }
