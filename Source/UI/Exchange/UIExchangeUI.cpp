@@ -680,21 +680,22 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   }
 
   this->partnerText = new CUIStaticText();
-  this->partnerText->SetSize(495, 17);
-  this->partnerText->Move(62, 0);
-  this->partnerText->SetText("");
-  this->partnerText->SetFitText(1);
-  this->partnerText->SetAlign(0, 6);
+  auto& partnerTextRef = this->partnerText;
+  partnerTextRef->SetSize(495, 17);
+  partnerTextRef->Move(62, 0);
+  partnerTextRef->SetText("");
+  partnerTextRef->SetFitText(1);
+  partnerTextRef->SetAlign(0, 6);
   {
     CUIStaticText* partner = this->partnerText;
     // GLOBAL: gl_25398
     partner->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xCD8F077123FB7D6FULL)));
   }
-  this->partnerText->SetFontHeight(12);
-  this->partnerText->SetBold(0);
-  this->partnerText->SetColor(0);
-  this->partnerText->SetShadow(1, 0xB4B4B4);
-  this->partnerText->SetOutline(0, 0xFFFFFF);
+  partnerTextRef->SetFontHeight(12);
+  partnerTextRef->SetBold(0);
+  partnerTextRef->SetColor(0);
+  partnerTextRef->SetShadow(1, 0xB4B4B4);
+  partnerTextRef->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->partnerText);
 
   this->backgroundImage = new CUIStaticImage();
@@ -775,25 +776,26 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->ownZenyHighlight);
 
   this->ownZenyText = new CUIStaticText();
-  this->ownZenyText->SetSize(150, 18);
-  this->ownZenyText->Move(70, 330);
+  auto& ownZenyTextRef = this->ownZenyText;
+  ownZenyTextRef->SetSize(150, 18);
+  ownZenyTextRef->Move(70, 330);
   {
     // GLOBAL: gl_25408
-    this->ownZenyText->SetText(OBFUSCATE_SOURCE_TEXT("0", 0x39FF7FB50DEB998FULL));
+    ownZenyTextRef->SetText(OBFUSCATE_SOURCE_TEXT("0", 0x39FF7FB50DEB998FULL));
   }
-  this->ownZenyText->SetFitText(0);
-  this->ownZenyText->SetAlign(2, 6);
+  ownZenyTextRef->SetFitText(0);
+  ownZenyTextRef->SetAlign(2, 6);
   {
     CUIStaticText* text = this->ownZenyText;
     // GLOBAL: gl_25409
     const std::string font(OBFUSCATE_SOURCE_TEXT("Arial", 0x2FE993D1DDE1F197ULL));
     text->SetFont(font);
   }
-  this->ownZenyText->SetFontHeight(16);
-  this->ownZenyText->SetBold(0);
-  this->ownZenyText->SetColor(0xFFFF00);
-  this->ownZenyText->SetShadow(0, 0xFFFFFF);
-  this->ownZenyText->SetOutline(0, 0xFFFFFF);
+  ownZenyTextRef->SetFontHeight(16);
+  ownZenyTextRef->SetBold(0);
+  ownZenyTextRef->SetColor(0xFFFF00);
+  ownZenyTextRef->SetShadow(0, 0xFFFFFF);
+  ownZenyTextRef->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->ownZenyText);
 
   this->ownZenyShadow = new CUIStaticText();
@@ -819,17 +821,18 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->ownZenyShadow);
 
   this->zenyEdit = new CUIEditBoxEx();
-  this->zenyEdit->Create(100, 16, false);
-  this->zenyEdit->Move(140, 330);
-  this->zenyEdit->SetText(std::string(""));
-  this->zenyEdit->SetTextColor(0);
-  this->zenyEdit->SetBackgroundColor(0xE8E8E8);
-  this->zenyEdit->SetBorderColor(0xC6C6C6);
-  this->zenyEdit->SetBorderWidth(1);
-  this->zenyEdit->SetMaximum(13);
-  this->zenyEdit->SetEditBounds(0, 0, 0, 0);
-  this->zenyEdit->SetMask(0);
-  this->zenyEdit->SetAlignment(0);
+  auto& zenyEditRef = this->zenyEdit;
+  zenyEditRef->Create(100, 16, false);
+  zenyEditRef->Move(140, 330);
+  zenyEditRef->SetText(std::string(""));
+  zenyEditRef->SetTextColor(0);
+  zenyEditRef->SetBackgroundColor(0xE8E8E8);
+  zenyEditRef->SetBorderColor(0xC6C6C6);
+  zenyEditRef->SetBorderWidth(1);
+  zenyEditRef->SetMaximum(13);
+  zenyEditRef->SetEditBounds(0, 0, 0, 0);
+  zenyEditRef->SetMask(0);
+  zenyEditRef->SetAlignment(0);
   SetSubmitHandler(this->zenyEdit, [this]() { this->OnEditSubmit(); });
   this->AddChild(this->zenyEdit);
 
@@ -900,25 +903,26 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   this->AddChild(this->partnerZenyHighlight);
 
   this->partnerZenyText = new CUIStaticText();
-  this->partnerZenyText->SetSize(150, 18);
-  this->partnerZenyText->Move(350, 330);
+  auto& partnerZenyTextRef = this->partnerZenyText;
+  partnerZenyTextRef->SetSize(150, 18);
+  partnerZenyTextRef->Move(350, 330);
   {
     // GLOBAL: gl_25420
-    this->partnerZenyText->SetText(OBFUSCATE_SOURCE_TEXT("0", 0x0F15B16B5BAFD57FULL));
+    partnerZenyTextRef->SetText(OBFUSCATE_SOURCE_TEXT("0", 0x0F15B16B5BAFD57FULL));
   }
-  this->partnerZenyText->SetFitText(0);
-  this->partnerZenyText->SetAlign(2, 6);
+  partnerZenyTextRef->SetFitText(0);
+  partnerZenyTextRef->SetAlign(2, 6);
   {
     CUIStaticText* text = this->partnerZenyText;
     // GLOBAL: gl_25421
     const std::string font(OBFUSCATE_SOURCE_TEXT("Arial", 0x7DE349D717D7F123ULL));
     text->SetFont(font);
   }
-  this->partnerZenyText->SetFontHeight(16);
-  this->partnerZenyText->SetBold(0);
-  this->partnerZenyText->SetColor(0xFFFF00);
-  this->partnerZenyText->SetShadow(0, 0xFFFFFF);
-  this->partnerZenyText->SetOutline(0, 0xFFFFFF);
+  partnerZenyTextRef->SetFontHeight(16);
+  partnerZenyTextRef->SetBold(0);
+  partnerZenyTextRef->SetColor(0xFFFF00);
+  partnerZenyTextRef->SetShadow(0, 0xFFFFFF);
+  partnerZenyTextRef->SetOutline(0, 0xFFFFFF);
   this->AddChild(this->partnerZenyText);
 
   this->partnerZenyShadow = new CUIStaticText();
