@@ -1165,7 +1165,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
           }
         }
 
-        if (selected.size() != 0 &&
+        if (selected.size() > 0 &&
             g_windowMgr.Confirm(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_SELECTED), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           for (std::vector<int>::iterator id = selected.begin(); id != selected.end(); ++id) {
             this->RequestMailAttachments(g_rodexMailStore->inboxType, *id);
