@@ -192,6 +192,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 // OFFSET: 0x00AB84B0
 // FUNCTION: fn_17500
 void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, unsigned char commandMode) {
+    auto& uvTransforms = this->textureTransforms;
   const struct matrix& camera = *reinterpret_cast<const struct matrix*>(matrix);
   struct matrix combined;
   combined.Compose(this->transform, camera);
@@ -243,9 +244,9 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
           }
 
           for (int corner = 0; corner < 3; ++corner) {
-            const auto found = this->textureTransforms.find(face->texture);
+            const auto found = uvTransforms.find(face->texture);
 
-            if (found != this->textureTransforms.end()) {
+            if (found != uvTransforms.end()) {
               TransformModelUV(output[corner].u, output[corner].v, found->second);
               flags = 0x20;
             }
