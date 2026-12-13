@@ -1636,6 +1636,7 @@ void CEffectPrim::RenderRiseArc(matrix& wtm) {
 }
 
 // INLINED
+template <typename AlphaType>
 static __forceinline void RenderFacingQuad(
   CEffectPrim& prim, int* rpCnt, const EffectPrimitiveSlot& slot, vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, const vector3d& corner1,
   const vector3d& corner2, const vector3d& corner3, const vector3d& corner4, const vector3d& position, char alphaValue, matrix& wtm
@@ -1645,7 +1646,7 @@ static __forceinline void RenderFacingQuad(
   vec3 = {position.x + corner3.x, position.y + corner3.y, position.z + corner3.z};
   vec4 = {position.x + corner4.x, position.y + corner4.y, position.z + corner4.z};
   const int doubled = alphaValue * 2;
-  const int alpha = doubled >= 0 ? doubled : 0;
+  const AlphaType alpha = static_cast<AlphaType>(doubled >= 0 ? doubled : 0);
 
   if (slot.flag1[5] == FACING_QUAD_PINK_RED) {
     prim.RenderTeiRect(rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 70, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -1686,10 +1687,10 @@ __declspec(safebuffers) void CEffectPrim::RenderFacingQuads(matrix& wtm) {
     const vector3d corner3{vec3.x, vec3.y, vec3.z};
     const vector3d corner4{vec4.x, vec4.y, vec4.z};
 
-    RenderFacingQuad(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecBPre, slot.flag1[11], wtm);
-    RenderFacingQuad(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecBNow, slot.flag1[12], wtm);
-    RenderFacingQuad(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecTPre, slot.flag1[13], wtm);
-    RenderFacingQuad(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecTNow, slot.flag1[14], wtm);
+    RenderFacingQuad<int>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecBPre, slot.flag1[11], wtm);
+    RenderFacingQuad<short>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecBNow, slot.flag1[12], wtm);
+    RenderFacingQuad<short>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecTPre, slot.flag1[13], wtm);
+    RenderFacingQuad<int>(*this, &rpCnt, slot, vec1, vec2, vec3, vec4, corner1, corner2, corner3, corner4, slot.vecTNow, slot.flag1[14], wtm);
   }
 }
 
