@@ -73,8 +73,7 @@ void FuncDrawWNDChar::Draw(bool option) {
       direction += turn;
       if (direction < 0) {
         direction = 7;
-      }
-      if (direction > 7) {
+      } else if (direction > 7) {
         direction = 0;
       }
 
