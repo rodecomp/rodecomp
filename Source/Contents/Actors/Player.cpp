@@ -1087,7 +1087,8 @@ void CPc::ApplyLayerEffects(
   SpriteQuad* quad, const SpriteFrameCell* cell, int layer, const tagRECT* box, float shiftX, float distance, float bottomRhw, float topRhw,
   float screenX, float screenY, const std::uint32_t* palette, const SpriteRleImage* image, int* blend, int offsetX, int offsetY
 ) {
-  for (const ActiveSkillEffect& effect : g_activeSkillEffects) {
+  for (auto it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end(); ++it) {
+    const ActiveSkillEffect& effect = *it;
     if (effect.id == EFST_CLAIRVOYANCE) {
       if ((!this->render.visible || !this->render.enabled) && !IsInvisible(this->stateFlags)) {
         return;
