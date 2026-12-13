@@ -86,10 +86,12 @@ void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, fl
   case SPRITE_LAYER_HEAD_MID:
     if (this->upperHeadgear == ACCESSORY_BELIEVERS_CAP) {
       if (g_cameraDistance < robeTopLayerThreshold) {
-        quad.bottomRhw = 0.00035f + bottomDepth;
+        quad.bottomRhw = 0.00035f;
+        quad.bottomRhw += bottomDepth;
         quad.topRhw = 0.0006f + topDepth;
       } else {
-        quad.bottomRhw = 0.00001f + bottomDepth;
+        quad.bottomRhw = 0.00001f;
+        quad.bottomRhw += bottomDepth;
         quad.topRhw = 0.00015f + topDepth;
       }
     } else {
