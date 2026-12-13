@@ -132,8 +132,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     this->RefreshTabs(true);
 
     if (sender != this) {
-      int x = 0;
       int y = 0;
+      int x = 0;
       this->ToScreen(x, y);
       g_windowMgr.ReleaseCapture();
       window->Move(x, y);
@@ -261,7 +261,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         } else if (this->m_whisperEdit->historyIndex > index) {
           this->m_whisperEdit->historyIndex = this->m_whisperEdit->historyIndex - 1;
         }
-        return 0;
+        break;
       }
     }
     return 0;
@@ -289,8 +289,11 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     case CHAT_MENU_WHISPER_HISTORY: {
       const int count = static_cast<int>(this->m_whisperEdit->history.size());
       if (a >= 0 && a <= count) {
-        const char* text = a == count ? "" : this->m_whisperEdit->history[a].c_str();
-        this->m_whisperEdit->SetText(text);
+        if (a == count) {
+          this->m_whisperEdit->SetText("");
+        } else {
+          this->m_whisperEdit->SetText(this->m_whisperEdit->history[a].c_str());
+        }
         this->m_whisperEdit->historyIndex = a;
       }
       g_windowMgr.SetFocus(this->m_whisperEdit);
@@ -305,8 +308,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   case UM_ADDCHAT:
   case UM_ADDCHAT2:
     if (message != UM_ADDCHAT2) {
-      char name[25] = {};
       std::vector<std::string> lines;
+      char name[25] = {};
       if (d != 0) {
         std::strcpy(name, reinterpret_cast<const char*>(d));
       }
@@ -427,8 +430,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       menu->SendMsg(nullptr, UM_SETCURITEM, g_session.m_chatTarget, 0, 0, 0);
       menu->Resize(112, 48);
       menu->SendMsg(nullptr, UM_SET_CALLER_WID, 1, 0, 0, 0);
-      int y = this->geometry.height - this->m_inputAreaHeight;
       int x = this->geometry.width - 115;
+      int y = this->geometry.height - this->m_inputAreaHeight;
       this->ToScreen(x, y);
       menu->Move(x + 1, y - 47);
       return 0;
@@ -464,7 +467,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     }
     case ID_OK: {
       if (!g_windowMgr.inputSuggestionsEnabled && g_windowMgr.chatModeChanged) {
-        return 0;
+        break;
       }
 
       char buffer[0x16A];
@@ -479,7 +482,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       if (edit->HasItemLinkTag(std::string(edit->Text())) == 1) {
         this->m_chatEdit->SetText("");
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
 
       UIItemTagOnChat* tags = this->m_chatEdit->itemTags;
@@ -490,7 +493,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         if (this->m_chatEdit->LinkedText().size() != 0) {
           this->m_chatEdit->SetText("");
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
-          return 0;
+          break;
         }
       }
 
@@ -502,7 +505,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       if (edit->HasNaviLinkTag(std::string(edit->Text())) == 1) {
         this->m_chatEdit->SetText("");
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
 
       StringFormat(buffer, sizeof(buffer), static_cast<std::size_t>(-1), "%s", text.c_str());
@@ -511,23 +514,23 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       g_windowMgr.SetFocus(this->m_chatEdit);
       this->m_chatEdit->linkedText.erase();
       if (std::strlen(buffer) == 0) {
-        return 0;
+        break;
       }
 
       if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(buffer)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENGLISHONLY)), 0xFF, 0, 0, 0);
-        return 0;
+        break;
       }
 
       if (this->m_whisperEdit->Length() != 0 && buffer[0] != '/') {
         g_windowMgr.chatInputText = buffer;
         CMode* mode = g_modeMgr.currentMode;
         mode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(this->m_whisperEdit->Text()), 0, 0, 0);
-        return 0;
+        break;
       }
 
       if (g_session.ProcessEmotionShortcut(buffer) != 0) {
-        return 0;
+        break;
       }
 
       std::string parts[3];
@@ -537,14 +540,14 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         if (_mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_chatItemLinkOpening.c_str())) != nullptr
             || _mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_itemLinkClosing.c_str())) != nullptr) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0x64FFFF, 0, 0, 0);
-          return 0;
+          break;
         }
       }
       if (offset != -1) {
         g_windowMgr.SetChatInputText(buffer + offset);
       }
       g_modeMgr.currentMode->SendMsg(MM_PROCESS_TALK_TYPE, talkType, reinterpret_cast<int>(parts), 0, 0);
-      return 0;
+      break;
     }
     case ID_HIS:
       this->SendMsg(nullptr, UM_TOGGLEPUSH, 0, 0, 0, 0);
@@ -555,7 +558,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       const int total = noSubCount + subCount;
       if (total == this->m_maxTabs) {
         g_windowMgr.Confirm(LookupMessage(MSI_FAILED_ADD_TAB), 0, true, false, 0, "메시지", 280, 120, 0);
-        return 0;
+        break;
       }
 
       SubChatWndInfo info;
@@ -591,7 +594,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         g_session.m_subChatWnds[subCount] = info;
         g_windowMgr.OpenSubChatWindow(static_cast<int>(g_windowMgr.retainedWindows.size()), -1, -1, 0, 0);
       }
-      return 0;
+      break;
     }
     case ID_MINI: {
       std::map<int, SubChatWndInfo>& names = g_session.m_noSubChatWnds;
@@ -641,6 +644,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     default:
       return 0;
     }
+    return 0;
   case UM_RESIZE:
     if (a == 2 && g_windowMgr.chatWndStickOn != 0) {
       const int top = this->m_inputOffsetY + 56;
