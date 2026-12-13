@@ -4750,10 +4750,14 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
         }
 
         int step = 10 - i;
-        if (this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_RAISED && this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_RAISED_QUICK_FADE && this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW) {
-          step *= 3;
+        if (this->state.slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED) {
+          Rx = this->state.slots[ec].distance + step;
+        } else {
+          if (this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_RAISED_QUICK_FADE && this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW) {
+            step *= 3;
+          }
+          Rx = this->state.slots[ec].distance + step;
         }
-        Rx = this->state.slots[ec].distance + step;
 
         cs1 = g_cosTable[Angle];
         sn1 = g_sinTable[Angle];
