@@ -3804,7 +3804,8 @@ void CUITextViewer::AddLine(const std::string& text) {
         this->AddLineChild(child);
       }
     }
-    const int visibleHeight = this->geometry.height - this->paddingBottom - this->paddingTop;
+    const int bottom = this->paddingBottom;
+    const int visibleHeight = this->geometry.height - bottom - this->paddingTop;
     this->contentHeight += lineInfo.m_height;
     this->scrollBar->Move(this->geometry.width - this->scrollBar->geometry.width, 0);
     this->scrollBar->SetTotal(this->contentHeight);
