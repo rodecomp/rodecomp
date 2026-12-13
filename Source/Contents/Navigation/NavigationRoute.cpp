@@ -1704,9 +1704,9 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     } else if (type == NAVIGATION_TARGET_MAP) {
       info = static_cast<CNaviInfo*>(this->savedTarget.object);
     } else if (type == NAVIGATION_TARGET_CELL) {
+      info = static_cast<CNaviInfo*>(this->savedTarget.object);
       x = cellX;
       y = cellY;
-      info = static_cast<CNaviInfo*>(this->savedTarget.object);
       std::string name(info->GetName());
       name = ResourceMgr::Instance().ResolveMapName(name.c_str());
       if (!this->pathFinder.LoadAttr(name) || !this->pathFinder.Walkable(cellX, cellY)) {
@@ -1723,8 +1723,7 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
 
     int cost = 0;
     MovementRouteInterpolation route;
-    for (CNavi_Link** it = links.data(), **end = it + links.size(); it != end; ++it) {
-      CNavi_Link*& link = *it;
+    for (CNavi_Link*& link : links) {
       if (this->savedTarget.type == NAVIGATION_TARGET_CELL) {
         this->pathFinder.Reset();
         cost = 0;
