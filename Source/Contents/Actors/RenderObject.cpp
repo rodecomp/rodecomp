@@ -1837,66 +1837,6 @@ void CGameActor::SetState(int state, bool resetPosition) {
   this->render.motionStartTime = timeGetTime();
 }
 
-// OFFSET: 0x00CA9E50
-// FUNCTION: fn_21013
-void CRenderObject::RenderBlur(
-  const SpriteFrameCell* cell, const tagRECT* box, float offset, float bottomRhw, float topRhw, const std::uint32_t* palette,
-  const SpriteRleImage* image, float scale, short shift
-) {
-  if ((this->render.flags & 0x1000) == 0) {
-    return;
-  }
-
-  bottomRhw += 0.1f;
-  topRhw += 0.1f;
-
-  SpriteQuad quad;
-  float top;
-  float bottom;
-  for (int direction = 1; direction <= 4; ++direction) {
-    const float distance = static_cast<float>(this->render.effectPhase) * scale;
-    CGameMode* mode = g_modeMgr.GetGameMode();
-    const float spread = 400.0f / mode->camera->camera.desiredDistance * distance;
-    short alpha = static_cast<short>((30 - this->render.effectPhase) * 5);
-    if (alpha < 0) {
-      alpha = 0;
-    }
-
-    if (direction == 1) {
-      top = static_cast<float>(box->top);
-      quad.left = static_cast<float>(box->left) + offset + spread;
-      bottom = static_cast<float>(box->bottom);
-      quad.right = static_cast<float>(box->right) + offset + spread;
-    } else if (direction == 2) {
-      top = static_cast<float>(box->top);
-      quad.left = static_cast<float>(box->left) + offset - spread;
-      bottom = static_cast<float>(box->bottom);
-      quad.right = static_cast<float>(box->right) + offset - spread;
-    } else if (direction == 3) {
-      bottom = static_cast<float>(box->bottom) + spread;
-      top = static_cast<float>(box->top) + spread;
-      quad.left = static_cast<float>(box->left) + offset;
-      quad.right = static_cast<float>(box->right) + offset;
-    } else if (direction == 4) {
-      bottom = static_cast<float>(box->bottom) - spread;
-      top = static_cast<float>(box->top) - spread;
-      quad.left = static_cast<float>(box->left) + offset;
-      quad.right = static_cast<float>(box->right) + offset;
-    }
-
-    quad.image = image;
-    quad.color = (alpha << 24) + 0xFFFFFF;
-    top -= static_cast<float>(shift);
-    bottom -= static_cast<float>(shift);
-    quad.top = top;
-    quad.bottom = bottom;
-    quad.bottomRhw = bottomRhw;
-    quad.topRhw = topRhw;
-    quad.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
-    this->DrawQuad(quad, palette, 0x201, 0.0f, 0.0f, 0);
-  }
-}
-
 // OFFSET: 0x00CAA1F0
 // FUNCTION: fn_21015
 void CRenderObject::ApplySpriteJitter(SpriteQuad* quad, const tagRECT* input, float offset, int spread, int base) {
