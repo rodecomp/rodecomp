@@ -48,7 +48,7 @@ void CSteal::SpawnParticles() {
 
     const int liftRoll = rand() % 90;
     const float lift = -static_cast<float>((liftRoll >= 0 ? liftRoll : 0) + 60) / 100.0f;
-    const float liftStep = -(lift / static_cast<float>(life)) * 2.0f;
+    const float liftStep = -(lift / static_cast<float>(life));
 
     const int scaleRoll = rand() % 100;
     const float scale = static_cast<float>((scaleRoll >= 0 ? scaleRoll : 0) + 100) / 100.0f;
@@ -84,7 +84,7 @@ void CSteal::SpawnParticles() {
     params[1] = static_cast<float>(yaw);
     params[2] = static_cast<float>(pitch);
     params[3] = lift;
-    params[4] = liftStep;
+    params[4] = liftStep + liftStep;
     params[5] = scaleStep;
     params[6] = static_cast<float>(fadeStart);
 
