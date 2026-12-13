@@ -829,7 +829,6 @@ int CNavigationManager::RouteFromPlayer() {
   NaviCell player;
   NaviCell start;
   int result;
-  NaviCell destination;
   NaviCell cell;
   CNaviInfo* info;
   NaviCell cell2;
@@ -864,6 +863,7 @@ int CNavigationManager::RouteFromPlayer() {
   }
 
   if (this->data.GetInfo() == info) {
+    NaviCell destination;
     const int type = this->savedTarget.type;
     if (type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_CELL) {
       int code = type != NAVIGATION_TARGET_MAP ? NAVIGATION_RESULT_FAIL_ROUTE : NAVIGATION_RESULT_MAP_TO_MAP_SUCCESS;
@@ -882,9 +882,9 @@ int CNavigationManager::RouteFromPlayer() {
       return NAVIGATION_RESULT_HERE;
     }
 
-    if (this->BuildRoute(player.x, player.y, this->data.GetCell(&destination)->x, this->data.GetCell(&cell)->y, true)) {
+    if (this->BuildRoute(player.x, player.y, this->data.GetCell(&cell)->x, this->data.GetCell(&destination)->y, true)) {
       this->nodes.clear();
-      this->routeResult = std::abs(player.x - this->data.GetCell(&destination)->x) + std::abs(player.y - this->data.GetCell(&cell)->y);
+      this->routeResult = std::abs(player.x - this->data.GetCell(&cell)->x) + std::abs(player.y - this->data.GetCell(&destination)->y);
       this->selectedNode = -1;
       this->currentTarget = this->savedTarget;
       this->LoadTargetPreview();
