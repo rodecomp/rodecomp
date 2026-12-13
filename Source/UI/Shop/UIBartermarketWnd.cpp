@@ -557,34 +557,29 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       break;
     }
 
-    const char* message;
-    char buffer[200];
     CBarterMarketItemMgr* itemMgr = g_barterMarketItemMgr;
     if (itemMgr->HasItemByName(mode->drag.name) == true) {
-      int messageId = 0;
       if (g_session.IsEquipItemType(mode->drag.type) == true) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        messageId = MSI_EQUIPITEM_OLNY_ONE;
+        g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EQUIPITEM_OLNY_ONE)), 255, 0, 0, 0);
+        return 0;
       } else if (g_session.IsShadowItemType(mode->drag.type) == true) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        messageId = MSI_BUY_ONE_AT_A_TIME;
-      }
-      if (messageId != 0) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        message = LookupMessage(messageId);
-        goto notice;
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_ONE_AT_A_TIME)), 255, 0, 0, 0);
+        return 0;
       }
     }
 
     itemMgr = g_barterMarketItemMgr;
     if (mode->drag.quantity + itemMgr->GetAllItemValueByName(mode->drag.name) > 30000) {
+      char buffer[200];
       std::memset(buffer, 0, sizeof(buffer));
       StringFormat(buffer, 200, static_cast<std::size_t>(-1), LookupMessage(MSI_LIMIT_BUY_ITEM2), 30000);
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-      message = buffer;
-    notice:
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, 0, 0, 0);
-      break;
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 255, 0, 0, 0);
+      return 0;
     }
 
     const int amountById = g_barterMarketItemMgr->GetAmountById(mode->drag.barterId);
@@ -621,7 +616,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     switch (a) {
     case ID_OK:
       if (!this->Purchase()) {
-        return 0;
+        break;
       }
       mode->SendMsg(MM_NPC_BARTER_MARKET_PURCHASE, 0, 0, 0, 0);
       mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
