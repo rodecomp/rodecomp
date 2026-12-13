@@ -64,7 +64,8 @@ constexpr void std::_Sort_unchecked<int *, JobTitleLess>(int * _First, int * _La
 // OFFSET: 0x00E064C0
 // FUNCTION: fn_23736
 int CSession::AddAchievementJobTitle(int id) {
-  int value = g_achievementMgr->GetRewardTitleId(id);
+  CAchievementMgr* achievementMgr = g_achievementMgr;
+  int value = achievementMgr->GetRewardTitleId(id);
   if (value == -1) {
     return -1;
   }
