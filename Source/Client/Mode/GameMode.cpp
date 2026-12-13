@@ -9527,12 +9527,12 @@ void CGameMode::Update() {
       }
     }
 
-    const int frames = GetSkipFrameCount();
+    int frames = GetSkipFrameCount();
     g_updateTick = frames;
     this->ProcessInput();
     ResourceMgr::Instance().UpdateTransient();
     if (frames > 0) {
-      for (int frame = frames; frame != 0; --frame) {
+      while (frames-- > 0) {
         g_effectMgr->Update();
         this->scene->OnProcess();
         void (GroundGeometry::* const updateWater)() = &GroundGeometry::UpdateWater;
@@ -9583,8 +9583,9 @@ void CGameMode::Update() {
   }
 
   this->TakeScreenshot();
+  unsigned char* pending = this->pendingStatPoints;
   for (int index = 0; index < 6; ++index) {
-    if (this->pendingStatPoints[index] > 0) {
+    if (pending[index] > 0) {
       StatusPointRequestPacket packet;
       packet.packetType = ID_CZ_STATUS_CHANGE;
       if (index == 0) {
@@ -9603,7 +9604,7 @@ void CGameMode::Update() {
       packet.amount = 1;
       if (this->isPlayerDead == 0) {
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        --this->pendingStatPoints[index];
+        --pending[index];
       }
     }
   }
