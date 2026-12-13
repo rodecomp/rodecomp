@@ -1253,25 +1253,28 @@ void CUIEditCtrl::Invalidate() {
 void CUIStaticImage::Paint() {
   this->ClearSurface(0xFFFF00FF);
 
-  CBitmapRes* res = this->image;
-  if (!res) {
+  if (this->image == nullptr) {
     return;
   }
 
-  const bool transparent = this->transparent != 0;
   if (100 != this->scale) {
-    const float factor = static_cast<float>(this->scale) / 100.0f;
-    const int height = static_cast<int>(static_cast<float>(res->image.height) * factor);
-    const int width = static_cast<int>(static_cast<float>(res->image.width) * factor);
-    if (transparent) {
-      this->DrawAuxiliaryScaled(1, 0, 0, width, height, res, 1, false);
+    if (this->transparent) {
+      this->DrawAuxiliaryScaled(
+        1, 0, 0, static_cast<int>(this->image->image.width * (this->scale / 100.0f)),
+        static_cast<int>(this->image->image.height * (this->scale / 100.0f)), this->image, 1, false
+      );
     } else {
-      this->DrawBitmapScaled(0, 0, width, height, res, 0);
+      this->DrawBitmapScaled(
+        0, 0, static_cast<int>(this->image->image.width * (this->scale / 100.0f)),
+        static_cast<int>(this->image->image.height * (this->scale / 100.0f)), this->image, 0
+      );
     }
-  } else if (transparent) {
-    this->DrawAuxiliary(1, 0, 0, res, true, false);
   } else {
-    this->DrawBitmap(0, 0, res, false);
+    if (this->transparent) {
+      this->DrawAuxiliary(1, 0, 0, this->image, true, false);
+    } else {
+      this->DrawBitmap(0, 0, this->image, false);
+    }
   }
 }
 
@@ -3822,9 +3825,7 @@ void CUITextViewer::AddLine(const std::string& text) {
 void CUITextViewer::AddLineChild(UIWindow* child) {
   child->Move(child->geometry.x, child->geometry.y + this->contentHeight);
   this->AddChildFront(child);
-  const int x = child->geometry.x;
-  const int y = child->geometry.y;
-  this->childPositions[child] = POINT{x, y};
+  this->childPositions[child] = {child->geometry.x, child->geometry.y};
 }
 
 // OFFSET: 0x009D8E30
