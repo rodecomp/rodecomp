@@ -3532,11 +3532,11 @@ void CLoginMode::OnChangeState(int value) {
       }
       std::sprintf(text + std::strlen(text), server.address.name);
       {
+        std::string status;
         std::string green = "^00B509";
         std::string orange = "^FF7800";
         std::string red = "^FF0000";
         std::string purple = "^BA00FF";
-        std::string status;
         switch (server.address.userCount) {
         case SERVER_LOAD_NICE:
           status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", green.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NICE), text));
