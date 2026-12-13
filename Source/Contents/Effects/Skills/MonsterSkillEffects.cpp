@@ -5125,8 +5125,9 @@ void CHawkVumerangEffect::Open() {
   this->orbitCenter = Add(this->originPosition, this->targetPosition) * 0.5f;
 
   const vector3d delta = Subtract(this->originPosition, this->targetPosition);
-  this->orbitRadius = SquareRoot(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 0.5f;
-  this->startAngle = std::acos(static_cast<double>(this->targetPosition.x - this->orbitCenter.x) / this->orbitRadius);
+  const float radius = SquareRoot(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 0.5f;
+  this->orbitRadius = radius;
+  this->startAngle = std::acos(static_cast<double>(this->targetPosition.x - this->orbitCenter.x) / radius);
   if (this->orbitCenter.z > this->targetPosition.z) {
     this->startAngle = 6.283184f - this->startAngle;
   }
