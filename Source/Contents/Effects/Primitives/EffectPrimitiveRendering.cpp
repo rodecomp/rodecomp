@@ -118,13 +118,6 @@ static RenderVertex ProjectedVertex(const matrix& wtm, const vector3d& vec) {
   return reinterpret_cast<RenderVertex&>(vertex);
 }
 
-// INLINED
-static void MatrixMultRef(vector3d& r, const vector3d& other, const matrix& b) {
-  r.x = other.x * b.values[0] + other.y * b.values[3] + other.z * b.values[6] + b.values[9];
-  r.y = other.x * b.values[1] + other.y * b.values[4] + other.z * b.values[7] + b.values[10];
-  r.z = other.x * b.values[2] + other.y * b.values[5] + other.z * b.values[8] + b.values[11];
-}
-
 // OFFSET: 0x00BCD960
 // FUNCTION: fn_19865
 void CEffectPrim::DrawEffectPrimitive15(matrix& wtm) {
@@ -8874,19 +8867,19 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
 
       mat1.MakeXRotation(radian[1]);
       mat1.AppendYRotation(radian[0]);
-      MatrixMultRef(vec1, vector3d{0.0f, 0.0f, this->state.radius}, mat1);
+      TransformPrimitiveVertex(mat1.values, vector3d{0.0f, 0.0f, this->state.radius}, vec1);
 
       mat2.MakeXRotation(radian[3]);
       mat2.AppendYRotation(radian[0]);
-      MatrixMultRef(vec2, vector3d{0.0f, 0.0f, this->state.radius}, mat2);
+      TransformPrimitiveVertex(mat2.values, vector3d{0.0f, 0.0f, this->state.radius}, vec2);
 
       mat3.MakeXRotation(radian[1]);
       mat3.AppendYRotation(radian[2]);
-      MatrixMultRef(vec3, vector3d{0.0f, 0.0f, this->state.radius}, mat3);
+      TransformPrimitiveVertex(mat3.values, vector3d{0.0f, 0.0f, this->state.radius}, vec3);
 
       mat4.MakeXRotation(radian[3]);
       mat4.AppendYRotation(radian[2]);
-      MatrixMultRef(vec4, vector3d{0.0f, 0.0f, this->state.radius}, mat4);
+      TransformPrimitiveVertex(mat4.values, vector3d{0.0f, 0.0f, this->state.radius}, vec4);
       vec1 += this->placement.position;
       vec2 += this->placement.position;
       vec3 += this->placement.position;
