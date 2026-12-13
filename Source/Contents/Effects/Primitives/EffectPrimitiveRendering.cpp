@@ -1205,11 +1205,13 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   }
 
   const RagEffectScene& master = this->state.master->scene;
+  const int finalRed = master.colorChannels[0] != -1 ? static_cast<unsigned char>(master.colorChannels[0]) : red;
+  const int finalGreen = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : green;
+  const int finalBlue = master.colorChannels[2] != -1 ? static_cast<unsigned char>(master.colorChannels[2]) : blue;
   const int destBlend = master.colorChannels[3] != -1 ? master.colorChannels[3] : blend;
-  const unsigned char finalRed = master.colorChannels[0] != -1 ? static_cast<unsigned char>(master.colorChannels[0]) : red;
-  const unsigned char finalGreen = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : green;
-  const unsigned char finalBlue = master.colorChannels[2] != -1 ? static_cast<unsigned char>(master.colorChannels[2]) : blue;
-  const std::uint32_t color = (((((static_cast<std::uint32_t>(alpha) << 8) + finalRed) << 8) + finalGreen) << 8) + finalBlue;
+  const std::uint32_t color =
+    (((((static_cast<std::uint32_t>(alpha) << 8) + static_cast<unsigned char>(finalRed)) << 8) + static_cast<unsigned char>(finalGreen)) << 8) +
+    static_cast<unsigned char>(finalBlue);
 
   float right;
   float left;
@@ -1240,27 +1242,15 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
 
   this->state.triangles[*rpCnt].sourceBlend = 5;
   this->state.triangles[*rpCnt].destinationBlend = destBlend;
-  {
-    alignas(16) RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-    g_renderer->Project(&vec1.x, wtm.values, vertex);
-    this->state.triangles[*rpCnt].vertices[0] = vertex;
-  }
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[0]) = TransformVert(wtm, vec1);
   this->state.triangles[*rpCnt].vertices[0].diffuse = color;
   this->state.triangles[*rpCnt].vertices[0].u = left;
   this->state.triangles[*rpCnt].vertices[0].v = textureV;
-  {
-    alignas(16) RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-    g_renderer->Project(&vec2.x, wtm.values, vertex);
-    this->state.triangles[*rpCnt].vertices[1] = vertex;
-  }
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[1]) = TransformVert(wtm, vec2);
   this->state.triangles[*rpCnt].vertices[1].diffuse = color;
   this->state.triangles[*rpCnt].vertices[1].u = right;
   this->state.triangles[*rpCnt].vertices[1].v = textureV;
-  {
-    alignas(16) RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-    g_renderer->Project(&vec3.x, wtm.values, vertex);
-    this->state.triangles[*rpCnt].vertices[2] = vertex;
-  }
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[2]) = TransformVert(wtm, vec3);
   this->state.triangles[*rpCnt].vertices[2].diffuse = color;
   this->state.triangles[*rpCnt].vertices[2].u = right;
   this->state.triangles[*rpCnt].vertices[2].v = 0.0f;
@@ -1273,27 +1263,15 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
 
   this->state.triangles[*rpCnt].sourceBlend = 5;
   this->state.triangles[*rpCnt].destinationBlend = destBlend;
-  {
-    alignas(16) RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-    g_renderer->Project(&vec4.x, wtm.values, vertex);
-    this->state.triangles[*rpCnt].vertices[0] = vertex;
-  }
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[0]) = TransformVert(wtm, vec4);
   this->state.triangles[*rpCnt].vertices[0].diffuse = color;
   this->state.triangles[*rpCnt].vertices[0].u = left;
   this->state.triangles[*rpCnt].vertices[0].v = 0.0f;
-  {
-    alignas(16) RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-    g_renderer->Project(&vec3.x, wtm.values, vertex);
-    this->state.triangles[*rpCnt].vertices[1] = vertex;
-  }
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[1]) = TransformVert(wtm, vec3);
   this->state.triangles[*rpCnt].vertices[1].diffuse = color;
   this->state.triangles[*rpCnt].vertices[1].u = right;
   this->state.triangles[*rpCnt].vertices[1].v = 0.0f;
-  {
-    alignas(16) RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0, 0xFF000000, 0.0f, 0.0f};
-    g_renderer->Project(&vec1.x, wtm.values, vertex);
-    this->state.triangles[*rpCnt].vertices[2] = vertex;
-  }
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[2]) = TransformVert(wtm, vec1);
   this->state.triangles[*rpCnt].vertices[2].diffuse = color;
   this->state.triangles[*rpCnt].vertices[2].u = left;
   this->state.triangles[*rpCnt].vertices[2].v = textureV;
