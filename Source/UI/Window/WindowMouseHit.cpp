@@ -279,7 +279,8 @@ int UIWindowMgr::ProcessMouse() {
   } else {
     UIWindow* window = this->HitTestWindows(x, y);
 
-    if (!this->modalWindows.empty() && this->modalWindows.back() && window) {
+    bool modalActive = !this->modalWindows.empty() && this->modalWindows.back() && window;
+    if (modalActive) {
       UIWindow* modalWindow = this->modalWindows.back();
       if (modalWindow != window && !window->IsDescendantOf(modalWindow)) {
         window = nullptr;
