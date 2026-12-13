@@ -15,7 +15,8 @@ void UIWindowMgr::StoreSnapRectangle(UIWindow* window) {
     }
   }
 
-  if (!g_serviceOptions.Get(TT_WINDOW_SNAP_ON_OFF) || !window) {
+  const bool snap = g_serviceOptions.Get(TT_WINDOW_SNAP_ON_OFF);
+  if (!snap || !window) {
     return;
   }
 
