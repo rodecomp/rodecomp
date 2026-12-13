@@ -297,13 +297,13 @@ void UINavigationroadiconWnd::OnLBtnUp(int x, int y) {
     }
   }
 
-  if (slot != 0) {
+  if (slot >= 1 && slot <= 8) {
     if (g_windowMgr.navigationWnd) {
       g_windowMgr.navigationWnd->SendMsg(nullptr, UM_SETCURITEM, slot, 0, 0, 0);
     }
 
     const int column = slot > 4 ? slot - 4 : slot;
-    this->icon->Move(column * 36 - 26, slot < 5 ? 24 : 60);
+    this->icon->Move(slot >= 1 && slot <= 8 ? column * 36 - 26 : 0, slot < 5 ? 24 : 60);
   }
 
   this->Invalidate();
