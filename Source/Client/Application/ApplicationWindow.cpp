@@ -56,12 +56,12 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     if (g_serverLanguage->candidateCount != 0) {
       std::string candidates[9];
       int info[4];
-      const int first = g_serverLanguage->selection - g_serverLanguage->selection % 9;
+      const unsigned int first = g_serverLanguage->selection - g_serverLanguage->selection % 9;
       const int last = first + 9 < g_serverLanguage->candidateCount ? first + 9 : g_serverLanguage->candidateCount;
-      const int count = last - first;
       info[0] = g_serverLanguage->selection % 9;
       info[1] = (g_serverLanguage->selection + 8) / 9;
       info[2] = (g_serverLanguage->candidateCount + 8) / 9;
+      const int count = last - first;
       info[3] = count;
       for (int i = 0; i < count; ++i) {
         candidates[i] = g_serverLanguage->Candidate(first + i);
