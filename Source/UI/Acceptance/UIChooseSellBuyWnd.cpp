@@ -7408,9 +7408,9 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
 
   const CSession& lists = g_session;
   int top = this->m_listTop;
+  const int rowHeight = this->m_rowHeight;
   if (x < 252) {
     int index = 0;
-    const int rowHeight = this->m_rowHeight;
     for (int row = 0; row < 4; ++row) {
       if (y >= top && y <= top + rowHeight) {
         index = row + (this->m_page - 1) * 8;
@@ -7431,12 +7431,10 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
       ++it;
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
-  }
-
-  if (x < 444) {
+  } else if (x < 444) {
     int index = 0;
     for (int row = 0; row < 4; ++row) {
-      if (y >= top && y <= top + this->m_rowHeight) {
+      if (y >= top && y <= top + rowHeight) {
         index = this->m_page * 8 - 4 + row;
         int count = lists.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
@@ -7448,34 +7446,34 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
         this->m_selected = row + 4;
         break;
       }
-      top += this->m_rowHeight;
+      top += rowHeight;
     }
     std::list<ITEM_INFO>::iterator it = this->items.begin();
     for (int step = 0; step < index; ++step) {
       ++it;
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
-  }
-
-  int index = this->m_selected;
-  for (int row = 0; row < 4; ++row) {
-    if (y >= top && y <= top + this->m_rowHeight) {
-      index = this->m_firstOther + row;
-      this->m_selected = index;
-      if (lists.GetNumPurchaseItems() <= index) {
-        return ITEM_INFO(0);
+  } else {
+    int index = this->m_selected;
+    for (int row = 0; row < 4; ++row) {
+      if (y >= top && y <= top + rowHeight) {
+        index = this->m_firstOther + row;
+        this->m_selected = index;
+        if (lists.GetNumPurchaseItems() <= index) {
+          return ITEM_INFO(0);
+        }
+        break;
       }
-      break;
+      top += rowHeight;
     }
-    top += this->m_rowHeight;
-  }
 
-  std::list<ITEM_INFO>::iterator it = this->m_otherItems.begin();
-  for (int step = 0; step < index; ++step) {
-    ++it;
+    std::list<ITEM_INFO>::iterator it = this->m_otherItems.begin();
+    for (int step = 0; step < index; ++step) {
+      ++it;
+    }
+    this->m_selected = ~index;
+    return it != this->m_otherItems.end() ? *it : ITEM_INFO(0);
   }
-  this->m_selected = ~index;
-  return it != this->m_otherItems.end() ? *it : ITEM_INFO(0);
 }
 
 // OFFSET: 0x008F3A80
