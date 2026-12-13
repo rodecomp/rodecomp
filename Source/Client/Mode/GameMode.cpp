@@ -9343,10 +9343,10 @@ int CGameMode::ProcessGroundClick(int result) {
                 if (state == ST_MOVE || state == ST_STAND || state == ST_DAMAGE) {
                   AiMessage message;
                   message.type = SKILL_AREA_CMD;
+                  message.level = this->skillUseLevel;
+                  message.skill = this->skillId;
                   message.x = column;
                   message.y = row;
-                  message.skill = this->skillId;
-                  message.level = this->skillUseLevel;
                   message.target = 0;
                   mercenary->SetMsg2AI(&message, 1);
                   return MOUSE_INPUT_HANDLED;
@@ -9367,10 +9367,10 @@ int CGameMode::ProcessGroundClick(int result) {
                 case ST_DAMAGE: {
                   AiMessage message;
                   message.type = SKILL_AREA_CMD;
-                  message.x = column;
-                  message.y = row;
                   message.level = this->skillUseLevel;
                   message.skill = this->skillId;
+                  message.x = column;
+                  message.y = row;
                   message.target = 0;
                   homun->SetMsg2AI(&message, 0);
                   return MOUSE_INPUT_HANDLED;
@@ -9417,13 +9417,14 @@ int CGameMode::ProcessGroundClick(int result) {
               color = 0x6600FFAA;
             }
             g_groundOverlayC = color;
-            g_groundOverlaySkip = shopSuspended ? 1 : skip;
+            g_groundOverlaySkip = shopSuspended == true ? 1 : skip;
           }
 
           std::uint32_t& clickTick = this->leftBtnClickTick;
           const DWORD now = timeGetTime();
+          const bool clickExpired = now - clickTick > 600;
           if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2) {
-            if (now <= clickTick + 600) {
+            if (!clickExpired) {
               return result;
             }
             if (this->isAutoMoveClickOn == 0) {
@@ -9446,14 +9447,13 @@ int CGameMode::ProcessGroundClick(int result) {
           }
 
           bool findClosest = true;
-          CPlayer* player = this->scene->player;
           const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
-          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != player->destCellX || row != player->destCellZ)) {
+          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != this->scene->player->destCellX || row != this->scene->player->destCellZ)) {
             int startColumn;
             int startRow;
             int startSubColumn;
             int startSubRow;
-            this->WorldSubcell(player->placement.position.x, player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
+            this->WorldSubcell(this->scene->player->placement.position.x, this->scene->player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
             if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, row) && !this->IsRegisterCell(pickedColumn, row)) {
               findClosest = false;
             }
