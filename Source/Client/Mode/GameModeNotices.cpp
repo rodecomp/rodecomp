@@ -4156,12 +4156,12 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         position.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + center.x;
         position.z = rotation.values[2] * radius + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + center.z;
         position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;
-        CEffect* effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_VISUAL, position.x, position.y, position.z, 0, -1, 0, 0);
+        CEffect* effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_VISUAL, position, 0, -1, 0, 0);
         if (effect) {
           effect->SetScale(0.5f);
           effect->SetDelay(delay);
         }
-        effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_BOTTOM, position.x, position.y, position.z, 0, -1, 0, 0);
+        effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_BOTTOM, position, 0, -1, 0, 0);
         if (effect) {
           effect->SetScale(0.5f);
           effect->SetDelay(delay);
