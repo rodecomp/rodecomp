@@ -287,8 +287,8 @@ void CEffectPrim::Render(int argument) {
       float reciprocalDepth;
       g_renderer->ProjectViewport(&this->placement.position.x, wtm.values, &x, &y, &reciprocalDepth);
       const float scale = g_renderer->ScaleDistance(reciprocalDepth);
-      const float bottom = y - scale * this->state.heightSize;
       const float right = scale * this->state.widthSize + x;
+      const float bottom = y - scale * this->state.heightSize;
       this->state.triangles[0].vertices[0].x = x;
       this->state.triangles[0].vertices[0].y = y;
       this->state.triangles[0].vertices[0].z = 0.8f;
@@ -650,17 +650,17 @@ void CEffectPrim::Render(int argument) {
         for (vector3d& corner : corners) {
           corner = vector3d{0.0f, 0.0f, 0.0f};
         }
-        corners[0].x = -200.0f;
         corners[0].y = -10.0f;
+        corners[1].y = -10.0f;
+        corners[2].y = -10.0f;
+        corners[3].y = -10.0f;
+        corners[0].x = -200.0f;
         corners[0].z = -200.0f;
         corners[1].x = 200.0f;
-        corners[1].y = -10.0f;
         corners[1].z = -200.0f;
         corners[2].x = 200.0f;
-        corners[2].y = -10.0f;
-        corners[3].x = -200.0f;
         corners[2].z = 200.0f;
-        corners[3].y = -10.0f;
+        corners[3].x = -200.0f;
         corners[3].z = 200.0f;
         this->Tei_TowardScreen(corners[0], corners[1], corners[2], corners[3], slot.alphaT, this->state.slots[1].alphaT);
         this->RenderTeiRect(&rpCnt, alpha, corners[0], corners[1], corners[2], corners[3], wtm, 1, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -698,11 +698,13 @@ void CEffectPrim::Render(int argument) {
           if (angle >= 360) {
             angle -= 360;
           }
-          curB.x = g_cosTable[angle] * outerRadius + slot.vecTNow.x;
-          curB.z = outerRadius * g_sinTable[angle] + slot.vecTNow.z;
-          curT.x = g_cosTable[angle] * radius + slot.vecTPre.x;
+          const float cosAngle = g_cosTable[angle];
+          const float sinAngle = g_sinTable[angle];
+          curB.x = cosAngle * outerRadius + slot.vecTNow.x;
+          curT.x = cosAngle * radius + slot.vecTPre.x;
+          curB.z = outerRadius * sinAngle + slot.vecTNow.z;
           curT.y = slot.vecTPre.y;
-          curT.z = radius * g_sinTable[angle] + slot.vecTPre.z;
+          curT.z = radius * sinAngle + slot.vecTPre.z;
           if (i != 0) {
             this->RenderTeiRect(&rpCnt, slot.alphaB, prevB, curB, curT, prevT, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
           }
@@ -768,12 +770,12 @@ void CEffectPrim::Render(int argument) {
       break;
     }
     case PP_3DLINE: {
-      float position[3] = {this->placement.position.x, this->placement.position.y, this->placement.position.z};
+      vector3d position = this->placement.position;
       RenderTriangleVertex top;
-      g_renderer->Project(position, wtm.values, top);
-      position[1] -= 10.0f;
+      g_renderer->Project(&position.x, wtm.values, top);
+      position.y -= 10.0f;
       RenderTriangleVertex bottom;
-      g_renderer->Project(position, wtm.values, bottom);
+      g_renderer->Project(&position.x, wtm.values, bottom);
       this->state.triangles[0].vertices[0].x = top.x;
       this->state.triangles[0].vertices[2].x = bottom.x;
       this->state.triangles[0].vertices[2].y = bottom.y;
