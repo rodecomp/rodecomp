@@ -4168,13 +4168,13 @@ __declspec(noinline) void CSevereRainStorm::SpawnTwinklingGalaxy(int index) {
 void CSevereRainStorm::SpawnStarCannon() {
   const long long ranges[5] = {13, 13, 11, 11, 9};
   const long long spread = ranges[std::min(static_cast<unsigned int>(this->effectLevel), 5u) - 1] * 50;
-  const vector3d base = {this->position[0] + 0.0f, this->position[1] - 15.0f, this->position[2] + 0.0f};
-  vector3d position = base;
+  vector3d position = Add(this->positionVector, vector3d{0.0f, -15.0f, 0.0f});
+  const float baseZ = position.z;
   const int range = static_cast<int>(spread) + 1;
   const int offsetX = ClampedRandom(range);
   const float half = static_cast<float>(spread) * g_depthAverageHalf;
-  position.x = (static_cast<float>(offsetX) - half) * 0.1f + base.x;
-  position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + base.z;
+  position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
+  position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + baseZ;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
   if (particle) {
@@ -4198,13 +4198,13 @@ void CSevereRainStorm::SpawnStarCannon() {
 void CSevereRainStorm::SpawnGalaxyStar() {
   const long long ranges[5] = {13, 13, 11, 11, 9};
   const long long spread = ranges[std::min(static_cast<unsigned int>(this->effectLevel), 5u) - 1] * 50;
-  const vector3d base = {this->position[0] + 0.0f, this->position[1] - 15.0f, this->position[2] + 0.0f};
-  vector3d position = base;
+  vector3d position = Add(this->positionVector, vector3d{0.0f, -15.0f, 0.0f});
+  const float baseZ = position.z;
   const int range = static_cast<int>(spread) + 1;
   const int offsetX = ClampedRandom(range);
   const float half = static_cast<float>(spread) * g_depthAverageHalf;
-  position.x = (static_cast<float>(offsetX) - half) * 0.1f + base.x;
-  position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + base.z;
+  position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
+  position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + baseZ;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
   if (particle) {
