@@ -402,7 +402,7 @@ FuncDrawOffset FuncDrawWNDChar::LayerAnchorOffset(int layer, const ActionFrame**
 void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
   for (auto it = layers.begin(); it != layers.end(); ++it) {
     const int& layer = *it;
-    alignas(8) std::string sprName;
+    std::string sprName;
     std::string actName;
     switch (layer) {
       case WNDCHAR_LAYER_BODY: {
@@ -413,7 +413,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
         break;
       }
       case WNDCHAR_LAYER_HEAD: {
-        int head = this->m_head;
+        alignas(8) int head = this->m_head;
         sprName = static_cast<const std::string&>(g_session.GetHeadSprName(this->m_job, this->m_sex, &head));
         actName = static_cast<const std::string&>(g_session.GetHeadActName(this->m_job, this->m_sex, &head));
         this->m_head = static_cast<short>(head);
