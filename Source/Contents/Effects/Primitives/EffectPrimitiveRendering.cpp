@@ -3181,13 +3181,13 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
     const float size = this->state.slots[ec].height[2];
     const float half = size * g_depthAverageHalf;
     const int opposite = angle >= 180 ? angle - 180 : angle + 180;
-    float cs = g_cosTable[angle];
     float sn = g_sinTable[angle];
+    float cs = g_cosTable[angle];
     this->state.slots[ec].vecBPre.x = half * cs - sn * 0.0f;
     this->state.slots[ec].vecBPre.z = half * sn + cs * 0.0f;
     this->state.slots[ec].vecBPre.y = half - this->state.slots[ec].height[4];
-    cs = g_cosTable[opposite];
     sn = g_sinTable[opposite];
+    cs = g_cosTable[opposite];
     this->state.slots[ec].vecBNow.y = this->state.slots[ec].vecBPre.y;
     this->state.slots[ec].vecBNow.x = half * cs - sn * 0.0f;
     this->state.slots[ec].vecBNow.z = half * sn + cs * 0.0f;
