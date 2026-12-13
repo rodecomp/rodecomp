@@ -124,10 +124,21 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float spread = radius * g_cosTable[tilt];
-  const float height = radius * g_sinTable[tilt];
-  const float offsetX = spread * cosine;
-  const float offsetZ = spread * sine;
+  float spread;
+  float height;
+  float offsetX;
+  float offsetZ;
+  if constexpr (framesFirst) {
+    height = radius * g_sinTable[tilt];
+    spread = radius * g_cosTable[tilt];
+    offsetZ = spread * sine;
+    offsetX = spread * cosine;
+  } else {
+    spread = radius * g_cosTable[tilt];
+    height = radius * g_sinTable[tilt];
+    offsetX = spread * cosine;
+    offsetZ = spread * sine;
+  }
 
   EffectPoint points[2];
   EffectPoint& inner = points[0];
@@ -155,12 +166,19 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
     particle->vertices[2].z = effect->lastPoints[0].z;
   }
 
-  effect->lastPoints[0].x = inner.x;
-  effect->lastPoints[0].y = inner.y;
-  effect->lastPoints[0].z = inner.z;
-  effect->lastPoints[1].x = outer.x;
-  effect->lastPoints[1].y = outer.y;
-  effect->lastPoints[1].z = outer.z;
+  if constexpr (framesFirst) {
+    effect->lastPoints[0] = inner;
+    effect->lastPoints[1].x = outer.x;
+    effect->lastPoints[1].y = outer.y;
+    effect->lastPoints[1].z = outer.z;
+  } else {
+    effect->lastPoints[0].x = inner.x;
+    effect->lastPoints[0].y = inner.y;
+    effect->lastPoints[0].z = inner.z;
+    effect->lastPoints[1].x = outer.x;
+    effect->lastPoints[1].y = outer.y;
+    effect->lastPoints[1].z = outer.z;
+  }
 }
 
 // OFFSET: 0x00B66AA0
