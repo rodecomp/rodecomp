@@ -204,8 +204,8 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           }
 
           const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-          const double scale = this->state.records[seg].scale;
           const double distance = distanceScale;
+          const double scale = this->state.records[seg].scale;
           const float top = static_cast<float>(cell.y * scale * cell.scaleY * distance + screenY);
           const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distance + screenY);
           if (!(top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f)) {
