@@ -502,9 +502,9 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         if (g_session.IsPlayerJob(pick->job)) {
           const std::intptr_t mode = this->skillUseType;
           int skillMode;
-          int shift;
-          int support;
-          int attack;
+          unsigned int shift;
+          unsigned int support;
+          unsigned int attack;
           if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
             skillMode = 1;
             shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
@@ -540,7 +540,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                 } else {
                   attack = 0;
                   if (skillMode) {
-                    const bool optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
+                    bool optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
                     attack = support;
                     if ((selfTargetOption != 0 || shift != 0) && optionalSelf == true) {
                       attack = 1;
@@ -557,7 +557,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             attack = 1;
           }
 
-          const int state = actor != nullptr ? actor->render.state : ST_DEAD;
+          int state = ST_DEAD;
+          if (actor != nullptr) {
+            state = actor->render.state;
+          }
           if (attack && state != ST_DEAD) {
             this->SetCursorAction(!skillMode ? CURSOR_ACTION_ATTACK : CURSOR_ACTION_SKILL_TARGET);
             result = MOUSE_INPUT_HANDLED;
@@ -577,7 +580,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         } else if (g_session.IsMonsterClass(pick->job)) {
           const std::intptr_t mode = this->skillUseType;
           int skillMode;
-          int attack;
+          unsigned int attack;
           if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
             skillMode = 1;
             const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
@@ -612,7 +615,11 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                 this->SetCursorAction(CURSOR_ACTION_ATTACK);
               }
             } else {
-              this->SetCursorAction(skillMode ? CURSOR_ACTION_SKILL : CURSOR_ACTION_DEFAULT);
+              if (skillMode) {
+                this->SetCursorAction(CURSOR_ACTION_SKILL);
+              } else {
+                this->SetCursorAction(CURSOR_ACTION_DEFAULT);
+              }
             }
           }
 
@@ -785,12 +792,11 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       const int job = pick->job;
       if (g_session.IsMonsterClass(job)) {
         const std::intptr_t mode = this->skillUseType;
-        int attack;
+        unsigned int attack;
         if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
           const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-          const int support = IsSupportSkill(this->skillId);
           attack = shift == 0;
-          if (support) {
+          if (IsSupportSkill(this->skillId)) {
             attack = shift;
           }
         } else {
@@ -916,7 +922,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       const std::intptr_t mode = this->skillUseType;
-      int attack;
+      unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
         attack = shift;
@@ -997,10 +1003,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         this->isAutoMoveClickOn = 0;
         const int skillUse = reinterpret_cast<int>(&this->skillUseType);
         if (!HIBYTE(GetAsyncKeyState(VK_CONTROL)) && forceOption == 0) {
-          player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 1, 0, 0, 0);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 1, 0, 0, 0);
           this->forcedAttack = 0;
         } else {
-          player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 0, 0, 0, 0);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 0, 0, 0, 0);
           this->forcedAttack = 1;
         }
         return result;
@@ -1008,7 +1014,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       default:
         if (this->skillUseType == SUT_TO_SKILL) {
           const long long skillUse = static_cast<long long>(reinterpret_cast<int>(this)) + offsetof(CGameMode, skillUseType);
-          player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 0, 0, 0, 0);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 0, 0, 0, 0);
         }
         return result;
       }
@@ -1017,7 +1023,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       return MOUSE_INPUT_UNHANDLED;
     case ACTOR_PICK_ITEM:
       if (g_mouse.buttons[0] == 1 && this->skillUseType == SUT_NOSKILL) {
-        player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, pick->accountId, 0, 0, 0, 0, 0);
+        this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, pick->accountId, 0, 0, 0, 0, 0);
       }
       break;
     case ACTOR_PICK_COMPANION: {
@@ -1037,12 +1043,11 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
       result = MOUSE_INPUT_UNHANDLED;
       const std::intptr_t mode = this->skillUseType;
-      int attack;
+      unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
         attack = shift;
-        const int support = IsSupportSkill(this->skillId);
-        if (support) {
+        if (IsSupportSkill(this->skillId)) {
           attack = shift == 0;
         }
       } else {
