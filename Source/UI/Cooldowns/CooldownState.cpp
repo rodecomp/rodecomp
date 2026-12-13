@@ -157,5 +157,6 @@ float CooldownState::Update() {
     return edge.current;
   }
 
-  return this->edges.find(this->segment)->second.origin;
+  const float origin = this->edges.find(this->segment)->second.origin;
+  return origin;
 }
