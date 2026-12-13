@@ -605,37 +605,35 @@ void UIFrameWnd::DrawBorder(int x, int y, int width, int height) {
   if (height == 0) {
     height = this->geometry.height;
   }
-  const auto load = [&](const char* name) {
-    return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
-  };
+  int i;
+  CBitmapRes* bitmap;
   const int innerWidth = width - 28;
   const int columns = TileCount(innerWidth, 14);
-  for (int i = 0; i < columns; ++i) {
-    auto* bitmap = load("유저인터페이스\\sysbox_mu.bmp");
+  for (i = 0; i < columns; ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_mu.bmp")));
     this->DrawBitmap(x + 14 + i * 14, y, bitmap, false);
   }
-  auto* bitmap = load("유저인터페이스\\sysbox_lu.bmp");
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_lu.bmp")));
   this->DrawBitmap(x, y, bitmap, false);
-  bitmap = load("유저인터페이스\\sysbox_ru.bmp");
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_ru.bmp")));
   this->DrawBitmap(x + width - bitmap->image.width, y, bitmap, false);
   const int innerHeight = height - 28;
   const int rows = TileCount(innerHeight, 14);
-  for (int i = 0; i < rows; ++i) {
-    bitmap = load("유저인터페이스\\sysbox_lm.bmp");
+  for (i = 0; i < rows; ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_lm.bmp")));
     this->DrawBitmap(x, y + 14 + i * 14, bitmap, false);
   }
-  const int top = y + 14;
-  for (int i = 0; i < rows; ++i) {
-    bitmap = load("유저인터페이스\\sysbox_rm.bmp");
-    this->DrawBitmap(x + width - bitmap->image.width, top + i * 14, bitmap, false);
+  for (i = 0; i < TileCount(innerHeight, 14); ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_rm.bmp")));
+    this->DrawBitmap(x + width - bitmap->image.width, y + 14 + i * 14, bitmap, false);
   }
-  for (int i = 0; i < TileCount(innerWidth, 14); ++i) {
-    bitmap = load("유저인터페이스\\sysbox_md.bmp");
+  for (i = 0; i < TileCount(innerWidth, 14); ++i) {
+    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_md.bmp")));
     this->DrawBitmap(x + 14 + i * 14, y + height - bitmap->image.height, bitmap, false);
   }
-  bitmap = load("유저인터페이스\\sysbox_ld.bmp");
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_ld.bmp")));
   this->DrawBitmap(x, y + height - bitmap->image.height, bitmap, false);
-  bitmap = load("유저인터페이스\\sysbox_rd.bmp");
+  bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\sysbox_rd.bmp")));
   this->DrawBitmap(x + width - bitmap->image.width, y + height - bitmap->image.height, bitmap, false);
   {
     unsigned red, green, blue;
