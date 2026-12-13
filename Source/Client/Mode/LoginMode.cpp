@@ -3434,11 +3434,7 @@ void CLoginMode::OnChangeState(int value) {
     window->SendMsg(nullptr, UM_ADD_BUTTON, ID_CLOSE, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x9FED7DA189490D5DULL, disagreeSource)), 0, 0);
     alignas(16) constexpr std::array<char, 10> agreeSource = OBFUSCATE_SOURCE("btn_agree", 0x452FEF0D7FC95565ULL);
     window->SendMsg(nullptr, UM_ADD_BUTTON, ID_NEXT, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x452FEF0D7FC95565ULL, agreeSource)), 0, 0);
-    if (g_serviceType == ServiceIndonesia) {
-      window->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(GetLicenceText()), 0, 53, 0);
-    } else {
-      window->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(GetLicenceText()), 0, 58, 0);
-    }
+    window->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(GetLicenceText()), 0, g_serviceType == ServiceIndonesia ? 53 : 58, 0);
     window->SendMsg(nullptr, UM_SET_TARGET, LMM_GOTOSELECTACCOUNT, 0, 0, 0);
     break;
   }
@@ -3508,12 +3504,11 @@ void CLoginMode::OnChangeState(int value) {
         break;
       }
 
-      if (g_session.m_launchAccountEnabled == true) {
-        g_session.m_launchAccountEnabled = false;
-      } else {
+      if (g_session.m_launchAccountEnabled != true) {
         g_modeMgr.Quit();
         break;
       }
+      g_session.m_launchAccountEnabled = false;
     }
     this->pendingCursorType = LOGIN_STATE_CONNECT_ACCOUNT_SERVER;
     break;
@@ -3535,8 +3530,8 @@ void CLoginMode::OnChangeState(int value) {
         std::string status;
         std::string green = "^00B509";
         std::string orange = "^FF7800";
-        std::string red = "^FF0000";
-        std::string purple = "^BA00FF";
+        std::string red("^FF0000", 7);
+        std::string purple("^BA00FF", 7);
         switch (server.address.userCount) {
         case SERVER_LOAD_NICE:
           status = static_cast<const std::string&>(FormatOwnedString("%s%s  ^000000%s", green.c_str(), LookupMessage(MSI_SERVER_USERCOUNT_STATE_NICE), text));
@@ -3640,8 +3635,6 @@ void CLoginMode::OnChangeState(int value) {
     this->wallpaperName = g_loginWallpaperName;
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     ConnectionEndpoint endpoint;
-    endpoint.address[0] = '\0';
-    endpoint.port = 0;
     if (!std::strstr(g_session.m_launchServerName, "Dev")) {
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x33133B977BCD03CDULL), OBFUSCATE_BYTES_TEXT("kro-acc1.ragnarok.co.kr:6900", 0x2FEB8739E5975BD1ULL));
     } else {
@@ -3655,8 +3648,8 @@ void CLoginMode::OnChangeState(int value) {
       if (g_serviceType != ServiceKorea && g_serviceType != ServiceFrance && g_serviceType != ServiceBrazil) {
         AccountLoginPacket packet;
         packet.id = ID_CA_LOGIN;
-        packet.version = g_serviceFlag07;
         std::memcpy(packet.name, this->m_accountId, sizeof(packet.name));
+        packet.version = g_serviceFlag07;
         if (g_serviceType == ServicePhilippine) {
           char password[24];
           DecryptAES(this->m_password, password, sizeof(password));
@@ -3742,10 +3735,10 @@ void CLoginMode::OnChangeState(int value) {
     g_charServerAccountIdPending = 1;
     CharServerEnterPacket packet;
     packet.id = ID_CH_ENTER;
-    packet.clientType = 0;
     packet.aid = g_session.m_aid;
     packet.authCode = g_session.m_authCode;
     packet.userLevel = g_session.m_userLevel;
+    packet.clientType = 0;
     packet.sex = static_cast<unsigned char>(g_session.m_sex);
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
     static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND))->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
@@ -3759,9 +3752,9 @@ void CLoginMode::OnChangeState(int value) {
     MakeCharacterPacket packet;
     packet.id = ID_CH_MAKE_CHAR_TRIBE;
     std::memcpy(packet.name, g_charInfo.name, sizeof(packet.name));
-    packet.slot = g_charInfo.slot;
     packet.headPalette = g_charInfo.headPalette;
     packet.head = g_charInfo.head;
+    packet.slot = g_charInfo.slot;
     packet.job = g_charInfo.job;
     packet.sex = g_charInfo.sex;
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
@@ -3894,7 +3887,7 @@ void CLoginMode::OnChangeState(int value) {
     }
     this->SendMsg(LMM_SELECT_REPLAY_DATA, 0, 0, 0, 0);
   case LOGIN_STATE_SELECT_REPLAY: {
-    this->wallpaperName = g_loginWallpaperName;
+    this->wallpaperName.assign(g_loginWallpaperName);
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     UISelectReplayDataWnd* window = static_cast<UISelectReplayDataWnd*>(g_windowMgr.EnsureWindow(WID_SELECTREPLAYDATAWND));
     ReplayFileList::Instance().Refresh();
