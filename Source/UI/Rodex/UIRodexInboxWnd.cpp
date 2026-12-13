@@ -947,9 +947,19 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
           this->ClearChecks();
           break;
         }
-      } else if (RodexMailsOfType(g_rodexMailStore->inboxType)->size() > static_cast<std::size_t>((this->page + 1) * 6)) {
-        this->ClearChecks();
-        break;
+      } else {
+        RodexMailMap* mails;
+        if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
+          mails = &g_rodexMailStore->m_mails0;
+        } else if (g_rodexMailStore->inboxType == MAIL_INBOX_ACCOUNT) {
+          mails = &g_rodexMailStore->m_mails1;
+        } else if (g_rodexMailStore->inboxType == MAIL_INBOX_RETURNED) {
+          mails = &g_rodexMailStore->m_mails2;
+        }
+        if (mails->size() > static_cast<std::size_t>((this->page + 1) * 6)) {
+          this->ClearChecks();
+          break;
+        }
       }
       break;
     }
