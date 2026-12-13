@@ -2558,7 +2558,7 @@ void UIWindow::DrawAlignedText(
     drawX -= textWidth;
     break;
   case TA_CENTER:
-    drawX = static_cast<int>((width - textWidth) * g_depthAverageHalf + drawX);
+    drawX += static_cast<int>((width - textWidth) * g_depthAverageHalf);
     break;
   }
 
