@@ -40,16 +40,16 @@ float g_fireflyModeTwelve = 12.0f;
 // GLOBAL: gl_25998
 float g_fireflyModeThirteen = 13.0f;
 
-// GLOBAL: gl_26010
+// GLOBAL: gl_29352
 float g_fireflyArcLength = 100.0f;
 
 // GLOBAL: gl_25974
 float g_changeEpsilon = 0.0001f;
 
-// GLOBAL: gl_26028
+// GLOBAL: gl_28680
 float g_trailGlowBias = 0.0002f;
 
-// GLOBAL: gl_28495
+// GLOBAL: gl_29351
 float g_segmentSpriteAlphaScale = 0.85f;
 
 // INLINED
