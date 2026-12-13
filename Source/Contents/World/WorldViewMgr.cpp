@@ -370,35 +370,37 @@ void CWorldViewMgr::ClearLevels() {
 // OFFSET: 0x00617730
 // FUNCTION: fn_04388
 int* CWorldViewMgr::LevelAreaAt(int& kind, unsigned int index, bool currentWorldOnly) {
-  if (static_cast<int>(index) >= 0 && this->levels.size() > index && (!currentWorldOnly || this->levels[index].worldIndex == this->currentWorld)) {
-    int base = 10;
-    int value = this->levels[index].level;
-    if (value < 10000) {
-      base = kind;
-    }
-    value %= 10000;
-
-    if (value > 99) {
-      kind = base + 5;
-      return &this->levels[index].area.left;
-    }
-    if (value > 49) {
-      kind = base + 4;
-      return &this->levels[index].area.left;
-    }
-    if (static_cast<unsigned int>(value - 20) <= 29) {
-      kind = base + 3;
-      return &this->levels[index].area.left;
-    }
-    if (value >= 5 && value < 20) {
-      kind = base + 2;
-      return &this->levels[index].area.left;
-    }
-    kind = base + (value >= 1 && value < 5 ? 1 : 0);
-    return &this->levels[index].area.left;
+  if (static_cast<int>(index) < 0 || this->levels.size() <= index) {
+    return nullptr;
   }
 
-  return nullptr;
+  if (currentWorldOnly && this->levels[index].worldIndex != this->currentWorld) {
+    return nullptr;
+  }
+
+  int value = this->levels[index].level;
+  if (value >= 10000) {
+    kind = 10;
+  }
+  value %= 10000;
+
+  int delta;
+  if (value > 99) {
+    delta = 5;
+  } else if (value > 49 && value <= 99) {
+    delta = 4;
+  } else if (value > 19 && value <= 49) {
+    delta = 3;
+  } else if (value > 4 && value <= 19) {
+    delta = 2;
+  } else if (value > 0 && value <= 4) {
+    delta = 1;
+  } else {
+    delta = 0;
+  }
+  kind += delta;
+
+  return &this->levels[index].area.left;
 }
 
 // OFFSET: 0x00617860
