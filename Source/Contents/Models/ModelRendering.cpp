@@ -307,11 +307,11 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
       command->texture = this->textures[texture % this->textures.size()];
       command->commandMode = commandMode;
 
-      if (alpha < 255 || command->texture->Format() == TextureFormat::A4R4G4B4) {
-        flags |= 1;
+      if (alpha == 255 && command->texture->Format() != TextureFormat::A4R4G4B4) {
+        g_renderer->Submit(command, flags);
+      } else {
+        g_renderer->Submit(command, flags | 1);
       }
-
-      g_renderer->Submit(command, flags);
       vertices = output;
     }
   }
