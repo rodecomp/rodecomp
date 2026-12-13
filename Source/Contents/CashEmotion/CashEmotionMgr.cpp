@@ -749,24 +749,26 @@ int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type) {
   }
   case CashEmotionSpecial::Yut: {
     int emotionId;
+    CashEmotionSpecial specialType = type;
     {
       std::string key("ET_YUT1");
       emotionId = this->FindEmotionIdByKey(key);
     }
     int specialId = emotionId;
-    CashEmotionSpecial specialType = type;
     this->m_specials.emplace(specialType, specialId);
     return emotionId;
   }
   case CashEmotionSpecial::Dice: {
     int emotionId;
+    CashEmotionSpecial specialType = type;
     {
       std::string key("ET_DICE1");
       auto it = this->m_emotionIds.find(key);
       emotionId = it != this->m_emotionIds.end() ? it->second : -1;
     }
-    this->m_specials.emplace(type, emotionId);
-    return emotionId;
+    int specialId = emotionId;
+    this->m_specials.emplace(specialType, specialId);
+    return specialId;
   }
   case CashEmotionSpecial::Sweat:
     return this->LookupSpecialEmotion(type, "ET_SWEAT");
