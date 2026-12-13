@@ -162,9 +162,10 @@ void SpriteLayerRenderer::QueueQuad(int layer, const SpriteQuad* quad, const std
   } else {
     std::map<int, SpriteLayerQuad>& quads = this->quads;
     memcpy_s(&entry.quad, sizeof(entry.quad), quad, sizeof(SpriteQuad));
+    const std::size_t priority = this->quads.size() + 1;
     entry.palette = palette;
     entry.blend = blend;
-    quads.emplace(this->quads.size() + 1, entry);
+    quads.emplace(priority, entry);
   }
 }
 
@@ -183,7 +184,7 @@ void SpriteLayerRenderer::DrawLayerOutlines(std::uint32_t color) {
       continue;
     }
 
-    CSprRes* sprite = found->second.sprite;
+    const SpriteLayerResources resources = found->second;
     CActRes* action = found->second.action;
     int animation;
     int frameIndex = 0;
@@ -193,25 +194,30 @@ void SpriteLayerRenderer::DrawLayerOutlines(std::uint32_t color) {
       continue;
     }
 
-    const int cellIndex = GetSlotLayer(!g_session.IsSpecialMonsterJob(this->layerViews[layer]) ? layer : SPRITE_LAYER_HEAD);
+    int cellIndex;
+    if (g_session.IsSpecialMonsterJob(this->layerViews[layer])) {
+      cellIndex = GetSlotLayer(SPRITE_LAYER_HEAD);
+    } else {
+      cellIndex = GetSlotLayer(layer);
+    }
     const SpriteFrameCell* cell = &frame->Cell(cellIndex);
-    if (!cell || !sprite) {
+    if (!cell || !resources.sprite) {
       continue;
     }
 
-    const SpriteRleImage* image = sprite->images[cell->imageType][cell->image];
+    const SpriteRleImage* image = resources.sprite->images[cell->imageType][cell->image];
     if (!image) {
       continue;
     }
 
     std::pair<int, int> itemOffset = this->GetItemOffset(layer);
-    const SpriteLayerCell resolved = this->ResolveCell(layer, cell, cellIndex, sprite, action, frame, image, animation, frameIndex, replaced);
+    const SpriteLayerCell resolved = this->ResolveCell(layer, cell, cellIndex, resources.sprite, action, frame, image, animation, frameIndex, replaced);
     itemOffset.first += resolved.offsetX;
     itemOffset.second += resolved.offsetY;
     this->pc->ApplySwing(layer, itemOffset.first, itemOffset.second, this->swingX, this->swingY);
 
-    float topRhw = 0.0f;
     float bottomRhw = 0.0f;
+    float topRhw = 0.0f;
     SpriteQuad quad;
     tagRECT box;
     std::uint32_t quadColor;
@@ -223,7 +229,7 @@ void SpriteLayerRenderer::DrawLayerOutlines(std::uint32_t color) {
     }
 
     quad.image = resolved.image;
-    const std::uint32_t* palette = this->GetPalette(layer, sprite, action);
+    const std::uint32_t* palette = this->GetPalette(layer, resources.sprite, action);
     const float negative = -offset;
     SpriteQuad outline = quad;
     outline.color = color;
