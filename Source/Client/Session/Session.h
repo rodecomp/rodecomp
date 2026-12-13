@@ -604,7 +604,19 @@ public:
   /* 5624 */ int m_homunAttackRange;
   /* 5628 */ std::uint32_t m_mercenaryAid;
   /* 562C */ char m_mercenaryName[32];
-  /* 564C */ int m_mercenaryStats[8];
+  union {
+    /* 564C */ int m_mercenaryStats[8];
+    struct {
+      /* 564C */ int m_mercenaryAtk;
+      /* 5650 */ int m_mercenaryMatk;
+      /* 5654 */ int m_mercenaryHit;
+      /* 5658 */ int m_mercenaryCritical;
+      /* 565C */ int m_mercenaryDef;
+      /* 5660 */ int m_mercenaryMdef;
+      /* 5664 */ int m_mercenaryFlee;
+      /* 5668 */ int m_mercenaryAspd;
+    };
+  };
   /* 566C */ int m_mercenaryHp;
   /* 5670 */ int m_mercenaryMaxHp;
   /* 5674 */ int m_mercenaryClass;

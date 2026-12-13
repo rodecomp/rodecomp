@@ -3184,10 +3184,14 @@ void CSession::Init() {
   this->m_monsterTalkId = -1;
   std::sprintf(this->petName, "");
   std::sprintf(this->m_homunName, "");
-  int* homunStats = this->m_homunStats;
-  for (int index = 0; index < 8; ++index) {
-    homunStats[index] = 0;
-  }
+  this->m_homunStats[0] = 0;
+  this->m_homunStats[1] = 0;
+  this->m_homunStats[2] = 0;
+  this->m_homunStats[3] = 0;
+  this->m_homunStats[4] = 0;
+  this->m_homunStats[5] = 0;
+  this->m_homunStats[6] = 0;
+  this->m_homunStats[7] = 0;
   this->m_homunJob = -1;
   this->m_homunLevel = 1;
   this->m_homunHp = 0;
@@ -3214,9 +3218,14 @@ void CSession::Init() {
 
   this->m_mercenaryClass = -1;
   std::sprintf(this->m_mercenaryName, "용병");
-  for (int index = 0; index < 8; ++index) {
-    this->m_mercenaryStats[index] = 0;
-  }
+  this->m_mercenaryAtk = 0;
+  this->m_mercenaryMatk = 0;
+  this->m_mercenaryHit = 0;
+  this->m_mercenaryCritical = 0;
+  this->m_mercenaryDef = 0;
+  this->m_mercenaryMdef = 0;
+  this->m_mercenaryFlee = 0;
+  this->m_mercenaryAspd = 0;
   this->m_mercenaryLevel = 1;
   this->m_mercenaryHp = 0;
   this->m_mercenarySp = 0;
@@ -3252,8 +3261,8 @@ void CSession::Init() {
   this->m_producibleSlotCount = 0;
   this->blockedCharacterCount = 0;
   this->m_validSlotCount = 0;
-  this->m_noSubChatWnds.erase(this->m_noSubChatWnds.begin(), this->m_noSubChatWnds.end());
-  this->m_subChatWnds.erase(this->m_subChatWnds.begin(), this->m_subChatWnds.end());
+  this->m_noSubChatWnds.clear();
+  this->m_subChatWnds.clear();
   this->m_hotkeyScript = nullptr;
   this->elementalGid = -1;
   this->LoadProhibitionLog();
