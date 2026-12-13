@@ -45,8 +45,8 @@ bool CBitmapRes::DecodeJpeg(const void* data, int bytes) {
     }
 
     for (int x = 0; x < this->image.width; ++x) {
-      int blue = input[0];
-      int green = input[1];
+      unsigned char blue = input[0];
+      unsigned char green = input[1];
       int red = input[2];
       if (red >= 0xFE && red <= 0xFF && green >= 0 && green <= 3 && blue >= 0xFE && blue <= 0xFF) {
         *out++ = 0x000A0A0Au;
