@@ -5759,9 +5759,9 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   case SR_RIDEINLIGHTNING:
     if (this->objectType != NPC_MOB_TYPE) {
       this->SetSequenceInterval(10);
-      unsigned char animation;
-      unsigned char firstFrame;
-      unsigned char lastFrame;
+      int animation;
+      int firstFrame;
+      int lastFrame;
       if (g_session.IsDoramJob(this->GetEffectiveJob(-1)) == true) {
         animation = 0x58;
         firstFrame = 4;
