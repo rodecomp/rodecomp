@@ -159,6 +159,7 @@ void DrawWorldModelLeaves(
 
 // INLINED
 static __forceinline int ClassifyViewPlanes(const OrientedBounds& bounds, const ModelViewPlanes& planes) {
+  const auto& axis = bounds.u;
   bool clipped = false;
 
   for (int plane = 0; plane < 6; ++plane) {
@@ -167,7 +168,7 @@ static __forceinline int ClassifyViewPlanes(const OrientedBounds& bounds, const 
     const float y = normal.y;
     const float z = normal.z;
     const float second = Absolute(((bounds.v.x * x + bounds.v.y * y) + bounds.v.z * z) * bounds.halfSize[1]);
-    const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * bounds.halfSize[0]);
+    const float first = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * bounds.halfSize[0]);
     const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
     const float radius = (second + first) + third;
     const float distance =
