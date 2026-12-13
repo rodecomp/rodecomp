@@ -961,9 +961,8 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
           const float intensity = dot < 0.0f ? 0.0f : dot;
           const float redLevel = intensity * diffuse[0] + ambient[0];
           const float red = redLevel > 1.0f ? 1.0f : redLevel;
-          const float greenLevel = intensity * diffuse[1] + ambient[1];
           const float blueLevel = intensity * diffuse[2] + ambient[2];
-          const float green = greenLevel > 1.0f ? 1.0f : greenLevel;
+          const float green = (intensity * diffuse[1] + ambient[1]) > 1.0f ? 1.0f : (intensity * diffuse[1] + ambient[1]);
           const float blue = blueLevel > 1.0f ? 1.0f : blueLevel;
           const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : 255.0f;
           this->faceColors[*it][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
