@@ -4279,9 +4279,8 @@ void CGrannyPc::RenderModel(
   const float lightZ = scale * direction.z;
 
   RenderBounds bounds;
-  auto& viewport = g_renderer->viewport;
-  bounds.left = static_cast<float>(viewport.width);
-  bounds.top = static_cast<float>(viewport.height);
+  bounds.left = static_cast<float>(g_renderer->viewport.width);
+  bounds.top = static_cast<float>(g_renderer->viewport.height);
   bounds.right = 0.0f;
   bounds.bottom = 0.0f;
   bounds.offset = reciprocalDepth;
