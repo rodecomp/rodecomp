@@ -2295,40 +2295,33 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
   }
 }
 
-// INLINED
-__forceinline CEffect* SpawnRuneGradeEffect(EffectLists* effects, int effectId) {
-  return effects->Spawn(g_session.m_aid, effectId, ZeroVector3d(), 0, -1, 0, 0);
-}
-
 // OFFSET: 0x00D67360
 // FUNCTION: fn_22027
 void CGameMode::ReceiveRuneGradeResult(int result, int tagId, int type, std::int64_t id, int grade, int gradeLevel) {
   if (this->HandleRuneResult(result) == RUNE_SYSTEM_SUCCESS) {
-    CEffect* effect;
-    const int previousSlots = g_runeSystemMgr->GetCurSlotCount();
-    const int state = g_runeSystemMgr->SetRuneGrade(tagId, type, id, grade, gradeLevel);
+    const int previousSlots = CRuneSystemMgr::GetInstance()->GetCurSlotCount();
+    const int state = CRuneSystemMgr::GetInstance()->SetRuneGrade(tagId, type, id, grade, gradeLevel);
     if (state == RUNE_GRADE_UPDATE_GRADE_INCREASED) {
-      effect = SpawnRuneGradeEffect(g_effectMgr, EF_RUNESET_UPGRADE_SUCCESS);
-      effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
+      CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNESET_UPGRADE_SUCCESS, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      effect->SetWindowOffset(ZeroVector3d(vector3d{784.0f, 161.0f, 0.0f}), 1, WID_RUNESYSTEMWND);
     } else if (state == RUNE_GRADE_UPDATE_LEVEL_INCREASED) {
-      effect = SpawnRuneGradeEffect(g_effectMgr, EF_RUNESET_UPGRADE_FAIL);
-      effect->SetWindowOffset(vector3d{784.0f, 161.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
+      CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNESET_UPGRADE_FAIL, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      effect->SetWindowOffset(ZeroVector3d(vector3d{784.0f, 161.0f, 0.0f}), 1, WID_RUNESYSTEMWND);
     } else {
-      effect = SpawnRuneGradeEffect(g_effectMgr, type != 0 ? EF_RUNE_ACTIVE_FINISH : EF_RUNESET_ACTIVE);
-      const vector3d offset = type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f};
-      effect->SetWindowOffset(offset, 1, WID_RUNESYSTEMWND);
+      CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, type != 0 ? EF_RUNE_ACTIVE_FINISH : EF_RUNESET_ACTIVE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      effect->SetWindowOffset(type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f}, 1, WID_RUNESYSTEMWND);
     }
 
-    if (RuneSetData* runeSet = g_runeSystemMgr->GetCurRuneSet()) {
+    if (RuneSetData* runeSet = CRuneSystemMgr::GetInstance()->GetCurRuneSet()) {
       const int slots = runeSet->CountActiveSlots();
       if (previousSlots != slots) {
-        g_runeSystemMgr->SetCurSlotCount(slots);
+        CRuneSystemMgr::GetInstance()->SetCurSlotCount(slots);
         EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshExpansion(EQUIP_EXPANSION_RUNE, -1);
       }
     }
   }
 
-  g_runeSystemMgr->SetRequestPending(false);
+  CRuneSystemMgr::GetInstance()->SetRequestPending(false);
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_RUNESYSTEMWND)) {
     window->SendMsg(window, UM_REFRESH, type, 0, 0, 0);
     window->SendMsg(nullptr, UM_SET_PRESSED, 1000, 0, 0, 0);
