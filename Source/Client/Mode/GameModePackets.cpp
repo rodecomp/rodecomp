@@ -4786,27 +4786,30 @@ void CGameMode::ReceiveItem1718List(const unsigned char* packet) {
 // FUNCTION: fn_22154
 void CGameMode::ReceiveTradeItems(int count, const TradeItemRecord* records) {
   g_session.ClearTradeItems();
+  int i = 0;
 
-  for (int i = 0; i < count; ++i) {
-    const TradeItemRecord& record = records[i];
-    ITEM_INFO item;
-    item.SetItemId(record.itemId);
-    item.itemType = record.type;
-    item.price = record.price;
-    item.realPrice = record.price;
-    item.quantity = record.quantity;
-    item.priceFactor = record.weight / 10;
-    item.refiningLevel = record.refine;
-    item.cards[0] = record.card0;
-    item.cards[1] = record.card1;
-    item.cards[2] = record.card2;
-    item.cards[3] = record.card3;
-    item.itemIndex = record.index;
-    item.identified = 1;
-    item.uniqueItem = 1;
-    if (item.quantity > 0) {
-      g_session.AppendShopItem(item);
-    }
+  if (count > 0) {
+    do {
+      const TradeItemRecord& record = records[i];
+      ITEM_INFO item;
+      item.SetItemId(record.itemId);
+      item.itemType = record.type;
+      item.price = record.price;
+      item.realPrice = record.price;
+      item.quantity = record.quantity;
+      item.priceFactor = record.weight / 10;
+      item.refiningLevel = record.refine;
+      item.cards[0] = record.card0;
+      item.cards[1] = record.card1;
+      item.cards[2] = record.card2;
+      item.cards[3] = record.card3;
+      item.itemIndex = record.index;
+      item.identified = 1;
+      item.uniqueItem = 1;
+      if (item.quantity > 0) {
+        g_session.AppendShopItem(item);
+      }
+    } while (++i < count);
   }
 
   if (UIWindow* window = g_windowMgr.EnsureWindow(WID_PARAITEMSHOPWND)) {
