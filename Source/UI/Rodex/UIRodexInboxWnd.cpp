@@ -1148,7 +1148,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         for (int i = 0; i < 6; ++i) {
           UICheckBox* check = this->checks[i];
           if (check->geometry.visible == 1 && check->geometry.state != CHECKBOX_UNCHECKED) {
-            const int id = check->m_message;
+            const std::uint32_t id = check->m_message;
             if (id != -1) {
               selected.push_back(id);
             }
