@@ -36,8 +36,8 @@ void UIWindow::AddSpriteCellOverlay(
   record.u0 = record.v0 = 0.0f;
   float left = static_cast<float>(cellX) * scale * frame->scaleX;
   float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + (cellX - 1)) * scale * frame->scaleX * extentScale;
-  float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + cellY) * scale * frame->scaleY * extentScale;
   float top = static_cast<float>(cellY) * scale * frame->scaleY;
+  float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + cellY) * scale * frame->scaleY * extentScale;
   CTexture* texture;
   if (frame->imageType == 0) {
     texture = g_renderer->atlas.Find(rle, palette, record);
@@ -101,23 +101,23 @@ void UIWindow::AddSpriteCellOverlay(
   vertices[0].z = 0.000001f;
   vertices[0].rhw = 0.999999f;
   vertices[0].u = record.u0;
-  vertices[0].diffuse = color;
   vertices[0].v = record.v0;
+  vertices[0].diffuse = color;
   vertices[1].z = 0.000001f;
   vertices[1].rhw = 0.999999f;
   vertices[1].u = record.u1;
-  vertices[1].diffuse = color;
   vertices[1].v = record.v0;
+  vertices[1].diffuse = color;
   vertices[2].z = 0.000001f;
   vertices[2].rhw = 0.999999f;
   vertices[2].u = record.u0;
-  vertices[2].diffuse = color;
   vertices[2].v = record.v1;
+  vertices[2].diffuse = color;
   vertices[3].z = 0.000001f;
   vertices[3].rhw = 0.999999f;
   vertices[3].u = record.u1;
-  vertices[3].diffuse = color;
   vertices[3].v = record.v1;
+  vertices[3].diffuse = color;
 
   PushOverlay(this->m_overlayPrimitives, primitive);
 }
