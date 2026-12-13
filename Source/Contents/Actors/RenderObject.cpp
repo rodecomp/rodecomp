@@ -3844,7 +3844,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       int row;
       mode->WorldCell(player->placement.position.x, player->placement.position.y, column, row);
       const auto attackerAid = this->render.accountId;
-      if (attackerAid == info->targetAid) {
+      if (info->targetAid == attackerAid) {
         effectId = -2;
       }
 
@@ -3853,8 +3853,8 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       const auto targetAid = this->hitTargetAid;
       message.time = timeGetTime() + delay;
       message.attackerAid = attackerAid;
-      message.cellY = cellY;
       message.cellX = cellX;
+      message.cellY = cellY;
       message.hitEffect = flag;
       message.effectId = effectId;
       message.blueDamage = info->blueDamage;
@@ -3864,12 +3864,10 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       message.monsterValue = 1;
       message.skillTarget = 0;
 
-      const std::int64_t address = reinterpret_cast<int>(&message);
       if (hitCount == 1) {
-        target->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
+        target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
       } else {
-        const std::int64_t value = damage;
-        target->SendMsg(this, AM_WILL_BE_ATTACKED, address, value, 0, 0, 0, 0);
+        target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), damage, 0, 0, 0, 0);
       }
 
       const int job = this->GetEffectiveJob(-1);
@@ -3880,8 +3878,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
             total += damage;
             message.time += g_multiHitInterval / 2;
             message.damage = damage;
-            const std::int64_t value = total;
-            target->SendMsg(this, AM_WILL_BE_ATTACKED, address, value, 0, 0, 0, 0);
+            target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
             message.time -= g_multiHitInterval / 2;
           }
         }
@@ -3890,10 +3887,9 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
         message.time += g_multiHitInterval / 2 + (g_multiHitInterval / 4 + g_multiHitInterval);
         message.damage = extraDamage;
         if (hitCount == 1) {
-          target->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
+          target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
         } else {
-          const std::int64_t value = total + extraDamage;
-          target->SendMsg(this, AM_WILL_BE_ATTACKED, address, value, 0, 0, 0, 0);
+          target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total + extraDamage, 0, 0, 0, 0);
         }
         return;
       }
@@ -3904,8 +3900,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
           message.time += g_multiHitInterval;
           total += damage;
           message.damage = damage;
-          const std::int64_t value = total;
-          target->SendMsg(this, AM_WILL_BE_ATTACKED, address, value, 0, 0, 0, 0);
+          target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
         }
       }
       break;
