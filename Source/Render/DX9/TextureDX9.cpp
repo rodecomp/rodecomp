@@ -193,8 +193,6 @@ bool CTextureDX9::Create(int width, int height, int format) {
 
   if (this->m_allowDynamic && this->m_owner->dynamicTextures) {
     const BOOL dynamic = this->m_owner->CanAutoGenerateMipmaps(nativeFormat);
-    width = this->m_textureWidth;
-    height = this->m_textureHeight;
     levels = 0;
     this->m_dynamic = dynamic;
     if (dynamic) {
