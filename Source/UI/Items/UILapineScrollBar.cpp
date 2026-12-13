@@ -262,9 +262,13 @@ void UILapineBoxWnd::Paint() {
   this->DrawCenteredText(115, 76, FormatOwnedString("%d", this->maxItems).c_str(), 14, 0, 11, 0xFFFFFF, 0);
 
   for (unsigned index = 0; index < this->items.size(); ++index) {
-    const auto position = this->MaterialPosition(index);
-    const int x = position.first;
-    const int y = position.second;
+    int x;
+    int y;
+    {
+      const auto position = this->MaterialPosition(index);
+      x = position.first;
+      y = position.second;
+    }
     this->DrawBitmap(x - 4, y + 11, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\lapine\\shadow_item_off.bmp"))), true);
     this->DrawItemAndQuantity(x, y, this->items[index], 0, 0);
   }
