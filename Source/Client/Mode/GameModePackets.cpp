@@ -26448,19 +26448,19 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_NOTIFY_HP_TO_GROUPM: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_HP_TO_GROUPM*>(g_gameModePacketBuffer);
-      const std::uint32_t aid = packet->aid;
-      if (g_session.IsMercenaryAid(aid)) {
+      if (g_session.IsMercenaryAid(packet->aid)) {
         break;
       }
-      const int hp = packet->hp;
-      const int maxHp = packet->maxHp;
-      if (CRenderObject *actor = this->scene->GetGameActorByAID(aid)) {
-        actor->SendMsg(nullptr, AM_UPDATEGAGE, hp, maxHp, 0, 0, 0, 0);
+      if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
+        actor->SendMsg(nullptr, AM_UPDATEGAGE, packet->hp, packet->maxHp, 0, 0, 0, 0);
       }
       if (g_windowMgr.messengerGroupWnd) {
-        g_windowMgr.messengerGroupWnd->SendMsg(nullptr, UM_COMMAND, ID_UPDATE_MEMBER_HP, aid, hp, maxHp);
+        g_windowMgr.messengerGroupWnd->SendMsg(nullptr, UM_COMMAND, ID_UPDATE_MEMBER_HP, static_cast<int>(packet->aid),
+                                               packet->hp,
+                                               packet->maxHp);
       }
-      g_windowMgr.NotifyItemWindows(aid, hp, maxHp);
+      g_windowMgr.NotifyItemWindows(static_cast<int>(packet->aid), packet->hp,
+                                    packet->maxHp);
       break;
     }
     case ID_ZC_NOTIFY_HP_TO_GROUPM_R2: {
