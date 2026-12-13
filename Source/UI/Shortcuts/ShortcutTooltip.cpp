@@ -73,13 +73,13 @@ void UIShortCutWnd::OnMouseHover(int x, int y) {
 
   std::string text = "";
   auto& slots = this->m_slots;
-  if (slots[index]->itemId != ITEMID_NONE) {
-    if (slots[index]->enabled != 0) {
-      CSkillInfo skill = g_session.LookupSkill(slots[index]->itemId);
-      if (!this->MatchesShortcut(skill, slots[index])) {
+  if (slots[static_cast<long long>(index)]->itemId != ITEMID_NONE) {
+    if (slots[static_cast<long long>(index)]->enabled != 0) {
+      CSkillInfo skill = g_session.LookupSkill(slots[static_cast<long long>(index)]->itemId);
+      if (!this->MatchesShortcut(skill, slots[static_cast<long long>(index)])) {
         text = shortcut;
       } else {
-        int level = slots[index]->value;
+        int level = slots[static_cast<long long>(index)]->value;
         if (IsIndexedSkill(static_cast<int>(skill.id)) && skill.level < level) {
           level = skill.level;
         }
@@ -93,7 +93,7 @@ void UIShortCutWnd::OnMouseHover(int x, int y) {
         }
       }
     } else {
-      ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(slots[index]->itemId), 1);
+      ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(slots[static_cast<long long>(index)]->itemId), 1);
       if (item.quantity == 0) {
         text = shortcut;
       } else {
