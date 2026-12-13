@@ -150,7 +150,7 @@ __forceinline void UpdateVerticesInlined(CRotateLineEffect* self, CParticle* par
     if (particleSpread == 360 && segment == 20) {
       index = static_cast<int>(particleAngle);
     }
-    const int tilt = particle->phaseParameter;
+    const int& tilt = particle->phaseParameter;
     const float tiltSine = g_sinTable[tilt];
     const float offsetX = g_cosTable[tilt] * g_cosTable[index];
     const float offsetZ = g_cosTable[tilt] * g_sinTable[index];
