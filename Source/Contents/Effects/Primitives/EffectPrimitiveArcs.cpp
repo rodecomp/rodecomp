@@ -354,8 +354,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
 
   for (int ec = 0; ec < 4; ++ec) {
     for (int seg = 0; seg < this->state.numSegment; ++seg) {
-      const EffectPrimitiveRecord& record = this->state.records[seg];
-      vector3d position = record.position + this->state.slots[ec].vecBNow;
+      vector3d position = this->state.records[seg].position + this->state.slots[ec].vecBNow;
       float yDepth = position.y;
       float xDepth = position.x;
       yDepth *= wtm.values[5];
@@ -376,7 +375,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         }
 
         const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-        const double scale = record.scale;
+        const double scale = this->state.records[seg].scale;
         const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
         const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
         if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
@@ -415,7 +414,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
             quad.color = (alpha << 24) + 0x3737FF;
           }
         } else {
-          quad.color = record.color;
+          quad.color = this->state.records[seg].color;
         }
         quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
         this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
@@ -435,7 +434,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
             quad.color = (alpha << 24) + 0x3737FF;
           }
         } else {
-          quad.color = record.color;
+          quad.color = this->state.records[seg].color;
         }
         quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
         this->DrawQuad(quad, sprite->palette, 5, 0.0f, 0.0f, 0);
