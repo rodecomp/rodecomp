@@ -162,17 +162,20 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
     case TYPE_THROWWEAPON:
     case TYPE_CANNONBALL: {
       const int column = this->HitTestSlot(x, y);
-      if (column != -1 && 9 * grid.rows <= 9 * g_session.m_hotkeyPage + column) {
-        if (g_session.ItemSlotActive()) {
-          g_session.AssignItemShortcut(static_cast<std::uint32_t>(item.GetItemId()), column);
-          Refresh(window);
-        }
+      if (column != -1) {
+        const int index = 9 * g_session.m_hotkeyPage + column;
+        if (9 * grid.rows <= index) {
+          if (g_session.ItemSlotActive()) {
+            g_session.AssignItemShortcut(static_cast<std::uint32_t>(item.GetItemId()), column);
+            Refresh(window);
+          }
 
-        if (g_modeMgr.currentMode) {
-          g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        }
+          if (g_modeMgr.currentMode) {
+            g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+          }
 
-        return;
+          return;
+        }
       }
     }
     }
@@ -210,8 +213,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
 
         const std::uint32_t itemId = item.GetItemId();
         g_session.AssignShortcut(0, itemId, 0, index, static_cast<int>(bank));
-        if (value.slot != (9 * g_session.m_hotkeyPage + column)) {
-          RemoveFirst(g_session.m_requestTimers, (9 * g_session.m_hotkeyPage + column));
+        if (value.slot != index) {
+          RemoveFirst(g_session.m_requestTimers, index);
         }
 
         Refresh(window);
