@@ -309,15 +309,15 @@ void CLightSphereEffect::OnProcess() {
       float corner2X;
       float corner2Z;
       if (0.0f == particle->animationParameters[0]) {
-        corner1X = g_effectHoverUpperY;
-        corner1Z = 0.0f;
         corner2X = g_depthAverageHalf;
+        corner1Z = 0.0f;
         corner2Z = 0.0f;
+        corner1X = g_effectHoverUpperY;
       } else {
-        corner1X = 0.0f;
-        corner1Z = g_effectHoverUpperY;
         corner2X = 0.0f;
+        corner1Z = g_effectHoverUpperY;
         corner2Z = g_depthAverageHalf;
+        corner1X = 0.0f;
       }
 
       particle->vertices[0].z = corner0Z;
