@@ -392,11 +392,13 @@ void UIItemReformWnd::SelectItem(ITEM_INFO* item) {
   this->resultItem.SetItemId(info->resultItem);
   this->resultItem.itemType = 5;
   this->resultItem.identified = 1;
-  this->resultItem.refiningLevel = this->selectedItem->refiningLevel + static_cast<int>(info->changeRefineValue);
+  ITEM_INFO* const& selected = this->selectedItem;
+  const ITEM_INFO& source = *selected;
+  this->resultItem.refiningLevel = source.refiningLevel + static_cast<int>(info->changeRefineValue);
   SecureZeroMemory(this->resultItem.options, sizeof(this->resultItem.options));
   if (info->randomOptionCode.size() == 0) {
-    memcpy_s(this->resultItem.options, sizeof(this->resultItem.options), this->selectedItem->options, this->selectedItem->optionCount * 5);
     this->resultItem.optionCount = this->selectedItem->optionCount;
+    memcpy_s(this->resultItem.options, sizeof(this->resultItem.options), this->selectedItem->options, this->selectedItem->optionCount * 5);
   } else if (info->randomOptionCode != "G0") {
     this->resultItem.optionCount = 1;
     this->resultItem.options[0].id = g_itemOptionPlaceholderId;
@@ -410,15 +412,13 @@ void UIItemReformWnd::SelectItem(ITEM_INFO* item) {
     this->resultItem.grade = this->selectedItem->grade;
   }
 
-  for (std::map<int, std::uint64_t>::iterator it = info->materials.begin(), end = info->materials.end(); it != end; ++it) {
-    const int id = it->first;
-    const int quantity = static_cast<int>(it->second);
+  std::for_each(info->materials.begin(), info->materials.end(), [this](std::pair<int, std::uint64_t> entry) {
     ITEM_INFO material;
-    material.SetItemId(id);
-    material.quantity = quantity;
+    material.SetItemId(entry.first);
+    material.quantity = static_cast<int>(entry.second);
     material.identified = 1;
     this->materials.push_back(material);
-  }
+  });
 
   {
     UIButton* button = this->reformButton;
