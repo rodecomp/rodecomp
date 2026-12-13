@@ -191,10 +191,11 @@ void CRenderer::DrawOverlays() {
     s_screenShakeStep = 2;
   }
 
-  for (int y = this->viewport.height - 1; y >= 0; --y) {
+  const int lastRow = this->viewport.height - 1;
+  for (int y = lastRow; y >= 0; --y) {
     char* row = static_cast<char*>(this->backBuffer.pixels) + this->backBuffer.pitch * y;
     const unsigned char period = s_screenShakeStep > 10 ? 20 - s_screenShakeStep : s_screenShakeStep;
-    if (this->viewport.height == y + 1) {
+    if (lastRow == y) {
       std::memcpy(line, row, this->backBuffer.pitch);
     }
 
