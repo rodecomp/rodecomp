@@ -455,9 +455,8 @@ void ReleaseConnectionBlocks(int, ConnectionBlockList& list) noexcept {
 // FUNCTION: fn_20411
 int PacketCodecStub(void* data, std::size_t size, std::size_t* outSize, int) {
   unsigned char buffer[0x400];
-  std::size_t* out = outSize;
-  volatile int result;
-  result = 0;
+  std::size_t* volatile out = outSize;
+  volatile int result = 0;
   std::memcpy(buffer, data, size);
   std::memcpy(data, buffer, size);
   *out = size;
