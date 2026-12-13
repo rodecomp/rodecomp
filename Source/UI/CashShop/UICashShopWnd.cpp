@@ -1222,7 +1222,7 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       break;
     }
 
-    const int maximum = std::max(count - this->m_visibleCount, 0);
+    const int maximum = count <= this->m_visibleCount ? 0 : count - this->m_visibleCount;
 
     if (maximum == 0) {
       if (static_cast<int>(this->m_scrollIndex) > 0) {
