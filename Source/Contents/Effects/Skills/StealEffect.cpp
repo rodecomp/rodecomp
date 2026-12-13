@@ -48,12 +48,12 @@ void CSteal::SpawnParticles() {
 
     const int liftRoll = rand() % 90;
     const float lift = -static_cast<float>((liftRoll >= 0 ? liftRoll : 0) + 60) / 100.0f;
-    const float liftStep = -(lift / static_cast<float>(life));
+    const float liftStep = -(lift / static_cast<float>(life)) * 2.0f;
 
     const int scaleRoll = rand() % 100;
     const float scale = static_cast<float>((scaleRoll >= 0 ? scaleRoll : 0) + 100) / 100.0f;
     const float scaleStep = -(scale / static_cast<float>(life));
-    const int fadeStart = life - life / 3;
+    const float fadeStart = static_cast<float>(life - life / 3);
 
     matrix rotation;
     rotation.MakeYRotation(GetRadian(static_cast<int>(static_cast<float>(yaw))));
@@ -84,9 +84,9 @@ void CSteal::SpawnParticles() {
     params[1] = static_cast<float>(yaw);
     params[2] = static_cast<float>(pitch);
     params[3] = lift;
-    params[4] = liftStep + liftStep;
+    params[4] = liftStep;
     params[5] = scaleStep;
-    params[6] = static_cast<float>(fadeStart);
+    params[6] = fadeStart;
 
     particle->velocity.x = velocity.x;
     particle->velocity.y = velocity.y;
@@ -146,24 +146,18 @@ void CSteal::UpdateParticle(CSpriteParticle* particle) {
   matrix rotation;
   rotation.MakeYRotation(GetRadian(static_cast<int>(particle->animationParameters[0])));
 
-  EffectPoint& offset = this->offsets[index];
-  float moveX = 0.0f * rotation.values[3];
-  moveX += 0.0f * rotation.values[0];
-  moveX += distance * rotation.values[6];
-  moveX += rotation.values[9];
-  float moveZ = 0.0f * rotation.values[5];
-  moveZ += 0.0f * rotation.values[2];
-  moveZ += distance * rotation.values[8];
-  moveZ += rotation.values[11];
+  vector3d move;
+  MatrixMult(move, vector3d{0.0f, 0.0f, distance}, rotation);
+  this->offsets[index].x += move.x;
   this->offsets[index].y += lift;
-  offset.z += moveZ;
-  offset.x += moveX;
+  this->offsets[index].z += move.z;
 
+  const EffectPoint& offset = this->offsets[index];
   position += origin;
   position.x += offset.x;
-  const float& offsetY = offset.y;
-  position.y += offsetY;
+  position.y += offset.y;
   position.z += offset.z;
+
   const float newScale = scaleStep + scale;
 
   if (lift > 0.0f) {
