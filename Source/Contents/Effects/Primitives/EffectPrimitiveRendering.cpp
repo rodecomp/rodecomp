@@ -5585,13 +5585,37 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 // OFFSET: 0x00BD9FC0
 // FUNCTION: fn_19893
 __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float scale, unsigned char red, unsigned char green, unsigned char blue) {
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  float cs1;
+  float sn1;
+  vector3d vec1;
+  vec1.x = 0.0f;
+  vec1.y = 0.0f;
+  vec1.z = 0.0f;
+  vector3d vec2;
+  vec2.x = 0.0f;
+  vec2.y = 0.0f;
+  vec2.z = 0.0f;
+  vector3d vec3;
+  vec3.x = 0.0f;
+  vec3.y = 0.0f;
+  vec3.z = 0.0f;
+  vector3d vec4;
+  vec4.x = 0.0f;
+  vec4.y = 0.0f;
+  vec4.z = 0.0f;
+  vector3d vec5;
+  vector3d vec6;
+  vector3d vec7;
+  vector3d vec8;
   int rpCnt = 0;
+  int count;
+  int angle;
+  float rx;
+  int ec;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  angle = 0;
+
+  for (ec = 0; ec < 4; ++ec) {
     if (this->state.slots[ec].life == 1) {
       if (this->state.slots[ec].flag1[4] == 1) {
         red = 255;
@@ -5599,8 +5623,10 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
         blue = 20;
       }
 
-      const float rx = this->state.slots[ec].distance * scale;
-      const float length = 4.0f;
+      rx = this->state.slots[ec].distance * scale;
+
+      float length;
+      length = 4.0f;
 
       this->state.slots[ec].vecBPre.x = g_cosTable[static_cast<int>(this->state.slots[ec].height[3])] * length;
       this->state.slots[ec].vecBPre.z = g_sinTable[static_cast<int>(this->state.slots[ec].height[3])] * length;
@@ -5611,16 +5637,50 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       this->state.slots[ec].vecTNow.x = g_cosTable[static_cast<int>(this->state.slots[ec].height[15])] * length;
       this->state.slots[ec].vecTNow.z = g_sinTable[static_cast<int>(this->state.slots[ec].height[15])] * length;
 
-      vec1.Set(g_cosTable[45] * rx, 0.0f, g_sinTable[45] * rx);
-      vec2.Set(g_cosTable[135] * rx, 0.0f, g_sinTable[135] * rx);
-      vec3.Set(g_cosTable[225] * rx, 0.0f, g_sinTable[225] * rx);
-      vec4.Set(g_cosTable[315] * rx, 0.0f, g_sinTable[315] * rx);
+      angle = 45;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec1.x = cs1 * rx;
+      vec1.z = sn1 * rx;
+      vec1.y = 0.0f;
+
+      angle += 90;
+      if (angle >= 360)
+        angle -= 360;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec2.x = cs1 * rx;
+      vec2.z = sn1 * rx;
+      vec2.y = 0.0f;
+
+      angle += 90;
+      if (angle >= 360)
+        angle -= 360;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec3.x = cs1 * rx;
+      vec3.z = sn1 * rx;
+      vec3.y = 0.0f;
+
+      angle += 90;
+      if (angle >= 360)
+        angle -= 360;
+
+      cs1 = g_cosTable[angle];
+      sn1 = g_sinTable[angle];
+      vec4.x = cs1 * rx;
+      vec4.z = sn1 * rx;
+      vec4.y = 0.0f;
+
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      const vector3d vec5{vec1.x, vec1.y, vec1.z};
-      const vector3d vec6{vec2.x, vec2.y, vec2.z};
-      const vector3d vec7{vec3.x, vec3.y, vec3.z};
-      const vector3d vec8{vec4.x, vec4.y, vec4.z};
+      vec5 = vec1;
+      vec6 = vec2;
+      vec7 = vec3;
+      vec8 = vec4;
       int dif;
 
       dif = static_cast<int>(this->state.slots[ec].height[3] - this->state.slots[0].alphaT);
@@ -5653,7 +5713,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       vec3.y -= this->state.slots[ec].height[20];
       vec4.y -= this->state.slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[1])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[2]), 0, red, green, blue,
+        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[1])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[2]), 0, red, green, blue,
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->state.slots[ec].height[7] - this->state.slots[0].alphaT);
@@ -5686,7 +5746,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       vec3.y -= this->state.slots[ec].height[20];
       vec4.y -= this->state.slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[5])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[6]), 0, red, green, blue,
+        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[5])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[6]), 0, red, green, blue,
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->state.slots[ec].height[11] - this->state.slots[0].alphaT);
@@ -5719,7 +5779,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       vec3.y -= this->state.slots[ec].height[20];
       vec4.y -= this->state.slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[9])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[10]), 0, red, green, blue,
+        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[9])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[10]), 0, red, green, blue,
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->state.slots[ec].height[15] - this->state.slots[0].alphaT);
@@ -5752,7 +5812,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       vec3.y -= this->state.slots[ec].height[20];
       vec4.y -= this->state.slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[13])), static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, static_cast<char>(this->state.slots[ec].height[14]), 0, red, green, blue,
+        &rpCnt, static_cast<short>(static_cast<int>(this->state.slots[ec].height[13])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->state.slots[ec].height[14]), 0, red, green, blue,
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
     }
