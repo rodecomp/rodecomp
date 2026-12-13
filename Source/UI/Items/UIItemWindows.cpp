@@ -1139,7 +1139,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     for (int i = 0; i < size; ++i) {
       ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(i);
       if (item.itemIndex > 0) {
-        total += item.quantity * item.realPrice;
+        const auto price = item.realPrice;
+        total += item.quantity * price;
         this->items.push_back(item);
       }
     }
