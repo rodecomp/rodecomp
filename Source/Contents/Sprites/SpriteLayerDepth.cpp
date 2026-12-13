@@ -214,16 +214,12 @@ void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, fl
       farOffset = 0.0001;
     }
 
-    double bottom = bottomDepth;
-    double top = topDepth;
     if (g_cameraDistance < robeTopLayerThreshold) {
-      bottom += nearOffset;
-      top += nearOffset;
+      quad.bottomRhw = static_cast<float>(bottomDepth + nearOffset);
+      quad.topRhw = static_cast<float>(topDepth + nearOffset);
     } else {
-      bottom += farOffset;
-      top += farOffset;
+      quad.bottomRhw = static_cast<float>(bottomDepth + farOffset);
+      quad.topRhw = static_cast<float>(topDepth + farOffset);
     }
-    quad.bottomRhw = static_cast<float>(bottom);
-    quad.topRhw = static_cast<float>(top);
   }
 }
