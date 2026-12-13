@@ -355,8 +355,15 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
   for (int ec = 0; ec < 4; ++ec) {
     for (int seg = 0; seg < this->state.numSegment; ++seg) {
       const EffectPrimitiveRecord& record = this->state.records[seg];
-      vector3d position = record.position + this->state.slots[ec].vecBNow;
-      const float depth = position.y * wtm.values[5] + position.x * wtm.values[2] + position.z * wtm.values[8] + wtm.values[11];
+      vector3d position;
+      position.y = record.position.y + this->state.slots[ec].vecBNow.y;
+      position.x = record.position.x + this->state.slots[ec].vecBNow.x;
+      position.z = record.position.z + this->state.slots[ec].vecBNow.z;
+      float yDepth = position.y;
+      float xDepth = position.x;
+      yDepth *= wtm.values[5];
+      xDepth *= wtm.values[2];
+      const float depth = yDepth + xDepth + position.z * wtm.values[8] + wtm.values[11];
 
       float screenX;
       float screenY;
