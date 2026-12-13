@@ -59,11 +59,12 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
   }
 
   int first = 0;
-  int count = static_cast<int>(this->entries.size());
+  int depth = 1;
   int best = -1;
+  int count = static_cast<int>(this->entries.size());
   int result = 0;
 
-  for (int depth = 1; depth < 100; ++depth) {
+  for (; depth < 100; ++depth) {
     for (int i = first; i < count; ++i) {
       NaviDataEntry& entry = this->entries[i];
       if (this->info != entry.link->GetLinkedInfo()) {
