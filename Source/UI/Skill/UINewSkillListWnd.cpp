@@ -1548,16 +1548,6 @@ void UINewSkillListWnd::SetSkillLevel(int skillId, int level) {
   }
 }
 
-// INLINED
-static int PlannedSkillValueOf(const std::list<NewSkillListValue>& values, int id) {
-  for (const NewSkillListValue& entry : values) {
-    if (id == entry.id) {
-      return entry.value;
-    }
-  }
-  return 0;
-}
-
 // OFFSET: 0x009B3EB0
 // FUNCTION: fn_13827
 bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
@@ -1578,14 +1568,9 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
         continue;
       }
 
-      int target;
-      if (id == skillId) {
-        target = (std::max)(static_cast<int>(info->learnedLevel), PlannedSkillValueOf(this->m_plannedSkillLevels, id)) + 1;
-        if (static_cast<int>(info->learnedLevel) >= static_cast<int>(info->maxLevel)) {
-          return false;
-        }
-      } else {
-        target = it->value;
+      const int target = id == skillId ? (std::max)(static_cast<int>(info->learnedLevel), this->SkillValueOf(id)) + 1 : it->value;
+      if (id == skillId && info->learnedLevel >= static_cast<int>(info->maxLevel)) {
+        return false;
       }
 
       if (target > static_cast<int>(info->maxLevel)) {
@@ -1637,8 +1622,8 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
       if (skill.level >= static_cast<int>(skill.maxLevel)) {
         return false;
       }
-      --this->m_skillPoints;
       ++skill.level;
+      --this->m_skillPoints;
       return true;
     }
   }
