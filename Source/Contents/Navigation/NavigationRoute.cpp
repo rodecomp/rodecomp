@@ -1531,7 +1531,6 @@ bool CNavigationManager::BuildTargetRouteLines() {
   }
 
   NaviCell cell;
-  NaviCell cellX;
   char text[50];
   std::memset(text, 0, sizeof(text));
   const int type = this->currentTarget.type;
@@ -1541,7 +1540,7 @@ bool CNavigationManager::BuildTargetRouteLines() {
     CNavi_Object* npc = static_cast<CNavi_Object*>(object);
     this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, 141, 46, npc->GetName());
     const int y = npc->GetCell(&cell)->y;
-    const int x = npc->GetCell(&cellX)->x;
+    const int x = npc->GetCell(&cell)->x;
     std::sprintf(text, "( %d %d )", x, y);
     this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 149, text, 0xDCDCDC, 0xCB6B54));
   } else if (type == NAVIGATION_TARGET_MOB) {
