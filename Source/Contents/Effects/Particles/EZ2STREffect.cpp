@@ -1617,9 +1617,10 @@ bool CEZ2STREffect::ApplyHeadOffset(CEZ2STRParticle* particle) {
       factor = scale * factor;
     }
 
-    float shiftY = factor * offsetY;
-    float shiftX = offsetX * factor;
-    if (shiftY >= 0.0f || shiftX >= 0.0f) {
+    const vector3d offset{offsetX, offsetY, 0.0f};
+    float shiftY = factor * offset.y;
+    float shiftX = offset.x * factor;
+    if (shiftX >= 0.0f || shiftY >= 0.0f) {
       vector3d position = particle->position;
       const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
       const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
