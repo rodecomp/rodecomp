@@ -368,6 +368,8 @@ static __forceinline void AdvanceCloudBody(CStormKickEffect* effect, CParticle* 
       alpha = alpha < 0 ? 0 : alpha;
     } else if (frame < 12) {
       ++alpha;
+    } else {
+      alpha += 3;
     }
     particle->alpha = alpha;
     float scale = particle->scale;
