@@ -370,19 +370,22 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
       }
 
       this->m_slotStatus[slot] = 0;
-      const int page = slot / this->m_slotsPerPage;
       int column = slot;
-      if (page != 0) {
-        column = index % (page * this->m_slotsPerPage);
+      if (slot / this->m_slotsPerPage != 0) {
+        column = index % ((slot / this->m_slotsPerPage) * this->m_slotsPerPage);
       }
       this->m_charSlotInfos[slot].x = (column % 5) * 157 + 90;
       this->m_charSlotInfos[slot].y = (column / 5) * 195 + 158;
       this->m_charSlotInfos[slot].job = character->job;
       this->m_charSlotInfos[slot].robe = character->robe;
-      const int action = character->deleteDate > 0 ? 0x10 : 0;
-      this->m_charSlotInfos[slot].actionBase = action;
+      if (character->deleteDate > 0) {
+        this->m_charSlotInfos[slot].actionBase = 0x10;
+        this->m_charSlotInfos[slot].action = 0x10;
+      } else {
+        this->m_charSlotInfos[slot].actionBase = 0;
+        this->m_charSlotInfos[slot].action = 0;
+      }
       this->m_charSlotInfos[slot].frame = 0;
-      this->m_charSlotInfos[slot].action = action;
 
       this->m_charSlotInfos[slot].actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(character->job, character->sex, character->bodyCostume, 0));
       this->m_charSlotInfos[slot].spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(character->job, character->sex, character->bodyCostume, 0));
@@ -423,8 +426,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     }
     UIStaticText* name = new UIStaticText();
     name->SetSize(100, 20);
-    const int centerX = (column % 5) * 157 + 88;
-    name->Move(centerX, (column / 5) * 195 + 21);
+    name->Move((column % 5) * 157 + 88, (column / 5) * 195 + 21);
     name->SetFont(0, 11, 1, 0);
     name->SetColor(0x37, 0x41, 0x77);
     this->AddChild(name);
@@ -433,7 +435,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     const CharacterInfo* character = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
     if (character != nullptr) {
       name->SetTextFitted(character->name);
-      name->Move(centerX - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2, (column / 5) * 195 + 189);
+      name->Move((column % 5) * 157 + 88 - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2, (column / 5) * 195 + 189);
     }
   }
 
