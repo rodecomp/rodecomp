@@ -4315,10 +4315,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       break;
     }
     default:
-      CSkillActionMgr::GetInstance()->OnGroundSkillEffect(
-        *reinterpret_cast<const std::uint16_t*>(packet + 2), *reinterpret_cast<const std::int16_t*>(packet + 0xA),
-        *reinterpret_cast<const std::int16_t*>(packet + 0xC), *reinterpret_cast<const std::int16_t*>(packet + 8), reinterpret_cast<int>(actor)
-      );
+      CSkillActionMgr::GetInstance()->OnGroundSkillEffect(message.skillId, message.x, message.y, message.level, reinterpret_cast<int>(actor));
       break;
     }
   } else {
