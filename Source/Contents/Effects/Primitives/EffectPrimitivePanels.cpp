@@ -119,20 +119,22 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     }
 
     float rest = g_projectionDepthNumerator - slot.height[9];
-    vec[0].x = g_cosTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[1].x;
-    vec[0].z = g_sinTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[1].z;
-    vec[3].x = g_cosTable[bend] * (rest * g_fogDepthOffset) + vec[2].x;
-    vec[3].z = g_sinTable[bend] * (rest * g_fogDepthOffset) + vec[2].z;
+    const float half = rest * g_foldingRibbonHalfWidth;
+    const float fog = rest * g_fogDepthOffset;
+    vec[0].x = g_cosTable[bend] * half + vec[1].x;
+    vec[0].z = g_sinTable[bend] * half + vec[1].z;
+    vec[3].x = g_cosTable[bend] * fog + vec[2].x;
+    vec[3].z = g_sinTable[bend] * fog + vec[2].z;
     this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
     vector3d mid1;
     vector3d mid2;
     mid1 = vec[0];
     mid2 = vec[3];
-    vec[0].z = g_sinTable[bend] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[0].x = g_cosTable[bend] * g_foldingRibbonHalfWidth + vec[1].x;
-    vec[3].z = g_sinTable[bend] * g_fogDepthOffset + vec[2].z;
+    vec[0].z = g_sinTable[bend] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[3].x = g_cosTable[bend] * g_fogDepthOffset + vec[2].x;
+    vec[3].z = g_sinTable[bend] * g_fogDepthOffset + vec[2].z;
     vec[1] = mid1;
     vec[2] = mid2;
     this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
@@ -145,20 +147,20 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
     rest = g_projectionDepthNumerator - slot.height[9];
     mid1 = vec[0];
     mid2 = vec[3];
+    vec[3].x = g_cosTable[bend] * (rest * g_fogDepthOffset) + vec[3].x;
+    vec[3].z = g_sinTable[bend] * (rest * g_fogDepthOffset) + vec[3].z;
     vec[0].x = g_cosTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[0].x;
     vec[0].z = g_sinTable[bend] * (rest * g_foldingRibbonHalfWidth) + vec[0].z;
-    vec[3].z = g_sinTable[bend] * (rest * g_fogDepthOffset) + vec[3].z;
-    vec[3].x = g_cosTable[bend] * (rest * g_fogDepthOffset) + vec[3].x;
     vec[1] = mid1;
     vec[2] = mid2;
     this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, slot.height[9], 1.0f, 0);
 
     mid1 = vec[0];
     mid2 = vec[3];
-    vec[3].z = g_sinTable[bend] * g_fogDepthOffset + vec[2].z;
+    vec[0].z = g_sinTable[bend] * g_foldingRibbonHalfWidth + vec[1].z;
     vec[0].x = g_cosTable[bend] * g_foldingRibbonHalfWidth + vec[1].x;
     vec[3].x = g_cosTable[bend] * g_fogDepthOffset + vec[2].x;
-    vec[0].z = g_sinTable[bend] * g_foldingRibbonHalfWidth + vec[1].z;
+    vec[3].z = g_sinTable[bend] * g_fogDepthOffset + vec[2].z;
     vec[1] = mid1;
     vec[2] = mid2;
     this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec[1]), static_cast<vector3d&>(vec[0]), static_cast<vector3d&>(vec[3]), static_cast<vector3d&>(vec[2]), wtm, 0, static_cast<char>(slot.height[1]), 0, shade, shade, 255, 0.0f, 1.0f, 0.0f, slot.height[9], 0);
