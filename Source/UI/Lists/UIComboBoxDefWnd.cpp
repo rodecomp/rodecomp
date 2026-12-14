@@ -626,10 +626,12 @@ void UIDescriptRace::DrawRaceDescription() {
     POINT point = imf->GetLongPoint(layer, action, frame);
     if (layer == SPRITE_LAYER_HEAD) {
       const ActionFrame* body = &static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(job, g_session.m_sex, job, 0)))->Frame(action, frame);
-      if (actionFrame->anchorCount != 0 && body->anchorCount != 0 && actionFrame->anchors[0].attachmentId == body->anchors[0].attachmentId) {
-        point.x += body->anchors[0].x - actionFrame->anchors[0].x;
-        point.y += body->anchors[0].y - actionFrame->anchors[0].y;
-      }
+      [&]() {
+        if (actionFrame->anchorCount != 0 && body->anchorCount != 0 && actionFrame->anchors[0].attachmentId == body->anchors[0].attachmentId) {
+          point.x += body->anchors[0].x - actionFrame->anchors[0].x;
+          point.y += body->anchors[0].y - actionFrame->anchors[0].y;
+        }
+      }();
     }
 
     const SpriteFrameCell& cell = actionFrame->Cell(layer);
