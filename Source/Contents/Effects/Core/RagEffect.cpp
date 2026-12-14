@@ -5416,7 +5416,9 @@ void CRagEffect::FirstAid() {
 // OFFSET: 0x00C51D80
 // FUNCTION: fn_20191
 void CRagEffect::GRANDCROSS2(char flag) {
-  CopyVector(this->placement.position, this->state.parent->placement.position);
+  this->placement.position.x = this->state.parent->placement.position.x;
+  this->placement.position.y = this->state.parent->placement.position.y;
+  this->placement.position.z = this->state.parent->placement.position.z;
   if (this->state.stateCnt != 0) {
     return;
   }
