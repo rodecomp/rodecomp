@@ -2836,11 +2836,14 @@ void CRandomHitEffect::OnProcess() {
   }
 
   CEZ2STRParticle* particle = this->emitter;
-  const vector3d base = {this->position[0], this->position[1], this->position[2]};
+  vector3d base;
+  base = this->positionVector;
+  vector3d offset;
+  offset = particle->offset;
   vector3d& target = particle->position;
-  target.x = particle->offset.x + base.x;
-  target.y = base.y + particle->offset.y;
-  target.z = base.z + particle->offset.z;
+  target.x = offset.x + base.x;
+  target.y = base.y + offset.y;
+  target.z = base.z + offset.z;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
   this->active = this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
