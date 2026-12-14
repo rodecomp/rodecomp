@@ -76,6 +76,7 @@ constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >* 
 #include <vector>
 
 template __declspec(noinline) std::string std::operator+(const char* const, const std::string&);
+template std::vector<int>::vector(const std::vector<int>&);
 template std::_List_node<UITreeNode*, void*>* std::list<UITreeNode*>::_Emplace<UITreeNode* const&>(std::_List_node<UITreeNode*, void*>* const, UITreeNode* const&);
 template __declspec(noinline) std::_List_node<std::vector<UINaviLinkButton*>, void*>* std::allocator<std::_List_node<std::vector<UINaviLinkButton*>, void*>>::allocate(const std::size_t);
 template __declspec(noinline) std::_List_node<std::vector<UIItemTagButton*>, void*>* std::allocator<std::_List_node<std::vector<UIItemTagButton*>, void*>>::allocate(const std::size_t);

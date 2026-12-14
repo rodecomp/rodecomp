@@ -2066,6 +2066,121 @@ static std::string ItemTagButtonLabel(const UIItemTagButton* button) {
   return button->label;
 }
 
+// OFFSET: 0x008816E0
+// FUNCTION: fn_11299
+bool UIChatHisBox::Name(const std::string& encoded, std::string& output) {
+  if (encoded.substr(0, 6) == "00000T") {
+    const int id = g_navigationLinkParser->ItemLinkMessageId(encoded);
+
+    if (g_itemTagOwner->maxTipId >= id) {
+      std::string abbreviated;
+      output = g_itemTagOwner->Title(id, &abbreviated, 17);
+
+      if (!abbreviated.empty()) {
+        output = abbreviated;
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  std::vector<std::int32_t> fields;
+  this->DecodeItemLinkFields(encoded, fields);
+  ITEM_INFO item;
+
+  if (this->ItemFromLinkFields(fields, item)) {
+    output = item.DisplayName(0);
+    return true;
+  }
+
+  return false;
+}
+
+// OFFSET: 0x0087FD70
+// FUNCTION: fn_11275
+bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& position, const char* original) {
+  std::size_t close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
+
+  if (close == std::string::npos) {
+    return false;
+  }
+
+  while (close != std::string::npos) {
+    remaining = remaining.substr(0, close);
+    std::size_t begin = remaining.find(g_itemLinkTagBegin.c_str(), 0, g_itemLinkTagBegin.size());
+
+    if (close != std::string::npos && begin == std::string::npos) {
+      position += static_cast<unsigned>(g_itemLinkTagEnd.size());
+      remaining = original;
+      remaining = remaining.substr(position);
+      return true;
+    }
+
+    close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
+
+    while (begin != std::string::npos) {
+      position += static_cast<unsigned>(begin);
+      remaining = remaining.substr(begin + g_itemLinkTagBegin.size());
+      begin = remaining.find(g_itemLinkTagBegin.c_str(), 0, g_itemLinkTagBegin.size());
+      close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
+
+      if (begin == std::string::npos) {
+        encoded = remaining;
+        remaining = original;
+        std::string name("");
+
+        if (!this->Name(encoded, name)) {
+          position += static_cast<unsigned>(encoded.size()) + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
+          remaining = remaining.substr(position);
+          return true;
+        }
+
+        remaining = remaining.substr(position + encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size());
+      } else {
+        position += static_cast<unsigned>(g_itemLinkTagBegin.size());
+      }
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00879390
+// FUNCTION: fn_11216
+std::string UIChatHisBox::Convert(const std::string& text) {
+  if (!_mbsstr(reinterpret_cast<const unsigned char*>(text.c_str()), reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str()))) {
+    return text;
+  }
+
+  std::string remaining = text;
+  std::string result = "";
+  unsigned position = 0;
+  unsigned previous = 0;
+
+  for (;;) {
+    std::string encoded = "";
+
+    if (!this->Next(remaining, encoded, position, text.c_str())) {
+      break;
+    }
+
+    result += text.substr(previous, position - previous);
+    std::string name = "";
+
+    if (this->Name(encoded, name)) {
+      name = this->BracketName(name);
+      result += name;
+      position += static_cast<unsigned>(encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size());
+    }
+
+    previous = position;
+  }
+
+  result += remaining;
+  return result;
+}
+
 // OFFSET: 0x00882460
 // FUNCTION: fn_11305
 std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& source) {
@@ -2080,7 +2195,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
   std::vector<UIItemTagButton*> buttons;
   UIItemTagButton* button;
 
-  for (;;) {
+  while (true) {
     std::string encoded = "";
     previous = position;
     if (!this->Next(remaining, encoded, position, source.c_str())) {
@@ -2185,8 +2300,8 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
   std::string result;
   std::string link;
 
-  for (;;) {
-    const std::size_t begin = remaining.find(g_naviLinkTagBegin);
+  while (true) {
+    const std::size_t begin = remaining.find(g_naviLinkTagBegin.c_str(), 0, g_naviLinkTagBegin.size());
     if (begin == std::string::npos) {
       break;
     }
@@ -2195,13 +2310,13 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     result += remaining.substr(0, begin);
     source = source.substr(begin);
     link = remaining.substr(begin);
-    const std::size_t end = link.find(g_naviLinkTagEnd);
+    const std::size_t end = link.find(g_naviLinkTagEnd.c_str(), 0, g_naviLinkTagEnd.size());
     if (end == std::string::npos) {
       break;
     }
     link = link.substr(0, end + g_naviLinkTagEnd.size());
 
-    const std::string name = g_navigationLinkParser->FormatNavigationLink(link, false);
+    const std::string name = GetNavigationLinkParser()->FormatNavigationLink(link, false);
     std::string label(linkOpenTag);
     label += this->FitTextToWidth(name, this->geometry.width / 2);
     label += linkCloseTag;
@@ -2209,12 +2324,9 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     std::string tail;
     const std::string line(text);
     const std::size_t position = line.find(label);
-    do {
-      if (position == std::string::npos) {
-        break;
-      }
+    if (position != std::string::npos) {
       tail = line.substr(position + label.size());
-    } while (false);
+    }
 
     UINaviLinkButton* button = new (std::nothrow) UINaviLinkButton();
     button->link = link;
@@ -2225,10 +2337,11 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     button->m_hoverColor = 0x82F2E1;
     button->SetId(ID_NAVI_LINK);
     const int height = button->geometry.height;
-    button->ResizeToTextClipped(
-        this->TextWidth(label.c_str(), 0, 0, 12, 0, 0) + 1, height);
+    const int width = this->TextWidth(label.c_str(), 0, 0, 12, 0, 0) + 1;
+    button->ResizeToTextClipped(width, height);
     this->AddChild(button);
-    buttons.push_back(button);
+    UINaviLinkButton* const added = button;
+    buttons.push_back(added);
     button->line = static_cast<int>(this->lines.size());
     button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->horizontalOffset;
 
@@ -2238,7 +2351,7 @@ std::string UIChatHisBox::RenderNavigationLinks(const char* text, std::string& s
     remaining = source;
   }
 
-  if (!buttons.empty()) {
+  if (buttons.size() != 0) {
     this->naviLinks.push_back(buttons);
   }
   return result;
