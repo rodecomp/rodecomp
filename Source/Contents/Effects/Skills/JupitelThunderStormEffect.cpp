@@ -19,9 +19,6 @@
 // GLOBAL: gl_26012
 const float g_jupitelThunderStormHeightOffset = 15.0f;
 
-// GLOBAL: gl_26013
-const int g_jupitelThunderStormCorners[4][2] = {{-1, 1}, {1, 1}, {-1, -1}, {1, -1}};
-
 namespace {
 struct Corners {
   int values[4][2];
@@ -95,13 +92,13 @@ void CJupitelThunderStormEffect::Open() {
     static_cast<CEZ2STRParticle*>(this->particle)->m_angle = angle;
   }
 
-  const Corners corners = *reinterpret_cast<const Corners*>(g_jupitelThunderStormCorners);
+  const Corners corners = {{{-1, 1}, {1, 1}, {-1, -1}, {1, -1}}};
   int index = 0;
   const int level = this->effectLevel - 1;
   const int rings = level / 4;
   const int lastDelay = (level / 2 + 6) * 150;
-  for (int time = 80; time <= lastDelay; time += 80, ++index) {
-    const int& delay = time;
+  int delay = 80;
+  for (int time = 80; time <= lastDelay; time += 80, ++index, delay = time) {
     CEZ2STRParticle* bolt = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
     if (bolt) {
       const int range = (rings * 10 + 25) / 2;
