@@ -24,7 +24,7 @@ public:
   void SetSprAct(int job, int value, int unused) override;
   void SetSprJob(int value) override;
   void SetSprHead(int value) override;
-  void SetSprWeapon(int first, int second) override;
+  void SetSprWeapon(std::int64_t weapon) override;
   void SetSprAccessory(int value) override;
   void SetImfFileName() override;
 

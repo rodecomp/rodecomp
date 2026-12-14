@@ -4700,8 +4700,7 @@ void CGameMode::ReceiveSpriteChange(const unsigned char* data) {
       actor->RefreshAccessory3();
       break;
     case LOOK_WEAPON: {
-      const std::int64_t weapons = packet->value;
-      actor->SetSprWeapon(static_cast<int>(weapons), static_cast<int>(weapons >> 32));
+      actor->SetSprWeapon(packet->value);
       break;
     }
     case LOOK_HEAD_BOTTOM:

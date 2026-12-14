@@ -51,7 +51,7 @@ public:
   ) override;
   void SetSprJob(int job) override;
   void SetSprHead(int value) override;
-  void SetSprWeapon(int first, int second) override;
+  void SetSprWeapon(std::int64_t weapon) override;
   void SetSprWeapon2(std::int64_t weapon) override;
   void SetSprAccessory(int value) override;
   void SetSprAccessory2(int value) override;
@@ -286,7 +286,7 @@ public:
   void SetSprAct2(int first, int second, int third, std::int64_t weapon, int sixth, int seventh, int eighth, int ninth, int tenth, int eleventh) override;
   void SetSprJob(int value) override;
   void SetSprHead(int value) override;
-  void SetSprWeapon(int first, int second) override;
+  void SetSprWeapon(std::int64_t weapon) override;
   void SetSprWeapon2(std::int64_t weapon) override;
   void SetSprAccessory(int value) override;
   void SetSprAccessory2(int value) override;

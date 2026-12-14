@@ -1359,7 +1359,7 @@ void CGameActor::SetSprJob(int) {
 
 // OFFSET: 0x00CC2E40
 // FUNCTION: fn_21152
-void CGameActor::SetSprWeapon(int, int) {
+void CGameActor::SetSprWeapon(std::int64_t) {
 }
 
 // INLINED
@@ -2663,7 +2663,7 @@ void CNpc::SetSprAccessory(int) {
 
 // OFFSET: 0x005A1AB0
 // FUNCTION: fn_03075
-void CNpc::SetSprWeapon(int, int) {
+void CNpc::SetSprWeapon(std::int64_t) {
 }
 
 // OFFSET: 0x005A19A0

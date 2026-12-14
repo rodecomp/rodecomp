@@ -99,9 +99,6 @@ unsigned char g_statusRefreshSuppressed;
 // GLOBAL: gl_25150
 static std::uint32_t g_groundShadowPixels[35 * 35];
 
-// GLOBAL: gl_24556
-float terrainSubcellFraction = 0.0625f;
-
 // GLOBAL: gl_28505
 float g_jitterDistanceScale = 400.0f;
 
@@ -401,13 +398,8 @@ void CGrannyPc::SetSprWeapon2(std::int64_t) {
 
 // OFFSET: 0x00DB3720
 // FUNCTION: fn_22648
-void CGrannyPc::SetSprWeapon(int weaponLow32, int weaponHigh32) {
-  struct WeaponValueParts {
-    int low32;
-    int high32;
-  };
-  const WeaponValueParts values = {weaponLow32, weaponHigh32};
-  std::memcpy(&this->weaponPair, &values, sizeof(values));
+void CGrannyPc::SetSprWeapon(std::int64_t weapon) {
+  this->weaponPair = weapon;
 }
 
 // OFFSET: 0x00DB3C30
@@ -1189,28 +1181,32 @@ void CPc::ApplyLayerEffects(
         screenY + 1.0
       );
 
-      double left;
-      double right;
-      const int boxTop = box->top;
+      float left;
+      float right;
       if ((cell->mirrored & 1) != 0) {
-        left = static_cast<double>((static_cast<short>(image->doubleWidth) + 1) * image->width + cell->x + offsetX) * factor * cell->scaleX;
-        right = static_cast<double>(offsetX + cell->x) * factor * cell->scaleX;
-        if (boxTop >= g_renderer->viewport.height || boxTop <= 0 || box->right >= g_renderer->viewport.width || box->left <= 0) {
+        left = static_cast<float>(
+          static_cast<double>((static_cast<short>(image->doubleWidth) + 1) * image->width + cell->x + offsetX) * factor * cell->scaleX * scale +
+          screenX
+        ) + shift;
+        right = static_cast<float>(static_cast<double>(cell->x + offsetX) * factor * cell->scaleX * scale + screenX + 1.0) + shift;
+        if (box->top >= g_renderer->viewport.height || box->top <= 0 || box->right >= g_renderer->viewport.width || box->left <= 0) {
           continue;
         }
       } else {
-        if (boxTop >= g_renderer->viewport.height || box->bottom <= 0 || box->left >= g_renderer->viewport.width || box->right <= 0) {
+        left = static_cast<float>(static_cast<double>(cell->x + offsetX) * factor * cell->scaleX * scale + screenX) + shift;
+        right = static_cast<float>(
+          static_cast<double>((static_cast<short>(image->doubleWidth) + 1) * image->width + cell->x + offsetX) * factor * cell->scaleX * scale +
+          screenX + 1.0
+        ) + shift;
+        if (box->top >= g_renderer->viewport.height || box->bottom <= 0 || box->left >= g_renderer->viewport.width || box->right <= 0) {
           continue;
         }
-        left = static_cast<double>(cell->x + offsetX) * factor * cell->scaleX;
-        right = static_cast<double>((static_cast<short>(image->doubleWidth) + 1) * image->width + cell->x + offsetX) * factor * cell->scaleX;
       }
-
       jitter.image = image;
-      jitter.left = static_cast<float>(scale * left + screenX) + shift;
-      jitter.right = static_cast<float>(scale * right + screenX + 1.0) + shift;
+      jitter.left = left;
+      jitter.right = right;
       jitter.top = top - static_cast<float>(hover);
-      jitter.bottom = (static_cast<float>(boxTop) - top) * g_depthAverageHalf + bottom - static_cast<float>(hover);
+      jitter.bottom = (static_cast<float>(box->top) - top) * g_depthAverageHalf + bottom - static_cast<float>(hover);
       jitter.bottomRhw = static_cast<float>(depth) * 0.000005f + bottomRhw + 0.00001f;
       jitter.topRhw = static_cast<float>(depth) * 0.000005f + topRhw + 0.00001f;
       if ((this->render.flags & 0x800) != 0) {
@@ -1484,10 +1480,11 @@ void CPc::SetSprWeapon2(std::int64_t weapon) {
 
 // OFFSET: 0x00DB3740
 // FUNCTION: fn_22649
-void CPc::SetSprWeapon(int first, int second) {
-  this->weaponPair = *reinterpret_cast<const std::int64_t*>(&first);
+void CPc::SetSprWeapon(std::int64_t weapon) {
+  this->weaponPair = weapon;
 
-  if (!g_session.IsJobWeaponTypeAllowed(this->GetEffectiveJob(-1), *reinterpret_cast<const std::int64_t*>(&first))) {
+  const int job = this->GetEffectiveJob(-1);
+  if (!g_session.IsJobWeaponTypeAllowed(job, weapon)) {
     this->LoadEquipAction(5, "");
     this->LoadEquipSprite(5, "");
     this->LoadEquipAction(6, "");
@@ -2492,7 +2489,7 @@ void CPc::SetSprActFull(int first, int second, int third, std::int64_t weapon, i
 
   this->SetActorJob(job);
   this->SetSprHead(this->head);
-  this->SetSprWeapon(this->weapon, this->secondaryWeapon);
+  this->SetSprWeapon(this->weaponPair);
   this->SetSprAccessory(this->accessory);
   this->SetSprAccessory2(this->accessory2);
   this->SetSprAccessory3(this->accessory3);
@@ -2708,7 +2705,7 @@ void CGrannyPc::SetSprActFull(int first, int second, int third, std::int64_t wea
   this->render.bodyPalette = eleventh;
   this->SetActorJob(first);
   this->SetSprHead(this->head);
-  this->SetSprWeapon(this->weapon, this->secondaryWeapon);
+  this->SetSprWeapon(this->weaponPair);
   this->SetSprAccessory(this->accessory);
   this->SetSprAccessory2(this->accessory2);
   this->SetSprAccessory3(this->accessory3);
@@ -5014,7 +5011,7 @@ void CPc::SendMsg(
     this->SetImfFileName();
     const std::int64_t weapon = this->GetWeapon();
     if (static_cast<std::uint64_t>(weapon - 1) <= 103) {
-      this->SetSprWeapon(static_cast<int>(weapon), static_cast<int>(weapon >> 32));
+      this->SetSprWeapon(weapon);
     } else {
       this->SetSprWeapon2(weapon);
     }
@@ -5130,8 +5127,8 @@ void CPc::SendMsg(
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
-    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
-    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
@@ -5163,8 +5160,8 @@ void CPc::SendMsg(
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
-    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubX - 8);
-    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * terrainSubcellFraction * static_cast<float>(entry->startSubY - 8);
+    this->placement.position.x += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubX - 8);
+    this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
@@ -5242,38 +5239,37 @@ void CPc::SendMsg(
       break;
     }
 
-    int effectId;
+    CMsgEffect* effect;
     switch (this->bodyStyle) {
     case JT_HUNTER_H:
-      effectId = MAKETYPE_BIRD_EFFECT2;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BIRD_EFFECT2, &this->placement.position, this->render.accountId, true);
       break;
     case JT_HUNTER_B:
-      effectId = MAKETYPE_BIRD_EFFECT3;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BIRD_EFFECT3, &this->placement.position, this->render.accountId, true);
       break;
     case JT_GANGSI:
-      effectId = MAKETYPE_BIRD_EFFECT4;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BIRD_EFFECT4, &this->placement.position, this->render.accountId, true);
       break;
     case JT_DEATHKNIGHT:
-      effectId = MAKETYPE_BIRD_EFFECT5;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BIRD_EFFECT5, &this->placement.position, this->render.accountId, true);
       break;
     case JT_COLLECTOR:
-      effectId = MAKETYPE_BIRD_EFFECT6;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BIRD_EFFECT6, &this->placement.position, this->render.accountId, true);
       break;
     case JT_RANGER:
     case JT_RANGER_H:
     case JT_RANGER_B:
     case JT_RANGER_2ND:
-      effectId = MAKETYPE_OWL_EFFECT;
+      effect = mode->SpawnMsgEffect(MAKETYPE_OWL_EFFECT, &this->placement.position, this->render.accountId, true);
       break;
     case JT_WINDHAWK:
     case JT_WOLF_WINDHAWK:
-      effectId = MAKETYPE_WINDHAWK_HAWK_EFFECT;
+      effect = mode->SpawnMsgEffect(MAKETYPE_WINDHAWK_HAWK_EFFECT, &this->placement.position, this->render.accountId, true);
       break;
     default:
-      effectId = MAKETYPE_BIRD_EFFECT;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BIRD_EFFECT, &this->placement.position, this->render.accountId, true);
       break;
     }
-    CMsgEffect* effect = mode->SpawnMsgEffect(effectId, &this->placement.position, this->render.accountId, true);
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     effect->SetAnimationSpeed(6.0f);
     this->AddMsgEffect(effect);
@@ -5285,19 +5281,19 @@ void CPc::SendMsg(
       break;
     }
 
-    int effectId;
+    CMsgEffect* effect = nullptr;
     switch (this->bodyStyle) {
     case JT_RANGER_B:
     case JT_WOLF_RANGER_B:
-      effectId = MAKETYPE_BABY_WARG_EFFECT;
+      effect = mode->SpawnMsgEffect(MAKETYPE_BABY_WARG_EFFECT, &this->placement.position, this->render.accountId, true);
       break;
     case JT_WINDHAWK:
     case JT_WOLF_WINDHAWK:
-      effectId = MAKETYPE_WINDHAWK_WOLF_EFFECT;
+      effect = mode->SpawnMsgEffect(MAKETYPE_WINDHAWK_WOLF_EFFECT, &this->placement.position, this->render.accountId, true);
       break;
     case JT_RANGER_2ND:
       if (g_session.IsBabyJob(this->GetEffectiveJob(-1)) == true) {
-        effectId = MAKETYPE_BABY_WARG_EFFECT;
+        effect = mode->SpawnMsgEffect(MAKETYPE_BABY_WARG_EFFECT, &this->placement.position, this->render.accountId, true);
         break;
       }
       [[fallthrough]];
@@ -5305,12 +5301,11 @@ void CPc::SendMsg(
     case JT_RANGER_H:
     case JT_WOLF_RANGER:
     case JT_WOLF_RANGER_H:
-      effectId = MAKETYPE_WARG_EFFECT;
+      effect = mode->SpawnMsgEffect(MAKETYPE_WARG_EFFECT, &this->placement.position, this->render.accountId, true);
       break;
     default:
-      return;
+      break;
     }
-    CMsgEffect* effect = mode->SpawnMsgEffect(effectId, &this->placement.position, this->render.accountId, true);
     if (!effect) {
       break;
     }
@@ -5435,14 +5430,56 @@ void CGrannyPc::SendMsg(
   case AM_DELETE_CHICKEN: {
     this->SetSprJob(this->GetEffectiveJob(-1));
     this->SetImfFileName();
-    const std::int64_t weapon = this->GetWeapon();
-    this->SetSprWeapon(static_cast<int>(weapon), static_cast<int>(weapon >> 32));
+    this->SetSprWeapon(this->GetWeapon());
     this->SetSprShield(this->shield);
     this->SetHeadPaletteName();
     this->SetBodyPaletteName();
     break;
   }
-  case AM_INITSTANDENTRY:
+  case AM_INITSTANDENTRY: {
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    this->render.accountId = entry->aid;
+    CGameMode* gameMode = g_modeMgr.GetGameMode();
+    gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
+    this->placement.position.y =
+      gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
+    this->render.angle = static_cast<float>((entry->direction + 4) * 45);
+    this->moveSpeed = entry->speed;
+    this->xSize = entry->xSize;
+    this->ySize = entry->ySize;
+    this->movementState[5] = entry->cellX;
+    this->destCellY = entry->cellY;
+    this->headDir = entry->headDir;
+    this->headType = entry->head;
+    entry->job = MountedJob(entry->job, entry->stateFlags);
+    this->SetSprActFull(
+      entry->job, entry->sex, entry->head, entry->weaponPair, entry->accessory, entry->accessory2,
+      entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
+    );
+    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
+    this->SetHealthState(entry->healthState);
+    this->SetGuildInfo(entry->guildId, entry->guildVersion);
+    this->SetPropensityInfo(entry->honor, entry->virtue);
+    switch (entry->state) {
+    case PCSTATE_STAND:
+      this->SetState(ST_STAND, 1);
+      break;
+    case PCSTATE_DEAD:
+      this->SetState(ST_DEAD, 1);
+      break;
+    case PCSTATE_SIT:
+      this->SetState(ST_SIT, 1);
+      break;
+    default:
+      this->SetState(ST_STAND, 1);
+      break;
+    }
+    if (c == 2 && !IsInvisible(this->stateFlags)) {
+      this->LaunchEffect(EF_ENTRY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    }
+    this->ShowPartyMemberEffect(entry->aid);
+    break;
+  }
   case AM_INITSTANDENTRY2: {
     PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
     this->render.accountId = entry->aid;
@@ -5507,14 +5544,15 @@ void CGrannyPc::SendMsg(
     this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
-    int state = ST_STAND;
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
-      state = ST_MOVE;
+      this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
+    } else {
+      this->SetState(ST_STAND, 1);
     }
-    this->SetState(state, 1);
+    this->ShowPartyMemberEffect(entry->aid);
     break;
   }
   case AM_INITMOVEENTRY2: {
@@ -5540,17 +5578,41 @@ void CGrannyPc::SendMsg(
     this->placement.position.z += static_cast<float>(mode->scene->terrain->cellSize) * 0.0625f * static_cast<float>(entry->startSubY - 8);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
-    int state = ST_STAND;
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
       this->movementState[5] = entry->destX;
       this->destCellY = entry->destY;
-      state = ST_MOVE;
+      this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
+    } else {
+      this->SetState(ST_STAND, 1);
     }
-    this->SetState(state, 1);
+    this->ShowPartyMemberEffect(entry->aid);
     break;
   }
-  case AM_MOVEENTRY:
+  case AM_MOVEENTRY: {
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    this->render.accountId = entry->aid;
+    this->moveSpeed = entry->speed;
+    this->routeStartTick = entry->moveStartTick;
+    this->headDir = 0;
+    entry->job = MountedJob(entry->job, entry->stateFlags);
+    this->SetSprActFull(
+      entry->job, entry->sex, entry->head, entry->weaponPair, entry->accessory, entry->accessory2,
+      entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
+    );
+    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
+    this->SetHealthState(entry->healthState);
+    this->SetGuildInfo(entry->guildId, entry->guildVersion);
+    this->SetPropensityInfo(entry->honor, entry->virtue);
+    if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
+      this->movementState[5] = entry->destX;
+      this->destCellY = entry->destY;
+      this->SetState(ST_MOVE, 1);
+      this->pathStartCell = 0;
+    }
+    this->ShowPartyMemberEffect(entry->aid);
+    break;
+  }
   case AM_MOVEENTRY2: {
     PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
     this->render.accountId = entry->aid;
@@ -5572,6 +5634,7 @@ void CGrannyPc::SendMsg(
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
     }
+    this->ShowPartyMemberEffect(entry->aid);
     break;
   }
   case AM_CHANGE_RANK:

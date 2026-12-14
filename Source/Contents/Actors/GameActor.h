@@ -200,7 +200,7 @@ public:
   virtual void SetSprAct2(int first, int second, int third, std::int64_t weapon, int sixth, int seventh, int eighth, int ninth, int tenth, int eleventh);
   virtual void SetSprJob(int value);
   virtual void SetSprHead(int value);
-  virtual void SetSprWeapon(int first, int second);
+  virtual void SetSprWeapon(std::int64_t weapon);
   virtual void SetSprWeapon2(std::int64_t weapon);
   virtual void SetSprAccessory(int value);
   virtual void SetSprAccessory2(int value);
