@@ -2716,7 +2716,7 @@ void CPneumaticusProcellaEffect::Open() {
   for (int i = 0; i < 40; ++i) {
     const double x = scale * offsetsX[ClampedRandom(6)];
     const double z = scale * offsetsZ[ClampedRandom(9)];
-    const int delay = ClampedRandom(200) + (i + i / 10 * 20) * 100;
+    const long long delay = ClampedRandom(200) + (i + i / 10 * 20) * 100;
 
     CEZ2STRParticle* emitter =
         static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
