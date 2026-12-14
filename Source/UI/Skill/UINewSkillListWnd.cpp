@@ -342,9 +342,10 @@ void UINewSkillListWnd::DrawSkillList() {
         int levelX;
         if (usesLevel) {
           int useLevel = g_session.UseLevel(static_cast<int>(skill.id));
-          if (useLevel <= 0 || useLevel > skill.level) {
+          if (useLevel <= 0) {
             useLevel = skill.level;
           }
+          useLevel = std::min(useLevel, skill.level);
           levelX = (this->m_locked == 0 ? 37 : 25) + textX;
           std::sprintf(text, "%2d", useLevel);
           this->DrawTextAt(levelX, textY, text, 0, 0, 12, useLevel == skill.level ? (shade << 8 | shade) << 8 | shade : 255, 0, 0);
