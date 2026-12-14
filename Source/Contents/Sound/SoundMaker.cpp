@@ -1365,7 +1365,8 @@ void CNpc::UpdateMinimapMarker() {
     if (this->attachedEffect) {
       this->attachedEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
       this->attachedEffect = nullptr;
-      this->attachedEffectId = QTYPE_NONE;
+      this->minimapMarkerCell[0] = QTYPE_NONE;
+      this->minimapMarkerCell[1] = 0;
     }
 
     CMsgEffect* effect = mode->SpawnMsgEffect(
@@ -1382,7 +1383,8 @@ void CNpc::UpdateMinimapMarker() {
   if (this->attachedEffect) {
     this->attachedEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
     this->attachedEffect = nullptr;
-    this->attachedEffectId = QTYPE_NONE;
+    this->minimapMarkerCell[0] = QTYPE_NONE;
+    this->minimapMarkerCell[1] = 0;
   }
 }
 
