@@ -247,8 +247,6 @@ void UIRoMapWnd::DrawArrow(
   ScreenPoint from, ScreenPoint to, ScreenPoint startMin, ScreenPoint startMax, ScreenPoint endMin, ScreenPoint endMax, int bodyWidth, CTexture* body,
   int headWidth, CTexture* head, float progress, std::uint32_t color
 ) {
-  ScreenPoint start;
-  ScreenPoint end;
   ScreenPoint sideStart;
   ScreenPoint sideEnd;
   float dx = to.x - from.x;
@@ -268,10 +266,11 @@ void UIRoMapWnd::DrawArrow(
   const float normalY = normal * sine;
   const float offsetX = static_cast<float>(bodyWidth) * normalX;
   const float offsetY = static_cast<float>(bodyWidth) * normalY;
-  end = to;
+  ScreenPoint ends[2] = {from, to};
+  ScreenPoint& start = ends[0];
+  ScreenPoint& end = ends[1];
   sideStart = {offsetX + from.x, offsetY + from.y};
   sideEnd = {offsetX + to.x, offsetY + to.y};
-  start = from;
 
   ScreenPoint mid;
   ScreenPoint corner;
