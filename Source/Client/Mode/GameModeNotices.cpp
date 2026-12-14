@@ -5351,88 +5351,92 @@ struct RodexReadMailPacket {
 };
 #pragma pack(pop)
 
+// INLINED
+static __forceinline void ReadRodexMail(bool* found, RodexMailMap::iterator* mail, const char* text, unsigned char itemCount, unsigned char type, std::int16_t textLength, std::int64_t mailId, std::int64_t zeny) {
+  if (*found == false) {
+    RodexMailMap::iterator& mailIt = *mail;
+    g_rodexMailStore->currentMailId = mailId;
+    g_rodexMailStore->inboxType = type;
+    switch (type) {
+    case MAIL_INBOX_NORMAL:
+      mailIt = g_rodexMailStore->m_mails0.find(mailId);
+      if (mailIt != g_rodexMailStore->m_mails0.end()) {
+        *found = true;
+      }
+      break;
+    case MAIL_INBOX_ACCOUNT:
+      mailIt = g_rodexMailStore->m_mails1.find(mailId);
+      if (mailIt != g_rodexMailStore->m_mails1.end()) {
+        *found = true;
+      }
+      break;
+    case MAIL_INBOX_RETURNED:
+      mailIt = g_rodexMailStore->m_mails2.find(mailId);
+      if (mailIt != g_rodexMailStore->m_mails2.end()) {
+        *found = true;
+      }
+      break;
+    }
+
+    if (*found == true) {
+      if (!mailIt->second.isRead) {
+        --g_rodexMailStore->unreadCount;
+        if (g_rodexMailStore->unreadCount == 0) {
+          if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+          }
+        }
+      }
+
+      mailIt->second.body.insert(mailIt->second.body.end(), text, text + textLength);
+      mailIt->second.hasItem = itemCount;
+      mailIt->second.zeny = zeny;
+      mailIt->second.isRead = 1;
+    }
+  } else {
+    if (!g_windowMgr.CloseWindow(WID_RODEXCONTENTSWND)) {
+      g_windowMgr.EnsureWindow(WID_RODEXCONTENTSWND);
+      g_windowMgr.rodexContentsWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    }
+  }
+}
+
 // OFFSET: 0x00D6B120
 // FUNCTION: fn_22068
 void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const RodexReadMailPacket*>(data);
   g_session.ClearItemQuantities();
-  std::int64_t mailId = packet->mailId;
   const char* text = packet->text;
-  const unsigned char type = packet->type;
-  const std::int64_t zeny = packet->zeny;
-  const unsigned char itemCount = packet->itemCount;
-  g_rodexMailStore->currentMailId = mailId;
-  g_rodexMailStore->inboxType = type;
+  bool found = false;
+  RodexMailMap::iterator mail;
+  ReadRodexMail(&found, &mail, text, packet->itemCount, packet->type, packet->textLength, packet->mailId, packet->zeny);
+  if (found == true) {
+    for (long long i = 0; i < packet->itemCount; ++i) {
+      memcpy_s(&mail->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
 
-  RodexMailStore* store;
-  RodexMailMap* mails;
-  RodexMailMap::iterator found;
-  switch (type) {
-  case MAIL_INBOX_NORMAL:
-    store = g_rodexMailStore;
-    mails = &store->m_mails0;
-    found = mails->find(mailId);
-    break;
-  case MAIL_INBOX_ACCOUNT:
-    store = g_rodexMailStore;
-    mails = &store->m_mails1;
-    found = mails->find(mailId);
-    break;
-  case MAIL_INBOX_RETURNED:
-    store = g_rodexMailStore;
-    mails = &store->m_mails2;
-    found = mails->find(mailId);
-    break;
-  default:
-    return;
-  }
-
-  if (found == mails->end()) {
-    return;
-  }
-
-  if (!found->second.isRead) {
-    --store->unreadCount;
-    if (g_rodexMailStore->unreadCount == 0) {
-      if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-        window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+      ITEM_INFO item;
+      item.itemType = mail->second.attachments.items[i].type;
+      item.location = mail->second.attachments.items[i].expireTime;
+      item.quantity = mail->second.attachments.items[i].quantity;
+      item.cards[0] = mail->second.attachments.items[i].cards[0];
+      item.cards[1] = mail->second.attachments.items[i].cards[1];
+      item.cards[2] = mail->second.attachments.items[i].cards[2];
+      item.cards[3] = mail->second.attachments.items[i].cards[3];
+      item.SetItemId(mail->second.attachments.items[i].itemId);
+      item.identified = mail->second.attachments.items[i].identified;
+      item.damaged = mail->second.attachments.items[i].damaged;
+      item.refiningLevel = mail->second.attachments.items[i].refine;
+      item.bindOnEquip = mail->second.attachments.items[i].wearState;
+      item.sprite = mail->second.attachments.items[i].bindType;
+      item.optionCount = CountItemSlotOptions(mail->second.attachments.items[i].options);
+      for (long long option = 0; option < item.optionCount; ++option) {
+        item.options[option] = mail->second.attachments.items[i].options[option];
       }
+      item.grade = mail->second.attachments.items[i].grade;
+      g_session.AddItemToFreeSlot(item);
     }
-  }
 
-  found->second.body.insert(found->second.body.end() - found->second.body.begin(), text, packet->textLength);
-  found->second.hasItem = itemCount;
-  found->second.zeny = zeny;
-  found->second.isRead = 1;
-
-  for (long long i = 0; i < packet->itemCount; ++i) {
-    memcpy_s(&found->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
-
-    ITEM_INFO item;
-    item.itemType = found->second.attachments.items[i].type;
-    item.location = found->second.attachments.items[i].expireTime;
-    item.quantity = found->second.attachments.items[i].quantity;
-    item.cards[0] = found->second.attachments.items[i].cards[0];
-    item.cards[1] = found->second.attachments.items[i].cards[1];
-    item.cards[2] = found->second.attachments.items[i].cards[2];
-    item.cards[3] = found->second.attachments.items[i].cards[3];
-    item.SetItemId(found->second.attachments.items[i].itemId);
-    item.identified = found->second.attachments.items[i].identified;
-    item.damaged = found->second.attachments.items[i].damaged;
-    item.refiningLevel = found->second.attachments.items[i].refine;
-    item.bindOnEquip = found->second.attachments.items[i].wearState;
-    item.sprite = found->second.attachments.items[i].bindType;
-    item.optionCount = CountItemSlotOptions(found->second.attachments.items[i].options);
-    for (long long option = 0; option < item.optionCount; ++option) {
-      item.options[option] = found->second.attachments.items[i].options[option];
-    }
-    item.grade = found->second.attachments.items[i].grade;
-    g_session.AddItemToFreeSlot(item);
-  }
-
-  if (!g_windowMgr.CloseWindow(WID_RODEXCONTENTSWND)) {
-    g_windowMgr.EnsureWindow(WID_RODEXCONTENTSWND);
-    g_windowMgr.rodexContentsWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    ReadRodexMail(&found, nullptr, nullptr, 0, 0, 0, 0, 0);
   }
 }
 
