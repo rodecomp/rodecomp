@@ -157,17 +157,17 @@ __forceinline void UpdateVerticesInlined(CRotateLineEffect* self, CParticle* par
     EffectPoint points[2];
     const float height = particle->animationParameters[0];
     const float innerY = -particle->animationParameter;
-    const float innerX = g_cosTable[index] * particle->scale;
     const float innerZ = g_sinTable[index] * particle->scale;
+    const float innerX = g_cosTable[index] * particle->scale;
     const float outerX = innerX + offsetX;
     const float outerY = height - tiltSine + innerY;
     const float outerZ = innerZ + offsetZ;
-    points[0].x = innerX;
-    points[0].y = innerY;
     points[0].z = innerZ;
-    points[1].x = outerX;
-    points[1].y = outerY;
+    points[0].y = innerY;
+    points[0].x = innerX;
     points[1].z = outerZ;
+    points[1].y = outerY;
+    points[1].x = outerX;
 
     particle->vertices[3].x = points[0].x;
     particle->vertices[3].y = points[0].y;
