@@ -3412,8 +3412,8 @@ void CLoginMode::OnChangeState(int value) {
   case LOGIN_STATE_WARNING: {
     alignas(16) constexpr std::array<char, 44> koreanSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0xF3CB6F7711A71B6DULL);
     alignas(16) constexpr std::array<char, 43> defaultSource = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL);
-    this->wallpaperName = g_serviceType == ServiceKorea ? std::string(OBFUSCATE_DECRYPT(0xF3CB6F7711A71B6DULL, koreanSource))
-                                                        : std::string(OBFUSCATE_DECRYPT(0x839B27DF8F5967B3ULL, defaultSource));
+    this->wallpaperName = g_serviceType != ServiceKorea ? std::string(OBFUSCATE_DECRYPT(0x839B27DF8F5967B3ULL, defaultSource))
+                                                        : std::string(OBFUSCATE_DECRYPT(0xF3CB6F7711A71B6DULL, koreanSource));
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     if (g_replayMode) {
       ReplayFileList::Instance().SetReplay(&Replay::Instance());
@@ -3527,8 +3527,8 @@ void CLoginMode::OnChangeState(int value) {
       std::sprintf(text + std::strlen(text), server.address.name);
       {
         std::string status;
-        std::string green = "^00B509";
-        std::string orange = "^FF7800";
+        std::string green("^00B509");
+        std::string orange("^FF7800");
         std::string red("^FF0000", 7);
         std::string purple("^BA00FF", 7);
         switch (server.address.userCount) {
