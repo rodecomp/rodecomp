@@ -73,12 +73,12 @@ struct ThemidaKeyEncoderB {
     const unsigned char* key = this->m_key;
 
     unsigned char bytes[4];
+    bytes[0] = key[0];
+    bytes[0] ^= key[1] ^ key[5];
     bytes[1] = key[6];
     bytes[1] ^= key[1] ^ key[2];
     bytes[2] = key[7];
     bytes[2] ^= key[2] ^ key[3];
-    bytes[0] = key[0];
-    bytes[0] ^= key[1] ^ key[5];
     bytes[3] = key[8];
     bytes[3] ^= key[3] ^ key[4];
     output[0] = bytes[0];
