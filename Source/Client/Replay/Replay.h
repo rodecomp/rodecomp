@@ -247,7 +247,19 @@ struct ReplayTaggedRecordHeader {
 };
 #pragma pack(pop)
 
-std::vector<unsigned char> BuildReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes);
+// OFFSET: 0x006DA340
+// FUNCTION: fn_06623
+__declspec(noinline) inline std::vector<unsigned char> BuildReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
+  std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
+  header->id = id;
+  header->bytes = bytes;
+  if (bytes != 0) {
+    std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
+  }
+  return record;
+}
+
 // INLINED
 inline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
   std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);

@@ -129,6 +129,8 @@ std::list<std::pair<const FrameTextKey, FrameTextLines>>::~list() noexcept {
 extern template std::vector<std::string>::~vector();
 extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(size_type);
+template __forceinline std::vector<unsigned char>::vector(const size_type, const unsigned char&, const allocator_type&);
+template __forceinline void std::vector<unsigned char>::_Construct_n_copies_of_ty<unsigned char>(const size_type, const unsigned char&);
 template __declspec(noinline) std::string::size_type std::string::find(const char* const, const std::string::size_type) const noexcept;
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const std::string, int>>>, std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const std::string, int>>>, std::_Iterator_base0>::operator++() noexcept;

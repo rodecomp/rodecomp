@@ -27,6 +27,7 @@ using BookItemNameTree =
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, std::vector<const char*>>, void*>*>
 BookItemNameTree::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) void std::vector<unsigned char>::_Tidy() noexcept;
+template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(const std::size_t);
 
 
 template <>

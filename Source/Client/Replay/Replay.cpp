@@ -100,19 +100,6 @@ static_assert(sizeof(ReplayMetadataTag) == 6);
 static_assert(sizeof(ReplayRecordHeader) == 10);
 static_assert(sizeof(ReplayStatusPacket) == 29);
 static_assert(offsetof(ReplayStatusPacket, mode) == 17);
-// OFFSET: 0x006DA340
-// FUNCTION: fn_06623
-std::vector<unsigned char> BuildReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
-  std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader));
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
-  header->id = id;
-  header->bytes = bytes;
-  if (bytes != 0) {
-    std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
-  }
-  return record;
-}
-
 // OFFSET: 0x00E3DBA0
 // FUNCTION: fn_24195
 std::vector<unsigned char> CSession::BuildEntryQueueReplayRecords() {
