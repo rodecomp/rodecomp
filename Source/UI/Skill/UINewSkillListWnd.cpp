@@ -321,10 +321,9 @@ void UINewSkillListWnd::DrawSkillList() {
         }
       }
 
-      const int current = this->SkillAt(index, true).level;
       int red = shade;
       int green = shade;
-      if (level > current) {
+      if (skill.level > this->SkillAt(index, true).level) {
         red = 255;
         green = 0;
       }
@@ -345,7 +344,9 @@ void UINewSkillListWnd::DrawSkillList() {
           if (useLevel <= 0) {
             useLevel = skill.level;
           }
-          useLevel = std::min(useLevel, skill.level);
+          if (useLevel > skill.level) {
+            useLevel = skill.level;
+          }
           levelX = (this->m_locked == 0 ? 37 : 25) + textX;
           std::sprintf(text, "%2d", useLevel);
           this->DrawTextAt(levelX, textY, text, 0, 0, 12, useLevel == skill.level ? (shade << 8 | shade) << 8 | shade : 255, 0, 0);
