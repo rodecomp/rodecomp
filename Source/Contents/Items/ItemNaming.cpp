@@ -384,17 +384,21 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         } else if (CardId(*this, 0) != 254 && CardId(*this, 0) != 255) {
           AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
           AppendText(result, this->Slots(text, capacity, 0) > 0 ? text : "");
-        } else if (g_serviceType == ServiceBrazil) {
-          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
-          result += this->Element(text, capacity, 0) <= 0 ? "" : text;
-          result += this->Star(text, capacity, 0) <= 0 ? "" : text;
-          result += this->Creator(text, capacity, 0) > 0 ? text : "";
-        } else if (g_serviceType == ServiceRussia) {
-          result += this->Star(text, capacity, 0) <= 0 ? "" : text;
-          result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
-          result += this->Element(text, capacity, 0) > 0 ? text : "";
-          result += this->Creator(text, capacity, 0) > 0 ? text : "";
         } else {
+          if (g_serviceType == ServiceBrazil) {
+            result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
+            result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+            result += this->Star(text, capacity, 0) <= 0 ? "" : text;
+            result += this->Creator(text, capacity, 0) > 0 ? text : "";
+            goto finished;
+          }
+          if (g_serviceType == ServiceRussia) {
+            result += this->Star(text, capacity, 0) <= 0 ? "" : text;
+            result += IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text;
+            result += this->Element(text, capacity, 0) <= 0 ? "" : text;
+            result += this->Creator(text, capacity, 0) > 0 ? text : "";
+            goto finished;
+          }
           result += this->Star(text, capacity, 0) <= 0 ? "" : text;
           result += this->Creator(text, capacity, 0) > 0 ? text : "";
           result += this->Element(text, capacity, 0) <= 0 ? "" : text;
@@ -406,6 +410,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
     AppendText(result, this->UnidentifiedName(text, capacity, 0) <= 0 ? "" : text);
   }
 
+finished:
   return result;
 }
 
