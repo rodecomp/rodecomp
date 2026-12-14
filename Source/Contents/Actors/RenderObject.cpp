@@ -3820,9 +3820,9 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       if (extraDamage != 0 && (g_session.IsNpcJob(job) || job > JT_2004_JOB_BEGIN || job == JT_ASSASSIN)) {
         int total = damage;
         if (hitCount > 1) {
-          for (int hit = hitCount - 1; hit != 0; --hit) {
-            total += damage;
+          for (int hit = 1; hit < hitCount; ++hit) {
             message.time += g_multiHitInterval / 2;
+            total += damage;
             message.damage = damage;
             target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
             message.time -= g_multiHitInterval / 2;
