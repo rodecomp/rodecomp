@@ -1211,18 +1211,20 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
   case UM_TEXT_LBTN_UP:
     switch (argument1) {
-    case RODEX_BUTTON_SENDER:
-      if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
-        RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
-        if (mail != g_rodexMailStore->m_mails0.end() && (mail->second.type & MAIL_TYPE_NPC) == 0 && mail->second.sender.size() != 0) {
-          std::string title = mail->second.title;
-          const auto stripped = g_navigationLinkParser->RemoveLineBreakTag(title);
-          if (stripped.first != true) {
-            mode->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(mail->second.sender.c_str()), 0, 0, 0);
-          }
-        }
+    case RODEX_BUTTON_SENDER: {
+      if (g_rodexMailStore->inboxType != MAIL_INBOX_NORMAL) {
+        break;
+      }
+      RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
+      if (mail == g_rodexMailStore->m_mails0.end() || (mail->second.type & MAIL_TYPE_NPC) != 0 || mail->second.sender.size() == 0) {
+        break;
+      }
+      const auto stripped = GetNavigationLinkParser()->RemoveLineBreakTag(mail->second.title);
+      if (stripped.first != true) {
+        mode->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(mail->second.sender.c_str()), 0, 0, 0);
       }
       break;
+    }
     case RODEX_BUTTON_SUBJECT: {
       RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
       if (mail != g_rodexMailStore->m_mails0.end() && mail->second.isKnownSender == 0) {
