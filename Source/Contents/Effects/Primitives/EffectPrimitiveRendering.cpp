@@ -3979,7 +3979,9 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
 
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-    for (int i = 0, trail = 0; i < 10; i += 2, ++trail) {
+    int trail = 0;
+
+    for (int i = 0; i < 10; i += 2) {
       const vector3d position{this->placement.position.x, this->placement.position.y, this->placement.position.z};
       const float deltaX = slot.vecBNow.x - position.x;
       const float deltaZ = slot.vecBNow.z - position.z;
@@ -4014,6 +4016,8 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, alpha, p2, p1, p4, p3, wtm, 0, static_cast<unsigned char>(slot.flag1[0]), 1, 85, 85, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
       }
+
+      ++trail;
     }
   }
 }
