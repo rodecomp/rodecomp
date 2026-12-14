@@ -13141,7 +13141,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_extraHeight = 0;
     if (this->m_item.identified == 1) {
       for (int index = 0; index < this->m_item.optionCount; ++index) {
-        if (this->m_item.options[index].id == 0) {
+        if (0 == this->m_item.options[index].id) {
           continue;
         }
         if (g_itemOptionPlaceholderId == this->m_item.options[index].id) {
