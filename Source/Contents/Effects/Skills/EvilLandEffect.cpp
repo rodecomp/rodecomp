@@ -31,9 +31,9 @@ void CEvilLandEffect::Close() {
 // OFFSET: 0x006FE530
 // FUNCTION: fn_06948
 void CEvilLandEffect::Open() {
-  std::vector<CMultiTexParticle*>& particles = this->particles;
   const int effectLevel = this->effectLevel;
   CTexture* texture = g_texMgr.Load("effect\\EVILLAND\\demonground.tga", 0, false, true, false);
+  std::vector<CMultiTexParticle*>& particles = this->particles;
   const float textureEffectLevel = static_cast<float>(effectLevel);
   const float textureStepU = static_cast<float>(texture->ImageWidth()) / static_cast<float>(texture->TextureWidth()) / textureEffectLevel;
   const float textureStepV = static_cast<float>(texture->ImageHeight()) / static_cast<float>(texture->TextureHeight()) / textureEffectLevel;
