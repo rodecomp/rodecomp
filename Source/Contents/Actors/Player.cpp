@@ -4320,9 +4320,9 @@ void CGrannyPc::RenderModel(
     matrix world;
     world.Compose(local, view);
 
-    RenderCommand* command = commands[mesh];
     std::uint16_t* meshIndices = indices;
     int vertexCount = 0;
+    RenderCommand* command = commands[mesh];
     for (int triangle = 0; triangle < triangleCount; ++triangle) {
       for (int corner = 3; corner != 0; --corner) {
         const int vertexIndex = meshIndices[vertexCount];
