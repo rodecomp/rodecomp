@@ -140,8 +140,9 @@ bool DecryptSubXorAesBody(
   std::string_view name, std::span<const std::uint8_t, 60> parameters, std::span<const std::uint8_t, 16> hash, std::span<const std::uint8_t> input,
   std::span<std::uint8_t> output
 ) {
-  std::uint8_t* const outData = output.data();
-  const std::size_t outSize = output.size();
+  const std::span<std::uint8_t> destination = output;
+  std::uint8_t* const outData = destination.data();
+  const std::size_t outSize = destination.size();
   std::array<std::uint8_t, 16> mask = {};
   DataHashTransform<MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET>(name, parameters, hash, mask);
   const std::span<const std::uint8_t> key =
@@ -149,14 +150,13 @@ bool DecryptSubXorAesBody(
   const std::span<const std::uint8_t> iv =
     parameters.subspan(GPakEx::Obfuscated<0xEDF22406, 0x7F5C93BE, std::size_t>(IV_OFFSET), GPakEx::Obfuscated<0xEDF22406, 0x7F5C93BE, std::size_t>(16));
   AES aes;
-  const std::size_t inputSize = input.size();
   if (!aes.Initialize(MutableBytes(key), iv, AES_MODE)) {
     return false;
   }
 
-  if (inputSize <= GPakEx::Obfuscated<0xA32C8BB1, 0xFD1FAF65, std::size_t>(PLAIN_SIZE)) {
+  if (input.size() <= GPakEx::Obfuscated<0xA32C8BB1, 0xFD1FAF65, std::size_t>(PLAIN_SIZE)) {
     XorWithKey16(mask, input, output);
-  } else if (inputSize <= GPakEx::Obfuscated<0x584C0F94, 0xFF7114A4, std::size_t>(PLAIN_SIZE + (BLOCK_SIZE / 16 + 1) * 16)) {
+  } else if (input.size() <= GPakEx::Obfuscated<0x584C0F94, 0xFF7114A4, std::size_t>(PLAIN_SIZE + (BLOCK_SIZE / 16 + 1) * 16)) {
     const std::span<const std::uint8_t> plain = input.subspan(0, GPakEx::Obfuscated<0x9E1F4D5F, 0x59D8FCEB, std::size_t>(PLAIN_SIZE));
     const std::span<std::uint8_t> plainOutput = std::span<std::uint8_t>(outData, outSize).subspan(0, GPakEx::Obfuscated<0x5EC52F52, 0x3E0F577A, std::size_t>(PLAIN_SIZE));
     XorWithKey16(mask, plain, plainOutput);
