@@ -17719,11 +17719,14 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
   case WL_JACKFROST:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_JACKFROST_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     } else {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_JACKFROST_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    }
-    if (effect) {
-      effect->SetLifeTime(delay);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
     }
     return;
   case WL_HELLINFERNO:
@@ -17822,8 +17825,13 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     vector3d position{0.0f, 0.0f, 0.0f};
     g_modeMgr.GetGameMode()->CellCenter(x, y, position.x, position.z);
     position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
-    const int castEffect = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? EF_MINEFFECT_DIAMONDDUST_CAST : EF_NEW_DIAMONDDUST_CAST;
-    effect = g_effectMgr->Spawn(0, castEffect, position, 0, -1, 0, 0);
+    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      EffectLists* effectMgr = g_effectMgr;
+      effect = effectMgr->Spawn(0, EF_MINEFFECT_DIAMONDDUST_CAST, position, 0, -1, 0, 0);
+    } else {
+      EffectLists* effectMgr = g_effectMgr;
+      effect = effectMgr->Spawn(0, EF_NEW_DIAMONDDUST_CAST, position, 0, -1, 0, 0);
+    }
     if (effect) {
       effect->SetLifeTime(delay);
     }
@@ -17834,8 +17842,13 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     vector3d position{0.0f, 0.0f, 0.0f};
     g_modeMgr.GetGameMode()->CellCenter(x, y, position.x, position.z);
     position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
-    const int castEffect = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? EF_MINEFFECT_PSYCHICWAVE_CAST : EF_NEW_PSYCHICWAVE_CAST;
-    effect = g_effectMgr->Spawn(0, castEffect, position, 0, -1, 0, 0);
+    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      EffectLists* effectMgr = g_effectMgr;
+      effect = effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_CAST, position, 0, -1, 0, 0);
+    } else {
+      EffectLists* effectMgr = g_effectMgr;
+      effect = effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_CAST, position, 0, -1, 0, 0);
+    }
     if (effect) {
       effect->SetLifeTime(delay);
     }
