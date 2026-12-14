@@ -92,16 +92,16 @@ __forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle
 
   const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
   const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
-  const float sinAngle = g_sinTable[angle];
   const float cosAngle = g_cosTable[angle];
   const float flat = width * g_cosTable[particle->phaseParameter];
   const float rise = width * g_sinTable[particle->phaseParameter];
   const float offsetX = flat * cosAngle;
-  const float offsetZ = flat * sinAngle;
+  const float sinAngle = g_sinTable[angle];
 
   EffectPoint points[2];
   EffectPoint& inner = points[0];
   EffectPoint& outer = points[1];
+  const float offsetZ = flat * sinAngle;
   inner.x = particle->scale * cosAngle;
   inner.z = particle->scale * sinAngle;
 
