@@ -1644,8 +1644,7 @@ __forceinline void CFromTheAbyssEffect::RenderEmitter(CEZ2STRParticle* emitter) 
 // OFFSET: 0x00714F70
 // FUNCTION: fn_48676
 void CFromTheAbyssEffect::CreateBall(long long index) {
-  auto& particles = this->particles;
-  auto it = particles.find(index);
+  auto it = this->particles.find(index);
   if (it != this->particles.end() && it->second.emitter) {
     FreeParticle(it->second.emitter);
   }
