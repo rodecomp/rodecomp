@@ -299,7 +299,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
     const int count = static_cast<int>(output - vertices);
 
-    if (count != 0) {
+    if (output != vertices) {
       RenderCommand* command = g_renderer->AcquireCommand();
       command->vertices = vertices;
       command->vertexCount = count;
