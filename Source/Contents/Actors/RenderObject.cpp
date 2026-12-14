@@ -361,19 +361,21 @@ void CRenderObject::PlayFrameSounds() {
   int lastMotion = static_cast<int>(this->render.lastSoundMotion);
   if (lastMotion != this->render.curMotion || this->render.lastSoundAnimation != static_cast<std::uint32_t>(this->render.animation)) {
     if (this->render.lastSoundAnimation != static_cast<std::uint32_t>(this->render.animation)) {
-      lastMotion = 0;
       this->render.lastSoundMotion = 0;
+      lastMotion = 0;
     }
     CActRes* action = this->render.action;
     if (lastMotion < this->render.curMotion) {
       for (int motion = lastMotion + 1; motion <= this->render.curMotion; ++motion) {
-        const ActionFrame& actionFrame = action->Frame(this->render.previousAnimation, motion);
-        if (-1 != actionFrame.sound) {
-          std::string sound = action->Sound(actionFrame.sound);
+        const int soundIndex = action->Frame(this->render.previousAnimation, motion).sound;
+        if (-1 != soundIndex) {
+          std::string sound = action->Sound(soundIndex);
           if (std::string::npos != sound.find(".wav", 0)) {
-            CWorld* world = g_modeMgr.GetGameMode()->scene;
+            CGameMode* mode = g_modeMgr.GetGameMode();
+            CWorld* world = mode->scene;
             const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
-            g_soundMgr->PlayWave(
+            CSoundMgr* soundMgr = g_soundMgr;
+            soundMgr->PlayWave(
               sound.c_str(), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
             );
           }
@@ -387,26 +389,30 @@ void CRenderObject::PlayFrameSounds() {
         this->render.lastSoundMotion = static_cast<std::uint32_t>(lastMotion);
       }
       for (int motion = lastMotion + 1; motion < count; ++motion) {
-        const ActionFrame& actionFrame = action->Frame(this->render.previousAnimation, motion);
-        if (-1 != actionFrame.sound) {
-          std::string sound = action->Sound(actionFrame.sound);
+        const int soundIndex = action->Frame(this->render.previousAnimation, motion).sound;
+        if (-1 != soundIndex) {
+          std::string sound = action->Sound(soundIndex);
           if (std::string::npos != sound.find(".wav", 0)) {
-            CWorld* world = g_modeMgr.GetGameMode()->scene;
+            CGameMode* mode = g_modeMgr.GetGameMode();
+            CWorld* world = mode->scene;
             const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
-            g_soundMgr->PlayWave(
+            CSoundMgr* soundMgr = g_soundMgr;
+            soundMgr->PlayWave(
               sound.c_str(), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
             );
           }
         }
       }
       for (int motion = 0; motion <= this->render.curMotion; ++motion) {
-        const ActionFrame& actionFrame = action->Frame(this->render.previousAnimation, motion);
-        if (-1 != actionFrame.sound) {
-          std::string sound = action->Sound(actionFrame.sound);
+        const int soundIndex = action->Frame(this->render.previousAnimation, motion).sound;
+        if (-1 != soundIndex) {
+          std::string sound = action->Sound(soundIndex);
           if (std::string::npos != sound.find(".wav")) {
-            CWorld* world = g_modeMgr.GetGameMode()->scene;
+            CGameMode* mode = g_modeMgr.GetGameMode();
+            CWorld* world = mode->scene;
             const vector3d& player = static_cast<const CRenderObject*>(world->player)->placement.position;
-            g_soundMgr->PlayWave(
+            CSoundMgr* soundMgr = g_soundMgr;
+            soundMgr->PlayWave(
               sound.c_str(), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
             );
           }
