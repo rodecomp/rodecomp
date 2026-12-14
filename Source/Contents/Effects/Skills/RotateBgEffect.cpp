@@ -197,21 +197,22 @@ static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CPa
     particle->vertices[1].x = edge[0].x + tiltX;
     particle->vertices[1].y = edge[0].y - tiltY;
     particle->vertices[3].z = scale * sine;
+    EffectPoint* previous = effect->previousPoints;
     if (index != 0) {
-      particle->vertices[0].x = effect->previousPoints[1].x;
-      particle->vertices[0].y = effect->previousPoints[1].y;
-      particle->vertices[0].z = effect->previousPoints[1].z;
-      particle->vertices[2].x = effect->previousPoints[0].x;
-      particle->vertices[2].y = effect->previousPoints[0].y;
-      particle->vertices[2].z = effect->previousPoints[0].z;
+      particle->vertices[0].x = previous[1].x;
+      particle->vertices[0].y = previous[1].y;
+      particle->vertices[0].z = previous[1].z;
+      particle->vertices[2].x = previous[0].x;
+      particle->vertices[2].y = previous[0].y;
+      particle->vertices[2].z = previous[0].z;
     }
 
-    effect->previousPoints[0].x = edge[0].x;
-    effect->previousPoints[0].y = edge[0].y;
-    effect->previousPoints[0].z = edge[0].z;
-    effect->previousPoints[1].x = edge[1].x;
-    effect->previousPoints[1].y = edge[1].y;
-    effect->previousPoints[1].z = edge[1].z;
+    previous[0].x = edge[0].x;
+    previous[0].y = edge[0].y;
+    previous[0].z = edge[0].z;
+    previous[1].x = edge[1].x;
+    previous[1].y = edge[1].y;
+    previous[1].z = edge[1].z;
   }
 }
 
