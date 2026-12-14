@@ -217,7 +217,8 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
   angle = nextAngle;
 
   const float cosine = ClientCos(angle / g_angleDivisor * 3.141592f);
-  const float sine = ClientSin(angle / g_angleDivisor * 3.141592f);
+  float sineValues[1] = {ClientSin(angle / g_angleDivisor * 3.141592f)};
+  const float& sine = sineValues[0];
 
   EffectPoint points[4];
   const float scale = particle->scale;
