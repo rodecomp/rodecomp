@@ -5195,8 +5195,13 @@ struct ShopItemListHeader {
   /* 0002 */ std::int16_t length;
   /* 0004 */ std::uint32_t value;
   /* 0008 */ std::uint32_t argument;
-  /* 000C */ unsigned char myShop;
+  /* 000C */ bool myShop;
   /* 000D */ std::uint32_t duration;
+
+  // INLINED
+  bool MyShop() const {
+    return this->myShop;
+  }
 };
 #pragma pack(pop)
 
@@ -5205,7 +5210,7 @@ struct ShopItemListHeader {
 void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
   const auto* header = reinterpret_cast<const ShopItemListHeader*>(data);
   const auto* entries = reinterpret_cast<const ShopItemListEntry*>(data + sizeof(ShopItemListHeader));
-  const int count = (header->length - sizeof(ShopItemListHeader)) / sizeof(ShopItemListEntry);
+  const long long count = static_cast<int>((header->length - sizeof(ShopItemListHeader)) / sizeof(ShopItemListEntry));
   std::vector<ITEM_INFO> items;
   items.reserve(count);
   for (long long i = 0; i < count; ++i) {
@@ -5233,7 +5238,7 @@ void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
     items.push_back(item);
   }
 
-  this->ReceiveShopItemList(items, header->value, header->argument, header->duration, header->myShop);
+  this->ReceiveShopItemList(items, header->value, header->argument, header->duration, header->MyShop());
 }
 
 // OFFSET: 0x00D71720
