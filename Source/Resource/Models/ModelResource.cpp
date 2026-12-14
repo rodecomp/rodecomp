@@ -1490,31 +1490,35 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
     node->model = this;
     node->mesh = new ModelMesh;
     {
-      int bytes = 0;
+      unsigned bytes = 0;
       input.Read(&bytes, 4);
       char name[40]{};
       input.Read(name, bytes);
       node->name = name;
-      bytes = 0;
-    input.Read(&bytes, 4);
-      if (bytes > 0) {
+    }
+    {
+      unsigned bytes = 0;
+      input.Read(&bytes, 4);
+      if (static_cast<int>(bytes) > 0) {
         char parentName[40]{};
         input.Read(parentName, bytes);
         node->parentName = parentName;
       }
     }
 
-    int nodeTextureCount = 0;
+    {
+      int nodeTextureCount = 0;
       input.Read(&nodeTextureCount, 4);
-    for (int texture = 0; texture < nodeTextureCount; ++texture) {
-      unsigned textureBytes = 0;
-      input.Read(&textureBytes, 4);
-      char textureName[40]{};
-      input.Read(textureName, textureBytes);
-      CTexture* loaded = g_texMgr.Load(textureName, 0, false, true, false);
+      for (int texture = 0; texture < nodeTextureCount; ++texture) {
+        unsigned textureBytes = 0;
+        input.Read(&textureBytes, 4);
+        char textureName[40]{};
+        input.Read(textureName, textureBytes);
+        CTexture* loaded = g_texMgr.Load(textureName, 0, false, true, false);
         node->textures.push_back(loaded);
-      if (loaded) {
-        loaded->Retain();
+        if (loaded) {
+          loaded->Retain();
+        }
       }
     }
 
