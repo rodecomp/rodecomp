@@ -160,12 +160,12 @@ void CWindEffect::UpdateParticle(CParticle* particle) {
 
   EffectPoint points[4];
   const float scale = particle->scale;
-  points[0].x = scale * cosine + 0.0f;
   points[0].z = sine * scale + 0.0f;
+  points[0].x = scale * cosine + 0.0f;
   points[0].y = scale * 0.0f - particle->animationParameter;
   points[1].y = this->width + points[0].y;
-  points[1].x = (cosine + 0.0f) * this->width + points[0].x;
   points[1].z = (sine + 0.0f) * this->width + points[0].z;
+  points[1].x = (cosine + 0.0f) * this->width + points[0].x;
 
   matrix transform;
   transform.MakeXRotation(this->rotation.x / g_angleDivisor * 3.141592f);
@@ -177,9 +177,9 @@ void CWindEffect::UpdateParticle(CParticle* particle) {
   }
   const EffectPoint& bottom = points[0];
   const EffectPoint& top = points[1];
-  particle->vertices[1].x = top.x;
   particle->vertices[3].y = bottom.y;
   particle->vertices[1].y = top.y;
+  particle->vertices[1].x = top.x;
   particle->vertices[3].x = bottom.x;
   particle->vertices[3].z = bottom.z;
   particle->vertices[1].z = top.z;
@@ -193,9 +193,9 @@ void CWindEffect::UpdateParticle(CParticle* particle) {
     particle->vertices[2].z = this->lastPoints[0].z;
   }
 
-  this->lastPoints[0].z = bottom.z;
   this->lastPoints[0].x = bottom.x;
   this->lastPoints[0].y = bottom.y;
+  this->lastPoints[0].z = bottom.z;
   this->lastPoints[1].x = top.x;
   this->lastPoints[1].y = top.y;
   this->lastPoints[1].z = top.z;
@@ -222,11 +222,11 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
 
   EffectPoint points[4];
   const float scale = particle->scale;
-  points[0].y = scale * 0.0f - particle->animationParameter;
   points[0].x = scale * cosine + 0.0f;
+  points[0].y = scale * 0.0f - particle->animationParameter;
   points[0].z = sine * scale + 0.0f;
-  points[1].y = this->width + points[0].y;
   points[1].x = (cosine + 0.0f) * this->width + points[0].x;
+  points[1].y = this->width + points[0].y;
   points[1].z = (sine + 0.0f) * this->width + points[0].z;
 
   matrix transform;
@@ -239,9 +239,9 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
   }
   const EffectPoint& bottom = points[0];
   const EffectPoint& top = points[1];
-  particle->vertices[1].x = top.x;
   particle->vertices[3].y = bottom.y;
   particle->vertices[1].y = top.y;
+  particle->vertices[1].x = top.x;
   particle->vertices[3].x = bottom.x;
   particle->vertices[3].z = bottom.z;
   particle->vertices[1].z = top.z;
@@ -255,9 +255,9 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
     particle->vertices[2].z = this->lastPoints[0].z;
   }
 
-  this->lastPoints[0].z = bottom.z;
   this->lastPoints[0].x = bottom.x;
   this->lastPoints[0].y = bottom.y;
+  this->lastPoints[0].z = bottom.z;
   this->lastPoints[1].x = top.x;
   this->lastPoints[1].y = top.y;
   this->lastPoints[1].z = top.z;
