@@ -222,8 +222,8 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
   while (face != faceEnd) {
     RenderVertex* output = vertices;
-    const std::uint16_t texture = face->texture;
     int flags = 0;
+    const std::uint16_t texture = face->texture;
 
     while (face != faceEnd && face && face->texture == texture) {
       const RenderVertex& a = projected[face->vertices[0]];
@@ -317,7 +317,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
   this->overrideColors = 0;
 
-  for (C3dNode* child : this->children) {
-    child->Draw(combined.values, reversed, clip, commandMode);
+  for (std::list<C3dNode*>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
+    (*it)->Draw(combined.values, reversed, clip, commandMode);
   }
 }
