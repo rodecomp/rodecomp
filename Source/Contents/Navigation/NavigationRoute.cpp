@@ -1686,23 +1686,22 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     return false;
   }
 
-  std::vector<NaviLink>& endLinks = this->data.endLinks;
-  endLinks.clear();
+  this->data.endLinks.clear();
   const int type = this->savedTarget.type;
   int x = -1;
   int y = -1;
   CNaviInfo* info;
-  NaviCell cell;
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     if (object->LinkCount() == 0) {
       return false;
     }
     info = object->GetInfo();
+    NaviCell cell;
     const NaviCell* position = object->GetCell(&cell);
     x = position->x;
     y = position->y;
-    endLinks = object->CopyLinks();
+    this->data.endLinks = object->CopyLinks();
   } else {
     if (type == NAVIGATION_TARGET_MOB) {
       info = static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo();
@@ -1722,29 +1721,32 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     }
 
     std::vector<CNavi_Link*> links;
-    if (!this->data.CollectLinksTo(info, &links)) {
+    bool (CNaviData::*collect)(CNaviInfo*, std::vector<CNavi_Link*>*) = &CNaviData::CollectLinksTo;
+    if (!(this->data.*collect)(info, &links)) {
       return false;
     }
 
     int cost = 0;
     MovementRouteInterpolation route;
-    for (CNavi_Link*& link : links) {
+    std::vector<CNavi_Link*>::iterator it = links.begin();
+    std::vector<CNavi_Link*>::iterator end = links.end();
+    for (; it != end; ++it) {
       if (this->savedTarget.type == NAVIGATION_TARGET_CELL) {
         this->pathFinder.Reset();
         cost = 0;
-        if (link->GetLinkedCell().x == x && link->GetLinkedCell().y == y) {
+        if ((*it)->GetLinkedCell().x == x && (*it)->GetLinkedCell().y == y) {
           cost = 1;
-        } else if (this->pathFinder.FindPath(1, link->GetLinkedCell().x, link->GetLinkedCell().y, 8, 8, x, y, 10, route, 15)) {
+        } else if (this->pathFinder.FindPath(1, (*it)->GetLinkedCell().x, (*it)->GetLinkedCell().y, 8, 8, x, y, 10, route, 15)) {
           cost = static_cast<int>(route.points.size());
         } else {
           continue;
         }
       }
-      endLinks.push_back(NaviLink{link, cost});
+      this->data.endLinks.push_back(NaviLink{*it, cost});
     }
   }
 
-  if (endLinks.empty()) {
+  if (this->data.endLinks.empty()) {
     return false;
   }
   return this->data.SetDestination(info, x, y);
