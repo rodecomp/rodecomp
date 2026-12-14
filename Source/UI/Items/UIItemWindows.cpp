@@ -8768,10 +8768,12 @@ void UIMerchantShopMakeWnd::Paint() {
       count = this->minimumRows;
     }
 
-    for (int i = 0, y = 72; i < count; ++i, y += 42) {
-      this->DrawTextAt(this->geometry.width - 155, y - 15, LookupMessage(MSI_BUYINGSTORE_MAKEWND_PRICE), 0, 0, 12, 0, 0, 0);
-      this->DrawTextAt(this->geometry.width - 176, y - 15, LookupMessage(MSI_EA4), 0, 0, 12, 0, 0, 0);
-      this->DrawItemSlotFrame(3, y - 18);
+    for (int i = 0; i < count; ++i) {
+      const int labelY = i * 42 + 57;
+      this->DrawTextAt(this->geometry.width - 155, labelY, LookupMessage(MSI_BUYINGSTORE_MAKEWND_PRICE), 0, 0, 12, 0, 0, 0);
+      this->DrawTextAt(this->geometry.width - 176, labelY, LookupMessage(MSI_EA4), 0, 0, 12, 0, 0, 0);
+      this->DrawItemSlotFrame(3, labelY - 3);
+      const int y = labelY + 15;
       if (i >= this->slotCount) {
         continue;
       }
@@ -8805,8 +8807,8 @@ void UIMerchantShopMakeWnd::Paint() {
     this->DrawTextAt(16, 3, LookupMessage(MSI_BUYINGSTORE_MAKEWND_TITLE), 0, 0, 12, 0, 0, 0);
     this->DrawTextAt(2, 25, LookupMessage(MSI_STALL_NAME), 0, 0, 12, 0, 0, 0);
 
-    const int labelWidth = this->TextWidth(LookupMessage(MSI_BUYINGSTORE_MAKEWND_LIMITZENY), 0, 0, 12, 0, 0) + 10;
-    this->zenyLimitEdit->Move(labelWidth, this->geometry.height - barHeight + 5);
+    const int labelWidth = this->TextWidth(LookupMessage(MSI_BUYINGSTORE_MAKEWND_LIMITZENY), 0, 0, 12, 0, 0);
+    this->zenyLimitEdit->Move(labelWidth + 10, this->geometry.height - barHeight + 5);
     this->DrawTextAt(5, this->geometry.height - barHeight + 5, LookupMessage(MSI_BUYINGSTORE_MAKEWND_LIMITZENY), 0, 0, 12, 0, 0, 0);
     const int unitY = this->geometry.height - barHeight;
     const int unitX = this->zenyLimitEdit->geometry.width + (this->zenyLimitEdit->geometry.x + 5);
