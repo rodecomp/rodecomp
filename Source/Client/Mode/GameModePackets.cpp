@@ -12969,7 +12969,10 @@ void CGameMode::NotifySkillCasting(
     }
   }
 
-  if (MO_EXTREMITYFIST != skillId) {
+  int skill;
+  if (MO_EXTREMITYFIST == skillId) {
+    skill = MO_EXTREMITYFIST;
+  } else {
     if (PR_KYRIE == skillId) {
       if (target && source != target) {
         source->Face(target->placement.position.x, target->placement.position.z);
@@ -12979,7 +12982,9 @@ void CGameMode::NotifySkillCasting(
       g_effectMgr->Spawn(source->render.accountId, EF_OLEUM_SANCTUM, ZeroVector3d(), 0, -1, 0, 0);
     }
 
-    CSkillActionMgr::GetInstance()->OnTargetSkillCast(skillId, source, target, delay);
+    CSkillActionMgr* skillActionMgr = CSkillActionMgr::GetInstance();
+    skill = skillId;
+    skillActionMgr->OnTargetSkillCast(skill, source, target, delay);
     if (delay == 0) {
       return;
     }
@@ -12987,7 +12992,7 @@ void CGameMode::NotifySkillCasting(
 
   int effectId = 0;
   int motion = 0;
-  g_session.GetSkillActionInfo(skillId, effectId, motion, property, source->GetEffectiveJob(-1));
+  g_session.GetSkillActionInfo(skill, effectId, motion, property, source->GetEffectiveJob(-1));
   source->SetState(motion, 1);
 
   if (skillId != KN_BOWLINGBASH && skillId != KN_BRANDISHSPEAR && delay != 0) {
@@ -12998,7 +13003,7 @@ void CGameMode::NotifySkillCasting(
   if (skillId != KN_BOWLINGBASH && skillId != KN_BRANDISHSPEAR && g_session.IsMonsterActor(source)) {
     int action = 0;
     int loopType = 0;
-    g_session.GetMonsterSkillInfo(g_session.GetJobName(source->GetEffectiveJob(-1), -1), skillId, &action, &loopType);
+    g_session.GetMonsterSkillInfo(g_session.GetJobName(source->GetEffectiveJob(-1), -1), skill, &action, &loopType);
     if (action != -1) {
       loopType = loopType == 0;
       source->SetAction(action * 8 - 8, 1, loopType);
