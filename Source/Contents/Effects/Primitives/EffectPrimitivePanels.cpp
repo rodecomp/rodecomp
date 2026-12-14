@@ -33,6 +33,13 @@ static vector3d Sum(const vector3d& left, const vector3d& right) {
   return vector3d{left.x + right.x, left.y + right.y, left.z + right.z};
 }
 
+// INLINED
+static void SetVector(vector3d& v, float x, float y, float z) {
+  v.x = x;
+  v.y = y;
+  v.z = z;
+}
+
 // OFFSET: 0x00BF4630
 // FUNCTION: fn_19995
 void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
@@ -186,52 +193,28 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     float sn = g_sinTable[this->state.slots[ec].rotStart];
     float cs = g_cosTable[this->state.slots[ec].rotStart];
     const int frame = static_cast<char>(this->state.slots[ec].process % 30);
-    vec2.x = cs * (dist * -0.5f) - sn * 0.0f;
-    vec2.z = sn * (dist * -0.5f) + cs * 0.0f;
-    vec2.y = -dist + -dist;
-    vec3.x = cs * (dist * -0.5f) - sn * dist;
-    vec3.y = -dist + -dist;
-    vec3.z = sn * (dist * -0.5f) + cs * dist;
-    vec4.x = cs * (dist * 0.5f) - sn * dist;
-    vec4.y = -dist + -dist;
-    vec4.z = sn * (dist * 0.5f) + cs * dist;
-    vec1.x = cs * (dist * 0.5f) - sn * 0.0f;
-    vec1.y = -dist + -dist;
-    vec1.z = sn * (dist * 0.5f) + cs * 0.0f;
+    SetVector(vec2, cs * (dist * -0.5f) - sn * 0.0f, -dist + -dist, sn * (dist * -0.5f) + cs * 0.0f);
+    SetVector(vec3, cs * (dist * -0.5f) - sn * dist, -dist + -dist, sn * (dist * -0.5f) + cs * dist);
+    SetVector(vec4, cs * (dist * 0.5f) - sn * dist, -dist + -dist, sn * (dist * 0.5f) + cs * dist);
+    SetVector(vec1, cs * (dist * 0.5f) - sn * 0.0f, -dist + -dist, sn * (dist * 0.5f) + cs * 0.0f);
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, frame + 87, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
     dist = this->state.slots[ec].distance;
     cs = g_cosTable[this->state.slots[ec].rotStart];
     sn = g_sinTable[this->state.slots[ec].rotStart];
-    vec2.x = cs * (dist * -0.5f) - sn * 0.0f;
-    vec2.y = 0.0f;
-    vec2.z = sn * (dist * -0.5f) + cs * 0.0f;
-    vec3.x = cs * (dist * -0.5f) - sn * 0.0f;
-    vec3.y = -dist;
-    vec3.z = sn * (dist * -0.5f) + cs * 0.0f;
-    vec4.x = cs * (dist * 0.5f) - sn * 0.0f;
-    vec4.y = -dist;
-    vec4.z = sn * (dist * 0.5f) + cs * 0.0f;
-    vec1.x = cs * (dist * 0.5f) - sn * 0.0f;
-    vec1.y = 0.0f;
-    vec1.z = sn * (dist * 0.5f) + cs * 0.0f;
+    SetVector(vec2, cs * (dist * -0.5f) - sn * 0.0f, 0.0f, sn * (dist * -0.5f) + cs * 0.0f);
+    SetVector(vec3, cs * (dist * -0.5f) - sn * 0.0f, -dist, sn * (dist * -0.5f) + cs * 0.0f);
+    SetVector(vec4, cs * (dist * 0.5f) - sn * 0.0f, -dist, sn * (dist * 0.5f) + cs * 0.0f);
+    SetVector(vec1, cs * (dist * 0.5f) - sn * 0.0f, 0.0f, sn * (dist * 0.5f) + cs * 0.0f);
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, frame, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
     dist = this->state.slots[ec].distance;
     cs = g_cosTable[this->state.slots[ec].rotStart];
     sn = g_sinTable[this->state.slots[ec].rotStart];
-    vec2.x = cs * (dist * -0.5f) - sn * 0.0f;
-    vec2.y = -dist;
-    vec2.z = sn * (dist * -0.5f) + cs * 0.0f;
-    vec3.x = cs * (dist * -0.5f) - sn * 0.0f;
-    vec3.y = -dist + -dist;
-    vec3.z = sn * (dist * -0.5f) + cs * 0.0f;
-    vec4.x = cs * (dist * 0.5f) - sn * 0.0f;
-    vec4.y = -dist + -dist;
-    vec4.z = sn * (dist * 0.5f) + cs * 0.0f;
-    vec1.x = cs * (dist * 0.5f) - sn * 0.0f;
-    vec1.y = -dist;
-    vec1.z = sn * (dist * 0.5f) + cs * 0.0f;
+    SetVector(vec2, cs * (dist * -0.5f) - sn * 0.0f, -dist, sn * (dist * -0.5f) + cs * 0.0f);
+    SetVector(vec3, cs * (dist * -0.5f) - sn * 0.0f, -dist + -dist, sn * (dist * -0.5f) + cs * 0.0f);
+    SetVector(vec4, cs * (dist * 0.5f) - sn * 0.0f, -dist + -dist, sn * (dist * 0.5f) + cs * 0.0f);
+    SetVector(vec1, cs * (dist * 0.5f) - sn * 0.0f, -dist, sn * (dist * 0.5f) + cs * 0.0f);
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, frame + 30, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
     dist = this->state.slots[ec].distance;
