@@ -2426,13 +2426,12 @@ void UIWindowMgr::DrawLoginOverlay() {
     g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, login, region);
   }
 
-  const int step = quarter;
   char tape = 0;
-  for (int x = 0; x < step * 4;) {
+  for (int x = 0; x < quarter * 4;) {
     ++tape;
     rect.left = x;
     rect.top = static_cast<int>(this->loginBottomPanelOffset.x + static_cast<float>(third) * 2.5f);
-    x += step;
+    x += quarter;
     rect.right = x;
     rect.bottom = static_cast<int>(this->loginBottomPanelOffset.x + static_cast<float>(third) * 3.0f);
     this->loginBottomPanelOffset.y = static_cast<short>(rect.top);
@@ -2446,27 +2445,27 @@ void UIWindowMgr::DrawLoginOverlay() {
   rect.bottom = this->gradeImageHeight + this->gradeImageY;
   g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load("유저인터페이스\\T_GameGrade.tga", 0, false, true, false), region);
 
-  rect.left = static_cast<int>(this->loginButtonPanelOffset.x + static_cast<float>(step) * 3.1f);
+  rect.left = static_cast<int>(this->loginButtonPanelOffset.x + static_cast<float>(quarter) * 3.1f);
   rect.top = static_cast<int>(this->loginButtonPanelOffset.y + static_cast<float>(third) * 2.4f);
-  rect.right = step + rect.left;
+  rect.right = quarter + rect.left;
   const float half = static_cast<float>(third) * g_depthAverageHalf;
   rect.bottom = static_cast<int>(static_cast<float>(rect.top) + half);
   g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load("유저인터페이스\\T_중력성인.tga", 0, false, true, false), region);
 
   char row = -2;
-  for (int column = this->loginGridX; column < this->loginGridX + step * 2; column += step) {
+  for (int column = this->loginGridX; column < this->loginGridX + quarter * 2; column += quarter) {
     ++row;
     const short& gridY = this->loginGridY;
     int y = static_cast<int>(gridY + static_cast<float>(third) * 0.1f);
     float top = static_cast<float>(y);
     if (gridY + (static_cast<float>(third) + static_cast<float>(third)) > top) {
-      const int left = static_cast<int>(static_cast<float>(step) * 0.05f + column);
+      const int left = static_cast<int>(static_cast<float>(quarter) * 0.05f + column);
       char index = row;
       do {
         index += 2;
         rect.left = left;
         rect.top = y;
-        rect.right = step + left;
+        rect.right = quarter + left;
         if (index <= 2) {
           y += third;
           rect.bottom = y;
