@@ -1204,7 +1204,7 @@ int UIWindow::ColoredTextWidth(const char* text, unsigned bytes, int family, int
 
 // OFFSET: 0x00A84360
 // FUNCTION: fn_17009
-__declspec(noinline) void UIWindow::DrawTextAt(int x, int y, const char* text, int bytes, int family, int height, std::uint32_t color, unsigned char bold,
+void UIWindow::DrawTextAt(int x, int y, const char* text, int bytes, int family, int height, std::uint32_t color, unsigned char bold,
   unsigned char italic
 ) {
   if (!bytes) {
@@ -1370,6 +1370,20 @@ void UIWindow::DrawShadowedText(
   context.Draw(x, y, text, bytes);
 }
 
+// INLINED
+static int AlignedTextLeft(int x, int width, int textWidth, int align) {
+  switch (align) {
+  case TA_RIGHT:
+    x -= textWidth;
+    break;
+  case TA_CENTER:
+    x = static_cast<int>((width - textWidth) * g_depthAverageHalf + x);
+    break;
+  }
+
+  return x;
+}
+
 // OFFSET: 0x00A865E0
 // FUNCTION: fn_17023
 void UIWindow::DrawFormattedText(int x, int y, const std::string& text, int width, int align, int family, int height, std::uint32_t color, unsigned char bold) {
@@ -1379,16 +1393,7 @@ void UIWindow::DrawFormattedText(int x, int y, const std::string& text, int widt
     drawWidth = textWidth;
   }
 
-  int drawX = x;
-  switch (align) {
-  case TA_RIGHT:
-    drawX -= textWidth;
-    break;
-  case TA_CENTER:
-    drawX = static_cast<int>((drawWidth - textWidth) * g_depthAverageHalf + drawX);
-    break;
-  }
-
+  const int drawX = AlignedTextLeft(x, drawWidth, textWidth, align);
   int offset = 0;
   unsigned char currentBold = bold;
   const char* current = text.c_str();
@@ -1422,16 +1427,7 @@ void UIWindow::DrawFormattedText(int x, int y, const std::string& text, int widt
 
     const char* const next = CharNextExA(static_cast<WORD>(g_textCodePage), current, 0);
     const int advance = this->TextWidth(std::string(current, next).c_str(), 0, family, height, currentBold, 0);
-
-    {
-      const std::string character(current, next);
-      const char* const drawn = character.c_str();
-      const int bytes = static_cast<int>(std::strlen(drawn));
-      TextContext context(*this->geometry.surface);
-      context.SetFont(family, height, currentBold, 0);
-      context.SetColor(color);
-      context.Draw(drawX + offset, y, drawn, bytes);
-    }
+    this->DrawTextAt(drawX + offset, y, std::string(current, next).c_str(), 0, family, height, color, currentBold, 0);
 
     offset += advance;
     if (offset > drawWidth) {
@@ -2552,73 +2548,22 @@ void UIWindow::DrawAlignedText(
   int x, int y, std::string text, int width, int align, std::uint32_t color, int outlineColor, int family, int height, unsigned char bold, unsigned char outlined
 ) {
   const int textWidth = this->TextWidth(text.c_str(), static_cast<unsigned>(text.size()), family, height, bold, 0);
-  int drawX = x;
-  switch (align) {
-  case TA_RIGHT:
-    drawX -= textWidth;
-    break;
-  case TA_CENTER:
-    drawX += static_cast<int>((width - textWidth) * g_depthAverageHalf);
-    break;
-  }
-
+  const int drawX = AlignedTextLeft(x, width, textWidth, align);
   int offset = 0;
   const char* current = text.c_str();
   const char* const end = current + std::strlen(current);
   while (current != end) {
     const char* const next = CharNextExA(static_cast<WORD>(g_textCodePage), current, 0);
     const int glyphWidth = this->TextWidth(std::string(current, next).c_str(), 0, family, height, bold, 0);
-    const int glyphX = drawX + offset;
 
     if (outlined == 1) {
-      {
-        const std::string glyph(current, next);
-        const char* const string = glyph.c_str();
-        const int bytes = static_cast<int>(std::strlen(string));
-        TextContext context(*this->geometry.surface);
-        context.SetFont(family, height, bold, 0);
-        context.SetColor(outlineColor);
-        context.Draw(glyphX + 1, y, string, bytes);
-      }
-      {
-        const std::string glyph(current, next);
-        const char* const string = glyph.c_str();
-        const int bytes = static_cast<int>(std::strlen(string));
-        TextContext context(*this->geometry.surface);
-        context.SetFont(family, height, bold, 0);
-        context.SetColor(outlineColor);
-        context.Draw(glyphX - 1, y, string, bytes);
-      }
-      {
-        const std::string glyph(current, next);
-        const char* const string = glyph.c_str();
-        const int bytes = static_cast<int>(std::strlen(string));
-        TextContext context(*this->geometry.surface);
-        context.SetFont(family, height, bold, 0);
-        context.SetColor(outlineColor);
-        context.Draw(glyphX, y + 1, string, bytes);
-      }
-      {
-        const std::string glyph(current, next);
-        const char* const string = glyph.c_str();
-        const int bytes = static_cast<int>(std::strlen(string));
-        TextContext context(*this->geometry.surface);
-        context.SetFont(family, height, bold, 0);
-        context.SetColor(outlineColor);
-        context.Draw(glyphX, y - 1, string, bytes);
-      }
+      this->DrawTextAt(drawX + offset + 1, y, std::string(current, next).c_str(), 0, family, height, outlineColor, bold, 0);
+      this->DrawTextAt(drawX + offset - 1, y, std::string(current, next).c_str(), 0, family, height, outlineColor, bold, 0);
+      this->DrawTextAt(drawX + offset, y + 1, std::string(current, next).c_str(), 0, family, height, outlineColor, bold, 0);
+      this->DrawTextAt(drawX + offset, y - 1, std::string(current, next).c_str(), 0, family, height, outlineColor, bold, 0);
     }
 
-    {
-      const std::string glyph(current, next);
-      const char* const string = glyph.c_str();
-      const int bytes = static_cast<int>(std::strlen(string));
-      TextContext context(*this->geometry.surface);
-      context.SetFont(family, height, bold, 0);
-      context.SetColor(color);
-      context.Draw(glyphX, y, string, bytes);
-    }
-
+    this->DrawTextAt(drawX + offset, y, std::string(current, next).c_str(), 0, family, height, color, bold, 0);
     offset += glyphWidth;
     if (offset > width) {
       break;
