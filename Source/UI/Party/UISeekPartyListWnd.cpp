@@ -257,6 +257,7 @@ void UISeekPartyListWnd::Paint() {
         this->FillRegion(20, firstRowY + drawn * rowHeight, 510, rowHeight, 0xCECECE);
         this->FillRegion(21, firstRowY + drawn * rowHeight + 1, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
         this->DrawBitmap(22, firstRowY + drawn * rowHeight + 2, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
+        ++drawn;
       } else {
         this->FillRegion(20, firstRowY + drawn * rowHeight, 510, rowHeight, 0xCECECE);
         this->FillRegion(21, firstRowY + drawn * rowHeight + 1, 508, (row != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
@@ -270,9 +271,8 @@ void UISeekPartyListWnd::Paint() {
         this->DrawTextAt(215, textY, entry.level.c_str(), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(280, textY, entry.location.c_str(), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(22, firstRowY + drawn * rowHeight + 23, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
+        ++drawn;
       }
-
-      ++drawn;
     }
 
     this->UpdateScrollBar();
