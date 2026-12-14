@@ -2518,13 +2518,13 @@ void UICashEmotionSprBtn::PaintSelected() {
     return;
   }
 
-  const int height = this->geometry.height;
   const int width = this->geometry.width;
+  const int height = this->geometry.height;
   SpriteAtlasRecord record{};
-  int baseY = 0;
+  int halfWidth = 0;
   int halfHeight = 0;
   int baseX = 0;
-  int halfWidth = 0;
+  int baseY = 0;
   for (unsigned index = 0; index < frame->cells.size(); ++index) {
     record = SpriteAtlasRecord{};
     const std::uint32_t* palette = paletteRes ? paletteRes->palette : sprite->palette;
@@ -2552,12 +2552,12 @@ void UICashEmotionSprBtn::PaintSelected() {
       continue;
     }
 
-    int y = height / 2;
     int x = width / 2;
+    int y = height / 2;
     if (index == 0) {
       halfWidth = image->width / 2;
-      halfHeight = image->height / 2;
       x -= halfWidth;
+      halfHeight = image->height / 2;
       y -= halfHeight;
       baseX = cell->x;
       baseY = cell->y;
@@ -2567,21 +2567,20 @@ void UICashEmotionSprBtn::PaintSelected() {
     }
 
     const int clipX = x < 0 ? -x : 0;
-    const int clipY = y < 0 ? -y : 0;
     int drawWidth = image->width;
     if (width < x + image->width) {
       drawWidth = width - x;
     }
     drawWidth -= clipX;
-
     int drawHeight = image->height;
     if (height < y + image->height) {
       drawHeight = height - y;
     }
+    const int clipY = y < 0 ? -y : 0;
     drawHeight -= clipY;
-
     const int sourceX = static_cast<int>(record.u0 * 256.0f + clipX);
     const int sourceY = static_cast<int>(record.v0 * 256.0f + clipY);
+
     surface->DrawSurface(
       x >= 0 ? x : 0, y >= 0 ? y : 0, texture, sourceX >= 0 ? sourceX : 0, sourceY >= 0 ? sourceY : 0, drawWidth >= 0 ? drawWidth : 0,
       drawHeight >= 0 ? drawHeight : 0, cell->mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 1
