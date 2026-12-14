@@ -1,6 +1,7 @@
 #include "Contents/Effects/Skills/HitLineEffect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
+#include "Client/Browser/BrowserPopupDispatch.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
@@ -148,10 +149,10 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
     for (int index = 0; index < 2; ++index) {
       const int count = (&particle->animationState)[segment + index];
       float distance = 0.0f;
-      float factor = 1.0f;
+      float factor = g_projectionDepthNumerator;
       for (int step = 0; step < count; ++step) {
         distance += particle->speedParameter * 2.0f * factor;
-        factor *= 0.7f;
+        factor *= g_effectScaleSeventyPercent;
       }
 
       const float turn = particle->animationValues[segment + index];
@@ -159,10 +160,10 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
         distance += particle->speedParameter * factor * (turn / 90.0f);
       }
 
-      float scale = 1.0f;
+      float scale = g_projectionDepthNumerator;
       points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
-        scale *= 0.7f;
+        scale *= g_effectScaleSeventyPercent;
       }
 
       points[index].y *= scale;
