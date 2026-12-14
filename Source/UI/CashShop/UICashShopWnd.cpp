@@ -66,12 +66,11 @@ struct PACKET_CZ_SE_PC_BUY_CASHITEM_LIST {
   /* 0002 */ std::uint16_t packetLength;
   /* 0004 */ std::uint16_t count;
   /* 0006 */ int kafraPoints;
-  /* 000A */ CashItemPurchase items[203];
 };
 #pragma pack(pop)
 
 static_assert(sizeof(CashItemPurchase) == 10);
-static_assert(offsetof(PACKET_CZ_SE_PC_BUY_CASHITEM_LIST, items) == 10);
+static_assert(sizeof(PACKET_CZ_SE_PC_BUY_CASHITEM_LIST) == 10);
 
 struct CashShopReplaceCartItemText {
   EncryptedName<85, 0x3B915119EFD523EFULL>& operator()() const;
@@ -762,12 +761,37 @@ static void ResetCart(UICashShopWnd_Cart* cart) {
   cart->Invalidate();
 }
 
+// INLINED
+static void SendBuyCashItemList(const std::vector<ITEM_INFO>& cartItems, int count, int points) {
+  char buffer[0x800];
+  const unsigned int length = sizeof(PACKET_CZ_SE_PC_BUY_CASHITEM_LIST) + count * sizeof(CashItemPurchase);
+  if (length > sizeof(buffer)) {
+    return;
+  }
+
+  const PACKET_CZ_SE_PC_BUY_CASHITEM_LIST header{ID_CZ_SE_PC_BUY_CASHITEM_LIST, static_cast<std::uint16_t>(length), static_cast<std::uint16_t>(count), points};
+  memcpy_s(buffer, sizeof(buffer), &header, sizeof(header));
+
+  const auto makeItem = [&cartItems](int index) {
+    CashItemPurchase item;
+    item.quantity = cartItems[index].quantity;
+    item.itemId = atoi(cartItems[index].itemId.c_str());
+    item.tab = cartItems[index].bindOnEquip;
+    return item;
+  };
+  for (int index = 0; index < count; ++index) {
+    const CashItemPurchase item = makeItem(index);
+    std::memcpy(buffer + sizeof(header) + index * sizeof(item), &item, sizeof(item));
+  }
+
+  GetRagConnection().Send(static_cast<short>(header.packetLength), buffer);
+}
+
 // OFFSET: 0x007D17A0
 // FUNCTION: fn_09558
 int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   CSession& itemLists = g_session;
   const CSession& lists = g_session;
-  char buffer[0x800];
   switch (message) {
   case UM_SETINFO:
     if (g_session.m_launchPassCommandLine) {
@@ -935,12 +959,15 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       }
 
       this->m_refreshButton->Enable(this->m_selectedTab == CASHSHOP_TAB_ACCOUNT_LIMITED);
-      HKEY key;
-      DWORD disposition = 0;
-      if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
-        RegSetValueExA(key, "NeoCash", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->m_selectedTab), 4);
+
+      {
+        HKEY key;
+        DWORD disposition = 0;
+        if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
+          RegSetValueExA(key, "NeoCash", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->m_selectedTab), 4);
+        }
+        RegCloseKey(key);
       }
-      RegCloseKey(key);
       break;
     }
     case ID_SEARCH: {
@@ -1047,22 +1074,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         break;
       }
 
-      const unsigned int length = offsetof(PACKET_CZ_SE_PC_BUY_CASHITEM_LIST, items) + count * sizeof(CashItemPurchase);
-      if (length > 0x800) {
-        break;
-      }
-
-      PACKET_CZ_SE_PC_BUY_CASHITEM_LIST* packet = reinterpret_cast<PACKET_CZ_SE_PC_BUY_CASHITEM_LIST*>(buffer);
-      packet->packetType = ID_CZ_SE_PC_BUY_CASHITEM_LIST;
-      packet->packetLength = static_cast<std::uint16_t>(length);
-      packet->count = static_cast<std::uint16_t>(count);
-      packet->kafraPoints = points;
-      for (int index = 0; index < count; ++index) {
-        const int quantity = cartItems[index].quantity;
-        packet->items[index] = CashItemPurchase{atoi(cartItems[index].itemId.c_str()), quantity, cartItems[index].bindOnEquip};
-      }
-
-      GetRagConnection().Send(static_cast<short>(length), buffer);
+      SendBuyCashItemList(cartItems, count, points);
       break;
     }
     case ID_REFRESH:
