@@ -147,6 +147,32 @@ void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   AdvanceSpriteVelocity(particle);
   auto& positionRef = particle->position;
+  positionRef.y = center.y + particle->originY + particle->velocity.y;
+  positionRef.x = center.x + particle->originX + particle->velocity.x;
+  positionRef.z = center.z + particle->originZ + particle->velocity.z;
+  particle->angle = particle->spin + particle->angle;
+  float fade = particle->animationParameter;
+  const float alpha = static_cast<float>(particle->alpha);
+  const int age = particle->elapsedFrames;
+  if (age == fadeFrame) {
+    fade = -(alpha / static_cast<float>(this->spriteLifetimeFrames - age));
+  }
+  particle->animationParameter = fade;
+  const float level = alpha + fade;
+  const float positive = level < 0.0f ? 0.0f : level;
+  particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
+}
+
+// INLINED
+__forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const vector3d center = this->positionVector;
+  const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
+  AdvanceSpriteVelocity(particle);
+  auto& positionRef = particle->position;
   positionRef.x = center.x + particle->originX + particle->velocity.x;
   positionRef.y = center.y + particle->originY + particle->velocity.y;
   positionRef.z = center.z + particle->originZ + particle->velocity.z;
@@ -162,6 +188,7 @@ void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   const float positive = level < 0.0f ? 0.0f : level;
   particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
 }
+
 
 // OFFSET: 0x006FCCD0
 // FUNCTION: fn_46120
@@ -222,7 +249,7 @@ void CCloudKillEffect::OnProcess() {
       FreeParticle(particle);
       this->sprites.erase(it++);
     } else {
-      this->UpdateSprite(particle);
+      this->UpdateSpriteForProcess(particle);
       ++particle->elapsedFrames;
       ++it;
     }
