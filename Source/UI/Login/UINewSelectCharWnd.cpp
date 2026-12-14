@@ -214,7 +214,8 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   this->m_windowC0->AddTextStyle(3, 12, 0x909090, 0, 0, -1000, -1000);
   this->m_windowC0->SetId(SELECTCHAR_BUTTON_DELETE);
   this->AddChild(this->m_windowC0);
-  if (this->m_slotStatus[this->m_slotsPerPage * this->m_page + this->m_pageSlot] == 1) {
+  const char* pageStatus = &this->m_slotStatus[this->m_slotsPerPage * this->m_page];
+  if (pageStatus[this->m_pageSlot] == 1) {
     auto* button = this->m_windowC0;
     button->SetDisabled(1);
     button->Invalidate();
