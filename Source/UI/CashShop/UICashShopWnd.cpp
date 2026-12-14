@@ -1222,7 +1222,7 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       break;
     }
 
-    const int maximum = count <= this->m_visibleCount ? 0 : count - this->m_visibleCount;
+    const int maximum = std::max(count - this->m_visibleCount, 0);
 
     if (maximum == 0) {
       if (static_cast<int>(this->m_scrollIndex) > 0) {
@@ -1234,17 +1234,16 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     }
 
     const int index = argument1 + this->m_scrollIndex;
-    if (index >= 0 && index <= maximum) {
-      this->m_scrollIndex = index;
+    if ((index >= 0 && index <= maximum) || index > maximum) {
+      if (index > maximum) {
+        this->m_scrollIndex = maximum;
+      }
+      if (index <= maximum) {
+        this->m_scrollIndex = index;
+      }
+
       this->m_scrollBar->SetRange(maximum, this->m_visibleCount, this->m_cartItems.size());
       this->m_scrollBar->SetPosition(this->m_scrollIndex);
-    } else if (index > maximum) {
-      this->m_scrollIndex = maximum;
-      this->m_scrollBar->SetRange(maximum, this->m_visibleCount, this->m_cartItems.size());
-      this->m_scrollBar->SetPosition(this->m_scrollIndex);
-    } else {
-      this->Invalidate();
-      break;
     }
 
     this->Invalidate();
