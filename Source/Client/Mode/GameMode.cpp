@@ -9161,8 +9161,8 @@ int CGameMode::ProcessGroundClick(int result) {
   if (shop) {
     if (shop->suspended == 1) {
       shopSuspended = true;
-      row = -1;
       column = -1;
+      row = -1;
       this->PickScreenTerrain(column, row);
       const int pickedRow = row;
       this->scene->ground->DrawGrid(this->camera->frame.view.values, column, pickedRow, 0x66FF0000);
@@ -9182,8 +9182,8 @@ int CGameMode::ProcessGroundClick(int result) {
 
   const std::intptr_t mode = this->skillUseType;
   if (mode != SUT_TO_CHARACTER && mode != SUT_TO_ITEM && mode != SUT_TO_ALL) {
-    row = -1;
     column = -1;
+    row = -1;
     if (this->PickScreenTerrain(column, row)) {
       const std::uint32_t& homunAid = g_session.m_homunAid;
       const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
@@ -9325,7 +9325,7 @@ int CGameMode::ProcessGroundClick(int result) {
             g_groundOverlaySkip = 0;
             int color;
             int skip = 0;
-            const TerrainHeightCell* cell = pickedColumn >= 0 ? this->scene->terrain->CellAt(pickedColumn, row) : nullptr;
+            const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
             if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
               color = 0xFEFF0000;
               skip = 1;
@@ -9340,22 +9340,10 @@ int CGameMode::ProcessGroundClick(int result) {
           }
 
           std::uint32_t& clickTick = this->leftBtnClickTick;
-          const DWORD now = timeGetTime();
-          const bool clickExpired = now - clickTick > 600;
-          if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2) {
-            if (!clickExpired) {
-              return result;
-            }
-            if (this->isAutoMoveClickOn == 0) {
-              return result;
-            }
-          } else {
-            if (g_mouse.buttons[0] != 1) {
-              return result;
-            }
-            if (g_mouse.buttons[1] == 2) {
-              return result;
-            }
+          const bool clickExpired = timeGetTime() > clickTick + 600;
+          if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == 2 ? !clickExpired || this->isAutoMoveClickOn == 0
+                                                                                     : g_mouse.buttons[0] != 1 || g_mouse.buttons[1] == 2) {
+            return result;
           }
 
           g_windowMgr.UpdateNavigationList();
