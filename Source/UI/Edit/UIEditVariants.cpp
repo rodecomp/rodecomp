@@ -442,7 +442,7 @@ void UIEditCtrl3::PaintText() {
     x = 3 - this->TextWidth(this->text.c_str(), this->firstVisible, 0, 12, 0, 0);
   }
 
-  std::string display;
+  std::string display = "";
   std::uint32_t color = this->textColor;
   if (g_windowMgr.GetHoverWindow() == this) {
     this->Synchronize();
@@ -554,8 +554,7 @@ void UIEditCtrl3::PaintText() {
     std::strcpy(buffer, this->wrappedLines[line].c_str());
     buffer[length] = '\0';
     if (buffer[length - 2] == '\r') {
-      const int end = length - 2;
-      buffer[end] = '\0';
+      buffer[length - 2] = '\0';
     }
 
     this->DrawTextAt(x, tagOffset + y, buffer, 0, 0, 12, color, 0, 0);
