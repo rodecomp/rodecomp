@@ -892,12 +892,6 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 // OFFSET: 0x0098B980
 // FUNCTION: fn_13420
 int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  char applyText[12];
-  char limitText[200];
-  char priceText[80];
-  char titleText[16];
-  char priceGrouped[64];
-
   switch (message) {
   case UM_SETTITLE: {
     this->cashShopMode = a;
@@ -920,6 +914,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       format = "Total : %d Zeny";
     }
 
+    char titleText[80];
     std::sprintf(titleText, format, 0);
     this->title->SetTextAutoWidth(titleText);
     return 0;
@@ -957,7 +952,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
     ITEM_INFO item;
     item.Assign(drag);
-    int total = g_session.GetPurchaseItemTotalPrice();
+    const int total = g_session.GetPurchaseItemTotalPrice();
     int budget = g_session.m_zeny;
     if (this->cashShopMode) {
       if (g_session.GetNumPurchaseItems() == 10) {
@@ -968,7 +963,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       budget = g_session.m_pendingAid + g_session.m_pendingGid;
     }
 
-    total += drag.quantity * drag.price;
+    const int cost = total + drag.quantity * drag.price;
     int owned = 0;
     for (std::list<ITEM_INFO>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
       if (item.itemId == it->itemId) {
@@ -980,13 +975,14 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     owned += item.quantity;
     if (owned > 30000) {
       item.quantity += 30000 - owned;
+      char limitText[200];
       std::sprintf(limitText, LookupMessage(MSI_LIMIT_BUY_ITEM2), 30000);
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(limitText), 0xFF, 0, 0, 0);
     }
 
     if (item.quantity > 0) {
-      if (budget >= total) {
+      if (budget >= cost) {
         g_session.MergeItem1720ByName(item);
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       } else {
@@ -1000,9 +996,10 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
 
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-    break;
+    return 0;
   }
   case UM_COMMAND: {
+    char applyText[12];
     this->RecordResponse(static_cast<int>(a), b, c, d);
     CMode* mode = g_modeMgr.currentMode;
     switch (a) {
@@ -1042,8 +1039,9 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           std::string confirm;
           const int price = g_session.GetPurchaseItemTotalPrice();
           if (amount > 0) {
+            const int charged = price - amount;
             const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
-            confirm = static_cast<const std::string&>(FormatOwnedString(message, price - amount, amount));
+            confirm = static_cast<const std::string&>(FormatOwnedString(message, charged, amount));
           } else {
             const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
             confirm = static_cast<const std::string&>(FormatOwnedString(message, price));
@@ -1105,7 +1103,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
       const int newWidth = (width - 280) / 32 * 32 + 280;
       const int newHeight = (height - 120) / 32 * 32 + 120;
-      int windowHeight = this->geometry.height;
+      int& windowHeight = this->geometry.height;
       if (newWidth != this->geometry.width || newHeight != windowHeight) {
         this->Resize(newWidth, newHeight);
         this->columns = 1;
@@ -1115,19 +1113,18 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         this->scrollBar->Move(this->geometry.width - 15, 14);
         this->scrollBar->Resize(this->scrollBar->geometry.width, contentHeight);
         this->UpdateScrollBar();
-        windowHeight = this->geometry.height;
       }
 
       this->title->Move(12, windowHeight - 20);
       if (this->cashShopMode) {
-        this->quantityEdit->Move(110, this->geometry.height - 50);
+        this->quantityEdit->Move(110, windowHeight - 50);
       } else {
         this->quantityEdit->Move(-100, -100);
       }
 
       const int positions[2][2] = {
-        {this->geometry.width - 106, this->geometry.height - 24},
-        {this->geometry.width - 61, this->geometry.height - 24},
+        {this->geometry.width - 106, windowHeight - 24},
+        {this->geometry.width - 61, windowHeight - 24},
       };
       for (int i = 0; i < 2; ++i) {
         this->buttons[i]->Move(positions[i][0], positions[i][1]);
@@ -1138,8 +1135,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
     break;
   case UM_REFRESHITEM: {
-    this->items.erase(this->items.begin(), this->items.end());
     int total = 0;
+    this->items.erase(this->items.begin(), this->items.end());
     const int size = g_session.GetNumPurchaseItems();
     for (int i = 0; i < size; ++i) {
       ITEM_INFO item = g_session.GetPurchaseItemInfoBySequence(i);
@@ -1163,6 +1160,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       format = "Total : %s Zeny";
     }
 
+    char priceText[80];
+    char priceGrouped[64];
     std::sprintf(priceText, format, FormatGroupedInteger(total, priceGrouped, 64));
     this->title->SetTextAutoWidth(priceText);
     this->Invalidate();
@@ -1174,8 +1173,9 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     ItemListChunkHeader header;
     header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
     unsigned offset = 6;
-    if (header.type == REPLAY_CHUNK_ITEM_PURCHASE_BEGIN) {
-      while (static_cast<unsigned>(b) > offset) {
+    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN == header.type) {
+      bool scanning = true;
+      while (scanning && static_cast<unsigned>(b) > offset) {
         header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
         offset += 6;
         if (header.type == REPLAY_CHUNK_ITEM_PURCHASE_END) {
@@ -1187,10 +1187,10 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
           this->SendMsg(nullptr, UM_SETTITLE, 0, 0, 0, 0);
           this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          break;
+          scanning = false;
+        } else {
+          offset += header.size;
         }
-
-        offset += header.size;
       }
     }
     break;
