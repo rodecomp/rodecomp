@@ -811,7 +811,7 @@ static __forceinline bool OpenReplayFile(Replay* replay, const char* path, int m
 
   replay->fileMode = mode;
 
-  if (mode == REPLAY_FILE_WRITE) {
+  if (replay->fileMode == REPLAY_FILE_WRITE) {
     replay->file = std::fopen(path, "wb");
     if (!replay->file) {
       return false;
@@ -885,31 +885,32 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
       return 1;
     }
   } else {
+    char name[0x104];
+
     this->Refresh();
     if (this->pathEnabled) {
       if (this->rejectExistingName) {
         auto file = this->files.begin();
         const auto end = this->files.end();
-        char name[0x104];
-        std::memset(name, 0, sizeof(name));
-        std::sprintf(name, g_replayExtensionFormat, this->path);
+        char existing[0x104];
+        std::memset(existing, 0, sizeof(existing));
+        std::sprintf(existing, g_replayExtensionFormat, this->path);
         for (; file != end; ++file) {
-          if (std::strcmp(name, file->name) == 0) {
+          if (std::strcmp(existing, file->name) == 0) {
             std::memset(this->path, 0, sizeof(this->path));
             return -2;
           }
         }
       }
 
-      char name[0x104];
       std::memset(name, 0, sizeof(name));
       std::sprintf(name, g_replayPathFormat, this->path);
       std::memcpy(this->path, name, sizeof(this->path));
     } else {
       int index = 1;
 
-      for (const ReplayFileEntry& file : this->files) {
-        if (file.index == index) {
+      for (auto it = this->files.begin(); it != this->files.end(); ++it) {
+        if (it->index == index) {
           ++index;
         }
       }
@@ -921,6 +922,8 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
     if (OpenReplayFile(this->replay, this->path, REPLAY_FILE_WRITE)) {
       return 1;
     }
+
+    std::fill(std::begin(name), std::end(name), 0);
   }
 
   return 0;
