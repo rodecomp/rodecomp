@@ -815,8 +815,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       break;
     case ID_CHECK:
       g_navigationManager.includeObjects = false;
-      g_navigationManager.allowGates = argument2 != 0;
-      g_navigationManager.allowWarps = g_navigationManager.allowGates;
+      g_navigationManager.allowWarps = argument2 != 0;
+      g_navigationManager.allowGates = g_navigationManager.allowWarps;
       break;
     case ID_MINI:
       g_navigationManager.expandedMap = true;
@@ -923,10 +923,17 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           }
         }
       } else {
-        if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE ||
-            (g_navigationManager.displayMode == NAVIGATION_DISPLAY_SHARE_MAP && g_navigationManager.viewMode != NAVIGATION_VIEW_ROUTE)) {
+        if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE) {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
           g_navigationManager.SelectNodeState();
+        } else if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_SHARE_MAP) {
+          if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
+            g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
+            g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
+          } else {
+            g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
+            g_navigationManager.SelectNodeState();
+          }
         } else {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
           g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
