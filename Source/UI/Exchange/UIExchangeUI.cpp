@@ -559,8 +559,8 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
     shadow = this->ownZenyShadow;
     zeny = g_session.exchangeMoney;
   } else {
-    label = this->partnerZenyText;
     highlight = this->partnerZenyHighlight;
+    label = this->partnerZenyText;
     shadow = this->partnerZenyShadow;
     zeny = g_session.otherExchangeMoney;
   }
