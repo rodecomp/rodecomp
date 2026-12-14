@@ -2515,7 +2515,8 @@ void CLoginMode::PollNetworkStatus() {
       break;
     case ID_HC_CHARLIST_NOTIFY:
       for (int i = 1; i <= reinterpret_cast<const IntValuePacket*>(g_gameModePacketBuffer)->value; ++i) {
-        std::int16_t request = ID_CH_CHARLIST_REQ;
+        PacketIdOnly request;
+        request.id = ID_CH_CHARLIST_REQ;
         GetRagConnection().Send(sizeof(request), &request);
       }
       break;
@@ -2567,18 +2568,18 @@ void CLoginMode::PollNetworkStatus() {
     }
     case ID_AC_REFUSE_LOGIN_EX: {
       const LoginErrorCodePacket* packet = reinterpret_cast<const LoginErrorCodePacket*>(g_gameModePacketBuffer);
-      const std::string text(packet->text, sizeof(packet->text));
+      const std::string text(packet->text, packet->text + sizeof(packet->text));
       this->ShowLoginError(packet->code, reinterpret_cast<int>(text.c_str()));
       break;
     }
     case ID_SC_ACK_ENCRYPTION: {
-      ShowErrorDialog(OBFUSCATE_BYTES_TEXT("No Packet Encryption !!!", 0xB195637DAFCB0D59ULL), 0);
+      ShowErrorDialog(OBFUSCATE_TEXT("No Packet Encryption !!!", 0xB195637DAFCB0D59ULL), 0);
       break;
     }
     case ID_AC_NOTIFY_ERROR: {
       const LoginMessagePacket* packet = reinterpret_cast<const LoginMessagePacket*>(g_gameModePacketBuffer);
       std::string message;
-      message.assign(packet->text, reinterpret_cast<const char*>(packet) + packet->length - packet->text);
+      message.assign(packet->text, reinterpret_cast<const char*>(packet) + packet->length);
       g_windowMgr.Confirm(message.c_str(), 0, true, true, 0, "메시지", 280, 120, 0);
       g_charServerAccountIdPending = 0;
       this->pendingCursorType = LOGIN_STATE_LOGIN;
@@ -2589,12 +2590,15 @@ void CLoginMode::PollNetworkStatus() {
       this->slotExtension = packet->extension;
       this->slotExtension.code = htonl(this->slotExtension.code);
       this->slotExtension.time1 = htonl(this->slotExtension.time1);
-  this->slotExtension.time2 = htonl(this->slotExtension.time2);
+      this->slotExtension.time2 = htonl(this->slotExtension.time2);
       this->characterCount = (packet->length - offsetof(AcceptEnterNeoUnionPacket, characters)) / sizeof(CharacterInfo);
       g_session.characterCount = this->characterCount;
-      const unsigned char* characters =
-        reinterpret_cast<const unsigned char*>(packet->characters) + (packet->length - offsetof(AcceptEnterNeoUnionPacket, characters)) % sizeof(CharacterInfo);
-      memcpy_s(this->characters, sizeof(this->characters), characters, this->characterCount * sizeof(CharacterInfo));
+      memcpy_s(
+        this->characters,
+        sizeof(this->characters),
+        reinterpret_cast<const unsigned char*>(packet->characters) +
+          (packet->length - offsetof(AcceptEnterNeoUnionPacket, characters)) % sizeof(CharacterInfo),
+        this->characterCount * sizeof(CharacterInfo));
       this->pendingCursorType = LOGIN_STATE_SELECT_UNION_CHARACTER;
       break;
     }
@@ -2836,9 +2840,9 @@ void CLoginMode::PollNetworkStatus() {
       this->SubD90C90(reinterpret_cast<const PasswordModePacket*>(g_gameModePacketBuffer));
       break;
     case ID_ZC_EXTEND_BODYITEM_SIZE: {
-      const std::int16_t slots = reinterpret_cast<const ShortResultPacket*>(g_gameModePacketBuffer)->result;
-      if (slots <= 100) {
-        g_session.extraInventorySlots = slots;
+      const ShortResultPacket* packet = reinterpret_cast<const ShortResultPacket*>(g_gameModePacketBuffer);
+      if (100 >= packet->result) {
+        g_session.extraInventorySlots = packet->result;
       }
       break;
     }
@@ -2859,11 +2863,11 @@ void CLoginMode::PollNetworkStatus() {
       CharacterSlotsPacket slots;
       slots.id = ID_HC_ACCEPT_ENTER2;
       slots.length = sizeof(CharacterSlotsPacket);
-      slots.normalSlots = packet->counts[0] + packet->counts[1];
-      slots.premiumSlots = packet->counts[2];
+      slots.normalSlots = static_cast<unsigned char>(g_session.restrictedCharacterSlots + packet->counts[0]);
       slots.billingSlots = packet->counts[3];
-      slots.producibleSlots = packet->counts[4];
+      slots.premiumSlots = packet->counts[2];
       slots.validSlots = packet->counts[5];
+      slots.producibleSlots = packet->counts[4];
       slots.extension = packet->extension;
       this->ReceiveCharacterSlots(&slots);
       break;
