@@ -337,13 +337,13 @@ void CDCBitmap::CopyRegion(
         const std::int64_t sourceChannels[3] = {GetBValue(input), GetGValue(input), GetRValue(input)};
         int channels[3] = {};
 
-        for (std::int64_t channel = 0; channel != 3; ++channel) {
+        for (std::int64_t channel = 0; channel < 3; ++channel) {
           channels[channel] = static_cast<int>(sourceChannels[channel] * sourceAlpha / 255 + targetChannels[channel] * (255 - sourceAlpha) / 255);
         }
 
-        const std::uint32_t outputAlpha = static_cast<std::uint32_t>(std::max(sourceAlpha, targetAlpha));
+        const std::int64_t outputAlpha = std::max(sourceAlpha, targetAlpha);
         this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] =
-          (outputAlpha << 24) + (static_cast<BYTE>(channels[0]) << 16) + (static_cast<BYTE>(channels[1]) << 8) + static_cast<BYTE>(channels[2]);
+          static_cast<std::uint32_t>(outputAlpha << 24) + (static_cast<BYTE>(channels[0]) << 16) + (static_cast<BYTE>(channels[1]) << 8) + static_cast<BYTE>(channels[2]);
       } else {
         this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] = input;
       }
