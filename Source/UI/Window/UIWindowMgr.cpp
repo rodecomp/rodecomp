@@ -2129,12 +2129,12 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     this->keyCode = key;
   }
   int& primary = this->keyCode;
+  const int& pressed = this->keyCode;
   this->modifierKey = 0;
   if (key == VK_ESCAPE) {
     return HOTKEY_ASSIGN_ACCEPT;
   }
 
-  const int& pressed = primary;
   if (HIBYTE(GetAsyncKeyState(VK_MENU)) && primary != VK_MENU) {
     this->modifierKey = VK_MENU;
   } else if (HIBYTE(GetAsyncKeyState(VK_SHIFT)) && primary != VK_SHIFT) {
@@ -2145,7 +2145,7 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     this->modifierKey = VK_TAB;
   }
 
-  const int modifier = this->modifierKey;
+  int& modifier = this->modifierKey;
   if (modifier == 0) {
     if (pressed == VK_TAB || pressed == VK_MENU || pressed == VK_CONTROL || pressed == VK_SHIFT) {
       return HOTKEY_ASSIGN_INCOMPLETE;
@@ -2159,12 +2159,12 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     }
     return HOTKEY_ASSIGN_INVALID;
   }
-  if ((pressed == VK_MENU && modifier == VK_TAB) || (pressed == VK_SHIFT && modifier == VK_TAB)) {
+  if ((pressed == VK_MENU || pressed == VK_SHIFT) && modifier == VK_TAB) {
     return HOTKEY_ASSIGN_INVALID;
   }
   if ((pressed == VK_MENU && (modifier == VK_CONTROL || modifier == VK_SHIFT)) ||
       (pressed == VK_CONTROL && (modifier == VK_TAB || modifier == VK_SHIFT))) {
-    std::swap(primary, this->modifierKey);
+    std::swap(primary, modifier);
   }
   return HOTKEY_ASSIGN_CHECK_CONFLICT;
 }
