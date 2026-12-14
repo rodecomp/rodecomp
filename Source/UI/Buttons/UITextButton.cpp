@@ -483,9 +483,11 @@ void UITabControl::OnMouseHover(int x, int y) {
   int index = this->TabAt(x, y);
 
   if (index != -1) {
+    int screenX;
+    int screenY;
     if (!this->tooltips[index].empty() && this->labels[index] != this->tooltips[index]) {
-      int screenX = this->TabOffset(index);
-      int screenY = -20;
+      screenX = this->TabOffset(index);
+      screenY = -20;
       this->ToScreen(screenX, screenY);
       g_modeMgr.currentMode->ShowTooltip(this->tooltips[index].c_str(), screenX, screenY, -1, false, true);
     }
