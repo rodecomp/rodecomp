@@ -8916,11 +8916,11 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
       this->saved->Reset();
     }
     this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->expandedHeight, 0);
-    int& categoryFilter = this->categoryFilter;
-    categoryFilter = this->saved->selectedTab;
+    this->categoryFilter = this->saved->selectedTab;
     this->usableFilter = INVENTORY_USABLE_FILTER_ALL;
     this->equipmentFilter = INVENTORY_EQUIPMENT_FILTER_ALL;
-    this->miscFilter = INVENTORY_MISC_FILTER_ALL;
+    int& miscFilter = this->miscFilter;
+    miscFilter = INVENTORY_MISC_FILTER_ALL;
     this->tabs->activeTabIndex = this->saved->selectedTab;
     this->Invalidate();
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -10446,7 +10446,8 @@ void UIMerchantShopMakeWnd::UpdateScrollBar() {
     maximum = 0;
   }
 
-  this->scrollable = maximum != 0;
+  auto& scrollable = this->scrollable;
+  scrollable = maximum != 0;
   if (maximum != 0) {
     bar->SetRange(maximum, visible, count);
     int position = this->scroll;
@@ -10653,29 +10654,33 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     ItemListChunkHeader header;
     std::memcpy(&header, data, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_SHOP_MAKE_BEGIN == header.type || REPLAY_CHUNK_BUYING_SHOP_MAKE_BEGIN == header.type) {
-      while (offset < static_cast<unsigned>(b)) {
-        std::memcpy(&header, data + offset, sizeof(header));
-        offset += 6;
-        switch (header.type) {
-        case REPLAY_CHUNK_SHOP_MAKE_END: {
-          UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND);
-          if (window) {
-            window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          }
-          return 0;
+    if (REPLAY_CHUNK_SHOP_MAKE_BEGIN != header.type && REPLAY_CHUNK_BUYING_SHOP_MAKE_BEGIN != header.type) {
+      break;
+    }
+    bool scanning = true;
+    while (scanning && static_cast<unsigned>(b) > offset) {
+      std::memcpy(&header, data + offset, sizeof(header));
+      offset += 6;
+      switch (header.type) {
+      case REPLAY_CHUNK_SHOP_MAKE_END: {
+        UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND);
+        if (window) {
+          window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
-        case REPLAY_CHUNK_BUYING_SHOP_MAKE_END: {
-          UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND_MODE_1);
-          if (window) {
-            window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          }
-          return 0;
+        scanning = false;
+        break;
+      }
+      case REPLAY_CHUNK_BUYING_SHOP_MAKE_END: {
+        UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND_MODE_1);
+        if (window) {
+          window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
-        default:
-          offset += header.size;
-          break;
-        }
+        scanning = false;
+        break;
+      }
+      default:
+        offset += header.size;
+        break;
       }
     }
     break;
@@ -10814,14 +10819,15 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
             break;
           }
           int quantity = std::atoi(priceText);
+          const ITEM_INFO& item = *current;
           if (quantity < 0) {
             quantity = 0;
           }
           if (quantity == 0) {
-            g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_MAKEWND_INPUTNUM), current->DisplayName(0).c_str()).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+            g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_MAKEWND_INPUTNUM), item.DisplayName(0).c_str()).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
             return 0;
           }
-          if (std::atoi(priceText) + current->quantity > 9999) {
+          if (std::atoi(priceText) + item.quantity > 9999) {
             g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_MAKEWND_REINPUTNUM), current->DisplayName(0).c_str()).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
             return 0;
           }
@@ -10875,8 +10881,8 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         if (this->itemsSet == 1) {
           this->SetSuspended(1);
         } else {
-          const int budget = static_cast<int>(_atoi64(this->zenyLimitEdit->Text()));
-          mode->SendMsg(MM_REQ_OPEN_BUYING_STORE, reinterpret_cast<std::intptr_t>(this->titleEdit->Text()), 1, budget, 0);
+          const std::int64_t budget = _atoi64(this->zenyLimitEdit->Text());
+          mode->SendMsg(MM_REQ_OPEN_BUYING_STORE, reinterpret_cast<std::intptr_t>(this->titleEdit->Text()), 1, static_cast<int>(budget), 0);
         }
       } else {
         std::int64_t total = g_session.m_zeny;
