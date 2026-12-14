@@ -2068,10 +2068,9 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
         const float radius = this->state.slots[ec].maxHeight;
         const float tx = radius * g_cosTable[i * 120];
         const float ry = radius * g_sinTable[i * 120] - 5.0f;
-        const float rx = tx * g_cosTable[angle];
         const float rz = tx * g_sinTable[angle];
-        vec2.Set(vecA.x + rx, vecA.y + ry, vecA.z + rz);
-        vec4.Set(vecB.x + rx, vecB.y + ry, vecB.z + rz);
+        vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + rz);
+        vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + rz);
 
         if (i > 0) {
           const int alpha = this->state.slots[ec].alphaB - j * 10;
@@ -2100,8 +2099,9 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
           const float tx = radius * g_cosTable[i * 120];
           const float ry = radius * g_sinTable[i * 120] - 5.0f;
           const float rx = tx * g_cosTable[angle];
-          vec2.Set(vecA.x + rx, vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
-          vec4.Set(vecB.x + rx, vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
+          const float rz = tx * g_sinTable[angle];
+          vec2.Set(vecA.x + rx, vecA.y + ry, vecA.z + rz);
+          vec4.Set(vecB.x + rx, vecB.y + ry, vecB.z + rz);
 
           if (i > 0) {
             const int alpha = static_cast<int>(static_cast<float>(this->state.slots[ec].alphaB - j * 10) * 0.5f);
@@ -7389,18 +7389,35 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
   vec[3][2].y = -this->state.size;
   vec[3][2].z = 0;
 
-  const float* m = this->state.rotTransform.values;
 
   for (int i = 0; i < 4; ++i) {
-    rotVec[static_cast<long long>(i)][0].x = vec[i][0].x * m[0] + vec[i][0].y * m[3] + vec[i][0].z * m[6] + m[9];
-    rotVec[static_cast<long long>(i)][0].y = vec[i][0].x * m[1] + vec[i][0].y * m[4] + vec[i][0].z * m[7] + m[10];
-    rotVec[static_cast<long long>(i)][0].z = vec[i][0].x * m[2] + vec[i][0].y * m[5] + vec[i][0].z * m[8] + m[11];
-    rotVec[static_cast<long long>(i)][1].x = vec[i][1].x * m[0] + vec[i][1].y * m[3] + vec[i][1].z * m[6] + m[9];
-    rotVec[static_cast<long long>(i)][1].y = vec[i][1].x * m[1] + vec[i][1].y * m[4] + vec[i][1].z * m[7] + m[10];
-    rotVec[static_cast<long long>(i)][1].z = vec[i][1].x * m[2] + vec[i][1].y * m[5] + vec[i][1].z * m[8] + m[11];
-    rotVec[static_cast<long long>(i)][2].x = vec[i][2].x * m[0] + vec[i][2].y * m[3] + vec[i][2].z * m[6] + m[9];
-    rotVec[static_cast<long long>(i)][2].y = vec[i][2].x * m[1] + vec[i][2].y * m[4] + vec[i][2].z * m[7] + m[10];
-    rotVec[static_cast<long long>(i)][2].z = vec[i][2].x * m[2] + vec[i][2].y * m[5] + vec[i][2].z * m[8] + m[11];
+    SetVector(
+      rotVec[i][0],
+      vec[i][0].x * this->state.rotTransform.values[0] + vec[i][0].y * this->state.rotTransform.values[3] +
+        vec[i][0].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+      vec[i][0].x * this->state.rotTransform.values[1] + vec[i][0].y * this->state.rotTransform.values[4] +
+        vec[i][0].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+      vec[i][0].x * this->state.rotTransform.values[2] + vec[i][0].y * this->state.rotTransform.values[5] +
+        vec[i][0].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+    );
+    SetVector(
+      rotVec[i][1],
+      vec[i][1].x * this->state.rotTransform.values[0] + vec[i][1].y * this->state.rotTransform.values[3] +
+        vec[i][1].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+      vec[i][1].x * this->state.rotTransform.values[1] + vec[i][1].y * this->state.rotTransform.values[4] +
+        vec[i][1].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+      vec[i][1].x * this->state.rotTransform.values[2] + vec[i][1].y * this->state.rotTransform.values[5] +
+        vec[i][1].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+    );
+    SetVector(
+      rotVec[i][2],
+      vec[i][2].x * this->state.rotTransform.values[0] + vec[i][2].y * this->state.rotTransform.values[3] +
+        vec[i][2].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+      vec[i][2].x * this->state.rotTransform.values[1] + vec[i][2].y * this->state.rotTransform.values[4] +
+        vec[i][2].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+      vec[i][2].x * this->state.rotTransform.values[2] + vec[i][2].y * this->state.rotTransform.values[5] +
+        vec[i][2].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+    );
 
     this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[static_cast<long long>(i)][0]);
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
