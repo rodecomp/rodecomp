@@ -127,7 +127,26 @@ void CWindEffect::UpdateParticle(CParticle* particle) {
     return;
   }
 
-  this->UpdateParticleAlpha(particle);
+  switch (particle->animationState) {
+  case WIND_PARTICLE_FADE_IN: {
+    int alpha = particle->alpha + 1;
+    if (this->maxAlpha <= alpha) {
+      alpha = this->maxAlpha;
+      particle->animationState = WIND_PARTICLE_FADE_OUT;
+    }
+    particle->alpha = alpha;
+    break;
+  }
+  case WIND_PARTICLE_FADE_OUT: {
+    int alpha = particle->alpha - 1;
+    if (alpha <= 0) {
+      alpha = 0;
+      particle->animationState = WIND_PARTICLE_FADE_IN;
+    }
+    particle->alpha = alpha;
+    break;
+  }
+  }
 
   float& angle = particle->angle;
   float nextAngle = particle->speedParameter + angle;
