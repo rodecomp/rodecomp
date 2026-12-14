@@ -6224,9 +6224,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       std::sprintf(message, "");
       break;
     case EFST_DA_ILLUSION:
-      if (packet->aid == g_session.m_aid) {
-        g_session.guildLeader = 1;
-      }
+      g_session.guildLeader = packet->aid == g_session.m_aid ? 1 : g_session.guildLeader;
       std::sprintf(message, "");
       break;
     case EFST_FOOD_STR:
@@ -6394,7 +6392,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       break;
     case EFST_TRICKDEAD:
       std::sprintf(message, "");
-      if (g_session.m_aid == packet->aid) {
+      if (packet->aid == g_session.m_aid) {
         this->scene->player->SetState(ST_STAND, 1);
         this->scene->player->render.isMotionFreezed = false;
       }
@@ -6843,20 +6841,26 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
     case EFST_SIREN:
       if (packet->aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_HEARTASURA, 0, 0, 0, 0, 0);
+        std::sprintf(message, "");
+      } else {
+        std::sprintf(message, "");
       }
-      std::sprintf(message, "");
       break;
     case EFST_DEEP_SLEEP:
       if (packet->aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_SLEEP_EFFECT, 0, 0, 0, 0, 0, 0);
+        std::sprintf(message, "");
+      } else {
+        std::sprintf(message, "");
       }
-      std::sprintf(message, "");
       break;
     case EFST_NETHERWORLD:
       if (packet->aid == g_session.m_aid) {
         this->scene->player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_NPC_STOP, 0, 0, 0, 0, 0);
+        std::sprintf(message, "");
+      } else {
+        std::sprintf(message, "");
       }
-      std::sprintf(message, "");
       break;
     case EFST_WUGDASH:
       if (packet->aid == g_session.m_aid) {
@@ -6864,13 +6868,13 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
         while (player->HasId(EF_BUNSINJYUTSU2)) {
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BUNSINJYUTSU2, 0, 0, 0, 0, 0);
         }
+        std::sprintf(message, "");
+      } else {
+        std::sprintf(message, "");
       }
-      std::sprintf(message, "");
       break;
     case EFST_DA_ILLUSION:
-      if (packet->aid == g_session.m_aid) {
-        g_session.guildLeader = 0;
-      }
+      g_session.guildLeader = packet->aid == g_session.m_aid ? 0 : g_session.guildLeader;
       std::sprintf(message, "");
       break;
     case EFST_FOOD_STR:
@@ -6907,6 +6911,8 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       std::sprintf(message, LookupMessage(MSI_DSST_CRITICALSUCCESSVALUE));
       break;
     case EFST_CASH_BOSS_ALARM:
+      color = 0xFF;
+      colorSet = true;
       if (packet->aid == g_session.m_aid) {
         this->bossAlarmAndCopyNameFlags[0] = 0;
       }
@@ -6959,11 +6965,12 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       }
       break;
     case EFST_MADOGEAR_TYPE: {
+      CWorld* world = this->scene;
       CGameActor* actor;
       if (packet->aid == g_session.m_aid) {
-        actor = this->scene->player;
+        actor = world->player;
       } else {
-        actor = this->scene->GetGameActorByAID(packet->aid);
+        actor = world->GetGameActorByAID(packet->aid);
       }
       if (!actor) {
         break;
@@ -6981,11 +6988,12 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       }
       break;
     case EFST_LOCKON_LASER: {
+      CWorld* world = this->scene;
       CRenderObject* actor;
       if (packet->aid == g_session.m_aid) {
-        actor = this->scene->player;
+        actor = world->player;
       } else {
-        actor = this->scene->GetGameActorByAID(packet->aid);
+        actor = world->GetGameActorByAID(packet->aid);
       }
       if (actor) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAGIC_CIRCLE_1, 0, 0, 0, 0, 0);
@@ -6993,11 +7001,12 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       break;
     }
     case EFST_HELLS_PLANT_ARMOR: {
+      CWorld* world = this->scene;
       CRenderObject* actor;
       if (packet->aid == g_session.m_aid) {
-        actor = this->scene->player;
+        actor = world->player;
       } else {
-        actor = this->scene->GetGameActorByAID(packet->aid);
+        actor = world->GetGameActorByAID(packet->aid);
       }
       if (actor) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_POK_MAGIC, 0, 0, 0, 0, 0);
@@ -7013,54 +7022,86 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       }
       break;
     case EFST_ABYSS_SLAYER:
+      color = 0xFF;
+      colorSet = true;
       StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_ABC_ABYSS_SLAYER_OFF));
       break;
     case EFST_ULTIMATE_S:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_IG_ULTIMATE_SACRIFICE_OFF));
       break;
     case EFST_POWERFUL_FAITH:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_IQ_POWERFUL_FAITH_OFF));
       break;
     case EFST_FIRM_FAITH:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_IQ_FIRM_FAITH_OFF));
       break;
     case EFST_SINCERE_FAITH:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_IQ_SINCERE_FAITH_OFF));
       break;
     case EFST_BENEDICTUM:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_CD_BENEDICTUM_OFF));
       break;
     case EFST_RELIGIO:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_CD_RELIGIO_OFF));
       break;
     case EFST_COMPETENTIA:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_CD_COMPETENTIA_OFF));
       break;
     case EFST_PRE_ACIES:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_CD_PRESENS_ACIES_OFF));
       break;
     case EFST_A_TELUM:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_CD_ARGUTUS_TELUM_OFF));
       break;
     case EFST_A_VITA:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_CD_ARGUTUS_VITA_OFF));
       break;
     case EFST_CLIMAX:
       if (CEffect* effect = g_effectMgr->Find(packet->aid, EF_CLIMAX)) {
         g_effectMgr->Retire(effect, 1);
       }
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_AG_CLIMAX_OFF));
       break;
     case EFST_POTENT_VENOM:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_SHC_POTENT_VENOM_OFF));
       break;
     case EFST_PROTECTSHADOWEQUIP:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_BO_ADVANCE_PROTECTION_OFF));
       break;
     case EFST_RESEARCHREPORT:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_BO_RESEARCHREPORT_OFF));
       break;
     case EFST_BO_HELL_DUSTY:
+      color = 0xFF;
+      colorSet = true;
       _snprintf_s(message, 256, LookupMessage(MSI_BO_HELLTREE_OFF));
       break;
     case EFST_D_MACHINE:
@@ -7068,18 +7109,28 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
         g_effectMgr->Retire(effect, 1);
         g_effectMgr->Spawn(packet->aid, EF_NEW_D_MACHINE_END, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
+      color = 0xFF;
+      colorSet = true;
       StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_MT_D_MACHINE_OFF));
       break;
     case EFST_A_MACHINE:
+      color = 0xFF;
+      colorSet = true;
       StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_MT_A_MACHINE_OFF));
       break;
     case EFST_MUSICAL_INTERLUDE:
+      color = 0xFF;
+      colorSet = true;
       StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_TR_MUSICAL_INTERLUDE_OFF));
       break;
     case EFST_SPELL_ENCHANTING:
+      color = 0xFF;
+      colorSet = true;
       StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_EM_SPELL_ENCHANTING_OFF));
       break;
     case EFST_ABYSSFORCEWEAPON:
+      color = 0xFF;
+      colorSet = true;
       StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_ABC_FROM_THE_ABYSS_OFF));
       break;
     default:
@@ -7113,9 +7164,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
   }
 
   if (packet->aid == g_session.m_aid) {
-    const std::int64_t state = packet->state;
-    const std::int64_t type = packet->type;
-    this->scene->player->SendMsg(nullptr, AM_STATUS_CHANGE, type, state, 0, 0, 0, 0);
+    this->scene->player->SendMsg(nullptr, AM_STATUS_CHANGE, packet->type, packet->state, 0, 0, 0, 0);
   }
 }
 
