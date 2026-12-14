@@ -243,7 +243,7 @@ __forceinline void UpdateVerticesForParticle(CRotateLineEffect* self, CParticle*
       index = static_cast<int>(particleAngle);
     }
     const float cosine = g_cosTable[index];
-    const float sine = g_sinTable[index];
+    const float& sine = g_sinTable[index];
     const int tilt = particle->phaseParameter;
     const float tiltCosine = g_cosTable[tilt];
     const float tiltSine = g_sinTable[tilt];
