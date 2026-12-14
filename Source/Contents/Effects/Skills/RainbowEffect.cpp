@@ -65,9 +65,11 @@ void CRainbowEffect::UpdateBandVertices(CParticle* particle) {
   float ratio = 1.0f - static_cast<float>(band) * 0.05f;
   float flat = particle->scale * g_cosTable[angle] * ratio;
   float rise = particle->scale * g_sinTable[angle] * ratio;
-  points[0].x = g_cosTable[particle->phaseParameter] * flat;
+  float x0[1] = {g_cosTable[particle->phaseParameter] * flat};
   points[0].y = rise * 2.0f;
-  points[0].z = g_sinTable[particle->phaseParameter] * flat;
+  float z0[1] = {g_sinTable[particle->phaseParameter] * flat};
+  points[0].x = x0[0];
+  points[0].z = z0[0];
 
   ratio = 1.0f - static_cast<float>(band + 1) * 0.05f;
   flat = particle->scale * g_cosTable[angle] * ratio;
