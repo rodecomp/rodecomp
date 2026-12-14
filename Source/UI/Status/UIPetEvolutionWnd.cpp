@@ -156,17 +156,16 @@ int UIPetEvolutionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         return 0;
       }
 
-      int count = static_cast<int>(materials.size());
       const int evolvedEggId = this->m_evolvedEggId;
-      int length = count * 2 + 8;
+      short length = static_cast<short>(materials.size() * 2 + 8);
       char buffer[260];
       PACKET_CZ_PET_EVOLUTION* packet = reinterpret_cast<PACKET_CZ_PET_EVOLUTION*>(buffer);
       std::memset(packet->materials, 0, sizeof(packet->materials));
       packet->packetType = ID_CZ_PET_EVOLUTION;
       packet->packetLength = static_cast<std::uint16_t>(length);
       packet->evolvedEggId = evolvedEggId;
-      std::memcpy(packet->materials, materials.data(), count * 2);
-      GetRagConnection().Send(static_cast<short>(count * 2 + 8), packet);
+      std::memcpy(packet->materials, materials.data(), materials.size() * 2);
+      GetRagConnection().Send(static_cast<short>(materials.size() * 2 + 8), packet);
       g_windowMgr.CloseWindow(WID_PETEVOLUTIONWND);
       break;
     }
