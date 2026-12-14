@@ -1221,6 +1221,7 @@
   "Source/UI/Window/UIBitmapTab.cpp": 2,
   "Source/UI/Window/UIControl.cpp": 2,
   "Source/UI/Window/UIFrameWnd.cpp": 2,
+  "Source/UI/Window/UIRadioItem.cpp": 2,
   "Source/UI/Window/UIRegisterMgr.cpp": 2,
   "Source/UI/Window/UIResizer.cpp": 2,
   "Source/UI/Window/UITab.cpp": 2,

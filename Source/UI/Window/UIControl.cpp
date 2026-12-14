@@ -1504,55 +1504,6 @@ void CUICheckBox::OnLBtnUp(int, int) {
   }
 }
 
-// OFFSET: 0x009E89B0
-// FUNCTION: fn_14495
-bool CUIRadioItem::IsChecked() {
-  return this->radioButton->checked;
-}
-
-// OFFSET: 0x009E9120
-// FUNCTION: fn_45737
-void CUIRadioItem::SetChecked(bool checked, bool notify) {
-  CUIRadioButton* button = this->radioButton;
-  button->checked = checked;
-  if (notify && button->onCheck) {
-    button->onCheck(checked);
-  }
-  button->Invalidate();
-}
-
-// OFFSET: 0x009E89C0
-// FUNCTION: fn_45573
-void CUIRadioItem::OnCreate(int width, int height) {
-  this->radioButton = new CUIRadioButton(CUIRadioButton::CheckBoxInit);
-  this->radioButton->SetSize(12, 12);
-  this->radioButton->SetOnSelect([this](CUIRadioButton* button) {
-    if (this->parent) {
-      for (UIWindow* child : this->parent->m_children) {
-        CUIRadioItem* item = dynamic_cast<CUIRadioItem*>(child);
-        if (item) {
-          item->SetChecked(this == item, false);
-        }
-      }
-    }
-    if (this->onSelect) {
-      this->onSelect(this);
-    }
-  });
-  CUIRadioButton* button = this->radioButton;
-  button->disabled = 0;
-  button->Invalidate();
-  {
-    // GLOBAL: gl_25961
-    // GLOBAL: gl_25962
-    // GLOBAL: gl_25963
-    // GLOBAL: gl_25964
-    this->radioButton->SetImages(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x2BAD156DE3E1F9D9ULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0xF161095D0DE18F95ULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xEDC74F6D13DF71EFULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x758F1D0B4F7705B9ULL)));
-  }
-  this->SetChecked(true, false);
-  this->AddChild(this->radioButton);
-}
-
 // OFFSET: 0x009E7D60
 // FUNCTION: fn_14486
 CUIImageTextButton::CUIImageTextButton() : CUITextButton(), images(), disabledImage(), imageNames(), disabledName() {
