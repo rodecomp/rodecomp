@@ -3906,6 +3906,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
   for (int ec = 0; ec < 4; ++ec) {
     const EffectPrimitiveSlot& slot = this->state.slots[ec];
 
+    const vector3d& vecB = slot.vecBNow;
     if (slot.life != 1 || slot.alphaB <= 0) {
       continue;
     }
@@ -3983,8 +3984,8 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
 
     for (int i = 0; i < 10; i += 2) {
       const vector3d position{this->placement.position.x, this->placement.position.y, this->placement.position.z};
-      const float deltaX = slot.vecBNow.x - position.x;
-      const float deltaZ = slot.vecBNow.z - position.z;
+      const float deltaX = vecB.x - position.x;
+      const float deltaZ = vecB.z - position.z;
       const float length = SquareRoot(deltaZ * deltaZ + deltaX * deltaX);
       short alpha = slot.alphaB;
       const float along = std::max(
