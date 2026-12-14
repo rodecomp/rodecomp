@@ -306,7 +306,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     float topDepth = 0.0f;
     SpriteCellBounds rect;
     SpriteQuad quad{};
-    SpriteColor color = {};
+    SpriteColor color;
     if (!this->ProjectCell(
           index, layer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
           quad, rect, color, offsetX, offsetY, 0
