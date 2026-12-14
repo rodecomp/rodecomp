@@ -85,7 +85,7 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
     if (info) {
       this->m_checkBoxes[index]->Move(index % this->m_columns * 81 + 63, index / this->m_columns * 149 + 77);
 
-      const int slotIndex = info->slot;
+      unsigned char slotIndex = info->slot;
       this->m_slots[slotIndex].job = info->job;
       this->m_slots[slotIndex].robe = info->robe;
       this->m_slotEnabled[slotIndex] = 0;
@@ -110,19 +110,17 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
       this->m_slots[slotIndex].actionNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory));
       this->m_slots[slotIndex].spriteNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory));
 
-      int bodyPalette = info->bodyStyle;
       if (info->bodyCostume <= 0) {
-        bodyPalette = g_session.GetBodyStyle(info->job, bodyPalette, info->bodyCostume);
+        this->m_slots[slotIndex].bodyPalette = g_session.GetBodyStyle(info->job, info->bodyStyle, info->bodyCostume);
+      } else {
+        this->m_slots[slotIndex].bodyPalette = info->bodyStyle;
       }
-
-      this->m_slots[slotIndex].bodyPalette = bodyPalette;
-      if (bodyPalette != 0) {
+      if (this->m_slots[slotIndex].bodyPalette != 0) {
         this->m_slots[slotIndex].bodyPaletteName = static_cast<const std::string&>(
-          g_session.GetBodyPalName(info->job, g_session.GetCurrentSex(), bodyPalette, info->bodyCostume, 0, 0));
+          g_session.GetBodyPalName(info->job, g_session.GetCurrentSex(), this->m_slots[slotIndex].bodyPalette, info->bodyCostume, 0, 0));
       }
 
-      CharSlotInfo* const slots = this->m_slots;
-      slots[slotIndex].headPalette = info->headPalette;
+      this->m_slots[slotIndex].headPalette = info->headPalette;
       if (this->m_slots[slotIndex].headPalette != 0) {
         this->m_slots[slotIndex].headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(head, info->job, g_session.GetCurrentSex(), this->m_slots[slotIndex].headPalette));
       }
