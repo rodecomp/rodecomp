@@ -242,14 +242,6 @@ void UIButton::OnLBtnUp(int x, int y) {
   g_windowMgr.ReleaseCapture();
 }
 
-// OFFSET: 0x00869730
-// FUNCTION: fn_10967
-void UIButton::SetTooltip(const char* text) {
-  if (text) {
-    this->m_tooltip = text;
-  }
-}
-
 // OFFSET: 0x00867BB0
 // FUNCTION: fn_10947
 void UIButton::SetState(int state) {

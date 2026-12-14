@@ -153,6 +153,7 @@ extern template std::vector<const char*>::vector(const std::vector<const char*>&
 extern template std::string std::operator+(const char* const, const std::string&);
 extern template std::string std::operator+(const std::string&, const std::string&);
 extern template void std::vector<unsigned char>::_Tidy() noexcept;
+template __declspec(noinline) std::_List_node<std::vector<UIItemTagButton*>, void*>* std::allocator<std::_List_node<std::vector<UIItemTagButton*>, void*>>::allocate(const std::size_t);
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 class UIItemTagButton;
