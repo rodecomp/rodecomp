@@ -1520,25 +1520,25 @@ static std::shared_ptr<AES> __stdcall CreateHeaderCipher(const PakObfuscated<Pak
 // OFFSET: 0x00655A30
 // FUNCTION: fn_05068
 bool PakHeaderDecryptor::Decrypt(std::shared_ptr<AES>& cipher, const PakObfuscated<PakKeyMaterial>& key, int mode, int ivSource) const {
-  alignas(16) std::uint8_t iv[16] = {};
+  alignas(16) std::array<std::uint8_t, 16> iv = {};
   const PakHeaderSource& source = this->source;
 
   switch (ivSource) {
   case PAK_HEADER_IV_KEY: {
     PakKeyMaterial material = key.Unmask();
-    std::memcpy(iv, material.iv, sizeof(iv));
+    std::memcpy(iv.data(), material.iv, sizeof(iv));
     SecureZeroMemory(&material, sizeof(material));
     break;
   }
   case PAK_HEADER_IV_NAME_HASH: {
     XXH128_hash_t hash = XXH3_128bits(source.name.data(), source.name.size());
-    std::memcpy(iv, &hash, sizeof(iv));
+    std::memcpy(iv.data(), &hash, sizeof(iv));
     SecureZeroMemory(&hash, sizeof(hash));
     break;
   }
   case PAK_HEADER_IV_CHECKSUM_HASH: {
     XXH128_hash_t hash = XXH3_128bits(&source.header->checksum, sizeof(source.header->checksum));
-    std::memcpy(iv, &hash, sizeof(iv));
+    std::memcpy(iv.data(), &hash, sizeof(iv));
     SecureZeroMemory(&hash, sizeof(hash));
     break;
   }
