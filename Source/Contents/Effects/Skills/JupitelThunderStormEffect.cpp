@@ -101,7 +101,7 @@ void CJupitelThunderStormEffect::Open() {
   const int rings = level / 4;
   const int lastDelay = (level / 2 + 6) * 150;
   for (int time = 80; time <= lastDelay; time += 80, ++index) {
-    const int delay = time;
+    const int& delay = time;
     CEZ2STRParticle* bolt = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
     if (bolt) {
       const int range = (rings * 10 + 25) / 2;
