@@ -36,6 +36,23 @@ static MessengerMember PartyMember(UIMiniPartyWnd* window) {
 }
 
 // INLINED
+static __forceinline void PromoteWindowId(UIWindowMgr* manager, int id) {
+  for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
+    if ((*entry)->geometry.id == id) {
+      UIWindow* value = *entry;
+      manager->rendered.erase(entry);
+      manager->rendered.push_back(value);
+      break;
+    }
+  }
+}
+
+// INLINED
+static std::list<UIWindow*>::iterator FindRendered(UIWindowMgr* manager, UIWindow* window) {
+  return std::find(manager->rendered.begin(), manager->rendered.end(), window);
+}
+
+// INLINED
 static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) {
   if (!window || (manager->modal != nullptr && manager->navigationWnd != window)) {
     return;
@@ -55,17 +72,10 @@ static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) 
   }
 
   if (companion != -1) {
-    for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
-      if ((*entry)->geometry.id == companion) {
-        UIWindow* value = *entry;
-        manager->rendered.erase(entry);
-        manager->rendered.push_back(value);
-        break;
-      }
-    }
+    PromoteWindowId(manager, companion);
   }
 
-  const auto entry = std::find(manager->rendered.begin(), manager->rendered.end(), window);
+  const auto entry = FindRendered(manager, window);
   if (entry != manager->rendered.end()) {
     manager->rendered.erase(entry);
     manager->rendered.push_back(window);
@@ -254,19 +264,16 @@ int UIWindowMgr::ProcessMouse() {
       this->inputWindow->OnLBtnDown(x - left, y - top);
     }
 
-    const int localX = x - left;
-    const int localY = y - top;
-
     if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == MT_LOGIN)) {
-      this->inputWindow->OnLBtnDown(localX, localY);
-      this->inputWindow->OnLBtnDblClk(localX, localY);
+      this->inputWindow->OnLBtnDown(x - left, y - top);
+      this->inputWindow->OnLBtnDblClk(x - left, y - top);
     }
 
-    this->inputWindow->ResetCursor(localX, localY);
+    this->inputWindow->ResetCursor(x - left, y - top);
     if (this->previousMouseX == x && this->previousMouseY == y) {
-      this->inputWindow->OnMouseHover(localX, localY);
+      this->inputWindow->OnMouseHover(x - left, y - top);
     } else {
-      this->inputWindow->OnMouseMove(localX, localY);
+      this->inputWindow->OnMouseMove(x - left, y - top);
     }
 
     if (g_mouse.wheel != 0) {
@@ -274,7 +281,7 @@ int UIWindowMgr::ProcessMouse() {
     }
 
     if (g_mouse.buttons[0] == 3) {
-      this->inputWindow->OnLBtnUp(localX, localY);
+      this->inputWindow->OnLBtnUp(x - left, y - top);
     }
   } else {
     UIWindow* window = this->HitTestWindows(x, y);
@@ -288,11 +295,15 @@ int UIWindowMgr::ProcessMouse() {
     }
 
     if (g_mouse.buttons[0] == 1) {
-      UIWindow* root = window;
-      while (root && root->parent) {
-        root = root->parent;
+      if (window == nullptr) {
+        this->keyboardCommandRootWnd = window;
+      } else {
+        UIWindow* root = window;
+        while (window && root->parent) {
+          root = root->parent;
+        }
+        this->keyboardCommandRootWnd = root;
       }
-      this->keyboardCommandRootWnd = root;
     }
 
     if (window) {
@@ -302,14 +313,12 @@ int UIWindowMgr::ProcessMouse() {
       WindowScreenPosition(window, left, top);
 
       if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == MT_LOGIN)) {
-        window->OnLBtnDblClk(x - left, y - top);
+        POINT local = {x - left, y - top};
+        window->OnLBtnDblClk(local.x, local.y);
       }
 
-      const int localX = x - left;
-      const int localY = y - top;
-
       if (g_mouse.buttons[1] == 4) {
-        window->OnRBtnDblClk(localX, localY);
+        window->OnRBtnDblClk(x - left, y - top);
       }
 
       if (g_mouse.buttons[0] == 1) {
@@ -323,7 +332,7 @@ int UIWindowMgr::ProcessMouse() {
           this->CloseDropDown();
         }
 
-        window->OnLBtnDown(localX, localY);
+        window->OnLBtnDown(x - left, y - top);
       }
 
       if (g_mouse.buttons[1] == 1) {
@@ -332,14 +341,14 @@ int UIWindowMgr::ProcessMouse() {
           PromoteWindow(this, root);
         }
 
-        window->OnRBtnDown(localX, localY);
+        window->OnRBtnDown(x - left, y - top);
       }
 
-      window->ResetCursor(localX, localY);
+      window->ResetCursor(x - left, y - top);
       if (this->previousMouseX == x && this->previousMouseY == y) {
-        window->OnMouseHover(localX, localY);
+        window->OnMouseHover(x - left, y - top);
       } else {
-        window->OnMouseMove(localX, localY);
+        window->OnMouseMove(x - left, y - top);
       }
 
       if (g_mouse.wheel != 0) {
@@ -347,11 +356,11 @@ int UIWindowMgr::ProcessMouse() {
       }
 
       if (g_mouse.buttons[1] == 3) {
-        window->OnRBtnUp(localX, localY);
+        window->OnRBtnUp(x - left, y - top);
       }
 
       if (g_mouse.buttons[0] == 3) {
-        window->OnLBtnUp(localX, localY);
+        window->OnLBtnUp(x - left, y - top);
       }
     }
 
@@ -421,8 +430,8 @@ int UIWindowMgr::ProcessMouse() {
   this->previousMouseX = x;
   this->previousMouseY = y;
 
-  if (!this->modalWindows.empty() && this->modalWindows.back()) {
-    handled = 1;
+  if (!this->modalWindows.empty()) {
+    handled = this->modalWindows.back() ? 1 : handled;
   }
 
   for (auto entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {
