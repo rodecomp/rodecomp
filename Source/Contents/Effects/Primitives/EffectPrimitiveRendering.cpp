@@ -8429,10 +8429,10 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
 __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
   float cs1;
   float sn1;
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
+  vector3d vec1 = {0.0f, 0.0f, 0.0f};
+  vector3d vec2 = {0.0f, 0.0f, 0.0f};
+  vector3d vec3 = {0.0f, 0.0f, 0.0f};
+  vector3d vec4 = {0.0f, 0.0f, 0.0f};
   ZeroVector3d vec5;
   ZeroVector3d vec6;
   ZeroVector3d vec7;
@@ -8582,16 +8582,16 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
           dif = 0;
         }
       }
-      if (dif != 0) {
-        vec1 = vec6 + this->state.slots[ec].vecBPre;
-        vec2 = vec5 + this->state.slots[ec].vecBPre;
-        vec3 = vec8 + this->state.slots[ec].vecBPre;
-        vec4 = vec7 + this->state.slots[ec].vecBPre;
-      } else {
+      if (dif == 0) {
         vec1 = vec5 + this->state.slots[ec].vecBPre;
         vec2 = vec6 + this->state.slots[ec].vecBPre;
         vec3 = vec7 + this->state.slots[ec].vecBPre;
         vec4 = vec8 + this->state.slots[ec].vecBPre;
+      } else {
+        vec1 = vec6 + this->state.slots[ec].vecBPre;
+        vec2 = vec5 + this->state.slots[ec].vecBPre;
+        vec3 = vec8 + this->state.slots[ec].vecBPre;
+        vec4 = vec7 + this->state.slots[ec].vecBPre;
       }
       vec1.y -= this->state.slots[ec].height[20];
       vec2.y -= this->state.slots[ec].height[20];
