@@ -13157,7 +13157,7 @@ void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
 
   UIParaResultWnd* window = dynamic_cast<UIParaResultWnd*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_PARARESULTWND)));
   const ParaResultRecord* records = reinterpret_cast<const ParaResultRecord*>(p + 1);
-  for (int i = 0; i <= count - 1; ++i) {
+  for (int i = 0; i - count < 0; ++i) {
     const ParaResultRecord record = records[i];
     RawItemBasic item = {};
     _itoa(record.itemId, item.itemId, 10);
