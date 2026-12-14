@@ -6424,15 +6424,15 @@ void UIItemCollectionWnd::SetHeight(int height) {
   }
 
   const int viewHeight = height - this->m_extraHeight;
-  int resizerY;
   if (this->m_compare != 0) {
     this->m_viewer->Resize(geometryRef.width - 98, viewHeight - 69);
-    resizerY = geometryRef.height - this->m_extraHeight - 46;
+    const int resizerY = geometryRef.height - this->m_extraHeight - 46;
+    this->m_resizer->Move(geometryRef.width - 17, resizerY);
   } else {
     this->m_viewer->Resize(geometryRef.width - 98, viewHeight - 40);
-    resizerY = geometryRef.height - this->m_extraHeight - 17;
+    const int resizerY = geometryRef.height - this->m_extraHeight - 17;
+    this->m_resizer->Move(geometryRef.width - 17, resizerY);
   }
-  this->m_resizer->Move(geometryRef.width - 17, resizerY);
 
   const int bottom = this->m_viewer->geometry.y + this->m_viewer->geometry.height;
   const int moveY = this->m_compare != 0 ? bottom - 29 : bottom;
