@@ -6135,10 +6135,80 @@ bool CEffectPrim::PrimFloatingMotes() {
     }
 
     DriftSlotAngles(slots[index], 8, 3.0f, 2.0f);
-    MoveFloatingMote(
-      slots[index], slots[index].vecBPre, 0, 2, slots[index].flag1[1], false, true, false, false,
-      true
-    );
+    {
+      const char kind = slots[index].flag1[0];
+
+      if (kind == GROUND_FOG_RISING_WHITE) {
+        float height = slots[index].vecBPre.y;
+
+        if (height > -40.0f) {
+          slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.1f + slots[index].vecBPre.x;
+          slots[index].vecBPre.z -= g_sinTable[static_cast<int>(slots[index].height[2])] * 0.1f;
+        }
+
+        if (height > 0.0f) {
+          slots[index].vecBPre.x = 0.0f;
+          slots[index].vecBPre.z = 0.0f;
+          height = -40.0f;
+        }
+
+        slots[index].vecBPre.y = height + slots[index].maxHeight;
+      } else if (kind == GROUND_FOG_RISING_SCATTERED) {
+        float height = slots[index].vecBPre.y;
+
+        if (height > 0.0f) {
+          slots[index].vecBPre.x = static_cast<float>(ClampedRandom(35) - 17);
+          slots[index].vecBPre.z = 0.0f;
+          height = -40.0f;
+        }
+
+        slots[index].vecBPre.y = height + slots[index].maxHeight;
+      } else if (kind == GROUND_FOG_HORIZONTAL_DRIFT) {
+        slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.1f + slots[index].vecBPre.x;
+        slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.1f + slots[index].vecBPre.z;
+        std::int16_t distance = static_cast<std::int16_t>(slots[index].vecBPre.x);
+
+        if (distance < 0) {
+          distance = -distance;
+        }
+
+        if (distance < 10) {
+          distance = static_cast<std::int16_t>(slots[index].vecBPre.z);
+
+          if (distance < 0) {
+            distance = -distance;
+          }
+        }
+
+        if (distance > 10) {
+          slots[index].flag1[1] += 5;
+
+          if (slots[index].flag1[1] >= 120) {
+            slots[index].flag1[1] = 0;
+            slots[index].vecBPre.x = 0.0f;
+            slots[index].vecBPre.z = 0.0f;
+          }
+        }
+      } else {
+        if (slots[index].vecBPre.y < 0.0f) {
+          slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.15f + slots[index].vecBPre.x;
+          slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.15f + slots[index].vecBPre.z;
+
+          if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
+            if (slots[index].vecBPre.y < -50.0f) {
+              slots[index].vecBPre.x = static_cast<float>(ClampedRandom(15) - 8);
+              slots[index].vecBPre.z = static_cast<float>(ClampedRandom(15) - 8);
+              slots[index].vecBPre.y = static_cast<float>(ClampedRandom(100));
+            }
+          } else if (slots[index].vecBPre.y < -30.0f) {
+            slots[index].vecBPre.x = 0.0f;
+            slots[index].vecBPre.z = 0.0f;
+            slots[index].vecBPre.y = static_cast<float>(ClampedRandom(100));
+          }
+        }
+        slots[index].vecBPre.y -= slots[index].maxHeight;
+      }
+      }
     MoveFloatingMote(
       slots[index], slots[index].vecBNow, 4, 6, slots[index].flag1[2], false, true, true, true,
       false
