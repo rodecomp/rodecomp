@@ -306,7 +306,7 @@ public:
 
   struct AbyssWave {
     AbyssWave() : scale(0.0f), offset{0.0f, 0.0f, 0.0f} {}
-    AbyssWave(float scale, const vector3d& offset) : scale(scale), offset(offset) {}
+    AbyssWave(float scale, const ZeroVector3d& offset) : scale(scale), offset(offset) {}
 
     /* 0000 */ float scale;
     /* 0004 */ vector3d offset;

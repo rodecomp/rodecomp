@@ -1527,11 +1527,11 @@ void CFootprintStrEffect::Render() {
 // OFFSET: 0x00714250
 // FUNCTION: fn_07259
 CFromTheAbyssEffect::CFromTheAbyssEffect() : CEffect(EF_NONE), maxLevel(5), level(0) {
-  this->waves[0] = AbyssWave(0.8f, {-4.8f, -9.1f});
-  this->waves[1] = AbyssWave(0.6f, {-3.4f, -12.8f});
-  this->waves[2] = AbyssWave(0.5f, {-0.7f, -14.0f});
-  this->waves[3] = AbyssWave(0.7f, {2.7f, -14.0f});
-  this->waves[4] = AbyssWave(0.4f, {4.3f, -10.0f});
+  this->waves[0] = AbyssWave(0.8f, vector3d{-4.8f, -9.1f, 0.0f});
+  this->waves[1] = AbyssWave(0.6f, vector3d{-3.4f, -12.8f, 0.0f});
+  this->waves[2] = AbyssWave(0.5f, vector3d{-0.7f, -14.0f, 0.0f});
+  this->waves[3] = AbyssWave(0.7f, vector3d{2.7f, -14.0f, 0.0f});
+  this->waves[4] = AbyssWave(0.4f, vector3d{4.3f, -10.0f, 0.0f});
 }
 
 // OFFSET: 0x00715160
@@ -4189,11 +4189,11 @@ void CSevereRainStorm::SpawnStarCannon() {
     this->emitters.push_back(std::move(particle));
   }
 
-  particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-  if (particle) {
-    particle->Load(std::string("SKY_EMPEROR\\SKE_STAR_CANNON\\star_cannon\\ske_star_cannon.str"));
-    particle->position = position;
-    this->emitters.push_back(std::move(particle));
+  CEZ2STRParticle* cannon = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  if (cannon) {
+    cannon->Load(std::string("SKY_EMPEROR\\SKE_STAR_CANNON\\star_cannon\\ske_star_cannon.str"));
+    cannon->position = position;
+    this->emitters.push_back(std::move(cannon));
   }
 
   this->AddEvent(EFFECT_EVENT_SOUND, "effect\\SKY_EMPEROR\\ske_star_cannon.wav", this->frame + 1, 0);
@@ -4219,11 +4219,11 @@ void CSevereRainStorm::SpawnGalaxyStar() {
     this->emitters.push_back(std::move(particle));
   }
 
-  particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-  if (particle) {
-    particle->Load(std::string("SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy\\ske_twinkling_galaxy03.str"));
-    particle->position = position;
-    this->emitters.push_back(std::move(particle));
+  CEZ2STRParticle* star = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  if (star) {
+    star->Load(std::string("SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy\\ske_twinkling_galaxy03.str"));
+    star->position = position;
+    this->emitters.push_back(std::move(star));
   }
 
   this->AddEvent(EFFECT_EVENT_SOUND, "effect\\SKY_EMPEROR\\ske_star_cannon.wav", this->frame + 1, 0);
@@ -5129,12 +5129,12 @@ void CHawkVumerangEffect::Open() {
   this->targetPosition = this->positionVector;
   this->originPosition = this->sourcePositionVector;
   this->orbitCenter = Add(this->originPosition, this->targetPosition);
-  this->orbitCenter *= 0.5f;
+  this->orbitCenter = this->orbitCenter * 0.5f;
 
   const vector3d delta = Subtract(this->originPosition, this->targetPosition);
-  const float radius = SquareRoot(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 0.5f;
-  this->orbitRadius = radius;
-  this->startAngle = std::acos(static_cast<double>(this->targetPosition.x - this->orbitCenter.x) / radius);
+  this->orbitRadius = SquareRoot(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) * 0.5f;
+  const vector3d arm = Subtract(this->targetPosition, this->orbitCenter);
+  this->startAngle = std::acos(arm.x / this->orbitRadius);
   if (this->orbitCenter.z > this->targetPosition.z) {
     this->startAngle = 6.283184f - this->startAngle;
   }
