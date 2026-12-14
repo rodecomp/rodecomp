@@ -13,6 +13,13 @@ struct OrientedBounds {
 
 static_assert(sizeof(OrientedBounds) == 60);
 
+struct BoundingBox {
+  /* 0000 */ vector3d minimum;
+  /* 000C */ vector3d maximum;
+};
+
+static_assert(sizeof(BoundingBox) == 24);
+
 struct BoundsCorner {
   float values[3];
 

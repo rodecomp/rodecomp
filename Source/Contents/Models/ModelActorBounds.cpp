@@ -8,11 +8,6 @@
 #include <cstring>
 
 namespace {
-  struct BoundingBox {
-    vector3d minimum;
-    vector3d maximum;
-  };
-
   // INLINED
   float Absolute(float value) {
     return std::fabs(value);
@@ -29,25 +24,23 @@ namespace {
   }
 
   // INLINED
-  __forceinline void TransformCorner(float* corner, float x, float y, float z, const float* matrix) {
-    corner[0] = ((x * matrix[0] + y * matrix[3]) + z * matrix[6]) + matrix[9];
-    corner[1] = ((x * matrix[1] + y * matrix[4]) + z * matrix[7]) + matrix[10];
-    corner[2] = ((x * matrix[2] + y * matrix[5]) + z * matrix[8]) + matrix[11];
+  __forceinline void TransformCorner(float* corner, BoundsCorner point, const matrix& transform) {
+    corner[0] = point.values[0] * transform.m[0][0] + point.values[1] * transform.m[1][0] + point.values[2] * transform.m[2][0] + transform.m[3][0];
+    corner[1] = point.values[0] * transform.m[0][1] + point.values[1] * transform.m[1][1] + point.values[2] * transform.m[2][1] + transform.m[3][1];
+    corner[2] = point.values[0] * transform.m[0][2] + point.values[1] * transform.m[1][2] + point.values[2] * transform.m[2][2] + transform.m[3][2];
   }
 
   // INLINED
-  __forceinline void SetAxis(vector3d& direction, const float* row) {
-    std::memcpy(&direction, row, sizeof(direction));
-    const float inverse = InverseLength((direction.x * direction.x + direction.y * direction.y) + direction.z * direction.z);
-    direction.x = inverse * direction.x;
-    direction.y = inverse * direction.y;
-    direction.z = inverse * direction.z;
+  __forceinline void Normalize(BoundsCorner& direction) {
+    const float inverse = InverseLength((direction.values[0] * direction.values[0] + direction.values[1] * direction.values[1]) + direction.values[2] * direction.values[2]);
+    for (unsigned axis = 0; axis < 3; ++axis) {
+      direction.values[axis] = inverse * direction.values[axis];
+    }
   }
-
 }
 
 // INLINED
-__forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
+__forceinline void C3dActor::FinishBounds(const BoundingBox& bounds, bool) {
   this->minimum[0] = 100000;
   this->minimum[1] = 100000;
   this->minimum[2] = 100000;
@@ -56,19 +49,18 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
   this->maximum[2] = -100000;
 
   BoundsCorner points[8];
-  points[0].Set(bounds[0], bounds[1], bounds[2]);
-  points[1].Set(bounds[3], bounds[1], bounds[2]);
-  points[2].Set(bounds[0], bounds[4], bounds[2]);
-  points[3].Set(bounds[3], bounds[4], bounds[2]);
-  points[4].Set(bounds[0], bounds[1], bounds[5]);
-  points[5].Set(bounds[3], bounds[1], bounds[5]);
-  points[6].Set(bounds[0], bounds[4], bounds[5]);
-  points[7].Set(bounds[3], bounds[4], bounds[5]);
+  points[0].Set(bounds.minimum.x, bounds.minimum.y, bounds.minimum.z);
+  points[1].Set(bounds.maximum.x, bounds.minimum.y, bounds.minimum.z);
+  points[2].Set(bounds.minimum.x, bounds.maximum.y, bounds.minimum.z);
+  points[3].Set(bounds.maximum.x, bounds.maximum.y, bounds.minimum.z);
+  points[4].Set(bounds.minimum.x, bounds.minimum.y, bounds.maximum.z);
+  points[5].Set(bounds.maximum.x, bounds.minimum.y, bounds.maximum.z);
+  points[6].Set(bounds.minimum.x, bounds.maximum.y, bounds.maximum.z);
+  points[7].Set(bounds.maximum.x, bounds.maximum.y, bounds.maximum.z);
 
-  BoundsCorner* output = this->corners;
   const BoundsCorner* point = points;
+  float* stored = this->corners[0].values;
   for (unsigned corner = 0; corner < 8; ++corner) {
-    float* stored = output->values;
     stored[0] = ((point->values[0] * this->transform.values[0] + point->values[1] * this->transform.values[3]) + point->values[2] * this->transform.values[6]) + this->transform.values[9];
     stored[1] = ((point->values[0] * this->transform.values[1] + point->values[1] * this->transform.values[4]) + point->values[2] * this->transform.values[7]) + this->transform.values[10];
     stored[2] = ((point->values[0] * this->transform.values[2] + point->values[1] * this->transform.values[5]) + point->values[2] * this->transform.values[8]) + this->transform.values[11];
@@ -84,23 +76,27 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
         this->maximum[axis] = stored[axis];
       }
     }
-    ++output;
+    stored += 3;
     ++point;
   }
 
   BoundsCorner high;
-  TransformCorner(high.values, bounds[3], bounds[4], bounds[5], this->transform.values);
+  BoundsCorner highPoint;
+  highPoint.Set(bounds.maximum.x, bounds.maximum.y, bounds.maximum.z);
+  TransformCorner(high.values, highPoint, this->transform);
   BoundsCorner low;
-  TransformCorner(low.values, bounds[0], bounds[1], bounds[2], this->transform.values);
+  BoundsCorner lowPoint;
+  lowPoint.Set(bounds.minimum.x, bounds.minimum.y, bounds.minimum.z);
+  TransformCorner(low.values, lowPoint, this->transform);
 
   for (unsigned axis = 0; axis < 3; ++axis) {
     this->oriented.center[axis] = (high.values[axis] + low.values[axis]) * 0.5f;
   }
 
-  float* halfSize = this->oriented.halfSize;
-  halfSize[2] = Absolute((bounds[5] - bounds[2]) * this->scale.z) * 0.5f;
-  halfSize[1] = Absolute((bounds[4] - bounds[1]) * this->scale.y) * 0.5f;
-  halfSize[0] = Absolute((bounds[3] - bounds[0]) * this->scale.x) * 0.5f;
+  reinterpret_cast<BoundsCorner&>(this->oriented.halfSize).Set(
+    Absolute((bounds.maximum.x - bounds.minimum.x) * this->scale.x) * 0.5f,
+    Absolute((bounds.maximum.y - bounds.minimum.y) * this->scale.y) * 0.5f,
+    Absolute((bounds.maximum.z - bounds.minimum.z) * this->scale.z) * 0.5f);
 
   matrix axes;
   axes.SetScale(this->scale.x, this->scale.y, this->scale.z);
@@ -108,9 +104,20 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
   axes.AppendXRotation(Radians(this->rotation.x));
   axes.AppendZRotation(Radians(this->rotation.z));
 
-  SetAxis(this->oriented.u, axes.values);
-  SetAxis(this->oriented.v, axes.values + 3);
-  SetAxis(this->oriented.w, axes.values + 6);
+  this->oriented.u.x = axes.m[0][0];
+  this->oriented.u.y = axes.m[0][1];
+  this->oriented.u.z = axes.m[0][2];
+  Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.u));
+
+  this->oriented.v.x = axes.m[1][0];
+  this->oriented.v.y = axes.m[1][1];
+  this->oriented.v.z = axes.m[1][2];
+  Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.v));
+
+  this->oriented.w.x = axes.m[2][0];
+  this->oriented.w.y = axes.m[2][1];
+  this->oriented.w.z = axes.m[2][2];
+  Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.w));
 
   for (std::list<ModelVolume*>::iterator it = this->volumes.begin(); it != this->volumes.end(); it++) {
     ModelVolume* volume = *it;
@@ -123,14 +130,30 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
     combined.Compose(volume->transform, this->transform);
 
     const float* size = volume->size.values;
-    TransformCorner(volume->corners[0].values, -size[0], -size[1], -size[2], combined.values);
-    TransformCorner(volume->corners[1].values, size[0], -size[1], -size[2], combined.values);
-    TransformCorner(volume->corners[2].values, size[0], size[1], -size[2], combined.values);
-    TransformCorner(volume->corners[3].values, -size[0], size[1], -size[2], combined.values);
-    TransformCorner(volume->corners[4].values, -size[0], -size[1], size[2], combined.values);
-    TransformCorner(volume->corners[5].values, size[0], -size[1], size[2], combined.values);
-    TransformCorner(volume->corners[6].values, size[0], size[1], size[2], combined.values);
-    TransformCorner(volume->corners[7].values, -size[0], size[1], size[2], combined.values);
+    BoundsCorner corner0;
+    corner0.Set(-size[0], -size[1], -size[2]);
+    TransformCorner(volume->corners[0].values, corner0, combined);
+    BoundsCorner corner1;
+    corner1.Set(size[0], -size[1], -size[2]);
+    TransformCorner(volume->corners[1].values, corner1, combined);
+    BoundsCorner corner2;
+    corner2.Set(size[0], size[1], -size[2]);
+    TransformCorner(volume->corners[2].values, corner2, combined);
+    BoundsCorner corner3;
+    corner3.Set(-size[0], size[1], -size[2]);
+    TransformCorner(volume->corners[3].values, corner3, combined);
+    BoundsCorner corner4;
+    corner4.Set(-size[0], -size[1], size[2]);
+    TransformCorner(volume->corners[4].values, corner4, combined);
+    BoundsCorner corner5;
+    corner5.Set(size[0], -size[1], size[2]);
+    TransformCorner(volume->corners[5].values, corner5, combined);
+    BoundsCorner corner6;
+    corner6.Set(size[0], size[1], size[2]);
+    TransformCorner(volume->corners[6].values, corner6, combined);
+    BoundsCorner corner7;
+    corner7.Set(-size[0], size[1], size[2]);
+    TransformCorner(volume->corners[7].values, corner7, combined);
   }
 
   this->dirty = 1;
@@ -141,19 +164,18 @@ __forceinline void C3dActor::FinishBounds(const float* bounds, bool) {
 void C3dActorV1::UpdateBounds() {
   BoundingBox bounds = {{100000, 100000, 100000}, {-100000, -100000, -100000}};
   matrix identity;
-  std::memcpy(identity.values, g_identityMatrix, sizeof(identity.values));
+  identity.Identity();
   this->root->AccumulateBounds(&bounds.minimum.x, identity);
-  vector3d& offset = this->offset;
-  offset.x = -(bounds.maximum.x + bounds.minimum.x) * 0.5f;
-  offset.y = -bounds.maximum.y;
-  offset.z = -(bounds.maximum.z + bounds.minimum.z) * 0.5f;
-  this->transform.MakeTranslate(offset.x, offset.y, offset.z);
+  this->offset.x = -(bounds.maximum.x + bounds.minimum.x) * 0.5f;
+  this->offset.y = -bounds.maximum.y;
+  this->offset.z = -(bounds.maximum.z + bounds.minimum.z) * 0.5f;
+  this->transform.MakeTranslate(this->offset.x, this->offset.y, this->offset.z);
   this->transform.AppendScale(this->scale.x, this->scale.y, this->scale.z);
   this->transform.AppendYRotation(Radians(this->rotation.y));
   this->transform.AppendXRotation(Radians(this->rotation.x));
   this->transform.AppendZRotation(Radians(this->rotation.z));
   this->transform.AppendTranslate(&this->position.x);
-  this->FinishBounds(&bounds.minimum.x, false);
+  this->FinishBounds(bounds, false);
 }
 
 // OFFSET: 0x00ABA520
@@ -161,12 +183,12 @@ void C3dActorV1::UpdateBounds() {
 void C3dActorV2::UpdateBounds() {
   BoundingBox bounds = {{100000, 100000, 100000}, {-100000, -100000, -100000}};
   matrix identity;
-  std::memcpy(identity.values, g_identityMatrix, sizeof(identity.values));
+  identity.Identity();
 
   for (std::list<C3dNodeV2*>::iterator it = this->roots.begin(); it != this->roots.end(); it++) {
     (*it)->AccumulateBounds(&bounds.minimum.x, identity);
   }
 
   this->UpdateMatrix();
-  this->FinishBounds(&bounds.minimum.x, true);
+  this->FinishBounds(bounds, true);
 }
