@@ -500,9 +500,10 @@ void UIRuneSystemWnd::OnProcess() {
 // FUNCTION: fn_10217
 void UIRuneSetList::OnWheel(int delta) {
   const int previous = this->position;
-  const int step = 2 * (0 > delta) - 1;
-  const int lower = std::max(0, previous + step);
-  const int next = lower > this->maximum ? this->maximum : lower;
+  int step[1] = {2 * (0 > delta) - 1};
+  int next = previous + step[0];
+  const int lower = next >= 0 ? next : 0;
+  next = lower > this->maximum ? this->maximum : lower;
   this->position = next;
   if (previous != next) {
     this->Invalidate();
