@@ -3109,7 +3109,7 @@ void UIListBoxTitle::Paint() {
       const auto titleBegin = g_windowCloseValue;
       const auto titleEnd = g_savedWindowCloseValue;
       const int& id = this->lines[index].id;
-      if (std::find(titleBegin, g_savedWindowCloseValue, id) != titleEnd) {
+      if (std::find(titleBegin, titleEnd, id) != g_savedWindowCloseValue) {
         this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->titleColor);
       }
     }
