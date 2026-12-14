@@ -66,8 +66,8 @@ void UIWindow::AddSpriteCellOverlay(
       startX = static_cast<float>(frame->x) * scale + static_cast<float>(x);
       endX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x) + 1.0f;
     }
-    const float halfHeight = (lower - upper) * 0.5f;
     const float halfWidth = (endX - startX) * 0.5f;
+    const float halfHeight = (lower - upper) * 0.5f;
     const float centerX = startX + halfWidth;
     const float centerY = halfHeight + upper;
     vertices[0].x = -halfWidth * cosine + halfHeight * sine + centerX + 0.5f;
