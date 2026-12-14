@@ -93,14 +93,22 @@ void matrix::AppendXRotation(float radians) {
 void matrix::AppendYRotation(float radians) {
   matrix temp;
   matrix rotation;
-  rotation.Identity();
-  const float cosine = ClientCos(radians);
-  const float sine = ClientSin(radians);
-  rotation.values[0] = cosine;
-  rotation.values[8] = cosine;
-  rotation.values[2] = -sine;
-  rotation.values[6] = sine;
-  temp.Compose(*this, rotation);
+  rotation.MakeYRotation(radians);
+  auto compose = [](matrix& result, const matrix& first, const matrix& second) {
+      result.values[2] = first.values[0] * second.values[2] + first.values[1] * second.values[5] + first.values[2] * second.values[8];
+      result.values[5] = first.values[3] * second.values[2] + first.values[4] * second.values[5] + first.values[5] * second.values[8];
+      result.values[8] = first.values[6] * second.values[2] + first.values[7] * second.values[5] + first.values[8] * second.values[8];
+      result.values[11] = first.values[9] * second.values[2] + first.values[10] * second.values[5] + first.values[11] * second.values[8] + second.values[11];
+      result.values[1] = first.values[0] * second.values[1] + first.values[1] * second.values[4] + first.values[2] * second.values[7];
+      result.values[4] = first.values[3] * second.values[1] + first.values[4] * second.values[4] + first.values[5] * second.values[7];
+      result.values[7] = first.values[6] * second.values[1] + first.values[7] * second.values[4] + first.values[8] * second.values[7];
+      result.values[10] = first.values[9] * second.values[1] + first.values[10] * second.values[4] + first.values[11] * second.values[7] + second.values[10];
+      result.values[0] = first.values[0] * second.values[0] + first.values[1] * second.values[3] + first.values[2] * second.values[6];
+      result.values[3] = first.values[3] * second.values[0] + first.values[4] * second.values[3] + first.values[5] * second.values[6];
+      result.values[6] = first.values[6] * second.values[0] + first.values[7] * second.values[3] + first.values[8] * second.values[6];
+      result.values[9] = first.values[9] * second.values[0] + first.values[10] * second.values[3] + first.values[11] * second.values[6] + second.values[9];
+  };
+  compose(temp, *this, rotation);
   *this = temp;
 }
 
