@@ -25,9 +25,9 @@ namespace {
 
   // INLINED
   __forceinline void TransformCorner(float* corner, BoundsCorner point, const matrix& transform) {
-    corner[0] = point.values[0] * transform.m[0][0] + point.values[1] * transform.m[1][0] + point.values[2] * transform.m[2][0] + transform.m[3][0];
-    corner[1] = point.values[0] * transform.m[0][1] + point.values[1] * transform.m[1][1] + point.values[2] * transform.m[2][1] + transform.m[3][1];
-    corner[2] = point.values[0] * transform.m[0][2] + point.values[1] * transform.m[1][2] + point.values[2] * transform.m[2][2] + transform.m[3][2];
+    corner[0] = transform.m[0][0] * point.values[0] + transform.m[1][0] * point.values[1] + transform.m[2][0] * point.values[2] + transform.m[3][0];
+    corner[1] = transform.m[0][1] * point.values[0] + transform.m[1][1] * point.values[1] + transform.m[2][1] * point.values[2] + transform.m[3][1];
+    corner[2] = transform.m[0][2] * point.values[0] + transform.m[1][2] * point.values[1] + transform.m[2][2] * point.values[2] + transform.m[3][2];
   }
 
   // INLINED
