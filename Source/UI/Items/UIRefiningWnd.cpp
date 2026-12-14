@@ -38,6 +38,7 @@
 #include <list>
 #include <string>
 
+
 #pragma pack(push, 1)
 struct RefiningSelectPacket {
   /* 0000 */ std::int16_t id;
@@ -535,6 +536,11 @@ void UIRefiningWnd::OnLBtnDown(int x, int y) {
   }
 }
 
+// INLINED
+static inline void ShowRefiningNotice(UIRefining_Notice* notice, int messageId) {
+  notice->SetNotice(LookupMessage(messageId), 0, 0);
+}
+
 // OFFSET: 0x007F7340
 // FUNCTION: fn_09915
 void UIRefiningWnd::OnLBtnUp(int x, int y) {
@@ -564,11 +570,10 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
     button->Invalidate();
 
     if (this->materials[slot].successRate < 100 && this->catalystEnabled == 0) {
-      int messageId = 0;
       switch (this->materials[slot].itemId) {
       case ITEMID_CARNIUM:
       case ITEMID_BRADIUM:
-        messageId = MSI_REFINING_FAIL_ITEM_DISAPPEAR_OR_ITEM_DOWNGRADE;
+        ShowRefiningNotice(this->notice, MSI_REFINING_FAIL_ITEM_DISAPPEAR_OR_ITEM_DOWNGRADE);
         break;
       case ITEMID_HD_CARNIUM:
       case ITEMID_HD_BRADIUM:
@@ -582,7 +587,7 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
       case ITEMID_ETHERDEOCON:
       case ITEMID_ENRICHED_ETHERNIUM:
       case ITEMID_ENRICHED_ETHERDEOCON:
-        messageId = MSI_REFINING_FAIL_ITEM_DOWMGRADE;
+        ShowRefiningNotice(this->notice, MSI_REFINING_FAIL_ITEM_DOWMGRADE);
         break;
       case ITEMID_ORIDECON:
       case ITEMID_ELUNIUM:
@@ -596,12 +601,8 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
       case ITEMID_HD_ETEL_BRADIUM:
       case ITEMID_ETEL_CARNIUM:
       case ITEMID_HD_ETEL_CARNIUM:
-        messageId = MSI_REFINING_FAIL_ITEM_DISAPPEAR;
+        ShowRefiningNotice(this->notice, MSI_REFINING_FAIL_ITEM_DISAPPEAR);
         break;
-      }
-      if (messageId) {
-        const char* text = LookupMessage(messageId);
-        this->notice->SetNotice(text, 0, 0);
       }
     }
   } else {
