@@ -121,14 +121,13 @@ void CLevel150Effect::BuildBubbleSegment(CParticle* particle) {
                      particle->angle) %
     360;
   const int tilt = particle->phaseParameter;
-  const float height = radius * g_sinTable[tilt];
-  const float cosine = g_cosTable[direction];
   const float sine = g_sinTable[direction];
   const float spread = radius * g_cosTable[tilt];
+  const float cosine = g_cosTable[direction];
+  const float height = radius * g_sinTable[tilt];
   const float offsetX = spread * cosine;
-  const float offsetZ = spread * sine;
-
   EffectPoint points[2];
+  const float offsetZ = spread * sine;
   const float innerX = cosine * particle->scale;
   const float innerY = 5.0f;
   const float innerZ = sine * particle->scale;
