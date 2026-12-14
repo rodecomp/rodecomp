@@ -1244,8 +1244,8 @@ void UINewSkillListWnd::UpdateScrollBar() {
       }
     }
 
-    const int count = maxKey + 1;
-    total = count / this->m_columns + (count % this->m_columns != 0);
+    ++maxKey;
+    total = maxKey / this->m_columns + (maxKey % this->m_columns != 0);
   }
 
   int maxScroll = total - visibleRows;
