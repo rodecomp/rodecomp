@@ -1828,7 +1828,10 @@ bool NavigationLinkParser::HasUnownedItemLink(std::string text) {
     }
 
     const int itemId = ItemLinkMessageId(link);
-    const bool isTip = link.substr(0, 6) == "00000T";
+    bool isTip = false;
+    do {
+      isTip = link.substr(0, 6) == "00000T";
+    } while (false);
     if (isTip && g_itemTagOwner->maxTipId >= itemId) {
       offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());
       continue;
