@@ -16980,8 +16980,8 @@ void CGameMode::SpawnStateActor(
 
     created->objectType = objectType;
     this->scene->objects.push_back(created);
-    this->scene->actors.push_back(created);
     actor = created;
+    this->scene->actors.push_back(actor);
     if (objectType == PC_TYPE) {
       if (this->partyPosList.find(aid) != this->partyPosList.end() || this->guildPosList.find(aid) != this->guildPosList.end()) {
         actor->SetGroupMemberVisible(1);
@@ -17042,9 +17042,7 @@ void CGameMode::SpawnStateActor(
   } else {
     this->ApplyActorStatusEffects(aid, effectState, level, virtue);
     if (objectType == PC_TYPE) {
-      int cell[2];
-      cell[0] = entry.cellX;
-      cell[1] = entry.cellY;
+      int cell[2] = {entry.cellX, entry.cellY};
       this->scene->AddPcPosFromCell(aid, cell);
     }
   }
