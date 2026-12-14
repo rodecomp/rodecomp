@@ -1569,7 +1569,7 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
     for (int animation = 0; animation < textureAnimations; ++animation) {
       int texture = 0;
       input.Read(&texture, 4);
-      ModelTextureChannels channels;
+      ModelTextureChannels channels = ModelTextureChannels();
       channels.Read(input);
       node->textureKeys[texture] = channels;
     }
