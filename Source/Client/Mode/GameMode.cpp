@@ -6737,7 +6737,7 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
 
   for (auto it = this->scene->skills.begin(); it != this->scene->skills.end(); ++it) {
     CSkill* const& skill = *it;
-    SkillEntryPacket packet;
+    SkillEntryPacket packet{};
     packet.packetType = ID_ZC_SKILL_ENTRY;
     packet.aid = skill->skillAid;
     packet.creatorAid = static_cast<std::uint32_t>(skill->sourceActorId);
@@ -6747,8 +6747,8 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     const C3dAttr* terrain = this->scene->terrain;
     const float column = static_cast<float>(std::floor(static_cast<float>(terrain->width / 2) + skill->placement.position.x / static_cast<float>(terrain->cellSize)));
     const float row = static_cast<float>(std::floor(static_cast<float>(terrain->height / 2) + skill->placement.position.z / static_cast<float>(terrain->cellSize)));
-    const int x = static_cast<int>(column);
-    const int y = static_cast<int>(row);
+    const double x = column;
+    const double y = row;
     packet.x = static_cast<std::int16_t>(x);
     packet.y = static_cast<std::int16_t>(y);
     const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_GROUND_SKILLS_ENTRY, packet);
