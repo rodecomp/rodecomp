@@ -2937,24 +2937,27 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       if (spawned) {
         spawned->SetDelay(duration);
       }
-      spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      spawned = g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(duration);
       }
       spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
     } else {
       spawned = effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(duration);
       }
-      spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(duration);
       }
       spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    }
-    if (spawned) {
-      spawned->SetDelay(duration);
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
     }
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_BANISHINGPOINT_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -3074,11 +3077,11 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     const int duration = static_cast<int>(source->render.speed * 100.0f + 150.0f);
-    CEffect* spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (spawned) {
       spawned->SetDelay(duration);
     }
-    spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+    spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (spawned) {
       spawned->SetDelay(duration);
     }
@@ -3093,15 +3096,18 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
         spawned->SetDelay(duration);
       }
       spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_TRIANGLESHOT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
     } else {
       spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_TRIANGLESHOT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (spawned) {
         spawned->SetDelay(duration);
       }
       spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_TRIANGLESHOT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    }
-    if (spawned) {
-      spawned->SetDelay(duration);
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
     }
     spawned = effectMgr->Spawn(
       0, EF_NEW_TRIANGLESHOT_ARROW, source->placement.position, target->render.accountId, -1, 0, 0
@@ -3124,7 +3130,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case NC_VULCANARM: {
     effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    CEffect* spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (spawned) {
       spawned->SetAngle(static_cast<float>(clampedRandom(36)) * 10.0f);
     }
@@ -3326,7 +3332,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
-    break;
+    return;
   case EL_TIDAL_WEAPON:
     target->LaunchEffect(EF_WATERBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -3334,7 +3340,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       vector3d position = target->placement.position;
       effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
     }
-    return;
+    break;
   case EL_WATER_SCREW:
     target->LaunchEffect(EF_SPR_LIGHTPRINT3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
@@ -3343,7 +3349,7 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     if (effect) {
       effect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
     }
-    break;
+    return;
   case EL_FIRE_ARROW:
     effect = target->LaunchEffect(EF_FIREARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
