@@ -528,12 +528,15 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     this->ResizeRows();
     return 0;
 
-  case UM_ROTATE_SHORTCUT_ROWS:
-    if (RotateCooldownRows(g_session.m_requestTimers, static_cast<int>(a), static_cast<int>(b), g_session.mainShortcutRow, g_session.alternateShortcutRow)) {
+  case UM_ROTATE_SHORTCUT_ROWS: {
+    const int amount = static_cast<int>(a);
+    const int bank = static_cast<int>(b);
+    if (RotateCooldownRows(g_session.m_requestTimers, amount, bank, g_session.mainShortcutRow, g_session.alternateShortcutRow)) {
       this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     }
 
     return 0;
+  }
 
   default:
     return this->UIFrameWnd::SendMsg(sender, message, a, b, c, d);
