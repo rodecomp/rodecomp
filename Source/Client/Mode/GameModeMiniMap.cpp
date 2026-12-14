@@ -826,16 +826,18 @@ char g_miniMapTooltipText[256];
 // FUNCTION: fn_21257
 void CGameMode::RefreshMiniMapTooltips() {
   if (this->miniMapIllustration.id == ILLUSTRATION_CLEAR) {
-    if (this->miniMapTooltipWindows.size() == 0) {
-      return;
-    }
-
     if (this->miniMapIllustration.text.size() == 0) {
+      if (this->miniMapTooltipWindows.size() == 0) {
+        return;
+      }
       for (auto it = this->miniMapTooltipWindows.begin(), end = this->miniMapTooltipWindows.end(); it != end; ++it) {
         g_windowMgr.CloseWindow(it->first);
       }
       this->miniMapTooltipWindows.clear();
     } else {
+      if (this->miniMapTooltipWindows.size() == 0) {
+        return;
+      }
       auto& windows = this->miniMapTooltipWindows;
       for (auto it = windows.begin(), end = windows.end(); it != end; ++it) {
         if (it->second.text == this->miniMapIllustration.text) {
