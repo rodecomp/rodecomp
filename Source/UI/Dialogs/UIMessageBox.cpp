@@ -768,7 +768,11 @@ void UIMessageBox::Configure(
   this->viewer->SetBackgroundColor(rgb | 0xFF000000u);
   this->AddChild(this->viewer);
   this->viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->messageText.data()), static_cast<int>(static_cast<double>(width) / 7.5), 0, 0);
-  this->m_message0 = type != MESSAGE_BOX_YES_NO ? ID_CANCEL : ID_NO;
+  if (type == MESSAGE_BOX_YES_NO) {
+    this->m_message0 = ID_NO;
+  } else {
+    this->m_message0 = ID_CANCEL;
+  }
 
   const std::string prefix(g_uiTexturePathPrefix);
   const char* names[3][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
@@ -805,7 +809,7 @@ void UIMessageBox::Configure(
   case MESSAGE_BOX_YES_NO: {
     int x = width - 91;
 
-    for (int index = 1; index < 3; ++index) {
+    for (int index = 1; index < 3; ++index, x += 45) {
       positions[index][0] = x;
       auto* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
@@ -815,7 +819,6 @@ void UIMessageBox::Configure(
       button->Move(positions[index][0], positions[index][1]);
       button->SetId(ids[index]);
       this->AddChild(button);
-      x += 45;
     }
 
     if (defaultAccept) {
