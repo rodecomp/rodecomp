@@ -139,12 +139,8 @@ __forceinline short CHitLineEffect::LineDirection(float dx, float dz) {
   return 180;
 }
 
-// OFFSET: 0x00705A70
-// FUNCTION: fn_46206
-void CHitLineEffect::RenderParticle(CParticle* particle) {
-  if (particle && particle->effectParameter > 0 && particle->elapsedFrames > 0) {
-    const int segment = particle->columnIndex;
-    HitLineVector3d points[2];
+// INLINED
+__forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int segment, HitLineVector3d* points) {
     const int phase = particle->phaseParameter;
     for (int index = 0; index < 2; ++index) {
       const int count = (&particle->animationState)[segment + index];
@@ -215,12 +211,26 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
       ++corner;
     }
   }
+
+// OFFSET: 0x00705A70
+// FUNCTION: fn_46206
+void CHitLineEffect::RenderParticle(CParticle* particle) {
+  if (particle && particle->effectParameter > 0 && particle->elapsedFrames > 0) {
+    HitLineVector3d points[2];
+    const int segment = particle->columnIndex;
+    this->RenderParticleTail(particle, segment, points);
+  }
 }
 
 // OFFSET: 0x00705510
 // FUNCTION: fn_07039
 void CHitLineEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    this->RenderParticle(*it);
+    CParticle* particle = *it;
+    if (particle && particle->effectParameter > 0 && particle->elapsedFrames > 0) {
+      const int segment = particle->columnIndex;
+      HitLineVector3d points[2];
+      this->RenderParticleTail(particle, segment, points);
+    }
   }
 }
