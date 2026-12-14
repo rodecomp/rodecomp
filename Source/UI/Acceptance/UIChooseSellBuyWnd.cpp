@@ -3152,7 +3152,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
     }
 
-    if (this->m_page == EQUIPMENT_PAGE_TITLE || this->m_page == EQUIPMENT_PAGE_DAMAGE_SKIN) {
+    if (!(this->m_page == EQUIPMENT_PAGE_NORMAL || this->m_page == EQUIPMENT_PAGE_COSTUME)) {
       if (this->swapWindow && this->swapWindow->geometry.state != 0) {
         this->SendMsg(nullptr, UM_COMMAND, ID_SWAP_EQUIPMENT, 0, 0, 0);
       }
@@ -3319,8 +3319,9 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
       const int half = this->geometry.width / 2;
       const int bottom = this->geometry.height - this->contentOffset;
+      const int otherX = half - 14;
       this->m_viewButton->Move(half - 18, IsEquipViewHidden() * 230 + bottom - 40);
-      this->m_otherButton->Move(half - 14, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
+      this->m_otherButton->Move(otherX, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
       this->Invalidate();
       break;
     }
