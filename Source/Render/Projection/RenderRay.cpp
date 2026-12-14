@@ -21,11 +21,17 @@ void CRenderer::Ray(int x, int y, const float* origin, const float* matrix, floa
   transform[9] = 0.0f;
   transform[10] = 0.0f;
   transform[11] = 0.0f;
-  const float directionX = ((dy * transform[3] + dx * transform[0]) + transform[6]) + transform[9];
+  float directionX = dy * transform[3];
+  directionX += dx * transform[0];
+  directionX += transform[6];
+  directionX += transform[9];
   output[3] = directionX;
   const float directionY = ((dx * transform[1] + dy * transform[4]) + transform[7]) + transform[10];
   output[4] = directionY;
-  const float directionZ = ((transform[5] * dy + dx * transform[2]) + transform[8]) + transform[11];
+  float directionZ = transform[5] * dy;
+  directionZ += dx * transform[2];
+  directionZ += transform[8];
+  directionZ += transform[11];
   output[5] = directionZ;
 
   const float inverseLength = 1.0f / SquareRoot((directionY * directionY + directionX * directionX) + directionZ * directionZ);
