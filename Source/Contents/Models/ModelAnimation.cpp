@@ -132,7 +132,12 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
 
   matrix scale;
   std::memcpy(scale.values, g_identityMatrix, sizeof(g_identityMatrix));
-  ModelRotationKey first{0, {1, 1, 1, 1}};
+  ModelRotationKey first;
+  first.frame = 0;
+  first.rotation[2] = 1.0f;
+  first.rotation[0] = 1.0f;
+  first.rotation[1] = 1.0f;
+  first.rotation[3] = 1.0f;
   ModelRotationKey second = first;
 
   for (unsigned next = 0; next < count; ++next) {
