@@ -1148,7 +1148,7 @@ bool CEffectPrim::PrimSpiralFade() {
     const char mode = slot.flag1[0];
     if (process <= 10) {
       slot.height[13] += 20.0f;
-    } else if (mode >= SPIRAL_FADE_REVERSED_EARLY_FADE) {
+    } else if (mode > 0) {
       if (process > 90) {
         slot.height[13] -= 5.0f;
         if (slot.height[13] < 0.0f) {
@@ -1164,8 +1164,10 @@ bool CEffectPrim::PrimSpiralFade() {
 
     slot.vecTNow.x += 0.05f;
     const int radius = static_cast<int>(slot.vecTNow.x);
-    const int step = process % 60;
-    int phase = mode != SPIRAL_FADE_REVERSED_EARLY_FADE ? step : 60 - step;
+    int phase = process % 60;
+    if (mode == SPIRAL_FADE_REVERSED_EARLY_FADE) {
+      phase = 60 - phase;
+    }
     slot.vecBPre.x = static_cast<float>(radius) * g_sinTable[6 * phase];
     slot.vecBPre.y = -25.0f;
     slot.vecBPre.z = static_cast<float>(radius) * g_cosTable[6 * phase];
