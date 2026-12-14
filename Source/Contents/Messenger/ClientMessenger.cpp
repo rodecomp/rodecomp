@@ -5299,10 +5299,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 }
 
                 for (const auto& value : values) {
-                  definition->mode = value.second;
                   definition->functionMode = value.first;
+                  definition->mode = value.second;
                   if (!hasValue) {
-                    this->loadValid &= value.second == EQUIP_PROPERTY_ONE;
+                    this->loadValid &= definition->mode == EQUIP_PROPERTY_ONE;
                     if (definition->mode != EQUIP_PROPERTY_ONE) {
                       ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table must have 'ONE' type", categoryName, order), 0);
                     }
@@ -5329,7 +5329,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                     text = fmt::format("{0} arg{1}:{2}", text, condition->first, condition->second);
                   }
                   const std::uint64_t nameKey = HashName(text.c_str());
-                  valid = this->m_definitionsByName.find(nameKey) == this->m_definitionsByName.end();
+                  valid = this->m_definitionsByName.end() == this->m_definitionsByName.find(nameKey);
                   this->loadValid &= valid;
                   if (!valid) {
                     ShowErrorDialog(fmt::format("string:{0} cause hash collision", static_cast<const std::string&>(text)), 0);
@@ -5383,9 +5383,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                   if (!this->loadValid) {
                     break;
                   }
-                  for (const auto& separator : separators) {
-                    definition->separator = separator.second;
+                  for (auto separatorIt = separators.begin(); separatorIt != separators.end(); ++separatorIt) {
+                    const auto& separator = *separatorIt;
                     definition->separatorMode = separator.first;
+                    definition->separator = separator.second;
                   }
                 }
 
@@ -5797,7 +5798,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           if (stats[index].value == 0) {
             continue;
           }
-          unsigned int variable;
+          int variable;
           switch (index) {
           case 0:
             variable = SP_DEF1;
