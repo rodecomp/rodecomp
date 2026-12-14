@@ -4281,9 +4281,10 @@ int CLuaInstance::GetFieldStringMap(std::map<unsigned int, std::string>& values,
   lua_pushstring(this->m_state, name);
   lua_gettable(this->m_state, -2);
   const int type = lua_type(this->m_state, -1);
-  int result = 0;
+  int result;
   if (type == LUA_TTABLE) {
     lua_pushnil(this->m_state);
+    result = 0;
     for (; lua_next(this->m_state, -2) != 0; lua_settop(this->m_state, -2)) {
       unsigned int key;
       result = ReadUnsigned(*this, key, -2);
@@ -4291,13 +4292,11 @@ int CLuaInstance::GetFieldStringMap(std::map<unsigned int, std::string>& values,
         break;
       }
       std::string value;
-      const int valueType = lua_type(this->m_state, -1);
-      if (valueType != LUA_TSTRING) {
-        result = (valueType != LUA_TNIL) + 1;
+      result = ReadString(*this, value, -1);
+      if (result != 0) {
         break;
       }
-      value = lua_tostring(this->m_state, -1);
-      values[key] = value;
+      values[static_cast<unsigned int>(key)] = value;
     }
   } else {
     result = (type != LUA_TNIL) + 1;
