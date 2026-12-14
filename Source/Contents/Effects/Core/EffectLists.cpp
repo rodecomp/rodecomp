@@ -313,6 +313,7 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
   bool allowed = true;
 
   if (id < 0 || id > kEffectIdLimit) {
+    bool special = false;
     switch (id) {
     case EF_READYPORTAL:
     case EF_PORTAL:
@@ -357,21 +358,26 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
     case EF_FIREPILLARON2:
     case EF_JUMPBODY1:
     case EF_EARTHSHAKER_BODY:
+      special = true;
       break;
-    default:
-      allowed = false;
     }
-  } else if (id == EF_LEVEL150 || id == EF_LEVEL150_SUB) {
-    if (this->Find(actor, EF_LEVEL99)) {
+
+    if (!special) {
       allowed = false;
     }
   }
+
+  if (allowed && (id == EF_LEVEL150 || id == EF_LEVEL150_SUB) && this->Find(actor, EF_LEVEL99)) {
+    allowed = false;
+  }
+
+  const bool instanced = allowed && instance > 0;
 
   if (allowed) {
     if (actor) {
       effect = this->Find(actor, instance, id);
       if (effect) {
-        if (instance > 0) {
+        if (instanced) {
           return nullptr;
         }
       }
@@ -393,7 +399,7 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
           if (frame != -1) {
             effect->effectLevel = frame;
           }
-          if (instance > 0) {
+          if (instanced) {
             effect->instanceId = instance;
             effect->retained = 1;
           }
