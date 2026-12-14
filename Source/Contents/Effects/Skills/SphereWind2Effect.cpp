@@ -174,6 +174,7 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
 
       particle->alpha = alpha >= 0 ? alpha : 0;
       const float scale = particle->scale * 1.01f;
+      const float fullCircle = g_fullCircleAngle;
       particle->scale = scale;
 
       const int oldAngle = particle->phaseParameter;
@@ -182,8 +183,8 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
 
       float& spin = particle->angle;
       float rotation = particle->animationParameters[0] + spin;
-      if (rotation >= g_fullCircleAngle) {
-        rotation -= g_fullCircleAngle;
+      if (rotation >= fullCircle) {
+        rotation -= fullCircle;
       }
       spin = rotation;
 
@@ -213,6 +214,10 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
 // OFFSET: 0x00B775F0
 // FUNCTION: fn_19185
 void CSphereWind2Effect::OnProcess() {
+  if (this->particles.empty()) {
+    return;
+  }
+  const float groundOffset = g_fireflyGroundOffset;
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
@@ -243,7 +248,7 @@ void CSphereWind2Effect::OnProcess() {
         }
         spin = rotation;
 
-        const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
+        const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / groundOffset);
         const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
         const int angle = particle->phaseParameter;
         EffectPoint points[4];
