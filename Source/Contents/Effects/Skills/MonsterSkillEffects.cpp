@@ -1410,8 +1410,8 @@ void CFootprintStrEffect::SpawnFootprint() {
   direction.y = 0.0f;
   const float inverse = 1.0f / SquareRoot(direction.x * direction.x + g_zeroValue + direction.z * direction.z);
   const float side = static_cast<float>((this->leftFoot != 0) * 2 - 1);
-  direction.x = inverse * direction.x;
   direction.y = inverse * direction.y;
+  direction.x = inverse * direction.x;
   direction.z = inverse * direction.z;
 
   matrix rotation;
@@ -1438,9 +1438,9 @@ void CFootprintStrEffect::SpawnFootprint() {
         angle = 0.0f;
       }
       particle->Open(bottom);
+      emitter = particle;
       particle->m_scale = static_cast<float>(this->bottomScale);
       particle->m_angle = angle;
-      emitter = particle;
       this->emitters.push_back(std::move(emitter));
     }
   }
