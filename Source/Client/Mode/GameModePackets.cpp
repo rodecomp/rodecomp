@@ -15833,7 +15833,7 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
       g_session.mercenaryAlive = 1;
     }
 
-    const std::int64_t value = reinterpret_cast<std::intptr_t>(&entry);
+    const std::int64_t& value = reinterpret_cast<std::intptr_t>(&entry);
     if (created) {
       this->scene->objects.push_back(actor);
       this->scene->actors.push_back(actor);
