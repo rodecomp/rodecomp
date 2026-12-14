@@ -570,6 +570,29 @@ static __forceinline void UpdateSparkParticle(CParticle* particle, const int& ef
       spark->SetTexture("effect\\pok1.tga");
     }
   }
+  const int faded = alpha - 3;
+  spark->alpha = faded >= 0 ? faded : 0;
+
+  const vector3d offset = {spark->offsetX - 0.0f, spark->offsetY - spark->animationParameter, spark->offsetZ - 0.0f};
+  spark->offset = offset;
+}
+
+// INLINED
+static __forceinline void UpdateProcessSparkParticle(CParticle* particle, const int& effectId, const int& age, const int& segment) {
+  CParticle*& spark = particle;
+  spark->angleParameter += spark->angleParameter < 5 ? 355 : -5;
+
+  int alpha = spark->alpha;
+  if (age <= 10) {
+    alpha += 15;
+  } else if (effectId != EF_HEAL) {
+    if ((5 - segment) * 7 == age ||
+        36 - segment * 7 == age) {
+      spark->SetTexture("effect\\pok3.tga");
+    } else {
+      spark->SetTexture("effect\\pok1.tga");
+    }
+  }
   spark->alpha = alpha < 3 ? 0 : alpha - 3;
 
   const vector3d offset = {spark->offsetX - 0.0f, spark->offsetY - spark->animationParameter, spark->offsetZ - 0.0f};
@@ -582,7 +605,7 @@ void CHealEffect::ProcessSpark(CParticle* particle) {
   if (particle) {
     const int age = particle->elapsedFrames;
     const int segment = particle->columnIndex;
-    UpdateSparkParticle(particle, this->id, age, segment);
+    UpdateProcessSparkParticle(particle, this->id, age, segment);
   }
   this->UpdateParticleVertices(particle);
 }
