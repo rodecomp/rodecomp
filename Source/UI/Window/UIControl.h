@@ -36,7 +36,7 @@ public:
 
   // OFFSET: 0x009E1920
   // FUNCTION: fn_14397
-  CResPtr& operator=(CResPtr&& other) {
+  CResPtr& operator=(CResPtr&& other) noexcept {
     CResPtr(std::move(other)).Swap(*this);
     return *this;
   }

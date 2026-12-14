@@ -1216,6 +1216,7 @@
   "Source/UI/Window/FrameSkin.cpp": 2,
   "Source/UI/Window/FrameTextCache.cpp": 2,
   "Source/UI/Window/InputFocus.cpp": 2,
+  "Source/UI/Window/UIBasicButtonControl.cpp": 2,
   "Source/UI/Window/UIBasicCtrl.cpp": 2,
   "Source/UI/Window/UIBitmapTab.cpp": 2,
   "Source/UI/Window/UIControl.cpp": 2,
