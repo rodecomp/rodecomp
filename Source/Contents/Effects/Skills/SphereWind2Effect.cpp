@@ -251,7 +251,7 @@ void CSphereWind2Effect::OnProcess() {
         points[0].x = scale * g_cosTable[angle] * g_cosTable[pitch];
         points[0].y = scale * g_sinTable[angle] * g_cosTable[pitch];
         points[0].z = scale * g_sinTable[pitch];
-        points[1].x = -g_sinTable[angle] * radius;
+        points[1].x = -(g_sinTable[angle] * radius);
         points[1].y = radius * g_cosTable[angle];
         points[1].z = 0.0f;
         const vector3d offset = {0.0f, particle->animationParameter, 0.0f};
