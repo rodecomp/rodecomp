@@ -1,5 +1,6 @@
 #include "Render/Primitives/RenderPrimitivePool.h"
 #include <new>
+#include "Client/Input/Mouse.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Client/Mode/CMode.h"
@@ -9,7 +10,12 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Math/AffineMatrix.h"
+
+#include <windows.h>
+#include <timeapi.h>
 
 namespace {
   struct PrimitivePoolAccess : RenderPrimitivePool {
@@ -29,15 +35,15 @@ namespace {
   };
 }
 
-// OFFSET: 0x00AD5A70
-// FUNCTION: fn_17825
-void CMode::DrawActionSprite(
+// INLINED
+static __forceinline void DrawSpriteInl(
   int x, int y, const CActRes* action, const CSprRes* sprite, int animation, int frame, float scale, float angle, std::uint32_t color, int flags
 ) {
   if (!action || !sprite) {
     return;
   }
 
+  const float align = 0.5f;
   SpriteAtlasRecord record{};
   const ActionFrame& current = action->Frame(animation, frame);
   for (int index = 0; index < current.cellCount; ++index) {
@@ -49,10 +55,10 @@ void CMode::DrawActionSprite(
     }
 
     const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-    const float left = cell.x * scale * cell.scaleX;
-    const float top = cell.y * scale * cell.scaleY;
-    const float right = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
-    const float bottom = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
+    const float x1 = cell.x * scale * cell.scaleX;
+    const float y1 = cell.y * scale * cell.scaleY;
+    const float x2 = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
+    const float y2 = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
     CTexture* texture;
     if (cell.imageType == 0) {
       texture = g_renderer->atlas.Find(image, sprite->palette, record);
@@ -64,44 +70,30 @@ void CMode::DrawActionSprite(
     }
     primitive->texture = texture;
 
-    float x0;
-    float y0;
-    float x1;
-    float y1;
-    float x2;
-    float y2;
-    float x3;
-    float y3;
     if (angle != 0.0f) {
       const float cosine = ClientCosine(static_cast<int>(angle));
       const float sine = ClientSine(static_cast<int>(angle));
-      x0 = left * cosine - top * sine + x;
-      y0 = left * sine + top * cosine + y;
-      x1 = right * cosine - top * sine + x;
-      y1 = right * sine + top * cosine + y;
-      x2 = right * cosine - bottom * sine + x;
-      y2 = right * sine + bottom * cosine + y;
-      x3 = left * cosine - bottom * sine + x;
-      y3 = left * sine + bottom * cosine + y;
+      vertices[0].x = x + (x1 * cosine - y1 * sine) + align;
+      vertices[0].y = y + (x1 * sine + y1 * cosine) + align;
+      vertices[1].x = x + (x2 * cosine - y1 * sine) + align;
+      vertices[1].y = y + (x2 * sine + y1 * cosine) + align;
+      vertices[2].x = x + (x2 * cosine - y2 * sine) + align;
+      vertices[2].y = y + (x2 * sine + y2 * cosine) + align;
+      vertices[3].x = x + (x1 * cosine - y2 * sine) + align;
+      vertices[3].y = y + (x1 * sine + y2 * cosine) + align;
     } else {
-      const float first = !(cell.mirrored & 1) ? left : right;
-      const float second = !(cell.mirrored & 1) ? right : left;
-      const float originX = static_cast<float>(x);
-      const float originY = static_cast<float>(y);
-      y0 = y1 = originY + top;
-      x1 = x3 = originX + second;
-      x0 = x2 = originX + first;
-      y2 = y3 = originY + bottom;
+      const int mirrored = cell.mirrored & 1;
+      const float x11 = !mirrored ? x1 : x2;
+      const float x22 = !mirrored ? x2 : x1;
+      vertices[0].x = x + x11 + align;
+      vertices[0].y = y + y1 + align;
+      vertices[1].x = x + x22 + align;
+      vertices[1].y = y + y1 + align;
+      vertices[2].x = x + x11 + align;
+      vertices[2].y = y + y2 + align;
+      vertices[3].x = x + x22 + align;
+      vertices[3].y = y + y2 + align;
     }
-
-    vertices[0].x = x0 + g_depthAverageHalf;
-    vertices[0].y = y0 + 0.5f;
-    vertices[1].x = x1 + 0.5f;
-    vertices[1].y = y1 + 0.5f;
-    vertices[2].x = x2 + g_depthAverageHalf;
-    vertices[2].y = y2 + 0.5f;
-    vertices[3].x = x3 + 0.5f;
-    vertices[3].y = y3 + 0.5f;
 
     vertices[0].z = 0.000001f;
     vertices[0].rhw = 0.999999f;
@@ -126,4 +118,78 @@ void CMode::DrawActionSprite(
 
     g_renderer->Submit(primitive, flags);
   }
+}
+
+// OFFSET: 0x00AD5520
+// FUNCTION: fn_17824
+void CMode::DrawCursor() {
+  CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load("cursors.act"));
+  CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load("cursors.spr"));
+  const std::uint32_t ticks = (timeGetTime() - this->cursorTick) / 24;
+  action->Speed(this->cursorAction);
+  unsigned divisor;
+  switch (this->cursorAction) {
+  case CURSOR_ACTION_BUTTON:
+    divisor = 4;
+    break;
+  case CURSOR_ACTION_ATTACK:
+    divisor = 20;
+    break;
+  case CURSOR_ACTION_WARP:
+    divisor = 10;
+    break;
+  case CURSOR_ACTION_PICKUP:
+    divisor = 1;
+    break;
+  case CURSOR_ACTION_SKILL:
+    divisor = 6;
+    break;
+  case CURSOR_ACTION_SKILL_TARGET:
+    divisor = 3;
+    break;
+  case CURSOR_ACTION_MOVE_BLOCKED:
+    divisor = 2;
+    break;
+  default:
+    divisor = 4;
+    break;
+  }
+
+  switch (this->cursorAction) {
+  case CURSOR_ACTION_BUTTON:
+  case CURSOR_ACTION_PICKUP:
+    if (g_mouse.buttons[0] != 0) {
+      const unsigned frame = ticks / divisor;
+      this->cursorActionFrame = frame % action->FrameCount(this->cursorAction);
+      if (frame / action->FrameCount(this->cursorAction) >= 1) {
+        this->cursorActionFrame = action->FrameCount(this->cursorAction) - 1;
+      }
+    } else {
+      this->cursorTick = timeGetTime();
+      this->cursorActionFrame = 0;
+    }
+    break;
+  case CURSOR_ACTION_INTERACT:
+    this->cursorActionFrame = ticks / divisor % action->FrameCount(this->cursorAction);
+    if (ticks / divisor / action->FrameCount(this->cursorAction) >= 1) {
+      this->cursorActionFrame = action->FrameCount(this->cursorAction) - 1;
+    }
+    break;
+  default:
+    this->cursorActionFrame = ticks / divisor % action->FrameCount(this->cursorAction);
+    break;
+  }
+
+  g_windowMgr.SendNotice(UIM_SET_CURSOR_ACTION_FRAME, this->cursorActionFrame, 0, 0, 0, 0);
+  const int y = static_cast<int>(static_cast<float>(g_mouse.y) + this->cursorOffsetY);
+  const int x = static_cast<int>(static_cast<float>(g_mouse.x) + this->cursorOffsetX);
+  DrawSpriteInl(x, y, action, sprite, this->cursorAction, this->cursorActionFrame, 1.0f, 0.0f, 0xFAFFFFFF, 0x205);
+}
+
+// OFFSET: 0x00AD5A70
+// FUNCTION: fn_17825
+void CMode::DrawActionSprite(
+  int x, int y, const CActRes* action, const CSprRes* sprite, int animation, int frame, float scale, float angle, std::uint32_t color, int flags
+) {
+  DrawSpriteInl(x, y, action, sprite, animation, frame, scale, angle, color, flags);
 }
