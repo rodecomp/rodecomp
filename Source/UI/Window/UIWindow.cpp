@@ -323,7 +323,7 @@ int UIWindow::RecordData(std::uint16_t type, std::vector<unsigned char> data) {
     return 0;
   }
 
-  std::uint16_t header[6];
+  std::uint16_t header[5];
   std::vector<unsigned char> record(data.size() + 6, 0);
   std::memcpy(record.data() + 6, data.data(), data.size());
   header[0] = ID_CC_REPLAYPACKET;
