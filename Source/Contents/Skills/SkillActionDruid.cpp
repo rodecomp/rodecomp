@@ -569,10 +569,11 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
     return;
   }
 
-  const float angle = ScreenAngle(
-    &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
+  std::pair<float, int> screen(
+    ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values), 0
   );
-  const int direction = this->GetDirection(angle);
+  screen.second = this->GetDirection(screen.first);
+  const int direction = screen.second;
   if (!this->IsValidDirection(direction)) {
     return;
   }
@@ -596,7 +597,7 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
       effect->SetFlipY(flag);
       angleOffset[0] = flag ? -90.0f : -270.0f;
     }
-    const int rotation = (static_cast<int>(angle + angleOffset[0]) + 360) % 360;
+    const int rotation = (static_cast<int>(screen.first + angleOffset[0]) + 360) % 360;
     effect->SetAngle(static_cast<float>(rotation));
   }
 
