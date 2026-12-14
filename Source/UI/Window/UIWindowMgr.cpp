@@ -4337,9 +4337,10 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   }
 
   if (static_cast<unsigned int>(hotkey) <= 44) {
-    if (this->shortCutWnd) {
-      this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, hotkey % 9, hotkey / 9, 0, 0);
+    if (!this->shortCutWnd) {
+      return true;
     }
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, hotkey % 9, hotkey / 9, 0, 0);
     return true;
   }
 
@@ -4637,9 +4638,9 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     ShortcutRotatePacket packet;
     packet.id = ID_CZ_SHORTCUTKEYBAR_ROTATE_V2;
     packet.option = static_cast<std::uint16_t>(g_session.GetOption(10));
-    if (packet.option == 0) {
+    if (0 == packet.option) {
       packet.state = static_cast<unsigned char>(g_session.mainShortcutRow);
-    } else if (packet.option == 1) {
+    } else if (1 == packet.option) {
       packet.state = static_cast<unsigned char>(g_session.alternateShortcutRow);
     }
     CRagConnection& connection = GetRagConnection();
@@ -4715,11 +4716,11 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_MACRO_8 + 200:
   case HK_MACRO_9 + 200:
   case HK_MACRO_10 + 200:
-    if (g_modeMgr.currentMode) {
-      this->SendEmotionHotkey(hotkey - 200);
-      return true;
+    if (!g_modeMgr.currentMode) {
+      break;
     }
-    break;
+    this->SendEmotionHotkey(hotkey - 200);
+    return true;
   case HK_FLAG_1 + 200:
   case HK_FLAG_2 + 200:
   case HK_FLAG_3 + 200:
