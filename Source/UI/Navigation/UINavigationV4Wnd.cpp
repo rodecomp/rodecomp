@@ -596,6 +596,197 @@ void UINavigationroadiconWnd::OnCreate(int, int) {
   this->AddChild(this->icon);
 }
 
+// OFFSET: 0x005C34B0
+// FUNCTION: fn_03558
+inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int height, const CBitmapRes* background) {
+  UINavigationV4Wnd* const owner = this;
+
+  if (!g_navigationManager.GetCurrentTarget().object) {
+    return;
+  }
+
+  CNavi_Object* target = static_cast<CNavi_Object*>(g_navigationManager.GetCurrentTarget().object);
+  static_assert(sizeof(NavigationTargetLook) == sizeof(target->look));
+  NavigationTargetLook look = reinterpret_cast<const NavigationTargetLook&>(target->look);
+  if (!look.job) {
+    owner->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, x, y, width, height, 1500, true, background);
+    return;
+  }
+
+  std::vector<CActRes*> actions(9, nullptr);
+  std::vector<CSprRes*> sprites(9, nullptr);
+  int offsetX = 0;
+  int offsetY = 0;
+  float scale = 1.0f;
+  actions[0] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(look.job, look.sex, look.job, 0)));
+  sprites[0] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetBodySprName(look.job, look.sex, look.job, 0)));
+  if (!sprites[0] || !actions[0]) {
+    return;
+  }
+
+  const std::vector<ActionFrame>* fitFrames = &actions[0]->Animation(0);
+  if (!fitFrames || fitFrames->empty()) {
+    return;
+  }
+
+  if (!owner->FitSprite(&(*fitFrames)[0], sprites[0], width, height, &offsetX, &offsetY, &scale)) {
+    return;
+  }
+
+  scale = 1.0f;
+  offsetY += 10;
+  if (background) {
+    const BitmapImage& image = background->image;
+    CDC* surface = owner->geometry.surface;
+    surface->Copy(offsetX - image.width / 2 + x, offsetY - image.height / 2 + y, image.width, image.height, image.pixels, true);
+  }
+
+  const std::vector<ActionFrame>* bodyFrames = &actions[0]->Animation(0);
+  if (!bodyFrames) {
+    return;
+  }
+
+  const DWORD now = timeGetTime();
+  // GLOBAL: gl_25176
+  static DWORD bodyTime = now;
+  // GLOBAL: gl_25177
+  static DWORD accessoryTime0 = now;
+  // GLOBAL: gl_25178
+  static DWORD accessoryTime1 = now;
+  // GLOBAL: gl_25179
+  static DWORD accessoryTime2 = now;
+  // GLOBAL: gl_25180
+  static int bodyFrame = 0;
+  // GLOBAL: gl_25181
+  static int accessoryFrame0 = 0;
+  // GLOBAL: gl_25182
+  static int accessoryFrame1 = 0;
+  // GLOBAL: gl_25183
+  static int accessoryFrame2 = 0;
+
+  bodyFrame = 0;
+  const int bodyCount = static_cast<int>(bodyFrames->size());
+  const int bodyElapsed = static_cast<int>(now - bodyTime);
+  if (bodyElapsed / (owner->animationDuration / bodyCount) >= bodyCount) {
+    bodyTime = now;
+  }
+
+  if (target->look.robe) {
+    actions[8] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetRobeActName(look.job, look.job, look.sex, look.robe, 0, look.job)));
+    sprites[8] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetRobeSprName(look.job, look.job, look.sex, look.robe, 0, look.job)));
+    if (sprites[8] && actions[8]) {
+      const std::vector<ActionFrame>* robeFrames = &actions[8]->Animation(0);
+      if (robeFrames && !robeFrames->empty()) {
+        const ActionFrame* robeFrame = &(*robeFrames)[bodyFrame];
+        if (robeFrame) {
+          owner->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[8], robeFrame, offsetX, offsetY, scale, nullptr);
+        }
+      }
+    }
+  }
+
+  if (bodyFrames->empty()) {
+    return;
+  }
+
+  const std::uint32_t* bodyPalette = nullptr;
+  if (look.bodyPalette > 0) {
+    std::string paletteName = g_session.GetBodyPalName(look.job, look.sex, look.bodyPalette, look.job, 0, 0);
+    bodyPalette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(paletteName.c_str()))->palette;
+  }
+
+  const ActionFrame* body = &(*bodyFrames)[bodyFrame];
+  owner->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[0], body, offsetX, offsetY, 1.0f, bodyPalette);
+
+  actions[1] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetHeadActName(look.job, look.sex, &look.head)));
+  sprites[1] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetHeadSprName(look.job, look.sex, &look.head)));
+  if (sprites[1] && actions[1]) {
+    const std::vector<ActionFrame>* headFrames = &actions[1]->Animation(0);
+    if (headFrames) {
+      const std::uint32_t* headPalette = nullptr;
+      const ActionFrame* headFrame = &(*headFrames)[bodyFrame];
+      const int headX = body->anchors[0].x - headFrame->anchors[0].x;
+      const int headY = body->anchors[0].y - headFrame->anchors[0].y;
+      if (look.headPalette > 0) {
+        std::string paletteName = g_session.GetHeadPalName(look.head, look.job, look.sex, look.headPalette);
+        headPalette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(paletteName.c_str()))->palette;
+      }
+
+      const int drawX = x + headX;
+      owner->geometry.surface->DrawScaledSprite(drawX, y + headY, width, height, sprites[1], headFrame, offsetX, offsetY, scale, headPalette);
+    }
+  }
+
+  if (target->look.accessory0) {
+    actions[2] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetAccessoryActName(look.job, look.sex, look.head, look.accessory0)));
+    sprites[2] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetAccessorySprName(look.job, look.sex, look.head, look.accessory0)));
+    if (sprites[2] && actions[2]) {
+      const std::vector<ActionFrame>* accessoryFrames = &actions[2]->Animation(0);
+      if (accessoryFrames) {
+        const ActionFrame* frame = &(*accessoryFrames)[0];
+        const int count = static_cast<int>(accessoryFrames->size());
+        const int elapsed = static_cast<int>(now - accessoryTime0);
+        if (elapsed / (owner->animationDuration / count) >= count) {
+          accessoryTime0 = now;
+          frame = &(*accessoryFrames)[0];
+        }
+
+        const ActionAnchor* anchor = &frame->anchors[0];
+        accessoryFrame0 = 0;
+        const int accessoryX = body->anchors[0].x - anchor->x;
+        const int accessoryY = body->anchors[0].y - anchor->y;
+        owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[2], frame, offsetX, offsetY, scale, nullptr);
+      }
+    }
+  }
+
+  if (target->look.accessory1) {
+    actions[3] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetAccessoryActName(look.job, look.sex, look.head, look.accessory1)));
+    sprites[3] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetAccessorySprName(look.job, look.sex, look.head, look.accessory1)));
+    if (sprites[3] && actions[3]) {
+      const std::vector<ActionFrame>* accessoryFrames = &actions[3]->Animation(0);
+      if (accessoryFrames) {
+        const ActionFrame* frame = &(*accessoryFrames)[0];
+        const int count = static_cast<int>(accessoryFrames->size());
+        const int elapsed = static_cast<int>(now - accessoryTime1);
+        if (elapsed / (owner->animationDuration / count) >= count) {
+          accessoryTime1 = now;
+          frame = &(*accessoryFrames)[0];
+        }
+
+        const ActionAnchor* anchor = &frame->anchors[0];
+        accessoryFrame1 = 0;
+        const int accessoryX = body->anchors[0].x - anchor->x;
+        const int accessoryY = body->anchors[0].y - anchor->y;
+        owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[3], frame, offsetX, offsetY, scale, nullptr);
+      }
+    }
+  }
+
+  if (target->look.accessory2) {
+    actions[4] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetAccessoryActName(look.job, look.sex, look.head, look.accessory2)));
+    sprites[4] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetAccessorySprName(look.job, look.sex, look.head, look.accessory2)));
+    if (sprites[4] && actions[4]) {
+      const std::vector<ActionFrame>* accessoryFrames = &actions[4]->Animation(0);
+      if (accessoryFrames) {
+        const ActionFrame* frame = &(*accessoryFrames)[0];
+        const int count = static_cast<int>(accessoryFrames->size());
+        const int elapsed = static_cast<int>(now - accessoryTime2);
+        if (elapsed / (owner->animationDuration / count) >= count) {
+          accessoryTime2 = now;
+          frame = &(*accessoryFrames)[0];
+        }
+
+        const ActionAnchor* anchor = &frame->anchors[0];
+        accessoryFrame2 = 0;
+        const int accessoryX = body->anchors[0].x - anchor->x;
+        const int accessoryY = body->anchors[0].y - anchor->y;
+        owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[4], frame, offsetX, offsetY, scale, nullptr);
+      }
+    }
+  }
+}
+
 // OFFSET: 0x005C62F0
 // FUNCTION: fn_03588
 void UINavigationV4Wnd::Paint() {
