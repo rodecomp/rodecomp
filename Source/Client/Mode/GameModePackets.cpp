@@ -28187,7 +28187,12 @@ void CGameMode::ProcessIncomingPackets() {
       const auto* packet = reinterpret_cast<const PACKET_ZC_INFO_REMAINTIME*>(g_gameModePacketBuffer);
       char message[256];
       const int remaining = packet->remainingTime;
-      if (g_serviceType == ServiceKorea) {
+      if (g_serviceType != ServiceKorea) {
+        if (g_serviceType == ServiceIndonesia) {
+          sprintf(message, "Sisa waktu voucher kamu adalah %d menit.", remaining / 60);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
+        }
+      } else {
         switch (packet->timeType) {
         case ID_CA_LOGIN:
           sprintf(message, "\xb0\xb3\xc0\xce \xc1\xa4\xbe\xd7\xc1\xa6 \xbd\xc3\xb0\xa3\xc0\xcc %d\xba\xd0 %d\xc3\xca \xb3\xb2\xbe\xd2\xbd\xc0\xb4\xcf\xb4\xd9.",
@@ -28202,9 +28207,6 @@ void CGameMode::ProcessIncomingPackets() {
                   remaining / 60, remaining % 60);
           break;
         }
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
-      } else if (g_serviceType == ServiceIndonesia) {
-        sprintf(message, "Sisa waktu voucher kamu adalah %d menit.", remaining / 60);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
       }
       break;
