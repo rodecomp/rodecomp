@@ -188,6 +188,16 @@ std::string CTipBoxMgr::Title(int id, std::string* abbreviated, int width) const
   return result;
 }
 
+namespace {
+// INLINED
+std::string BitmapPath(const std::string& bitmapName) {
+  return bitmapName + ".bmp";
+}
+// INLINED
+std::string SpritePath(const std::string& bitmapName) {
+  return "sprite\\" + bitmapName;
+}
+}
 // OFFSET: 0x007ACF50
 // FUNCTION: fn_09128
 void CTipBoxMgr::Sub7ACF50() {
@@ -209,10 +219,9 @@ void CTipBoxMgr::Sub7ACF50() {
   this->m_image.y = static_cast<float>(this->m_maximumId) + halfHeight + top;
 
   if (found != std::string::npos) {
-    this->m_image.path = this->m_currentEntry.bitmapName + ".bmp";
+    this->m_image.path = BitmapPath(this->m_currentEntry.bitmapName);
 
-    const char* path = Resolve(this->m_image.path.c_str());
-    const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(path));
+    const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_image.path.c_str())));
     if (!bitmap) {
       return;
     }
@@ -241,7 +250,7 @@ void CTipBoxMgr::Sub7ACF50() {
     this->m_image.kind = TIP_BOX_IMAGE_BITMAP;
     this->m_image.scale = scale;
   } else {
-    this->m_image.path = "sprite\\" + this->m_currentEntry.bitmapName;
+    this->m_image.path = SpritePath(this->m_currentEntry.bitmapName);
 
     const auto* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(this->m_image.path + ".spr"));
     if (!sprite) {
