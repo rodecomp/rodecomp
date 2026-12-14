@@ -237,8 +237,8 @@ static void InterpolateRotation(matrix& rotation, ModelRotationKey& a, ModelRota
 
   if (dot < 0.0f) {
     a.rotation[1] = -a.rotation[1];
-    a.rotation[0] = -a.rotation[0];
     a.rotation[2] = -a.rotation[2];
+    a.rotation[0] = -a.rotation[0];
     a.rotation[3] = -a.rotation[3];
     dot = -dot;
   }
