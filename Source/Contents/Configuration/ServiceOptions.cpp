@@ -811,8 +811,8 @@ void CSession::LoadOptionInfo() {
   const int defaultBackend = this->DefaultRenderBackend();
   g_renderSystemReset = this->GetOptionInteger("RenderSystemReset", 1);
 
+  g_configuredRenderBackend = defaultBackend;
   if (resetPolicy != g_renderSystemReset) {
-    g_configuredRenderBackend = defaultBackend;
     g_renderSystemReset = resetPolicy;
   } else {
     g_configuredRenderBackend = this->GetOptionInteger("RENDERSYSTEM", defaultBackend);
