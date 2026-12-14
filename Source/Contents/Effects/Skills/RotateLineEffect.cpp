@@ -101,18 +101,17 @@ void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     const int tilt = particle->phaseParameter;
     const float tiltCosine = g_cosTable[tilt];
     const float tiltSine = g_sinTable[tilt];
-    const float offsetZ = tiltCosine * sine;
-    const float offsetX = tiltCosine * cosine;
     const float height = particle->animationParameters[0];
     const float offsetY = height - tiltSine;
+    const float offsetZ = tiltCosine * sine;
+    const float offsetX = tiltCosine * cosine;
     EffectPoint points[2];
     points[0].x = cosine * particle->scale;
-    points[0].y = -particle->animationParameter;
     points[0].z = sine * particle->scale;
-
+    points[0].y = -particle->animationParameter;
     points[1].x = points[0].x + offsetX;
-    points[1].z = points[0].z + offsetZ;
-    points[1].y = points[0].y + offsetY;
+    points[1].z = offsetZ + points[0].z;
+    points[1].y = offsetY + points[0].y;
 
     particle->vertices[3].x = points[0].x;
     particle->vertices[3].y = points[0].y;
@@ -242,23 +241,15 @@ __forceinline void UpdateVerticesForParticle(CRotateLineEffect* self, CParticle*
     if (particleSpread == 360 && segment == 20) {
       index = static_cast<int>(particleAngle);
     }
-    const float cosine = g_cosTable[index];
-    const float& sine = g_sinTable[index];
-    const int tilt = particle->phaseParameter;
-    const float tiltCosine = g_cosTable[tilt];
-    const float tiltSine = g_sinTable[tilt];
-    const float offsetZ = tiltCosine * sine;
-    const float offsetX = tiltCosine * cosine;
-    const float height = particle->animationParameters[0];
-    const float offsetY = height - tiltSine;
+    const float offsetX = g_cosTable[particle->phaseParameter] * g_cosTable[index];
+    const float offsetZ = g_cosTable[particle->phaseParameter] * g_sinTable[index];
     EffectPoint points[2];
-    points[0].z = sine * particle->scale;
     points[0].y = -particle->animationParameter;
-    points[0].x = cosine * particle->scale;
-
+    points[0].x = g_cosTable[index] * particle->scale;
+    points[0].z = g_sinTable[index] * particle->scale;
     points[1].x = points[0].x + offsetX;
-    points[1].z = points[0].z + offsetZ;
-    points[1].y = points[0].y + offsetY;
+    points[1].z = offsetZ + points[0].z;
+    points[1].y = particle->animationParameters[0] - g_sinTable[particle->phaseParameter] + points[0].y;
 
     particle->vertices[3].x = points[0].x;
     particle->vertices[3].y = points[0].y;
