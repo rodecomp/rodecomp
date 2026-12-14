@@ -191,7 +191,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 // OFFSET: 0x00AB84B0
 // FUNCTION: fn_17500
 void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, unsigned char commandMode) {
-    auto& uvTransforms = this->textureTransforms;
+  auto& faceState = this->faceState;
   const struct matrix& camera = *reinterpret_cast<const struct matrix*>(matrix);
   struct matrix combined;
   combined.Compose(this->transform, camera);
@@ -218,12 +218,12 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   RenderVertex* vertices = g_renderer->vertices.Acquire(outputVertexCount);
   ModelFace* face = this->mesh->faces;
   ModelFace* const faceEnd = face + this->mesh->faceCount;
-  ModelFaceState* state = this->faceState.empty() ? nullptr : &this->faceState[0];
+  ModelFaceState* state = faceState.empty() ? nullptr : &faceState[0];
 
   while (face != faceEnd) {
     RenderVertex* output = vertices;
-    int flags = 0;
     const std::uint16_t texture = face->texture;
+    int flags = 0;
 
     while (face != faceEnd && face && face->texture == texture) {
       const RenderVertex& a = projected[face->vertices[0]];
@@ -244,11 +244,11 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
           }
 
           for (int corner = 0; corner < 3; ++corner) {
-            const auto found = uvTransforms.find(face->texture);
+            const auto found = this->textureTransforms.find(face->texture);
 
-            if (found != uvTransforms.end()) {
-              flags = 0x20;
+            if (found != this->textureTransforms.end()) {
               TransformModelUV(output[corner].u, output[corner].v, found->second);
+              flags = 0x20;
             }
           }
 
@@ -268,15 +268,17 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
               output[corner].diffuseChannels = color;
             }
           } else if (g_weatherEffect.enabled) {
-            const int faceIndex = static_cast<int>(state - (this->faceState.empty() ? nullptr : &this->faceState[0]));
+            const int faceIndex = static_cast<int>(state - (faceState.empty() ? nullptr : &faceState[0]));
 
+            unsigned cornerOffset = 0;
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<int>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor[0]);
-              color.green = static_cast<int>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor[1]);
-              color.blue = static_cast<int>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor[2]);
+              color.red = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset] * lightColor[0]);
+              color.green = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 1] * lightColor[1]);
+              color.blue = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 2] * lightColor[2]);
               output[corner].diffuseChannels = color;
+              cornerOffset += 3;
             }
           } else {
             for (int corner = 0; corner < 3; ++corner) {
@@ -299,7 +301,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 
     const int count = static_cast<int>(output - vertices);
 
-    if (output != vertices) {
+    if (count) {
       RenderCommand* command = g_renderer->AcquireCommand();
       command->vertices = vertices;
       command->vertexCount = count;
