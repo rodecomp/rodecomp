@@ -844,7 +844,7 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
 }
 
 // INLINED
-static __forceinline vector3d TransformAnimatedPosition(const float* matrix, const std::array<float, 3>& position) {
+static __forceinline vector3d TransformAnimatedPosition(const float* matrix, const float* position) {
   return vector3d{
     position[0] * matrix[0] + position[1] * matrix[3] + position[2] * matrix[6] + matrix[9],
     position[0] * matrix[1] + position[1] * matrix[4] + position[2] * matrix[7] + matrix[10],
@@ -876,9 +876,9 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
     for (; faceIndex < this->faceCount; ++faceIndex) {
       const AnimatedModelFace& face = this->faces[faceIndex];
       const AnimatedModelVertex* vertices = this->frames[frame].vertices;
-      const vector3d v0 = TransformAnimatedPosition(matrix, vertices[face.vertices[0]].position);
-      const vector3d v1 = TransformAnimatedPosition(matrix, vertices[face.vertices[1]].position);
-      const vector3d v2 = TransformAnimatedPosition(matrix, vertices[face.vertices[2]].position);
+      const vector3d v0 = TransformAnimatedPosition(matrix, vertices[face.vertices[0]].position.data());
+      const vector3d v1 = TransformAnimatedPosition(matrix, vertices[face.vertices[1]].position.data());
+      const vector3d v2 = TransformAnimatedPosition(matrix, vertices[face.vertices[2]].position.data());
       const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
       const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
       const float nx = b.y * a.z - b.z * a.y;
@@ -897,7 +897,7 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       for (int corner = 0; corner < 3; ++corner) {
         const int source = this->sharedTextureVertices == 0 ? frame : 0;
         const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : 255.0f;
-        this->faceColors[faceIndex][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
+        this->faceColors[faceIndex].data()[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
       }
     }
     break;
@@ -907,9 +907,9 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
     for (; faceIndex < this->faceCount; ++faceIndex, ++nextNormal) {
       const AnimatedModelFace& face = this->faces[faceIndex];
       const AnimatedModelVertex* vertices = this->frames[frame].vertices;
-      const vector3d v0 = TransformAnimatedPosition(matrix, vertices[face.vertices[0]].position);
-      const vector3d v1 = TransformAnimatedPosition(matrix, vertices[face.vertices[1]].position);
-      const vector3d v2 = TransformAnimatedPosition(matrix, vertices[face.vertices[2]].position);
+      const vector3d v0 = TransformAnimatedPosition(matrix, vertices[face.vertices[0]].position.data());
+      const vector3d v1 = TransformAnimatedPosition(matrix, vertices[face.vertices[1]].position.data());
+      const vector3d v2 = TransformAnimatedPosition(matrix, vertices[face.vertices[2]].position.data());
       const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
       const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
       ShadeVector& normal = *nextNormal;
@@ -966,7 +966,7 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
           const float green = (intensity * diffuse[1] + ambient[1]) > 1.0f ? 1.0f : (intensity * diffuse[1] + ambient[1]);
           const float blue = blueLevel > 1.0f ? 1.0f : blueLevel;
           const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : 255.0f;
-          this->faceColors[*it][corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
+          this->faceColors[*it].data()[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
         }
       }
     }
