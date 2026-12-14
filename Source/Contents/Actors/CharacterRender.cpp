@@ -218,7 +218,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
 
     const SpriteFrameCell* cell = &frame->Cell(cellIndex);
-    const int imageIndex = cell->image;
+    int imageIndex = cell->image;
     if (imageIndex == -1) {
       continue;
     }
@@ -230,12 +230,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       int doramX = 0;
       int doramY = 0;
       int direction = this->actionIndex % 8;
-      if (direction < 0) {
-        direction = 7;
-      }
-      if (direction > 7) {
-        direction = 0;
-      }
+      direction = direction < 0 ? 7 : direction;
+      direction = direction > 7 ? 0 : direction;
       g_session.m_hotkeyScript->Call("OffsetItemPos_GetOffsetForDoram", "ddd>dd", this->layerViews[type], direction, this->appearance[0], &doramX, &doramY);
       offsetX = doramX;
       offsetY = doramY;
@@ -270,8 +266,9 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         const ActionFrame* layerFrame = g_session.GetSyncedFrame(actions[1], actions[type], this->actionIndex, this->frameIndex, 0, &syncedIndex);
         if (layerFrame != nullptr && syncedIndex != this->frameIndex) {
           cell = &layerFrame->Cell(cellIndex);
-          if (cell->image != -1) {
-            image = sprites[type]->images[cell->imageType][cell->image];
+          imageIndex = cell->image;
+          if (imageIndex != -1) {
+            image = sprites[type]->images[cell->imageType][imageIndex];
           }
         } else {
           layerFrame = frame;
@@ -408,19 +405,18 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
   float maxBottom = depthBias;
   float maxTop = depthBias;
-  const auto first = quads.begin();
-  for (auto it = first; it != quads.end(); ++it) {
+  for (auto it = quads.begin(); it != quads.end(); ++it) {
     float bottom = it->second.quad.bottomRhw;
     float top = it->second.quad.topRhw;
-    if (it != first) {
+    if (quads.begin() != it) {
       bottom = bottom > maxBottom ? bottom : maxBottom;
       top = top > maxTop ? top : maxTop;
     }
-    maxBottom = bottom;
     maxTop = top;
+    maxBottom = bottom;
   }
 
-  for (auto it = first; it != quads.end(); ++it) {
+  for (auto it = quads.begin(); it != quads.end(); ++it) {
     SpriteLayerQuad& entry = it->second;
     entry.quad.bottomRhw = depthBias + maxBottom;
     entry.quad.topRhw = depthBias + maxTop;
