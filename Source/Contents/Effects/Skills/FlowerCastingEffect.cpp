@@ -148,12 +148,21 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
   EffectPoint points[2];
   EffectPoint& inner = points[0];
   EffectPoint& outer = points[1];
-  inner.x = particle->scale * cosine;
-  inner.y = 0.0f;
-  inner.z = particle->scale * sine;
-  outer.x = inner.x + offsetX;
-  outer.y = 0.0f - height;
-  outer.z = inner.z + offsetZ;
+  if constexpr (heightFirst) {
+    inner.z = particle->scale * sine;
+    inner.y = 0.0f;
+    inner.x = particle->scale * cosine;
+    outer.z = inner.z + offsetZ;
+    outer.y = 0.0f - height;
+    outer.x = inner.x + offsetX;
+  } else {
+    inner.x = particle->scale * cosine;
+    inner.y = 0.0f;
+    inner.z = particle->scale * sine;
+    outer.x = inner.x + offsetX;
+    outer.y = 0.0f - height;
+    outer.z = inner.z + offsetZ;
+  }
 
   particle->vertices[3].y = inner.y;
   particle->vertices[1].y = outer.y;
