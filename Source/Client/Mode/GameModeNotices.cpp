@@ -4084,7 +4084,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       float z;
       mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
       const float y = mode->scene->terrain->Height(x, z);
-      vector3d position = {x, y, z};
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
       this->LaunchDummyEffect(&position, EF_THUNDERSTORM2, 200, 0);
       break;
     }
@@ -4099,7 +4102,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       float z;
       mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
       const float y = mode->scene->terrain->Height(x, z);
-      vector3d position = {x, y, z};
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
       this->LaunchDummyEffect(&position, EF_FROSTMYSTY, EffectLifetime(EF_FROSTMYSTY) + 10, 0);
       break;
     }
@@ -4112,11 +4118,14 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       float z;
       mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
       const float y = mode->scene->terrain->Height(x, z);
-      vector3d position = {x, y, z};
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
       int count = message.level + 2;
       if (count > 7) {
         count = 7;
-      } else if (count < 1) {
+      } else if (count <= 0) {
         return;
       }
       for (int index = 0; index < count; ++index) {
@@ -4149,13 +4158,14 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       const vector3d center = {x, y, z};
       int delay = 0;
       for (int degrees = 0; degrees < 1080; degrees += 72) {
-        const float radius = static_cast<float>(std::max(std::rand() % 20, 0)) + g_fireflyModeFive;
+        const int spread = std::rand() % 20;
+        const float radius = static_cast<float>(spread >= 0 ? spread : 0) + g_fireflyModeFive;
         matrix rotation;
         rotation.MakeYRotation(static_cast<float>(degrees) / g_angleDivisor * 3.141592f);
         vector3d position;
         position.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + center.x;
-        position.z = rotation.values[2] * radius + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + center.z;
         position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;
+        position.z = rotation.values[2] * radius + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + center.z;
         CEffect* effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_VISUAL, position, 0, -1, 0, 0);
         if (effect) {
           effect->SetScale(0.5f);
@@ -4177,7 +4187,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       float z;
       mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
       const float y = mode->scene->terrain->Height(x, z);
-      vector3d position = {x, y, z};
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
       this->LaunchDummyEffect(&position, EF_SPR_PLANT9, 150, 0);
       break;
     }
@@ -4221,7 +4234,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       float z;
       mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
       const float y = mode->scene->terrain->Height(x, z);
-      vector3d position = {x, y, z};
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
       this->LaunchDummyEffect(&position, EF_GUMGANG5, 300, 0);
       this->LaunchDummyEffect(&position, EF_BASH3D6, 200, 0);
       this->LaunchDummyEffect(&position, EF_BLUELINE, 999, 0);
@@ -4237,7 +4253,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         float z;
         mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
         const float y = mode->scene->terrain->Height(x, z);
-        vector3d position = {x, y, z};
+        vector3d position;
+        position.x = x;
+        position.z = z;
+        position.y = y;
         effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
         break;
       } else {
@@ -4252,7 +4271,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         float z;
         mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
         const float y = mode->scene->terrain->Height(x, z);
-        vector3d position = {x, y, z};
+        vector3d position;
+        position.x = x;
+        position.z = z;
+        position.y = y;
         effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
         g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
         g_soundMgr->PlayWave("effect\\invisibility.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -4314,11 +4336,14 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       float z;
       mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
       const float y = mode->scene->terrain->Height(x, z);
-      vector3d position = {x, y, z};
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
       int count = message.level + 2;
       if (count > 7) {
         count = 7;
-      } else if (count < 1) {
+      } else if (count <= 0) {
         return;
       }
       for (int index = 0; index < count; ++index) {
