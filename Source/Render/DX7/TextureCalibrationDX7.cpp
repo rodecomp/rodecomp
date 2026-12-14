@@ -128,8 +128,10 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
     i += columns * rows;
   }
 
-  g_textureOffsetX = static_cast<float>(best % 256) * 0.00390625f;
-  g_textureOffsetY = static_cast<float>(best / 256) * 0.00390625f;
+  const float offsetX = static_cast<float>(best % 256) * 0.00390625f;
+  const float offsetY = static_cast<float>(best / 256) * 0.00390625f;
+  g_textureOffsetX = offsetX;
+  g_textureOffsetY = offsetY;
   this->device->SetTextureStageState(0, D3DTSS_MINFILTER, D3DTFN_LINEAR);
   this->device->SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTFG_LINEAR);
   return true;
