@@ -6911,11 +6911,14 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       std::sprintf(message, LookupMessage(MSI_DSST_CRITICALSUCCESSVALUE));
       break;
     case EFST_CASH_BOSS_ALARM:
+      if (packet->aid == g_session.m_aid) {
+        color = 0xFF;
+        colorSet = true;
+        this->bossAlarmAndCopyNameFlags[0] = 0;
+        break;
+      }
       color = 0xFF;
       colorSet = true;
-      if (packet->aid == g_session.m_aid) {
-        this->bossAlarmAndCopyNameFlags[0] = 0;
-      }
       break;
     case EFST_ON_PUSH_CART:
       if (packet->aid == g_session.m_aid) {
@@ -6965,12 +6968,14 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       }
       break;
     case EFST_MADOGEAR_TYPE: {
-      CWorld* world = this->scene;
       CGameActor* actor;
       if (packet->aid == g_session.m_aid) {
-        actor = world->player;
+        actor = this->scene->player;
       } else {
-        actor = world->GetGameActorByAID(packet->aid);
+        actor = this->scene->GetGameActorByAID(packet->aid);
+        if (!actor) {
+          break;
+        }
       }
       if (!actor) {
         break;
@@ -6988,12 +6993,14 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       }
       break;
     case EFST_LOCKON_LASER: {
-      CWorld* world = this->scene;
       CRenderObject* actor;
       if (packet->aid == g_session.m_aid) {
-        actor = world->player;
+        actor = this->scene->player;
       } else {
-        actor = world->GetGameActorByAID(packet->aid);
+        actor = this->scene->GetGameActorByAID(packet->aid);
+        if (!actor) {
+          break;
+        }
       }
       if (actor) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAGIC_CIRCLE_1, 0, 0, 0, 0, 0);
@@ -7001,12 +7008,14 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
       break;
     }
     case EFST_HELLS_PLANT_ARMOR: {
-      CWorld* world = this->scene;
       CRenderObject* actor;
       if (packet->aid == g_session.m_aid) {
-        actor = world->player;
+        actor = this->scene->player;
       } else {
-        actor = world->GetGameActorByAID(packet->aid);
+        actor = this->scene->GetGameActorByAID(packet->aid);
+        if (!actor) {
+          break;
+        }
       }
       if (actor) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_POK_MAGIC, 0, 0, 0, 0, 0);
@@ -7164,7 +7173,7 @@ void CGameMode::ReceiveStatusChangeNotice(const unsigned char* data) {
   }
 
   if (packet->aid == g_session.m_aid) {
-    this->scene->player->SendMsg(nullptr, AM_STATUS_CHANGE, packet->type, packet->state, 0, 0, 0, 0);
+    [this] { return this->scene->player; }()->SendMsg(nullptr, AM_STATUS_CHANGE, packet->type, packet->state, 0, 0, 0, 0);
   }
 }
 
