@@ -2245,7 +2245,11 @@ void UISkillListWnd::Paint() {
         format = "/ %2d";
         levelX = 168;
       } else {
-        format = g_serviceType == ServiceBrazil ? "Nv : %d" : "Lv : %d";
+        if (g_serviceType == ServiceBrazil) {
+          format = "Nv : %d";
+        } else {
+          format = "Lv : %d";
+        }
         levelX = 113;
       }
       std::sprintf(text, format, it->level);
@@ -2275,7 +2279,8 @@ void UISkillListWnd::Paint() {
       }
       this->DrawTextAt(x + 212, top + 34, text, 0, 0, 12, 0, 0, 0);
       shade = 0;
-    } else {
+    }
+    if (it->level == 0) {
       shade = 120;
     }
 
