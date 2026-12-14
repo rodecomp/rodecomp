@@ -186,7 +186,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     if (swapCount == 1 && order == SPRITE_LAYER_HEAD_LOW) {
       type = SPRITE_LAYER_BODY;
       swapCount = 2;
-    } else if (type == SPRITE_LAYER_HEAD_LOW) {
+    }
+    if (type == SPRITE_LAYER_HEAD_LOW) {
       type = SPRITE_LAYER_HEAD_MID;
     } else if (type == SPRITE_LAYER_HEAD_MID) {
       type = SPRITE_LAYER_HEAD_LOW;
