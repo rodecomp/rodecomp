@@ -374,34 +374,33 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
         if (instance > 0) {
           return nullptr;
         }
-        if (effect->retained || reuse) {
-          return effect;
-        }
       }
     }
 
-    int key;
-    key = id;
-    const auto allocator = this->allocators.find(key);
-    if (allocator == this->allocators.end()) {
-      effect = nullptr;
-    } else {
-      effect = allocator->second->Create();
-      if (effect) {
-        effect->SetActor(actor);
-        effect->SetSourceActor(sourceActor);
-        effect->positionVector = position;
-        effect->SetId(id);
-        if (frame != -1) {
-          effect->effectLevel = frame;
+    if (!effect || !(effect->retained || reuse)) {
+      int key;
+      key = id;
+      const auto allocator = this->allocators.find(key);
+      if (allocator == this->allocators.end()) {
+        effect = nullptr;
+      } else {
+        effect = allocator->second->Create();
+        if (effect) {
+          effect->SetActor(actor);
+          effect->SetSourceActor(sourceActor);
+          effect->positionVector = position;
+          effect->SetId(id);
+          if (frame != -1) {
+            effect->effectLevel = frame;
+          }
+          if (instance > 0) {
+            effect->instanceId = instance;
+            effect->retained = 1;
+          }
+          effect->Open();
+          effect->InitEvents();
+          this->Add(actor, effect);
         }
-        if (instance > 0) {
-          effect->instanceId = instance;
-          effect->retained = 1;
-        }
-        effect->Open();
-        effect->InitEvents();
-        this->Add(actor, effect);
       }
     }
   }
