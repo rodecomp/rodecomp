@@ -6,6 +6,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Render/DeviceContext/DeviceContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
+#include "Resource/Json/JsonCppLoader.h"
 #include "Resource/ResourceMgr.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -2010,12 +2011,12 @@ bool UIItemTagCtrl::RemoveInvalidTag(std::list<ItemTagRecord>::iterator& entry) 
       } else {
         remaining = this->taggedText.substr(0, absolute);
       }
-      int end = bytes;
       if (after.find(">") != std::string::npos) {
-        ++end;
+        absolute += bytes + 1;
+      } else {
+        absolute += bytes;
       }
-      end += absolute;
-      remaining += this->taggedText.substr(end);
+      remaining += this->taggedText.substr(absolute);
       g_serverLanguage->ReplaceInput(remaining.c_str());
       this->RemoveTagChild(entry->child);
       entry = this->tags.erase(entry);
