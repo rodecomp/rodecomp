@@ -1525,12 +1525,13 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           CGameActor* actor;
           int current;
           int maximum;
+          CWorld* scene = gameMode->scene;
           if (it->accountId == g_session.m_aid) {
             current = g_session.hp;
             maximum = g_session.maxHp;
-            actor = gameMode->scene->player;
+            actor = scene->player;
           } else {
-            actor = gameMode->scene->GetGameActorByAID(it->accountId);
+            actor = scene->GetGameActorByAID(it->accountId);
             if (actor) {
               UIPcGage* gauge = static_cast<UIPcGage*>(static_cast<CPc*>(actor)->gaugeWindow);
               if (gauge) {
@@ -1558,7 +1559,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         } else if (g_session.m_aid == it->accountId && gameMode->isPlayerDead == 1) {
           dead = 1;
         }
-        std::string prefix = "유저인터페이스\\renewalparty\\";
+        const std::string prefix = "유저인터페이스\\renewalparty\\";
         if (!dead) {
           sprintf(path, "%sicon_jobs_%d.bmp", prefix.c_str(), it->job);
         } else {
@@ -1663,12 +1664,20 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
       int x = g_mouse.x + 1;
       int y = g_mouse.y + 1;
-      x = std::max(x, 1);
+      if (x < 1) {
+        x = 1;
+      }
       const int maxX = g_renderer->viewport.width - menu->geometry.width;
-      x = std::min(x, maxX);
-      y = std::max(y, 1);
+      if (x > maxX) {
+        x = maxX;
+      }
+      if (y < 1) {
+        y = 1;
+      }
       const int maxY = g_renderer->viewport.height - menu->geometry.height;
-      y = std::min(y, maxY);
+      if (y > maxY) {
+        y = maxY;
+      }
       menu->Move(x, y);
     }
     break;
@@ -1676,7 +1685,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     if (this->menuItems.begin() == this->menuItems.end()) {
       break;
     }
-    const MessengerMember& member = this->MemberAtIndex(this->selected);
+    MessengerMember member = this->MemberAtIndex(this->selected);
     if (member.name.find(g_messengerNamelessTag, 0) != std::string::npos) {
       g_windowMgr.Confirm(LookupMessage(MSI_CALLING_USERNAME), 0, true, false, 0, aMessage, 280, 120, 0);
       break;
@@ -1833,7 +1842,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       break;
     case ID_CLOSE:
       g_windowMgr.CloseWindow(WID_MESSENGERWND);
-      break;
+      return 0;
     case ID_LEAVE:
       if (!g_session.m_lockMouse && this->selected != -1) {
         const MessengerMember& member = this->MemberAtIndex(this->selected);
@@ -1898,12 +1907,14 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       }
       break;
     }
-    case ID_MINI:
+    case ID_MINI: {
       this->iconIndex = 1;
-      this->iconModeButtons[1]->Enable(1);
+      UIBitmapButton* miniButton = this->iconModeButtons[1];
+      miniButton->Enable(1);
       this->iconModeButtons[0]->Enable(0);
       this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0xF3, 0xB3, 0);
       break;
+    }
     case ID_SORT_MINIPARTY:
       if (g_session.m_lockMouse != true) {
         g_windowMgr.RearrangeMiniPartyWindows();
@@ -1981,12 +1992,14 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         }
       }
       break;
-    case ID_RESTORE_PARTY_LIST:
+    case ID_RESTORE_PARTY_LIST: {
       this->iconIndex = 0;
-      this->iconModeButtons[1]->Enable(0);
+      UIBitmapButton* restoreButton = this->iconModeButtons[1];
+      restoreButton->Enable(0);
       this->iconModeButtons[0]->Enable(1);
       this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0x111, 0x146, 0);
       break;
+    }
     }
     break;
   case UM_SCROLLVERT:
@@ -2012,7 +2025,9 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       int height = static_cast<int>(c);
       if (this->iconIndex == 0) {
         width = 273;
-        height = std::max(326, height);
+        if (height < 326) {
+          height = 326;
+        }
       } else if (this->iconIndex == 1) {
         width = 243;
         if (height < 179) {
