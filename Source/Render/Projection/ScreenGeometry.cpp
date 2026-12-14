@@ -80,9 +80,11 @@ void DrawDashedScreenLine(
   dy = inverse * dy;
   const float angle = PerpendicularAngle(ScreenPoint(dx, dy));
   const float width = static_cast<float>(thickness);
-  ScreenPoint side;
-  side.y = ClientSin(angle) * width;
-  side.x = ClientCos(angle) * width;
+  float sideXY[2];
+  float& sideX = sideXY[0];
+  float& sideY = sideXY[1];
+  sideY = ClientSin(angle) * width;
+  sideX = ClientCos(angle) * width;
   const float dash = static_cast<float>(dashLength);
   float currentX = start.x;
   float currentY = start.y;
@@ -97,9 +99,9 @@ void DrawDashedScreenLine(
   const ScreenPoint halfDash = {dashStep.x * g_depthAverageHalf, dashStep.y * g_depthAverageHalf};
   do {
     const ScreenPoint p0 = {currentX, currentY};
-    const ScreenPoint p1 = {currentX + side.x, currentY + side.y};
+    const ScreenPoint p1 = {currentX + sideX, currentY + sideY};
     const ScreenPoint p2 = {nextX, nextY};
-    const ScreenPoint p3 = {nextX + side.x, nextY + side.y};
+    const ScreenPoint p3 = {nextX + sideX, nextY + sideY};
     DrawLineQuad(p0, p1, p2, p3, texture, color);
     currentX = halfDash.x + nextX;
     currentY = halfDash.y + nextY;
