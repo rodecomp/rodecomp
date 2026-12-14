@@ -2067,8 +2067,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
       for (int i = 0; i <= 3; ++i) {
         const float radius = this->state.slots[ec].maxHeight;
         const float tx = radius * g_cosTable[i * 120];
-        const float ry = radius * g_sinTable[i * 120] - 5.0f;
         const float rz = tx * g_sinTable[angle];
+        const float ry = radius * g_sinTable[i * 120] - 5.0f;
         vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + rz);
         vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + rz);
 
