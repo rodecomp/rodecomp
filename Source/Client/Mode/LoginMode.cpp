@@ -3740,10 +3740,10 @@ void CLoginMode::OnChangeState(int value) {
     g_charServerAccountIdPending = 1;
     CharServerEnterPacket packet;
     packet.id = ID_CH_ENTER;
+    packet.clientType = 0;
     packet.aid = g_session.m_aid;
     packet.authCode = g_session.m_authCode;
     packet.userLevel = g_session.m_userLevel;
-    packet.clientType = 0;
     packet.sex = static_cast<unsigned char>(g_session.m_sex);
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
     static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND))->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
