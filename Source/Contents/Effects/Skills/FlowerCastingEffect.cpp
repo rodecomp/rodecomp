@@ -136,8 +136,8 @@ static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effe
   } else if constexpr (heightFirst) {
     height = radius * g_sinTable[tilt];
     spread = radius * g_cosTable[tilt];
-    offsetX = spread * cosine;
     offsetZ = spread * sine;
+    offsetX = spread * cosine;
   } else {
     spread = radius * g_cosTable[tilt];
     height = radius * g_sinTable[tilt];
