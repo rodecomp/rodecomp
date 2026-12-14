@@ -5295,14 +5295,14 @@ void CGameActor::SetBodyPalette(int) {
 // FUNCTION: fn_21196
 void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, int, int) {
   CGameMode* mode = g_modeMgr.GetGameMode();
-  int type = info->type;
-  int hitCount = info->hitCount;
-  const int skillId = info->skillId;
-  bool known = false;
   const int cellX = info->cellX;
   const int cellY = info->cellY;
   const int attackSpeed = info->attackSpeed;
   const int motionSpeed = info->motionSpeed;
+  int hitCount = info->hitCount;
+  int type = info->type;
+  const int skillId = info->skillId;
+  bool known = false;
   if (hitCount <= 0) {
     hitCount = 1;
   } else if (hitCount > 36) {
