@@ -435,7 +435,81 @@ static __forceinline void AdvanceCloudBody(CStormKickEffect* effect, CParticle* 
 // OFFSET: 0x00B7C560
 // FUNCTION: fn_46022
 void CStormKickEffect::AdvanceCloud(CParticle* particle) {
-  AdvanceCloudBody<true>(this, particle);
+  if (particle) {
+    float rotation = particle->angle;
+    const float nextRotation = static_cast<float>(static_cast<int>(rotation + g_fireflyModeFive) % 360);
+    const int spread = std::min(particle->angleParameter + 3, 180);
+    particle->angleParameter = spread;
+    const int frame = particle->elapsedFrames;
+    int alpha = particle->alpha;
+    particle->angle = nextRotation;
+
+    if (this->id == EF_STORMKICK8) {
+      if (frame > 30) {
+        alpha -= 3;
+        if (alpha < 0) {
+          alpha = 0;
+        }
+      } else {
+        alpha += 3;
+      }
+    } else if (frame > 50) {
+      alpha -= 1;
+      alpha = alpha < 0 ? 0 : alpha;
+    } else if (frame < 12) {
+      ++alpha;
+    }
+    particle->alpha = alpha;
+    float scale = particle->scale;
+    if (frame > 12) {
+      scale += 0.1f;
+    }
+    particle->scale = scale;
+
+    const int segment = particle->columnIndex;
+    const float radius = particle->animationParameter;
+    const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
+    const int tilt = particle->phaseParameter;
+    float offsetX;
+    float vertical;
+    float offsetZ;
+    vertical = radius * g_sinTable[tilt];
+    offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
+    offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
+
+    EffectPoint corners[4];
+    const float innerX = g_cosTable[angle] * particle->scale;
+    const float innerY = -particle->speedParameter;
+    const float innerZ = g_sinTable[angle] * particle->scale;
+    const float outerX = innerX + offsetX;
+    const float outerY = innerY - vertical;
+    const float outerZ = offsetZ + innerZ;
+
+    corners[3] = EffectPoint(innerX, innerY, innerZ);
+    corners[1] = EffectPoint(outerX, outerY, outerZ);
+
+    particle->vertices[3].x = corners[3].x;
+    particle->vertices[3].y = corners[3].y;
+    particle->vertices[3].z = corners[3].z;
+    particle->vertices[1].x = corners[1].x;
+    particle->vertices[1].y = corners[1].y;
+    particle->vertices[1].z = corners[1].z;
+    if (segment != 0) {
+      particle->vertices[0].x = this->lastPoints[1].x;
+      particle->vertices[0].y = this->lastPoints[1].y;
+      particle->vertices[0].z = this->lastPoints[1].z;
+      particle->vertices[2].x = this->lastPoints[0].x;
+      particle->vertices[2].y = this->lastPoints[0].y;
+      particle->vertices[2].z = this->lastPoints[0].z;
+    }
+
+    this->lastPoints[0].x = corners[3].x;
+    this->lastPoints[0].y = corners[3].y;
+    this->lastPoints[0].z = corners[3].z;
+    this->lastPoints[1].x = corners[1].x;
+    this->lastPoints[1].y = corners[1].y;
+    this->lastPoints[1].z = corners[1].z;
+  }
 }
 
 // OFFSET: 0x00B7BF70
