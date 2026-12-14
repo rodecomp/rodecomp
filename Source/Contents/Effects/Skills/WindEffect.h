@@ -47,6 +47,8 @@ public:
 
 private:
   void UpdateParticle(CParticle* particle);
+  // INLINED
+  void UpdateParticleForProcess(CParticle* particle);
   void RenderParticle(CParticle* particle);
   void UpdateParticleAlpha(CParticle* particle);
 };
