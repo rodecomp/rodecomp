@@ -479,6 +479,7 @@ void CGameMode::UpdateBalloons() {
 // OFFSET: 0x00CE2880
 // FUNCTION: fn_21334
 int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
+  const std::uint32_t& aid = pick->accountId;
   CPlayer*& player = this->scene->player;
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
@@ -487,10 +488,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
   const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
   GuildInfo* guildInfo = &g_guildInfo;
 
-  if (pick->accountId != g_session.m_aid) {
+  if (aid != g_session.m_aid) {
     switch (pick->kind) {
     case ACTOR_PICK_CHARACTER:
-      if (pick->job != JT_WARPNPC && g_session.IsAllyActor(pick->accountId, pick->job) == 1) {
+      if (pick->job != JT_WARPNPC && g_session.IsAllyActor(aid, pick->job) == 1) {
         this->SetCursorAction(CURSOR_ACTION_INTERACT);
         if (g_mouse.buttons[0] == 2) {
           result = MOUSE_INPUT_PASS_THROUGH;
@@ -521,10 +522,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             support = 0;
           }
 
-          CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
+          CGameActor* actor = this->scene->GetGameActorByAID(aid);
           if (this->scene->isBattleFieldMode == 0) {
             if (g_session.GetMapProperty07()) {
-              if (!g_session.IsPartyMember(pick->accountId, true)) {
+              if (!g_session.IsPartyMember(aid, true)) {
                 attack = 1;
               }
             } else if (g_session.GetMapProperty08() && actor != nullptr) {
@@ -549,7 +550,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                 }
               }
             } else if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isEventPVPMode != 0 || siegeMode != 0) {
-              if (!g_session.IsPartyMember(pick->accountId, true)) {
+              if (!g_session.IsPartyMember(aid, true)) {
                 attack = 1;
               }
             }
@@ -564,12 +565,12 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           if (attack && state != ST_DEAD) {
             this->SetCursorAction(!skillMode ? CURSOR_ACTION_ATTACK : CURSOR_ACTION_SKILL_TARGET);
             result = MOUSE_INPUT_HANDLED;
-            this->lastPcGid = pick->accountId;
+            this->lastPcGid = aid;
           } else {
             this->SetCursorAction(skillMode && state != ST_DEAD ? CURSOR_ACTION_SKILL : CURSOR_ACTION_DEFAULT);
             result = MOUSE_INPUT_UNHANDLED;
             if (g_mouse.buttons[0] == 0 && this->lockOnMouse == 0 && this->lastMonGid == 0) {
-              this->lastPcGid = pick->accountId;
+              this->lastPcGid = aid;
             }
           }
         } else if (g_session.IsNpcJob(pick->job) == true) {
@@ -597,7 +598,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             attack = 1;
           }
 
-          CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
+          CGameActor* actor = this->scene->GetGameActorByAID(aid);
           if (g_session.GetMapProperty08() && actor != nullptr && g_session.IsLocalPlayerAid(actor->GetGdid())) {
             attack = 0;
           }
@@ -624,7 +625,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           }
 
           if (g_mouse.buttons[0] == 0 && this->lockOnMouse == 0) {
-            this->lastMonGid = pick->accountId;
+            this->lastMonGid = aid;
           }
           if (g_mouse.buttons[0] == 2 || g_mouse.buttons[1] == 2) {
             result = MOUSE_INPUT_PASS_THROUGH;
@@ -678,10 +679,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         case UNT_SOLIDTRAP:
         case UNT_SWIFTTRAP:
         case UNT_FLAMETRAP:
-          action = this->skillUseType == SUT_TO_SKILL ? CURSOR_ACTION_SKILL : CURSOR_ACTION_ATTACK;
+          action = this->skillUseType != SUT_TO_SKILL ? CURSOR_ACTION_ATTACK : CURSOR_ACTION_SKILL;
           break;
         default:
-          action = this->skillUseType == SUT_TO_SKILL ? CURSOR_ACTION_SKILL : CURSOR_ACTION_DEFAULT;
+          action = this->skillUseType != SUT_TO_SKILL ? CURSOR_ACTION_DEFAULT : CURSOR_ACTION_SKILL;
           break;
         }
       } else {
@@ -696,13 +697,13 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         case UNT_SOLIDTRAP:
         case UNT_SWIFTTRAP:
         case UNT_FLAMETRAP:
-          action = CURSOR_ACTION_ATTACK;
-          if (this->skillUseType == SUT_TO_SKILL) {
-            action = CURSOR_ACTION_SKILL;
+          action = CURSOR_ACTION_SKILL;
+          if (this->skillUseType != SUT_TO_SKILL) {
+            action = CURSOR_ACTION_ATTACK;
           }
           break;
         default:
-          action = this->skillUseType == SUT_TO_SKILL ? CURSOR_ACTION_SKILL : CURSOR_ACTION_DEFAULT;
+          action = this->skillUseType != SUT_TO_SKILL ? CURSOR_ACTION_DEFAULT : CURSOR_ACTION_SKILL;
           break;
         }
       }
@@ -726,13 +727,13 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     case ACTOR_PICK_COMPANION: {
       result = MOUSE_INPUT_UNHANDLED;
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-      CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
+      CGameActor* actor = this->scene->GetGameActorByAID(aid);
       if (actor != nullptr && actor->render.state != ST_DEAD) {
         if (g_session.m_aid == static_cast<std::uint32_t>(actor->emblemVersion)) {
           if (actor->objectType == NPC_HO_TYPE && this->skillId == AM_POTIONPITCHER) {
             result = MOUSE_INPUT_HANDLED;
             this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
-            this->lastMonGid = pick->accountId;
+            this->lastMonGid = aid;
           }
         } else {
           CWorld* scene = this->scene;
@@ -745,7 +746,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             }
             this->SetCursorAction(CURSOR_ACTION_ATTACK);
             result = MOUSE_INPUT_HANDLED;
-            this->lastMonGid = pick->accountId;
+            this->lastMonGid = aid;
           }
         }
       }
@@ -761,29 +762,30 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         return result;
       }
 
-      if (g_session.IsAllyActor(pick->accountId, pick->job) == 1) {
+      if (g_session.IsAllyActor(aid, pick->job) == 1) {
         const int state = player->render.state;
         if (state != ST_STAND && state != ST_SIT) {
           return result;
         }
         if (this->IsMenuWindowOpen() == true) {
-          return result;
+          break;
         }
 
-        CGameActor* actor = this->scene->GetGameActorByAID(pick->accountId);
+        CGameActor* actor = this->scene->GetGameActorByAID(aid);
         int column;
         int row;
         this->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
         player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
         if (g_windowMgr.HasPendingDialog() == true) {
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RETRY_AFTER_PROCESS)), 255, 25, 0, 0);
+          const char* message = LookupMessage(MSI_RETRY_AFTER_PROCESS);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, 25, 0, 0);
           return result;
         }
 
         ContactNpcPacket packet;
         packet.packetType = ID_CZ_CONTACTNPC;
-        packet.npcId = pick->accountId;
+        packet.npcId = aid;
         packet.type = 1;
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         return result;
@@ -813,10 +815,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
                 message.type = ATTACK_OBJECT_CMD;
-                message.target = pick->accountId;
+                message.target = aid;
                 homun->SetResMsg2AI(&message, 0);
               }
-            } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == pick->accountId) {
+            } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == aid) {
               CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
@@ -827,7 +829,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               g_session.attackHomunEnemy = 0;
             } else {
               this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
-              g_session.homunEnemyGid = pick->accountId;
+              g_session.homunEnemyGid = aid;
               g_session.homunEnemyX = 0;
               g_session.homunEnemyY = 0;
               g_session.moveHomunEnemy = 0;
@@ -843,7 +845,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               message.type = SKILL_OBJECT_CMD;
               message.level = this->skillUseLevel;
               message.skill = this->skillId;
-              message.target = pick->accountId;
+              message.target = aid;
               homun->SetMsg2AI(&message, 0);
             }
             return result;
@@ -856,10 +858,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
               message.type = ATTACK_OBJECT_CMD;
-              message.target = pick->accountId;
+              message.target = aid;
               mercenary->SetResMsg2AI(&message, 1);
             }
-          } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == pick->accountId) {
+          } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == aid) {
             CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
@@ -870,7 +872,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             g_session.attackMercenaryEnemy = 0;
           } else {
             this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
-            g_session.mercenaryEnemyGid = pick->accountId;
+            g_session.mercenaryEnemyGid = aid;
             g_session.mercenaryEnemyX = 0;
             g_session.mercenaryEnemyY = 0;
             g_session.moveMercenaryEnemy = 0;
@@ -886,7 +888,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             message.type = SKILL_OBJECT_CMD;
             message.level = this->skillUseLevel;
             message.skill = this->skillId;
-            message.target = pick->accountId;
+            message.target = aid;
             mercenary->SetMsg2AI(&message, 1);
           }
           return result;
@@ -894,8 +896,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
         if (g_mouse.buttons[0] == 1 && attack && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
           this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-          this->lastLockOnMonGid = pick->accountId;
-          this->lastMonGid = pick->accountId;
+          this->lastLockOnMonGid = aid;
+          this->lastMonGid = aid;
           this->isAutoMoveClickOn = 0;
           int forced;
           int confirm;
@@ -906,7 +908,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             forced = 0;
             confirm = 1;
           }
-          this->RequestPlayerAction(pick->accountId, confirm);
+          this->RequestPlayerAction(aid, confirm);
           this->forcedAttack = forced;
           return result;
         }
@@ -958,27 +960,27 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           message.type = SKILL_OBJECT_CMD;
           message.level = this->skillUseLevel;
           message.skill = this->skillId;
-          message.target = pick->accountId;
+          message.target = aid;
           companion->SetMsg2AI(&message, index);
           return result;
         }
       }
 
-      const bool self = pick->accountId == g_session.m_aid;
+      const bool self = aid == g_session.m_aid;
       if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
         return result;
       }
 
       this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-      this->lastLockOnMonGid = pick->accountId;
-      this->lastMonGid = pick->accountId;
+      this->lastLockOnMonGid = aid;
+      this->lastMonGid = aid;
       this->isAutoMoveClickOn = 0;
       if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
-        this->RequestPlayerAction(pick->accountId, 0);
+        this->RequestPlayerAction(aid, 0);
         this->forcedAttack = 1;
         return result;
       }
-      this->RequestPlayerAction(pick->accountId, 1);
+      this->RequestPlayerAction(aid, 1);
       this->forcedAttack = 0;
       return result;
     }
@@ -1003,10 +1005,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         this->isAutoMoveClickOn = 0;
         const int skillUse = reinterpret_cast<int>(&this->skillUseType);
         if (!HIBYTE(GetAsyncKeyState(VK_CONTROL)) && forceOption == 0) {
-          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 1, 0, 0, 0);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, aid, skillUse, 1, 0, 0, 0);
           this->forcedAttack = 0;
         } else {
-          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 0, 0, 0, 0);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, aid, skillUse, 0, 0, 0, 0);
           this->forcedAttack = 1;
         }
         return result;
@@ -1014,29 +1016,30 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       default:
         if (this->skillUseType == SUT_TO_SKILL) {
           const long long skillUse = static_cast<long long>(reinterpret_cast<int>(this)) + offsetof(CGameMode, skillUseType);
-          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, pick->accountId, skillUse, 0, 0, 0, 0);
+          this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, aid, skillUse, 0, 0, 0, 0);
         }
         return result;
       }
     case ACTOR_PICK_PET:
+      result = MOUSE_INPUT_UNHANDLED;
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
-      return MOUSE_INPUT_UNHANDLED;
+      break;
     case ACTOR_PICK_ITEM:
       if (g_mouse.buttons[0] == 1 && this->skillUseType == SUT_NOSKILL) {
-        this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, pick->accountId, 0, 0, 0, 0, 0);
+        this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, aid, 0, 0, 0, 0, 0);
       }
-      break;
+      return result;
     case ACTOR_PICK_COMPANION: {
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
       if (g_session.IsMercenaryJob(pick->job)) {
         CWorld* scene = this->scene;
-        if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(pick->accountId))) {
-          if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(pick->accountId)) {
+        if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(aid))) {
+          result = MOUSE_INPUT_UNHANDLED;
+          if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(aid)) {
             this->SetCursorAction(CURSOR_ACTION_ATTACK);
           }
-          this->RequestPlayerAction(pick->accountId, 1);
+          this->RequestPlayerAction(aid, 1);
           this->forcedAttack = 0;
-          return MOUSE_INPUT_UNHANDLED;
         }
         break;
       }
@@ -1057,12 +1060,12 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         attack = 1;
       }
 
-      const bool self = pick->accountId == mercenaryAid;
+      const bool self = aid == mercenaryAid;
       if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
-        return result;
+        break;
       }
-      this->RequestPlayerAction(pick->accountId, 1);
-      return result;
+      this->RequestPlayerAction(aid, 1);
+      break;
     }
     }
   }
