@@ -580,11 +580,7 @@ static __forceinline void UpdateSparkParticle(CParticle* particle, const int& ef
 // INLINED
 static __forceinline void UpdateProcessSparkParticle(CParticle* particle, const int& effectId, const int& age, const int& segment) {
   CParticle*& spark = particle;
-  int delta = -5;
-  if (spark->angleParameter < 5) {
-    delta = 355;
-  }
-  spark->angleParameter += delta;
+  spark->angleParameter += 0 <= spark->angleParameter - 5 ? -5 : 355;
 
   int alpha = spark->alpha;
   if (age <= 10) {
@@ -597,7 +593,8 @@ static __forceinline void UpdateProcessSparkParticle(CParticle* particle, const 
       spark->SetTexture("effect\\pok1.tga");
     }
   }
-  spark->alpha = alpha < 3 ? 0 : alpha - 3;
+  const int faded = alpha - 3;
+  spark->alpha = faded >= 0 ? faded : 0;
 
   const vector3d offset = {spark->offsetX - 0.0f, spark->offsetY - spark->animationParameter, spark->offsetZ - 0.0f};
   spark->offset = offset;
