@@ -10,9 +10,9 @@ namespace myGPack {
     HCRYPTPROV provider = 0;
     HCRYPTKEY key = 0;
     HCRYPTHASH hash = 0;
-    DWORD length = dataSize;
     DWORD result = 0;
-    std::memcpy(output, input, length);
+    std::memcpy(output, input, dataSize);
+    DWORD length = dataSize;
     try {
       if (!CryptAcquireContextA(&provider, nullptr, nullptr, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT)) {
         throw GetLastError();
