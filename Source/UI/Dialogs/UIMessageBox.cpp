@@ -807,10 +807,8 @@ void UIMessageBox::Configure(
     break;
   }
   case MESSAGE_BOX_YES_NO: {
-    int x = width - 91;
-
-    for (int index = 1; index < 3; ++index, x += 45) {
-      positions[index][0] = x;
+    for (int index = 1; index < 3; ++index) {
+      positions[index][0] = width - 91 + (index - 1) * 45;
       auto* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
       button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
@@ -822,9 +820,9 @@ void UIMessageBox::Configure(
     }
 
     if (defaultAccept) {
-      this->m_message0 = ID_YES;
+      this->m_message0 = ids[1];
     } else {
-      this->m_message0 = ID_NO;
+      this->m_message0 = ids[2];
     }
     this->m_message1 = 188;
     break;
