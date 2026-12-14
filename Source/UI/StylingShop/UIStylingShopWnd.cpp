@@ -992,23 +992,27 @@ std::string UIDisplayCharacter::GetStyleTable(const int& type) {
   }
 }
 
+// INLINED
+bool UIShowInfoWnd::CheckZeny(int zeny, int index) {
+  if (g_session.m_zeny >= zeny) {
+    this->m_checks[index]->SetTooltip("");
+    return true;
+  }
+
+  if (g_session.m_zeny + g_session.m_bankBalance >= zeny) {
+    this->m_checks[index]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_SUGGEST_TO_GO_TO_BANK));
+    return false;
+  }
+
+  this->m_checks[index]->SetTooltip(LookupMessage(MSI_BANK_0_MINI));
+  return false;
+}
+
 // OFFSET: 0x00827900
 // FUNCTION: fn_10330
 bool UIShowInfoWnd::CheckPayment(const int& index, const int& zeny, const int& itemId, const int& costumeItemId) {
   if (zeny) {
-    UICheckBox** checks = this->m_checks;
-    bool enough;
-    if (g_session.m_zeny >= zeny) {
-      checks[index]->SetTooltip("");
-      enough = true;
-    } else if (g_session.m_zeny + g_session.m_bankBalance >= zeny) {
-      checks[index]->SetTooltip(LookupMessage(MSI_STYLING_SHOP_SUGGEST_TO_GO_TO_BANK));
-      enough = false;
-    } else {
-      checks[index]->SetTooltip(LookupMessage(MSI_BANK_0_MINI));
-      enough = false;
-    }
-    return enough;
+    return this->CheckZeny(zeny, index);
   }
 
   if (itemId) {

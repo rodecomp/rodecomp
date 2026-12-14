@@ -90,6 +90,7 @@ public:
   void ResetCheckBoxes();
   void ArrangeCheckBoxes(const int& layout);
   void CheckColoringGoods(bool* coloring);
+  bool CheckZeny(int zeny, int index);
   bool CheckPayment(const int& index, const int& zeny, const int& itemId, const int& costumeItemId);
   void GetPayment(const int& type, int* zeny, int* itemId, int* costumeItemId);
   void UpdateChangedStyles();
