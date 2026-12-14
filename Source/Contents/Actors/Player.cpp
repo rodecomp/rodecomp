@@ -4343,8 +4343,8 @@ void CGrannyPc::RenderModel(
         output.v = vertex.uv[1];
         const float shade = lightY * vertex.normal[1] + lightX * vertex.normal[0] + lightZ * vertex.normal[2];
         const float inverseShade = 1.0f - shade;
-        const float upperShade = 1.0f < inverseShade ? 1.0f : inverseShade;
-        const float shadeFactor = 0.0f > upperShade ? 0.0f : upperShade;
+        const float upperShade = std::min(1.0f, inverseShade);
+        const float shadeFactor = std::max(0.0f, upperShade);
         const unsigned brightness =
           static_cast<unsigned>(shadeFactor * static_cast<float>(light.intensity) + static_cast<float>(255 - light.intensity));
         this->brightness = brightness;
@@ -4357,8 +4357,8 @@ void CGrannyPc::RenderModel(
       }
     }
 
-    command->vertexCount = vertexCount;
     command->texture = texture;
+    command->vertexCount = vertexCount;
     static_cast<CRendererDX9*>(g_renderer)->Submit(command, 0);
     this->meshTextures[layer][mesh] = texture;
     this->meshIndices[layer][mesh] = indices;
