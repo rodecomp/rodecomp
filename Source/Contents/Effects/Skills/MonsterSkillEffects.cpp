@@ -240,7 +240,7 @@ void CSprArrowEffect::OnProcess() {
 
     const float inverse = 1.0f / SquareRoot(lengthSquared);
     const vector3d offset{inverse * dx * 2.5f, inverse * dy * 2.5f, inverse * dz * 2.5f};
-    this->spriteParticle->position += offset;
+    this->spriteParticle->position = Add(this->spriteParticle->position, offset);
     delay = this->delayFrames;
   }
 
@@ -253,13 +253,8 @@ void CSprArrowEffect::OnProcess() {
 
   CSpriteParticle* particle = this->spriteParticle;
   particle->angle = this->heading - g_modeMgr.GetGameMode()->camera->camera.yaw;
-  const vector3d travelled{this->velocity.x * time + this->start.x, this->velocity.y * time + this->start.y,
-                           this->velocity.z * time + this->start.z};
-  CSpriteParticle* sprite = this->spriteParticle;
-  auto& position = sprite->position;
-  position.x = travelled.x + sprite->velocity.x;
-  position.y = travelled.y + sprite->velocity.y;
-  position.z = travelled.z + sprite->velocity.z;
+  const vector3d travelled = Add(vector3d{this->velocity.x * time, this->velocity.y * time, this->velocity.z * time}, this->start);
+  this->spriteParticle->position = Add(travelled, this->spriteParticle->velocity);
   if (time > 8.0f / this->travelSpeedScale) {
     this->alive = false;
   }
