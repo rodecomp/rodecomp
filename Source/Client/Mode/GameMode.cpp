@@ -9481,10 +9481,12 @@ void CGameMode::Update() {
             int cellY = y;
             if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
               if (this->IsValidCell(x, y) || this->GetClosestValidCell(&cellX, &cellY)) {
+                x = cellX;
+                y = cellY;
                 if (g_windowMgr.menuWnd != nullptr) {
                   g_windowMgr.CloseWindow(WID_MENUWND);
                 }
-                this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, cellX, cellY, 0, 0, 0, 0);
+                this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, x, y, 0, 0, 0, 0);
               }
             } else {
               this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, x, y, 0, 0, 0, 0);
@@ -9526,13 +9528,13 @@ void CGameMode::Update() {
     this->ProcessInput();
     ResourceMgr::Instance().UpdateTransient();
     if (frames > 0) {
-      while (frames-- > 0) {
+      do {
         g_effectMgr->Update();
         this->scene->OnProcess();
         void (GroundGeometry::* const updateWater)() = &GroundGeometry::UpdateWater;
         (this->scene->ground->*updateWater)();
         this->camera->Update();
-      }
+      } while (--frames != 0);
     } else if (frames == 0) {
       this->scene->OnProcess();
       this->camera->Update();
