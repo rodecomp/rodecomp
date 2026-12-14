@@ -141,6 +141,10 @@ public:
   bool CalculateUIPosNearSide(UIWindow* anchor);
   UIWindow* FindUid(std::uint32_t uid);
   // INLINED
+  int Height() const {
+    return this->geometry.height;
+  }
+  // INLINED
   std::uint32_t Uid() const {
     return this->m_uid;
   }

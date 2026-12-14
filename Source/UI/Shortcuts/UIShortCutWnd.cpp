@@ -1589,7 +1589,7 @@ void UINewChatWnd::OnCreate(int width, int height) {
     this->m_suggestions = new (std::nothrow) UICashEmotionMiniWnd();
     if (this->m_suggestions) {
       this->m_suggestions->SetSize(192, 44);
-      this->m_suggestions->Move(this->m_chatEdit->geometry.x, this->m_chatEdit->geometry.y - this->m_suggestions->geometry.height);
+      this->m_suggestions->Move(this->m_chatEdit->geometry.x, this->m_chatEdit->geometry.y - this->m_suggestions->Height());
       this->AddChild(this->m_suggestions);
       if (this->m_suggestions) {
         this->m_suggestions->Show(WINDOW_HIDDEN);
