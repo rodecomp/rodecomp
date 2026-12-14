@@ -3340,11 +3340,6 @@ void CPlayer::ReapplySkillEffects() {
       this->LaunchEffect(EF_DOUBLEGUMGANG, ZeroVector3d(), 0.0f);
       this->LaunchEffect(EF_REDLIGHTBODY, ZeroVector3d(), 0.0f);
       break;
-    case EFST_ASSUMPTIO:
-    case EFST_ASSUMPTIO2:
-    case EFST_ASSUMPTIO_BUFF:
-      this->LaunchEffect(EF_ASSUMPTIO, ZeroVector3d(), 0.0f);
-      break;
     case EFST_KAITE:
       this->LaunchEffect(EF_REFLECTBODY, ZeroVector3d(), 0.0f);
       break;
@@ -3365,13 +3360,13 @@ void CPlayer::ReapplySkillEffects() {
       break;
     case EFST_DEVIL1: {
       CSkillInfo skill = g_session.m_skillBundle.Lookup(0x1B9);
-      int effectId = skill.level;
-      if (effectId > 0) {
+      int level = skill.level;
+      if (level > 0) {
         CSkillInfo upgrade = g_session.m_skillBundle.Lookup(0xA1D);
         if (upgrade.level > 0) {
-          effectId = 5;
+          level = 5;
         }
-        effectId += EF_DEVIL1 - 1;
+        const int effectId = level + EF_DEVIL1 - 1;
         if (!this->HasId(effectId)) {
           this->LaunchEffect(EF_BLACKDEVIL, ZeroVector3d(), 0.0f);
           g_soundMgr->PlayWave("effect\\_blind.wav", 0.0f, -100.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -3404,6 +3399,150 @@ void CPlayer::ReapplySkillEffects() {
     case EFST_DBARRIER:
       this->LaunchEffect(EF_STEELBODY, ZeroVector3d(), 0.0f);
       this->LaunchEffect(EF_SU_STOOP, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_DA_CONTRACT:
+      this->LaunchEffect(EF_M04, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_DUPLELIGHT: {
+      while (this->HasId(EF_CHOOKGI_N)) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_N, 0, 0, 0, 0, 0);
+      }
+      CRagEffect* effect = this->LaunchEffect(EF_CHOOKGI_N, ZeroVector3d(), 0.0f);
+      ZeroVector3d scale;
+      scale.x = 2.0f;
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&scale), 0, 0, 0, 0);
+      }
+      break;
+    }
+    case EFST_ORATIO:
+      this->LaunchEffect(EF_ORATIO, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_BLOOD_SUCKER:
+      this->LaunchEffect(EF_REDBODY, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_STRIKING: {
+      while (this->HasId(EF_MAKEHALLU2)) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU2, 0, 0, 0, 0, 0);
+      }
+      CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU2, ZeroVector3d(), 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU2, 0, 0, 0);
+      }
+      break;
+    }
+    case EFST_VENOMIMPRESS:
+      this->LaunchEffect(EF_VENOMIMPRESS, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_FROSTMISTY:
+      this->LaunchEffect(EF_FROSTMISTY, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_COLD:
+      this->LaunchEffect(EF_COLDSTATUS, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_CAMOUFLAGE:
+      this->LaunchEffect(EF_CLOAKING2, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_SHADOWFORM:
+      this->LaunchEffect(EF_CLOAKING3, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_MANHOLE:
+      g_soundMgr->PlayWave("effect\\manhole.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      this->LaunchEffect(EF_MANHOLE, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_STEALTHFIELD:
+      this->LaunchEffect(EF_CLOAKING2, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_CRYSTAL:
+      this->LaunchEffect(EF_CRYSTAL_BLUE, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_SUMMON1:
+    case EFST_SUMMON2:
+    case EFST_SUMMON3:
+    case EFST_SUMMON4:
+    case EFST_SUMMON5:
+      if (!tetraBall) {
+        CTetraBallEffect* ball;
+        for (int id = EF_TETRA_VORTEX_BALL_1; id <= EF_TETRA_VORTEX_BALL_4; ++id) {
+          ball = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Find(this->render.accountId, id));
+          if (ball) {
+            break;
+          }
+        }
+        if (!ball) {
+          switch (value) {
+          case TETRA_BALL_FIRE: {
+            EffectLists* effectMgr = g_effectMgr;
+            ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
+            ball->MoveFirstTo(type - 0x16B);
+            break;
+          }
+          case TETRA_BALL_WIND: {
+            EffectLists* effectMgr = g_effectMgr;
+            ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
+            ball->MoveFirstTo(type - 0x16B);
+            break;
+          }
+          case TETRA_BALL_WATER: {
+            EffectLists* effectMgr = g_effectMgr;
+            ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
+            ball->MoveFirstTo(type - 0x16B);
+            break;
+          }
+          case TETRA_BALL_EARTH: {
+            EffectLists* effectMgr = g_effectMgr;
+            ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
+            ball->MoveFirstTo(type - 0x16B);
+            break;
+          }
+          }
+        } else {
+          switch (value) {
+          case TETRA_BALL_FIRE:
+            ball->AddBall(0x4EE, type - 0x16B);
+            break;
+          case TETRA_BALL_WIND:
+            ball->AddBall(0x4F0, type - 0x16B);
+            break;
+          case TETRA_BALL_WATER:
+            ball->AddBall(0x4EF, type - 0x16B);
+            break;
+          case TETRA_BALL_EARTH:
+            ball->AddBall(0x4F1, type - 0x16B);
+            break;
+          }
+        }
+      }
+      break;
+    case EFST_ROLLINGCUTTER:
+      if (value < 10) {
+        if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+          g_effectMgr->Spawn(this->render.accountId, value + 0x5BA, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+        } else {
+          g_effectMgr->Spawn(this->render.accountId, value + 0x513, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+        }
+      }
+      break;
+    case EFST_MELODYOFSINK:
+      if (this->HasId(EF_LEXDIVINA) == true) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LEXDIVINA, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_LEXDIVINA, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_BEYOND_OF_WARCRY:
+      if (this->HasId(EF_STASIS) == true) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STASIS, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_STASIS, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_SATURDAY_NIGHT_FEVER:
+      if (this->HasId(EF_ENERVATION7) == true) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
+      }
+      this->LaunchEffect(EF_ENERVATION7, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_EQUIPED_FLOOR:
+      this->SendMsg(nullptr, AM_STATUS_CHANGE, EFST_EQUIPED_FLOOR, 1, value, 0, 0, 0);
       break;
     case EFST_ALL_RIDING:
       this->SetRiding(1);
@@ -3491,6 +3630,22 @@ void CPlayer::ReapplySkillEffects() {
       this->LaunchEffect(EF_GC_DARKCROW, ZeroVector3d(), 0.0f);
       this->LaunchEffect(EF_GC_DARKCROW, ZeroVector3d(), 0.0f);
       this->LaunchEffect(EF_GC_DARKCROW, ZeroVector3d(), 0.0f);
+      break;
+    case EFST_HALLUCINATIONWALK:
+    case EFST_NPC_HALLUCINATIONWALK: {
+      while (this->HasId(EF_MAKEHALLU)) {
+        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU, 0, 0, 0, 0, 0);
+      }
+      CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU, ZeroVector3d(), 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU, 0, 0, 0);
+      }
+      break;
+    }
+    case EFST_ASSUMPTIO:
+    case EFST_ASSUMPTIO2:
+    case EFST_ASSUMPTIO_BUFF:
+      this->LaunchEffect(EF_ASSUMPTIO, ZeroVector3d(), 0.0f);
       break;
     case EFST_SPRITEMABLE:
       g_effectMgr->Retire(this->render.accountId, EF_SPRITEMABLE);
@@ -3590,152 +3745,6 @@ void CPlayer::ReapplySkillEffects() {
       g_effectMgr->Retire(this->render.accountId, EF_NEW_SOUNDOFDESTRUCTION_TARGET);
       g_effectMgr->Spawn(this->render.accountId, EF_NEW_SOUNDOFDESTRUCTION_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       break;
-    case EFST_DA_CONTRACT:
-      this->LaunchEffect(EF_M04, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_DUPLELIGHT: {
-      while (this->HasId(EF_CHOOKGI_N)) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_N, 0, 0, 0, 0, 0);
-      }
-      CRagEffect* effect = this->LaunchEffect(EF_CHOOKGI_N, ZeroVector3d(), 0.0f);
-      vector3d scale{2.0f, 0.0f, 0.0f};
-      if (effect) {
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&scale), 0, 0, 0, 0);
-      }
-      break;
-    }
-    case EFST_ORATIO:
-      this->LaunchEffect(EF_ORATIO, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_BLOOD_SUCKER:
-      this->LaunchEffect(EF_REDBODY, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_STRIKING: {
-      while (this->HasId(EF_MAKEHALLU2)) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU2, 0, 0, 0, 0, 0);
-      }
-      CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU2, ZeroVector3d(), 0.0f);
-      if (effect) {
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU2, 0, 0, 0);
-      }
-      break;
-    }
-    case EFST_VENOMIMPRESS:
-      this->LaunchEffect(EF_VENOMIMPRESS, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_FROSTMISTY:
-      this->LaunchEffect(EF_FROSTMISTY, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_COLD:
-      this->LaunchEffect(EF_COLDSTATUS, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_CAMOUFLAGE:
-      this->LaunchEffect(EF_CLOAKING2, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_SHADOWFORM:
-      this->LaunchEffect(EF_CLOAKING3, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_MANHOLE:
-      g_soundMgr->PlayWave("effect\\manhole.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-      this->LaunchEffect(EF_MANHOLE, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_STEALTHFIELD:
-      this->LaunchEffect(EF_CLOAKING2, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_CRYSTAL:
-      this->LaunchEffect(EF_CRYSTAL_BLUE, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_SUMMON1:
-    case EFST_SUMMON2:
-    case EFST_SUMMON3:
-    case EFST_SUMMON4:
-    case EFST_SUMMON5:
-      if (!tetraBall) {
-        CTetraBallEffect* ball;
-        for (int id = EF_TETRA_VORTEX_BALL_1; id <= EF_TETRA_VORTEX_BALL_4; ++id) {
-          ball = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Find(this->render.accountId, id));
-          if (ball) {
-            break;
-          }
-        }
-        if (ball) {
-          switch (value) {
-          case TETRA_BALL_FIRE:
-            ball->AddBall(0x4EE, type - 0x16B);
-            break;
-          case TETRA_BALL_WIND:
-            ball->AddBall(0x4F0, type - 0x16B);
-            break;
-          case TETRA_BALL_WATER:
-            ball->AddBall(0x4EF, type - 0x16B);
-            break;
-          case TETRA_BALL_EARTH:
-            ball->AddBall(0x4F1, type - 0x16B);
-            break;
-          }
-        } else {
-          switch (value) {
-          case TETRA_BALL_FIRE:
-            ball = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
-            ball->MoveFirstTo(type - 0x16B);
-            break;
-          case TETRA_BALL_WIND:
-            ball = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
-            ball->MoveFirstTo(type - 0x16B);
-            break;
-          case TETRA_BALL_WATER:
-            ball = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
-            ball->MoveFirstTo(type - 0x16B);
-            break;
-          case TETRA_BALL_EARTH:
-            ball = dynamic_cast<CTetraBallEffect*>(g_effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
-            ball->MoveFirstTo(type - 0x16B);
-            break;
-          }
-        }
-      }
-      break;
-    case EFST_ROLLINGCUTTER:
-      if (value < 10) {
-        if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-          g_effectMgr->Spawn(this->render.accountId, value + 0x5BA, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-        } else {
-          g_effectMgr->Spawn(this->render.accountId, value + 0x513, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-        }
-      }
-      break;
-    case EFST_MELODYOFSINK:
-      if (this->HasId(EF_LEXDIVINA) == true) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LEXDIVINA, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_LEXDIVINA, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_BEYOND_OF_WARCRY:
-      if (this->HasId(EF_STASIS) == true) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_STASIS, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_STASIS, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_SATURDAY_NIGHT_FEVER:
-      if (this->HasId(EF_ENERVATION7) == true) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ENERVATION7, 0, 0, 0, 0, 0);
-      }
-      this->LaunchEffect(EF_ENERVATION7, ZeroVector3d(), 0.0f);
-      break;
-    case EFST_EQUIPED_FLOOR:
-      this->SendMsg(nullptr, AM_STATUS_CHANGE, EFST_EQUIPED_FLOOR, 1, value, 0, 0, 0);
-      break;
-    case EFST_HALLUCINATIONWALK:
-    case EFST_NPC_HALLUCINATIONWALK: {
-      while (this->HasId(EF_MAKEHALLU)) {
-        this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_MAKEHALLU, 0, 0, 0, 0, 0);
-      }
-      CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU, ZeroVector3d(), 0.0f);
-      if (effect) {
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU, 0, 0, 0);
-      }
-      break;
-    }
     case EFST_DEADLY_DEFEASANCE:
       if (!g_effectMgr->Has(this->render.accountId, EF_DEADLY_PROJECTION)) {
         g_effectMgr->Spawn(this->render.accountId, EF_DEADLY_PROJECTION, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
