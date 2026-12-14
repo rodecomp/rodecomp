@@ -2566,8 +2566,8 @@ void UICashEmotionSprBtn::PaintSelected() {
       y += cell->y - baseY - halfHeight;
     }
 
-    const int clipX = x >= 0 ? 0 : -x;
-    const int clipY = y >= 0 ? 0 : -y;
+    const int clipX = x < 0 ? -x : 0;
+    const int clipY = y < 0 ? -y : 0;
     int drawWidth = image->width;
     if (width < x + image->width) {
       drawWidth = width - x;
