@@ -580,7 +580,11 @@ static __forceinline void UpdateSparkParticle(CParticle* particle, const int& ef
 // INLINED
 static __forceinline void UpdateProcessSparkParticle(CParticle* particle, const int& effectId, const int& age, const int& segment) {
   CParticle*& spark = particle;
-  spark->angleParameter += spark->angleParameter < 5 ? 355 : -5;
+  int delta = -5;
+  if (spark->angleParameter < 5) {
+    delta = 355;
+  }
+  spark->angleParameter += delta;
 
   int alpha = spark->alpha;
   if (age <= 10) {
