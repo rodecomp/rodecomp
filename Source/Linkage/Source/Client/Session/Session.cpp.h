@@ -945,3 +945,4 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,SessionS
     std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+template __forceinline std::basic_string<char>::~basic_string();

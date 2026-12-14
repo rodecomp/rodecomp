@@ -1345,7 +1345,6 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if (tokenizer[0] == "/이름표시" || tokenizer[0] == "/showname") {
     *talkType = TT_BOLD_NAME_TYPE_ON_OFF;
-    offset = 0;
   } else if (tokenizer[0] == "/str+" && tokenizer.TokenCount() > 1) {
     *talkType = TT_SIYEON_STATUS;
     g_modeMgr.GetGameMode()->SendMsg(MM_STATUS_CHANGE, SP_STR, std::atoi(tokenizer[1].c_str()), 0, 0);
@@ -1400,7 +1399,8 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     std::string command(text);
     const std::size_t space = command.find(" ", 0);
     if (space != std::string::npos) {
-      out[0] = command.erase(0, space + 1);
+      command.erase(0, space + 1);
+      out[0] = command;
     } else {
       g_windowMgr.SetChatInputText(LookupMessage(MSI_PARTY_INVITE));
     }
@@ -1410,7 +1410,8 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     std::string command(text);
     const std::size_t space = command.find(" ", 0);
     if (space != std::string::npos) {
-      out[0] = command.erase(0, space + 1);
+      command.erase(0, space + 1);
+      out[0] = command;
     } else {
       g_windowMgr.SetChatInputText(LookupMessage(MSI_GUILD_INVITE));
     }
@@ -1511,8 +1512,8 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if ((tokenizer[0] == "/MacroChecker" || tokenizer[0] == "/macrochecker") && tokenizer.TokenCount() > 1) {
     *talkType = TT_MACRO_CHECKER_MAP;
-    offset = -1;
     out[0] = tokenizer[1];
+    offset = -1;
   } else if (tokenizer[0] == "/ProbabilityTest" || tokenizer[0] == "/확률테스트") {
     *talkType = TT_PROBABILITY_TEST;
     offset = -1;
