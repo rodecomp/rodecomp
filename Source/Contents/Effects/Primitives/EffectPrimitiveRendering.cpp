@@ -8561,16 +8561,16 @@ __declspec(safebuffers) void CEffectPrim::RenderDoubleGumGang(matrix& wtm) {
           dif = 0;
         }
       }
-      if (dif == 0) {
-        vec1 = vec5 + this->state.slots[ec].vecBPre;
-        vec2 = vec6 + this->state.slots[ec].vecBPre;
-        vec3 = vec7 + this->state.slots[ec].vecBPre;
-        vec4 = vec8 + this->state.slots[ec].vecBPre;
-      } else {
+      if (dif != 0) {
         vec1 = vec6 + this->state.slots[ec].vecBPre;
         vec2 = vec5 + this->state.slots[ec].vecBPre;
         vec3 = vec8 + this->state.slots[ec].vecBPre;
         vec4 = vec7 + this->state.slots[ec].vecBPre;
+      } else {
+        vec1 = vec5 + this->state.slots[ec].vecBPre;
+        vec2 = vec6 + this->state.slots[ec].vecBPre;
+        vec3 = vec7 + this->state.slots[ec].vecBPre;
+        vec4 = vec8 + this->state.slots[ec].vecBPre;
       }
       vec1.y -= this->state.slots[ec].height[20];
       vec2.y -= this->state.slots[ec].height[20];
