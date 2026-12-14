@@ -96,6 +96,7 @@ public:
   void UpdateChangedStyles();
   bool SendStyleChange();
   void DrawPaymentItem(const int& type, const int& zeny, const int& itemId, bool enabled, const int& row);
+  void UpdatePayable(const bool& payable, const int& row, std::uint32_t* color, const int& zeny, int* totalZeny);
   void DrawPayments();
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -125,12 +126,11 @@ public:
   ~UIStylingshopTabParentWnd() override;
   void UpdateFavoriteButton(const bool& favorite);
   bool IsBuyable() const;
+  bool IsTabVisible(unsigned int index) const;
 
   /* 007C */ UIDisplayCharacter* m_display;
   /* 0080 */ UIShowInfoWnd* m_showInfo;
-  /* 0084 */ bool primaryTabVisible;
-  /* 0085 */ bool padding_0085;
-  /* 0086 */ bool accessoryTabVisible;
+  /* 0084 */ bool tabVisible[4];
 
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -162,6 +162,8 @@ public:
   void RefreshFavoriteButton();
   bool AddToMyStyle();
   void SetBuyEnabled(bool enabled);
+  bool RefreshBuyButton();
+  int IsFavoriteVisible();
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 };
 
@@ -226,6 +228,7 @@ class UISlotOfMyStyleWnd;
 class UIMyStyleWnd : public UIStylingshopTabParentWnd {
 public:
   UIMyStyleWnd();
+  bool IsBuyable() const;
   void RemoveSelectedStyle();
   void LoadLikeList();
   void SaveLikeList();
