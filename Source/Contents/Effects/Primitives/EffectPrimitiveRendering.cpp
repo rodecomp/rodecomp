@@ -3254,10 +3254,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
 
     const int angle = this->state.slots[ec].rotStart;
     const float size = this->state.slots[ec].height[2];
-    const float half = size * g_depthAverageHalf;
     const int opposite = angle >= 180 ? angle - 180 : angle + 180;
     float sn = g_sinTable[angle];
     float cs = g_cosTable[angle];
+    const float half = size * g_depthAverageHalf;
     this->state.slots[ec].vecBPre.x = half * cs - sn * 0.0f;
     this->state.slots[ec].vecBPre.z = half * sn + cs * 0.0f;
     this->state.slots[ec].vecBPre.y = half - this->state.slots[ec].height[4];
@@ -3273,20 +3273,20 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
 
     const float mode = this->state.slots[ec].height[5];
     const float level = this->state.slots[ec].height[3];
-    if (mode == g_effectIconOuterRadius) {
+    if (mode == 2.0f) {
       if (level == 0.0f) {
         red = 105;
         blue = 105;
         green = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         red = 5;
         blue = 5;
         green = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         red = 55;
         blue = 55;
         green = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         red = 155;
         blue = 155;
         green = 255;
@@ -3294,20 +3294,20 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
       if (size > 0.0f) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
       }
-    } else if (mode == g_masterReachDistance) {
+    } else if (mode == 3.0f) {
       if (level == 0.0f) {
         red = 105;
         green = 105;
         blue = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         red = 5;
         green = 5;
         blue = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         red = 55;
         green = 55;
         blue = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         red = 155;
         green = 155;
         blue = 255;
@@ -3315,20 +3315,20 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
       if (size > 0.0f) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
       }
-    } else if (mode == g_effectIconRadius) {
+    } else if (mode == 4.0f) {
       if (level == 0.0f) {
         blue = 105;
         red = 255;
         green = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         blue = 5;
         red = 255;
         green = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         blue = 55;
         red = 255;
         green = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         blue = 155;
         red = 255;
         green = 255;
@@ -3336,20 +3336,20 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
       if (size > 0.0f) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
       }
-    } else if (mode == g_fireflyModeFive) {
+    } else if (mode == 5.0f) {
       if (level == 0.0f) {
         green = 105;
         blue = 105;
         red = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         green = 5;
         blue = 5;
         red = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         green = 55;
         blue = 55;
         red = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         green = 155;
         blue = 155;
         red = 255;
@@ -3357,20 +3357,20 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
       if (size > 0.0f) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, this->state.slots[ec].vecBPre, this->state.slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
       }
-    } else if (mode == g_effectPrimitiveOuterSpan) {
+    } else if (mode == 6.0f) {
       if (level == 0.0f) {
         green = 105;
         red = 255;
         blue = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         green = 5;
         red = 255;
         blue = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         green = 55;
         red = 255;
         blue = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         green = 155;
         red = 255;
         blue = 255;
@@ -3383,15 +3383,15 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         red = 105;
         blue = 255;
         green = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         red = 5;
         blue = 255;
         green = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         red = 55;
         blue = 255;
         green = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         red = 155;
         blue = 255;
         green = 255;
@@ -3404,15 +3404,15 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         red = 105;
         green = 105;
         blue = 105;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         red = 5;
         green = 5;
         blue = 5;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         red = 55;
         green = 55;
         blue = 55;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         red = 255;
         blue = 255;
         green = 255;
@@ -3425,15 +3425,15 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         red = 105;
         green = 105;
         blue = 255;
-      } else if (level == g_projectionDepthNumerator) {
+      } else if (level == 1.0f) {
         red = 5;
         green = 5;
         blue = 255;
-      } else if (level == g_effectIconOuterRadius) {
+      } else if (level == 2.0f) {
         red = 55;
         green = 55;
         blue = 255;
-      } else if (level == g_masterReachDistance) {
+      } else if (level == 3.0f) {
         red = 155;
         green = 155;
         blue = 255;
