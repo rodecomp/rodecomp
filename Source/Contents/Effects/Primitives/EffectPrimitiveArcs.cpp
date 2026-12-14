@@ -376,8 +376,12 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
 
         const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
         const double scale = this->state.records[seg].scale;
-        const float top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
-        const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
+        struct Bounds { float top; float bottom; float left; float right; };
+        Bounds bounds;
+        bounds.top = static_cast<float>(cell.y * scale * cell.scaleY * distanceScale + screenY);
+        bounds.bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distanceScale + screenY);
+        const float top = bounds.top;
+        const float bottom = bounds.bottom;
         if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
           continue;
         }
