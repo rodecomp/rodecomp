@@ -749,12 +749,12 @@ int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type) {
   }
   case CashEmotionSpecial::Yut: {
     int emotionId;
-    CashEmotionSpecial specialType = type;
     {
       std::string key("ET_YUT1");
       emotionId = this->FindEmotionIdByKey(key);
     }
     int specialId = emotionId;
+    CashEmotionSpecial specialType = type;
     this->m_specials.emplace(specialType, specialId);
     return emotionId;
   }
