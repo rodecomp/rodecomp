@@ -921,14 +921,13 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
                         p2[0] * matrix[2] + p2[1] * matrix[5] + p2[2] * matrix[8] + matrix[11]};
       const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
       const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
-      ShadeVector& normal = *nextNormal;
-      normal.x = b.y * a.z - b.z * a.y;
-      normal.y = a.x * b.z - b.x * a.z;
-      normal.z = b.x * a.y - a.x * b.y;
-      const float inverse = 1.0f / SquareRoot(normal.y * normal.y + normal.x * normal.x + normal.z * normal.z);
-      normal.x = inverse * normal.x;
-      normal.y = inverse * normal.y;
-      normal.z = inverse * normal.z;
+      nextNormal->x = b.y * a.z - b.z * a.y;
+      nextNormal->y = a.x * b.z - b.x * a.z;
+      nextNormal->z = b.x * a.y - a.x * b.y;
+      const float inverse = 1.0f / SquareRoot(nextNormal->y * nextNormal->y + nextNormal->x * nextNormal->x + nextNormal->z * nextNormal->z);
+      nextNormal->x = inverse * nextNormal->x;
+      nextNormal->y = inverse * nextNormal->y;
+      nextNormal->z = inverse * nextNormal->z;
       groups[face.smoothGroup].push_back(faceIndex);
     }
 
@@ -961,18 +960,18 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
         }
       }
 
-      for (std::list<int>::iterator it = groups[group].begin(); it != groups[group].end(); it++) {
+      for (auto it = groups[group].begin(); it != groups[group].end(); ++it) {
         const AnimatedModelFace& face = this->faces[*it];
 
         for (int corner = 0; corner < 3; ++corner) {
-          const ShadeVector& normal = vertexNormals[face.vertices[corner]];
           const int source = this->sharedTextureVertices == 0 ? frame : 0;
-          const float dot = normal.y * light[1] + light[0] * normal.x + normal.z * light[2];
-          const float intensity = dot < 0.0f ? 0.0f : dot;
+          const float dot = vertexNormals[face.vertices[corner]].y * light[1] + light[0] * vertexNormals[face.vertices[corner]].x + vertexNormals[face.vertices[corner]].z * light[2];
+          const float intensity = dot > 0.0f ? dot : 0.0f;
           const float redLevel = intensity * diffuse[0] + ambient[0];
           const float red = redLevel > 1.0f ? 1.0f : redLevel;
+          const float greenLevel = intensity * diffuse[1] + ambient[1];
           const float blueLevel = intensity * diffuse[2] + ambient[2];
-          const float green = (intensity * diffuse[1] + ambient[1]) > 1.0f ? 1.0f : (intensity * diffuse[1] + ambient[1]);
+          const float green = greenLevel > 1.0f ? 1.0f : greenLevel;
           const float blue = blueLevel > 1.0f ? 1.0f : blueLevel;
           const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : 255.0f;
           this->faceColors[*it].data()[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
