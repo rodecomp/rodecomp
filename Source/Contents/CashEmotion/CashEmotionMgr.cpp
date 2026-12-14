@@ -797,7 +797,11 @@ int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type, const char* n
     return -1;
   }
 
-  return RegisterSpecialEmotion(this->m_specials, type, FindEmotionIdByName(this, name, length));
+  union Holder { int emotionId; long long raw; };
+  Holder holder;
+  holder.emotionId = FindEmotionIdByName(this, name, length);
+  this->m_specials.emplace(type, holder.emotionId);
+  return holder.emotionId;
 }
 
 // INLINED
