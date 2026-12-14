@@ -68,8 +68,9 @@ void UIRoMapWnd::DrawDashedArrow(
   next.y = stepY + current.y;
 
   if (PointDistance(start, next) < visibleDistance) {
-    const float halfStepX = stepX * 0.5f;
-    const float halfStepY = stepY * 0.5f;
+    const ScreenPoint halfStep = {stepX * 0.5f, stepY * 0.5f};
+    const float halfStepX = halfStep.x;
+    const float halfStepY = halfStep.y;
     ScreenPoint p0;
     ScreenPoint p1;
     ScreenPoint p2;
@@ -85,15 +86,17 @@ void UIRoMapWnd::DrawDashedArrow(
       }
 
       current.x = halfStepX + next.x;
+      next.x = current.x + stepX;
       current.y = halfStepY + next.y;
       next.y = current.y + stepY;
-      next.x = current.x + stepX;
     } while (PointDistance(start, next) < visibleDistance);
   }
 
   if (progress < g_projectionDepthNumerator) {
-    const float tipBaseX = (sideX * 0.5f + next.x) - static_cast<float>(thickness) * direction.x;
-    const float tipBaseY = (sideY * 0.5f + next.y) - static_cast<float>(thickness) * direction.y;
+    const ScreenPoint tipBase = {(sideX * 0.5f + next.x) - static_cast<float>(thickness) * direction.x,
+                                 (sideY * 0.5f + next.y) - static_cast<float>(thickness) * direction.y};
+    const float tipBaseX = tipBase.x;
+    const float tipBaseY = tipBase.y;
     const int headX = headSize;
     const ScreenPoint p1 = {tipBaseX + headX * normal.x, tipBaseY + headX * normal.y};
     const float doubledStepX = (headX * direction.x + headX * direction.x);
@@ -103,6 +106,7 @@ void UIRoMapWnd::DrawDashedArrow(
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
+
 // GLOBAL: gl_25021
 std::uint32_t g_roMapRecordColors[12] = {
   0x66DC143C, 0x66FFA500, 0x66FFFF00, 0x66ADFF2F, 0x6600BFFF, 0x66483D8B, 0x669400D3, 0x66FF1493, 0x66FFF5EE, 0x66F5FFFA, 0x66F0F8FF, 0x66778899,
