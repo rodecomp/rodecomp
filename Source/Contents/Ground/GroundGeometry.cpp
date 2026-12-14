@@ -30,9 +30,8 @@ namespace {
   }
 
   // INLINED
-  void NormalizeGroundNormal(float* vector, bool yFirst) {
-    const float first = yFirst ? vector[1] * vector[1] + vector[0] * vector[0] : vector[0] * vector[0] + vector[1] * vector[1];
-    const float inverse = InverseLength(first + vector[2] * vector[2]);
+  void NormalizeGroundNormal(float* vector) {
+    const float inverse = InverseLength(vector[1] * vector[1] + vector[0] * vector[0] + vector[2] * vector[2]);
     vector[0] = inverse * vector[0];
     vector[1] = inverse * vector[1];
     vector[2] = inverse * vector[2];
@@ -43,16 +42,6 @@ namespace {
     result[0] = result[0] + value[0];
     result[1] = result[1] + value[1];
     result[2] = result[2] + value[2];
-  }
-
-  // INLINED
-  __forceinline const GroundCellRecord& CellRecord(const CGndRes& resource, int index) {
-    return resource.cells[index];
-  }
-
-  // INLINED
-  __forceinline const GroundTileRecord& TileRecord(const CGndRes& resource, int index) {
-    return resource.tiles[index];
   }
 
   // INLINED
@@ -187,7 +176,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const int index = row * this->width + column;
       GroundCell& cell = this->cells[index];
       CellNormals& cellNormals = normals[index];
-      const GroundCellRecord& record = CellRecord(resource, index);
+      const GroundCellRecord& record = resource.cells[index];
 
       for (int corner = 0; corner < 4; ++corner) {
         cell.heights[corner] = record.heights[corner];
@@ -201,7 +190,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const int topIndex = record.tiles[0];
 
       if (topIndex >= 0 && topIndex < resource.tileCount) {
-        const GroundTileRecord& tileRecord = TileRecord(resource, topIndex);
+        const GroundTileRecord& tileRecord = resource.tiles[topIndex];
         GroundQuad& tile = this->tiles[topIndex];
         tile.color = tileRecord.color;
         tile.texture = g_texMgr.Load(resource.textureNames[tileRecord.texture], 0, false, true, false);
@@ -218,27 +207,23 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
 
         NormalVector points[4];
         const float size = this->cellSize;
-        points[0].values[1] = cell.heights[0];
-        points[1].values[0] = size;
-        points[1].values[1] = cell.heights[1];
-        points[2].values[1] = cell.heights[2];
-        points[2].values[2] = size;
-        points[3].values[0] = size;
-        points[3].values[1] = cell.heights[3];
-        points[3].values[2] = size;
+        SetPoint(points[0].values, 0.0f, cell.heights[0], 0.0f);
+        SetPoint(points[1].values, size, cell.heights[1], 0.0f);
+        SetPoint(points[2].values, 0.0f, cell.heights[2], size);
+        SetPoint(points[3].values, size, cell.heights[3], size);
         TriangleNormal(cellNormals.faces[0].values, points[0].values, points[1].values, points[2].values);
-        NormalizeGroundNormal(cellNormals.faces[0].values, true);
+        NormalizeGroundNormal(cellNormals.faces[0].values);
         TriangleNormal(cellNormals.faces[1].values, points[2].values, points[1].values, points[3].values);
-        NormalizeGroundNormal(cellNormals.faces[1].values, true);
+        NormalizeGroundNormal(cellNormals.faces[1].values);
         cell.top = &tile;
       }
 
       if (row < this->height - 1) {
-        const GroundCellRecord& below = CellRecord(resource, (row + 1) * this->width + column);
+        const GroundCellRecord& below = resource.cells[(row + 1) * this->width + column];
         const int sideIndex = record.tiles[1];
 
         if (sideIndex >= 0 && sideIndex < resource.tileCount) {
-          const GroundTileRecord& tileRecord = TileRecord(resource, sideIndex);
+          const GroundTileRecord& tileRecord = resource.tiles[sideIndex];
           GroundQuad& tile = this->tiles[sideIndex];
           tile.color = tileRecord.color;
           tile.texture = g_texMgr.Load(resource.textureNames[tileRecord.texture], 0, false, true, false);
@@ -254,11 +239,11 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       }
 
       if (column < this->width - 1) {
-        const GroundCellRecord& right = CellRecord(resource, row * this->width + column + 1);
+        const GroundCellRecord& right = resource.cells[row * this->width + column + 1];
         const int sideIndex = record.tiles[2];
 
         if (sideIndex >= 0 && sideIndex < resource.tileCount) {
-          const GroundTileRecord& tileRecord = TileRecord(resource, sideIndex);
+          const GroundTileRecord& tileRecord = resource.tiles[sideIndex];
           GroundQuad& tile = this->tiles[sideIndex];
           tile.color = tileRecord.color;
           tile.texture = g_texMgr.Load(resource.textureNames[tileRecord.texture], 0, false, true, false);
@@ -278,8 +263,8 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
 
   for (int row = 0; row < this->height; ++row) {
     for (int column = 0; column < this->width; ++column) {
+      GroundCell* cells = this->cells.data();
       const int index = row * this->width + column;
-      GroundCell& cell = this->cells[index];
       const CellNormals& cellNormals = normals[index];
       NormalVector smooth[4];
       VertexColor color;
@@ -287,89 +272,91 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const CellNormals* northwestNormals;
 
       if (column >= 1 && row >= 1) {
-        northwest = &this->cells[(row - 1) * this->width + column - 1];
+        northwest = &cells[(row - 1) * this->width + column - 1];
         northwestNormals = &normals[(row - 1) * this->width + column - 1];
       } else {
-        northwest = nullptr;
         northwestNormals = nullptr;
+        northwest = nullptr;
       }
 
       const GroundCell* north;
       const CellNormals* northNormals;
 
       if (row >= 1) {
-        north = &this->cells[(row - 1) * this->width + column];
+        north = &cells[(row - 1) * this->width + column];
         northNormals = &normals[(row - 1) * this->width + column];
       } else {
-        north = nullptr;
         northNormals = nullptr;
+        north = nullptr;
       }
 
       const GroundCell* northeast;
       const CellNormals* northeastNormals;
 
       if (column < this->width - 1 && row >= 1) {
-        northeast = &this->cells[(row - 1) * this->width + column + 1];
+        northeast = &cells[(row - 1) * this->width + column + 1];
         northeastNormals = &normals[(row - 1) * this->width + column + 1];
       } else {
-        northeast = nullptr;
         northeastNormals = nullptr;
+        northeast = nullptr;
       }
 
       const GroundCell* west;
       const CellNormals* westNormals;
 
       if (column >= 1) {
-        west = &this->cells[row * this->width + column - 1];
+        west = &cells[row * this->width + column - 1];
         westNormals = &normals[row * this->width + column - 1];
       } else {
-        west = nullptr;
         westNormals = nullptr;
+        west = nullptr;
       }
 
       const GroundCell* east;
       const CellNormals* eastNormals;
 
       if (column < this->width - 1) {
-        east = &this->cells[row * this->width + column + 1];
+        east = &cells[row * this->width + column + 1];
         eastNormals = &normals[row * this->width + column + 1];
       } else {
-        east = nullptr;
         eastNormals = nullptr;
+        east = nullptr;
       }
 
       const GroundCell* southwest;
       const CellNormals* southwestNormals;
 
       if (column >= 1 && row < this->height - 1) {
-        southwest = &this->cells[(row + 1) * this->width + column - 1];
+        southwest = &cells[(row + 1) * this->width + column - 1];
         southwestNormals = &normals[(row + 1) * this->width + column - 1];
       } else {
-        southwest = nullptr;
         southwestNormals = nullptr;
+        southwest = nullptr;
       }
 
       const GroundCell* south;
       const CellNormals* southNormals;
 
       if (row < this->height - 1) {
-        south = &this->cells[(row + 1) * this->width + column];
+        south = &cells[(row + 1) * this->width + column];
         southNormals = &normals[(row + 1) * this->width + column];
       } else {
-        south = nullptr;
         southNormals = nullptr;
+        south = nullptr;
       }
 
       const GroundCell* southeast;
       const CellNormals* southeastNormals;
 
       if (column < this->width - 1 && row < this->height - 1) {
-        southeast = &this->cells[(row + 1) * this->width + column + 1];
+        southeast = &cells[(row + 1) * this->width + column + 1];
         southeastNormals = &normals[(row + 1) * this->width + column + 1];
       } else {
-        southeast = nullptr;
         southeastNormals = nullptr;
+        southeast = nullptr;
       }
+
+      GroundCell& cell = cells[index];
 
       SetPoint(smooth[0].values, 0.0f, 0.0f, 0.0f);
       Add(smooth[0].values, cellNormals.faces[0].values);
@@ -439,10 +426,10 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
         Add(smooth[3].values, southeastNormals->faces[0].values);
       }
 
-      if (cell.top) {
+      if (cells[index].top) {
         for (int corner = 0; corner < 4; ++corner) {
           float* normal = smooth[corner].values;
-          NormalizeGroundNormal(normal, false);
+          NormalizeGroundNormal(normal);
           const float dot = normal[1] * lightDirection[1] + normal[0] * lightDirection[0] + normal[2] * lightDirection[2];
           const float amount = dot > 0.0f ? dot : 0.0f;
           const float red = Clamp(amount * diffuse[0] + ambient[0]);
@@ -453,7 +440,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
 
           switch (corner) {
           case 0:
-            color.value = cell.top->color;
+            color.value = cells[index].top->color;
             break;
           case 1:
             source = east;
@@ -471,11 +458,11 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           }
 
           Shade(color, red, green, blue);
-          cell.top->vertices[corner].color = color.value;
+          cells[index].top->vertices[corner].color = color.value;
         }
       }
 
-      if (cell.side2) {
+      if (cells[index].side2) {
         for (int corner = 0; corner < 4; ++corner) {
           const float* normal = cellNormals.side2.values;
           const float dot = lightDirection[1] * normal[1] + normal[0] * lightDirection[0] + lightDirection[2] * normal[2];
@@ -502,11 +489,11 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           }
 
           Shade(color, red, green, blue);
-          cell.side2->vertices[corner].color = color.value;
+          cells[index].side2->vertices[corner].color = color.value;
         }
       }
 
-      if (cell.side1) {
+      if (cells[index].side1) {
         for (int corner = 0; corner < 4; ++corner) {
           const float* normal = cellNormals.side1.values;
           const float dot = lightDirection[1] * normal[1] + normal[0] * lightDirection[0] + lightDirection[2] * normal[2];
@@ -533,7 +520,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           }
 
           Shade(color, red, green, blue);
-          cell.side1->vertices[corner].color = color.value;
+          cells[index].side1->vertices[corner].color = color.value;
         }
       }
     }
