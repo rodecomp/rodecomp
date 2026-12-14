@@ -28,26 +28,24 @@ void UIWindow::AddSpriteCellOverlay(
 
   SpriteAtlasRecord record{};
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
-  const SpriteRleImage* rle = image;
-  const SpriteFrameCell* frame = cell;
 
-  const int cellX = frame->x;
-  const int cellY = frame->y;
+  const int cellX = cell->x;
+  const int cellY = cell->y;
   record.u0 = record.v0 = 0.0f;
-  float left = static_cast<float>(cellX) * scale * frame->scaleX;
-  float right = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + (cellX - 1)) * scale * frame->scaleX * extentScale;
-  float top = static_cast<float>(cellY) * scale * frame->scaleY;
-  float bottom = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height - 1 + cellY) * scale * frame->scaleY * extentScale;
+  float left = static_cast<float>(cellX) * scale * cell->scaleX;
+  float right = static_cast<float>((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + (cellX - 1)) * scale * cell->scaleX * extentScale;
+  float top = static_cast<float>(cellY) * scale * cell->scaleY;
+  float bottom = static_cast<float>((static_cast<std::int16_t>(image->doubleHeight) + 1) * image->height - 1 + cellY) * scale * cell->scaleY * extentScale;
   CTexture* texture;
-  if (frame->imageType == 0) {
-    texture = g_renderer->atlas.Find(rle, palette, record);
+  if (cell->imageType == 0) {
+    texture = g_renderer->atlas.Find(image, palette, record);
     if (!texture) {
-      texture = g_renderer->atlas.Insert(rle, palette, record);
+      texture = g_renderer->atlas.Insert(image, palette, record);
     }
   } else {
-    texture = static_cast<CTexture*>(const_cast<void*>(rle->surface));
-    record.u1 = static_cast<float>(rle->width) / static_cast<float>(texture->TextureWidth());
-    record.v1 = static_cast<float>(rle->height) / static_cast<float>(texture->TextureHeight());
+    texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    record.u1 = static_cast<float>(image->width) / static_cast<float>(texture->TextureWidth());
+    record.v1 = static_cast<float>(image->height) / static_cast<float>(texture->TextureHeight());
   }
   primitive->texture = texture;
 
@@ -55,16 +53,16 @@ void UIWindow::AddSpriteCellOverlay(
   if (angle != 0.0f) {
     const float cosine = ClientCosine(static_cast<int>(angle));
     const float sine = ClientSine(static_cast<int>(angle));
-    const float upper = static_cast<float>(frame->y) * scale + static_cast<float>(y);
-    const float lower = static_cast<float>((static_cast<std::int16_t>(rle->doubleHeight) + 1) * rle->height + frame->y) * scale + static_cast<float>(y) + 1.0f;
+    const float upper = static_cast<float>(cell->y) * scale + static_cast<float>(y);
+    const float lower = static_cast<float>((static_cast<std::int16_t>(image->doubleHeight) + 1) * image->height + cell->y) * scale + static_cast<float>(y) + 1.0f;
     float startX;
     float endX;
-    if (frame->mirrored & 1) {
-      startX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x);
-      endX = static_cast<float>(frame->x) * scale + static_cast<float>(x) + 1.0f;
+    if (cell->mirrored & 1) {
+      startX = static_cast<float>((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + cell->x) * scale + static_cast<float>(x);
+      endX = static_cast<float>(cell->x) * scale + static_cast<float>(x) + 1.0f;
     } else {
-      startX = static_cast<float>(frame->x) * scale + static_cast<float>(x);
-      endX = static_cast<float>((static_cast<std::int16_t>(rle->doubleWidth) + 1) * rle->width + frame->x) * scale + static_cast<float>(x) + 1.0f;
+      startX = static_cast<float>(cell->x) * scale + static_cast<float>(x);
+      endX = static_cast<float>((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + cell->x) * scale + static_cast<float>(x) + 1.0f;
     }
     const float halfWidth = (endX - startX) * 0.5f;
     const float halfHeight = (lower - upper) * 0.5f;
@@ -88,7 +86,7 @@ void UIWindow::AddSpriteCellOverlay(
   } else {
     float first;
     float second;
-    if (!(frame->mirrored & 1)) {
+    if (!(cell->mirrored & 1)) {
       first = left;
       second = right;
     } else {
@@ -126,7 +124,8 @@ void UIWindow::AddSpriteCellOverlay(
   vertices[3].v = record.v1;
   vertices[3].diffuse = color;
 
-  PushOverlay(this->m_overlayPrimitives, primitive);
+  auto push = [this, primitive]() { this->m_overlayPrimitives.push_back(primitive); };
+  push();
 }
 
 // OFFSET: 0x00A7A5C0
