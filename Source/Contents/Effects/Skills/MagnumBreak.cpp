@@ -92,16 +92,16 @@ bool CMagnumBreak::IsAlive() {
 // OFFSET: 0x00B4A030
 // FUNCTION: fn_45970
 __forceinline void CMagnumBreak::AdvanceRing(CParticle* ring) {
-  const float angle = ring->animationParameters[1];
   float speed = ring->animationParameter + ring->speedParameter;
+  const float angle = ring->animationParameters[1];
   speed = 0.0f > speed ? 0.0f : speed;
   float scale = speed + ring->scale;
   scale = ring->animationParameters[0] < scale ? ring->animationParameters[0] : scale;
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
+  ring->speedParameter = speed;
   ring->scale = scale;
   ring->animationParameters[1] = angle + speed;
-  ring->speedParameter = speed;
   ring->alpha = this->alpha;
   ring->transform = rotation;
 }
@@ -159,8 +159,8 @@ void CMagnumBreak::RenderRing(CParticle* ring) {
 // OFFSET: 0x00B49E60
 // FUNCTION: fn_18942
 void CMagnumBreak::OnProcess() {
-  for (std::vector<CParticle*>::iterator it = this->rings.begin(); it != this->rings.end();) {
-    CParticle* ring = *it++;
+  for (std::vector<CParticle*>::const_iterator it = this->rings.cbegin(); it != this->rings.cend(); ++it) {
+    CParticle* ring = *it;
     this->AdvanceRing(ring);
     ++ring->elapsedFrames;
   }
