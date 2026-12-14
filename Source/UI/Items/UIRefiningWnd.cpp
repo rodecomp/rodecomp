@@ -536,11 +536,6 @@ void UIRefiningWnd::OnLBtnDown(int x, int y) {
   }
 }
 
-// INLINED
-static inline void ShowRefiningNotice(UIRefining_Notice* notice, int messageId) {
-  notice->SetNotice(LookupMessage(messageId), 0, 0);
-}
-
 // OFFSET: 0x007F7340
 // FUNCTION: fn_09915
 void UIRefiningWnd::OnLBtnUp(int x, int y) {
@@ -569,25 +564,12 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
     button->cost = this->SelectedMaterialValue();
     button->Invalidate();
 
-    if (this->materials[slot].successRate < 100 && this->catalystEnabled == 0) {
-      switch (this->materials[slot].itemId) {
+    auto it = this->materials.begin() + slot;
+    if (it->successRate < 100 && this->catalystEnabled == 0) {
+      switch (it->itemId) {
       case ITEMID_CARNIUM:
       case ITEMID_BRADIUM:
-        ShowRefiningNotice(this->notice, MSI_REFINING_FAIL_ITEM_DISAPPEAR_OR_ITEM_DOWNGRADE);
-        break;
-      case ITEMID_HD_CARNIUM:
-      case ITEMID_HD_BRADIUM:
-      case ITEMID_HD_ORIDECON:
-      case ITEMID_HD_ELUNIUM:
-      case ITEMID_LI_HD_BRADIUM:
-      case ITEMID_LI_HD_CARNIUM:
-      case ITEMID_LI_HD_ORIDECON:
-      case ITEMID_LI_HD_ELUNIUM:
-      case ITEMID_ETHERNIUM:
-      case ITEMID_ETHERDEOCON:
-      case ITEMID_ENRICHED_ETHERNIUM:
-      case ITEMID_ENRICHED_ETHERDEOCON:
-        ShowRefiningNotice(this->notice, MSI_REFINING_FAIL_ITEM_DOWMGRADE);
+        this->notice->SetNotice(LookupMessage(MSI_REFINING_FAIL_ITEM_DISAPPEAR_OR_ITEM_DOWNGRADE), 0, 0);
         break;
       case ITEMID_ORIDECON:
       case ITEMID_ELUNIUM:
@@ -601,10 +583,25 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
       case ITEMID_HD_ETEL_BRADIUM:
       case ITEMID_ETEL_CARNIUM:
       case ITEMID_HD_ETEL_CARNIUM:
-        ShowRefiningNotice(this->notice, MSI_REFINING_FAIL_ITEM_DISAPPEAR);
+        this->notice->SetNotice(LookupMessage(MSI_REFINING_FAIL_ITEM_DISAPPEAR), 0, 0);
+        break;
+      case ITEMID_HD_CARNIUM:
+      case ITEMID_HD_BRADIUM:
+      case ITEMID_HD_ORIDECON:
+      case ITEMID_HD_ELUNIUM:
+      case ITEMID_LI_HD_BRADIUM:
+      case ITEMID_LI_HD_CARNIUM:
+      case ITEMID_LI_HD_ORIDECON:
+      case ITEMID_LI_HD_ELUNIUM:
+      case ITEMID_ETHERNIUM:
+      case ITEMID_ETHERDEOCON:
+      case ITEMID_ENRICHED_ETHERNIUM:
+      case ITEMID_ENRICHED_ETHERDEOCON:
+        this->notice->SetNotice(LookupMessage(MSI_REFINING_FAIL_ITEM_DOWMGRADE), 0, 0);
         break;
       }
     }
+    this->Invalidate();
   } else {
     if (slot != 4 || this->catalystCount <= 0) {
       return;
@@ -631,9 +628,8 @@ void UIRefiningWnd::OnLBtnUp(int x, int y) {
       highlight = 1;
     }
     notice->SetNotice(text, duration, highlight);
+    this->Invalidate();
   }
-
-  this->Invalidate();
 }
 
 // OFFSET: 0x007F76C0
