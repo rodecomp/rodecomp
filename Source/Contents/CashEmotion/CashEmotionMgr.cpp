@@ -559,10 +559,8 @@ int CCashEmotionMgr::RegisterFileName(
   std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> nextId, const char* name, bool add
 ) {
   std::string lowered(name);
-  char* data = lowered.data();
-  for (std::size_t i = 0, count = lowered.size(); i != count; ++i) {
-    data[i] = static_cast<char>(tolower(static_cast<unsigned char>(data[i])));
-  }
+  auto dest = lowered.begin();
+  std::ranges::transform(lowered.begin(), lowered.end(), dest, [](unsigned char c) { return static_cast<char>(tolower(c)); });
 
   auto found = ids.find(name);
   if (ids.end() != found) {
