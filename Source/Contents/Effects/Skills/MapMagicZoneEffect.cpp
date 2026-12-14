@@ -318,28 +318,25 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
     const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
     const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
-    const int phase = particle->phaseParameter;
-    const float flat = wave * g_cosTable[phase];
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
-    const float rise = wave * g_sinTable[phase];
-    const float offsetX = flat * cosine;
-    const float offsetZ = flat * sine;
-
+    const float rise = wave * g_sinTable[particle->phaseParameter];
+    const float offsetX = wave * g_cosTable[particle->phaseParameter] * cosine;
+    const float offsetZ = wave * g_cosTable[particle->phaseParameter] * sine;
     EffectPoint points[2];
-    points[0].y = 0.0f - rise;
-    particle->vertices[3].y = points[1].y;
-
     const float scale = particle->scale;
-    points[1].z = scale * sine;
     points[1].x = scale * cosine;
-    particle->vertices[1].y = points[0].y;
-    points[0].x = points[1].x + offsetX;
-    particle->vertices[3].x = points[1].x;
-    points[0].z = offsetZ + points[1].z;
-    particle->vertices[3].z = points[1].z;
+    points[1].z = scale * sine;
+    EffectPoint& outer = points[0];
+    outer.x = points[1].x + offsetX;
+    outer.y = 0.0f - rise;
+    outer.z = offsetZ + points[1].z;
     particle->vertices[1].x = points[0].x;
+    particle->vertices[1].y = points[0].y;
     particle->vertices[1].z = points[0].z;
+    particle->vertices[3].x = points[1].x;
+    particle->vertices[3].y = points[1].y;
+    particle->vertices[3].z = points[1].z;
 
     if (segment != 0) {
       particle->vertices[0].x = this->previousPoints[1].x;
