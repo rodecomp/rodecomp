@@ -153,7 +153,7 @@ void CSession::InitPetActionTable() {
   const int thanks = emotionMgr->FindEmotionId("ET_THANKS");
   const int profuselySweat = emotionMgr->FindEmotionId("ET_PROFUSELY_SWEAT");
   const int throb = emotionMgr->FindEmotionId("ET_THROB");
-  const int best = emotionMgr->FindEmotionId("ET_BEST");
+  const int best = g_cashEmotionMgr->FindEmotionId("ET_BEST");
   const int bigthrob = emotionMgr->FindEmotionId("ET_BIGTHROB");
   const int stareAbout = emotionMgr->FindEmotionId("ET_STARE_ABOUT");
   const int think = emotionMgr->FindEmotionId("ET_THINK");
