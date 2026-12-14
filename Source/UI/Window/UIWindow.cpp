@@ -2451,6 +2451,8 @@ int UIWindow::RecordEditTexts() {
     return 0;
   }
 
+  UIWindow* selfValues[1] = {this};
+  UIWindow* const& self = selfValues[0];
   EditTextsRecord record;
   std::memset(&record, 0, sizeof(record));
 
@@ -2486,7 +2488,7 @@ int UIWindow::RecordEditTexts() {
   const std::uint16_t bytes = static_cast<std::uint16_t>(offset);
   record.bytes = bytes;
   record.marker = ReplayUiRecordHeader(REPLAY_UI_EDIT_TEXTS);
-  record.windowId = this->geometry.id;
+  record.windowId = self->geometry.id;
   Replay::Instance().Record(bytes, &record, 41, 0);
   return offset;
 }
