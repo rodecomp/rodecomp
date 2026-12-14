@@ -1181,44 +1181,38 @@ void UINewSelectCharWnd::UpdateCharacterInfo() {
     }
   }
 
+  UIButton* button = this->m_windowFC;
   const char status = this->m_slotStatus[current];
   if (status == 1) {
-    UIButton* button = this->m_windowFC;
     button->SetDisabled(status);
     button->Invalidate();
   } else {
-    UIButton* button = this->m_windowFC;
+    button = this->m_windowFC;
     button->SetDisabled(0);
     button->Invalidate();
   }
 
-  struct UpdateSlotButtonsInlined {
-    // INLINED
-    __forceinline static void Run(UINewSelectCharWnd* self) {
-      for (int index = 0; index < self->m_slotsPerPage; ++index) {
-        const int slot = self->m_page * self->m_slotsPerPage + index;
-        if (slot >= self->m_totalSlots) {
-          continue;
-        }
-
-        static_cast<UISlotBmpButton*>(self->m_slotButtons2[index])->SetSlot(self->m_slotStatus[slot] ? -1 : slot, slot);
-        if (slot >= g_session.m_producibleSlotCount) {
-          self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
-        } else if (self->m_slotStatus[slot] == 1) {
-          if (slot < g_session.m_validSlotCount) {
-            self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 0, 0, 0, 0);
-          } else {
-            self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
-          }
-        } else {
-          self->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
-        }
-      }
-
-      self->InvalidateChildren();
+  for (int index = 0; index < this->m_slotsPerPage; ++index) {
+    const int slot = this->m_page * this->m_slotsPerPage + index;
+    if (slot >= this->m_totalSlots) {
+      continue;
     }
-  };
-  UpdateSlotButtonsInlined::Run(this);
+
+    static_cast<UISlotBmpButton*>(this->m_slotButtons2[index])->SetSlot(this->m_slotStatus[slot] ? -1 : slot, slot);
+    if (slot >= g_session.m_producibleSlotCount) {
+      this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
+    } else if (this->m_slotStatus[slot] == 1) {
+      if (slot < g_session.m_validSlotCount) {
+        this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 0, 0, 0, 0);
+      } else {
+        this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
+      }
+    } else {
+      this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
+    }
+  }
+
+  this->InvalidateChildren();
   this->UpdateDeleteButtons();
 }
 
