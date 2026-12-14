@@ -942,7 +942,7 @@ int CNavigationManager::RouteFromPlayer() {
 
     if (this->nodes[0]->GetInfo() == info) {
       this->movementRoute.points.clear();
-      if (start.x == this->nodes[0]->GetCell(&cell)->x && start.y == this->nodes[0]->GetCell(&cell2)->y) {
+      if (start.x == this->nodes[0]->GetCell(&cell2)->x && start.y == this->nodes[0]->GetCell(&cell2)->y) {
         this->movementRoute.points.push_back({start.x, start.y, 0, 0});
       } else if (!this->BuildRoute(start.x, start.y, this->nodes[0]->GetCell(&cellX2)->x, this->nodes[0]->GetCell(&cellY2)->y, true)) {
         goto search;
