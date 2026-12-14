@@ -60,21 +60,21 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
 
     int boundary;
 
-    if (before.find("<") != std::string::npos && after.find(">") == std::string::npos) {
+    if (before.find("<", 0, 1) != std::string::npos && after.find(">", 0, 1) == std::string::npos) {
       if (g_windowMgr.rodexComposeWnd &&
           g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
         continue;
       }
 
       boundary = position + bytes;
-    } else if (before.find("<") == std::string::npos && after.find(">") != std::string::npos) {
+    } else if (before.find("<", 0, 1) == std::string::npos && after.find(">", 0, 1) != std::string::npos) {
       if (g_windowMgr.rodexComposeWnd &&
           g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
         continue;
       }
 
       boundary = position;
-    } else if (before.find("<") != std::string::npos && after.find(">") != std::string::npos) {
+    } else if (before.find("<", 0, 1) != std::string::npos && after.find(">", 0, 1) != std::string::npos) {
       return false;
     } else {
       remaining = remaining.substr(found + bytes);
@@ -90,13 +90,13 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
       continue;
     }
 
-    if (before.find("<") != std::string::npos) {
+    if (before.find("<", 0, 1) != std::string::npos) {
       remaining = current.substr(0, position - 1);
     } else {
       remaining = current.substr(0, position);
     }
 
-    if (after.find(">") != std::string::npos) {
+    if (after.find(">", 0, 1) != std::string::npos) {
       ++position;
     }
 
