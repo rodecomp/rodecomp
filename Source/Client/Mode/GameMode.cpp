@@ -8580,7 +8580,7 @@ static unsigned ReadReplaySkillEffects(const std::vector<unsigned char>& data) {
 
   while (data.size() > offset) {
     header.Clear();
-    header = *reinterpret_cast<const GameModeChunkHeader*>(data.data() + offset);
+    header = *reinterpret_cast<const GameModeChunkHeader*>(&*(data.begin() + offset));
     offset += 6;
 
     switch (header.type) {
@@ -8589,7 +8589,7 @@ static unsigned ReadReplaySkillEffects(const std::vector<unsigned char>& data) {
       return offset;
     case REPLAY_CHUNK_ACTIVE_SKILL_EFFECTS_EFFECT: {
       ActiveSkillEffect effect;
-      std::memcpy(&effect, data.data() + offset, header.size);
+      std::memcpy(&effect, &*(data.begin() + offset), header.size);
       offset += header.size;
       if (effect.expiration != 999999) {
         g_cooldownOwner->Register(effect.id, effect.totalDuration, effect.expiration - effect.remainingDuration, effect.totalDuration - effect.remainingDuration);
@@ -8623,14 +8623,14 @@ static unsigned ReadReplayQuestState(CGameMode* mode, const std::vector<unsigned
 
   while (data.size() > offset) {
     header.Clear();
-    header = *reinterpret_cast<const GameModeChunkHeader*>(data.data() + offset);
+    header = *reinterpret_cast<const GameModeChunkHeader*>(&*(data.begin() + offset));
     offset += 6;
 
     switch (header.type) {
     case REPLAY_CHUNK_QUEST_STATE_END:
       return offset;
     case REPLAY_CHUNK_QUEST_STATE_IS_ON_QUEST:
-      std::memcpy(&mode->isOnQuest, data.data() + offset, header.size);
+      std::memcpy(&mode->isOnQuest, &*(data.begin() + offset), header.size);
       offset += header.size;
       break;
     default:
