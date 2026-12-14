@@ -171,9 +171,9 @@ __declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* parti
   const float cosAngle = g_cosTable[angle];
   const float sinAngle = g_sinTable[angle];
   const float flat = width * g_cosTable[particle->phaseParameter];
-  const float rise = width * g_sinTable[particle->phaseParameter];
-  const float offsetX = flat * cosAngle;
   const float offsetZ = flat * sinAngle;
+  const float offsetX = flat * cosAngle;
+  const float rise = width * g_sinTable[particle->phaseParameter];
 
   EffectPoint points[2];
   EffectPoint& inner = points[0];
