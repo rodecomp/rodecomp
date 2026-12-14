@@ -72,6 +72,41 @@ public:
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
+  // INLINED
+  int GetJob() const {
+    return this->displayJob;
+  }
+
+  // INLINED
+  int GetSex() const {
+    return this->displaySex;
+  }
+
+  // INLINED
+  int GetHead() const {
+    return this->displayHead;
+  }
+
+  // INLINED
+  int GetUpperHeadgear() const {
+    return this->upperHeadgear;
+  }
+
+  // INLINED
+  int GetMiddleHeadgear() const {
+    return this->middleHeadgear;
+  }
+
+  // INLINED
+  int GetLowerHeadgear() const {
+    return this->lowerHeadgear;
+  }
+
+  // INLINED
+  int GetCostumeJob() const {
+    return this->costumeJob;
+  }
+
   void DrawDamageSkinPage();
   void DrawEquipSlots();
   void RefreshTitleList();

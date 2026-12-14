@@ -663,25 +663,18 @@ void UIEquipWnd::Paint() {
 
     this->DrawEquipSlots();
     this->RefreshLook();
-    const short accessory = static_cast<short>(this->lowerHeadgear);
-    const short shield = static_cast<short>(this->middleHeadgear);
-    const short weapon = static_cast<short>(this->upperHeadgear);
-    const short costumeJob = static_cast<short>(this->costumeJob);
-    const short head = static_cast<short>(this->displayHead);
-    const unsigned char sex = static_cast<unsigned char>(this->displaySex);
-    const short job = this->displayJob;
     FuncDrawWNDChar(
       this,
       this->geometry.width / 2 + 1,
       149,
-      sex,
-      job,
-      this->displayJob,
-      costumeJob,
-      head,
-      weapon,
-      shield,
-      accessory,
+      static_cast<unsigned char>(this->GetSex()),
+      static_cast<short>(this->GetJob()),
+      this->GetJob(),
+      static_cast<short>(this->GetCostumeJob()),
+      static_cast<short>(this->GetHead()),
+      static_cast<short>(this->GetUpperHeadgear()),
+      static_cast<short>(this->GetMiddleHeadgear()),
+      static_cast<short>(this->GetLowerHeadgear()),
       this->robeId,
       0,
       g_session.madogearType,
@@ -1693,8 +1686,11 @@ void UIStatusWnd::Paint() {
     return;
   }
 
-  const char* background = this->m_extended == 1 ? "유저인터페이스\\statuswnd\\w_ex_statwin_bg.bmp" : "유저인터페이스\\statuswnd\\w_statwin_bg.bmp";
-  this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background))), true);
+  if (this->m_extended == 1) {
+    this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\statuswnd\\w_ex_statwin_bg.bmp"))), true);
+  } else {
+    this->DrawBitmap(0, this->m_titleHeight, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\statuswnd\\w_statwin_bg.bmp"))), true);
+  }
 
   const int stats[6][2] = {
     {g_session.m_standardStats[0], g_session.strengthBonus},
