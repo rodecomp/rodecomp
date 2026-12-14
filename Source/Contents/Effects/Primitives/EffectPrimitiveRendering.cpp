@@ -78,6 +78,26 @@ float g_fireflyWideDrift = 0.2f;
 // GLOBAL: gl_28681
 float g_teiRectDepthBias = 0.000045f;
 
+struct MatrixElements {
+  /* 0000 */ float v11;
+  /* 0004 */ float v12;
+  /* 0008 */ float v13;
+  /* 000C */ float v21;
+  /* 0010 */ float v22;
+  /* 0014 */ float v23;
+  /* 0018 */ float v31;
+  /* 001C */ float v32;
+  /* 0020 */ float v33;
+  /* 0024 */ float v41;
+  /* 0028 */ float v42;
+  /* 002C */ float v43;
+};
+
+union SphereMatrix {
+  /* 0000 */ matrix transform;
+  /* 0000 */ MatrixElements elements;
+};
+
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
   v.x = 0.0f;
@@ -9019,14 +9039,18 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
   float temp;
   float temp1;
   float radian[4];
-  matrix mat1;
-  matrix mat2;
-  matrix mat3;
-  matrix mat4;
+  SphereMatrix mat1;
+  SphereMatrix mat2;
+  SphereMatrix mat3;
+  SphereMatrix mat4;
   ZeroVector3d vec1;
+  vec1.Set(0.0f, 0.0f, 0.0f);
   ZeroVector3d vec2;
+  vec2.Set(0.0f, 0.0f, 0.0f);
   ZeroVector3d vec3;
+  vec3.Set(0.0f, 0.0f, 0.0f);
   ZeroVector3d vec4;
+  vec4.Set(0.0f, 0.0f, 0.0f);
   int rpCnt = 0;
   float incU = g_projectionDepthNumerator / (g_fullCircleAngle / this->state.arcAngle);
   float incV = g_projectionDepthNumerator / (g_angleDivisor / this->state.arcAngle);
@@ -9045,25 +9069,38 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
       radian[2] = GetRadian(static_cast<int>(j + this->state.arcAngle + g_gageThreshold + this->state.longitude));
       radian[3] = GetRadian(static_cast<int>(i + this->state.arcAngle));
 
-      mat1.MakeXRotation(radian[1]);
-      mat1.AppendYRotation(radian[0]);
-      TransformPrimitiveVertex(mat1.values, vector3d{0.0f, 0.0f, this->state.radius}, vec1);
+      mat1.transform.MakeXRotation(radian[1]);
+      mat1.transform.AppendYRotation(radian[0]);
+      vec1.Set(
+        0.0f * mat1.elements.v11 + 0.0f * mat1.elements.v21 + this->state.radius * mat1.elements.v31 + mat1.elements.v41,
+        0.0f * mat1.elements.v12 + 0.0f * mat1.elements.v22 + this->state.radius * mat1.elements.v32 + mat1.elements.v42,
+        0.0f * mat1.elements.v13 + 0.0f * mat1.elements.v23 + this->state.radius * mat1.elements.v33 + mat1.elements.v43);
 
-      mat2.MakeXRotation(radian[3]);
-      mat2.AppendYRotation(radian[0]);
-      TransformPrimitiveVertex(mat2.values, vector3d{0.0f, 0.0f, this->state.radius}, vec2);
+      mat2.transform.MakeXRotation(radian[3]);
+      mat2.transform.AppendYRotation(radian[0]);
+      vec2.Set(
+        0.0f * mat2.elements.v11 + 0.0f * mat2.elements.v21 + this->state.radius * mat2.elements.v31 + mat2.elements.v41,
+        0.0f * mat2.elements.v12 + 0.0f * mat2.elements.v22 + this->state.radius * mat2.elements.v32 + mat2.elements.v42,
+        0.0f * mat2.elements.v13 + 0.0f * mat2.elements.v23 + this->state.radius * mat2.elements.v33 + mat2.elements.v43);
 
-      mat3.MakeXRotation(radian[1]);
-      mat3.AppendYRotation(radian[2]);
-      TransformPrimitiveVertex(mat3.values, vector3d{0.0f, 0.0f, this->state.radius}, vec3);
+      mat3.transform.MakeXRotation(radian[1]);
+      mat3.transform.AppendYRotation(radian[2]);
+      vec3.Set(
+        0.0f * mat3.elements.v11 + 0.0f * mat3.elements.v21 + this->state.radius * mat3.elements.v31 + mat3.elements.v41,
+        0.0f * mat3.elements.v12 + 0.0f * mat3.elements.v22 + this->state.radius * mat3.elements.v32 + mat3.elements.v42,
+        0.0f * mat3.elements.v13 + 0.0f * mat3.elements.v23 + this->state.radius * mat3.elements.v33 + mat3.elements.v43);
 
-      mat4.MakeXRotation(radian[3]);
-      mat4.AppendYRotation(radian[2]);
-      TransformPrimitiveVertex(mat4.values, vector3d{0.0f, 0.0f, this->state.radius}, vec4);
-      vec1 += this->placement.position;
-      vec2 += this->placement.position;
-      vec3 += this->placement.position;
-      vec4 += this->placement.position;
+      mat4.transform.MakeXRotation(radian[3]);
+      mat4.transform.AppendYRotation(radian[2]);
+      vec4.Set(
+        0.0f * mat4.elements.v11 + 0.0f * mat4.elements.v21 + this->state.radius * mat4.elements.v31 + mat4.elements.v41,
+        0.0f * mat4.elements.v12 + 0.0f * mat4.elements.v22 + this->state.radius * mat4.elements.v32 + mat4.elements.v42,
+        0.0f * mat4.elements.v13 + 0.0f * mat4.elements.v23 + this->state.radius * mat4.elements.v33 + mat4.elements.v43);
+      const vector3d& origin = this->placement.position;
+      vec1 += origin;
+      vec2 += origin;
+      vec3 += origin;
+      vec4 += origin;
 
       this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, vec1);
       this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
