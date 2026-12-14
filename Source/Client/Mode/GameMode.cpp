@@ -9127,6 +9127,11 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
 #include "Contents/World/WorldModelView.h"
 #include "Contents/World/WorldTerrainPicking.h"
 
+// INLINED
+static __forceinline const TerrainHeightCell* GroundCellAt(C3dAttr* terrain, int column, int row) {
+  return terrain->CellAt(column, row);
+}
+
 // OFFSET: 0x00CE0210
 // FUNCTION: fn_21329
 int CGameMode::ProcessGroundClick(int result) {
@@ -9319,13 +9324,14 @@ int CGameMode::ProcessGroundClick(int result) {
             return result;
           }
 
+          const int pickedRow = row;
           if (g_session.m_showEffects != 0) {
             g_groundOverlayA = pickedColumn;
-            g_groundOverlayB = row;
+            g_groundOverlayB = pickedRow;
             g_groundOverlaySkip = 0;
             int color;
             int skip = 0;
-            const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
+            const TerrainHeightCell* cell = GroundCellAt(this->scene->terrain, pickedColumn, pickedRow);
             if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
               color = 0xFEFF0000;
               skip = 1;
@@ -9354,14 +9360,14 @@ int CGameMode::ProcessGroundClick(int result) {
           }
 
           bool findClosest = true;
-          const TerrainHeightCell* cell = this->scene->terrain->CellAt(pickedColumn, row);
-          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != this->scene->player->destCellX || row != this->scene->player->destCellZ)) {
+          const TerrainHeightCell* cell = GroundCellAt(this->scene->terrain, pickedColumn, pickedRow);
+          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != this->scene->player->destCellX || pickedRow != this->scene->player->destCellZ)) {
             int startColumn;
             int startRow;
             int startSubColumn;
             int startSubRow;
             this->WorldSubcell(this->scene->player->placement.position.x, this->scene->player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
-            if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, row) && !this->IsRegisterCell(pickedColumn, row)) {
+            if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, pickedRow) && !this->IsRegisterCell(pickedColumn, pickedRow)) {
               findClosest = false;
             }
           }
