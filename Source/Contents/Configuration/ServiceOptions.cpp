@@ -811,14 +811,14 @@ void CSession::LoadOptionInfo() {
   const int defaultBackend = this->DefaultRenderBackend();
   g_renderSystemReset = this->GetOptionInteger("RenderSystemReset", 1);
 
-  g_configuredRenderBackend = defaultBackend;
   if (resetPolicy != g_renderSystemReset) {
+    g_configuredRenderBackend = defaultBackend;
     g_renderSystemReset = resetPolicy;
+    g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
   } else {
     g_configuredRenderBackend = this->GetOptionInteger("RENDERSYSTEM", defaultBackend);
+    g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
   }
-
-  g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
   strncpy_s(g_configuredDeviceName, sizeof(g_configuredDeviceName), this->GetOptionString("DX9DEVICENAME", "").c_str(), _TRUNCATE);
 
   g_configuredFullscreen = this->GetOptionInteger("ISFULLSCREENMODE", 0);
