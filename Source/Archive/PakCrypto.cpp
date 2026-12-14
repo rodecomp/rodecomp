@@ -29,8 +29,12 @@ namespace myGPack {
       if (!CryptDecrypt(key, 0, TRUE, 0, output, &length)) {
         throw GetLastError();
       }
+      result = 0;
     } catch (DWORD error) {
-      result = error;
+      CryptDestroyKey(key);
+      CryptDestroyHash(hash);
+      CryptReleaseContext(provider, 0);
+      return error;
     }
     if (key != 0) {
       CryptDestroyKey(key);
