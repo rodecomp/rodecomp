@@ -15763,6 +15763,7 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
   entry.accessory = packet->accessory;
   entry.effectState = packet->healthState;
   entry.bodyState = packet->bodyState;
+  entry.aid = packet->aid;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
   entry.accessory2 = packet->accessory2;
@@ -15773,7 +15774,6 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
   entry.guildId = packet->guildId;
   entry.honor = packet->honor;
   entry.shield = static_cast<int>(weapon >> 32);
-  entry.aid = packet->aid;
   entry.guildVersion = packet->guildVersion;
   entry.virtue = packet->virtue;
   if (packet->objectType == PC_TYPE) {
