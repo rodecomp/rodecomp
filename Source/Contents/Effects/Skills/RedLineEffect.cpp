@@ -290,8 +290,12 @@ static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* 
   const float sinAngle = g_sinTable[angle];
   const float flat = width * g_cosTable[particle->phaseParameter];
   const float rise = width * g_sinTable[particle->phaseParameter];
-  float outerX = flat * cosAngle;
-  float outerZ = flat * sinAngle;
+  float outer[3];
+  float& outerX = outer[0];
+  float& outerY = outer[1];
+  float& outerZ = outer[2];
+  outerX = flat * cosAngle;
+  outerZ = flat * sinAngle;
 
   EffectPoint points[2];
   float innerX = particle->scale * cosAngle;
@@ -304,7 +308,7 @@ static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* 
   }
 
   outerX += innerX;
-  float outerY = innerY - rise;
+  outerY = innerY - rise;
   outerZ += innerZ;
 
   innerX += particle->offsetX;
