@@ -253,7 +253,8 @@ void UISeekPartyListWnd::Paint() {
 
       const PartyBookingEntry entry = it->second;
       const int row = index + 1;
-      if (it->second.isEnd) {
+      const bool isEnd = it->second.isEnd;
+      if (isEnd) {
         this->FillRegion(20, firstRowY + drawn * rowHeight, 510, rowHeight, 0xCECECE);
         this->FillRegion(21, firstRowY + drawn * rowHeight + 1, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
         this->DrawBitmap(22, firstRowY + drawn * rowHeight + 2, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
