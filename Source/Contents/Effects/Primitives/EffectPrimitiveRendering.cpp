@@ -9185,9 +9185,11 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
   for (ec=0 ; ec<4 ; ec++)
   {
-    alpha = this->state.slots[ec].alphaB;
-    if (this->state.slots[ec].life == 1 && alpha > 0)
+    if (this->state.slots[ec].life == 1)
     {
+      alpha = this->state.slots[ec].alphaB;
+      if (alpha > 0)
+      {
       Angle=this->state.slots[ec].fullDisplayAngle;
 
       Rx=this->state.slots[ec].distance;
@@ -9296,10 +9298,11 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
       this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->state.slots[0].alphaT,this->state.slots[1].alphaT);
 
-      vec1+=this->state.slots[ec].vecBNow;
-      vec2+=this->state.slots[ec].vecBNow;
-      vec3+=this->state.slots[ec].vecBNow;
-      vec4+=this->state.slots[ec].vecBNow;
+      const vector3d& now = this->state.slots[ec].vecBNow;
+      vec1+=now;
+      vec2+=now;
+      vec3+=now;
+      vec4+=now;
 
       switch (this->state.slots[ec].flag1[2])
       {
@@ -9341,6 +9344,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       case 32:
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->state.slots[ec].flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         break;
+      }
       }
     }
   }
