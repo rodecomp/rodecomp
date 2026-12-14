@@ -87,9 +87,9 @@ static vector3d Add(const vector3d& left, const vector3d& right) {
 
 // INLINED
 static __forceinline void TransformPoint(vector3d& result, const matrix& transform, const vector3d point) {
-  result = {point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9],
-            point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10],
-            point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11]};
+  result = {point.y * transform.values[3] + point.x * transform.values[0] + point.z * transform.values[6] + transform.values[9],
+            point.y * transform.values[4] + point.x * transform.values[1] + point.z * transform.values[7] + transform.values[10],
+            point.y * transform.values[5] + point.x * transform.values[2] + point.z * transform.values[8] + transform.values[11]};
 }
 
 // INLINED
