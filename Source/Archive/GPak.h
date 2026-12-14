@@ -93,6 +93,12 @@ template <class T> struct PakObfuscated {
     *this = value;
   }
 
+  // INLINED
+  static std::uint8_t MaskedByte(const std::uint8_t* bytes, const std::uint8_t* mask, std::size_t i) {
+    const std::size_t index = i % 4;
+    return static_cast<std::uint8_t>(mask[index] ^ mask[index + 1] ^ bytes[i]);
+  }
+
   // OFFSET: 0x00657840
   // FUNCTION: fn_46759
   PakObfuscated& operator=(const T& value) {
@@ -102,8 +108,7 @@ template <class T> struct PakObfuscated {
     const std::uint8_t* bytes = reinterpret_cast<const std::uint8_t*>(&value);
     const std::uint8_t* mask = this->m_mask;
     for (std::size_t i = 0; i < sizeof(T); ++i) {
-      const std::size_t index = i % 4;
-      this->m_data[i] = mask[index] ^ mask[index + 1] ^ bytes[i];
+      this->m_data[i] = MaskedByte(bytes, mask, i);
     }
 
     return *this;
@@ -113,7 +118,7 @@ template <class T> struct PakObfuscated {
   T Unmask() const {
     std::uint8_t bytes[sizeof(T)];
     for (std::size_t i = 0; i < sizeof(T); ++i) {
-      bytes[i] = this->m_data[i] ^ this->m_mask[i % 4] ^ this->m_mask[i % 4 + 1];
+      bytes[i] = MaskedByte(this->m_data, this->m_mask, i);
     }
 
     return std::bit_cast<T>(bytes);
