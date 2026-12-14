@@ -4779,9 +4779,6 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     this->windowHistory.emplace(id == WID_NAVIGATIONV4WND ? this->windowHistory.end() : this->windowHistory.begin(), int(id));
   }
 
-  const auto layerGreater = [](const UIWindow* left, const UIWindow* right) {
-    return static_cast<int>(left->renderLayer) > static_cast<int>(right->renderLayer);
-  };
   UIWindow* window = nullptr;
   switch (id) {
   case WID_BASICINFOWND:
@@ -7244,7 +7241,6 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
         window->Move((g_renderer->viewport.width - 342) / 2, (g_renderer->viewport.height - 412) / 2);
       }
       this->AddRendered(window);
-      g_snapMgr.Add(window);
     }
     window->Show(WINDOW_VISIBLE);
     break;
