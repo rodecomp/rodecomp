@@ -420,19 +420,20 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     switch (argument1) {
     case ID_TOGGLE_MINIMAP_TOWNS:
       this->UpdateTownButtons();
-      return 0;
+      break;
     case ID_BASE:
-      return 0;
+      break;
     case ID_CLOSE:
       g_windowMgr.CloseWindow(WID_MINIMAPWND);
-      return 0;
+      break;
     case ID_BOOKMARK:
       this->dragging = 1;
-      return 0;
+      break;
     case ID_QUEST:
       this->UpdateQuestButtons();
-      return 0;
+      break;
     case ID_GUILD:
+      this->Invalidate();
       break;
     default:
       if (argument1 >= 601 && argument1 < 621) {
@@ -470,7 +471,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
         }
         g_navigationManager.StartNavigation(mapName.c_str(), 0, 5, true, mark->second.first, mark->second.second, 1002);
       }
-      return 0;
+      break;
     }
     break;
 
@@ -483,14 +484,16 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     this->questCheckBox->SetChecked(this->m_saved->showQuests);
     this->townCheckBox->SetChecked(this->m_saved->showTowns);
     this->guildCheckBox->SetChecked(this->m_saved->showMembers);
-    return 0;
+    break;
 
   case UM_MINIMAP_SET_PLAYER_POS:
     this->m_playerHead->Move(this->MapToWindowX(static_cast<float>(argument1), 13), this->MapToWindowY(static_cast<float>(argument2), 13));
+    this->Invalidate();
     break;
 
   case UM_MINIMAP_SET_BOSS_POS:
     this->bossButton->Move(this->MapToWindowX(static_cast<float>(argument1), 12), this->MapToWindowY(static_cast<float>(argument2), 12));
+    this->Invalidate();
     break;
 
   case UM_MINIMAP_SET_MARK_POS:
@@ -501,19 +504,19 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
         markList[argument2].x = static_cast<int>(static_cast<float>(argument3) * this->scale - half + this->originX);
         markList[argument2].y = static_cast<int>(this->originY - (static_cast<float>(argument4) * this->scale + half));
         this->Invalidate();
-        return 0;
       }
     }
-    return 0;
+    break;
 
   case UM_MINIMAP_SET_MARK_COUNT:
     if (argument2 >= 0) {
       if (static_cast<unsigned>(argument2) != this->marks[argument1].size()) {
         this->marks[argument1].resize(argument2, MiniMapMark{-100, -100});
+        this->Invalidate();
         break;
       }
     }
-    return 0;
+    break;
 
   case UM_MINIMAP_ADD_QUEST_MARK: {
     const int id = static_cast<int>(this->questButtons.size()) + 2001;
@@ -529,6 +532,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     this->AddChild(button);
     this->questButtons.insert(std::make_pair(id, button));
     this->questMarks.insert({id, std::pair<int, int>{argument3, argument4}});
+    this->Invalidate();
     break;
   }
 
@@ -538,13 +542,13 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     }
     this->questButtons.clear();
     this->questMarks.clear();
+    this->Invalidate();
     break;
 
   default:
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 
-  this->Invalidate();
   return 0;
 }
 
