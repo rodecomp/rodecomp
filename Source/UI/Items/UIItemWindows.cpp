@@ -1001,7 +1001,6 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   case UM_COMMAND: {
     char applyText[12];
     this->RecordResponse(static_cast<int>(a), b, c, d);
-    CMode* mode = g_modeMgr.currentMode;
     switch (a) {
     case ID_OK: {
       if (this->cashShopMode) {
@@ -1050,7 +1049,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
             g_windowMgr.SetFocus(this->quantityEdit);
             this->quantityEdit->SetText("0");
-            mode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
+            g_modeMgr.currentMode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
             this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           }
         } else {
@@ -1058,7 +1057,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         }
         return 0;
       } else {
-        mode->SendMsg(MM_REQ_PURCHASE, 0, 0, 0, 0);
+        g_modeMgr.currentMode->SendMsg(MM_REQ_PURCHASE, 0, 0, 0, 0);
       }
       break;
     }
@@ -1086,7 +1085,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       return 0;
     }
 
-    mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
+    g_modeMgr.currentMode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
     g_session.ClearTradeItems();
     return 0;
   }
@@ -1103,8 +1102,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
       const int newWidth = (width - 280) / 32 * 32 + 280;
       const int newHeight = (height - 120) / 32 * 32 + 120;
-      int& windowHeight = this->geometry.height;
-      if (newWidth != this->geometry.width || newHeight != windowHeight) {
+      if (newWidth != this->geometry.width || newHeight != this->geometry.height) {
         this->Resize(newWidth, newHeight);
         this->columns = 1;
         const int contentHeight = this->geometry.height - 58;
@@ -1115,17 +1113,14 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         this->UpdateScrollBar();
       }
 
-      this->title->Move(12, windowHeight - 20);
+      this->title->Move(12, this->geometry.height - 20);
       if (this->cashShopMode) {
-        this->quantityEdit->Move(110, windowHeight - 50);
+        this->quantityEdit->Move(110, this->geometry.height - 50);
       } else {
         this->quantityEdit->Move(-100, -100);
       }
 
-      const int positions[2][2] = {
-        {this->geometry.width - 106, windowHeight - 24},
-        {this->geometry.width - 61, windowHeight - 24},
-      };
+      int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
       for (int i = 0; i < 2; ++i) {
         this->buttons[i]->Move(positions[i][0], positions[i][1]);
       }
