@@ -36,7 +36,9 @@ static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
 // OFFSET: 0x0072BD80
 // FUNCTION: fn_46129
 __forceinline void CStarEmperorEffect::BuildRings() {
-  for (int i = 0; i < 10; ++i) {
+  int index[1] = {0};
+  int& i = index[0];
+  for (; i < 10; ++i) {
     CParticle* particle = CreateParticle(&this->positionVector, 0x201);
     particle->effectId = this->id;
     SetParticleIndices(*particle, 1, i, 0);
