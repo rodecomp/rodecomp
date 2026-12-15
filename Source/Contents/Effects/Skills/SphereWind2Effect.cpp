@@ -23,6 +23,9 @@ __forceinline int Random(int range) {
 }
 }
 
+// GLOBAL: gl_29584
+float g_pokjukScaleFactor = 1.01f;
+
 // OFFSET: 0x00B76DF0
 // FUNCTION: fn_46041
 CSphereWind2Effect::CSphereWind2Effect() : CEffect(EF_BABY) {
@@ -236,6 +239,8 @@ void CSphereWind2Effect::OnProcess() {
   if (this->particles.empty()) {
     return;
   }
+  const float scaleFactor = g_pokjukScaleFactor;
+  const float fullCircle = g_fullCircleAngle;
   const float groundOffset = g_fireflyGroundOffset;
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
@@ -253,7 +258,7 @@ void CSphereWind2Effect::OnProcess() {
         }
 
         particle->alpha = alpha >= 0 ? alpha : 0;
-        const float scale = particle->scale * 1.01f;
+        const float scale = particle->scale * scaleFactor;
         particle->scale = scale;
 
         const int oldAngle = particle->phaseParameter;
@@ -262,8 +267,8 @@ void CSphereWind2Effect::OnProcess() {
 
         float& spin = particle->angle;
         float rotation = particle->animationParameters[0] + spin;
-        if (rotation >= 360.0f) {
-          rotation -= 360.0f;
+        if (rotation >= fullCircle) {
+          rotation -= fullCircle;
         }
         spin = rotation;
 

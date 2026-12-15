@@ -9,6 +9,8 @@
 
 class CParticle;
 
+extern float g_pokjukScaleFactor;
+
 class CSphereWind2Effect : public CEffect {
 public:
   CSphereWind2Effect();
