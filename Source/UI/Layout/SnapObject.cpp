@@ -1,13 +1,6 @@
 #include "UI/Layout/SnapObject.h"
 #include "UI/Window/UIWindow.h"
 
-namespace {
-  // INLINED
-  bool Overlaps(int a, int b, int c, int d) {
-    return (b >= c && b <= d) || (d >= a && d <= b) || (a >= c && a <= d) || (c >= a && c <= b);
-  }
-}
-
 // OFFSET: 0x007E2240
 // FUNCTION: fn_09695
 SnapObject::SnapObject() : window(nullptr), visited(0) {
@@ -16,37 +9,6 @@ SnapObject::SnapObject() : window(nullptr), visited(0) {
 // OFFSET: 0x007E24C0
 // FUNCTION: fn_47509
 SnapObject::~SnapObject() = default;
-
-// OFFSET: 0x007E2770
-// FUNCTION: fn_09703
-int SnapObject::AdjacentSide(const SnapObject& other) const {
-  const int width = this->window->geometry.width;
-  const int height = this->window->geometry.height;
-  const int x = this->window->geometry.x;
-  const int y = this->window->geometry.y;
-  const int otherWidth = other.window->geometry.width;
-  const int otherHeight = other.window->geometry.height;
-  const int otherX = other.window->geometry.x;
-  const int otherY = other.window->geometry.y;
-
-  if (x == otherX + otherWidth && Overlaps(y, y + height, otherY, otherY + otherHeight)) {
-    return 0;
-  }
-
-  if (otherX == x + width && Overlaps(otherY, otherY + otherHeight, y, y + height)) {
-    return 2;
-  }
-
-  if (y == otherY + otherHeight && Overlaps(x, x + width, otherX, otherX + otherWidth)) {
-    return 1;
-  }
-
-  if (otherY == y + height && Overlaps(otherX, otherX + otherWidth, x, x + width)) {
-    return 3;
-  }
-
-  return -1;
-}
 
 // OFFSET: 0x007E2960
 // FUNCTION: fn_09704
