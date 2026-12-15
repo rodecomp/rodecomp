@@ -925,9 +925,9 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       nextNormal->y = a.x * b.z - b.x * a.z;
       nextNormal->z = b.x * a.y - a.x * b.y;
       const float inverse = 1.0f / SquareRoot(nextNormal->y * nextNormal->y + nextNormal->x * nextNormal->x + nextNormal->z * nextNormal->z);
-      nextNormal->x = inverse * nextNormal->x;
-      nextNormal->y = inverse * nextNormal->y;
       nextNormal->z = inverse * nextNormal->z;
+      nextNormal->y = inverse * nextNormal->y;
+      nextNormal->x = inverse * nextNormal->x;
       groups[face.smoothGroup].push_back(faceIndex);
     }
 
