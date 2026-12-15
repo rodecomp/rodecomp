@@ -315,7 +315,7 @@ struct HasAchievementRewardText {
 
   // INLINED
   bool operator()(const AchievementReward& reward) const {
-    return this->text.compare(reward.text) == 0;
+    return !this->text.compare(reward.text);
   }
 
   // OFFSET: 0x0066CA90
@@ -326,11 +326,15 @@ struct HasAchievementRewardText {
 // OFFSET: 0x0066F170
 // FUNCTION: fn_05324
 std::pair<bool, std::string> CAchievementMgr::InsertAchieveResource(int id, std::string text, int targetCount, int conditionId) {
-  const auto found = this->achievements.find(id);
-  if (found != this->achievements.end()) {
-    const auto end = found->second.rewards.end();
-    if (end == std::find_if(found->second.rewards.begin(), end, HasAchievementRewardText(text))) {
-      found->second.rewards.push_back(AchievementReward(text, targetCount, conditionId));
+  auto& achievements = this->achievements;
+  if (const auto found = achievements.find(id); found != achievements.end()) {
+    auto& [foundId, info] = *found;
+    const auto end = info.rewards.cend();
+    const auto begin = info.rewards.cbegin();
+    const auto existing = std::find_if(begin, end, HasAchievementRewardText{text});
+    const bool exists = end != existing;
+    if (!exists) {
+      info.rewards.push_back({text, targetCount, conditionId});
       return std::make_pair(true, "good");
     } else {
       return std::make_pair(false, static_cast<const std::string&>(FormatOwnedString("achievement info [%d] - resource info already exist", id)));
