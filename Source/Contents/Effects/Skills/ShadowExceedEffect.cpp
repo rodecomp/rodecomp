@@ -152,7 +152,8 @@ __forceinline void CShadowExceed::UpdateEmitter(CEZ2STRParticle* emitter) {
   viewPos.x += emitter->offsetX;
   viewPos.y += emitter->offsetY;
   viewPos.z += emitter->offsetZ;
-  emitter->position = TransformPoint(inverse, viewPos);
+  vector3d& emitterPosition = emitter->position;
+  emitterPosition = TransformPoint(inverse, viewPos);
   emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
