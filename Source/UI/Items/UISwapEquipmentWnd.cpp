@@ -382,7 +382,8 @@ void UISwapBitmapButton::Paint() {
 void UISwapEquipmentWnd::Paint() {
   this->ClearSurface(0xFFFFFFFF);
   std::string background;
-  if (this->equipmentPage == 1) {
+  int page = this->equipmentPage == 1 ? 1 : this->equipmentPage;
+  if (page == 1) {
     background = "유저인터페이스\\swap_equipment\\equipwin_bg2_change.bmp";
   } else if (this->equipmentPage == 2) {
     background = "유저인터페이스\\swap_equipment\\equipwin_special_change.bmp";
