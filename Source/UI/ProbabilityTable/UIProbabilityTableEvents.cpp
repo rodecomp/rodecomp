@@ -114,7 +114,7 @@ int HighlightKeyword(std::string& text, std::string_view keyword, std::string_vi
   std::wstring wideSuffix(ATL::CA2WEX<128>(suffix.data(), CP_THREAD_ACP));
 
   std::size_t position = 0;
-  while ((position = lowerText.find(lowerKeyword, position)) != std::wstring::npos) {
+  while ((position = lowerText.find(lowerKeyword.data(), position, lowerKeyword.size())) != std::wstring::npos) {
     lowerText.insert(position, widePrefix);
     wideText.insert(position, widePrefix);
     position += lowerKeyword.size() + widePrefix.size();
