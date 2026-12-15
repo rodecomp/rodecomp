@@ -46,13 +46,14 @@
 void CGameActor::ProcessDamageMessages() {
   for (auto it = this->willBeAttackedList.begin(); it != this->willBeAttackedList.end();) {
     if (timeGetTime() >= it->time) {
-      if (it->damage > 0) {
+      ActorDamageMessage& message = *it;
+      if (message.damage > 0) {
         char partyNotice[500];
         char notice[500];
         notice[0] = '\0';
         partyNotice[0] = '\0';
-        const std::uint32_t targetAid = it->targetAid;
-        const std::uint32_t attackerAid = it->attackerAid;
+        const std::uint32_t targetAid = message.targetAid;
+        const std::uint32_t attackerAid = message.attackerAid;
 
         std::string targetName = g_modeMgr.GetGameMode()->ActorName(targetAid);
         std::string attackerName = g_modeMgr.GetGameMode()->ActorName(attackerAid);
@@ -79,15 +80,15 @@ void CGameActor::ProcessDamageMessages() {
 
         if (g_session.IsPlayerJob(this->GetEffectiveJob(-1))) {
           if (g_session.m_aid == targetAid) {
-            std::sprintf(notice, LookupMessage(MSI_I_RECEIVED_DAMAGE), attackerName.c_str(), it->damage);
+            std::sprintf(notice, LookupMessage(MSI_I_RECEIVED_DAMAGE), attackerName.c_str(), message.damage);
           } else if (g_session.IsPartyMember(targetAid, true)) {
-            std::sprintf(partyNotice, LookupMessage(MSI_PARTY_RECEIVED_DAMAGE), targetName.c_str(), attackerName.c_str(), it->damage);
+            std::sprintf(partyNotice, LookupMessage(MSI_PARTY_RECEIVED_DAMAGE), targetName.c_str(), attackerName.c_str(), message.damage);
           }
         } else {
           if (g_session.m_aid == attackerAid) {
-            std::sprintf(notice, LookupMessage(MSI_I_GAVE_DAMAGE), targetName.c_str(), it->damage);
+            std::sprintf(notice, LookupMessage(MSI_I_GAVE_DAMAGE), targetName.c_str(), message.damage);
           } else if (g_session.IsPartyMember(attackerAid, true)) {
-            std::sprintf(partyNotice, LookupMessage(MSI_PARTY_GAVE_DAMAGE), attackerName.c_str(), targetName.c_str(), it->damage);
+            std::sprintf(partyNotice, LookupMessage(MSI_PARTY_GAVE_DAMAGE), attackerName.c_str(), targetName.c_str(), message.damage);
           }
         }
 
@@ -100,7 +101,6 @@ void CGameActor::ProcessDamageMessages() {
         }
       }
 
-      ActorDamageMessage& message = *it;
       this->SendMsg(nullptr, message.action, reinterpret_cast<int>(&message.targetAid), 0, 0, 0, 0, 0);
       it = this->willBeAttackedList.erase(it);
     } else {
