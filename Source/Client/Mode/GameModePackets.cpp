@@ -16923,8 +16923,8 @@ void CGameMode::SpawnStateActor(
     this->nameCard.SetName(aid, name);
   }
 
+  entry.appearanceVariant = this->SubD07740(job, sex);
   entry.job = job;
-  entry.appearanceVariant = this->SubD07740(entry.job, sex);
   entry.speed = speed;
   entry.xSize = xSize;
   entry.ySize = ySize;
@@ -16977,11 +16977,11 @@ void CGameMode::SpawnStateActor(
     }
 
     created->objectType = objectType;
-    this->scene->objects.push_back(created);
     actor = created;
+    this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
     if (objectType == PC_TYPE) {
-      if (this->partyPosList.find(aid) != this->partyPosList.end() || this->guildPosList.find(aid) != this->guildPosList.end()) {
+      if (this->partyPosList.find(entry.aid) != this->partyPosList.end() || this->guildPosList.find(entry.aid) != this->guildPosList.end()) {
         actor->SetGroupMemberVisible(1);
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
