@@ -56,14 +56,20 @@ static __forceinline RenderPrimitive* BuildWaterPrimitive(
   primitive->SetPosition(2, &vertices[2].x);
   primitive->SetPosition(3, &vertices[3].x);
 
-  if (!g_overrideColor && ground.waterType == GROUND_WATER_AMBIENT_LIT) {
-    const std::uint8_t red = static_cast<std::uint8_t>(ambient[0] * 255.0f);
-    const std::uint8_t green = static_cast<std::uint8_t>(ambient[1] * 255.0f);
-    const std::uint8_t blue = static_cast<std::uint8_t>(ambient[2] * 255.0f);
-    primitive->vertices[0].diffuse = 0xFF000000u + (red << 16) + (green << 8) + blue;
-    primitive->vertices[1].diffuse = primitive->vertices[0].diffuse;
-    primitive->vertices[2].diffuse = primitive->vertices[0].diffuse;
-    primitive->vertices[3].diffuse = primitive->vertices[0].diffuse;
+  if (!g_overrideColor) {
+    if (ground.waterType == GROUND_WATER_AMBIENT_LIT) {
+      const std::uint8_t red = static_cast<std::uint8_t>(ambient[0] * 255.0f);
+      const std::uint8_t green = static_cast<std::uint8_t>(ambient[1] * 255.0f);
+      const std::uint8_t blue = static_cast<std::uint8_t>(ambient[2] * 255.0f);
+      primitive->vertices[0].diffuse = 0xFF000000u + (red << 16) + (green << 8) + blue;
+      primitive->vertices[1].diffuse = primitive->vertices[0].diffuse;
+      primitive->vertices[2].diffuse = primitive->vertices[0].diffuse;
+      primitive->vertices[3].diffuse = primitive->vertices[0].diffuse;
+    } else {
+      for (unsigned corner = 0; corner < 4; ++corner) {
+        primitive->vertices[corner].diffuse = 0x90FFFFFFu;
+      }
+    }
   } else {
     for (unsigned corner = 0; corner < 4; ++corner) {
       primitive->vertices[corner].diffuse = 0x90FFFFFFu;
