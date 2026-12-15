@@ -107,7 +107,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         g_mouse.Reset();
         g_mouse.active = 0;
       }
-    } else if ((state == WA_ACTIVE || state == WA_CLICKACTIVE) && g_mouse.active != 1) {
+    } else if ((WA_CLICKACTIVE == state || WA_ACTIVE == state) && g_mouse.active != 1) {
       g_mouse.Reset();
       g_mouse.active = 1;
     }
