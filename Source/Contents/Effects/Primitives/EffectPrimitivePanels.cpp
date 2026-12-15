@@ -28,6 +28,15 @@ float g_effectHoverAlphaScale = -100.0f;
 // GLOBAL: gl_26164
 float g_standingPanelHalfWidthNegative = -0.47f;
 
+// GLOBAL: gl_28553
+float g_standingPanelHalfWidthPositive = 0.47f;
+
+// GLOBAL: gl_28554
+float g_standingPanelHeightScale = -0.6f;
+
+// GLOBAL: gl_28555
+float g_standingPanelNegativeZero = -0.0f;
+
 // INLINED
 static vector3d Sum(const vector3d& left, const vector3d& right) {
   return vector3d{left.x + right.x, left.y + right.y, left.z + right.z};
@@ -229,16 +238,16 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     dist = this->state.slots[ec].distance;
     vec2.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_standingPanelHalfWidthNegative) + g_cosTable[this->state.slots[ec].rotStart] * g_heightSpeedSign;
     vec2.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_standingPanelHalfWidthNegative) - g_sinTable[this->state.slots[ec].rotStart] * g_heightSpeedSign;
-    vec2.y = dist * -0.0f;
+    vec2.y = dist * g_standingPanelNegativeZero;
     vec3.x = vec2.x;
     vec3.z = vec2.z;
-    vec3.y = dist * -0.6f;
-    vec1.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * 0.47f) - g_sinTable[this->state.slots[ec].rotStart] * g_heightSpeedSign;
-    vec1.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * 0.47f) + g_cosTable[this->state.slots[ec].rotStart] * g_heightSpeedSign;
-    vec1.y = dist * -0.0f;
+    vec3.y = dist * g_standingPanelHeightScale;
+    vec1.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_standingPanelHalfWidthPositive) - g_sinTable[this->state.slots[ec].rotStart] * g_heightSpeedSign;
+    vec1.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_standingPanelHalfWidthPositive) + g_cosTable[this->state.slots[ec].rotStart] * g_heightSpeedSign;
+    vec1.y = dist * g_standingPanelNegativeZero;
     vec4.x = vec1.x;
     vec4.z = vec1.z;
-    vec4.y = dist * -0.6f;
+    vec4.y = dist * g_standingPanelHeightScale;
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<char>(this->state.slots[ec].process % 27) + 60, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   }
 }
