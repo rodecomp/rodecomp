@@ -7724,6 +7724,27 @@ int UIItemStoreSubWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   }
 }
 
+// INLINED
+static __forceinline void ScanItemStoreReplay(UIItemStoreWnd& wnd, std::intptr_t a, std::intptr_t b) {
+  const auto* bytes = reinterpret_cast<const unsigned char*>(a);
+  ItemListChunkHeader header;
+  header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+  unsigned offset = 6;
+  if (REPLAY_CHUNK_ITEM_STORE_BEGIN == header.type) {
+    bool scanning = true;
+    while (scanning && static_cast<unsigned>(b) > offset) {
+      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      offset += 6;
+      if (header.type == REPLAY_CHUNK_ITEM_STORE_END) {
+        wnd.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+        scanning = false;
+      } else {
+        offset += header.size;
+      }
+    }
+  }
+}
+
 // OFFSET: 0x0098E6C0
 // FUNCTION: fn_45490
 int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -7734,7 +7755,7 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     this->m_capacityText = FormatThreadText("%d/%d", a, b);
     this->Invalidate();
     return 0;
-  case UM_SETINFO:
+  case UM_SETINFO: {
     this->saved = reinterpret_cast<ItemStoreFindListInfo*>(a);
     if (!this->saved->IsValid()) {
       this->saved->Reset();
@@ -7742,11 +7763,12 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 
     this->Move(this->saved->x, this->saved->y);
     this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
-    this->m_sortOptionA = 3;
-    this->m_sortOptionB = 3;
-    this->m_sortOptionC = 3;
-    this->m_sortOptionD = 3;
-    this->m_sortOptionE = 4;
+    int* sortOptions = &this->m_sortOptionA;
+    sortOptions[0] = 3;
+    sortOptions[1] = 3;
+    sortOptions[2] = 3;
+    sortOptions[3] = 3;
+    sortOptions[4] = 4;
     for (int index = 0; index < 8; ++index) {
       if ((this->saved->openTabs & (1 << index)) != 0 && this->tabs[index]) {
         this->tabs[index]->SetChecked(CHECKBOX_CHECKED);
@@ -7755,6 +7777,7 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 
     this->Invalidate();
     return 0;
+  }
   case UM_COMMAND:
     switch (a) {
     case ID_CLOSE: {
@@ -7955,26 +7978,9 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     this->Invalidate();
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     return 0;
-  case UM_REPLAY_FRAMED_DATA: {
-    const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
-    unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_STORE_BEGIN == header.type) {
-      bool scanning = true;
-      while (scanning && static_cast<unsigned>(b) > offset) {
-        header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
-        offset += 6;
-        if (header.type == REPLAY_CHUNK_ITEM_STORE_END) {
-          this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          scanning = false;
-        } else {
-          offset += header.size;
-        }
-      }
-    }
+  case UM_REPLAY_FRAMED_DATA:
+    ScanItemStoreReplay(*this, a, b);
     return 0;
-  }
   case UM_COMBOBOX_SELECTED:
     if (sender == this->sortCombo) {
       bool* sortModes = &g_session.m_itemDefaultSort;
