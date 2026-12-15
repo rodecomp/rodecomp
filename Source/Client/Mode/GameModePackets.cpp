@@ -16662,13 +16662,14 @@ void CGameMode::SpawnStandingActor(
   entry.headPalette = headPalette;
   entry.bodyPalette = bodyPalette;
   entry.headDirection = headDir;
+  const std::int64_t shield = weapon >> 32;
   entry.guildId = guildId;
   entry.honor = honor;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.shield = static_cast<int>(shield);
   entry.virtue = virtue;
   entry.aid = aid;
-  entry.robe = robe;
   entry.guildVersion = guildVersion;
+  entry.robe = robe;
   if (objectType == PC_TYPE) {
     entry.state = 0;
   } else {
@@ -16716,7 +16717,7 @@ void CGameMode::SpawnStandingActor(
     g_championMonsterMgr->ApplyEffects(entry.job, actor, entry.aid);
   }
 
-  std::int64_t bossFlag = 0;
+  int bossFlag = 0;
   if (isBoss && actor->hpGaugeFlags <= 0) {
     actor->hpGaugeFlags = isBoss;
     bossFlag = 1;
