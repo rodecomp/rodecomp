@@ -13673,12 +13673,13 @@ static_assert(sizeof(MirrorSkillSpawnData) == 0x1C);
 // OFFSET: 0x00D60D70
 // FUNCTION: fn_21975
 void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y) {
+  const std::uint32_t actorId = aid;
   if (owner == g_session.m_aid) {
-    CGameActor* actor = this->scene->GetGameActorByAID(aid);
+    CGameActor* actor = this->scene->GetGameActorByAID(actorId);
     if (!actor) {
       ActorStandEntry entry;
       entry.cellX = x;
-      entry.aid = aid;
+      entry.aid = actorId;
       entry.cellY = y;
       entry.job = g_session.GetDisplayJob();
       entry.appearanceVariant = g_session.GetCurrentSex();
@@ -13686,13 +13687,12 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       entry.bodyCostume = g_session.m_bodyCostume;
       entry.headPalette = g_session.m_headPalette;
       entry.bodyPalette = g_session.m_bodyStyle;
-      entry.weapon = g_session.m_weapon;
-      entry.accessory = g_session.m_accessory;
+      entry.weaponLook = g_session.m_weaponLook;
       entry.shieldAppearance = g_session.m_shield;
+      entry.accessory = g_session.m_accessory;
       entry.accessory2 = g_session.m_accessory2;
       entry.accessory3 = g_session.m_accessory3;
       entry.robe = g_session.m_robe;
-      entry.shield = g_session.m_weaponLeft;
       entry.direction = 180;
 
       CPc* pc = new CPc;
@@ -13702,8 +13702,7 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       pc->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->scene->objects.push_back(pc);
       this->scene->actors.push_back(actor);
-      const std::uint32_t mirrorId = aid;
-      this->spriteMirrorActorIds.push_back(mirrorId);
+      this->spriteMirrorActorIds.push_back(aid);
       return;
     }
 
@@ -13712,14 +13711,14 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
     return;
   }
 
-  if (this->scene->GetSkillByAID(aid)) {
-    this->scene->RemoveSkill(aid);
+  if (this->scene->GetSkillByAID(actorId)) {
+    this->scene->RemoveSkill(actorId);
   }
 
   MirrorSkillSpawnData data;
   data.owner = owner;
   data.x = x;
-  data.aid = aid;
+  data.aid = actorId;
   data.type = UNT_SHINKIROU;
   data.y = y;
   data.visible = 1;
