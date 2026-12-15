@@ -417,7 +417,7 @@ constexpr void std::vector<std::pair<char const *,char const *>,std::allocator<s
 template <>
 // OFFSET: 0x00E03FD0
 // FUNCTION: fn_23709
-constexpr void std::vector<char const *,std::allocator<char const *> >::push_back(value_type&& _Val) {
+constexpr void std::vector<char *,std::allocator<char *> >::push_back(value_type&& _Val) {
   emplace_back(std::move(_Val));
 }
 

@@ -1308,8 +1308,8 @@ constexpr void std::_Sort_unchecked<myGPack::PakEntry *, myGPack::PakEntryNameLe
 
 template <>
 template <>
-// OFFSET: 0x00C818E0
-// FUNCTION: fn_20464
+// OFFSET: 0x005455C0
+// FUNCTION: fn_01831
 constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
   if (_Newsize > max_size()) {
     _Xlength();

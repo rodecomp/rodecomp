@@ -510,7 +510,7 @@ public:
   /* 52DC */ std::vector<std::pair<const char*, int>> m_commandOptions;
   /* 52E8 */ std::vector<std::pair<const char*, int>> m_chatCommands;
   /* 52F4 */ std::vector<std::pair<const char*, int>> m_windowCommands;
-  /* 5300 */ std::vector<const char*> m_shortcutCommands;
+  /* 5300 */ std::vector<char*> m_shortcutCommands;
   /* 530C */ int m_requestedCommandValue;
   /* 5310 */ std::map<std::string, MapPosEntry> m_mapPositions;
   /* 5318 */ std::map<std::string, MapPosEntry>* m_mapPosLists;

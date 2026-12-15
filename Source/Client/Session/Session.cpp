@@ -4170,23 +4170,23 @@ void CSession::InitCommandTables() {
     this->m_windowCommands.push_back(std::pair<const char*, int>("EmotionList", 76));
     this->m_windowCommands.push_back(std::pair<const char*, int>("PetInfo", 74));
   }
-  this->m_shortcutCommands.push_back("Alt + C");
-  this->m_shortcutCommands.push_back("Alt + A");
-  this->m_shortcutCommands.push_back("Alt + D");
-  this->m_shortcutCommands.push_back("Alt + O");
-  this->m_shortcutCommands.push_back("Alt + E");
-  this->m_shortcutCommands.push_back("Alt + W");
-  this->m_shortcutCommands.push_back("Alt + S");
-  this->m_shortcutCommands.push_back("Alt + Q");
-  this->m_shortcutCommands.push_back("Alt + V");
-  this->m_shortcutCommands.push_back("Alt + G");
-  this->m_shortcutCommands.push_back("Alt + P");
-  this->m_shortcutCommands.push_back("Alt + I");
-  this->m_shortcutCommands.push_back("Alt + Z");
-  this->m_shortcutCommands.push_back("Alt + H");
-  this->m_shortcutCommands.push_back("Alt + M");
-  this->m_shortcutCommands.push_back("Alt + L");
-  this->m_shortcutCommands.push_back("Alt + J");
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + C"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + A"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + D"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + O"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + E"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + W"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + S"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + Q"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + V"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + G"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + P"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + I"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + Z"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + H"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + M"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + L"));
+  this->m_shortcutCommands.push_back(const_cast<char*>("Alt + J"));
 }
 
 union SessionShopMapDtor {
