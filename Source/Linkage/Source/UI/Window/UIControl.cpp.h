@@ -3,14 +3,6 @@
 namespace AdventureGuide {
 class CUIPage;
 }
-namespace std {
-template <>
-class map<int, AdventureGuide::CUIPage*, less<int>, allocator<pair<int const, AdventureGuide::CUIPage*>>>
-    : public _Tree<_Tmap_traits<int, AdventureGuide::CUIPage*, less<int>, allocator<pair<int const, AdventureGuide::CUIPage*>>, false>> {
-public:
-  ~map() noexcept;
-};
-}
 #include <string>
 template <>
 inline std::map<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::map();
@@ -533,9 +525,6 @@ std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage *, std::less<int>, std
 }
 
 template __declspec(noinline) std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage*, std::less<int>, std::allocator<std::pair<int const, AdventureGuide::CUIPage*>>, 0>>::~_Tree() noexcept;
-// OFFSET: 0x009D9FA0
-// FUNCTION: fn_48633
-inline __declspec(noinline) std::map<int, AdventureGuide::CUIPage*>::~map() noexcept {}
 
 // OFFSET: 0x009E1200
 // FUNCTION: fn_14393

@@ -1,4 +1,21 @@
 #pragma once
+#include <map>
+namespace AdventureGuide {
+class CUIPage;
+}
+namespace std {
+template <>
+class map<int, AdventureGuide::CUIPage*, less<int>, allocator<pair<int const, AdventureGuide::CUIPage*>>>
+    : public _Tree<_Tmap_traits<int, AdventureGuide::CUIPage*, less<int>, allocator<pair<int const, AdventureGuide::CUIPage*>>, false>> {
+  using _Mybase = _Tree<_Tmap_traits<int, AdventureGuide::CUIPage*, less<int>, allocator<pair<int const, AdventureGuide::CUIPage*>>, false>>;
+public:
+  // INLINED
+  map(initializer_list<value_type> values) : _Mybase(key_compare()) {
+    insert(values);
+  }
+  ~map() noexcept;
+};
+}
 #include <regex>
 template <>
 inline std::string::const_iterator std::_Matcher<std::string::const_iterator,char,std::regex_traits<char>,std::string::const_iterator>::_Skip(std::string::const_iterator _First_arg, std::string::const_iterator _Last, std::_Node_base* _Node_arg);
@@ -71,6 +88,9 @@ constexpr size_t std::_Traits_find_first_not_of<std::char_traits<char>>(
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 extern template std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuide::CUIPage *> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> *>,std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> * const) noexcept;
 extern template std::_Tree<std::_Tmap_traits<int,AdventureGuide::CUIPage *,std::less<int>,std::allocator<std::pair<int const ,AdventureGuide::CUIPage *> >,0> >::~_Tree() noexcept;
+// OFFSET: 0x009D9FA0
+// FUNCTION: fn_48633
+inline std::map<int, AdventureGuide::CUIPage*>::~map() noexcept {}
 template <>
 // OFFSET: 0x009C02D0
 // FUNCTION: fn_13966
