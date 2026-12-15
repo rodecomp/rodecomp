@@ -451,13 +451,12 @@ void CUIProbabilityTable::Search() {
     return FindSubstring(data.name, keyword) != -1;
   };
 
-  const unsigned int selected = list->selected;
   auto start = list->data.begin();
   if (keyword != this->m_lastSearch) {
     start = list->data.begin();
   } else {
     int next = 0;
-    if (list->data.size() - 1 != selected) {
+    if (list->data.size() - 1 != list->selected) {
       next = static_cast<int>(list->selected) + 1;
     }
     std::advance(start, next);
