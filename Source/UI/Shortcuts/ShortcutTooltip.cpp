@@ -101,7 +101,8 @@ void UIShortCutWnd::OnMouseHover(int x, int y) {
       }
     }
   } else {
-    text = shortcut;
+    auto setText = [&text](const std::string& value) { text = value; };
+    setText(shortcut);
   }
 
   g_modeMgr.currentMode->ShowTooltip(text.c_str(), tooltipX, tooltipY, -1, 0, 1);
