@@ -124,8 +124,8 @@ void UIWindow::AddSpriteCellOverlay(
   vertices[3].v = record.v1;
   vertices[3].diffuse = color;
 
-  auto push = [this, primitive]() { this->m_overlayPrimitives.push_back(primitive); };
-  push();
+  auto push = [this](RenderPrimitive* overlay) { this->m_overlayPrimitives.emplace_back(overlay); };
+  push(primitive);
 }
 
 // OFFSET: 0x00A7A5C0
