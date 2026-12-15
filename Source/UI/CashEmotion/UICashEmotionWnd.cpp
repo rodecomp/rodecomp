@@ -1182,8 +1182,8 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
     case ID_RADIOBTN: {
       std::map<char, UIWindow*>::iterator current;
-      if (this->m_tab != CASH_EMOTION_TAB_NONE) {
-        const char tab = this->m_tab;
+      const char tab = this->m_tab;
+      if (tab != CASH_EMOTION_TAB_NONE) {
         current = this->m_tabs.find(tab);
         if (current == this->m_tabs.end() || sender == current->second) {
           break;
