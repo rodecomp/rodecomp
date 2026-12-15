@@ -677,16 +677,11 @@ bool UIWindow::Update(int redraw) {
     if (this->m_clip != 0) {
       int x = this->geometry.x;
       int width = this->geometry.width;
-      int sourceX;
-      if (x < 0) {
-        width += x;
-        sourceX = -x;
-        x = 0;
-      } else {
-        sourceX = 0;
-      }
+      width += x < 0 ? x : 0;
+      int sourceX = x < 0 ? -x : 0;
+      x = x < 0 ? 0 : x;
 
-      width = std::min(width, this->parent->geometry.width - x);
+      width = width < this->parent->geometry.width - x ? width : this->parent->geometry.width - x;
 
       int y = this->geometry.y;
       int height = this->geometry.height;
