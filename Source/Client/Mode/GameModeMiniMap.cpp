@@ -16,6 +16,8 @@
 #include "Render/Primitives/RenderPrimitivePool.h"
 #include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
+#include "Render/Projection/RenderProjection.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
@@ -268,7 +270,7 @@ void CGameMode::DrawMiniMap() {
     const float worldZ = player->placement.position.z;
     int cell[2];
     this->WorldCell(worldX, worldZ, cell[0], cell[1]);
-    const float half = 1.0f / (g_windowMgr.minimapZoom * 2.0f);
+    const float half = g_projectionDepthNumerator / (g_effectIconOuterRadius * g_windowMgr.minimapZoom);
     const float u = static_cast<float>(cell[0]) / static_cast<float>(width);
     const float v = static_cast<float>(height - cell[1]) / static_cast<float>(height);
     view.left = u - half;
@@ -278,27 +280,27 @@ void CGameMode::DrawMiniMap() {
     if (view.left < 0.0f) {
       view.left = 0.0f;
       view.right = half + half;
-      if (view.right > 1.0f) {
-        view.right = 1.0f;
+      if (view.right > g_projectionDepthNumerator) {
+        view.right = g_projectionDepthNumerator;
       }
     }
     if (view.top < 0.0f) {
       view.top = 0.0f;
       view.bottom = half + half;
-      if (view.bottom > 1.0f) {
-        view.bottom = 1.0f;
+      if (view.bottom > g_projectionDepthNumerator) {
+        view.bottom = g_projectionDepthNumerator;
       }
     }
-    if (view.right > 1.0f) {
+    if (view.right > g_projectionDepthNumerator) {
       view.right = 1.0f;
-      view.left = 1.0f - (half + half);
+      view.left = g_projectionDepthNumerator - (half + half);
       if (view.left < 0.0f) {
         view.left = 0.0f;
       }
     }
-    if (view.bottom > 1.0f) {
+    if (view.bottom > g_projectionDepthNumerator) {
       view.bottom = 1.0f;
-      view.top = 1.0f - (half + half);
+      view.top = g_projectionDepthNumerator - (half + half);
       if (view.top < 0.0f) {
         view.top = 0.0f;
       }
