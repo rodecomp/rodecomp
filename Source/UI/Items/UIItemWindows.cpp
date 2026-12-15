@@ -1001,6 +1001,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   case UM_COMMAND: {
     char applyText[12];
     this->RecordResponse(static_cast<int>(a), b, c, d);
+    CMode* mode = g_modeMgr.currentMode;
     switch (a) {
     case ID_OK: {
       if (this->cashShopMode) {
@@ -1057,7 +1058,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         }
         return 0;
       } else {
-        g_modeMgr.currentMode->SendMsg(MM_REQ_PURCHASE, 0, 0, 0, 0);
+        mode->SendMsg(MM_REQ_PURCHASE, 0, 0, 0, 0);
       }
       break;
     }
@@ -1085,7 +1086,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       return 0;
     }
 
-    g_modeMgr.currentMode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
+    mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
     g_session.ClearTradeItems();
     return 0;
   }
