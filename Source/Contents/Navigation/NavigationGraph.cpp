@@ -74,8 +74,8 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
       if (direct) {
         const int cost = entry.cost;
         if (this->range > cost) {
-          this->range = cost;
           best = i;
+          this->range = cost;
         }
         result = this->range;
         goto found;
@@ -84,8 +84,8 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
         if (entry.link == end.link) {
           const int cost = entry.cost + end.cost;
           if (this->range > cost) {
-            this->range = cost;
             best = i;
+            this->range = cost;
           }
           result = this->range;
           goto found;
