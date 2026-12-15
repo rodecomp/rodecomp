@@ -10903,28 +10903,29 @@ void CRagEffect::SkyCloud(char kind) {
 
     this->scene.lastPrim->state.slots[index].height[8] = static_cast<float>(ClampedRandom(360));
 
+    auto setPanel = [this, index](char panel) { this->scene.lastPrim->state.slots[index].flag1[2] = panel; };
     if (kind == 3) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PEACH;
+      setPanel(FIELD_PANEL_PEACH);
     } else if (kind == 5) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_DARK_RED;
+      setPanel(FIELD_PANEL_DARK_RED);
     } else if (kind == 7) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_BLACK;
+      setPanel(FIELD_PANEL_BLACK);
     } else if (kind == 8) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PALE_RED;
+      setPanel(FIELD_PANEL_PALE_RED);
     } else if (kind == 9) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_ANIMATED_WHITE;
+      setPanel(FIELD_PANEL_ANIMATED_WHITE);
     } else if (kind == 15) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_LOWERED_WHITE;
+      setPanel(FIELD_PANEL_LOWERED_WHITE);
     } else if (kind == 11) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_DARK_RED;
+      setPanel(FIELD_PANEL_DARK_RED);
     } else if (kind == 12) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_BLACK;
+      setPanel(FIELD_PANEL_BLACK);
     } else if (kind == 13) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PALE_RED;
+      setPanel(FIELD_PANEL_PALE_RED);
     } else if (kind == 14) {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_INDIGO;
+      setPanel(FIELD_PANEL_INDIGO);
     } else {
-      this->scene.lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_WHITE_ALPHA_BLEND;
+      setPanel(FIELD_PANEL_WHITE_ALPHA_BLEND);
     }
   }
 }
