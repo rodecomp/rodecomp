@@ -435,7 +435,8 @@ int UIWindowMgr::ProcessMouse() {
   }
 
   for (auto entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {
-    if (entry->second && entry->second->cursorState != 0) {
+    auto* browser = entry->second;
+    if (browser && browser->cursorState != 0) {
       handled = 1;
       break;
     }
