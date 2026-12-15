@@ -1141,14 +1141,14 @@ bool CEffectPrim::PrimSpiralFade() {
 
     const int process = slot.process + 1;
     slot.process = process;
-    if (process <= 0) {
+    if (process < 1) {
       continue;
     }
 
     const char mode = slot.flag1[0];
     if (process <= 10) {
       slot.height[13] += 20.0f;
-    } else if (mode > 0) {
+    } else if (mode >= SPIRAL_FADE_REVERSED_EARLY_FADE) {
       if (process > 90) {
         slot.height[13] -= 5.0f;
         if (slot.height[13] < 0.0f) {
