@@ -714,7 +714,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         headPalette = palette->palette;
       }
 
-      const int drawX = x + headX;
+      const int& drawX = x + headX;
       owner->geometry.surface->DrawScaledSprite(drawX, y + headY, width, height, sprites[1], headFrame, offsetX, offsetY, scale, headPalette);
     }
   }
