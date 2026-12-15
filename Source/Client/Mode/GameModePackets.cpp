@@ -5752,7 +5752,7 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
       const int emotion = g_cashEmotionMgr->GetSpecialEmotion(CashEmotionSpecial::ChatProhibit);
       this->scene->player->SendMsg(nullptr, AM_CASH_EMOTION, 0, emotion, 0, 0, 0, 0);
     } else {
-      text = LookupMessage(MSI_BAD_MANNER_END);
+      text.assign(LookupMessage(MSI_BAD_MANNER_END));
       this->scene->player->SendMsg(nullptr, AM_DELETE_PROHIBITEFFECT, 0, 0, 0, 0, 0, 0);
     }
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xFFFF, 0, 0, 0);
