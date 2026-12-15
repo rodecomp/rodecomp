@@ -81,20 +81,20 @@ bool UISelectReplayDataWnd::UpdateInfo() {
       case ServerLocal:
         service = "Local";
         break;
-      case ServerInstantEvent:
-        service = "InstantEvent";
-        break;
-      case ServerPvp:
-        service = "PVP";
-        break;
       default:
-        service = "Data Error";
+        service.assign("Data Error");
         this->m_texts[0]->SetTextFitted("");
         this->m_texts[1]->SetTextFitted(LookupMessage(MSI_REPLAY_NOREPLAYFILE));
         this->m_texts[2]->SetTextFitted("");
         this->m_texts[3]->SetTextFitted("");
         this->m_texts[4]->SetTextFitted("");
         return false;
+      case ServerInstantEvent:
+        service = "InstantEvent";
+        break;
+      case ServerPvp:
+        service = "PVP";
+        break;
       case ServerPk:
         service = "PK";
         break;
