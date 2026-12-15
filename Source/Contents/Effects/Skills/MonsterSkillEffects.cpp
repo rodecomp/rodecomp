@@ -93,7 +93,7 @@ static __forceinline void TransformPoint(vector3d& result, const matrix& transfo
 }
 
 // INLINED
-static __forceinline vector3d Transformed(const matrix& transform, const vector3d& point) {
+static __forceinline vector3d Transformed(const matrix& transform, const vector3d point) {
   return {point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9],
           point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10],
           point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11]};
