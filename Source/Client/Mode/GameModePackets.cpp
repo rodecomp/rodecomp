@@ -11668,8 +11668,8 @@ void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
       }
       g_soundMgr->PlayWave("effect\\number_change.wav", sceneRef->player->placement.position.x, 0.0f, sceneRef->player->placement.position.z, 250, 40, 1.0f, 0);
     }
-    static_cast<CPlayer*>(sceneRef->player)->pkTotal = packet->value;
-    static_cast<CPlayer*>(sceneRef->player)->pkRank = packet->count;
+    static_cast<CPlayer*>(actor)->pkTotal = packet->value;
+    static_cast<CPlayer*>(actor)->pkRank = packet->count;
   } else {
     actor = sceneRef->GetGameActorByAID(packet->aid);
     const std::uint32_t state = actor->GetStateFlags();
