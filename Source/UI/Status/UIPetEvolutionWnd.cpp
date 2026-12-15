@@ -165,7 +165,8 @@ int UIPetEvolutionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       packet->packetLength = static_cast<std::uint16_t>(length);
       packet->evolvedEggId = evolvedEggId;
       std::memcpy(packet->materials, materials.data(), materials.size() * 2);
-      GetRagConnection().Send(static_cast<short>(materials.size() * 2 + 8), packet);
+      auto& connection = GetRagConnection();
+      connection.Send(static_cast<short>(materials.size() * 2 + 8), buffer);
       g_windowMgr.CloseWindow(WID_PETEVOLUTIONWND);
       break;
     }
