@@ -199,8 +199,10 @@ void CMapChainEffect::OnProcess() {
       if (particle->rowIndex > 5) {
         const int delta = particle->elapsedFrames % 600 <= 250 ? 3 : -3;
         int alpha = particle->alpha + delta;
-        alpha = std::min(alpha, 255);
-        particle->alpha = std::max(alpha, 0);
+        if (alpha >= 255) {
+          alpha = 255;
+        }
+        particle->alpha = alpha > 0 ? alpha : 0;
       }
 
       matrix rotation;
@@ -217,8 +219,8 @@ void CMapChainEffect::OnProcess() {
       const float centerZ = (particle->scale * g_cosTable[tilt]) * g_cosTable[index];
       const float centerX = (g_sinTable[tilt] * particle->scale) * g_cosTable[index];
       const float centerY = particle->scale * g_sinTable[index];
-      const float sideX = particle->speedParameter * g_cosTable[tilt];
       const float sideZ = -g_sinTable[tilt] * particle->speedParameter;
+      const float sideX = particle->speedParameter * g_cosTable[tilt];
 
       const float animation = particle->animationParameter;
       auto& vertices = particle->vertices;
