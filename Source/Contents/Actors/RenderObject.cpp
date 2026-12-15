@@ -5002,7 +5002,11 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
         if (this->msgEffectList.size() != 0) {
           for (auto it = this->msgEffectList.begin(); it != this->msgEffectList.end(); ++it) {
-            static_cast<CMsgEffect*>(*it)->m_visible = this->render.accountId == g_session.m_aid;
+            if (this->render.accountId == g_session.m_aid) {
+              static_cast<CMsgEffect*>(*it)->m_visible = true;
+            } else {
+              static_cast<CMsgEffect*>(*it)->m_visible = false;
+            }
           }
         }
       }
