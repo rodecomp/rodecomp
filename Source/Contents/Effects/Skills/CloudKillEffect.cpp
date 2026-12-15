@@ -1,5 +1,6 @@
 #include "Contents/Effects/Skills/CloudKillEffect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
@@ -130,8 +131,8 @@ static __forceinline void AdvanceSpriteVelocity(CSpriteParticle* particle) {
   const float* values = particle->rotation.values;
   const float speed = particle->acceleration + particle->frameDelay;
   particle->frameDelay = speed;
-  const vector3d velocity = {values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9] + particle->velocity.x,
-                             values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10] + particle->velocity.y,
+  const vector3d velocity = {values[3] * g_zeroValue + values[0] * g_zeroValue + speed * values[6] + values[9] + particle->velocity.x,
+                             values[4] * g_zeroValue + values[1] * g_zeroValue + speed * values[7] + values[10] + particle->velocity.y,
                              values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11] + particle->velocity.z};
   particle->velocity = velocity;
 }
