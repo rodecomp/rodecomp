@@ -91,10 +91,10 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         break;
       }
 
-      const int left = static_cast<int>(j % columns) * 4;
-      const int top = static_cast<int>(j / columns) * 4;
       int dark = 0;
       int bright = 0;
+      const int left = static_cast<int>(j % columns) * 4;
+      const int top = static_cast<int>(j / columns) * 4;
 
       for (int k = 0; k < 16; ++k) {
         int x = left + k % 4;
@@ -109,11 +109,12 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         const WORD sample = static_cast<WORD>(pixel);
         const DWORD green = this->UnpackGreen(sample);
         const DWORD blue = this->UnpackBlue(sample);
+        const DWORD greenBlue = green + blue;
         const DWORD red = this->UnpackRed(sample);
         if (pattern[k]) {
-          bright += green + blue + red;
+          bright += greenBlue + red;
         } else {
-          dark += green + blue + red;
+          dark += greenBlue + red;
         }
       }
 
