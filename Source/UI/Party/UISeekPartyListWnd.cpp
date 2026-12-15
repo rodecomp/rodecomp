@@ -271,7 +271,7 @@ void UISeekPartyListWnd::Paint() {
         this->DrawTextAt(76, textY, this->ClipTextToWidth(entry.charName.c_str(), 130, 0, 12, 0), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(215, textY, entry.level.c_str(), 0, 0, 12, 0, 0, 0);
         this->DrawTextAt(280, textY, entry.location.c_str(), 0, 0, 12, 0, 0, 0);
-        this->DrawTextAt(22, firstRowY + drawn * rowHeight + 23, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
+        this->DrawTextAt(22, textY + 20, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
         ++drawn;
       }
     }
