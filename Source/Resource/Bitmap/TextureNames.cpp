@@ -73,7 +73,8 @@ const char* Resolve(const char* name) {
       uiPath.clear();
       const int length = static_cast<int>(size) - 15;
       for (int index = 0; index < length; ++index) {
-        uiPath.push_back(path.data()[index + 15]);
+        const int offset = index + 15;
+        uiPath.push_back(path.data()[offset]);
       }
 
       uiPath = "UI\\" + uiPath;
