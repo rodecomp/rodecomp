@@ -188,7 +188,8 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
     if (slot.life > 0 && this->state.alpha > 0.0f) {
       for (int seg = 0; seg < this->state.numSegment; ++seg) {
         const EffectPrimitiveRecord& record = this->state.records[seg];
-        const float depth = record.position.y * wtm.values[5] + record.position.x * wtm.values[2] + record.position.z * wtm.values[8] + wtm.values[11];
+        const vector3d& pos = record.position;
+        const float depth = pos.y * wtm.values[5] + pos.x * wtm.values[2] + pos.z * wtm.values[8] + wtm.values[11];
 
         float screenX;
         float screenY;
