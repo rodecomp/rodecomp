@@ -68,7 +68,8 @@ void UIRoMapWnd::DrawDashedArrow(
   next.y = stepY + current.y;
 
   if (PointDistance(start, next) < visibleDistance) {
-    const ScreenPoint halfStep = {stepX * 0.5f, stepY * 0.5f};
+    const float halfDepth = g_depthAverageHalf;
+    const ScreenPoint halfStep = {stepX * halfDepth, stepY * halfDepth};
     const float halfStepX = halfStep.x;
     const float halfStepY = halfStep.y;
     ScreenPoint p0;
@@ -93,8 +94,9 @@ void UIRoMapWnd::DrawDashedArrow(
   }
 
   if (progress < g_projectionDepthNumerator) {
-    const ScreenPoint tipBase = {(sideX * 0.5f + next.x) - static_cast<float>(thickness) * direction.x,
-                                 (sideY * 0.5f + next.y) - static_cast<float>(thickness) * direction.y};
+    const float tipDepth = g_depthAverageHalf;
+    const ScreenPoint tipBase = {(sideX * tipDepth + next.x) - static_cast<float>(thickness) * direction.x,
+                                 (sideY * tipDepth + next.y) - static_cast<float>(thickness) * direction.y};
     const float tipBaseX = tipBase.x;
     const float tipBaseY = tipBase.y;
     const int headX = headSize;
@@ -271,13 +273,13 @@ void UIRoMapWnd::DrawArrow(
   const float normalY = normal * sine;
   const float offsetX = static_cast<float>(bodyWidth) * normalX;
   const float offsetY = static_cast<float>(bodyWidth) * normalY;
+  ScreenPoint sideStart = {offsetX + from.x, offsetY + from.y};
+  ScreenPoint sideEnd = {offsetX + to.x, offsetY + to.y};
   ScreenPoint ends[2];
   ends[0] = from;
   ends[1] = to;
   ScreenPoint& start = ends[0];
   ScreenPoint& end = ends[1];
-  ScreenPoint sideStart = {offsetX + from.x, offsetY + from.y};
-  ScreenPoint sideEnd = {offsetX + to.x, offsetY + to.y};
 
   ScreenPoint mid;
   ScreenPoint corner;
