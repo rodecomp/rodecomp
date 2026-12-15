@@ -1,4 +1,5 @@
 #include "Contents/Effects/Skills/BezierArcThrowEffect.h"
+#include "Contents/Effects/Core/EffectPoint.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -10,9 +11,10 @@
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cmath>
+#include <cstring>
 
 // INLINED
-static vector3d Subtract(const vector3d& left, const vector3d& right) {
+static inline vector3d Subtract(const vector3d& left, const vector3d& right) {
   return vector3d{left.x - right.x, left.y - right.y, left.z - right.z};
 }
 
@@ -53,7 +55,7 @@ static vector3d TransformToWorld(const matrix& inverse, const vector3d& point) {
 }
 
 // INLINED
-static vector3d TransformPoint(const matrix& transform, const vector3d& point) {
+static inline vector3d TransformPoint(const matrix& transform, const vector3d& point) {
   vector3d result;
   result.x = point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9];
   result.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
@@ -106,66 +108,89 @@ void CBezierArcThrowEffect::Open() {
   }
 }
 
+
+// INLINED
+static __forceinline float BezierWeight(float value) {
+  return static_cast<float>(std::pow(static_cast<double>(value), 2.0));
+}
+
+
+// INLINED
+static __forceinline void StoreBezierPosition(CEZ2STRParticle* particle, float mx, float my, float mz, float lx, float ly, float lz, float fx, float fy, float fz) {
+  particle->position.x = mx + lx + fx;
+  particle->position.y = my + ly + fy;
+  particle->position.z = mz + lz + fz;
+}
+
+
+// INLINED
+static __forceinline vector3d BezierMiddleVec(vector3d rotated, float scale) {
+  return rotated * scale;
+}
+
 // OFFSET: 0x007AB340
 // FUNCTION: fn_09110
 void CBezierArcThrowEffect::OnProcess() {
-  if (!this->m_active) {
+  if (this->m_active == false) {
     return;
   }
 
-  CRenderObject* actor = FindRenderObject(this->actor);
+  const float& progress = this->m_progress;
+  CRenderObject* const actor = FindRenderObject(this->actor);
   if (!actor || !this->m_particle) {
-    this->m_active = false;
+    this->m_active = 0;
     return;
   }
 
+  const vector3d& startRef = this->m_target;
+  matrix rotation;
   const vector3d actorPos = actor->placement.position;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  vector3d actorView = TransformToView(view, actorPos);
-  float targetViewX = this->m_target.y * view.values[3];
-  targetViewX += this->m_target.x * view.values[0];
-  targetViewX += this->m_target.z * view.values[6];
-  targetViewX += view.values[9];
+  vector3d actorView{TransformToView(view, actorPos)};
+  float targetViewX;
+  targetViewX = this->m_target.y * view.values[3] + this->m_target.x * view.values[0] + this->m_target.z * view.values[6] + view.values[9];
 
-  matrix rotation;
   if (targetViewX >= actorView.x) {
     rotation.MakeYRotation(240.0f / 180.0f * 3.141592f);
   } else {
     rotation.MakeYRotation(120.0f / 180.0f * 3.141592f);
   }
 
-  actorView.y -= 10.0f;
-  vector3d ctrlPt = TransformToWorld(g_modeMgr.GetGameMode()->camera->frame.inverse, actorView);
-  this->m_progress -= 0.07f;
+  actorView.y = actorView.y - 10.0f;
+  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+  vector3d ctrlPt{TransformToWorld(inverse, actorView)};
+  this->m_progress = this->m_progress - 0.07f;
 
   const vector3d delta = Subtract(this->m_target, ctrlPt);
 
-  float distSq = delta.y * delta.y + delta.x * delta.x + delta.z * delta.z;
-  float dist = SquareRoot(distSq);
-  float invDist = 1.0f / SquareRoot(distSq);
+  const float distSq = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
+  const float dist = SquareRoot(distSq);
+  const float invDist = 1.0f / SquareRoot(distSq);
 
   vector3d norm;
-  norm.x = delta.x * invDist * dist;
-  norm.y = delta.y * invDist * dist;
-  norm.z = delta.z * invDist * dist;
+  norm.x = invDist * delta.x * dist;
+  norm.y = invDist * delta.y * dist;
+  norm.z = invDist * delta.z * dist;
 
   vector3d rotated;
-  vector3d start = this->m_target;
+  vector3d start = startRef;
   rotated = TransformPoint(rotation, norm);
-  float t = this->m_progress;
+  float t = progress;
   float u = 1.0f - t;
-  const vector3d first = start * static_cast<float>(std::pow(static_cast<double>(u), 2.0));
-  const vector3d last = ctrlPt * static_cast<float>(std::pow(static_cast<double>(t), 2.0));
+  const vector3d firstVec = start * BezierWeight(u);
+  const EffectPoint first{firstVec.x, firstVec.y, firstVec.z};
+  const vector3d lastVec = ctrlPt * BezierWeight(t);
+  const EffectPoint last{lastVec.x, lastVec.y, lastVec.z};
   rotated += this->m_target;
-  const vector3d middle = rotated * ((t + t) * u);
-
   CEZ2STRParticle* particle = this->m_particle;
-  particle->position.x = middle.x + last.x + first.x;
-  particle->position.y = middle.y + last.y + first.y;
-  particle->position.z = middle.z + last.z + first.z;
+  const float middleWeight = (t + t) * u;
+  const vector3d middleVec = BezierMiddleVec(rotated, middleWeight);
+  const EffectPoint middle{middleVec.x, middleVec.y, middleVec.z};
 
-  this->m_particle->Process(0.0f, 0.0f, 0.0f);
-  if (0.0f >= this->m_progress) {
+  StoreBezierPosition(particle, middle.x, middle.y, middle.z, last.x, last.y, last.z, first.x, first.y, first.z);
+
+  particle->Process(0.0f, 0.0f, 0.0f);
+  if (0.0f >= progress) {
     FreeParticle(this->m_particle);
     this->m_particle = nullptr;
   }
