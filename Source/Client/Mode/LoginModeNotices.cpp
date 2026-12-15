@@ -102,7 +102,7 @@ void CLoginMode::ReceiveNotifyBan(const unsigned char* data) {
   const NotifyBanPacket* packet = reinterpret_cast<const NotifyBanPacket*>(data);
   char text[256];
   text[0] = '\0';
-  const int errorCode = packet->errorCode;
+  const int errorCode = reinterpret_cast<const NotifyBanPacket*>(data)->errorCode;
   GetRagConnection().Close();
   switch (errorCode) {
   case BAN_UNFAIR:
