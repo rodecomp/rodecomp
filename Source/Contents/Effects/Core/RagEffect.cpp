@@ -15211,8 +15211,8 @@ void CRagEffect::SendMsg(
   case AM_SETCOUNT:
     if (first == SETCOUNT_EFFECT_COLOR) {
       if (second == EF_TWOHANDQUICKEN) {
-        this->placement.position.y = 200.0f;
         this->placement.position.x = 200.0f;
+        this->placement.position.y = 200.0f;
         this->placement.position.z = 0.0f;
       } else if (second == EF_OVERTHRUST) {
         this->placement.position.x = 250.0f;
@@ -15253,10 +15253,8 @@ void CRagEffect::SendMsg(
         this->placement.position.z = -2.0f;
       }
     } else {
-      this->state.count = static_cast<std::uint32_t>(first);
-      if (static_cast<int>(this->state.count) > 50) {
-        this->state.count = 50;
-      }
+      const int count = static_cast<int>(first);
+      this->state.count = static_cast<std::uint32_t>(count > 50 ? 50 : count);
     }
     break;
   case AM_SETPOS:
