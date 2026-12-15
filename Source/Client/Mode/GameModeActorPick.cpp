@@ -479,14 +479,10 @@ void CGameMode::UpdateBalloons() {
 // OFFSET: 0x00CE2880
 // FUNCTION: fn_21334
 int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
-  const std::uint32_t& aid = pick->accountId;
-  CPlayer*& player = this->scene->player;
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
-  const int& siegeMode = g_session.m_isSiegeZone;
-  const std::uint32_t& homunAid = g_session.m_homunAid;
-  const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
-  GuildInfo* guildInfo = &g_guildInfo;
+  const std::uint32_t& aid = pick->accountId;
+  CPlayer*& player = this->scene->player;
 
   if (aid != g_session.m_aid) {
     switch (pick->kind) {
@@ -503,8 +499,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         if (g_session.IsPlayerJob(pick->job)) {
           const std::intptr_t mode = this->skillUseType;
           int skillMode;
-          unsigned int shift;
-          unsigned int support;
+          unsigned char shift;
+          unsigned char support;
           unsigned int attack;
           if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
             skillMode = 1;
@@ -536,7 +532,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
             if (this->scene->isSiegeMode != 0) {
               if (actor != nullptr) {
-                if (!g_session.IsLocalPlayerAid(actor->GetGdid()) && !guildInfo->HasRelatedGuild(actor->GetGdid())) {
+                if (!g_session.IsLocalPlayerAid(actor->GetGdid()) && !g_guildInfo.HasRelatedGuild(actor->GetGdid())) {
                   attack = 1;
                 } else {
                   attack = 0;
@@ -549,7 +545,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                   }
                 }
               }
-            } else if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isEventPVPMode != 0 || siegeMode != 0) {
+            } else if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isEventPVPMode != 0 || g_session.m_isSiegeZone != 0) {
               if (!g_session.IsPartyMember(aid, true)) {
                 attack = 1;
               }
@@ -737,10 +733,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           }
         } else {
           CWorld* scene = this->scene;
-          if (scene->isPKZone == 1 || siegeMode == 1 || scene->isSiegeMode == 1) {
+          if (scene->isPKZone == 1 || g_session.m_isSiegeZone == 1 || scene->isSiegeMode == 1) {
             if (scene->isSiegeMode == 1) {
               CGameActor* owner = scene->GetGameActorByAID(actor->emblemVersion);
-              if (owner == nullptr || g_session.IsLocalPlayerAid(owner->GetGdid()) == 1 || guildInfo->HasRelatedGuild(owner->GetGdid()) == true) {
+              if (owner == nullptr || g_session.IsLocalPlayerAid(owner->GetGdid()) == 1 || g_guildInfo.HasRelatedGuild(owner->GetGdid()) == true) {
                 break;
               }
             }
@@ -811,7 +807,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         if (g_session.homunAlive) {
           if (g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
             if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-              CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
+              CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
                 message.type = ATTACK_OBJECT_CMD;
@@ -819,7 +815,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                 homun->SetResMsg2AI(&message, 0);
               }
             } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == aid) {
-              CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
+              CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
                 message.type = ATTACK_OBJECT_CMD;
@@ -839,7 +835,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           }
 
           if (g_session.homunAlive && g_mouse.buttons[0] == 1 && g_session.IsHomunculusSkill(this->skillId)) {
-            CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
+            CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
             if (homun != nullptr && homun->HasActiveHomunculusAI()) {
               AiMessage message = {};
               message.type = SKILL_OBJECT_CMD;
@@ -854,7 +850,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
         if (g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
           if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
-            CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+            CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
               message.type = ATTACK_OBJECT_CMD;
@@ -862,7 +858,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               mercenary->SetResMsg2AI(&message, 1);
             }
           } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == aid) {
-            CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+            CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
               message.type = ATTACK_OBJECT_CMD;
@@ -882,7 +878,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
 
         if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
-          CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
+          CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
             AiMessage message = {};
             message.type = SKILL_OBJECT_CMD;
@@ -924,17 +920,22 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       const std::intptr_t mode = this->skillUseType;
+      unsigned char shift;
+      unsigned char support;
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-        const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        support = IsSupportSkill(this->skillId);
         attack = shift;
-        if (IsSupportSkill(this->skillId)) {
+        if (support) {
           attack = shift == 0;
         }
       } else {
-        attack = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        attack = shift;
+        support = 0;
       }
-      if (pick->healthState != 0 || this->scene->isPKZone != 0 || siegeMode != 0) {
+      if (pick->healthState != 0 || this->scene->isPKZone != 0 || g_session.m_isSiegeZone != 0) {
         attack = 1;
       }
       if (selfTargetOption != 0) {
@@ -946,10 +947,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         CGameActor* companion;
         bool active = false;
         if (g_session.IsHomunculusSkill(this->skillId) && g_session.homunAlive) {
-          companion = this->scene->GetGameActorByAID(homunAid);
+          companion = this->scene->GetGameActorByAID(g_session.m_homunAid);
           active = companion != nullptr && companion->HasActiveHomunculusAI();
         } else if (g_session.IsMercenarySkill(this->skillId) && g_session.mercenaryAlive) {
-          companion = this->scene->GetGameActorByAID(mercenaryAid);
+          companion = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (companion != nullptr && companion->HasActiveMercenaryAI()) {
             index = 1;
             active = true;
@@ -1033,9 +1034,9 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
       if (g_session.IsMercenaryJob(pick->job)) {
         CWorld* scene = this->scene;
-        if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(aid))) {
+        if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid))) {
           result = MOUSE_INPUT_UNHANDLED;
-          if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) && !g_session.IsHomunAid(aid)) {
+          if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid)) {
             this->SetCursorAction(CURSOR_ACTION_ATTACK);
           }
           this->RequestPlayerAction(aid, 1);
@@ -1046,21 +1047,26 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
       result = MOUSE_INPUT_UNHANDLED;
       const std::intptr_t mode = this->skillUseType;
+      unsigned char shift;
+      unsigned char support;
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-        const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        support = IsSupportSkill(this->skillId);
         attack = shift;
-        if (IsSupportSkill(this->skillId)) {
+        if (support) {
           attack = shift == 0;
         }
       } else {
-        attack = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        attack = shift;
+        support = 0;
       }
-      if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || siegeMode != 0) {
+      if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) {
         attack = 1;
       }
 
-      const bool self = aid == mercenaryAid;
+      const bool self = aid == g_session.m_mercenaryAid;
       if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
         break;
       }
