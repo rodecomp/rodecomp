@@ -193,23 +193,19 @@ namespace {
 std::string BitmapPath(const std::string& bitmapName) {
   return bitmapName + ".bmp";
 }
-// INLINED
-std::string SpritePath(const std::string& bitmapName) {
-  return "sprite\\" + bitmapName;
-}
 }
 // OFFSET: 0x007ACF50
 // FUNCTION: fn_09128
 void CTipBoxMgr::Sub7ACF50() {
-  if (this->m_currentEntry.bitmapName.size() == 0) {
+  if (this->m_currentEntry.bitmapName.empty()) {
     this->m_image.kind = TIP_BOX_IMAGE_NONE;
     return;
   }
 
   const int cell = this->m_currentEntry.imageCell - 1;
-  const float cellWidth = static_cast<float>(this->m_width) / 3.0f;
   const int row = cell / 3;
   const int column = cell % 3;
+  const float cellWidth = static_cast<float>(this->m_width) / 3.0f;
   const float cellHeight = static_cast<float>(this->m_height) / 3.0f;
   const std::size_t found = this->m_currentEntry.bitmapName.find("유저인터페이스\\");
 
@@ -230,15 +226,14 @@ void CTipBoxMgr::Sub7ACF50() {
     this->m_image.x -= static_cast<float>(bitmap->image.width) * 0.5f * scale;
     this->m_image.y -= static_cast<float>(bitmap->image.height) * 0.5f * scale;
 
-    if (1.0f > this->m_image.x) {
-      const float clip = 1.0f - this->m_image.x;
+    if (this->m_image.x < 1.0f) {
+      this->m_image.clipX = static_cast<int>(1.0f - this->m_image.x);
       this->m_image.x = 1.0f;
-      this->m_image.clipX = static_cast<int>(clip);
     } else {
       this->m_image.clipX = 0;
     }
 
-    if (17.0f > this->m_image.y) {
+    if (this->m_image.y < 17.0f) {
       this->m_image.clipY = static_cast<int>(17.0f - this->m_image.y);
       this->m_image.y = static_cast<float>(this->m_maximumId);
     } else {
@@ -250,7 +245,7 @@ void CTipBoxMgr::Sub7ACF50() {
     this->m_image.kind = TIP_BOX_IMAGE_BITMAP;
     this->m_image.scale = scale;
   } else {
-    this->m_image.path = SpritePath(this->m_currentEntry.bitmapName);
+    this->m_image.path = "sprite\\" + this->m_currentEntry.bitmapName;
 
     const auto* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(this->m_image.path + ".spr"));
     if (!sprite) {
