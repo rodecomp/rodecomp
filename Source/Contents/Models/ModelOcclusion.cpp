@@ -7,13 +7,14 @@ __declspec(noinline) int Intersects(const float* ray, const OrientedBounds& boun
   float near = -999999.0f;
   float far = 999999.0f;
   const float deltaX = bounds.center[0] - ray[0];
+  const float deltaZ = bounds.center[2] - ray[2];
   const float deltaY = bounds.center[1] - ray[1];
   {
     const float d0 = bounds.u.x;
     const float d1 = bounds.u.y;
     const float d2 = bounds.u.z;
     const float x = deltaX * d0;
-    const float distance = (deltaY * d1 + x) + (bounds.center[2] - ray[2]) * d2;
+    const float distance = (deltaY * d1 + x) + deltaZ * d2;
     const float along = (ray[3] * d0 + ray[4] * d1) + ray[5] * d2;
     const float radius = bounds.halfSize[0];
     if (std::fabs(along) > 0.00001f) {
@@ -36,7 +37,7 @@ __declspec(noinline) int Intersects(const float* ray, const OrientedBounds& boun
     const float d2 = bounds.v.z;
     const float x = deltaX * d0;
     const float y = deltaY * d1;
-    const float distance = (y + x) + (bounds.center[2] - ray[2]) * d2;
+    const float distance = (y + x) + deltaZ * d2;
     const float along = (ray[3] * d0 + ray[4] * d1) + ray[5] * d2;
     const float radius = bounds.halfSize[1];
     if (std::fabs(along) > 0.00001f) {
@@ -59,7 +60,7 @@ __declspec(noinline) int Intersects(const float* ray, const OrientedBounds& boun
     const float d2 = bounds.w.z;
     const float x = deltaX * d0;
     const float y = deltaY * d1;
-    const float distance = (y + x) + (bounds.center[2] - ray[2]) * d2;
+    const float distance = (y + x) + deltaZ * d2;
     const float along = (ray[3] * d0 + ray[4] * d1) + ray[5] * d2;
     const float radius = bounds.halfSize[2];
     if (std::fabs(along) > 0.00001f) {
