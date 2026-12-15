@@ -145,8 +145,10 @@ void CCrimsonArrowEffect::OnProcess() {
   vector3d offset;
   offset = emitter->offset;
   emitter->position.x = offset.x + base.x;
-  emitter->position.y = offset.y + base.y;
-  emitter->position.z = offset.z + base.z;
+  offset.y += base.y;
+  offset.z += base.z;
+  emitter->position.y = offset.y;
+  emitter->position.z = offset.z;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
