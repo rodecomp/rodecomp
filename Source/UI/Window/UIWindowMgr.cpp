@@ -5325,10 +5325,11 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window->Show(WINDOW_VISIBLE);
     break;
   case WID_GUILDWND: {
-    if (!this->guildWndInfo.IsValid()) {
-      this->guildWndInfo.Reset();
+    GuildWndInfo* guildInfo = &this->guildWndInfo;
+    if (!guildInfo->IsValid()) {
+      guildInfo->Reset();
     }
-    switch (this->guildWndInfo.tab) {
+    switch (guildInfo->tab) {
     case GUILD_TAB_INFO:
       window = g_windowMgr.EnsureWindow(WID_GUILDINFOMANAGEWND);
       break;
@@ -6975,8 +6976,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_MINIMAPWND:
     if (this->miniMapWnd == nullptr) {
       window = this->miniMapWnd = new UIMiniMapWnd();
-      window->SetSize(this->miniMapWndInfo.expandedWidth, this->miniMapWndInfo.expandedHeight);
-      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->miniMapWndInfo), 0, 0, 0);
+      MiniMapWndInfo* miniMapInfo = &this->miniMapWndInfo;
+      window->SetSize(miniMapInfo->expandedWidth, miniMapInfo->expandedHeight);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(miniMapInfo), 0, 0, 0);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
     }
