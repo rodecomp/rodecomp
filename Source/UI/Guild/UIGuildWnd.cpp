@@ -2733,7 +2733,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       top = this->m_visibleRows - 1 + previous;
     } else {
-      top = previous + a1;
+      top = this->m_scrollTop + a1;
     }
     this->m_scrollTop = top;
     if (previous != top) {
