@@ -154,9 +154,8 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
         g_serverLanguage->RetreatCursor(this->verticalCursorStep);
       } else {
         this->movingDown = 0;
-        int bytes;
-        int width;
-        bytes = width = 0;
+        int bytes = 0;
+        int width = 0;
         const char* current = this->previousLineText;
         const char* const end = current + std::strlen(current);
         if (this->previousLineLength != 0) {
