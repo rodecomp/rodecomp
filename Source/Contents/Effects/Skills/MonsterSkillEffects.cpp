@@ -4096,8 +4096,9 @@ void CSevereRainStorm::SpawnParticles() {
 void CSevereRainStorm::SpawnCrossRain() {
   const std::array<int, 10> ranges = {3, 3, 3, 5, 5, 5, 7, 7, 7, 9};
   const int index = std::max(0, std::min(this->effectLevel - 1, 9));
+  const int radius = ranges[index];
   vector3d position = *&this->positionVector;
-  const int spread = ranges[index] * 50;
+  const int spread = radius * 50;
 
   const int range = spread + 1;
   const int offsetX = ClampedRandom(range);
