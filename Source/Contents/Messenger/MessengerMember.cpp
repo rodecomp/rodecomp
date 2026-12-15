@@ -1908,8 +1908,8 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       break;
     }
     case ID_MINI: {
-      this->iconIndex = 1;
       UIBitmapButton* miniButton = this->iconModeButtons[1];
+      this->iconIndex = 1;
       miniButton->Enable(1);
       this->iconModeButtons[0]->Enable(0);
       this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0xF3, 0xB3, 0);
@@ -1993,8 +1993,8 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       }
       break;
     case ID_RESTORE_PARTY_LIST: {
-      this->iconIndex = 0;
       UIBitmapButton* restoreButton = this->iconModeButtons[1];
+      this->iconIndex = 0;
       restoreButton->Enable(0);
       this->iconModeButtons[0]->Enable(1);
       this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0x111, 0x146, 0);
