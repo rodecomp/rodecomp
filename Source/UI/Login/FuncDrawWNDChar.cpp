@@ -61,6 +61,8 @@ void FuncDrawWNDChar::Draw(bool option) {
     key = layer;
     FuncDrawOffset offset;
     if (g_session.IsDoramJob(this->m_job) == true) {
+      int itemX = 0;
+      int itemY = 0;
       int turn = 0;
       if (this->m_motion == 2) {
         turn = -1;
@@ -70,13 +72,14 @@ void FuncDrawWNDChar::Draw(bool option) {
 
       int direction = this->m_action % 8;
       direction += turn;
-      if (direction < 0) {
-        direction = 7;
-      } else if (direction > 7) {
-        direction = 0;
-      }
+      direction = direction < 0 ? 7 : direction;
+      direction = direction > 7 ? 0 : direction;
 
-      g_session.m_hotkeyScript->Call("OffsetItemPos_GetOffsetForDoram", "ddd>dd", this->m_layers[key], direction, g_session.GetCurrentSex(), &offset.x, &offset.y);
+      g_session.m_hotkeyScript->Call(
+        "OffsetItemPos_GetOffsetForDoram", "ddd>dd", this->m_layers[key], direction, g_session.GetCurrentSex(), &itemX, &itemY
+      );
+      offset.x = itemX;
+      offset.y = itemY;
     }
 
     const ActionFrame* frame = &act->Frame(this->m_action, this->m_motion);
