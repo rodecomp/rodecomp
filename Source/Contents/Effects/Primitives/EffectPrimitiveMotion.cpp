@@ -6229,7 +6229,7 @@ bool CEffectPrim::PrimFloatingMotes() {
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
-  if (!this->state.master) {
+  if (this->state.master == nullptr) {
     return false;
   }
 
@@ -7116,10 +7116,11 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
+        int fullTurn = 360;
         for (int sample = 0; sample < 21; ++sample) {
           const int angle = index * 45 < 90 ? slot.process + index * 90 : (slot.process + index * 45) * 2;
           slot.height[sample] = slot.maxHeight;
-          slot.height[sample] = g_sinTable[sample * 9] * slot.maxHeight * 0.3f * g_sinTable[angle % 360] + slot.height[sample];
+          slot.height[sample] = g_sinTable[sample * 9] * slot.maxHeight * 0.3f * g_sinTable[angle % fullTurn] + slot.height[sample];
         }
       }
     } break;
