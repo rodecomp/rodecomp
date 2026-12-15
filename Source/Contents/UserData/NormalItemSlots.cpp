@@ -1132,7 +1132,8 @@ void UIWindowMgr::ResetUIRectInfo() {
   this->merInfoWndInfo.Reset();
   this->subChatHisWndInfo[0].Reset(0);
   this->subChatHisWndInfo[1].Reset(1);
-  this->quickSlotWndInfo.Reset();
+  auto reset = &QuickSlotWndInfo::Reset;
+  (this->quickSlotWndInfo.*reset)();
   this->entryQueueWndInfo.Reset();
   this->buyingShopMakeWndInfo.Reset();
   this->buyingMirrorItemWndInfo.Reset();
