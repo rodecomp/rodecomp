@@ -286,7 +286,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         }
 
         offsetX += g_headAnchorOffsetX;
-        if (IsIgnoredRidingState(this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, reinterpret_cast<const bool&>(this->riding)) == true) {
+        if (IsIgnoredRidingState(this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, this->riding) == true) {
           offsetY += SpriteRidingOffset(&bodyFrame, this->actionIndex, this->frameIndex, this->job, this->appearance[0], this->bodyCostume);
         } else {
           offsetY += g_headAnchorOffsetY;
@@ -305,10 +305,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     SpriteCellBounds rect;
     SpriteQuad quad{};
-    SpriteColor color;
     {
       float bottomDepth = 0.0f;
       float topDepth = 0.0f;
+      SpriteColor color{};
       if (!this->ProjectCell(
             index, layer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
             quad, rect, color, offsetX, offsetY, 0
