@@ -657,7 +657,8 @@ bool UIWindow::Update(int redraw) {
       }
     }
 
-    g_renderer->RenderToTexture(this->geometry.width, this->geometry.height, primitives, this->m_texture);
+    CTexture*& texture = this->m_texture;
+    g_renderer->RenderToTexture(this->geometry.width, this->geometry.height, primitives, texture);
     if (this->parent != nullptr) {
       return true;
     }
