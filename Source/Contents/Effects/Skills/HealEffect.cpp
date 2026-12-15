@@ -517,6 +517,7 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   int angle = static_cast<int>(step * segment + particle->angle);
   angle %= 360;
 
+  const float scale = particle->scale;
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
@@ -526,7 +527,6 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   const float reachZ = height * g_cosTable[tilt] * sine;
 
   EffectPoint points[2];
-  const float scale = particle->scale;
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
