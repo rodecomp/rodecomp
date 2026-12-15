@@ -575,10 +575,13 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
       }
       vector3d start;
       vector3d end;
-      const float depth = this->state.slots[layer].distance * -1.0f;
-      start.z = g_sinTable[this->state.slots[layer].riseAngle] * radius1 + jitterZ[i];
-      start.y = depth * g_sinTable[static_cast<short>(height1)] * this->state.slots[layer].vecTNow.x + (jitterY[i] - 2.0f);
-      start.x = g_cosTable[this->state.slots[layer].riseAngle] * radius1 + jitterX[i];
+      const float depth = -this->state.slots[layer].distance;
+      start.y = depth * g_sinTable[static_cast<short>(height1)] * this->state.slots[layer].vecTNow.x;
+      start.x = radius1 * g_cosTable[this->state.slots[layer].riseAngle];
+      start.z = radius1 * g_sinTable[this->state.slots[layer].riseAngle];
+      start.y += jitterY[i] - 2.0f;
+      start.x += jitterX[i];
+      start.z += jitterZ[i];
       float height2 = this->state.slots[layer].height[i + 1];
       float radius2 = 0.0f;
       if (height2 > 0.0f) {
