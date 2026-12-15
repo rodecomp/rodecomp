@@ -136,6 +136,18 @@ static __forceinline void AdvanceSpriteVelocity(CSpriteParticle* particle) {
   particle->velocity = velocity;
 }
 
+// INLINED
+static __forceinline void AdvanceSpriteVelocityForProcess(CSpriteParticle* particle) {
+  const float* values = particle->rotation.values;
+  const float speed = particle->acceleration + particle->frameDelay;
+  particle->frameDelay = speed;
+  vector3d velocity = {values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9],
+                       values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10],
+                       values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
+  velocity += particle->velocity;
+  particle->velocity = velocity;
+}
+
 // OFFSET: 0x006FD440
 // FUNCTION: fn_46273
 void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
@@ -169,13 +181,14 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
     return;
   }
 
+  const vector3d origin = {particle->originX, particle->originY, particle->originZ};
   const vector3d center = this->positionVector;
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
-  AdvanceSpriteVelocity(particle);
+  AdvanceSpriteVelocityForProcess(particle);
   auto& positionRef = particle->position;
-  positionRef.x = center.x + particle->originX + particle->velocity.x;
-  positionRef.y = center.y + particle->originY + particle->velocity.y;
-  positionRef.z = center.z + particle->originZ + particle->velocity.z;
+  positionRef.x = center.x + origin.x + particle->velocity.x;
+  positionRef.y = center.y + origin.y + particle->velocity.y;
+  positionRef.z = center.z + origin.z + particle->velocity.z;
   particle->angle = particle->spin + particle->angle;
   float fade = particle->animationParameter;
   const float alpha = static_cast<float>(particle->alpha);
