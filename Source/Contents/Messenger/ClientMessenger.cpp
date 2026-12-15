@@ -5230,7 +5230,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
               EquipmentPropertyDefinition* definition = new EquipmentPropertyDefinition;
               definition->group = category;
               definition->id = order;
-              definitions.emplace(order, definition);
+              definitions.insert(std::make_pair(order, definition));
 
               std::string orderName;
               result = script->GetFieldString(orderName, "name");
