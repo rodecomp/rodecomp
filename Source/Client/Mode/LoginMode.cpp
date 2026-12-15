@@ -2364,16 +2364,16 @@ void CLoginMode::PollNetworkStatus() {
     case ID_HC_REFUSE_ENTER:
       GetRagConnection().Close();
       {
-        bool yesNo;
+        int replace;
         int messageId;
         switch (reinterpret_cast<const ResultPacket*>(g_gameModePacketBuffer)->result) {
         case REFUSE_ENTER_ID_MISMATCH:
-          yesNo = true;
+          replace = 1;
           messageId = MSI_ID_MISMATCH;
           break;
         case REFUSE_ENTER_OVER_CONNECT_USER:
           messageId = MSI_OVER_CONNECT_USER;
-          yesNo = false;
+          replace = 0;
           break;
         case REFUSE_ENTER_RESTRICTED_MAKE_CHAR:
           g_windowMgr.Confirm(LookupMessage(MSI_BAN_THAI_GGT_RESTRICTED_MAKE_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
@@ -2386,11 +2386,11 @@ void CLoginMode::PollNetworkStatus() {
         case REFUSE_ENTER_ACCESS_DENIED:
         default:
           messageId = MSI_ACCESS_DENIED;
-          yesNo = false;
+          replace = 0;
           break;
         }
         const char* message = LookupMessage(messageId);
-        g_windowMgr.Confirm(message, 0, true, yesNo, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(message, 0, true, replace, 0, "메시지", 280, 120, 0);
         g_charServerAccountIdPending = 0;
         this->pendingCursorType = LOGIN_STATE_LOGIN;
       }
