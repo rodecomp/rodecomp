@@ -234,10 +234,10 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
         const std::uint32_t& sourceLow = sourceLowValues[0];
         const WORD targetAlpha = static_cast<WORD>(target >> 24);
         const WORD sourceAlpha = static_cast<WORD>(input[column] >> 24);
-        const BYTE blue = GetBValue(target) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
+        const BYTE red = GetRValue(target) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
         const BYTE green = static_cast<BYTE>(targetLow >> 8) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow >> 8) * sourceAlpha / 255;
-        const BYTE red = static_cast<BYTE>(targetLow) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow) * sourceAlpha / 255;
-        destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (blue << 16) + (green << 8) + red;
+        const BYTE blue = GetBValue(target) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
+        destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (red << 16) + (green << 8) + blue;
       } else if (input[column] != 0xFFFF00FF) {
         destination[column] = input[column] - 0x01000000;
       }
