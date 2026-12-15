@@ -481,8 +481,7 @@ void CGameMode::UpdateBalloons() {
 int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
   const unsigned char selfTargetOption = g_serviceOptions.Get(TT_NOSHIFT_ON_OFF);
   const unsigned char forceOption = g_serviceOptions.Get(TT_NOCTRL_ON_OFF);
-  const std::uint32_t& aid = pick->accountId;
-  CPlayer*& player = this->scene->player;
+  const std::uint32_t aid = pick->accountId;
 
   if (aid != g_session.m_aid) {
     switch (pick->kind) {
@@ -499,8 +498,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         if (g_session.IsPlayerJob(pick->job)) {
           const std::intptr_t mode = this->skillUseType;
           int skillMode;
-          unsigned char shift;
-          unsigned char support;
+          int shift;
+          int support;
           unsigned int attack;
           if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
             skillMode = 1;
@@ -581,10 +580,11 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
             skillMode = 1;
             const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-            attack = shift == 0;
             if (IsSupportSkill(this->skillId)) {
               attack = shift;
               skillMode = 1;
+            } else {
+              attack = shift == 0;
             }
           } else {
             skillMode = 0;
@@ -759,7 +759,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       if (g_session.IsAllyActor(aid, pick->job) == 1) {
-        const int state = player->render.state;
+        const int state = this->scene->player->render.state;
         if (state != ST_STAND && state != ST_SIT) {
           return result;
         }
@@ -771,7 +771,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         int column;
         int row;
         this->WorldCell(actor->placement.position.x, actor->placement.position.z, column, row);
-        player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
+        this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, column, row, 0, 0, 0, 0);
         if (g_windowMgr.HasPendingDialog() == true) {
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
           const char* message = LookupMessage(MSI_RETRY_AFTER_PROCESS);
@@ -920,8 +920,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       const std::intptr_t mode = this->skillUseType;
-      unsigned char shift;
-      unsigned char support;
+      int shift;
+      int support;
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
@@ -1047,8 +1047,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
       result = MOUSE_INPUT_UNHANDLED;
       const std::intptr_t mode = this->skillUseType;
-      unsigned char shift;
-      unsigned char support;
+      int shift;
+      int support;
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
