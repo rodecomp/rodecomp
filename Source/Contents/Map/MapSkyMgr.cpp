@@ -344,14 +344,14 @@ static void SetCloudVelocity(CCloud* cloud, float x, float y, float z) {
 }
 
 // INLINED
-static void SetCloudScriptParameters(CCloud* cloud, int integerA, int integerB, float floatA, int integerC, int integerD, float floatB) {
+static void SetCloudScriptParameters(CCloud* cloud, int fadeInBase, float fadeInStep, int fadeInRange, int fadeOutBase, float fadeOutStep, int fadeOutRange) {
   auto& target = cloud;
-  target->fadeInBase = integerA;
-  target->fadeInRange = integerB;
-  target->fadeOutRange = integerD;
-  target->fadeOutBase = integerC;
-  target->fadeInStep = floatA;
-  target->fadeOutStep = floatB;
+  target->fadeInBase = fadeInBase;
+  target->fadeInRange = fadeInRange;
+  target->fadeOutRange = fadeOutRange;
+  target->fadeOutBase = fadeOutBase;
+  target->fadeInStep = fadeInStep;
+  target->fadeOutStep = fadeOutStep;
 }
 
 // OFFSET: 0x005B90F0
@@ -429,7 +429,7 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
       cloud->range = range;
       SetCloudColor(cloud, static_cast<unsigned char>(red), static_cast<unsigned char>(green), static_cast<unsigned char>(blue));
       SetCloudVelocity(cloud, static_cast<float>(velX), static_cast<float>(velY), static_cast<float>(velZ));
-      SetCloudScriptParameters(cloud, param0, param1, static_cast<float>(param2), param3, param4, static_cast<float>(param5));
+      SetCloudScriptParameters(cloud, param0, static_cast<float>(param2), param1, param3, static_cast<float>(param5), param4);
       cloud->offsetRangeY = static_cast<float>(param7);
       cloud->offsetRangeX = spanX;
       cloud->offsetRangeZ = spanZ;
