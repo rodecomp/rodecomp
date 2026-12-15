@@ -543,12 +543,14 @@ static __forceinline int AddFileName(
 ) {
   int id = generator();
   auto existing = names.find(id);
-  if (names.end() == existing) {
-    auto inserted = ids.emplace(lowered, id);
-    if (inserted.second == true) {
-      AddName(names, id, inserted.first->first);
-      return id;
-    }
+  if (names.end() != existing) {
+    return -1;
+  }
+
+  auto inserted = ids.emplace(lowered, id);
+  if (inserted.second == true) {
+    AddName(names, id, inserted.first->first);
+    return id;
   }
 
   return -1;
