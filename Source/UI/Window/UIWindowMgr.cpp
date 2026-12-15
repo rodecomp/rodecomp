@@ -2159,7 +2159,10 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     }
     return HOTKEY_ASSIGN_INVALID;
   }
-  if ((pressed == VK_MENU || pressed == VK_SHIFT) && modifier == VK_TAB) {
+  auto invalid = [&] {
+    return (pressed == VK_MENU && modifier == VK_TAB) || (pressed == VK_SHIFT && modifier == VK_TAB);
+  };
+  if (invalid()) {
     return HOTKEY_ASSIGN_INVALID;
   }
   if ((pressed == VK_MENU && (modifier == VK_CONTROL || modifier == VK_SHIFT)) ||
