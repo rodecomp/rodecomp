@@ -146,6 +146,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (!g_session.m_canDragWnd || this->m_tabControl->geometry.width + this->m_tabWidth > this->geometry.width - 90) {
       return 0;
     }
+    int renumbered;
     int index = static_cast<UISubChatHisWnd*>(sender)->m_index;
     std::map<int, SubChatWndInfo>& windows = g_session.m_subChatWnds;
     std::map<int, SubChatWndInfo>::iterator found = windows.find(index);
@@ -170,7 +171,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (key != windows.size()) {
       std::map<int, SubChatWndInfo> saved(windows);
       windows.clear();
-      int renumbered = 0;
+      renumbered = 0;
       for (found = saved.begin(); found != saved.end(); ++found, ++renumbered) {
         windows[renumbered] = found->second;
       }
@@ -190,7 +191,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (index != g_windowMgr.retainedWindows.size()) {
       std::map<int, UIWindow*> saved(g_windowMgr.retainedWindows);
       g_windowMgr.retainedWindows.clear();
-      int renumbered = 0;
+      renumbered = 0;
       for (std::map<int, UIWindow*>::iterator it = saved.begin(); it != saved.end(); ++it, ++renumbered) {
         static_cast<UISubChatHisWnd*>(it->second)->m_index = renumbered;
         g_windowMgr.retainedWindows[renumbered] = it->second;
@@ -499,7 +500,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       }
 
       if (this->m_chatEdit->LinkedText().size() != 0) {
-        text = this->m_chatEdit->LinkedText();
+        text = static_cast<const std::string&>(this->m_chatEdit->LinkedText());
       }
       edit = this->m_chatEdit;
       if (edit->HasNaviLinkTag(edit->Text()) == 1) {
