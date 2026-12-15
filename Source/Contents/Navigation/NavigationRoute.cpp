@@ -879,7 +879,8 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
   std::vector<char> target;
   for (std::size_t i = 0; i < this->states.size(); ++i) {
     target = this->WriteTarget(this->states[i]);
-    if (!target.empty()) {
+    const bool has = target.size() != 0;
+    if (has) {
       append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_STATE_TARGET, target.data(), static_cast<std::uint32_t>(target.size())));
     }
   }
