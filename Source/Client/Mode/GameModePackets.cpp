@@ -25881,18 +25881,19 @@ void CGameMode::ProcessIncomingPackets() {
       const int count = static_cast<unsigned int>(packet->length - 4) / 25;
       const auto* record = reinterpret_cast<const PACKET_ZC_NPC_BARTER_MARKET_ITEMINFO_sub*>(packet + 1);
       for (int i = 0; i < count; ++i, ++record) {
+        const PACKET_ZC_NPC_BARTER_MARKET_ITEMINFO_sub entry = *record;
         BarterMarketItem item;
         char itemName[33] = {};
-        _itoa(record->nameId, itemName, 10);
+        _itoa(entry.nameId, itemName, 10);
         item.name.assign(itemName, strlen(itemName));
-        item.itemType = record->type;
-        item.value = record->amount;
-        item.currencyItemId = record->currencyNameId;
-        item.currencyAmount = record->currencyAmount;
+        item.itemType = entry.type;
+        item.value = entry.amount;
+        item.currencyItemId = entry.currencyNameId;
+        item.currencyAmount = entry.currencyAmount;
         item.flag_24 = true;
-        item.amount = record->weight / 10;
-        item.flag_38 = record->amount == -1;
-        item.id = record->index;
+        item.amount = entry.weight / 10;
+        item.flag_38 = entry.amount == -1;
+        item.id = entry.index;
         g_barterMarketItemMgr->PushItem(item);
       }
       g_windowMgr.EnsureWindow(WID_BARTERMARKETWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
