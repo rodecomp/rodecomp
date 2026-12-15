@@ -5435,6 +5435,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                   break;
                 }
 
+                std::map<int, int>& formatOptions = definition->formatOptions;
                 lua_pushstring(this->script.GetState(), "valOpt");
                 lua_gettable(this->script.GetState(), -2);
                 type = lua_type(this->script.GetState(), -1);
@@ -5452,7 +5453,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                     if (result != 0) {
                       break;
                     }
-                    definition->formatOptions[optionKey] = optionValue;
+                    formatOptions[optionKey] = optionValue;
                     lua_settop(this->script.GetState(), -2);
                   }
                 } else {
