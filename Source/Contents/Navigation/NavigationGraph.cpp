@@ -60,9 +60,9 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 
   int first = 0;
   int depth = 1;
-  int best = -1;
   int count = static_cast<int>(this->entries.size());
-  int result = 0;
+  int best = -1;
+  int result;
 
   for (; depth < 100; ++depth) {
     for (int i = first; i < count; ++i) {
@@ -71,29 +71,27 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
         continue;
       }
 
-      int cost;
       if (direct) {
-        cost = entry.cost;
-      } else {
-        bool found = false;
-        for (NaviLink& end : this->endLinks) {
-          if (entry.link == end.link) {
-            cost = end.cost + entry.cost;
-            found = true;
-            break;
+        const int cost = entry.cost;
+        if (this->range > cost) {
+          this->range = cost;
+          best = i;
+        }
+        result = this->range;
+        goto found;
+      }
+      for (NaviLink& end : this->endLinks) {
+        if (entry.link == end.link) {
+          const int cost = entry.cost + end.cost;
+          if (this->range > cost) {
+            this->range = cost;
+            best = i;
           }
-        }
-        if (!found) {
-          continue;
+          result = this->range;
+          goto found;
         }
       }
-
-      if (this->range > cost) {
-        this->range = cost;
-        best = i;
-      }
-
-      goto found;
+      continue;
     }
 
     for (int i = first; i < count; ++i) {
@@ -136,12 +134,12 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
     }
   }
 
+  result = 0;
   goto cleanup;
 
 found:
   {
     std::vector<CNavi_Link*> path;
-    result = this->range;
     for (int index = best; index != -1; index = this->entries[index].previous) {
       CNavi_Link* link = this->entries[index].link;
       path.push_back(link);
