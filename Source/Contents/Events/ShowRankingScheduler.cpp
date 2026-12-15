@@ -47,13 +47,14 @@ void CShowRankingScheduler::Process(const std::uint64_t& now) {
       }
 
       bool complete = true;
+      CShowRankingScheduler* self = this;
       for (int index = 0; index < 10; ++index) {
         std::string name("");
-        if (this->rankingData.ids[index] == 0) {
+        if (self->rankingData.ids[index] == 0) {
           continue;
         }
         for (std::size_t listed = 0; listed < this->rankingList.size(); ++listed) {
-          if (this->rankingData.ids[index] == this->rankingList[listed]) {
+          if (self->rankingData.ids[index] == this->rankingList[listed]) {
             name = g_namelessName;
             break;
           }
@@ -61,7 +62,7 @@ void CShowRankingScheduler::Process(const std::uint64_t& now) {
         if (name.find(g_namelessName) != std::string::npos) {
           continue;
         }
-        name = LookupPlayerName(this->rankingData.ids[index]);
+        name = LookupPlayerName(self->rankingData.ids[index]);
         if (name.empty()) {
           complete = false;
         }
