@@ -8978,6 +8978,7 @@ static std::string NameFromCard(CActorNameCardHolder& cards, std::uint32_t id) {
 
 // OFFSET: 0x00CD8170
 // FUNCTION: fn_46324
+template <bool DirectBalloon>
 __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
   if (!actor) {
     return;
@@ -9021,10 +9022,17 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
     this->itemNameBalloon->SetIcon("", 0);
   }
 
-  UINameBalloonText* balloon = this->itemNameBalloon;
-  if (balloon) {
-    balloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
-    balloon->m_outlineColor = 0;
+  if constexpr (DirectBalloon) {
+    if (this->itemNameBalloon) {
+      this->itemNameBalloon->m_outlineColor = 0;
+      this->itemNameBalloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
+    }
+  } else {
+    UINameBalloonText* balloon = this->itemNameBalloon;
+    if (balloon) {
+      balloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
+      balloon->m_outlineColor = 0;
+    }
   }
   this->PlaceWindowAtActor(this->itemNameBalloon, actor);
 }
@@ -9752,7 +9760,7 @@ void CGameMode::UpdateHoverNameBalloon() {
     }
 
     if (actor->render.visible == 1 && actor->render.enabled == 1 && !IsCloaking(actor->GetStateFlags())) {
-      this->ShowHoverActorName(actor);
+      this->ShowHoverActorName<false>(actor);
     }
   } else {
     if (!this->lockOnMouse) {
@@ -9767,7 +9775,7 @@ void CGameMode::UpdateHoverNameBalloon() {
 
     if (!actor->objectType && actor->render.visible == 1 && actor->render.enabled == 1 && !IsCloaking(actor->GetStateFlags())) {
       this->isItemNameBalloonPlaced = 0;
-      this->ShowHoverActorName(actor);
+      this->ShowHoverActorName<true>(actor);
     }
   }
 
