@@ -347,7 +347,7 @@ void UINewSkillListWnd::DrawSkillList() {
           if (useLevel > skill.level) {
             useLevel = skill.level;
           }
-          levelX = (this->m_locked == 0 ? 37 : 25) + textX;
+          levelX = (this->m_locked != 0 ? 25 : 37) + textX;
           std::sprintf(text, "%2d", useLevel);
           this->DrawTextAt(levelX, textY, text, 0, 0, 12, useLevel == skill.level ? (shade << 8 | shade) << 8 | shade : 255, 0, 0);
           levelX += 7 + this->TextWidth(text, 0, 0, 12, 0, 0);
