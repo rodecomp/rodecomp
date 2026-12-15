@@ -83,7 +83,8 @@ void CEvilLandEffect::Open() {
       particle->uv2[3][1] = bottom * alphaStepV;
 
       particle->AllocateVertices(4);
-      particles.push_back(particle);
+      auto pushParticle = [&]() { particles.push_back(particle); };
+      pushParticle();
     }
   }
 }
