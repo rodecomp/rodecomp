@@ -6275,10 +6275,7 @@ bool CEffectPrim::OnProcess() {
     case PP_GLOW_DISC:
     case PP_WAVE_HEIGHTS_SLOW:
       this->placement.position = this->state.master->placement.position;
-      if (g_updateTick == 0) {
-        return true;
-      }
-      break;
+      [[fallthrough]];
     default:
       if (g_updateTick == 0) {
         return true;
@@ -6306,8 +6303,8 @@ bool CEffectPrim::OnProcess() {
       this->state.heightSpeed = this->state.heightAccel + this->state.heightSpeed;
       this->state.rollSpeed = this->state.rollAccel + this->state.rollSpeed;
       this->state.radius = this->state.radiusSpeed + this->state.radius;
-      this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->state.roll = this->state.rollSpeed + this->state.roll;
+      this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->state.widthSize = this->state.widthSpeed + this->state.widthSize;
       this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
       this->placement.position.x = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
@@ -6434,8 +6431,8 @@ bool CEffectPrim::OnProcess() {
       this->state.orgPos.x = this->state.master->placement.position.x + this->state.deltaPos2.x;
       this->state.orgPos.y = this->state.master->placement.position.y + this->state.deltaPos2.y;
       this->state.orgPos.z = this->state.master->placement.position.z + this->state.deltaPos2.z;
-      this->placement.position = this->state.orgPos;
       this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
+      this->placement.position = this->state.orgPos;
       this->state.radius = this->state.radiusSpeed + this->state.radius;
       this->state.longitude = this->state.longSpeed + this->state.longitude;
       this->ProcessAlpha();
