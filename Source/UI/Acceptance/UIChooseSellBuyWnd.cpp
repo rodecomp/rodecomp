@@ -7416,10 +7416,9 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
   int top = this->m_listTop;
   int index;
   if (x < 252) {
-    const int rowHeight = this->m_rowHeight;
     index = 0;
     for (int row = 0; row < 4; ++row) {
-      if (y >= top && y <= top + rowHeight) {
+      if (y >= top && y <= top + this->m_rowHeight) {
         index = row + (this->m_page - 1) * 8;
         int count = g_session.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
@@ -7431,7 +7430,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
         }
         return ITEM_INFO(0);
       }
-      top += rowHeight;
+      top += this->m_rowHeight;
     }
     std::list<ITEM_INFO>::iterator it = this->items.begin();
     for (int step = 0; step < index; ++step) {
@@ -7439,11 +7438,10 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     }
     return it != this->items.end() ? *it : ITEM_INFO(0);
   } else {
-    const int rowHeight = this->m_rowHeight;
     if (x < 444) {
       index = 0;
       for (int row = 0; row < 4; ++row) {
-        if (y >= top && y <= top + rowHeight) {
+        if (y >= top && y <= top + this->m_rowHeight) {
           index = this->m_page * 8 - 4 + row;
           int count = g_session.GetInventoryCategorySize(this->m_tab);
           if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
@@ -7455,7 +7453,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
           this->m_selected = row + 4;
           break;
         }
-        top += rowHeight;
+        top += this->m_rowHeight;
       }
       std::list<ITEM_INFO>::iterator it = this->items.begin();
       for (int step = 0; step < index; ++step) {
@@ -7465,7 +7463,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     } else {
       index = 0;
       for (int row = 0; row < 4; ++row) {
-        if (y >= top && y <= top + rowHeight) {
+        if (y >= top && y <= top + this->m_rowHeight) {
           index = this->m_firstOther + row;
           this->m_selected = index;
           if (g_session.GetNumPurchaseItems() <= index) {
@@ -7473,7 +7471,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
           }
           break;
         }
-        top += rowHeight;
+        top += this->m_rowHeight;
       }
       index = this->m_selected;
       std::list<ITEM_INFO>::iterator it = this->m_otherItems.begin();
