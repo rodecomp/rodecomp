@@ -6745,8 +6745,10 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     packet.isVisible = 1;
 
     const C3dAttr* terrain = this->scene->terrain;
-    const float column = static_cast<float>(std::floor(static_cast<float>(terrain->width / 2) + skill->placement.position.x / static_cast<float>(terrain->cellSize)));
-    const float row = static_cast<float>(std::floor(static_cast<float>(terrain->height / 2) + skill->placement.position.z / static_cast<float>(terrain->cellSize)));
+    const float positionX = skill->placement.position.x;
+    const float positionZ = skill->placement.position.z;
+    const float column = static_cast<float>(std::floor(static_cast<float>(terrain->width / 2) + positionX / static_cast<float>(terrain->cellSize)));
+    const float row = static_cast<float>(std::floor(static_cast<float>(terrain->height / 2) + positionZ / static_cast<float>(terrain->cellSize)));
     const double x = column;
     const double y = row;
     packet.x = static_cast<std::int16_t>(x);
