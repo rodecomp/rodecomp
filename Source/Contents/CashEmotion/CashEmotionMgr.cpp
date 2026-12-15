@@ -542,7 +542,8 @@ static __forceinline int AddFileName(
   std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator, std::string& lowered
 ) {
   int id = generator();
-  if (names.find(id) == names.end()) {
+  auto existing = names.find(id);
+  if (names.end() == existing) {
     auto inserted = ids.emplace(lowered, id);
     if (inserted.second == true) {
       AddName(names, id, inserted.first->first);
