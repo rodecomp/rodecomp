@@ -192,9 +192,9 @@ void CView::Render() {
       bool outside = false;
       for (int plane = 0; plane < 6; ++plane) {
         const PlaneNormal& normal = planes.normals[plane];
-        const float x = this->spatial.planes.normals[plane].x;
-        const float y = normal.y;
-        const float z = normal.z;
+        const float& x = this->spatial.planes.normals[plane].x;
+        const float& y = normal.y;
+        const float& z = normal.z;
         const float second = Absolute(((bounds.v.x * x + bounds.v.y * y) + bounds.v.z * z) * bounds.halfSize[1]);
         const float first = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * bounds.halfSize[0]);
         const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
