@@ -1,11 +1,13 @@
 #include "Contents/Effects/Skills/ArrowEffect.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Jobs/JobId.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 
 #include "Client/Mode/ModeMgr.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Render/Projection/RenderProjection.h"
 
 #include <windows.h>
 #include <timeapi.h>
@@ -32,8 +34,8 @@ void CArrowEffect::Reset() {
 // OFFSET: 0x00E4BE60
 // FUNCTION: fn_24280
 __declspec(safebuffers) bool CArrowEffect::OnProcess() {
-  float startFrame = this->startFrame;
   float frame = static_cast<float>(static_cast<double>(timeGetTime() - this->render.motionStartTime) / 24.0);
+  const volatile float& startFrame = this->startFrame;
   if (startFrame > frame) {
     return true;
   }
@@ -51,7 +53,7 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
       target.y = this->targetPos.y;
     }
 
-    target.y -= 10.0f;
+    target.y -= g_projectionDepthOffset;
     vector3d delta{target.x - this->placement.position.x, target.y - this->placement.position.y, target.z - this->placement.position.z};
     this->velocity.x = delta.x;
     this->velocity.y = delta.y;
@@ -59,8 +61,8 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
     this->velocity *= 0.125f;
 
     float distance = this->CalcDist(target.x, target.y, target.z);
-    if (distance < 40.0f) {
-      this->speedScale = 40.0f / distance;
+    if (distance < g_fogDepthOffset) {
+      this->speedScale = g_fogDepthOffset / distance;
       this->velocity *= this->speedScale;
     }
 
