@@ -481,8 +481,9 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
       CSkillInfo skill = g_session.m_skillBundle.Lookup(slot->itemId);
       if (skill.available == 0) {
+        const auto* itemId = &slot->itemId;
         const auto record = std::find_if(cooldowns.begin(), cooldowns.end(), [&](const ShortcutCooldownRecord& value) {
-          return value.id == slot->itemId;
+          return value.id == *itemId;
         });
         if (record != cooldowns.end()) {
           const auto value = std::find_if(record->main.begin(), record->main.end(), [&](const CooldownState& state) { return state.slot == index; });
