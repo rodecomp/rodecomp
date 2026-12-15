@@ -68,8 +68,10 @@ void CRendererDX7::ApplyFog() {
   }
 
   if (this->fog.enabled) {
-    D3DDEVICEDESC7 empty = g_emptyCapabilitiesDX7;
-    const D3DDEVICEDESC7 caps = g_deviceOwnerDX7 ? g_deviceOwnerDX7->caps : empty;
+    D3DDEVICEDESC7 capsPair[2];
+    capsPair[0] = g_emptyCapabilitiesDX7;
+    capsPair[1] = g_deviceOwnerDX7 ? g_deviceOwnerDX7->caps : capsPair[0];
+    const D3DDEVICEDESC7& caps = capsPair[1];
     const float start = g_depthStart * 1490.0f + g_projectionDepthOffset;
     const float end = g_depthEnd * 1490.0f + g_projectionDepthOffset;
     const int vertexFog = (caps.dpcTriCaps.dwRasterCaps & D3DPRASTERCAPS_FOGVERTEX) != 0;
