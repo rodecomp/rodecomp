@@ -65,7 +65,7 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
       vertices[slot].diffuseChannels = channels;
     }
   } else if (quad.selected != 0) {
-    for (unsigned corner = 0; corner < 4; ++corner) {
+    for (int corner = 0; corner < 4; ++corner) {
       vertices[corner].u = quad.vertices[corner].u;
       vertices[corner].v = quad.vertices[corner].v;
       lightUV[corner][0] = quad.vertices[corner].lightU;
@@ -93,11 +93,29 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
   if (g_multitexture && enabled) {
     LightmappedPrimitive* primitive = g_renderer->lightmapped.Acquire();
 
-    for (unsigned corner = 0; corner < 4; ++corner) {
-      std::memcpy(&primitive->vertices[corner], &vertices[corner], sizeof(RenderVertex));
-      LightmappedVertex& vertex = primitive->vertices[corner];
-      vertex.lightU = lightUV[corner][0];
-      primitive->vertices[corner].lightV = lightUV[corner][1];
+    {
+      std::memcpy(&primitive->vertices[0], &vertices[0], sizeof(RenderVertex));
+      LightmappedVertex& vertex = primitive->vertices[0];
+      vertex.lightU = lightUV[0][0];
+      primitive->vertices[0].lightV = lightUV[0][1];
+    }
+    {
+      std::memcpy(&primitive->vertices[1], &vertices[1], sizeof(RenderVertex));
+      LightmappedVertex& vertex = primitive->vertices[1];
+      vertex.lightU = lightUV[1][0];
+      primitive->vertices[1].lightV = lightUV[1][1];
+    }
+    {
+      std::memcpy(&primitive->vertices[2], &vertices[2], sizeof(RenderVertex));
+      LightmappedVertex& vertex = primitive->vertices[2];
+      vertex.lightU = lightUV[2][0];
+      primitive->vertices[2].lightV = lightUV[2][1];
+    }
+    {
+      std::memcpy(&primitive->vertices[3], &vertices[3], sizeof(RenderVertex));
+      LightmappedVertex& vertex = primitive->vertices[3];
+      vertex.lightU = lightUV[3][0];
+      primitive->vertices[3].lightV = lightUV[3][1];
     }
 
     primitive->texture = quad.texture;
