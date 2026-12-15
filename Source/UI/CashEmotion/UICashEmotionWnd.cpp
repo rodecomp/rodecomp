@@ -2521,10 +2521,10 @@ void UICashEmotionSprBtn::PaintSelected() {
   const int width = this->geometry.width;
   const int height = this->geometry.height;
   SpriteAtlasRecord record{};
-  int halfWidth = 0;
-  int halfHeight = 0;
   int baseX = 0;
   int baseY = 0;
+  int halfWidth = 0;
+  int halfHeight = 0;
   for (unsigned index = 0; index < frame->cells.size(); ++index) {
     record = SpriteAtlasRecord{};
     const std::uint32_t* palette = paletteRes ? paletteRes->palette : sprite->palette;
