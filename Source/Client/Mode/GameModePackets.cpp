@@ -11655,21 +11655,19 @@ void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
     const int previous = sceneRef->player->pkRank;
     const int count = packet->count;
     if (previous != count) {
-      if (previous > 10) {
-        if (count <= 10) {
-          char text[256];
-          std::sprintf(text, LookupMessage(MSI_RANK_IN_TEN), g_session.DecodePlayerName(), count);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
-        }
-      } else if (count > 10) {
+      if (previous > 10 && count <= 10) {
+        char text[256];
+        std::sprintf(text, LookupMessage(MSI_RANK_IN_TEN), g_session.DecodePlayerName(), count);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
+      } else if (previous <= 10 && count > 10) {
         char text[256];
         std::sprintf(text, LookupMessage(MSI_RANK_OUT_TEN), g_session.DecodePlayerName(), count);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
       }
       g_soundMgr->PlayWave("effect\\number_change.wav", sceneRef->player->placement.position.x, 0.0f, sceneRef->player->placement.position.z, 250, 40, 1.0f, 0);
     }
-    static_cast<CPlayer*>(actor)->pkTotal = packet->value;
-    static_cast<CPlayer*>(actor)->pkRank = packet->count;
+    sceneRef->player->pkTotal = packet->value;
+    sceneRef->player->pkRank = packet->count;
   } else {
     actor = sceneRef->GetGameActorByAID(packet->aid);
     const std::uint32_t state = actor->GetStateFlags();
