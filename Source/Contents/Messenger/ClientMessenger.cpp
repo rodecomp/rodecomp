@@ -5922,11 +5922,11 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadItems() {
           default:
             continue;
           }
-          auto found = this->statVariables.find(static_cast<unsigned int>(variable));
+          auto found = this->statVariables.find(variable);
           if (this->statVariables.end() == found) {
             ShowErrorDialog(fmt::format("Not available stat type: {0}", static_cast<int>(variable)), 0);
           } else {
-            info.statProperties.try_emplace(std::move(reinterpret_cast<int&>(found->second)), std::move(stats[index]));
+            info.statProperties.try_emplace(found->second, std::move(stats[index]));
           }
         }
         break;
