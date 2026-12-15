@@ -170,7 +170,8 @@ void CView::Render() {
   g_worldViewDrawn = 1;
 
   const float* matrix = this->frame.view.values;
-  this->spatial.Collect(g_renderer->viewport.horizontal, g_renderer->viewport.vertical, matrix, this->scene->spatial);
+  WorldViewSpatial& spatial = this->spatial;
+  spatial.Collect(g_renderer->viewport.horizontal, g_renderer->viewport.vertical, matrix, this->scene->spatial);
 
   g_visibleMinY = 999;
   g_visibleMinX = 999;
@@ -192,14 +193,14 @@ void CView::Render() {
       bool outside = false;
       for (int plane = 0; plane < 6; ++plane) {
         const PlaneNormal& normal = planes.normals[plane];
-        const float& x = this->spatial.planes.normals[plane].x;
+        const float& x = spatial.planes.normals[plane].x;
         const float& y = normal.y;
         const float& z = normal.z;
         const float second = Absolute(((bounds.v.x * x + bounds.v.y * y) + bounds.v.z * z) * bounds.halfSize[1]);
         const float first = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * bounds.halfSize[0]);
         const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
         const float radius = (second + first) + third;
-        const float distance = ((bounds.center[0] * this->spatial.planes.normals[plane].x + bounds.center[1] * this->spatial.planes.normals[plane].y) + bounds.center[2] * this->spatial.planes.normals[plane].z) + this->spatial.planes.planes[plane][3];
+        const float distance = ((bounds.center[0] * spatial.planes.normals[plane].x + bounds.center[1] * spatial.planes.normals[plane].y) + bounds.center[2] * spatial.planes.normals[plane].z) + spatial.planes.planes[plane][3];
         if (!(distance > radius)) {
           const float negative = -radius;
           if (!(distance > negative)) {
