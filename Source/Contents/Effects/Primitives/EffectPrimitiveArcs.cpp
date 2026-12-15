@@ -988,7 +988,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       float remain = dist;
       int dir = this->state.slots[ec].riseAngle;
       vector3d bend0{};
-      if (dist > 20.0f) {
+      if (dist > g_fireflyGroundOffset) {
         remain = dist - g_fireflyGroundOffset;
         bend0.x = g_cosTable[dir] * g_fireflyGroundOffset;
         bend0.z = g_sinTable[dir] * g_fireflyGroundOffset;
@@ -1102,15 +1102,15 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       if (leftAngle < 0) {
         leftAngle += 360;
       }
+      int rightAngle = angle + 25;
+      if (rightAngle >= 360) {
+        rightAngle -= 360;
+      }
       vector3d left;
       left.z = size * g_sinTable[leftAngle];
       const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
       const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
       left.x = size * g_cosTable[leftAngle] * rotCos;
-      int rightAngle = angle + 25;
-      if (rightAngle >= 360) {
-        rightAngle -= 360;
-      }
       left.y = size * g_cosTable[leftAngle] * rotSin + this->state.slots[ec].height[0];
       vector3d right;
       right.z = size * g_sinTable[rightAngle];
@@ -1118,7 +1118,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       right.y = size * g_cosTable[rightAngle] * rotSin + this->state.slots[ec].height[0];
       const int high = angle + 25;
       const int low = angle - 25;
-      const int backRightAngle = high < 180 ? high + 180 : high - 180;
+      const int backRightAngle = high - 180 < 0 ? high - 180 + 360 : high - 180;
       vector3d backRight;
       backRight.x = size * g_cosTable[backRightAngle];
       backRight.z = size * g_sinTable[backRightAngle];
