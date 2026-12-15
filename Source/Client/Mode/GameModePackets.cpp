@@ -1574,13 +1574,13 @@ void CGameMode::ReceivePackageSimulation(const unsigned char* packet) {
 
   std::fprintf(file, "\n--Item Name : %s (%d)\n\n", ToUtf8(itemName, g_textCodePage).c_str(), header->value);
   std::fprintf(file, "============================\tSTART\t============================\n");
-  for (int type = 0; type < 22; ++type) {
+  int unpacked = 0;
+  for (int type = 0; type < 22; ++type, unpacked = 0) {
     if (packages[type].empty()) {
       continue;
     }
 
     std::fprintf(file, "\n--\t%s\n", typeNames[type]);
-    int unpacked = 0;
     for (const PackageSimulationRecord* package : packages[type]) {
       ITEM_INFO item;
       item.SetItemId(package->itemId);
