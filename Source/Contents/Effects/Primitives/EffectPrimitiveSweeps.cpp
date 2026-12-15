@@ -608,8 +608,7 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
           currentBottom.x = start.x + dx;
           currentBottom.y = start.y + rise;
           currentBottom.z = start.z + dz;
-          const float& endX = end.x;
-          currentTop.x = endX + dx;
+          currentTop.x = end.x + dx;
           currentTop.y = end.y + rise;
           currentTop.z = end.z + dz;
           if (ring > 0) {
