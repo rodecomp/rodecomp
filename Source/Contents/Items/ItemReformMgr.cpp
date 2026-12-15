@@ -107,6 +107,13 @@ static void ShowFormattedError(const char* format, Args... args) {
   ShowErrorDialog(FormatOwnedString(format, args...).c_str(), 0);
 }
 
+// INLINED
+static void TrimTrailingNewline(std::string& text) {
+  if (!text.empty() && text.at(text.size() - 1) == '\n') {
+    text.erase(text.size() - 1);
+  }
+}
+
 // OFFSET: 0x005FA180
 // FUNCTION: fn_04085
 void CItemReformMgr::LoadReformInfo() {
@@ -252,9 +259,7 @@ void CItemReformMgr::LoadReformInfo() {
           info.informationString += lua_tostring(state, -1) + std::string("\n");
           lua_pop(state, 1);
         }
-        if (!info.informationString.empty() && info.informationString.at(info.informationString.size() - 1) == '\n') {
-          info.informationString.erase(info.informationString.size() - 1);
-        }
+        TrimTrailingNewline(info.informationString);
       }
       lua_pop(state, 1);
 
