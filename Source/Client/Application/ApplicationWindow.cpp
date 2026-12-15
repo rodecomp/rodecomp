@@ -101,13 +101,13 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     }
     break;
   case WM_ACTIVATE: {
-    const int state = LOWORD(wParam);
+    const WORD state = LOWORD(wParam);
     if (WA_INACTIVE == state) {
       if (g_mouse.active) {
         g_mouse.Reset();
         g_mouse.active = 0;
       }
-    } else if ((WA_ACTIVE == state || WA_CLICKACTIVE == state) && g_mouse.active != 1) {
+    } else if ((state == WA_ACTIVE || state == WA_CLICKACTIVE) && g_mouse.active != 1) {
       g_mouse.Reset();
       g_mouse.active = 1;
     }
