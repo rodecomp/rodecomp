@@ -2364,12 +2364,12 @@ void CLoginMode::PollNetworkStatus() {
     case ID_HC_REFUSE_ENTER:
       GetRagConnection().Close();
       {
-        int messageId;
         bool yesNo;
+        int messageId;
         switch (reinterpret_cast<const ResultPacket*>(g_gameModePacketBuffer)->result) {
         case REFUSE_ENTER_ID_MISMATCH:
-          messageId = MSI_ID_MISMATCH;
           yesNo = true;
+          messageId = MSI_ID_MISMATCH;
           break;
         case REFUSE_ENTER_OVER_CONNECT_USER:
           messageId = MSI_OVER_CONNECT_USER;
@@ -2792,7 +2792,6 @@ void CLoginMode::PollNetworkStatus() {
       }
       break;
     case ID_HC_ACK_CHANGE_CHARACTER_SLOT:
-    case ID_HC_ACK_CHANGE_CHARACTER_SLOT2:
       switch (reinterpret_cast<const SecondPasswordStatePacket*>(g_gameModePacketBuffer)->result) {
       case 1:
         g_windowMgr.Confirm(LookupMessage(MSI_CHANGE_CHARACTER_SLOT_FAILED), 0, true, false, 0, "메시지", 280, 120, 0);
@@ -2884,6 +2883,13 @@ void CLoginMode::PollNetworkStatus() {
     }
     case ID_HC_ACK_CHARINFO_PER_PAGE2:
       this->ReceiveCharacterPage(reinterpret_cast<const CharacterPagePacket*>(g_gameModePacketBuffer));
+      break;
+    case ID_HC_ACK_CHANGE_CHARACTER_SLOT2:
+      switch (reinterpret_cast<const SecondPasswordStatePacket*>(g_gameModePacketBuffer)->result) {
+      case 1:
+        g_windowMgr.Confirm(LookupMessage(MSI_CHANGE_CHARACTER_SLOT_FAILED), 0, true, false, 0, "메시지", 280, 120, 0);
+        break;
+      }
       break;
     default:
       GetRagConnection().ResetQueue();
