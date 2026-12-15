@@ -7272,7 +7272,10 @@ ITEM_INFO UIExchangeWnd::ItemAt(int x, int y) {
     return ITEM_INFO(0);
   }
 
-  const int row = (y - 17) / this->m_rowHeight;
+  int row = (y - 17) / this->m_rowHeight;
+  if (row < 0) {
+    row = 0;
+  }
   std::list<ITEM_INFO>::iterator it;
   if (x < 280) {
     it = this->m_myItems.begin();
