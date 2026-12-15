@@ -1231,10 +1231,11 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
     return;
   }
 
-  vector3d vec1;
-  vector3d vec2;
-  vector3d vec3;
-  vector3d vec4;
+  vector3d vecs[4];
+  vector3d& vec1 = vecs[0];
+  vector3d& vec2 = vecs[1];
+  vector3d& vec3 = vecs[2];
+  vector3d& vec4 = vecs[3];
   vec1.y = 0.0f;
   vec2.y = 0.0f;
   vec3.y = 0.0f;
@@ -1311,18 +1312,10 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
 
   const EffectPrimitiveSlot& constSlot = slot;
-  vec1.x += constSlot.vecBNow.x;
-  vec1.y += constSlot.vecBNow.y;
-  vec1.z += constSlot.vecBNow.z;
-  vec2.x += constSlot.vecBNow.x;
-  vec2.y += constSlot.vecBNow.y;
-  vec2.z += constSlot.vecBNow.z;
-  vec3.x += constSlot.vecBNow.x;
-  vec3.y += constSlot.vecBNow.y;
-  vec3.z += constSlot.vecBNow.z;
-  vec4.x += constSlot.vecBNow.x;
-  vec4.y += constSlot.vecBNow.y;
-  vec4.z += constSlot.vecBNow.z;
+  vec1 += constSlot.vecBNow;
+  vec2 += constSlot.vecBNow;
+  vec3 += constSlot.vecBNow;
+  vec4 += constSlot.vecBNow;
 
   if (slot.flag1[0] == 10) {
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 1, 0, 255, 20, 20, 0.0f, 1.0f, 0.0f, 1.0f, 0);
