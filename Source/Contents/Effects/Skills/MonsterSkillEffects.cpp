@@ -1410,8 +1410,8 @@ void CFootprintStrEffect::SpawnFootprint() {
   direction.y = 0.0f;
   const float inverse = 1.0f / SquareRoot(direction.x * direction.x + g_zeroValue + direction.z * direction.z);
   const float side = static_cast<float>((this->leftFoot != 0) * 2 - 1);
-  direction.y = inverse * direction.y;
   direction.x = inverse * direction.x;
+  direction.y = inverse * direction.y;
   direction.z = inverse * direction.z;
 
   matrix rotation;
@@ -1445,12 +1445,15 @@ void CFootprintStrEffect::SpawnFootprint() {
     }
   }
 
-  const std::string& top = this->leftFoot ? this->topFiles.first : this->topFiles.second;
+  const std::string& top = [this]() -> const std::string& {
+    if (this->leftFoot) {
+      return this->topFiles.first;
+    }
+    return this->topFiles.second;
+  }();
   if (top.size() != 0) {
     const double height = -this->topHeight;
-    spawn.x = point.x + 0.0f;
-    spawn.y = point.y + static_cast<float>(height);
-    spawn.z = point.z + 0.0f;
+    spawn = {point.x + 0.0f, point.y + static_cast<float>(height), point.z + 0.0f};
     CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
     if (particle) {
       particle->Open(top);
