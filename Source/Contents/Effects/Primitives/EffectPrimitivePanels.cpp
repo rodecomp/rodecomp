@@ -185,16 +185,16 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     float dist = this->state.slots[ec].distance;
     vec2.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) - g_sinTable[this->state.slots[ec].rotStart] * 0.0f;
     vec2.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
-    vec2.y = dist * -2.0f;
+    vec2.y = -dist * 2.0f;
     vec3.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) - g_sinTable[this->state.slots[ec].rotStart] * dist;
     vec3.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * dist;
-    vec3.y = dist * -2.0f;
+    vec3.y = -dist * 2.0f;
     vec4.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) - g_sinTable[this->state.slots[ec].rotStart] * dist;
     vec4.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) + g_cosTable[this->state.slots[ec].rotStart] * dist;
-    vec4.y = dist * -2.0f;
+    vec4.y = -dist * 2.0f;
     vec1.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) - g_sinTable[this->state.slots[ec].rotStart] * 0.0f;
     vec1.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
-    vec1.y = dist * -2.0f;
+    vec1.y = -dist * 2.0f;
     const int frame = static_cast<char>(this->state.slots[ec].process % 30);
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, frame + 87, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
@@ -217,10 +217,10 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     vec2.y = -dist;
     vec2.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
     vec3.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) - g_sinTable[this->state.slots[ec].rotStart] * 0.0f;
-    vec3.y = -(dist * 2.0f);
+    vec3.y = -dist * 2.0f;
     vec3.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
     vec4.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) - g_sinTable[this->state.slots[ec].rotStart] * 0.0f;
-    vec4.y = -(dist * 2.0f);
+    vec4.y = -dist * 2.0f;
     vec4.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
     vec1.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) - g_sinTable[this->state.slots[ec].rotStart] * 0.0f;
     vec1.y = -dist;
