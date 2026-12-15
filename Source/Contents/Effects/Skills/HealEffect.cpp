@@ -473,8 +473,8 @@ static __forceinline void SetHealSegment(CParticle* particle, EffectPoint* edge,
   edge[0].y = points[0].y;
   edge[0].z = points[0].z;
   edge[1].x = points[1].x;
-  edge[1].y = points[1].y;
-  edge[1].z = points[1].z;
+  edge[1].y = 0.0f - rise;
+  edge[1].z = reachZ + points[0].z;
 }
 
 // OFFSET: 0x00B68300
