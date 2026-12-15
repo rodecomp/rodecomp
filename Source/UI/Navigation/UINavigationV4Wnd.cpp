@@ -692,7 +692,8 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   const std::uint32_t* bodyPalette = nullptr;
   if (look.bodyPalette > 0) {
     std::string paletteName = g_session.GetBodyPalName(look.job, look.sex, look.bodyPalette, look.job, 0, 0);
-    bodyPalette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(paletteName.c_str()))->palette;
+    CPaletteRes* palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(paletteName.c_str()));
+    bodyPalette = palette->palette;
   }
 
   const ActionFrame* body = &(*bodyFrames)[bodyFrame];
@@ -709,7 +710,8 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
       const int headY = body->anchors[0].y - headFrame->anchors[0].y;
       if (look.headPalette > 0) {
         std::string paletteName = g_session.GetHeadPalName(look.head, look.job, look.sex, look.headPalette);
-        headPalette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(paletteName.c_str()))->palette;
+        CPaletteRes* palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(paletteName.c_str()));
+        headPalette = palette->palette;
       }
 
       const int drawX = x + headX;
