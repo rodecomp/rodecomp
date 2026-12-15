@@ -51,13 +51,15 @@ __forceinline void CStarEmperorEffect::BuildRings() {
 // OFFSET: 0x0072BE20
 // FUNCTION: fn_07476
 void CStarEmperorEffect::BuildSphere() {
+  int column = 0;
   for (int row = 0; row < 6; ++row) {
+    column = 0;
     const float top = static_cast<float>(row) * 0.16666667f;
     const float bottom = static_cast<float>(row + 1) * 0.16666667f;
     const float topPitch = (static_cast<float>(row) * 30.0f - g_cameraYawOffset) / 180.0f * 3.141592f;
     const float bottomPitch = (static_cast<float>(row + 1) * 30.0f - g_cameraYawOffset) / 180.0f * 3.141592f;
 
-    for (int column = 0; column < 12; ++column) {
+    do {
       CParticle* particle = CreateParticle(&this->positionVector, 1);
       particle->SetTexture("effect\\star_emperor\\boom.tga");
 
@@ -160,7 +162,8 @@ void CStarEmperorEffect::BuildSphere() {
       }
 
       this->sphere.push_back(particle);
-    }
+      ++column;
+    } while (column < 12);
   }
 }
 
