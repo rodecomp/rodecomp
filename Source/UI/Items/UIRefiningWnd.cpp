@@ -39,7 +39,7 @@
 #include <string>
 
 // GLOBAL: gl_26176
-const char g_gradeBLiteral[] = "B";
+extern const char g_gradeBLiteral[] = "B";
 
 #pragma pack(push, 1)
 struct RefiningSelectPacket {

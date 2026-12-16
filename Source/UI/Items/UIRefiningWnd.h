@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_UI_ITEMS_UIREFININGWND_H
 
 #include "Contents/Items/ItemInfo.h"
+
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIFrameWnd.h"
@@ -9,6 +10,8 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+
+extern const char g_gradeBLiteral[];
 
 enum RefiningState : int {
   REFINING_STATE_WAIT = 0,

@@ -4,6 +4,7 @@
 #include "Client/Session/Session.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/GameSettings/UIHotkeyGuideWnd.h"
+#include "UI/Items/UIRefiningWnd.h"
 
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Map/MapSkyMgr.h"
@@ -22,6 +23,11 @@
 #include "Resource/MSGSTRINGID.h"
 
 #include <algorithm>
+
+// GLOBAL: gl_26173
+const char g_gradeDLiteral[] = "D";
+// GLOBAL: gl_26177
+const char g_gradeSLiteral[] = "S";
 
 // OFFSET: 0x009663D0
 // FUNCTION: fn_13154
@@ -111,9 +117,9 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   this->m_labels[56] = HotkeyGuideLabel("8", HotkeyGuideKey(333, 93, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[57] = HotkeyGuideLabel(std::string("9", 1), HotkeyGuideKey(372, 93, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[65] = HotkeyGuideLabel("A", HotkeyGuideKey(99, 171, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[66] = HotkeyGuideLabel(std::string("B", 1), HotkeyGuideKey(274, 210, 6, 36, 0, 36), HotkeyGuideKey());
+  this->m_labels[66] = HotkeyGuideLabel(std::string(g_gradeBLiteral, 1), HotkeyGuideKey(274, 210, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[67] = HotkeyGuideLabel("C", HotkeyGuideKey(196, 210, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[68] = HotkeyGuideLabel("D", HotkeyGuideKey(177, 171, 6, 36, 0, 36), HotkeyGuideKey());
+  this->m_labels[68] = HotkeyGuideLabel(g_gradeDLiteral, HotkeyGuideKey(177, 171, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[69] = HotkeyGuideLabel("E", HotkeyGuideKey(157, 132, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[70] = HotkeyGuideLabel("F", HotkeyGuideKey(216, 171, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[71] = HotkeyGuideLabel("G", HotkeyGuideKey(255, 171, 6, 36, 0, 36), HotkeyGuideKey());
@@ -128,7 +134,7 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   this->m_labels[80] = HotkeyGuideLabel("P", HotkeyGuideKey(430, 132, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[81] = HotkeyGuideLabel("Q", HotkeyGuideKey(79, 132, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[82] = HotkeyGuideLabel("R", HotkeyGuideKey(196, 132, 6, 36, 0, 36), HotkeyGuideKey());
-  this->m_labels[83] = HotkeyGuideLabel("S", HotkeyGuideKey(138, 171, 6, 36, 0, 36), HotkeyGuideKey());
+  this->m_labels[83] = HotkeyGuideLabel(g_gradeSLiteral, HotkeyGuideKey(138, 171, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[84] = HotkeyGuideLabel("T", HotkeyGuideKey(235, 132, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[85] = HotkeyGuideLabel("U", HotkeyGuideKey(313, 132, 6, 36, 0, 36), HotkeyGuideKey());
   this->m_labels[86] = HotkeyGuideLabel("V", HotkeyGuideKey(235, 210, 6, 36, 0, 36), HotkeyGuideKey());
