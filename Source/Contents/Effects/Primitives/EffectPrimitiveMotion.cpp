@@ -7844,6 +7844,8 @@ bool CEffectPrim::OnProcess() {
         } else if (slot.process > 5) {
           if (slot.height[4] == g_effectIconOuterRadius) {
             slot.alphaB -= 1;
+          } else if (slot.height[4] == g_masterReachDistance) {
+            slot.alphaB -= 4;
           } else {
             slot.alphaB -= 4;
           }
