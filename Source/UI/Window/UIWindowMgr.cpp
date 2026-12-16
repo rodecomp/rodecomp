@@ -2455,32 +2455,36 @@ void UIWindowMgr::DrawLoginOverlay() {
   rect.bottom = static_cast<int>(static_cast<float>(rect.top) + half);
   g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load("유저인터페이스\\T_중력성인.tga", 0, false, true, false), region);
 
-  char row = -2;
-  for (int column = this->loginGridX; column < this->loginGridX + quarter * 2; column += quarter) {
-    ++row;
-    const short& gridY = this->loginGridY;
-    int y = static_cast<int>(gridY + static_cast<float>(third) * 0.1f);
-    float top = static_cast<float>(y);
-    if (gridY + (static_cast<float>(third) + static_cast<float>(third)) > top) {
-      const int left = static_cast<int>(static_cast<float>(quarter) * 0.05f + column);
-      char index = row;
-      do {
-        index += 2;
-        rect.left = left;
-        rect.top = y;
-        rect.right = quarter + left;
-        if (index <= 2) {
-          y += third;
-          rect.bottom = y;
-        } else {
-          rect.bottom = static_cast<int>(top + half);
-          y += third;
-        }
-        std::sprintf(name, "유저인터페이스\\T_R%d.tga", index);
-        g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load(name, 0, false, true, false), region);
-        top = static_cast<float>(y);
-      } while (this->loginGridY + (static_cast<float>(third) + static_cast<float>(third)) > top);
-    }
+  int column = this->loginGridX;
+  if (column < this->loginGridX + quarter * 2) {
+    char row = -2;
+    do {
+      ++row;
+      const short& gridY = this->loginGridY;
+      int y = static_cast<int>(gridY + static_cast<float>(third) * 0.1f);
+      float top = static_cast<float>(y);
+      if (gridY + (static_cast<float>(third) + static_cast<float>(third)) > top) {
+        const int left = static_cast<int>(static_cast<float>(quarter) * 0.05f + column);
+        char index = row;
+        do {
+          index += 2;
+          rect.left = left;
+          rect.top = y;
+          rect.right = quarter + left;
+          if (index <= 2) {
+            y += third;
+            rect.bottom = y;
+          } else {
+            rect.bottom = static_cast<int>(top + half);
+            y += third;
+          }
+          std::sprintf(name, "유저인터페이스\\T_R%d.tga", index);
+          g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load(name, 0, false, true, false), region);
+          top = static_cast<float>(y);
+        } while (this->loginGridY + (static_cast<float>(third) + static_cast<float>(third)) > top);
+      }
+      column += quarter;
+    } while (column < this->loginGridX + quarter * 2);
   }
 }
 
