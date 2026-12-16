@@ -5315,7 +5315,10 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     hitCount = 1;
   }
 
-  int level = skillId != KN_PIERCE ? info->level : hitCount;
+  int level = info->level;
+  if (skillId == KN_PIERCE) {
+    level = hitCount;
+  }
   const int damage = info->damage / hitCount;
   const auto targetAid = info->targetAid;
   this->hitTargetAid = targetAid;
@@ -5574,7 +5577,10 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     launched->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&targetPos), 0, 0, 0, 0);
   }
 
-  int effect = skillId < TK_MISSION && (skillId < TK_RUN || skillId > SL_SKA) ? 0 : -1;
+  int effect = -1;
+  if (static_cast<unsigned>(skillId - TK_RUN) <= SL_SKA - TK_RUN || skillId < TK_MISSION) {
+    effect = static_cast<unsigned>(skillId - TK_RUN) > SL_SKA - TK_RUN ? 0 : -1;
+  }
   switch (skillId) {
   case SM_MAGNUM:
   case MG_FIREBALL:
@@ -5887,7 +5893,13 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   }
 
-  if (type != DMG_SINGLE && type != DMG_MULTI_HIT && type != DMG_MULTI_HIT_ENDURE && type != DMG_MULTI_HIT_CRITICAL) {
+  switch (type) {
+  case DMG_SINGLE:
+  case DMG_MULTI_HIT:
+  case DMG_MULTI_HIT_ENDURE:
+  case DMG_MULTI_HIT_CRITICAL:
+    break;
+  default:
     return;
   }
 
@@ -5906,9 +5918,9 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       continue;
     }
 
+    message.damage = damage;
     message.time += g_multiHitInterval;
     total += damage;
-    message.damage = damage;
     if (skillId == GC_CROSSIMPACT) {
     } else if (skillId == MO_CHAINCOMBO) {
       message.effectId = EF_SONICBLOWHIT;
