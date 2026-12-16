@@ -227,16 +227,17 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
 
     for (int column = 0; column < copyWidth; ++column) {
       if (source.m_alpha == true) {
-        const std::uint32_t targetLower = destination[column];
-        const WORD targetLow = static_cast<WORD>(targetLower);
-        const WORD targetAlpha = static_cast<WORD>(targetLower >> 24);
-        const std::uint32_t sourceLower = input[column];
-        const WORD sourceLow = static_cast<WORD>(sourceLower);
-        const WORD sourceAlpha = static_cast<WORD>(sourceLower >> 24);
-        const BYTE red = GetBValue(targetLower) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
+        const std::uint32_t targetValues[1] = {destination[column]};
+        const std::uint32_t& target = targetValues[0];
+        const WORD targetLow = static_cast<WORD>(target);
+        const std::uint32_t sourceLowValues[1] = {static_cast<WORD>(input[column])};
+        const std::uint32_t& sourceLow = sourceLowValues[0];
+        const WORD targetAlpha = static_cast<WORD>(target >> 24);
+        const WORD sourceAlpha = static_cast<WORD>(input[column] >> 24);
+        const BYTE blue = GetBValue(target) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
         const BYTE green = static_cast<BYTE>(targetLow >> 8) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow >> 8) * sourceAlpha / 255;
-        const BYTE blue = static_cast<BYTE>(targetLow) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow) * sourceAlpha / 255;
-        destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (red << 16) + (green << 8) + blue;
+        const BYTE red = static_cast<BYTE>(targetLow) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow) * sourceAlpha / 255;
+        destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (blue << 16) + (green << 8) + red;
       } else if (input[column] != 0xFFFF00FF) {
         destination[column] = input[column] - 0x01000000;
       }
@@ -246,7 +247,6 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
     destination += this->m_bitmap.width;
   }
 }
-
 // INLINED
 static int BrightenChannel(int value, int amount) {
   int bright = value + amount;
