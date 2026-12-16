@@ -2597,7 +2597,12 @@ __forceinline void CNewCloudKillEffect::UpdateLightningParticleForProcess(CParti
   matrix yaw;
   yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
 
-  particle->position = Add(Transformed(yaw, particle->offset), this->positionVector);
+  vector3d position;
+  TransformPoint(position, yaw, particle->offset);
+  position.x += this->position[0];
+  position.y += this->position[1];
+  position.z += this->position[2];
+  particle->position = position;
 }
 
 // OFFSET: 0x0071E080
