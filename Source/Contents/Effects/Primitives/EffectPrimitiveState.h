@@ -502,8 +502,8 @@ struct EffectPrimitiveState {
   /* 036C */ float maxHeightSize;
   /* 0370 */ ZeroVector3d speed3d;
   /* 037C */ ZeroVector3d orgPos;
-  /* 0388 */ vector3d deltaPos;
-  /* 0394 */ vector3d deltaPos2;
+  /* 0388 */ vector3d deltaPos{0, 0, 0};
+  /* 0394 */ vector3d deltaPos2{0, 0, 0};
   /* 03A0 */ ZeroVector3d deltaPos3;
   /* 03AC */ ZeroVector3d deltaPosAccel;
   /* 03B8 */ ZeroVector3d segPos[4];
