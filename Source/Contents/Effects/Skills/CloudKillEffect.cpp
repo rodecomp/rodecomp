@@ -227,10 +227,10 @@ __forceinline void CCloudKillEffect::UpdateParticleForProcess(CSpriteParticle* p
   if (age == static_cast<int>(particle->animationParameters[0])) {
     fade = -(alpha / static_cast<float>(this->particleLifetimeFrames - age));
   }
-  particle->animationParameter = fade;
   const float level = fade + alpha;
   const float positive = level < 0.0f ? 0.0f : level;
   particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
+  particle->animationParameter = fade;
 }
 
 // OFFSET: 0x006FCCD0
