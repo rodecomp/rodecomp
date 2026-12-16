@@ -22,9 +22,18 @@ static void TransformPoint(const matrix& transform, EffectPoint& result) {
   const float x = result.x;
   const float y = result.y;
   const float z = result.z;
-  result.x = y * transform.values[3] + x * transform.values[0] + z * transform.values[6] + transform.values[9];
-  result.y = y * transform.values[4] + x * transform.values[1] + z * transform.values[7] + transform.values[10];
-  result.z = y * transform.values[5] + x * transform.values[2] + z * transform.values[8] + transform.values[11];
+  result.x = y * transform.values[3];
+  result.x += x * transform.values[0];
+  result.x += z * transform.values[6];
+  result.x += transform.values[9];
+  result.y = y * transform.values[4];
+  result.y += x * transform.values[1];
+  result.y += z * transform.values[7];
+  result.y += transform.values[10];
+  result.z = y * transform.values[5];
+  result.z += x * transform.values[2];
+  result.z += z * transform.values[8];
+  result.z += transform.values[11];
 }
 
 // OFFSET: 0x00730210
