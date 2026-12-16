@@ -178,9 +178,9 @@ bool CSurfaceDX7::SaveJpeg(std::string filename) {
         const DWORD red = ((pixel & redMask) >> redShift) << redExpansion;
         const DWORD green = ((pixel & greenMask) >> greenShift) << greenExpansion;
         const DWORD blue = ((pixel & blueMask) >> blueShift) << blueExpansion;
-        destination[x * 3 + 2] = static_cast<unsigned char>(red);
         destination[x * 3 + 0] = static_cast<unsigned char>(blue);
         destination[x * 3 + 1] = static_cast<unsigned char>(green);
+        destination[x * 3 + 2] = static_cast<unsigned char>(red);
       }
     } else {
       for (std::uint32_t x = 0; x < this->m_width; ++x) {
