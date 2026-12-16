@@ -16974,12 +16974,12 @@ void CGameMode::SpawnStateActor(
     } else {
       created = this->NewActor(job);
     }
-    if (!created) {
+    actor = created;
+    if (!actor) {
       return;
     }
 
-    created->objectType = objectType;
-    actor = created;
+    actor->objectType = objectType;
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
     if (objectType == PC_TYPE) {
