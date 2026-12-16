@@ -6755,6 +6755,11 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     data.insert(data.end(), chunk.begin(), chunk.end());
   }
 
+  if (false) {
+    const std::vector<unsigned char> chunk = MakeEmptyChunk(REPLAY_CHUNK_GROUND_SKILLS_ENTRY2);
+    data.insert(data.end(), chunk.begin(), chunk.end());
+  }
+
   {
     const std::vector<unsigned char> chunk = MakeEmptyChunk(REPLAY_CHUNK_GROUND_SKILLS_END);
     data.insert(data.end(), chunk.begin(), chunk.end());
