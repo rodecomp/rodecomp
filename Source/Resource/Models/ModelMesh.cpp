@@ -72,14 +72,13 @@ void ModelMesh::CalculateNormals() {
     const ModelFace& face = faces[index];
     const auto& first = this->vertices[face.vertices[0]];
     const auto& third = this->vertices[face.vertices[2]];
-    const float y1 = first[1] - third[1];
-    const auto& second = this->vertices[face.vertices[1]];
-    const float z1 = first[2] - third[2];
     const float x1 = first[0] - third[0];
+    const auto& second = this->vertices[face.vertices[1]];
+    const float y1 = first[1] - third[1];
+    const float z1 = first[2] - third[2];
     const float x2 = second[0] - third[0];
-    const float y2 = second[1] - third[1];
     const float z2 = second[2] - third[2];
-
+    const float y2 = second[1] - third[1];
     normal.x = y2 * z1 - z2 * y1;
     normal.y = z2 * x1 - x2 * z1;
     normal.z = x2 * y1 - y2 * x1;
