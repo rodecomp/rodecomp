@@ -18796,6 +18796,7 @@ void CRagEffect::RisingPokOrbs(const char* name, char kind) {
 // OFFSET: 0x00C5A760
 // FUNCTION: fn_20219
 void CRagEffect::FreezingCircle(char kind) {
+  const char& kindRef = kind;
   this->placement.position = this->state.parent->placement.position;
 
   if (this->state.stateCnt == 99999998) {
@@ -18812,14 +18813,14 @@ void CRagEffect::FreezingCircle(char kind) {
   this->scene.lastPrim->state.duration = this->state.duration;
   this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
 
-  if (kind == 3) {
+  if (kindRef == 3) {
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ghost.bmp", 0, false, true, false);
     this->scene.lastPrim->state.size = 0.0f;
-  } else if (kind >= 1) {
+  } else if (kindRef >= 1) {
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\whitelight.tga", 0, false, true, false);
     this->scene.lastPrim->state.size = 0.0f;
 
-    if (kind == 2) {
+    if (kindRef == 2) {
       this->scene.lastPrim->state.size = 7.0f;
     }
   } else {
@@ -18828,11 +18829,11 @@ void CRagEffect::FreezingCircle(char kind) {
   }
 
   for (int i = 0; i < 4; ++i) {
-    if (kind == 3 && i >= 1) {
+    if (kindRef == 3 && i >= 1) {
       this->scene.lastPrim->state.slots[i].life = 0;
-    } else if (kind == 7 && i >= 2) {
+    } else if (kindRef == 7 && i >= 2) {
       this->scene.lastPrim->state.slots[i].life = 0;
-    } else if (kind == 8 && i >= 2) {
+    } else if (kindRef == 8 && i >= 2) {
       this->scene.lastPrim->state.slots[i].life = 0;
     } else {
       this->scene.lastPrim->state.slots[i].life = 1;
@@ -18840,25 +18841,25 @@ void CRagEffect::FreezingCircle(char kind) {
 
     this->scene.lastPrim->state.slots[i].maxHeight = 0.15f;
 
-    if (kind == 1) {
+    if (kindRef == 1) {
       this->scene.lastPrim->state.slots[i].distance = 2.4f;
-    } else if (kind == 3) {
+    } else if (kindRef == 3) {
       this->scene.lastPrim->state.slots[i].distance = 3.2f;
       this->scene.lastPrim->state.slots[i].maxHeight = 0.6f;
-    } else if (kind == 4) {
+    } else if (kindRef == 4) {
       this->scene.lastPrim->state.slots[i].distance = 2.4f;
-    } else if (kind == 5 || kind >= 8) {
+    } else if (kindRef == 5 || kindRef >= 8) {
       this->scene.lastPrim->state.slots[i].distance = 2.4f;
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       this->scene.lastPrim->state.slots[i].distance = 2.4f;
     } else {
       this->scene.lastPrim->state.slots[i].distance = 0.8f;
     }
 
-    if (kind == 3) {
+    if (kindRef == 3) {
       this->scene.lastPrim->state.slots[i].vecBPre.x = static_cast<float>(ClampedRandom(15) - 8);
       this->scene.lastPrim->state.slots[i].vecBPre.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       const int offsetX = ClampedRandom(35) - 17;
       this->scene.lastPrim->state.slots[i].vecBPre.x = static_cast<float>(offsetX);
       this->scene.lastPrim->state.slots[i].vecBPre.z = 0.0f;
@@ -18873,10 +18874,10 @@ void CRagEffect::FreezingCircle(char kind) {
     this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandom(360));
     this->scene.lastPrim->state.slots[i].height[3] = static_cast<float>(ClampedRandom(360));
 
-    if (kind == 3) {
+    if (kindRef == 3) {
       this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(15) - 8);
       this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(35) - 17);
       this->scene.lastPrim->state.slots[i].vecBNow.z = 0.0f;
     } else {
@@ -18890,10 +18891,10 @@ void CRagEffect::FreezingCircle(char kind) {
     this->scene.lastPrim->state.slots[i].height[6] = static_cast<float>(ClampedRandom(360));
     this->scene.lastPrim->state.slots[i].height[7] = static_cast<float>(ClampedRandom(360));
 
-    if (kind == 3) {
+    if (kindRef == 3) {
       this->scene.lastPrim->state.slots[i].vecTPre.x = static_cast<float>(ClampedRandom(15) - 8);
       this->scene.lastPrim->state.slots[i].vecTPre.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       this->scene.lastPrim->state.slots[i].vecTPre.x = static_cast<float>(ClampedRandom(35) - 17);
       this->scene.lastPrim->state.slots[i].vecTPre.z = 0.0f;
     } else {
@@ -18907,10 +18908,10 @@ void CRagEffect::FreezingCircle(char kind) {
     this->scene.lastPrim->state.slots[i].height[10] = static_cast<float>(ClampedRandom(360));
     this->scene.lastPrim->state.slots[i].height[11] = static_cast<float>(ClampedRandom(360));
 
-    if (kind == 3) {
+    if (kindRef == 3) {
       this->scene.lastPrim->state.slots[i].vecTNow.x = static_cast<float>(ClampedRandom(15) - 8);
       this->scene.lastPrim->state.slots[i].vecTNow.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       this->scene.lastPrim->state.slots[i].vecTNow.x = static_cast<float>(ClampedRandom(35) - 17);
       this->scene.lastPrim->state.slots[i].vecTNow.z = 0.0f;
     } else {
@@ -18924,37 +18925,37 @@ void CRagEffect::FreezingCircle(char kind) {
     this->scene.lastPrim->state.slots[i].height[14] = static_cast<float>(ClampedRandom(360));
     this->scene.lastPrim->state.slots[i].height[15] = static_cast<float>(ClampedRandom(360));
 
-    if (kind == 4) {
+    if (kindRef == 4) {
       this->scene.lastPrim->state.slots[i].vecBPre.y = -40.0f;
       this->scene.lastPrim->state.slots[i].vecBNow.y = -50.0f;
       this->scene.lastPrim->state.slots[i].vecTPre.y = -60.0f;
       this->scene.lastPrim->state.slots[i].vecTNow.y = -70.0f;
-    } else if (kind == 5 || kind == 7) {
+    } else if (kindRef == 5 || kindRef == 7) {
       this->scene.lastPrim->state.slots[i].vecBPre.y = 0.0f;
       this->scene.lastPrim->state.slots[i].vecBNow.y = 0.0f;
       this->scene.lastPrim->state.slots[i].vecTPre.y = 0.0f;
       this->scene.lastPrim->state.slots[i].vecTNow.y = 0.0f;
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       this->scene.lastPrim->state.slots[i].vecBPre.y = static_cast<float>(-40 - ClampedRandom(40));
       this->scene.lastPrim->state.slots[i].vecBNow.y = static_cast<float>(-40 - ClampedRandom(40));
       this->scene.lastPrim->state.slots[i].vecTPre.y = static_cast<float>(-40 - ClampedRandom(40));
       this->scene.lastPrim->state.slots[i].vecTNow.y = static_cast<float>(-40 - ClampedRandom(40));
     }
 
-    if (kind == 1) {
+    if (kindRef == 1) {
       this->scene.lastPrim->state.slots[i].flag1[0] = kind;
-    } else if (kind == 3) {
+    } else if (kindRef == 3) {
       this->scene.lastPrim->state.slots[i].flag1[0] = 11;
-    } else if (kind == 4) {
+    } else if (kindRef == 4) {
       this->scene.lastPrim->state.slots[i].flag1[0] = 14;
-    } else if (kind == 5 || kind == 7 || kind == 8) {
+    } else if (kindRef == 5 || kindRef == 7 || kindRef == 8) {
       this->scene.lastPrim->state.slots[i].flag1[0] = 15;
       this->scene.lastPrim->state.slots[i].flag1[1] = 0;
       this->scene.lastPrim->state.slots[i].flag1[2] = 0;
       this->scene.lastPrim->state.slots[i].flag1[3] = 0;
       this->scene.lastPrim->state.slots[i].flag1[4] = 0;
       this->scene.lastPrim->state.slots[i].flag1[5] = kind;
-    } else if (kind == 6) {
+    } else if (kindRef == 6) {
       this->scene.lastPrim->state.slots[i].flag1[0] = 16;
     } else {
       this->scene.lastPrim->state.slots[i].flag1[0] = 0;
