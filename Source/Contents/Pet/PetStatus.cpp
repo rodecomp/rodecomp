@@ -308,11 +308,11 @@ void CSession::InitPetActionTable() {
   this->m_petActionTable[4][1][0] = hng;
   this->m_petActionTable[4][1][1] = -1;
   this->m_petActionTable[4][1][2] = -1;
+  this->m_petActionTable[4][1][3] = profuselySweat;
   this->m_petActionTable[4][1][5] = surprise;
   this->m_petActionTable[4][1][6] = surprise;
-  this->m_petActionTable[4][2][0] = hng;
-  this->m_petActionTable[4][1][3] = profuselySweat;
   this->m_petActionTable[4][1][4] = scratch;
+  this->m_petActionTable[4][2][0] = hng;
   this->m_petActionTable[4][2][1] = best;
   this->m_petActionTable[4][2][2] = profuselySweat;
   this->m_petActionTable[4][2][3] = huk;
