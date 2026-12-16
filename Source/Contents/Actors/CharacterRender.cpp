@@ -173,8 +173,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   }
 
   for (int index = 8; index >= 0; --index) {
-    const int actionBase = this->actionIndex - this->actionIndex % 8;
-    const int order = GetSpriteLayerOrder(imf, index, actionBase, this->actionIndex, this->frameIndex);
+    const int order = GetSpriteLayerOrder(imf, index, this->actionIndex - this->actionIndex % 8, this->actionIndex, this->frameIndex);
     int type = order;
     if (!headSeen) {
       headSeen = order == SPRITE_LAYER_HEAD;
@@ -408,10 +407,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
   float maxBottom = depthBias;
   float maxTop = depthBias;
-  for (auto it = quads.begin(); it != quads.end(); ++it) {
-    float bottom = it->second.quad.bottomRhw;
-    float top = it->second.quad.topRhw;
-    if (quads.begin() != it) {
+  for (auto& entryPair : quads) {
+    float bottom = entryPair.second.quad.bottomRhw;
+    float top = entryPair.second.quad.topRhw;
+    if (&entryPair != &*quads.begin()) {
       bottom = bottom > maxBottom ? bottom : maxBottom;
       top = top > maxTop ? top : maxTop;
     }
@@ -419,8 +418,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     maxBottom = bottom;
   }
 
-  for (auto it = quads.begin(); it != quads.end(); ++it) {
-    SpriteLayerQuad& entry = it->second;
+  for (auto& entryPair : quads) {
+    SpriteLayerQuad& entry = entryPair.second;
     entry.quad.bottomRhw = depthBias + maxBottom;
     entry.quad.topRhw = depthBias + maxTop;
     RenderPrimitive* command = this->BuildSpriteQuad(entry.quad, entry.palette, entry.blend, 0.0f, 0.0f);
