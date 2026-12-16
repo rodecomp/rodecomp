@@ -57,9 +57,11 @@ struct ModelTextureKey {
 
 class CFile;
 
-struct ModelTextureChannels : std::map<int, std::vector<ModelTextureKey>> {
+struct ModelTextureChannels {
   void Sample(float frame, ModelTextureTransform& output);
   void Read(CFile& file);
+
+  /* 0000 */ std::map<int, std::vector<ModelTextureKey>> channels;
 };
 
 struct ModelKeyList1 : std::vector<ModelRotationKey> {

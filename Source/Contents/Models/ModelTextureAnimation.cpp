@@ -11,11 +11,11 @@ void ModelTextureChannels::Sample(float frame, ModelTextureTransform& output) {
   }
 
   for (int channel = 0; channel < 5; ++channel) {
-    if (this->find(channel) == this->end()) {
+    if (this->channels.find(channel) == this->channels.end()) {
       continue;
     }
 
-    std::vector<ModelTextureKey>& keys = (*this)[channel];
+    std::vector<ModelTextureKey>& keys = this->channels[channel];
     unsigned next = 1;
     if (frame >= static_cast<float>(keys.back().frame)) {
       *targets[channel] = keys.back().value;
@@ -95,7 +95,7 @@ void ModelTextureChannels::Read(CFile& file) {
     for (int k = 0; k < keyCount; ++k) {
       ModelTextureKey key;
       file.Read(&key, sizeof(key));
-      (*this)[id].push_back(key);
+      this->channels[id].push_back(key);
     }
   }
 }
