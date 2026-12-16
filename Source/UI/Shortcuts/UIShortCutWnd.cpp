@@ -19,6 +19,7 @@
 #include "UI/Shortcuts/ShortcutCooldowns.h"
 #include "UI/Window/UIWindowMgr.inl"
 #include "UI/Shortcuts/UIShortCutWnd.h"
+#include "UI/Shortcuts/UIQuickSlotWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UISubChatHisWnd.h"
@@ -1600,4 +1601,127 @@ void UINewChatWnd::OnCreate(int width, int height) {
       }
     }
   }
+}
+
+// OFFSET: 0x00938850
+// FUNCTION: fn_12752
+int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+  switch (message) {
+  case UM_USE_SHORTEN_ITEM: {
+    const QuickSlotEntry entry = this->m_entries[argument1];
+    if (entry.skill == 0) {
+      if (entry.id == 0) {
+        return 0;
+      }
+
+      ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(entry.id), 1);
+      if (item.itemIndex > 0) {
+        CGameMode* mode = g_modeMgr.GetGameMode();
+        switch (item.itemType) {
+        case UM_DEFPUSH:
+        case UM_CANCELPUSH:
+        case UM_TOGGLEPUSH:
+          mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
+          break;
+        case UM_UPPUSH:
+          if (g_session.m_manner >= 0) {
+            if (g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_CONFIRM_TO_OPEN_CASH_ITEM), item.DisplayName(0).c_str()).c_str(), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+              mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
+            }
+          }
+          break;
+        case UM_SCROLLVERTPAGEDOWN:
+        case UM_OPENCHATWND:
+        case UM_LOADINGPERCENT:
+        case UM_DOWNPUSH:
+          if (item.wearLocation == EQP_AMMO) {
+            mode->SendMsg(MM_TAKE_OFF_EQUIP, EQUIP_SLOT_AMMO, 0, 0, 0);
+            mode->SendMsg(MM_WEAR_EQUIP_ARROW, item.itemIndex, item.location, 0, 0);
+          }
+          break;
+        default:
+          if (item.location != 0 && item.wearLocation == 0 && item.identified != 0) {
+            mode->SendMsg(MM_WEAR_EQUIP, item.itemIndex, item.location, 0, 0);
+          }
+          break;
+        }
+      }
+      return 0;
+    }
+
+    CSkillInfo skill = g_session.LookupSkill(entry.id);
+    if (skill.level != 0 && skill.available != 0) {
+      g_modeMgr.currentMode->SendMsg(MM_USING_SKILL, reinterpret_cast<int>(&skill), entry.count, 0, 0);
+    }
+    return 0;
+  }
+
+  case UM_REFRESHITEM: {
+    const NormalItemSlot* saved = &g_session.quickSlot;
+    for (int index = 0; index < 2; ++index) {
+      const std::uint32_t itemId = saved[index].itemId;
+      const std::uint8_t enabled = saved[index].enabled;
+      const int value = saved[index].value;
+      this->m_entries[index].id = 0;
+      this->m_entries[index].skill = 0;
+      this->m_entries[index].count = 0;
+      if (itemId == ITEMID_NONE) {
+        continue;
+      }
+
+      if (enabled != 0) {
+        CSkillInfo skill = g_session.m_skillBundle.Lookup(itemId);
+        if (skill.available == 0) {
+          std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
+          const auto record = std::find_if(records.begin(), records.end(), [itemId](const ShortcutCooldownRecord& value) { return value.id == itemId; });
+          if (record != records.end()) {
+            const auto state = std::find_if(record->alternate.begin(), record->alternate.end(), [index](const CooldownState& value) { return value.slot == index; });
+            if (state != record->alternate.end()) {
+              record->alternate.erase(state);
+            }
+          }
+        }
+        if (skill.available == 0) {
+          skill = g_session.LookupHomunSkill(itemId);
+        }
+        if (skill.available == 0) {
+          skill = g_session.LookupMercSkill(itemId);
+        }
+        if (skill.available == 0) {
+          skill = g_session.LookupAdditionalSkill(itemId);
+        }
+
+        if (skill.available != 0 && skill.level != 0) {
+          const int skillId = skill.id;
+          this->m_entries[index].id = skillId;
+          this->m_entries[index].skill = 1;
+          int count;
+          if (g_session.UseLevel(skillId) == 0) {
+            count = skill.level;
+          } else {
+            count = value;
+          }
+          this->m_entries[index].count = static_cast<std::int16_t>(count);
+        }
+      } else {
+        ITEM_INFO item = g_session.LookupClientItem(static_cast<int>(itemId), 1);
+        if (item.itemIndex > 0 && item.identified != 0) {
+          this->m_entries[index].id = itemId;
+        }
+      }
+    }
+    this->Invalidate();
+    return 0;
+  }
+
+  case UM_SETINFO:
+    this->m_saved = reinterpret_cast<QuickSlotWndInfo*>(argument1);
+    if (!this->m_saved->IsValid()) {
+      this->m_saved->Reset();
+    }
+    this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    this->Move(this->m_saved->x, this->m_saved->y);
+    return 0;
+  }
+  return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
 }
