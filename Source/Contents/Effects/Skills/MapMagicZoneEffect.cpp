@@ -348,12 +348,9 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
       particle->vertices[2].z = this->previousPoints[0].z;
     }
 
-    this->previousPoints[0].x = points[1].x;
-    this->previousPoints[0].y = points[1].y;
-    this->previousPoints[0].z = points[1].z;
-    this->previousPoints[1].x = points[0].x;
-    this->previousPoints[1].y = points[0].y;
-    this->previousPoints[1].z = points[0].z;
+    auto storePrevious = [&](auto& previous, const EffectPoint& point) { previous.x = point.x; previous.y = point.y; previous.z = point.z; };
+    storePrevious(this->previousPoints[0], points[1]);
+    storePrevious(this->previousPoints[1], points[0]);
   }
 }
 
