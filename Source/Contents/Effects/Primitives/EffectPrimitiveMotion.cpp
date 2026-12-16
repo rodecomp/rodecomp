@@ -3031,10 +3031,15 @@ static __forceinline void SpinDown(float& angle) {
 // INLINED
 static __forceinline void WaveSlotHeights(EffectPrimitiveSlot& slot, int index, float amplitude, const int& steps) {
   for (int value = 0; value < 21; ++value) {
-    const int phase = index * 45 < 90 ? slot.process + index * 90 : (slot.process + index * 45) * 2;
+    int phase;
+    if (index * 45 < 90) {
+      phase = (slot.process + index * 90) % steps;
+    } else {
+      phase = (slot.process + index * 45) * 2 % steps;
+    }
     const float base = slot.maxHeight;
     slot.height[value] = base;
-    slot.height[value] = g_sinTable[value * 9] * slot.maxHeight * amplitude * g_sinTable[phase % steps] + base;
+    slot.height[value] = g_sinTable[value * 9] * slot.maxHeight * amplitude * g_sinTable[phase] + base;
   }
 }
 
@@ -7111,9 +7116,14 @@ bool CEffectPrim::OnProcess() {
 
         int fullTurn = 360;
         for (int sample = 0; sample < 21; ++sample) {
-          const int angle = index * 45 < 90 ? this->state.slots[index].process + index * 90 : (this->state.slots[index].process + index * 45) * 2;
+          int angle;
+          if (index * 45 < 90) {
+            angle = (this->state.slots[index].process + index * 90) % fullTurn;
+          } else {
+            angle = (this->state.slots[index].process + index * 45) * 2 % fullTurn;
+          }
           this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
-          this->state.slots[index].height[sample] = g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle % fullTurn] + this->state.slots[index].height[sample];
+          this->state.slots[index].height[sample] = g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle] + this->state.slots[index].height[sample];
         }
       }
     } break;
@@ -7182,11 +7192,17 @@ bool CEffectPrim::OnProcess() {
           slot.rotStart -= 360;
         }
 
+        int fullTurn = 360;
         for (unsigned int value = 0; value < 21; ++value) {
           const int phase = index * 45;
-          const int angle = phase < 90 ? slot.process + index * 90 : (slot.process + phase) * 2;
+          int angle;
+          if (phase < 90) {
+            angle = (slot.process + index * 90) % fullTurn;
+          } else {
+            angle = (slot.process + phase) * 2 % fullTurn;
+          }
           slot.height[value] = g_sinTable[value * 9] * slot.maxHeight;
-          slot.height[value] += g_sinTable[value * 9] * slot.maxHeight * 0.3f * g_sinTable[angle % 360];
+          slot.height[value] += g_sinTable[value * 9] * slot.maxHeight * 0.3f * g_sinTable[angle];
         }
       }
     } break;
@@ -7371,11 +7387,17 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
+        int fullTurn = 360;
         for (unsigned int value = 0; value < 21; ++value) {
           const int phase = index * 90;
-          const int angle = phase < 180 ? slot.process + phase : (slot.process + index * 30) * 3;
+          int angle;
+          if (phase < 180) {
+            angle = (slot.process + phase) % fullTurn;
+          } else {
+            angle = (slot.process + index * 30) * 3 % fullTurn;
+          }
           slot.height[value] = slot.maxHeight;
-          slot.height[value] += g_sinTable[value * 9] * slot.maxHeight * 0.3f * g_sinTable[angle % 360];
+          slot.height[value] += g_sinTable[value * 9] * slot.maxHeight * 0.3f * g_sinTable[angle];
         }
       }
     } break;
