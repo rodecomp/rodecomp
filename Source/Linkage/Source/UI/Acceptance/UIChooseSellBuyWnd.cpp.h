@@ -588,6 +588,13 @@ constexpr void std::vector<char const *,std::allocator<char const *> >::push_bac
   emplace_back(_Val);
 }
 
+template <>
+// OFFSET: 0x0090C4F0
+// FUNCTION: fn_12448
+constexpr void std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::push_back(value_type&& _Val) {
+  emplace_back(_STD move(_Val));
+}
+
 #include "UI/Acceptance/AcceptanceEnums.h"
 #include "UI/Dialogs/TipBoxImageKind.h"
 #include "Client/Mode/CMode.h"
