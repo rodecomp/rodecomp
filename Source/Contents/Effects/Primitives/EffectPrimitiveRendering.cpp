@@ -5443,7 +5443,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
   }
   {
       if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_TWO_EXTRA_GLOWS) {
-        rx = this->state.slots[ec].distance * 3.0f;
+        rx = this->state.slots[ec].distance * g_masterReachDistance;
         rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
