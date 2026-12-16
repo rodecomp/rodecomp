@@ -9334,11 +9334,11 @@ int CGameMode::ProcessGroundClick(int result) {
 
           const int pickedRow = row;
           if (g_session.m_showEffects != 0) {
+            int skip = 0;
             g_groundOverlayA = pickedColumn;
             g_groundOverlayB = pickedRow;
-            g_groundOverlaySkip = 0;
+            g_groundOverlaySkip = skip;
             int color;
-            int skip = 0;
             const TerrainHeightCell* cell = GroundCellAt(this->scene->terrain, pickedColumn, pickedRow);
             if (!cell || cell->type == TERRAIN_CELL_BLOCKED) {
               color = 0xFEFF0000;
@@ -9369,13 +9369,14 @@ int CGameMode::ProcessGroundClick(int result) {
 
           bool findClosest = true;
           const TerrainHeightCell* cell = GroundCellAt(this->scene->terrain, pickedColumn, pickedRow);
-          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != this->scene->player->destCellX || pickedRow != this->scene->player->destCellZ)) {
+          const int destinationRow = row;
+          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != this->scene->player->destCellX || destinationRow != this->scene->player->destCellZ)) {
             int startColumn;
             int startRow;
             int startSubColumn;
             int startSubRow;
             this->WorldSubcell(this->scene->player->placement.position.x, this->scene->player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow);
-            if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, pickedRow) && !this->IsRegisterCell(pickedColumn, pickedRow)) {
+            if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, destinationRow) && !this->IsRegisterCell(pickedColumn, destinationRow)) {
               findClosest = false;
             }
           }
