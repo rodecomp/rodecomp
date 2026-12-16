@@ -169,8 +169,15 @@ void CEmitterEffect::MoveParticle(CParticle* particle) {
     particle->alpha = alpha;
   }
 
-  particle->offset += particle->motionVelocity * particle->speedParameter * this->timeScale;
-  particle->position += particle->offset;
+  const float timeScale = this->timeScale;
+  const float speed = particle->speedParameter;
+  const vector3d& velocity = particle->motionVelocity;
+  vector3d nextOffset;
+  nextOffset.y = velocity.y * speed * timeScale + particle->offset.y;
+  nextOffset.z = velocity.z * speed * timeScale + particle->offset.z;
+  nextOffset.x = velocity.x * speed * timeScale + particle->offset.x;
+  particle->offset = nextOffset;
+  particle->position += nextOffset;
   particle->motionVelocity += this->acceleration * this->timeScale;
 
   if (this->billboard == 1) {
