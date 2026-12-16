@@ -4839,7 +4839,7 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
 
   for (ec = 0; ec < 4; ec++) {
     if (this->state.slots[ec].life == 1) {
-      for (int i = 10; i >= 1; i--) {
+      for (int i = 10; i != 0; i--) {
         if (this->state.slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || this->state.slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW) {
           Angle = 35;
         } else {
