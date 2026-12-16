@@ -196,9 +196,12 @@ void CView::Render() {
         const float& y = normal.y;
         const float& z = normal.z;
         const auto& axis = bounds.v;
-        const float second = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * bounds.halfSize[1]);
-        const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * bounds.halfSize[0]);
-        const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
+        const float& half0 = bounds.halfSize[0];
+        const float& half1 = bounds.halfSize[1];
+        const float& half2 = bounds.halfSize[2];
+        const float second = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * half1);
+        const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * half0);
+        const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * half2);
         const float radius = (second + first) + third;
         const float distance = ((bounds.center[0] * spatial.planes.normals[plane].x + bounds.center[1] * spatial.planes.normals[plane].y) + bounds.center[2] * spatial.planes.normals[plane].z) + spatial.planes.planes[plane][3];
         if (!(distance > radius)) {
