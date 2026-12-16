@@ -23712,7 +23712,8 @@ bool CRagEffect::OnProcess() {
     switch (this->state.type) {
     case EF_HIT1:
       this->Hit1();
-      break;
+      ++this->state.stateCnt;
+      return this->state.stateCnt < this->state.duration;
     case EF_HIT2:
       this->Hit2(0);
       break;
@@ -24412,7 +24413,8 @@ bool CRagEffect::OnProcess() {
           this->state.parent->render.flags += 1;
         }
       }
-      break;
+      ++this->state.stateCnt;
+      return this->state.stateCnt < this->state.duration;
     case EF_CLOAKING:
       this->AssassinCloaking();
       break;
@@ -24735,7 +24737,8 @@ bool CRagEffect::OnProcess() {
         this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\LockOn128.tga", 0, false, true, false);
       }
       this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
-      break;
+      ++this->state.stateCnt;
+      return this->state.stateCnt < this->state.duration;
     case EF_PARTY:
       this->placement.position = this->state.parent->placement.position;
       if (this->state.stateCnt == 9998) {
