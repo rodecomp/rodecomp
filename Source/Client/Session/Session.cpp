@@ -5289,241 +5289,707 @@ void CSession::InitResourceNameTables() {
   this->m_shieldJobNames[220] = OBFUSCATE_ARRAY("바드\\바드", 0x097389157345A787ULL, char).Text();
   this->m_shieldJobNames[221] = OBFUSCATE_ARRAY("무희\\무희", 0x5F93A1C3A7AD7537ULL, char).Text();
   this->m_shieldJobNames[222] = OBFUSCATE_ARRAY("초보자\\초보자", 0x875FCDF1E7A1795FULL, char).Text();
-  this->m_shieldJobNames[223] = WizardBodyPath1().Text();
-  this->m_shieldJobNames[224] = PriestBodyPath1().Text();
-  this->m_shieldJobNames[225] = AssassinBodyPath1().Text();
-  this->m_shieldJobNames[226] = SageBodyPath1().Text();
-  this->m_shieldJobNames[227] = BardBodyPath1().Text();
-  this->m_shieldJobNames[228] = DancerBodyPath1().Text();
-  this->m_shieldJobNames[229] = MonkBodyPath1().Text();
-  this->m_shieldJobNames[230] = AlchemistBodyPath1().Text();
-  this->m_shieldJobNames[232] = RogueBodyPath1().Text();
-  this->m_shieldJobNames[233] = NoviceBodyPath1().Text();
-  this->m_shieldJobNames[234] = SwordmanBodyPath1().Text();
+  // OFFSET: 0x00DCA170
+  // FUNCTION: fn_23035
+  this->m_shieldJobNames[223] = OBFUSCATE_STRING("위저드\\위저드", 0x072D2D872D259D5BULL).Text();
+  // OFFSET: 0x00DCA240
+  // FUNCTION: fn_23036
+  this->m_shieldJobNames[224] = OBFUSCATE_STRING("프리스트\\프리스트", 0x9BE3EF737387AD79ULL).Text();
+  // OFFSET: 0x00DCA310
+  // FUNCTION: fn_23037
+  this->m_shieldJobNames[225] = OBFUSCATE_STRING("어세신\\어세신", 0xB96B77B7255F8569ULL).Text();
+  // OFFSET: 0x00DCA3E0
+  // FUNCTION: fn_23038
+  this->m_shieldJobNames[226] = OBFUSCATE_STRING("세이지\\세이지", 0x11CB35636377DD07ULL).Text();
+  // OFFSET: 0x00DCA4B0
+  // FUNCTION: fn_23039
+  this->m_shieldJobNames[227] = OBFUSCATE_STRING("바드\\바드", 0x4755C1355575FD37ULL).Text();
+  // OFFSET: 0x00DCA580
+  // FUNCTION: fn_23040
+  this->m_shieldJobNames[228] = OBFUSCATE_STRING("무희\\무희", 0x9D8F2D37BFFD61B7ULL).Text();
+  // OFFSET: 0x00DCA650
+  // FUNCTION: fn_23041
+  this->m_shieldJobNames[229] = OBFUSCATE_STRING("몽크\\몽크", 0x79DF094DD9616575ULL).Text();
+  // OFFSET: 0x00DCA720
+  // FUNCTION: fn_23042
+  this->m_shieldJobNames[230] = OBFUSCATE_STRING("연금술사\\연금술사", 0x038535BB092533B7ULL).Text();
+  // OFFSET: 0x00DCA7F0
+  // FUNCTION: fn_23043
+  this->m_shieldJobNames[232] = OBFUSCATE_STRING("로그\\로그", 0xFB2BC75769E777D3ULL).Text();
+  // OFFSET: 0x00DCA8C0
+  // FUNCTION: fn_23044
+  this->m_shieldJobNames[233] = OBFUSCATE_STRING("초보자\\초보자", 0xB5D7B5AF4FEDFF57ULL).Text();
+  // OFFSET: 0x00DCA990
+  // FUNCTION: fn_23045
+  this->m_shieldJobNames[234] = OBFUSCATE_STRING("검사\\검사", 0x9B9D51AD3515F779ULL).Text();
   this->m_shieldJobNames[235] = MagicianBodyPath1().Text();
-  this->m_shieldJobNames[236] = ArcherBodyPath1().Text();
-  this->m_shieldJobNames[237] = AcolyteBodyPath1().Text();
-  this->m_shieldJobNames[238] = MerchantBodyPath1().Text();
-  this->m_shieldJobNames[239] = ThiefBodyPath1().Text();
-  this->m_shieldJobNames[231] = ThiefBodyPath2().Text();
-  this->m_shieldJobNames[51] = NoviceBodyPath2().Text();
-  this->m_shieldJobNames[52] = SwordmanBodyPath2().Text();
-  this->m_shieldJobNames[53] = MagicianBodyPath2().Text();
-  this->m_shieldJobNames[54] = ArcherBodyPath2().Text();
-  this->m_shieldJobNames[55] = AcolyteBodyPath2().Text();
-  this->m_shieldJobNames[56] = MerchantBodyPath2().Text();
-  this->m_shieldJobNames[57] = ThiefBodyPath3().Text();
-  this->m_shieldJobNames[58] = KnightBodyPath1().Text();
-  this->m_shieldJobNames[59] = PriestBodyPath2().Text();
-  this->m_shieldJobNames[60] = WizardBodyPath2().Text();
-  this->m_shieldJobNames[61] = BlacksmithBodyPath1().Text();
-  this->m_shieldJobNames[62] = HunterBodyPath1().Text();
-  this->m_shieldJobNames[63] = AssassinBodyPath2().Text();
-  this->m_shieldJobNames[64] = PecoKnightBodyPath1().Text();
-  this->m_shieldJobNames[65] = CrusaderBodyPath1().Text();
-  this->m_shieldJobNames[66] = MonkBodyPath2().Text();
-  this->m_shieldJobNames[67] = SageBodyPath2().Text();
-  this->m_shieldJobNames[68] = RogueBodyPath2().Text();
-  this->m_shieldJobNames[69] = AlchemistBodyPath2().Text();
-  this->m_shieldJobNames[70] = BardBodyPath2().Text();
-  this->m_shieldJobNames[71] = DancerBodyPath2().Text();
-  this->m_shieldJobNames[72] = NewPecoCrusaderBodyPath1().Text();
-  this->m_shieldJobNames[73] = NoviceBodyPath3().Text();
-  this->m_shieldJobNames[74] = SwordmanBodyPath3().Text();
-  this->m_shieldJobNames[75] = MagicianBodyPath3().Text();
-  this->m_shieldJobNames[76] = ArcherBodyPath3().Text();
+  // OFFSET: 0x00DCAB30
+  // FUNCTION: fn_23047
+  this->m_shieldJobNames[236] = OBFUSCATE_STRING("궁수\\궁수", 0x67DD5BAB1919D9D1ULL).Text();
+  // OFFSET: 0x00DCAC00
+  // FUNCTION: fn_23048
+  this->m_shieldJobNames[237] = OBFUSCATE_STRING("성직자\\성직자", 0x91493751EF33B5FDULL).Text();
+  // OFFSET: 0x00DCACD0
+  // FUNCTION: fn_23049
+  this->m_shieldJobNames[238] = OBFUSCATE_STRING("상인\\상인", 0x6BC977B3B5993503ULL).Text();
+  // OFFSET: 0x00DCADA0
+  // FUNCTION: fn_23050
+  this->m_shieldJobNames[239] = OBFUSCATE_STRING("도둑\\도둑", 0xB7A76BF9CD41F99FULL).Text();
+  // OFFSET: 0x00DCAE70
+  // FUNCTION: fn_23051
+  this->m_shieldJobNames[231] = OBFUSCATE_STRING("도둑\\도둑", 0x732B390D63FD47D7ULL).Text();
+  // OFFSET: 0x00DCAF40
+  // FUNCTION: fn_23052
+  this->m_shieldJobNames[51] = OBFUSCATE_STRING("초보자\\초보자", 0x1FDB81175D1557E3ULL).Text();
+  // OFFSET: 0x00DCB010
+  // FUNCTION: fn_23053
+  this->m_shieldJobNames[52] = OBFUSCATE_STRING("검사\\검사", 0xE3FB23537D2785BFULL).Text();
+  // OFFSET: 0x00DCB0E0
+  // FUNCTION: fn_23054
+  this->m_shieldJobNames[53] = OBFUSCATE_STRING("마법사\\마법사", 0x8BBF792B47E72173ULL).Text();
+  // OFFSET: 0x00DCB1B0
+  // FUNCTION: fn_23055
+  this->m_shieldJobNames[54] = OBFUSCATE_STRING("궁수\\궁수", 0xB3CF9BEB7963DB89ULL).Text();
+  // OFFSET: 0x00DCB280
+  // FUNCTION: fn_23056
+  this->m_shieldJobNames[55] = OBFUSCATE_STRING("성직자\\성직자", 0x71A509DB43792991ULL).Text();
+  // OFFSET: 0x00DCB350
+  // FUNCTION: fn_23057
+  this->m_shieldJobNames[56] = OBFUSCATE_STRING("상인\\상인", 0xDD69EDFFA18F537DULL).Text();
+  // OFFSET: 0x00DCB420
+  // FUNCTION: fn_23058
+  this->m_shieldJobNames[57] = OBFUSCATE_STRING("도둑\\도둑", 0xFFBF43D1FFD5FF49ULL).Text();
+  // OFFSET: 0x00DCB4F0
+  // FUNCTION: fn_23059
+  this->m_shieldJobNames[58] = OBFUSCATE_STRING("기사\\기사", 0xEB3D4FAB0FC183DBULL).Text();
+  // OFFSET: 0x00DCB5C0
+  // FUNCTION: fn_23060
+  this->m_shieldJobNames[59] = OBFUSCATE_STRING("프리스트\\프리스트", 0x8F3F2FA959977F9FULL).Text();
+  // OFFSET: 0x00DCB690
+  // FUNCTION: fn_23061
+  this->m_shieldJobNames[60] = OBFUSCATE_STRING("위저드\\위저드", 0xE51B29334D353B81ULL).Text();
+  // OFFSET: 0x00DCB760
+  // FUNCTION: fn_23062
+  this->m_shieldJobNames[61] = OBFUSCATE_STRING("제철공\\제철공", 0x8B3FA35B5BDDDF89ULL).Text();
+  // OFFSET: 0x00DCB830
+  // FUNCTION: fn_23063
+  this->m_shieldJobNames[62] = OBFUSCATE_STRING("헌터\\헌터", 0x7FE563BD3FB7F925ULL).Text();
+  // OFFSET: 0x00DCB900
+  // FUNCTION: fn_23064
+  this->m_shieldJobNames[63] = OBFUSCATE_STRING("어세신\\어세신", 0x5D6B3B1DEB2397B1ULL).Text();
+  // OFFSET: 0x00DCB9D0
+  // FUNCTION: fn_23065
+  this->m_shieldJobNames[64] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x7DB1050779034DE7ULL).Text();
+  // OFFSET: 0x00DCBAB0
+  // FUNCTION: fn_23066
+  this->m_shieldJobNames[65] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x01E7898D9D235DDFULL).Text();
+  // OFFSET: 0x00DCBB80
+  // FUNCTION: fn_23067
+  this->m_shieldJobNames[66] = OBFUSCATE_STRING("몽크\\몽크", 0x0DF5B33D9F21EB79ULL).Text();
+  // OFFSET: 0x00DCBC50
+  // FUNCTION: fn_23068
+  this->m_shieldJobNames[67] = OBFUSCATE_STRING("세이지\\세이지", 0x9DEFC105A1EB2F71ULL).Text();
+  // OFFSET: 0x00DCBD20
+  // FUNCTION: fn_23069
+  this->m_shieldJobNames[68] = OBFUSCATE_STRING("로그\\로그", 0x6961FF056999A303ULL).Text();
+  // OFFSET: 0x00DCBDF0
+  // FUNCTION: fn_23070
+  this->m_shieldJobNames[69] = OBFUSCATE_STRING("연금술사\\연금술사", 0xBD3F430159B551FDULL).Text();
+  // OFFSET: 0x00DCBEC0
+  // FUNCTION: fn_23071
+  this->m_shieldJobNames[70] = OBFUSCATE_STRING("바드\\바드", 0xC7FB6DF18577D34BULL).Text();
+  // OFFSET: 0x00DCBF90
+  // FUNCTION: fn_23072
+  this->m_shieldJobNames[71] = OBFUSCATE_STRING("무희\\무희", 0x5B832361BDA77197ULL).Text();
+  // OFFSET: 0x00DCC060
+  // FUNCTION: fn_23073
+  this->m_shieldJobNames[72] = OBFUSCATE_STRING("신페코크루세이더\\신페코크루세이더", 0x2B477F9B5B39B301ULL).Text();
+  // OFFSET: 0x00DCC140
+  // FUNCTION: fn_23074
+  this->m_shieldJobNames[73] = OBFUSCATE_STRING("초보자\\초보자", 0x2B8725D7E95325F5ULL).Text();
+  // OFFSET: 0x00DCC210
+  // FUNCTION: fn_23075
+  this->m_shieldJobNames[74] = OBFUSCATE_STRING("검사\\검사", 0x899D11BB83695B0DULL).Text();
+  // OFFSET: 0x00DCC2E0
+  // FUNCTION: fn_23076
+  this->m_shieldJobNames[75] = OBFUSCATE_STRING("마법사\\마법사", 0xBDADDD87C5A50B6BULL).Text();
+  // OFFSET: 0x00DCC3B0
+  // FUNCTION: fn_23077
+  this->m_shieldJobNames[76] = OBFUSCATE_STRING("궁수\\궁수", 0x7989830DE73B9DBDULL).Text();
   this->m_shieldJobNames[77] = AcolyteBodyPath3Encrypted().Text();
-  this->m_shieldJobNames[78] = MerchantBodyPath3().Text();
-  this->m_shieldJobNames[79] = ThiefBodyPath4().Text();
-  this->m_shieldJobNames[80] = KnightBodyPath2().Text();
-  this->m_shieldJobNames[81] = PriestBodyPath3().Text();
-  this->m_shieldJobNames[82] = WizardBodyPath3().Text();
-  this->m_shieldJobNames[83] = BlacksmithBodyPath2().Text();
-  this->m_shieldJobNames[84] = HunterBodyPath2().Text();
-  this->m_shieldJobNames[85] = AssassinBodyPath3().Text();
-  this->m_shieldJobNames[86] = PecoKnightBodyPath2().Text();
-  this->m_shieldJobNames[87] = CrusaderBodyPath2().Text();
-  this->m_shieldJobNames[88] = MonkBodyPath3().Text();
-  this->m_shieldJobNames[89] = SageBodyPath3().Text();
-  this->m_shieldJobNames[90] = RogueBodyPath3().Text();
-  this->m_shieldJobNames[91] = AlchemistBodyPath3().Text();
-  this->m_shieldJobNames[92] = BardBodyPath3().Text();
-  this->m_shieldJobNames[93] = DancerBodyPath3().Text();
-  this->m_shieldJobNames[94] = OldPecoCrusaderBodyPath1().Text();
-  this->m_shieldJobNames[95] = NoviceBodyPath4().Text();
-  this->m_shieldJobNames[96] = TaekwonBodyPath1().Text();
-  this->m_shieldJobNames[97] = TaekwonBodyPath2().Text();
-  this->m_shieldJobNames[98] = TaekwonBodyPath3().Text();
-  this->m_shieldJobNames[99] = WizardBodyPath4().Text();
-  this->m_shieldJobNames[100] = AcolyteBodyPath3().Text();
-  this->m_shieldJobNames[101] = KnightBodyPath3().Text();
-  this->m_shieldJobNames[102] = SageBodyPath4().Text();
-  this->m_shieldJobNames[104] = KnightBodyPath4().Text();
-  this->m_shieldJobNames[110] = KnightBodyPath5().Text();
-  this->m_shieldJobNames[130] = PecoKnightBodyPath3().Text();
-  this->m_shieldJobNames[131] = PecoKnightBodyPath4().Text();
-  this->m_shieldJobNames[159] = PecoKnightBodyPath5().Text();
-  this->m_shieldJobNames[138] = PecoKnightBodyPath6().Text();
-  this->m_shieldJobNames[139] = PecoKnightBodyPath7().Text();
-  this->m_shieldJobNames[140] = PecoKnightBodyPath8().Text();
-  this->m_shieldJobNames[141] = PecoKnightBodyPath9().Text();
-  this->m_shieldJobNames[142] = PecoKnightBodyPath10().Text();
-  this->m_shieldJobNames[143] = PecoKnightBodyPath11().Text();
-  this->m_shieldJobNames[144] = PecoKnightBodyPath12().Text();
-  this->m_shieldJobNames[145] = PecoKnightBodyPath13().Text();
-  this->m_shieldJobNames[107] = PriestBodyPath4().Text();
-  this->m_shieldJobNames[113] = PriestBodyPath5().Text();
-  this->m_shieldJobNames[105] = WizardBodyPath5().Text();
-  this->m_shieldJobNames[111] = WizardBodyPath6().Text();
-  this->m_shieldJobNames[108] = BlacksmithBodyPath3().Text();
-  this->m_shieldJobNames[114] = BlacksmithBodyPath4().Text();
-  this->m_shieldJobNames[136] = MadogearBodyPath1().Text();
-  this->m_shieldJobNames[137] = MadogearBodyPath2().Text();
-  this->m_shieldJobNames[162] = MadogearBodyPath3().Text();
-  this->m_shieldJobNames[106] = HunterBodyPath3().Text();
-  this->m_shieldJobNames[112] = HunterBodyPath4().Text();
-  this->m_shieldJobNames[134] = RangerWolfBodyPath1().Text();
-  this->m_shieldJobNames[135] = RangerWolfBodyPath2().Text();
-  this->m_shieldJobNames[161] = RangerWolfBodyPath3().Text();
-  this->m_shieldJobNames[109] = AssassinBodyPath4().Text();
-  this->m_shieldJobNames[115] = AssassinBodyPath5().Text();
-  this->m_shieldJobNames[116] = CrusaderBodyPath3().Text();
-  this->m_shieldJobNames[123] = CrusaderBodyPath4().Text();
-  this->m_shieldJobNames[132] = NewPecoCrusaderBodyPath2().Text();
-  this->m_shieldJobNames[133] = NewPecoCrusaderBodyPath3().Text();
-  this->m_shieldJobNames[160] = NewPecoCrusaderBodyPath4().Text();
-  this->m_shieldJobNames[120] = MonkBodyPath4().Text();
-  this->m_shieldJobNames[127] = MonkBodyPath5().Text();
-  this->m_shieldJobNames[117] = SageBodyPath5().Text();
-  this->m_shieldJobNames[124] = SageBodyPath6().Text();
-  this->m_shieldJobNames[122] = RogueBodyPath4().Text();
-  this->m_shieldJobNames[129] = RogueBodyPath5().Text();
-  this->m_shieldJobNames[121] = AlchemistBodyPath4().Text();
-  this->m_shieldJobNames[128] = AlchemistBodyPath5().Text();
-  this->m_shieldJobNames[119] = DancerBodyPath4().Text();
-  this->m_shieldJobNames[126] = DancerBodyPath5().Text();
-  this->m_shieldJobNames[118] = BardBodyPath4().Text();
-  this->m_shieldJobNames[125] = BardBodyPath5().Text();
-  this->m_shieldJobNames[146] = KnightBodyPath6().Text();
-  this->m_shieldJobNames[147] = WizardBodyPath7().Text();
-  this->m_shieldJobNames[148] = HunterBodyPath5().Text();
-  this->m_shieldJobNames[149] = PriestBodyPath6().Text();
-  this->m_shieldJobNames[150] = BlacksmithBodyPath5().Text();
-  this->m_shieldJobNames[151] = AssassinBodyPath6().Text();
-  this->m_shieldJobNames[152] = CrusaderBodyPath5().Text();
-  this->m_shieldJobNames[153] = SageBodyPath7().Text();
-  this->m_shieldJobNames[154] = BardBodyPath6().Text();
-  this->m_shieldJobNames[155] = DancerBodyPath6().Text();
-  this->m_shieldJobNames[156] = MonkBodyPath6().Text();
-  this->m_shieldJobNames[157] = AlchemistBodyPath6().Text();
-  this->m_shieldJobNames[158] = RogueBodyPath6().Text();
-  this->m_shieldJobNames[240] = NoviceBodyPath5().Text();
-  this->m_shieldJobNames[241] = NoviceBodyPath6().Text();
-  this->m_shieldJobNames[242] = NoviceBodyPath7().Text();
-  this->m_shieldJobNames[243] = NoviceBodyPath8().Text();
-  this->m_shieldJobNames[244] = PriestBodyPath7().Text();
-  this->m_shieldJobNames[245] = WizardBodyPath8().Text();
-  this->m_shieldJobNames[246] = BlacksmithBodyPath6().Text();
-  this->m_shieldJobNames[247] = BlacksmithBodyPath7().Text();
-  this->m_shieldJobNames[255] = BlacksmithBodyPath8().Text();
-  this->m_shieldJobNames[248] = HunterBodyPath6().Text();
-  this->m_shieldJobNames[256] = HunterBodyPath7().Text();
-  this->m_shieldJobNames[249] = KnightBodyPath7().Text();
-  this->m_shieldJobNames[257] = KnightBodyPath8().Text();
-  this->m_shieldJobNames[250] = KnightBodyPath9().Text();
-  this->m_shieldJobNames[251] = CrusaderBodyPath6().Text();
-  this->m_shieldJobNames[258] = CrusaderBodyPath7().Text();
-  this->m_shieldJobNames[252] = KnightBodyPath10().Text();
-  this->m_shieldJobNames[259] = KnightBodyPath11().Text();
-  this->m_shieldJobNames[253] = CrusaderBodyPath8().Text();
-  this->m_shieldJobNames[260] = CrusaderBodyPath9().Text();
-  this->m_shieldJobNames[254] = CrusaderBodyPath10().Text();
-  this->m_shieldJobNames[261] = KagerouBodyPath1().Text();
-  this->m_shieldJobNames[262] = OboroBodyPath1().Text();
-  this->m_shieldJobNames[263] = KagerouBodyPath2().Text();
-  this->m_shieldJobNames[264] = OboroBodyPath2().Text();
-  this->m_shieldJobNames[265] = RebellionBodyPath1().Text();
-  this->m_shieldJobNames[268] = SummonerBodyPath1().Text();
-  this->m_shieldJobNames[269] = SummonerCartBodyPath1().Text();
-  this->m_shieldJobNames[270] = SummonerBodyPath2().Text();
-  this->m_shieldJobNames[271] = SummonerCartBodyPath2().Text();
-  this->m_shieldJobNames[272] = NinjaBodyPath1().Text();
-  this->m_shieldJobNames[280] = NinjaBodyPath2().Text();
-  this->m_shieldJobNames[273] = KagerouBodyPath3().Text();
-  this->m_shieldJobNames[274] = OboroBodyPath3().Text();
-  this->m_shieldJobNames[281] = KagerouBodyPath4().Text();
-  this->m_shieldJobNames[282] = OboroBodyPath4().Text();
-  this->m_shieldJobNames[275] = TaekwonBodyPath4().Text();
-  this->m_shieldJobNames[283] = TaekwonBodyPath5().Text();
-  this->m_shieldJobNames[276] = TaekwonBodyPath6().Text();
-  this->m_shieldJobNames[288] = TaekwonBodyPath7().Text();
-  this->m_shieldJobNames[284] = TaekwonBodyPath8().Text();
-  this->m_shieldJobNames[277] = WizardBodyPath9().Text();
-  this->m_shieldJobNames[285] = WizardBodyPath10().Text();
-  this->m_shieldJobNames[278] = GunslingerBodyPath1().Text();
-  this->m_shieldJobNames[286] = GunslingerBodyPath2().Text();
-  this->m_shieldJobNames[279] = RebellionBodyPath2().Text();
-  this->m_shieldJobNames[287] = RebellionBodyPath3().Text();
-  this->m_shieldJobNames[289] = TaekwonBodyPath9().Text();
-  this->m_shieldJobNames[290] = WizardBodyPath11().Text();
-  this->m_shieldJobNames[291] = TaekwonBodyPath10().Text();
-  this->m_shieldJobNames[292] = WizardBodyPath12().Text();
-  this->m_shieldJobNames[293] = TaekwonBodyPath11().Text();
-  this->m_shieldJobNames[294] = TaekwonBodyPath12().Text();
-  this->m_shieldJobNames[295] = TaekwonBodyPath13().Text();
-  this->m_shieldJobNames[296] = WizardBodyPath13().Text();
-  this->m_shieldJobNames[297] = TaekwonBodyPath14().Text();
-  this->m_shieldJobNames[298] = WizardBodyPath14().Text();
-  this->m_shieldJobNames[305] = WizardBodyPath15().Text();
-  this->m_shieldJobNames[318] = WizardBodyPath16().Text();
-  this->m_shieldJobNames[311] = SageBodyPath8().Text();
-  this->m_shieldJobNames[324] = SageBodyPath9().Text();
-  this->m_shieldJobNames[307] = WindhawkBodyPath1().Text();
-  this->m_shieldJobNames[328] = WolfWindhawkBodyPath1().Text();
-  this->m_shieldJobNames[320] = WindhawkRidingBodyPath1().Text();
-  this->m_shieldJobNames[313] = TroubadourBodyPath1().Text();
-  this->m_shieldJobNames[326] = TroubadourRidingBodyPath1().Text();
-  this->m_shieldJobNames[314] = TrouvereBodyPath1().Text();
-  this->m_shieldJobNames[327] = TrouvereRidingBodyPath1().Text();
-  this->m_shieldJobNames[306] = CardinalBodyPath1().Text();
-  this->m_shieldJobNames[319] = CardinalRidingBodyPath1().Text();
-  this->m_shieldJobNames[312] = InquisitorBodyPath1().Text();
-  this->m_shieldJobNames[325] = InquisitorRidingBodyPath1().Text();
-  this->m_shieldJobNames[309] = BioloBodyPath1().Text();
-  this->m_shieldJobNames[322] = BioloRidingBodyPath1().Text();
-  this->m_shieldJobNames[303] = MeisterBodyPath1().Text();
-  this->m_shieldJobNames[316] = MeisterRidingBodyPath1().Text();
-  this->m_shieldJobNames[329] = MeisterMadogear1BodyPath1().Text();
-  this->m_shieldJobNames[302] = DragonKnightBodyPath1().Text();
-  this->m_shieldJobNames[315] = DragonKnightRidingBodyPath1().Text();
-  this->m_shieldJobNames[330] = DragonKnightChickenBodyPath1().Text();
-  this->m_shieldJobNames[308] = ImperialGuardBodyPath1().Text();
-  this->m_shieldJobNames[321] = ImperialGuardRidingBodyPath1().Text();
-  this->m_shieldJobNames[JT_IMPERIAL_GUARD_CHICKEN_SPRITE] = ImperialGuardChickenBodyPath1().Text();
-  this->m_shieldJobNames[304] = ShadowCrossBodyPath1().Text();
-  this->m_shieldJobNames[317] = ShadowCrossRidingBodyPath1().Text();
-  this->m_shieldJobNames[310] = AbyssChaserBodyPath1().Text();
-  this->m_shieldJobNames[323] = AbyssChaserRidingBodyPath1().Text();
-  this->m_shieldJobNames[352] = SkyEmperorBodyPath1().Text();
-  this->m_shieldJobNames[366] = SkyEmperor2BodyPath1().Text();
-  this->m_shieldJobNames[359] = SkyEmperorRidingBodyPath1().Text();
-  this->m_shieldJobNames[353] = SoulAsceticBodyPath1().Text();
-  this->m_shieldJobNames[360] = SoulAsceticRidingBodyPath1().Text();
-  this->m_shieldJobNames[354] = ShinkiroBodyPath1().Text();
-  this->m_shieldJobNames[361] = ShinkiroRidingBodyPath1().Text();
-  this->m_shieldJobNames[355] = ShiranuiBodyPath1().Text();
-  this->m_shieldJobNames[362] = ShiranuiRidingBodyPath1().Text();
-  this->m_shieldJobNames[356] = NightWatchBodyPath1().Text();
-  this->m_shieldJobNames[363] = NightWatchRidingBodyPath1().Text();
-  this->m_shieldJobNames[357] = HyperNoviceBodyPath1().Text();
-  this->m_shieldJobNames[364] = HyperNoviceRidingBodyPath1().Text();
-  this->m_shieldJobNames[358] = SpiritHandlerBodyPath1().Text();
-  this->m_shieldJobNames[365] = SpiritHandlerRidingBodyPath1().Text();
-  this->m_shieldJobNames[401] = DruidBodyPath1().Text();
-  this->m_shieldJobNames[402] = DruidBodyPath2().Text();
-  this->m_shieldJobNames[403] = KarnosBodyPath1().Text();
-  this->m_shieldJobNames[404] = KarnosBodyPath2().Text();
-  this->m_shieldJobNames[405] = AliteaBodyPath1().Text();
+  // OFFSET: 0x00DCC550
+  // FUNCTION: fn_23078
+  this->m_shieldJobNames[78] = OBFUSCATE_STRING("상인\\상인", 0xA7471985F93F9BDFULL).Text();
+  // OFFSET: 0x00DCC620
+  // FUNCTION: fn_23079
+  this->m_shieldJobNames[79] = OBFUSCATE_STRING("도둑\\도둑", 0xF535E561137F138DULL).Text();
+  // OFFSET: 0x00DCC6F0
+  // FUNCTION: fn_23080
+  this->m_shieldJobNames[80] = OBFUSCATE_STRING("기사\\기사", 0xD3E5516F89F161D1ULL).Text();
+  // OFFSET: 0x00DCC7C0
+  // FUNCTION: fn_23081
+  this->m_shieldJobNames[81] = OBFUSCATE_STRING("프리스트\\프리스트", 0x45E3F103CBB5F157ULL).Text();
+  // OFFSET: 0x00DCC890
+  // FUNCTION: fn_23082
+  this->m_shieldJobNames[82] = OBFUSCATE_STRING("위저드\\위저드", 0x07112F85A39F4FABULL).Text();
+  // OFFSET: 0x00DCC960
+  // FUNCTION: fn_23083
+  this->m_shieldJobNames[83] = OBFUSCATE_STRING("제철공\\제철공", 0x2D33791F67AD47DFULL).Text();
+  // OFFSET: 0x00DCCA30
+  // FUNCTION: fn_23084
+  this->m_shieldJobNames[84] = OBFUSCATE_STRING("헌터\\헌터", 0x936F3D2FFDFD87F5ULL).Text();
+  // OFFSET: 0x00DCCB00
+  // FUNCTION: fn_23085
+  this->m_shieldJobNames[85] = OBFUSCATE_STRING("어세신\\어세신", 0x2F2701A7E56D3D89ULL).Text();
+  // OFFSET: 0x00DCCBD0
+  // FUNCTION: fn_23086
+  this->m_shieldJobNames[86] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x6B3301E1A3079125ULL).Text();
+  // OFFSET: 0x00DCCCB0
+  // FUNCTION: fn_23087
+  this->m_shieldJobNames[87] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x71B7691737C5A1AFULL).Text();
+  // OFFSET: 0x00DCCD80
+  // FUNCTION: fn_23088
+  this->m_shieldJobNames[88] = OBFUSCATE_STRING("몽크\\몽크", 0xC39FB559A17D3963ULL).Text();
+  // OFFSET: 0x00DCCE50
+  // FUNCTION: fn_23089
+  this->m_shieldJobNames[89] = OBFUSCATE_STRING("세이지\\세이지", 0xFF7D83CB791339D9ULL).Text();
+  // OFFSET: 0x00DCCF20
+  // FUNCTION: fn_23090
+  this->m_shieldJobNames[90] = OBFUSCATE_STRING("로그\\로그", 0xED5143E7C1B39315ULL).Text();
+  // OFFSET: 0x00DCCFF0
+  // FUNCTION: fn_23091
+  this->m_shieldJobNames[91] = OBFUSCATE_STRING("연금술사\\연금술사", 0x393D916561BDC391ULL).Text();
+  // OFFSET: 0x00DCD0C0
+  // FUNCTION: fn_23092
+  this->m_shieldJobNames[92] = OBFUSCATE_STRING("바드\\바드", 0x31956551B311FD95ULL).Text();
+  // OFFSET: 0x00DCD190
+  // FUNCTION: fn_23093
+  this->m_shieldJobNames[93] = OBFUSCATE_STRING("무희\\무희", 0x8741152D8FB34B4FULL).Text();
+  // OFFSET: 0x00DCD260
+  // FUNCTION: fn_23094
+  this->m_shieldJobNames[94] = OBFUSCATE_STRING("구페코크루세이더\\구페코크루세이더", 0x955D4DF94DE9BB07ULL).Text();
+  // OFFSET: 0x00DCD340
+  // FUNCTION: fn_23095
+  this->m_shieldJobNames[95] = OBFUSCATE_STRING("초보자\\초보자", 0xC399B7091589B50BULL).Text();
+  // OFFSET: 0x00DCD410
+  // FUNCTION: fn_23096
+  this->m_shieldJobNames[96] = OBFUSCATE_STRING("태권소년\\태권소년", 0xB739073FE921AD6FULL).Text();
+  // OFFSET: 0x00DCD4E0
+  // FUNCTION: fn_23097
+  this->m_shieldJobNames[97] = OBFUSCATE_STRING("태권소년\\태권소년", 0x17FFC98B398FAF61ULL).Text();
+  // OFFSET: 0x00DCD5B0
+  // FUNCTION: fn_23098
+  this->m_shieldJobNames[98] = OBFUSCATE_STRING("태권소년\\태권소년", 0x9B5B959B954D9333ULL).Text();
+  // OFFSET: 0x00DCD680
+  // FUNCTION: fn_23099
+  this->m_shieldJobNames[99] = OBFUSCATE_STRING("위저드\\위저드", 0xAFA5617F178B6185ULL).Text();
+  // OFFSET: 0x00DCD750
+  // FUNCTION: fn_23100
+  this->m_shieldJobNames[100] = OBFUSCATE_STRING("성직자\\성직자", 0x078143534999254DULL).Text();
+  // OFFSET: 0x00DCD820
+  // FUNCTION: fn_23101
+  this->m_shieldJobNames[101] = OBFUSCATE_STRING("기사\\기사", 0x3F5315DFE32B4FAFULL).Text();
+  // OFFSET: 0x00DCD8F0
+  // FUNCTION: fn_23102
+  this->m_shieldJobNames[102] = OBFUSCATE_STRING("세이지\\세이지", 0xE50B2935073DD3E9ULL).Text();
+  // OFFSET: 0x00DCD9C0
+  // FUNCTION: fn_23103
+  this->m_shieldJobNames[104] = OBFUSCATE_STRING("기사\\기사", 0x7D750DADBDE9C3F1ULL).Text();
+  // OFFSET: 0x00DCDA90
+  // FUNCTION: fn_23104
+  this->m_shieldJobNames[110] = OBFUSCATE_STRING("기사\\기사", 0x33832D4D3FDFBDBFULL).Text();
+  // OFFSET: 0x00DCDB60
+  // FUNCTION: fn_23105
+  this->m_shieldJobNames[130] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x1BF915E1F37DFDFDULL).Text();
+  // OFFSET: 0x00DCDC40
+  // FUNCTION: fn_23106
+  this->m_shieldJobNames[131] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x01FF9313695DD9DFULL).Text();
+  // OFFSET: 0x00DCDD20
+  // FUNCTION: fn_23107
+  this->m_shieldJobNames[159] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x6DED3DD1CF75AD9BULL).Text();
+  // OFFSET: 0x00DCDE00
+  // FUNCTION: fn_23108
+  this->m_shieldJobNames[138] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x49C3759B77DBD3C1ULL).Text();
+  // OFFSET: 0x00DCDEE0
+  // FUNCTION: fn_23109
+  this->m_shieldJobNames[139] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0xD1538513DF975701ULL).Text();
+  // OFFSET: 0x00DCDFC0
+  // FUNCTION: fn_23110
+  this->m_shieldJobNames[140] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x91E147EBBD47C39FULL).Text();
+  // OFFSET: 0x00DCE0A0
+  // FUNCTION: fn_23111
+  this->m_shieldJobNames[141] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x4F1791FB1503C713ULL).Text();
+  // OFFSET: 0x00DCE180
+  // FUNCTION: fn_23112
+  this->m_shieldJobNames[142] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0xA1A55B4D1597EDD3ULL).Text();
+  // OFFSET: 0x00DCE260
+  // FUNCTION: fn_23113
+  this->m_shieldJobNames[143] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x0753A7E1EFA9E139ULL).Text();
+  // OFFSET: 0x00DCE340
+  // FUNCTION: fn_23114
+  this->m_shieldJobNames[144] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0x7FC1015DFFCF6D19ULL).Text();
+  // OFFSET: 0x00DCE420
+  // FUNCTION: fn_23115
+  this->m_shieldJobNames[145] = OBFUSCATE_STRING("페코페코_기사\\페코페코_기사", 0xCB3FBD4183DB8323ULL).Text();
+  // OFFSET: 0x00DCE500
+  // FUNCTION: fn_23116
+  this->m_shieldJobNames[107] = OBFUSCATE_STRING("프리스트\\프리스트", 0x7FCD77F9C7CBD14DULL).Text();
+  // OFFSET: 0x00DCE5D0
+  // FUNCTION: fn_23117
+  this->m_shieldJobNames[113] = OBFUSCATE_STRING("프리스트\\프리스트", 0x5B8F49AF09390D1BULL).Text();
+  // OFFSET: 0x00DCE6A0
+  // FUNCTION: fn_23118
+  this->m_shieldJobNames[105] = OBFUSCATE_STRING("위저드\\위저드", 0x3B915119EFD523EFULL).Text();
+  // OFFSET: 0x00DCE770
+  // FUNCTION: fn_23119
+  this->m_shieldJobNames[111] = OBFUSCATE_STRING("위저드\\위저드", 0x474DC581D5E98357ULL).Text();
+  // OFFSET: 0x00DCE840
+  // FUNCTION: fn_23120
+  this->m_shieldJobNames[108] = OBFUSCATE_STRING("제철공\\제철공", 0x3F557BE333F95F6DULL).Text();
+  // OFFSET: 0x00DCE910
+  // FUNCTION: fn_23121
+  this->m_shieldJobNames[114] = OBFUSCATE_STRING("제철공\\제철공", 0x8B3FEB5B8BD5C3C3ULL).Text();
+  // OFFSET: 0x00DCE9E0
+  // FUNCTION: fn_23122
+  this->m_shieldJobNames[136] = OBFUSCATE_STRING("마도기어\\마도기어", 0x0BEB63A5C905B3A7ULL).Text();
+  // OFFSET: 0x00DCEAB0
+  // FUNCTION: fn_23123
+  this->m_shieldJobNames[137] = OBFUSCATE_STRING("마도기어\\마도기어", 0x078333BB9725B7C9ULL).Text();
+  // OFFSET: 0x00DCEB80
+  // FUNCTION: fn_23124
+  this->m_shieldJobNames[162] = OBFUSCATE_STRING("마도기어\\마도기어", 0x8F1B5BFD5F6175B5ULL).Text();
+  // OFFSET: 0x00DCEC50
+  // FUNCTION: fn_23125
+  this->m_shieldJobNames[106] = OBFUSCATE_STRING("헌터\\헌터", 0x69FD1D9733D3CFC1ULL).Text();
+  // OFFSET: 0x00DCED20
+  // FUNCTION: fn_23126
+  this->m_shieldJobNames[112] = OBFUSCATE_STRING("헌터\\헌터", 0xF5657D1F3DE5CDC7ULL).Text();
+  // OFFSET: 0x00DCEDF0
+  // FUNCTION: fn_23127
+  this->m_shieldJobNames[134] = OBFUSCATE_STRING("레인져늑대\\레인져늑대", 0x8B65CD61012B5931ULL).Text();
+  // OFFSET: 0x00DCEEC0
+  // FUNCTION: fn_23128
+  this->m_shieldJobNames[135] = OBFUSCATE_STRING("레인져늑대\\레인져늑대", 0xF7530137154D8FE5ULL).Text();
+  // OFFSET: 0x00DCEF90
+  // FUNCTION: fn_23129
+  this->m_shieldJobNames[161] = OBFUSCATE_STRING("레인져늑대\\레인져늑대", 0x61FF87ED7BF39BE1ULL).Text();
+  // OFFSET: 0x00DCF060
+  // FUNCTION: fn_23130
+  this->m_shieldJobNames[109] = OBFUSCATE_STRING("어세신\\어세신", 0x7D993F650D2785FFULL).Text();
+  // OFFSET: 0x00DCF130
+  // FUNCTION: fn_23131
+  this->m_shieldJobNames[115] = OBFUSCATE_STRING("어세신\\어세신", 0x2D394DBD0F332733ULL).Text();
+  // OFFSET: 0x00DCF200
+  // FUNCTION: fn_23132
+  this->m_shieldJobNames[116] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x151F77EBEBBB2147ULL).Text();
+  // OFFSET: 0x00DCF2D0
+  // FUNCTION: fn_23133
+  this->m_shieldJobNames[123] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0xC7912587FFF31B71ULL).Text();
+  // OFFSET: 0x00DCF3A0
+  // FUNCTION: fn_23134
+  this->m_shieldJobNames[132] = OBFUSCATE_STRING("신페코크루세이더\\신페코크루세이더", 0x69D345DB950F336DULL).Text();
+  // OFFSET: 0x00DCF480
+  // FUNCTION: fn_23135
+  this->m_shieldJobNames[133] = OBFUSCATE_STRING("신페코크루세이더\\신페코크루세이더", 0x9B17C9EFDBB39F2FULL).Text();
+  // OFFSET: 0x00DCF560
+  // FUNCTION: fn_23136
+  this->m_shieldJobNames[160] = OBFUSCATE_STRING("신페코크루세이더\\신페코크루세이더", 0x2D3B15774149D5DDULL).Text();
+  // OFFSET: 0x00DCF640
+  // FUNCTION: fn_23137
+  this->m_shieldJobNames[120] = OBFUSCATE_STRING("몽크\\몽크", 0xD98F03A52D35636DULL).Text();
+  // OFFSET: 0x00DCF710
+  // FUNCTION: fn_23138
+  this->m_shieldJobNames[127] = OBFUSCATE_STRING("몽크\\몽크", 0x0F0F8B6B8F9D19D1ULL).Text();
+  // OFFSET: 0x00DCF7E0
+  // FUNCTION: fn_23139
+  this->m_shieldJobNames[117] = OBFUSCATE_STRING("세이지\\세이지", 0xD3755DD95F47A909ULL).Text();
+  // OFFSET: 0x00DCF8B0
+  // FUNCTION: fn_23140
+  this->m_shieldJobNames[124] = OBFUSCATE_STRING("세이지\\세이지", 0x31D7C1EDA345E36DULL).Text();
+  // OFFSET: 0x00DCF980
+  // FUNCTION: fn_23141
+  this->m_shieldJobNames[122] = OBFUSCATE_STRING("로그\\로그", 0x3FAF85D995034FD7ULL).Text();
+  // OFFSET: 0x00DCFA50
+  // FUNCTION: fn_23142
+  this->m_shieldJobNames[129] = OBFUSCATE_STRING("로그\\로그", 0x490FFB43A12F0DB9ULL).Text();
+  // OFFSET: 0x00DCFB20
+  // FUNCTION: fn_23143
+  this->m_shieldJobNames[121] = OBFUSCATE_STRING("연금술사\\연금술사", 0x91651D81F559F971ULL).Text();
+  // OFFSET: 0x00DCFBF0
+  // FUNCTION: fn_23144
+  this->m_shieldJobNames[128] = OBFUSCATE_STRING("연금술사\\연금술사", 0x73D1674B61DF7B0BULL).Text();
+  // OFFSET: 0x00DCFCC0
+  // FUNCTION: fn_23145
+  this->m_shieldJobNames[119] = OBFUSCATE_STRING("무희\\무희", 0x2FF3C5036D070127ULL).Text();
+  // OFFSET: 0x00DCFD90
+  // FUNCTION: fn_23146
+  this->m_shieldJobNames[126] = OBFUSCATE_STRING("무희\\무희", 0x17359BF953C367B3ULL).Text();
+  // OFFSET: 0x00DCFE60
+  // FUNCTION: fn_23147
+  this->m_shieldJobNames[118] = OBFUSCATE_STRING("바드\\바드", 0xC52FB5FBB94FF917ULL).Text();
+  // OFFSET: 0x00DCFF30
+  // FUNCTION: fn_23148
+  this->m_shieldJobNames[125] = OBFUSCATE_STRING("바드\\바드", 0x93E7A3A1F587CDC5ULL).Text();
+  // OFFSET: 0x00DD0000
+  // FUNCTION: fn_23149
+  this->m_shieldJobNames[146] = OBFUSCATE_STRING("기사\\기사", 0x59278F63D79F3DA1ULL).Text();
+  // OFFSET: 0x00DD00D0
+  // FUNCTION: fn_23150
+  this->m_shieldJobNames[147] = OBFUSCATE_STRING("위저드\\위저드", 0x812BE72BCD5707B7ULL).Text();
+  // OFFSET: 0x00DD01A0
+  // FUNCTION: fn_23151
+  this->m_shieldJobNames[148] = OBFUSCATE_STRING("헌터\\헌터", 0x3375B1C7DBB5FD55ULL).Text();
+  // OFFSET: 0x00DD0270
+  // FUNCTION: fn_23152
+  this->m_shieldJobNames[149] = OBFUSCATE_STRING("프리스트\\프리스트", 0x1D6D75EDE7CD311FULL).Text();
+  // OFFSET: 0x00DD0340
+  // FUNCTION: fn_23153
+  this->m_shieldJobNames[150] = OBFUSCATE_STRING("제철공\\제철공", 0xCBD1F3239BBBEDF7ULL).Text();
+  // OFFSET: 0x00DD0410
+  // FUNCTION: fn_23154
+  this->m_shieldJobNames[151] = OBFUSCATE_STRING("어세신\\어세신", 0x7DBBD74FA36F3BCBULL).Text();
+  // OFFSET: 0x00DD04E0
+  // FUNCTION: fn_23155
+  this->m_shieldJobNames[152] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x4917EB6D71B701ABULL).Text();
+  // OFFSET: 0x00DD05B0
+  // FUNCTION: fn_23156
+  this->m_shieldJobNames[153] = OBFUSCATE_STRING("세이지\\세이지", 0xFD4F85BBA7E37D4FULL).Text();
+  // OFFSET: 0x00DD0680
+  // FUNCTION: fn_23157
+  this->m_shieldJobNames[154] = OBFUSCATE_STRING("바드\\바드", 0x51C57BB9F1DD9B0FULL).Text();
+  // OFFSET: 0x00DD0750
+  // FUNCTION: fn_23158
+  this->m_shieldJobNames[155] = OBFUSCATE_STRING("무희\\무희", 0xC733B7A333F9F571ULL).Text();
+  // OFFSET: 0x00DD0820
+  // FUNCTION: fn_23159
+  this->m_shieldJobNames[156] = OBFUSCATE_STRING("몽크\\몽크", 0x7D61612937C1592DULL).Text();
+  // OFFSET: 0x00DD08F0
+  // FUNCTION: fn_23160
+  this->m_shieldJobNames[157] = OBFUSCATE_STRING("연금술사\\연금술사", 0x8F4B518D839D1581ULL).Text();
+  // OFFSET: 0x00DD09C0
+  // FUNCTION: fn_23161
+  this->m_shieldJobNames[158] = OBFUSCATE_STRING("로그\\로그", 0xCBD7DDAFDF87F549ULL).Text();
+  // OFFSET: 0x00DD0A90
+  // FUNCTION: fn_23162
+  this->m_shieldJobNames[240] = OBFUSCATE_STRING("초보자\\초보자", 0x39E7F13755252F8FULL).Text();
+  // OFFSET: 0x00DD0B60
+  // FUNCTION: fn_23163
+  this->m_shieldJobNames[241] = OBFUSCATE_STRING("초보자\\초보자", 0x3D075BD5256F9B6FULL).Text();
+  // OFFSET: 0x00DD0C30
+  // FUNCTION: fn_23164
+  this->m_shieldJobNames[242] = OBFUSCATE_STRING("초보자\\초보자", 0xEB074B7FBDA3BFD5ULL).Text();
+  // OFFSET: 0x00DD0D00
+  // FUNCTION: fn_23165
+  this->m_shieldJobNames[243] = OBFUSCATE_STRING("초보자\\초보자", 0x03014749B127914FULL).Text();
+  // OFFSET: 0x00DD0DD0
+  // FUNCTION: fn_23166
+  this->m_shieldJobNames[244] = OBFUSCATE_STRING("프리스트\\프리스트", 0x251761D7370BA5C3ULL).Text();
+  // OFFSET: 0x00DD0EA0
+  // FUNCTION: fn_23167
+  this->m_shieldJobNames[245] = OBFUSCATE_STRING("위저드\\위저드", 0x2B034DCBB1812785ULL).Text();
+  // OFFSET: 0x00DD0F70
+  // FUNCTION: fn_23168
+  this->m_shieldJobNames[246] = OBFUSCATE_STRING("제철공\\제철공", 0x85FB93CF2F494179ULL).Text();
+  // OFFSET: 0x00DD1040
+  // FUNCTION: fn_23169
+  this->m_shieldJobNames[247] = OBFUSCATE_STRING("제철공\\제철공", 0x894FEDABAFCF45E3ULL).Text();
+  // OFFSET: 0x00DD1110
+  // FUNCTION: fn_23170
+  this->m_shieldJobNames[255] = OBFUSCATE_STRING("제철공\\제철공", 0x8B03E17DA967E943ULL).Text();
+  // OFFSET: 0x00DD11E0
+  // FUNCTION: fn_23171
+  this->m_shieldJobNames[248] = OBFUSCATE_STRING("헌터\\헌터", 0x190B8705C141D1CFULL).Text();
+  // OFFSET: 0x00DD12B0
+  // FUNCTION: fn_23172
+  this->m_shieldJobNames[256] = OBFUSCATE_STRING("헌터\\헌터", 0xC98BB32777F94371ULL).Text();
+  // OFFSET: 0x00DD1380
+  // FUNCTION: fn_23173
+  this->m_shieldJobNames[249] = OBFUSCATE_STRING("기사\\기사", 0xA5F51F3989DBB99FULL).Text();
+  // OFFSET: 0x00DD1450
+  // FUNCTION: fn_23174
+  this->m_shieldJobNames[257] = OBFUSCATE_STRING("기사\\기사", 0xB3D5C99B2B05FFEFULL).Text();
+  // OFFSET: 0x00DD1520
+  // FUNCTION: fn_23175
+  this->m_shieldJobNames[250] = OBFUSCATE_STRING("기사\\기사", 0xC71BB3CDEB499DD1ULL).Text();
+  // OFFSET: 0x00DD15F0
+  // FUNCTION: fn_23176
+  this->m_shieldJobNames[251] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x3939079FF3395587ULL).Text();
+  // OFFSET: 0x00DD16C0
+  // FUNCTION: fn_23177
+  this->m_shieldJobNames[258] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0xCF391B0F8B9D95DBULL).Text();
+  // OFFSET: 0x00DD1790
+  // FUNCTION: fn_23178
+  this->m_shieldJobNames[252] = OBFUSCATE_STRING("기사\\기사", 0x6967633B9D89092BULL).Text();
+  // OFFSET: 0x00DD1860
+  // FUNCTION: fn_23179
+  this->m_shieldJobNames[259] = OBFUSCATE_STRING("기사\\기사", 0xAFCD4F69FBDFE157ULL).Text();
+  // OFFSET: 0x00DD1930
+  // FUNCTION: fn_23180
+  this->m_shieldJobNames[253] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x85D9CFCF0FBB71ABULL).Text();
+  // OFFSET: 0x00DD1A00
+  // FUNCTION: fn_23181
+  this->m_shieldJobNames[260] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0x795383DD11AF7DA7ULL).Text();
+  // OFFSET: 0x00DD1AD0
+  // FUNCTION: fn_23182
+  this->m_shieldJobNames[254] = OBFUSCATE_STRING("크루세이더\\크루세이더", 0xD9FF511B2BB921E7ULL).Text();
+  // OFFSET: 0x00DD1BA0
+  // FUNCTION: fn_23183
+  this->m_shieldJobNames[261] = OBFUSCATE_STRING("kagerou\\kagerou", 0x978B51F50DC5FD25ULL).Text();
+  // OFFSET: 0x00DD1C60
+  // FUNCTION: fn_23184
+  this->m_shieldJobNames[262] = OBFUSCATE_STRING("oboro\\oboro", 0xC757D96143298511ULL).Text();
+  // OFFSET: 0x00DD1D30
+  // FUNCTION: fn_23185
+  this->m_shieldJobNames[263] = OBFUSCATE_STRING("kagerou\\kagerou", 0xE1F181F923B759E7ULL).Text();
+  // OFFSET: 0x00DD1DF0
+  // FUNCTION: fn_23186
+  this->m_shieldJobNames[264] = OBFUSCATE_STRING("oboro\\oboro", 0x37D76D8F495113C3ULL).Text();
+  // OFFSET: 0x00DD1EC0
+  // FUNCTION: fn_23187
+  this->m_shieldJobNames[265] = OBFUSCATE_STRING("rebellion\\rebellion", 0x7BAD7791F50F5D8DULL).Text();
+  // OFFSET: 0x00DD1F90
+  // FUNCTION: fn_23188
+  this->m_shieldJobNames[268] = OBFUSCATE_STRING("summoner\\summoner", 0x2F1337956DC3CFD5ULL).Text();
+  // OFFSET: 0x00DD2060
+  // FUNCTION: fn_23189
+  this->m_shieldJobNames[269] = OBFUSCATE_STRING("summoner\\cart_summoner", 0xC91F9D493F75FDA3ULL).Text();
+  // OFFSET: 0x00DD2140
+  // FUNCTION: fn_23190
+  this->m_shieldJobNames[270] = OBFUSCATE_STRING("summoner\\summoner", 0x1F01A13D8D915327ULL).Text();
+  // OFFSET: 0x00DD2210
+  // FUNCTION: fn_23191
+  this->m_shieldJobNames[271] = OBFUSCATE_STRING("summoner\\cart_summoner", 0xF33D3D3B0BD9C53DULL).Text();
+  // OFFSET: 0x00DD22F0
+  // FUNCTION: fn_23192
+  this->m_shieldJobNames[272] = OBFUSCATE_STRING("닌자\\닌자", 0xC74BB3BB110FB10FULL).Text();
+  // OFFSET: 0x00DD23C0
+  // FUNCTION: fn_23193
+  this->m_shieldJobNames[280] = OBFUSCATE_STRING("닌자\\닌자", 0x0B5F6D6B23D5AFA7ULL).Text();
+  // OFFSET: 0x00DD2490
+  // FUNCTION: fn_23194
+  this->m_shieldJobNames[273] = OBFUSCATE_STRING("kagerou\\kagerou", 0x2B7BAB0B6971E3E9ULL).Text();
+  // OFFSET: 0x00DD2550
+  // FUNCTION: fn_23195
+  this->m_shieldJobNames[274] = OBFUSCATE_STRING("oboro\\oboro", 0x8773593DB181D573ULL).Text();
+  // OFFSET: 0x00DD2620
+  // FUNCTION: fn_23196
+  this->m_shieldJobNames[281] = OBFUSCATE_STRING("kagerou\\kagerou", 0xFBDBDB13A77191BFULL).Text();
+  // OFFSET: 0x00DD26E0
+  // FUNCTION: fn_23197
+  this->m_shieldJobNames[282] = OBFUSCATE_STRING("oboro\\oboro", 0x19BBC5910555FB97ULL).Text();
+  // OFFSET: 0x00DD27B0
+  // FUNCTION: fn_23198
+  this->m_shieldJobNames[275] = OBFUSCATE_STRING("태권소년\\태권소년", 0xBBD983C7FD611FE3ULL).Text();
+  // OFFSET: 0x00DD2880
+  // FUNCTION: fn_23199
+  this->m_shieldJobNames[283] = OBFUSCATE_STRING("태권소년\\태권소년", 0xA1ED494BF319772DULL).Text();
+  // OFFSET: 0x00DD2950
+  // FUNCTION: fn_23200
+  this->m_shieldJobNames[276] = OBFUSCATE_STRING("태권소년\\태권소년", 0x798B394FF5FF434DULL).Text();
+  // OFFSET: 0x00DD2A20
+  // FUNCTION: fn_23201
+  this->m_shieldJobNames[288] = OBFUSCATE_STRING("태권소년\\태권소년", 0x410DD52D6731BFFDULL).Text();
+  // OFFSET: 0x00DD2AF0
+  // FUNCTION: fn_23202
+  this->m_shieldJobNames[284] = OBFUSCATE_STRING("태권소년\\태권소년", 0x07B733370F612D0FULL).Text();
+  // OFFSET: 0x00DD2BC0
+  // FUNCTION: fn_23203
+  this->m_shieldJobNames[277] = OBFUSCATE_STRING("위저드\\위저드", 0x113DC179F1C795C9ULL).Text();
+  // OFFSET: 0x00DD2C90
+  // FUNCTION: fn_23204
+  this->m_shieldJobNames[285] = OBFUSCATE_STRING("위저드\\위저드", 0x31F5C32DD5C53779ULL).Text();
+  // OFFSET: 0x00DD2D60
+  // FUNCTION: fn_23205
+  this->m_shieldJobNames[278] = OBFUSCATE_STRING("건너\\건너", 0x2F9B717365C1250FULL).Text();
+  // OFFSET: 0x00DD2E30
+  // FUNCTION: fn_23206
+  this->m_shieldJobNames[286] = OBFUSCATE_STRING("건너\\건너", 0x4FE54379493FB5D5ULL).Text();
+  // OFFSET: 0x00DD2F00
+  // FUNCTION: fn_23207
+  this->m_shieldJobNames[279] = OBFUSCATE_STRING("rebellion\\rebellion", 0x656FAB972B3D21BBULL).Text();
+  // OFFSET: 0x00DD2FD0
+  // FUNCTION: fn_23208
+  this->m_shieldJobNames[287] = OBFUSCATE_STRING("rebellion\\rebellion", 0x33CD2BDD5B3927EDULL).Text();
+  // OFFSET: 0x00DD30A0
+  // FUNCTION: fn_23209
+  this->m_shieldJobNames[289] = OBFUSCATE_STRING("태권소년\\태권소년", 0xD97BB73901ED99BFULL).Text();
+  // OFFSET: 0x00DD3170
+  // FUNCTION: fn_23210
+  this->m_shieldJobNames[290] = OBFUSCATE_STRING("위저드\\위저드", 0x5D6B8FCBE3FB97A1ULL).Text();
+  // OFFSET: 0x00DD3240
+  // FUNCTION: fn_23211
+  this->m_shieldJobNames[291] = OBFUSCATE_STRING("태권소년\\태권소년", 0xE5FDE3151BED831FULL).Text();
+  // OFFSET: 0x00DD3310
+  // FUNCTION: fn_23212
+  this->m_shieldJobNames[292] = OBFUSCATE_STRING("위저드\\위저드", 0x8971CB79C18D8B27ULL).Text();
+  // OFFSET: 0x00DD33E0
+  // FUNCTION: fn_23213
+  this->m_shieldJobNames[293] = OBFUSCATE_STRING("태권소년\\태권소년", 0x8DC5D10DAB1585BDULL).Text();
+  // OFFSET: 0x00DD34B0
+  // FUNCTION: fn_23214
+  this->m_shieldJobNames[294] = OBFUSCATE_STRING("태권소년\\태권소년", 0x21156F4141E35DD9ULL).Text();
+  // OFFSET: 0x00DD3580
+  // FUNCTION: fn_23215
+  this->m_shieldJobNames[295] = OBFUSCATE_STRING("태권소년\\태권소년", 0x51EB99CBCB075F35ULL).Text();
+  // OFFSET: 0x00DD3650
+  // FUNCTION: fn_23216
+  this->m_shieldJobNames[296] = OBFUSCATE_STRING("위저드\\위저드", 0x1B3B756FE399E1D9ULL).Text();
+  // OFFSET: 0x00DD3720
+  // FUNCTION: fn_23217
+  this->m_shieldJobNames[297] = OBFUSCATE_STRING("태권소년\\태권소년", 0x3B6D9BFD27A7C7F7ULL).Text();
+  // OFFSET: 0x00DD37F0
+  // FUNCTION: fn_23218
+  this->m_shieldJobNames[298] = OBFUSCATE_STRING("위저드\\위저드", 0x451FD72783630709ULL).Text();
+  // OFFSET: 0x00DD38C0
+  // FUNCTION: fn_23219
+  this->m_shieldJobNames[305] = OBFUSCATE_STRING("위저드\\위저드", 0x73C32959FDFFA51BULL).Text();
+  // OFFSET: 0x00DD3990
+  // FUNCTION: fn_23220
+  this->m_shieldJobNames[318] = OBFUSCATE_STRING("위저드\\위저드", 0xA15B555BE9CD2B81ULL).Text();
+  // OFFSET: 0x00DD3A60
+  // FUNCTION: fn_23221
+  this->m_shieldJobNames[311] = OBFUSCATE_STRING("세이지\\세이지", 0xD9115915B1919533ULL).Text();
+  // OFFSET: 0x00DD3B30
+  // FUNCTION: fn_23222
+  this->m_shieldJobNames[324] = OBFUSCATE_STRING("세이지\\세이지", 0xB3F1A10745C1F105ULL).Text();
+  // OFFSET: 0x00DD3C00
+  // FUNCTION: fn_23223
+  this->m_shieldJobNames[307] = OBFUSCATE_STRING("WINDHAWK\\WINDHAWK", 0x99157F159BB99BD9ULL).Text();
+  // OFFSET: 0x00DD3CD0
+  // FUNCTION: fn_23224
+  this->m_shieldJobNames[328] = OBFUSCATE_STRING("WINDHAWK\\WOLF_WINDHAWK", 0x7959FFBF652D07BFULL).Text();
+  // OFFSET: 0x00DD3DB0
+  // FUNCTION: fn_23225
+  this->m_shieldJobNames[320] = OBFUSCATE_STRING("WINDHAWK\\WINDHAWK_RIDING", 0x01C9FBA7819FFBD7ULL).Text();
+  // OFFSET: 0x00DD3E90
+  // FUNCTION: fn_23226
+  this->m_shieldJobNames[313] = OBFUSCATE_STRING("TROUBADOUR\\TROUBADOUR", 0xABED6971354375C3ULL).Text();
+  // OFFSET: 0x00DD3F60
+  // FUNCTION: fn_23227
+  this->m_shieldJobNames[326] = OBFUSCATE_STRING("TROUBADOUR\\TROUBADOUR_RIDING", 0x6BA557130BDFE997ULL).Text();
+  // OFFSET: 0x00DD4040
+  // FUNCTION: fn_23228
+  this->m_shieldJobNames[314] = OBFUSCATE_STRING("TROUVERE\\TROUVERE", 0xFBAD074BDB2B77A1ULL).Text();
+  // OFFSET: 0x00DD4110
+  // FUNCTION: fn_23229
+  this->m_shieldJobNames[327] = OBFUSCATE_STRING("TROUVERE\\TROUVERE_RIDING", 0x6D05D5271B5D65C3ULL).Text();
+  // OFFSET: 0x00DD41F0
+  // FUNCTION: fn_23230
+  this->m_shieldJobNames[306] = OBFUSCATE_STRING("CARDINAL\\CARDINAL", 0x050DF16FC75B25B9ULL).Text();
+  // OFFSET: 0x00DD42C0
+  // FUNCTION: fn_23231
+  this->m_shieldJobNames[319] = OBFUSCATE_STRING("CARDINAL\\CARDINAL_RIDING", 0x0789EBC9F5C1C59FULL).Text();
+  // OFFSET: 0x00DD4530
+  // FUNCTION: fn_23233
+  this->m_shieldJobNames[312] = OBFUSCATE_STRING("INQUISITOR\\INQUISITOR", 0x3D8387EF97A37DCFULL).Text();
+  // OFFSET: 0x00DD4600
+  // FUNCTION: fn_23234
+  this->m_shieldJobNames[325] = OBFUSCATE_STRING("INQUISITOR\\INQUISITOR_RIDING", 0x07A7D947CF7323BFULL).Text();
+  // OFFSET: 0x00DD46E0
+  // FUNCTION: fn_23235
+  this->m_shieldJobNames[309] = OBFUSCATE_STRING("BIOLO\\BIOLO", 0xD97DC927AFE911F1ULL).Text();
+  // OFFSET: 0x00DD47B0
+  // FUNCTION: fn_23236
+  this->m_shieldJobNames[322] = OBFUSCATE_STRING("BIOLO_RIDING\\BIOLO_RIDING", 0x8BA52B970DD531ADULL).Text();
+  // OFFSET: 0x00DD4890
+  // FUNCTION: fn_23237
+  this->m_shieldJobNames[303] = OBFUSCATE_STRING("MEISTER\\MEISTER", 0x47B7BF55EB471557ULL).Text();
+  // OFFSET: 0x00DD4950
+  // FUNCTION: fn_23238
+  this->m_shieldJobNames[316] = OBFUSCATE_STRING("MEISTER_RIDING\\MEISTER_RIDING", 0xCFB9671DEF4BD9E7ULL).Text();
+  // OFFSET: 0x00DD4A30
+  // FUNCTION: fn_23239
+  this->m_shieldJobNames[329] = OBFUSCATE_STRING("MEISTER_MADOGEAR\\MEISTER_MADOGEAR1", 0x2F2103792383718BULL).Text();
+  // OFFSET: 0x00DD4B10
+  // FUNCTION: fn_23240
+  this->m_shieldJobNames[302] = OBFUSCATE_STRING("DRAGON_KNIGHT\\DRAGON_KNIGHT", 0x999F5191852D2F6BULL).Text();
+  // OFFSET: 0x00DD4BF0
+  // FUNCTION: fn_23241
+  this->m_shieldJobNames[315] = OBFUSCATE_STRING("DRAGON_KNIGHT_RIDING\\DRAGON_KNIGHT_RIDING", 0x4349ADE96FEB27E5ULL).Text();
+  // OFFSET: 0x00DD4CD0
+  // FUNCTION: fn_23242
+  this->m_shieldJobNames[330] = OBFUSCATE_STRING("DRAGON_KNIGHT_CHICKEN\\DRAGON_KNIGHT_CHICKEN", 0xA55B7BEF3D7377E3ULL).Text();
+  // OFFSET: 0x00DD4DB0
+  // FUNCTION: fn_23243
+  this->m_shieldJobNames[308] = OBFUSCATE_STRING("IMPERIAL_GUARD\\IMPERIAL_GUARD", 0x31E3CF9D358D8705ULL).Text();
+  // OFFSET: 0x00DD4E90
+  // FUNCTION: fn_23244
+  this->m_shieldJobNames[321] = OBFUSCATE_STRING("IMPERIAL_GUARD_RIDING\\IMPERIAL_GUARD_RIDING", 0x79A58B0F2173CF49ULL).Text();
+  // OFFSET: 0x00DD4F70
+  // FUNCTION: fn_23245
+  this->m_shieldJobNames[JT_IMPERIAL_GUARD_CHICKEN_SPRITE] = OBFUSCATE_STRING("IMPERIAL_GUARD_CHICKEN\\IMPERIAL_GUARD_CHICKEN", 0xF5496753BDE7C5BDULL).Text();
+  // OFFSET: 0x00DD5060
+  // FUNCTION: fn_23246
+  this->m_shieldJobNames[304] = OBFUSCATE_STRING("SHADOW_CROSS\\SHADOW_CROSS", 0x795787B7779D19DBULL).Text();
+  // OFFSET: 0x00DD5140
+  // FUNCTION: fn_23247
+  this->m_shieldJobNames[317] = OBFUSCATE_STRING("SHADOW_CROSS\\SHADOW_CROSS_RIDING", 0x6B3917C939150B9BULL).Text();
+  // OFFSET: 0x00DD5210
+  // FUNCTION: fn_23248
+  this->m_shieldJobNames[310] = OBFUSCATE_STRING("ABYSS_CHASER\\ABYSS_CHASER", 0x29AB0B59651BDFD5ULL).Text();
+  // OFFSET: 0x00DD52F0
+  // FUNCTION: fn_23249
+  this->m_shieldJobNames[323] = OBFUSCATE_STRING("ABYSS_CHASER\\ABYSS_CHASER_RIDING", 0xF9B1EF9F7961EFF5ULL).Text();
+  // OFFSET: 0x00DD53C0
+  // FUNCTION: fn_23250
+  this->m_shieldJobNames[352] = OBFUSCATE_STRING("SKY_EMPEROR\\SKY_EMPEROR", 0xA1DFCDAD555BB16DULL).Text();
+  // OFFSET: 0x00DD5490
+  // FUNCTION: fn_23251
+  this->m_shieldJobNames[366] = OBFUSCATE_STRING("SKY_EMPEROR\\SKY_EMPEROR2", 0xAFF9332FD397533FULL).Text();
+  // OFFSET: 0x00DD5570
+  // FUNCTION: fn_23252
+  this->m_shieldJobNames[359] = OBFUSCATE_STRING("SKY_EMPEROR\\SKY_EMPEROR_RIDING", 0x194F8339AF753FADULL).Text();
+  // OFFSET: 0x00DD5650
+  // FUNCTION: fn_23253
+  this->m_shieldJobNames[353] = OBFUSCATE_STRING("SOUL_ASCETIC\\SOUL_ASCETIC", 0x7DC10333F96DE3E7ULL).Text();
+  // OFFSET: 0x00DD5730
+  // FUNCTION: fn_23254
+  this->m_shieldJobNames[360] = OBFUSCATE_STRING("SOUL_ASCETIC\\SOUL_ASCETIC_RIDING", 0xE9FBAB53D5A1BB17ULL).Text();
+  // OFFSET: 0x00DD5800
+  // FUNCTION: fn_23255
+  this->m_shieldJobNames[354] = OBFUSCATE_STRING("SHINKIRO\\SHINKIRO", 0x51372B6F4BA14B23ULL).Text();
+  // OFFSET: 0x00DD58D0
+  // FUNCTION: fn_23256
+  this->m_shieldJobNames[361] = OBFUSCATE_STRING("SHINKIRO\\SHINKIRO_RIDING", 0xB70319D3A78D39CDULL).Text();
+  // OFFSET: 0x00DD59B0
+  // FUNCTION: fn_23257
+  this->m_shieldJobNames[355] = OBFUSCATE_STRING("SHIRANUI\\SHIRANUI", 0x1F79132B518FD389ULL).Text();
+  // OFFSET: 0x00DD5A80
+  // FUNCTION: fn_23258
+  this->m_shieldJobNames[362] = OBFUSCATE_STRING("SHIRANUI\\SHIRANUI_RIDING", 0xC1FD95811D1F4FA1ULL).Text();
+  // OFFSET: 0x00DD5B60
+  // FUNCTION: fn_23259
+  this->m_shieldJobNames[356] = OBFUSCATE_STRING("NIGHT_WATCH\\NIGHT_WATCH", 0x35F59F6F3DD1C965ULL).Text();
+  // OFFSET: 0x00DD5C30
+  // FUNCTION: fn_23260
+  this->m_shieldJobNames[363] = OBFUSCATE_STRING("NIGHT_WATCH\\NIGHT_WATCH_RIDING", 0xD7BBEB2DDB295D11ULL).Text();
+  // OFFSET: 0x00DD5D10
+  // FUNCTION: fn_23261
+  this->m_shieldJobNames[357] = OBFUSCATE_STRING("HYPER_NOVICE\\HYPER_NOVICE", 0xBF0F412941076FADULL).Text();
+  // OFFSET: 0x00DD5DF0
+  // FUNCTION: fn_23262
+  this->m_shieldJobNames[364] = OBFUSCATE_STRING("HYPER_NOVICE\\HYPER_NOVICE_RIDING", 0x8DFF0B4B67D9FDE1ULL).Text();
+  // OFFSET: 0x00DD5EC0
+  // FUNCTION: fn_23263
+  this->m_shieldJobNames[358] = OBFUSCATE_STRING("SPIRIT_HANDLER\\SPIRIT_HANDLER", 0xB59BADC5B365617DULL).Text();
+  // OFFSET: 0x00DD5FA0
+  // FUNCTION: fn_23264
+  this->m_shieldJobNames[365] = OBFUSCATE_STRING("SPIRIT_HANDLER\\SPIRIT_HANDLER_RIDING", 0x77D925073D6F19B9ULL).Text();
+  // OFFSET: 0x00DD6080
+  // FUNCTION: fn_23265
+  this->m_shieldJobNames[401] = OBFUSCATE_STRING("DRUID\\DRUID", 0x91E7A7DFA58F9B6BULL).Text();
+  // OFFSET: 0x00DD6150
+  // FUNCTION: fn_23266
+  this->m_shieldJobNames[402] = OBFUSCATE_STRING("DRUID\\DRUID", 0x2529F16B0375530DULL).Text();
+  // OFFSET: 0x00DD6220
+  // FUNCTION: fn_23267
+  this->m_shieldJobNames[403] = OBFUSCATE_STRING("KARNOS\\KARNOS", 0x91DF1F5D3B014D45ULL).Text();
+  // OFFSET: 0x00DD62F0
+  // FUNCTION: fn_23268
+  this->m_shieldJobNames[404] = OBFUSCATE_STRING("KARNOS\\KARNOS", 0x0D7FA94DD32361A9ULL).Text();
+  // OFFSET: 0x00DD63C0
+  // FUNCTION: fn_23269
+  this->m_shieldJobNames[405] = OBFUSCATE_STRING("ALITEA\\ALITEA", 0x2F371DDDADDD53CFULL).Text();
   this->m_femaleSuffixNames.resize(2, "f");
   this->m_femaleSuffixNames[0] = "f";
   this->m_femaleSuffixNames[1] = "";
