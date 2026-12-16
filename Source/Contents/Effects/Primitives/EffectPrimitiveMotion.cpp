@@ -3429,7 +3429,9 @@ void CEffectPrim::PrimForest() {
         if (this->state.slots[index].alphaB <= 0) {
           this->state.slots[index].alphaB = 0;
         }
-      } else if (this->state.slots[index].flag1[0] >= 11) {
+      }
+
+      if (this->state.slots[index].flag1[0] >= 11 && this->state.slots[index].flag1[0] != 13) {
         if (this->state.slots[index].process <= 40) {
           this->state.slots[index].alphaB += 1;
         } else if (this->state.slots[index].process > 140) {
@@ -6693,38 +6695,36 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_ELECTRIC: {
       for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1) {
+        if (this->state.slots[index].life != 1) {
           continue;
         }
 
-        const int process = ++slot.process;
+        const int process = ++this->state.slots[index].process;
 
         if (process <= 0) {
           continue;
         }
 
-        slot.distance += 0.4f;
+        this->state.slots[index].distance += 0.4f;
 
-        if (slot.distance > 15.0f) {
-          slot.alphaB -= 2;
+        if (this->state.slots[index].distance > 15.0f) {
+          this->state.slots[index].alphaB -= 2;
         }
 
         if (process <= 25) {
           const int roll = rand() % 4;
-          slot.alphaB += static_cast<std::int16_t>((roll < 0 ? 0 : roll) + 5);
+          this->state.slots[index].alphaB += static_cast<std::int16_t>((roll < 0 ? 0 : roll) + 5);
         }
 
-        if (slot.alphaB < 0) {
-          slot.alphaB = 0;
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
         }
 
-        if (slot.process == 1) {
+        if (this->state.slots[index].process == 1) {
           for (int step = 0; step < 21; ++step) {
-            slot.height[0] += 9.0f;
+            this->state.slots[index].height[0] += 9.0f;
 
-            if (slot.height[0] > 180.0f) {
+            if (this->state.slots[index].height[0] > 180.0f) {
               this->state.slots[index].height[0] = 180.0f;
             } else {
               for (int value = static_cast<int>(this->state.slots[index].vecTNow.y); value >= 1; value--) {
@@ -7069,55 +7069,51 @@ bool CEffectPrim::OnProcess() {
       this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1) {
+        if (this->state.slots[index].life != 1) {
           continue;
         }
 
-        ++slot.process;
+        ++this->state.slots[index].process;
 
-        if (slot.process <= 0) {
+        if (this->state.slots[index].process <= 0) {
           continue;
         }
 
-        slot.distance += 0.07f;
-        --slot.riseAngle;
+        this->state.slots[index].distance += 0.07f;
+        --this->state.slots[index].riseAngle;
 
-        if (slot.riseAngle < 10) {
-          slot.riseAngle = 10;
-          slot.alphaB = 0;
+        if (this->state.slots[index].riseAngle < 10) {
+          this->state.slots[index].riseAngle = 10;
+          this->state.slots[index].alphaB = 0;
         }
 
-        if (slot.distance < g_effectIconRadius) {
-          if (slot.alphaT == 22) {
-            slot.alphaB += 5;
-          } else {
-            slot.alphaB += 10;
-          }
-        } else {
-          slot.alphaB -= 3;
+        if (this->state.slots[index].distance >= 4.0f) {
+          this->state.slots[index].alphaB -= 3;
 
-          if (slot.alphaB < 1) {
-            slot.alphaB = 0;
+          if (this->state.slots[index].alphaB <= 0) {
+            this->state.slots[index].alphaB = 0;
 
-            if (slot.process < this->state.duration - 30) {
-              slot.distance = 3.37f;
+            if (this->state.slots[index].process < this->state.duration - 30) {
+              this->state.slots[index].distance = 3.37f;
 
-              if (slot.alphaT == 22) {
-                slot.riseAngle = 64;
+              if (this->state.slots[index].alphaT == 22) {
+                this->state.slots[index].riseAngle = 64;
               } else {
-                slot.riseAngle = 74;
+                this->state.slots[index].riseAngle = 74;
               }
             }
           }
+        } else if (this->state.slots[index].alphaT == 22) {
+          this->state.slots[index].alphaB += 5;
+        } else {
+          this->state.slots[index].alphaB += 10;
         }
 
         int fullTurn = 360;
         for (int sample = 0; sample < 21; ++sample) {
-          const int angle = index * 45 < 90 ? slot.process + index * 90 : (slot.process + index * 45) * 2;
-          slot.height[sample] = slot.maxHeight;
-          slot.height[sample] = g_sinTable[sample * 9] * slot.maxHeight * 0.3f * g_sinTable[angle % fullTurn] + slot.height[sample];
+          const int angle = index * 45 < 90 ? this->state.slots[index].process + index * 90 : (this->state.slots[index].process + index * 45) * 2;
+          this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
+          this->state.slots[index].height[sample] = g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle % fullTurn] + this->state.slots[index].height[sample];
         }
       }
     } break;
@@ -7385,31 +7381,29 @@ bool CEffectPrim::OnProcess() {
     } break;
     case PP_GRANDCROSS2: {
       for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1) {
+        if (this->state.slots[index].life != 1) {
           continue;
         }
 
-        ++slot.process;
+        ++this->state.slots[index].process;
 
-        if (slot.process < 10) {
-          slot.alphaB += 9;
+        if (this->state.slots[index].process < 10) {
+          this->state.slots[index].alphaB += 9;
         } else {
-          --slot.alphaB;
+          --this->state.slots[index].alphaB;
 
-          if (slot.alphaB < 1) {
-            slot.alphaB = 0;
+          if (this->state.slots[index].alphaB < 1) {
+            this->state.slots[index].alphaB = 0;
 
-            if (slot.process > 30) {
-              slot.life = 0;
+            if (this->state.slots[index].process > 30) {
+              this->state.slots[index].life = 0;
             }
           }
         }
 
-        slot.height[1] += 0.005f;
-        slot.height[0] += 0.005f;
-        slot.height[2] = g_sinTable[slot.process] * slot.maxHeight;
+        this->state.slots[index].height[1] += 0.005f;
+        this->state.slots[index].height[0] += 0.005f;
+        this->state.slots[index].height[2] = g_sinTable[this->state.slots[index].process] * this->state.slots[index].maxHeight;
       }
     } break;
     case PP_SLASH1: {
