@@ -2483,9 +2483,12 @@ int UIWindow::RecordEditTexts() {
   }
 
   const std::uint16_t bytes = static_cast<std::uint16_t>(offset);
-  record.bytes = bytes;
-  record.marker = ReplayUiRecordHeader(REPLAY_UI_EDIT_TEXTS);
-  record.windowId = self->geometry.id;
+  auto store = [&]() {
+    record.bytes = bytes;
+    record.marker = ReplayUiRecordHeader(REPLAY_UI_EDIT_TEXTS);
+    record.windowId = self->geometry.id;
+  };
+  store();
   Replay::Instance().Record(bytes, &record, 41, 0);
   return offset;
 }
