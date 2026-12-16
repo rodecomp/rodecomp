@@ -181,6 +181,7 @@ void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
   EffectPoint points[2];
   const float scale = particle->scale;
   points[0].x = scale * cosine;
+  points[0].y = 0.0f;
   points[0].z = scale * sine;
   points[1].x = points[0].x + offsetX;
   points[1].y = 0.0f - height;
@@ -192,22 +193,23 @@ void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
   vertices[3].x = points[0].x;
   vertices[3].y = points[0].y;
   vertices[3].z = points[0].z;
-  EffectPoint* previous = this->lastPoints;
+  EffectPoint& lastInner = this->lastPoints[0];
+  EffectPoint& lastOuter = this->lastPoints[1];
   if (segment != 0) {
-    vertices[0].x = previous[1].x;
-    vertices[0].y = previous[1].y;
-    vertices[0].z = previous[1].z;
-    vertices[2].x = previous[0].x;
-    vertices[2].y = previous[0].y;
-    vertices[2].z = previous[0].z;
+    vertices[0].x = lastOuter.x;
+    vertices[0].y = lastOuter.y;
+    vertices[0].z = lastOuter.z;
+    vertices[2].x = lastInner.x;
+    vertices[2].y = lastInner.y;
+    vertices[2].z = lastInner.z;
   }
 
-  previous[0].x = points[0].x;
-  previous[0].y = points[0].y;
-  previous[0].z = points[0].z;
-  previous[1].x = points[1].x;
-  previous[1].y = points[1].y;
-  previous[1].z = points[1].z;
+  lastInner.x = points[0].x;
+  lastInner.y = points[0].y;
+  lastInner.z = points[0].z;
+  lastOuter.x = points[1].x;
+  lastOuter.y = points[1].y;
+  lastOuter.z = points[1].z;
 }
 
 // OFFSET: 0x00B66C60
