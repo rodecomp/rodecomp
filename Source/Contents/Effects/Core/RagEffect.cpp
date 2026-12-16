@@ -22456,10 +22456,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_GC_DARKCROW:
-    if (!this->ProcessEZ2STR(0.0f, 40.0f, 0.0f)) {
-      return false;
-    }
-    break;
+    return this->ProcessEZ2STR(0.0f, 40.0f, 0.0f);
   case EF_RK_DRAGONBREATH_WATER:
     this->TexturedClassChange(86);
     break;
@@ -22662,7 +22659,7 @@ bool CRagEffect::OnProcess3() {
       this->TexturedScatterArc("effect\\peong3.tga", angle, 1);
       this->TexturedScatterArc("effect\\peong2.tga", angle, 1);
     }
-    break;
+    return true;
   case EF_WARPZONE3:
     this->AlphaDownRipples("effect\\ring_red.tga", 1);
     break;
