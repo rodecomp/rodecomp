@@ -15,11 +15,10 @@ EffectPrimitiveRecord::EffectPrimitiveRecord() = default;
 // OFFSET: 0x00BAE170
 // FUNCTION: fn_19762
 EffectPrimitiveSlot::EffectPrimitiveSlot() {
-  for (int i = 0; i < 4; ++i) {
-    this->vectors[i].x = 0.0f;
-    this->vectors[i].y = 0.0f;
-    this->vectors[i].z = 0.0f;
-  }
+  this->vecBNow = {0, 0, 0};
+  this->vecTNow = {0, 0, 0};
+  this->vecBPre = {0, 0, 0};
+  this->vecTPre = {0, 0, 0};
 }
 
 // OFFSET: 0x00BAD940
