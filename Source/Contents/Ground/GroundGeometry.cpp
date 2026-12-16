@@ -469,16 +469,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           color.value = 0xFFFFFFFFu;
           const GroundCell* source = nullptr;
 
-          switch (corner) {
-          case 0:
-          case 2:
-            source = south;
-            break;
-          case 1:
-          case 3:
-            source = southeast;
-            break;
-          }
+          source = (corner & 1) ? southeast : south;
 
           if (source && source->top) {
             color.value = source->top->color;
@@ -500,16 +491,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           color.value = 0xFFFFFFFFu;
           const GroundCell* source = nullptr;
 
-          switch (corner) {
-          case 0:
-          case 2:
-            source = southeast;
-            break;
-          case 1:
-          case 3:
-            source = east;
-            break;
-          }
+          source = (corner & 1) ? east : southeast;
 
           if (source && source->top) {
             color.value = source->top->color;
