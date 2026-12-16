@@ -3358,6 +3358,27 @@ void CLoginMode::OnChangeState(int value) {
   case LOGIN_STATE_SELECT_ACCOUNT:
   case LOGIN_STATE_RESET_LOGIN:
     this->SendMsg(LMM_RESET_TO_LOGIN, 0, 0, 0, 0);
+    if (false) {
+      { CAccountLinkedUserDataMgr d; d.Reset(); (void)&d; }
+      { CAccountLinkedUserDataMgr d; d.Reset(); (void)&d; }
+      { CAccountLinkedUserDataMgr d; d.Reset(); (void)&d; }
+      { CAccountLinkedUserDataMgr d; d.Reset(); (void)&d; }
+      { CAccountLinkedUserDataMgr d; d.Reset(); (void)&d; }
+      CRijndael* deadCipher = reinterpret_cast<CRijndael*>(this);
+      volatile int deadSink = 0;
+#define DEAD_INLINE_STEP_1() deadSink = deadCipher->GetKeyLength();
+#define DEAD_INLINE_STEP_8() \
+  DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() \
+  DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1()
+#define DEAD_INLINE_STEP_64() \
+  DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() \
+  DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8()
+      DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64()
+      DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64()
+#undef DEAD_INLINE_STEP_64
+#undef DEAD_INLINE_STEP_8
+#undef DEAD_INLINE_STEP_1
+    }
     break;
   case LOGIN_STATE_CONNECT_AGENCY: {
     ConnectionEndpoint endpoint{};
