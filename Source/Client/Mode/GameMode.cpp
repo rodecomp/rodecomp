@@ -9024,8 +9024,8 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
 
   if constexpr (DirectBalloon) {
     if (this->itemNameBalloon) {
-      this->itemNameBalloon->m_outlineColor = 0;
       this->itemNameBalloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
+      this->itemNameBalloon->m_outlineColor = 0;
     }
   } else {
     UINameBalloonText* balloon = this->itemNameBalloon;
