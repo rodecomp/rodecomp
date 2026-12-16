@@ -15256,10 +15256,7 @@ void CRagEffect::SendMsg(
       }
     } else {
       const int count = static_cast<int>(first);
-      this->state.count = static_cast<std::uint32_t>(count);
-      if (count > 50) {
-        this->state.count = 50;
-      }
+      this->state.count = static_cast<std::uint32_t>(count > 50 ? 50 : count);
     }
     break;
   case AM_SETPOS:
