@@ -21,7 +21,7 @@ __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
-  return particle->life * 60.0f > static_cast<float>(particle->elapsedFrames);
+  return particle->elapsedFrames < particle->life * 60.0f;
 }
 }
 
@@ -248,7 +248,7 @@ void CAcidifiedThrow::OnProcess() {
   __int64 activeCount = 0;
   for (__int64 i = 0; i < 3; ++i) {
     if (this->impactEmitters[i]) {
-      if (!IsParticleActive(this->impactEmitters[i])) {
+      if (IsParticleActive(this->impactEmitters[i]) != true) {
         FreeParticle(this->impactEmitters[i]);
         this->impactEmitters[i] = nullptr;
       } else {
