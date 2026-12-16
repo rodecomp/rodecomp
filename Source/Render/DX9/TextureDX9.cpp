@@ -146,17 +146,18 @@ inline void CTextureDX9::ClearTextureLevels() {
 // OFFSET: 0x00572AC0
 // FUNCTION: fn_02480
 bool CTextureDX9::Create(int width, int height, int format) {
-  if (this->m_surface) {
-    this->m_surface->Release();
-    this->m_surface = nullptr;
+  CTextureDX9* const& self = this;
+  if (self->m_surface) {
+    self->m_surface->Release();
+    self->m_surface = nullptr;
   }
 
-  if (this->m_texture) {
-    this->m_texture->Release();
-    this->m_texture = nullptr;
+  if (self->m_texture) {
+    self->m_texture->Release();
+    self->m_texture = nullptr;
   }
 
-  IDirect3DDevice9Ex* device = this->m_owner->device;
+  IDirect3DDevice9Ex* device = self->m_owner->device;
   D3DFORMAT nativeFormat;
 
   switch (format) {
@@ -180,35 +181,35 @@ bool CTextureDX9::Create(int width, int height, int format) {
     break;
   }
 
-  const bool renderTarget = this->m_renderTarget;
+  const bool renderTarget = self->m_renderTarget;
   DWORD usage = renderTarget ? 0 : D3DUSAGE_DYNAMIC;
   UINT size[2];
-  const UINT* adjusted = this->m_owner->AdjustTextureDimensions(size, width, height);
-  this->m_textureWidth = adjusted[0];
-  this->m_textureHeight = adjusted[1];
-  width = this->m_textureWidth;
-  height = this->m_textureHeight;
-  this->m_format = format;
+  const UINT* adjusted = self->m_owner->AdjustTextureDimensions(size, width, height);
+  self->m_textureWidth = adjusted[0];
+  self->m_textureHeight = adjusted[1];
+  width = self->m_textureWidth;
+  height = self->m_textureHeight;
+  self->m_format = format;
   UINT levels;
 
-  if (this->m_allowDynamic && this->m_owner->dynamicTextures) {
-    const bool dynamic = this->m_owner->CanAutoGenerateMipmaps(nativeFormat);
+  if (self->m_allowDynamic && self->m_owner->dynamicTextures) {
+    const bool dynamic = self->m_owner->CanAutoGenerateMipmaps(nativeFormat);
     levels = 0;
-    this->m_dynamic = dynamic;
+    self->m_dynamic = dynamic;
     if (dynamic) {
       usage = !renderTarget ? (D3DUSAGE_DYNAMIC | D3DUSAGE_AUTOGENMIPMAP) : D3DUSAGE_AUTOGENMIPMAP;
     }
   } else {
-    this->m_dynamic = false;
+    self->m_dynamic = false;
     levels = 1;
   }
 
-  if (FAILED(device->CreateTexture(width, height, levels, usage, nativeFormat, D3DPOOL_DEFAULT, &this->m_texture, nullptr)) ||
-      FAILED(this->m_texture->GetSurfaceLevel(0, &this->m_surface)) || FAILED(this->m_surface->GetDesc(&this->m_description))) {
+  if (FAILED(device->CreateTexture(width, height, levels, usage, nativeFormat, D3DPOOL_DEFAULT, &self->m_texture, nullptr)) ||
+      FAILED(self->m_texture->GetSurfaceLevel(0, &self->m_surface)) || FAILED(self->m_surface->GetDesc(&self->m_description))) {
     return false;
   }
 
-  this->ClearTextureLevels();
+  self->ClearTextureLevels();
   return true;
 }
 
