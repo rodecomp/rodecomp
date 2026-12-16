@@ -554,8 +554,8 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
   CUIStaticText* shadow;
   int zeny;
   if (mine) {
-    label = this->ownZenyText;
     highlight = this->ownZenyHighlight;
+    label = this->ownZenyText;
     shadow = this->ownZenyShadow;
     zeny = g_session.exchangeMoney;
   } else {
