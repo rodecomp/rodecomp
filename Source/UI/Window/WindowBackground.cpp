@@ -81,7 +81,7 @@ void UIWindow::DrawPanelBackgroundAt(int x, int y, int width, const char* bitmap
 // OFFSET: 0x008D0680
 // FUNCTION: fn_12087
 void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool overlay, int animation, int frame) {
-  if (robe <= 0) {
+  if (robe < 1) {
     return;
   }
 
@@ -98,7 +98,8 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
   CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName.c_str()));
   CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName.c_str()));
   const SpriteFrameCell& cell = action->Frame(animation, frame).Cell(0);
-  if (cell.image == -1) {
+  const int imageIndex = cell.image;
+  if (imageIndex == -1) {
     return;
   }
 
@@ -106,7 +107,6 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
   SpriteAtlasRecord record{};
   record.u0 = 0.0f;
   record.v0 = 0.0f;
-  const int imageIndex = cell.image;
   const SpriteRleImage* image = sprite->images[imageType][imageIndex];
   CTexture* texture;
   if (imageType == 0) {
