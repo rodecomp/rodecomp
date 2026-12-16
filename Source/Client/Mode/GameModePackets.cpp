@@ -20022,7 +20022,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&position), 0, 0, 0, 0);
       }
     }
-    break;
+    return;
   case NPC_WIDEWEB:
     if (source != nullptr) {
       source->LaunchEffect(EF_NPC_WIDEWEB, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
