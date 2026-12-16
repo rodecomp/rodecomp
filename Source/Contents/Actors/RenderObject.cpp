@@ -619,8 +619,7 @@ void CRenderObject::SetAnimationSequence(
 // OFFSET: 0x00CC1FA0
 // FUNCTION: fn_21133
 void CRenderObject::SetFrameSequence(
-  unsigned char animation, unsigned char firstFrame, unsigned char lastFrame, unsigned char finishAnimation,
-  unsigned char finishFrame, int timed, std::uint32_t duration, int loop
+  int animation, int firstFrame, int lastFrame, int finishAnimation, int finishFrame, int timed, std::uint32_t duration, int loop
 ) {
   this->render.sequenceAnimation = animation;
   this->render.sequenceFrame = firstFrame;
@@ -5291,14 +5290,13 @@ void CGameActor::SetBodyPalette(int) {
 // FUNCTION: fn_21196
 void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, int, int) {
   CGameMode* mode = g_modeMgr.GetGameMode();
+  int type = info->type;
+  const int skillId = info->skillId;
+  int hitCount = info->hitCount;
   const int cellX = info->cellX;
   const int cellY = info->cellY;
   const int attackSpeed = info->attackSpeed;
   const int motionSpeed = info->motionSpeed;
-  int hitCount = info->hitCount;
-  int type = info->type;
-  const int skillId = info->skillId;
-  bool known = false;
   if (hitCount <= 0) {
     hitCount = 1;
   } else if (hitCount > 36) {
@@ -5310,15 +5308,15 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     level = hitCount;
   }
   const int damage = info->damage / hitCount;
-  const auto targetAid = info->targetAid;
-  this->hitTargetAid = targetAid;
+  this->hitTargetAid = info->targetAid;
 
+  bool known = false;
   CRenderObject* target;
-  if (g_session.m_aid == targetAid) {
+  if (g_session.m_aid == this->hitTargetAid) {
     target = static_cast<CRenderObject*>(mode->scene->player);
     known = true;
   } else {
-    target = mode->scene->GetGameActorByAID(targetAid);
+    target = mode->scene->GetGameActorByAID(this->hitTargetAid);
     if (target != nullptr) {
       known = true;
     } else {
@@ -5336,9 +5334,11 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     static_cast<CGameActor*>(target)->GetEffectiveJob(-1);
   } else {
     const CRenderObject* player = static_cast<const CRenderObject*>(mode->scene->player);
-    targetPos.x = this->placement.position.x - (player->placement.position.x - this->placement.position.x);
-    targetPos.y = this->placement.position.y - (player->placement.position.y - this->placement.position.y);
-    targetPos.z = this->placement.position.z - (player->placement.position.z - this->placement.position.z);
+    const vector3d offset{
+      player->placement.position.x - this->placement.position.x, player->placement.position.y - this->placement.position.y,
+      player->placement.position.z - this->placement.position.z
+    };
+    targetPos = vector3d{this->placement.position.x - offset.x, this->placement.position.y - offset.y, this->placement.position.z - offset.z};
   }
 
   if (type != DMG_MULTI_HIT && type != DMG_MULTI_HIT_ENDURE && type != DMG_MULTI_HIT_CRITICAL) {
@@ -5372,7 +5372,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   }
 
   ActorDamageMessage message;
-  const int address = reinterpret_cast<int>(&message);
   if (type == DMG_SPLASH) {
     if (skillId == SC_STARTMARK || skillId == NPC_FATALMENACE) {
       this->SetAnimationSpeed(static_cast<float>(attackSpeed) / 432.0f * g_effectIconRadius);
@@ -5382,40 +5381,46 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     if (target != nullptr) {
       if (!this->IsSkillWithoutAction(skillId)) {
         const float speed = static_cast<float>(motionSpeed) / 288.0f;
-        const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+        unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
         int effect = -1;
         int followEffect = -1;
-        switch (skillId) {
-        case AG_DESTRUCTIVE_HURRICANE:
-        case AG_CRYSTAL_IMPACT:
-        case AG_CRYSTAL_IMPACT_ATK:
-        case AG_STORM_CANNON:
-        case AG_CRIMSON_ARROW:
-        case AG_CRIMSON_ARROW_ATK:
-        case AG_FROZEN_SLASH:
-        case IQ_OLEUM_SANCTUM:
-        case IQ_EXPOSION_BLASTER:
-        case IQ_FIRST_BRAND:
-        case SHC_FATAL_SHADOW_CROW:
-        case MT_AXE_STOMP:
-        case MT_RUSH_QUAKE:
-        case MT_A_MACHINE:
-        case ABC_ABYSS_DAGGER:
-        case ABC_ABYSS_STRIKE:
-        case WH_HAWKBOOMERANG:
-        case ABC_FROM_THE_ABYSS_ATK:
-        case NPC_BO_THROWROCK:
-        case NPC_BO_WOODEN_ATTACK:
-          effect = g_session.FindSkillEffectId(skillId);
-          followEffect = g_session.FindSkillFollowEffect(skillId);
-          break;
+        if (skillId >= AG_DESTRUCTIVE_HURRICANE && skillId <= NPC_BO_WOODEN_ATTACK) {
+          effect = -1;
+          followEffect = -1;
+          switch (skillId) {
+          case AG_DESTRUCTIVE_HURRICANE:
+          case AG_CRYSTAL_IMPACT:
+          case AG_CRYSTAL_IMPACT_ATK:
+          case AG_STORM_CANNON:
+          case AG_CRIMSON_ARROW:
+          case AG_CRIMSON_ARROW_ATK:
+          case AG_FROZEN_SLASH:
+          case IQ_OLEUM_SANCTUM:
+          case IQ_EXPOSION_BLASTER:
+          case IQ_FIRST_BRAND:
+          case SHC_FATAL_SHADOW_CROW:
+          case MT_AXE_STOMP:
+          case MT_RUSH_QUAKE:
+          case MT_A_MACHINE:
+          case ABC_ABYSS_DAGGER:
+          case ABC_ABYSS_STRIKE:
+          case WH_HAWKBOOMERANG:
+          case ABC_FROM_THE_ABYSS_ATK:
+          case NPC_BO_THROWROCK:
+          case NPC_BO_WOODEN_ATTACK:
+            effect = g_session.FindSkillEffectId(skillId);
+            followEffect = g_session.FindSkillFollowEffect(skillId);
+            break;
+          }
         }
 
         const auto attackerAid = this->render.accountId;
-        message.targetAid = this->hitTargetAid;
+        const auto attackTarget = this->hitTargetAid;
+        delay += timeGetTime();
+        message.targetAid = attackTarget;
         message.action = 0x60;
         message.damage = damage;
-        message.time = timeGetTime() + delay;
+        message.time = delay;
         message.attackerAid = attackerAid;
         message.cellX = cellX;
         message.cellY = cellY;
@@ -5426,22 +5431,25 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
         message.blueDamage = 0;
         message.skillId = skillId;
         message.skillTarget = 0;
-        target->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
+        target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
         return;
       }
     } else if (skillId == SO_CLOUD_KILL || skillId == NPC_CLOUD_KILL || skillId == SU_SV_ROOTTWIST_ATK || skillId == GN_CARTCANNON) {
       return;
     }
-  } else if (type == DMG_SPLASH_ENDURE) {
+  }
+  if (type == DMG_SPLASH_ENDURE) {
     g_session.PlaySkillEffect(skillId, hitCount, this, static_cast<CGameActor*>(target));
     if (target != nullptr) {
       if (!this->IsSkillWithoutAction(skillId)) {
-        const unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+        unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
         const auto attackerAid = this->render.accountId;
-        message.targetAid = this->hitTargetAid;
+        const auto attackTarget = this->hitTargetAid;
+        const unsigned now = timeGetTime();
+        message.targetAid = attackTarget;
         message.action = 0x61;
         message.damage = damage;
-        message.time = timeGetTime() + delay;
+        message.time = delay + now;
         message.attackerAid = attackerAid;
         message.cellX = cellX;
         message.cellY = cellY;
@@ -5452,7 +5460,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
         message.blueDamage = 0;
         message.skillId = skillId;
         message.skillTarget = 0;
-        target->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
+        target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
         return;
       }
     } else if (skillId == SO_CLOUD_KILL || skillId == NPC_CLOUD_KILL) {
@@ -5463,8 +5471,17 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   int castEffect;
   int motion;
   g_session.GetSkillActionInfo2(skillId, castEffect, motion);
-  if (skillId != NC_BOOSTKNUCKLE && skillId != NC_PILEBUNKER && skillId != CR_ACIDDEMONSTRATION && skillId != KO_HUUMARANKA && !CSkillActionMgr::GetInstance()->KeepSkillAttackSpeed(skillId)) {
-    this->SetModifyFactorOfmotionSpeed(attackSpeed);
+  switch (skillId) {
+  case CR_ACIDDEMONSTRATION:
+  case NC_BOOSTKNUCKLE:
+  case NC_PILEBUNKER:
+  case KO_HUUMARANKA:
+    break;
+  default:
+    if (!CSkillActionMgr::GetInstance()->KeepSkillAttackSpeed(skillId)) {
+      this->SetModifyFactorOfmotionSpeed(attackSpeed);
+    }
+    break;
   }
 
   bool keepMotion;
@@ -5506,7 +5523,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     g_session.PlaySkillEffect(skillId, hitCount, this, static_cast<CGameActor*>(target));
   }
 
-  if (target != nullptr && target != this && !CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type) && this->render.state != ST_ATTACK2 &&
+  if (target != nullptr && this != target && !CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type) && this->render.state != ST_ATTACK2 &&
       this->render.state != ST_ATTACK) {
     this->Face(targetPos.x, targetPos.z);
   }
@@ -5567,9 +5584,11 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     launched->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&targetPos), 0, 0, 0, 0);
   }
 
-  int effect = -1;
-  if (static_cast<unsigned>(skillId - TK_RUN) <= SL_SKA - TK_RUN || skillId < TK_MISSION) {
-    effect = static_cast<unsigned>(skillId - TK_RUN) > SL_SKA - TK_RUN ? 0 : -1;
+  int effect = 0;
+  if (skillId >= TK_RUN && skillId <= SL_SKA) {
+    effect = -1;
+  } else if (skillId >= TK_MISSION) {
+    effect = -1;
   }
   switch (skillId) {
   case SM_MAGNUM:
@@ -5584,6 +5603,9 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   case MG_LIGHTNINGBOLT:
     effect = EF_WINDHIT;
+    break;
+  case AS_SONICBLOW:
+    effect = 0;
     break;
   case ALL_RESURRECTION:
     if (damage != 0) {
@@ -5612,9 +5634,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   case NPC_GROUNDDRIVE:
     effect = 0x93;
     break;
-  case AS_SONICBLOW:
-    effect = 0;
-    break;
   case NPC_CRITICALSLASH:
     type = DMG_CRITICAL;
     break;
@@ -5630,12 +5649,15 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   case GC_CROSSIMPACT:
     effect = 0x61F;
     break;
+  case LG_CANNONSPEAR:
+    followEffect = 0x583;
+    break;
   case WL_SOULEXPANSION:
     effect = 0x637;
     followEffect = 0x638;
     break;
-  case LG_CANNONSPEAR:
-    followEffect = 0x583;
+  case SO_EARTHGRAVE:
+    effect = 0x657;
     break;
   case LG_OVERBRAND:
   case LG_OVERBRAND_BRANDISH:
@@ -5648,9 +5670,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   case WM_REVERBERATION:
     effect = 0x639;
-    break;
-  case SO_EARTHGRAVE:
-    effect = 0x657;
     break;
   case IQ_MASSIVE_F_BLASTER:
     effect = 0x82F;
@@ -5669,12 +5688,12 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
 
   int action;
   switch (type) {
+  case DMG_SINGLE:
+    action = AM_ATTACKEDNOMOTION_SKILL;
+    break;
   case DMG_ENDURE:
   case DMG_MULTI_HIT_ENDURE:
     action = AM_ATTACKEDNOMOTION;
-    break;
-  case DMG_SINGLE:
-    action = AM_ATTACKEDNOMOTION_SKILL;
     break;
   case DMG_CRITICAL:
     action = AM_ATTACKED_CRITICAL;
@@ -5688,24 +5707,33 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   }
 
   const auto attackerAid = this->render.accountId;
-  message.targetAid = this->hitTargetAid;
+  const auto attackTarget = this->hitTargetAid;
+  delay += timeGetTime();
+  message.targetAid = attackTarget;
   message.action = action;
   message.damage = damage;
-  message.time = timeGetTime() + delay;
+  message.time = delay;
   message.attackerAid = attackerAid;
   message.cellX = cellX;
   message.cellY = cellY;
   message.hitEffect = effect;
   message.effectId = followEffect;
   message.monsterValue = level;
-  message.motionSpeed = static_cast<float>(motionSpeed) / 288.0f;
   message.blueDamage = 0;
-  message.skillId = skillId;
   message.skillTarget = 0;
+  message.motionSpeed = static_cast<float>(motionSpeed) / 288.0f;
+  message.skillId = skillId;
   if (skillId == PR_TURNUNDEAD) {
     message.time += 500;
+  } else if (skillId == WL_TETRAVORTEX_WATER) {
+    message.time += 500;
+  } else if (skillId == WL_TETRAVORTEX_WIND) {
+    message.time += 1000;
+  } else if (skillId == WL_TETRAVORTEX_GROUND) {
+    message.time += 1500;
   }
 
+  int total = message.damage;
   switch (skillId) {
   case MO_COMBOFINISH:
   case CH_TIGERFIST:
@@ -5713,26 +5741,17 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   case SR_EARTHSHAKER:
   case SR_FALLENEMPIRE:
   case SR_TIGERCANNON:
-    target->SendMsg(this, AM_WILL_BE_ATTACKED, address, damage, 0, 0, 0, 0);
-    break;
   case WL_TETRAVORTEX_WATER:
-    message.time += 500;
-    target->SendMsg(this, AM_WILL_BE_ATTACKED, address, damage, 0, 0, 0, 0);
-    break;
   case WL_TETRAVORTEX_WIND:
-    message.time += 1000;
-    target->SendMsg(this, AM_WILL_BE_ATTACKED, address, damage, 0, 0, 0, 0);
-    break;
   case WL_TETRAVORTEX_GROUND:
-    message.time += 1500;
-    target->SendMsg(this, AM_WILL_BE_ATTACKED, address, damage, 0, 0, 0, 0);
+    target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
     break;
   case TK_DOWNKICK:
   case TK_TURNKICK:
   case SJ_SOLARBURST:
   case SJ_PROMINENCEKICK:
     message.time += 300;
-    target->SendMsg(this, AM_WILL_BE_ATTACKED2, address, damage, 0, 0, 0, 0);
+    target->SendMsg(this, AM_WILL_BE_ATTACKED2, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
     break;
   case TK_STORMKICK:
   case TK_COUNTER:
@@ -5742,13 +5761,13 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   case SR_CRESCENTELBOW_AUTOSPELL:
   case SJ_FULLMOONKICK:
   case SJ_FLASHKICK:
-    target->SendMsg(this, AM_WILL_BE_ATTACKED2, address, damage, 0, 0, 0, 0);
+    target->SendMsg(this, AM_WILL_BE_ATTACKED2, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
     break;
   default:
     if (hitCount == 1) {
-      target->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
+      target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
     } else {
-      target->SendMsg(this, AM_WILL_BE_ATTACKED, address, damage, 0, 0, 0, 0);
+      target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
     }
     break;
   }
@@ -5759,35 +5778,12 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     this->SetSequenceInterval(4);
     this->SetFrameSequence(0x58, 0, 7, 0x58, 7, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
     break;
-  case MO_INVESTIGATE:
-  case MO_FINGEROFFENSIVE:
-  case SR_RIDEINLIGHTNING:
-    if (this->objectType != NPC_MOB_TYPE) {
-      this->SetSequenceInterval(10);
-      int animation;
-      int firstFrame;
-      int lastFrame;
-      if (g_session.IsDoramJob(this->GetEffectiveJob(-1)) == true) {
-        animation = 0x58;
-        firstFrame = 4;
-        lastFrame = 5;
-      } else {
-        animation = 0x60;
-        firstFrame = 3;
-        lastFrame = 4;
-      }
-      this->SetFrameSequence(animation, firstFrame, lastFrame, animation, lastFrame, 1, 1100, 0);
-    }
-    break;
-  case MO_EXTREMITYFIST:
-    if (this->objectType != NPC_MOB_TYPE) {
-      this->SetSequenceInterval(4);
-      this->SetFrameSequence(0x58, 0, 7, 0x58, 7, 1, 3500, 0);
-      this->isAsuraAttack = 1;
-    }
-    break;
   case MO_CHAINCOMBO:
-    this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+    if (this->sex == 0) {
+      this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+    } else {
+      this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+    }
     static_cast<EffectActor*>(target)->LaunchEffect(EF_TEIHIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     this->LaunchEffect(EF_GUMGANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     static_cast<EffectActor*>(target)->LaunchEffect(EF_CHAINCOMBO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -5822,14 +5818,24 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     }
     break;
   }
+  case MO_EXTREMITYFIST:
+    if (this->objectType != NPC_MOB_TYPE) {
+      this->SetSequenceInterval(4);
+      this->SetFrameSequence(0x58, 0, 7, 0x58, 7, 1, 3500, 0);
+      this->isAsuraAttack = 1;
+    }
+    break;
   case SR_DRAGONCOMBO:
     this->SetSequenceInterval(6);
     this->SetFrameSequence(0x60, 4, 4, 0x60, 4, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
     break;
-  case SR_SKYNETBLOW:
-  case SR_TIGERCANNON:
+  case SR_FALLENEMPIRE:
     this->SetSequenceInterval(6);
-    this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+    this->SetFrameSequence(0x60, 3, 3, 0x60, 3, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+    g_soundMgr->PlayWave("effect\\SR_FALLENEMPIRE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+    g_effectMgr->Spawn(target->render.accountId, EF_NEW_FALLENEMPIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    g_effectMgr->Spawn(target->render.accountId, EF_NEW_FALLENEMPIRE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     break;
   case SR_EARTHSHAKER:
     this->SetSequenceInterval(6);
@@ -5840,14 +5846,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       this->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       this->LaunchEffect(EF_ELECTRIC4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    break;
-  case SR_FALLENEMPIRE:
-    this->SetSequenceInterval(6);
-    this->SetFrameSequence(0x60, 3, 3, 0x60, 3, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    g_soundMgr->PlayWave("effect\\SR_FALLENEMPIRE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    g_effectMgr->Spawn(target->render.accountId, EF_NEW_FALLENEMPIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    g_effectMgr->Spawn(target->render.accountId, EF_NEW_FALLENEMPIRE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     break;
   case SR_RAMPAGEBLASTER:
     if (target != this) {
@@ -5860,13 +5858,31 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       }
     }
     break;
-  case RL_QD_SHOT:
-    static_cast<EffectActor*>(target)->LaunchEffect(EF_TEIHIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    static_cast<EffectActor*>(target)->LaunchEffect(EF_CHAINCOMBO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+  case SR_SKYNETBLOW:
+  case SR_TIGERCANNON:
+    this->SetSequenceInterval(6);
+    this->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, g_session.FindActorSkillAnimationValue(this->render.accountId), 0);
+    break;
+  case MO_INVESTIGATE:
+  case MO_FINGEROFFENSIVE:
+  case SR_RIDEINLIGHTNING:
+    if (this->objectType == NPC_MOB_TYPE) {
+      break;
+    }
+    this->SetSequenceInterval(10);
+    if (g_session.IsDoramJob(this->GetEffectiveJob(-1)) == true) {
+      this->SetFrameSequence(0x58, 4, 5, 0x58, 5, 1, 1100, 0);
+    } else {
+      this->SetFrameSequence(0x60, 3, 4, 0x60, 4, 1, 1100, 0);
+    }
     break;
   case RL_FALLEN_ANGEL:
     this->SetSequenceInterval(4);
     this->SetFrameSequence(0x58, 0, 7, 0x58, 7, 1, 3500, 0);
+    break;
+  case RL_QD_SHOT:
+    static_cast<EffectActor*>(target)->LaunchEffect(EF_TEIHIT1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    static_cast<EffectActor*>(target)->LaunchEffect(EF_CHAINCOMBO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
   case AG_DEADLY_PROJECTION:
   case AG_SOUL_VC_STRIKE:
@@ -5883,40 +5899,27 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   }
 
-  switch (type) {
-  case DMG_SINGLE:
-  case DMG_MULTI_HIT:
-  case DMG_MULTI_HIT_ENDURE:
-  case DMG_MULTI_HIT_CRITICAL:
-    break;
-  default:
+  if (type != DMG_SINGLE && type != DMG_MULTI_HIT && type != DMG_MULTI_HIT_ENDURE && type != DMG_MULTI_HIT_CRITICAL) {
     return;
   }
 
-  int total = damage;
-  for (int hit = 0; hit < hitCount - 1;) {
-    const int previous = hit;
-    ++hit;
-    message.effectId = -1;
-    message.skillTarget = hit;
+  const int last = hitCount - 1;
+  for (int hit = 0; hit < last; ++hit) {
     if (skillId == KN_PIERCE) {
-      message.time += g_multiHitInterval + 80;
-      total += damage;
-      message.action = action;
-      message.damage = damage;
-      target->SendMsg(this, AM_WILL_BE_ATTACKED, address, total, 0, 0, 0, 0);
-      continue;
+      message.time += 80;
     }
 
-    message.damage = damage;
+    message.effectId = -1;
     message.time += g_multiHitInterval;
+    message.damage = damage;
     total += damage;
+    message.skillTarget = hit + 1;
     if (skillId == GC_CROSSIMPACT) {
     } else if (skillId == MO_CHAINCOMBO) {
       message.effectId = EF_SONICBLOWHIT;
     } else if (skillId == CH_CHAINCRUSH) {
       message.action = 0x6C;
-      this->SendMsg(this, AM_WILL_BE_ATTACKED, address, 0, 0, 0, 0, 0);
+      this->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
     } else if (skillId == CG_ARROWVULCAN) {
     } else if (skillId == WL_CRIMSONROCK) {
       message.effectId = EF_NEW_CRIMSONROCK_SUB;
@@ -5924,14 +5927,16 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
         message.effectId = -1;
       }
     } else if (skillId == WL_COMET) {
-      if (previous & 1) {
-        message.hitEffect = -1;
-      } else if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-        message.hitEffect = EF_MINEFFECT_COMET_SUB_EXP;
-        message.effectId = EF_MINEFFECT_COMET_SUB_EXP_BOTTOM;
+      if ((hit & 1) == 0) {
+        if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+          message.hitEffect = EF_MINEFFECT_COMET_SUB_EXP;
+          message.effectId = EF_MINEFFECT_COMET_SUB_EXP_BOTTOM;
+        } else {
+          message.hitEffect = EF_NEW_COMET_SUB_EXP;
+          message.effectId = EF_NEW_COMET_SUB_EXP_BOTTOM;
+        }
       } else {
-        message.hitEffect = EF_NEW_COMET_SUB_EXP;
-        message.effectId = EF_NEW_COMET_SUB_EXP_BOTTOM;
+        message.hitEffect = -1;
       }
     } else if (skillId == LG_RAYOFGENESIS || skillId == NPC_RAYOFGENESIS) {
       message.effectId = EF_NEW_RAYOFGENESIS_HIT;
@@ -5968,7 +5973,6 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     }
 
     message.action = action;
-    int kind = 0x1B;
     switch (skillId) {
     case TK_STORMKICK:
     case TK_DOWNKICK:
@@ -5982,11 +5986,12 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     case SJ_FLASHKICK:
     case SJ_SOLARBURST:
     case SJ_PROMINENCEKICK:
-      kind = 0x85;
+      target->SendMsg(this, 0x85, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
+      break;
+    default:
+      target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), total, 0, 0, 0, 0);
       break;
     }
-
-    target->SendMsg(this, kind, address, total, 0, 0, 0, 0);
   }
 }
 
