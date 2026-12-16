@@ -22103,7 +22103,7 @@ bool CRagEffect::OnProcess3() {
         this->state.parent->SetColor(-1, 255, 255, 255);
       }
     }
-    break;
+    return true;
   case EF_RG_COIN2:
     if (this->state.stateCnt != 1) {
       if (this->state.stateCnt != 11) {
