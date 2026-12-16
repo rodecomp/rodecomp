@@ -6166,8 +6166,10 @@ void CGameMode::ApplyStatusChange(
         if (type != EFST_DAILYSENDMAILCNT) {
           ActiveSkillEffect effect;
           effect.id = type;
-          int expiration = now + remaining;
-          if (remaining == 9999) {
+          std::uint32_t expiration;
+          if (remaining != 9999) {
+            expiration = now + remaining;
+          } else {
             expiration = 999999;
           }
           effect.expiration = expiration;
