@@ -5,6 +5,7 @@
 class UITextButton;
 
 template __declspec(noinline) void std::vector<UITextButton*>::_Tidy() noexcept;
+template __forceinline std::pair<int, int>* std::allocator<std::pair<int, int>>::allocate(const std::size_t);
 
 template <>
 // OFFSET: 0x0086FC90
