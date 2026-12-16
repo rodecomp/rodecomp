@@ -4725,18 +4725,8 @@ void CGameActor::SpawnDamageDigits(int, int damage, std::uint32_t color, int typ
   } while (remaining != 0);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
-  if (type == MET_NUMBER_TOTAL && this->msgEffectList.size() > 0) {
-    for (auto it = this->msgEffectList.begin(); it != this->msgEffectList.end();) {
-      CMsgEffect* effect = static_cast<CMsgEffect*>(*it);
-      if (effect->m_type == MET_NUMBER_TOTAL) {
-        this->ClearStatusEffectInstance(effect);
-        effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
-        it = this->msgEffectList.erase(it);
-        g_modeMgr.GetGameMode()->scene->RemoveObject(effect);
-      } else {
-        ++it;
-      }
-    }
+  if (type == MET_NUMBER_TOTAL) {
+    this->RemoveTotalDamageNumbers();
   }
 
   int index = 0;
