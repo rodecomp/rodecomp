@@ -14,6 +14,9 @@
 #include <cstdlib>
 #include <string>
 
+// GLOBAL: gl_28272
+float g_pulsingColumnBaseHeightScale = 0.75f;
+
 // INLINED
 static int ClampedRandom(int range) {
   const int value = rand() % range;
@@ -507,32 +510,28 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
 
   const int segment = particle->columnIndex;
   const int age = particle->elapsedFrames;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
+  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * g_pulsingColumnBaseHeightScale;
   if (age <= 90) {
     height *= g_sinTable[age];
   }
   height = (std::max)(height, 0.0f);
 
   const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
-  int angle = static_cast<int>(step * segment + particle->angle);
-  angle %= 360;
+  const int angle = static_cast<int>(step * segment + particle->angle) % 360;
 
-  const float scale = particle->scale;
   const int tilt = particle->phaseParameter;
-  const float sine = g_sinTable[angle];
   const float cosine = g_cosTable[angle];
-  const float reachXValues[1] = { height * g_cosTable[tilt] * cosine};
-  const float& reachX = reachXValues[0];
+  const float sine = g_sinTable[angle];
+  const float horizontal = height * g_cosTable[tilt];
   const float rise = height * g_sinTable[tilt];
-  const float reachZ = height * g_cosTable[tilt] * sine;
 
   EffectPoint points[2];
-  points[0].x = scale * cosine;
+  points[0].x = particle->scale * cosine;
   points[0].y = 0.0f;
-  points[0].z = scale * sine;
-  points[1].x = points[0].x + reachX;
+  points[0].z = particle->scale * sine;
+  points[1].x = points[0].x + horizontal * cosine;
   points[1].y = 0.0f - rise;
-  points[1].z = reachZ + points[0].z;
+  points[1].z = horizontal * sine + points[0].z;
 
   particle->vertices[3].y = points[0].y;
   particle->vertices[1].y = points[1].y;
