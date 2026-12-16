@@ -3483,9 +3483,7 @@ static __forceinline void PlaceServantEmitter(CServantWeaponEffect* effect, CEZ2
   vector3d viewPos = TransformServantPoint(view, position);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
   const vector3d& offset = effect->offsets[column];
-  viewPos.x += offset.x;
-  viewPos.y += offset.y;
-  viewPos.z += offset.z;
+  viewPos += offset;
   TransformPoint(emitter->position, inverse, viewPos);
   emitter->Process(0.0f, 0.0f, 0.0f);
   ++emitter->elapsedFrames;
