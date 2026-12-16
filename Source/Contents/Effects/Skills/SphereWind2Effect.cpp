@@ -166,8 +166,7 @@ void CSphereWind2Effect::UpdateSegmentVertices(CParticle* particle) {
 // OFFSET: 0x00B778C0
 // FUNCTION: fn_46045
 void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
-  if (particle) {
-    if (particle->elapsedFrames > 0) {
+  if (particle && particle->elapsedFrames > 0) {
       int alpha = particle->alpha;
       if (particle->elapsedFrames <= 25) {
         alpha += 2;
@@ -182,33 +181,34 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
 
       const int oldAngle = particle->phaseParameter;
       particle->phaseParameter = oldAngle + (oldAngle + 1 < 360 ? 1 : -359);
-      const int texPart = particle->columnIndex;
+      int texPart = particle->columnIndex;
 
-      float& spin = particle->angle;
-      float rotation = particle->animationParameters[0] + spin;
+      const float anim = particle->animationParameters[0];
+      float rotation = anim + particle->angle;
       if (rotation >= fullCircle) {
         rotation -= fullCircle;
       }
-      spin = rotation;
+      particle->angle = rotation;
 
       const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
       const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
       const int angle = particle->phaseParameter;
       EffectPoint points[4];
       const float radius = particle->speedParameter;
-      points[0].y = scale * g_sinTable[angle] * g_cosTable[pitch];
+      const float scaleCos = scale * g_cosTable[pitch];
+      points[0].y = scaleCos * g_sinTable[angle];
       points[0].z = scale * g_sinTable[pitch];
-      points[0].x = scale * g_cosTable[angle] * g_cosTable[pitch];
-      points[1].x = -(g_sinTable[angle] * radius);
-      points[1].y = radius * g_cosTable[angle];
+      points[0].x = scaleCos * g_cosTable[angle];
+      points[1].x = -g_sinTable[angle] * radius;
+      points[1].y = g_cosTable[angle] * radius;
       points[1].z = 0.0f;
-      const vector3d offset = {0.0f, particle->animationParameter, 0.0f};
-      points[3].x = points[0].x + points[1].x + offset.x;
-      points[3].y = points[0].y + points[1].y + offset.y;
-      points[3].z = points[0].z + points[1].z + offset.z;
-      points[2].x = points[0].x - points[1].x + offset.x;
-      points[2].y = points[0].y - points[1].y + offset.y;
-      points[2].z = points[0].z - points[1].z + offset.z;
+      const float offsetY = particle->animationParameter;
+      points[3].x = points[0].x + points[1].x + 0.0f;
+      points[3].y = points[0].y + points[1].y + offsetY;
+      points[3].z = points[0].z + points[1].z + 0.0f;
+      points[2].x = points[0].x - points[1].x + 0.0f;
+      points[2].y = points[0].y - points[1].y + offsetY;
+      points[2].z = points[0].z - points[1].z + 0.0f;
       particle->vertices[3].y = points[3].y;
       particle->vertices[1].y = points[2].y;
       particle->vertices[3].z = points[3].z;
@@ -229,7 +229,6 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
       this->lastPoints[1].x = points[2].x;
       this->lastPoints[1].y = points[2].y;
       this->lastPoints[1].z = points[2].z;
-    }
   }
 }
 
