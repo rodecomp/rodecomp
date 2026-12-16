@@ -845,6 +845,11 @@ static void SetClickHandler(CUIImageButton* button, std::function<void()> handle
   button->onClick = handler;
 }
 
+// INLINED
+static void SetButtonText(CUITextButton* button, const char* value) {
+  button->SetText(value);
+}
+
 // OFFSET: 0x00A5E8C0
 // FUNCTION: fn_16436
 void CUIRenewQuestUI::OnCreate(int width, int height) {
@@ -927,7 +932,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   recommendedButton->SetOnClick([this]() { this->OnRecommendedTabClick(); });
   recommendedButton->disabled = 0;
   recommendedButton->Invalidate();
-  recommendedButton->SetText("");
+  SetButtonText(recommendedButton, "");
   recommendedButton->SetFitText(0);
   recommendedButton->SetAlign(0, 0);
   recommendedButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x4F637DC51307B759ULL, std::uint8_t).Text());

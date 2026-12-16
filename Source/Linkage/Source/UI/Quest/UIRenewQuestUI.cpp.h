@@ -213,3 +213,5 @@ inline void std::_Func_class<void,RenewQuestUI::CUIQuestItem *,unsigned long con
     _Right._Reset_move(std::move(_Temp));
   }
 }
+
+template __forceinline const char* EncryptedName<45, 0x87E3D1C50D572DEFULL>::Text();
