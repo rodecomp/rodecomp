@@ -191,7 +191,8 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
   vector3d point;
   MatrixMult(point, offset, rotation.values);
   const float x = point.x + (velocity.x + origin.x);
-  const float y = point.y + (velocity.y + origin.y);
+  auto calcY = [&]() { return point.y + (velocity.y + origin.y); };
+  const float y = calcY();
   const float z = point.z + (velocity.z + origin.z);
   const int elapsed = sprite->elapsedFrames;
   float level;
