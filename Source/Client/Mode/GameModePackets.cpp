@@ -24024,7 +24024,8 @@ void CGameMode::ReceiveDeleteRelatedGuild(const unsigned char* data) {
 // FUNCTION: fn_48412
 void CGameMode::ReceiveDeleteItemFromMcStore(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_DELETEITEM_FROM_MCSTORE*>(data);
-  this->ProcessVendingSale(_time32(nullptr), packet->index, packet->amount, 0, 0);
+  const std::uint16_t amount = packet->amount;
+  this->ProcessVendingSale(_time32(nullptr), packet->index, amount, 0, 0);
 }
 
 // OFFSET: 0x00D4CF50
