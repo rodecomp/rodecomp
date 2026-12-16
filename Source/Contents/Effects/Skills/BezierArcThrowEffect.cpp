@@ -182,7 +182,7 @@ void CBezierArcThrowEffect::OnProcess() {
   const vector3d lastVec = ctrlPt * BezierWeight(t);
   const EffectPoint last{lastVec.x, lastVec.y, lastVec.z};
   rotated += this->m_target;
-  CEZ2STRParticle* particle = this->m_particle;
+  CEZ2STRParticle* const& particle = this->m_particle;
   const float middleWeight = (t + t) * u;
   const vector3d middleVec = BezierMiddleVec(rotated, middleWeight);
   const EffectPoint middle{middleVec.x, middleVec.y, middleVec.z};
