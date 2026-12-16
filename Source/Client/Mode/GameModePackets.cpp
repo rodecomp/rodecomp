@@ -5871,11 +5871,11 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
   case SP_JOBLEVEL: {
     g_session.m_jobLevel = packet->value;
     g_session.InvalidateWindowFrames();
-    CPlayer* player = this->scene->player;
+    auto* scene = this->scene;
     if (packet->value <= 50) {
-      player->LaunchEffect(EF_JOBLVUP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      scene->player->LaunchEffect(EF_JOBLVUP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     } else {
-      player->LaunchEffect(EF_JOBLVUP50, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      scene->player->LaunchEffect(EF_JOBLVUP50, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
 
     if (g_replayAnimationScaling == 0) {
