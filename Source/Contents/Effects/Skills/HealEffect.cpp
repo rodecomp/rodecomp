@@ -438,8 +438,26 @@ void CHealEffect::SpawnParticles() {
   ++this->spawnTick;
 }
 
-// INLINED
-static __forceinline void SetHealSegment(CParticle* particle, EffectPoint* edge, int segment, int angle, float height) {
+// OFFSET: 0x00B68300
+// FUNCTION: fn_45996
+void CHealEffect::UpdateColumnParticle(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const int segment = particle->columnIndex;
+  const int age = particle->elapsedFrames;
+  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * 0.75f;
+  if (age <= 90) {
+    height *= g_sinTable[age];
+  }
+  if (height < 0.0f) {
+    height = 0.0f;
+  }
+
+  const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+  const int angle = static_cast<int>(step * segment + particle->angle) % 360;
+
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
@@ -464,41 +482,20 @@ static __forceinline void SetHealSegment(CParticle* particle, EffectPoint* edge,
   particle->vertices[1].z = points[1].z;
 
   if (segment != 0) {
-    particle->vertices[0].x = edge[1].x;
-    particle->vertices[0].y = edge[1].y;
-    particle->vertices[0].z = edge[1].z;
-    particle->vertices[2].x = edge[0].x;
-    particle->vertices[2].y = edge[0].y;
-    particle->vertices[2].z = edge[0].z;
+    particle->vertices[0].x = this->columnEdge[1].x;
+    particle->vertices[0].y = this->columnEdge[1].y;
+    particle->vertices[0].z = this->columnEdge[1].z;
+    particle->vertices[2].x = this->columnEdge[0].x;
+    particle->vertices[2].y = this->columnEdge[0].y;
+    particle->vertices[2].z = this->columnEdge[0].z;
   }
 
-  edge[0].x = points[0].x;
-  edge[0].y = points[0].y;
-  edge[0].z = points[0].z;
-  edge[1].x = points[1].x;
-  edge[1].y = 0.0f - rise;
-  edge[1].z = reachZ + points[0].z;
-}
-
-// OFFSET: 0x00B68300
-// FUNCTION: fn_45996
-void CHealEffect::UpdateColumnParticle(CParticle* particle) {
-  if (!particle) {
-    return;
-  }
-
-  const int segment = particle->columnIndex;
-  const int age = particle->elapsedFrames;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * 0.75f;
-  if (age <= 90) {
-    height *= g_sinTable[age];
-  }
-  height = (std::max)(height, 0.0f);
-
-  const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
-  const int angle = static_cast<int>(step * segment + particle->angle) % 360;
-
-  SetHealSegment(particle, this->columnEdge, segment, angle, height);
+  this->columnEdge[0].x = points[0].x;
+  this->columnEdge[0].y = points[0].y;
+  this->columnEdge[0].z = points[0].z;
+  this->columnEdge[1].x = points[1].x;
+  this->columnEdge[1].y = 0.0f - rise;
+  this->columnEdge[1].z = reachZ + points[0].z;
 }
 
 // OFFSET: 0x00B684F0
