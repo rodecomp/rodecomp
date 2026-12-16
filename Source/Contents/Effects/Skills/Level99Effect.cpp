@@ -167,7 +167,8 @@ void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
     const int ringTilt = particle->phaseParameter;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
-    const float offsetX = radius * g_cosTable[ringTilt] * cosine;
+    float offsetXHolder[1] = {radius * g_cosTable[ringTilt] * cosine};
+    const float& offsetX = offsetXHolder[0];
     const float height = radius * g_sinTable[ringTilt];
     const float offsetZ = radius * g_cosTable[ringTilt] * sine;
 
