@@ -1687,10 +1687,10 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     return false;
   }
 
-  this->data.endLinks.clear();
-  const int type = this->savedTarget.type;
   int x = -1;
   int y = -1;
+  this->data.endLinks.clear();
+  const int type = this->savedTarget.type;
   CNaviInfo* info;
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
@@ -1710,13 +1710,13 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
       info = static_cast<CNaviInfo*>(this->savedTarget.object);
     } else if (type == NAVIGATION_TARGET_CELL) {
       info = static_cast<CNaviInfo*>(this->savedTarget.object);
-      x = cellX;
-      y = cellY;
       std::string name(info->GetName());
       name = ResourceMgr::Instance().ResolveMapName(name.c_str());
       if (!this->pathFinder.LoadAttr(name) || !this->pathFinder.Walkable(cellX, cellY)) {
         return false;
       }
+      x = cellX;
+      y = cellY;
     } else {
       return false;
     }
