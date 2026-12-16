@@ -56,7 +56,7 @@ __declspec(noinline) RenderAdapter SelectedRenderAdapter();
 // OFFSET: 0x0056A0F0
 // FUNCTION: fn_02284
 RenderAdapter SelectedRenderAdapter() {
-  RenderAdapter selected{};
+  RenderAdapter selected;
   selected.backend = g_configuredRenderBackend;
 
   if (selected.backend == RENDER_BACKEND_DEFAULT) {
