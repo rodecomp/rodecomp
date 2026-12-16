@@ -20012,7 +20012,7 @@ bool CRagEffect::OnProcess3() {
     if (this->state.parent->render.angle > 360.0f) {
       this->state.parent->render.angle -= 360.0f;
     }
-    break;
+      return true;
   case EF_TEIHIT1T:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
