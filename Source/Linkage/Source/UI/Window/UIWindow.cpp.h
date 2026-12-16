@@ -220,4 +220,4 @@ inline std::list<std::basic_string<char,std::char_traits<char>,std::allocator<ch
   this->_Tidy();
 }
 
-template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(size_type);
+template __declspec(noinline) void std::vector<char>::_Buy_raw(size_type);

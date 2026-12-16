@@ -988,8 +988,8 @@ void Replay::RestartClock() {
 
 // OFFSET: 0x00E3E460
 // FUNCTION: fn_24196
-std::vector<unsigned char> CSession::BuildStatusReplayPacket() {
-  std::vector<unsigned char> packet(29, 0);
+std::vector<char> CSession::BuildStatusReplayPacket() {
+  std::vector<char> packet(29, 0);
   auto* data = reinterpret_cast<ReplayStatusPacket*>(packet.data());
   data->id = ID_ZC_MSG_STATE_CHANGE3;
   data->status = 0x2A1;
@@ -1003,9 +1003,9 @@ std::vector<unsigned char> CSession::BuildStatusReplayPacket() {
 
 // OFFSET: 0x00E31240
 // FUNCTION: fn_24172
-std::vector<unsigned char> BuildSkillInfoListPacket(int id, const std::list<CSkillInfo>& skills) {
+std::vector<char> BuildSkillInfoListPacket(int id, const std::list<CSkillInfo>& skills) {
   const int bytes = static_cast<int>(skills.size()) * sizeof(ReplaySkillInfo) + sizeof(ReplaySkillInfoListHeader);
-  std::vector<unsigned char> packet(bytes, 0);
+  std::vector<char> packet(bytes, 0);
   ReplaySkillInfoListHeader* header = reinterpret_cast<ReplaySkillInfoListHeader*>(packet.data());
   header->id = static_cast<std::uint16_t>(id);
   header->bytes = static_cast<std::uint16_t>(bytes);
@@ -1059,7 +1059,7 @@ std::vector<unsigned char> CSession::BuildShortcutReplayRecords() {
 
 // OFFSET: 0x00E44DF0
 // FUNCTION: fn_24207
-std::vector<unsigned char> CSession::BuildSkillListReplayPacket(short id) {
+std::vector<char> CSession::BuildSkillListReplayPacket(short id) {
   switch (id) {
   case ID_ZC_SKILLINFO_LIST:
     return BuildSkillInfoListPacket(ID_ZC_SKILLINFO_LIST, this->m_skillBundle.skills);
@@ -1466,5 +1466,5 @@ ReplayCachedPacket::~ReplayCachedPacket() {
   this->bytes.clear();
 }
 
-template __declspec(noinline) void std::vector<unsigned char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);
+template __declspec(noinline) void std::vector<char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);
 

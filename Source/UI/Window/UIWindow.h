@@ -241,7 +241,7 @@ public:
   void RecordResponse(int response, std::intptr_t b, std::intptr_t c, std::intptr_t d);
   int RecordEditTexts();
   void RecordDrop(int x, int y, const ModeDragState& drag, int target);
-  int RecordData(std::uint16_t type, std::vector<unsigned char> data);
+  int RecordData(std::uint16_t type, std::vector<char> data);
   void RecordValues(int value, int argument1, int argument2, int argument3, int argument4);
   void RecordWindowFlag(bool value);
   void RecordMessageText(int message, int argument, const char* text);

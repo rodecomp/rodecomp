@@ -172,7 +172,7 @@ template <>
 template <>
 // OFFSET: 0x00B83500
 // FUNCTION: fn_19299
-constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::assign<unsigned char const *, 0>(unsigned char const * _First, unsigned char const * _Last) {
+constexpr void std::vector<char,std::allocator<char> >::assign<unsigned char const *, 0>(unsigned char const * _First, unsigned char const * _Last) {
   std::_Adl_verify_range(_First, _Last);
   _Assign_range(std::_Get_unwrapped(_First), std::_Get_unwrapped(_Last), std::_Iter_cat_t<unsigned char const *>{});
 }

@@ -559,7 +559,7 @@ public:
   std::vector<char> WriteTarget(NavigationTarget target);
   std::vector<char> WriteObject(CNavi_Object* object);
   std::vector<unsigned char> WriteReplayState();
-  std::vector<unsigned char> WriteStates();
+  std::vector<char> WriteStates();
   CNavi_Link* ReadObject(const char* record);
   NavigationTarget ReadTarget(const char* data, int size);
   __declspec(noinline) CNavi_Object* ReadTargetObject(const char* record);

@@ -127,7 +127,7 @@ bool Replay::WriteFinalSection() {
 
 // OFFSET: 0x00B86660
 // FUNCTION: fn_19331
-__declspec(noinline) bool Replay::RecordPacket(const std::vector<unsigned char>& packet, int event, std::uint32_t delay) {
+__declspec(noinline) bool Replay::RecordPacket(const std::vector<char>& packet, int event, std::uint32_t delay) {
   const auto end = packet.end();
   if (packet.begin() == end) {
     return false;

@@ -931,8 +931,8 @@ float CNavigationManager::FitToSquare(int* offsetX, int* offsetY, int width, int
 
 // OFFSET: 0x00B9C0D0
 // FUNCTION: fn_19619
-std::vector<unsigned char> CNavigationManager::WriteStates() {
-  std::vector<unsigned char> buffer;
+std::vector<char> CNavigationManager::WriteStates() {
+  std::vector<char> buffer;
   if (this->states.empty()) {
     return buffer;
   }

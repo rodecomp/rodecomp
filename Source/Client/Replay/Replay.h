@@ -17,7 +17,7 @@ std::vector<unsigned char> BuildEntryQueueReplayRecords();
 std::vector<unsigned char> BuildRenewQuestReplayRecords();
 struct ReplayCachedPacket {
   /* 0000 */ bool enabled;
-  /* 0004 */ std::vector<unsigned char> bytes;
+  /* 0004 */ std::vector<char> bytes;
 
   // INLINED
   ReplayCachedPacket() {
@@ -158,7 +158,7 @@ public:
   bool SetState(int state);
   void UpdateDuration();
   bool WriteFinalSection();
-  bool RecordPacket(const std::vector<unsigned char>& packet, int event, std::uint32_t delay);
+  bool RecordPacket(const std::vector<char>& packet, int event, std::uint32_t delay);
   void RecordCachedPackets();
   bool MatchesService(int mode) const;
   int AdvanceFrame();

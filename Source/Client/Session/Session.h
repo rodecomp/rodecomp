@@ -1281,7 +1281,7 @@ public:
   std::vector<unsigned char> BuildEntryQueueReplayRecords();
   std::vector<unsigned char> BuildRenewQuestReplayRecords();
   std::vector<unsigned char> BuildMessengerReplayRecords();
-  std::vector<unsigned char> BuildSkillListReplayPacket(short id);
+  std::vector<char> BuildSkillListReplayPacket(short id);
   void SetHomunculusAutoFeed(bool enabled);
   void SetPetAutoFeed(bool enabled);
   void SetPetInfoAlert(bool enabled);
@@ -1377,7 +1377,7 @@ public:
   std::string GetBodyActionResourceName(int job, int sex, int costumeJob, int costume);
   std::uint16_t FindInventoryIndexByItemId(int itemId);
   std::vector<int> FindInventoryIndicesByItemId(int itemId, unsigned char identifiedOnly);
-  std::vector<unsigned char> BuildStatusReplayPacket();
+  std::vector<char> BuildStatusReplayPacket();
   __declspec(noinline) ITEM_INFO GetInventoryItemAt(int index) const;
   std::uint32_t GetItemNameColor(const ITEM_INFO& item) const;
   ITEM_INFO* FindInventoryItemByItemId(int itemId, bool identifiedOnly);
