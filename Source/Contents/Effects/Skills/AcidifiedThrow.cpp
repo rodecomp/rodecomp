@@ -21,7 +21,7 @@ __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
-  return particle->elapsedFrames < particle->life * 60.0f;
+  return particle->life * 60.0f > static_cast<float>(particle->elapsedFrames);
 }
 }
 
@@ -197,13 +197,13 @@ void CAcidifiedThrow::OnProcess() {
 
     this->trajectoryTime -= 0.07f;
 
-    const float deltaX = this->impactPosition.x - world.x;
-    const float deltaY = this->impactPosition.y - world.y;
-    const float deltaZ = this->impactPosition.z - world.z;
-    const float distSq = deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ;
+    const vector3d delta{this->impactPosition.x - world.x, this->impactPosition.y - world.y, this->impactPosition.z - world.z};
+    float distSq = delta.x * delta.x;
+    distSq += delta.y * delta.y;
+    distSq += delta.z * delta.z;
     const float length = SquareRoot(distSq);
     const float inverseDist = 1.0f / SquareRoot(distSq);
-    const vector3d offset{deltaX * inverseDist * length, deltaY * inverseDist * length, deltaZ * inverseDist * length};
+    const vector3d offset{delta.x * inverseDist * length, delta.y * inverseDist * length, delta.z * inverseDist * length};
     const vector3d rotated{
         offset.x * rotation.values[0] + offset.y * rotation.values[3] + offset.z * rotation.values[6] + rotation.values[9],
         offset.x * rotation.values[1] + offset.y * rotation.values[4] + offset.z * rotation.values[7] + rotation.values[10],
@@ -248,7 +248,7 @@ void CAcidifiedThrow::OnProcess() {
   __int64 activeCount = 0;
   for (__int64 i = 0; i < 3; ++i) {
     if (this->impactEmitters[i]) {
-      if (IsParticleActive(this->impactEmitters[i]) != true) {
+      if (!IsParticleActive(this->impactEmitters[i])) {
         FreeParticle(this->impactEmitters[i]);
         this->impactEmitters[i] = nullptr;
       } else {
