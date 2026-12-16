@@ -3152,7 +3152,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
     }
 
-    if (this->m_page >= EQUIPMENT_PAGE_TITLE && this->m_page <= EQUIPMENT_PAGE_DAMAGE_SKIN) {
+    if (this->m_page == EQUIPMENT_PAGE_TITLE || this->m_page == EQUIPMENT_PAGE_DAMAGE_SKIN) {
       if (this->swapWindow && this->swapWindow->geometry.state != 0) {
         this->SendMsg(nullptr, UM_COMMAND, ID_SWAP_EQUIPMENT, 0, 0, 0);
       }
