@@ -36,7 +36,7 @@
 #include <windows.h>
 #include <timeapi.h>
 
-// GLOBAL: gl_25986
+// GLOBAL: gl_28552
 float g_zeroValue = 0.0f;
 
 // GLOBAL: gl_24499
