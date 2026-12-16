@@ -111,8 +111,8 @@ void FuncDrawWNDChar::Draw(bool option) {
           if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
             int baseMotion = this->m_motion;
             int syncedMotion = this->m_motion;
-            CActRes* layerAct = this->Resource(layer).second;
             int action = this->m_action;
+            CActRes* layerAct = this->Resource(layer).second;
             if ((action >= 0 && action < 8) || static_cast<unsigned>(action - 16) <= 7) {
               baseMotion = 0;
             }
