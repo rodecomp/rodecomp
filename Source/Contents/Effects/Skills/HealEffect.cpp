@@ -447,7 +447,7 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
 
   const int segment = particle->columnIndex;
   const int age = particle->elapsedFrames;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * 0.75f;
+  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * g_pulsingColumnBaseHeightScale;
   if (age <= 90) {
     height *= g_sinTable[age];
   }
