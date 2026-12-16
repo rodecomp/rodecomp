@@ -153,7 +153,7 @@ void CSession::InitPetActionTable() {
   const int thanks = emotionMgr->FindEmotionId("ET_THANKS");
   const int profuselySweat = emotionMgr->FindEmotionId("ET_PROFUSELY_SWEAT");
   const int throb = emotionMgr->FindEmotionId("ET_THROB");
-  const int best = g_cashEmotionMgr->FindEmotionId("ET_BEST");
+  const int best = emotionMgr->FindEmotionId("ET_BEST");
   const int bigthrob = emotionMgr->FindEmotionId("ET_BIGTHROB");
   const int stareAbout = emotionMgr->FindEmotionId("ET_STARE_ABOUT");
   const int think = emotionMgr->FindEmotionId("ET_THINK");
@@ -308,11 +308,11 @@ void CSession::InitPetActionTable() {
   this->m_petActionTable[4][1][0] = hng;
   this->m_petActionTable[4][1][1] = -1;
   this->m_petActionTable[4][1][2] = -1;
-  this->m_petActionTable[4][1][3] = profuselySweat;
-  this->m_petActionTable[4][1][4] = scratch;
   this->m_petActionTable[4][1][5] = surprise;
   this->m_petActionTable[4][1][6] = surprise;
   this->m_petActionTable[4][2][0] = hng;
+  this->m_petActionTable[4][1][3] = profuselySweat;
+  this->m_petActionTable[4][1][4] = scratch;
   this->m_petActionTable[4][2][1] = best;
   this->m_petActionTable[4][2][2] = profuselySweat;
   this->m_petActionTable[4][2][3] = huk;
