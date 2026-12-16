@@ -278,12 +278,14 @@ __forceinline void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
     points[1].y = points[0].y - height;
     points[1].z = points[0].z + offsetZ;
 
-    particle->vertices[1].x = points[1].x;
-    particle->vertices[1].y = points[1].y;
-    particle->vertices[1].z = points[1].z;
-    particle->vertices[3].x = points[0].x;
-    particle->vertices[3].y = points[0].y;
-    particle->vertices[3].z = points[0].z;
+    float* vertex1 = &particle->vertices[1].x;
+    vertex1[0] = points[1].x;
+    vertex1[1] = points[1].y;
+    vertex1[2] = points[1].z;
+    float* vertex3 = &particle->vertices[3].x;
+    vertex3[0] = points[0].x;
+    vertex3[1] = points[0].y;
+    vertex3[2] = points[0].z;
 
     if (segment != 0) {
       particle->vertices[0].x = this->lastPoints[1].x;
