@@ -136,9 +136,12 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
 
       if (record != records.end()) {
         const auto previous = FindCooldownState(record->main, value.slot);
-        if (previous != record->main.end()) {
-          record->main.erase(previous);
-        }
+        auto erasePrevious = [&]() {
+          if (previous != record->main.end()) {
+            record->main.erase(previous);
+          }
+        };
+        erasePrevious();
       }
 
       g_session.AssignShortcut(1, 0, 0, value.slot, static_cast<int>(bank));
