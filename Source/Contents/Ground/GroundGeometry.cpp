@@ -203,11 +203,10 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
         }
 
         NormalVector points[4];
-        const float size = this->cellSize;
         SetPoint(points[0].values, 0.0f, cell.heights[0], 0.0f);
-        SetPoint(points[1].values, size, cell.heights[1], 0.0f);
-        SetPoint(points[2].values, 0.0f, cell.heights[2], size);
-        SetPoint(points[3].values, size, cell.heights[3], size);
+        SetPoint(points[1].values, this->cellSize, cell.heights[1], 0.0f);
+        SetPoint(points[2].values, 0.0f, cell.heights[2], this->cellSize);
+        SetPoint(points[3].values, this->cellSize, cell.heights[3], this->cellSize);
         TriangleNormal(cellNormals.faces[0].values, points[0].values, points[1].values, points[2].values);
         NormalizeGroundNormal(cellNormals.faces[0].values);
         TriangleNormal(cellNormals.faces[1].values, points[2].values, points[1].values, points[3].values);
