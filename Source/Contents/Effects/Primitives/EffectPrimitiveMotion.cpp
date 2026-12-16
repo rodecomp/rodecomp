@@ -3044,8 +3044,18 @@ static __forceinline void WaveSlotHeights(EffectPrimitiveSlot& slot, int index, 
 }
 
 // INLINED
-static __forceinline void WaveSlotHeightsFixed(EffectPrimitiveSlot& slot, int index, float amplitude) {
-  WaveSlotHeights(slot, index, amplitude, 360);
+static __forceinline void WaveSlotHeightsFixed(EffectPrimitiveState& state, EffectPrimitiveSlot& slot, int index, float amplitude) {
+  for (int value = 0; value < 21; ++value) {
+    int phase;
+    if (index * 45 < 90) {
+      phase = (slot.process + index * 90) % 360;
+    } else {
+      phase = (slot.process + index * 45) * 2 % 360;
+    }
+    const float base = slot.maxHeight;
+    state.slots[index].height[value] = base;
+    state.slots[index].height[value] = g_sinTable[value * 9] * slot.maxHeight * amplitude * g_sinTable[phase] + base;
+  }
 }
 
 // OFFSET: 0x00BB9FA0
@@ -7164,7 +7174,7 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB += 20;
         }
 
-        WaveSlotHeightsFixed(slot, index, 0.3f);
+        WaveSlotHeightsFixed(this->state, slot, index, 0.3f);
       }
     } break;
     case PP_GI_5: {
@@ -7241,7 +7251,7 @@ bool CEffectPrim::OnProcess() {
           }
         }
 
-        WaveSlotHeightsFixed(slot, index, 0.3f);
+        WaveSlotHeightsFixed(this->state, slot, index, 0.3f);
       }
       break;
     case PP_BREATHING_WAVE:
@@ -7775,16 +7785,16 @@ bool CEffectPrim::OnProcess() {
           }
 
           if (slot.process < 91) {
-            slot.height[value] = g_sinTable[value * 9] * slot.maxHeight * g_sinTable[slot.process];
+            this->state.slots[index].height[value] = g_sinTable[value * 9] * slot.maxHeight * g_sinTable[slot.process];
           }
 
-          if (g_sinTable[value * 9] * slot.maxHeight < slot.height[value]) {
-            slot.height[value] = g_sinTable[value * 9] * slot.maxHeight;
+          if (g_sinTable[value * 9] * slot.maxHeight < this->state.slots[index].height[value]) {
+            this->state.slots[index].height[value] = g_sinTable[value * 9] * slot.maxHeight;
             slot.flag1[value] = 1;
           }
 
-          if (slot.height[value] < 0.0f) {
-            slot.height[value] = 0;
+          if (this->state.slots[index].height[value] < 0.0f) {
+            this->state.slots[index].height[value] = 0;
           }
         }
       }
@@ -8196,16 +8206,16 @@ bool CEffectPrim::OnProcess() {
           }
 
           if (slot.process < 91) {
-            slot.height[value] = g_sinTable[value * 9] * slot.maxHeight * g_sinTable[slot.process];
+            this->state.slots[index].height[value] = g_sinTable[value * 9] * slot.maxHeight * g_sinTable[slot.process];
           }
 
-          if (g_sinTable[value * 9] * slot.maxHeight < slot.height[value]) {
-            slot.height[value] = g_sinTable[value * 9] * slot.maxHeight;
+          if (g_sinTable[value * 9] * slot.maxHeight < this->state.slots[index].height[value]) {
+            this->state.slots[index].height[value] = g_sinTable[value * 9] * slot.maxHeight;
             slot.flag1[value] = 1;
           }
 
-          if (slot.height[value] < 0.0f) {
-            slot.height[value] = 0;
+          if (this->state.slots[index].height[value] < 0.0f) {
+            this->state.slots[index].height[value] = 0;
           }
         }
       }
