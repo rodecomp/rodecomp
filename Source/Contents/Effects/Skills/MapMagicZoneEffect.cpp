@@ -326,26 +326,33 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
     const float rise = wave * g_sinTable[particle->phaseParameter];
     EffectPoint points[2];
     const float scale = particle->scale;
-    points[1].x = scale * cosine;
-    points[1].z = scale * sine;
+    const float innerZ = scale * sine;
+    const float innerX = scale * cosine;
+    points[1].x = innerX;
+    points[1].z = innerZ;
+    points[1].y = 0.0f;
     EffectPoint& outer = points[0];
     outer.x = points[1].x + offsetX;
     outer.y = 0.0f - rise;
     outer.z = offsetZ + points[1].z;
-    particle->vertices[1].x = points[0].x;
-    particle->vertices[1].y = points[0].y;
-    particle->vertices[1].z = points[0].z;
-    particle->vertices[3].x = points[1].x;
-    particle->vertices[3].y = points[1].y;
-    particle->vertices[3].z = points[1].z;
+    RenderVertex& vertex1 = particle->vertices[1];
+    RenderVertex& vertex3 = particle->vertices[3];
+    vertex1.x = points[0].x;
+    vertex1.y = points[0].y;
+    vertex1.z = points[0].z;
+    vertex3.x = points[1].x;
+    vertex3.y = points[1].y;
+    vertex3.z = points[1].z;
 
     if (segment != 0) {
-      particle->vertices[0].x = this->previousPoints[1].x;
-      particle->vertices[0].y = this->previousPoints[1].y;
-      particle->vertices[0].z = this->previousPoints[1].z;
-      particle->vertices[2].x = this->previousPoints[0].x;
-      particle->vertices[2].y = this->previousPoints[0].y;
-      particle->vertices[2].z = this->previousPoints[0].z;
+      RenderVertex& vertex0 = particle->vertices[0];
+      RenderVertex& vertex2 = particle->vertices[2];
+      vertex0.x = this->previousPoints[1].x;
+      vertex0.y = this->previousPoints[1].y;
+      vertex0.z = this->previousPoints[1].z;
+      vertex2.x = this->previousPoints[0].x;
+      vertex2.y = this->previousPoints[0].y;
+      vertex2.z = this->previousPoints[0].z;
     }
 
     auto storePrevious = [&](auto& previous, const EffectPoint& point) { previous.x = point.x; previous.y = point.y; previous.z = point.z; };
