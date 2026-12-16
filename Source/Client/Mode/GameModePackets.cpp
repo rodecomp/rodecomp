@@ -18649,19 +18649,19 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (source != nullptr) {
       source->LaunchEffect(EF_MAGNIFICAT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    break;
+    return;
   case PR_KYRIE:
   case MER_KYRIE:
     if (source != nullptr) {
       source->LaunchEffect(EF_KYRIE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    break;
+    return;
   case SM_MAGNUM:
   case MS_MAGNUM:
     if (source != nullptr) {
       source->LaunchEffect(EF_MAGNUMBREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    break;
+    return;
   case CR_AUTOGUARD:
   case LK_PARRYING:
   case MS_PARRYING:
@@ -19116,7 +19116,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       target->LaunchEffect(EF_SPR_PLANT5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       g_soundMgr->PlayWave("effect\\SR_LIGHTNINGWALK.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     }
-    break;
+    return;
   case WM_MELODYOFSINK:
     if (target != nullptr) {
       target->LaunchEffect(EF_SPR_PLANT6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -19215,9 +19215,9 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case SC_ESCAPE:
     if (source != nullptr && !source->HasId(EF_ESCAPE)) {
-      vector3d position;
-      position = source->placement.position;
-      if (CRagEffect* effect = source->LaunchEffect(EF_ESCAPE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
+      vector3d position = source->placement.position;
+      CRagEffect* effect = source->LaunchEffect(EF_ESCAPE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect != nullptr) {
         const std::int64_t value = reinterpret_cast<std::intptr_t>(&position);
         effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_SC_ESCAPE, 0, static_cast<int>(value), static_cast<int>(value >> 32));
       }
