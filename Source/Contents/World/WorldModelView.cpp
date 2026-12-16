@@ -195,7 +195,8 @@ void CView::Render() {
         const float& x = spatial.planes.normals[plane].x;
         const float& y = normal.y;
         const float& z = normal.z;
-        const float second = Absolute(((bounds.v.x * x + bounds.v.y * y) + bounds.v.z * z) * bounds.halfSize[1]);
+        const auto& axis = bounds.v;
+        const float second = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * bounds.halfSize[1]);
         const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * bounds.halfSize[0]);
         const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
         const float radius = (second + first) + third;
