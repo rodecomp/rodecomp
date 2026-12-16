@@ -9274,12 +9274,12 @@ int CGameMode::ProcessGroundClick(int result) {
                 const std::uint32_t state = mercenary->render.state;
                 if (state == ST_MOVE || state == ST_STAND || state == ST_DAMAGE) {
                   AiMessage message;
-                  message.type = SKILL_AREA_CMD;
                   message.level = this->skillUseLevel;
                   message.skill = this->skillId;
                   message.x = column;
                   message.y = row;
                   message.target = 0;
+                  message.type = SKILL_AREA_CMD;
                   mercenary->SetMsg2AI(&message, 1);
                   return MOUSE_INPUT_HANDLED;
                 }
@@ -9298,12 +9298,12 @@ int CGameMode::ProcessGroundClick(int result) {
                 case ST_MOVE:
                 case ST_DAMAGE: {
                   AiMessage message;
-                  message.type = SKILL_AREA_CMD;
                   message.level = this->skillUseLevel;
                   message.skill = this->skillId;
                   message.x = column;
                   message.y = row;
                   message.target = 0;
+                  message.type = SKILL_AREA_CMD;
                   homun->SetMsg2AI(&message, 0);
                   return MOUSE_INPUT_HANDLED;
                 }
