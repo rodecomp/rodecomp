@@ -68,8 +68,7 @@ void CRendererDX7::ApplyFog() {
   }
 
   if (this->fog.enabled) {
-    D3DDEVICEDESC7 capsPair[2];
-    capsPair[0] = g_emptyCapabilitiesDX7;
+    D3DDEVICEDESC7 capsPair[2] = {g_emptyCapabilitiesDX7, g_emptyCapabilitiesDX7};
     const D3DDEVICEDESC7* selected = g_deviceOwnerDX7 != 0 ? &g_deviceOwnerDX7->caps : &capsPair[0];
     D3DMATRIX identity;
     identity._24 = 0.0f;
