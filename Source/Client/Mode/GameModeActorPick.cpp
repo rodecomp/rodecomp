@@ -740,8 +740,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                 break;
               }
             }
-            this->SetCursorAction(CURSOR_ACTION_ATTACK);
             result = MOUSE_INPUT_HANDLED;
+            this->SetCursorAction(CURSOR_ACTION_ATTACK);
             this->lastMonGid = aid;
           }
         }
@@ -780,9 +780,9 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
 
         ContactNpcPacket packet;
-        packet.packetType = ID_CZ_CONTACTNPC;
         packet.npcId = aid;
         packet.type = 1;
+        packet.packetType = ID_CZ_CONTACTNPC;
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         return result;
       }
