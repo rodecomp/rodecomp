@@ -3266,12 +3266,12 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
     this->state.slots[ec].vecBNow.y = this->state.slots[ec].vecBPre.y;
     this->state.slots[ec].vecBNow.x = half * cs - sn * 0.0f;
     this->state.slots[ec].vecBNow.z = half * sn + cs * 0.0f;
+    vec3.z = this->state.slots[ec].vecBNow.z;
     vec4.x = this->state.slots[ec].vecBPre.x;
     vec4.z = this->state.slots[ec].vecBPre.z;
     vec4.y = this->state.slots[ec].vecBPre.y - size;
     vec3.x = this->state.slots[ec].vecBNow.x;
     vec3.y = this->state.slots[ec].vecBNow.y - size;
-    vec3.z = this->state.slots[ec].vecBNow.z;
 
 
     const float mode = this->state.slots[ec].height[5];
