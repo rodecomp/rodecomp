@@ -188,7 +188,6 @@ void CView::Render() {
 
       const OrientedBounds& bounds = model->oriented;
       const ModelViewPlanes& planes = this->spatial.planes;
-      const auto& axis = bounds.u;
       bool clipped = false;
       bool outside = false;
       for (int plane = 0; plane < 6; ++plane) {
@@ -197,7 +196,7 @@ void CView::Render() {
         const float& y = normal.y;
         const float& z = normal.z;
         const float second = Absolute(((bounds.v.x * x + bounds.v.y * y) + bounds.v.z * z) * bounds.halfSize[1]);
-        const float first = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * bounds.halfSize[0]);
+        const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * bounds.halfSize[0]);
         const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * bounds.halfSize[2]);
         const float radius = (second + first) + third;
         const float distance = ((bounds.center[0] * spatial.planes.normals[plane].x + bounds.center[1] * spatial.planes.normals[plane].y) + bounds.center[2] * spatial.planes.normals[plane].z) + spatial.planes.planes[plane][3];
