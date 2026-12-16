@@ -147,8 +147,8 @@ void CCrimsonArrowEffect::OnProcess() {
   emitter->position.x = offset.x + base.x;
   offset.y += base.y;
   offset.z += base.z;
-  emitter->position.y = offset.y;
   emitter->position.z = offset.z;
+  emitter->position.y = offset.y;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
