@@ -585,8 +585,8 @@ void CHealEffect::ProcessColumn(CParticle* particle) {
 
 // INLINED
 static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle* particle) {
-  const int age = particle->elapsedFrames;
   int alpha = particle->alpha;
+  const int age = particle->elapsedFrames;
   if (effect->coneLifetime < 0 || effect->coneLifetime > age) {
     if (age < 16) {
       alpha = (std::min)(alpha + 5, 180);
@@ -602,19 +602,23 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   if (age <= 90) {
     height *= g_sinTable[age];
   }
-  height = (std::max)(height, 0.0f);
+  if (height < 0.0f) {
+    height = 0.0f;
+  }
 
   const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
   int angle = static_cast<int>(step * segment + particle->angle);
   angle %= 360;
 
-  const int tilt = particle->phaseParameter;
+  const int& tilt = particle->phaseParameter;
+  const float cosTilt = g_cosTable[tilt];
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float reachXValues[1] = { height * g_cosTable[tilt] * cosine};
+  const float sinTilt = g_sinTable[tilt];
+  const float reachXValues[1] = { height * cosTilt * cosine};
   const float& reachX = reachXValues[0];
-  const float rise = height * g_sinTable[tilt];
-  const float reachZ = height * g_cosTable[tilt] * sine;
+  const float rise = height * sinTilt;
+  const float reachZ = height * cosTilt * sine;
 
   EffectPoint points[2];
   const float scale = particle->scale;
@@ -625,28 +629,30 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   points[1].y = 0.0f - rise;
   points[1].z = reachZ + points[0].z;
 
-  particle->vertices[3].y = points[0].y;
-  particle->vertices[1].y = points[1].y;
-  particle->vertices[3].x = points[0].x;
-  particle->vertices[3].z = points[0].z;
-  particle->vertices[1].x = points[1].x;
-  particle->vertices[1].z = points[1].z;
+  RenderVertex* vertices = particle->vertices;
+  vertices[3].y = points[0].y;
+  vertices[1].y = points[1].y;
+  vertices[3].x = points[0].x;
+  vertices[3].z = points[0].z;
+  vertices[1].x = points[1].x;
+  vertices[1].z = points[1].z;
 
+  auto& [edge0, edge1] = effect->coneEdge;
   if (segment != 0) {
-    particle->vertices[0].x = effect->coneEdge[1].x;
-    particle->vertices[0].y = effect->coneEdge[1].y;
-    particle->vertices[0].z = effect->coneEdge[1].z;
-    particle->vertices[2].x = effect->coneEdge[0].x;
-    particle->vertices[2].y = effect->coneEdge[0].y;
-    particle->vertices[2].z = effect->coneEdge[0].z;
+    vertices[0].x = edge1.x;
+    vertices[0].y = edge1.y;
+    vertices[0].z = edge1.z;
+    vertices[2].x = effect->coneEdge[0].x;
+    vertices[2].y = effect->coneEdge[0].y;
+    vertices[2].z = effect->coneEdge[0].z;
   }
 
-  effect->coneEdge[0].x = points[0].x;
-  effect->coneEdge[0].y = points[0].y;
-  effect->coneEdge[0].z = points[0].z;
-  effect->coneEdge[1].x = points[1].x;
-  effect->coneEdge[1].y = points[1].y;
-  effect->coneEdge[1].z = points[1].z;
+  edge0.x = points[0].x;
+  edge0.y = points[0].y;
+  edge0.z = points[0].z;
+  edge1.x = points[1].x;
+  edge1.y = points[1].y;
+  edge1.z = points[1].z;
 }
 
 // OFFSET: 0x00B69960
