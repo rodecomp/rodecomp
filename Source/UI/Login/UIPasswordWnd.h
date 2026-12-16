@@ -21,7 +21,7 @@ public:
   UIItemDropCntWnd();
   // OFFSET: 0x0096F740
   // FUNCTION: fn_13235
-  ~UIItemDropCntWnd() override {}
+  __declspec(noinline) ~UIItemDropCntWnd() override {}
 
   /* 00B4 */ UIEditCtrl* m_edit;
   /* 00B8 */ UIStaticText* itemTitle;
