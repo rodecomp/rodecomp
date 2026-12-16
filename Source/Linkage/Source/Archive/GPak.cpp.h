@@ -185,7 +185,7 @@ bool PakHashOf<PakCrypterMap>::_Check_rehash_required_1() const noexcept {
 template <>
 // OFFSET: 0x00654F60
 // FUNCTION: fn_05055
-void PakDecryptImpl::_Delete_this(bool _Dealloc) noexcept {
+inline void PakDecryptImpl::_Delete_this(bool _Dealloc) noexcept {
   this->~_Func_impl_no_alloc();
   if (_Dealloc) {
     _Deallocate<alignof(_Func_impl_no_alloc)>(this, sizeof(_Func_impl_no_alloc));
@@ -194,7 +194,7 @@ void PakDecryptImpl::_Delete_this(bool _Dealloc) noexcept {
 template <>
 // OFFSET: 0x00654FB0
 // FUNCTION: fn_05056
-bool PakDecryptImpl::_Do_call(
+inline bool PakDecryptImpl::_Do_call(
   std::string_view&& _Name, std::span<const std::uint8_t, 60>&& _Key, std::span<const std::uint8_t, 16>&& _Iv, std::span<const std::uint8_t>&& _Src, std::span<std::uint8_t>&& _Dst
 ) {
   return std::_Invoker_ret<bool>::_Call(
@@ -325,7 +325,7 @@ void PakHashOf<PakDecryptFunctionMap>::_Forced_rehash(size_type _Buckets) {
 template <>
 // OFFSET: 0x00655330
 // FUNCTION: fn_05059
-const void* PakDecryptImpl::_Get() const noexcept {
+inline const void* PakDecryptImpl::_Get() const noexcept {
   return std::addressof(_Callee);
 }
 template <>
@@ -366,7 +366,7 @@ void PakHashOf<PakCrypterMap>::_Rehash_for_1() {
 template <>
 // OFFSET: 0x00655460
 // FUNCTION: fn_05064
-const type_info& PakDecryptImpl::_Target_type() const noexcept {
+inline const type_info& PakDecryptImpl::_Target_type() const noexcept {
   return typeid(PakDecryptCallable);
 }
 template <>
