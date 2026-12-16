@@ -13284,15 +13284,15 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       }
     }
     const int lineCount = static_cast<int>(this->m_viewer->lines.size());
-    const ItemMoveInfo& moveInfo = FindItemMoveInfo(std::atoi(this->m_item.itemId.c_str()));
+    const int moveInfoId = FindItemMoveInfo(std::atoi(this->m_item.itemId.c_str())).itemId;
     const int moveHeight = this->m_moveInfo->geometry.height + 3;
     if (lineCount > 4) {
-      if (moveInfo.itemId != ITEMID_NONE && this->geometry.height != 120) {
+      if (moveInfoId != ITEMID_NONE && this->geometry.height != 120) {
         this->SetHeight((lineCount * 9 - 36) * 2 - moveHeight + this->geometry.height);
       } else {
         this->SetHeight(this->geometry.height + (lineCount - 4) * 18);
       }
-    } else if (moveInfo.itemId != ITEMID_NONE) {
+    } else if (moveInfoId != ITEMID_NONE) {
       if (this->geometry.height == 120) {
         this->Resize(this->geometry.width, moveHeight + 120);
         UIItemMoveInfo* moveInfoWnd = this->m_moveInfo;
