@@ -100,14 +100,6 @@ RenewQuestInfo::RenewQuestInfo()
     : m_state(true), m_title(""), m_icon(""), m_iconTooltip(""), summary(""), unknown_0064(""), npcSprite(""), destinationMap(""),
       destinationX(0), destinationY(0) {}
 
-// OFFSET: 0x00676770
-// FUNCTION: fn_05421
-RenewQuestRecommendedInfo::RenewQuestRecommendedInfo() : backgroundImage("") {
-  this->m_descriptions[0].clear();
-  this->m_descriptions[1].clear();
-  this->m_descriptions[2].clear();
-}
-
 // OFFSET: 0x00675990
 // FUNCTION: fn_05414
 CRenewQuestMgr::CRenewQuestMgr() {

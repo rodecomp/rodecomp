@@ -27,7 +27,7 @@ struct ActionFrame {
 
   // OFFSET: 0x00746150
   // FUNCTION: fn_07769
-  ActionFrame() {}
+  ActionFrame() noexcept {}
   void InitializeCells(unsigned cellCount);
   const SpriteFrameCell& Cell(unsigned index) const;
 };

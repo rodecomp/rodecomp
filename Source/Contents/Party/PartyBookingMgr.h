@@ -28,7 +28,7 @@ struct PartyBookingEntry {
 
   // OFFSET: 0x00B15B90
   // FUNCTION: fn_18431
-  PartyBookingEntry() = default;
+  PartyBookingEntry() noexcept = default;
   PartyBookingEntry(const PartyBookingEntry& other);
   PartyBookingEntry(PartyBookingEntry&& other) = default;
   PartyBookingEntry& operator=(const PartyBookingEntry& other) = default;

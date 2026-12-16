@@ -113,7 +113,13 @@ struct RenewQuestRecommendedInfo : RenewQuestInfo {
   /* 00B4 */ std::string backgroundImage;
   /* 00CC */ std::vector<std::string> m_descriptions[3];
 
-  RenewQuestRecommendedInfo();
+  // OFFSET: 0x00676770
+  // FUNCTION: fn_05421
+  RenewQuestRecommendedInfo() : backgroundImage("") {
+    this->m_descriptions[0].clear();
+    this->m_descriptions[1].clear();
+    this->m_descriptions[2].clear();
+  }
   RenewQuestRecommendedInfo(const RenewQuestRecommendedInfo&) = default;
   RenewQuestRecommendedInfo(RenewQuestRecommendedInfo&&) = default;
   RenewQuestRecommendedInfo& operator=(const RenewQuestRecommendedInfo&) = default;
