@@ -5452,47 +5452,48 @@ void CRagEffect::GRANDCROSS2(char flag) {
 // OFFSET: 0x00C5B940
 // FUNCTION: fn_20223
 void CRagEffect::Magnum2(const char* name) {
-  CopyVector(this->placement.position, this->state.parent->placement.position);
+  CRagEffect* const& self = this;
+  CopyVector(self->placement.position, self->state.parent->placement.position);
 
-  if (this->state.stateCnt == 0) {
-    this->state.flag = 0;
+  if (self->state.stateCnt == 0) {
+    self->state.flag = 0;
   }
 
-  if (this->state.stateCnt == 20) {
+  if (self->state.stateCnt == 20) {
     PlayEffectWaveAt(*this, "permeter_attack.wav", 0.0f);
-  } else if (this->state.stateCnt == 30) {
+  } else if (self->state.stateCnt == 30) {
     PlayEffectWaveAt(*this, "effect\\EF_MagnumBreak.wav", 0.0f);
   }
 
-  if (this->state.stateCnt >= 25 && this->state.stateCnt <= 55 && this->state.stateCnt % 3 == 0) {
-    ++this->state.flag;
+  if (self->state.stateCnt >= 25 && self->state.stateCnt <= 55 && self->state.stateCnt % 3 == 0) {
+    ++self->state.flag;
 
-    if (static_cast<int>(this->state.flag) < 11) {
-      const int time = this->state.stateCnt - 25;
+    if (static_cast<int>(self->state.flag) < 11) {
+      const int time = self->state.stateCnt - 25;
 
-      this->scene.lastPrim = this->LaunchEffectPrim(PP_MAGNUM2, vector3d{0.0f, 0.0f, 0.0f});
-      this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-      this->scene.lastPrim->state.duration = this->state.duration;
-      this->scene.lastPrim->state.totalTexture = 1;
-      this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-      this->scene.lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
-      this->scene.lastPrim->state.size = TEI_RECT_WHITE_ADDITIVE;
+      self->scene.lastPrim = self->LaunchEffectPrim(PP_MAGNUM2, vector3d{0.0f, 0.0f, 0.0f});
+      self->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+      self->scene.lastPrim->state.duration = self->state.duration;
+      self->scene.lastPrim->state.totalTexture = 1;
+      self->scene.lastPrim->state.textures = new CTexture*[self->scene.lastPrim->state.totalTexture];
+      self->scene.lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
+      self->scene.lastPrim->state.size = TEI_RECT_WHITE_ADDITIVE;
 
       int i;
       for (i = 0; i < 4; ++i) {
-        this->scene.lastPrim->state.slots[i].life = 0;
+        self->scene.lastPrim->state.slots[i].life = 0;
       }
 
       for (i = 0; i < 2; ++i) {
-        this->scene.lastPrim->state.slots[i].life = 1;
-        this->scene.lastPrim->state.slots[i].process = 0;
-        this->scene.lastPrim->state.slots[i].fullDisplayAngle = 360;
-        this->scene.lastPrim->state.slots[i].maxHeight = 20.0f - static_cast<float>(time) * 0.7f;
-        this->scene.lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(i * 9 + time * 6);
-        this->scene.lastPrim->state.slots[i].alphaB = 0;
-        this->scene.lastPrim->state.slots[i].distance = static_cast<float>(time) * 0.2f + 5.0f;
-        this->scene.lastPrim->state.slots[i].riseAngle = static_cast<std::int16_t>(70 - i * 8 - time * 2);
-        this->scene.lastPrim->state.slots[i].alphaT = static_cast<std::int16_t>(i);
+        self->scene.lastPrim->state.slots[i].life = 1;
+        self->scene.lastPrim->state.slots[i].process = 0;
+        self->scene.lastPrim->state.slots[i].fullDisplayAngle = 360;
+        self->scene.lastPrim->state.slots[i].maxHeight = 20.0f - static_cast<float>(time) * 0.7f;
+        self->scene.lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(i * 9 + time * 6);
+        self->scene.lastPrim->state.slots[i].alphaB = 0;
+        self->scene.lastPrim->state.slots[i].distance = static_cast<float>(time) * 0.2f + 5.0f;
+        self->scene.lastPrim->state.slots[i].riseAngle = static_cast<std::int16_t>(70 - i * 8 - time * 2);
+        self->scene.lastPrim->state.slots[i].alphaT = static_cast<std::int16_t>(i);
       }
     }
   }
