@@ -1239,7 +1239,6 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   vec1.y = 0.0f;
   vec2.y = 0.0f;
   vec3.y = 0.0f;
-  vec4.y = 0.0f;
 
   float radius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
   int angle = slot.process * 2;
@@ -1249,6 +1248,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   angle += 90;
   angle = angle % 360;
   vec2.x = radius * g_cosTable[angle];
+  vec4.y = 0.0f;
   vec2.z = radius * g_sinTable[angle];
   angle += 90;
   angle = angle % 360;
