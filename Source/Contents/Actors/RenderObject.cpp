@@ -1644,7 +1644,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     this->render.sequenceInterval = 10;
     int random = rand() % 2;
     random = random >= 0 ? random : 0;
-    const int frame = random ? 3 : 2;
+    const int frame = random == 1 ? 3 : 2;
     this->SetFrameSequence(action, frame, frame, action, frame, 1, 500, 0);
     break;
   }
@@ -1667,7 +1667,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     this->render.sequenceInterval = 10;
     int random = rand() % 2;
     random = random >= 0 ? random : 0;
-    const int frame = random ? 2 : 1;
+    const int frame = random == 1 ? 2 : 1;
     this->SetFrameSequence(action, frame, frame, action, frame, 1, 500, 0);
     break;
   }
