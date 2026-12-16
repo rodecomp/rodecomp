@@ -931,6 +931,8 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       groups[face.smoothGroup].push_back(faceIndex);
     }
 
+    const float clampScale = g_projectionDepthNumerator;
+    const float shadedScale = 128.0f;
     for (int group = 0; group < 32; ++group) {
       if (groups[group].empty()) {
         continue;
@@ -968,12 +970,12 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
           const float dot = vertexNormals[face.vertices[corner]].y * light[1] + light[0] * vertexNormals[face.vertices[corner]].x + vertexNormals[face.vertices[corner]].z * light[2];
           const float intensity = dot > 0.0f ? dot : 0.0f;
           const float redLevel = intensity * diffuse[0] + ambient[0];
-          const float red = redLevel > 1.0f ? 1.0f : redLevel;
+          const float red = redLevel > clampScale ? clampScale : redLevel;
           const float greenLevel = intensity * diffuse[1] + ambient[1];
           const float blueLevel = intensity * diffuse[2] + ambient[2];
-          const float green = greenLevel > 1.0f ? 1.0f : greenLevel;
-          const float blue = blueLevel > 1.0f ? 1.0f : blueLevel;
-          const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : 255.0f;
+          const float green = greenLevel > clampScale ? clampScale : greenLevel;
+          const float blue = blueLevel > clampScale ? clampScale : blueLevel;
+          const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? shadedScale : 255.0f;
           this->faceColors[*it].data()[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
         }
       }
