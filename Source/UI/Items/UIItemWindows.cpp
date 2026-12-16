@@ -2275,7 +2275,8 @@ void UISkillListWnd::Paint() {
       }
       this->DrawTextAt(x + 212, top + 34, text, 0, 0, 12, 0, 0, 0);
       shade = 0;
-    } else {
+    }
+    if (it->level == 0) {
       shade = 120;
     }
 
