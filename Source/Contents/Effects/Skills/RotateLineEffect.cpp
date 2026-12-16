@@ -253,7 +253,8 @@ __forceinline void UpdateVerticesForParticle(CRotateLineEffect* self, CParticle*
     points[0].z = g_sinTable[index] * particle->scale;
     points[1].x = points[0].x + offsetX;
     points[1].z = offsetZ + points[0].z;
-    points[1].y = particle->animationParameters[0] - g_sinTable[particle->phaseParameter] + points[0].y;
+    const float& height = particle->animationParameters[0];
+    points[1].y = height - g_sinTable[particle->phaseParameter] + points[0].y;
 
     particle->vertices[3].x = points[0].x;
     particle->vertices[3].y = points[0].y;
