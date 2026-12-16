@@ -170,10 +170,13 @@ void C3dModelRes::Unload() {
 
 // INLINED
 inline ShadeVector MatrixMult(const ShadeVector& vertex, const matrix& transform) {
+  const float x = vertex.x;
+  const float y = vertex.y;
+  const float z = vertex.z;
   ShadeVector result;
-  result.x = vertex.x * transform.values[0] + vertex.y * transform.values[3] + vertex.z * transform.values[6] + transform.values[9];
-  result.y = vertex.x * transform.values[1] + vertex.y * transform.values[4] + vertex.z * transform.values[7] + transform.values[10];
-  result.z = vertex.x * transform.values[2] + vertex.y * transform.values[5] + vertex.z * transform.values[8] + transform.values[11];
+  result.x = x * transform.values[0] + y * transform.values[3] + z * transform.values[6] + transform.values[9];
+  result.y = x * transform.values[1] + y * transform.values[4] + z * transform.values[7] + transform.values[10];
+  result.z = x * transform.values[2] + y * transform.values[5] + z * transform.values[8] + transform.values[11];
   return result;
 }
 
@@ -334,8 +337,7 @@ bool C3dModelResV1::Load(const char* name) {
     if (!node->parentName.empty()) {
       ModelNode* parent = this->FindNode(node->parentName.c_str());
       node->parent = parent;
-      ModelNode* child = *it;
-      parent->children.push_back(child);
+      parent->children.push_back(*it);
     }
   }
 
