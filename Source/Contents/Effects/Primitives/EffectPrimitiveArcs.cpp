@@ -972,10 +972,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       const float rightX = right.x;
       right.x = rightX * rotCos;
       right.y = rightX * rotSin + this->state.slots[ec].height[0];
-      int backRightAngle = side[1] - 180;
-      if (backRightAngle < 0) {
-        backRightAngle += 360;
-      }
+      const int backRightAngle = side[1] - 180 < 0 ? side[1] - 180 + 360 : side[1] - 180;
       vector3d backRight;
       backRight.x = this->state.slots[ec].maxHeight * g_cosTable[backRightAngle];
       backRight.z = this->state.slots[ec].maxHeight * g_sinTable[backRightAngle];
