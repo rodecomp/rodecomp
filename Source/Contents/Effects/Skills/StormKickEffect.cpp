@@ -435,13 +435,16 @@ static __forceinline void AdvanceCloudBody(CStormKickEffect* effect, CParticle* 
 // OFFSET: 0x00B7C560
 // FUNCTION: fn_46022
 void CStormKickEffect::AdvanceCloud(CParticle* particle) {
-  if (particle) {
+  if (particle != nullptr) {
     float rotation = particle->angle;
     const float nextRotation = static_cast<float>(static_cast<int>(rotation + g_fireflyModeFive) % 360);
-    const int spread = std::min(particle->angleParameter + 3, 180);
+    int spread = particle->angleParameter + 3;
+    if (spread > 180) {
+      spread = 180;
+    }
     particle->angleParameter = spread;
-    const int frame = particle->elapsedFrames;
     int alpha = particle->alpha;
+    const int frame = particle->elapsedFrames;
     particle->angle = nextRotation;
 
     if (this->id == EF_STORMKICK8) {
@@ -466,10 +469,11 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     }
     particle->scale = scale;
 
+    const int tilt0 = particle->phaseParameter;
     const int segment = particle->columnIndex;
     const float radius = particle->animationParameter;
     const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
-    const int tilt = particle->phaseParameter;
+    const int tilt = tilt0;
     float offsetX;
     float vertical;
     float offsetZ;
@@ -478,14 +482,19 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
 
     EffectPoint corners[4];
-    const float innerX = g_cosTable[angle] * particle->scale;
-    const float innerY = -particle->speedParameter;
-    const float innerZ = g_sinTable[angle] * particle->scale;
+    const float innerXArr[1] = {g_cosTable[angle] * particle->scale};
+    const float& innerX = innerXArr[0];
+    float innerY = particle->speedParameter;
+    innerY = -innerY;
+    const float innerZArr[1] = {g_sinTable[angle] * particle->scale};
+    const float& innerZ = innerZArr[0];
     const float outerX = innerX + offsetX;
     const float outerY = innerY - vertical;
     const float outerZ = offsetZ + innerZ;
 
-    corners[3] = EffectPoint(innerX, innerY, innerZ);
+    corners[3].x = innerX;
+    corners[3].y = innerY;
+    corners[3].z = innerZ;
     corners[1] = EffectPoint(outerX, outerY, outerZ);
 
     particle->vertices[3].x = corners[3].x;
