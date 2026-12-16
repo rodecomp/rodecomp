@@ -6747,12 +6747,10 @@ std::vector<unsigned char> CGameMode::WriteReplaySkillState() {
     const C3dAttr* terrain = this->scene->terrain;
     const float positionX = skill->placement.position.x;
     const float positionZ = skill->placement.position.z;
-    const float column = static_cast<float>(std::floor(static_cast<float>(terrain->width / 2) + positionX / static_cast<float>(terrain->cellSize)));
-    const float row = static_cast<float>(std::floor(static_cast<float>(terrain->height / 2) + positionZ / static_cast<float>(terrain->cellSize)));
-    const double x = column;
-    const double y = row;
-    packet.x = static_cast<std::int16_t>(x);
-    packet.y = static_cast<std::int16_t>(y);
+    const int column = static_cast<int>(std::floor(static_cast<float>(terrain->width / 2) + positionX / static_cast<float>(terrain->cellSize)));
+    const int row = static_cast<int>(std::floor(static_cast<float>(terrain->height / 2) + positionZ / static_cast<float>(terrain->cellSize)));
+    packet.x = static_cast<std::int16_t>(column);
+    packet.y = static_cast<std::int16_t>(row);
     const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_GROUND_SKILLS_ENTRY, packet);
     data.insert(data.end(), chunk.begin(), chunk.end());
   }
