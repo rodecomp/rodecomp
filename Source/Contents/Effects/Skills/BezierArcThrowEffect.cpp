@@ -173,8 +173,8 @@ void CBezierArcThrowEffect::OnProcess() {
   norm.z = invDist * delta.z * dist;
 
   vector3d rotated;
-  vector3d start = startRef;
   rotated = TransformPoint(rotation, norm);
+  vector3d start = startRef;
   float t = progress;
   float u = 1.0f - t;
   const vector3d firstVec = start * BezierWeight(u);
