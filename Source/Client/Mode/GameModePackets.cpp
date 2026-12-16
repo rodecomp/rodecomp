@@ -16925,8 +16925,8 @@ void CGameMode::SpawnStateActor(
     this->nameCard.SetName(aid, name);
   }
 
-  entry.appearanceVariant = this->SubD07740(job, sex);
   entry.job = job;
+  entry.appearanceVariant = this->SubD07740(job, sex);
   entry.speed = speed;
   entry.xSize = xSize;
   entry.ySize = ySize;
