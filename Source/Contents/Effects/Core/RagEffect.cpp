@@ -25518,7 +25518,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_QUAGMIRE:
-      if (this->state.stateCnt == 0 && std::max(rand() % 12, 0) == 0) {
+      if (this->state.stateCnt == 0 && ClampedRandomAtZero(12) == 0) {
         PlayEffectWaveAt(*this, "effect\\wizard_quagmire.wav", -100.0f);
       }
       if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
