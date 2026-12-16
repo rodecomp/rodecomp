@@ -318,7 +318,8 @@ void CDCBitmap::CopyRegion(
   this->m_bitmap.dirty = true;
 
   for (int sourceY = sourceTop, destinationY = y; sourceY < sourceBottom; ++sourceY, ++destinationY) {
-    if (sourceY < 0 || sourceHeight <= sourceY || destinationY < 0 || this->m_bitmap.height <= static_cast<unsigned>(destinationY)) {
+    if (sourceY < 0 || sourceHeight <= sourceY || destinationY < 0 || this->m_bitmap.height <= static_cast<unsigned>(destinationY) ||
+        sourceLeft >= sourceRight) {
       continue;
     }
 
