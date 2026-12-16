@@ -81,7 +81,8 @@ namespace {
   struct PrimitivePoolAccess : RenderPrimitivePool {
     // INLINED
   inline RenderPrimitive* AcquireLocal() {
-    if (this->m_commands.end() == this->m_current) {
+    PrimitivePoolAccess* self = this;
+    if (self->m_commands.end() == self->m_current) {
       this->m_commands.emplace_back();
       this->m_current = this->m_commands.end();
       return &this->m_commands.back();
