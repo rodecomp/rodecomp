@@ -11470,26 +11470,26 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
       this->scene.lastPrim->state.slots[ec].rotStart = 0;
       this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
       this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
-    } else if (static_cast<unsigned int>(kind) >= 4) {
-      if (kind == 4) {
-        this->scene.lastPrim->state.slots[ec].maxHeight = 16.0f;
-        this->scene.lastPrim->state.slots[ec].rotStart = 0;
-        this->scene.lastPrim->state.slots[ec].alphaB = 120;
-        this->scene.lastPrim->state.slots[ec].alphaT = 1880;
-        this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
-        this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
-        this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
-        this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
-        this->scene.lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
-      } else {
-        this->scene.lastPrim->state.slots[ec].rotStart = 0;
-        this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
-        this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
-      }
+    } else if (kind == 4) {
+      this->scene.lastPrim->state.slots[ec].maxHeight = 16.0f;
+      this->scene.lastPrim->state.slots[ec].rotStart = 0;
+      this->scene.lastPrim->state.slots[ec].alphaB = 120;
+      this->scene.lastPrim->state.slots[ec].alphaT = 1880;
+      this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
+      this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
+      this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
+      this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
+      this->scene.lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
+    } else {
+      this->scene.lastPrim->state.slots[ec].rotStart = 0;
+      this->scene.lastPrim->state.slots[ec].height[0] = 2.5f;
+      this->scene.lastPrim->state.slots[ec].height[1] = 2.5f;
     }
 
-    this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
-    this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
+    if (kind != 4) {
+      this->scene.lastPrim->state.slots[ec].height[2] = 0.0f;
+      this->scene.lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
+    }
     this->scene.lastPrim->state.slots[ec].height[5] = 0.0f;
     this->scene.lastPrim->state.slots[ec].height[6] = 0.0f;
   }
