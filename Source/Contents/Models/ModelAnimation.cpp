@@ -118,7 +118,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
     return;
   }
 
-  if (count == 1) {
+  if (count - 1 == 0) {
     output.SetScale(keys[0].rotation[0], keys[0].rotation[1], keys[0].rotation[2]);
     return;
   }
