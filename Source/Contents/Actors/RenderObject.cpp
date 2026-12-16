@@ -6000,6 +6000,114 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   }
 }
 
+// OFFSET: 0x00CCC3F0
+// FUNCTION: fn_48693
+void CGameActor::RemoveTotalDamageNumbers() {
+  if (this->msgEffectList.size() > 0) {
+    for (auto it = this->msgEffectList.begin(); it != this->msgEffectList.end();) {
+      CMsgEffect* effect = static_cast<CMsgEffect*>(*it);
+      if (effect->m_type == MET_NUMBER_TOTAL) {
+        this->ClearStatusEffectInstance(effect);
+        effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+        it = this->msgEffectList.erase(it);
+        g_modeMgr.GetGameMode()->scene->RemoveObject(effect);
+      } else {
+        ++it;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00CCC4B0
+// FUNCTION: fn_48690
+bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level) {
+  if (target != nullptr) {
+    if (!this->IsSkillWithoutAction(skillId)) {
+      const float speed = static_cast<float>(motionSpeed) / 288.0f;
+      unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+      int effect = -1;
+      int followEffect = -1;
+      if (skillId >= AG_DESTRUCTIVE_HURRICANE && skillId <= NPC_BO_WOODEN_ATTACK) {
+        effect = -1;
+        followEffect = -1;
+        switch (skillId) {
+        case AG_DESTRUCTIVE_HURRICANE:
+        case AG_CRYSTAL_IMPACT:
+        case AG_CRYSTAL_IMPACT_ATK:
+        case AG_STORM_CANNON:
+        case AG_CRIMSON_ARROW:
+        case AG_CRIMSON_ARROW_ATK:
+        case AG_FROZEN_SLASH:
+        case IQ_OLEUM_SANCTUM:
+        case IQ_EXPOSION_BLASTER:
+        case IQ_FIRST_BRAND:
+        case SHC_FATAL_SHADOW_CROW:
+        case MT_AXE_STOMP:
+        case MT_RUSH_QUAKE:
+        case MT_A_MACHINE:
+        case ABC_ABYSS_DAGGER:
+        case ABC_ABYSS_STRIKE:
+        case WH_HAWKBOOMERANG:
+        case ABC_FROM_THE_ABYSS_ATK:
+        case NPC_BO_THROWROCK:
+        case NPC_BO_WOODEN_ATTACK:
+          effect = g_session.FindSkillEffectId(skillId);
+          followEffect = g_session.FindSkillFollowEffect(skillId);
+          break;
+        }
+      }
+
+      ActorDamageMessage message(0x60, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level, speed, skillId);
+      target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
+      return true;
+    }
+  } else if (skillId == SO_CLOUD_KILL || skillId == NPC_CLOUD_KILL || skillId == SU_SV_ROOTTWIST_ATK || skillId == GN_CARTCANNON) {
+    return true;
+  }
+  return false;
+}
+
+// OFFSET: 0x00CCC6E0
+// FUNCTION: fn_48691
+bool CGameActor::SendSplashEndureSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level) {
+  if (target != nullptr) {
+    if (!this->IsSkillWithoutAction(skillId)) {
+      unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+      ActorDamageMessage message(0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f, skillId);
+      target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
+      return true;
+    }
+  } else if (skillId == SO_CLOUD_KILL || skillId == NPC_CLOUD_KILL) {
+    return true;
+  }
+  return false;
+}
+
+// OFFSET: 0x00CCC7F0
+// FUNCTION: fn_48692
+bool CGameActor::KeepsSkillMotion(int skillId, int type) {
+  switch (skillId) {
+  case NV_TRICKDEAD:
+  case MO_TRIPLEATTACK:
+  case MO_EXTREMITYFIST:
+  case MO_CHAINCOMBO:
+  case MO_COMBOFINISH:
+  case CH_TIGERFIST:
+  case LG_OVERBRAND:
+  case SR_DRAGONCOMBO:
+  case SR_EARTHSHAKER:
+  case SR_FALLENEMPIRE:
+  case LG_OVERBRAND_BRANDISH:
+  case SJ_NEWMOONKICK:
+  case ABC_CHAIN_REACTION_SHOT_ATK:
+    return true;
+  case NC_ARMSCANNON:
+    return type == DMG_MULTI_HIT;
+  default:
+    return CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type);
+  }
+}
+
 // OFFSET: 0x00CA8630
 // FUNCTION: fn_20990
 CMousePointer::CMousePointer() {

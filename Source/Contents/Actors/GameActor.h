@@ -54,6 +54,25 @@ struct ActorSkillInfo {
 
 struct ActorDamageMessage {
   ActorDamageMessage() {}
+  ActorDamageMessage(
+    int action, int damage, std::uint32_t time, std::uint32_t targetAid, std::uint32_t attackerAid, int cellX, int cellY, int hitEffect, int effectId,
+    int monsterValue, float motionSpeed, int skillId
+  ) {
+    this->targetAid = targetAid;
+    this->action = action;
+    this->damage = damage;
+    this->time = time;
+    this->attackerAid = attackerAid;
+    this->cellX = cellX;
+    this->cellY = cellY;
+    this->hitEffect = hitEffect;
+    this->effectId = effectId;
+    this->monsterValue = monsterValue;
+    this->motionSpeed = motionSpeed;
+    this->blueDamage = 0;
+    this->skillTarget = 0;
+    this->skillId = skillId;
+  }
 
   /* 0000 */ std::uint32_t targetAid;
   /* 0004 */ int action;
@@ -262,6 +281,10 @@ public:
   int GetShapeShiftJob() const;
   void SetTransformJob(int value, int slot);
   void SetTetraBall(int index, int on, int value);
+  void RemoveTotalDamageNumbers();
+  bool SendSplashSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level);
+  bool SendSplashEndureSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level);
+  bool KeepsSkillMotion(int skillId, int type);
   bool IsSkillWithoutAction(int skillId);
   bool HasActiveHomunculusAI();
   bool HasActiveMercenaryAI();
