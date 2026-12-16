@@ -22045,7 +22045,7 @@ struct EquipItemRecord {
   /* 000A */ std::uint16_t wearState;
   /* 000C */ unsigned char damaged;
   /* 000D */ unsigned char refine;
-  /* 000E */ unsigned char cards[16];
+  /* 000E */ int cards[4];
 };
 
 struct ItemUseAckPacket {
@@ -24776,11 +24776,10 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_NOTIFY_MOVE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MOVE*>(g_gameModePacketBuffer);
-      const std::uint32_t aid = packet->gid;
       ActorMoveRoute path;
       path.tick = packet->moveStartTime;
       DecodeSrcDst(packet->moveData, &path.srcX, &path.srcY, &path.dstX, &path.dstY, &path.subX, &path.subY);
-      CRenderObject *actor = this->scene->GetGameActorByAID(aid);
+      CRenderObject *actor = this->scene->GetGameActorByAID(packet->gid);
       g_session.SyncServerTime(path.tick);
       if (actor) {
         const int pathAddress = reinterpret_cast<int>(&path);
@@ -24858,18 +24857,16 @@ void CGameMode::ProcessIncomingPackets() {
       if (g_pingLogEnabled) {
         FILE *file = fopen("PingLog.txt", "at");
         if (file) {
-          const std::uint32_t sent = g_pingLogTicks.front();
-          fprintf(file, "%10.2f\t%10d\n", static_cast<float>(sent - g_pingLogFirstTick) / 1000.0f, timeGetTime() - sent);
+          fprintf(file, "%10.2f\t%10d\n", static_cast<float>(g_pingLogTicks.front() - g_pingLogFirstTick) / 1000.0f, timeGetTime() - g_pingLogTicks.front());
           fclose(file);
         }
         g_pingLogTicks.pop_front();
       }
 
-      const std::uint32_t serverTime = packet->time;
       if (this->serverTimeSyncCount == 0) {
-        g_session.SetServerTime(serverTime);
+        g_session.SetServerTime(packet->time);
       } else {
-        g_session.SyncServerTime(serverTime);
+        g_session.SyncServerTime(packet->time);
       }
       ++this->serverTimeSyncCount;
       this->syncAcknowledged = 1;
@@ -24980,9 +24977,8 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_CHANGE_DIRECTION: {
       const ActorDirectionPacket *packet = reinterpret_cast<const ActorDirectionPacket *>(g_gameModePacketBuffer);
       if (packet->aid == g_session.m_aid) {
-        CPlayer *player = this->scene->player;
-        player->render.angle = static_cast<float>(45 * (packet->direction + 4));
-        player->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
+        this->scene->player->render.angle = static_cast<float>(45 * (packet->direction + 4));
+        this->scene->player->SendMsg(nullptr, AM_SET_HEAD_DIR, packet->headDirection, 0, 0, 0, 0, 0);
       } else {
         CGameActor *actor = this->scene->GetGameActorByAID(packet->aid);
         if (actor) {
@@ -25317,7 +25313,9 @@ void CGameMode::ProcessIncomingPackets() {
         item.itemIndex = record->index;
         item.wearLocation = record->wearState;
         item.quantity = 1;
-        std::memcpy(item.cards, record->cards, sizeof(record->cards));
+        for (int card = 0; card < 4; ++card) {
+          item.cards[card] = record->cards[card];
+        }
         item.SetItemId(record->itemId);
         item.identified = record->identified;
         item.damaged = record->damaged;
@@ -25478,9 +25476,11 @@ void CGameMode::ProcessIncomingPackets() {
         }
         break;
       }
-      case ITEM_EQUIP_ACK_FAILLEVEL:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID)), 0xFF, 7, 0, 0);
+      case ITEM_EQUIP_ACK_FAILLEVEL: {
+        const char* text = LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 7, 0, 0);
         break;
+      }
       }
       break;
     }
@@ -25512,9 +25512,11 @@ void CGameMode::ProcessIncomingPackets() {
         }
         break;
       }
-      case TAKEOFF_EQUIP_FORBIDDEN:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID)), 0xFF, 7, 0, 0);
+      case TAKEOFF_EQUIP_FORBIDDEN: {
+        const char* text = LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 7, 0, 0);
         break;
+      }
       }
       break;
     }
@@ -26237,7 +26239,9 @@ void CGameMode::ProcessIncomingPackets() {
         item.itemIndex = record->index;
         item.wearLocation = record->wearState;
         item.quantity = 1;
-        std::memcpy(item.cards, record->cards, sizeof(record->cards));
+        for (int card = 0; card < 4; ++card) {
+          item.cards[card] = record->cards[card];
+        }
         item.SetItemId(record->itemId);
         item.identified = record->identified;
         item.damaged = record->damaged;
@@ -27041,7 +27045,9 @@ void CGameMode::ProcessIncomingPackets() {
         item.itemIndex = record->index;
         item.wearLocation = record->wearState;
         item.quantity = 1;
-        std::memcpy(item.cards, record->cards, sizeof(record->cards));
+        for (int card = 0; card < 4; ++card) {
+          item.cards[card] = record->cards[card];
+        }
         item.SetItemId(record->itemId);
         item.identified = record->identified;
         item.damaged = record->damaged;
@@ -27222,9 +27228,8 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ATTACK_FAILURE_FOR_DISTANCE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE*>(g_gameModePacketBuffer);
-      const std::uint32_t aid = packet->targetId;
       g_session.storeItemLimit = packet->range;
-      if (CRenderObject *actor = this->scene->GetGameActorByAID(aid)) {
+      if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->targetId)) {
         const int x = packet->targetX;
         const int y = packet->targetY;
         actor->SendMsg(nullptr, AM_CORRECT_POS, x, y, 0, 0, 0, 0);
@@ -27232,7 +27237,7 @@ void CGameMode::ProcessIncomingPackets() {
       const int playerX = packet->sourceX;
       const int playerY = packet->sourceY;
       this->scene->player->SendMsg(nullptr, AM_CORRECT_POS, playerX, playerY, 0, 0, 0, 0);
-      this->scene->player->SendMsg(nullptr, AM_RESUMEPROCEEDATTACK, aid, 0, 0, 0, 0, 0);
+      this->scene->player->SendMsg(nullptr, AM_RESUMEPROCEEDATTACK, packet->targetId, 0, 0, 0, 0, 0);
       break;
     }
     case ID_ZC_ATTACK_RANGE: {
@@ -27296,9 +27301,8 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_OPEN_EDITDLG: {
       const auto* packet = reinterpret_cast<const DispelPacket*>(g_gameModePacketBuffer);
-      const std::uint32_t aid = packet->aid;
-      if (this->scene->GetGameActorByAID(aid)) {
-        g_windowMgr.EnsureWindow(WID_NPCEDITDIALOGWND)->SendMsg(nullptr, UM_SETNAID, aid, 0, 0, 0);
+      if (this->scene->GetGameActorByAID(packet->aid)) {
+        g_windowMgr.EnsureWindow(WID_NPCEDITDIALOGWND)->SendMsg(nullptr, UM_SETNAID, static_cast<int>(packet->aid), 0, 0, 0);
       }
       break;
     }
@@ -27401,13 +27405,22 @@ void CGameMode::ProcessIncomingPackets() {
         g_windowMgr.CloseWindow(WID_GUILDHELPERWND);
         break;
       case GM_ALREADY_MEMBER:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_MAKE_ALREADY_MEMBER)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_MAKE_ALREADY_MEMBER);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case GM_GUILD_EXIST:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_MAKE_GUILD_EXIST)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_MAKE_GUILD_EXIST);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case GM_NONE_ITEM:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GUILD_MAKE_GUILD_NONE_ITEM)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_GUILD_MAKE_GUILD_NONE_ITEM);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       case GM_NOT_PERMITTED_MAP:
         {
@@ -27513,10 +27526,16 @@ void CGameMode::ProcessIncomingPackets() {
         }
         break;
       case DISRESULT_INVALIDKEY:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISORGANIZE_GUILD_INVALIDKEY)), 0xFFFF, 0, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_INVALIDKEY);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
+        }
         break;
       case DISRESULT_MEMBEREXIST:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISORGANIZE_GUILD_MEMBEREXIST)), 0xFFFF, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_MEMBEREXIST);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+        }
         break;
       }
       break;
@@ -27670,7 +27689,10 @@ void CGameMode::ProcessIncomingPackets() {
         }
         break;
       case REQALLYGUILD_ACCEPT:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_REQALLYGUILD_ACCEPT)), 0xFFFF00, 4, 0, 0);
+        {
+          const char* text = LookupMessage(MSI_REQALLYGUILD_ACCEPT);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+        }
         break;
       case REQALLYGUILD_OVERSIZE:
         {
@@ -27830,8 +27852,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_MONSTER_INFO: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_MONSTER_INFO*>(g_gameModePacketBuffer);
-      const std::uint16_t id = packet->monsterId;
-      if (id != JT_ARCHER_GUARDIAN && id != JT_KNIGHT_GUARDIAN && id != JT_SOLDIER_GUARDIAN && id != JT_SWORD_GUARDIAN && id != JT_BOW_GUARDIAN) {
+      if (packet->monsterId != JT_ARCHER_GUARDIAN && packet->monsterId != JT_KNIGHT_GUARDIAN && packet->monsterId != JT_SOLDIER_GUARDIAN && packet->monsterId != JT_SWORD_GUARDIAN && packet->monsterId != JT_BOW_GUARDIAN) {
         g_windowMgr.EnsureWindow(WID_MONSTERINFOWND)->SendMsg(nullptr, UM_SET_MONSTER_INFO, reinterpret_cast<std::intptr_t>(g_gameModePacketBuffer), 0, 0, 0);
       }
       break;
@@ -28188,25 +28209,24 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_INFO_REMAINTIME: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_INFO_REMAINTIME*>(g_gameModePacketBuffer);
       char message[256];
-      const int remaining = packet->remainingTime;
       if (g_serviceType != ServiceKorea) {
         if (g_serviceType == ServiceIndonesia) {
-          sprintf(message, "Sisa waktu voucher kamu adalah %d menit.", remaining / 60);
+          sprintf(message, "Sisa waktu voucher kamu adalah %d menit.", packet->remainingTime / 60);
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);
         }
       } else {
         switch (packet->timeType) {
         case ID_CA_LOGIN:
           sprintf(message, "\xb0\xb3\xc0\xce \xc1\xa4\xbe\xd7\xc1\xa6 \xbd\xc3\xb0\xa3\xc0\xcc %d\xba\xd0 %d\xc3\xca \xb3\xb2\xbe\xd2\xbd\xc0\xb4\xcf\xb4\xd9.",
-                  remaining / 60, remaining % 60);
+                  packet->remainingTime / 60, packet->remainingTime % 60);
           break;
         case ID_CZ_PC_PURCHASE_ITEMLIST:
           sprintf(message, "\xb0\xb3\xc0\xce \xc1\xa4\xb7\xae\xc1\xa6 \xbd\xc3\xb0\xa3\xc0\xcc %d\xba\xd0 %d\xc3\xca \xb3\xb2\xbe\xd2\xbd\xc0\xb4\xcf\xb4\xd9.",
-                  remaining / 60, remaining % 60);
+                  packet->remainingTime / 60, packet->remainingTime % 60);
           break;
         case ID_ZC_ACK_ADDITEM_TO_CART:
           sprintf(message, "PC\xb9\xe6 \xc1\xa4\xb7\xae\xc1\xa6 \xbd\xc3\xb0\xa3\xc0\xcc %d\xba\xd0 %d\xc3\xca \xb3\xb2\xbe\xd2\xbd\xc0\xb4\xcf\xb4\xd9.",
-                  remaining / 60, remaining % 60);
+                  packet->remainingTime / 60, packet->remainingTime % 60);
           break;
         }
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFFFF, 0, 0, 0);

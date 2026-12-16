@@ -452,7 +452,7 @@ constexpr void std::vector<ITEM_INFO,std::allocator<ITEM_INFO> >::_Reallocate_ex
 template <>
 // OFFSET: 0x00D8B090
 // FUNCTION: fn_22237
-constexpr __declspec(allocator) std::_List_node<BroadcastBalloonLine,void *>* std::allocator<std::_List_node<BroadcastBalloonLine,void *> >::allocate(const size_t _Count) {
+__forceinline constexpr __declspec(allocator) std::_List_node<BroadcastBalloonLine,void *>* std::allocator<std::_List_node<BroadcastBalloonLine,void *> >::allocate(const size_t _Count) {
   return static_cast<std::_List_node<BroadcastBalloonLine,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
