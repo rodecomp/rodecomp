@@ -98,38 +98,44 @@ void CJupitelThunderStormEffect::Open() {
   const int rings = level / 4;
   const int lastDelay = (level / 2 + 6) * 150;
   int delay = 80;
-  for (int time = 80; time <= lastDelay; time += 80, ++index, delay = time) {
-    CEZ2STRParticle* bolt = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-    if (bolt) {
-      const int range = (rings * 10 + 25) / 2;
-      const int corner = index % 4;
-      int offsetX;
-      float offsetZ;
-      if (range == 0) {
-        offsetX = 0;
-        offsetZ = static_cast<float>(corners.values[corner][1]) * g_depthAverageHalf;
-      } else {
-        const int randomZ = rand() % range;
-        const int randomX = rand() % range;
-        offsetX = randomX >= 0 ? randomX : 0;
-        offsetZ = (static_cast<float>(randomZ >= 0 ? randomZ : 0) + g_depthAverageHalf) * static_cast<float>(corners.values[corner][1]);
-      }
+  if (lastDelay >= 80) {
+    int time = 80;
+    do {
+      CEZ2STRParticle* bolt = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+      if (bolt) {
+        const int range = (rings * 10 + 25) / 2;
+        const int corner = index % 4;
+        int offsetX;
+        float offsetZ;
+        if (range == 0) {
+          offsetX = 0;
+          offsetZ = static_cast<float>(corners.values[corner][1]) * g_depthAverageHalf;
+        } else {
+          const int randomZ = rand() % range;
+          const int randomX = rand() % range;
+          offsetX = randomX >= 0 ? randomX : 0;
+          offsetZ = (static_cast<float>(randomZ >= 0 ? randomZ : 0) + g_depthAverageHalf) * static_cast<float>(corners.values[corner][1]);
+        }
 
-      const int variant = rand() % 3;
-      LoadFormatted(bolt, "HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm\\jupitel_thunder_storm_%02d.str", variant >= 0 ? variant : 0);
-      const float z = offsetZ + target[2];
-      const float x = static_cast<float>(corners.values[corner][0]) * (static_cast<float>(offsetX) + g_depthAverageHalf) + target[0];
-      const float y = target[1] - g_jupitelThunderStormHeightOffset;
-      bolt->position.z = z;
-      bolt->position.y = y;
-      bolt->position.x = x;
-      bolt->m_delay = delay;
-      this->particles.push_back(bolt);
+        const int variant = rand() % 3;
+        LoadFormatted(bolt, "HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm\\jupitel_thunder_storm_%02d.str", variant >= 0 ? variant : 0);
+        const float z = offsetZ + target[2];
+        const float x = static_cast<float>(corners.values[corner][0]) * (static_cast<float>(offsetX) + g_depthAverageHalf) + target[0];
+        const float y = target[1] - g_jupitelThunderStormHeightOffset;
+        bolt->position.z = z;
+        bolt->position.y = y;
+        bolt->position.x = x;
+        bolt->m_delay = delay;
+        this->particles.push_back(bolt);
 
-      if (corner == 0) {
-        this->AddEvent(EFFECT_EVENT_SOUND, "effect\\HYPER_NOVICE\\hu_jupitel_thunder_storm.wav", delay / 16 + 1, 0);
+        if (corner == 0) {
+          this->AddEvent(EFFECT_EVENT_SOUND, "effect\\HYPER_NOVICE\\hu_jupitel_thunder_storm.wav", delay / 16 + 1, 0);
+        }
       }
-    }
+      ++index;
+      time += 80;
+      delay = time;
+    } while (time <= lastDelay);
   }
 }
 
