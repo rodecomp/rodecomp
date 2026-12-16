@@ -4271,11 +4271,14 @@ void CGrannyPc::RenderModel(
   bool attached = false;
   matrix inverse;
   inverse.MakeInverse(view);
-  const vector3d direction = {
-    light.direction.x * inverse.values[0] + light.direction.y * inverse.values[3] + light.direction.z * inverse.values[6] + inverse.values[9],
-    light.direction.x * inverse.values[1] + light.direction.y * inverse.values[4] + light.direction.z * inverse.values[7] + inverse.values[10],
-    light.direction.x * inverse.values[2] + light.direction.y * inverse.values[5] + inverse.values[8] * light.direction.z + inverse.values[11]
+  const auto transformDirection = [&](const GrannyPcLight& src) {
+    return vector3d{
+      src.direction.x * inverse.values[0] + src.direction.y * inverse.values[3] + src.direction.z * inverse.values[6] + inverse.values[9],
+      src.direction.x * inverse.values[1] + src.direction.y * inverse.values[4] + src.direction.z * inverse.values[7] + inverse.values[10],
+      src.direction.x * inverse.values[2] + src.direction.y * inverse.values[5] + inverse.values[8] * src.direction.z + inverse.values[11]
+    };
   };
+  const vector3d direction = transformDirection(light);
   const float scale = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
   const float lightX = scale * direction.x;
   const float lightY = scale * direction.y;
