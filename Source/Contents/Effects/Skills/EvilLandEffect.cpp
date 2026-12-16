@@ -51,10 +51,10 @@ void CEvilLandEffect::Open() {
       }
 
       const float left = static_cast<float>(column);
-      particle->groupIndex = 1;
+      particle->columnIndex = column;
       particle->effectId = this->id;
       particle->rowIndex = row;
-      particle->columnIndex = column;
+      particle->groupIndex = 1;
       particle->texture1 = texture;
       particle->texture2 = alpha;
 
