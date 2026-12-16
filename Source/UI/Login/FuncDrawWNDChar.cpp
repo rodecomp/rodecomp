@@ -46,7 +46,7 @@ FuncDrawWNDChar::FuncDrawWNDChar(
 // OFFSET: 0x007E3E60
 // FUNCTION: fn_09727
 void FuncDrawWNDChar::Draw(bool option) {
-  int key = 0;
+  int key;
   std::list<int> layers = this->DrawOrder();
   this->LoadResources(layers);
   for (std::list<int>::iterator it = layers.begin(); it != layers.end(); ++it) {
@@ -239,8 +239,11 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
 
   int y = cell.y + this->m_y + offset.y;
   int x = this->m_x + cell.x + offset.x;
-  int clip = std::min(0, y);
-  int top = std::max(0, y);
+  int clip = y >= 0 ? 0 : y;
+  int top = y;
+  if (y < 0) {
+    top = 0;
+  }
   if (clip <= top) {
     this->m_window->geometry.surface->DrawSurface(
       x, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width,
