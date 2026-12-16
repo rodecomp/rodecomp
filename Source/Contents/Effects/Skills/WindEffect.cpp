@@ -240,12 +240,12 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
   }
   const EffectPoint& bottom = points[0];
   const EffectPoint& top = points[1];
-  particle->vertices[3].y = bottom.y;
-  particle->vertices[1].y = top.y;
-  particle->vertices[1].x = top.x;
   particle->vertices[3].x = bottom.x;
   particle->vertices[3].z = bottom.z;
   particle->vertices[1].z = top.z;
+  particle->vertices[3].y = bottom.y;
+  particle->vertices[1].y = top.y;
+  particle->vertices[1].x = top.x;
 
   if (particle->columnIndex != 0) {
     particle->vertices[0].x = this->lastPoints[1].x;
@@ -256,12 +256,15 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
     particle->vertices[2].z = this->lastPoints[0].z;
   }
 
-  this->lastPoints[0].x = bottom.x;
-  this->lastPoints[0].y = bottom.y;
-  this->lastPoints[0].z = bottom.z;
-  this->lastPoints[1].x = top.x;
-  this->lastPoints[1].y = top.y;
-  this->lastPoints[1].z = top.z;
+  auto storeLast = [&]() {
+    this->lastPoints[0].x = bottom.x;
+    this->lastPoints[0].y = bottom.y;
+    this->lastPoints[0].z = bottom.z;
+    this->lastPoints[1].x = top.x;
+    this->lastPoints[1].y = top.y;
+    this->lastPoints[1].z = top.z;
+  };
+  storeLast();
 }
 
 // OFFSET: 0x007310E0
