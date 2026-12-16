@@ -13663,10 +13663,12 @@ struct MirrorSkillSpawnData {
   /* 000C */ int x;
   /* 0010 */ int y;
   /* 0014 */ unsigned char visible;
-  /* 0018 */ int level;
+  /* 0018 */ int range;
+  /* 001C */ int level;
+  /* 0020 */ std::uint32_t characterId;
 };
 
-static_assert(sizeof(MirrorSkillSpawnData) == 0x1C);
+static_assert(sizeof(MirrorSkillSpawnData) == 0x24);
 
 // OFFSET: 0x00D60D70
 // FUNCTION: fn_21975
