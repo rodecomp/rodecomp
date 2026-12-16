@@ -1314,10 +1314,8 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
 
   const EffectPrimitiveSlot& constSlot = slot;
-  vec1 += constSlot.vecBNow;
-  vec2 += constSlot.vecBNow;
-  vec3 += constSlot.vecBNow;
-  vec4 += constSlot.vecBNow;
+  auto addAll = [&]() { vec1 += constSlot.vecBNow; vec2 += constSlot.vecBNow; vec3 += constSlot.vecBNow; vec4 += constSlot.vecBNow; };
+  addAll();
 
   if (slot.flag1[0] == 10) {
     this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 1, 0, 255, 20, 20, 0.0f, 1.0f, 0.0f, 1.0f, 0);
