@@ -105,7 +105,7 @@ void ModelMesh::CalculateNormals() {
       for (auto it = neighbors.begin(); it != neighbors.end(); ++it) {
         const ModelFace& other = faces[*it];
         for (auto group = face.smoothing.begin(); group != face.smoothing.end(); ++group) {
-          if (std::find(other.smoothing.begin(), other.smoothing.end(), *group) != other.smoothing.end()) {
+          if (other.smoothing.end() != std::find(other.smoothing.begin(), other.smoothing.end(), *group)) {
             const ShadeVector& faceNormal = this->faceNormals[*it];
             ShadeVector& normal = this->vertexNormals[index * 3 + corner];
             normal.x = normal.x + faceNormal.x;
