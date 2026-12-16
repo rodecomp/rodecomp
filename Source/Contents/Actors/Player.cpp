@@ -4271,14 +4271,11 @@ void CGrannyPc::RenderModel(
   bool attached = false;
   matrix inverse;
   inverse.MakeInverse(view);
-  const auto transformLight = [&](const GrannyPcLight& l) {
-    return vector3d{
-      l.direction.x * inverse.values[0] + l.direction.y * inverse.values[3] + l.direction.z * inverse.values[6] + inverse.values[9],
-      l.direction.x * inverse.values[1] + l.direction.y * inverse.values[4] + l.direction.z * inverse.values[7] + inverse.values[10],
-      l.direction.x * inverse.values[2] + l.direction.y * inverse.values[5] + inverse.values[8] * l.direction.z + inverse.values[11]
-    };
+  const vector3d direction = {
+    light.direction.x * inverse.values[0] + light.direction.y * inverse.values[3] + light.direction.z * inverse.values[6] + inverse.values[9],
+    light.direction.x * inverse.values[1] + light.direction.y * inverse.values[4] + light.direction.z * inverse.values[7] + inverse.values[10],
+    light.direction.x * inverse.values[2] + light.direction.y * inverse.values[5] + inverse.values[8] * light.direction.z + inverse.values[11]
   };
-  const vector3d direction = transformLight(light);
   const float scale = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
   const float lightX = scale * direction.x;
   const float lightY = scale * direction.y;
@@ -4342,8 +4339,8 @@ void CGrannyPc::RenderModel(
         output.u = vertex.uv[0];
         output.v = vertex.uv[1];
         const float shade = lightY * vertex.normal[1] + lightX * vertex.normal[0] + lightZ * vertex.normal[2];
-        const float inverseShade = 1.0f - shade;
-        const float upperShade = 1.0f < inverseShade ? 1.0f : inverseShade;
+        const float inverseShade = g_projectionDepthNumerator - shade;
+        const float upperShade = g_projectionDepthNumerator < inverseShade ? g_projectionDepthNumerator : inverseShade;
         const float shadeFactor = 0.0f > upperShade ? 0.0f : upperShade;
         const unsigned brightness =
           static_cast<unsigned>(shadeFactor * static_cast<float>(light.intensity) + static_cast<float>(255 - light.intensity));
