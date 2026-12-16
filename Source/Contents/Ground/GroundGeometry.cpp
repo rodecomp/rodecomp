@@ -25,13 +25,9 @@ namespace {
   };
 
   // INLINED
-  float InverseLength(float squared) {
-    return 1.0f / SquareRoot(squared);
-  }
-
-  // INLINED
   void NormalizeGroundNormal(float* vector) {
-    const float inverse = InverseLength(vector[1] * vector[1] + vector[0] * vector[0] + vector[2] * vector[2]);
+    const float length = SquareRoot(vector[1] * vector[1] + vector[0] * vector[0] + vector[2] * vector[2]);
+    const float inverse = 1.0f / length;
     vector[0] = inverse * vector[0];
     vector[1] = inverse * vector[1];
     vector[2] = inverse * vector[2];
