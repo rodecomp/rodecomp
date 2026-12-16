@@ -4291,7 +4291,7 @@ void CGrannyPc::RenderModel(
   bounds.bottom = 0.0f;
   bounds.offset = reciprocalDepth;
 
-  for (int mesh = 0; model->instance->meshCount - 1 >= mesh; ++mesh) {
+  for (int mesh = 0; mesh < model->instance->meshCount; ++mesh) {
     if (layer == 0) {
       model->deformBuffer = this->vertices[mesh];
     } else {
