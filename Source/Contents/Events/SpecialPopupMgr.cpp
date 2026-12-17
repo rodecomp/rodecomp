@@ -28,7 +28,7 @@ __declspec(noinline) CSpecialPopupMgr::~CSpecialPopupMgr() = default;
 
 // OFFSET: 0x007A7610
 // FUNCTION: fn_46427
-__declspec(noinline) PopupData::~PopupData() = default;
+PopupData::~PopupData() = default;
 
 // OFFSET: 0x007A7880
 // FUNCTION: fn_46428
