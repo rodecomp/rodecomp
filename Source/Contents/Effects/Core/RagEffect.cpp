@@ -3997,9 +3997,10 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     }
 
     this->scene.lastPrim->state.slots[index].height[1] = this->scene.lastPrim->state.slots[index].height[0];
-    this->scene.lastPrim->state.slots[index].height[3] = 26.6f;
+    CEffectPrim* const ring = this->scene.lastPrim;
+    ring->state.slots[index].height[3] = 26.6f;
     if (kind >= 10) {
-      this->scene.lastPrim->state.slots[index].height[3] = 18.6f;
+      ring->state.slots[index].height[3] = 18.6f;
     }
     this->scene.lastPrim->state.slots[index].alphaB = 15;
     if (kind >= 20) {
