@@ -8485,7 +8485,8 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
         return;
       }
 
-      if (shortcuts->m_slots[7]->enabled && automatic->Contains(shortcuts->m_slots[7]->itemId)) {
+      auto isEnabled = [&]() { return shortcuts->m_slots[7]->enabled; };
+      if (isEnabled() && automatic->Contains(shortcuts->m_slots[7]->itemId)) {
         const int option = automatic->CancelOption(shortcuts->m_slots[7]->itemId);
         g_session.SetOption(option, 1);
       } else {
@@ -8498,7 +8499,8 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
         return;
       }
 
-      if (shortcuts->m_slots[6]->enabled && automatic->Contains(shortcuts->m_slots[6]->itemId)) {
+      auto isEnabled = [&]() { return shortcuts->m_slots[6]->enabled; };
+      if (isEnabled() && automatic->Contains(shortcuts->m_slots[6]->itemId)) {
         const int option = automatic->CancelOption(shortcuts->m_slots[6]->itemId);
         g_session.SetOption(option, 1);
       } else {
