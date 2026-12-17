@@ -141,7 +141,7 @@ inline std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const
     this->_Mycont->_Erase_head(this->_Al);
   }
 }
-template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
+template std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
 
 template <>
