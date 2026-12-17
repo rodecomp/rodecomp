@@ -229,7 +229,9 @@ struct SubChatWndInfo {
   /* 003C */ int width;
   /* 0040 */ int height;
 
-  SubChatWndInfo() noexcept;
+  // OFFSET: 0x00910BE0
+  // FUNCTION: fn_12509
+  SubChatWndInfo() noexcept = default;
   SubChatWndInfo& operator=(const SubChatWndInfo& other);
 };
 

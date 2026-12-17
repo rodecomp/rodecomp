@@ -41,11 +41,6 @@ extern "C" {
 #include <vector>
 #include <windows.h>
 
-// OFFSET: 0x00910BE0
-// FUNCTION: fn_12509
-SubChatWndInfo::SubChatWndInfo() noexcept {
-}
-
 // OFFSET: 0x00914AD0
 // FUNCTION: fn_12545
 SubChatWndInfo& SubChatWndInfo::operator=(const SubChatWndInfo& other) {
