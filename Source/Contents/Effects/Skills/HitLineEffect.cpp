@@ -154,7 +154,7 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
 
       const float turn = animationValues[segment + index];
       if (turn > 0.0f) {
-        distance += particle->speedParameter * factor * (turn / 90.0f);
+        distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
       }
 
       float scale = g_projectionDepthNumerator;
@@ -227,7 +227,7 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
 
       const float turn = particle->animationValues[segment + index];
       if (turn > 0.0f) {
-        distance += particle->speedParameter * factor * (turn / 90.0f);
+        distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
       }
 
       float scaleHolder[1] = {g_projectionDepthNumerator};
