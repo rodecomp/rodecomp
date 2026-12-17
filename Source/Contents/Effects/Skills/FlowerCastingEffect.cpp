@@ -297,7 +297,8 @@ void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float offsetX = radius * g_cosTable[tilt] * cosine;
+  float offsetXHolder[1] = {radius * g_cosTable[tilt] * cosine};
+  const float& offsetX = offsetXHolder[0];
   const float height = radius * g_sinTable[tilt];
   const float offsetZ = radius * g_cosTable[tilt] * sine;
 
@@ -312,9 +313,9 @@ void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
   vertices[1].x = points[1].x;
   vertices[1].y = points[1].y;
   vertices[1].z = points[1].z;
+  vertices[3].z = points[0].z;
   vertices[3].x = points[0].x;
   vertices[3].y = points[0].y;
-  vertices[3].z = points[0].z;
   EffectPoint* previous = this->lastPoints;
   if (segment != 0) {
     vertices[0].x = previous[1].x;
