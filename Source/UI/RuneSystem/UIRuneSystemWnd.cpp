@@ -2411,8 +2411,8 @@ int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       this->m_lists[1]->SendMsg(this, UM_REFRESH, CRuneSystemMgr::GetInstance()->GetTag(-1)->GetRuneCount(1), 0, 0, 0);
       break;
     case RUNESYSTEM_TAB_DECOMPOSE: {
-      UIRuneSetList* decomList = this->m_lists[2];
       const int count = CRuneSystemMgr::GetInstance()->UpdateOwnedDecomItems();
+      UIRuneSetList* decomList = this->m_lists[2];
       if (decomList->total != count) {
         int firstHolder[1] = {std::max(count - 10, 0)};
         const int& first = firstHolder[0];
