@@ -461,7 +461,8 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float reachX = height * g_cosTable[tilt] * cosine;
+  const float reachXValues[1] = {height * g_cosTable[tilt] * cosine};
+  const float& reachX = reachXValues[0];
   const float rise = height * g_sinTable[tilt];
   const float reachZ = height * g_cosTable[tilt] * sine;
 
