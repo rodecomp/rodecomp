@@ -261,6 +261,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
     for (int column = 0; column < this->width; ++column) {
       GroundCell* cells = this->cells.data();
       const int index = row * this->width + column;
+      GroundCell& cell = cells[index];
       const CellNormals& cellNormals = normals[index];
       NormalVector smooth[4];
       VertexColor color;
@@ -351,8 +352,6 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
         southeastNormals = nullptr;
         southeast = nullptr;
       }
-
-      GroundCell& cell = cells[index];
 
       SetPoint(smooth[0].values, 0.0f, 0.0f, 0.0f);
       Add(smooth[0].values, cellNormals.faces[0].values);
