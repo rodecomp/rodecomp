@@ -8,7 +8,7 @@ class C3dAttr;
 #include <cstddef>
 #include <string>
 
-extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 extern template std::string::basic_string(const std::string&);
 template <>
 // OFFSET: 0x00AD9E60
