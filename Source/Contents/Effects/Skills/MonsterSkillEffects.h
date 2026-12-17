@@ -300,6 +300,9 @@ enum AbyssParticlePhase : int {
 class CFromTheAbyssEffect : public CEffect {
 public:
   struct AbyssParticle {
+    // INLINED
+    AbyssParticle() : kind(0), emitter(nullptr) {}
+
     /* 0000 */ int kind;
     /* 0004 */ CEZ2STRParticle* emitter;
   };
