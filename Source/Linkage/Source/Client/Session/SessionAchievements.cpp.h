@@ -222,11 +222,16 @@ inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,st
   _Nodeptr _Inserted;
   const auto& _Keyval = std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0>::_Kfn(_Val);
   _Loc = _Find_lower_bound(_Keyval);
+  _Nodeptr _Where;
+  bool _Ok;
   if (_Lower_bound_duplicate(_Loc._Bound, _Keyval)) {
-    return {_Loc._Bound, false};
+    _Where = _Loc._Bound;
+    _Ok = false;
+  } else {
+    _Check_grow_by_1();
+    _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,SessionRecord6144>>(_Val))._Release();
+    _Where = _Scary->_Insert_node(_Loc._Location, _Inserted);
+    _Ok = true;
   }
-
-  _Check_grow_by_1();
-  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<int,SessionRecord6144>>(_Val))._Release();
-  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+  return {_Where, _Ok};
 }
