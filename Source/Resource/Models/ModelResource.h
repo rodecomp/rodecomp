@@ -21,6 +21,9 @@ class C3dModelRes;
 struct ModelTextureTransform;
 
 struct ModelPositionKey {
+  // INLINED
+  ModelPositionKey() {}
+
   /* 0000 */ int frame;
   /* 0004 */ float position[3];
 };
@@ -44,6 +47,10 @@ struct ModelQuaternionKey {
 
 static_assert(sizeof(ModelQuaternionKey) == 20);
 struct ModelRotationKey {
+  // INLINED
+  ModelRotationKey() {}
+  // INLINED
+  ModelRotationKey(int frame, const float (&rotation)[4]) : frame(frame), rotation{rotation[0], rotation[1], rotation[2], rotation[3]} {}
   ModelRotationKey& operator=(const ModelQuaternionKey& key) {
     std::memcpy(this, &key, sizeof(*this));
     return *this;
