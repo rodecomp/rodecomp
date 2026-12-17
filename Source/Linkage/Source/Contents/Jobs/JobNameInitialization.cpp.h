@@ -9,6 +9,8 @@
 #include <cstring>
 #include <list>
 #include <vector>
+template __declspec(noinline) int* std::allocator<int>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 
 template __declspec(noinline) std::_Tree_find_result<std::map<unsigned, const char*>::_Mybase::_Nodeptr>
 std::map<unsigned, const char*>::_Mybase::_Find_lower_bound<unsigned>(const unsigned&) const;

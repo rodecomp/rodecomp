@@ -32,6 +32,7 @@ constexpr myGPack::PakEntry* std::allocator<myGPack::PakEntry>::allocate(const s
 #include <algorithm>
 #include <cstring>
 #include <zlib.h>
+template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 template <>
 // OFFSET: 0x005F7150

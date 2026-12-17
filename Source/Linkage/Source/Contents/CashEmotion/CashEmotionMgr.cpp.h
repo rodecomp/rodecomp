@@ -119,6 +119,7 @@ extern "C" {
 #include "Contents/CashEmotion/CashEmotionActions.h"
 #include "UI/CashEmotion/UICashEmotionListWnd.h"
 #include "UI/CashEmotion/UICashEmotionMiniWnd.h"
+template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 template <>
 template <>
 inline auto std::_Hash<std::_Umap_traits<int,CashEmotionPack,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,CashEmotionPack> >,false> >::_Find_last<int>(const int& _Keyval, const size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr>;

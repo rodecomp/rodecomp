@@ -315,6 +315,7 @@ constexpr auto std::vector<std::pair<char const *,int>,std::allocator<std::pair<
 #include <utility>
 #include <vector>
 #include <windows.h>
+template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 template <>
 template <>
