@@ -677,23 +677,22 @@ bool UIWindow::Update(int redraw) {
     if (this->m_clip != 0) {
       int x = this->geometry.x;
       int width = this->geometry.width;
-      int sourceX = 0;
-      if (x < 0) {
-        width += x;
-        sourceX = -x;
-      }
+      width += x < 0 ? x : 0;
+      int sourceX = x < 0 ? -x : 0;
       x = x < 0 ? 0 : x;
 
       width = width < this->parent->geometry.width - x ? width : this->parent->geometry.width - x;
 
       int y = this->geometry.y;
       int height = this->geometry.height;
-      int sourceY = 0;
+      int sourceY;
       if (y < 0) {
         height += y;
         sourceY = -y;
+        y = 0;
+      } else {
+        sourceY = 0;
       }
-      if (y < 0) y = 0;
 
       if (this->parent->geometry.height < (y + height)) {
         height = (this->parent->geometry.height - y);
