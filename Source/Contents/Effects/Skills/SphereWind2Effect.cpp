@@ -247,7 +247,8 @@ void CSphereWind2Effect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
     if (particle) {
-      if (particle->elapsedFrames > 0) {
+      const int elapsedNow = particle->elapsedFrames;
+      if (elapsedNow > 0) {
         int alpha = particle->alpha;
         if (particle->elapsedFrames <= 25) {
           alpha += 2;
@@ -261,7 +262,7 @@ void CSphereWind2Effect::OnProcess() {
 
         const int oldAngle = particle->phaseParameter;
         particle->phaseParameter = oldAngle + (oldAngle + 1 < 360 ? 1 : -359);
-        const int texPart = particle->columnIndex;
+        const long texPart = particle->columnIndex;
 
         float& spin = particle->angle;
         float rotation = particle->animationParameters[0] + spin;
@@ -272,16 +273,17 @@ void CSphereWind2Effect::OnProcess() {
 
         const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / groundOffset);
         const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
-        const int angle = particle->phaseParameter;
+        const long angle = particle->phaseParameter;
         EffectPoint points[4];
         const float radius = particle->speedParameter;
+        const float sinAngle = g_sinTable[angle];
         points[0].x = scale * g_cosTable[angle] * g_cosTable[pitch];
-        points[0].y = scale * g_sinTable[angle] * g_cosTable[pitch];
+        points[0].y = scale * sinAngle * g_cosTable[pitch];
         points[0].z = scale * g_sinTable[pitch];
-        points[1].x = -(g_sinTable[angle] * radius);
+        points[1].x = -(sinAngle * radius);
         points[1].y = radius * g_cosTable[angle];
         points[1].z = 0.0f;
-        const vector3d offset = {0.0f, particle->animationParameter, 0.0f};
+        const vector3d offset({0.0f, particle->animationParameter, 0.0f});
         points[2].x = points[0].x - points[1].x + offset.x;
         points[2].y = points[0].y - points[1].y + offset.y;
         points[2].z = points[0].z - points[1].z + offset.z;
