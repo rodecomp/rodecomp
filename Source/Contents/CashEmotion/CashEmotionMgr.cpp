@@ -798,7 +798,7 @@ int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type, const char* n
     return -1;
   }
 
-  union Holder { int emotionId; long long raw; };
+  struct Holder { int pad; int emotionId; };
   Holder holder;
   holder.emotionId = FindEmotionIdByName(this, name, length);
   this->m_specials.emplace(type, holder.emotionId);
