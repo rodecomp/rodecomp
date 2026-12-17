@@ -3798,17 +3798,16 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       message.hitEffect = flag;
       message.effectId = effectId;
       const auto targetAid = this->hitTargetAid;
+      message.action = action;
       message.time = timeGetTime() + delay;
       message.cellX = cellX;
       message.cellY = cellY;
       message.attackerAid = attackerAid;
       message.blueDamage = info->blueDamage;
-      message.action = action;
       message.targetAid = targetAid;
       message.damage = damage;
       message.monsterValue = 1;
       message.skillTarget = 0;
-      message.action = action;
 
       if (hitCount == 1) {
         target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
