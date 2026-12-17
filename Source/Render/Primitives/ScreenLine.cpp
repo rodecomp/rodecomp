@@ -56,8 +56,9 @@ void UIRoMapWnd::DrawDashedArrow(
   ScreenPoint normal = {cosine, sine};
   NormalizePoint(normal);
   std::uint32_t segmentColor = 0x33FFFFFF;
-  const float sideX = static_cast<float>(thickness) * normal.x;
-  const float sideY = static_cast<float>(thickness) * normal.y;
+  float side[2] = {static_cast<float>(thickness) * normal.x, static_cast<float>(thickness) * normal.y};
+  const float sideX = side[0];
+  const float sideY = side[1];
   current.x = start.x - static_cast<float>(offset) * normal.x;
   current.y = start.y - static_cast<float>(offset) * normal.y;
   const float stepX = static_cast<float>(stepWidth) * direction.x;
@@ -100,11 +101,19 @@ void UIRoMapWnd::DrawDashedArrow(
     const float tipBaseX = tipBase.x;
     const float tipBaseY = tipBase.y;
     const int headX = headSize;
-    const ScreenPoint p1 = {tipBaseX + headX * normal.x, tipBaseY + headX * normal.y};
+    ScreenPoint p0;
+    ScreenPoint p1;
+    ScreenPoint p2;
+    ScreenPoint p3;
+    p1.x = tipBaseX + headX * normal.x;
+    p1.y = tipBaseY + headX * normal.y;
     const float doubledStepX = (headX * direction.x + headX * direction.x);
-    const ScreenPoint p3 = {p1.x + doubledStepX, p1.y + (headX * direction.y + headX * direction.y)};
-    const ScreenPoint p0 = {tipBaseX - headX * normal.x, tipBaseY - headX * normal.y};
-    const ScreenPoint p2 = {doubledStepX + p0.x, (headX * direction.y + headX * direction.y) + p0.y};
+    p3.x = p1.x + doubledStepX;
+    p3.y = p1.y + (headX * direction.y + headX * direction.y);
+    p0.x = tipBaseX - headX * normal.x;
+    p0.y = tipBaseY - headX * normal.y;
+    p2.x = doubledStepX + p0.x;
+    p2.y = (headX * direction.y + headX * direction.y) + p0.y;
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
