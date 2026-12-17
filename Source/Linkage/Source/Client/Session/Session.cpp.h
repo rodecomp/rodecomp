@@ -764,6 +764,8 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<c
 #include "UI/Skill/UINewSkillListWnd.h"
 #include "UI/Status/UIHomunInfoWnd.h"
 #include "UI/Status/UIMerInfoWnd.h"
+template __declspec(noinline) char** std::allocator<char*>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<char*>::_Change_array(char** const, const std::size_t, const std::size_t);
 template __declspec(noinline) const char** std::allocator<const char*>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
 
