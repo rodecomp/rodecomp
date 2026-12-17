@@ -111,6 +111,13 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,HotkeyIn
 }
 
 template <>
+template <>
+// OFFSET: 0x0090DEA0
+// FUNCTION: fn_12455
+__declspec(noinline) std::pair<int const, HotkeyInfo>::pair(std::piecewise_construct_t, std::tuple<int const&> _Val1, std::tuple<> _Val2)
+  : first(std::get<0>(_Val1)), second(0, 0) {}
+
+template <>
 // OFFSET: 0x00914C40
 // FUNCTION: fn_12547
 inline auto std::map<int, HotkeyInfo, std::less<int>, std::allocator<std::pair<int const, HotkeyInfo>>>::operator[](const key_type& _Keyval) -> mapped_type& {
