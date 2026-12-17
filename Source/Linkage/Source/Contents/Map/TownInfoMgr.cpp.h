@@ -207,4 +207,4 @@ constexpr std::pair<std::basic_string<char, std::char_traits<char>, std::allocat
       std::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>> &&
     std::is_nothrow_constructible_v<std::vector<TownInfo, std::allocator<TownInfo>>, std::vector<TownInfo, std::allocator<TownInfo>>>
   )
-    : first(std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(_Right.first)), second(std::forward<std::vector<TownInfo,std::allocator<TownInfo> >>(_Right.second)) {}
+    : first(_Right.first), second(std::forward<std::vector<TownInfo,std::allocator<TownInfo> >>(_Right.second)) {}
