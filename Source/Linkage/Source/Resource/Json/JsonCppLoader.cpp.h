@@ -583,6 +583,7 @@ constexpr auto std::vector<unsigned char,std::allocator<unsigned char> >::_Empla
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+template __declspec(noinline) void std::vector<char>::_Buy_raw(size_type);
 
 template <>
 // OFFSET: 0x00517DE0

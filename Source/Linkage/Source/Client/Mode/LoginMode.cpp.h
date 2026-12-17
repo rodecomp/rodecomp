@@ -110,6 +110,7 @@ extern template void std::string::reserve(std::string::size_type);
 #include <new>
 #include <random>
 #include <timeapi.h>
+template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
 
 template <>
 // OFFSET: 0x00D8C850
