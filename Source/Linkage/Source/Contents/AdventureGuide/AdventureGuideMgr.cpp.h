@@ -22,6 +22,13 @@ inline AdventureGuideContents & std::map<int,AdventureGuideContents,std::less<in
 
 template __declspec(noinline) bool std::string_view::_Equal(std::string_view) const noexcept;
 
+template <>
+// OFFSET: 0x00662140
+// FUNCTION: fn_48405
+inline std::list<AdventureGuideEpisode>::~list() noexcept {
+  this->_Tidy();
+}
+
 
 template <>
 // OFFSET: 0x00661A40

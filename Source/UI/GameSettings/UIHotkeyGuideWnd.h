@@ -79,6 +79,8 @@ struct HotkeyGuideLabel {
   HotkeyGuideLabel& operator=(const HotkeyGuideLabel& other);
 };
 
+class UIBasicButton;
+
 class UIHotkeyGuideWnd : public UIFrameWnd {
 public:
   UIHotkeyGuideWnd();
@@ -94,7 +96,7 @@ public:
 protected:
   /* 00B4 */ std::map<int, HotkeyGuideLabel> m_labels;
   /* 00BC */ std::vector<HotkeyGuideEntry> m_entries;
-  /* 00C8 */ std::vector<UIWindow*> m_tabs;
+  /* 00C8 */ std::vector<UIBasicButton*> m_tabs;
   /* 00D4 */ int m_current;
   /* 00D8 */ std::vector<int> m_keys;
 };

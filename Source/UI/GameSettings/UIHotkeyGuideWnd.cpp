@@ -199,12 +199,11 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   int index = 0;
   for (auto entry = this->m_entries.begin(); entry != this->m_entries.end(); ++entry) {
     UIBasicButton* tab = new UIBasicButton();
-    UIWindow* const window = tab;
     tab->Configure(118, LookupMessage(entry->id));
     tab->Move(index / 6 * 246 + 26, index % 6 * 30 + 310);
     tab->SetId(entry->id);
     this->AddChild(tab);
-    this->m_tabs.push_back(window);
+    this->m_tabs.push_back(tab);
     ++index;
   }
 
