@@ -4666,8 +4666,14 @@ void UIFrameWnd::SplitHighlightText(
   const char* text, const char* highlight, const int& highlightColor, const int& color, const std::vector<const char*>& breaks,
   std::vector<std::pair<int, std::string>>& segments
 ) {
+  struct HighlightRefs {
+    const int& highlightColor;
+    const int& color;
+    std::vector<std::pair<int, std::string>>& segments;
+  };
+  HighlightRefs refs{highlightColor, color, segments};
   if (!highlight) {
-    segments.emplace_back(color, text);
+    refs.segments.emplace_back(refs.color, text);
     return;
   }
 
@@ -4675,9 +4681,9 @@ void UIFrameWnd::SplitHighlightText(
   points.erase(std::unique(points.begin(), points.end()), points.end());
   auto it = std::find(points.begin(), points.end(), highlight);
   if (it == points.end()) {
-    segments.emplace_back(color, text);
+    refs.segments.emplace_back(refs.color, static_cast<const char*>(text));
   } else if (it + 1 == points.end()) {
-    segments.emplace_back(highlightColor, text);
+    refs.segments.emplace_back(refs.highlightColor, static_cast<const char*>(text));
   } else {
     std::string full(text);
     const int start = *it - text;
@@ -4694,11 +4700,11 @@ void UIFrameWnd::SplitHighlightText(
     std::string::size_type pos = full.find(word);
     if (pos != std::string::npos) {
       if (pos != 0) {
-        segments.push_back({color, full.substr(0, pos)});
+        refs.segments.emplace_back(refs.color, full.substr(0, pos));
       }
-      segments.push_back({highlightColor, full.substr(pos, word.size())});
+      refs.segments.emplace_back(refs.highlightColor, full.substr(pos, word.size()));
       if (word.size() + pos < full.size()) {
-        segments.push_back({color, full.substr(word.size() + pos)});
+        refs.segments.emplace_back(refs.color, full.substr(word.size() + pos));
       }
     }
   }
