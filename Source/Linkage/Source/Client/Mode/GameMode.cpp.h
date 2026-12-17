@@ -127,6 +127,7 @@ std::string std::format<int&, const char*, int&>(const std::_Fmt_string<int&, co
 #include "UI/Replay/UIReplayControlWnd.h"
 #include "UI/Replay/UIReplayRECControlWnd.h"
 #include <map>
+template __declspec(noinline) const char** std::allocator<const char*>::allocate(const std::size_t);
 
 template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 template __declspec(noinline) std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
