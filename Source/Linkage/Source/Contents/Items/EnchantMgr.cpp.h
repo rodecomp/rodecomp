@@ -29,6 +29,13 @@ std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<
 #include <vector>
 
 template <>
+template <>
+// OFFSET: 0x0067EA50
+// FUNCTION: fn_05498
+__declspec(noinline) std::pair<int const, EnchantRandomUpgradeInfo>::pair(std::piecewise_construct_t, std::tuple<int const&> _Val1, std::tuple<> _Val2)
+    : first(std::get<0>(_Val1)), second() {}
+
+template <>
 // OFFSET: 0x00681C70
 // FUNCTION: fn_05531
 inline EnchantRandomUpgradeInfo & std::map<int,EnchantRandomUpgradeInfo,std::less<int>,std::allocator<std::pair<int const ,EnchantRandomUpgradeInfo> > >::operator[](int const & _Keyval) {
