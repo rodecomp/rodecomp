@@ -196,8 +196,8 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     vec2.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
     vec2.y = -dist * 2.0f;
     vec3.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) - g_sinTable[this->state.slots[ec].rotStart] * dist;
-    vec3.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * dist;
     vec3.y = -dist * 2.0f;
+    vec3.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * dist;
     vec4.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) - g_sinTable[this->state.slots[ec].rotStart] * dist;
     vec4.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_depthAverageHalf) + g_cosTable[this->state.slots[ec].rotStart] * dist;
     vec4.y = -dist * 2.0f;
