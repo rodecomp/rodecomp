@@ -7509,17 +7509,17 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB -= 3;
 
           if (slot.alphaB < 1) {
-            if (slot.height[5] < 2.0f) {
+            if (slot.height[5] < g_effectIconOuterRadius) {
               slot.maxHeight = 10.0f;
               slot.rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
               slot.alphaB = 200;
-            } else if (slot.process > 300) {
-              slot.alphaB = 0;
-              slot.life = 0;
-            } else {
+            } else if (slot.process <= 300) {
               slot.maxHeight = 10.0f;
               slot.rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
               slot.alphaB = 100;
+            } else {
+              slot.alphaB = 0;
+              slot.life = 0;
             }
           }
         }
