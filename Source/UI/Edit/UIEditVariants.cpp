@@ -476,11 +476,11 @@ void UIEditCtrl3::PaintText() {
     return;
   }
 
+  int offset = 0;
   const int rows = this->geometry.height / this->lineHeight;
   const int first = this->firstVisibleLine;
   const int last = std::min<std::size_t>(rows + first, this->wrappedLines.size());
 
-  int offset = 0;
   for (int line = 0; line < first; ++line) {
     offset += static_cast<int>(std::strlen(this->wrappedLines[line].c_str()));
   }
