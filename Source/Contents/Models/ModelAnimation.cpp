@@ -263,9 +263,9 @@ static void InterpolateRotation(matrix& rotation, ModelRotationKey& a, ModelRota
     amount = ClientSin(amount * 3.141592f);
   }
 
-  result.rotation[1] = b.rotation[1] * amount + firstWeight * a.rotation[1];
-  result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
   result.rotation[3] = b.rotation[3] * amount + a.rotation[3] * firstWeight;
+  result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
+  result.rotation[1] = b.rotation[1] * amount + firstWeight * a.rotation[1];
   result.rotation[0] = b.rotation[0] * amount + firstWeight * a.rotation[0];
   rotation.MakeRotation(result);
 }
