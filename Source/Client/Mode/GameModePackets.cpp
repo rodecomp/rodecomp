@@ -17001,9 +17001,12 @@ void CGameMode::SpawnStateActor(
   }
 
   std::int64_t bossFlag = 0;
-  if (isBoss && actor->hpGaugeFlags <= 0) {
-    actor->hpGaugeFlags = isBoss;
-    bossFlag = 1;
+  if (isBoss) {
+    bossFlag = 0;
+    if (actor->hpGaugeFlags <= 0) {
+      actor->hpGaugeFlags = isBoss;
+      bossFlag = 1;
+    }
   }
   actor->characterLevel = level;
   actor->render.font = font;
