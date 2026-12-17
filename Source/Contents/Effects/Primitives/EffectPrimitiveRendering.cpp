@@ -7407,7 +7407,7 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
       vec[i][0].x * this->state.rotTransform.values[1] + vec[i][0].y * this->state.rotTransform.values[4] +
         vec[i][0].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
       vec[i][0].x * this->state.rotTransform.values[2] + vec[i][0].y * this->state.rotTransform.values[5] +
-        vec[i][0].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+        this->state.rotTransform.values[11] + vec[i][0].z * this->state.rotTransform.values[8]
     );
     SetVector(
       rotVec[i][1],
@@ -7416,7 +7416,7 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
       vec[i][1].x * this->state.rotTransform.values[1] + vec[i][1].y * this->state.rotTransform.values[4] +
         vec[i][1].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
       vec[i][1].x * this->state.rotTransform.values[2] + vec[i][1].y * this->state.rotTransform.values[5] +
-        vec[i][1].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+        this->state.rotTransform.values[11] + vec[i][1].z * this->state.rotTransform.values[8]
     );
     SetVector(
       rotVec[i][2],
@@ -7425,7 +7425,7 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
       vec[i][2].x * this->state.rotTransform.values[1] + vec[i][2].y * this->state.rotTransform.values[4] +
         vec[i][2].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
       vec[i][2].x * this->state.rotTransform.values[2] + vec[i][2].y * this->state.rotTransform.values[5] +
-        vec[i][2].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+        this->state.rotTransform.values[11] + vec[i][2].z * this->state.rotTransform.values[8]
     );
 
     this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[static_cast<long long>(i)][0]);
