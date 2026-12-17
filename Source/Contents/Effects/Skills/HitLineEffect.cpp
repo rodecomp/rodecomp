@@ -142,6 +142,7 @@ __forceinline short CHitLineEffect::LineDirection(float dx, float dz) {
 // INLINED
 __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int segment, HitLineVector3d* points) {
     const int phase = particle->phaseParameter;
+    const float* animationValues = particle->animationValues;
     for (int index = 0; index < 2; ++index) {
       const int count = (&particle->animationState)[segment + index];
       float distance = 0.0f;
@@ -151,7 +152,7 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
         factor *= g_effectScaleSeventyPercent;
       }
 
-      const float turn = particle->animationValues[segment + index];
+      const float turn = animationValues[segment + index];
       if (turn > 0.0f) {
         distance += particle->speedParameter * factor * (turn / 90.0f);
       }
