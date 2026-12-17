@@ -412,7 +412,10 @@ RenewQuestRecommendedInfo* CRenewQuestMgr::FindRecommendedQuest(unsigned int id)
 // FUNCTION: fn_05447
 void CRenewQuestMgr::WriteOngoingQuests(char* buffer) {
   int offset = 4;
-  reinterpret_cast<RenewQuestReplayHeader*>(buffer)->count = this->m_ongoingQuests.size();
+  auto writeCount = [&]() {
+    reinterpret_cast<RenewQuestReplayHeader*>(buffer)->count = this->m_ongoingQuests.size();
+  };
+  writeCount();
 
   for (auto it = this->m_ongoingQuests.begin(); it != this->m_ongoingQuests.end(); ++it) {
     const RenewQuestOngoingInfo& info = it->second;
