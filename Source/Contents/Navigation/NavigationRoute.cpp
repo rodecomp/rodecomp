@@ -1687,11 +1687,11 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     return false;
   }
 
-  int x = -1;
   int y = -1;
+  int x = -1;
   this->data.endLinks.clear();
   const int type = this->savedTarget.type;
-  CNaviInfo* info;
+  CNaviInfo* info = static_cast<CNaviInfo*>(this->savedTarget.object);
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     if (object->LinkCount() == 0) {
@@ -1704,20 +1704,18 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     y = position->y;
     this->data.endLinks = object->CopyLinks();
   } else {
-    void* targetObject = this->savedTarget.object;
     if (type == NAVIGATION_TARGET_MOB) {
-      info = static_cast<CNavi_Object*>(targetObject)->GetInfo();
+      info = static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo();
     } else if (type == NAVIGATION_TARGET_MAP) {
-      info = static_cast<CNaviInfo*>(targetObject);
+      info = static_cast<CNaviInfo*>(this->savedTarget.object);
     } else if (type == NAVIGATION_TARGET_CELL) {
-      info = static_cast<CNaviInfo*>(targetObject);
+      y = cellY;
+      x = cellX;
       std::string name(info->GetName());
       name = ResourceMgr::Instance().ResolveMapName(name.c_str());
       if (!this->pathFinder.LoadAttr(name) || !this->pathFinder.Walkable(cellX, cellY)) {
         return false;
       }
-      x = cellX;
-      y = cellY;
     } else {
       return false;
     }
