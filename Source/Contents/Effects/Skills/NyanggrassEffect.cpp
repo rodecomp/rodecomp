@@ -83,15 +83,13 @@ void CMultiTexParticle::AllocateVertices(int count) {
 }
 
 // INLINED
-static void SetTexCoord(LightmappedVertex& vertex, float u, float v) {
-  vertex.u = u;
-  vertex.v = v;
+static void SetTexCoord(MultiTexVertex& vertex, float u, float v) {
+  vertex.uv1 = vector2d(u, v);
 }
 
 // INLINED
-static void SetLightCoord(LightmappedVertex& vertex, float u, float v) {
-  vertex.lightU = u;
-  vertex.lightV = v;
+static void SetLightCoord(MultiTexVertex& vertex, float u, float v) {
+  vertex.uv2 = vector2d(u, v);
 }
 
 // OFFSET: 0x007080F0
@@ -121,9 +119,10 @@ void CMultiTexParticle::Render(int column, int row) {
     auto [u, v] = this->uv1[i];
     u += this->offsetU;
     v += this->offsetV;
-    SetTexCoord(this->command.vertices[i], u, v);
+    MultiTexVertex& vertex = reinterpret_cast<MultiTexVertex&>(this->command.vertices[i]);
+    SetTexCoord(vertex, u, v);
     auto [lightU, lightV] = this->uv2[i];
-    SetLightCoord(this->command.vertices[i], lightU, lightV);
+    SetLightCoord(vertex, lightU, lightV);
   }
 
   g_renderer->SubmitAuxiliaryPrimitive(&this->command);
