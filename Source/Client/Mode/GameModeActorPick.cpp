@@ -780,9 +780,9 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
 
         ContactNpcPacket packet;
-        packet.npcId = aid;
-        packet.type = 1;
         packet.packetType = ID_CZ_CONTACTNPC;
+        packet.type = 1;
+        packet.npcId = aid;
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         return result;
       }
@@ -925,8 +925,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        support = IsSupportSkill(this->skillId);
         attack = shift;
+        support = IsSupportSkill(this->skillId);
         if (support) {
           attack = shift == 0;
         }
@@ -1052,8 +1052,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        support = IsSupportSkill(this->skillId);
         attack = shift;
+        support = IsSupportSkill(this->skillId);
         if (support) {
           attack = shift == 0;
         }
