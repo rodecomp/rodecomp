@@ -560,7 +560,7 @@ void UIEditCtrl3::PaintText() {
 
     this->DrawTextAt(x, tagOffset + y, buffer, 0, 0, 12, color, 0, 0);
 
-    for (auto entry = this->entries.begin(); entry != this->entries.end(); ++entry) {
+    for (auto entry = this->entries.cbegin(); entry != this->entries.cend(); ++entry) {
       for (std::size_t index = 0; index < entry->size(); ++index) {
         UIItemTagButton* button = (*entry)[index];
         const int buttonLine = button->line;
