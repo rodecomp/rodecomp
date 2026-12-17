@@ -4846,6 +4846,9 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
           Angle = 45;
         }
 
+        const int normalAngle = Angle + 90;
+        const int wideAngle = Angle + 110;
+
         int step = 10 - i;
         if (this->state.slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED) {
           Rx = this->state.slots[ec].distance + step;
@@ -4863,9 +4866,9 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
         this->state.slots[ec].vecBPre.y = 0;
 
         if (this->state.slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || this->state.slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW) {
-          Angle += 110;
+          Angle = wideAngle;
         } else {
-          Angle += 90;
+          Angle = normalAngle;
         }
         if (Angle >= 360) {
           Angle -= 360;
