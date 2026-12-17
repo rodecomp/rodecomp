@@ -643,7 +643,9 @@ __declspec(noinline) unsigned int GPakEx::CipherModeBase::CiphertextLength(unsig
     return pad ? blockSize : 0;
   }
   if (pad) {
-    return length + blockSize - length % blockSize;
+    const unsigned int& padding = blockSize - length % blockSize;
+    __assume(padding != 0);
+    return length + padding;
   }
   const unsigned int rounded = length + blockSize - 1;
   return rounded - rounded % blockSize;
