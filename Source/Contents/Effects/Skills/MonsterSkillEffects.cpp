@@ -512,7 +512,10 @@ void CStemSpearEffect::OnProcess() {
       emitter->velocity.z += direction.z * inverse * emitter->frameDelay;
       emitter->velocity.y += direction.y * inverse * emitter->frameDelay;
 
-      const vector3d position = {this->position[0] + emitter->velocity.x, this->position[1] - 10.0f, this->position[2] + emitter->velocity.z};
+      vector3d position;
+      position.x = this->position[0] + emitter->velocity.x;
+      position.z = this->position[2] + emitter->velocity.z;
+      position.y = this->position[1] - g_projectionDepthOffset;
       emitter->position = position;
 
       if (this->frame >= 10) {
