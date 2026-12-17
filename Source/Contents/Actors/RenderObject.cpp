@@ -1829,8 +1829,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     break;
   }
 
-  const int direction = this->Get8Dir(this->render.angle);
-  this->render.previousAnimation = direction + this->render.animation;
+  this->render.previousAnimation = this->Get8Dir(this->render.angle) + this->render.animation;
   const int previous = this->render.state;
   if (previous == ST_STAND || previous == ST_SIT) {
     this->render.previousState = previous;
