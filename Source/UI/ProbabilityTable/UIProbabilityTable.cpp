@@ -455,10 +455,8 @@ void CUIProbabilityTable::Search() {
   if (keyword != this->m_lastSearch) {
     start = list->data.begin();
   } else {
-    int next = 0;
-    if (list->data.size() - 1 != list->selected) {
-      next = static_cast<int>(list->selected) + 1;
-    }
+    int next = list->selected == list->data.size() - 1 ? 0 : static_cast<int>(list->selected) + 1;
+    start = list->data.begin();
     std::advance(start, next);
   }
 
