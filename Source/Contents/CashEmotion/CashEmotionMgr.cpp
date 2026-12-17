@@ -1335,7 +1335,8 @@ int CCashEmotionMgr::InsertOrderList(lua_State* state) {
   const int packId = luaL_checkinteger(state, 1);
   const int emotionId = luaL_checkinteger(state, 2);
 
-  g_cashEmotionMgr->AddEmotionOrder(packId, emotionId);
+  CCashEmotionMgr* const& manager = g_cashEmotionMgr;
+  manager->AddEmotionOrder(packId, emotionId);
   return 1;
 }
 
