@@ -32,6 +32,12 @@ struct GroundWaterParameters {
 };
 
 struct GroundWater {
+  // INLINED
+  GroundWater() {}
+  // INLINED
+  GroundWater(const GroundWaterParameters& parameters, int frame, float phase, CTexture* texture)
+    : parameters(parameters), frame(frame), phase(phase), texture(texture) {}
+
   /* 0000 */ GroundWaterParameters parameters;
   /* 0018 */ int frame;
   /* 001C */ float phase;
