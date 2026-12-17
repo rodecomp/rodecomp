@@ -196,11 +196,7 @@ __forceinline void UIShortCutWnd::ClickControl(int id) {
 
   case SHORTCUT_BUTTON_BANK: {
     const int bank = g_session.GetOption(10);
-    if (bank == 0) {
-      g_session.SetOption(10, 1);
-    } else {
-      g_session.SetOption(10, 0);
-    }
+    g_session.SetOption(10, !bank);
     {
       UICheckBox* checkBox = this->m_bank;
       checkBox->geometry.state = bank == 0;
@@ -293,7 +289,12 @@ __forceinline void UIShortCutWnd::PlaceRowButtons() {
 
 // INLINED
 __forceinline void UIShortCutWnd::ResizeRows() {
-  const int height = this->m_grid.rows * 33 + (g_session.ItemSlotActive() ? 43 : 10);
+  int height = this->m_grid.rows * 33;
+  if (g_session.ItemSlotActive()) {
+    height += 43;
+  } else {
+    height += 10;
+  }
   if (height == this->geometry.height) {
     return;
   }
