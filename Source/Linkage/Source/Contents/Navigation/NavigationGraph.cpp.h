@@ -2,6 +2,8 @@
 
 #include "Contents/Navigation/NavigationManager.h"
 #include <vector>
+template __declspec(noinline) CNavi_Link** std::allocator<CNavi_Link*>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<CNavi_Link*>::_Change_array(CNavi_Link** const, const std::size_t, const std::size_t);
 
 template __forceinline NaviDataEntry* std::allocator<NaviDataEntry>::allocate(unsigned int);
 template <>

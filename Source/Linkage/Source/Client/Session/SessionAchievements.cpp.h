@@ -131,6 +131,8 @@ constexpr auto std::vector<SessionRecord6178Entry,std::allocator<SessionRecord61
 #include <algorithm>
 #include <string>
 #include <vector>
+template __declspec(noinline) int* std::allocator<int>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 
 template <>
 template <>
