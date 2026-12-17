@@ -1704,12 +1704,13 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     y = position->y;
     this->data.endLinks = object->CopyLinks();
   } else {
+    void* targetObject = this->savedTarget.object;
     if (type == NAVIGATION_TARGET_MOB) {
-      info = static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo();
+      info = static_cast<CNavi_Object*>(targetObject)->GetInfo();
     } else if (type == NAVIGATION_TARGET_MAP) {
-      info = static_cast<CNaviInfo*>(this->savedTarget.object);
+      info = static_cast<CNaviInfo*>(targetObject);
     } else if (type == NAVIGATION_TARGET_CELL) {
-      info = static_cast<CNaviInfo*>(this->savedTarget.object);
+      info = static_cast<CNaviInfo*>(targetObject);
       std::string name(info->GetName());
       name = ResourceMgr::Instance().ResolveMapName(name.c_str());
       if (!this->pathFinder.LoadAttr(name) || !this->pathFinder.Walkable(cellX, cellY)) {
