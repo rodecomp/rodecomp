@@ -736,18 +736,20 @@ void CEffectPrim::Render(int argument) {
           continue;
         }
         const float radius = slot.maxHeight;
+        const vector3d& vecNow = slot.vecTNow;
+        const vector3d& vecPre = slot.vecTPre;
         for (int i = 0; i <= 10; ++i) {
-          curB.y = slot.vecTNow.y;
+          curB.y = vecNow.y;
           std::int16_t angle = static_cast<std::int16_t>(this->state.slots[ec].rotStart + 36 * i);
           if (angle >= 360) {
             angle -= 360;
           }
           const float cosAngle = g_cosTable[angle];
-          curB.x = (radius * 4.0f) * cosAngle + this->state.slots[ec].vecTNow.x;
-          curB.z = (radius * 4.0f) * g_sinTable[angle] + this->state.slots[ec].vecTNow.z;
-          curT.x = radius * cosAngle + slot.vecTPre.x;
-          curT.z = radius * g_sinTable[angle] + slot.vecTPre.z;
-          curT.y = slot.vecTPre.y;
+          curB.x = (radius * 4.0f) * cosAngle + vecNow.x;
+          curB.z = (radius * 4.0f) * g_sinTable[angle] + vecNow.z;
+          curT.x = radius * cosAngle + vecPre.x;
+          curT.z = radius * g_sinTable[angle] + vecPre.z;
+          curT.y = vecPre.y;
           if (i != 0) {
             this->RenderTeiRect(&rpCnt, slot.alphaB, prevB, curB, curT, prevT, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
           }
