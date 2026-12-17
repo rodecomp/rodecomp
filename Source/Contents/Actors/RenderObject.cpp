@@ -5523,7 +5523,8 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     g_session.PlaySkillEffect(skillId, hitCount, this, static_cast<CGameActor*>(target));
   }
 
-  if (target != nullptr && this != target && !CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type) && this->render.state != ST_ATTACK2 &&
+  const bool keepAttackMotion = CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type);
+  if (target != nullptr && this != target && !keepAttackMotion && this->render.state != ST_ATTACK2 &&
       this->render.state != ST_ATTACK) {
     this->Face(targetPos.x, targetPos.z);
   }
