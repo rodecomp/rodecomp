@@ -290,8 +290,8 @@ __forceinline void UpdateSegmentVerticesBody<2>(CRotateBgEffect* effect, CPartic
     EffectPoint edge[2];
     const float scale = particle->scale;
     edge[0].z = scale * sine;
-    edge[0].x = scale * cosine;
     edge[0].y = -particle->animationParameter;
+    edge[0].x = scale * cosine;
     particle->vertices[3].x = edge[0].x;
     particle->vertices[3].y = edge[0].y;
     particle->vertices[3].z = edge[0].z;
