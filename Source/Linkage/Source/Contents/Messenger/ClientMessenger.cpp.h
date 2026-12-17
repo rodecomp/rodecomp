@@ -2371,7 +2371,7 @@ inline auto std::_Hash<std::_Umap_traits<unsigned int,EquipmentProperties::CEqui
   }
 
   _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *>>(_V0));
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _V0.first, _V0.second);
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
     _Target = _Find_last(std::_Umap_traits<unsigned int,EquipmentProperties::CEquipmentExpansion *,std::_Uhash_compare<unsigned int,std::hash<unsigned int>,std::equal_to<unsigned int> >,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentExpansion *> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
@@ -2393,7 +2393,7 @@ inline auto std::_Hash<std::_Umap_traits<unsigned __int64,EquipmentPropertyDefin
   }
 
   _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *>>(_V0));
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _V0.first, _V0.second);
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
     _Target = _Find_last(std::_Umap_traits<unsigned __int64,EquipmentPropertyDefinition *,std::_Uhash_compare<unsigned __int64,std::hash<unsigned __int64>,std::equal_to<unsigned __int64> >,std::allocator<std::pair<unsigned __int64 const ,EquipmentPropertyDefinition *> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
