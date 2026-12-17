@@ -128,7 +128,8 @@ __declspec(noinline) void Concurrency::details::Resource::sub_E8CF10() {
 
   unsigned int* target;
   do {
-    target = reinterpret_cast<unsigned int*>(static_cast<unsigned char*>(this->regionInfo.AllocationBase) + this->size * (rand() % this->pages));
+    const unsigned int offset = this->size * (rand() % this->pages);
+    target = reinterpret_cast<unsigned int*>(static_cast<unsigned char*>(this->regionInfo.AllocationBase) + offset);
   } while (this->allocation == target);
 
   ScopedTimerLock guard(this->lock);

@@ -48,7 +48,7 @@ inline ScopedTimerLock::ScopedTimerLock(TimerLock* lock) : m_lock(lock), m_owned
 
 // INLINED
 inline ScopedTimerLock::~ScopedTimerLock() {
-  if (this->m_lock->initialized != 0) {
+  if (this->m_owned && this->m_lock->initialized != 0) {
     LeaveCriticalSection(this->m_lock);
   }
 }
