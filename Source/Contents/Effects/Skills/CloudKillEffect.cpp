@@ -131,9 +131,9 @@ static __forceinline void AdvanceSpriteVelocity(CSpriteParticle* particle) {
   const float* values = particle->rotation.values;
   const float speed = particle->acceleration + particle->frameDelay;
   particle->frameDelay = speed;
-  const vector3d velocity = {values[3] * g_zeroValue + values[0] * g_zeroValue + speed * values[6] + values[9] + particle->velocity.x,
-                             values[4] * g_zeroValue + values[1] * g_zeroValue + speed * values[7] + values[10] + particle->velocity.y,
-                             values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11] + particle->velocity.z};
+  const vector3d velocity({values[3] * g_zeroValue + values[0] * g_zeroValue + speed * values[6] + values[9] + particle->velocity.x,
+                           values[4] * g_zeroValue + values[1] * g_zeroValue + speed * values[7] + values[10] + particle->velocity.y,
+                           values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11] + particle->velocity.z});
   particle->velocity = velocity;
 }
 
