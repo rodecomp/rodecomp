@@ -2662,7 +2662,8 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   const float height = this->state.heightSize + this->state.heightSpeed;
   this->state.widthSize += this->state.widthSpeed;
   this->state.longitude += this->state.longSpeed;
-  this->state.heightSize = height;
+  float& heightSize = this->state.heightSize;
+  heightSize = height;
   this->state.latitude += this->state.latiSpeed;
 
   if (this->state.heightSize > this->state.maxHeightSize) {
