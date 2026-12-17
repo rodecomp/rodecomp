@@ -1078,16 +1078,14 @@ CashEmotionPackRefresh CCashEmotionMgr::RefreshUnownedPacks() {
 
     const unsigned int startTime = pack->startTime;
     const unsigned int endTime = pack->endTime;
-    if (((startTime == 0 && (endTime == 0 || now < endTime)) || (endTime == 0 && startTime <= now) ||
-         (now >= startTime && now < endTime)) &&
-        !owned.contains(packId)) {
-      packs.push_back(packId);
+    if ((startTime == 0 && endTime == 0) || (startTime == 0 && endTime != 0 && now < endTime) ||
+        (startTime != 0 && endTime == 0 && startTime <= now) ||
+        (startTime != 0 && endTime != 0 && now >= startTime && now < endTime)) {
+      if (!owned.contains(packId)) {
+        packs.push_back(packId);
+      }
     }
-
-    if (startTime == 0 && endTime == 0) {
-      continue;
-    }
-    if (endTime == 0 && startTime <= now) {
+    if ((startTime == 0 && endTime == 0) || (endTime == 0 && startTime <= now)) {
       continue;
     }
 
