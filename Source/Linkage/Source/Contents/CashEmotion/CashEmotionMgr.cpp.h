@@ -1333,7 +1333,7 @@ inline auto std::_Hash<std::_Umap_traits<int,std::vector<int,std::allocator<int>
   }
 
   _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<int &>(_V0), std::forward<std::vector<int,std::allocator<int> >>(_V1));
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(_V0), std::forward_as_tuple(_V1));
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
     _Target = _Find_last(std::_Umap_traits<int,std::vector<int,std::allocator<int> >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<int,std::allocator<int> > > >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
