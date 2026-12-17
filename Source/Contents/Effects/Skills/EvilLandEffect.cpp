@@ -50,6 +50,7 @@ void CEvilLandEffect::Open() {
         continue;
       }
 
+      auto& particleRef = *particle;
       const float left = static_cast<float>(column);
       particle->columnIndex = column;
       particle->effectId = this->id;
@@ -62,10 +63,10 @@ void CEvilLandEffect::Open() {
       const float bottom = static_cast<float>(row + 1);
       const float top = static_cast<float>(row);
 
-      particle->uv1[0][0] = left * textureStepU;
-      particle->uv2[0][0] = left * alphaStepU;
-      particle->uv1[0][1] = top * textureStepV;
-      particle->uv2[0][1] = top * alphaStepV;
+      particleRef.uv1[0][0] = left * textureStepU;
+      particleRef.uv2[0][0] = left * alphaStepU;
+      particleRef.uv1[0][1] = top * textureStepV;
+      particleRef.uv2[0][1] = top * alphaStepV;
 
       particle->uv1[1][0] = right * textureStepU;
       particle->uv1[1][1] = top * textureStepV;
