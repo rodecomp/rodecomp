@@ -238,6 +238,7 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::vec
 #include "File/ResourcePath.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Contents/Items/ItemInfoMgr.h"
+template __declspec(noinline) void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
 template __declspec(noinline) char** std::allocator<char*>::allocate(const std::size_t);
 
 template <>
