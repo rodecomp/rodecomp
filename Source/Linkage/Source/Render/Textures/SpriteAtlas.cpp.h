@@ -108,8 +108,8 @@ constexpr auto std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >
 
 template <>
 constexpr void std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >::_Umove_if_noexcept(pointer _First, pointer _Last, pointer _Dest) {
-  for (; _First != _Last; ++_First, ++_Dest) {
-    ::new (static_cast<void*>(_Dest)) SpriteAtlasRecord(std::move(*_First));
+  for (pointer p = _First, q = _Dest; p != _Last; ++p, ++q) {
+    *q = *p;
   }
 }
 
