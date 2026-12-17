@@ -122,6 +122,8 @@ inline auto std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair
 #include "Contents/Items/ItemReformMgr.h"
 #include "Contents/Repute/ReputeMgr.h"
 #include "Contents/Quest/RenewQuestMgr.h"
+template <>
+__declspec(noinline) inline std::pair<unsigned int const ,RenewQuestOngoingInfo>::~pair();
 #include "Contents/Items/BarterMarketItemMgr.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Contents/Schedule/CheckGDISchedule.h"
