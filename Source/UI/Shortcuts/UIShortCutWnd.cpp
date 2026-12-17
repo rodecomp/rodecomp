@@ -290,11 +290,13 @@ __forceinline void UIShortCutWnd::PlaceRowButtons() {
 // INLINED
 __forceinline void UIShortCutWnd::ResizeRows() {
   int height = this->m_grid.rows * 33;
+  int extra;
   if (g_session.ItemSlotActive()) {
-    height += 43;
+    extra = 43;
   } else {
-    height += 10;
+    extra = 10;
   }
+  height += extra;
   if (height == this->geometry.height) {
     return;
   }
