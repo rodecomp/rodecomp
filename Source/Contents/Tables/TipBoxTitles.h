@@ -18,7 +18,9 @@ struct TipBoxImage {
 };
 
 struct TipBoxEntry {
-  TipBoxEntry() noexcept;
+  // OFFSET: 0x007ABEC0
+  // FUNCTION: fn_09118
+  TipBoxEntry() noexcept = default;
   ~TipBoxEntry();
   /* 0000 */ std::string title;
   /* 0018 */ unsigned char randomEligible;

@@ -54,11 +54,6 @@ namespace {
   }
 }
 
-// OFFSET: 0x007ABEC0
-// FUNCTION: fn_09118
-TipBoxEntry::TipBoxEntry() noexcept {
-}
-
 // OFFSET: 0x007AC380
 // FUNCTION: fn_46589
 TipBoxEntry::~TipBoxEntry() {
@@ -72,9 +67,7 @@ CTipBoxMgr::CTipBoxMgr()
       m_maximumId(17),
       m_entries{},
       m_randomList{},
-      m_currentEntry{},
-      paragraphIndex(0),
-      m_missing{} {
+      paragraphIndex(0) {
   this->m_initialized = true;
   this->currentTipId = 0;
   this->maxTipId = 0;
