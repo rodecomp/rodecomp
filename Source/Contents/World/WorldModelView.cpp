@@ -304,10 +304,10 @@ void CView::Render() {
   const float y = this->camera.target.y - this->frame.eye.y;
   const float x = this->camera.target.x - this->frame.eye.x;
   const float z = this->camera.target.z - this->frame.eye.z;
-  renderer->viewDirectionX = x;
   renderer->viewDirectionY = y;
+  renderer->viewDirectionX = x;
   renderer->viewDirectionZ = z;
-  const float inverseLength = 1.0f / SquareRoot(x * x + y * y + z * z);
+  const float inverseLength = 1.0f / SquareRoot(renderer->viewDirectionX * renderer->viewDirectionX + renderer->viewDirectionY * renderer->viewDirectionY + renderer->viewDirectionZ * renderer->viewDirectionZ);
   renderer->viewDirectionX *= inverseLength;
   renderer->viewDirectionY *= inverseLength;
   renderer->viewDirectionZ *= inverseLength;
