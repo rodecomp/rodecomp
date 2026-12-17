@@ -240,6 +240,12 @@ template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;
 template void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
 template bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
 template <>
+// OFFSET: 0x00D52A00
+// FUNCTION: fn_21899
+__declspec(noinline) constexpr std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Umove(pointer _First, pointer _Last, pointer _Dest) {
+  return std::_Uninitialized_move(_First, _Last, _Dest, _Getal());
+}
+template <>
 // OFFSET: 0x00D01A90
 // FUNCTION: fn_21529
 template <>
