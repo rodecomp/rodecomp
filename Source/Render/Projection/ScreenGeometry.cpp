@@ -73,8 +73,8 @@ void DrawDashedScreenLine(
     return;
   }
 
-  float dy = end.y - start.y;
   float dx = end.x - start.x;
+  float dy = end.y - start.y;
   const float inverse = 1.0f / SquareRoot(dx * dx + dy * dy);
   dx = inverse * dx;
   dy = inverse * dy;
@@ -87,7 +87,9 @@ void DrawDashedScreenLine(
   const ScreenPoint dashStep = {dash * dx, dash * dy};
   float nextY = dashStep.y + currentY;
   float nextX = dashStep.x + currentX;
-  float distance = PointDistance(start, ScreenPoint(nextX, nextY));
+  const float distX = nextX - start.x;
+  const float distY = nextY - start.y;
+  float distance = SquareRoot(distX * distX + distY * distY);
   if (!(length > distance)) {
     return;
   }
@@ -107,7 +109,9 @@ void DrawDashedScreenLine(
     currentY = halfDash.y + nextY;
     nextX = dashStep.x + currentX;
     nextY = dashStep.y + currentY;
-    distance = PointDistance(start, ScreenPoint(nextX, nextY));
+    const float distX = nextX - start.x;
+    const float distY = nextY - start.y;
+    distance = SquareRoot(distX * distX + distY * distY);
   } while (length > distance);
 }
 
