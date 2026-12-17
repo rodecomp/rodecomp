@@ -204,7 +204,7 @@ template <>
 constexpr std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::vector<TownInfo, std::allocator<TownInfo>>>::
   pair(std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::vector<TownInfo, std::allocator<TownInfo>>>&& _Right) noexcept(
     std::is_nothrow_constructible_v<
-      std::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>> &&
+      std::basic_string<char, std::char_traits<char>, std::allocator<char>> const, std::basic_string<char, std::char_traits<char>, std::allocator<char>>&> &&
     std::is_nothrow_constructible_v<std::vector<TownInfo, std::allocator<TownInfo>>, std::vector<TownInfo, std::allocator<TownInfo>>>
   )
     : first(_Right.first), second(std::forward<std::vector<TownInfo,std::allocator<TownInfo> >>(_Right.second)) {}
