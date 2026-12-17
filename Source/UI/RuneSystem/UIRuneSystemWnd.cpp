@@ -2414,7 +2414,9 @@ int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       UIRuneSetList* decomList = this->m_lists[2];
       const int count = CRuneSystemMgr::GetInstance()->UpdateOwnedDecomItems();
       if (decomList->total != count) {
-        decomList->SetRange(std::max(count - 10, 0), 10, count);
+        int firstHolder[1] = {std::max(count - 10, 0)};
+        const int& first = firstHolder[0];
+        decomList->SetRange(first, 10, count);
         decomList = this->m_lists[2];
         const int previous = decomList->position;
         const int next = decomList->maximum < 0 ? decomList->maximum : 0;
