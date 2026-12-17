@@ -1054,12 +1054,12 @@ CashEmotionPackRefresh CCashEmotionMgr::RefreshUnownedPacks() {
   bool changed = false;
   const unsigned int now = this->ToServerTime(_time32(nullptr));
 
-  std::unordered_map<int, char> owned;
+  std::unordered_map<int, int> owned;
   for (int packId : this->m_ownedPacks) {
     owned.emplace(packId, 1);
   }
 
-  std::unordered_map<int, char> unowned;
+  std::unordered_map<int, int> unowned;
   for (int packId : this->m_unownedPacks) {
     unowned.emplace(packId, 1);
   }
