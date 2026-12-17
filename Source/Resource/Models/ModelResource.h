@@ -26,6 +26,10 @@ struct ModelPositionKey {
 };
 
 struct ModelScaleKey {
+  ModelScaleKey& operator=(const ModelScaleKey& other) {
+    std::memcpy(this, &other, sizeof(*this));
+    return *this;
+  }
   /* 0000 */ int frame;
   /* 0004 */ float scale[3];
   /* 0010 */ float rotation[4];
@@ -51,6 +55,10 @@ struct ModelRotationKey {
 };
 
 struct ModelTextureKey {
+  ModelTextureKey& operator=(const ModelTextureKey& other) {
+    std::memcpy(this, &other, sizeof(*this));
+    return *this;
+  }
   /* 0000 */ int frame;
   /* 0004 */ float value;
 };

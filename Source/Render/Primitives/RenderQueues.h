@@ -21,6 +21,10 @@ enum RenderSubmitFlags : std::uint16_t {
 };
 
 struct DepthPrimitive {
+  DepthPrimitive& operator=(const DepthPrimitive& other) {
+    std::memcpy(this, &other, sizeof(*this));
+    return *this;
+  }
   /* 0000 */ float depth;
   /* 0004 */ RenderCommand* primitive;
 
