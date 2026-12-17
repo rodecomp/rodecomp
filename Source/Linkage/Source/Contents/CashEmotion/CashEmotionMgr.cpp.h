@@ -535,7 +535,7 @@ inline auto std::_Hash<std::_Umap_traits<int,std::basic_string<char,std::char_tr
   }
 
   _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), _Key, std::move(_Str));
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(_Key), std::forward_as_tuple(std::move(_Str)));
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
     _Target = _Find_last(_Newnode._Ptr->_Myval.first, _Hashval);
@@ -1311,7 +1311,7 @@ inline auto std::_Hash<std::_Umap_traits<int,std::unordered_map<int,CashEmotionD
   }
 
   _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<int &>(_V0), std::forward<std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > &>(_V1));
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int &>(_V0)), std::forward_as_tuple(std::forward<std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > &>(_V1)));
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
     _Target = _Find_last(std::_Umap_traits<int,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > >,std::_Uhash_compare<int,CashEmotionKeyHash,std::equal_to<int> >,std::allocator<std::pair<int const ,std::unordered_map<int,CashEmotionData,CashEmotionKeyHash,std::equal_to<int>,std::allocator<std::pair<int const ,CashEmotionData> > > > >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
@@ -1355,7 +1355,7 @@ inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits
   }
 
   _Check_max_size();
-  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_V0), std::forward<int &>(_V1));
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_V0)), std::forward_as_tuple(std::forward<int &>(_V1)));
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
     _Target = _Find_last(std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,false>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
