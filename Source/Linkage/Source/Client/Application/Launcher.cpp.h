@@ -110,3 +110,4 @@
 
 template NEO_PACKAGEITEM::CNeoPackageItemMgr* Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::GetInstance();
 template NEO_PACKAGEITEM::CPaidPackageItemMgr* Singleton<NEO_PACKAGEITEM::CPaidPackageItemMgr>::GetInstance();
+extern template CSelectPackageItemMgr* Singleton<CSelectPackageItemMgr>::GetInstance();
