@@ -1,12 +1,9 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Ground/GroundGeometry.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Models/ModelActor.h"
 #include "Contents/Models/ModelNode.h"
 #include "Contents/World/World.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Renderer.h"
 #include "Render/Textures/Texture.h"
 
@@ -45,22 +42,22 @@ namespace {
 
     for (unsigned component = 0; component < 3; ++component) {
       const float color = amount * diffuse[component] + ambient[component];
-      output[component] = color < g_projectionDepthNumerator ? color : g_projectionDepthNumerator;
+      output[component] = color < 1.0f ? color : 1.0f;
     }
   }
 
   // INLINED
   unsigned char Scale(float factor, float light, unsigned char channel) {
     const float value = (factor * light) * static_cast<float>(channel);
-    return static_cast<unsigned char>(g_unshadedColorScale < value ? g_unshadedColorScale : value);
+    return static_cast<unsigned char>(255.0f < value ? 255.0f : value);
   }
 
   // INLINED
   ModelColor LitColor(std::uint32_t source, float alpha, std::uint32_t shaded, const float* light) {
+    const float factor = shaded > 0u ? 0.5f : 1.0f;
     ModelColor color;
     color.value = source;
-    color.a = static_cast<unsigned char>(alpha * g_unshadedColorScale);
-    const float factor = shaded > 0u ? g_depthAverageHalf : g_projectionDepthNumerator;
+    color.a = static_cast<unsigned char>(alpha * 255.0f);
     color.r = Scale(factor, light[0], color.r);
     color.g = Scale(factor, light[1], color.g);
     color.b = Scale(factor, light[2], color.b);
@@ -183,7 +180,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       for (unsigned corner = 0; corner < 3; ++corner) {
         g_modelFaceColors[index * 3 + corner].value = this->model->color;
-        g_modelFaceColors[index * 3 + corner].a = static_cast<unsigned char>(this->alpha * g_unshadedColorScale);
+        g_modelFaceColors[index * 3 + corner].a = static_cast<unsigned char>(this->alpha * 255.0f);
       }
     }
     break;
@@ -200,8 +197,8 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     const std::uint16_t texture = face->texture;
     CTexture* image = this->textures.data()[texture % this->textures.size()];
 
-    const float u = static_cast<float>(image->ImageWidth()) / static_cast<float>(image->TextureWidth());
-    const float v = static_cast<float>(image->ImageHeight()) / static_cast<float>(image->TextureHeight());
+    const float u = static_cast<float>(static_cast<double>(image->ImageWidth())) / static_cast<float>(static_cast<double>(image->TextureWidth()));
+    const float v = static_cast<float>(static_cast<double>(image->ImageHeight())) / static_cast<float>(static_cast<double>(image->TextureHeight()));
 
     while (face != end && face->texture == texture) {
       for (unsigned corner = 0; corner < 3; ++corner) {
