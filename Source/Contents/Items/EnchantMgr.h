@@ -40,6 +40,9 @@ struct EnchantOptionInfo {
 };
 
 struct EnchantInfo {
+  // INLINED
+  __forceinline EnchantInfo() = default;
+
   /* 0000 */ std::vector<int> targetItems;
   /* 000C */ uint32_t condition1;
   /* 0010 */ uint32_t condition2;

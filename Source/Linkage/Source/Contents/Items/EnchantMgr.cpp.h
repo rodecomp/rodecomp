@@ -1,5 +1,9 @@
 #pragma once
 
+#include <map>
+template <>
+std::_Tree<std::_Tmap_traits<int, int, std::less<int>, std::allocator<std::pair<int const, int>>, 0>>::~_Tree() noexcept;
+
 #include "Contents/Items/EnchantMgr.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
@@ -44,6 +48,13 @@ template <>
 inline EnchantOptionInfo & std::map<unsigned int,EnchantOptionInfo,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EnchantOptionInfo> > >::operator[](unsigned int const & _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
+
+template <>
+template <>
+// OFFSET: 0x0067EB10
+// FUNCTION: fn_05499
+__declspec(noinline) std::pair<unsigned __int64 const, EnchantInfo>::pair(std::piecewise_construct_t, std::tuple<unsigned __int64 const&> _Val1, std::tuple<> _Val2)
+    : first(std::get<0>(_Val1)), second() {}
 
 template <>
 // OFFSET: 0x00681FE0
