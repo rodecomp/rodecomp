@@ -4291,7 +4291,7 @@ void CGrannyPc::RenderModel(
   bounds.bottom = 0.0f;
   bounds.offset = reciprocalDepth;
 
-  for (int mesh = 0; mesh < model->instance->meshCount; ++mesh) {
+  for (int mesh = 0; model->instance->meshCount - 1 >= mesh; ++mesh) {
     if (layer == 0) {
       model->deformBuffer = this->vertices[mesh];
     } else {
@@ -4342,8 +4342,8 @@ void CGrannyPc::RenderModel(
         output.u = vertex.uv[0];
         output.v = vertex.uv[1];
         const float shade = lightY * vertex.normal[1] + lightX * vertex.normal[0] + lightZ * vertex.normal[2];
-        const float inverseShade = g_projectionDepthNumerator - shade;
-        const float upperShade = g_projectionDepthNumerator < inverseShade ? g_projectionDepthNumerator : inverseShade;
+        const float inverseShade = 1.0f - shade;
+        const float upperShade = 1.0f < inverseShade ? 1.0f : inverseShade;
         const float shadeFactor = 0.0f > upperShade ? 0.0f : upperShade;
         const unsigned brightness =
           static_cast<unsigned>(shadeFactor * static_cast<float>(light.intensity) + static_cast<float>(255 - light.intensity));
