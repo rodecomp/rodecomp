@@ -135,7 +135,8 @@ template <typename Char> FMT_FUNC Char decimal_point_impl(locale_ref) {
 FMT_API FMT_FUNC format_error::~format_error() noexcept = default;
 #endif
 
-FMT_FUNC std::system_error vsystem_error(int error_code, string_view format_str,
+// INLINED
+FMT_FUNC __declspec(noinline) std::system_error vsystem_error(int error_code, string_view format_str,
                                          format_args args) {
   auto ec = std::error_code(error_code, std::generic_category());
   return std::system_error(ec, vformat(format_str, args));

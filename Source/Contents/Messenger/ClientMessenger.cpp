@@ -58,8 +58,34 @@
 #include <cstdlib>
 #include <ctime>
 #include <format>
+#define FMT_HEADER_ONLY
 #include <fmt/format.h>
 #include <fmt/xchar.h>
+namespace fmt {
+namespace v9 {
+namespace detail {
+// INLINED
+template <>
+__forceinline auto count_digits<3, unsigned __int64>(unsigned __int64 n) -> int {
+  int num_digits = 0;
+  do {
+    ++num_digits;
+  } while ((n >>= 3) != 0);
+  return num_digits;
+}
+}
+}
+}
+#include <fmt/format-inl.h>
+namespace fmt {
+namespace v9 {
+namespace detail {
+template auto decimal_point_impl<char>(locale_ref) -> char;
+template auto thousands_sep_impl<char>(locale_ref) -> thousands_sep_result<char>;
+}
+}
+}
+
 #include <list>
 #include <map>
 #include <new>
