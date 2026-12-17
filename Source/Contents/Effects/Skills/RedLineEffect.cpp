@@ -147,7 +147,7 @@ __forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle
 
 // OFFSET: 0x00B71940
 // FUNCTION: fn_46051
-__declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
+void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -168,12 +168,15 @@ __declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* parti
 
   const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
   const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  float flatValues[1] = {width * g_cosTable[particle->phaseParameter]};
+  const float& flat = flatValues[0];
   const float cosAngle = g_cosTable[angle];
-  const float sinAngle = g_sinTable[angle];
-  const float flat = width * g_cosTable[particle->phaseParameter];
-  const float offsetZ = flat * sinAngle;
-  const float offsetX = flat * cosAngle;
+  float offsetXValues[1] = {flat * cosAngle};
+  const float& offsetX = offsetXValues[0];
   const float rise = width * g_sinTable[particle->phaseParameter];
+  const float sinAngle = g_sinTable[angle];
+  float offsetZValues[1] = {flat * sinAngle};
+  const float& offsetZ = offsetZValues[0];
 
   EffectPoint points[2];
   EffectPoint& inner = points[0];
@@ -219,7 +222,8 @@ __declspec(noinline) void CRedLineEffect::UpdateSegmentVertices(CParticle* parti
   this->previousPoints[0].z = inner.z;
   this->previousPoints[1].x = outer.x;
   this->previousPoints[1].y = outer.y;
-  this->previousPoints[1].z = outer.z;}
+  this->previousPoints[1].z = outer.z;
+}
 
 // OFFSET: 0x00B71BF0
 // FUNCTION: fn_46052
@@ -245,7 +249,7 @@ void CRedLineEffect::UpdateSegment(CParticle* particle) {
     particle->speedParameter = std::max(particle->speedParameter - 5.0f, 0.0f);
   }
 
-  this->UpdateSegmentVerticesCore(particle);
+  this->UpdateSegmentVertices(particle);
 }
 
 // INLINED
