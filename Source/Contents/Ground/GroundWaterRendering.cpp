@@ -107,19 +107,18 @@ void GroundGeometry::DrawWaterCell(
 ) {
   const float level = this->WaterLevel(column, row);
   unsigned partition;
-
   if (this->waterPartitioned) {
     partition = static_cast<unsigned>(this->WaterPartition(column, row));
   } else {
     partition = 0;
   }
-
-  const GroundWater* const surfaces = &this->waterSurfaces[0];
+  const GroundWater* surfacesHolder[1] = {&this->waterSurfaces[0]};
+  const GroundWater* const& surfaces = surfacesHolder[0];
   float middle;
   float first;
   float last;
 
-  if (0.0f != surfaces[partition].parameters.height) {
+  if (0.0f != *reinterpret_cast<const volatile float*>(&surfaces[partition].parameters.height)) {
     const auto waveHeight = [surfaces, partition, level](int diagonal) {
       const float angle = static_cast<float>(diagonal) * surfaces[partition].parameters.pitch + surfaces[partition].phase;
       const float wave = ClientSine(static_cast<int>(angle));
