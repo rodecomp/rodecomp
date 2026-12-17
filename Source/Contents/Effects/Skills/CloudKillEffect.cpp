@@ -188,8 +188,8 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
   AdvanceSpriteVelocityForProcess(particle);
   auto& positionRef = particle->position;
   positionRef.x = center.x + origin.x + particle->velocity.x;
-  positionRef.y = center.y + origin.y + particle->velocity.y;
   positionRef.z = center.z + origin.z + particle->velocity.z;
+  positionRef.y = center.y + origin.y + particle->velocity.y;
   particle->angle = particle->spin + particle->angle;
   const float alpha = static_cast<float>(particle->alpha);
   const int age = particle->elapsedFrames;
