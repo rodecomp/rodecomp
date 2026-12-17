@@ -53,7 +53,9 @@ CThemidaMgr::~CThemidaMgr() {
 // FUNCTION: fn_08237
 unsigned char* ThemidaKeyEncoderA::Generate(const unsigned char* input) {
   PakUniformRandom random(std::random_device{}());
-  FillRandomBytes(reinterpret_cast<char*>(this->m_key), reinterpret_cast<char*>(this->m_key) + 5, random);
+  char* lastHolder[1] = {reinterpret_cast<char*>(this->m_key) + 5};
+  char* const& last = lastHolder[0];
+  FillRandomBytes(reinterpret_cast<char*>(this->m_key), last, random);
   for (int index = 0; index < 4; ++index) {
     this->m_key[index + 5] = input[index] ^ this->m_key[index + 1] ^ this->m_key[index];
   }
@@ -64,7 +66,9 @@ unsigned char* ThemidaKeyEncoderA::Generate(const unsigned char* input) {
 // FUNCTION: fn_08238
 unsigned char* ThemidaKeyEncoderB::Generate(const unsigned char* input) {
   PakUniformRandom random(std::random_device{}());
-  FillRandomBytes(reinterpret_cast<char*>(this->m_key), reinterpret_cast<char*>(this->m_key) + 5, random);
+  char* lastHolder[1] = {reinterpret_cast<char*>(this->m_key) + 5};
+  char* const& last = lastHolder[0];
+  FillRandomBytes(reinterpret_cast<char*>(this->m_key), last, random);
   for (int index = 0; index < 4; ++index) {
     this->m_key[index + 5] = input[index] ^ this->m_key[index + 1] ^ this->m_key[index];
   }
