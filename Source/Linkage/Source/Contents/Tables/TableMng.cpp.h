@@ -67,6 +67,8 @@ constexpr void std::vector<YExcel::BasicExcelCell,std::allocator<YExcel::BasicEx
   }
 }
 
+template __declspec(noinline) void std::vector<std::vector<YExcel::BasicExcelCell>>::_Tidy() noexcept;
+
 // OFFSET: 0x00C88D20
 // FUNCTION: fn_20549
 template <>
