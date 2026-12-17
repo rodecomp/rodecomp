@@ -107,6 +107,8 @@ constexpr auto std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >
 }
 
 template <>
+// OFFSET: 0x00570440
+// FUNCTION: fn_02419
 constexpr void std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >::_Umove_if_noexcept(pointer _First, pointer _Last, pointer _Dest) {
   for (pointer p = _First, q = _Dest; p != _Last; ++p, ++q) {
     *q = *p;
