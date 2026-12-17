@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstring>
 #include <vector>
+template __declspec(noinline) void std::vector<GroundWater>::_Change_array(GroundWater* const, const std::size_t, const std::size_t);
 
 template <>
 // OFFSET: 0x00AC38C0

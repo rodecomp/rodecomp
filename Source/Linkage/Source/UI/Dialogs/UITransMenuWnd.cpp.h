@@ -2,6 +2,8 @@
 
 #include <vector>
 #include "UI/Dialogs/UITransMenuWnd.h"
+template __declspec(noinline) TransMenuItem* std::allocator<TransMenuItem>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<TransMenuItem>::_Change_array(TransMenuItem* const, const std::size_t, const std::size_t);
 
 template <>
 // OFFSET: 0x00951670
