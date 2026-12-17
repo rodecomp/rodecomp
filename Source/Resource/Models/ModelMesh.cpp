@@ -71,12 +71,11 @@ void ModelMesh::CalculateNormals() {
     auto& normal = this->faceNormals[index];
     const ModelFace& face = faces[index];
     const std::uint16_t v0 = face.vertices[0];
-    const std::uint16_t v1 = face.vertices[1];
     const std::uint16_t v2 = face.vertices[2];
     const auto& first = this->vertices[v0];
     const auto& third = this->vertices[v2];
     const float x1 = first[0] - third[0];
-    const auto& second = this->vertices[v1];
+    const auto& second = this->vertices[face.vertices[1]];
     const float y1 = first[1] - third[1];
     const float z1 = first[2] - third[2];
     const float x2 = second[0] - third[0];
