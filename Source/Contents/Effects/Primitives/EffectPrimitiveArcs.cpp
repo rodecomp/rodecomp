@@ -1109,15 +1109,19 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
         rightAngle -= 360;
       }
       vector3d left;
+      left.x = this->state.slots[ec].maxHeight * g_cosTable[leftAngle];
       left.z = this->state.slots[ec].maxHeight * g_sinTable[leftAngle];
       const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
       const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
-      left.x = this->state.slots[ec].maxHeight * g_cosTable[leftAngle] * rotCos;
-      left.y = this->state.slots[ec].maxHeight * g_cosTable[leftAngle] * rotSin + this->state.slots[ec].height[0];
+      const float leftX = left.x;
+      left.x = leftX * rotCos;
+      left.y = leftX * rotSin + this->state.slots[ec].height[0];
       vector3d right;
+      right.x = this->state.slots[ec].maxHeight * g_cosTable[rightAngle];
       right.z = this->state.slots[ec].maxHeight * g_sinTable[rightAngle];
-      right.x = this->state.slots[ec].maxHeight * g_cosTable[rightAngle] * rotCos;
-      right.y = this->state.slots[ec].maxHeight * g_cosTable[rightAngle] * rotSin + this->state.slots[ec].height[0];
+      const float rightX = right.x;
+      right.x = rightX * rotCos;
+      right.y = rightX * rotSin + this->state.slots[ec].height[0];
       const int high = angle + 25;
       const int low = angle - 25;
       const int backRightAngle = high - 180 < 0 ? high - 180 + 360 : high - 180;
