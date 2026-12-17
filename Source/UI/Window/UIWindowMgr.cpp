@@ -2191,7 +2191,7 @@ std::vector<unsigned char> UIWindowMgr::SaveReplayWindows() {
 // FUNCTION: fn_17132
 void UIWindowMgr::CloseMiniPartyWindow(int id) {
   g_session.EraseMiniPartyRecord(id);
-  this->closedMiniPartyIds.push_back(id);
+  this->closedMiniPartyIds.emplace_back(id);
   RefreshPartyWindows(&g_session);
 }
 
@@ -4785,9 +4785,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   if (!this->IsOrderFixed(orderId)) {
     this->RemoveOrder(orderId);
     if (orderId == WID_NAVIGATIONV4WND) {
-      this->windowHistory.emplace_back(int(orderId));
+      this->windowHistory.emplace_back(orderId);
     } else {
-      this->windowHistory.emplace_front(int(orderId));
+      this->windowHistory.emplace_front(orderId);
     }
   }
 
@@ -5496,7 +5496,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->illustWnd = static_cast<UIIllustWnd*>(window);
       window->SetSize(4, 4);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
-      this->rendered.emplace_front(window);
+      this->AddRenderedFront(window);
       this->illustWnd->renderLayer = 2;
       this->rendered.sort(higherLayer);
     } else {
@@ -7670,14 +7670,11 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   if (window) {
     window->SetId(id);
     this->windows[(WindowId&)id] = window;
-    const auto findRoot = [&window]() {
-      UIWindow* root = window;
-      while (root->parent) {
-        root = root->parent;
-      }
-      return root;
-    };
-    this->keyboardCommandRootWnd = findRoot();
+    UIWindow* root = window;
+    while (root->parent) {
+      root = root->parent;
+    }
+    this->keyboardCommandRootWnd = root;
   }
 
   auto transientEntry = std::find(this->rendered.begin(), this->rendered.end(), this->privateAirplaneWnd);
