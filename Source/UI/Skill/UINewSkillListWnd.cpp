@@ -321,11 +321,11 @@ void UINewSkillListWnd::DrawSkillList() {
         }
       }
 
-      int red = shade;
-      int green = shade;
-      if (skill.level > this->SkillAt(index, true).level) {
-        red = 255;
-        green = 0;
+      int red = 255;
+      int green = 0;
+      if (skill.level <= this->SkillAt(index, true).level) {
+        red = shade;
+        green = shade;
       }
       const int textX = x + 112;
       const int textY = y + 47;
@@ -342,10 +342,10 @@ void UINewSkillListWnd::DrawSkillList() {
         if (usesLevel) {
           int useLevel = g_session.UseLevel(static_cast<int>(skill.id));
           if (useLevel <= 0) {
-            useLevel = skill.level;
+            useLevel = level;
           }
-          if (useLevel > skill.level) {
-            useLevel = skill.level;
+          if (useLevel > level) {
+            useLevel = level;
           }
           levelX = (this->m_locked == 0 ? 37 : 25) + textX;
           std::sprintf(text, "%2d", useLevel);
