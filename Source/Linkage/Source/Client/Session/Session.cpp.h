@@ -138,6 +138,8 @@ std::allocator<std::_Tree_node<std::pair<const int, SessionShop>, void*>>::alloc
 template __declspec(noinline) std::_List_node<int, void*>*
 std::allocator<std::_List_node<int, void*>>::allocate(const std::size_t);
 template __declspec(noinline) std::map<std::string, MapPosEntry>::map();
+template <>
+__declspec(noinline) inline std::pair<int const, PartyBookingEntry>::~pair();
 template __declspec(noinline) void std::vector<std::map<int, std::pair<int, int>>>::_Tidy() noexcept;
 template __declspec(noinline) const char* EncryptedName<14, 0x875FCDF1E7A1795FULL>::Text();
 template const char* EncryptedName<14, 0x072D2D872D259D5BULL>::Text();
