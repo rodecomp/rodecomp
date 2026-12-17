@@ -17,7 +17,7 @@ std::size_t SkillIdHash::operator()(const int& id) const {
 }
 
 // INLINED
-CPlayerSkillBundle::lcEXCInfo::lcEXCInfo() {
+CPlayerSkillBundle::lcEXCInfo::lcEXCInfo() : previous(0), target(0) {
 }
 
 // INLINED
