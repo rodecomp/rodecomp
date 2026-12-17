@@ -627,21 +627,25 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   points[1].z = reachZ + points[0].z;
 
   RenderVertex* vertices = particle->vertices;
-  vertices[3].y = points[0].y;
-  vertices[1].y = points[1].y;
-  vertices[3].x = points[0].x;
-  vertices[3].z = points[0].z;
-  vertices[1].x = points[1].x;
-  vertices[1].z = points[1].z;
+  RenderVertex& vertex0 = vertices[0];
+  RenderVertex& vertex1 = vertices[1];
+  RenderVertex& vertex2 = vertices[2];
+  RenderVertex& vertex3 = vertices[3];
+  vertex3.y = points[0].y;
+  vertex1.y = points[1].y;
+  vertex3.x = points[0].x;
+  vertex3.z = points[0].z;
+  vertex1.x = points[1].x;
+  vertex1.z = points[1].z;
 
   auto& [edge0, edge1] = effect->coneEdge;
   if (segment != 0) {
-    vertices[0].x = edge1.x;
-    vertices[0].y = edge1.y;
-    vertices[0].z = edge1.z;
-    vertices[2].x = effect->coneEdge[0].x;
-    vertices[2].y = effect->coneEdge[0].y;
-    vertices[2].z = effect->coneEdge[0].z;
+    vertex0.x = edge1.x;
+    vertex0.y = edge1.y;
+    vertex0.z = edge1.z;
+    vertex2.x = effect->coneEdge[0].x;
+    vertex2.y = effect->coneEdge[0].y;
+    vertex2.z = effect->coneEdge[0].z;
   }
 
   edge0.x = points[0].x;
