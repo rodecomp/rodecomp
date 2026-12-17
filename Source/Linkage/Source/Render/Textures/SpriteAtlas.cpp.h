@@ -21,6 +21,11 @@ constexpr void std::vector<CTexture*, std::allocator<CTexture*>>::_Change_array(
 #include <timeapi.h>
 
 template <>
+constexpr auto std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+template <>
+constexpr void std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >::_Umove_if_noexcept(pointer _First, pointer _Last, pointer _Dest);
+
+template <>
 template <>
 // OFFSET: 0x0056EB20
 // FUNCTION: fn_02398
@@ -92,6 +97,20 @@ constexpr void std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >
   _CATCH_END
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
+}
+
+template <>
+// OFFSET: 0x00570400
+// FUNCTION: fn_02418
+constexpr auto std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}
+
+template <>
+constexpr void std::vector<SpriteAtlasRecord,std::allocator<SpriteAtlasRecord> >::_Umove_if_noexcept(pointer _First, pointer _Last, pointer _Dest) {
+  for (; _First != _Last; ++_First, ++_Dest) {
+    ::new (static_cast<void*>(_Dest)) SpriteAtlasRecord(std::move(*_First));
+  }
 }
 
 template <>
