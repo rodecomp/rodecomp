@@ -5478,8 +5478,9 @@ void CEZ2STREffect::OnProcess() {
     const float* shift = actor->GetExtent(extent);
     const float shiftX = factor * shift[0];
     const float shiftY = factor * shift[1];
-    particle->m_shiftY = shiftY;
-    particle->m_shiftX = shiftX;
+    float scaled[2] = {shiftX, shiftY};
+    particle->m_shiftX = scaled[0];
+    particle->m_shiftY = scaled[1];
   }
 
   this->particle->m_lift = actor->hover.offset;
