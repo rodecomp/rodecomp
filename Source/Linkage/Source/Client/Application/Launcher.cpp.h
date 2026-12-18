@@ -1,5 +1,9 @@
 #pragma once
 
+#include <vector>
+template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
+template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
+
 #include "Client/Application/Launcher.h"
 #include "Utility/Cipher/EncryptedName.h"
 #include "Utility/Cipher/XorBytes.h"
