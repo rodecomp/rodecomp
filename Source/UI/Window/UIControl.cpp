@@ -2463,7 +2463,7 @@ void CUITextViewer::ScrollTo(int position) {
   int y = this->paddingTop;
   const CUIVScrollBar* bar = this->scrollBar;
   if (bar->dragging || bar->total <= bar->visible) {
-    const int space = this->geometry.height - this->paddingBottom - this->paddingTop;
+    const int space = this->geometry.height - this->paddingBottom - y;
     if (this->textY == 6) {
       y += (space - this->contentHeight) / 2;
     } else if (this->textY == 8) {
@@ -2471,10 +2471,11 @@ void CUITextViewer::ScrollTo(int position) {
     }
   }
 
-  for (const auto& child : this->childPositions) {
-    UIWindow* window = child.first;
-    window->Move(this->paddingLeft + child.second.x, child.second.y - position + y);
-    window->Show(window->geometry.y + window->geometry.height >= 0 && window->geometry.y < this->geometry.height);
+  auto& children = this->childPositions;
+  for (const auto& child : children) {
+    UIWindow& window = *child.first;
+    window.Move(this->paddingLeft + child.second.x, child.second.y + y - position);
+    window.Show(window.geometry.y + window.geometry.height >= 0 && window.geometry.y < this->geometry.height);
   }
 }
 
