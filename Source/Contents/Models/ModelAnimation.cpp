@@ -271,7 +271,10 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
     {
       ModelRotationKey result;
       result.frame = 0;
-      float dot = ((b.rotation[0] * a.rotation[0] + b.rotation[1] * a.rotation[1]) + b.rotation[2] * a.rotation[2]) + b.rotation[3] * a.rotation[3];
+      float dot = b.rotation[0] * a.rotation[0];
+      dot += b.rotation[1] * a.rotation[1];
+      dot += b.rotation[2] * a.rotation[2];
+      dot += b.rotation[3] * a.rotation[3];
 
       if (dot < 0.0f) {
         a.rotation[1] = -a.rotation[1];
@@ -301,10 +304,10 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
         amount = ClientSin(amount * 3.141592f);
       }
 
-      result.rotation[3] = b.rotation[3] * amount + a.rotation[3] * firstWeight;
+      result.rotation[0] = b.rotation[0] * amount + a.rotation[0] * firstWeight;
       result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
-      result.rotation[1] = b.rotation[1] * amount + firstWeight * a.rotation[1];
-      result.rotation[0] = b.rotation[0] * amount + firstWeight * a.rotation[0];
+      result.rotation[1] = b.rotation[1] * amount + a.rotation[1] * firstWeight;
+      result.rotation[3] = b.rotation[3] * amount + a.rotation[3] * firstWeight;
       rotation.MakeRotation(result);
     }
   }
