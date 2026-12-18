@@ -87,10 +87,8 @@ void UIRoMapWnd::DrawDashedArrow(
         segmentColor += 0x33000000;
       }
 
-      current.x = halfStepX + next.x;
-      next.x = current.x + stepX;
-      current.y = halfStepY + next.y;
-      next.y = current.y + stepY;
+      current = {halfStepX + next.x, halfStepY + next.y};
+      next = {current.x + stepX, current.y + stepY};
     } while (PointDistance(start, next) < visibleDistance);
   }
 
@@ -108,12 +106,13 @@ void UIRoMapWnd::DrawDashedArrow(
     p1.x = tipBaseX + headX * normal.x;
     p1.y = tipBaseY + headX * normal.y;
     const float doubledStepX = (headX * direction.x + headX * direction.x);
+    const float doubledStepY = (headX * direction.y + headX * direction.y);
     p3.x = p1.x + doubledStepX;
-    p3.y = p1.y + (headX * direction.y + headX * direction.y);
+    p3.y = p1.y + doubledStepY;
     p0.x = tipBaseX - headX * normal.x;
     p0.y = tipBaseY - headX * normal.y;
     p2.x = doubledStepX + p0.x;
-    p2.y = (headX * direction.y + headX * direction.y) + p0.y;
+    p2.y = doubledStepY + p0.y;
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
