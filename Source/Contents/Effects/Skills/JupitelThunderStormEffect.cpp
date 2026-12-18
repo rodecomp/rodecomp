@@ -105,6 +105,7 @@ void CJupitelThunderStormEffect::Open() {
       if (bolt) {
         const int range = (rings * 10 + 25) / 2;
         const int corner = index % 4;
+        __assume(corner >= 0 && corner < 4);
         int offsetX;
         float offsetZ;
         if (range == 0) {
@@ -125,6 +126,7 @@ void CJupitelThunderStormEffect::Open() {
         bolt->position.z = z;
         bolt->position.y = y;
         bolt->position.x = x;
+        (void)static_cast<volatile int&>(delay);
         bolt->m_delay = delay;
         this->particles.push_back(bolt);
 
