@@ -16,6 +16,7 @@
  * at each function.
  */
 
+#undef _DLL
 #include "pngpriv.h"
 
 #if defined(PNG_READ_SUPPORTED) || defined(PNG_WRITE_SUPPORTED)
