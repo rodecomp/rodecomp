@@ -142,7 +142,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->m_background = new CUIStaticImage();
   this->m_background->SetSize(231, 172);
   this->m_background->Move(0, 17);
-  this->m_background->SetImage(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL));
+  this->m_background->SetImage(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL)));
   this->AddChild(this->m_background);
 
   this->m_titleBar = new CUITitleBar();
@@ -241,22 +241,21 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->AddChild(this->secondTypeText);
 
   this->cancelButton = new CUIImageButton();
-  auto& cancelButton = this->cancelButton;
-  cancelButton->SetSize(58, 20);
-  cancelButton->Move(117, 165);
-  cancelButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_MACROREPORT); });
+  this->cancelButton->SetSize(58, 20);
+  this->cancelButton->Move(117, 165);
+  this->cancelButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_MACROREPORT); });
   {
-    auto* control = cancelButton;
+    auto* control = this->cancelButton;
     control->disabled = 0;
     control->Invalidate();
   }
-  cancelButton->SetImages(
+  this->cancelButton->SetImages(
     OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_normal.bmp", 0x2F8B0F37118D157FULL),
     OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_press.bmp", 0xAD075B8DB599F1CDULL),
     OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_over.bmp", 0x4941FD9F21BBB9FDULL),
     OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_disable.bmp", 0x35E5656B5DEDCD75ULL)
   );
-  this->AddChild(cancelButton);
+  this->AddChild(this->cancelButton);
 
   this->reportButton = new CUIImageButton();
   this->reportButton->SetSize(58, 20);
@@ -290,11 +289,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x7DE349D717D7F123ULL),
     OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x0F15B16B5BAFD57FULL)
   );
-  {
-    auto* control = this->m_firstTypeButton;
-    control->checked = true;
-    control->Invalidate();
-  }
+  this->m_firstTypeButton->SetChecked(true);
   this->AddChild(this->m_firstTypeButton);
 
   this->m_secondTypeButton = new CUIRadioButton();
@@ -312,11 +307,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x839B27DF8F5967B3ULL),
     OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xF3CB6F7711A71B6DULL)
   );
-  {
-    auto* control = this->m_secondTypeButton;
-    control->checked = false;
-    control->Invalidate();
-  }
+  this->m_secondTypeButton->SetChecked(false);
   this->AddChild(this->m_secondTypeButton);
 
   this->warningText = new CUIStaticText();
