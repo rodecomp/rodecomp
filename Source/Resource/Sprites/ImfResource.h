@@ -12,6 +12,11 @@ struct ImfData {
   /* 000C */ std::vector<int> cx;
   /* 0018 */ std::vector<int> cy;
 
+  ImfData() = default;
+  ImfData(const ImfData&) = default;
+  ImfData(ImfData&&) = default;
+  ImfData& operator=(const ImfData&) = default;
+  ImfData& operator=(ImfData&&) = default;
   ~ImfData();
 };
 
