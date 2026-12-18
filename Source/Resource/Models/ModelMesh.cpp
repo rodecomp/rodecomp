@@ -62,25 +62,21 @@ ModelFace::~ModelFace() = default;
 // OFFSET: 0x00551FD0
 // FUNCTION: fn_02011
 void ModelMesh::CalculateNormals() {
-  auto& faces = this->faces;
   if (!this->faceNormals) {
     this->faceNormals = new ShadeVector[this->faceCount];
   }
 
   for (int index = 0; index < this->faceCount; ++index) {
     auto& normal = this->faceNormals[index];
-    const ModelFace& face = faces[index];
-    const std::uint16_t v0 = face.vertices[0];
-    const std::uint16_t v2 = face.vertices[2];
-    const auto& first = this->vertices[v0];
-    const auto& third = this->vertices[v2];
+    const auto& third = this->vertices[this->faces[index].vertices[2]];
+    const auto& first = this->vertices[this->faces[index].vertices[0]];
     const float x1 = first[0] - third[0];
-    const auto& second = this->vertices[face.vertices[1]];
     const float y1 = first[1] - third[1];
     const float z1 = first[2] - third[2];
+    const auto& second = this->vertices[this->faces[index].vertices[1]];
     const float x2 = second[0] - third[0];
-    const float z2 = second[2] - third[2];
     const float y2 = second[1] - third[1];
+    const float z2 = second[2] - third[2];
     normal.x = y2 * z1 - z2 * y1;
     normal.y = z2 * x1 - x2 * z1;
     normal.z = x2 * y1 - y2 * x1;
@@ -91,7 +87,7 @@ void ModelMesh::CalculateNormals() {
 
   for (int face = 0; face < this->faceCount; ++face) {
     for (int corner = 0; corner < 3; ++corner) {
-      adjacent[faces[face].vertices[corner]].push_back(face);
+      adjacent[this->faces[face].vertices[corner]].push_back(face);
     }
   }
 
@@ -100,12 +96,12 @@ void ModelMesh::CalculateNormals() {
   }
 
   for (int index = 0; index < this->faceCount; ++index) {
-    const ModelFace& face = faces[index];
+    const ModelFace& face = this->faces[index];
 
     for (int corner = 0; corner < 3; ++corner) {
       auto& neighbors = adjacent[face.vertices[corner]];
       for (auto it = neighbors.begin(); it != neighbors.end(); ++it) {
-        const ModelFace& other = faces[*it];
+        const ModelFace& other = this->faces[*it];
         for (auto group = face.smoothing.begin(); group != face.smoothing.end(); ++group) {
           if (other.smoothing.end() != std::find(other.smoothing.begin(), other.smoothing.end(), *group)) {
             const ShadeVector& faceNormal = this->faceNormals[*it];
