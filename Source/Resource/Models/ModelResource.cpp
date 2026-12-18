@@ -787,7 +787,10 @@ granny_control* C3dGrannyModelRes::PlayAnimation(unsigned action, granny_model_i
 
 // INLINED
 static void TransformPoint(vector3d& result, const float* point, const matrix& transform) {
-  result.x = point[0] * transform.values[0] + point[1] * transform.values[3] + point[2] * transform.values[6] + transform.values[9];
+  result.x = point[1] * transform.values[3];
+  result.x += point[0] * transform.values[0];
+  result.x += point[2] * transform.values[6];
+  result.x += transform.values[9];
   result.y = point[0] * transform.values[1] + point[1] * transform.values[4] + point[2] * transform.values[7] + transform.values[10];
   result.z = point[0] * transform.values[2] + point[1] * transform.values[5] + point[2] * transform.values[8] + transform.values[11];
 }
