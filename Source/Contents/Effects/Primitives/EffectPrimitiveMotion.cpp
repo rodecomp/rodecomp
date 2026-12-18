@@ -4913,7 +4913,7 @@ namespace {
   // INLINED
   __forceinline int NonNegativeRandom(int range) {
     const int value = rand() % range;
-    return value < 0 ? 0 : value;
+    return value >= 0 ? value : 0;
   }
 }
 
@@ -6734,7 +6734,7 @@ bool CEffectPrim::OnProcess() {
 
         if (process <= 25) {
           const int roll = rand() % 4;
-          this->state.slots[index].alphaB += static_cast<std::int16_t>((roll < 0 ? 0 : roll) + 5);
+          this->state.slots[index].alphaB += static_cast<std::int16_t>((roll >= 0 ? roll : 0) + 5);
         }
 
         if (this->state.slots[index].alphaB < 0) {
@@ -7566,10 +7566,10 @@ bool CEffectPrim::OnProcess() {
 
           if (slot.flag1[1] == 1) {
             const int roll = rand() % 11;
-            turn = static_cast<std::int16_t>((roll < 0 ? 0 : roll) - 5);
+            turn = static_cast<std::int16_t>((roll >= 0 ? roll : 0) - 5);
           } else {
             const int roll = rand() % 31;
-            turn = static_cast<std::int16_t>((roll < 0 ? 0 : roll) - 15);
+            turn = static_cast<std::int16_t>((roll >= 0 ? roll : 0) - 15);
           }
 
           slot.rotStart += turn;
