@@ -4848,7 +4848,11 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIBasicInfoWnd();
       this->basicInfoWnd = static_cast<UIBasicInfoWnd*>(window);
-      window->SetSize(220, g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true ? 71 : 55);
+      int height = 55;
+      if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
+        height = 71;
+      }
+      window->SetSize(220, height);
       window->Move(0, 0);
       this->AddRendered(window);
       this->basicInfoWnd->SendMsg(this->basicInfoWnd, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->basicInfoWndInfo), 0, 0, 0);
