@@ -196,7 +196,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       continue;
     }
 
-    const int cellIndex = GetSlotLayer(g_session.IsSpecialMonsterJob(this->layerViews[type]) ? SPRITE_LAYER_HEAD : type);
+    const int cellIndex = GetSlotLayer(!g_session.IsSpecialMonsterJob(this->layerViews[type]) ? type : SPRITE_LAYER_HEAD);
     const int frameIndex = this->frameIndex;
     if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
@@ -334,7 +334,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       this->renderBounds.Include(&quad.top);
     }
 
-    const std::uint32_t* palette = sprites[type]->palette;
+    CSprRes* typeSprite = sprites[type];
+    const std::uint32_t* palette = typeSprite->palette;
     switch (type) {
       case SPRITE_LAYER_BODY:
         if (this->appearance[2] > 0) {
@@ -389,9 +390,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         break;
       }
       default: {
+        RenderPrimitive* command = this->BuildSpriteQuad(quad, palette, blend, 0.0f, 0.0f);
         CharacterRenderDrawItem item;
         item.flags = blend;
-        item.command = this->BuildSpriteQuad(quad, palette, blend, 0.0f, 0.0f);
+        item.command = command;
         commands.push_back(item);
         break;
       }
@@ -405,8 +407,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
   }
 
-  float maxBottom = depthBias;
   float maxTop = depthBias;
+  float maxBottom = depthBias;
   for (auto& entryPair : quads) {
     float bottom = entryPair.second.quad.bottomRhw;
     float top = entryPair.second.quad.topRhw;
