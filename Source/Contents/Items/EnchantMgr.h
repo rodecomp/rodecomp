@@ -16,7 +16,8 @@ struct EnchantPerfectInfo {
   /* 0008 */ std::map<int, int> materials;
 };
 
-struct EnchantRandomUpgradeInfo : EnchantPerfectInfo {
+struct EnchantRandomUpgradeInfo {
+  /* 0000 */ EnchantPerfectInfo require;
   /* 0010 */ std::map<int, uint64_t> rates;
 };
 

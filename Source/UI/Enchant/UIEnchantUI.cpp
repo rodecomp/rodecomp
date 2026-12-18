@@ -1596,7 +1596,7 @@ bool CUIUpgradeRandom::LoadEnchantList() {
   }
 
   this->enchantList->UpdateScrollBar();
-  this->SetCost(base->second);
+  this->SetCost(base->second.require);
   return true;
 }
 

@@ -364,8 +364,8 @@ void CEnchantMgr::SetRandomUpgradeRequire(uint64_t group, uint32_t optionKey, co
                                                  const std::map<std::string, int>& materials) {
   int itemId = ItemDbToIdMgr()->GetItemID(itemName);
   if (itemId != ITEMID_NONE) {
-    m_enchants[group].options[optionKey].randomUpgrades[itemId].cost = cost;
-    m_enchants[group].options[optionKey].randomUpgrades[itemId].materials = ConvertMaterials(materials);
+    m_enchants[group].options[optionKey].randomUpgrades[itemId].require.cost = cost;
+    m_enchants[group].options[optionKey].randomUpgrades[itemId].require.materials = ConvertMaterials(materials);
   }
 }
 
