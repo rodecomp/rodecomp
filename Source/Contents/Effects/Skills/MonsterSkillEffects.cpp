@@ -2901,6 +2901,15 @@ void CRandomHitEffect::Open() {
   }
 }
 
+// INLINED
+static __forceinline vector3d RandomHitPosition(const vector3d& offset, const vector3d& base) {
+  vector3d position;
+  position.y = base.y + offset.y;
+  position.z = base.z + offset.z;
+  position.x = offset.x + base.x;
+  return position;
+}
+
 // OFFSET: 0x007208A0
 // FUNCTION: fn_07362
 void CRandomHitEffect::OnProcess() {
@@ -2909,14 +2918,9 @@ void CRandomHitEffect::OnProcess() {
   }
 
   CEZ2STRParticle* particle = this->emitter;
-  vector3d base;
-  base = this->positionVector;
-  vector3d offset;
-  offset = particle->offset;
-  vector3d& target = particle->position;
-  target.x = offset.x + base.x;
-  target.y = base.y + offset.y;
-  target.z = base.z + offset.z;
+  vector3d position;
+  position = RandomHitPosition(particle->offset, this->positionVector);
+  particle->position = position;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
   this->active = this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
