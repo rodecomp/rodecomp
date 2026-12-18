@@ -93,7 +93,7 @@ __declspec(noinline) UILoginWnd::~UILoginWnd() = default;
 
 // OFFSET: 0x008A5220
 // FUNCTION: fn_11680
-UIMessageBox::~UIMessageBox() = default;
+__declspec(noinline) UIMessageBox::~UIMessageBox() = default;
 
 // OFFSET: 0x008A54C0
 // FUNCTION: fn_11681
