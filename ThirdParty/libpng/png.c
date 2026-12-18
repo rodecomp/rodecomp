@@ -11,6 +11,7 @@
  * and license in png.h
  */
 
+#undef _DLL
 #include "pngpriv.h"
 
 /* Generate a compiler error if there is an old png.h in the search path. */
