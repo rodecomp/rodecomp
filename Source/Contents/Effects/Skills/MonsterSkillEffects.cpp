@@ -132,6 +132,15 @@ CRootTwistEffect::CRootTwistEffect() : CEffect(EF_SU_SV_ROOTTWIST) {
 __declspec(noinline) CRootTwistEffect::~CRootTwistEffect() {
 }
 
+// INLINED
+static __forceinline vector3d EmitterPosition(const vector3d& offset, const vector3d& base) {
+  vector3d position;
+  position.y = base.y + offset.y;
+  position.z = base.z + offset.z;
+  position.x = offset.x + base.x;
+  return position;
+}
+
 // OFFSET: 0x0070C0B0
 // FUNCTION: fn_07124
 void CCrimsonArrowEffect::OnProcess() {
@@ -140,15 +149,8 @@ void CCrimsonArrowEffect::OnProcess() {
   }
 
   CEZ2STRParticle* emitter = this->emitter;
-  vector3d base;
-  base = this->positionVector;
-  vector3d offset;
-  offset = emitter->offset;
-  emitter->position.x = offset.x + base.x;
-  offset.y += base.y;
-  offset.z += base.z;
-  emitter->position.z = offset.z;
-  emitter->position.y = offset.y;
+  const vector3d& position = EmitterPosition(emitter->offset, this->positionVector);
+  emitter->position = position;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
@@ -1019,15 +1021,8 @@ void CEternalSlashCountEffect::OnProcess() {
   }
 
   CEZ2STRParticle* emitter = this->emitter;
-  vector3d base;
-  base = this->positionVector;
-  vector3d offset;
-  offset = emitter->offset;
-  emitter->position.x = offset.x + base.x;
-  offset.y += base.y;
-  offset.z += base.z;
-  emitter->position.z = offset.z;
-  emitter->position.y = offset.y;
+  const vector3d& position = EmitterPosition(emitter->offset, this->positionVector);
+  emitter->position = position;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
@@ -2901,15 +2896,6 @@ void CRandomHitEffect::Open() {
   }
 }
 
-// INLINED
-static __forceinline vector3d RandomHitPosition(const vector3d& offset, const vector3d& base) {
-  vector3d position;
-  position.y = base.y + offset.y;
-  position.z = base.z + offset.z;
-  position.x = offset.x + base.x;
-  return position;
-}
-
 // OFFSET: 0x007208A0
 // FUNCTION: fn_07362
 void CRandomHitEffect::OnProcess() {
@@ -2919,7 +2905,7 @@ void CRandomHitEffect::OnProcess() {
 
   CEZ2STRParticle* particle = this->emitter;
   vector3d position;
-  position = RandomHitPosition(particle->offset, this->positionVector);
+  position = EmitterPosition(particle->offset, this->positionVector);
   particle->position = position;
   this->emitter->Process(0.0f, 0.0f, 0.0f);
   this->active = this->emitter->Process(0.0f, 0.0f, 0.0f);
