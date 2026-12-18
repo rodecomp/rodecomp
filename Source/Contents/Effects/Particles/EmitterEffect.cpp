@@ -252,7 +252,12 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         particle->alpha = alpha;
       }
 
-      vector3d nextOffset = particle->motionVelocity * this->timeScale * particle->speedParameter;
+      vector3d velocity = particle->motionVelocity;
+      const float speed = particle->speedParameter;
+      velocity.x *= speed;
+      velocity.y *= speed;
+      velocity.z *= speed;
+      vector3d nextOffset = velocity * this->timeScale;
       nextOffset += particle->offset;
       particle->offset = nextOffset;
       vector3d nextPosition = nextOffset;
