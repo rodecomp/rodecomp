@@ -4,8 +4,18 @@
 #include <string>
 #include <vector>
 
+struct ForbiddenWord {
+  /* 0000 */ const char* text;
+
+  // INLINED
+  explicit ForbiddenWord(const char* value) : text(value) {}
+
+  // INLINED
+  ForbiddenWord(const ForbiddenWord& other) noexcept : text(other.text) {}
+};
+
 struct ForbiddenWords {
-  /* 0000 */ std::vector<const char*> words;
+  /* 0000 */ std::vector<ForbiddenWord> words;
 
   ~ForbiddenWords();
   bool Load(const char* name);

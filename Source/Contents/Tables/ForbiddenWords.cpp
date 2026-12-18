@@ -16,8 +16,8 @@ ForbiddenWords g_forbiddenWords;
 // GLOBAL: gl_24642
 static CCommonObject g_forbiddenWordsObject;
 
-// OFFSET: 0x00AE5E50
-// FUNCTION: fn_18060
+// OFFSET: 0x00AE5EE0
+// FUNCTION: fn_48711
 ForbiddenWords::~ForbiddenWords() {
 }
 
@@ -115,7 +115,7 @@ bool ForbiddenWords::Allows(const char* text) const {
       }
     }
     for (auto it = this->words.begin(); it != this->words.end(); ++it) {
-      if (StartsWithWord(current, *it)) {
+      if (StartsWithWord(current, it->text)) {
         _freea(storage);
         return false;
       }
@@ -176,8 +176,8 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
     }
 
     for (auto it = this->words.begin(); it != this->words.end(); ++it) {
-      if (StartsWithWord(current, *it)) {
-        std::strcpy(matchedWord, *it);
+      if (StartsWithWord(current, it->text)) {
+        std::strcpy(matchedWord, it->text);
         LowercaseMatchedWord(matchedWord);
         const char* character = matchedWord;
         const char* end = character + std::strlen(character);
@@ -189,7 +189,7 @@ void ForbiddenWords::Mask(char* text, std::string* value) const {
         }
 
         std::wstring wide(ATL::CA2WEX<128>(lowercase.c_str(), CP_THREAD_ACP));
-        const std::wstring wordWide(ATL::CA2WEX<128>(*it, CP_THREAD_ACP));
+        const std::wstring wordWide(ATL::CA2WEX<128>(it->text, CP_THREAD_ACP));
         const std::size_t position = wide.find(wordWide, wide.size() - std::wstring(ATL::CA2WEX<128>(current, CP_THREAD_ACP)).size());
 
         if (position == std::wstring::npos) {
