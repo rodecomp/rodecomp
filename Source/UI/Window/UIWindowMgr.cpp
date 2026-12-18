@@ -5157,20 +5157,12 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->itemStoreTabWnds[tab] = window;
       store->SetTabIndex(tab);
       int message = 0;
-      switch (id) {
-      case WID_ITEMSTORESUBWND_TAB_0:
-      case WID_ITEMSTORESUBWND_TAB_1:
-      case WID_ITEMSTORESUBWND_TAB_2:
-      case WID_ITEMSTORESUBWND_TAB_3:
+      if (id == WID_ITEMSTORESUBWND_TAB_0 || id == WID_ITEMSTORESUBWND_TAB_1 || id == WID_ITEMSTORESUBWND_TAB_2 || id == WID_ITEMSTORESUBWND_TAB_3) {
         message = tab + 0x5B9;
-        break;
-      case WID_ITEMSTORESUBWND_TAB_4:
+      } else if (id == WID_ITEMSTORESUBWND_TAB_4) {
         message = MSI_STORE_TABNAME_7;
-        break;
-      case WID_ITEMSTORESUBWND_TAB_5:
-      case WID_ITEMSTORESUBWND_TAB_6:
+      } else if (id == WID_ITEMSTORESUBWND_TAB_5 || id == WID_ITEMSTORESUBWND_TAB_6) {
         message = tab + 0x5B8;
-        break;
       }
       window->SetSize(140, 145);
       static_cast<UIItemStoreSubWnd*>(this->itemStoreTabWnds[tab])->SetTitle(LookupMessage(message));
@@ -5187,8 +5179,12 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = store;
       this->itemStoreLastTabWnd = window;
       store->SetTabIndex(7);
+      int message = 0;
+      if (id == WID_ITEMSTORESUBWND_TAB_7) {
+        message = MSI_STORE_TABNAME_6;
+      }
       window->SetSize(140, 145);
-      static_cast<UIItemStoreSubWnd*>(this->itemStoreLastTabWnd)->SetTitle(LookupMessage(id == WID_ITEMSTORESUBWND_TAB_7 ? MSI_STORE_TABNAME_6 : 0));
+      static_cast<UIItemStoreSubWnd*>(this->itemStoreLastTabWnd)->SetTitle(LookupMessage(message));
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
       this->itemStoreLastTabWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->itemStoreFindSlots[7].x), 0, 0, 0);
@@ -7178,9 +7174,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->miniMapWnd == nullptr) {
       window = new UIMiniMapWnd();
       this->miniMapWnd = static_cast<UIMiniMapWnd*>(window);
-      MiniMapWndInfo* miniMapInfo = &this->miniMapWndInfo;
-      window->SetSize(miniMapInfo->expandedWidth, miniMapInfo->expandedHeight);
-      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(miniMapInfo), 0, 0, 0);
+      window->SetSize(this->miniMapWndInfo.expandedWidth, this->miniMapWndInfo.expandedHeight);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->miniMapWndInfo), 0, 0, 0);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
     }
