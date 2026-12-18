@@ -69,8 +69,10 @@ void CooldownOwner::Draw(
   value.vertices[4].y = top;
   value.vertices[8].y = bottom;
   value.vertices[10].y = bottom;
-  value.vertices[14].y = bottom;
-  value.vertices[16].y = bottom;
+  float& yRef14 = value.vertices[14].y;
+  yRef14 = bottom;
+  float& yRef16 = value.vertices[16].y;
+  yRef16 = bottom;
   value.vertices[17].y = static_cast<float>(centerY);
   value.vertices[19].y = static_cast<float>(centerY);
   value.vertices[20].y = top;
