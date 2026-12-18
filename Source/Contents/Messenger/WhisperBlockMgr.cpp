@@ -94,15 +94,6 @@ void CWhisperBlockMgr::Reset() {
   this->m_changes = 0;
 }
 
-struct SpriteLayerResourcesMapDtor : std::map<int, std::pair<CSprRes*, CActRes*>>::_Mybase {
-  ~SpriteLayerResourcesMapDtor();
-};
-
-// OFFSET: 0x007D46A0
-// FUNCTION: fn_47693
-SpriteLayerResourcesMapDtor::~SpriteLayerResourcesMapDtor() {
-}
-
 template <>
 // OFFSET: 0x00518F90
 // FUNCTION: fn_47696

@@ -79,6 +79,17 @@ template void std::list<CharacterRenderDrawItem>::push_back(const CharacterRende
 template __declspec(noinline) std::pair<std::map<int, SpriteLayerQuad>::iterator, bool> std::map<int, SpriteLayerQuad>::_Mybase::emplace<std::pair<int, SpriteLayerQuad>>(std::pair<int, SpriteLayerQuad>&&);
 template std::map<int, SpriteLayerQuad>::_Mybase::~_Tree() noexcept;
 
+template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>>&) noexcept;
+template __forceinline std::map<int, SpriteLayerResources>::_Mybase::~_Tree() noexcept;
+
+// OFFSET: 0x007D46A0
+// FUNCTION: fn_47693
+template __declspec(noinline) std::map<int, SpriteLayerResources>::~map() noexcept;
+
+// OFFSET: 0x0080D680
+// FUNCTION: fn_47694
+template std::map<int, SpriteLayerQuad>::~map() noexcept;
+
 
 template <>
 // OFFSET: 0x008126D0
