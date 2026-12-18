@@ -37,7 +37,7 @@ namespace {
     const float y = ((normal[0] * transform.values[1] + normal[1] * transform.values[4]) + normal[2] * transform.values[7]) + zero;
     const float z = ((normal[0] * transform.values[2] + normal[1] * transform.values[5]) + normal[2] * transform.values[8]) + zero;
     const float inverse = InverseLength((y * y + x * x) + z * z);
-    const float dot = inverse * ((y * direction[1] + x * direction[0]) + z * direction[2]);
+    const float dot = y * inverse * direction[1] + x * inverse * direction[0] + z * inverse * direction[2];
     const float amount = dot > 0.0f ? dot : 0.0f;
 
     for (unsigned component = 0; component < 3; ++component) {
@@ -206,9 +206,10 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
       }
 
       if (this->mesh->textureVertexCount == 0) {
-        for (auto& uv : state->uv) {
-          uv[0] = u;
-          uv[1] = v;
+        float* uv = state->uv[0];
+        for (int corner = 0; corner < 3; ++corner) {
+          *uv++ = u;
+          *uv++ = v;
         }
       } else {
         for (unsigned corner = 0; corner < 3; ++corner) {
