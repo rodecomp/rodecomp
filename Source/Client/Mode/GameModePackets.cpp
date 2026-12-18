@@ -20660,10 +20660,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case WL_TELEKINESIS_INTENSE:
     if (source != nullptr) {
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave(
-        "effect\\Wl_Telekinesis_Intense.wav", player->placement.position.x - source->placement.position.x, 0.0f,
-        player->placement.position.z - source->placement.position.z, 250, 40, 1.0f, 0
-      );
+      const vector3d offset{player->placement.position.x - source->placement.position.x, 0.0f, player->placement.position.z - source->placement.position.z};
+      g_soundMgr->PlayWave("effect\\Wl_Telekinesis_Intense.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   case SU_FRESHSHRIMP:
@@ -21226,10 +21224,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         );
       }
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave(
-        "effect\\ABC_CHAIN_REACTION_SHOT.wav", player->placement.position.x - target->placement.position.x, 0.0f,
-        player->placement.position.z - target->placement.position.z, 250, 40, 1.0f, 0
-      );
+      const vector3d offset{player->placement.position.x - target->placement.position.x, 0.0f, player->placement.position.z - target->placement.position.z};
+      g_soundMgr->PlayWave("effect\\ABC_CHAIN_REACTION_SHOT.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   case EM_SPELL_ENCHANTING:
@@ -21354,19 +21350,22 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case IQ_SECOND_JUDGEMENT:
     if (target != nullptr) {
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\IQ_SECOND_JUDGEMENT.wav", player->placement.position.x - target->placement.position.x, 0.0f, player->placement.position.z - target->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - target->placement.position.x, 0.0f, player->placement.position.z - target->placement.position.z};
+      g_soundMgr->PlayWave("effect\\IQ_SECOND_JUDGEMENT.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   case ABC_UNLUCKY_RUSH:
     if (target != nullptr) {
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\ABC_UNLUCKY_RUSH.wav", player->placement.position.x - target->placement.position.x, 0.0f, player->placement.position.z - target->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - target->placement.position.x, 0.0f, player->placement.position.z - target->placement.position.z};
+      g_soundMgr->PlayWave("effect\\ABC_UNLUCKY_RUSH.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   case ABC_ABYSS_SLAYER:
     if (source != nullptr) {
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\ABC_ABYSS_SLAYER.wav", player->placement.position.x - source->placement.position.x, 0.0f, player->placement.position.z - source->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - source->placement.position.x, 0.0f, player->placement.position.z - source->placement.position.z};
+      g_soundMgr->PlayWave("effect\\ABC_ABYSS_SLAYER.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   case CR_DEFENDER:
@@ -21484,7 +21483,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (summoner != nullptr) {
       g_effectMgr->Spawn(summoner->render.accountId, EF_SERPENS_SHIELD, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_SERPENS_1.wav", player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z};
+      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_SERPENS_1.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   }
@@ -21502,7 +21502,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (summoner != nullptr) {
       g_effectMgr->Spawn(summoner->render.accountId, EF_DILUVIO_ARMOR, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_DILUVIO_1.wav", player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z};
+      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_DILUVIO_1.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   }
@@ -21520,7 +21521,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (summoner != nullptr) {
       g_effectMgr->Spawn(summoner->render.accountId, EF_ARDOR_FLAMEARMOR, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_ARDOR_1.wav", player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z};
+      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_ARDOR_1.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   }
@@ -21532,7 +21534,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (summoner != nullptr) {
       g_effectMgr->Spawn(summoner->render.accountId, EF_PROCELLA_STORM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_PROCELLA_1.wav", player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z};
+      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_PROCELLA_1.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   }
@@ -21550,7 +21553,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (summoner != nullptr) {
       g_effectMgr->Spawn(summoner->render.accountId, EF_TERREMOTUS_PROTECT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_TERREMOTUS_1.wav", player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d offset{player->placement.position.x - summoner->placement.position.x, 0.0f, player->placement.position.z - summoner->placement.position.z};
+      g_soundMgr->PlayWave("effect\\EM_SUMMON_ELEMENTAL_TERREMOTUS_1.wav", offset.x, offset.y, offset.z, 250, 40, 1.0f, 0);
     }
     break;
   }
