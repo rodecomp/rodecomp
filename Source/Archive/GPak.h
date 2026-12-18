@@ -103,7 +103,9 @@ template <class T> struct PakObfuscated {
   // FUNCTION: fn_46759
   PakObfuscated& operator=(const T& value) {
     PakUniformRandom random(1, 0xfe, std::random_device{}());
-    FillRandomBytes(reinterpret_cast<char*>(this->m_mask), reinterpret_cast<char*>(this->m_mask) + sizeof(this->m_mask), random);
+    char* lastHolder[1] = {reinterpret_cast<char*>(this->m_mask) + sizeof(this->m_mask)};
+    char* const& last = lastHolder[0];
+    FillRandomBytes(reinterpret_cast<char*>(this->m_mask), last, random);
 
     const std::uint8_t* bytes = reinterpret_cast<const std::uint8_t*>(&value);
     const std::uint8_t* mask = this->m_mask;
