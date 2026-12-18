@@ -270,11 +270,18 @@ static bool LacksItems(int required, const ITEM_INFO& item) {
 
 // INLINED
 static __forceinline int SelectedSuccessRate(const UIRefiningWnd* window) {
-  if (window->item.itemIndex > 0 && window->materials.size() != 0 && window->selectedMaterial >= 0 &&
-      window->materials.size() > static_cast<unsigned>(window->selectedMaterial)) {
-    return window->materials[window->selectedMaterial].successRate;
+  if (window->item.itemIndex <= 0) {
+    return 0;
   }
-  return 0;
+  const unsigned count = window->materials.size();
+  if (count == 0) {
+    return 0;
+  }
+  const int selected = window->selectedMaterial;
+  if (selected < 0 || count <= static_cast<unsigned>(selected)) {
+    return 0;
+  }
+  return window->materials[selected].successRate;
 }
 
 // OFFSET: 0x007F8E60
