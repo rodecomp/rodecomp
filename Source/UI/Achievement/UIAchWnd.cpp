@@ -805,13 +805,15 @@ void UIAchListWnd::UpdateScroll() {
   this->scrollBar->Invalidate();
 
   for (int index = 0; index < this->rowCount; ++index) {
-    UIButton* button = this->buttons[index];
+    UIButton** buttons = this->buttons;
     if (static_cast<size_t>(this->firstRow + index) >= this->achievementList->size()) {
+      UIButton* button = buttons[index];
       button->SetDisabled(1);
-      this->buttons[index]->Invalidate();
+      button->Invalidate();
     } else {
+      UIButton* button = buttons[index];
       button->SetDisabled(0);
-      this->buttons[index]->Invalidate();
+      button->Invalidate();
     }
   }
 }
