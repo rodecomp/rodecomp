@@ -6209,8 +6209,13 @@ bool CEffectPrim::PrimFloatingMotes() {
         }
       } else {
         if (slots[index].vecBPre.y < 0.0f) {
-          slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.15f + slots[index].vecBPre.x;
-          slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.15f + slots[index].vecBPre.z;
+          if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
+            slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.15f + slots[index].vecBPre.x;
+            slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.15f + slots[index].vecBPre.z;
+          } else {
+            slots[index].vecBPre.x = g_sinTable[static_cast<int>(slots[index].height[0])] * 0.15f + slots[index].vecBPre.x;
+            slots[index].vecBPre.z = g_sinTable[static_cast<int>(slots[index].height[2])] * 0.15f + slots[index].vecBPre.z;
+          }
 
           if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
             if (slots[index].vecBPre.y < -50.0f) {
