@@ -24,9 +24,13 @@ namespace {
     float y[4];
     float z[4];
     for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
-      y[row] = *(values + index + 1);
-      x[row] = *(values + index);
-      z[row] = *(values + index + 2);
+      float vref = *(values + index);
+      float tmp0 = *(values + index + 1);
+      y[row] = tmp0;
+      float tmp1 = vref;
+      x[row] = tmp1;
+      float tmp2 = *(values + index + 2);
+      z[row] = tmp2;
     }
 
     for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
