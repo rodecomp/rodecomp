@@ -608,7 +608,7 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   int angle = static_cast<int>(step * segment + particle->angle);
   angle %= 360;
 
-  const int& tilt = particle->phaseParameter;
+  const int tilt = particle->phaseParameter;
   const float cosTilt = g_cosTable[tilt];
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
