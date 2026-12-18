@@ -545,10 +545,10 @@ void CGameMode::LoadCooldownRecords(const void* packet) {
 }
 
 // GLOBAL: gl_24794
-int g_charViewOffsetX;
+static int g_charViewOffsetX;
 
 // GLOBAL: gl_24795
-int g_charViewOffsetY;
+static int g_charViewOffsetY;
 
 // OFFSET: 0x0092E570
 // FUNCTION: fn_12678
