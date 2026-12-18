@@ -2847,9 +2847,9 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       matrix rotation;
       rotation.MakeYRotation((static_cast<float>(index) * 90.0f + 45.0f) / 180.0f * 3.141592f);
       vector3d spot;
-      spot.x = rotation.values[0] * 15.0f + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + target->placement.position.x;
-      spot.y = rotation.values[1] * 15.0f + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + target->placement.position.y;
-      spot.z = rotation.values[2] * 15.0f + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + target->placement.position.z;
+      spot.x = rotation.v11 * 15.0f + rotation.v21 * 0.0f + rotation.v31 * 0.0f + rotation.v41 + target->placement.position.x;
+      spot.y = rotation.v12 * 15.0f + rotation.v22 * 0.0f + rotation.v32 * 0.0f + rotation.v42 + target->placement.position.y;
+      spot.z = rotation.v13 * 15.0f + rotation.v23 * 0.0f + rotation.v33 * 0.0f + rotation.v43 + target->placement.position.z;
       effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB, spot, 0, -1, 0, 0);
       effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB_BOTTOM, spot, 0, -1, 0, 0);
     }
