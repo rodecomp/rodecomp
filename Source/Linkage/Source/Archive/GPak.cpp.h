@@ -612,7 +612,7 @@ inline unsigned int PakRanluxBase::operator()() {
 template <>
 // OFFSET: 0x00657C30
 // FUNCTION: fn_05095
-unsigned int std::linear_congruential<unsigned int, 40014, 0, 2147483563>::operator()() noexcept {
+inline unsigned int std::linear_congruential<unsigned int, 40014, 0, 2147483563>::operator()() noexcept {
   _Prev = std::_Next_linear_congruential_value<unsigned int, 40014, 0, 2147483563>(_Prev);
   return _Prev;
 }
