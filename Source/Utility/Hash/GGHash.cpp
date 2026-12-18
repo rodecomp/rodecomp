@@ -28,7 +28,7 @@ static const DWORD* FindHash(const DWORD* table, DWORD count, DWORD value) {
 
 // OFFSET: 0x004016E0
 // FUNCTION: fn_46728
-__declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* table, DWORD count, DWORD nameHash, DWORD fileHash) {
+static const GGHashEntry* FindEntry(const GGHashEntry* table, DWORD count, GGHashEntry key) {
   DWORD remaining = count;
   const GGHashEntry* base = table;
 
@@ -37,10 +37,10 @@ __declspec(noinline) const GGHashEntry* __fastcall FindEntry(const GGHashEntry* 
     const DWORD midNameHash = base[half].nameHash;
     const DWORD midFileHash = base[half].fileHash;
     const GGHashEntry* mid = &base[half];
-    if (nameHash == midNameHash && fileHash == midFileHash) {
+    if (key.nameHash == midNameHash && key.fileHash == midFileHash) {
       return mid;
     }
-    if (fileHash >= midFileHash && (fileHash > midFileHash || nameHash > midNameHash)) {
+    if (key.fileHash >= midFileHash && (key.fileHash > midFileHash || key.nameHash > midNameHash)) {
       base = mid + 1;
       --remaining;
     }
@@ -196,7 +196,8 @@ int CGGHash::VerifyHash(const wchar_t* name, DWORD hash) {
     return 1;
   }
   const GGHashEntry* entries = reinterpret_cast<const GGHashEntry*>(&table[count + 1]);
-  if (FindEntry(entries, count, nameCrc, nameHash) == NULL) {
+  const GGHashEntry key = {nameCrc, nameHash};
+  if (FindEntry(entries, count, key) == NULL) {
     return 2;
   }
   return 0;
