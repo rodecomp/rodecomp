@@ -170,7 +170,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
   for (int row = 0; row < this->height; ++row) {
     for (int column = 0; column < this->width; ++column) {
       const int index = row * this->width + column;
-      GroundCell* cells = this->cells.data();
+      GroundCell* cells = &this->cells[0];
       GroundCell& cell = cells[index];
       CellNormals& cellNormals = normals[index];
       const GroundCellRecord& record = resource.cells[index];
