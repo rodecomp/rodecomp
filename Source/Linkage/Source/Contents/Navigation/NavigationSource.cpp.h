@@ -31,6 +31,19 @@ template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(co
 template __declspec(noinline) std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
 template __declspec(noinline) void std::vector<PathCell>::push_back(const PathCell&);
 template __declspec(noinline) void std::_Destroy_range<std::allocator<NaviRouteLine>>(NaviRouteLine*, NaviRouteLine* const, std::allocator<NaviRouteLine>&) noexcept;
+template __declspec(noinline) void std::_Destroy_range<std::allocator<NavigationTarget>>(NavigationTarget*, NavigationTarget* const, std::allocator<NavigationTarget>&) noexcept;
+template __declspec(noinline) void std::vector<NavigationTarget>::_Destroy(NavigationTarget*, NavigationTarget*);
+
+template <>
+// INLINED
+constexpr void std::vector<NavigationTarget, std::allocator<NavigationTarget>>::clear() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  _My_data._Orphan_all();
+  std::_Destroy_range(_Myfirst, _Mylast, _Getal());
+  _Mylast = _Myfirst;
+}
 
 // OFFSET: 0x00B881F0
 // FUNCTION: fn_19365
