@@ -10907,25 +10907,25 @@ void CRagEffect::SkyCloud(char kind) {
 
     auto setPanel = [this, index](char panel) { this->scene.lastPrim->state.slots[index].flag1[2] = panel; };
     if (kind == 3) {
-      setPanel(FIELD_PANEL_PEACH);
+      __assume(kind == 3); setPanel(FIELD_PANEL_PEACH);
     } else if (kind == 5) {
-      setPanel(FIELD_PANEL_DARK_RED);
+      __assume(kind == 5); setPanel(FIELD_PANEL_DARK_RED);
     } else if (kind == 7) {
-      setPanel(FIELD_PANEL_BLACK);
+      __assume(kind == 7); setPanel(FIELD_PANEL_BLACK);
     } else if (kind == 8) {
-      setPanel(FIELD_PANEL_PALE_RED);
+      __assume(kind == 8); setPanel(FIELD_PANEL_PALE_RED);
     } else if (kind == 9) {
-      setPanel(FIELD_PANEL_ANIMATED_WHITE);
+      __assume(kind == 9); setPanel(FIELD_PANEL_ANIMATED_WHITE);
     } else if (kind == 15) {
-      setPanel(FIELD_PANEL_LOWERED_WHITE);
+      __assume(kind == 15); setPanel(FIELD_PANEL_LOWERED_WHITE);
     } else if (kind == 11) {
-      setPanel(FIELD_PANEL_DARK_RED);
+      __assume(kind == 11); setPanel(FIELD_PANEL_DARK_RED);
     } else if (kind == 12) {
-      setPanel(FIELD_PANEL_BLACK);
+      __assume(kind == 12); setPanel(FIELD_PANEL_BLACK);
     } else if (kind == 13) {
-      setPanel(FIELD_PANEL_PALE_RED);
+      __assume(kind == 13); setPanel(FIELD_PANEL_PALE_RED);
     } else if (kind == 14) {
-      setPanel(FIELD_PANEL_INDIGO);
+      __assume(kind == 14); setPanel(FIELD_PANEL_INDIGO);
     } else {
       setPanel(FIELD_PANEL_WHITE_ALPHA_BLEND);
     }
