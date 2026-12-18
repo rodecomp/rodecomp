@@ -24605,6 +24605,8 @@ void CGameMode::ReceiveTalkboxChatContents(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D3C390
+// FUNCTION: fn_48708
 void CGameMode::ReceivePcPurchaseItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.ClearTradeItems();
@@ -24629,6 +24631,8 @@ void CGameMode::ReceivePcPurchaseItemList(const unsigned char* data) {
   sellWindow->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
 }
 
+// OFFSET: 0x00D39DB0
+// FUNCTION: fn_48709
 void CGameMode::ReceiveNpcMarketItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.ClearTradeItems();
