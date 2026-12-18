@@ -56,9 +56,8 @@ void UIRoMapWnd::DrawDashedArrow(
   ScreenPoint normal = {cosine, sine};
   NormalizePoint(normal);
   std::uint32_t segmentColor = 0x33FFFFFF;
-  float side[2] = {static_cast<float>(thickness) * normal.x, static_cast<float>(thickness) * normal.y};
-  const float sideX = side[0];
-  const float sideY = side[1];
+  const float sideX = static_cast<float>(thickness) * normal.x;
+  const float sideY = static_cast<float>(thickness) * normal.y;
   current.x = start.x - static_cast<float>(offset) * normal.x;
   current.y = start.y - static_cast<float>(offset) * normal.y;
   const float stepX = static_cast<float>(stepWidth) * direction.x;
@@ -68,8 +67,7 @@ void UIRoMapWnd::DrawDashedArrow(
   visibleEnd.y = direction.y * visibleDistance + start.y;
   next.y = stepY + current.y;
 
-  const float firstDistance = PointDistance(start, next);
-  if (firstDistance < visibleDistance) {
+  if (PointDistance(start, next) < visibleDistance) {
     const ScreenPoint halfStep = {stepX * 0.5f, stepY * 0.5f};
     const float halfStepX = halfStep.x;
     const float halfStepY = halfStep.y;
@@ -87,8 +85,10 @@ void UIRoMapWnd::DrawDashedArrow(
         segmentColor += 0x33000000;
       }
 
-      current = {halfStepX + next.x, halfStepY + next.y};
-      next = {current.x + stepX, current.y + stepY};
+      current.x = halfStepX + next.x;
+      next.x = current.x + stepX;
+      current.y = halfStepY + next.y;
+      next.y = current.y + stepY;
     } while (PointDistance(start, next) < visibleDistance);
   }
 
@@ -98,20 +98,11 @@ void UIRoMapWnd::DrawDashedArrow(
     const float tipBaseX = tipBase.x;
     const float tipBaseY = tipBase.y;
     const int headX = headSize;
-    ScreenPoint p0;
-    ScreenPoint p1;
-    ScreenPoint p2;
-    ScreenPoint p3;
-    p1.x = tipBaseX + headX * normal.x;
-    p1.y = tipBaseY + headX * normal.y;
-    const float doubledStepY = (headX * direction.y + headX * direction.y);
+    const ScreenPoint p1 = {tipBaseX + headX * normal.x, tipBaseY + headX * normal.y};
     const float doubledStepX = (headX * direction.x + headX * direction.x);
-    p3.x = p1.x + doubledStepX;
-    p3.y = p1.y + doubledStepY;
-    p0.x = tipBaseX - headX * normal.x;
-    p0.y = tipBaseY - headX * normal.y;
-    p2.x = doubledStepX + p0.x;
-    p2.y = doubledStepY + p0.y;
+    const ScreenPoint p3 = {p1.x + doubledStepX, p1.y + (headX * direction.y + headX * direction.y)};
+    const ScreenPoint p0 = {tipBaseX - headX * normal.x, tipBaseY - headX * normal.y};
+    const ScreenPoint p2 = {doubledStepX + p0.x, (headX * direction.y + headX * direction.y) + p0.y};
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
