@@ -10,11 +10,8 @@
 
 #include <algorithm>
 #include <cstdlib>
-#include <cstring>
-#include <intrin.h>
 #include <windows.h>
 #include <timeapi.h>
-#include <memory>
 #include <string>
 
 // OFFSET: 0x00C7C970
@@ -423,52 +420,4 @@ CRagConnection& GetRagConnection() {
   // GLOBAL: gl_24490
   static CRagConnection connection;
   return connection;
-}
-
-struct ConnectionBlock {
-  /* 00000 */ ConnectionBlock* next;
-  /* 00004 */ unsigned char data[0x41004];
-};
-
-struct ConnectionBlockList {
-  /* 0000 */ ConnectionBlock* head;
-  /* 0004 */ int* count;
-};
-
-namespace {
-  // GLOBAL: gl_25135
-  constexpr unsigned char g_codeMarker[6] = {0x33, 0xC0, 0x33, 0xDB, 0x33, 0xC9};
-}
-
-// OFFSET: 0x00C7D930
-// FUNCTION: fn_20410
-void ReleaseConnectionBlocks(int, ConnectionBlockList& list) noexcept {
-  *list.count = 0;
-  ConnectionBlock* block = list.head;
-  while (block) {
-    ConnectionBlock* next = block->next;
-    std::allocator<ConnectionBlock>().deallocate(block, 1);
-    block = next;
-  }
-}
-
-// OFFSET: 0x00C7DF30
-// FUNCTION: fn_20411
-int PacketCodecStub(void* data, std::size_t size, std::size_t* outSize, int) {
-  unsigned char buffer[0x400];
-  volatile std::size_t* const volatile out = outSize;
-  _ReadWriteBarrier();
-  std::memcpy(buffer, data, size);
-  std::memcpy(data, buffer, size);
-  *out = size;
-  return 0;
-}
-
-// OFFSET: 0x00C7E030
-// FUNCTION: fn_20412
-const unsigned char* __stdcall FindCodeMarker(const unsigned char* code) {
-  while (std::memcmp(code, g_codeMarker, sizeof(g_codeMarker)) != 0) {
-    ++code;
-  }
-  return code;
 }
