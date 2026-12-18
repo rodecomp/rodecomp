@@ -195,7 +195,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
 
   while (face != end) {
     const std::uint16_t texture = face->texture;
-    CTexture* image = this->textures.data()[texture % this->textures.size()];
+    CTexture* image = this->textures[texture % this->textures.size()];
 
     const float u = static_cast<float>(static_cast<double>(image->ImageWidth())) / static_cast<float>(static_cast<double>(image->TextureWidth()));
     const float v = static_cast<float>(static_cast<double>(image->ImageHeight())) / static_cast<float>(static_cast<double>(image->TextureHeight()));
