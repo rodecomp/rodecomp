@@ -14,6 +14,7 @@
 #include "Utility/Math/AffineMatrix.h"
 #include <vector>
 
+template __forceinline void std::vector<RenderPrimitive*>::_Change_array(RenderPrimitive** const, const std::size_t, const std::size_t);
 template <>
 template <>
 // OFFSET: 0x00A79630
