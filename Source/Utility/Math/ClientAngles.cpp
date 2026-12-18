@@ -24,15 +24,24 @@ namespace {
     float y[4];
     float z[4];
     for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
-      y[row] = values[index + 1];
-      x[row] = values[index];
-      z[row] = values[index + 2];
+      y[row] = *(values + index + 1);
+      x[row] = *(values + index);
+      z[row] = *(values + index + 2);
     }
 
     for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
-      values[index] = (x[row] * rotation[0] + y[row] * rotation[3]) + z[row] * rotation[6];
-      values[index + 1] = (x[row] * rotation[1] + y[row] * rotation[4]) + z[row] * rotation[7];
-      values[index + 2] = (x[row] * rotation[2] + y[row] * rotation[5]) + z[row] * rotation[8];
+      float sum0 = x[row] * *(rotation + 0);
+      sum0 += y[row] * *(rotation + 3);
+      sum0 += z[row] * *(rotation + 6);
+      *(values + index) = sum0;
+      float sum1 = x[row] * *(rotation + 1);
+      sum1 += y[row] * *(rotation + 4);
+      sum1 += z[row] * *(rotation + 7);
+      *(values + index + 1) = sum1;
+      float sum2 = x[row] * *(rotation + 2);
+      sum2 += y[row] * *(rotation + 5);
+      sum2 += z[row] * *(rotation + 8);
+      *(values + index + 2) = sum2;
     }
 
     values[9] += rotation[9];
