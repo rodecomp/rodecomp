@@ -170,9 +170,8 @@ __declspec(noinline) bool CWorldViewWorld::LoadTexture() {
 // OFFSET: 0x00613D20
 // FUNCTION: fn_46318
 CWorldViewMap* CWorldViewWorld::FindMapAt(unsigned int& mapIndex, int x, int y) const {
-  const unsigned int count = this->maps.size();
   CWorldViewMap* const* maps = this->maps.data();
-  for (unsigned int index = 0; index < count; ++index) {
+  for (unsigned int index = 0; index < this->maps.size(); ++index) {
     const CWorldViewMap* map = maps[index];
     if (map->id < 100 && !map->fields.empty()) {
       const CWorldViewField* first = map->fields.front();
@@ -192,22 +191,8 @@ CWorldViewMap* CWorldViewWorld::FindMapAt(unsigned int& mapIndex, int x, int y) 
 // FUNCTION: fn_04352
 CWorldViewField* CWorldViewWorld::FieldAt(unsigned int& mapIndex, int x, int y) {
   CWorldViewField* result = nullptr;
-  for (unsigned int index = 0; index < this->maps.size(); ++index) {
-    bool hit;
-    if (this->maps[index]->id < 100 && !this->maps[index]->fields.empty()) {
-      const CWorldViewField* first = this->maps[index]->fields.front();
-      hit = AreaContains(first->left, first->top, first->right, first->bottom, x, y);
-    } else {
-      hit = AreaContains(this->maps[index]->left, this->maps[index]->top, this->maps[index]->right, this->maps[index]->bottom, x, y);
-    }
-    if (hit) {
-      mapIndex = index;
-      CWorldViewMap* found = this->maps[index];
-      if (found) {
-        result = found->FieldAt(x, y);
-      }
-      break;
-    }
+  if (CWorldViewMap* map = this->FindMapAt(mapIndex, x, y)) {
+    result = map->FieldAt(x, y);
   }
   return result;
 }
