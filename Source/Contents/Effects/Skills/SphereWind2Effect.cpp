@@ -283,13 +283,13 @@ void CSphereWind2Effect::OnProcess() {
         points[1].x = -(sinAngle * radius);
         points[1].y = radius * g_cosTable[angle];
         points[1].z = 0.0f;
-        const vector3d offset({0.0f, particle->animationParameter, 0.0f});
-        points[2].x = points[0].x - points[1].x + offset.x;
-        points[2].y = points[0].y - points[1].y + offset.y;
-        points[2].z = points[0].z - points[1].z + offset.z;
-        points[3].x = points[0].x + points[1].x + offset.x;
-        points[3].y = points[0].y + points[1].y + offset.y;
-        points[3].z = points[0].z + points[1].z + offset.z;
+        const float offsetY = particle->animationParameter;
+        points[2].x = points[0].x - points[1].x + 0.0f;
+        points[2].y = points[0].y - points[1].y + offsetY;
+        points[2].z = points[0].z - points[1].z + 0.0f;
+        points[3].x = points[0].x + points[1].x + 0.0f;
+        points[3].y = points[0].y + points[1].y + offsetY;
+        points[3].z = points[0].z + points[1].z + 0.0f;
         StoreSegment(this->lastPoints, particle, texPart, points);
       }
     }
