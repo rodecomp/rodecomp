@@ -158,6 +158,8 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,AchievementInf
 #include <new>
 #include <utility>
 #include <windows.h>
+template __declspec(noinline) int* std::allocator<int>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 
 template <>
 template <>
