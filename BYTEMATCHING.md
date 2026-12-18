@@ -839,6 +839,16 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
 - **By-value class parameter first.** An extra class-typed EH state with parent 0 for an argument
   temporary disappears when the by-value class parameter comes first in the single-caller static
   helper (fn_19465 +0.025, 34554).
+- **Register arguments without `/GL`: a file-local helper taking a small struct by value.** An
+  original that receives arguments in eax/ecx/edx with no `push`, while other arguments stay on the
+  stack and the caller cleans up, is not proof of `/GL` link-time code generation. For a `static`
+  function the compiler picks its own convention, and a struct passed by value stays on the stack
+  even when scalars move into registers. `FindEntry` (fn_46728, VC 2008 unit) took `(table, count,
+  nameHash, fileHash)` and the compiler moved a hash into ebx; `static ... FindEntry(const
+  GGHashEntry* table, DWORD count, GGHashEntry key)` with `const GGHashEntry key = {crc, hash};` at
+  the call gave all 67 bytes (batch 37009). `/GL` and `/arch:SSE2` each matched only part of the
+  prologue and were not needed. Before changing compiler flags, try `static` plus by-value
+  aggregate arguments.
 
 ### 5.4 Call results and argument evaluation
 
