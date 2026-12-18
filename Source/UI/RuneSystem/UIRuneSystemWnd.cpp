@@ -2153,9 +2153,9 @@ void UIRune_Decom::Paint() {
   }
 
   this->DrawBitmap(200, 329, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_radio2.bmp"))), true);
-  int row = 0;
-  for (int y = 375; y < 483; y += 54, ++row) {
-    const int slotY = y - 6;
+  for (int row = 0; row < 2; ++row) {
+    const int slotY = row * 54 + 369;
+    const int y = row * 54 + 375;
     for (int column = 0; column < 4; ++column) {
       const int x = 216 + column * 54;
       const unsigned int index = row * 4 + column;
