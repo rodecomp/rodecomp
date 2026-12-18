@@ -106,8 +106,8 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
           pixel = *reinterpret_cast<DWORD*>(static_cast<BYTE*>(locked.lpSurface) + y * locked.lPitch + x * pixelBytes);
         }
 
-        const WORD sample = static_cast<WORD>(pixel);
-        bool expected = pattern[k] != 0;
+        const DWORD sample = pixel;
+        bool expected = pattern[k] == 0xFFFFFFFF;
         if (expected) {
           bright += this->UnpackGreen(sample) + this->UnpackBlue(sample) + this->UnpackRed(sample);
         } else {
