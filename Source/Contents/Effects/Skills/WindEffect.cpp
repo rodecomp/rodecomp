@@ -20,9 +20,9 @@ namespace {
 // INLINED
 static void TransformPoint(const matrix& transform, EffectPoint& result) {
   const float* values = transform.values;
-  const float x = result.x;
-  const float y = result.y;
   const float z = result.z;
+  const float y = result.y;
+  const float x = result.x;
   result.x = y * values[3];
   result.x += x * values[0];
   result.x += z * values[6];
