@@ -295,12 +295,12 @@ __forceinline void CWindEffect::UpdateParticleForProcess(CParticle* particle) {
   const EffectPoint& top = points[1];
   RenderVertex& vertex1 = particle->vertices[1];
   RenderVertex& vertex3 = particle->vertices[3];
+  vertex3.z = bottom.z;
   vertex1.y = top.y;
   vertex3.x = bottom.x;
   vertex1.z = top.z;
   vertex3.y = bottom.y;
   vertex1.x = top.x;
-  vertex3.z = bottom.z;
 
   if (particle->columnIndex != 0) {
     const EffectPoint& previousTop = this->lastPoints[1];
