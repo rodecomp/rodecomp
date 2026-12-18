@@ -1727,7 +1727,7 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
     return false;
   }
 
-  return XxHash32(output.data(), 0x60, 0) == header->checksum;
+  return XxHash32(output.data(), 0x60, 0) == source.header->checksum;
 }
 
 // OFFSET: 0x00659B60
