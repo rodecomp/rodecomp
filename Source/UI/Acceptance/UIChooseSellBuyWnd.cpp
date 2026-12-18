@@ -13147,10 +13147,11 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_extraHeight = 0;
     if (this->m_item.identified == 1) {
       for (int index = 0; index < this->m_item.optionCount; ++index) {
-        if (0 == this->m_item.options[index].id) {
+        const auto id = this->m_item.options[index].id;
+        if (0 == id) {
           continue;
         }
-        if (g_itemOptionPlaceholderId == this->m_item.options[index].id) {
+        if (g_itemOptionPlaceholderId == id) {
           std::list<std::string> lines = {LookupMessage(MSI_NEW_RANDOM_OPTION)};
           this->m_cardTexts.insert(std::make_pair(index, lines));
         } else {
