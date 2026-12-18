@@ -877,7 +877,9 @@ int CNavigationManager::RouteFromPlayer() {
 
     if (player.x == this->data.GetCell(&cell)->x && player.y == this->data.GetCell(&cell)->y) {
       this->movementRoute.points.clear();
-      PathCell point = {player.x, player.y, 0, 0};
+      PathCell point{};
+      point.x = player.x;
+      point.y = player.y;
       this->movementRoute.points.push_back(point);
       this->CancelRoute();
       return NAVIGATION_RESULT_HERE;
