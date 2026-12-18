@@ -183,15 +183,15 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
       particle->phaseParameter = oldAngle + (oldAngle + 1 < 360 ? 1 : -359);
       int texPart = particle->columnIndex;
 
-      const float anim = particle->animationParameters[0];
-      float rotation = anim + particle->angle;
+      float& spin = particle->angle;
+      float rotation = particle->animationParameters[0] + spin;
       if (rotation >= fullCircle) {
         rotation -= fullCircle;
       }
-      particle->angle = rotation;
+      spin = rotation;
 
       const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
-      const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
+      const int pitch = static_cast<int>(static_cast<float>(step * texPart) + spin) % 360;
       const int angle = particle->phaseParameter;
       EffectPoint points[4];
       const float radius = particle->speedParameter;
