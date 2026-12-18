@@ -68,7 +68,8 @@ void UIRoMapWnd::DrawDashedArrow(
   visibleEnd.y = direction.y * visibleDistance + start.y;
   next.y = stepY + current.y;
 
-  if (PointDistance(start, next) < visibleDistance) {
+  const float firstDistance = PointDistance(start, next);
+  if (firstDistance < visibleDistance) {
     const float halfDepth = g_depthAverageHalf;
     const ScreenPoint halfStep = {stepX * halfDepth, stepY * halfDepth};
     const float halfStepX = halfStep.x;
@@ -105,8 +106,8 @@ void UIRoMapWnd::DrawDashedArrow(
     ScreenPoint p3;
     p1.x = tipBaseX + headX * normal.x;
     p1.y = tipBaseY + headX * normal.y;
-    const float doubledStepX = (headX * direction.x + headX * direction.x);
     const float doubledStepY = (headX * direction.y + headX * direction.y);
+    const float doubledStepX = (headX * direction.x + headX * direction.x);
     p3.x = p1.x + doubledStepX;
     p3.y = p1.y + doubledStepY;
     p0.x = tipBaseX - headX * normal.x;
