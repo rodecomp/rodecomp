@@ -68,7 +68,8 @@ void CRendererDX7::ApplyFog() {
   }
 
   if (this->fog.enabled) {
-    D3DDEVICEDESC7 capsPair[2] = {g_emptyCapabilitiesDX7};
+    D3DDEVICEDESC7 capsPair[2];
+    capsPair[0] = g_emptyCapabilitiesDX7;
     D3DMATRIX identity;
     identity._24 = 0.0f;
     if (g_deviceOwnerDX7)
@@ -102,7 +103,7 @@ void CRendererDX7::ApplyFog() {
     this->device->SetRenderState(D3DRENDERSTATE_FOGCOLOR, g_worldOverlayColor);
 
     if (g_fogVertexMode == D3DFOG_LINEAR) {
-      if (vertexFog) {
+      if (vertexFog > 0) {
         this->device->SetRenderState(D3DRENDERSTATE_FOGSTART, std::bit_cast<unsigned>(start));
         this->device->SetRenderState(D3DRENDERSTATE_FOGEND, std::bit_cast<unsigned>(end));
         this->device->SetRenderState(D3DRENDERSTATE_FOGDENSITY, std::bit_cast<unsigned>(g_fogDensity));
