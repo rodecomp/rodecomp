@@ -16958,11 +16958,9 @@ void CGameMode::SpawnStateActor(
   entry.gid = gid;
   entry.bodyCostume = body;
   entry.aid = aid;
-  entry.cellX = (posDir[0] << 2) | (posDir[1] >> 6);
-  entry.cellY = ((posDir[1] & 0x3F) << 4) | (posDir[2] >> 4);
-  entry.direction = posDir[2] & 0x0F;
+  DecodePosDir(posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
-  CGameActor* actor = this->scene->GetGameActorByAID(aid);
+  CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
   if (actor) {
     if (objectType == PC_TYPE) {
       actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
@@ -16985,7 +16983,7 @@ void CGameMode::SpawnStateActor(
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
     if (objectType == PC_TYPE) {
-      if (this->partyPosList.find(entry.aid) != this->partyPosList.end() || this->guildPosList.find(entry.aid) != this->guildPosList.end()) {
+      if (this->partyPosList.find(aid) != this->partyPosList.end() || this->guildPosList.find(aid) != this->guildPosList.end()) {
         actor->SetGroupMemberVisible(1);
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
@@ -17043,13 +17041,11 @@ void CGameMode::SpawnStateActor(
 
   if (objectType != PC_TYPE && 0x2D2 == job) {
     actor->SetGuildInfo(actor->GetGdid(), guildVersion);
-    this->ApplyActorStatusEffects(aid, effectState, level, virtue);
-  } else {
-    this->ApplyActorStatusEffects(aid, effectState, level, virtue);
-    if (objectType == PC_TYPE) {
-      int cell[2] = {entry.cellX, entry.cellY};
-      this->scene->AddPcPosFromCell(aid, cell);
-    }
+  }
+  this->ApplyActorStatusEffects(aid, effectState, level, virtue);
+  if (objectType == PC_TYPE) {
+    int cell[2] = {entry.cellX, entry.cellY};
+    this->scene->AddPcPosFromCell(aid, cell);
   }
 }
 
