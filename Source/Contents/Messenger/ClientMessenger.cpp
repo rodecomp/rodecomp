@@ -5468,8 +5468,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 lua_gettable(this->script.GetState(), -2);
                 type = lua_type(this->script.GetState(), -1);
                 if (type == LUA_TTABLE) {
-                  result = 0;
                   lua_pushnil(this->script.GetState());
+                  result = 0;
                   while (lua_next(this->script.GetState(), -2) != 0) {
                     int optionKey;
                     int optionValue;
@@ -5487,7 +5487,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 } else {
                   result = (type != LUA_TNIL) + 1;
                 }
-                lua_settop(this->script.GetState(), -2);
+                lua_settop(script->GetState(), -2);
                 valid = result == 0 || result == 1;
                 this->loadValid &= valid;
                 if (!valid) {
