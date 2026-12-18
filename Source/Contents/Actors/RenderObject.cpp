@@ -3787,25 +3787,27 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       int column;
       int row;
       mode->WorldCell(player->placement.position.x, player->placement.position.y, column, row);
+      const float speed = static_cast<float>(motionSpeed) / 288.0f;
       const auto attackerAid = this->render.accountId;
       if (info->targetAid == attackerAid) {
         effectId = -2;
       }
 
-      ActorDamageMessage message;
-      message.motionSpeed = static_cast<float>(motionSpeed) / 288.0f;
-      message.hitEffect = flag;
-      message.effectId = effectId;
       const auto targetAid = this->hitTargetAid;
+      const std::uint32_t time = delay + timeGetTime();
+      ActorDamageMessage message;
+      message.targetAid = targetAid;
       message.action = action;
-      message.time = timeGetTime() + delay;
+      message.damage = damage;
+      message.time = time;
+      message.attackerAid = attackerAid;
       message.cellX = cellX;
       message.cellY = cellY;
-      message.attackerAid = attackerAid;
-      message.blueDamage = info->blueDamage;
-      message.targetAid = targetAid;
-      message.damage = damage;
+      message.hitEffect = flag;
+      message.effectId = effectId;
       message.monsterValue = 1;
+      message.motionSpeed = speed;
+      message.blueDamage = info->blueDamage;
       message.skillTarget = 0;
 
       if (hitCount == 1) {
