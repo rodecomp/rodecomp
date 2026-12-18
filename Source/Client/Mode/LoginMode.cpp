@@ -3308,6 +3308,17 @@ std::string GenerateRandomKey(unsigned int length, unsigned int seed) {
   }
   return key;
 }
+
+// INLINED
+static int UIX(int x) {
+  return (g_renderer->viewport.width - 640) / 2 + x;
+}
+
+// INLINED
+static int UIY(int y) {
+  return (g_renderer->viewport.height - 480) / 2 + y;
+}
+
 // OFFSET: 0x00D93B20
 // FUNCTION: fn_22297
 void CLoginMode::OnChangeState(int value) {
@@ -3340,9 +3351,7 @@ void CLoginMode::OnChangeState(int value) {
     this->wallpaperName = g_loginWallpaperName;
     UIWindow* window = g_windowMgr.EnsureWindow(WID_SAYDIALOGWND);
     window->Resize(400, 300);
-    const int viewWidth = g_renderer->viewport.width;
-    const int viewHeight = g_renderer->viewport.height;
-    window->Move((viewWidth - 640) / 2 + 120, (viewHeight - 480) / 2 + 90);
+    window->Move(UIX(120), UIY(90));
     constexpr std::array<char, 13> disagreeSource = OBFUSCATE_SOURCE("btn_disagree", 0x9FED7DA189490D5DULL);
     window->SendMsg(nullptr, UM_ADD_BUTTON, ID_CLOSE, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x9FED7DA189490D5DULL, disagreeSource)), 0, 0);
     constexpr std::array<char, 10> agreeSource = OBFUSCATE_SOURCE("btn_agree", 0x452FEF0D7FC95565ULL);
