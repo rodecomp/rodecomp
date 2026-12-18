@@ -1198,11 +1198,19 @@ int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {
     offset = -1;
   } else if ((tokenizer[0] == "/ex" || tokenizer[0] == "/\xC2\xF7\xB4\xDC") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_EX;
-    out[0] = text + (tokenizer[0] == "/ex" ? 4 : 6);
+    if (tokenizer[0] == "/ex") {
+      out[0] = text + 4;
+    } else {
+      out[0] = text + 6;
+    }
     offset = -1;
   } else if ((tokenizer[0] == "/in" || tokenizer[0] == "/\xC7\xD8\xC1\xA6") && tokenizer.TokenCount() >= 2) {
     *talkType = TT_REQ_WHISPER_PC_IN;
-    out[0] = text + (tokenizer[0] == "/in" ? 4 : 6);
+    if (tokenizer[0] == "/in") {
+      out[0] = text + 4;
+    } else {
+      out[0] = text + 6;
+    }
     offset = -1;
   } else if (tokenizer[0] == "/red") {
     *talkType = TT_IS_REDCELL;
