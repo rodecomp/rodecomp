@@ -82,6 +82,8 @@ namespace v9 {
 namespace detail {
 template auto decimal_point_impl<char>(locale_ref) -> char;
 template auto thousands_sep_impl<char>(locale_ref) -> thousands_sep_result<char>;
+template auto decimal_point_impl<wchar_t>(locale_ref) -> wchar_t;
+template auto thousands_sep_impl<wchar_t>(locale_ref) -> thousands_sep_result<wchar_t>;
 }
 }
 }
