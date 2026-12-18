@@ -1161,44 +1161,43 @@ int UINpcTextEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     this->edit->SetText("임시");
   }
 
-  if (argument1 != ID_OK || !this->edit->Length()) {
-    return 0;
-  }
-
-  std::string text(this->edit->Text());
-  const std::size_t newline = text.find('\n');
-  if (newline != std::string::npos) {
-    text = text.substr(0, newline);
-    this->edit->SetText(text.c_str());
-  }
-
-  if (!g_forbiddenWords.Allows(this->edit->Text())) {
-    this->edit->TextColor(255, 0, 0, 0xFFFFFFFF);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BAD_SENTANGE)), 0xFF, 0, 0, 0);
-  } else {
-    CMode* mode = g_modeMgr.currentMode;
-    NavigationLinkParser* parser = g_navigationLinkParser;
-    const bool hasLink = parser->HasLink(std::string(this->edit->Text()));
-    if (hasLink || (!this->edit->LinkedText().empty() && this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty())) {
-      this->edit->SetText("");
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
-      return 0;
+  if (argument1 == ID_OK && this->edit->Length()) {
+    std::string text(this->edit->Text());
+    const std::size_t newline = text.find('\n');
+    if (newline != std::string::npos) {
+      text = text.substr(0, newline);
+      this->edit->SetText(text.c_str());
     }
 
-    if (!this->edit->LinkedText().empty()) {
-      mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->edit->LinkedText().c_str()), 0);
-    } else if (this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty()) {
-      NavigationLinkParser* linkParser = g_navigationLinkParser;
-      if (linkParser->HasUnownedItemLink(std::string(this->m_tagCtrl->linkedText.c_str())) == true) {
+    if (!g_forbiddenWords.Allows(this->edit->Text())) {
+      this->edit->TextColor(255, 0, 0, 0xFFFFFFFF);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BAD_SENTANGE)), 0xFF, 0, 0, 0);
+    } else {
+      CMode* mode = g_modeMgr.currentMode;
+      NavigationLinkParser* parser = g_navigationLinkParser;
+      const bool hasLink = parser->HasLink(std::string(this->edit->Text()));
+      if (hasLink || (!this->edit->LinkedText().empty() && this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty())) {
         this->edit->SetText("");
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
         return 0;
       }
-      mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->m_tagCtrl->linkedText.c_str()), 0);
-    } else {
-      mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), 0, 0);
-    }
 
-    g_windowMgr.CloseWindow(WID_NPCTEXTEDITDIALOGWND);
+      if (!this->edit->LinkedText().empty()) {
+        mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->edit->LinkedText().c_str()), 0);
+      } else if (this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty()) {
+        NavigationLinkParser* linkParser = g_navigationLinkParser;
+        if (linkParser->HasUnownedItemLink(std::string(this->m_tagCtrl->linkedText.c_str())) == true) {
+          this->edit->SetText("");
+          return 0;
+        }
+        mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->m_tagCtrl->linkedText.c_str()), 0);
+      } else {
+        mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), 0, 0);
+      }
+
+      g_windowMgr.CloseWindow(WID_NPCTEXTEDITDIALOGWND);
+      return 0;
+    }
   }
   return 0;
 }
