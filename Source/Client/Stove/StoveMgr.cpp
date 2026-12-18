@@ -169,7 +169,7 @@ void OnStoveInitialized(Stove::PCSDK::CallbackResult callbackResult) {
 
 // OFFSET: 0x0063A7F0
 // FUNCTION: fn_04772
-void OnStoveTermsAgreementFetched(Stove::PCSDK::CallbackResult callbackResult, int unused, const wchar_t* url) {
+__declspec(safebuffers) void OnStoveTermsAgreementFetched(Stove::PCSDK::CallbackResult callbackResult, int unused, const wchar_t* url) {
   static_cast<const TermsAgreementCallback*>(nullptr)->operator()(callbackResult, unused, url);
 }
 
