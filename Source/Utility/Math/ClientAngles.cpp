@@ -176,9 +176,77 @@ void matrix::AppendScale(float x, float y, float z) {
 // OFFSET: 0x00552CA0
 // FUNCTION: fn_02015
 void matrix::AppendTranslate(const float* position) {
+  matrix& self = *this;
+  float x[4], y[4], z[4];
+  float* vref12 = this->values;
+  float* values = self.values;
+  float (&yref)[4] = y;
+  float (&xref)[4] = x;
+  float* xp = x;
+  float (&zref)[4] = z;
+  float* yp = y;
+  float* zp = z;
+  float pos1 = position[1];
+  float pos0 = position[0];
+  float pos2 = position[2];
   matrix translation;
-  translation.MakeTranslate(position[0], position[1], position[2]);
-  Rotate(this->values, translation);
+  matrix& tp = translation;
+  std::memcpy(tp.values, g_identityMatrix, sizeof(tp.values));
+  float pos[3]{pos0, pos1, pos2};
+  const float& posRef = pos[0];
+  float* tv2 = tp.values;
+  *(tv2 + 9) = posRef;
+  const float& posRef1 = pos[1];
+  *(tv2 + 10) = posRef1;
+  *(tv2 + 11) = pos[2];
+  const float* rotation = translation.values;
+  const float* rref12 = translation.values;
+  float r4 = rref12[4];
+  const float& r3 = rref12[3];
+  const float& r7 = rotation[7];
+  const float& r5 = rref12[5];
+  const float& r6 = rotation[6];
+  const float& r1 = rotation[1];
+  const float& r8 = rotation[8];
+  const float& r0 = rotation[0];
+  unsigned index = 0;
+  const float& r2 = rotation[2];
+  for (int row = 0; row <= 3; row++, index += 3) {
+    float vref = *(values + index);
+    float tmp0 = *(values + index + 1);
+    yref[row] = tmp0;
+    float tmp1 = vref;
+    xp[row] = tmp1;
+    float tmp2 = *(values + index + 2);
+    zref[row] = tmp2;
+  }
+  index = 0;
+  for (int row = 0; row <= 3; ++row, index += 3) {
+    float xr2 = xref[row];
+    float yr2 = yp[row];
+    float zr2 = zref[row];
+    float tmp0 = xr2 * r0 + yr2 * r3;
+    tmp0 += zr2 * r6;
+    values[index] = (tmp0);
+    float xr = xref[row];
+    float yr = yp[row];
+    float zr = zref[row];
+    float tmp = xr * r1 + yr * r4;
+    tmp += zr * r7;
+    *(values + index + 1) = (tmp);
+    float tmp2 = xr2 * r2 + yr2 * r5;
+    tmp2 += zr2 * r8;
+    vref12[index + 2] = (tmp2);
+  }
+  const float& r9 = rref12[9];
+  const float& r10 = rref12[10];
+  const float& r11 = rref12[11];
+  float& t9 = values[9];
+  float& t10 = values[10];
+  float& t11 = values[11];
+  vref12[9] = (r9 + t9);
+  vref12[10] = (r10 + t10);
+  vref12[11] = (r11 + t11);
 }
 
 // OFFSET: 0x005554B0
