@@ -8,9 +8,12 @@
 #include <vector>
 
 struct RmaAction {
-  /* 0000 */ int startFrame = -1;
-  /* 0004 */ int endFrame = -1;
-  /* 0008 */ int delay = 4;
+  // INLINED
+  RmaAction() : startFrame(-1), endFrame(-1), delay(4) {}
+
+  /* 0000 */ int startFrame;
+  /* 0004 */ int endFrame;
+  /* 0008 */ int delay;
   /* 000C */ std::vector<int> frames;
 };
 
