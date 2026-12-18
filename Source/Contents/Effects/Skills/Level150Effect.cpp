@@ -133,9 +133,10 @@ void CLevel150Effect::BuildBubbleSegment(CParticle* particle) {
   points[0].x = scale * cosine;
   points[0].y = 5.0f;
   points[0].z = scale * sine;
-  points[1].x = points[0].x + offsetX;
+  float outerXZ[2] = {points[0].x + offsetX, offsetZ + points[0].z};
+  points[1].x = outerXZ[0];
   points[1].y = 5.0f - height;
-  points[1].z = offsetZ + points[0].z;
+  points[1].z = outerXZ[1];
   auto& vertices = particle->vertices;
   float* vertex3 = &vertices[3].x;
   float* vertex1 = &vertices[1].x;
