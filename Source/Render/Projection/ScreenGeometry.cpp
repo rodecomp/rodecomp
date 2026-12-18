@@ -63,12 +63,23 @@ void DrawScreenLine(ScreenPoint start, ScreenPoint end, int thickness, CTexture*
   DrawLineQuad(p0, p1, p2, p3, texture, color);
 }
 
+// INLINED
+static ScreenPoint operator+(const ScreenPoint& a, const ScreenPoint& b) {
+  return ScreenPoint(a.x + b.x, a.y + b.y);
+}
+
+// INLINED
+static ScreenPoint operator*(const ScreenPoint& a, float s) {
+  return ScreenPoint(a.x * s, a.y * s);
+}
+
 // OFFSET: 0x0054E6D0
 // FUNCTION: fn_45915
 void DrawDashedScreenLine(
   ScreenPoint start, ScreenPoint end, int dashLength, int thickness, CTexture* texture, std::uint32_t color
 ) {
-  const float length = PointDistance(start, end);
+  const ScreenPoint delta(end.x - start.x, end.y - start.y);
+  const float length = SquareRoot(delta.x * delta.x + delta.y * delta.y);
   if (0.0f == length) {
     return;
   }
@@ -82,36 +93,29 @@ void DrawDashedScreenLine(
   const float width = static_cast<float>(thickness);
   ScreenPoint side(ClientCos(angle) * width, ClientSin(angle) * width);
   const float dash = static_cast<float>(dashLength);
-  float currentX = start.x;
-  float currentY = start.y;
-  const ScreenPoint dashStep = {dash * dx, dash * dy};
-  float nextY = dashStep.y + currentY;
-  float nextX = dashStep.x + currentX;
-  const float distX = nextX - start.x;
-  const float distY = nextY - start.y;
-  float distance = SquareRoot(distX * distX + distY * distY);
+  ScreenPoint current = start;
+  const ScreenPoint dashStep = ScreenPoint(dx, dy) * dash;
+  ScreenPoint next = current + dashStep;
+  float distance = PointDistance(start, next);
   if (!(length > distance)) {
     return;
   }
 
-  const ScreenPoint halfDash = {dashStep.x * g_depthAverageHalf, dashStep.y * g_depthAverageHalf};
+  const ScreenPoint halfDash = dashStep * g_depthAverageHalf;
   ScreenPoint p0;
   ScreenPoint p1;
   ScreenPoint p2;
   ScreenPoint p3;
   do {
-    p0 = {currentX, currentY};
-    p1 = {currentX + side.x, currentY + side.y};
-    p2 = {nextX, nextY};
-    p3 = {nextX + side.x, nextY + side.y};
+    p0 = {current.x, current.y};
+    p1 = p0 + side;
+    p2 = next;
+    p3 = p2 + side;
     DrawLineQuad(p0, p1, p2, p3, texture, color);
-    currentX = halfDash.x + nextX;
-    currentY = halfDash.y + nextY;
-    nextX = dashStep.x + currentX;
-    nextY = dashStep.y + currentY;
-    const float distX = nextX - start.x;
-    const float distY = nextY - start.y;
-    distance = SquareRoot(distX * distX + distY * distY);
+    current.x = halfDash.x + next.x;
+    current.y = halfDash.y + next.y;
+    next = current + dashStep;
+    distance = PointDistance(start, next);
   } while (length > distance);
 }
 
