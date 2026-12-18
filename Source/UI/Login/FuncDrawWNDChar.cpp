@@ -143,7 +143,10 @@ void FuncDrawWNDChar::Draw(bool option) {
     if (option == true) {
       this->DrawLayerOverlay(layer, resource, frame, palette, FuncDrawOffset(offset));
     } else {
-      this->DrawLayer(layer, resource, frame, palette, offset);
+      FuncDrawOffset layerOffset;
+      layerOffset.x = offset.x;
+      layerOffset.y = offset.y;
+      this->DrawLayer(layer, resource, frame, palette, layerOffset);
     }
   }
 }
@@ -220,6 +223,7 @@ std::list<int> FuncDrawWNDChar::DrawOrder() {
 // OFFSET: 0x007E4D40
 // FUNCTION: fn_48406
 void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset) {
+  const int& horizontalOffset = offset.x;
   const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
   if (cell.image == -1) {
     return;
@@ -240,7 +244,7 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
   }
 
   int y = cell.y + this->m_y + offset.y;
-  int x = this->m_x + cell.x + offset.x;
+  int x = this->m_x + cell.x + horizontalOffset;
   int clip = y >= 0 ? 0 : y;
   int top = y;
   if (y < 0) {
