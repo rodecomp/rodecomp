@@ -301,7 +301,7 @@ const ActionFrame& CActRes::Frame(unsigned animation, unsigned frame) const {
   }
 
   // GLOBAL: gl_24507
-  static const ActionFrame missing;
+  static ActionFrame missing;
   return missing;
 }
 
