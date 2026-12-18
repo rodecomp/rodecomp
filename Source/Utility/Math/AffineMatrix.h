@@ -27,6 +27,12 @@ struct matrix {
   union {
     /* 0000 */ float values[12];
     /* 0000 */ float m[4][3];
+    struct {
+      /* 0000 */ float v11, v12, v13;
+      /* 000C */ float v21, v22, v23;
+      /* 0018 */ float v31, v32, v33;
+      /* 0024 */ float v41, v42, v43;
+    };
   };
 
   void Identity();
