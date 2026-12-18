@@ -5291,13 +5291,13 @@ void CSession::InitResourceNameTables() {
   this->m_shieldJobNames[222] = OBFUSCATE_ARRAY("초보자\\초보자", 0x875FCDF1E7A1795FULL, char).Text();
   // OFFSET: 0x00DCA170
   // FUNCTION: fn_23035
-  this->m_shieldJobNames[223] = OBFUSCATE_STRING("위저드\\위저드", 0x072D2D872D259D5BULL).Text();
+  this->m_shieldJobNames[223] = OBFUSCATE_ARRAY("위저드\\위저드", 0x072D2D872D259D5BULL, char).Text();
   // OFFSET: 0x00DCA240
   // FUNCTION: fn_23036
-  this->m_shieldJobNames[224] = OBFUSCATE_STRING("프리스트\\프리스트", 0x9BE3EF737387AD79ULL).Text();
+  this->m_shieldJobNames[224] = OBFUSCATE_ARRAY("프리스트\\프리스트", 0x9BE3EF737387AD79ULL, char).Text();
   // OFFSET: 0x00DCA310
   // FUNCTION: fn_23037
-  this->m_shieldJobNames[225] = OBFUSCATE_STRING("어세신\\어세신", 0xB96B77B7255F8569ULL).Text();
+  this->m_shieldJobNames[225] = OBFUSCATE_ARRAY("어세신\\어세신", 0xB96B77B7255F8569ULL, char).Text();
   // OFFSET: 0x00DCA3E0
   // FUNCTION: fn_23038
   this->m_shieldJobNames[226] = OBFUSCATE_STRING("세이지\\세이지", 0x11CB35636377DD07ULL).Text();
@@ -5322,7 +5322,7 @@ void CSession::InitResourceNameTables() {
   // OFFSET: 0x00DCA990
   // FUNCTION: fn_23045
   this->m_shieldJobNames[234] = OBFUSCATE_STRING("검사\\검사", 0x9B9D51AD3515F779ULL).Text();
-  this->m_shieldJobNames[235] = MagicianBodyPath1().Text();
+  this->m_shieldJobNames[235] = OBFUSCATE_STRING("마법사\\마법사", 0xB5F3F779237315F3ULL).Text();
   // OFFSET: 0x00DCAB30
   // FUNCTION: fn_23047
   this->m_shieldJobNames[236] = OBFUSCATE_STRING("궁수\\궁수", 0x67DD5BAB1919D9D1ULL).Text();
@@ -5416,7 +5416,7 @@ void CSession::InitResourceNameTables() {
   // OFFSET: 0x00DCC3B0
   // FUNCTION: fn_23077
   this->m_shieldJobNames[76] = OBFUSCATE_STRING("궁수\\궁수", 0x7989830DE73B9DBDULL).Text();
-  this->m_shieldJobNames[77] = AcolyteBodyPath3Encrypted().Text();
+  this->m_shieldJobNames[77] = OBFUSCATE_ARRAY("성직자\\성직자", 0x5FFD7FABB5D1EF57ULL, char).Text();
   // OFFSET: 0x00DCC550
   // FUNCTION: fn_23078
   this->m_shieldJobNames[78] = OBFUSCATE_STRING("상인\\상인", 0xA7471985F93F9BDFULL).Text();
@@ -6001,16 +6001,16 @@ void CSession::InitResourceNameTables() {
     }
   }
   this->m_palJobNames.resize(28053, "초보자");
-  this->m_palJobNames[401] = DruidJobName1().Text();
-  this->m_palJobNames[402] = DruidJobName2().Text();
-  this->m_palJobNames[403] = KarnosJobName1().Text();
-  this->m_palJobNames[404] = KarnosJobName2().Text();
-  this->m_palJobNames[405] = AliteaJobName1().Text();
-  this->m_palJobNames[406] = WerewolfJobName1().Text();
-  this->m_palJobNames[407] = WereRaptorJobName1().Text();
-  this->m_palJobNames[408] = DruidRidingName().Text();
-  this->m_palJobNames[409] = KarnosRidingName().Text();
-  this->m_palJobNames[410] = AliteaRidingName().Text();
+  this->m_palJobNames[401] = OBFUSCATE_STRING("DRUID", 0x2F3D75DFCF678FF3ULL).Text();
+  this->m_palJobNames[402] = OBFUSCATE_STRING("DRUID", 0x3BBB5F0F8F216F31ULL).Text();
+  this->m_palJobNames[403] = OBFUSCATE_STRING("KARNOS", 0x6F9D21B96D71C1FFULL).Text();
+  this->m_palJobNames[404] = OBFUSCATE_STRING("KARNOS", 0xED730315539785C7ULL).Text();
+  this->m_palJobNames[405] = OBFUSCATE_STRING("ALITEA", 0x8F61434F0F79DDD7ULL).Text();
+  this->m_palJobNames[406] = OBFUSCATE_STRING("WEREWOLF", 0xA5C5D1A3B9457B53ULL).Text();
+  this->m_palJobNames[407] = OBFUSCATE_STRING("WERERAPTOR", 0x61F59D5D41E76519ULL).Text();
+  this->m_palJobNames[408] = OBFUSCATE_STRING("DRUID_RIDING", 0x4B670715D543C1C3ULL).Text();
+  this->m_palJobNames[409] = OBFUSCATE_STRING("KARNOS_RIDING", 0x7155E5EF0DFB0D03ULL).Text();
+  this->m_palJobNames[410] = OBFUSCATE_STRING("ALITEA_RIDING", 0x4B1D078937DB892BULL).Text();
   this->m_palJobNames[268] = "묘족";
   this->m_palJobNames[269] = "고양이카트";
   this->m_palJobNames[270] = "묘족";
