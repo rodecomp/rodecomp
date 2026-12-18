@@ -2589,7 +2589,7 @@ void UICashEmotionSprBtn::PaintSelected() {
 
     surface->DrawSurface(
       x >= 0 ? x : 0, y >= 0 ? y : 0, texture, sourceX >= 0 ? sourceX : 0, sourceY >= 0 ? sourceY : 0, drawWidth >= 0 ? drawWidth : 0,
-      drawHeight >= 0 ? drawHeight : 0, cell->mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 1
+      drawHeight < 0 ? 0 : drawHeight, cell->mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 1
     );
   }
 
