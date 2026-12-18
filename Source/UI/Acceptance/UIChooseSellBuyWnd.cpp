@@ -13145,6 +13145,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_cardTexts.clear();
     this->m_extraHeight = 0;
     if (this->m_item.identified == 1) {
+      const char* name;
       for (int index = 0; index < this->m_item.optionCount; ++index) {
         const auto id = this->m_item.options[index].id;
         if (0 == id) {
@@ -13154,7 +13155,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
           std::list<std::string> lines = {LookupMessage(MSI_NEW_RANDOM_OPTION)};
           this->m_cardTexts.insert(std::make_pair(index, lines));
         } else {
-          const char* name = nullptr;
+          name = nullptr;
           if (g_session.m_hotkeyScript->Call("GetVarOptionName", "d>s", static_cast<int>(this->m_item.options[index].id), &name) && name) {
             std::list<std::string> lines;
             std::string text = FormatOwnedString(name, static_cast<int>(this->m_item.options[index].value), this->m_item.options[index].parameter);
@@ -13387,7 +13388,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       lines.push_back(text);
     }
     for (unsigned index = 0; index < descriptions.size(); ++index) {
-      lines.push_back(std::string(descriptions[index]));
+      lines.push_back(descriptions[index]);
     }
     const int viewY = IsItemCard(std::atoi(this->m_item.itemId.c_str())) * 100 - 94;
     this->m_viewButton->Move(6, viewY);
