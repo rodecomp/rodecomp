@@ -450,7 +450,7 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
 #include <utility>
 template <>
 template <>
-__declspec(noinline) std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string* _First, std::string* _Last, std::string* _Dest) {
+inline __declspec(noinline) std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string* _First, std::string* _Last, std::string* _Dest) {
   return std::_Uninitialized_copy(_First, _Last, _Dest, _Getal());
 }
 
