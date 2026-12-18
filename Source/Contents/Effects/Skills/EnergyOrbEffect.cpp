@@ -156,16 +156,14 @@ __forceinline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
       rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
       rotation.AppendXRotation(3.141592f);
 
-      const float scale = particle->scale;
       particle->phaseParameter = static_cast<int>(static_cast<float>(particle->phaseParameter) + particle->animationParameters[0]) % 360;
-      float pulse = scale * 0.1f * g_sinTable[particle->phaseParameter];
+      float pulse = particle->scale * 0.1f * g_sinTable[particle->phaseParameter];
       if (this->mode > 1 && particle->columnIndex == 0) {
-        pulse = static_cast<float>(scale * 0.1 + pulse);
+        pulse = static_cast<float>(particle->scale * 0.1 + pulse);
       }
-      const float size = scale + pulse;
       matrix scaling;
       std::memcpy(scaling.values, g_identityMatrix, sizeof(scaling.values));
-      scaling.SetScale(size, size, size);
+      scaling.SetScale(particle->scale + pulse, particle->scale + pulse, particle->scale + pulse);
 
       const float wave = g_sinTable[particle->phaseParameter] * 0.6f;
       const int index = static_cast<int>(particle->angle);
