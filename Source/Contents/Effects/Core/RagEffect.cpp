@@ -107,10 +107,10 @@ CRagEffect::CRagEffect() {
   this->scene.currentLayer = 0;
   std::memset(this->scene.currentKey, 0, sizeof(this->scene.currentKey));
   std::memset(this->scene.vertices, 0, sizeof(this->scene.vertices));
-  this->scene.colorChannels[0] = -1;
-  this->scene.colorChannels[1] = -1;
-  this->scene.colorChannels[2] = -1;
-  this->scene.colorChannels[3] = -1;
+  *(this->scene.colorChannels + 0) = -1;
+  *(this->scene.colorChannels + 1) = -1;
+  *(this->scene.colorChannels + 2) = -1;
+  *(this->scene.colorChannels + 3) = -1;
   this->scene.loopCount = 0;
   this->scene.loopLimit = 0;
   this->scene.forceRender = 0;
