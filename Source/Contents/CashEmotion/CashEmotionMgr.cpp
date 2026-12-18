@@ -998,8 +998,10 @@ bool CCashEmotionMgr::RemoveExpiredPacks() {
   auto* listWnd = g_windowMgr.cashEmotionListWnd;
   const __time32_t now = this->ToServerTime(_time32(nullptr));
 
+  auto isExpired = [&](const auto& entry) { return entry.second.IsBefore(now + 1); };
+
   for (auto it = this->m_expiry.begin(); it != this->m_expiry.end();) {
-    if (it->second.IsBefore(now + 1)) {
+    if (isExpired(*it)) {
       this->RemoveOwnedPack(it->first, false, false);
       it = this->m_expiry.erase(it);
       expired = true;
