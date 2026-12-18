@@ -82,7 +82,9 @@ void FuncDrawWNDChar::Draw(bool option) {
       offset.y = itemY;
     }
 
-    const ActionFrame* frame = &act->Frame(this->m_action, this->m_motion);
+    const int frameMotion = this->m_motion;
+    const int frameAction = this->m_action;
+    const ActionFrame* frame = &act->Frame(frameAction, frameMotion);
     if (layer == WNDCHAR_LAYER_HEAD) {
       FuncDrawOffset body = this->BodyAnchorOffset(frame, option);
       if (this->customRendering == 1) {
@@ -139,7 +141,7 @@ void FuncDrawWNDChar::Draw(bool option) {
     }
 
     if (option == true) {
-      this->DrawLayerOverlay(layer, resource, frame, palette, offset);
+      this->DrawLayerOverlay(layer, resource, frame, palette, FuncDrawOffset(offset));
     } else {
       this->DrawLayer(layer, resource, frame, palette, offset);
     }
@@ -309,11 +311,7 @@ bool FuncDrawWNDChar::DrawOnTop() {
 // FUNCTION: fn_09730
 int FuncDrawWNDChar::IsSpecialLayer(int layer) {
   const auto found = this->m_layers.find(layer);
-  if (found != this->m_layers.end() && g_session.IsSpecialMonsterJob(found->second) == true) {
-    return 1;
-  }
-
-  return layer == WNDCHAR_LAYER_HEAD;
+  return found != this->m_layers.end() && g_session.IsSpecialMonsterJob(found->second) == true ? 1 : layer == WNDCHAR_LAYER_HEAD;
 }
 
 // OFFSET: 0x007E5190
