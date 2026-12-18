@@ -150,6 +150,11 @@ class LuaScript;
 struct NavigationTarget;
 
 struct NaviCell {
+  // INLINED
+  NaviCell() {}
+  // INLINED
+  NaviCell(int x, int y) : x(x), y(y) {}
+
   /* 0000 */ int x;
   /* 0004 */ int y;
 

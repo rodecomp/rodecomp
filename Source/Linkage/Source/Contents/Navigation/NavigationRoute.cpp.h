@@ -461,6 +461,10 @@ constexpr auto std::vector<NaviCell>::_Emplace_reallocate<const NaviCell&>(const
   return _Newvec + _Whereoff;
 }
 
+template __declspec(noinline) NaviCell* std::allocator<NaviCell>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<NaviCell>::_Change_array(NaviCell* const, const std::size_t, const std::size_t);
+template __declspec(noinline) void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCell*, NaviCell*);
+template __declspec(noinline) NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
 template __declspec(noinline) NaviCell* std::vector<NaviCell>::_Emplace_reallocate<const NaviCell&>(NaviCell* const, const NaviCell&);
 
 
