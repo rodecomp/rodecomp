@@ -47,10 +47,12 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
     target.x = 0.0f;
     target.y = 0.0f;
     target.z = 0.0f;
-    if (this->targetAid == 0 || !this->GetTargetPos(this->targetAid, target)) {
-      target.z = this->targetPos.z;
-      target.x = this->targetPos.x;
-      target.y = this->targetPos.y;
+    if (this->targetAid != 0) {
+      if (!this->GetTargetPos(this->targetAid, target)) {
+        target = this->targetPos;
+      }
+    } else {
+      target = this->targetPos;
     }
 
     target.y -= g_projectionDepthOffset;
