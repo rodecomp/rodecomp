@@ -793,6 +793,9 @@ public:
   void ReceiveMemorialDungeonError(const unsigned char* packet);
   void ReceiveItemIdentificationList(const unsigned char* packet);
   void ReceiveCardCompositionItemList(const unsigned char* packet);
+  void ReceivePcPurchaseItemList(const unsigned char* data);
+  void ReceiveNpcMarketItemList(const unsigned char* data);
+  void ReceiveHuntingQuestInfo(const unsigned char* data);
   void ReceiveItem1740List(const unsigned char* packet);
   void ReceiveDispel(const unsigned char* packet);
   void ReceiveItem1758List(const unsigned char* packet);

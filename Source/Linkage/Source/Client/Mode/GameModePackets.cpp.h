@@ -704,7 +704,7 @@ inline auto std::map<unsigned int,unsigned int,std::less<unsigned int>,std::allo
 template <>
 // OFFSET: 0x00D52FC0
 // FUNCTION: fn_21915
-inline void std::list<CSkill *,std::allocator<CSkill *> >::push_back(value_type&& _Val) {
+inline __declspec(noinline) void std::list<CSkill *,std::allocator<CSkill *> >::push_back(value_type&& _Val) {
   _Emplace(_Mypair._Myval2._Myhead, std::move(_Val));
 }
 
@@ -793,3 +793,7 @@ template <>
 inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0>>::find(const key_type& _Keyval) -> iterator {
   return iterator(_Find(_Keyval), _Get_scary());
 }
+
+#include <cstdint>
+#include <functional>
+template std::function<std::int64_t()>::function(std::int64_t (*)());
