@@ -565,16 +565,17 @@ int CCashEmotionMgr::RegisterFileName(
   auto dest = lowered.begin();
   std::ranges::transform(lowered.begin(), lowered.end(), dest, [](unsigned char c) { return static_cast<char>(tolower(c)); });
 
+  int result;
   auto found = ids.find(name);
   if (ids.end() != found) {
-    return found->second;
+    result = found->second;
+  } else if (add == true) {
+    result = AddFileName(ids, names, nextId, lowered);
+  } else {
+    result = -1;
   }
 
-  if (add == true) {
-    return AddFileName(ids, names, nextId, lowered);
-  }
-
-  return -1;
+  return result;
 }
 
 // OFFSET: 0x0059A5B0
