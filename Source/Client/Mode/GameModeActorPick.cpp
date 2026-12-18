@@ -780,8 +780,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
 
         ContactNpcPacket packet;
-        packet.packetType = ID_CZ_CONTACTNPC;
         packet.type = 1;
+        packet.packetType = ID_CZ_CONTACTNPC;
         packet.npcId = aid;
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         return result;
@@ -810,16 +810,16 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
-                message.type = ATTACK_OBJECT_CMD;
                 message.target = aid;
+                message.type = ATTACK_OBJECT_CMD;
                 homun->SetResMsg2AI(&message, 0);
               }
             } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == aid) {
               CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
-                message.type = ATTACK_OBJECT_CMD;
                 message.target = g_session.homunEnemyGid;
+                message.type = ATTACK_OBJECT_CMD;
                 homun->SetMsg2AI(&message, 0);
               }
               g_session.attackHomunEnemy = 0;
@@ -838,10 +838,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
             if (homun != nullptr && homun->HasActiveHomunculusAI()) {
               AiMessage message = {};
+              message.target = aid;
               message.type = SKILL_OBJECT_CMD;
               message.level = this->skillUseLevel;
               message.skill = this->skillId;
-              message.target = aid;
               homun->SetMsg2AI(&message, 0);
             }
             return result;
@@ -853,16 +853,16 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
-              message.type = ATTACK_OBJECT_CMD;
               message.target = aid;
+              message.type = ATTACK_OBJECT_CMD;
               mercenary->SetResMsg2AI(&message, 1);
             }
           } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == aid) {
             CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
-              message.type = ATTACK_OBJECT_CMD;
               message.target = g_session.mercenaryEnemyGid;
+              message.type = ATTACK_OBJECT_CMD;
               mercenary->SetMsg2AI(&message, 1);
             }
             g_session.attackMercenaryEnemy = 0;
@@ -881,10 +881,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
             AiMessage message = {};
+            message.target = aid;
             message.type = SKILL_OBJECT_CMD;
             message.level = this->skillUseLevel;
             message.skill = this->skillId;
-            message.target = aid;
             mercenary->SetMsg2AI(&message, 1);
           }
           return result;
@@ -925,8 +925,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        attack = shift;
         support = IsSupportSkill(this->skillId);
+        attack = shift;
         if (support) {
           attack = shift == 0;
         }
@@ -958,10 +958,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
         if (active) {
           AiMessage message = {};
+          message.target = aid;
           message.type = SKILL_OBJECT_CMD;
           message.level = this->skillUseLevel;
           message.skill = this->skillId;
-          message.target = aid;
           companion->SetMsg2AI(&message, index);
           return result;
         }
@@ -1052,8 +1052,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       unsigned int attack;
       if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        attack = shift;
         support = IsSupportSkill(this->skillId);
+        attack = shift;
         if (support) {
           attack = shift == 0;
         }
