@@ -46,7 +46,7 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
   int position = found;
 
   do {
-    std::string before;
+    std::string before = "";
 
     if (found > 0) {
       before = remaining.substr(found - 1, 1);
@@ -58,23 +58,17 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
       after = remaining.substr(found + bytes, 1);
     }
 
-    int boundary;
+    bool atCursor;
 
-    if (before.find("<", 0, 1) != std::string::npos && after.find(">", 0, 1) == std::string::npos) {
-      if (g_windowMgr.rodexComposeWnd &&
-          g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
-        continue;
-      }
-
-      boundary = position + bytes;
-    } else if (before.find("<", 0, 1) == std::string::npos && after.find(">", 0, 1) != std::string::npos) {
-      if (g_windowMgr.rodexComposeWnd &&
-          g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
-        continue;
-      }
-
-      boundary = position;
-    } else if (before.find("<", 0, 1) != std::string::npos && after.find(">", 0, 1) != std::string::npos) {
+    if (before.find("<") != std::string::npos && after.find(">") == std::string::npos) {
+      atCursor = (!g_windowMgr.rodexComposeWnd ||
+                  g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) &&
+                 position + bytes == g_serverLanguage->cursor;
+    } else if (before.find("<") == std::string::npos && after.find(">") != std::string::npos) {
+      atCursor = (!g_windowMgr.rodexComposeWnd ||
+                  g_windowMgr.rodexComposeWnd->m_contents == g_windowMgr.GetHoverWindow()) &&
+                 position == g_serverLanguage->cursor;
+    } else if (before.find("<") != std::string::npos && after.find(">") != std::string::npos) {
       return false;
     } else {
       remaining = remaining.substr(found + bytes);
@@ -86,25 +80,25 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
       continue;
     }
 
-    if (boundary != g_serverLanguage->cursor) {
-      continue;
-    }
+    if (atCursor) {
+      if (before.find("<") != std::string::npos) {
+        remaining = current.substr(0, position - 1);
+      } else {
+        remaining = current.substr(0, position);
+      }
 
-    if (before.find("<", 0, 1) != std::string::npos) {
-      remaining = current.substr(0, position - 1);
-    } else {
-      remaining = current.substr(0, position);
-    }
+      if (after.find(">") != std::string::npos) {
+        position += bytes + 1;
+      } else {
+        position += bytes;
+      }
 
-    if (after.find(">", 0, 1) != std::string::npos) {
-      ++position;
+      remaining.append(current.substr(position));
+      g_serverLanguage->ReplaceInput(remaining.c_str());
+      this->RemoveChild(*entry, 1);
+      entry = this->links.erase(entry);
+      return true;
     }
-
-    remaining.append(current.substr(position + bytes));
-    g_serverLanguage->ReplaceInput(remaining.c_str());
-    this->RemoveChild(*entry, 1);
-    entry = this->links.erase(entry);
-    return true;
   } while (found != -1);
 
   return true;
