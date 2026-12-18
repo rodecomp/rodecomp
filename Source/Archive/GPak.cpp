@@ -1685,17 +1685,20 @@ bool PakAuxiliary::Extract(
 // OFFSET: 0x00658B90
 // FUNCTION: fn_05112
 bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t* data, std::uint32_t size, PakAuxiliaryHeader* header) {
+  PakAuxiliary* const& self = this;
   if (size < sizeof(PakAuxiliaryHeader)) {
     return false;
   }
 
   std::memcpy(header, data, sizeof(PakAuxiliaryHeader));
-  if (header->version > 1) {
+  const std::uint8_t version = header->version;
+  if (version > 1) {
     return false;
   }
 
-  std::span<const std::uint8_t> input =
-    std::span<const std::uint8_t>(data, size).subspan(RevealConstant<8, 0xEB082218, 0x9C2B76A5>(), RevealConstant<0x60, 0xEB082218, 0x9C2B76A5>());
+  const std::uint32_t& inputOffset = RevealConstant<8, 0xEB082218, 0x9C2B76A5>();
+  const std::uint32_t& inputCount = RevealConstant<0x60, 0xEB082218, 0x9C2B76A5>();
+  std::span<const std::uint8_t> input = std::span<const std::uint8_t>(data, size).subspan(inputOffset, inputCount);
   std::span<std::uint8_t> output =
     std::span<std::uint8_t>(reinterpret_cast<std::uint8_t*>(header), sizeof(PakAuxiliaryHeader))
       .subspan(RevealConstant<8, 0xB575CB53, 0x7FD9BE32>(), RevealConstant<0x60, 0xB575CB53, 0x7FD9BE32>());
@@ -1706,17 +1709,17 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
   case PAK_HEADER_CIPHER_NONE:
     break;
   case PAK_HEADER_CIPHER_AES_CBC_KEY_IV:
-    if (!decryptor.Decrypt(this->m_headerCipher, this->m_headerKey, AES::CBC, PAK_HEADER_IV_KEY)) {
+    if (!decryptor.Decrypt(self->m_headerCipher, self->m_headerKey, AES::CBC, PAK_HEADER_IV_KEY)) {
       return false;
     }
     break;
   case PAK_HEADER_CIPHER_AES_CBC_NAME_IV:
-    if (!decryptor.Decrypt(this->m_headerCipher, this->m_headerKey, AES::CBC, PAK_HEADER_IV_NAME_HASH)) {
+    if (!decryptor.Decrypt(self->m_headerCipher, self->m_headerKey, AES::CBC, PAK_HEADER_IV_NAME_HASH)) {
       return false;
     }
     break;
   case PAK_HEADER_CIPHER_AES_CBC_CHECKSUM_IV:
-    if (!decryptor.Decrypt(this->m_headerCipher, this->m_headerKey, AES::CBC, PAK_HEADER_IV_CHECKSUM_HASH)) {
+    if (!decryptor.Decrypt(self->m_headerCipher, self->m_headerKey, AES::CBC, PAK_HEADER_IV_CHECKSUM_HASH)) {
       return false;
     }
     break;
@@ -1724,7 +1727,7 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
     return false;
   }
 
-  return XxHash32(output.data(), output.size(), 0) == header->checksum;
+  return XxHash32(output.data(), 0x60, 0) == header->checksum;
 }
 
 // OFFSET: 0x00659B60
