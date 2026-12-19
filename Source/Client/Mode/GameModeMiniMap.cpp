@@ -38,6 +38,7 @@
 #include "UI/Navigation/UIMiniMapWnd.h"
 #include "UI/Navigation/UIMinimapZoomWnd.h"
 
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -235,7 +236,8 @@ void CGameMode::DrawMiniMapMembers(const TextureRegion& view) {
 // FUNCTION: fn_46331
 __forceinline void CGameMode::DrawMiniMapPings(const TextureRegion& view) {
   if (this->compassPosList.size() != 0) {
-    for (auto it = this->compassPosList.begin(); it != this->compassPosList.end();) {
+    auto it = this->compassPosList.begin();
+    while (it != this->compassPosList.end()) {
       const std::uint32_t tick = it->second.tick;
       if (it->second.persistent == COMPASS_TEMPORARY && timeGetTime() > tick + 15000) {
         it = this->compassPosList.erase(it);
@@ -243,7 +245,7 @@ __forceinline void CGameMode::DrawMiniMapPings(const TextureRegion& view) {
         ++it;
       }
     }
-    for (auto it = this->compassPosList.begin(); it != this->compassPosList.end(); ++it) {
+    for (it = this->compassPosList.begin(); it != this->compassPosList.end(); ++it) {
       const std::uint32_t tick = it->second.tick;
       const int elapsed = timeGetTime() - tick;
       if (elapsed % 1000 < 500) {
@@ -269,11 +271,12 @@ void CGameMode::DrawMiniMap() {
     const CPlayer* player = this->scene->player;
     const float worldX = player->placement.position.x;
     const float worldZ = player->placement.position.z;
-    int cell[2];
-    this->WorldCell(worldX, worldZ, cell[0], cell[1]);
+    int column;
+    int row;
+    this->WorldCell(worldX, worldZ, column, row);
     const float half = g_projectionDepthNumerator / (g_effectIconOuterRadius * g_windowMgr.minimapZoom);
-    const float u = static_cast<float>(cell[0]) / static_cast<float>(width);
-    const float v = static_cast<float>(height - cell[1]) / static_cast<float>(height);
+    const float u = static_cast<float>(column) / static_cast<float>(width);
+    const float v = static_cast<float>(height - row) / static_cast<float>(height);
     view.left = u - half;
     view.top = v - half;
     view.right = u + half;
@@ -316,7 +319,7 @@ void CGameMode::DrawMiniMap() {
     rect.right = static_cast<int>(centerX + 64.0f);
     rect.bottom = 144;
     this->DrawTexture(rect, 0, 0.0998f, g_windowMgr.minimapColor, texture, view);
-    this->DrawMiniMapMarker(view, cell[0], cell[1], 5, "유저인터페이스\\map\\map_arrow.bmp", MINIMAP_MARKER_PLAYER, 0xFFFFFFFF, false);
+    this->DrawMiniMapMarker(view, column, row, 5, "유저인터페이스\\map\\map_arrow.bmp", MINIMAP_MARKER_PLAYER, 0xFFFFFFFF, false);
   }
 
   for (auto it = g_miniMapEffectMarkers.begin(); it != g_miniMapEffectMarkers.end();) {
@@ -982,4 +985,16 @@ void CGameMode::UpdateMiniMapTooltip() {
 
     window->Move(x - window->geometry.width / 2, y);
   }
+}
+
+// OFFSET: 0x00CD5230
+// FUNCTION: fn_21278
+void CGameMode::WorldCell(float x, float z, int& column, int& row) const {
+  const float size = static_cast<float>(this->scene->terrain->cellSize);
+  const float first = static_cast<float>(this->scene->terrain->width / 2) + x / size;
+  const float flooredX = std::floor(first);
+  column = static_cast<int>(flooredX);
+  const float second = static_cast<float>(this->scene->terrain->height / 2) + z / size;
+  const float flooredZ = std::floor(second);
+  row = static_cast<int>(flooredZ);
 }

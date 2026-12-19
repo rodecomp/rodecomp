@@ -54,18 +54,6 @@ void CGameMode::SubcellPosition(int column, int row, int subColumn, int subRow, 
     static_cast<float>(subRow) * static_cast<float>(terrain()->cellSize) * 0.0625f;
 }
 
-// OFFSET: 0x00CD5230
-// FUNCTION: fn_21278
-void CGameMode::WorldCell(float x, float z, int& column, int& row) const {
-  const float size = static_cast<float>(this->scene->terrain->cellSize);
-  const float first = static_cast<float>(this->scene->terrain->width / 2) + x / size;
-  const float flooredX = std::floor(first);
-  column = static_cast<int>(flooredX);
-  const float second = static_cast<float>(this->scene->terrain->height / 2) + z / size;
-  const float flooredZ = std::floor(second);
-  row = static_cast<int>(flooredZ);
-}
-
 // OFFSET: 0x00CD50A0
 // FUNCTION: fn_21277
 void CGameMode::WorldSubcell(float x, float z, int& column, int& row, int& subColumn, int& subRow) const {
