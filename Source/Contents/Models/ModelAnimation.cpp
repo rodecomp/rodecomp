@@ -256,8 +256,7 @@ static __forceinline void SampleRotation(const std::vector<ModelRotationKey>& ke
   }
 
   {
-    ModelRotationKey result;
-    result.frame = 0;
+    ModelRotationKey result{0, {0, 0, 0, 1}};
     float dot = b.rotation[0] * a.rotation[0];
     dot += b.rotation[1] * a.rotation[1];
     dot += b.rotation[2] * a.rotation[2];
