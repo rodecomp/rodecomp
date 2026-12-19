@@ -105,8 +105,8 @@ void UIRoMapWnd::DrawDashedArrow(
     ScreenPoint p1;
     ScreenPoint p2;
     ScreenPoint p3;
-    const float doubledStepY = (headX * direction.y + headX * direction.y);
     const float doubledStepX = (headX * direction.x + headX * direction.x);
+    const float doubledStepY = (headX * direction.y + headX * direction.y);
     p1.x = tipBaseX + headX * normalX;
     p1.y = tipBaseY + headX * normalY;
     p3.x = p1.x + doubledStepX;
