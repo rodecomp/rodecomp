@@ -5410,10 +5410,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                   if (!this->loadValid) {
                     break;
                   }
-                  for (auto separatorIt = separators.begin(); separatorIt != separators.end(); ++separatorIt) {
-                    const auto& separator = *separatorIt;
-                    definition->separatorMode = separator.first;
-                    definition->separator = separator.second;
+                  for (const auto& [mode, separator] : separators) {
+                    definition->separatorMode = mode;
+                    definition->separator = separator;
                   }
                 }
 
