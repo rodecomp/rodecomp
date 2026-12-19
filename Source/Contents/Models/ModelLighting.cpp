@@ -32,18 +32,19 @@ namespace {
 
   // INLINED
   __forceinline void Light(const float* normal, const matrix transform, const float* direction, const float* diffuse, const float* ambient, float* output) {
-    const float zero = 0.0f;
-    const float x = ((normal[0] * transform.values[0] + normal[1] * transform.values[3]) + normal[2] * transform.values[6]) + zero;
-    const float y = ((normal[0] * transform.values[1] + normal[1] * transform.values[4]) + normal[2] * transform.values[7]) + zero;
-    const float z = ((normal[0] * transform.values[2] + normal[1] * transform.values[5]) + normal[2] * transform.values[8]) + zero;
-    const float inverse = InverseLength((y * y + x * x) + z * z);
-    const float dot = y * inverse * direction[1] + x * inverse * direction[0] + z * inverse * direction[2];
+    float transformed[3];
+    transformed[0] = ((normal[0] * transform.values[0] + normal[1] * transform.values[3]) + normal[2] * transform.values[6]) + 0.0f;
+    transformed[1] = ((normal[0] * transform.values[1] + normal[1] * transform.values[4]) + normal[2] * transform.values[7]) + 0.0f;
+    transformed[2] = ((normal[0] * transform.values[2] + normal[1] * transform.values[5]) + normal[2] * transform.values[8]) + 0.0f;
+    const float inverse = InverseLength((transformed[1] * transformed[1] + transformed[0] * transformed[0]) + transformed[2] * transformed[2]);
+    const float dot = transformed[1] * inverse * direction[1] + transformed[0] * inverse * direction[0] + transformed[2] * inverse * direction[2];
     const float amount = dot > 0.0f ? dot : 0.0f;
-
-    for (unsigned component = 0; component < 3; ++component) {
-      const float color = amount * diffuse[component] + ambient[component];
-      output[component] = color < 1.0f ? color : 1.0f;
-    }
+    output[0] = amount * diffuse[0] + ambient[0];
+    output[1] = amount * diffuse[1] + ambient[1];
+    output[2] = amount * diffuse[2] + ambient[2];
+    output[0] = output[0] < 1.0f ? output[0] : 1.0f;
+    output[1] = output[1] < 1.0f ? output[1] : 1.0f;
+    output[2] = output[2] < 1.0f ? output[2] : 1.0f;
   }
 
   // INLINED
@@ -154,7 +155,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     const ModelTextureVertex* textureVertices = this->mesh->textureVertices;
     const ShadeVector* normals = this->mesh->vertexNormals;
     for (int index = 0; index < this->mesh->faceCount; ++index) {
-      for (unsigned corner = 0; corner < 3; ++corner) {
+      for (int corner = 0; corner < 3; ++corner) {
         float light[3];
         Light(&normals[index * 3 + corner].x, rotation, direction, diffuse, ambient, light);
         g_modelFaceColors[index * 3 + corner] = LitColor(this->model->color, this->alpha, textureVertices[faces[index].textureVertices[corner]].shaded, light);
@@ -163,21 +164,30 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     break;
   }
   case MODEL_SHADE_FLAT: {
-    const ModelFace* faces = this->mesh->faces;
-    const ModelTextureVertex* textureVertices = this->mesh->textureVertices;
-    const ShadeVector* normals = this->mesh->faceNormals;
+    ModelMesh* mesh = this->mesh;
+    const ModelFace* faces = mesh->faces;
+    const ModelTextureVertex* textureVertices = mesh->textureVertices;
+    const ShadeVector* normals = mesh->faceNormals;
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       float light[3];
       Light(&normals[index].x, rotation, direction, diffuse, ambient, light);
 
       for (unsigned corner = 0; corner < 3; ++corner) {
-        g_modelFaceColors[index * 3 + corner] = LitColor(this->model->color, this->alpha, textureVertices[faces[index].textureVertices[corner]].shaded, light);
+        ModelColor color;
+        color.value = this->model->color;
+        color.a = static_cast<unsigned char>(this->alpha * 255.0f);
+        const float factor = textureVertices[faces[index].textureVertices[corner]].shaded > 0u ? 0.5f : 1.0f;
+        color.r = Scale(factor, light[0], color.r);
+        color.g = Scale(factor, light[1], color.g);
+        color.b = Scale(factor, light[2], color.b);
+        g_modelFaceColors[index * 3 + corner] = color;
       }
     }
     break;
   }
   case MODEL_SHADE_UNLIT: {
-    for (int index = 0; index < this->mesh->faceCount; ++index) {
+    ModelMesh* mesh = this->mesh;
+    for (int index = 0; index < mesh->faceCount; ++index) {
       for (unsigned corner = 0; corner < 3; ++corner) {
         g_modelFaceColors[index * 3 + corner].value = this->model->color;
         g_modelFaceColors[index * 3 + corner].a = static_cast<unsigned char>(this->alpha * 255.0f);
@@ -206,10 +216,10 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
       }
 
       if (this->mesh->textureVertexCount == 0) {
-        float* uv = state->uv[0];
-        for (int corner = 0; corner < 3; ++corner) {
-          *uv++ = u;
-          *uv++ = v;
+        for (unsigned corner = 0; corner < 3; ++corner) {
+          float* uv = state->uv[corner];
+          uv[0] = u;
+          uv[1] = v;
         }
       } else {
         for (unsigned corner = 0; corner < 3; ++corner) {
