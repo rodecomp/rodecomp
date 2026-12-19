@@ -518,18 +518,21 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   const int angle = static_cast<int>(step * segment + particle->angle) % 360;
 
   const int tilt = particle->phaseParameter;
-  const float sine = g_sinTable[angle];
-  const float horizontal = height * g_cosTable[tilt];
   const float cosine = g_cosTable[angle];
+  const float sine = g_sinTable[angle];
+  const float reachXValues[1] = {height * g_cosTable[tilt] * cosine};
+  const float& reachX = reachXValues[0];
   const float rise = height * g_sinTable[tilt];
+  const float reachZ = height * g_cosTable[tilt] * sine;
 
   EffectPoint points[2];
-  points[0].x = particle->scale * cosine;
+  const float scale = particle->scale;
+  points[0].x = scale * cosine;
   points[0].y = 0.0f;
-  points[0].z = particle->scale * sine;
-  points[1].x = points[0].x + horizontal * cosine;
+  points[0].z = scale * sine;
+  points[1].x = points[0].x + reachX;
   points[1].y = 0.0f - rise;
-  points[1].z = horizontal * sine + points[0].z;
+  points[1].z = reachZ + points[0].z;
 
   particle->vertices[3].y = points[0].y;
   particle->vertices[1].y = points[1].y;
@@ -547,12 +550,14 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
     particle->vertices[2].z = this->coneEdge[0].z;
   }
 
-  this->coneEdge[0].x = points[0].x;
-  this->coneEdge[0].y = points[0].y;
-  this->coneEdge[0].z = points[0].z;
-  this->coneEdge[1].x = points[1].x;
-  this->coneEdge[1].y = points[1].y;
-  this->coneEdge[1].z = points[1].z;
+  EffectPoint& edge0 = this->coneEdge[0];
+  EffectPoint& edge1 = this->coneEdge[1];
+  edge0.x = points[0].x;
+  edge0.y = points[0].y;
+  edge0.z = points[0].z;
+  edge1.x = points[1].x;
+  edge1.y = 0.0f - rise;
+  edge1.z = reachZ + points[0].z;
 }
 
 // INLINED
