@@ -16,10 +16,10 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("poring", 0x0F41EBBDA32D1B17ULL, char).Text();
   }
   case JT_ROCKER: {
-    return OBFUSCATE_ARRAY("rocker", 0xFBD599E117C547C1ULL, char).Text();
+    return OBFUSCATE_STRING("rocker", 0xFBD599E117C547C1ULL).Text();
   }
   case JT_DROPS: {
-    return OBFUSCATE_ARRAY("drops", 0x176F138D5DD7F365ULL, char).Text();
+    return OBFUSCATE_STRING("drops", 0x176F138D5DD7F365ULL).Text();
   }
   case JT_POPORING: {
     return OBFUSCATE_ARRAY("poporing", 0x452FEF0D7FC95565ULL, char).Text();
@@ -28,7 +28,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("lunatic", 0x9FED7DA189490D5DULL, char).Text();
   }
   case JT_PICKY: {
-    return OBFUSCATE_ARRAY("picky", 0x839B27DF8F5967B3ULL, char).Text();
+    return OBFUSCATE_STRING("picky", 0x839B27DF8F5967B3ULL).Text();
   }
   case JT_CHONCHON: {
     return OBFUSCATE_ARRAY("chonchon", 0xF3CB6F7711A71B6DULL, char).Text();
@@ -40,7 +40,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("hunter_fly", 0x7321C3814F8799E1ULL, char).Text();
   }
   case JT_DESERT_WOLF_B: {
-    return OBFUSCATE_ARRAY("desert_wolf_babe", 0x7DE349D717D7F123ULL, char).Text();
+    return OBFUSCATE_STRING("desert_wolf_babe", 0x7DE349D717D7F123ULL).Text();
   }
   case JT_SPORE: {
     return OBFUSCATE_ARRAY("spore", 0x0F15B16B5BAFD57FULL, char).Text();
@@ -49,7 +49,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("poison_spore", 0x793F370985ED674FULL, char).Text();
   }
   case JT_PECOPECO: {
-    return OBFUSCATE_ARRAY("pecopeco", 0xE55723712993051DULL, char).Text();
+    return OBFUSCATE_STRING("pecopeco", 0xE55723712993051DULL).Text();
   }
   case JT_SMOKIE: {
     return OBFUSCATE_ARRAY("smokie", 0x7115D9F973F913C9ULL, char).Text();
@@ -70,16 +70,16 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("sohee", 0x234977DDB54BC71DULL, char).Text();
   }
   case JT_ISIS: {
-    return OBFUSCATE_ARRAY("isis", 0xA12DAB392545D72FULL, char).Text();
+    return OBFUSCATE_STRING("isis", 0xA12DAB392545D72FULL).Text();
   }
   case JT_PETIT: {
-    return OBFUSCATE_ARRAY("petit", 0x6BA1C1132F033B75ULL, char).Text();
+    return OBFUSCATE_STRING("petit", 0x6BA1C1132F033B75ULL).Text();
   }
   case JT_DEVIRUCHI: {
-    return OBFUSCATE_ARRAY("deviruchi", 0x2FEB8739E5975BD1ULL, char).Text();
+    return OBFUSCATE_STRING("deviruchi", 0x2FEB8739E5975BD1ULL).Text();
   }
   case JT_BAPHOMET_: {
-    return OBFUSCATE_ARRAY("baphomet_j", 0x33133B977BCD03CDULL, char).Text();
+    return OBFUSCATE_STRING("baphomet_j", 0x33133B977BCD03CDULL).Text();
   }
   case JT_SAVAGE_BABE: {
     return OBFUSCATE_ARRAY("savage_babe", 0x8D1D0FF1AF2B13F7ULL, char).Text();
@@ -88,7 +88,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("bon_gun", 0xB39FA7917BCFBB8DULL, char).Text();
   }
   case JT_ECLIPSE_P: {
-    return OBFUSCATE_ARRAY("ECLIPSE_P", 0x2DCB7567394DC1ABULL, char).Text();
+    return OBFUSCATE_STRING("ECLIPSE_P", 0x2DCB7567394DC1ABULL).Text();
   }
   case JT_ZHERLTHSH: {
     return OBFUSCATE_ARRAY("zherlthsh", 0x4F637DC51307B759ULL, char).Text();
@@ -107,7 +107,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("CHUNG_E", 0x4F99DF03C3EF31B7ULL, char).Text();
   }
   case JT_P_CHUNG_E: {
-    return OBFUSCATE_STRING("P_CHUNG_E", 0x9949BFD527532943ULL).Text();
+    return OBFUSCATE_ARRAY("P_CHUNG_E", 0x9949BFD527532943ULL, char).Text();
   }
   case JT_GOBLIN_1: {
     return OBFUSCATE_ARRAY("goblin_1", 0xCD8F077123FB7D6FULL, char).Text();
@@ -116,7 +116,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("goblin_2", 0x13E33FA1A591AB67ULL, char).Text();
   }
   case JT_GOBLIN_4: {
-    return OBFUSCATE_ARRAY("goblin_4", 0x17A9E5BF39AD4737ULL, char).Text();
+    return OBFUSCATE_STRING("goblin_4", 0x17A9E5BF39AD4737ULL).Text();
   }
   case JT_DELETER_: {
     return OBFUSCATE_ARRAY("deleter_", 0x03772763F96D9DA5ULL, char).Text();
@@ -128,28 +128,28 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_STRING("wander_man", 0x23BBD58F8B5FF5C9ULL).Text();
   }
   case JT_BACSOJIN_: {
-    return OBFUSCATE_ARRAY("BACSOJIN_", 0xC517FB932D95BB6DULL, char).Text();
+    return OBFUSCATE_STRING("BACSOJIN_", 0xC517FB932D95BB6DULL).Text();
   }
   case JT_CIVIL_SERVANT: {
-    return OBFUSCATE_ARRAY("CIVIL_SERVANT", 0x75ADC57D87EFBD8FULL, char).Text();
+    return OBFUSCATE_STRING("CIVIL_SERVANT", 0x75ADC57D87EFBD8FULL).Text();
   }
   case JT_LEAF_CAT: {
     return OBFUSCATE_ARRAY("LEAF_CAT", 0x2BAD156DE3E1F9D9ULL, char).Text();
   }
   case JT_LOLI_RURI: {
-    return OBFUSCATE_STRING("LOLI_RURI", 0xF161095D0DE18F95ULL).Text();
+    return OBFUSCATE_ARRAY("LOLI_RURI", 0xF161095D0DE18F95ULL, char).Text();
   }
   case JT_MARIONETTE: {
     return OBFUSCATE_ARRAY("MARIONETTE", 0xEDC74F6D13DF71EFULL, char).Text();
   }
   case JT_SHINOBI: {
-    return OBFUSCATE_ARRAY("SHINOBI", 0x758F1D0B4F7705B9ULL, char).Text();
+    return OBFUSCATE_STRING("SHINOBI", 0x758F1D0B4F7705B9ULL).Text();
   }
   case JT_WHISPER: {
-    return OBFUSCATE_ARRAY("WHISPER", 0x891B232D09451965ULL, char).Text();
+    return OBFUSCATE_STRING("WHISPER", 0x891B232D09451965ULL).Text();
   }
   case JT_DULLAHAN: {
-    return OBFUSCATE_ARRAY("DULLAHAN", 0x637B959D55771F69ULL, char).Text();
+    return OBFUSCATE_STRING("DULLAHAN", 0x637B959D55771F69ULL).Text();
   }
   case JT_GOBLIN_LEADER: {
     return OBFUSCATE_ARRAY("GOBLIN_LEADER", 0xD1413DBB01CD8B51ULL, char).Text();
@@ -161,31 +161,31 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("IMP", 0xE7978FB5A94DD7FDULL, char).Text();
   }
   case JT_INCUBUS: {
-    return OBFUSCATE_ARRAY("INCUBUS", 0x4941FD9F21BBB9FDULL, char).Text();
+    return OBFUSCATE_STRING("INCUBUS", 0x4941FD9F21BBB9FDULL).Text();
   }
   case JT_MEDUSA: {
-    return OBFUSCATE_STRING("MEDUSA", 0x35E5656B5DEDCD75ULL).Text();
+    return OBFUSCATE_ARRAY("MEDUSA", 0x35E5656B5DEDCD75ULL, char).Text();
   }
   case JT_MIYABI_NINGYO: {
     return OBFUSCATE_ARRAY("MIYABI_NINGYO", 0x2F8B0F37118D157FULL, char).Text();
   }
   case JT_NIGHTMARE_TERROR: {
-    return OBFUSCATE_ARRAY("NIGHTMARE_TERROR", 0xAD075B8DB599F1CDULL, char).Text();
+    return OBFUSCATE_STRING("NIGHTMARE_TERROR", 0xAD075B8DB599F1CDULL).Text();
   }
   case JT_STONE_SHOOTER: {
-    return OBFUSCATE_STRING("STONE_SHOOTER", 0x2FE993D1DDE1F197ULL).Text();
+    return OBFUSCATE_ARRAY("STONE_SHOOTER", 0x2FE993D1DDE1F197ULL, char).Text();
   }
   case JT_SUCCUBUS: {
-    return OBFUSCATE_STRING("SUCCUBUS", 0x39FF7FB50DEB998FULL).Text();
+    return OBFUSCATE_ARRAY("SUCCUBUS", 0x39FF7FB50DEB998FULL, char).Text();
   }
   case JT_WICKED_NYMPH: {
     return OBFUSCATE_STRING("WICKED_NYMPH", 0x83EFBFBB37EDBDBDULL).Text();
   }
   case JT_J_TAINI: {
-    return OBFUSCATE_ARRAY("J_TAINI", 0xBF2B4B31397FF5A7ULL, char).Text();
+    return OBFUSCATE_STRING("J_TAINI", 0xBF2B4B31397FF5A7ULL).Text();
   }
   case JT_XMAS_LUNATIC: {
-    return OBFUSCATE_ARRAY("XMAS_LUNATIC", 0xDD3913D5D7F97BE1ULL, char).Text();
+    return OBFUSCATE_STRING("XMAS_LUNATIC", 0xDD3913D5D7F97BE1ULL).Text();
   }
   case JT_TIKBALANG: {
     return OBFUSCATE_ARRAY("TIKBALANG", 0x050505679903579BULL, char).Text();
@@ -197,28 +197,28 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("DOMOVOI", 0xA5FD29D7AB6DC59FULL, char).Text();
   }
   case JT_LITTLE_PORING: {
-    return OBFUSCATE_ARRAY("LITTLE_PORING", 0xD97D5DBDBB2F2709ULL, char).Text();
+    return OBFUSCATE_STRING("LITTLE_PORING", 0xD97D5DBDBB2F2709ULL).Text();
   }
   case JT_MALE_PORING: {
     return OBFUSCATE_ARRAY("male_poring", 0xED796785D1DF137FULL, char).Text();
   }
   case JT_FEMALE_PORING: {
-    return OBFUSCATE_ARRAY("female_poring", 0x9B0F234DEFDF7593ULL, char).Text();
+    return OBFUSCATE_STRING("female_poring", 0x9B0F234DEFDF7593ULL).Text();
   }
   case JT_BLUE_UNICORN: {
     return OBFUSCATE_ARRAY("BLUE_UNICORN", 0xD98F5345098D630DULL, char).Text();
   }
   case JT_MASTERING: {
-    return OBFUSCATE_ARRAY("mastering", 0x7F2DFFC1ABE91F2BULL, char).Text();
+    return OBFUSCATE_STRING("mastering", 0x7F2DFFC1ABE91F2BULL).Text();
   }
   case JT_SAVAGE: {
     return OBFUSCATE_STRING("savage", 0xFD69A9B3F311818DULL).Text();
   }
   case JT_GRAND_PECO: {
-    return OBFUSCATE_ARRAY("grand_peco", 0x4B755DB19953E311ULL, char).Text();
+    return OBFUSCATE_STRING("grand_peco", 0x4B755DB19953E311ULL).Text();
   }
   case JT_HIGH_ORC: {
-    return OBFUSCATE_ARRAY("high_orc", 0xBD2BA1C11B01E73BULL, char).Text();
+    return OBFUSCATE_STRING("high_orc", 0xBD2BA1C11B01E73BULL).Text();
   }
   case JT_LITTLE_ISIS: {
     return OBFUSCATE_ARRAY("LITTLE_ISIS", 0xED15938D333D2DB9ULL, char).Text();
@@ -227,10 +227,10 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_STRING("angeling", 0xC9712D676B5B3943ULL).Text();
   }
   case JT_DR_EGGRING: {
-    return OBFUSCATE_ARRAY("dr_eggring", 0x9569C9C7E70909AFULL, char).Text();
+    return OBFUSCATE_STRING("dr_eggring", 0x9569C9C7E70909AFULL).Text();
   }
   case JT_CHOCO: {
-    return OBFUSCATE_STRING("choco", 0xB19D1FA9116F39D3ULL).Text();
+    return OBFUSCATE_ARRAY("choco", 0xB19D1FA9116F39D3ULL, char).Text();
   }
   case JT_AM_MUT: {
     return OBFUSCATE_ARRAY("am_mut", 0x4191BB5531FD3999ULL, char).Text();
@@ -239,10 +239,10 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("hyegun", 0xF715514F5961B75BULL, char).Text();
   }
   case JT_DR_LUNATIC: {
-    return OBFUSCATE_STRING("dr_lunatic", 0xD9452D81E5CD99C1ULL).Text();
+    return OBFUSCATE_ARRAY("dr_lunatic", 0xD9452D81E5CD99C1ULL, char).Text();
   }
   case JT_NINE_TAIL: {
-    return OBFUSCATE_ARRAY("nine_tail", 0xADADEB4DF7813B55ULL, char).Text();
+    return OBFUSCATE_STRING("nine_tail", 0xADADEB4DF7813B55ULL).Text();
   }
   case JT_CAT_O_NINE_TAIL: {
     return OBFUSCATE_ARRAY("cat_o_nine_tail", 0xB195637DAFCB0D59ULL, char).Text();
@@ -254,13 +254,13 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("deleter_2", 0x659975C121557D3DULL, char).Text();
   }
   case JT_TEDDY_BEAR: {
-    return OBFUSCATE_ARRAY("teddy_bear", 0xBFF5C517A1A77F59ULL, char).Text();
+    return OBFUSCATE_STRING("teddy_bear", 0xBFF5C517A1A77F59ULL).Text();
   }
   case JT_GREMLIN: {
-    return OBFUSCATE_ARRAY("gremlin", 0xAD6153019F93A527ULL, char).Text();
+    return OBFUSCATE_STRING("gremlin", 0xAD6153019F93A527ULL).Text();
   }
   case JT_SCATLETON: {
-    return OBFUSCATE_ARRAY("scatleton", 0x85E1F5A7A5755B7FULL, char).Text();
+    return OBFUSCATE_STRING("scatleton", 0x85E1F5A7A5755B7FULL).Text();
   }
   case JT_MUMMY: {
     return OBFUSCATE_ARRAY("mummy", 0x0F61499B4973EB5DULL, char).Text();
@@ -272,7 +272,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("roween", 0xA31F69E7EFED01C9ULL, char).Text();
   }
   case JT_HODREMLIN: {
-    return OBFUSCATE_ARRAY("hodremlin", 0xB7A96F8701BB4B6BULL, char).Text();
+    return OBFUSCATE_STRING("hodremlin", 0xB7A96F8701BB4B6BULL).Text();
   }
   case JT_METALLER: {
     return OBFUSCATE_ARRAY("metaller", 0x3789496BE3E1D141ULL, char).Text();
@@ -281,10 +281,10 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("ancient_mummy", 0x0F97E779A933D917ULL, char).Text();
   }
   case JT_XM_TEDDY_BEAR: {
-    return OBFUSCATE_ARRAY("xm_teddy_bear", 0xD1056FF94D4D2773ULL, char).Text();
+    return OBFUSCATE_STRING("xm_teddy_bear", 0xD1056FF94D4D2773ULL).Text();
   }
   case JT_SWEETS_DROPS: {
-    return OBFUSCATE_ARRAY("sweets_drops", 0x4331A17F33095FEBULL, char).Text();
+    return OBFUSCATE_STRING("sweets_drops", 0x4331A17F33095FEBULL).Text();
   }
   case JT_MOONLIGHT: {
     return OBFUSCATE_ARRAY("moonlight", 0x454D31872BB3EDCBULL, char).Text();
@@ -293,7 +293,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_STRING("phreeoni", 0x81F58DED5D470D01ULL).Text();
   }
   case JT_SKELION: {
-    return OBFUSCATE_ARRAY("skelion", 0x5DE7712FAB613F75ULL, char).Text();
+    return OBFUSCATE_STRING("skelion", 0x5DE7712FAB613F75ULL).Text();
   }
   case JT_POURING: {
     return OBFUSCATE_ARRAY("pouring", 0x41CFCB831F6B6B91ULL, char).Text();
@@ -302,16 +302,16 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("moonlight", 0x49D33529F1556333ULL, char).Text();
   }
   case JT_PHREEONI2: {
-    return OBFUSCATE_ARRAY("phreeoni", 0x792FFD1325418FB5ULL, char).Text();
+    return OBFUSCATE_STRING("phreeoni", 0x792FFD1325418FB5ULL).Text();
   }
   case JT_BACSOJIN2: {
     return OBFUSCATE_ARRAY("bacsojin2", 0xF15F8785CDE369BFULL, char).Text();
   }
   case JT_ORK_HERO2: {
-    return OBFUSCATE_ARRAY("ORK_HERO2", 0xE33F2FF779878559ULL, char).Text();
+    return OBFUSCATE_STRING("ORK_HERO2", 0xE33F2FF779878559ULL).Text();
   }
   case JT_ALIZA: {
-    return OBFUSCATE_STRING("ALIZA", 0x1767DDE18D779D8BULL).Text();
+    return OBFUSCATE_ARRAY("ALIZA", 0x1767DDE18D779D8BULL, char).Text();
   }
   case JT_ALICEL: {
     return OBFUSCATE_STRING("ALICEL", 0xC1BB8111EDD183E1ULL).Text();
@@ -324,7 +324,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("nightmare_terror_mj", 0x01CB4F1DF9D3F931ULL, char).Text();
   }
   case JT_WANDER_MAN_H: {
-    return OBFUSCATE_ARRAY("wander_man_mj", 0x0B8745519B1F95D7ULL, char).Text();
+    return OBFUSCATE_STRING("wander_man_mj", 0x0B8745519B1F95D7ULL).Text();
   }
   case JT_GLOOMUNDERNIGHT2: {
     return OBFUSCATE_ARRAY("gloomundernight2", 0xC70319B5EB61598FULL, char).Text();
@@ -336,7 +336,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("child_admin_a", 0x8783C33941E15117ULL, char).Text();
   }
   case JT_WANDERING_DUCK: {
-    return OBFUSCATE_STRING("WANDERING_DUCK", 0xD5A78DB38D8DAFABULL).Text();
+    return OBFUSCATE_ARRAY("WANDERING_DUCK", 0xD5A78DB38D8DAFABULL, char).Text();
   }
   case JT_KIEL_D_01_2: {
     return OBFUSCATE_STRING("pet_kiel", 0x0399459DAF454F0FULL).Text();
@@ -345,7 +345,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("capoo_tw", 0xFFABE3D5D1BBEF73ULL, char).Text();
   }
   case JT_DESERT_WOLF: {
-    return OBFUSCATE_ARRAY("DESERT_WOLF", 0xA597A7E7492B39D5ULL, char).Text();
+    return OBFUSCATE_STRING("DESERT_WOLF", 0xA597A7E7492B39D5ULL).Text();
   }
   case JT_DARK_PRIEST: {
     return OBFUSCATE_ARRAY("DARK_PRIEST", 0x51BB39B763BBBD8DULL, char).Text();
@@ -354,46 +354,46 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("FIRE_GOLEM", 0x87E3D1C50D572DEFULL, char).Text();
   }
   case JT_ILL_BAPHOMET_J: {
-    return OBFUSCATE_ARRAY("ILL_BAPHOMET_J", 0x3FA3AFA7035DE3FFULL, char).Text();
+    return OBFUSCATE_STRING("ILL_BAPHOMET_J", 0x3FA3AFA7035DE3FFULL).Text();
   }
   case JT_BAPHOMET2: {
-    return OBFUSCATE_ARRAY("BAPHOMET2", 0xDB27CB557D038759ULL, char).Text();
+    return OBFUSCATE_STRING("BAPHOMET2", 0xDB27CB557D038759ULL).Text();
   }
   case JT_DARK_ILLUSION2: {
     return OBFUSCATE_ARRAY("DARK_ILLUSION2", 0x7D5D0F110B6B8371ULL, char).Text();
   }
   case JT_WILD_ROSE3: {
-    return OBFUSCATE_ARRAY("WILD_ROSE3", 0x114901C7E37F6D49ULL, char).Text();
+    return OBFUSCATE_STRING("WILD_ROSE3", 0x114901C7E37F6D49ULL).Text();
   }
   case JT_BLUEMOON_LOLI_RURI2: {
     return OBFUSCATE_STRING("BLUEMOON_LOLI_RURI2", 0xDF8117FF49CFF551ULL).Text();
   }
   case JT_FARMILIAR2: {
-    return OBFUSCATE_ARRAY("FARMILIAR2", 0xADC51BF9C98B413DULL, char).Text();
+    return OBFUSCATE_STRING("FARMILIAR2", 0xADC51BF9C98B413DULL).Text();
   }
   case JT_FARMILIAR: {
-    return OBFUSCATE_ARRAY("FARMILIAR", 0x674D9F3975573D41ULL, char).Text();
+    return OBFUSCATE_STRING("FARMILIAR", 0x674D9F3975573D41ULL).Text();
   }
   case JT_CWHITEKNIGHT: {
-    return OBFUSCATE_ARRAY("CWHITEKNIGHT", 0x6BDF334F2BFDAD51ULL, char).Text();
+    return OBFUSCATE_STRING("CWHITEKNIGHT", 0x6BDF334F2BFDAD51ULL).Text();
   }
   case JT_KNIGHT_OF_ABYSS2: {
     return OBFUSCATE_ARRAY("KNIGHT_OF_ABYSS2", 0x136F2F9915D1DBCFULL, char).Text();
   }
   case JT_GH_WHITEKNIGHT: {
-    return OBFUSCATE_ARRAY("GH_WHITEKNIGHT", 0x0B23D10F2F49D72BULL, char).Text();
+    return OBFUSCATE_STRING("GH_WHITEKNIGHT", 0x0B23D10F2F49D72BULL).Text();
   }
   case JT_EDDGA3: {
     return OBFUSCATE_STRING("EDDGA3", 0xB3E307A5F753D5E3ULL).Text();
   }
   case JT_PITAYA_R_PET: {
-    return OBFUSCATE_STRING("PITAYA_R_PET", 0x192D654D29337BE5ULL).Text();
+    return OBFUSCATE_ARRAY("PITAYA_R_PET", 0x192D654D29337BE5ULL, char).Text();
   }
   case JT_LARVA_VIOLET: {
     return OBFUSCATE_STRING("LARVA_VIOLET", 0xB7AFBD2FD9FD7501ULL).Text();
   }
   case JT_EP20_COPO: {
-    return OBFUSCATE_STRING("ep20_copo", 0x79E915E9AF6F55DDULL).Text();
+    return OBFUSCATE_ARRAY("ep20_copo", 0x79E915E9AF6F55DDULL, char).Text();
   }
   case JT_EP20_ICEWIND1: {
     return OBFUSCATE_STRING("ep20_icewind1", 0x6B3301E1A3079125ULL).Text();
@@ -402,16 +402,16 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_STRING("ep20_icewind2", 0x2F2701A7E56D3D89ULL).Text();
   }
   case JT_DARK_LORD2: {
-    return OBFUSCATE_STRING("DARK_LORD2", 0xC39FB559A17D3963ULL).Text();
+    return OBFUSCATE_ARRAY("DARK_LORD2", 0xC39FB559A17D3963ULL, char).Text();
   }
   case JT_PITAYA_B_PET: {
-    return OBFUSCATE_ARRAY("PITAYA_B_PET", 0x71B7691737C5A1AFULL, char).Text();
+    return OBFUSCATE_STRING("PITAYA_B_PET", 0x71B7691737C5A1AFULL).Text();
   }
   case JT_HOSANGTO_PET: {
     return OBFUSCATE_ARRAY("HOSANGTO_PET", 0x07112F85A39F4FABULL, char).Text();
   }
   case JT_USAGI_PET: {
-    return OBFUSCATE_ARRAY("Usagi_PET", 0x45E3F103CBB5F157ULL, char).Text();
+    return OBFUSCATE_STRING("Usagi_PET", 0x45E3F103CBB5F157ULL).Text();
   }
   case JT_PISKE_PET: {
     return OBFUSCATE_ARRAY("Piske_PET", 0x936F3D2FFDFD87F5ULL, char).Text();
@@ -426,10 +426,10 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_ARRAY("CLB_SS_FC", 0x5FFD7FABB5D1EF57ULL, char).Text();
   }
   case JT_CLB_SS_TZ: {
-    return OBFUSCATE_ARRAY("CLB_SS_TZ", 0xD3E5516F89F161D1ULL, char).Text();
+    return OBFUSCATE_STRING("CLB_SS_TZ", 0xD3E5516F89F161D1ULL).Text();
   }
   case JT_HORNET: {
-    return OBFUSCATE_ARRAY("Hornet", 0xF535E561137F138DULL, char).Text();
+    return OBFUSCATE_STRING("Hornet", 0xF535E561137F138DULL).Text();
   }
   case JT_GIANT_HONET2: {
     return OBFUSCATE_ARRAY("GIANT_HONET", 0x899D11BB83695B0DULL, char).Text();
@@ -444,13 +444,13 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_STRING("C_Tower_Manager", 0xBDADDD87C5A50B6BULL).Text();
   }
   case JT_SKEGGIOLD: {
-    return OBFUSCATE_STRING("SKEGGIOLD", 0xC7FB6DF18577D34BULL).Text();
+    return OBFUSCATE_ARRAY("SKEGGIOLD", 0xC7FB6DF18577D34BULL, char).Text();
   }
   case JT_ANGELGOLT3: {
     return OBFUSCATE_ARRAY("ANGELGOLT", 0xBD3F430159B551FDULL, char).Text();
   }
   case JT_DOUGHKUN: {
-    return OBFUSCATE_ARRAY("DOUGHKUN", 0x2B477F9B5B39B301ULL, char).Text();
+    return OBFUSCATE_STRING("DOUGHKUN", 0x2B477F9B5B39B301ULL).Text();
   }
   case JT_FUMI_HAUSU: {
     return OBFUSCATE_ARRAY("FUMI_HAUSU", 0x5B832361BDA77197ULL, char).Text();
@@ -459,7 +459,7 @@ const char* CSession::GetPetTalkName(int job) {
     return OBFUSCATE_STRING("TIMEHOLDER2", 0x0DF5B33D9F21EB79ULL).Text();
   }
   default: {
-    return OBFUSCATE_ARRAY("poring", 0x01E7898D9D235DDFULL, char).Text();
+    return OBFUSCATE_STRING("poring", 0x01E7898D9D235DDFULL).Text();
   }
   }
 }
