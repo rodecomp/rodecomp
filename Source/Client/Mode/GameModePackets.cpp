@@ -20329,7 +20329,11 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         CRagEffect* effect = source->LaunchEffect(EF_FROSTDIVER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
           vector3d position = source->placement.position;
-          const short index = static_cast<short>(std::max(std::rand() % 36, 0) + count * 36);
+          int angle = std::rand() % 36;
+          if (angle < 0) {
+            angle = 0;
+          }
+          const short index = static_cast<short>(angle + count * 36);
           position.x += g_cosTable[index] * 80.0f;
           position.z += g_sinTable[index] * 80.0f;
           effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&position), 0, 0, 0, 0);
