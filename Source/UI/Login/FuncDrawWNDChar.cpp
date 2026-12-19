@@ -251,9 +251,13 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
     top = 0;
   }
   if (clip <= top) {
-    this->m_window->geometry.surface->DrawSurface(
+    auto* surface = this->m_window->geometry.surface;
+    const int h = image->height + clip;
+    const int dw = image->doubleWidth + 1;
+    const int dh = image->doubleHeight + 1;
+    surface->DrawSurface(
       x, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width,
-      image->height + clip, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
+      h, cell.mirrored, dw, dh, 0
     );
   }
 }
