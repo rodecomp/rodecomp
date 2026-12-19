@@ -139,13 +139,12 @@ static __forceinline void AdvanceSpriteVelocity(CSpriteParticle* particle) {
 
 // INLINED
 static __forceinline void AdvanceSpriteVelocityForProcess(CSpriteParticle* particle) {
-  const float* values = particle->rotation.values;
   const float speed = particle->acceleration + particle->frameDelay;
+  const float* values = particle->rotation.values;
   particle->frameDelay = speed;
-  vector3d velocity = {values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9],
-                       values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10],
-                       values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
-  velocity += particle->velocity;
+  const vector3d velocity({values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9] + particle->velocity.x,
+                           values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10] + particle->velocity.y,
+                           values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11] + particle->velocity.z});
   particle->velocity = velocity;
 }
 
@@ -184,13 +183,16 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
   }
 
   const vector3d origin = {particle->originX, particle->originY, particle->originZ};
-  const vector3d center = this->positionVector;
+  const vector3d center = {this->position[0], this->position[1], this->position[2]};
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   AdvanceSpriteVelocityForProcess(particle);
-  auto& positionRef = particle->position;
-  positionRef.x = center.x + origin.x + particle->velocity.x;
-  positionRef.z = center.z + origin.z + particle->velocity.z;
-  positionRef.y = center.y + origin.y + particle->velocity.y;
+  vector3d pos = origin;
+  pos += center;
+  pos += particle->velocity;
+  auto& r = particle->position;
+  r.y = pos.y;
+  r.x = pos.x;
+  r.z = pos.z;
   particle->angle = particle->spin + particle->angle;
   const float alpha = static_cast<float>(particle->alpha);
   const int age = particle->elapsedFrames;
@@ -198,8 +200,8 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
   if (age == fadeFrame) {
     fade = -(alpha / static_cast<float>(this->spriteLifetimeFrames - age));
   }
-  particle->animationParameter = fade;
   const float level = alpha + fade;
+  particle->animationParameter = fade;
   const float positive = level < 0.0f ? 0.0f : level;
   particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
 }
