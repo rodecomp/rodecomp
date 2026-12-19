@@ -5652,8 +5652,12 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICandidateWnd();
       this->candidateWnd = static_cast<UICandidateWnd*>(window);
-      const int width = this->compactCompositionLayout == 0 ? 292 : 120;
-      const int height = this->compactCompositionLayout == 0 ? 34 : 212;
+      int width = 292;
+      int height = 34;
+      if (this->compactCompositionLayout != 0) {
+        width = 120;
+        height = 212;
+      }
       window->SetSize(width, height);
       window->Move(g_renderer->viewport.width - width, g_renderer->viewport.height - height);
       this->AddRendered(window);
@@ -5926,7 +5930,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = new UIMinimapZoomWnd();
       this->minimapZoomWnd = static_cast<UIMinimapZoomWnd*>(window);
       window->SetSize(128, 140);
-      window->Move(g_renderer->viewport.width - 145, 17);
+      const int x = g_renderer->viewport.width - 145;
+      window->Move(x, 17);
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);
