@@ -64,9 +64,11 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
       float tu = static_cast<float>(static_cast<int>(i + j) % 256) * 0.00390625f;
       float tv = static_cast<float>(static_cast<int>(i + j) / 256) * 0.00390625f;
       ScreenPoint xy[2] = {ScreenPoint(static_cast<float>(x), static_cast<float>(y)), ScreenPoint(static_cast<float>(x + 4), static_cast<float>(y + 4))};
+      const float textureWidth = static_cast<float>(texture.TextureWidth());
+      const float textureHeight = static_cast<float>(texture.TextureHeight());
       ScreenPoint uv[2] = {
-        ScreenPoint((tu + 0.0f) / texture.TextureWidth(), (tv + 0.0f) / texture.TextureHeight()),
-        ScreenPoint((tu + g_effectIconRadius) / texture.TextureWidth(), (tv + g_effectIconRadius) / texture.TextureHeight())};
+        ScreenPoint((tu + 0.0f) / textureWidth, (tv + 0.0f) / textureHeight),
+        ScreenPoint((tu + 4.0f) / textureWidth, (tv + 4.0f) / textureHeight)};
       RenderVertex vertices[4] = {
         {xy[0].x, xy[0].y, 0.00001f, 0.99999f, 0xFFFFFFFF, 0xFFFFFFFF, uv[0].x, uv[0].y},
         {xy[0].x, xy[1].y, 0.00001f, 0.99999f, 0xFFFFFFFF, 0xFFFFFFFF, uv[0].x, uv[1].y},
@@ -106,12 +108,10 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
           pixel = *reinterpret_cast<DWORD*>(static_cast<BYTE*>(locked.lpSurface) + y * locked.lPitch + x * pixelBytes);
         }
 
-        const DWORD sample = pixel;
-        bool expected = pattern[k] == 0xFFFFFFFF;
-        if (expected) {
-          bright += this->UnpackGreen(sample) + this->UnpackBlue(sample) + this->UnpackRed(sample);
+        if (pattern[k] != 0) {
+          bright += this->UnpackGreen(pixel) + this->UnpackBlue(pixel) + this->UnpackRed(pixel);
         } else {
-          dark += this->UnpackGreen(sample) + this->UnpackBlue(sample) + this->UnpackRed(sample);
+          dark += this->UnpackGreen(pixel) + this->UnpackBlue(pixel) + this->UnpackRed(pixel);
         }
       }
 
