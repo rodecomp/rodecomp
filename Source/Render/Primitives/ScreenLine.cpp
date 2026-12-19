@@ -66,10 +66,12 @@ void UIRoMapWnd::DrawDashedArrow(
   const float step[2] = {static_cast<float>(stepWidth) * direction.x, static_cast<float>(stepWidth) * direction.y};
   const float& stepX = step[0];
   const float& stepY = step[1];
-  visibleEnd.x = direction.x * visibleDistance + start.x;
-  next.x = stepX + current.x;
-  visibleEnd.y = direction.y * visibleDistance + start.y;
-  next.y = stepY + current.y;
+  ScreenPoint* visibleEndPtr = &visibleEnd;
+  ScreenPoint* nextPtr = &next;
+  visibleEndPtr->x = direction.x * visibleDistance + start.x;
+  nextPtr->x = stepX + current.x;
+  visibleEndPtr->y = direction.y * visibleDistance + start.y;
+  nextPtr->y = stepY + current.y;
 
   const float firstDistance = PointDistance(start, next);
   if (firstDistance < visibleDistance) {
