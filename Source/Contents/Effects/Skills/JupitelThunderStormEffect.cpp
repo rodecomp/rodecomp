@@ -81,7 +81,7 @@ void CJupitelThunderStormEffect::Open() {
 
   this->step = vector3d{target[0] - origin[0], target[1] - origin[1], target[2] - origin[2]};
   const vector3d& direction = this->step;
-  const float scale = 1.0f / SquareRoot(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
+  const float scale = 1.0f / SquareRoot(direction.x * direction.x + direction.z * direction.z + direction.y * direction.y);
   this->step = this->step * scale * speed;
 
   const float angle = ScreenAngle(origin, target, g_modeMgr.GetGameMode()->camera->frame.view.values);
