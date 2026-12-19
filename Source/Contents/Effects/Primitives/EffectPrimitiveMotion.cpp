@@ -2711,7 +2711,9 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
 
   if ((this->state.pattern & 4u) != 0 && this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
     this->state.pattern &= ~4u;
-    this->state.stateCnt = this->state.duration - 25;
+    int durationState[2] = {this->state.duration, this->state.duration - 25};
+    const int& newStateCnt = durationState[1];
+    this->state.stateCnt = newStateCnt;
     this->state.speed = 0;
     this->state.master->state.flag = 1;
   }
