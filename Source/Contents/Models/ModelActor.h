@@ -79,7 +79,8 @@ public:
   /* 016C */ int shade;
 
 protected:
-  void FinishBounds(const BoundingBox& bounds, bool modern);
+  template <bool Modern>
+  void FinishBounds(const BoundingBox& bounds);
   bool Reversed() const;
 };
 

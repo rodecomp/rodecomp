@@ -40,7 +40,8 @@ namespace {
 }
 
 // INLINED
-__forceinline void C3dActor::FinishBounds(const BoundingBox& bounds, bool) {
+template <bool Modern>
+__forceinline void C3dActor::FinishBounds(const BoundingBox& bounds) {
   this->minimum[0] = 100000;
   this->minimum[1] = 100000;
   this->minimum[2] = 100000;
@@ -89,8 +90,15 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds, bool) {
   lowPoint.Set(bounds.minimum.x, bounds.minimum.y, bounds.minimum.z);
   TransformCorner(low.values, lowPoint, this->transform);
 
+if constexpr (Modern) {
+  for (unsigned axis = 0; axis < 3; ++axis) {
+    float& centerAxis = this->oriented.center[axis];
+    centerAxis = (high.values[axis] + low.values[axis]) * 0.5f;
+  }
+  } else {
   for (unsigned axis = 0; axis < 3; ++axis) {
     this->oriented.center[axis] = (high.values[axis] + low.values[axis]) * 0.5f;
+  }
   }
 
   reinterpret_cast<BoundsCorner&>(this->oriented.halfSize).Set(
@@ -104,13 +112,25 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds, bool) {
   axes.AppendXRotation(Radians(this->rotation.x));
   axes.AppendZRotation(Radians(this->rotation.z));
 
+if constexpr (Modern) {
+  float uXY[2] = {axes.m[0][0], axes.m[0][1]};
+  this->oriented.u.x = uXY[0];
+  this->oriented.u.y = uXY[1];
+  } else {
   this->oriented.u.x = axes.m[0][0];
   this->oriented.u.y = axes.m[0][1];
+  }
   this->oriented.u.z = axes.m[0][2];
   Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.u));
 
+if constexpr (Modern) {
+  float vXY[2] = {axes.m[1][0], axes.m[1][1]};
+  this->oriented.v.x = vXY[0];
+  this->oriented.v.y = vXY[1];
+  } else {
   this->oriented.v.x = axes.m[1][0];
   this->oriented.v.y = axes.m[1][1];
+  }
   this->oriented.v.z = axes.m[1][2];
   Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.v));
 
@@ -121,9 +141,16 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds, bool) {
 
   for (std::list<ModelVolume*>::iterator it = this->volumes.begin(); it != this->volumes.end(); it++) {
     ModelVolume* volume = *it;
+if constexpr (Modern) {
+    const auto& rotation = volume->rotation;
+    volume->transform.MakeXRotation(Radians(rotation.values[0]));
+    volume->transform.AppendYRotation(Radians(rotation.values[1]));
+    volume->transform.AppendZRotation(Radians(rotation.values[2]));
+  } else {
     volume->transform.MakeXRotation(Radians(volume->rotation.values[0]));
     volume->transform.AppendYRotation(Radians(volume->rotation.values[1]));
     volume->transform.AppendZRotation(Radians(volume->rotation.values[2]));
+  }
     volume->transform.AppendTranslate(volume->position.values);
     volume->inverseTransform.MakeInverse(volume->transform);
     matrix combined;
@@ -175,7 +202,7 @@ void C3dActorV1::UpdateBounds() {
   this->transform.AppendXRotation(Radians(this->rotation.x));
   this->transform.AppendZRotation(Radians(this->rotation.z));
   this->transform.AppendTranslate(&this->position.x);
-  this->FinishBounds(bounds, false);
+  this->FinishBounds<false>(bounds);
 }
 
 // OFFSET: 0x00ABA520
@@ -190,5 +217,5 @@ void C3dActorV2::UpdateBounds() {
   }
 
   this->UpdateMatrix();
-  this->FinishBounds(bounds, true);
+  this->FinishBounds<true>(bounds);
 }
