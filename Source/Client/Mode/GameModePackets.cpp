@@ -6128,7 +6128,8 @@ void CGameMode::ApplyStatusChange(
           if (this->scene->player) {
             this->scene->player->SetSpGauge(1, value2);
           }
-        } else if (type == EFST_POSTDELAY) {
+        }
+        if (type == EFST_POSTDELAY) {
           ShortcutCooldownRecord timer;
           timer.id = 577;
           timer.end = now + remaining;
@@ -6819,7 +6820,7 @@ void CGameMode::ApplyStatusChange(
           const std::string text = FormatOwnedString(LookupMessage(MSI_PLUSEXP_VALUE), minutes, value1);
           std::strcpy(message, text.c_str());
         } else {
-          message[0] = '\0';
+          std::strcpy(message, "");
         }
         break;
       }
@@ -6840,7 +6841,7 @@ void CGameMode::ApplyStatusChange(
             std::strcpy(message, text.c_str());
           }
         } else {
-          message[0] = '\0';
+          std::strcpy(message, "");
         }
         break;
       }
@@ -6857,7 +6858,7 @@ void CGameMode::ApplyStatusChange(
           const std::string text = FormatOwnedString(LookupMessage(MSI_JOBPLUSEXP_VALUE), minutes, value1);
           std::strcpy(message, text.c_str());
         } else {
-          message[0] = '\0';
+          std::strcpy(message, "");
         }
         break;
       }
@@ -19221,7 +19222,9 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       CRagEffect* effect = source->LaunchEffect(EF_ESCAPE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (effect != nullptr) {
         const std::int64_t value = reinterpret_cast<std::intptr_t>(&position);
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_SC_ESCAPE, 0, static_cast<int>(value), static_cast<int>(value >> 32));
+        int valueParts[2];
+        std::memcpy(valueParts, &value, sizeof(valueParts));
+        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_SC_ESCAPE, 0, valueParts[0], valueParts[1]);
       }
     }
     break;
@@ -20416,7 +20419,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       g_soundMgr->PlayWave("effect\\AB_duplelight.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       if (!target->HasId(EF_CHOOKGI_N)) {
         CRagEffect* effect = target->LaunchEffect(EF_CHOOKGI_N, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        vector3d scale{2.0f, 0.0f, 0.0f};
+        vector3d scale{0.0f, 0.0f, 0.0f};
+        scale.x = 2.0f;
         if (effect) {
           effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&scale), 0, 0, 0, 0);
         }
@@ -20507,11 +20511,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         angle -= g_fullCircleAngle;
       }
       int effectId;
-      if (angle > 0.0f && angle < g_cameraYawOffset) {
-        effectId = EF_NEW_WINDCUTTER_BOTTOM_05;
-      } else if (angle >= g_cameraYawOffset && angle < g_angleDivisor) {
-        effectId = EF_NEW_WINDCUTTER_BOTTOM_01;
-      } else if (angle >= g_angleDivisor && angle < 270.0f) {
+      if ((angle > 0.0f && angle < g_cameraYawOffset) ||
+          (!(angle >= g_cameraYawOffset && angle < g_angleDivisor) && angle >= g_angleDivisor && angle < 270.0f)) {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_05;
       } else {
         effectId = EF_NEW_WINDCUTTER_BOTTOM_01;
@@ -20605,8 +20606,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case SP_SOULFAIRY:
     if (target != nullptr) {
       if (CRagEffect* effect = target->LaunchEffect(EF_SOULLINK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-        vector3d data{0.0f, 0.0f, 0.0f};
-        data.y = static_cast<float>(target->render.accountId);
+        vector3d data{0.0f, static_cast<float>(target->render.accountId), 0.0f};
         effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&data), 0, 0, 0, 0);
       }
       target->SendMsg(nullptr, AM_DELETE_EFFECT, EF_ASURABODY, 0, 0, 0, 0, 0);
@@ -20842,7 +20842,8 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case IQ_FIRST_FAITH_POWER:
     if (source != nullptr) {
       g_effectMgr->Spawn(source->render.accountId, EF_FIRST_FAITH_POWER_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      CEffect* effect = g_effectMgr->Spawn(source->render.accountId, EF_FIRST_FAITH_POWER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      EffectLists* effects = g_effectMgr;
+      CEffect* effect = effects->Spawn(source->render.accountId, EF_FIRST_FAITH_POWER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(1000);
       }
