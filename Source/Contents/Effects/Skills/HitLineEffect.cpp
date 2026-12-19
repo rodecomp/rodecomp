@@ -219,10 +219,10 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
     for (int index = 0; index < 2; ++index) {
       const int count = (&particle->animationState)[segment + index];
       float distance = 0.0f;
-      float factor = g_projectionDepthNumerator;
+      float factor = 1.0f;
       for (int step = 0; step < count; ++step) {
         distance += particle->speedParameter * 2.0f * factor;
-        factor *= 0.7f;
+        factor *= g_effectScaleSeventyPercent;
       }
 
       const float turn = particle->animationValues[segment + index];
@@ -230,11 +230,10 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
         distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
       }
 
-      float scaleHolder[1] = {g_projectionDepthNumerator};
-      float& scale = scaleHolder[0];
+      float scale = 1.0f;
       points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
-        scale *= 0.7f;
+        scale *= g_effectScaleSeventyPercent;
       }
 
       points[index].y *= scale;
