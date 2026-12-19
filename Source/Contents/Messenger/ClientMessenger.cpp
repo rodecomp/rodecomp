@@ -5281,15 +5281,15 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 break;
               }
 
-              const bool hasFunctions = definition->functions.size() != 0;
-              this->loadValid &= hasFunctions;
-              if (hasFunctions == false) {
+              bool valid = definition->functions.size() != 0;
+              this->loadValid &= valid;
+              if (!valid) {
                 ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has 0 value", categoryName, order), 0);
               }
               if (this->loadValid) {
-                const bool fewFunctions = definition->functions.size() <= 2;
-                this->loadValid &= fewFunctions;
-                if (fewFunctions == false) {
+                valid = definition->functions.size() <= 2;
+                this->loadValid &= valid;
+                if (!valid) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'func' table has more than 2 values", categoryName, order), 0);
                 }
                 if (!this->loadValid) {
@@ -5306,9 +5306,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                   break;
                 }
 
-                const bool singleValue = values.size() == 1;
-                this->loadValid &= singleValue;
-                if (singleValue == false) {
+                valid = values.size() == 1;
+                this->loadValid &= valid;
+                if (!valid) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'val' table has too many key-value pair", categoryName, order), 0);
                 }
                 if (!this->loadValid) {
@@ -5331,7 +5331,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
 
                 std::map<unsigned int, unsigned int> conditions;
                 result = script->GetFieldUIntMap(conditions, "cond");
-                bool valid = result == 0 || result == 1;
+                valid = result == 0 || result == 1;
                 this->loadValid &= valid;
                 if (!valid) {
                   ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s has invalid 'cond' table({2})", categoryName, order, static_cast<int>(result)), 0);
@@ -5392,9 +5392,9 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                 }
 
                 if (result == 0) {
-                  const bool singleSeparator = separators.size() == 1;
-                  this->loadValid &= singleSeparator;
-                  if (singleSeparator == false) {
+                  valid = separators.size() == 1;
+                  this->loadValid &= valid;
+                  if (!valid) {
                     ShowErrorDialog(fmt::format("Category({0})'s order[{1}]'s 'sep' table has too many key-value pair", categoryName, order), 0);
                   }
                   if (!this->loadValid) {
