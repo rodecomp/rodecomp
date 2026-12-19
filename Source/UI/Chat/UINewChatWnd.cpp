@@ -146,7 +146,6 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (!g_session.m_canDragWnd || this->m_tabControl->geometry.width + this->m_tabWidth > this->geometry.width - 90) {
       return 0;
     }
-    int renumbered;
     int index = static_cast<UISubChatHisWnd*>(sender)->m_index;
     std::map<int, SubChatWndInfo>& windows = g_session.m_subChatWnds;
     std::map<int, SubChatWndInfo>::iterator found = windows.find(index);
@@ -171,7 +170,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (key != windows.size()) {
       std::map<int, SubChatWndInfo> saved(windows);
       windows.clear();
-      renumbered = 0;
+      int renumbered = 0;
       for (found = saved.begin(); found != saved.end(); ++found, ++renumbered) {
         windows[renumbered] = found->second;
       }
@@ -191,7 +190,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (index != g_windowMgr.retainedWindows.size()) {
       std::map<int, UIWindow*> saved(g_windowMgr.retainedWindows);
       g_windowMgr.retainedWindows.clear();
-      renumbered = 0;
+      int renumbered = 0;
       for (std::map<int, UIWindow*>::iterator it = saved.begin(); it != saved.end(); ++it, ++renumbered) {
         static_cast<UISubChatHisWnd*>(it->second)->m_index = renumbered;
         g_windowMgr.retainedWindows[renumbered] = it->second;
@@ -298,7 +297,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         this->m_whisperEdit->historyIndex = a;
       }
       g_windowMgr.SetFocus(this->m_whisperEdit);
-      break;
+      g_windowMgr.SetFocus(this->m_chatEdit);
+      return 0;
     }
     default:
       return 0;
@@ -356,8 +356,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         everyTab = true;
       }
       int index = 0;
-      std::map<int, SubChatWndInfo>::iterator it;
-      for (it = g_session.m_noSubChatWnds.begin(); it != g_session.m_noSubChatWnds.end(); ++it, ++index) {
+      for (std::map<int, SubChatWndInfo>::iterator it = g_session.m_noSubChatWnds.begin(); it != g_session.m_noSubChatWnds.end(); ++it, ++index) {
         if ((it->second.options[c] || everyTab) && this->m_tabs[index] != nullptr) {
           static_cast<UIChatHisBox*>(this->m_tabs[index])->AddLinkRecord(reinterpret_cast<const char*>(a), b, name);
           for (unsigned int line = 0; line < lines.size(); ++line) {
@@ -370,7 +369,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         }
       }
 
-      it = g_session.m_subChatWnds.begin();
+      std::map<int, SubChatWndInfo>::iterator it = g_session.m_subChatWnds.begin();
       for (int subIndex = 0; it != g_session.m_subChatWnds.end(); ++it, ++subIndex) {
         if (it->second.options[c] || everyTab) {
           g_windowMgr.retainedWindows[subIndex]->SendMsg(this, UM_ADDCHAT, a, b, reinterpret_cast<std::intptr_t>(name), 0);
@@ -569,7 +568,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       info.x = 0;
       info.y = 0;
       info.name = "NewTab_";
-      char number[16];
+      char number[12];
       info.name += _itoa(total + 1, number, 10);
       if ((noSubCount + 1) * this->m_tabWidth <= this->geometry.width - 90) {
         g_session.m_noSubChatWnds[noSubCount] = info;
@@ -668,16 +667,16 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     return 0;
   case UM_TOGGLEPUSH:
     if (g_windowMgr.chatWndStickOn != 0) {
-      const int step = a == 0 ? 1 : -1;
-      int rows = step;
+      int rows = a == 0 ? 1 : -1;
       if (this->geometry.state != 0) {
-        rows = static_cast<int>(this->geometry.state) + step * 3;
+        rows = static_cast<int>(this->geometry.state) + rows * 3;
       }
       if (rows > 0) {
-        this->ResizeRows(rows / 3 * 3 + 1);
-      } else {
-        this->ResizeRows(this->geometry.state != 0 ? 0 : rows);
+        rows = rows / 3 * 3 + 1;
+      } else if (this->geometry.state != 0) {
+        rows = 0;
       }
+      this->ResizeRows(rows);
     }
     return 0;
   case UM_PAGEDOWNPUSH: {
