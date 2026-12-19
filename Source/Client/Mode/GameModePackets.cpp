@@ -17720,19 +17720,17 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       }
     }
     return;
-  case WL_JACKFROST:
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_JACKFROST_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      if (effect) {
-        effect->SetLifeTime(delay);
-      }
-    } else {
-      effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_JACKFROST_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      if (effect) {
-        effect->SetLifeTime(delay);
-      }
+  case WL_JACKFROST: {
+    const bool minEffect = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF);
+    EffectLists* effects = g_effectMgr;
+    effect = effects->Spawn(
+      actor->render.accountId, minEffect ? EF_MINEFFECT_JACKFROST_CAST : EF_NEW_JACKFROST_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+    );
+    if (effect) {
+      effect->SetLifeTime(delay);
     }
     return;
+  }
   case WL_HELLINFERNO:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_HELLINFERNO_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
