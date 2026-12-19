@@ -6795,7 +6795,8 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         union {
           NCashBuyHeader header;
           NCashBuyItem entry;
-        } packet = {};
+        } packet;
+        packet.header = {};
         packet.header.packetType = ID_CZ_SE_PC_BUY_CASHITEM_LIST;
         packet.header.points = std::atoi(this->m_pointEdit->Text());
         std::array<char, 0x800> text;
@@ -6813,6 +6814,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         if (length > 2048) {
           break;
         }
+        const int sendLength = length;
         packet.header.packetLength = static_cast<std::uint16_t>(length);
         packet.header.count = static_cast<std::uint16_t>(count);
         char buffer[0x800];
@@ -6827,7 +6829,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         if (count == 0) {
           break;
         }
-        GetRagConnection().Send(static_cast<short>(length), buffer);
+        GetRagConnection().Send(static_cast<short>(sendLength), buffer);
         break;
       }
       break;
@@ -6887,9 +6889,9 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       break;
 
     case ID_REFRESH:
-      if (this->items.begin() != this->items.end()) {
-        for (auto it = this->items.begin(); it != this->items.end(); ++it) {
-          NCashRentalPacket packet;
+      if (this->items.end() != this->items.begin()) {
+        NCashRentalPacket packet;
+        for (auto it = this->items.begin(); this->items.end() != it; ++it) {
           packet.packetType = ID_CZ_REQ_COUNT_BARGAIN_SALE_ITEM;
           packet.accountId = g_session.m_aid;
           packet.itemId = std::atoi(it->itemId.c_str());
@@ -6976,19 +6978,18 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       }
       if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
         const int owned = g_session.GetPurchaseItemNumByItemId(mode->drag.name.c_str());
-        for (auto entry = this->items.begin(); entry != this->items.end(); ++entry) {
+        for (auto entry = this->items.begin(); this->items.end() != entry; ++entry) {
           if (std::atoi(entry->itemId.c_str()) == std::atoi(mode->drag.name.c_str())) {
             if (entry->quantity <= 0) {
               g_windowMgr.Confirm(LookupMessage(MSI_BARGAINSALE_CASHSHOP_REFRESH_MSG), 0, true, false, 0, "메시지", 280, 120, 0);
               mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
               return 0;
             }
-            ModeDragState& drag = mode->drag;
-            if (drag.quantity + owned > entry->quantity) {
-              ModeDragState saved = drag;
+            if (mode->drag.quantity + owned > entry->quantity) {
+              ModeDragState saved = mode->drag;
               g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), entry->quantity).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
-              drag = saved;
-              drag.quantity = entry->quantity - owned;
+              mode->drag = saved;
+              mode->drag.quantity = entry->quantity - owned;
               break;
             }
           }
@@ -7000,16 +7001,14 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       g_session.MergeItem1720ByName(item);
       this->m_totalPrice += item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
-        int total;
         if (g_session.GetNumPurchaseItems() == 4) {
           this->m_firstOther = 1;
           this->m_otherScroll->Show(WINDOW_VISIBLE);
-          total = 5;
+          this->m_otherScroll->SetRange(4, 4, 5);
         } else {
           this->m_firstOther = g_session.GetNumPurchaseItems() - 3;
-          total = g_session.GetNumPurchaseItems() + 1;
+          this->m_otherScroll->SetRange(4, 4, g_session.GetNumPurchaseItems() + 1);
         }
-        this->m_otherScroll->SetRange(4, 4, total);
         this->m_otherScroll->SetPosition(this->m_firstOther);
         this->m_otherScroll->Invalidate();
       }
@@ -7289,26 +7288,34 @@ ITEM_INFO UIExchangeWnd::ItemAt(int x, int y) {
   std::list<ITEM_INFO>::iterator it;
   if (x < 280) {
     it = this->m_myItems.begin();
-    if (row != 0) {
-      for (int index = 0; index < row; ++index) {
-        if (it == this->m_myItems.end()) {
-          return ITEM_INFO(0);
-        }
-        ++it;
+    if (row == 0) {
+      if (it == this->m_myItems.end()) {
+        return ITEM_INFO(0);
       }
+      return *it;
+    }
+    for (int index = 0; index < row; ++index) {
+      if (it == this->m_myItems.end()) {
+        return ITEM_INFO(0);
+      }
+      ++it;
     }
     if (it == this->m_myItems.end()) {
       return ITEM_INFO(0);
     }
   } else {
     it = this->m_otherItems.begin();
-    if (row != 0) {
-      for (int index = 0; index < row; ++index) {
-        if (it == this->m_otherItems.end()) {
-          return ITEM_INFO(0);
-        }
-        ++it;
+    if (row == 0) {
+      if (it == this->m_otherItems.end()) {
+        return ITEM_INFO(0);
       }
+      return *it;
+    }
+    for (int index = 0; index < row; ++index) {
+      if (it == this->m_otherItems.end()) {
+        return ITEM_INFO(0);
+      }
+      ++it;
     }
     if (it == this->m_otherItems.end()) {
       return ITEM_INFO(0);
@@ -7474,7 +7481,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
         if (y >= top && y <= top + rowHeight) {
           index = this->m_firstOther + row;
           this->m_selected = index;
-          if (g_session.GetNumPurchaseItems() <= index) {
+          if (g_session.GetNumPurchaseItems() <= this->m_selected) {
             return ITEM_INFO(0);
           }
           break;
