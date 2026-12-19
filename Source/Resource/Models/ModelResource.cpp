@@ -1614,6 +1614,10 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
       this->volumes.push_back(volume);
     }
   }
+  { std::string unused; }
+  { std::string unused; }
+  { std::string unused; }
+
 }
 
 // INLINED
