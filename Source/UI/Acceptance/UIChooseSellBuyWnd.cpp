@@ -3248,7 +3248,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     const int viewButtonY = height - this->contentOffset - 40;
     const WindowGeometry& frame = this->geometry;
     const int width = frame.width;
-    this->m_viewButton->Move(width / 2 - 18, IsEquipViewHidden() * 230 + viewButtonY);
+    this->m_viewButton->Move(width / 2 - 18, this->IsEquipViewHidden() * 230 + viewButtonY);
     const int& otherX = frame.width / 2 - 14;
     const int& bottom = height - this->contentOffset;
     this->m_otherButton->Move(otherX, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
@@ -3328,7 +3328,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       const int half = this->geometry.width / 2;
       const int bottom = this->geometry.height - this->contentOffset;
       const int otherX = half - 14;
-      this->m_viewButton->Move(half - 18, IsEquipViewHidden() * 230 + bottom - 40);
+      this->m_viewButton->Move(half - 18, this->IsEquipViewHidden() * 230 + bottom - 40);
       this->m_otherButton->Move(otherX, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
       this->Invalidate();
       break;
