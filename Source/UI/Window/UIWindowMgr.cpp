@@ -7396,11 +7396,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(300));
       this->AddRendered(window);
-      window->Show(WINDOW_VISIBLE);
     } else {
       window = this->LookupWindow(WID_SHOWWARPWND);
-      window->Show(WINDOW_VISIBLE);
     }
+    window->Show(WINDOW_VISIBLE);
     break;
   case WID_TIPBOXWND:
     if (this->LookupWindow(WID_TIPBOXWND) == nullptr) {
@@ -7409,11 +7408,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(480, 365);
       window->Move(CenterOnViewportX(120), ScaleByScreenHeight(120));
       this->AddRendered(window);
-      window->Show(WINDOW_VISIBLE);
     } else {
       window = this->LookupWindow(WID_TIPBOXWND);
-      window->Show(WINDOW_VISIBLE);
     }
+    window->Show(WINDOW_VISIBLE);
     break;
   case WID_CASHSHOP_WND:
     if (this->LookupWindow(WID_CASHSHOP_WND) == nullptr) {
