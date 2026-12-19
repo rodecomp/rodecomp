@@ -19,22 +19,21 @@ namespace {
 
 // INLINED
 static void TransformPoint(const matrix& transform, EffectPoint& result) {
-  const float* values = transform.values;
   const float z = result.z;
   const float y = result.y;
   const float x = result.x;
-  result.x = y * values[3];
-  result.x += x * values[0];
-  result.x += z * values[6];
-  result.x += values[9];
-  result.y = y * values[4];
-  result.y += x * values[1];
-  result.y += z * values[7];
-  result.y += values[10];
-  result.z = y * values[5];
-  result.z += x * values[2];
-  result.z += z * values[8];
-  result.z += values[11];
+  result.x = y * transform.v21;
+  result.x += x * transform.v11;
+  result.x += z * transform.v31;
+  result.x += transform.v41;
+  result.y = y * transform.v22;
+  result.y += x * transform.v12;
+  result.y += z * transform.v32;
+  result.y += transform.v42;
+  result.z = y * transform.v23;
+  result.z += x * transform.v13;
+  result.z += z * transform.v33;
+  result.z += transform.v43;
 }
 
 // INLINED
