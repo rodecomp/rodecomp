@@ -95,7 +95,7 @@ struct CashEmotionPack {
     if (now >= this->startTime && end == 0) {
       return true;
     }
-    if (this->startTime == 0 && now < end) {
+    if (this->startTime <= 0 && now < end) {
       return true;
     }
     return now >= this->startTime && now < end;
