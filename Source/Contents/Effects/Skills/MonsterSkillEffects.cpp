@@ -2550,7 +2550,7 @@ __forceinline void CNewCloudKillEffect::UpdateCloudParticleForProcess(CParticle*
 
   particle->position = Add(particle->offset, this->positionVector);
 
-  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
+  int angle = static_cast<int>(particle->angle + 1.0f);
   angle %= 360;
   particle->angle = static_cast<float>(angle);
 
