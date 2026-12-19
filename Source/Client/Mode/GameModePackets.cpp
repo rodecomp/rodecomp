@@ -16668,10 +16668,10 @@ void CGameMode::SpawnStandingActor(
   entry.headPalette = headPalette;
   entry.bodyPalette = bodyPalette;
   entry.headDirection = headDir;
-  const std::int64_t shield = weapon >> 32;
+  const int shield = static_cast<int>(weapon >> 32);
   entry.guildId = guildId;
   entry.honor = honor;
-  entry.shield = static_cast<int>(shield);
+  entry.shield = shield;
   entry.virtue = virtue;
   entry.aid = aid;
   entry.guildVersion = guildVersion;
@@ -16687,7 +16687,7 @@ void CGameMode::SpawnStandingActor(
   entry.cellY = ((posDir[1] & 0x3F) << 4) | (posDir[2] >> 4);
   entry.direction = posDir[2] & 0x0F;
 
-  CGameActor* actor = this->scene->GetGameActorByAID(aid);
+  CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
   if (actor) {
     if (objectType == PC_TYPE) {
       actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
@@ -16701,16 +16701,16 @@ void CGameMode::SpawnStandingActor(
     } else {
       created = this->NewActor(job);
     }
-    if (!created) {
+    actor = created;
+    if (!actor) {
       return;
     }
 
-    created->objectType = objectType;
-    actor = created;
+    actor->objectType = objectType;
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
     if (objectType == PC_TYPE) {
-      if (this->partyPosList.find(entry.aid) != this->partyPosList.end() || this->guildPosList.find(entry.aid) != this->guildPosList.end()) {
+      if (this->partyPosList.find(aid) != this->partyPosList.end() || this->guildPosList.find(aid) != this->guildPosList.end()) {
         actor->SetGroupMemberVisible(1);
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 2, 0, 0, 0, 0);
@@ -16766,9 +16766,9 @@ void CGameMode::SpawnStandingActor(
     if (emblemGuildId > 0 && !actor->GetGdid()) {
       actor->SetGuildInfo(emblemGuildId, guildVersion);
     }
-    this->ApplyActorStatusEffects(aid, effectState, level, virtue);
-  } else {
-    this->ApplyActorStatusEffects(aid, effectState, level, virtue);
+  }
+  this->ApplyActorStatusEffects(aid, effectState, level, virtue);
+  if (objectType == PC_TYPE) {
     int cell[2];
     cell[0] = entry.cellX;
     cell[1] = entry.cellY;
