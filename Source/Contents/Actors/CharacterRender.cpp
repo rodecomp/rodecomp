@@ -28,6 +28,7 @@
 #include "Script/LuaScript.h"
 
 #include <algorithm>
+#include <cstring>
 #include <list>
 #include <map>
 #include <string>
@@ -164,9 +165,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   for (int index = 8; index >= 0; --index) {
     const int order = GetSpriteLayerOrder(imf, index, this->actionIndex - this->actionIndex % 8, this->actionIndex, this->frameIndex);
     int type = order;
-    if (!headSeen) {
-      headSeen = order == SPRITE_LAYER_HEAD;
-    }
+    headSeen = headSeen || order == SPRITE_LAYER_HEAD;
     if (headSeen == true && type == SPRITE_LAYER_BODY) {
       ++swapCount;
       type = SPRITE_LAYER_HEAD_LOW;
@@ -185,11 +184,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       continue;
     }
 
-    int slotType = type;
-    if (g_session.IsSpecialMonsterJob(this->layerViews[type])) {
-      slotType = SPRITE_LAYER_HEAD;
-    }
-    const int cellIndex = GetSlotLayer(slotType);
+    const int cellIndex = GetSlotLayer(g_session.IsSpecialMonsterJob(this->layerViews[type]) ? SPRITE_LAYER_HEAD : type);
     const int frameIndex = this->frameIndex;
     if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
@@ -241,8 +236,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
           const ActionAnchor& bodyAnchor = bodyFrame.anchors[0];
           if (anchor.attachmentId == bodyAnchor.attachmentId) {
             offsetX += bodyAnchor.x - anchor.x;
-            offsetY += bodyAnchor.y - anchor.y;
             g_headAnchorOffsetX = offsetX;
+            offsetY += bodyAnchor.y - anchor.y;
             g_headAnchorOffsetY = offsetY;
           }
         }
@@ -278,7 +273,9 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         }
 
         offsetX += g_headAnchorOffsetX;
-        if (IsIgnoredRidingState(this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, this->riding) == true) {
+        if (IsIgnoredRidingState(
+              this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, reinterpret_cast<const bool&>(this->riding)
+            ) == true) {
           offsetY += SpriteRidingOffset(&bodyFrame, this->actionIndex, this->frameIndex, this->job, this->appearance[0], this->bodyCostume);
         } else {
           offsetY += g_headAnchorOffsetY;
@@ -296,10 +293,11 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
 
     SpriteCellBounds rect;
-    SpriteQuad quad{};
+    SpriteQuad quad;
     {
       float bottomDepth = 0.0f;
       float topDepth = 0.0f;
+      std::memset(&quad, 0, sizeof(quad));
       SpriteColor color{};
       if (!this->ProjectCell(
             index, layer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
@@ -400,12 +398,12 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
   }
 
-  float maxTop = depthBias;
   float maxBottom = depthBias;
-  for (auto& entryPair : quads) {
-    float bottom = entryPair.second.quad.bottomRhw;
-    float top = entryPair.second.quad.topRhw;
-    if (&entryPair != &*quads.begin()) {
+  float maxTop = depthBias;
+  for (auto it = quads.begin(); it != quads.end(); ++it) {
+    float bottom = it->second.quad.bottomRhw;
+    float top = it->second.quad.topRhw;
+    if (quads.begin() != it) {
       bottom = bottom > maxBottom ? bottom : maxBottom;
       top = top > maxTop ? top : maxTop;
     }
@@ -413,8 +411,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     maxBottom = bottom;
   }
 
-  for (auto& entryPair : quads) {
-    SpriteLayerQuad& entry = entryPair.second;
+  for (auto it = quads.begin(); it != quads.end(); ++it) {
+    SpriteLayerQuad& entry = it->second;
     entry.quad.bottomRhw = depthBias + maxBottom;
     entry.quad.topRhw = depthBias + maxTop;
     RenderPrimitive* command = this->BuildSpriteQuad(entry.quad, entry.palette, entry.blend, 0.0f, 0.0f);
