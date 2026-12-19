@@ -27399,12 +27399,12 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_ITEMIDENTIFY_LIST: {
       const auto* packet = reinterpret_cast<const PacketLengthHeader*>(g_gameModePacketBuffer);
-      unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 1;
+      const unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 1;
       UIWindow *window = g_windowMgr.EnsureWindow(WID_ITEMIDENTIFYWND);
       window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
-      const std::int16_t *index = reinterpret_cast<const std::int16_t*>(packet + 1);
-      for (; count != 0; --count, ++index) {
-        ITEM_INFO item = g_session.LookupClientItemByIdentity(*index);
+      const std::int16_t* indices = reinterpret_cast<const std::int16_t*>(packet + 1);
+      for (unsigned int n = 0; n < count; ++n) {
+        ITEM_INFO item = g_session.LookupClientItemByIdentity(indices[n]);
         if (item.itemIndex > 0) {
           window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
         }
@@ -27430,13 +27430,13 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ITEMCOMPOSITION_LIST: {
       const auto* packet = reinterpret_cast<const PacketLengthHeader*>(g_gameModePacketBuffer);
-      unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 1;
+      const unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 1;
       UIWindow *window = g_windowMgr.EnsureWindow(WID_ITEMCOMPOSITIONWND);
       window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
       window->SendMsg(nullptr, UM_SET_CARD_ITEM_INDEX, this->cardItemIndex, 0, 0, 0);
-      const std::int16_t *index = reinterpret_cast<const std::int16_t*>(packet + 1);
-      for (; count != 0; --count, ++index) {
-        ITEM_INFO item = g_session.LookupClientItemByIdentity(*index);
+      const std::int16_t* indices = reinterpret_cast<const std::int16_t*>(packet + 1);
+      for (unsigned int n = 0; n < count; ++n) {
+        ITEM_INFO item = g_session.LookupClientItemByIdentity(indices[n]);
         if (item.itemIndex > 0) {
           window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
         }
