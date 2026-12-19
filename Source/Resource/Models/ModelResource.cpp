@@ -169,15 +169,10 @@ void C3dModelRes::Unload() {
 }
 
 // INLINED
-inline ShadeVector MatrixMult(const ShadeVector& vertex, const matrix& transform) {
-  const float x = vertex.x;
-  const float y = vertex.y;
-  const float z = vertex.z;
-  ShadeVector result;
-  result.x = y * transform.values[3] + z * transform.values[6] + x * transform.values[0] + transform.values[9];
-  result.y = y * transform.values[4] + z * transform.values[7] + x * transform.values[1] + transform.values[10];
-  result.z = y * transform.values[5] + z * transform.values[8] + x * transform.values[2] + transform.values[11];
-  return result;
+inline void MatrixMult(vector3d& out, const vector3d& other, const matrix& b) {
+  out.x = other.x * b.values[0] + other.y * b.values[3] + other.z * b.values[6] + b.values[9];
+  out.y = other.x * b.values[1] + other.y * b.values[4] + other.z * *(b.values + 7) + b.values[10];
+  out.z = other.x * b.values[2] + other.y * b.values[5] + other.z * *(b.values + 8) + b.values[11];
 }
 
 // INLINED
@@ -271,12 +266,13 @@ bool C3dModelResV1::Load(const char* name) {
     int vertexCount = 0;
     file.Read(&vertexCount, 4);
     node->mesh->vertexCount = vertexCount;
-    ShadeVector* vertices = new ShadeVector[vertexCount];
+    ZeroVector3d* vertices = new ZeroVector3d[vertexCount];
     file.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
     node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
     for (int index = 0; index < vertexCount; ++index) {
-      ShadeVector& vertex = vertices[index];
-      vertex = MatrixMult(vertex, transform);
+      vector3d withOffset;
+      MatrixMult(withOffset, vertices[index], transform);
+      vertices[index] = withOffset;
     }
 
     int textureVertexCount = 0;
@@ -325,7 +321,7 @@ bool C3dModelResV1::Load(const char* name) {
     }
 
     node->mesh->faces = faces;
-    std::sort(node->mesh->faces, node->mesh->faces + node->mesh->faceCount);
+    SortModelFaces(*node->mesh);
     node->mesh->CalculateNormals();
     node->rotationKeys.Read(file);
     this->nodes.push_back(node);
@@ -353,8 +349,8 @@ bool C3dModelResV1::Load(const char* name) {
         volume->flag = record.flag;
         record.CopyTo(*volume);
         if (volume->flag == 0) {
-          volume->size.values[0] = volume->size.values[0] + g_masterReachDistance;
-          volume->size.values[2] = volume->size.values[2] + g_masterReachDistance;
+          volume->size.values[0] += 3.0f;
+          volume->size.values[2] += 3.0f;
         }
 
         this->volumes.push_back(volume);
