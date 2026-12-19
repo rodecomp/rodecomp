@@ -442,7 +442,8 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
       spread = 180;
     }
     particle->angleParameter = spread;
-    int alpha = particle->alpha;
+    int alphaArr[1] = {particle->alpha};
+    int& alpha = alphaArr[0];
     const int frame = particle->elapsedFrames;
     particle->angle = nextRotation;
 
