@@ -2587,9 +2587,15 @@ void UICashEmotionSprBtn::PaintSelected() {
     const int sourceX = static_cast<int>(record.u0 * 256.0f + clipX);
     const int sourceY = static_cast<int>(record.v0 * 256.0f + clipY);
 
+    if (drawWidth < 0) {
+      drawWidth = 0;
+    }
+    if (drawHeight < 0) {
+      drawHeight = 0;
+    }
     surface->DrawSurface(
-      x >= 0 ? x : 0, y >= 0 ? y : 0, texture, sourceX >= 0 ? sourceX : 0, sourceY >= 0 ? sourceY : 0, drawWidth >= 0 ? drawWidth : 0,
-      drawHeight < 0 ? 0 : drawHeight, cell->mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 1
+      x >= 0 ? x : 0, y >= 0 ? y : 0, texture, sourceX >= 0 ? sourceX : 0, sourceY >= 0 ? sourceY : 0, drawWidth,
+      drawHeight, cell->mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 1
     );
   }
 
