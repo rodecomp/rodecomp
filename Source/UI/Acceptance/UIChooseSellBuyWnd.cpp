@@ -4688,29 +4688,32 @@ void UIFrameWnd::SplitHighlightText(
   auto it = std::find(points.begin(), points.end(), highlight);
   if (it == points.end()) {
     refs.segments.emplace_back(refs.color, static_cast<const char*>(text));
-  } else if (it + 1 == points.end()) {
-    refs.segments.emplace_back(refs.highlightColor, static_cast<const char*>(text));
   } else {
-    std::string full(text);
-    const int start = *it - text;
-    std::string word = full.substr(start, *(it + 1) - *it);
-    if (g_inlineCharset) {
-      std::string::size_type marker = 0;
-      while ((marker = full.find('|', marker)) != std::string::npos) {
-        if (marker + 2 < full.size()) {
-          full.erase(marker, 3);
+    auto next = it + 1;
+    if (next == points.end()) {
+      refs.segments.emplace_back(refs.highlightColor, static_cast<const char*>(text));
+    } else {
+      std::string full(text);
+      const int start = *it - text;
+      std::string word = full.substr(start, *next - *it);
+      if (g_inlineCharset) {
+        std::string::size_type marker = 0;
+        while ((marker = full.find('|', marker)) != std::string::npos) {
+          if (marker + 2 < full.size()) {
+            full.erase(marker, 3);
+          }
         }
       }
-    }
 
-    std::string::size_type pos = full.find(word);
-    if (pos != std::string::npos) {
-      if (pos != 0) {
-        refs.segments.emplace_back(refs.color, full.substr(0, pos));
-      }
-      refs.segments.emplace_back(refs.highlightColor, full.substr(pos, word.size()));
-      if (word.size() + pos < full.size()) {
-        refs.segments.emplace_back(refs.color, full.substr(word.size() + pos));
+      std::string::size_type pos = full.find(word);
+      if (pos != std::string::npos) {
+        if (pos != 0) {
+          refs.segments.emplace_back(refs.color, full.substr(0, pos));
+        }
+        refs.segments.emplace_back(refs.highlightColor, full.substr(pos, word.size()));
+        if (word.size() + pos < full.size()) {
+          refs.segments.emplace_back(refs.color, full.substr(word.size() + pos));
+        }
       }
     }
   }
