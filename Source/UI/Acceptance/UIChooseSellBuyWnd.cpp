@@ -13159,22 +13159,24 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_cardTexts.clear();
     this->m_extraHeight = 0;
     if (this->m_item.identified == 1) {
-      const char* name;
-      for (int index = 0; index < this->m_item.optionCount; ++index) {
-        const auto id = this->m_item.options[index].id;
-        if (0 == id) {
-          continue;
-        }
-        if (g_itemOptionPlaceholderId == id) {
-          std::list<std::string> lines = {LookupMessage(MSI_NEW_RANDOM_OPTION)};
-          this->m_cardTexts.insert(std::make_pair(index, lines));
-        } else {
-          name = nullptr;
-          if (g_session.m_hotkeyScript->Call("GetVarOptionName", "d>s", static_cast<int>(this->m_item.options[index].id), &name) && name) {
-            std::list<std::string> lines;
-            std::string text = FormatOwnedString(name, static_cast<int>(this->m_item.options[index].value), this->m_item.options[index].parameter);
-            this->WrapText(text, 254, lines);
+      {
+        const char* name;
+        for (int index = 0; index < this->m_item.optionCount; ++index) {
+          const auto id = this->m_item.options[index].id;
+          if (0 == id) {
+            continue;
+          }
+          if (g_itemOptionPlaceholderId == id) {
+            std::list<std::string> lines = {LookupMessage(MSI_NEW_RANDOM_OPTION)};
             this->m_cardTexts.insert(std::make_pair(index, lines));
+          } else {
+            name = nullptr;
+            if (g_session.m_hotkeyScript->Call("GetVarOptionName", "d>s", static_cast<int>(this->m_item.options[index].id), &name) && name) {
+              std::list<std::string> lines;
+              std::string text = FormatOwnedString(name, static_cast<int>(this->m_item.options[index].value), this->m_item.options[index].parameter);
+              this->WrapText(text, 254, lines);
+              this->m_cardTexts.insert(std::make_pair(index, lines));
+            }
           }
         }
       }
