@@ -119,11 +119,10 @@ void CMultiTexParticle::Render(int column, int row) {
     auto [u, v] = this->uv1[i];
     u += this->offsetU;
     v += this->offsetV;
-    MultiTexVertex& vertex = reinterpret_cast<MultiTexVertex&>(this->command.vertices[i]);
-    SetTexCoord(vertex, u, v);
+    SetTexCoord(reinterpret_cast<MultiTexVertex&>(this->command.vertices[i]), u, v);
     auto [lightU, lightV] = this->uv2[i];
     __assume(i >= 0 && i < 4);
-    SetLightCoord(vertex, lightU, lightV);
+    SetLightCoord(reinterpret_cast<MultiTexVertex&>(this->command.vertices[i]), lightU, lightV);
   }
 
   g_renderer->SubmitAuxiliaryPrimitive(&this->command);
