@@ -3102,8 +3102,6 @@ namespace {
 #pragma pack(pop)
 }
 
-bool IsEquipViewHidden();
-
 // OFFSET: 0x008F9880
 // FUNCTION: fn_12342
 int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -3530,7 +3528,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 1, 0);
     this->m_viewButton->SetBitmap((prefix + "btn_off" + ".bmp").c_str(), 2, 0);
     this->m_viewButton->SetSize(this->m_viewButton->BitmapWidth(), this->m_viewButton->BitmapHeight());
-    this->m_viewButton->Move(x, IsEquipViewHidden() * 230 + bottom - 40);
+    this->m_viewButton->Move(x, this->IsEquipViewHidden() * 230 + bottom - 40);
     this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
 
     UIBitmapButton* const viewButton = this->m_viewButton;
@@ -5908,7 +5906,7 @@ void UIComboBoxIDWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x008D9F20
 // FUNCTION: fn_12139
-bool IsEquipViewHidden() {
+bool UIEquipWnd::IsEquipViewHidden() const {
   if (g_session.replayPacketMode > 0) {
     return false;
   }
