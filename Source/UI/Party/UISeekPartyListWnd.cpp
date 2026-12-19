@@ -243,37 +243,43 @@ void UISeekPartyListWnd::Paint() {
     const int rowHeight = 40;
     int drawn = 0;
     int index = 0;
-    for (auto it = partyBooking.m_entries.begin(), end = partyBooking.m_entries.end(); it != end; ++it, ++index) {
+    for (auto it = partyBooking.m_entries.begin(), end = partyBooking.m_entries.end(); it != end;) {
       if (index < this->m_firstRow * this->m_columnCount) {
+        ++it;
+        ++index;
         continue;
       }
       if (drawn >= 5) {
         break;
       }
 
-      const PartyBookingEntry entry = it->second;
-      const int row = index + 1;
-      const bool isEnd = it->second.isEnd;
-      const int textY = firstRowY + drawn * rowHeight + 3;
-      if (isEnd) {
-        this->FillRegion(20, textY - 3, 510, rowHeight, 0xCECECE);
-        this->FillRegion(21, textY - 2, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
-        this->DrawBitmap(22, textY - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
-        ++drawn;
-      } else {
-        this->FillRegion(20, textY - 3, 510, rowHeight, 0xCECECE);
-        this->FillRegion(21, textY - 2, 508, (row != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
-        if (this->m_hoverIndex == index) {
-          this->FillRegion(20, textY - 3, 510, rowHeight, 0xEF9C73);
-        }
+      {
+        const PartyBookingEntry entry = it->second;
+        const int row = index + 1;
+        const bool isEnd = it->second.isEnd;
+        const int textY = firstRowY + drawn * rowHeight + 3;
+        if (isEnd) {
+          this->FillRegion(20, textY - 3, 510, rowHeight, 0xCECECE);
+          this->FillRegion(21, textY - 2, 508, (row + 1 != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
+          this->DrawBitmap(22, textY - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\more_info.bmp"))), false);
+          ++drawn;
+        } else {
+          this->FillRegion(20, textY - 3, 510, rowHeight, 0xCECECE);
+          this->FillRegion(21, textY - 2, 508, (row != static_cast<int>(partyBooking.m_entries.size())) + 38, 0xFFFFFF);
+          if (this->m_hoverIndex == index) {
+            this->FillRegion(20, textY - 3, 510, rowHeight, 0xEF9C73);
+          }
 
-        this->DrawTextAt(22, textY, entry.time.c_str(), 0, 0, 12, 0, 0, 0);
-        this->DrawTextAt(76, textY, this->ClipTextToWidth(entry.charName.c_str(), 130, 0, 12, 0), 0, 0, 12, 0, 0, 0);
-        this->DrawTextAt(215, textY, entry.level.c_str(), 0, 0, 12, 0, 0, 0);
-        this->DrawTextAt(280, textY, entry.location.c_str(), 0, 0, 12, 0, 0, 0);
-        this->DrawTextAt(22, textY + 20, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
-        ++drawn;
+          this->DrawTextAt(22, textY, entry.time.c_str(), 0, 0, 12, 0, 0, 0);
+          this->DrawTextAt(76, textY, this->ClipTextToWidth(entry.charName.c_str(), 130, 0, 12, 0), 0, 0, 12, 0, 0, 0);
+          this->DrawTextAt(215, textY, entry.level.c_str(), 0, 0, 12, 0, 0, 0);
+          this->DrawTextAt(280, textY, entry.location.c_str(), 0, 0, 12, 0, 0, 0);
+          this->DrawTextAt(22, textY + 20, entry.jobs.c_str(), 0, 0, 12, 0, 0, 0);
+          ++drawn;
+        }
       }
+      ++it;
+      ++index;
     }
 
     this->UpdateScrollBar();
