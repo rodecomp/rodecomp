@@ -4865,7 +4865,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       }
     }
     if (g_replayAnimationScaling) {
-      window->Show(Replay::Instance().header.options.Get(ReplayRecordOption::BasicInfo));
+      window->Show(Replay::Instance().header.options.values[static_cast<std::size_t>(ReplayRecordOption::BasicInfo)]);
     } else {
       window->Show(1);
     }
@@ -5275,7 +5275,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     break;
   case WID_MESSENGERGROUPWND:
-    if (g_replayAnimationScaling && !Replay::Instance().header.options.Get(ReplayRecordOption::Party)) {
+    if (g_replayAnimationScaling && Replay::Instance().header.options.values[static_cast<std::size_t>(ReplayRecordOption::Party)] == 0) {
       break;
     }
     this->CloseWindow(WID_MESSENGERWND);
@@ -5652,8 +5652,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UICandidateWnd();
       this->candidateWnd = static_cast<UICandidateWnd*>(window);
-      const int width = this->compactCompositionLayout ? 120 : 292;
-      const int height = this->compactCompositionLayout ? 212 : 34;
+      const int width = this->compactCompositionLayout == 0 ? 292 : 120;
+      const int height = this->compactCompositionLayout == 0 ? 34 : 212;
       window->SetSize(width, height);
       window->Move(g_renderer->viewport.width - width, g_renderer->viewport.height - height);
       this->AddRendered(window);
@@ -7728,9 +7728,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     this->keyboardCommandRootWnd = root;
   }
 
-  auto transientEntry = std::find(this->rendered.begin(), this->rendered.end(), this->privateAirplaneWnd);
   bool notify = false;
-  if (transientEntry != this->rendered.end()) {
+  auto transientEntry = std::find(this->rendered.begin(), this->rendered.end(), this->privateAirplaneWnd);
+  if (this->rendered.end() != transientEntry) {
     this->rendered.erase(transientEntry);
     this->rendered.push_back(this->privateAirplaneWnd);
     notify = true;
@@ -7739,7 +7739,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   auto topEntry = std::find_if(this->rendered.begin(), this->rendered.end(), [](const UIWindow* entry) {
     return entry->geometry.id == ID_PAY_CONFIRM_WND;
   });
-  if (topEntry != this->rendered.end()) {
+  if (this->rendered.end() != topEntry) {
     UIWindow* top = *topEntry;
     this->rendered.erase(topEntry);
     this->rendered.push_back(top);

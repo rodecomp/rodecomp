@@ -16,10 +16,7 @@ public:
   /* 0108 */ UIBitmapButton* viewButton;
 
   // INLINED
-  UIEmotionWnd() : UIFrameWnd(0), m_saved(nullptr), viewButton(nullptr) {
-    std::fill(m_labels, m_labels + 10, nullptr);
-    std::fill(m_edits, m_edits + 10, nullptr);
-  }
+  UIEmotionWnd() : UIFrameWnd(0), m_labels{nullptr}, m_edits{nullptr}, m_saved(nullptr), viewButton(nullptr) {}
   ~UIEmotionWnd() override;
 
   void StoreInfo() override;
