@@ -7427,14 +7427,11 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     return ITEM_INFO(0);
   }
 
-  int top = this->m_listTop;
-  const int rowHeight = this->m_rowHeight;
   int index;
   if (x < 252) {
     index = 0;
     for (int row = 0; row < 4; ++row) {
-      const int rowTop = top + row * rowHeight;
-      if (y >= rowTop && y <= rowTop + rowHeight) {
+      if (y >= this->m_listTop + row * this->m_rowHeight && y <= this->m_listTop + (row + 1) * this->m_rowHeight) {
         index = row + (this->m_page - 1) * 8;
         int count = g_session.GetInventoryCategorySize(this->m_tab);
         if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
@@ -7456,7 +7453,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     if (x < 444) {
       index = 0;
       for (int row = 0; row < 4; ++row) {
-        if (y >= top && y <= top + rowHeight) {
+        if (y >= this->m_listTop + row * this->m_rowHeight && y <= this->m_listTop + (row + 1) * this->m_rowHeight) {
           index = this->m_page * 8 - 4 + row;
           int count = g_session.GetInventoryCategorySize(this->m_tab);
           if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
@@ -7468,7 +7465,6 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
           this->m_selected = row + 4;
           break;
         }
-        top += rowHeight;
       }
       std::list<ITEM_INFO>::iterator it = this->items.begin();
       for (int step = 0; step < index; ++step) {
@@ -7478,7 +7474,7 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
     } else {
       index = 0;
       for (int row = 0; row < 4; ++row) {
-        if (y >= top && y <= top + rowHeight) {
+        if (y >= this->m_listTop + row * this->m_rowHeight && y <= this->m_listTop + (row + 1) * this->m_rowHeight) {
           index = this->m_firstOther + row;
           this->m_selected = index;
           if (g_session.GetNumPurchaseItems() <= this->m_selected) {
@@ -7486,7 +7482,6 @@ ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
           }
           break;
         }
-        top += rowHeight;
       }
       index = this->m_selected;
       std::list<ITEM_INFO>::iterator it = this->m_otherItems.begin();
