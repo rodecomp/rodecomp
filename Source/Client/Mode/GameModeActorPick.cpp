@@ -537,7 +537,11 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
                   attack = 0;
                   if (skillMode) {
                     bool optionalSelf = IsOptionalSelfTargetSkill(this->skillId);
-                    attack = support;
+                    if (support) {
+                      attack = 1;
+                    } else {
+                      attack = 0;
+                    }
                     if ((selfTargetOption != 0 || shift != 0) && optionalSelf == true) {
                       attack = 1;
                     }
@@ -580,11 +584,11 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
             skillMode = 1;
             const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-            if (IsSupportSkill(this->skillId)) {
+            if (!IsSupportSkill(this->skillId)) {
+              attack = shift == 0;
+            } else {
               attack = shift;
               skillMode = 1;
-            } else {
-              attack = shift == 0;
             }
           } else {
             skillMode = 0;
@@ -927,13 +931,13 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
         support = IsSupportSkill(this->skillId);
         attack = shift;
-        if (support) {
-          attack = shift == 0;
-        }
       } else {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
         attack = shift;
         support = 0;
+      }
+      if (support) {
+        attack = shift == 0;
       }
       if (pick->healthState != 0 || this->scene->isPKZone != 0 || g_session.m_isSiegeZone != 0) {
         attack = 1;
@@ -1054,13 +1058,13 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
         support = IsSupportSkill(this->skillId);
         attack = shift;
-        if (support) {
-          attack = shift == 0;
-        }
       } else {
         shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
         attack = shift;
         support = 0;
+      }
+      if (support) {
+        attack = shift == 0;
       }
       if (pick->healthState != 0 || this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) {
         attack = 1;
