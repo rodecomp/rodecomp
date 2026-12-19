@@ -745,11 +745,11 @@ void CEffectPrim::Render(int argument) {
             angle -= 360;
           }
           const float cosAngle = g_cosTable[angle];
-          curB.x = (radius * 4.0f) * cosAngle + vecNow.x;
-          curB.z = (radius * 4.0f) * g_sinTable[angle] + vecNow.z;
           curT.x = radius * cosAngle + vecPre.x;
           curT.z = radius * g_sinTable[angle] + vecPre.z;
           curT.y = vecPre.y;
+          curB.x = (radius * 4.0f) * cosAngle + vecNow.x;
+          curB.z = (radius * 4.0f) * g_sinTable[angle] + vecNow.z;
           if (i != 0) {
             this->RenderTeiRect(&rpCnt, slot.alphaB, prevB, curB, curT, prevT, wtm, 0, 0, 1, 230, 255, 230, 0.0f, 1.0f, 0.0f, 1.0f, 0);
           }
