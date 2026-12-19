@@ -134,8 +134,14 @@ if constexpr (Modern) {
   this->oriented.v.z = axes.m[1][2];
   Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.v));
 
+if constexpr (Modern) {
+  float wXY[2] = {axes.m[2][0], axes.m[2][1]};
+  this->oriented.w.x = wXY[0];
+  this->oriented.w.y = wXY[1];
+  } else {
   this->oriented.w.x = axes.m[2][0];
   this->oriented.w.y = axes.m[2][1];
+  }
   this->oriented.w.z = axes.m[2][2];
   Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.w));
 
