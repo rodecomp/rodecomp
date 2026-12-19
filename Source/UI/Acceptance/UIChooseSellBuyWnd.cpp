@@ -6757,7 +6757,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     const int count = g_session.GetInventoryCategorySize(this->m_tab);
     for (int index = 0; index < count; ++index) {
       ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(this->m_tab, index);
-      if (item.itemIndex > 0 && (this->m_tab != NCASH_BUTTON_TAB_BARGAIN || item.bindOnEquip != 0xFFFF)) {
+      if (item.itemIndex > 0 && (this->m_tab != NCASH_BUTTON_TAB_BARGAIN || 0xFFFF != item.bindOnEquip)) {
         this->items.push_back(item);
       }
     }
@@ -6949,10 +6949,55 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
 
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    switch (mode->drag.source) {
+    ModeDragState& drag = mode->drag;
+
+    switch (drag.source) {
+    case DRAG_ITEM_STORAGE: {
+      if (g_session.GetNumPurchaseItems() >= 8) {
+        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+        return 0;
+      }
+      if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
+        const int owned = g_session.GetPurchaseItemNumByItemId(drag.name.c_str());
+        for (auto entry = this->items.begin(); this->items.end() != entry; ++entry) {
+          if (std::atoi(entry->itemId.c_str()) == std::atoi(drag.name.c_str())) {
+            if (entry->quantity <= 0) {
+              g_windowMgr.Confirm(LookupMessage(MSI_BARGAINSALE_CASHSHOP_REFRESH_MSG), 0, true, false, 0, "메시지", 280, 120, 0);
+              mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+              return 0;
+            }
+            if (drag.quantity + owned > entry->quantity) {
+              ModeDragState saved = drag;
+              g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), entry->quantity).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+              drag = saved;
+              drag.quantity = entry->quantity - owned;
+              break;
+            }
+          }
+        }
+      }
+      ITEM_INFO item;
+      item.Assign(drag);
+      item.bindOnEquip = static_cast<std::uint16_t>(this->m_selectedIndex);
+      g_session.MergeItem1720ByName(item);
+      this->m_totalPrice += item.realPrice * item.quantity;
+      if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
+        if (g_session.GetNumPurchaseItems() == 4) {
+          this->m_firstOther = 1;
+          this->m_otherScroll->Show(WINDOW_VISIBLE);
+          this->m_otherScroll->SetRange(4, 4, 5);
+        } else {
+          this->m_firstOther = g_session.GetNumPurchaseItems() - 3;
+          this->m_otherScroll->SetRange(4, 4, g_session.GetNumPurchaseItems() + 1);
+        }
+        this->m_otherScroll->SetPosition(this->m_firstOther);
+        this->m_otherScroll->Invalidate();
+      }
+      break;
+    }
     case DRAG_ITEM_PURCHASE_CART: {
       ITEM_INFO item;
-      item.Assign(mode->drag);
+      item.Assign(drag);
       g_session.RemoveItem1720ByName(item);
       this->m_totalPrice -= item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() == 3) {
@@ -6967,49 +7012,6 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
           this->m_firstOther = g_session.GetNumPurchaseItems() - 3;
           this->m_otherScroll->SetPosition(this->m_firstOther);
         }
-        this->m_otherScroll->Invalidate();
-      }
-      break;
-    }
-    case DRAG_ITEM_STORAGE: {
-      if (g_session.GetNumPurchaseItems() >= 8) {
-        mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        return 0;
-      }
-      if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
-        const int owned = g_session.GetPurchaseItemNumByItemId(mode->drag.name.c_str());
-        for (auto entry = this->items.begin(); this->items.end() != entry; ++entry) {
-          if (std::atoi(entry->itemId.c_str()) == std::atoi(mode->drag.name.c_str())) {
-            if (entry->quantity <= 0) {
-              g_windowMgr.Confirm(LookupMessage(MSI_BARGAINSALE_CASHSHOP_REFRESH_MSG), 0, true, false, 0, "메시지", 280, 120, 0);
-              mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-              return 0;
-            }
-            if (mode->drag.quantity + owned > entry->quantity) {
-              ModeDragState saved = mode->drag;
-              g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), entry->quantity).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
-              mode->drag = saved;
-              mode->drag.quantity = entry->quantity - owned;
-              break;
-            }
-          }
-        }
-      }
-      ITEM_INFO item;
-      item.Assign(mode->drag);
-      item.bindOnEquip = static_cast<std::uint16_t>(this->m_selectedIndex);
-      g_session.MergeItem1720ByName(item);
-      this->m_totalPrice += item.realPrice * item.quantity;
-      if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
-        if (g_session.GetNumPurchaseItems() == 4) {
-          this->m_firstOther = 1;
-          this->m_otherScroll->Show(WINDOW_VISIBLE);
-          this->m_otherScroll->SetRange(4, 4, 5);
-        } else {
-          this->m_firstOther = g_session.GetNumPurchaseItems() - 3;
-          this->m_otherScroll->SetRange(4, 4, g_session.GetNumPurchaseItems() + 1);
-        }
-        this->m_otherScroll->SetPosition(this->m_firstOther);
         this->m_otherScroll->Invalidate();
       }
       break;
