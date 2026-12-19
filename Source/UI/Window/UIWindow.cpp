@@ -1900,7 +1900,8 @@ std::string UIWindow::FitVerticalDisplayText(int height, const char* text, int f
     return display;
   } else {
     const char* begin = display.c_str();
-    std::size_t length = display.size();
+    std::size_t state[3] = {display.size(), 0, 0};
+    std::size_t& length = state[0];
     std::string fitted(display);
     int extent;
 
