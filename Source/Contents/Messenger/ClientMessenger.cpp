@@ -1055,16 +1055,6 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadADSkill() {
 }
 
 // INLINED
-static int ReadSigned(const CLuaInstance& script, int& value, int index) {
-  const int type = lua_type(script.GetState(), index);
-  if (type == LUA_TNUMBER) {
-    value = static_cast<int>(lua_tonumber(script.GetState(), index));
-    return 0;
-  }
-  return (type != LUA_TNIL) + 1;
-}
-
-// INLINED
 static int ReadUnsigned(const CLuaInstance& script, unsigned int& value, int index) {
   const int type = lua_type(script.GetState(), index);
   if (type == LUA_TNUMBER) {
@@ -4253,12 +4243,12 @@ int CLuaInstance::GetFieldIntMap(std::map<int, int>& values, const char* name) {
     result = 0;
     while (lua_next(this->m_state, -2) != 0) {
       int key;
-      result = ReadSigned(*this, key, -2);
+      result = this->GetInt(key, -2);
       if (result != 0) {
         break;
       }
       int value;
-      result = ReadSigned(*this, value, -1);
+      result = this->GetInt(value, -1);
       if (result != 0) {
         break;
       }
@@ -5462,31 +5452,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
                   break;
                 }
 
-                std::map<int, int>& formatOptions = definition->formatOptions;
-                lua_pushstring(this->script.GetState(), "valOpt");
-                lua_gettable(this->script.GetState(), -2);
-                type = lua_type(this->script.GetState(), -1);
-                if (type == LUA_TTABLE) {
-                  lua_pushnil(this->script.GetState());
-                  result = 0;
-                  while (lua_next(this->script.GetState(), -2) != 0) {
-                    int optionKey;
-                    int optionValue;
-                    result = script->GetInt(optionKey, -2);
-                    if (result != 0) {
-                      break;
-                    }
-                    result = script->GetInt(optionValue, -1);
-                    if (result != 0) {
-                      break;
-                    }
-                    formatOptions[optionKey] = optionValue;
-                    lua_settop(this->script.GetState(), -2);
-                  }
-                } else {
-                  result = (type != LUA_TNIL) + 1;
-                }
-                lua_settop(script->GetState(), -2);
+                result = script->GetFieldIntMap(definition->formatOptions, "valOpt");
                 valid = result == 0 || result == 1;
                 this->loadValid &= valid;
                 if (!valid) {
