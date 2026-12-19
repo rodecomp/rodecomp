@@ -8846,7 +8846,9 @@ void UIMerchantShopMakeWnd::Paint() {
       }
 
       char text[24] = {};
-      std::strcpy(text, this->priceEdits[this->scroll + i]->Text());
+      int idxHolder[1] = {this->scroll + i};
+      const int& idx = idxHolder[0];
+      [&] { std::strcpy(text, this->priceEdits[idx]->Text()); }();
       if (g_session.IsNumberWithCommas(text) != 1) {
         continue;
       }
