@@ -196,7 +196,8 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
   particle->angle = particle->spin + particle->angle;
   const float alpha = static_cast<float>(particle->alpha);
   const int age = particle->elapsedFrames;
-  float fade = particle->animationParameter;
+  float& animationParameterRef = particle->animationParameter;
+  float fade = animationParameterRef;
   if (age == fadeFrame) {
     fade = -(alpha / static_cast<float>(this->spriteLifetimeFrames - age));
   }
