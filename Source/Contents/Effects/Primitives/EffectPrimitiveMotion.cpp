@@ -6254,7 +6254,8 @@ bool CEffectPrim::PrimFloatingMotes() {
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
-  if (this->state.master == nullptr) {
+  CRagEffect* const volatile& mp = this->state.master;
+  if (mp == nullptr) {
     return false;
   }
 
@@ -6422,12 +6423,13 @@ bool CEffectPrim::OnProcess() {
       this->state.orgPos.z = this->state.master->placement.position.z + this->state.deltaPos2.z;
 
       const int frame = this->state.stateCnt;
+      int period = 6;
 
       if (frame < 550) {
-        if (frame % 6 == 2) {
+        if (frame % period == 2) {
           this->state.speed = this->state.changeSpeed;
           this->state.accel = this->state.changeAccel;
-        } else if (frame % 6 == 5) {
+        } else if (frame % period == 5) {
           this->state.speed = 1.18f;
           this->state.accel = 0.01f;
         }
@@ -7170,7 +7172,9 @@ bool CEffectPrim::OnProcess() {
           slot.alphaB = 0;
         }
 
-        if (slot.distance >= 2.5f) {
+        if (slot.distance < 2.5f) {
+          slot.alphaB += 20;
+        } else {
           slot.alphaB -= 2;
 
           if (slot.alphaB < 1) {
@@ -7178,8 +7182,6 @@ bool CEffectPrim::OnProcess() {
             slot.distance = 2.1399999f;
             slot.riseAngle = 74;
           }
-        } else {
-          slot.alphaB += 20;
         }
 
         WaveSlotHeightsFixed(this->state, slot, index, 0.3f);
@@ -7238,7 +7240,7 @@ bool CEffectPrim::OnProcess() {
         slot.distance += 0.04f;
         --slot.riseAngle;
 
-        if (slot.riseAngle < 10) {
+        if (10 > slot.riseAngle) {
           slot.riseAngle = 10;
           slot.alphaB = 0;
         }
@@ -7486,7 +7488,7 @@ bool CEffectPrim::OnProcess() {
             slot.maxHeight += 0.4f;
           }
 
-          if (slot.process <= 7) {
+          if (7 >= slot.process) {
             slot.alphaB += 5;
           }
         }
@@ -7843,7 +7845,7 @@ bool CEffectPrim::OnProcess() {
           if (slot.process > 20) {
             slot.alphaB -= 2;
 
-            if (slot.alphaB < 0) {
+            if (0 > slot.alphaB) {
               slot.alphaB = 0;
             }
           } else {
