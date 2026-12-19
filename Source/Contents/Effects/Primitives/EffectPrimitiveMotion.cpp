@@ -8301,16 +8301,16 @@ bool CEffectPrim::OnProcess() {
           continue;
         }
 
-        const int process = ++slot.process;
+        ++slot.process;
         ++slot.fullDisplayAngle;
 
         if (slot.fullDisplayAngle > 359) {
           slot.fullDisplayAngle -= 360;
         }
 
-        if (process < 10) {
+        if (slot.process < 10) {
           slot.alphaB += 25;
-        } else if (process > 40) {
+        } else if (slot.process > 40) {
           slot.alphaB -= 5;
         }
 
