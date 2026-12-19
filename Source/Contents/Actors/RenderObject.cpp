@@ -1461,15 +1461,12 @@ void CGameActor::SetState(int state, bool resetPosition) {
     }
     if (this->render.state != ST_ATTACK2 && this->render.state != ST_ATTACK) {
       CWorld* scene = mode->scene;
-      CRenderObject* target = nullptr;
       if (this->hitTargetAid == g_session.m_aid) {
+        CRenderObject* player = scene->player;
         if (this->render.accountId != this->hitTargetAid) {
-          target = scene->player;
+          this->Face(player->placement.position.x, player->placement.position.z);
         }
-      } else {
-        target = scene->GetGameActorByAID(this->hitTargetAid);
-      }
-      if (target) {
+      } else if (CRenderObject* target = scene->GetGameActorByAID(this->hitTargetAid)) {
         this->Face(target->placement.position.x, target->placement.position.z);
       }
     }
