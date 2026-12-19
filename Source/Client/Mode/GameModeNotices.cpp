@@ -4314,11 +4314,16 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       effectMgr->Spawn(0, EF_TERRA_DRIVE, vector3d(position), 0, -1, 0, 0);
       break;
     }
-    default:
-      const int level = *reinterpret_cast<const std::int16_t*>(packet + 8);
-      const int x = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
-      CSkillActionMgr::GetInstance()->OnGroundSkillEffect(*reinterpret_cast<const std::uint16_t*>(packet + 2), x, *reinterpret_cast<const std::int16_t*>(packet + 0xC), level, reinterpret_cast<int>(actor));
+    default: {
+      CSkillActionMgr* mgr = CSkillActionMgr::GetInstance();
+      GroundSkillMessage args{};
+      args.level = *reinterpret_cast<const std::int16_t*>(packet + 8);
+      args.y = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
+      args.x = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
+      args.skillId = *reinterpret_cast<const std::uint16_t*>(packet + 2);
+      mgr->OnGroundSkillEffect(args.skillId, args.x, args.y, args.level, reinterpret_cast<int>(actor));
       break;
+    }
     }
   } else {
     int action;
