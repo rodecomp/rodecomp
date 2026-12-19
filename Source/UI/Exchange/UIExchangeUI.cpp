@@ -565,7 +565,7 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
     zeny = g_session.otherExchangeMoney;
   }
 
-  const std::int64_t amount = zeny;
+  volatile std::int64_t amount = zeny;
   char text[24];
   FormatGroupedInteger(zeny, text, sizeof(text));
   highlight->SetText(text);
