@@ -99,7 +99,8 @@ void ModelMesh::CalculateNormals() {
     const ModelFace& face = this->faces[index];
 
     for (int corner = 0; corner < 3; ++corner) {
-      auto& neighbors = adjacent[face.vertices[corner]];
+      int vertex = face.vertices[corner];
+      auto& neighbors = adjacent[std::move(vertex)];
       for (auto it = neighbors.begin(); it != neighbors.end(); ++it) {
         const ModelFace& other = this->faces[*it];
         for (auto group = face.smoothing.begin(); group != face.smoothing.end(); ++group) {
