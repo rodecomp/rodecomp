@@ -6960,6 +6960,10 @@ UIItemBaseWnd::UIItemBaseWnd()
   }
 }
 
+// OFFSET: 0x0096F6C0
+// FUNCTION: fn_13234
+UIItemBaseWnd::~UIItemBaseWnd() {}
+
 // OFFSET: 0x0096E750
 // FUNCTION: fn_13215
 UIItemDropCntWnd::UIItemDropCntWnd() : UIFrameWnd(0) {
