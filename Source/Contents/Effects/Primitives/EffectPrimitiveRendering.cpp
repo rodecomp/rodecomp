@@ -5570,8 +5570,9 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
         this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
 
-      rx = this->state.slots[ec].distance * g_depthAverageHalf;
-      rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
+      auto& slot = this->state.slots[ec];
+      rx = slot.distance * g_depthAverageHalf;
+      rx += g_sinTable[static_cast<int>(slot.height[8])] * slot.distance * 0.05f;
 
       vec1.x = g_cosTable[angle] * rx;
       vec1.z = g_sinTable[angle] * rx;
@@ -5588,27 +5589,27 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
 
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-      vec1 += this->state.slots[ec].vecBNow;
-      vec2 += this->state.slots[ec].vecBNow;
-      vec3 += this->state.slots[ec].vecBNow;
-      vec4 += this->state.slots[ec].vecBNow;
+      vec1 += slot.vecBNow;
+      vec2 += slot.vecBNow;
+      vec3 += slot.vecBNow;
+      vec4 += slot.vecBNow;
 
-      if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_BROWN_GLOW) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_FIRE) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_LIGHTNING) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_WATER) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_STONE) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 100, 150, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_ONE_EXTRA_GLOW) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 150, 150, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[0] == DRIFTING_ORB_STYLE_TWO_EXTRA_GLOWS) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      if (slot.flag1[0] == DRIFTING_ORB_STYLE_BROWN_GLOW) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (slot.flag1[0] == DRIFTING_ORB_STYLE_FIRE) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (slot.flag1[0] == DRIFTING_ORB_STYLE_LIGHTNING) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (slot.flag1[0] == DRIFTING_ORB_STYLE_WATER) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (slot.flag1[0] == DRIFTING_ORB_STYLE_STONE) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 100, 150, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (slot.flag1[0] == DRIFTING_ORB_STYLE_ONE_EXTRA_GLOW) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 150, 150, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (slot.flag1[0] == DRIFTING_ORB_STYLE_TWO_EXTRA_GLOWS) {
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       } else {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
   }
 }
