@@ -10,7 +10,6 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Contents/CombatTypes.h"
-#include "Contents/Actors/Resources/BodyResources.h"
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/Effects/Core/EffectActor.h"
@@ -4736,15 +4735,15 @@ void CSession::InitResourceNameTables() {
   this->m_bodyJobNames[364] = "HYPER_NOVICE_RIDING";
   this->m_bodyJobNames[358] = "SPIRIT_HANDLER";
   this->m_bodyJobNames[365] = "SPIRIT_HANDLER_RIDING";
-  this->m_bodyJobNames[401] = OBFUSCATE_ARRAY("DRUID", 0xB39FA7917BCFBB8DULL, char).Text();
-  this->m_bodyJobNames[402] = OBFUSCATE_ARRAY("DRUID", 0x8D1D0FF1AF2B13F7ULL, char).Text();
-  this->m_bodyJobNames[403] = OBFUSCATE_ARRAY("KARNOS", 0x4F637DC51307B759ULL, char).Text();
-  this->m_bodyJobNames[404] = OBFUSCATE_ARRAY("KARNOS", 0x2DCB7567394DC1ABULL, char).Text();
-  this->m_bodyJobNames[405] = OBFUSCATE_ARRAY("ALITEA", 0x6BA1C1132F033B75ULL, char).Text();
-  this->m_bodyJobNames[406] = OBFUSCATE_ARRAY("WEREWOLF", 0xA12DAB392545D72FULL, char).Text();
-  this->m_bodyJobNames[407] = OBFUSCATE_ARRAY("WERERAPTOR", 0x33133B977BCD03CDULL, char).Text();
-  this->m_bodyJobNames[408] = OBFUSCATE_ARRAY("DRUID_RIDING", 0x2FEB8739E5975BD1ULL, char).Text();
-  this->m_bodyJobNames[409] = OBFUSCATE_ARRAY("KARNOS_RIDING", 0x39A39F87DD5F535BULL, char).Text();
+  this->m_bodyJobNames[401] = OBFUSCATE_ARRAY_SIZED("DRUID", 0xB39FA7917BCFBB8DULL).Text();
+  this->m_bodyJobNames[402] = OBFUSCATE_ARRAY_KEYED("DRUID", 0x8D1D0FF1AF2B13F7ULL).Text();
+  this->m_bodyJobNames[403] = OBFUSCATE_ARRAY_SIZED("KARNOS", 0x4F637DC51307B759ULL).Text();
+  this->m_bodyJobNames[404] = OBFUSCATE_ARRAY_SIZED("KARNOS", 0x2DCB7567394DC1ABULL).Text();
+  this->m_bodyJobNames[405] = OBFUSCATE_ARRAY_KEYED("ALITEA", 0x6BA1C1132F033B75ULL).Text();
+  this->m_bodyJobNames[406] = OBFUSCATE_ARRAY_KEYED("WEREWOLF", 0xA12DAB392545D72FULL).Text();
+  this->m_bodyJobNames[407] = OBFUSCATE_ARRAY_KEYED("WERERAPTOR", 0x33133B977BCD03CDULL).Text();
+  this->m_bodyJobNames[408] = OBFUSCATE_ARRAY_SIZED("DRUID_RIDING", 0x2FEB8739E5975BD1ULL).Text();
+  this->m_bodyJobNames[409] = OBFUSCATE_ARRAY_SIZED("KARNOS_RIDING", 0x39A39F87DD5F535BULL).Text();
   this->m_bodyJobNames[410] = OBFUSCATE_ARRAY("ALITEA_RIDING", 0x6FE153231D879777ULL, char).Text();
   this->m_imfNames.resize(28053, "초보자");
   this->m_imfNames[1] = "검사";
@@ -5207,105 +5206,105 @@ void CSession::InitResourceNameTables() {
     }
   }
   this->m_shieldJobNames.resize(28053, OBFUSCATE_ARRAY("초보자\\초보자", 0x234977DDB54BC71DULL, char).Text());
-  this->m_shieldJobNames[0] = OBFUSCATE_ARRAY("초보자\\초보자", 0xEF6D1D893F2B2DC5ULL, char).Text();
-  this->m_shieldJobNames[1] = OBFUSCATE_ARRAY("검사\\검사", 0xE55723712993051DULL, char).Text();
-  this->m_shieldJobNames[2] = OBFUSCATE_ARRAY("마법사\\마법사", 0x793F370985ED674FULL, char).Text();
-  this->m_shieldJobNames[3] = OBFUSCATE_ARRAY("궁수\\궁수", 0xCB1D253B7FE1F563ULL, char).Text();
+  this->m_shieldJobNames[0] = OBFUSCATE_ARRAY_SIZED("초보자\\초보자", 0xEF6D1D893F2B2DC5ULL).Text();
+  this->m_shieldJobNames[1] = OBFUSCATE_ARRAY_SIZED("검사\\검사", 0xE55723712993051DULL).Text();
+  this->m_shieldJobNames[2] = OBFUSCATE_ARRAY_SIZED("마법사\\마법사", 0x793F370985ED674FULL).Text();
+  this->m_shieldJobNames[3] = OBFUSCATE_ARRAY_KEYED("궁수\\궁수", 0xCB1D253B7FE1F563ULL).Text();
   this->m_shieldJobNames[4] = OBFUSCATE_ARRAY("성직자\\성직자", 0x7115D9F973F913C9ULL, char).Text();
-  this->m_shieldJobNames[5] = OBFUSCATE_ARRAY("상인\\상인", 0x7321C3814F8799E1ULL, char).Text();
-  this->m_shieldJobNames[6] = OBFUSCATE_ARRAY("도둑\\도둑", 0x7941D76335CFA14FULL, char).Text();
+  this->m_shieldJobNames[5] = OBFUSCATE_ARRAY_SIZED("상인\\상인", 0x7321C3814F8799E1ULL).Text();
+  this->m_shieldJobNames[6] = OBFUSCATE_ARRAY_SIZED("도둑\\도둑", 0x7941D76335CFA14FULL).Text();
   this->m_shieldJobNames[7] = OBFUSCATE_ARRAY("기사\\기사", 0x0F15B16B5BAFD57FULL, char).Text();
   this->m_shieldJobNames[8] = OBFUSCATE_ARRAY("프리스트\\프리스트", 0x7DE349D717D7F123ULL, char).Text();
-  this->m_shieldJobNames[9] = OBFUSCATE_ARRAY("위저드\\위저드", 0x9FED7DA189490D5DULL, char).Text();
-  this->m_shieldJobNames[10] = OBFUSCATE_ARRAY("제철공\\제철공", 0x452FEF0D7FC95565ULL, char).Text();
+  this->m_shieldJobNames[9] = OBFUSCATE_ARRAY_SIZED("위저드\\위저드", 0x9FED7DA189490D5DULL).Text();
+  this->m_shieldJobNames[10] = OBFUSCATE_ARRAY_SIZED("제철공\\제철공", 0x452FEF0D7FC95565ULL).Text();
   this->m_shieldJobNames[11] = OBFUSCATE_ARRAY("헌터\\헌터", 0xF3CB6F7711A71B6DULL, char).Text();
-  this->m_shieldJobNames[12] = OBFUSCATE_ARRAY("어세신\\어세신", 0x839B27DF8F5967B3ULL, char).Text();
-  this->m_shieldJobNames[13] = OBFUSCATE_ARRAY("페코페코_기사\\페코페코_기사", 0x0F41EBBDA32D1B17ULL, char).Text();
-  this->m_shieldJobNames[14] = OBFUSCATE_ARRAY("크루세이더\\크루세이더", 0x2D51E3B7236175EDULL, char).Text();
-  this->m_shieldJobNames[15] = OBFUSCATE_ARRAY("몽크\\몽크", 0x176F138D5DD7F365ULL, char).Text();
+  this->m_shieldJobNames[12] = OBFUSCATE_ARRAY_SIZED("어세신\\어세신", 0x839B27DF8F5967B3ULL).Text();
+  this->m_shieldJobNames[13] = OBFUSCATE_ARRAY_KEYED("페코페코_기사\\페코페코_기사", 0x0F41EBBDA32D1B17ULL).Text();
+  this->m_shieldJobNames[14] = OBFUSCATE_ARRAY_SIZED("크루세이더\\크루세이더", 0x2D51E3B7236175EDULL).Text();
+  this->m_shieldJobNames[15] = OBFUSCATE_ARRAY_SIZED("몽크\\몽크", 0x176F138D5DD7F365ULL).Text();
   this->m_shieldJobNames[16] = OBFUSCATE_ARRAY("세이지\\세이지", 0xFBD599E117C547C1ULL, char).Text();
-  this->m_shieldJobNames[17] = OBFUSCATE_ARRAY("로그\\로그", 0x192D654D29337BE5ULL, char).Text();
-  this->m_shieldJobNames[18] = OBFUSCATE_ARRAY("연금술사\\연금술사", 0xB3E307A5F753D5E3ULL, char).Text();
-  this->m_shieldJobNames[19] = OBFUSCATE_ARRAY("바드\\바드", 0x79E915E9AF6F55DDULL, char).Text();
-  this->m_shieldJobNames[20] = OBFUSCATE_ARRAY("무희\\무희", 0xB7AFBD2FD9FD7501ULL, char).Text();
-  this->m_shieldJobNames[21] = OBFUSCATE_ARRAY("신페코크루세이더\\신페코크루세이더", 0x6BDF334F2BFDAD51ULL, char).Text();
-  this->m_shieldJobNames[23] = OBFUSCATE_ARRAY("초보자\\초보자", 0x674D9F3975573D41ULL, char).Text();
+  this->m_shieldJobNames[17] = OBFUSCATE_ARRAY_SIZED("로그\\로그", 0x192D654D29337BE5ULL).Text();
+  this->m_shieldJobNames[18] = OBFUSCATE_ARRAY_SIZED("연금술사\\연금술사", 0xB3E307A5F753D5E3ULL).Text();
+  this->m_shieldJobNames[19] = OBFUSCATE_ARRAY_SIZED("바드\\바드", 0x79E915E9AF6F55DDULL).Text();
+  this->m_shieldJobNames[20] = OBFUSCATE_ARRAY_KEYED("무희\\무희", 0xB7AFBD2FD9FD7501ULL).Text();
+  this->m_shieldJobNames[21] = OBFUSCATE_ARRAY_SIZED("신페코크루세이더\\신페코크루세이더", 0x6BDF334F2BFDAD51ULL).Text();
+  this->m_shieldJobNames[23] = OBFUSCATE_ARRAY_SIZED("초보자\\초보자", 0x674D9F3975573D41ULL).Text();
   this->m_shieldJobNames[22] = OBFUSCATE_ARRAY("결혼\\결혼", 0x0B23D10F2F49D72BULL, char).Text();
   this->m_shieldJobNames[26] = OBFUSCATE_ARRAY("결혼\\결혼", 0x136F2F9915D1DBCFULL, char).Text();
   this->m_shieldJobNames[27] = OBFUSCATE_ARRAY("결혼\\결혼", 0x114901C7E37F6D49ULL, char).Text();
-  this->m_shieldJobNames[28] = OBFUSCATE_ARRAY("결혼\\결혼", 0x7D5D0F110B6B8371ULL, char).Text();
-  this->m_shieldJobNames[29] = OBFUSCATE_ARRAY("결혼\\결혼", 0xADC51BF9C98B413DULL, char).Text();
-  this->m_shieldJobNames[30] = OBFUSCATE_ARRAY("결혼\\결혼", 0xDF8117FF49CFF551ULL, char).Text();
-  this->m_shieldJobNames[24] = OBFUSCATE_ARRAY("건너\\건너", 0x87E3D1C50D572DEFULL, char).Text();
-  this->m_shieldJobNames[25] = OBFUSCATE_ARRAY("닌자\\닌자", 0x51BB39B763BBBD8DULL, char).Text();
-  this->m_shieldJobNames[164] = OBFUSCATE_ARRAY("닌자\\닌자", 0xDB27CB557D038759ULL, char).Text();
+  this->m_shieldJobNames[28] = OBFUSCATE_ARRAY_SIZED("결혼\\결혼", 0x7D5D0F110B6B8371ULL).Text();
+  this->m_shieldJobNames[29] = OBFUSCATE_ARRAY_KEYED("결혼\\결혼", 0xADC51BF9C98B413DULL).Text();
+  this->m_shieldJobNames[30] = OBFUSCATE_ARRAY_KEYED("결혼\\결혼", 0xDF8117FF49CFF551ULL).Text();
+  this->m_shieldJobNames[24] = OBFUSCATE_ARRAY_SIZED("건너\\건너", 0x87E3D1C50D572DEFULL).Text();
+  this->m_shieldJobNames[25] = OBFUSCATE_ARRAY_KEYED("닌자\\닌자", 0x51BB39B763BBBD8DULL).Text();
+  this->m_shieldJobNames[164] = OBFUSCATE_ARRAY_SIZED("닌자\\닌자", 0xDB27CB557D038759ULL).Text();
   this->m_shieldJobNames[167] = OBFUSCATE_ARRAY("위저드\\위저드", 0x3FA3AFA7035DE3FFULL, char).Text();
-  this->m_shieldJobNames[165] = OBFUSCATE_ARRAY("건너\\건너", 0x0399459DAF454F0FULL, char).Text();
-  this->m_shieldJobNames[166] = OBFUSCATE_ARRAY("검사\\검사", 0xD5A78DB38D8DAFABULL, char).Text();
-  this->m_shieldJobNames[168] = OBFUSCATE_ARRAY("제철공\\제철공", 0xA597A7E7492B39D5ULL, char).Text();
-  this->m_shieldJobNames[169] = OBFUSCATE_ARRAY("상인\\상인", 0xFFABE3D5D1BBEF73ULL, char).Text();
-  this->m_shieldJobNames[170] = OBFUSCATE_ARRAY("연금술사\\연금술사", 0xC70319B5EB61598FULL, char).Text();
-  this->m_shieldJobNames[171] = OBFUSCATE_ARRAY("연금술사\\연금술사", 0x0B8745519B1F95D7ULL, char).Text();
-  this->m_shieldJobNames[172] = OBFUSCATE_ARRAY("궁수\\궁수", 0x8783C33941E15117ULL, char).Text();
-  this->m_shieldJobNames[173] = OBFUSCATE_ARRAY("태권소년\\태권소년", 0x271B45771F83DD9FULL, char).Text();
-  this->m_shieldJobNames[174] = OBFUSCATE_ARRAY("초보자\\초보자", 0xC1BB8111EDD183E1ULL, char).Text();
+  this->m_shieldJobNames[165] = OBFUSCATE_ARRAY_SIZED("건너\\건너", 0x0399459DAF454F0FULL).Text();
+  this->m_shieldJobNames[166] = OBFUSCATE_ARRAY_SIZED("검사\\검사", 0xD5A78DB38D8DAFABULL).Text();
+  this->m_shieldJobNames[168] = OBFUSCATE_ARRAY_SIZED("제철공\\제철공", 0xA597A7E7492B39D5ULL).Text();
+  this->m_shieldJobNames[169] = OBFUSCATE_ARRAY_SIZED("상인\\상인", 0xFFABE3D5D1BBEF73ULL).Text();
+  this->m_shieldJobNames[170] = OBFUSCATE_ARRAY_KEYED("연금술사\\연금술사", 0xC70319B5EB61598FULL).Text();
+  this->m_shieldJobNames[171] = OBFUSCATE_ARRAY_SIZED("연금술사\\연금술사", 0x0B8745519B1F95D7ULL).Text();
+  this->m_shieldJobNames[172] = OBFUSCATE_ARRAY_SIZED("궁수\\궁수", 0x8783C33941E15117ULL).Text();
+  this->m_shieldJobNames[173] = OBFUSCATE_ARRAY_KEYED("태권소년\\태권소년", 0x271B45771F83DD9FULL).Text();
+  this->m_shieldJobNames[174] = OBFUSCATE_ARRAY_SIZED("초보자\\초보자", 0xC1BB8111EDD183E1ULL).Text();
   this->m_shieldJobNames[175] = OBFUSCATE_ARRAY("몽크\\몽크", 0x1767DDE18D779D8BULL, char).Text();
   this->m_shieldJobNames[176] = OBFUSCATE_ARRAY("성직자\\성직자", 0x01CB4F1DF9D3F931ULL, char).Text();
-  this->m_shieldJobNames[177] = OBFUSCATE_ARRAY("몽크\\몽크", 0xC5B1BBCD9BC9C997ULL, char).Text();
-  this->m_shieldJobNames[178] = OBFUSCATE_ARRAY("초보자\\초보자", 0x792FFD1325418FB5ULL, char).Text();
-  this->m_shieldJobNames[179] = OBFUSCATE_ARRAY("프리스트\\프리스트", 0x49D33529F1556333ULL, char).Text();
-  this->m_shieldJobNames[180] = OBFUSCATE_ARRAY("마법사\\마법사", 0xE33F2FF779878559ULL, char).Text();
-  this->m_shieldJobNames[181] = OBFUSCATE_ARRAY("세이지\\세이지", 0xF15F8785CDE369BFULL, char).Text();
-  this->m_shieldJobNames[182] = OBFUSCATE_ARRAY("세이지\\세이지", 0x81F58DED5D470D01ULL, char).Text();
-  this->m_shieldJobNames[183] = OBFUSCATE_ARRAY("위저드\\위저드", 0x454D31872BB3EDCBULL, char).Text();
-  this->m_shieldJobNames[184] = OBFUSCATE_ARRAY("위저드\\위저드", 0x41CFCB831F6B6B91ULL, char).Text();
-  this->m_shieldJobNames[185] = OBFUSCATE_ARRAY("세이지\\세이지", 0x5DE7712FAB613F75ULL, char).Text();
-  this->m_shieldJobNames[186] = OBFUSCATE_ARRAY("위저드\\위저드", 0x0F97E779A933D917ULL, char).Text();
-  this->m_shieldJobNames[187] = OBFUSCATE_ARRAY("연금술사\\연금술사", 0x3789496BE3E1D141ULL, char).Text();
-  this->m_shieldJobNames[188] = OBFUSCATE_ARRAY("제철공\\제철공", 0x4331A17F33095FEBULL, char).Text();
-  this->m_shieldJobNames[189] = OBFUSCATE_ARRAY("몽크\\몽크", 0xD1056FF94D4D2773ULL, char).Text();
+  this->m_shieldJobNames[177] = OBFUSCATE_ARRAY_KEYED("몽크\\몽크", 0xC5B1BBCD9BC9C997ULL).Text();
+  this->m_shieldJobNames[178] = OBFUSCATE_ARRAY_KEYED("초보자\\초보자", 0x792FFD1325418FB5ULL).Text();
+  this->m_shieldJobNames[179] = OBFUSCATE_ARRAY_KEYED("프리스트\\프리스트", 0x49D33529F1556333ULL).Text();
+  this->m_shieldJobNames[180] = OBFUSCATE_ARRAY_SIZED("마법사\\마법사", 0xE33F2FF779878559ULL).Text();
+  this->m_shieldJobNames[181] = OBFUSCATE_ARRAY_SIZED("세이지\\세이지", 0xF15F8785CDE369BFULL).Text();
+  this->m_shieldJobNames[182] = OBFUSCATE_ARRAY_SIZED("세이지\\세이지", 0x81F58DED5D470D01ULL).Text();
+  this->m_shieldJobNames[183] = OBFUSCATE_ARRAY_SIZED("위저드\\위저드", 0x454D31872BB3EDCBULL).Text();
+  this->m_shieldJobNames[184] = OBFUSCATE_ARRAY_KEYED("위저드\\위저드", 0x41CFCB831F6B6B91ULL).Text();
+  this->m_shieldJobNames[185] = OBFUSCATE_ARRAY_KEYED("세이지\\세이지", 0x5DE7712FAB613F75ULL).Text();
+  this->m_shieldJobNames[186] = OBFUSCATE_ARRAY_KEYED("위저드\\위저드", 0x0F97E779A933D917ULL).Text();
+  this->m_shieldJobNames[187] = OBFUSCATE_ARRAY_KEYED("연금술사\\연금술사", 0x3789496BE3E1D141ULL).Text();
+  this->m_shieldJobNames[188] = OBFUSCATE_ARRAY_KEYED("제철공\\제철공", 0x4331A17F33095FEBULL).Text();
+  this->m_shieldJobNames[189] = OBFUSCATE_ARRAY_SIZED("몽크\\몽크", 0xD1056FF94D4D2773ULL).Text();
   this->m_shieldJobNames[190] = OBFUSCATE_ARRAY("어세신\\어세신", 0xB127A19D775BF751ULL, char).Text();
-  this->m_shieldJobNames[191] = OBFUSCATE_ARRAY("도둑\\도둑", 0x0F61499B4973EB5DULL, char).Text();
+  this->m_shieldJobNames[191] = OBFUSCATE_ARRAY_KEYED("도둑\\도둑", 0x0F61499B4973EB5DULL).Text();
   this->m_shieldJobNames[192] = OBFUSCATE_ARRAY("로그\\로그", 0xB7A96F8701BB4B6BULL, char).Text();
-  this->m_shieldJobNames[193] = OBFUSCATE_ARRAY("로그\\로그", 0xA31F69E7EFED01C9ULL, char).Text();
-  this->m_shieldJobNames[194] = OBFUSCATE_ARRAY("로그\\로그", 0xBFF5C517A1A77F59ULL, char).Text();
-  this->m_shieldJobNames[195] = OBFUSCATE_ARRAY("어세신\\어세신", 0x659975C121557D3DULL, char).Text();
-  this->m_shieldJobNames[196] = OBFUSCATE_ARRAY("어세신\\어세신", 0x85E1F5A7A5755B7FULL, char).Text();
+  this->m_shieldJobNames[193] = OBFUSCATE_ARRAY_KEYED("로그\\로그", 0xA31F69E7EFED01C9ULL).Text();
+  this->m_shieldJobNames[194] = OBFUSCATE_ARRAY_SIZED("로그\\로그", 0xBFF5C517A1A77F59ULL).Text();
+  this->m_shieldJobNames[195] = OBFUSCATE_ARRAY_KEYED("어세신\\어세신", 0x659975C121557D3DULL).Text();
+  this->m_shieldJobNames[196] = OBFUSCATE_ARRAY_KEYED("어세신\\어세신", 0x85E1F5A7A5755B7FULL).Text();
   this->m_shieldJobNames[197] = OBFUSCATE_ARRAY("무희\\무희", 0xAD6153019F93A527ULL, char).Text();
-  this->m_shieldJobNames[198] = OBFUSCATE_ARRAY("바드\\바드", 0xADADEB4DF7813B55ULL, char).Text();
-  this->m_shieldJobNames[199] = OBFUSCATE_ARRAY("바드\\바드", 0xD9452D81E5CD99C1ULL, char).Text();
-  this->m_shieldJobNames[200] = OBFUSCATE_ARRAY("헌터\\헌터", 0xD7A749EB27D5BF6DULL, char).Text();
-  this->m_shieldJobNames[201] = OBFUSCATE_ARRAY("무희\\무희", 0xB195637DAFCB0D59ULL, char).Text();
+  this->m_shieldJobNames[198] = OBFUSCATE_ARRAY_SIZED("바드\\바드", 0xADADEB4DF7813B55ULL).Text();
+  this->m_shieldJobNames[199] = OBFUSCATE_ARRAY_SIZED("바드\\바드", 0xD9452D81E5CD99C1ULL).Text();
+  this->m_shieldJobNames[200] = OBFUSCATE_ARRAY_SIZED("헌터\\헌터", 0xD7A749EB27D5BF6DULL).Text();
+  this->m_shieldJobNames[201] = OBFUSCATE_ARRAY_KEYED("무희\\무희", 0xB195637DAFCB0D59ULL).Text();
   this->m_shieldJobNames[202] = OBFUSCATE_ARRAY("무희\\무희", 0xB19D1FA9116F39D3ULL, char).Text();
-  this->m_shieldJobNames[203] = OBFUSCATE_ARRAY("바드\\바드", 0x9569C9C7E70909AFULL, char).Text();
-  this->m_shieldJobNames[204] = OBFUSCATE_ARRAY("헌터\\헌터", 0xF715514F5961B75BULL, char).Text();
+  this->m_shieldJobNames[203] = OBFUSCATE_ARRAY_SIZED("바드\\바드", 0x9569C9C7E70909AFULL).Text();
+  this->m_shieldJobNames[204] = OBFUSCATE_ARRAY_SIZED("헌터\\헌터", 0xF715514F5961B75BULL).Text();
   this->m_shieldJobNames[205] = OBFUSCATE_ARRAY("태권소년\\태권소년", 0x4191BB5531FD3999ULL, char).Text();
-  this->m_shieldJobNames[206] = OBFUSCATE_ARRAY("프리스트\\프리스트", 0xBD2BA1C11B01E73BULL, char).Text();
-  this->m_shieldJobNames[207] = OBFUSCATE_ARRAY("프리스트\\프리스트", 0x4B755DB19953E311ULL, char).Text();
-  this->m_shieldJobNames[208] = OBFUSCATE_ARRAY("초보자\\초보자", 0xC9712D676B5B3943ULL, char).Text();
-  this->m_shieldJobNames[209] = OBFUSCATE_ARRAY("검사\\검사", 0xED15938D333D2DB9ULL, char).Text();
-  this->m_shieldJobNames[210] = OBFUSCATE_ARRAY("마법사\\마법사", 0xD98F5345098D630DULL, char).Text();
-  this->m_shieldJobNames[211] = OBFUSCATE_ARRAY("궁수\\궁수", 0x9B0F234DEFDF7593ULL, char).Text();
-  this->m_shieldJobNames[212] = OBFUSCATE_ARRAY("성직자\\성직자", 0xFD69A9B3F311818DULL, char).Text();
-  this->m_shieldJobNames[213] = OBFUSCATE_ARRAY("상인\\상인", 0x7F2DFFC1ABE91F2BULL, char).Text();
-  this->m_shieldJobNames[214] = OBFUSCATE_ARRAY("헌터\\헌터", 0x1F1D51274373C1FDULL, char).Text();
-  this->m_shieldJobNames[215] = OBFUSCATE_ARRAY("어세신\\어세신", 0x5DAD2D25D9259B93ULL, char).Text();
-  this->m_shieldJobNames[216] = OBFUSCATE_ARRAY("몽크\\몽크", 0x6BF729E30729CF29ULL, char).Text();
+  this->m_shieldJobNames[206] = OBFUSCATE_ARRAY_KEYED("프리스트\\프리스트", 0xBD2BA1C11B01E73BULL).Text();
+  this->m_shieldJobNames[207] = OBFUSCATE_ARRAY_KEYED("프리스트\\프리스트", 0x4B755DB19953E311ULL).Text();
+  this->m_shieldJobNames[208] = OBFUSCATE_ARRAY_KEYED("초보자\\초보자", 0xC9712D676B5B3943ULL).Text();
+  this->m_shieldJobNames[209] = OBFUSCATE_ARRAY_KEYED("검사\\검사", 0xED15938D333D2DB9ULL).Text();
+  this->m_shieldJobNames[210] = OBFUSCATE_ARRAY_KEYED("마법사\\마법사", 0xD98F5345098D630DULL).Text();
+  this->m_shieldJobNames[211] = OBFUSCATE_ARRAY_SIZED("궁수\\궁수", 0x9B0F234DEFDF7593ULL).Text();
+  this->m_shieldJobNames[212] = OBFUSCATE_ARRAY_KEYED("성직자\\성직자", 0xFD69A9B3F311818DULL).Text();
+  this->m_shieldJobNames[213] = OBFUSCATE_ARRAY_SIZED("상인\\상인", 0x7F2DFFC1ABE91F2BULL).Text();
+  this->m_shieldJobNames[214] = OBFUSCATE_ARRAY_KEYED("헌터\\헌터", 0x1F1D51274373C1FDULL).Text();
+  this->m_shieldJobNames[215] = OBFUSCATE_ARRAY_KEYED("어세신\\어세신", 0x5DAD2D25D9259B93ULL).Text();
+  this->m_shieldJobNames[216] = OBFUSCATE_ARRAY_SIZED("몽크\\몽크", 0x6BF729E30729CF29ULL).Text();
   this->m_shieldJobNames[217] = OBFUSCATE_ARRAY("세이지\\세이지", 0x3D371F5B0F7F9327ULL, char).Text();
-  this->m_shieldJobNames[218] = OBFUSCATE_ARRAY("로그\\로그", 0x610F7DD1EFC1C91BULL, char).Text();
-  this->m_shieldJobNames[219] = OBFUSCATE_ARRAY("연금술사\\연금술사", 0xC5995F4B9FE96B89ULL, char).Text();
-  this->m_shieldJobNames[220] = OBFUSCATE_ARRAY("바드\\바드", 0x097389157345A787ULL, char).Text();
-  this->m_shieldJobNames[221] = OBFUSCATE_ARRAY("무희\\무희", 0x5F93A1C3A7AD7537ULL, char).Text();
-  this->m_shieldJobNames[222] = OBFUSCATE_ARRAY("초보자\\초보자", 0x875FCDF1E7A1795FULL, char).Text();
+  this->m_shieldJobNames[218] = OBFUSCATE_ARRAY_KEYED("로그\\로그", 0x610F7DD1EFC1C91BULL).Text();
+  this->m_shieldJobNames[219] = OBFUSCATE_ARRAY_KEYED("연금술사\\연금술사", 0xC5995F4B9FE96B89ULL).Text();
+  this->m_shieldJobNames[220] = OBFUSCATE_ARRAY_SIZED("바드\\바드", 0x097389157345A787ULL).Text();
+  this->m_shieldJobNames[221] = OBFUSCATE_ARRAY_SIZED("무희\\무희", 0x5F93A1C3A7AD7537ULL).Text();
+  this->m_shieldJobNames[222] = OBFUSCATE_ARRAY_SIZED("초보자\\초보자", 0x875FCDF1E7A1795FULL).Text();
   // OFFSET: 0x00DCA170
   // FUNCTION: fn_23035
-  this->m_shieldJobNames[223] = OBFUSCATE_ARRAY("위저드\\위저드", 0x072D2D872D259D5BULL, char).Text();
+  this->m_shieldJobNames[223] = OBFUSCATE_ARRAY_SIZED("위저드\\위저드", 0x072D2D872D259D5BULL).Text();
   // OFFSET: 0x00DCA240
   // FUNCTION: fn_23036
-  this->m_shieldJobNames[224] = OBFUSCATE_ARRAY("프리스트\\프리스트", 0x9BE3EF737387AD79ULL, char).Text();
+  this->m_shieldJobNames[224] = OBFUSCATE_ARRAY_SIZED("프리스트\\프리스트", 0x9BE3EF737387AD79ULL).Text();
   // OFFSET: 0x00DCA310
   // FUNCTION: fn_23037
-  this->m_shieldJobNames[225] = OBFUSCATE_ARRAY("어세신\\어세신", 0xB96B77B7255F8569ULL, char).Text();
+  this->m_shieldJobNames[225] = OBFUSCATE_ARRAY_SIZED("어세신\\어세신", 0xB96B77B7255F8569ULL).Text();
   // OFFSET: 0x00DCA3E0
   // FUNCTION: fn_23038
   this->m_shieldJobNames[226] = OBFUSCATE_STRING("세이지\\세이지", 0x11CB35636377DD07ULL).Text();
@@ -5424,7 +5423,7 @@ void CSession::InitResourceNameTables() {
   // OFFSET: 0x00DCC3B0
   // FUNCTION: fn_23077
   this->m_shieldJobNames[76] = OBFUSCATE_STRING("궁수\\궁수", 0x7989830DE73B9DBDULL).Text();
-  this->m_shieldJobNames[77] = OBFUSCATE_ARRAY("성직자\\성직자", 0x5FFD7FABB5D1EF57ULL, char).Text();
+  this->m_shieldJobNames[77] = OBFUSCATE_ARRAY_SIZED("성직자\\성직자", 0x5FFD7FABB5D1EF57ULL).Text();
   // OFFSET: 0x00DCC550
   // FUNCTION: fn_23078
   this->m_shieldJobNames[78] = OBFUSCATE_STRING("상인\\상인", 0xA7471985F93F9BDFULL).Text();

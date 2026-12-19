@@ -98,6 +98,25 @@ namespace utility {
   }                                                                                                                                                            \
   ()
 
+#define OBFUSCATE_ARRAY_SIZED(text, key)                                                                                                                       \
+  []() -> EncryptedName<sizeof(text), key>& {                                                                                                                  \
+    constexpr std::size_t length = sizeof(text);                                                                                                               \
+    constexpr std::array<char, length> source = ::utility::Obfuscator<length, key>(text).Array<char>();                                                        \
+    thread_local EncryptedName<length, key> name(source);                                                                                                      \
+    return name;                                                                                                                                               \
+  }                                                                                                                                                            \
+  ()
+
+#define OBFUSCATE_ARRAY_KEYED(text, key)                                                                                                                       \
+  []() -> EncryptedName<sizeof(text), key>& {                                                                                                                  \
+    constexpr std::size_t length = sizeof(text);                                                                                                               \
+    constexpr std::uint64_t seed = key;                                                                                                                        \
+    constexpr std::array<char, length> source = ::utility::Obfuscator<length, seed>(text).Array<char>();                                                       \
+    thread_local EncryptedName<length, seed> name(source);                                                                                                     \
+    return name;                                                                                                                                               \
+  }                                                                                                                                                            \
+  ()
+
 #define OBFUSCATE_ARRAY_TEXT(text, key, element)                                                                                                               \
   []() {                                                                                                                                                       \
     OBFUSCATE_NAME_ARRAY_(text, key, element, name);                                                                                                           \
