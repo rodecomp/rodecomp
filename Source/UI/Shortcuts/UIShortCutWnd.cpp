@@ -296,7 +296,7 @@ __forceinline void UIShortCutWnd::ResizeRows() {
   } else {
     extra = 10;
   }
-  height += extra;
+  [&] { height += extra; }();
   if (height == this->geometry.height) {
     return;
   }
