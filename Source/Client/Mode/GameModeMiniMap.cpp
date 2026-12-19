@@ -429,17 +429,15 @@ void CGameMode::DrawMiniMapMarker(
     return;
   }
 
-  const float viewWidth = view.right - view.left;
-  const double marginX = (scale - static_cast<float>(mapWidth)) * g_depthAverageHalf;
-  const double marginY = (scale - static_cast<float>(mapHeight)) * g_depthAverageHalf;
-  const float viewLeft = view.left * scale / viewWidth;
-  const double offsetX = (xF / widthF * static_cast<float>(mapWidth) + marginX) / viewWidth;
-  const float viewHeight = view.bottom - view.top;
-  const float viewTop = view.top * scale / viewHeight;
+  const float mapWidthF = static_cast<float>(mapWidth);
+  const double marginX = (scale - mapWidthF) * g_depthAverageHalf;
+  const float mapHeightF = static_cast<float>(mapHeight);
+  const double marginY = (scale - mapHeightF) * g_depthAverageHalf;
+  const double offsetX = (static_cast<float>(x) * mapWidthF / widthF + marginX) / (view.right - view.left);
+  const double offsetY = (mapHeight - static_cast<float>(y) * mapHeightF / heightF + marginY) / (view.bottom - view.top);
+  double drawX = originX - 64.0 - scale * view.left / (view.right - view.left) + offsetX;
+  double drawY = 16.0 - scale * view.top / (view.bottom - view.top) + offsetY;
   const double left = originX - 64.0;
-  const double offsetY = (mapHeight - static_cast<double>(yF / heightF * static_cast<float>(mapHeight)) + marginY) / viewHeight;
-  double drawX = (left - viewLeft) + offsetX;
-  double drawY = (16.0 - viewTop) + offsetY;
   if (clamp) {
     int direction = 0;
     if (drawX - size < left) {
