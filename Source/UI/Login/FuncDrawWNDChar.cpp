@@ -46,7 +46,7 @@ FuncDrawWNDChar::FuncDrawWNDChar(
 // OFFSET: 0x007E3E60
 // FUNCTION: fn_09727
 void FuncDrawWNDChar::Draw(bool option) {
-  int key;
+  int key = 0;
   std::list<int> layers = this->DrawOrder();
   this->LoadResources(layers);
   for (std::list<int>::iterator it = layers.begin(); it != layers.end(); ++it) {
