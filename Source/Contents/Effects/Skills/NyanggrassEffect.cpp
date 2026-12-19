@@ -122,6 +122,7 @@ void CMultiTexParticle::Render(int column, int row) {
     MultiTexVertex& vertex = reinterpret_cast<MultiTexVertex&>(this->command.vertices[i]);
     SetTexCoord(vertex, u, v);
     auto [lightU, lightV] = this->uv2[i];
+    __assume(i >= 0 && i < 4);
     SetLightCoord(vertex, lightU, lightV);
   }
 
