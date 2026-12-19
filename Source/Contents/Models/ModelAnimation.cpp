@@ -229,6 +229,76 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
   output.values[11] = position.z;
 }
 
+// INLINED
+static __forceinline void SampleRotation(const std::vector<ModelRotationKey>& keys, unsigned count, float frame, const matrix& base, matrix& rotation) {
+  ModelRotationKey a{0, {0, 0, 0, 1}};
+  ModelRotationKey b{0, {0, 0, 0, 1}};
+
+  for (unsigned next = 0; next < count; ++next) {
+    if (static_cast<float>(keys[next].frame) > frame) {
+      if (next == 0) {
+        a = base.GetRotation();
+        a.frame = 0;
+        b = keys[0];
+      } else {
+        a = keys[next - 1];
+        b = keys[next];
+      }
+
+      break;
+    }
+  }
+
+  float amount = 0.0f;
+
+  if (b.frame != a.frame) {
+    amount = (frame - static_cast<float>(a.frame)) / static_cast<float>((b.frame - a.frame));
+  }
+
+  {
+    ModelRotationKey result;
+    result.frame = 0;
+    float dot = b.rotation[0] * a.rotation[0];
+    dot += b.rotation[1] * a.rotation[1];
+    dot += b.rotation[2] * a.rotation[2];
+    dot += b.rotation[3] * a.rotation[3];
+
+    if (dot < 0.0f) {
+      a.rotation[1] = -a.rotation[1];
+      a.rotation[2] = -a.rotation[2];
+      a.rotation[0] = -a.rotation[0];
+      a.rotation[3] = -a.rotation[3];
+      dot = -dot;
+    }
+
+    float firstWeight;
+
+    if (dot > -0.95f) {
+      firstWeight = g_projectionDepthNumerator - amount;
+
+      if (!(dot > 0.95f)) {
+        const float angle = static_cast<float>(std::acos(static_cast<double>(dot)));
+        const float denominator = ClientSin(angle);
+        firstWeight = ClientSin(firstWeight * angle) / denominator;
+        amount = ClientSin(angle * amount) / denominator;
+      }
+    } else {
+      b.rotation[0] = -a.rotation[1];
+      b.rotation[1] = a.rotation[0];
+      b.rotation[2] = -a.rotation[3];
+      b.rotation[3] = a.rotation[2];
+      firstWeight = ClientSin((g_depthAverageHalf - amount) * 3.141592f);
+      amount = ClientSin(amount * 3.141592f);
+    }
+
+    result.rotation[0] = b.rotation[0] * amount + a.rotation[0] * firstWeight;
+    result.rotation[1] = b.rotation[1] * amount + a.rotation[1] * firstWeight;
+    result.rotation[3] = b.rotation[3] * amount + a.rotation[3] * firstWeight;
+    result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
+    rotation.MakeRotation(result);
+  }
+}
+
 // OFFSET: 0x005407A0
 // FUNCTION: fn_01724
 void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output) const {
@@ -244,72 +314,7 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
   } else if (frame >= static_cast<float>(keys[count - 1].frame)) {
     rotation.MakeRotation(keys[count - 1]);
   } else {
-    ModelRotationKey a{0, {0, 0, 0, 1}};
-    ModelRotationKey b{0, {0, 0, 0, 1}};
-
-    for (unsigned next = 0; next < count; ++next) {
-      if (static_cast<float>(keys[next].frame) > frame) {
-        if (next == 0) {
-          a = base.GetRotation();
-          a.frame = 0;
-          b = keys[0];
-        } else {
-          a = keys[next - 1];
-          b = keys[next];
-        }
-
-        break;
-      }
-    }
-
-    float amount = 0.0f;
-
-    if (b.frame != a.frame) {
-      amount = (frame - static_cast<float>(a.frame)) / static_cast<float>((b.frame - a.frame));
-    }
-
-    {
-      ModelRotationKey result;
-      result.frame = 0;
-      float dot = b.rotation[0] * a.rotation[0];
-      dot += b.rotation[1] * a.rotation[1];
-      dot += b.rotation[2] * a.rotation[2];
-      dot += b.rotation[3] * a.rotation[3];
-
-      if (dot < 0.0f) {
-        a.rotation[1] = -a.rotation[1];
-        a.rotation[2] = -a.rotation[2];
-        a.rotation[0] = -a.rotation[0];
-        a.rotation[3] = -a.rotation[3];
-        dot = -dot;
-      }
-
-      float firstWeight;
-
-      if (dot > -0.95f) {
-        firstWeight = g_projectionDepthNumerator - amount;
-
-        if (!(dot > 0.95f)) {
-          const float angle = static_cast<float>(std::acos(static_cast<double>(dot)));
-          const float denominator = ClientSin(angle);
-          firstWeight = ClientSin(firstWeight * angle) / denominator;
-          amount = ClientSin(angle * amount) / denominator;
-        }
-      } else {
-        b.rotation[0] = -a.rotation[1];
-        b.rotation[1] = a.rotation[0];
-        b.rotation[2] = -a.rotation[3];
-        b.rotation[3] = a.rotation[2];
-        firstWeight = ClientSin((g_depthAverageHalf - amount) * 3.141592f);
-        amount = ClientSin(amount * 3.141592f);
-      }
-
-      result.rotation[0] = b.rotation[0] * amount + a.rotation[0] * firstWeight;
-      result.rotation[1] = b.rotation[1] * amount + a.rotation[1] * firstWeight;
-      result.rotation[3] = b.rotation[3] * amount + a.rotation[3] * firstWeight;
-      result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
-      rotation.MakeRotation(result);
-    }
+    SampleRotation(keys, count, frame, base, rotation);
   }
 
   matrix previous = output;
