@@ -239,7 +239,7 @@ bool C3dAnimModelRes::Load(const char* name) {
     }
 
     file.Read(&node->faceCount, 4);
-    node->faceColors = new std::array<std::uint32_t, 3>[node->faceCount];
+    node->faceColors = new AnimatedModelFaceLight[node->faceCount];
     node->faces = new AnimatedModelFace[node->faceCount];
     file.Read(node->faces, node->faceCount * 24);
     this->nodes.push_back(node);

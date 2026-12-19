@@ -848,6 +848,50 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
   return true;
 }
 
+namespace {
+  // INLINED
+  float Magnitude(const ShadeVector& v) {
+    const float y = v.y;
+    const float x = v.x;
+    const float z = v.z;
+    return SquareRoot(x * x + y * y + z * z);
+  }
+
+  // INLINED
+  void Normalize(ShadeVector& v) {
+    const float inverse = 1.0f / SquareRoot(v.x * v.x + v.y * v.y + v.z * v.z);
+    v.x *= inverse;
+    const float y = v.y * inverse;
+    const float z = v.z * inverse;
+    v.z = z;
+    v.y = y;
+  }
+
+  // INLINED
+  void NormalizeVertex(ShadeVector& v) {
+    const float y = v.y;
+    const float x = v.x;
+    const float z = v.z;
+    const float inverse = 1.0f / SquareRoot(x * x + y * y + z * z);
+    v.x *= inverse;
+    v.y *= inverse;
+    v.z *= inverse;
+  }
+
+  // INLINED
+  vector3d operator-(const vector3d& a, const vector3d& b) {
+    return vector3d{a.x - b.x, a.y - b.y, a.z - b.z};
+  }
+
+  // INLINED
+  void CrossProduct(vector3d& out, const vector3d& a, const vector3d& b) {
+    out.x = a.y * b.z - a.z * b.y;
+    out.y = a.z * b.x - a.x * b.z;
+    out.z = a.x * b.y - a.y * b.x;
+  }
+
+}
+
 // OFFSET: 0x00757850
 // FUNCTION: fn_08007
 void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const float* light, const float* diffuse, const float* ambient, int shadeType, int alpha) {
@@ -862,9 +906,9 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
   case ANIMATED_MODEL_SHADE_NONE: {
     for (; faceIndex < this->faceCount; ++faceIndex) {
       const std::uint32_t color = (alpha << 24) + 0xFFFFFF;
-      this->faceColors[faceIndex][0] = color;
-      this->faceColors[faceIndex][1] = color;
-      this->faceColors[faceIndex][2] = color;
+      this->faceColors[faceIndex].color[0] = color;
+      this->faceColors[faceIndex].color[1] = color;
+      this->faceColors[faceIndex].color[2] = color;
     }
     break;
   }
@@ -884,13 +928,11 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       const vector3d v2{p2[0] * matrix[0] + p2[1] * matrix[3] + p2[2] * matrix[6] + matrix[9],
                         p2[0] * matrix[1] + p2[1] * matrix[4] + p2[2] * matrix[7] + matrix[10],
                         p2[0] * matrix[2] + p2[1] * matrix[5] + p2[2] * matrix[8] + matrix[11]};
-      const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
-      const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
-      const float nx = b.y * a.z - b.z * a.y;
-      const float ny = b.z * a.x - b.x * a.z;
-      const float nz = b.x * a.y - b.y * a.x;
-      const float inverse = 1.0f / SquareRoot(ny * ny + nx * nx + nz * nz);
-      const float dot = nx * inverse * light[0] + ny * inverse * light[1] + nz * inverse * light[2];
+      vector3d normal;
+      CrossProduct(normal, v2 - v1, v2 - v0);
+      const float inverse = 1.0f / SquareRoot(normal.y * normal.y + normal.x * normal.x + normal.z * normal.z);
+      normal *= inverse;
+      const float dot = normal.x * light[0] + normal.y * light[1] + normal.z * light[2];
       const float intensity = dot < 0.0f ? 0.0f : dot;
       const float redLevel = intensity * diffuse[0] + ambient[0];
       const float red = redLevel > 1.0f ? 1.0f : redLevel;
@@ -900,9 +942,13 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       const float blue = blueLevel > 1.0f ? 1.0f : blueLevel;
 
       for (int corner = 0; corner < 3; ++corner) {
-        const int source = this->sharedTextureVertices == 0 ? frame : 0;
-        const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? 128.0f : 255.0f;
-        this->faceColors[faceIndex].data()[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
+        int source = frame;
+        if (this->sharedTextureVertices) {
+          source = 0;
+        }
+        const ModelTextureVertex& textureVertex = this->frames[source].textureVertices[face.textureVertices[corner]];
+        const float scale = textureVertex.shaded ? 128.0f : 255.0f;
+        this->faceColors[faceIndex].color[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
       }
     }
     break;
@@ -924,20 +970,15 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
       const vector3d v2{p2[0] * matrix[0] + p2[1] * matrix[3] + p2[2] * matrix[6] + matrix[9],
                         p2[0] * matrix[1] + p2[1] * matrix[4] + p2[2] * matrix[7] + matrix[10],
                         p2[0] * matrix[2] + p2[1] * matrix[5] + p2[2] * matrix[8] + matrix[11]};
-      const vector3d a{v2.x - v0.x, v2.y - v0.y, v2.z - v0.z};
-      const vector3d b{v2.x - v1.x, v2.y - v1.y, v2.z - v1.z};
+      const vector3d a = v2 - v0;
+      const vector3d b = v2 - v1;
       nextNormal->x = b.y * a.z - b.z * a.y;
       nextNormal->y = a.x * b.z - b.x * a.z;
       nextNormal->z = b.x * a.y - a.x * b.y;
-      const float inverse = 1.0f / SquareRoot(nextNormal->y * nextNormal->y + nextNormal->x * nextNormal->x + nextNormal->z * nextNormal->z);
-      nextNormal->z = inverse * nextNormal->z;
-      nextNormal->y = inverse * nextNormal->y;
-      nextNormal->x = inverse * nextNormal->x;
+      Normalize(*nextNormal);
       groups[face.smoothGroup].push_back(faceIndex);
     }
 
-    const float clampScale = g_projectionDepthNumerator;
-    const float shadedScale = 128.0f;
     for (int group = 0; group < 32; ++group) {
       if (groups[group].empty()) {
         continue;
@@ -959,29 +1000,50 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
           }
         }
 
-        if (SquareRoot(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z) != 0.0f) {
-          const float inverse = 1.0f / SquareRoot(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
-          normal.x = inverse * normal.x;
-          normal.y = inverse * normal.y;
-          normal.z = inverse * normal.z;
+        if (Magnitude(normal) != 0.0f) {
+          NormalizeVertex(normal);
         }
       }
 
-      for (auto it = groups[group].begin(); it != groups[group].end(); ++it) {
+      for (auto it = groups[group].begin(); it != groups[group].end(); it++) {
         const AnimatedModelFace& face = this->faces[*it];
 
         for (int corner = 0; corner < 3; ++corner) {
           const int source = this->sharedTextureVertices == 0 ? frame : 0;
-          const float dot = vertexNormals[face.vertices[corner]].y * light[1] + light[0] * vertexNormals[face.vertices[corner]].x + vertexNormals[face.vertices[corner]].z * light[2];
-          const float intensity = dot > 0.0f ? dot : 0.0f;
-          const float redLevel = intensity * diffuse[0] + ambient[0];
-          const float red = redLevel > clampScale ? clampScale : redLevel;
-          const float greenLevel = intensity * diffuse[1] + ambient[1];
-          const float blueLevel = intensity * diffuse[2] + ambient[2];
-          const float green = greenLevel > clampScale ? clampScale : greenLevel;
-          const float blue = blueLevel > clampScale ? clampScale : blueLevel;
-          const float scale = this->frames[source].textureVertices[face.textureVertices[corner]].shaded ? shadedScale : 255.0f;
-          this->faceColors[*it].data()[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(green * scale)) << 8) | static_cast<int>(blue * scale);
+          const ShadeVector& normal = vertexNormals[face.vertices[corner]];
+          float product = normal.x * light[0] + normal.y * light[1] + normal.z * light[2];
+          if (product < 0.0f) {
+            product = 0.0f;
+          }
+          float red;
+          float green;
+          float blue;
+          int intRed;
+          int intGreen;
+          int intBlue;
+          red = ambient[0] + product * diffuse[0];
+          if (red > 1.0f) {
+            red = 1.0f;
+          }
+          green = ambient[1] + product * diffuse[1];
+          if (green > 1.0f) {
+            green = 1.0f;
+          }
+          blue = ambient[2] + product * diffuse[2];
+          if (blue > 1.0f) {
+            blue = 1.0f;
+          }
+          const ModelTextureVertex& textureVertex = this->frames[source].textureVertices[face.textureVertices[corner]];
+          if (textureVertex.shaded) {
+            intBlue = static_cast<int>(blue * 128.0f);
+            intGreen = static_cast<int>(green * 128.0f);
+            intRed = static_cast<int>(red * 128.0f);
+          } else {
+            intRed = static_cast<int>(red * 255.0f);
+            intGreen = static_cast<int>(green * 255.0f);
+            intBlue = static_cast<int>(blue * 255.0f);
+          }
+          this->faceColors[*it].color[corner] = (((alpha << 8 | intRed) << 8 | intGreen) << 8) | intBlue;
         }
       }
     }
@@ -990,9 +1052,9 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
   default: {
     for (; faceIndex < this->faceCount; ++faceIndex) {
       const std::uint32_t color = (alpha << 24) + 0xFFFFFF;
-      this->faceColors[faceIndex][0] = color;
-      this->faceColors[faceIndex][1] = color;
-      this->faceColors[faceIndex][2] = color;
+      this->faceColors[faceIndex].color[0] = color;
+      this->faceColors[faceIndex].color[1] = color;
+      this->faceColors[faceIndex].color[2] = color;
     }
 
     ShowErrorDialog("Invalid Shade Type", 0);
@@ -1000,11 +1062,13 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
   }
   }
 
-  auto it = this->children.begin();
-  while (it != this->children.end()) {
-    (*it)->CalcFaceLight(matrix, frame, light, diffuse, ambient, shadeType, alpha);
-    it++;
+  auto child = this->children.begin();
+  while (child != this->children.end()) {
+    AnimatedModelNode* node = *child;
+    node->CalcFaceLight(matrix, frame, light, diffuse, ambient, shadeType, alpha);
+    child++;
   }
+  { std::string unused; }
 }
 
 // OFFSET: 0x0075CB30

@@ -21,6 +21,10 @@ struct AnimatedModelVertex {
   /* 0000 */ std::array<float, 3> position;
 };
 
+struct AnimatedModelFaceLight {
+  /* 0000 */ std::uint32_t color[3];
+};
+
 struct AnimatedModelFrame {
   AnimatedModelFrame();
   ~AnimatedModelFrame();
@@ -56,7 +60,7 @@ struct AnimatedModelNode {
   /* 0044 */ int textureVertexCount;
   /* 0048 */ int faceCount;
   /* 004C */ int textureCount;
-  /* 0050 */ std::array<std::uint32_t, 3>* faceColors;
+  /* 0050 */ AnimatedModelFaceLight* faceColors;
   /* 0054 */ AnimatedModelFrame* frames;
   /* 0058 */ AnimatedModelFace* faces;
   /* 005C */ CTexture** textures;
