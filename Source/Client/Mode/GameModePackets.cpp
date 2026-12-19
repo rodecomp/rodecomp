@@ -13701,7 +13701,7 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       actor = pc;
       pc->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
       pc->objectType = NPC_PET_TYPE;
-      pc->LaunchEffect(EF_GRAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      actor->LaunchEffect(EF_GRAYBODY, ZeroVector3d(), 0.0f);
       this->scene->objects.push_back(pc);
       this->scene->actors.push_back(actor);
       this->spriteMirrorActorIds.push_back(aid);
@@ -13709,7 +13709,10 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
     }
 
     this->CellCenter(x, y, actor->placement.position.x, actor->placement.position.z);
-    actor->placement.position.y = this->scene->terrain->Height(actor->placement.position.x, actor->placement.position.z);
+    C3dAttr* terrain = this->scene->terrain;
+    const float pz = actor->placement.position.z;
+    const float px = actor->placement.position.x;
+    actor->placement.position.y = terrain->Height(px, pz);
     return;
   }
 
