@@ -338,10 +338,10 @@ void UINewSkillListWnd::DrawSkillList() {
         int levelX;
         if (usesLevel) {
           int useLevel = g_session.UseLevel(static_cast<int>(skill.id));
-          if (useLevel <= 0) {
+          if (!(useLevel > 0)) {
             useLevel = level;
           }
-          if (useLevel > level) {
+          if (level < useLevel) {
             useLevel = level;
           }
           levelX = (this->m_locked == 0 ? 37 : 25) + textX;
