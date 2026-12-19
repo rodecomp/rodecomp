@@ -16652,6 +16652,7 @@ void CGameMode::SpawnStandingActor(
   entry.ySize = ySize;
   entry.head = head;
   entry.weapon = static_cast<int>(weapon);
+  const int shield = static_cast<int>(weapon >> 32);
   entry.accessory = accessory;
   entry.effectState = healthState;
   entry.bodyState = bodyState;
@@ -16662,7 +16663,6 @@ void CGameMode::SpawnStandingActor(
   entry.headPalette = headPalette;
   entry.bodyPalette = bodyPalette;
   entry.headDirection = headDir;
-  const int shield = static_cast<int>(weapon >> 32);
   entry.guildId = guildId;
   entry.honor = honor;
   entry.shield = shield;
