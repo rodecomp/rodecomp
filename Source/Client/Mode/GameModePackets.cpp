@@ -14256,7 +14256,7 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
     }
   }
 
-  this->ApplyActorStatusEffects(packet->aid, packet->effectState, packet->level, packet->virtue);
+  this->ApplyActorStatusEffects(entry.aid, packet->effectState, packet->level, packet->virtue);
 }
 
 // INLINED
