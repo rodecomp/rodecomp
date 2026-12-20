@@ -17667,12 +17667,6 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
   CEffect* effect;
 
   switch (skillId) {
-  case RK_IGNITIONBREAK:
-    effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_IGNITIONBREAK_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    if (effect) {
-      effect->SetLifeTime(delay);
-    }
-    break;
   case GC_POISONSMOKE:
     actor->LaunchEffect(EF_PURPLEBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     return;
@@ -17699,7 +17693,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
         effect->SetLifeTime(delay);
       }
     }
-    return;
+    break;
   case WL_COMET:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_COMET_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -17720,18 +17714,26 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
         effect->SetLifeTime(delay);
       }
     }
-    return;
-  case WL_JACKFROST: {
-    const bool minEffect = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF);
-    EffectLists* effects = g_effectMgr;
-    effect = effects->Spawn(
-      actor->render.accountId, minEffect ? EF_MINEFFECT_JACKFROST_CAST : EF_NEW_JACKFROST_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
-    );
+    break;
+  case WL_JACKFROST:
+    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_MINEFFECT_JACKFROST_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
+    } else {
+      effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_JACKFROST_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
+    }
+    break;
+  case RK_IGNITIONBREAK:
+    effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_IGNITIONBREAK_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
-  }
+    break;
   case WL_HELLINFERNO:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_HELLINFERNO_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -17753,7 +17755,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AB_JUDEX:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_JUDEX_CAST_LOOP, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -17763,14 +17765,14 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case WL_CHAINLIGHTNING:
     g_effectMgr->Spawn(actor->render.accountId, EF_NEW_CHAINLIGHTNING_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_CHAINLIGHTNING_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case RA_AIMEDBOLT:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_AIMEDBOLT_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -17813,7 +17815,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       g_effectMgr->Spawn(actor->render.accountId, EF_NEW_ARMSCANNON_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       g_effectMgr->Spawn(actor->render.accountId, EF_NEW_ARMSCANNON_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     }
-    return;
+    break;
   }
   case SO_EL_CURE: {
     g_soundMgr->PlayWave("_heal_effect.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -17838,7 +17840,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   }
   case NPC_PSYCHIC_WAVE:
   case SO_PSYCHIC_WAVE: {
@@ -17855,7 +17857,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   }
   case GN_CARTCANNON:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
@@ -17877,7 +17879,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
         effect->SetLifeTime(delay);
       }
     }
-    return;
+    break;
   case NPC_RAYOFGENESIS:
   case LG_RAYOFGENESIS:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_RAYOFGENESIS_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -17888,7 +17890,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case SO_VARETYR_SPEAR:
     if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_VARETYRSPEAR_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -17900,7 +17902,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case SC_MAELSTROM:
     actor->LaunchEffect(EF_BASH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     return;
@@ -17919,7 +17921,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case WM_METALICSOUND:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_METALLICSOUND, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -17929,20 +17931,20 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case GN_WALLOFTHORN:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_WALLOFTHORN_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      return;
+      break;
     }
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_WALLOFTHORN_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case GN_MANDRAGORA:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_MANDRAGORA_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -17958,20 +17960,20 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case LG_OVERBRAND:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_OVERBRAND_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      return;
+      break;
     }
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NEW_OVERBRAND_CAST_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_DEADLY_PROJECTION:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_DEADLY_PROJECTION_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -17981,7 +17983,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_DESTRUCTIVE_HURRICANE:
   case AG_STORM_CANNON:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_DESTRUCTIVE_HURRICANE_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -17993,7 +17995,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       effect->SetLifeTime(delay);
       effect->AddEvent(0, "effect\\EF_BeginSpell.wav", 0, 0);
     }
-    return;
+    break;
   case AG_SOUL_VC_STRIKE:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_SOUL_VC_STRIKE_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18003,7 +18005,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_ROCK_DOWN:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ROCKDOWN_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18013,7 +18015,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_RAIN_OF_CRYSTAL:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_RAIN_OF_CRYSTAL, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18023,7 +18025,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_CRIMSON_ARROW:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_CRIMSON_ARROW_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18033,7 +18035,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_VIOLENT_QUAKE:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_VIOLENT_QUAKE_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18043,7 +18045,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_ASTRAL_STRIKE:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ASTRAL_STRIKE_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18053,7 +18055,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_MYSTERY_ILLUSION:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_MYSTERY_ILLUSION_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18063,7 +18065,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_TORNADO_STORM:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_TORNADO_STORM_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18073,7 +18075,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_FROZEN_SLASH:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_FROZEN_SLASH_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18083,7 +18085,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_CLIMAX:
     g_effectMgr->Spawn(actor->render.accountId, EF_CLIMAX_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_CLIMAX_CAST_LOOP, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -18091,7 +18093,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       effect->SetDelay(200);
       effect->SetLifeTime(delay - 200);
     }
-    return;
+    break;
   case AG_FLORAL_FLARE_ROAD:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_FLORAL_FLARE_ROAD_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18101,7 +18103,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_ALL_BLOOM:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ALL_BLOOM_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18111,7 +18113,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case IQ_FIRST_FAITH_POWER:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_FIRST_FAITH_POWER_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18160,13 +18162,13 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       effect->SetLifeTime(delay);
     }
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      return;
+      break;
     }
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ARBITRIUM_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case CD_COMPETENTIA: {
     if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       EffectLists* effects = g_effectMgr;
@@ -18188,7 +18190,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
       scope->SendMsg(nullptr, AM_SET_SKILL, id, 0, 0, 0, 0, 0);
       g_modeMgr.GetGameMode()->scene->objects.push_back(scope);
     }
-    return;
+    break;
   }
   case AG_CRYSTAL_IMPACT:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_CRYSTAL_IMPACT_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -18199,7 +18201,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case MT_SUMMON_ABR_MOTHER_NET:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ABR_MOTHER_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18239,7 +18241,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case ABC_ABYSS_SLAYER:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ABYSS_SLAYER_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18249,7 +18251,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case CD_BENEDICTUM:
     if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       effect = g_effectMgr->Spawn(actor->render.accountId, EF_BENEDICTUM_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
@@ -18261,7 +18263,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case CD_PNEUMATICUS_PROCELLA:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_PNEUMATICUS_PROCELLA_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18279,7 +18281,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case AG_STRANTUM_TREMOR:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_STRATUM_TREMOR_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18289,7 +18291,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case MT_SUMMON_ABR_INFINITY:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ABR_INFINITY_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18323,7 +18325,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case EM_ACTIVITY_BURN:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_ACTIVITY_BURN_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18333,7 +18335,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case EM_SUMMON_ELEMENTAL_SERPENS:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_SERPENS_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18343,7 +18345,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case ABC_CHAIN_REACTION_SHOT:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_CHAIN_REACTION_SHOT_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18353,7 +18355,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case EM_SUMMON_ELEMENTAL_DILUVIO:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_DILUVIO_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18363,7 +18365,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->SetLifeTime(delay);
     }
-    return;
+    break;
   case TR_NIPELHEIM_REQUIEM:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_NIFLHEIM_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
@@ -18373,13 +18375,13 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     if (effect) {
       effect->effectLifetime = delay;
     }
-    return;
+    break;
   case TR_MUSICAL_INTERLUDE:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_MUSICAL_INTERLUDE_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
       effect->SetLifeTime(delay + 50);
     }
-    return;
+    break;
   case MH_HEILIGE_PFERD:
     effect = g_effectMgr->Spawn(actor->render.accountId, EF_HEILIGE_PFERD_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
     if (effect) {
