@@ -177,6 +177,11 @@ public:
   ~AdventureGuideEpisodeList() = default;
 };
 
+template <class T>
+struct AdventureGuideMenu {
+  /* 0000 */ std::map<int, T> rows;
+};
+
 // VTABLE: vt_00350
 class CAdventureGuideMgr {
 public:
@@ -187,13 +192,12 @@ public:
   /* 000C */ std::map<int, AdventureGuideIntro> m_intros;
   /* 0014 */ AdventureGuideIntroPage introPage;
   /* 0034 */ AdventureGuideEpisodeList m_episodes;
-  /* 003C */ std::map<int, std::map<int, AdventureGuideContents>> episodeContents;
-  /* 0044 */ std::map<int, std::map<int, AdventureGuideContents>> questContents;
-  /* 004C */ std::map<int, std::map<int, AdventureGuideContents>> dungeonContents;
-  /* 0054 */ std::map<int, std::map<int, AdventureGuideEntry>> itemEntries;
-  /* 005C */ std::map<int, std::map<int, AdventureGuideEntry>> equipmentEntries;
+  /* 003C */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> episodeContents;
+  /* 0044 */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> questContents;
+  /* 004C */ std::map<int, AdventureGuideMenu<AdventureGuideContents>> dungeonContents;
+  /* 0054 */ std::map<int, AdventureGuideMenu<AdventureGuideEntry>> itemEntries;
+  /* 005C */ std::map<int, AdventureGuideMenu<AdventureGuideEntry>> equipmentEntries;
   /* 0064 */ bool m_initialized;
-
   CAdventureGuideMgr();
   virtual ~CAdventureGuideMgr();
 

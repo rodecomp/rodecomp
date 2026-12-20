@@ -1120,8 +1120,8 @@ int InsertArmorObtainGuide(lua_State* state) {
   return 2;
 }
 
-using AdventureGuideEntryTable = std::map<int, std::map<int, AdventureGuideEntry>>;
-using AdventureGuideContentsTable = std::map<int, std::map<int, AdventureGuideContents>>;
+using AdventureGuideEntryTable = std::map<int, AdventureGuideMenu<AdventureGuideEntry>>;
+using AdventureGuideContentsTable = std::map<int, AdventureGuideMenu<AdventureGuideContents>>;
 
 // OFFSET: 0x0065F5C0
 // FUNCTION: fn_05188
@@ -1136,20 +1136,20 @@ static AdventureGuideResult FailedResult(const std::string& message) {
 
 // OFFSET: 0x0065F680
 // FUNCTION: fn_05189
-static std::optional<AdventureGuideEntryTable::mapped_type*> FindMapped(AdventureGuideEntryTable& map, const int& key) {
+static std::optional<std::map<int, AdventureGuideEntry>*> FindMapped(AdventureGuideEntryTable& map, const int& key) {
   auto it = map.find(key);
   if (it != map.end()) {
-    return &it->second;
+    return &it->second.rows;
   }
   return std::nullopt;
 }
 
 // OFFSET: 0x0065F6D0
 // FUNCTION: fn_05190
-static std::optional<AdventureGuideContentsTable::mapped_type*> FindMapped(AdventureGuideContentsTable& map, const int& key) {
+static std::optional<std::map<int, AdventureGuideContents>*> FindMapped(AdventureGuideContentsTable& map, const int& key) {
   auto it = map.find(key);
   if (it != map.end()) {
-    return &it->second;
+    return &it->second.rows;
   }
   return std::nullopt;
 }
@@ -1310,7 +1310,7 @@ AdventureGuideResult CAdventureGuideMgr::InsertDungeonContents(int id, int menu,
   contents.flag = flag;
   contents.first = first;
   contents.second = second;
-  dungeonContents[menu].try_emplace(id, std::as_const(contents));
+  dungeonContents[menu].rows.try_emplace(id, std::as_const(contents));
   return AdventureGuideResult(true, "good");
 }
 
@@ -1318,13 +1318,13 @@ AdventureGuideResult CAdventureGuideMgr::InsertDungeonContents(int id, int menu,
 // FUNCTION: fn_05241
 AdventureGuideResult CAdventureGuideMgr::InsertDungeonReward(int id, std::string_view text) {
   const auto it = std::find_if(dungeonContents.begin(), dungeonContents.end(), [id](const auto& entry) {
-    return entry.second.end() != entry.second.find(id);
+    return entry.second.rows.end() != entry.second.rows.find(id);
   });
   if (dungeonContents.end() == it) {
     return FailedResult(FormatOwnedString("[%d] cannot be find", id));
   }
 
-  it->second[id].values.emplace_back(text.data());
+  it->second.rows[id].values.emplace_back(text.data());
   return AdventureGuideResult(true, "good");
 }
 
@@ -1356,7 +1356,7 @@ AdventureGuideResult CAdventureGuideMgr::InsertEpisodeContents(int id, int menu,
   contents.flag = flag;
   contents.first = first;
   contents.second = second;
-  episodeContents[menu].try_emplace(id, std::as_const(contents));
+  episodeContents[menu].rows.try_emplace(id, std::as_const(contents));
   return AdventureGuideResult(true, "good");
 }
 
@@ -1364,13 +1364,13 @@ AdventureGuideResult CAdventureGuideMgr::InsertEpisodeContents(int id, int menu,
 // FUNCTION: fn_05244
 AdventureGuideResult CAdventureGuideMgr::InsertEpisodeReward(int id, std::string_view text) {
   const auto it = std::find_if(episodeContents.begin(), episodeContents.end(), [id](const auto& entry) {
-    return entry.second.end() != entry.second.find(id);
+    return entry.second.rows.end() != entry.second.rows.find(id);
   });
   if (episodeContents.end() == it) {
     return FailedResult(FormatOwnedString("[%d] cannot be find", id));
   }
 
-  it->second[id].values.emplace_back(text.data());
+  it->second.rows[id].values.emplace_back(text.data());
   return AdventureGuideResult(true, "good");
 }
 
@@ -1404,10 +1404,10 @@ AdventureGuideResult CAdventureGuideMgr::InsertEntryContents(int type, int id, i
   entry.text = text;
   switch (type) {
   case ADVENTURE_GUIDE_ITEM:
-    itemEntries[menu].try_emplace(id, std::as_const(entry));
+    itemEntries[menu].rows.try_emplace(id, std::as_const(entry));
     break;
   case ADVENTURE_GUIDE_EQUIPMENT:
-    equipmentEntries[menu].try_emplace(id, std::as_const(entry));
+    equipmentEntries[menu].rows.try_emplace(id, std::as_const(entry));
     break;
   }
 
@@ -1417,12 +1417,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertEntryContents(int type, int id, i
 // OFFSET: 0x00665CE0
 // FUNCTION: fn_05247
 AdventureGuideResult CAdventureGuideMgr::InsertObtainGuide(int type, int id, std::string_view text) {
-  std::map<int, std::map<int, AdventureGuideEntry>>::iterator it{};
+  std::map<int, AdventureGuideMenu<AdventureGuideEntry>>::iterator it{};
 
   switch (type) {
   case ADVENTURE_GUIDE_ITEM:
     it = std::find_if(itemEntries.begin(), itemEntries.end(), [id](const auto& entry) {
-      return entry.second.end() != entry.second.find(id);
+      return entry.second.rows.end() != entry.second.rows.find(id);
     });
     if (itemEntries.end() == it) {
       return FailedResult(FormatOwnedString("[%d] cannot be find", id));
@@ -1430,7 +1430,7 @@ AdventureGuideResult CAdventureGuideMgr::InsertObtainGuide(int type, int id, std
     break;
   case ADVENTURE_GUIDE_EQUIPMENT:
     it = std::find_if(equipmentEntries.begin(), equipmentEntries.end(), [id](const auto& entry) {
-      return entry.second.end() != entry.second.find(id);
+      return entry.second.rows.end() != entry.second.rows.find(id);
     });
     if (equipmentEntries.end() == it) {
       return FailedResult(FormatOwnedString("[%d] cannot be find", id));
@@ -1438,7 +1438,7 @@ AdventureGuideResult CAdventureGuideMgr::InsertObtainGuide(int type, int id, std
     break;
   }
 
-  it->second[id].values.emplace_back(text.data());
+  it->second.rows[id].values.emplace_back(text.data());
   return AdventureGuideResult(true, "good");
 }
 
@@ -1523,7 +1523,7 @@ AdventureGuideResult CAdventureGuideMgr::InsertQuestContents(int id, int menu, i
   contents.flag = flag;
   contents.first = first;
   contents.second = second;
-  questContents[menu].try_emplace(id, std::as_const(contents));
+  questContents[menu].rows.try_emplace(id, std::as_const(contents));
   return AdventureGuideResult(true, "good");
 }
 
@@ -1531,13 +1531,13 @@ AdventureGuideResult CAdventureGuideMgr::InsertQuestContents(int id, int menu, i
 // FUNCTION: fn_05254
 AdventureGuideResult CAdventureGuideMgr::InsertQuestReward(int id, std::string_view text) {
   const auto it = std::find_if(questContents.begin(), questContents.end(), [id](const auto& entry) {
-    return entry.second.end() != entry.second.find(id);
+    return entry.second.rows.end() != entry.second.rows.find(id);
   });
   if (questContents.end() == it) {
     return FailedResult(FormatOwnedString("[%d] cannot be find", id));
   }
 
-  it->second[id].values.emplace_back(text.data());
+  it->second.rows[id].values.emplace_back(text.data());
   return AdventureGuideResult(true, "good");
 }
 
