@@ -1035,14 +1035,13 @@ void UIWindowMgr::ClearMapWindows() {
         g_session.memorialWindowY = window->geometry.y;
       }
 
-      if ((this->modalWindows.empty() ? nullptr : this->modalWindows.back()) &&
-          this->persistentWindows.count(window)) {
+      const bool hasModal = !this->modalWindows.empty();
+      if ((hasModal ? this->modalWindows.back() : nullptr) && this->persistentWindows.count(window)) {
         this->retainedPersistentWindow = true;
         ++entry;
         continue;
       }
-      if ((this->modalWindows.empty() ? nullptr : this->modalWindows.back()) &&
-          ContainsValue(this->modalWindows, window)) {
+      if ((hasModal ? this->modalWindows.back() : nullptr) && ContainsValue(this->modalWindows, window)) {
         ++entry;
         continue;
       }
@@ -1057,8 +1056,10 @@ void UIWindowMgr::ClearMapWindows() {
 
     for (auto entry = this->retired.begin(); entry != this->retired.end();) {
       bool unregistered = true;
-      for (int index = 0; index < this->retainedWindows.size(); ++index) {
-        if (this->retainedWindows[index] == *entry) {
+      for (int index = 0; index < this->retainedWindows.size();) {
+        UIWindow* const retained = this->retainedWindows[index];
+        ++index;
+        if (*entry == retained) {
           unregistered = false;
         }
       }
