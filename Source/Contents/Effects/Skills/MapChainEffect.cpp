@@ -16,7 +16,7 @@ CMapChainEffect::CMapChainEffect()
     : CEffect(EF_MAPCHAIN), particles(), chainModeA(2), chainModeB(2), chainModeC(2), chainModeD(2), chainModeE(2) {
 }
 
-// OFFSET: 0x00B4AAC0
+// OFFSET: 0x00B4AAB0
 // FUNCTION: fn_45980
 __declspec(noinline) CMapChainEffect::~CMapChainEffect() {
 }
