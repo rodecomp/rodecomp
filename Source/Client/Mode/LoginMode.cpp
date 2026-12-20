@@ -1240,7 +1240,11 @@ void CLoginMode::ReceiveRefuseSelectCharacter(const ResultPacket* packet) {
 void CLoginMode::ReceiveUpdateCharacterInfo(const CharacterInfo* info) {
   const int slot = info->slot;
   CharacterInfo* character = reinterpret_cast<CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, slot, 0, 0, 0));
-  if (character && character->gid == g_session.m_renameGid) {
+  const bool found = character != nullptr;
+  if (!found) {
+    return;
+  }
+  if (found && character->gid == g_session.m_renameGid) {
     *character = *info;
     StringFormat(character->mapName, sizeof(character->mapName), static_cast<std::size_t>(-1), "%s", g_session.GatName2RswName(character->mapName));
     this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
@@ -1656,7 +1660,16 @@ void PreloadLoginSprites() {
 // OFFSET: 0x00D9A240
 // FUNCTION: fn_48759
 void CLoginMode::ReceiveAckEncryption(const unsigned char* packet) {
-  ShowErrorDialog(OBFUSCATE_TEXT("No Packet Encryption !!!", 0xB195637DAFCB0D59ULL), 0);
+  ShowErrorDialog(
+    [] {
+      constexpr auto crypted = OBFUSCATE_SOURCE("No Packet Encryption !!!", 0xB195637DAFCB0D59ULL);
+      constexpr std::array<char, sizeof(crypted.data)> source = crypted;
+      constexpr std::array<char, sizeof(source)> text = source;
+      thread_local EncryptedName<sizeof(text), 0xB195637DAFCB0D59ULL> name(text);
+      return name.Text();
+    }(),
+    0
+  );
 }
 
 // OFFSET: 0x00D9CFD0
