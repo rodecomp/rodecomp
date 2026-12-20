@@ -595,7 +595,7 @@ bool CRenewQuestMgr::IsInFilter(int filter, std::string_view icon) {
 // OFFSET: 0x0067B030
 // FUNCTION: fn_05455
 int CRenewQuestMgr::L_AddQuestFilterInfo(lua_State* state) {
-  const lua_Number id = lua_tonumber(state, -3);
+  const int id = static_cast<int>(lua_tonumber(state, -3));
   const std::string name = lua_tostring(state, -2);
   std::list<std::string> icons;
   if (lua_type(state, -1) != LUA_TNIL) {
@@ -608,7 +608,7 @@ int CRenewQuestMgr::L_AddQuestFilterInfo(lua_State* state) {
 
   CRenewQuestMgr* manager = g_renewQuestMgr;
   RenewQuestFilter filter(name, std::move(icons));
-  int filterId = static_cast<int>(id);
+  int filterId = id;
   manager->m_filters.emplace(std::move(filterId), std::move(filter));
   return 0;
 }
