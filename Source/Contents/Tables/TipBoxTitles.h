@@ -72,7 +72,8 @@ public:
   __declspec(noinline) void SelectTip(int id);
   static bool Create();
   static void Destroy();
-  void AddTip(int id, std::string title, double flag, std::string text);
+  void AddTip(int id, std::string title, int randomEligible, std::string bitmapName);
+  void ReplaceAll(std::string& text, const std::string& from, const std::string& to);
   // OFFSET: 0x007AC6C0
   // FUNCTION: fn_46458
   void SetImageCoord(int id, int x, int y) {

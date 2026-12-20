@@ -81,20 +81,19 @@ __declspec(noinline) CTipBoxMgr::~CTipBoxMgr() = default;
 // OFFSET: 0x007AC710
 // FUNCTION: fn_09122
 void CTipBoxMgr::AddParagraph(int id, std::string text) {
-  {
-    const std::string newline("\n");
-    const std::string escaped("\\n");
-
-    for (;;) {
-      const auto pos = text.find(escaped);
-      if (pos == std::string::npos) {
-        break;
-      }
-      text.replace(pos, escaped.size(), newline);
-    }
-  }
-
+  this->ReplaceAll(text, "\\n", "\n");
   this->m_entries[id].paragraphs.push_back(text);
+}
+
+// OFFSET: 0x007AC8C0
+// FUNCTION: fn_48721
+void CTipBoxMgr::AddTip(int id, std::string title, int randomEligible, std::string bitmapName) {
+  if (this->maxTipId < id) {
+    this->maxTipId = id;
+  }
+  this->m_entries[id].title = title;
+  this->m_entries[id].randomEligible = randomEligible == 1;
+  this->m_entries[id].bitmapName = bitmapName;
 }
 
 // OFFSET: 0x007AC990
@@ -272,16 +271,6 @@ void CTipBoxMgr::Sub7ACF50() {
   }
 }
 
-// INLINED
-inline void CTipBoxMgr::AddTip(int id, std::string title, double flag, std::string text) {
-  if (this->maxTipId < id) {
-    this->maxTipId = id;
-  }
-  this->m_entries[id].title = title;
-  this->m_entries[id].randomEligible = static_cast<int>(flag) == 1;
-  this->m_entries[id].bitmapName = text;
-}
-
 int AddTip(lua_State* state);
 int AddImgcoord(lua_State* state);
 int AddPageEx(lua_State* state);
@@ -351,6 +340,18 @@ bool CTipBoxMgr::HasImages() const {
 // FUNCTION: fn_09132
 bool CTipBoxMgr::HasSearchResults() const {
   return !this->m_randomList.empty();
+}
+
+// OFFSET: 0x007AD8E0
+// FUNCTION: fn_48722
+void CTipBoxMgr::ReplaceAll(std::string& text, const std::string& from, const std::string& to) {
+  for (;;) {
+    const auto pos = text.find(from);
+    if (pos == std::string::npos) {
+      break;
+    }
+    text.replace(pos, from.size(), to);
+  }
 }
 
 // OFFSET: 0x007AD940
@@ -470,7 +471,7 @@ int AddTip(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -4));
   const char* title = lua_tostring(state, -3);
-  const double flag = lua_tonumber(state, -2);
+  const int flag = static_cast<int>(lua_tonumber(state, -2));
   const char* text = lua_tostring(state, -1);
   CTipBoxMgr* owner = g_itemTagOwner;
   owner->AddTip(id, title, flag, text);
