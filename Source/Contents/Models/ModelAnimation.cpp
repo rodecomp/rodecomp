@@ -291,9 +291,9 @@ static __forceinline void SampleRotation(const std::vector<ModelRotationKey>& ke
     }
 
     result.rotation[0] = b.rotation[0] * amount + a.rotation[0] * firstWeight;
+    result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
     result.rotation[1] = b.rotation[1] * amount + a.rotation[1] * firstWeight;
     result.rotation[3] = b.rotation[3] * amount + a.rotation[3] * firstWeight;
-    result.rotation[2] = b.rotation[2] * amount + a.rotation[2] * firstWeight;
     rotation.MakeRotation(result);
   }
 }
