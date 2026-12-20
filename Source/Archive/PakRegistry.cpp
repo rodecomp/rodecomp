@@ -96,7 +96,7 @@ bool PakRegistry::Exists(const char* filename, bool looseOnly) const {
 
 // OFFSET: 0x00AEA1F0
 // FUNCTION: fn_18116
-void PakRegistry::ApplyAuxiliary(const void* data, std::uint32_t size) {
+void PakRegistry::ApplyAuxiliary(std::span<const std::uint8_t> data) {
   std::vector<std::uint8_t> best;
   std::int64_t bestIdentifier = 0;
   for (const auto& archive : this->m_archives) {
@@ -111,7 +111,7 @@ void PakRegistry::ApplyAuxiliary(const void* data, std::uint32_t size) {
 
   if (!best.empty() && bestIdentifier > 0) {
     for (const auto& archive : this->m_archives) {
-      archive.second->ApplyAuxiliary(data, size, best);
+      archive.second->ApplyAuxiliary(data, best);
     }
   }
 }

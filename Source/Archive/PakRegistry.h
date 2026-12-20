@@ -4,7 +4,9 @@
 #include "Archive/GPak.h"
 #include "Archive/MemMapPakFile.h"
 
+#include <cstdint>
 #include <list>
+#include <span>
 #include <utility>
 
 class PakRegistry {
@@ -16,7 +18,7 @@ public:
   __declspec(noinline) void* ReadArchive(const char* filename, std::uint32_t* size);
   void* ReadLooseResource(const char* filename, std::uint32_t* size);
   BOOL Free(void* buffer);
-  void ApplyAuxiliary(const void* data, std::uint32_t size);
+  void ApplyAuxiliary(std::span<const std::uint8_t> data);
 
 private:
   /* 0000 */ std::list<std::pair<CMemMapPakFile*, CGPak*>> m_archives;

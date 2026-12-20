@@ -2131,7 +2131,7 @@ void CLoginMode::ReceiveAcceptLogin(const AcceptLoginPacket* packet, int version
   {
     unsigned char digest[16] = {};
     ComputeLoginDigest(digest, std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(packet), offsetof(AcceptLoginPacket, body)));
-    g_pakRegistry.ApplyAuxiliary(digest, sizeof(digest));
+    g_pakRegistry.ApplyAuxiliary(std::span<const std::uint8_t>(digest));
     SecureZeroMemory(digest, sizeof(digest));
   }
 
@@ -3866,7 +3866,7 @@ void CLoginMode::OnChangeState(int value) {
     std::string key = GenerateRandomKey(47, std::random_device{}());
     unsigned char digest[16] = {};
     ComputeLoginDigest(digest, { reinterpret_cast<const std::uint8_t*>(key.data()), key.size() });
-    g_pakRegistry.ApplyAuxiliary(digest, sizeof(digest));
+    g_pakRegistry.ApplyAuxiliary(std::span<const std::uint8_t>(digest));
     SecureZeroMemory(digest, sizeof(digest));
     g_windowMgr.CloseWindow(WID_ROULLETTEWND);
     g_session.RestoreSelectionItems();
