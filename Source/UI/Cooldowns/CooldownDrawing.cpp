@@ -69,8 +69,10 @@ void CooldownOwner::Draw(
   yRef2 = top;
   float& yRef4 = value.vertices[4].y;
   yRef4 = top;
-  value.vertices[8].y = bottom;
-  value.vertices[10].y = bottom;
+  float& yRef8 = value.vertices[8].y;
+  yRef8 = bottom;
+  float& yRef10 = value.vertices[10].y;
+  yRef10 = bottom;
   float& yRef14 = value.vertices[14].y;
   yRef14 = bottom;
   float& yRef16 = value.vertices[16].y;
