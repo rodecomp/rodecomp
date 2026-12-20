@@ -24471,7 +24471,8 @@ bool CRagEffect::OnProcess() {
     switch (this->state.type) {
     case EF_HIT1:
       this->Hit1();
-      break;
+      ++this->state.stateCnt;
+      return this->state.stateCnt < this->state.duration;
     case EF_HIT2:
       this->Hit2(0);
       break;
