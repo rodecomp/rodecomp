@@ -18722,8 +18722,7 @@ void CRagEffect::HealBurst(const char* name, char flag) {
 // OFFSET: 0x00C57420
 // FUNCTION: fn_48419
 void CRagEffect::RisingPokOrbs(const char* name, char kind) {
-  CRenderObject& render = *this;
-  CopyVector(render.placement.position, this->state.parent->placement.position);
+  this->placement.position = this->state.parent->placement.position;
 
   if (this->state.stateCnt % 4 != 0) {
     return;
@@ -18737,7 +18736,7 @@ void CRagEffect::RisingPokOrbs(const char* name, char kind) {
   this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\pok1.tga", 0, false, true, false);
   this->scene.lastPrim->state.textures[1] = g_texMgr.Load("effect\\pok3.tga", 0, false, true, false);
   this->scene.lastPrim->state.size = 0.0f;
-  CopyVector(this->scene.lastPrim->placement.position, render.placement.position);
+  this->scene.lastPrim->placement.position = this->placement.position;
 
   for (int i = 0; i < 4; ++i) {
     this->scene.lastPrim->state.slots[i].life = 1;
@@ -18746,23 +18745,23 @@ void CRagEffect::RisingPokOrbs(const char* name, char kind) {
       if (i >= 2) {
         this->scene.lastPrim->state.slots[i].life = 0;
       } else {
-        this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(11)) * 0.1f + 2.0f;
+        this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandom(11)) * 0.1f + 2.0f;
       }
 
-      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandomAtZero(19)) + render.placement.position.x - 9.0f;
-      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandomAtZero(19)) + render.placement.position.z - 9.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(19)) + this->placement.position.x - 9.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandom(19)) + this->placement.position.z - 9.0f;
     } else {
-      this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(10)) * 0.1f + 1.5f;
-      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandomAtZero(7)) + render.placement.position.x - 3.0f;
-      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandomAtZero(7)) + render.placement.position.z - 3.0f;
+      this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandom(10)) * 0.1f + 1.5f;
+      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(7)) + this->placement.position.x - 3.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandom(7)) + this->placement.position.z - 3.0f;
     }
 
     this->scene.lastPrim->state.slots[i].height[8] = 0.0f;
     this->scene.lastPrim->state.slots[i].alphaB = 0;
-    this->scene.lastPrim->state.slots[i].vecBNow.y = render.placement.position.y - 6.0f;
+    this->scene.lastPrim->state.slots[i].vecBNow.y = this->placement.position.y - 6.0f;
     this->scene.lastPrim->state.slots[i].rotStart = 0;
     this->scene.lastPrim->state.slots[i].height[1] = 0.0f;
-    this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandomAtZero(20)) * 0.01f + 0.2f;
+    this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandom(20)) * 0.01f + 0.2f;
     this->scene.lastPrim->state.slots[i].fullDisplayAngle = 0;
     this->scene.lastPrim->state.slots[i].flag1[0] = 0;
     this->scene.lastPrim->state.slots[i].flag1[1] = 1;
