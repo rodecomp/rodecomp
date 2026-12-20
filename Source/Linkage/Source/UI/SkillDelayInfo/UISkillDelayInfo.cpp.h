@@ -40,7 +40,7 @@ inline std::function<void __cdecl(SkillDelayInfo::CUIDelayItem *,SkillDelayInfo:
 }
 
 extern template std::string std::operator+(std::string&&, const char* const);
-template void std::_List_node<SkillDelayInfo::CDelayItemData, void*>::_Free_non_head(
+template __declspec(noinline) void std::_List_node<SkillDelayInfo::CDelayItemData, void*>::_Free_non_head(
   std::allocator<std::_List_node<SkillDelayInfo::CDelayItemData, void*>>&, std::_List_node<SkillDelayInfo::CDelayItemData, void*>*
 ) noexcept;
 template __declspec(noinline) std::list<SkillDelayInfo::CDelayItemData>::~list() noexcept;
@@ -152,11 +152,26 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<SkillDelayIn
   return _First;
 }
 
+// INLINED
+template <class Allocator, class Node>
+static __forceinline void FreeDelayListNodes(Allocator& _Al, Node* _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+  auto _Pnode = _Head->_Next;
+  for (Node* _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    Node::_Freenode(_Al, _Pnode);
+  }
+}
+
 template <>
 // OFFSET: 0x00A71500
 // FUNCTION: fn_16801
 inline std::list<SkillDelayInfo::CDelayItemData,std::allocator<SkillDelayInfo::CDelayItemData> >::~list() noexcept {
-  this->_Tidy();
+  auto& _Al = this->_Getal();
+  auto& _My_data = this->_Mypair._Myval2;
+  _My_data._Orphan_all();
+  FreeDelayListNodes(_Al, _My_data._Myhead);
+  _Node::_Freenode0(_Al, _My_data._Myhead);
 }
 
 template <>
