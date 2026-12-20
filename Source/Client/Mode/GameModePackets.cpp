@@ -6118,9 +6118,7 @@ void CGameMode::ApplyStatusChange(
       std::sprintf(name, LookupMessage(MSI_CHARACTER_NAME), member.name.c_str());
     }
 
-    char message[256];
-    std::memset(message, 0, sizeof(message));
-
+    char message[256] = "";
     std::uint32_t color;
     if (on) {
       if (aid == g_session.m_aid) {
@@ -6167,7 +6165,11 @@ void CGameMode::ApplyStatusChange(
         if (type != EFST_DAILYSENDMAILCNT) {
           ActiveSkillEffect effect;
           effect.id = type;
-          effect.expiration = remaining == 9999 ? 999999 : now + remaining;
+          std::uint32_t expiration = now + remaining;
+          if (remaining == 9999) {
+            expiration = 999999;
+          }
+          effect.expiration = expiration;
           if (type >= EFST_SUMMON1 && type <= EFST_SUMMON5) {
             effect.value1 = value1 & 3;
           } else if (type == EFST_ROLLINGCUTTER || type == EFST_HEAD_EQUIPMENT_EFFECT || type == EFST_MADOGEAR_TYPE) {
@@ -6175,12 +6177,12 @@ void CGameMode::ApplyStatusChange(
           }
 
           switch (type) {
+          case EFST_ABYSSFORCEWEAPON:
+            effect.value1 = value2;
+            break;
           case EFST_CLIMAX:
           case EFST_E_SLASH_COUNT:
             effect.value1 = value1;
-            break;
-          case EFST_ABYSSFORCEWEAPON:
-            effect.value1 = value2;
             break;
           default:
             if (CSkillActionMgr::GetInstance()->HasEfstAction(type) == true) {
@@ -6192,10 +6194,14 @@ void CGameMode::ApplyStatusChange(
           }
 
           for (std::vector<ActiveSkillEffect>::iterator it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end();) {
-            if (it->id == type && (it->id != EFST_HEAD_EQUIPMENT_EFFECT || it->value1 == effect.value1)) {
-              g_cooldownOwner->Remove(it->id);
-              g_activeSkillEffects.erase(it);
-              it = g_activeSkillEffects.begin();
+            if (it->id == type) {
+              if (it->id != EFST_HEAD_EQUIPMENT_EFFECT || it->value1 == effect.value1) {
+                g_cooldownOwner->Remove(it->id);
+                g_activeSkillEffects.erase(it);
+                it = g_activeSkillEffects.begin();
+              } else {
+                ++it;
+              }
             } else {
               ++it;
             }
@@ -6969,57 +6975,75 @@ void CGameMode::ApplyStatusChange(
         break;
       }
       case EFST_POWERFUL_FAITH:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_IQ_POWERFUL_FAITH_ON));
         break;
       case EFST_FIRM_FAITH:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_IQ_FIRM_FAITH_ON));
         break;
       case EFST_SINCERE_FAITH:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_IQ_SINCERE_FAITH_ON));
         break;
       case EFST_BENEDICTUM:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_CD_BENEDICTUM_ON));
         break;
       case EFST_RELIGIO:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_CD_RELIGIO_ON));
         break;
       case EFST_COMPETENTIA:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_CD_COMPETENTIA_ON));
         break;
       case EFST_PRE_ACIES:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_CD_PRESENS_ACIES_ON));
         break;
       case EFST_A_TELUM:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_CD_ARGUTUS_TELUM_ON));
         break;
       case EFST_A_VITA:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_CD_ARGUTUS_VITA_ON));
         break;
       case EFST_ULTIMATE_S:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_IG_ULTIMATE_SACRIFICE_ON));
         break;
       case EFST_CLIMAX:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_AG_CLIMAX_ON));
         break;
       case EFST_POTENT_VENOM:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_SHC_POTENT_VENOM_ON));
         break;
       case EFST_PROTECTSHADOWEQUIP:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_BO_ADVANCE_PROTECTION_ON));
         break;
       case EFST_RESEARCHREPORT:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_BO_RESEARCHREPORT_ON));
         break;
       case EFST_BO_HELL_DUSTY:
+        color = 0xFFFF00;
         _snprintf_s(message, 256, LookupMessage(MSI_BO_HELLTREE_ON));
         break;
       case EFST_D_MACHINE:
+        color = 0xFFFF00;
         StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_MT_D_MACHINE_ON));
         break;
       case EFST_A_MACHINE:
+        color = 0xFFFF00;
         StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_MT_A_MACHINE_ON));
         break;
       case EFST_MUSICAL_INTERLUDE:
+        color = 0xFFFF00;
         StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_TR_MUSICAL_INTERLUDE_ON));
         break;
       case EFST_WINDSIGN:
@@ -7027,22 +7051,23 @@ void CGameMode::ApplyStatusChange(
         StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_WH_WIND_SIGN_ON));
         break;
       case EFST_ABYSS_SLAYER:
+        color = 0xFFFF00;
         StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_ABC_ABYSS_SLAYER_ON));
         break;
       case EFST_SPELL_ENCHANTING:
+        color = 0xFFFF00;
         StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_EM_SPELL_ENCHANTING_ON));
         break;
       default:
-        if (CSkillActionMgr::GetInstance()->HasEfstAction(type) != true) {
-          this->RefreshStatusStateEffect(aid);
-          return;
-        }
-        {
+        if (CSkillActionMgr::GetInstance()->HasEfstAction(type) == true) {
           const EfstActionMessage action = CSkillActionMgr::GetInstance()->GetEfstBeginMessage(type);
           if (action.text) {
             color = action.color;
             StringFormat(message, 256, static_cast<std::size_t>(-1), "%s", action.text);
           }
+        } else {
+          this->RefreshStatusStateEffect(aid);
+          return;
         }
         break;
       }
@@ -13010,28 +13035,6 @@ void CGameMode::NotifySkillCasting(
 
   ApplyActorSkillState(source, skillId, delay);
   LaunchSkillCastEffect(this, source, target, targetAid, skillId, x, y, delay);
-}
-
-// OFFSET: 0x00D79FD0
-// FUNCTION: fn_22185
-__declspec(noinline) void CGameMode::SetClairvoyance(unsigned char enable) {
-  if (enable == 1) {
-    ActiveSkillEffect effect;
-    effect.id = 184;
-    effect.expiration = 999999;
-    effect.totalDuration = 9999;
-    effect.remainingDuration = 9999;
-    effect.value1 = 0;
-    g_activeSkillEffects.push_back(effect);
-    return;
-  }
-
-  std::vector<ActiveSkillEffect>::iterator it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
-    return effect.id == EFST_CLAIRVOYANCE;
-  });
-  if (g_activeSkillEffects.end() != it) {
-    g_activeSkillEffects.erase(it);
-  }
 }
 
 // OFFSET: 0x00D316D0

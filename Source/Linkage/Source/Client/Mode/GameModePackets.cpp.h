@@ -241,6 +241,7 @@ __declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<Broadca
   return _Op._Transfer_before(_Where);
 }
 template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;
+template __declspec(noinline) void std::vector<ActiveSkillEffect>::push_back(const ActiveSkillEffect&);
 template void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
 template bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
 template <>

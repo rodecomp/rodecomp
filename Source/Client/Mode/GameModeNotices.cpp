@@ -2597,6 +2597,28 @@ void CGameMode::ReceivePartyMemberEffect(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D79FD0
+// FUNCTION: fn_22185
+__declspec(noinline) void CGameMode::SetClairvoyance(unsigned char enable) {
+  if (enable == 1) {
+    ActiveSkillEffect effect;
+    effect.id = 184;
+    effect.expiration = 999999;
+    effect.totalDuration = 9999;
+    effect.remainingDuration = 9999;
+    effect.value1 = 0;
+    g_activeSkillEffects.push_back(effect);
+    return;
+  }
+
+  std::vector<ActiveSkillEffect>::iterator it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
+    return effect.id == EFST_CLAIRVOYANCE;
+  });
+  if (g_activeSkillEffects.end() != it) {
+    g_activeSkillEffects.erase(it);
+  }
+}
+
 // OFFSET: 0x00D73960
 // FUNCTION: fn_22141
 void CGameMode::ShowFormattedNotice(unsigned short messageId, std::uint32_t color, int argument) {
