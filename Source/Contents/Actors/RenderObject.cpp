@@ -1145,7 +1145,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
     } else {
       mode->LaunchDummyEffect(&position, EF_STORMGUST, EffectLifetime(EF_STORMGUST) + 10, 0);
     }
-    return;
+    break;
   }
   case BS_ADRENALINE:
   case BS_ADRENALINE2: {
@@ -1266,8 +1266,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
   case NPC_MAGMA_ERUPTION:
   case NC_MAGMA_ERUPTION: {
     vector3d position{x, height, z};
-    const int lifetime = EffectLifetime(EF_CRASHEARTH) + 10;
-    mode->LaunchDummyEffect(&position, EF_CRASHEARTH, lifetime, 0);
+    mode->LaunchDummyEffect(&position, EF_CRASHEARTH, EffectLifetime(EF_CRASHEARTH) + 10, 0);
     return;
   }
   case RL_HAMMER_OF_GOD: {
