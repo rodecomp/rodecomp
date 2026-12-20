@@ -11,6 +11,7 @@ class UIBitmapButton;
 class UIBmpTextButton;
 class UIStaticText;
 class CUIControl;
+struct CharacterInfo;
 
 enum NewSelectCharButtonId : int {
   SELECTCHAR_BUTTON_DELETE = 407,
@@ -60,6 +61,7 @@ public:
   void DisableButtonById(int id);
   void EnableButtonById(int id);
   void SaveCurrentSlot();
+  void LoadCurrentSlot();
 
   void OnCreate(int width, int height) override;
   void OnProcess() override;
@@ -68,7 +70,12 @@ public:
   void OnLBtnDown(int, int) override {}
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
+  void UpdateDeleteButton();
   void UpdateDeleteButtons();
+  bool UpdateDeleteState(const CharacterInfo* info, int slot);
+  void UpdateSlotButton(int slot);
+  void DrawCharacter(const CharacterInfo* info, const CharSlotInfo& slotInfo);
+  void DrawServiceText(int slot);
   void UpdateSlotButtons();
   void UpdateCharacterInfo();
 

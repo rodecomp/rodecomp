@@ -123,9 +123,100 @@ FuncDrawWNDChar::~FuncDrawWNDChar() = default;
 // FUNCTION: fn_09583
 CharSlotInfo::~CharSlotInfo() = default;
 
+// OFFSET: 0x007D4C90
+// FUNCTION: fn_48723
+void UINewSelectCharWnd::UpdateDeleteButton() {
+  const CharacterInfo* selected = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, g_charInfo.slot, 0, 0, 0));
+  if (selected && selected->deleteDate > 0) {
+    Timestamp deleteDate(selected->deleteDate);
+    if (deleteDate.IsBeforeNow() == 1) {
+      auto* const window = this->m_window100;
+      window->SetDisabled(0);
+      window->Invalidate();
+    } else {
+      auto* const window = this->m_window100;
+      window->SetDisabled(1);
+      window->Invalidate();
+    }
+  }
+}
+
+// OFFSET: 0x007D4D40
+// FUNCTION: fn_48724
+void UINewSelectCharWnd::DrawCharacter(const CharacterInfo* info, const CharSlotInfo& slotInfo) {
+  const int sex = info->sex == 99 ? static_cast<int>(g_session.m_sex) : info->sex;
+  FuncDrawWNDChar(
+    this, slotInfo.x, slotInfo.y, sex, info->job, info->job, info->bodyCostume, info->head, info->accessory, info->accessory2, info->accessory3, info->robe,
+    0, 0, info->bodyStyle, info->headPalette, slotInfo.action, slotInfo.frame, this->m_lastTick
+  )
+    .Draw(true);
+}
+
+// OFFSET: 0x007D4E30
+// FUNCTION: fn_48725
+void UINewSelectCharWnd::UpdateSlotButton(int slot) {
+  int buttonIndex = slot;
+  const int page = slot / this->m_slotsPerPage;
+  if (page != 0) {
+    buttonIndex %= page * this->m_slotsPerPage;
+  }
+  if (buttonIndex >= this->m_slotsPerPage || slot >= this->m_totalSlots) {
+    return;
+  }
+
+  static_cast<UIButton*>(this->m_slotButtons2[buttonIndex])->Enable(1);
+  if (slot >= g_session.m_producibleSlotCount) {
+    if (this->m_slotStatus[slot] == 1) {
+      auto* button = static_cast<UIButton*>(this->m_slotButtons2[buttonIndex]);
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+  } else {
+    if (this->m_slotStatus[slot] == 1 && slot >= g_session.m_validSlotCount) {
+      auto* button = static_cast<UIButton*>(this->m_slotButtons2[buttonIndex]);
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+  }
+}
+
+// OFFSET: 0x007D4ED0
+// FUNCTION: fn_48726
+bool UINewSelectCharWnd::UpdateDeleteState(const CharacterInfo* info, int slot) {
+  if (slot >= this->m_totalSlots || !info) {
+    return false;
+  }
+
+  if (info->deleteDate != 0) {
+    Timestamp deleteDate(info->deleteDate);
+    if (slot == this->m_pageSlot && deleteDate.IsBeforeNow() == 1 && this->m_window100->Disabled() == 1) {
+      this->m_window100->Enable(1);
+    }
+    this->m_charSlotInfos[slot].actionBase = 16;
+    this->m_charSlotInfos[slot].action = 16;
+  } else {
+    this->m_charSlotInfos[slot].actionBase = 0;
+    this->m_charSlotInfos[slot].action = 0;
+  }
+  return true;
+}
+
 // OFFSET: 0x007D5000
 // FUNCTION: fn_09586
 void Nullsub243() {
+}
+
+// OFFSET: 0x007D5010
+// FUNCTION: fn_48727
+void UINewSelectCharWnd::DrawServiceText(int slot) {
+  const int column = slot % this->m_slotsPerPage;
+  if (g_session.m_premiumSlotCount > 0 && slot >= g_session.m_normalSlotCount && slot < g_session.m_normalSlotCount + g_session.m_premiumSlotCount) {
+    this->DrawTextAt(column * 163 + 136, 50, "Premium ", 0, 1, 15, 0xFF, 0, 0);
+    this->DrawTextAt(column * 163 + 142, 63, "Service", 0, 1, 15, 0xFF, 0, 0);
+  } else if (g_session.m_billingSlotCount > 0 && slot >= g_session.m_normalSlotCount + g_session.m_premiumSlotCount && slot < g_session.m_billingSlotCount + g_session.m_normalSlotCount + g_session.m_premiumSlotCount) {
+    this->DrawTextAt(column * 163 + 136, 50, "Billing ", 0, 1, 15, 0xFF, 0, 0);
+    this->DrawTextAt(column * 163 + 142, 63, "Service", 0, 1, 15, 0xFF, 0, 0);
+  }
 }
 
 // OFFSET: 0x007D5130
@@ -141,9 +232,9 @@ void UINewSelectCharWnd::DisableButtonById(int id) {
   }
 }
 
-// OFFSET: 0x007D52B0
-// FUNCTION: fn_09590
-void UINewSelectCharWnd::OnCreate(int width, int height) {
+// OFFSET: 0x007D5180
+// FUNCTION: fn_48728
+void UINewSelectCharWnd::LoadCurrentSlot() {
   HKEY key;
   const LSTATUS opened = RegOpenKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, KEY_QUERY_VALUE, &key);
   this->m_page = 0;
@@ -164,6 +255,12 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
       }
     }
   }
+}
+
+// OFFSET: 0x007D52B0
+// FUNCTION: fn_09590
+void UINewSelectCharWnd::OnCreate(int width, int height) {
+  this->LoadCurrentSlot();
 
   g_session.m_options.Values()[6] = 1;
   g_charInfo.slot = static_cast<unsigned char>(this->m_slotsPerPage * this->m_page + this->m_pageSlot);
@@ -360,8 +457,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->AddChild(this->m_slotButtons[index]);
   }
 
-  int index = 0;
-  for (; index < this->m_totalSlots; ++index) {
+  for (int index = 0; index < this->m_totalSlots; ++index) {
     CharacterInfo* character = reinterpret_cast<CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
     if (character != nullptr) {
       if (character->sex == 'c') {
@@ -379,53 +475,51 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
 
       this->m_slotMap[index] = character->gid;
       const int slot = character->slot;
-      if (slot >= this->m_totalSlots) {
-        continue;
-      }
+      if (slot < this->m_totalSlots) {
+        this->m_slotStatus[slot] = 0;
+        int column = slot;
+        if (slot / this->m_slotsPerPage != 0) {
+          column = index % ((slot / this->m_slotsPerPage) * this->m_slotsPerPage);
+        }
+        this->m_charSlotInfos[slot].x = (column % 5) * 157 + 90;
+        this->m_charSlotInfos[slot].y = (column / 5) * 195 + 158;
+        this->m_charSlotInfos[slot].job = character->job;
+        this->m_charSlotInfos[slot].robe = character->robe;
+        if (character->deleteDate > 0) {
+          this->m_charSlotInfos[slot].actionBase = 0x10;
+          this->m_charSlotInfos[slot].action = 0x10;
+        } else {
+          this->m_charSlotInfos[slot].actionBase = 0;
+          this->m_charSlotInfos[slot].action = 0;
+        }
+        this->m_charSlotInfos[slot].frame = 0;
 
-      this->m_slotStatus[slot] = 0;
-      int column = slot;
-      if (slot / this->m_slotsPerPage != 0) {
-        column = index % ((slot / this->m_slotsPerPage) * this->m_slotsPerPage);
-      }
-      this->m_charSlotInfos[slot].x = (column % 5) * 157 + 90;
-      this->m_charSlotInfos[slot].y = (column / 5) * 195 + 158;
-      this->m_charSlotInfos[slot].job = character->job;
-      this->m_charSlotInfos[slot].robe = character->robe;
-      if (character->deleteDate > 0) {
-        this->m_charSlotInfos[slot].actionBase = 0x10;
-        this->m_charSlotInfos[slot].action = 0x10;
-      } else {
-        this->m_charSlotInfos[slot].actionBase = 0;
-        this->m_charSlotInfos[slot].action = 0;
-      }
-      this->m_charSlotInfos[slot].frame = 0;
+        this->m_charSlotInfos[slot].actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(character->job, character->sex, character->bodyCostume, 0));
+        this->m_charSlotInfos[slot].spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(character->job, character->sex, character->bodyCostume, 0));
+        int head = character->head;
+        this->m_charSlotInfos[slot].actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(character->job, character->sex, &head));
+        this->m_charSlotInfos[slot].spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(character->job, character->sex, &head));
+        this->m_charSlotInfos[slot].actionNames[2] = static_cast<const std::string&>(g_session.GetAccessoryActName(character->job, character->sex, head, character->accessory3));
+        this->m_charSlotInfos[slot].spriteNames[2] = static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory3));
+        character->head = static_cast<std::int16_t>(head);
+        this->m_charSlotInfos[slot].actionNames[3] = static_cast<const std::string&>(g_session.GetAccessoryActName(character->job, character->sex, head, character->accessory2));
+        this->m_charSlotInfos[slot].spriteNames[3] = static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory2));
+        this->m_slotShorts[slot] = character->accessory2;
+        this->m_charSlotInfos[slot].actionNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(character->job, character->sex, head, character->accessory));
+        this->m_charSlotInfos[slot].spriteNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory));
 
-      this->m_charSlotInfos[slot].actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(character->job, character->sex, character->bodyCostume, 0));
-      this->m_charSlotInfos[slot].spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(character->job, character->sex, character->bodyCostume, 0));
-      int head = character->head;
-      this->m_charSlotInfos[slot].actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(character->job, character->sex, &head));
-      this->m_charSlotInfos[slot].spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(character->job, character->sex, &head));
-      this->m_charSlotInfos[slot].actionNames[2] = static_cast<const std::string&>(g_session.GetAccessoryActName(character->job, character->sex, head, character->accessory3));
-      this->m_charSlotInfos[slot].spriteNames[2] = static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory3));
-      character->head = static_cast<std::int16_t>(head);
-      this->m_charSlotInfos[slot].actionNames[3] = static_cast<const std::string&>(g_session.GetAccessoryActName(character->job, character->sex, head, character->accessory2));
-      this->m_charSlotInfos[slot].spriteNames[3] = static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory2));
-      this->m_slotShorts[slot] = character->accessory2;
-      this->m_charSlotInfos[slot].actionNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(character->job, character->sex, head, character->accessory));
-      this->m_charSlotInfos[slot].spriteNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(character->job, character->sex, head, character->accessory));
+        this->m_charSlotInfos[slot].bodyPalette = g_session.GetBodyStyle(character->job, character->bodyStyle, character->bodyCostume);
+        if (this->m_charSlotInfos[slot].bodyPalette != 0) {
+          this->m_charSlotInfos[slot].bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(character->job, character->sex, this->m_charSlotInfos[slot].bodyPalette, character->bodyCostume, 0, 0));
+        }
 
-      this->m_charSlotInfos[slot].bodyPalette = g_session.GetBodyStyle(character->job, character->bodyStyle, character->bodyCostume);
-      if (this->m_charSlotInfos[slot].bodyPalette != 0) {
-        this->m_charSlotInfos[slot].bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(character->job, character->sex, this->m_charSlotInfos[slot].bodyPalette, character->bodyCostume, 0, 0));
+        this->m_charSlotInfos[slot].headPalette = character->headPalette;
+        if (this->m_charSlotInfos[slot].headPalette != 0) {
+          this->m_charSlotInfos[slot].headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(head, character->job, character->sex, this->m_charSlotInfos[slot].headPalette));
+        }
+
+        this->m_charSlotInfos[slot].imfName = g_session.GetBodyImfName(character->job, character->sex, character->head, character->bodyCostume);
       }
-
-      this->m_charSlotInfos[slot].headPalette = character->headPalette;
-      if (this->m_charSlotInfos[slot].headPalette != 0) {
-        this->m_charSlotInfos[slot].headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(head, character->job, character->sex, this->m_charSlotInfos[slot].headPalette));
-      }
-
-      this->m_charSlotInfos[slot].imfName = g_session.GetBodyImfName(character->job, character->sex, character->head, character->bodyCostume);
     }
   }
 
@@ -469,73 +563,17 @@ void UINewSelectCharWnd::Paint() {
     }
 
     const CharacterInfo* info = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, slot, 0, 0, 0));
-    const int column = slot % this->m_slotsPerPage;
-    if (g_session.m_premiumSlotCount > 0 && slot >= g_session.m_normalSlotCount && slot < g_session.m_normalSlotCount + g_session.m_premiumSlotCount) {
-      this->DrawTextAt(column * 163 + 136, 50, "Premium ", 0, 1, 15, 0xFF, 0, 0);
-      this->DrawTextAt(column * 163 + 142, 63, "Service", 0, 1, 15, 0xFF, 0, 0);
-    } else if (g_session.m_billingSlotCount > 0 && slot >= g_session.m_normalSlotCount + g_session.m_premiumSlotCount && slot < g_session.m_billingSlotCount + g_session.m_normalSlotCount + g_session.m_premiumSlotCount) {
-      this->DrawTextAt(column * 163 + 136, 50, "Billing ", 0, 1, 15, 0xFF, 0, 0);
-      this->DrawTextAt(column * 163 + 142, 63, "Service", 0, 1, 15, 0xFF, 0, 0);
-    }
+    this->DrawServiceText(slot);
 
     if (this->m_slotStatus[slot] == 0 && info) {
-      const CharSlotInfo& slotInfo = this->m_charSlotInfos[slot];
-      const int sex = info->sex == 99 ? static_cast<int>(g_session.m_sex) : info->sex;
-      FuncDrawWNDChar(
-        this, slotInfo.x, slotInfo.y, sex, info->job, info->job, info->bodyCostume, info->head, info->accessory, info->accessory2, info->accessory3, info->robe,
-        0, 0, info->bodyStyle, info->headPalette, slotInfo.action, slotInfo.frame, this->m_lastTick
-      )
-        .Draw(true);
+      this->DrawCharacter(info, this->m_charSlotInfos[slot]);
     }
 
-    int buttonIndex = slot;
-    const int page = slot / this->m_slotsPerPage;
-    if (page != 0) {
-      buttonIndex %= page * this->m_slotsPerPage;
-    }
-    if (buttonIndex < this->m_slotsPerPage) {
-      if (slot >= this->m_totalSlots) {
-        continue;
-      }
-
-      static_cast<UIButton*>(this->m_slotButtons2[buttonIndex])->Enable(1);
-      if (slot >= g_session.m_producibleSlotCount ? this->m_slotStatus[slot] == 1 : this->m_slotStatus[slot] == 1 && slot >= g_session.m_validSlotCount) {
-        auto* button = static_cast<UIButton*>(this->m_slotButtons2[buttonIndex]);
-        button->SetDisabled(1);
-        button->Invalidate();
-      }
-    }
-
-    if (slot >= this->m_totalSlots || !info) {
-      continue;
-    }
-
-    if (info->deleteDate != 0) {
-      Timestamp deleteDate(info->deleteDate);
-      if (slot == this->m_pageSlot && deleteDate.IsBeforeNow() == 1 && this->m_window100->Disabled() == 1) {
-        this->m_window100->Enable(1);
-      }
-      this->m_charSlotInfos[slot].actionBase = 16;
-      this->m_charSlotInfos[slot].action = 16;
-    } else {
-      this->m_charSlotInfos[slot].actionBase = 0;
-      this->m_charSlotInfos[slot].action = 0;
-    }
+    this->UpdateSlotButton(slot);
+    this->UpdateDeleteState(info, slot);
   }
 
-  const CharacterInfo* selected = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, g_charInfo.slot, 0, 0, 0));
-  if (selected && selected->deleteDate > 0) {
-    Timestamp deleteDate(selected->deleteDate);
-    if (deleteDate.IsBeforeNow() == 1) {
-      auto* const window = this->m_window100;
-      window->SetDisabled(0);
-      window->Invalidate();
-    } else {
-      auto* const window = this->m_window100;
-      window->SetDisabled(1);
-      window->Invalidate();
-    }
-  }
+  this->UpdateDeleteButton();
 }
 
 // OFFSET: 0x007D7740
