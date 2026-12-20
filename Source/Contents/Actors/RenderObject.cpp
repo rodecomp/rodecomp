@@ -4021,6 +4021,20 @@ bool CGameActor::IsSkillWithoutAction(int skillId) {
   return CSkillActionMgr::GetInstance()->IsSkillWithoutMotion(skillId);
 }
 
+// OFFSET: 0x00CCCA90
+// FUNCTION: fn_48906
+bool CGameActor::KeepsSkillAttackSpeed(int skillId) {
+  switch (skillId) {
+  case CR_ACIDDEMONSTRATION:
+  case NC_BOOSTKNUCKLE:
+  case NC_PILEBUNKER:
+  case KO_HUUMARANKA:
+    return true;
+  }
+
+  return CSkillActionMgr::GetInstance()->KeepSkillAttackSpeed(skillId);
+}
+
 // OFFSET: 0x00CCCAE0
 // FUNCTION: fn_21198
 int ReturnZero() {

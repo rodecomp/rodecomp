@@ -286,6 +286,7 @@ public:
   bool SendSplashEndureSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level);
   bool KeepsSkillMotion(int skillId, int type);
   bool IsSkillWithoutAction(int skillId);
+  bool KeepsSkillAttackSpeed(int skillId);
   bool HasActiveHomunculusAI();
   bool HasActiveMercenaryAI();
   void SetCharm(int type, int count);
