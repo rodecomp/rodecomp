@@ -83,3 +83,15 @@ template __declspec(noinline) void std::vector<std::string>::_Tidy() noexcept;
 template std::vector<std::string>::~vector() noexcept;
 
 #include "Linkage/Source/Contents/Tables/StringVectorDestructor.h"
+
+#include <map>
+
+template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
+template __forceinline int std::string::compare(const std::string&) const noexcept;
+template __forceinline std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*> std::map<std::string, int>::_Mybase::_Find_lower_bound<std::string>(const std::string&) const;
+template std::pair<std::_Tree_node<std::pair<const std::string, int>, void*>*, bool> std::map<std::string, int>::_Try_emplace<std::string>(std::string&&);
+
+#include "Client/Session/Session.h"
+
+template __declspec(noinline) void std::_Destroy_range<std::allocator<SearchStoreResult>>(SearchStoreResult*, SearchStoreResult* const, std::allocator<SearchStoreResult>&) noexcept;
+template void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult*, SearchStoreResult*);

@@ -584,6 +584,8 @@ constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::~vector() n
 
 #include <unordered_map>
 
+template __declspec(noinline) void std::fill(std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>>>* const, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>>>* const, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>>>&);
+#include "Linkage/Source/Contents/Effects/Core/IntHashVecGrowth.h"
 template __declspec(noinline) void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>>>>>::_Assign_grow(std::size_t, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>> >);
 template std::unordered_map<int, int>::unordered_map();
 
