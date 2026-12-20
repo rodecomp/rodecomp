@@ -20,26 +20,7 @@ bool NFileLog::Initialize(const char* directoryName, const char* filePrefix) {
   this->month = currentTime.wMonth;
   this->day = currentTime.wDay;
 
-  {
-    __time32_t cutoffTime = _time32(nullptr) - 15552000;
-    const std::tm cutoff = *_localtime32(&cutoffTime);
-    char cutoffPrefix[260]{};
-    StringFormat(cutoffPrefix, sizeof(cutoffPrefix), static_cast<std::size_t>(-1), "%s(%04d%02d%2d)", this->prefix, cutoff.tm_year + 1900, cutoff.tm_mon, cutoff.tm_mday);
-    char filename[1024]{};
-    StringFormat(filename, sizeof(filename), static_cast<std::size_t>(-1), "%s\\%s*.*", this->directory, this->prefix);
-    WIN32_FIND_DATAA found{};
-    HANDLE search = FindFirstFileA(filename, &found);
-    if (search != INVALID_HANDLE_VALUE) {
-      do {
-        if (std::strncmp(found.cFileName, cutoffPrefix, std::strlen(cutoffPrefix)) < 0) {
-          char expired[260]{};
-          StringFormat(expired, sizeof(expired), static_cast<std::size_t>(-1), "%s\\%s", this->directory, found.cFileName);
-          _unlink(expired);
-        }
-      } while (FindNextFileA(search, &found));
-      FindClose(search);
-    }
-  }
+  this->DeleteExpiredLogs(this->directory, this->prefix, 180);
 
   int lastExisting = -1;
   int nextIndex = 0;
@@ -82,4 +63,31 @@ bool NFileLog::Initialize(const char* directoryName, const char* filePrefix) {
   }
   this->fileIndex = lastExisting;
   return static_cast<unsigned>(lastExisting) <= 9999;
+}
+
+// OFFSET: 0x007332E0
+// FUNCTION: fn_48905
+void NFileLog::DeleteExpiredLogs(const char* directoryName, const char* prefix, unsigned days) {
+  if (days > 365) {
+    return;
+  }
+
+  __time32_t cutoffTime = _time32(nullptr) - days * 86400;
+  const std::tm cutoff = *_localtime32(&cutoffTime);
+  char cutoffPrefix[260]{};
+  StringFormat(cutoffPrefix, sizeof(cutoffPrefix), static_cast<std::size_t>(-1), "%s(%04d%02d%2d)", prefix, cutoff.tm_year + 1900, cutoff.tm_mon, cutoff.tm_mday);
+  char filename[1024]{};
+  StringFormat(filename, sizeof(filename), static_cast<std::size_t>(-1), "%s\\%s*.*", directoryName, prefix);
+  WIN32_FIND_DATAA found{};
+  HANDLE search = FindFirstFileA(filename, &found);
+  if (search != INVALID_HANDLE_VALUE) {
+    do {
+      if (std::strncmp(found.cFileName, cutoffPrefix, std::strlen(cutoffPrefix)) < 0) {
+        char expired[260]{};
+        StringFormat(expired, sizeof(expired), static_cast<std::size_t>(-1), "%s\\%s", directoryName, found.cFileName);
+        _unlink(expired);
+      }
+    } while (FindNextFileA(search, &found));
+    FindClose(search);
+  }
 }

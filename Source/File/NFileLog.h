@@ -12,6 +12,7 @@ public:
   }
 
   bool Initialize(const char* directoryName, const char* prefix);
+  void DeleteExpiredLogs(const char* directoryName, const char* prefix, unsigned days);
 
   /* 0004 */ std::uint32_t padding_0004;
   /* 0008 */ CRITICAL_SECTION criticalSection;
