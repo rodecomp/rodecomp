@@ -85,9 +85,12 @@ void AutomaticSkills::DisableAll() {
 // FUNCTION: fn_48889
 void AutomaticSkills::Disable(std::int16_t id) {
   const int option = ActiveOption(id);
-  if (static_cast<int>(g_session.m_options.Get(option)) != 0) {
-    Cancel(id, option);
+  if (static_cast<int>(g_session.m_options.Get(option)) == 0) {
+    return;
   }
+  const std::uint16_t packet[2] = {2833, static_cast<std::uint16_t>(id)};
+  GetRagConnection().Send(sizeof(packet), packet);
+  g_session.SetOption(option, 0);
 }
 
 // OFFSET: 0x007AF590
