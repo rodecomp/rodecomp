@@ -3608,6 +3608,16 @@ void GameSettingsUI::CUIGraphicsPage::ApplySettings() {
   }
 }
 
+// OFFSET: 0x00A1EE80
+// FUNCTION: fn_48885
+GameSettingsUI::CUIListPage* CUIGameSettingsUI::AddListPage() {
+  GameSettingsUI::CUIListPage* page = new GameSettingsUI::CUIListPage();
+  page->SetSize(400, 288);
+  this->AddChild(page);
+  this->m_pages.push_back(page);
+  return page;
+}
+
 // OFFSET: 0x00A1FB10
 // FUNCTION: fn_15391
 void CUIGameSettingsUI::OnCreate(int width, int height) {
@@ -3673,10 +3683,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->AddChild(this->m_graphicsPage);
 
   for (int index = 0; index < 3; ++index) {
-    GameSettingsUI::CUIListPage* page = new GameSettingsUI::CUIListPage();
-    page->SetSize(400, 288);
-    this->AddChild(page);
-    this->m_pages.push_back(page);
+    this->AddListPage();
   }
   static_cast<UIWindow*>(this->m_pages[0])->Move(0, 34);
   static_cast<UIWindow*>(this->m_pages[1])->Move(0, 34);

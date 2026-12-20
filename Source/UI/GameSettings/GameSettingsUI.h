@@ -377,6 +377,7 @@ public:
   void OnTitleClose();
   void OnTitleIconClick();
   void UpdateApplyButton();
+  GameSettingsUI::CUIListPage* AddListPage();
   void OnTabChanged(UIWindow* window);
   bool IsTab4Selected();
   void SelectTab4();
