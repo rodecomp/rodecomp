@@ -33,6 +33,7 @@ public:
   void CompleteSave();
   void Save();
   void ExportUserHotkey(Json::Value& data);
+  void ExportEmotionHotkeys(Json::Value& data);
 
 protected:
   void LoadEmotionHotkeys(Json::Value& data);

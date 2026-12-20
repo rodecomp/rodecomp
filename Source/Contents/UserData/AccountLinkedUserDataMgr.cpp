@@ -79,6 +79,14 @@ void CWhisperBlockMgr::Export(Json::Value& values) const {
   std::for_each(this->m_names.begin(), this->m_names.end(), WhisperNameAppender{values});
 }
 
+// OFFSET: 0x005BBEC0
+// FUNCTION: fn_48909
+void ExportWhisperBlockList(Json::Value& data) {
+  Json::Value values;
+  g_whisperBlockMgr->Export(values);
+  data["WhisperBlockList"] = values;
+}
+
 // OFFSET: 0x005BBF50
 // FUNCTION: fn_03459
 bool CAccountLinkedUserDataMgr::Initialize() {
@@ -178,6 +186,18 @@ void CAccountLinkedUserDataMgr::Reset() {
   this->RefreshUrls();
 }
 
+// OFFSET: 0x005BD1E0
+// FUNCTION: fn_48910
+void CAccountLinkedUserDataMgr::ExportEmotionHotkeys(Json::Value& data) {
+  Json::Value values;
+
+  for (int index = 0; index < 10; ++index) {
+    values.append(ToUtf8(g_session.m_emotionHotkeys[index], g_textCodePage));
+  }
+
+  data["EmotionHotkey"] = values;
+}
+
 // OFFSET: 0x005BD2C0
 // FUNCTION: fn_03471
 void CAccountLinkedUserDataMgr::ExportUserHotkey(Json::Value& data) {
@@ -231,17 +251,6 @@ void CAccountLinkedUserDataMgr::CompleteSave() {
   --this->m_pendingLoads;
 }
 
-// INLINED
-static void ExportEmotionHotkeys(const std::vector<std::string>& hotkeys, Json::Value& data) {
-  Json::Value values;
-
-  for (int index = 0; index < 10; ++index) {
-    values.append(ToUtf8(hotkeys[index], g_textCodePage));
-  }
-
-  data["EmotionHotkey"] = values;
-}
-
 // OFFSET: 0x005BCE50
 // FUNCTION: fn_03469
 void CAccountLinkedUserDataMgr::Save() {
@@ -253,13 +262,11 @@ void CAccountLinkedUserDataMgr::Save() {
   Json::Value root;
   Json::Value data;
   if (static_cast<std::int64_t>(g_whisperBlockMgr->m_changes) > 0) {
-    Json::Value values;
-    g_whisperBlockMgr->Export(values);
-    data["WhisperBlockList"] = values;
+    ExportWhisperBlockList(data);
   }
 
   if (g_session.HasEmotionHotkeyChanges() == true) {
-    ExportEmotionHotkeys(g_session.m_emotionHotkeys, data);
+    this->ExportEmotionHotkeys(data);
   }
 
   if (g_userHotkeyMgr->HasChanges() == true) {
