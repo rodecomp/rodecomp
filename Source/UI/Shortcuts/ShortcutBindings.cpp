@@ -32,6 +32,7 @@ int CSession::RotateShortcut(int index, int bank) const {
 // OFFSET: 0x00E26050
 // FUNCTION: fn_23913
 void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, int slot, int bank) {
+  (void)*reinterpret_cast<volatile int*>(&bank);
   const int page = this->m_hotkeyPage;
   const int rowStart = this->RotateShortcut(9 * page, bank);
   const int destination = this->RotateShortcut(slot, bank);
