@@ -101,22 +101,7 @@ void CNavigationManager::DrawRoute(const float* matrix) {
       color = 0xEE64AAFF;
     }
 
-    const DWORD now = timeGetTime();
-    if (static_cast<int>(now - g_locationTick) >= 0x96) {
-      g_locationTick = now;
-      if (++g_locationFrame > 4) {
-        g_locationFrame = 1;
-      }
-    }
-
-    CGameMode* mode = g_modeMgr.GetGameMode();
-    if (mode && mode->scene && mode->scene->ground) {
-      GroundGeometry* ground = mode->scene->ground;
-      ground->DrawTerrainOverlay(
-        matrix, lastX, lastY, color,
-        g_texMgr.Load(FormatOwnedString("유저인터페이스\\navigation_interface3\\location%d.tga", g_locationFrame).c_str(), 0, false, true, false)
-      );
-    }
+    this->DrawLocationMarker(matrix, lastX, lastY, color);
   }
 
   const int blink = static_cast<int>(timeGetTime() % 1000 / 100);
@@ -134,6 +119,27 @@ void CNavigationManager::DrawRoute(const float* matrix) {
 
   if (visible == 0 && this->movementRoute.points.size() != 0) {
     this->BuildRoute(playerX, playerY, this->movementRoute.points[this->movementRoute.points.size() - 1].x, this->movementRoute.points[this->movementRoute.points.size() - 1].y, true);
+  }
+}
+
+// OFFSET: 0x00B99BE0
+// FUNCTION: fn_48731
+void CNavigationManager::DrawLocationMarker(const float* matrix, int x, int y, std::uint32_t color) {
+  const DWORD now = timeGetTime();
+  if (static_cast<int>(now - g_locationTick) >= 0x96) {
+    g_locationTick = now;
+    if (++g_locationFrame > 4) {
+      g_locationFrame = 1;
+    }
+  }
+
+  CGameMode* mode = g_modeMgr.GetGameMode();
+  if (mode && mode->scene && mode->scene->ground) {
+    GroundGeometry* ground = mode->scene->ground;
+    ground->DrawTerrainOverlay(
+      matrix, x, y, color,
+      g_texMgr.Load(FormatOwnedString("유저인터페이스\\navigation_interface3\\location%d.tga", g_locationFrame).c_str(), 0, false, true, false)
+    );
   }
 }
 
@@ -670,9 +676,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
   this->currentTarget = this->savedTarget = target;
   this->searchText = text;
   this->hideWindow = flag;
-  this->allowWarps = (mode >> 2) & 1;
-  this->includeObjects = (mode >> 1) & 1;
-  this->allowGates = mode & 1;
+  this->SetRouteOptions(mode);
   if (this->UpdateSearchResults()) {
     this->selectedPath = 0;
     this->selectedPathNode = 0;
@@ -1360,6 +1364,25 @@ bool CNavigationManager::SetDestinationMap(std::string mapName, int x, int y) {
   return true;
 }
 
+// OFFSET: 0x00B9FA70
+// FUNCTION: fn_48732
+void CNavigationManager::SetRouteOptions(unsigned char mode) {
+  this->allowWarps = (mode >> 2) & 1;
+  this->includeObjects = (mode >> 1) & 1;
+  this->allowGates = mode & 1;
+}
+
+// OFFSET: 0x00B9FAA0
+// FUNCTION: fn_48733
+NavigationTarget CNavigationManager::ChooseTarget(int nodeIndex) {
+  this->currentTarget = this->savedTarget;
+  if (nodeIndex >= 0 && this->nodes.size() > static_cast<unsigned int>(nodeIndex)) {
+    this->currentTarget.type = NAVIGATION_TARGET_ROUTE_NODE;
+    this->currentTarget.object = this->nodes[nodeIndex];
+  }
+  return this->currentTarget;
+}
+
 // OFFSET: 0x00B9FBB0
 // FUNCTION: fn_19632
 bool CNavigationManager::LoadTargetPreview() {
@@ -1682,26 +1705,23 @@ bool CNavigationManager::CollectStartLinks() {
 
 // OFFSET: 0x00BA0C90
 // FUNCTION: fn_19636
-bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
+bool CNavigationManager::RouteToSavedTarget(std::pair<int, int> cell) {
   if (this->savedTarget.object == nullptr) {
     return false;
   }
 
-  int y = -1;
-  int x = -1;
+  NaviCell target{-1, -1};
   this->data.endLinks.clear();
   const int type = this->savedTarget.type;
-  CNaviInfo* info = static_cast<CNaviInfo*>(this->savedTarget.object);
+  CNaviInfo* info;
   if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     if (object->LinkCount() == 0) {
       return false;
     }
     info = object->GetInfo();
-    NaviCell cell;
-    const NaviCell* position = object->GetCell(&cell);
-    x = position->x;
-    y = position->y;
+    NaviCell position;
+    target = *object->GetCell(&position);
     this->data.endLinks = object->CopyLinks();
   } else {
     if (type == NAVIGATION_TARGET_MOB) {
@@ -1709,11 +1729,12 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
     } else if (type == NAVIGATION_TARGET_MAP) {
       info = static_cast<CNaviInfo*>(this->savedTarget.object);
     } else if (type == NAVIGATION_TARGET_CELL) {
-      y = cellY;
-      x = cellX;
+      target.x = cell.first;
+      info = static_cast<CNaviInfo*>(this->savedTarget.object);
+      target.y = cell.second;
       std::string name(info->GetName());
       name = ResourceMgr::Instance().ResolveMapName(name.c_str());
-      if (!this->pathFinder.LoadAttr(name) || !this->pathFinder.Walkable(cellX, cellY)) {
+      if (!this->pathFinder.LoadAttr(name) || !this->pathFinder.Walkable(cell.first, cell.second)) {
         return false;
       }
     } else {
@@ -1734,9 +1755,9 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
       if (this->savedTarget.type == NAVIGATION_TARGET_CELL) {
         this->pathFinder.Reset();
         cost = 0;
-        if ((*it)->GetLinkedCell().x == x && (*it)->GetLinkedCell().y == y) {
+        if ((*it)->GetLinkedCell().x == target.x && (*it)->GetLinkedCell().y == target.y) {
           cost = 1;
-        } else if (this->pathFinder.FindPath(1, (*it)->GetLinkedCell().x, (*it)->GetLinkedCell().y, 8, 8, x, y, 10, route, 15)) {
+        } else if (this->pathFinder.FindPath(1, (*it)->GetLinkedCell().x, (*it)->GetLinkedCell().y, 8, 8, target.x, target.y, 10, route, 15)) {
           cost = static_cast<int>(route.points.size());
         } else {
           continue;
@@ -1749,23 +1770,13 @@ bool CNavigationManager::RouteToSavedTarget(int cellX, int cellY) {
   if (this->data.endLinks.empty()) {
     return false;
   }
-  return this->data.SetDestination(info, x, y);
-}
-
-// INLINED
-static NavigationTarget ChooseTarget(CNavigationManager* manager, int nodeIndex) {
-  manager->currentTarget = manager->savedTarget;
-  if (nodeIndex >= 0 && manager->nodes.size() > static_cast<unsigned int>(nodeIndex)) {
-    manager->currentTarget.type = NAVIGATION_TARGET_ROUTE_NODE;
-    manager->currentTarget.object = manager->nodes[nodeIndex];
-  }
-  return manager->currentTarget;
+  return this->data.SetDestination(info, target.x, target.y);
 }
 
 // OFFSET: 0x00BA10C0
 // FUNCTION: fn_19637
 bool CNavigationManager::SelectTarget(int nodeIndex) {
-  this->currentTarget = ChooseTarget(this, nodeIndex);
+  this->currentTarget = this->ChooseTarget(nodeIndex);
   return this->LoadTargetPreview();
 }
 
@@ -1827,7 +1838,7 @@ request:
   if (this->RequestRoute(targetCell) != NAVIGATION_RESULT_NOT_SAME_MAP) {
     return this->RouteFromPlayer();
   }
-  if (!this->RouteToSavedTarget(targetCell.first, targetCell.second)) {
+  if (!this->RouteToSavedTarget(targetCell)) {
     return NAVIGATION_RESULT_FAIL_TARGET;
   }
   if (!this->CollectStartLinks()) {

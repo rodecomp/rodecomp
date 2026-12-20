@@ -592,10 +592,13 @@ public:
   bool SetDestinationMap(std::string mapName, int x, int y);
   bool LoadTargetPreview();
   bool BuildTargetRouteLines();
-  bool RouteToSavedTarget(int cellX, int cellY);
+  bool RouteToSavedTarget(std::pair<int, int> cell);
+  void SetRouteOptions(unsigned char mode);
+  NavigationTarget ChooseTarget(int nodeIndex);
   bool SelectTarget(int nodeIndex);
   void CancelRoute();
   void DrawRoute(const float* matrix);
+  void DrawLocationMarker(const float* matrix, int x, int y, std::uint32_t color);
   void CheckArrival(int cellX, int cellY);
   int RouteFromPlayer();
   int Navigate(std::pair<int, int> cell);
