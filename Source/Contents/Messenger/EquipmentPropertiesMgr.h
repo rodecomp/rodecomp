@@ -43,6 +43,9 @@ struct EquipmentEntryA {
 };
 
 struct EquipmentEntryB {
+  // INLINED
+  EquipmentEntryB() : value(0) {}
+
   /* 0000 */ int value;
 };
 
