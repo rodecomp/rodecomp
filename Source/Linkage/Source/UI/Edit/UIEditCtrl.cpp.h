@@ -297,48 +297,7 @@ constexpr auto std::vector<unsigned int,std::allocator<unsigned int> >::_Emplace
   return _Newvec + _Whereoff;
 }
 
-template <>
-template <>
-// OFFSET: 0x00511DF0
-// FUNCTION: fn_00918
-constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::_Emplace_reallocate<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >(const pointer _Whereptr, std::basic_string<char,std::char_traits<char>,std::allocator<char> >&& _Val0) -> pointer {
-  _Alty& _Al = _Getal();
-  auto& _My_data = _Mypair._Myval2;
-  pointer& _Myfirst = _My_data._Myfirst;
-  pointer& _Mylast = _My_data._Mylast;
-
-  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
-  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-  if (_Oldsize == max_size()) {
-    _Xlength();
-  }
-
-  const size_type _Newsize = _Oldsize + 1;
-  const size_type _Newcapacity = _Calculate_growth(_Newsize);
-  const pointer _Newvec = _Al.allocate(_Newcapacity);
-  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
-  pointer _Constructed_first = _Constructed_last;
-
-  _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> >>(_Val0));
-  _Constructed_first = _Newvec + _Whereoff;
-
-  if (_Whereptr == _Mylast) {
-    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
-  } else {
-    _Umove(_Myfirst, _Whereptr, _Newvec);
-    _Constructed_first = _Newvec;
-    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
-  }
-  _CATCH_ALL
-  _Destroy(_Constructed_first, _Constructed_last);
-  _Al.deallocate(_Newvec, _Newcapacity);
-  _RERAISE;
-  _CATCH_END
-
-  _Change_array(_Newvec, _Newsize, _Newcapacity);
-  return _Newvec + _Whereoff;
-}
+#include "Linkage/Source/UI/Edit/StringVectorGrowth.h"
 
 template <>
 // OFFSET: 0x0084E760
@@ -364,8 +323,6 @@ constexpr std::vector<UIItemTagButton *,std::allocator<UIItemTagButton *> >::vec
 template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
 template __forceinline std::string* std::allocator<std::string>::allocate(const std::size_t);
 template __forceinline void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
-template __forceinline void std::vector<std::string>::_Destroy(std::string*, std::string*);
-
 
 template <>
 // OFFSET: 0x0086A950
