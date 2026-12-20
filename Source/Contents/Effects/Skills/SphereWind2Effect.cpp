@@ -167,67 +167,49 @@ void CSphereWind2Effect::UpdateSegmentVertices(CParticle* particle) {
 // FUNCTION: fn_46045
 void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
   if (particle && particle->elapsedFrames > 0) {
-      int alpha = particle->alpha;
-      if (particle->elapsedFrames <= 25) {
-        alpha += 2;
-      } else if (particle->elapsedFrames > 70) {
-        alpha -= 2;
-      }
+    int alpha = particle->alpha;
+    if (particle->elapsedFrames <= 25) {
+      alpha += 2;
+    } else if (particle->elapsedFrames > 70) {
+      alpha -= 2;
+    }
+    particle->alpha = alpha >= 0 ? alpha : 0;
 
-      particle->alpha = alpha >= 0 ? alpha : 0;
-      const float scale = particle->scale * 1.01f;
-      const float fullCircle = g_fullCircleAngle;
-      particle->scale = scale;
+    const float fullCircle = g_fullCircleAngle;
+    particle->phaseParameter += particle->phaseParameter + 1 < 360 ? 1 : -359;
+    const int texPart = particle->columnIndex;
+    particle->scale *= 1.01f;
+    const float scale = particle->scale;
 
-      const int oldAngle = particle->phaseParameter;
-      particle->phaseParameter = oldAngle + (oldAngle + 1 < 360 ? 1 : -359);
-      int texPart = particle->columnIndex;
+    float& spin = particle->angle;
+    float rotation = particle->animationParameters[0] + spin;
+    if (rotation >= fullCircle) {
+      rotation -= fullCircle;
+    }
+    spin = rotation;
 
-      float& spin = particle->angle;
-      float rotation = particle->animationParameters[0] + spin;
-      if (rotation >= fullCircle) {
-        rotation -= fullCircle;
-      }
-      spin = rotation;
+    const int angle = particle->phaseParameter;
+    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
+    const int pitch = static_cast<int>(static_cast<float>(step * texPart) + rotation) % 360;
 
-      const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
-      const int pitch = static_cast<int>(static_cast<float>(step * texPart) + spin) % 360;
-      const int angle = particle->phaseParameter;
-      EffectPoint points[4];
-      const float radius = particle->speedParameter;
-      points[0].y = scale * g_sinTable[angle] * g_cosTable[pitch];
-      points[0].z = scale * g_sinTable[pitch];
-      points[0].x = scale * g_cosTable[angle] * g_cosTable[pitch];
-      points[1].x = -g_sinTable[angle] * radius;
-      points[1].y = g_cosTable[angle] * radius;
-      points[1].z = 0.0f;
-      const float offsetY = particle->animationParameter;
-      points[3].x = points[0].x + points[1].x + 0.0f;
-      points[3].y = points[0].y + points[1].y + offsetY;
-      points[3].z = points[0].z + points[1].z + 0.0f;
-      points[2].x = points[0].x - points[1].x + 0.0f;
-      points[2].y = points[0].y - points[1].y + offsetY;
-      points[2].z = points[0].z - points[1].z + 0.0f;
-      particle->vertices[3].y = points[3].y;
-      particle->vertices[1].y = points[2].y;
-      particle->vertices[3].z = points[3].z;
-      particle->vertices[1].x = points[2].x;
-      particle->vertices[3].x = points[3].x;
-      particle->vertices[1].z = points[2].z;
-      if (texPart != 0) {
-        particle->vertices[0].x = this->lastPoints[1].x;
-        particle->vertices[0].y = this->lastPoints[1].y;
-        particle->vertices[0].z = this->lastPoints[1].z;
-        particle->vertices[2].x = this->lastPoints[0].x;
-        particle->vertices[2].y = this->lastPoints[0].y;
-        particle->vertices[2].z = this->lastPoints[0].z;
-      }
-      this->lastPoints[0].x = points[3].x;
-      this->lastPoints[0].y = points[3].y;
-      this->lastPoints[0].z = points[3].z;
-      this->lastPoints[1].x = points[2].x;
-      this->lastPoints[1].y = points[2].y;
-      this->lastPoints[1].z = points[2].z;
+    EffectPoint points[4];
+    const float sinAngle = g_sinTable[angle];
+    const float flat = scale * g_cosTable[pitch];
+    points[0].y = flat * sinAngle;
+    points[0].z = g_sinTable[pitch] * scale;
+    points[0].x = g_cosTable[angle] * flat;
+    points[1].x = -sinAngle * particle->speedParameter;
+    points[1].y = particle->speedParameter * g_cosTable[angle];
+    points[1].z = 0.0f;
+    const float offsetY = particle->animationParameter;
+    points[3].x = points[0].x + points[1].x + 0.0f;
+    points[3].y = points[0].y + points[1].y + offsetY;
+    points[3].z = points[0].z + points[1].z + 0.0f;
+    points[2].x = points[0].x - points[1].x + 0.0f;
+    points[2].y = points[0].y - points[1].y + offsetY;
+    points[2].z = points[0].z - points[1].z + 0.0f;
+
+    StoreSegment(this->lastPoints, particle, texPart, points);
   }
 }
 
