@@ -311,14 +311,7 @@ const char* volatile g_renderDiagnosticFile = "";
 void UIWindowMgr::DrawWindows() {
   BalloonRectangle rectangle;
 
-  for (auto overlay = this->overlays.begin(); overlay != this->overlays.end(); ++overlay) {
-    overlay->second->Update(0);
-    CDC* surface = overlay->second->geometry.surface;
-    surface->Draw(
-      overlay->second->geometry.x, overlay->second->geometry.y, overlay->second->geometry.width,
-      overlay->second->geometry.height, overlay->second->Color()
-    );
-  }
+  this->DrawOverlays();
 
   for (auto entry = this->rendered.begin(); entry != this->rendered.end(); ++entry) {
     UIWindow* window = *entry;
@@ -384,6 +377,19 @@ void UIWindowMgr::DrawWindows() {
 
   g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
   g_renderDiagnosticLine = 3886;
+}
+
+// OFFSET: 0x00AA7670
+// FUNCTION: fn_48729
+void UIWindowMgr::DrawOverlays() {
+  for (auto overlay = this->overlays.begin(); overlay != this->overlays.end(); ++overlay) {
+    overlay->second->Update(0);
+    CDC* surface = overlay->second->geometry.surface;
+    surface->Draw(
+      overlay->second->geometry.x, overlay->second->geometry.y, overlay->second->geometry.width,
+      overlay->second->geometry.height, overlay->second->Color()
+    );
+  }
 }
 
 // OFFSET: 0x00A94FD0
@@ -7768,4 +7774,26 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
   }
   return window;
+}
+
+// OFFSET: 0x00AA25C0
+// FUNCTION: fn_48730
+void UIWindowMgr::NotifyAcceptWindow(int id) {
+  switch (id) {
+  case WID_JOINGUILDACCEPTWND:
+    this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_JOIN_GUILD_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
+    break;
+  case WID_ALLYGUILDACCEPTWND:
+    this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_ALLY_GUILD_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
+    break;
+  case WID_JOINFRIENDACCEPTWND:
+    this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_JOIN_FRIEND_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
+    break;
+  case WID_JOINPARTYACCEPTWND:
+    this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_JOIN_PARTY_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
+    break;
+  case WID_EXCHANGEACCEPTWND:
+    this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_EXCHANGE_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
+    break;
+  }
 }

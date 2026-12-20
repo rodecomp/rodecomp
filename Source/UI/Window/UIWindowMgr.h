@@ -694,6 +694,7 @@ public:
   void ResetUIRectInfo();
   UIWindow* LookupWindow(WindowId id);
   void Promote(UIWindow* window);
+  void NotifyAcceptWindow(int id);
   void InvalidateFrames();
   UIWindow* FindRenderedUid(std::uint32_t uid);
   UIWindow* HitTestWindows(int x, int y);
@@ -814,6 +815,7 @@ public:
   void DrawCenteredBackground();
   void DrawLoginOverlay();
   void DrawWindows();
+  void DrawOverlays();
   void RefreshWindow01C8Edits();
   void SetBackgroundSurface(CBitmapRes* bitmap);
   void DrawBitmapResource(int x, int y, const CBitmapRes* bitmap);
