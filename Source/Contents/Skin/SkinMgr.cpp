@@ -10,6 +10,17 @@ CSkinMgr g_skinInfo;
 // GLOBAL: gl_24583
 std::string g_defaultSkinPrefix = "<Basic Skin>";
 
+// OFFSET: 0x007E0BE0
+// FUNCTION: fn_48894
+void RemoveTempSkinDirectory() {
+  char directory[2048];
+  std::sprintf(directory, "%s\\_tmpskin_", g_applicationDirectory);
+
+  if (_access(directory, 0) == 0) {
+    RemoveDirectoryTree(directory);
+  }
+}
+
 // OFFSET: 0x007E09D0
 // FUNCTION: fn_45445
 CSkinMgr::CSkinMgr() {
@@ -19,10 +30,5 @@ CSkinMgr::CSkinMgr() {
 // OFFSET: 0x007E0AD0
 // FUNCTION: fn_09681
 CSkinMgr::~CSkinMgr() {
-  char directory[2048];
-  std::sprintf(directory, "%s\\_tmpskin_", g_applicationDirectory);
-
-  if (_access(directory, 0) == 0) {
-    RemoveDirectoryTree(directory);
-  }
+  RemoveTempSkinDirectory();
 }
