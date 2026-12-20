@@ -96,12 +96,12 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
 
       int bright = 0;
       int dark = 0;
-      const int left = static_cast<int>(j % columns) * 4;
-      const int top = static_cast<int>(j / columns) * 4;
+      const int column = static_cast<int>(j % columns);
+      const int row = static_cast<int>(j / columns);
 
       for (int k = 0; k < 16; ++k) {
-        int x = left + k % 4;
-        int y = top + k / 4;
+        int x = column * 4 + k % 4;
+        int y = row * 4 + k / 4;
         DWORD pixel;
         if (pixelBytes == 2) {
           pixel = *reinterpret_cast<WORD*>(static_cast<BYTE*>(locked.lpSurface) + y * locked.lPitch + x * pixelBytes);
@@ -110,9 +110,9 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
         }
 
         if (pattern[k] != 0) {
-          bright += this->UnpackGreen(pixel) + this->UnpackBlue(pixel) + this->UnpackRed(pixel);
+          bright += this->UnpackRed(pixel) + this->UnpackGreen(pixel) + this->UnpackBlue(pixel);
         } else {
-          dark += this->UnpackGreen(pixel) + this->UnpackBlue(pixel) + this->UnpackRed(pixel);
+          dark += this->UnpackRed(pixel) + this->UnpackGreen(pixel) + this->UnpackBlue(pixel);
         }
       }
 
