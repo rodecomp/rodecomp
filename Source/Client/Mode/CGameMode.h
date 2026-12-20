@@ -457,7 +457,6 @@ public:
   CGameActor* NewActor(int job);
   void UpdateHoverNameBalloon();
   void MarkWorldOcclusion();
-  template <bool DirectBalloon>
   void ShowHoverActorName(CGameActor* actor);
   const char* DragItemName();
   void AddPendingItemPickup(int value);

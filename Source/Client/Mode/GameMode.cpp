@@ -8986,7 +8986,6 @@ static std::string NameFromCard(CActorNameCardHolder& cards, std::uint32_t id) {
 
 // OFFSET: 0x00CD8170
 // FUNCTION: fn_46324
-template <bool DirectBalloon>
 __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
   if (!actor) {
     return;
@@ -8994,55 +8993,46 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
 
   this->EnsureNameBalloon(this->itemNameBalloon);
   CActorNameCard card = this->nameCard.Lookup(actor->render.accountId);
-  if (!card.received) {
-    return;
-  }
-
-  if (actor->hasHp == 1 && (this->scene->isPKZone == 1 || this->scene->isSiegeMode == 1)) {
-    card.name = std::string_view("??????");
-  } else {
-    card.name = std::string_view(NameFromCard(this->nameCard, actor->render.accountId));
-  }
-
-  if (g_session.IsMonsterActor(actor) == 1) {
-    this->itemNameBalloon->SetName(
-      card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? 0 : actor->hpGaugeFlags
-    );
-  } else {
-    this->itemNameBalloon->SetName(card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, 0);
-  }
-
-  const unsigned char showEmblem = g_serviceOptions.Get(TT_SHOW_EMBLEM_ON_OFF);
-  if ((g_session.IsNpcJob(actor->GetEffectiveJob(-1)) || g_session.IsMonsterActor(actor)) && card.groupIconId) {
-    this->itemNameBalloon->SetIcon(FormatOwnedString("유저인터페이스\\group\\group_%d.bmp", card.groupIconId).c_str(), 0);
-  } else if (g_session.IsAllyActor(actor->render.accountId, actor->GetEffectiveJob(-1)) && card.groupIconId) {
-    this->nameBalloon->SetIcon(FormatOwnedString("유저인터페이스\\group\\group_%d.bmp", card.groupIconId).c_str(), 0);
-  } else if (actor->GetGdid() && showEmblem) {
-    CGuildMgr* guildMgr = g_guildMgr;
-    std::string emblem = guildMgr->GetEmblemFilename(actor->GetGdid());
-    const unsigned char framedEmblem = g_serviceOptions.Get(TT_EMBLEM_FRAME_ON_OFF);
-    if (g_modeMgr.GetGameMode()->scene->isSiegeMode == 1 && framedEmblem) {
-      this->itemNameBalloon->SetIcon(emblem.c_str(), 1);
+  if (card.received) {
+    if (actor->hasHp == 1 && (this->scene->isPKZone == 1 || this->scene->isSiegeMode == 1)) {
+      card.name = std::string_view("??????");
     } else {
-      this->itemNameBalloon->SetIcon(emblem.c_str(), 0);
+      card.name = static_cast<const std::string&>(NameFromCard(this->nameCard, actor->render.accountId));
     }
-  } else {
-    this->itemNameBalloon->SetIcon("", 0);
-  }
 
-  if constexpr (DirectBalloon) {
-    if (this->itemNameBalloon) {
-      this->itemNameBalloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
-      this->itemNameBalloon->m_outlineColor = 0;
+    if (g_session.IsMonsterActor(actor) == 1) {
+      this->itemNameBalloon->SetName(
+        card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? 0 : actor->hpGaugeFlags
+      );
+    } else {
+      this->itemNameBalloon->SetName(card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, 0);
     }
-  } else {
+
+    const unsigned char showEmblem = g_serviceOptions.Get(TT_SHOW_EMBLEM_ON_OFF);
+    if ((g_session.IsNpcJob(actor->GetEffectiveJob(-1)) || g_session.IsMonsterActor(actor)) && card.groupIconId) {
+      this->itemNameBalloon->SetIcon(FormatOwnedString("유저인터페이스\\group\\group_%d.bmp", card.groupIconId).c_str(), 0);
+    } else if (g_session.IsAllyActor(actor->render.accountId, actor->GetEffectiveJob(-1)) && card.groupIconId) {
+      this->nameBalloon->SetIcon(FormatOwnedString("유저인터페이스\\group\\group_%d.bmp", card.groupIconId).c_str(), 0);
+    } else if (actor->GetGdid() && showEmblem) {
+      CGuildMgr* guildMgr = g_guildMgr;
+      std::string emblem = guildMgr->GetEmblemFilename(actor->GetGdid());
+      const unsigned char framedEmblem = g_serviceOptions.Get(TT_EMBLEM_FRAME_ON_OFF);
+      if (g_modeMgr.GetGameMode()->scene->isSiegeMode == 1 && framedEmblem) {
+        this->itemNameBalloon->SetIcon(emblem.c_str(), 1);
+      } else {
+        this->itemNameBalloon->SetIcon(emblem.c_str(), 0);
+      }
+    } else {
+      this->itemNameBalloon->SetIcon("", 0);
+    }
+
     UINameBalloonText* balloon = this->itemNameBalloon;
     if (balloon) {
       balloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
       balloon->m_outlineColor = 0;
     }
+    this->PlaceWindowAtActor(this->itemNameBalloon, actor);
   }
-  this->PlaceWindowAtActor(this->itemNameBalloon, actor);
 }
 
 // OFFSET: 0x00CDFE10
@@ -9787,7 +9777,7 @@ void CGameMode::UpdateHoverNameBalloon() {
     }
 
     if (actor->render.visible == 1 && actor->render.enabled == 1 && !IsCloaking(actor->GetStateFlags())) {
-      this->ShowHoverActorName<false>(actor);
+      this->ShowHoverActorName(actor);
     }
   } else {
     if (!this->lockOnMouse) {
@@ -9802,7 +9792,7 @@ void CGameMode::UpdateHoverNameBalloon() {
 
     if (!actor->objectType && actor->render.visible == 1 && actor->render.enabled == 1 && !IsCloaking(actor->GetStateFlags())) {
       this->isItemNameBalloonPlaced = 0;
-      this->ShowHoverActorName<true>(actor);
+      this->ShowHoverActorName(actor);
     }
   }
 
