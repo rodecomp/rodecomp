@@ -207,7 +207,7 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     const int frame = static_cast<char>(this->state.slots[ec].process % 30);
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, frame + 87, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
-    dist = this->state.slots[ec].distance;
+    (void)*reinterpret_cast<volatile float*>(&this->state.slots[ec].distance); dist = this->state.slots[ec].distance;
     vec2.x = g_cosTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) - g_sinTable[this->state.slots[ec].rotStart] * 0.0f;
     vec2.z = g_sinTable[this->state.slots[ec].rotStart] * (dist * g_effectHoverUpperY) + g_cosTable[this->state.slots[ec].rotStart] * 0.0f;
     vec2.y = 0.0f;
