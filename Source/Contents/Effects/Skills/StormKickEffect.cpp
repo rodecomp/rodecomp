@@ -351,7 +351,8 @@ static __forceinline void AdvanceCloudBody(CStormKickEffect* effect, CParticle* 
     const int spread = std::min(particle->angleParameter + 3, 180);
     particle->angleParameter = spread;
     const int frame = particle->elapsedFrames;
-    int alpha = particle->alpha;
+    int alphaArr[1] = {particle->alpha};
+    int& alpha = alphaArr[0];
     particle->angle = nextRotation;
 
     if (effect->id == EF_STORMKICK8) {
