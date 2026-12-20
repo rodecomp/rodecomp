@@ -295,10 +295,7 @@ CMiniPartyWndAreaMgr* g_miniPartyWndAreaMgr = nullptr;
 UIWindowMgr g_windowMgr;
 
 // GLOBAL: gl_24683
-const int* g_windowCloseValue;
-
-// GLOBAL: gl_24684
-const int* g_savedWindowCloseValue;
+std::vector<int> g_listTitleLines;
 
 // STRING: st_04179
 static const char g_windowManagerDiagnosticFile[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\UIWindowMgr.cpp";
@@ -2853,7 +2850,7 @@ bool UIWindowMgr::CloseWindow(int id) {
       this->equipWnd = nullptr;
       closed = true;
       this->equipWndInfo.visible = 0;
-      g_savedWindowCloseValue = g_windowCloseValue;
+      g_listTitleLines.clear();
     }
     break;
   case WID_NCASHWND:
