@@ -93,33 +93,36 @@ void CPlayerNameDictionary::Update() {
     this->m_requests.pop_front();
   }
 
-  const auto popNextRequest = [this]() -> std::uint32_t {
-    while (!this->m_pending.empty()) {
-      const std::uint32_t id = this->m_pending.front();
-      const std::map<std::uint32_t, Entry>::const_iterator cached = this->m_names.find(id);
-      if (cached == this->m_names.end() || cached->second.IsExpired()) {
-        const auto end = this->m_requests.end();
-        const auto outstanding = std::find_if(this->m_requests.begin(), end, [id](const Request& request) { return id == request.id; });
-        if (end == outstanding) {
-          this->m_pending.pop_front();
-          return id;
-        }
-      }
-
-      this->m_pending.pop_front();
+  std::uint32_t id;
+  while (true) {
+    if (this->m_pending.empty()) {
+      return;
     }
 
-    return 0;
-  };
+    id = this->m_pending.front();
+    bool ready = false;
+    const std::map<std::uint32_t, Entry>::const_iterator cached = this->m_names.find(id);
+    if (cached == this->m_names.end() || cached->second.IsExpired()) {
+      const auto end = this->m_requests.end();
+      const auto outstanding = std::find_if(this->m_requests.begin(), end, [id](const Request& request) { return id == request.id; });
+      if (end == outstanding) {
+        ready = true;
+      }
+    }
 
-  const std::uint32_t id = popNextRequest();
+    this->m_pending.pop_front();
+    if (ready) {
+      break;
+    }
+  }
+
   if (id != 0) {
     PACKET_CZ_REQNAME_BYGID2 packet;
     packet.packetType = ID_CZ_REQNAME_BYGID2;
     packet.gid = id;
     GetRagConnection().Send(sizeof(packet), &packet);
     const std::uint32_t tick = timeGetTime();
-    this->m_requests.push_back({packet.gid, tick});
+    this->m_requests.push_back({id, tick});
   }
 }
 
