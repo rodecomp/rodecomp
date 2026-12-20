@@ -32,118 +32,53 @@ FuncDrawWNDChar::FuncDrawWNDChar(
       m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_flags(flags), m_shield(shield), m_bodyStyle(bodyStyle),
       m_headPalette(headPalette), m_action(action), m_motion(motion), m_time(time), m_resources(), bodyPaletteName(),
       headPaletteName(), m_layers(), customRendering(0) {
-  this->hideHeadLayer = 0;
-  this->offsetX = 0;
-  this->offsetY = 0;
-  g_session.m_hotkeyScript->CallTable(std::string("TB_Layer_Priority", 17), std::string("IsHelmRobe", 10), "d>b", this->m_robe, &this->m_helmRobe);
-  this->m_drawOnTop = this->DrawOnTop();
-  this->m_layers[WNDCHAR_LAYER_HEAD_LOW] = this->m_bottomAccessory;
-  this->m_layers[WNDCHAR_LAYER_HEAD_TOP] = this->m_topAccessory;
-  this->m_layers[WNDCHAR_LAYER_HEAD_MID] = this->m_midAccessory;
-  this->m_layers[WNDCHAR_LAYER_HELM_ROBE] = this->m_robe;
+  this->Initialize();
+}
+
+template <>
+// OFFSET: 0x007E3CE0
+// FUNCTION: fn_09725
+inline CharacterResource& std::map<int, CharacterResource>::operator[](const int& _Keyval) {
+  return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
 // OFFSET: 0x007E3E60
 // FUNCTION: fn_09727
 void FuncDrawWNDChar::Draw(bool option) {
-  int key = 0;
   std::list<int> layers = this->DrawOrder();
   this->LoadResources(layers);
   for (std::list<int>::iterator it = layers.begin(); it != layers.end(); ++it) {
     int layer = *it;
-    const auto resource = this->Resource(layer);
-    CSprRes* sprite = resource.first;
-    CActRes* act = resource.second;
-    if (!sprite || !act) {
+    const CharacterResource resource = this->Resource(layer);
+    if (!resource.sprite || !resource.act) {
       continue;
     }
 
-    key = layer;
-    FuncDrawOffset offset;
-    if (g_session.IsDoramJob(this->m_job) == true) {
-      int itemX = 0;
-      int itemY = 0;
-      int turn = 0;
-      if (this->m_motion == 2) {
-        turn = -1;
-      } else if (this->m_motion == 1) {
-        turn = 1;
-      }
-
-      int direction = this->m_action % 8;
-      direction += turn;
-      direction = direction < 0 ? 7 : direction;
-      direction = direction > 7 ? 0 : direction;
-
-      g_session.m_hotkeyScript->Call(
-        "OffsetItemPos_GetOffsetForDoram", "ddd>dd", this->m_layers[key], direction, g_session.GetCurrentSex(), &itemX, &itemY
-      );
-      offset.x = itemX;
-      offset.y = itemY;
-    }
-
-    const int frameMotion = this->m_motion;
-    const int frameAction = this->m_action;
-    const ActionFrame* frame = &act->Frame(frameAction, frameMotion);
+    FuncDrawOffset offset = this->DoramItemOffset(layer);
+    const ActionFrame* frame = &resource.act->Frame(this->m_action, this->m_motion);
     if (layer == WNDCHAR_LAYER_HEAD) {
       FuncDrawOffset body = this->BodyAnchorOffset(frame, option);
       if (this->customRendering == 1) {
         continue;
       }
 
-      offset.x += body.x;
-      offset.y += body.y;
-    } else {
-      switch (layer) {
-        case WNDCHAR_LAYER_HEAD_MID:
-        case WNDCHAR_LAYER_HEAD_TOP:
-        case WNDCHAR_LAYER_HEAD_LOW:
-        case WNDCHAR_LAYER_HELM_ROBE: {
-          if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).second) {
-            CActRes* headAct = this->Resource(WNDCHAR_LAYER_HEAD).second;
-            this->BodyAnchorOffset(&headAct->Frame(this->m_action, this->m_motion), option);
-          }
-
-          FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, act);
-          offset.x += anchor.x;
-          offset.y += anchor.y;
-          break;
-        }
-        default:
-          if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
-            int baseMotion = this->m_motion;
-            int syncedMotion = this->m_motion;
-            int action = this->m_action;
-            CActRes* layerAct = this->Resource(layer).second;
-            if ((action >= 0 && action < 8) || static_cast<unsigned>(action - 16) <= 7) {
-              baseMotion = 0;
-            }
-
-            g_session.GetSyncedFrame(this->Resource(WNDCHAR_LAYER_BODY).second, layerAct, action, baseMotion, this->m_time, &syncedMotion);
-            frame = &layerAct->Frame(this->m_action, syncedMotion);
-          }
-          break;
+      offset = offset + body;
+    } else if (this->IsHeadgearLayer(layer)) {
+      if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).act) {
+        this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).act->Frame(this->m_action, this->m_motion), option);
       }
+
+      FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, resource.act);
+      offset = offset + anchor;
+    } else if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
+      frame = this->SyncedFrame(layer);
     }
 
-    const std::uint32_t* palette = sprite->palette;
-    switch (layer) {
-      case WNDCHAR_LAYER_BODY:
-        if (this->m_bodyStyle > 0) {
-          palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->bodyPaletteName))->palette;
-        }
-        break;
-      case WNDCHAR_LAYER_HEAD:
-        if (this->m_headPalette > 0) {
-          palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->headPaletteName))->palette;
-        }
-        break;
-    }
-
+    const std::uint32_t* palette = this->LayerPalette(layer, resource.sprite);
     if (option == true) {
-      this->DrawLayerOverlay(layer, resource, frame, palette, offset);
+      this->DrawLayerOverlay(layer, resource, frame, palette, offset.x, offset.y);
     } else {
-      this->DrawLayer(layer, resource, frame, palette, offset);
+      this->DrawLayer(layer, resource, frame, palette, offset.x, offset.y);
     }
   }
 }
@@ -219,8 +154,7 @@ std::list<int> FuncDrawWNDChar::DrawOrder() {
 
 // OFFSET: 0x007E4D40
 // FUNCTION: fn_48406
-void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset) {
-  const int& horizontalOffset = offset.x;
+void FuncDrawWNDChar::DrawLayer(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
   const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
   if (cell.image == -1) {
     return;
@@ -229,7 +163,7 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
   SpriteAtlasRecord record{};
   record.u0 = 0.0f;
   record.v0 = 0.0f;
-  const SpriteRleImage* image = resource.first->images[cell.imageType][cell.image];
+  const SpriteRleImage* image = resource.sprite->images[cell.imageType][cell.image];
   CTexture* texture;
   if (cell.imageType == 0) {
     texture = g_renderer->atlas.Find(image, palette, record);
@@ -240,28 +174,32 @@ void FuncDrawWNDChar::DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& 
     texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
   }
 
-  int y = cell.y + this->m_y + offset.y;
-  int x = this->m_x + cell.x + horizontalOffset;
-  int clip = y >= 0 ? 0 : y;
-  int top = y;
+  x += this->m_x + cell.x;
+  y += this->m_y + cell.y;
+
+  int clip = 0;
   if (y < 0) {
-    top = 0;
+    clip = y;
   }
-  if (clip <= top) {
+  if (y < 0) {
+    y = 0;
+  }
+
+  if (clip <= y) {
     auto* surface = this->m_window->geometry.surface;
-    const int h = image->height + clip;
-    const int dw = image->doubleWidth + 1;
-    const int dh = image->doubleHeight + 1;
+    const int scaleY = image->doubleHeight + 1;
+    const int height = image->height + clip;
+    const int scaleX = image->doubleWidth + 1;
     surface->DrawSurface(
-      x, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width,
-      h, cell.mirrored, dw, dh, 0
+      x, y, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width, height,
+      cell.mirrored, scaleX, scaleY, 0
     );
   }
 }
 
 // OFFSET: 0x007E4E80
 // FUNCTION: fn_48407
-void FuncDrawWNDChar::DrawLayerOverlay(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset) {
+void FuncDrawWNDChar::DrawLayerOverlay(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
   const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
   if (cell.image == -1) {
     return;
@@ -270,16 +208,19 @@ void FuncDrawWNDChar::DrawLayerOverlay(int layer, const std::pair<CSprRes*, CAct
   SpriteAtlasRecord record{};
   record.v0 = 0.0f;
   record.u0 = 0.0f;
-  const SpriteRleImage* image = resource.first->images[cell.imageType][cell.image];
+  const SpriteRleImage* image = resource.sprite->images[cell.imageType][cell.image];
   if (cell.imageType == 0 && !g_renderer->atlas.Find(image, palette, record)) {
     g_renderer->atlas.Insert(image, palette, record);
   }
 
   float scale = g_session.GetSkillFactor(this->m_job);
+  x = static_cast<int>(static_cast<float>(x) * scale);
+  y = static_cast<int>(static_cast<float>(y) * scale);
+
   UIWindow* window = this->m_window;
   window->AddSpriteCellOverlay(
-    this->m_x + static_cast<int>(static_cast<float>(offset.x) * scale), this->m_y + static_cast<int>(static_cast<float>(offset.y) * scale),
-    reinterpret_cast<int>(resource.second), reinterpret_cast<int>(resource.first), image, &cell, scale, static_cast<float>(cell.rotation), window->Color(),
+    this->m_x + x, this->m_y + y,
+    reinterpret_cast<int>(resource.act), reinterpret_cast<int>(resource.sprite), image, &cell, scale, static_cast<float>(cell.rotation), window->Color(),
     palette, 1.0f
   );
 }
@@ -324,7 +265,7 @@ int FuncDrawWNDChar::IsSpecialLayer(int layer) {
 FuncDrawOffset FuncDrawWNDChar::BodyAnchorOffset(const ActionFrame* frame, bool keepScale) {
   FuncDrawOffset offset;
 
-  CActRes* act = this->Resource(1).second;
+  CActRes* act = this->Resource(1).act;
   const ActionFrame& base = act->Frame(this->m_action, this->m_motion);
   if (frame->anchorCount > 0 && base.anchorCount > 0) {
     const ActionAnchor* baseAnchor = base.anchors.data();
@@ -364,7 +305,7 @@ FuncDrawOffset FuncDrawWNDChar::LayerAnchorOffset(int layer, const ActionFrame**
   const ActionFrame* current = *frame;
   FuncDrawOffset offset;
 
-  CActRes* bodyAct = this->Resource(WNDCHAR_LAYER_HEAD).second;
+  CActRes* bodyAct = this->Resource(WNDCHAR_LAYER_HEAD).act;
   const ActionFrame& base = bodyAct->Frame(this->m_action, this->m_motion);
   int syncedMotion = 0;
   const ActionFrame* synced = g_session.GetSyncedFrame(bodyAct, act, this->m_action, this->m_motion, this->m_time, &syncedMotion);
@@ -406,6 +347,108 @@ FuncDrawOffset FuncDrawWNDChar::LayerAnchorOffset(int layer, const ActionFrame**
   return offset;
 }
 
+// OFFSET: 0x007E54B0
+// FUNCTION: fn_48716
+FuncDrawOffset FuncDrawWNDChar::DoramItemOffset(int layer) {
+  FuncDrawOffset offset;
+  if (g_session.IsDoramJob(this->m_job) == true) {
+    int itemX = 0;
+    int itemY = 0;
+    int turn = 0;
+    if (this->m_motion == 2) {
+      turn = -1;
+    } else if (this->m_motion == 1) {
+      turn = 1;
+    }
+
+    int direction = this->m_action % 8;
+    direction += turn;
+    direction = direction < 0 ? 7 : direction;
+    direction = direction > 7 ? 0 : direction;
+
+    g_session.m_hotkeyScript->Call(
+      "OffsetItemPos_GetOffsetForDoram", "ddd>dd", this->m_layers[layer], direction, g_session.GetCurrentSex(), &itemX, &itemY
+    );
+    offset.x = itemX;
+    offset.y = itemY;
+  }
+
+  return offset;
+}
+
+// OFFSET: 0x007E5640
+// FUNCTION: fn_48717
+const std::uint32_t* FuncDrawWNDChar::LayerPalette(int layer, const CSprRes* sprite) {
+  const std::uint32_t* palette = sprite->palette;
+  switch (layer) {
+    case WNDCHAR_LAYER_BODY:
+      if (this->m_bodyStyle > 0) {
+        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->bodyPaletteName))->palette;
+      }
+      break;
+    case WNDCHAR_LAYER_HEAD:
+      if (this->m_headPalette > 0) {
+        palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->headPaletteName))->palette;
+      }
+      break;
+  }
+
+  return palette;
+}
+
+// OFFSET: 0x007E5710
+// FUNCTION: fn_46548
+CharacterResource FuncDrawWNDChar::Resource(int layer) {
+  if (this->m_resources.end() != this->m_resources.find(layer)) {
+    return this->m_resources[layer];
+  }
+
+  return CharacterResource();
+}
+
+// OFFSET: 0x007E5780
+// FUNCTION: fn_48718
+const ActionFrame* FuncDrawWNDChar::SyncedFrame(int layer) {
+  int baseMotion = this->m_motion;
+  int syncedMotion = this->m_motion;
+  CActRes* act = this->Resource(layer).act;
+  const int action = this->m_action;
+  if ((action >= 0 && action < 8) || (action >= 16 && action < 24)) {
+    baseMotion = 0;
+  }
+
+  g_session.GetSyncedFrame(this->Resource(WNDCHAR_LAYER_BODY).act, act, action, baseMotion, this->m_time, &syncedMotion);
+  return &act->Frame(this->m_action, syncedMotion);
+}
+
+// OFFSET: 0x007E5870
+// FUNCTION: fn_48719
+void FuncDrawWNDChar::Initialize() {
+  this->hideHeadLayer = 0;
+  this->offsetX = 0;
+  this->offsetY = 0;
+  g_session.m_hotkeyScript->CallTable(std::string("TB_Layer_Priority", 17), std::string("IsHelmRobe", 10), "d>b", this->m_robe, &this->m_helmRobe);
+  this->m_drawOnTop = this->DrawOnTop();
+  this->m_layers[WNDCHAR_LAYER_HEAD_LOW] = this->m_bottomAccessory;
+  this->m_layers[WNDCHAR_LAYER_HEAD_TOP] = this->m_topAccessory;
+  this->m_layers[WNDCHAR_LAYER_HEAD_MID] = this->m_midAccessory;
+  this->m_layers[WNDCHAR_LAYER_HELM_ROBE] = this->m_robe;
+}
+
+// OFFSET: 0x007E59F0
+// FUNCTION: fn_48720
+bool FuncDrawWNDChar::IsHeadgearLayer(int layer) {
+  switch (layer) {
+    case WNDCHAR_LAYER_HEAD_MID:
+    case WNDCHAR_LAYER_HEAD_TOP:
+    case WNDCHAR_LAYER_HEAD_LOW:
+    case WNDCHAR_LAYER_HELM_ROBE:
+      return true;
+  }
+
+  return false;
+}
+
 // OFFSET: 0x007E5A30
 // FUNCTION: fn_09733
 void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
@@ -422,7 +465,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
         break;
       }
       case WNDCHAR_LAYER_HEAD: {
-        alignas(8) int head = this->m_head;
+        int head = this->m_head;
         sprName = static_cast<const std::string&>(g_session.GetHeadSprName(this->m_job, this->m_sex, &head));
         actName = static_cast<const std::string&>(g_session.GetHeadActName(this->m_job, this->m_sex, &head));
         this->m_head = static_cast<short>(head);
@@ -445,12 +488,11 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
         break;
     }
 
-    CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName));
-    CActRes* act = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName));
-    if (sprite && act) {
-      auto& entry = this->m_resources.try_emplace(layer).first->second;
-      entry.first = sprite;
-      entry.second = act;
+    CharacterResource resource;
+    resource.sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName));
+    resource.act = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName));
+    if (resource.sprite && resource.act) {
+      this->m_resources.try_emplace(layer).first->second = resource;
     }
   }
 

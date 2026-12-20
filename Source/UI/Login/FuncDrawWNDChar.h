@@ -28,8 +28,29 @@ struct FuncDrawOffset {
   FuncDrawOffset() : x(0), y(0) {
   }
 
+  // INLINED
+  FuncDrawOffset operator+(const FuncDrawOffset& other) const {
+    FuncDrawOffset result;
+    result.x = this->x + other.x;
+    result.y = this->y + other.y;
+    return result;
+  }
+
   /* 0000 */ int x;
   /* 0004 */ int y;
+};
+
+struct CharacterResource {
+  // INLINED
+  CharacterResource() : sprite(nullptr), act(nullptr) {
+  }
+
+  // INLINED
+  ~CharacterResource() {
+  }
+
+  /* 0000 */ CSprRes* sprite;
+  /* 0004 */ CActRes* act;
 };
 
 // VTABLE: vt_00803
@@ -41,23 +62,20 @@ public:
   );
   virtual ~FuncDrawWNDChar();
   void Draw(bool option);
-  void DrawLayer(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset);
-  void DrawLayerOverlay(int layer, const std::pair<CSprRes*, CActRes*>& resource, const ActionFrame* frame, const std::uint32_t* palette, FuncDrawOffset offset);
+  void DrawLayer(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
+  void DrawLayerOverlay(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
   bool DrawOnTop();
   std::list<int> DrawOrder();
   int IsSpecialLayer(int layer);
   FuncDrawOffset BodyAnchorOffset(const ActionFrame* frame, bool keepScale);
   FuncDrawOffset LayerAnchorOffset(int layer, const ActionFrame** frame, CActRes* act);
+  FuncDrawOffset DoramItemOffset(int layer);
+  const std::uint32_t* LayerPalette(int layer, const CSprRes* sprite);
+  CharacterResource Resource(int layer);
+  const ActionFrame* SyncedFrame(int layer);
+  void Initialize();
+  bool IsHeadgearLayer(int layer);
   void LoadResources(const std::list<int>& layers);
-
-  // OFFSET: 0x007E5710
-  // FUNCTION: fn_46548
-  std::pair<CSprRes*, CActRes*> Resource(int layer) {
-    if (this->m_resources.end() != this->m_resources.find(layer)) {
-      return this->m_resources[layer];
-    }
-    return std::pair<CSprRes*, CActRes*>(nullptr, nullptr);
-  }
 
   /* 0004 */ UIWindow* m_window;
   /* 0008 */ int m_x;
@@ -80,7 +98,7 @@ public:
   /* 0040 */ int m_time;
   /* 0044 */ bool m_helmRobe;
   /* 0045 */ bool m_drawOnTop;
-  /* 0048 */ std::map<int, std::pair<CSprRes*, CActRes*>> m_resources;
+  /* 0048 */ std::map<int, CharacterResource> m_resources;
   /* 0050 */ std::string bodyPaletteName;
   /* 0068 */ std::string headPaletteName;
   /* 0080 */ std::map<int, int> m_layers;

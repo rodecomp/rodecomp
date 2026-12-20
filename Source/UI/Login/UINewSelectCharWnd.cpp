@@ -61,6 +61,19 @@ static_assert(sizeof(CharacterGidPacket) == 6);
 static_assert(sizeof(CharacterMovePacket) == 8);
 
 
+template <>
+template <>
+// OFFSET: 0x007D3D80
+// FUNCTION: fn_09574
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CharacterResource>>>::_Erase_tree(
+  std::allocator<std::_Tree_node<std::pair<const int, CharacterResource>, void*>>& _Al, _Nodeptr _Rootnode
+) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::_Tree_node<std::pair<const int, CharacterResource>, void*>::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
 // OFFSET: 0x007D4190
 // FUNCTION: fn_09577
 UINewSelectCharWnd::UINewSelectCharWnd() : UIFrameWnd(0) {

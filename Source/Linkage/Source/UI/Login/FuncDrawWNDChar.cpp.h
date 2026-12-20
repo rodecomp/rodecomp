@@ -1,9 +1,8 @@
 #pragma once
 #include <map>
-class CSprRes;
-class CActRes;
+struct CharacterResource;
 template <>
-inline std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*>>::operator[](const int& _Keyval);
+inline __declspec(noinline) CharacterResource& std::map<int, CharacterResource>::operator[](const int& _Keyval);
 
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Client/Session/Session.h"
@@ -25,22 +24,16 @@ inline std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*
 #include "Script/LuaScript.h"
 #include "UI/Window/UIWindow.h"
 
-using CharacterResourceMap = std::map<int, std::pair<CSprRes*, CActRes*>>;
+using CharacterResourceMap = std::map<int, CharacterResource>;
 template __forceinline std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alnode>::_Tree_temp_node(
   CharacterResourceMap::_Mybase::_Alnode&, CharacterResourceMap::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<const int&>&&, std::tuple<>&&
 );
 
-template <>
-// OFFSET: 0x007E3CE0
-// FUNCTION: fn_09725
-inline __declspec(noinline) std::pair<CSprRes*, CActRes*>& std::map<int, std::pair<CSprRes*, CActRes*>>::operator[](const int& _Keyval) {
-  return _Try_emplace(_Keyval).first->_Myval.second;
-}
-template __forceinline std::pair<std::_Tree_node<std::pair<const int, std::pair<CSprRes*, CActRes*>>, void*>*, bool>
-std::map<int, std::pair<CSprRes*, CActRes*>>::_Try_emplace<const int&>(const int&);
-template __forceinline std::_Tree<std::_Tmap_traits<int, std::pair<CSprRes*, CActRes*>, std::less<int>, std::allocator<std::pair<const int, std::pair<CSprRes*, CActRes*>>>, false>>::~_Tree() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<CSprRes*, CActRes*>>>>::_Erase_head(
-  std::allocator<std::_Tree_node<std::pair<const int, std::pair<CSprRes*, CActRes*>>, void*>>&
+template __forceinline std::pair<std::_Tree_node<std::pair<const int, CharacterResource>, void*>*, bool>
+std::map<int, CharacterResource>::_Try_emplace<const int&>(const int&);
+template __forceinline std::_Tree<std::_Tmap_traits<int, CharacterResource, std::less<int>, std::allocator<std::pair<const int, CharacterResource>>, false>>::~_Tree() noexcept;
+template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CharacterResource>>>::_Erase_head(
+  std::allocator<std::_Tree_node<std::pair<const int, CharacterResource>, void*>>&
 ) noexcept;
 
 template <>
