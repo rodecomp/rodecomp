@@ -2262,7 +2262,7 @@ int CSession::SetFriendOffline(std::uint32_t accountId, std::uint32_t characterI
       member.offline = offline;
       if (g_serviceOptions.Get(TT_LOGINOUT_ON_OFF)) {
         if (member.name.empty() && g_modeMgr.GetGameMode()) {
-          member.name = LookupPlayerName(member.characterId);
+          member.name.assign(LookupPlayerName(member.characterId));
         }
 
         char message[256];
