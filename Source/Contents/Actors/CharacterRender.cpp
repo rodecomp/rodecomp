@@ -72,19 +72,18 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   CGameMode* mode = g_modeMgr.GetGameMode();
   const float* view = mode->camera->frame.view.values;
   const vector3d& worldPosition = this->position;
-  const vector3d position{
-    worldPosition.x * view[0] + worldPosition.y * view[3] + worldPosition.z * view[6] + view[9],
-    worldPosition.x * view[1] + worldPosition.y * view[4] + worldPosition.z * view[7] + view[10],
-    worldPosition.x * view[2] + worldPosition.y * view[5] + worldPosition.z * view[8] + view[11]
-  };
+  vector3d position;
+  position.x = worldPosition.x * view[0] + worldPosition.y * view[3] + worldPosition.z * view[6] + view[9];
   float depthBias = 0.0f;
+  position.y = worldPosition.x * view[1] + worldPosition.y * view[4] + worldPosition.z * view[7] + view[10];
+  position.z = worldPosition.x * view[2] + worldPosition.y * view[5] + worldPosition.z * view[8] + view[11];
 
   this->screenX = 0.0f;
   this->screenY = 0.0f;
   float rhw = 0.0f;
   g_renderer->ProjectViewport(&this->position.x, view, &this->screenX, &this->screenY, &rhw);
-  const float scale = g_renderer->ScaleDistance(rhw);
-  const float distanceScale = g_session.GetSkillFactor(this->job) * scale;
+  float distanceScale = g_renderer->ScaleDistance(rhw);
+  distanceScale = g_session.GetSkillFactor(this->job) * distanceScale;
 
   int swapCount = 0;
   bool headSeen = false;
@@ -163,9 +162,12 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   }
 
   for (int index = 8; index >= 0; --index) {
-    const int order = GetSpriteLayerOrder(imf, index, this->actionIndex - this->actionIndex % 8, this->actionIndex, this->frameIndex);
-    int type = order;
-    headSeen = headSeen || order == SPRITE_LAYER_HEAD;
+    const int actionDir = this->actionIndex - this->actionIndex % 8;
+    int type = GetSpriteLayerOrder(imf, index, actionDir, this->actionIndex, this->frameIndex);
+    const int order = type;
+    if (!headSeen) {
+      headSeen = order == SPRITE_LAYER_HEAD;
+    }
     if (headSeen == true && type == SPRITE_LAYER_BODY) {
       ++swapCount;
       type = SPRITE_LAYER_HEAD_LOW;
@@ -184,7 +186,11 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       continue;
     }
 
-    const int cellIndex = GetSlotLayer(g_session.IsSpecialMonsterJob(this->layerViews[type]) ? SPRITE_LAYER_HEAD : type);
+    int slotType = type;
+    if (g_session.IsSpecialMonsterJob(this->layerViews[type])) {
+      slotType = SPRITE_LAYER_HEAD;
+    }
+    const int cellIndex = GetSlotLayer(slotType);
     const int frameIndex = this->frameIndex;
     if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
@@ -236,8 +242,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
           const ActionAnchor& bodyAnchor = bodyFrame.anchors[0];
           if (anchor.attachmentId == bodyAnchor.attachmentId) {
             offsetX += bodyAnchor.x - anchor.x;
-            g_headAnchorOffsetX = offsetX;
             offsetY += bodyAnchor.y - anchor.y;
+            g_headAnchorOffsetX = offsetX;
             g_headAnchorOffsetY = offsetY;
           }
         }
@@ -294,7 +300,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     SpriteCellBounds rect;
     SpriteQuad quad;
-    {
+    const bool ok = [&]() {
       float bottomDepth = 0.0f;
       float topDepth = 0.0f;
       std::memset(&quad, 0, sizeof(quad));
@@ -303,7 +309,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
             index, layer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
             quad, rect, color, offsetX, offsetY, 0
           )) {
-        continue;
+        return false;
       }
       *boundsUpdated = 1;
       ++layer;
@@ -318,6 +324,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
           this->OffsetAccessoryLayerDepth(type, quad, bottomDepth, topDepth);
           break;
       }
+      return true;
+    }();
+    if (!ok) {
+      continue;
     }
 
     quad.image = image;
@@ -331,7 +341,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       case SPRITE_LAYER_BODY:
         if (this->appearance[2] > 0) {
           const std::string name = g_session.GetBodyPalName(this->job, this->appearance[0], this->appearance[2], this->bodyCostume, 0, 0);
-          palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(name.c_str()))->palette;
+          CPaletteRes* res = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(name.c_str()));
+          palette = res->palette;
         } else {
           palette = sprites[0]->palette;
         }
@@ -339,7 +350,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       case SPRITE_LAYER_HEAD:
         if (this->appearance[3] > 0) {
           const std::string name = g_session.GetHeadPalName(this->appearance[1], this->job, this->appearance[0], this->appearance[3]);
-          palette = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(name.c_str()))->palette;
+          CPaletteRes* res = static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(name.c_str()));
+          palette = res->palette;
         } else {
           palette = sprites[1]->palette;
         }
@@ -400,18 +412,17 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
   float maxBottom = depthBias;
   float maxTop = depthBias;
-  for (auto it = quads.begin(); it != quads.end(); ++it) {
-    float bottom = it->second.quad.bottomRhw;
-    float top = it->second.quad.topRhw;
-    if (quads.begin() != it) {
-      bottom = bottom > maxBottom ? bottom : maxBottom;
-      top = top > maxTop ? top : maxTop;
+  for (std::map<int, SpriteLayerQuad>::iterator it = quads.begin(); it != quads.end(); ++it) {
+    if (quads.begin() == it) {
+      maxBottom = it->second.quad.bottomRhw;
+      maxTop = it->second.quad.topRhw;
+    } else {
+      maxBottom = it->second.quad.bottomRhw > maxBottom ? it->second.quad.bottomRhw : maxBottom;
+      maxTop = it->second.quad.topRhw > maxTop ? it->second.quad.topRhw : maxTop;
     }
-    maxTop = top;
-    maxBottom = bottom;
   }
 
-  for (auto it = quads.begin(); it != quads.end(); ++it) {
+  for (std::map<int, SpriteLayerQuad>::iterator it = quads.begin(); it != quads.end(); ++it) {
     SpriteLayerQuad& entry = it->second;
     entry.quad.bottomRhw = depthBias + maxBottom;
     entry.quad.topRhw = depthBias + maxTop;
