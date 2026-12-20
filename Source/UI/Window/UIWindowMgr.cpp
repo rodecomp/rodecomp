@@ -301,10 +301,7 @@ std::vector<int> g_listTitleLines;
 static const char g_windowManagerDiagnosticFile[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\UIWindowMgr.cpp";
 
 // GLOBAL: gl_24696
-volatile int g_renderDiagnosticLine = 0;
-
-// GLOBAL: gl_24697
-const char* volatile g_renderDiagnosticFile = "";
+RenderDiagnostic g_renderDiagnostic = {0, ""};
 
 // OFFSET: 0x00AA73B0
 // FUNCTION: fn_17238
@@ -316,67 +313,68 @@ void UIWindowMgr::DrawWindows() {
   for (auto entry = this->rendered.begin(); entry != this->rendered.end(); ++entry) {
     UIWindow* window = *entry;
     if (window->geometry.visible != 0 && (this->macroBlackListCheckWnd == nullptr || window->geometry.id == WID_MACROBLACKLISTCHECKWND)) {
-      g_renderDiagnosticLine = 3783;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3783;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       if (window->geometry.id == WID_MERCHANTSHOPTITLE) {
         window->Invalidate();
       }
 
-      g_renderDiagnosticLine = 3811;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3811;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       window->Update(0);
-      g_renderDiagnosticLine = 3815;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3815;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       if (window->GetTransBoxInfo(&rectangle) == true) {
         DrawAlphaRectangle(rectangle.x, rectangle.y, rectangle.width, rectangle.height, rectangle.color);
-        g_renderDiagnosticLine = 3823;
-        g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+        g_renderDiagnostic.line = 3823;
+        g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       } else if (window->GetCustomTransBoxInfo(&rectangle) == true) {
         window->DrawTransBox();
-        g_renderDiagnosticLine = 3829;
-        g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+        g_renderDiagnostic.line = 3829;
+        g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       }
 
       if (window == this->modal) {
         this->modal->DrawWorld();
       }
 
-      g_renderDiagnosticLine = 3835;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3835;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       if (window->m_cached == 1) {
         CTexture* texture = window->m_texture;
         if (texture != nullptr) {
           texture->Draw(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height, window->Color());
         }
-        g_renderDiagnosticLine = 3844;
+        g_renderDiagnostic.line = 3844;
+        g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       } else {
         CDC* surface = window->geometry.surface;
         surface->Draw(
           window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height, window->Color()
         );
-        g_renderDiagnosticLine = 3850;
+        g_renderDiagnostic.line = 3850;
+        g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       }
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
       window->FlushPrimitives();
-      g_renderDiagnosticLine = 3860;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3860;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       g_cooldownOwner->SubmitNormal();
-      g_renderDiagnosticLine = 3866;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3866;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       if (window == this->roulletteWnd) {
         g_rouletteMgr->Draw();
       }
 
-      g_renderDiagnosticLine = 3873;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3873;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       window->VisitChildren();
-      g_renderDiagnosticLine = 3877;
-      g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
+      g_renderDiagnostic.line = 3877;
+      g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
     }
   }
 
-  g_renderDiagnosticFile = g_windowManagerDiagnosticFile;
-  g_renderDiagnosticLine = 3886;
+  g_renderDiagnostic.line = 3886;
+  g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
 }
 
 // OFFSET: 0x00AA7670

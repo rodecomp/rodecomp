@@ -21,9 +21,9 @@ void CRendererDX9::Present(bool option) {
   }
 
   static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dLib\\RendererDX9.cpp";
-  g_renderDiagnosticLine = 161;
-  g_renderDiagnosticFile = source;
+  g_renderDiagnostic.line = 161;
+  g_renderDiagnostic.file = source;
   this->device->Present(option);
-  g_renderDiagnosticLine = 164;
-  g_renderDiagnosticFile = source;
+  g_renderDiagnostic.line = 164;
+  g_renderDiagnostic.file = source;
 }

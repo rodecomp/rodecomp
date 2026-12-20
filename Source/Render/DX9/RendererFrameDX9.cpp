@@ -27,8 +27,8 @@ void CRenderer::ClearFrame() {
 bool CRendererDX9::Draw() {
   // STRING: st_00823
   static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dLib\\RendererDX9.cpp";
-  g_renderDiagnosticLine = 116;
-  g_renderDiagnosticFile = source;
+  g_renderDiagnostic.line = 116;
+  g_renderDiagnostic.file = source;
   CRendererDX9* renderer = this;
   DeviceOwnerDX9* device = renderer->device;
   if (device->Begin()) {
@@ -36,22 +36,22 @@ bool CRendererDX9::Draw() {
       return false;
     }
 
-    g_renderDiagnosticFile = source;
-    g_renderDiagnosticLine = 131;
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 131;
     renderer->DrawQueues();
-    g_renderDiagnosticFile = source;
-    g_renderDiagnosticLine = 134;
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 134;
     renderer->ClearFrame();
-    g_renderDiagnosticFile = source;
-    g_renderDiagnosticLine = 137;
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 137;
     device->End();
-    g_renderDiagnosticFile = source;
-    g_renderDiagnosticLine = 140;
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 140;
     return true;
   }
 
   this->ClearFrame();
-  g_renderDiagnosticLine = 151;
-  g_renderDiagnosticFile = source;
+  g_renderDiagnostic.line = 151;
+  g_renderDiagnostic.file = source;
   return false;
 }

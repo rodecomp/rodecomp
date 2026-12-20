@@ -846,8 +846,13 @@ public:
 };
 
 extern UIWindowMgr g_windowMgr;
-extern volatile int g_renderDiagnosticLine;
-extern const char* volatile g_renderDiagnosticFile;
+
+struct RenderDiagnostic {
+  int line;
+  const char* file;
+};
+
+extern RenderDiagnostic g_renderDiagnostic;
 extern std::vector<int> g_listTitleLines;
 
 void __fastcall RefreshItemWindows(UIWindowMgr* mgr);

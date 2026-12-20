@@ -396,16 +396,16 @@ bool CRendererDX7::Draw() {
 
   // STRING: st_16857
   static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dlib\\Renderer.cpp";
-  g_renderDiagnosticFile = source;
-  g_renderDiagnosticLine = 325;
+  g_renderDiagnostic.file = source;
+  g_renderDiagnostic.line = 325;
   this->FlushRenderList();
-  g_renderDiagnosticFile = source;
-  g_renderDiagnosticLine = 327;
+  g_renderDiagnostic.file = source;
+  g_renderDiagnostic.line = 327;
   this->ClearFrame();
-  g_renderDiagnosticFile = source;
-  g_renderDiagnosticLine = 328;
+  g_renderDiagnostic.file = source;
+  g_renderDiagnostic.line = 328;
   this->device->EndScene();
-  g_renderDiagnosticFile = source;
-  g_renderDiagnosticLine = 330;
+  g_renderDiagnostic.file = source;
+  g_renderDiagnostic.line = 330;
   return true;
 }
