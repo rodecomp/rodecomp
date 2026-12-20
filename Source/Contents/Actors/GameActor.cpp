@@ -320,8 +320,8 @@ bool CGameActor::ProcessState() {
     this->ProcessMotion();
     {
       const vector3d old = this->placement.position;
-      const float deltaX = this->damageDestX - this->placement.position.x;
-      const float deltaZ = this->damageDestZ - this->placement.position.z;
+      const float deltaX = this->damageDest.x - this->placement.position.x;
+      const float deltaZ = this->damageDest.z - this->placement.position.z;
       const unsigned int remaining = this->render.motionStartTime - timeGetTime() + 200;
       const unsigned int elapsed = timeGetTime() - this->lastProcessStateTime;
       if (remaining != 0) {
@@ -330,8 +330,8 @@ bool CGameActor::ProcessState() {
         this->placement.position.z = deltaZ * static_cast<float>(elapsed) / static_cast<float>(remaining) + old.z;
       }
       if (this->render.isMotionFinished) {
-        this->placement.position.x = this->damageDestX;
-        this->placement.position.z = this->damageDestZ;
+        this->placement.position.x = this->damageDest.x;
+        this->placement.position.z = this->damageDest.z;
         moved = 1;
         this->SetState(ST_STAND, 1);
       }

@@ -1384,9 +1384,9 @@ void CGameActor::SetState(int state, bool resetPosition) {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (this->render.state == ST_DAMAGE && resetPosition == true) {
-    this->placement.position.x = this->damageDestX;
-    this->placement.position.z = this->damageDestZ;
-    this->placement.position.y = mode->scene->terrain->Height(this->damageDestX, this->damageDestZ);
+    this->placement.position.x = this->damageDest.x;
+    this->placement.position.z = this->damageDest.z;
+    this->placement.position.y = mode->scene->terrain->Height(this->damageDest.x, this->damageDest.z);
   }
 
   const std::uint32_t aid = this->render.accountId;

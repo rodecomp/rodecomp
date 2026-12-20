@@ -1679,8 +1679,8 @@ void CNpc::SetState(int state, bool) {
       }
 
       if (this->render.state == ST_DAMAGE) {
-        this->placement.position.x = this->damageDestX;
-        this->placement.position.z = this->damageDestZ;
+        this->placement.position.x = this->damageDest.x;
+        this->placement.position.z = this->damageDest.z;
       }
 
       switch (state) {

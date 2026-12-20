@@ -25466,13 +25466,11 @@ void CGameMode::ProcessIncomingPackets() {
                        position.x, position.z);
       position.y = this->scene->terrain->Height(position.x, position.z);
       if (packet->aid == g_session.m_aid) {
-        this->scene->player->damageDestX = position.x;
-        this->scene->player->damageDestZ = position.z;
+        this->scene->player->damageDest = {position.x, position.z};
         this->scene->player->placement.position = position;
       } else if (CGameActor *actor =
                      static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
-        actor->damageDestX = position.x;
-        actor->damageDestZ = position.z;
+        actor->damageDest = {position.x, position.z};
         actor->placement.position = position;
       }
       break;

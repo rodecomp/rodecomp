@@ -1858,10 +1858,10 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     const int monsterValue = damageMessage->monsterValue;
     const float motionSpeed = damageMessage->motionSpeed;
     if (damageMessage->cellX != -1 && damageMessage->cellY != -1) {
-      mode->CellCenter(damageMessage->cellX, damageMessage->cellY, this->damageDestX, this->damageDestZ);
+      mode->CellCenter(damageMessage->cellX, damageMessage->cellY, this->damageDest.x, this->damageDest.z);
     } else {
-      this->damageDestX = this->placement.position.x;
-      this->damageDestZ = this->placement.position.z;
+      this->damageDest.x = this->placement.position.x;
+      this->damageDest.z = this->placement.position.z;
     }
 
     int job = this->GetEffectiveJob(-1);
@@ -2478,8 +2478,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
       this->UnRegisterPos();
       if (lying == true) {
-        this->damageDestX = this->placement.position.x;
-        this->damageDestZ = this->placement.position.z;
+        this->damageDest.x = this->placement.position.x;
+        this->damageDest.z = this->placement.position.z;
       }
       this->SetState(ST_MOVE, lying);
       this->pathStartCell = 0;

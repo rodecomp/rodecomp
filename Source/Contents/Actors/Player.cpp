@@ -411,8 +411,8 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
   }
 
   if (current == ST_DAMAGE && resetPosition == true) {
-    this->placement.position.x = this->damageDestX;
-    this->placement.position.z = this->damageDestZ;
+    this->placement.position.x = this->damageDest.x;
+    this->placement.position.z = this->damageDest.z;
   }
 
   switch (state) {
@@ -4481,8 +4481,8 @@ void CPc::SetState(int state, bool resetPosition) {
 
   const int current = this->render.state;
   if (current == ST_DAMAGE && resetPosition == true) {
-    this->placement.position.x = this->damageDestX;
-    this->placement.position.z = this->damageDestZ;
+    this->placement.position.x = this->damageDest.x;
+    this->placement.position.z = this->damageDest.z;
   }
 
   int action;
