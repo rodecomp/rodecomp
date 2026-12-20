@@ -23,6 +23,7 @@ public:
   void OnMouseMove(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void ClearItems();
+  void SetCommandEnabled(const int& command, const bool& enabled);
 
 protected:
   int ItemIndexAt(const int& x, const int& y) const;

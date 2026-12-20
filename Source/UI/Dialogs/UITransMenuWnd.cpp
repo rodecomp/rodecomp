@@ -119,3 +119,13 @@ UITransMenuWnd::UITransMenuWnd() : UIFrameWnd(0) {
 void UITransMenuWnd::ClearItems() {
   this->m_items.clear();
 }
+
+// OFFSET: 0x00951A20
+// FUNCTION: fn_48919
+void UITransMenuWnd::SetCommandEnabled(const int& command, const bool& enabled) {
+  for (unsigned i = 0; i < this->m_items.size(); ++i) {
+    if (command == this->m_items[i].command) {
+      this->m_items[i].enabled = enabled;
+    }
+  }
+}
