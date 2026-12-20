@@ -152,6 +152,41 @@ inline void CRendererDX9::DrawNoDepthCustomBlendQueue() {
   }
 }
 
+// INLINED
+inline void CRendererDX9::DrawBlendCommand(RenderCommand* const& command) {
+  BindQueueTexture(*this, 0, command->texture);
+  this->SetTextureMode(command->textureMode);
+  this->device->SetRenderState(D3DRS_SRCBLEND, command->sourceBlend);
+  this->device->SetRenderState(D3DRS_DESTBLEND, command->destinationBlend);
+  this->DrawPrimitive(command);
+}
+
+// OFFSET: 0x005662D0
+// FUNCTION: fn_48899
+inline void CRendererDX9::DrawCustomBlendQueue() {
+  ScopedDeviceStateDX9 restore = this->device->CaptureState();
+  this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
+  this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
+  this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
+  this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
+  for (RenderCommand*& command : this->customBlendQueue) {
+    this->DrawBlendCommand(command);
+  }
+}
+
+// OFFSET: 0x005674C0
+// FUNCTION: fn_48900
+inline void CRendererDX9::DrawTopmostCustomBlendQueue() {
+  ScopedDeviceStateDX9 restore = this->device->CaptureState();
+  this->device->SetRenderState(D3DRS_FOGENABLE, 0);
+  this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
+  for (RenderCommand*& command : this->topmostCustomBlendQueue) {
+    if (command) {
+      this->DrawBlendCommand(command);
+    }
+  }
+}
+
 // OFFSET: 0x00567610
 // FUNCTION: fn_02229
 void CRendererDX9::DrawQueues() {
@@ -166,43 +201,16 @@ void CRendererDX9::DrawQueues() {
   this->device->SetRenderState(D3DRS_ALPHAREF, 1);
   this->device->SetRenderState(D3DRS_ALPHABLENDENABLE, 1);
   this->DrawAuxiliaryQueue();
-  const auto drawCommand = [&](RenderCommand* const& command) {
-    BindQueueTexture(*this, 0, command->texture);
-    this->SetTextureMode(command->textureMode);
-    this->device->SetRenderState(D3DRS_SRCBLEND, command->sourceBlend);
-    this->device->SetRenderState(D3DRS_DESTBLEND, command->destinationBlend);
-    this->DrawPrimitive(command);
-  };
-
-  {
-    ScopedDeviceStateDX9 restore = this->device->CaptureState();
-    this->device->SetRenderState(D3DRS_FOGENABLE, 0);
-  this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
-    for (RenderCommand*& command : this->topmostCustomBlendQueue) {
-      if (command) {
-        drawCommand(command);
-      }
-    }
-  }
-
+  this->DrawTopmostCustomBlendQueue();
   this->DrawTopmostAlphaQueue();
   this->DrawDepthSortedAlphaQueue();
   this->DrawDepthSortedAdditiveQueue();
   this->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
   this->DrawAlphaQueues();
   this->DrawHighAlphaRefQueue();
-    this->device->SetRenderState(D3DRS_FOGENABLE, 0);
+  this->device->SetRenderState(D3DRS_FOGENABLE, 0);
   this->DrawAdditiveQueue();
-  {
-    ScopedDeviceStateDX9 restore = this->device->CaptureState();
-    this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
-    this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
-    this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
-  this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-    for (RenderCommand*& command : this->customBlendQueue) {
-      drawCommand(command);
-    }
-  }
+  this->DrawCustomBlendQueue();
 
   this->device->SetRenderState(D3DRS_ZENABLE, D3DZB_FALSE);
   this->DrawNoDepthAdditiveQueue();

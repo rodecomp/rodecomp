@@ -44,6 +44,9 @@ public:
   void DrawAdditiveQueue();
   void DrawNoDepthAdditiveQueue();
   void DrawTopmostAlphaQueue();
+  void DrawTopmostCustomBlendQueue();
+  void DrawCustomBlendQueue();
+  void DrawBlendCommand(RenderCommand* const& command);
   void DrawOpaqueQueues();
   void DrawGroundQueues();
   void DrawAlphaQueues();
