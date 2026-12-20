@@ -56,28 +56,6 @@ struct GradeEnchantClosePacket {
 };
 #pragma pack(pop)
 
-// INLINED
-static inline int MaterialRowAt(int x, int y) {
-  if (x < 158 || x > 393) {
-    return -1;
-  }
-
-  if (y < 102 || y > 219) {
-    return -1;
-  }
-
-  const int row = (y - 102) / 40;
-  if (y > row * 40 + 139) {
-    return -1;
-  }
-
-  if (row >= 3) {
-    return -1;
-  }
-
-  return row;
-}
-
 // OFFSET: 0x007E68F0
 // FUNCTION: fn_09738
 UIGradeEnchantWnd::UIGradeEnchantWnd()
@@ -159,6 +137,29 @@ int UIGradeEnchantWnd::SelectedMaterialZeny() {
   }
 
   return 0;
+}
+
+// OFFSET: 0x007E76F0
+// FUNCTION: fn_48893
+int UIGradeEnchantWnd::MaterialRowAt(int x, int y) {
+  if (x < 158 || x > 393) {
+    return -1;
+  }
+
+  if (y < 102 || y > 219) {
+    return -1;
+  }
+
+  const int row = (y - 102) / 40;
+  if (y > row * 40 + 139) {
+    return -1;
+  }
+
+  if (row >= 3) {
+    return -1;
+  }
+
+  return row;
 }
 
 // OFFSET: 0x007E7740
@@ -417,7 +418,7 @@ void UIGradeEnchantWnd::OnLBtnUp(int x, int y) {
     return;
   }
 
-  const int row = MaterialRowAt(x, y);
+  const int row = this->MaterialRowAt(x, y);
   if (row < 0 || static_cast<unsigned>(row) >= this->materials.size()) {
     return;
   }
@@ -438,7 +439,7 @@ void UIGradeEnchantWnd::OnLBtnUp(int x, int y) {
 // OFFSET: 0x007E8B30
 // FUNCTION: fn_09761
 void UIGradeEnchantWnd::OnMouseHover(int x, int y) {
-  this->hoverMaterial = MaterialRowAt(x, y);
+  this->hoverMaterial = this->MaterialRowAt(x, y);
 }
 
 // OFFSET: 0x007E8BB0
@@ -549,7 +550,7 @@ void UIGradeEnchantWnd::OnRBtnUp(int x, int y) {
   }
 
   if (this->state == GRADEENCHANT_STATE_READY) {
-    const int row = MaterialRowAt(x, y);
+    const int row = this->MaterialRowAt(x, y);
     if (row >= 0 && static_cast<unsigned>(row) < this->materials.size()) {
       UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
       if (window) {
