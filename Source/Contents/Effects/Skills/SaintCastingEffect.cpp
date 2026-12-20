@@ -232,43 +232,46 @@ void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
     static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) +
                      particle->angle) %
     360;
+  const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
   const float spread = radius * g_cosTable[tilt];
   const float height = radius * g_sinTable[tilt];
-  const float cosine = g_cosTable[angle];
-  const float offsetZ = spread * sine;
   const float offsetX = spread * cosine;
+  const float offsetZ = spread * sine;
 
   EffectPoint points[2];
-  points[0].x = cosine * particle->scale;
-  points[0].y = 0.0f;
-  points[0].z = sine * particle->scale;
-  points[1].x = points[0].x + offsetX;
-  points[1].y = points[0].y - height;
-  points[1].z = points[0].z + offsetZ;
-
+  const vector3d direction = {cosine, 0.0f, sine};
+  points[0].x = direction.x * particle->scale;
+  points[0].y = direction.y;
+  points[0].z = direction.z * particle->scale;
   particle->vertices[3].x = points[0].x;
   particle->vertices[3].y = points[0].y;
   particle->vertices[3].z = points[0].z;
+
+  const EffectPoint inner = points[0];
+  points[1].x = inner.x + offsetX;
+  points[1].y = inner.y - height;
+  points[1].z = inner.z + offsetZ;
   particle->vertices[1].x = points[1].x;
   particle->vertices[1].y = points[1].y;
   particle->vertices[1].z = points[1].z;
 
+  EffectPoint* previous = this->lastPoints;
   if (segment != 0) {
-    particle->vertices[0].x = this->lastPoints[1].x;
-    particle->vertices[0].y = this->lastPoints[1].y;
-    particle->vertices[0].z = this->lastPoints[1].z;
-    particle->vertices[2].x = this->lastPoints[0].x;
-    particle->vertices[2].y = this->lastPoints[0].y;
-    particle->vertices[2].z = this->lastPoints[0].z;
+    particle->vertices[0].x = previous[1].x;
+    particle->vertices[0].y = previous[1].y;
+    particle->vertices[0].z = previous[1].z;
+    particle->vertices[2].x = previous[0].x;
+    particle->vertices[2].y = previous[0].y;
+    particle->vertices[2].z = previous[0].z;
   }
 
-  this->lastPoints[0].x = points[0].x;
-  this->lastPoints[0].y = points[0].y;
-  this->lastPoints[0].z = points[0].z;
-  this->lastPoints[1].x = points[1].x;
-  this->lastPoints[1].y = points[1].y;
-  this->lastPoints[1].z = points[1].z;
+  previous[0].x = points[0].x;
+  previous[0].y = points[0].y;
+  previous[0].z = points[0].z;
+  previous[1].x = points[1].x;
+  previous[1].y = points[1].y;
+  previous[1].z = points[1].z;
 }
 
 // INLINED
