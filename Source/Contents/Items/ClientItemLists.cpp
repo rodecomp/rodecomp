@@ -284,22 +284,6 @@ static __forceinline void AddMerchantShopPacketItem(std::int16_t index, int amou
   g_session.AddMerchantShopItem(item);
 }
 
-#pragma pack(push, 1)
-struct ActiveQuestPacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t questId;
-  /* 0006 */ bool active;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1F570
-// FUNCTION: fn_48645
-void CGameMode::ReceiveActiveQuest(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ActiveQuestPacket*>(data);
-  g_renewQuestMgr->SetOngoingQuestState(packet->questId, packet->active);
-  g_renewQuestMgr->UpdateQuestWindows();
-}
-
 // OFFSET: 0x00D1F5A0
 // FUNCTION: fn_21640
 void CGameMode::ReceiveItem1738Add(const unsigned char* data) {

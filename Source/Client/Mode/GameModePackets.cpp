@@ -23626,6 +23626,11 @@ struct PACKET_ZC_NORMAL_SYSTEM_MSG {
   /* 0004 */ char text[1];
 };
 
+struct SelectDealTypePacket {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ int naid;
+};
+
 struct PACKET_ZC_PROPERTY_HOMUN_NO_ACCESSORY2 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ char name[24];
@@ -23633,14 +23638,7 @@ struct PACKET_ZC_PROPERTY_HOMUN_NO_ACCESSORY2 {
   /* 001B */ std::int16_t level;
   /* 001D */ std::int16_t hunger;
   /* 001F */ std::int16_t intimacy;
-  /* 0021 */ std::int16_t atk2;
-  /* 0023 */ std::int16_t matk;
-  /* 0025 */ std::int16_t hit;
-  /* 0027 */ std::int16_t crit;
-  /* 0029 */ std::int16_t def;
-  /* 002B */ std::int16_t mdef;
-  /* 002D */ std::int16_t flee;
-  /* 002F */ std::int16_t amotion;
+  /* 0021 */ std::int16_t stats[8];
   /* 0031 */ int hp;
   /* 0035 */ int maxHp;
   /* 0039 */ int sp;
@@ -23949,6 +23947,37 @@ void CGameMode::ProcessVendingSalePacket(const unsigned char* packet) {
   this->ProcessVendingSale(p.time, p.index, p.amount, p.totalPrice, p.price);
 }
 
+// OFFSET: 0x00D195A0
+// FUNCTION: fn_48637
+void CGameMode::ReceiveAddSkill3(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SKILLINFO_UPDATE3*>(data);
+  this->ReceiveLearnedSkill(packet->id, packet->level, packet->inf, packet->upFlag, packet->sp, packet->range, packet->level2);
+}
+
+// OFFSET: 0x00D1BFD0
+// FUNCTION: fn_48638
+void CGameMode::ReceiveAckAddItemToCart(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_ADDITEM_TO_CART*>(data);
+  switch (packet->result) {
+  case ADDITEM_TO_CART_FAIL_WEIGHT:
+    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+    break;
+  case ADDITEM_TO_CART_FAIL_COUNT:
+    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INSUFFICIENT_OVER_COUNT)), 0xFF, 0, 0, 0);
+    break;
+  }
+}
+
+// OFFSET: 0x00D1F570
+// FUNCTION: fn_48645
+void CGameMode::ReceiveActiveQuest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACTIVE_QUEST*>(data);
+  g_renewQuestMgr->SetOngoingQuestState(packet->questId, packet->active);
+  g_renewQuestMgr->UpdateQuestWindows();
+}
+
 // OFFSET: 0x00D211E0
 // FUNCTION: fn_48413
 void CGameMode::ReceiveAddSkill(const unsigned char* data) {
@@ -24020,6 +24049,113 @@ void CGameMode::ReceiveOpenEditDialogString(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const DispelPacket*>(data);
   if (this->scene->GetGameActorByAID(packet->aid) || packet->aid == 0) {
     g_windowMgr.EnsureWindow(WID_NPCTEXTEDITDIALOGWND)->SendMsg(nullptr, UM_SETNAID, static_cast<int>(packet->aid), 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D3D2F0
+// FUNCTION: fn_21801
+void CGameMode::ReceivePlayerMessage82(const unsigned char* packet) {
+  const auto* value = reinterpret_cast<const PACKET_ZC_PROGRESS*>(packet);
+  CPlayer* player = this->scene->player;
+  if (!player) {
+    return;
+  }
+
+  player->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(value->time * 1000), 0, 0, 0, 0, 0);
+  g_session.m_playerMessage82Pending = true;
+}
+
+// OFFSET: 0x00D3D340
+// FUNCTION: fn_48644
+void CGameMode::ReceiveProgressCancel(const unsigned char* data) {
+  if (CPlayer* player = this->scene->player) {
+    player->SendMsg(nullptr, AM_DELETE_SKILL_RECHARGEGAGE, 0, 0, 0, 0, 0, 0);
+    if (player->render.state == ST_BEGIN_SKILL) {
+      player->SetState(ST_STAND, 1);
+    }
+  }
+}
+
+// OFFSET: 0x00D3D560
+// FUNCTION: fn_48562
+void CGameMode::ReceiveHomunculusInfo4(const unsigned char* data) {
+  if (!data) {
+    return;
+  }
+
+  const PACKET_ZC_PROPERTY_HOMUN_NO_ACCESSORY2* packet = reinterpret_cast<const PACKET_ZC_PROPERTY_HOMUN_NO_ACCESSORY2*>(data);
+  int* stats = g_session.m_homunStats;
+  StringFormat(g_session.m_homunName, 32, static_cast<std::size_t>(-1), "%s", packet->name);
+  g_session.homunNameModified = packet->flags;
+  g_session.m_homunLevel = packet->level;
+  g_session.homunHunger = packet->hunger;
+  g_session.RefreshHomunculusInfo();
+  int& notified = g_session.m_homunHungerNotified;
+  const int state = packet->hunger;
+  switch (state) {
+  case 1:
+  case 5:
+  case 10:
+    if (notified != state) {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
+      notified = packet->hunger;
+    }
+  }
+
+  g_session.homunFriendly = packet->intimacy;
+  for (int i = 0; i < 8; ++i) {
+    stats[i] = packet->stats[i];
+  }
+  g_session.m_homunHp = packet->hp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunMaxHp = packet->maxHp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunSp = packet->sp;
+  g_session.RefreshHomunculusInfo();
+  g_session.homunMaxSp = packet->maxSp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunExp = packet->exp;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunMaxExp = packet->expNext;
+  g_session.RefreshHomunculusInfo();
+  g_session.m_homunSkillPoint = packet->skillPoints;
+  g_session.InvalidateWindowFrames();
+  if (g_windowMgr.homunculusSkillWnd) {
+    g_windowMgr.homunculusSkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  }
+
+  g_session.m_homunAttackRange = packet->range;
+}
+
+// OFFSET: 0x00D400C0
+// FUNCTION: fn_48642
+void CGameMode::ReceiveSelectDealType(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const SelectDealTypePacket*>(data);
+  this->isOnQuest = 1;
+  g_windowMgr.EnsureWindow(WID_CHOOSESELLBUYWND)->SendMsg(nullptr, UM_SETNAID, packet->naid, 0, 0, 0);
+  g_windowMgr.CloseWindow(WID_ITEMSHOPWND);
+  g_windowMgr.CloseWindow(WID_ITEMPURCHASEWND);
+  g_windowMgr.CloseWindow(WID_ITEMSELLWND);
+}
+
+// OFFSET: 0x00D44F20
+// FUNCTION: fn_48640
+void CGameMode::ReceiveStarPlace(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_STARPLACE*>(data);
+  g_windowMgr.EnsureWindow(WID_STARPLACEACCEPTWND)->SendMsg(nullptr, UM_SET_BABY_MSG, static_cast<signed char>(packet->place), 0, 0, 0);
+}
+
+// OFFSET: 0x00D49C70
+// FUNCTION: fn_48641
+void CGameMode::ReceiveAckItemRepair(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_ITEMREPAIR*>(data);
+  switch (packet->result) {
+  case ITEMREPAIR_SUCCESS:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_REPAIR_SUCCEESS)), 0xFFFF00, 0, 0, 0);
+    break;
+  case ITEMREPAIR_FAIL:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_REPAIR_FAIL)), 0xFF, 0, 0, 0);
+    break;
   }
 }
 
@@ -25813,15 +25949,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_SPRITE_CHANGE:
       this->ReceiveSpriteChange(g_gameModePacketBuffer);
       break;
-    case ID_ZC_SELECT_DEALTYPE: {
-      const auto* packet = reinterpret_cast<const ValuePacket*>(g_gameModePacketBuffer);
-      this->isOnQuest = 1;
-      g_windowMgr.EnsureWindow(WID_CHOOSESELLBUYWND)->SendMsg(nullptr, UM_SETNAID, packet->value, 0, 0, 0);
-      g_windowMgr.CloseWindow(WID_ITEMSHOPWND);
-      g_windowMgr.CloseWindow(WID_ITEMPURCHASEWND);
-      g_windowMgr.CloseWindow(WID_ITEMSELLWND);
+    case ID_ZC_SELECT_DEALTYPE:
+      this->ReceiveSelectDealType(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_PC_PURCHASE_ITEMLIST:
       this->ReceivePcPurchaseItemList(g_gameModePacketBuffer);
       break;
@@ -26319,11 +26449,9 @@ void CGameMode::ProcessIncomingPackets() {
       GetRagConnection().Send(sizeof(packet), packet);
       break;
     }
-    case ID_ZC_STARPLACE: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_STARPLACE*>(g_gameModePacketBuffer);
-      g_windowMgr.EnsureWindow(WID_STARPLACEACCEPTWND)->SendMsg(nullptr, UM_SET_BABY_MSG, static_cast<signed char>(packet->place), 0, 0, 0);
+    case ID_ZC_STARPLACE:
+      this->ReceiveStarPlace(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_NOTIFY_BIND_ON_EQUIP: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_BIND_ON_EQUIP*>(g_gameModePacketBuffer);
       ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
@@ -26356,14 +26484,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_SKILL_POSTDELAY_LIST2:
       this->LoadCooldownSnapshot(g_gameModePacketBuffer);
       break;
-    case ID_ZC_PROGRESS: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_PROGRESS*>(g_gameModePacketBuffer);
-      if (CPlayer *player = this->scene->player) {
-        player->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(packet->time * 1000), 0, 0, 0, 0, 0);
-        g_session.m_playerMessage82Pending = true;
-      }
+    case ID_ZC_PROGRESS:
+      this->ReceivePlayerMessage82(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_PROGRESS_ACTOR: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_PROGRESSBAR_UNIT*>(g_gameModePacketBuffer);
       if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
@@ -26372,12 +26495,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_PROGRESS_CANCEL:
-      if (CPlayer *player = this->scene->player) {
-        player->SendMsg(nullptr, AM_DELETE_SKILL_RECHARGEGAGE, 0, 0, 0, 0, 0, 0);
-        if (player->render.state == ST_BEGIN_SKILL) {
-          player->SetState(ST_STAND, 1);
-        }
-      }
+      this->ReceiveProgressCancel(g_gameModePacketBuffer);
       break;
     case ID_ZC_BATTLEFIELD_CHAT:
       this->ReceiveActorBroadcastText(g_gameModePacketBuffer);
@@ -26554,12 +26672,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_UPDATE_MISSION_HUNT_EX:
       this->ReceiveQuestHuntUpdate2(g_gameModePacketBuffer);
       break;
-    case ID_ZC_ACTIVE_QUEST: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_ACTIVE_QUEST*>(g_gameModePacketBuffer);
-      g_renewQuestMgr->SetOngoingQuestState(packet->questId, packet->active);
-      g_renewQuestMgr->UpdateQuestWindows();
+    case ID_ZC_ACTIVE_QUEST:
+      this->ReceiveActiveQuest(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_ADD_QUEST_EX:
       this->ReceiveAddQuest(g_gameModePacketBuffer);
       break;
@@ -26601,15 +26716,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_ADD_SKILL:
       this->ReceiveAddSkill(g_gameModePacketBuffer);
       break;
-    case ID_ZC_ADD_SKILL3: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_SKILLINFO_UPDATE3*>(g_gameModePacketBuffer);
-      this->ReceiveLearnedSkill(
-          packet->id, packet->level,
-          packet->inf, packet->upFlag,
-          packet->sp, packet->range,
-          packet->level2);
+    case ID_ZC_ADD_SKILL3:
+      this->ReceiveAddSkill3(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_NOTIFY_SKILL:
       this->ReceiveActorSkillAction(g_gameModePacketBuffer);
       break;
@@ -26852,20 +26961,9 @@ void CGameMode::ProcessIncomingPackets() {
       g_session.ClearMerchantShopItems();
       g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
       break;
-    case ID_ZC_ACK_ADDITEM_TO_CART: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_ADDITEM_TO_CART*>(g_gameModePacketBuffer);
-      switch (packet->result) {
-      case ADDITEM_TO_CART_FAIL_WEIGHT:
-        g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_WEIGHT)), 0xFF, 0, 0, 0);
-        break;
-      case ADDITEM_TO_CART_FAIL_COUNT:
-        g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INSUFFICIENT_OVER_COUNT)), 0xFF, 0, 0, 0);
-        break;
-      }
+    case ID_ZC_ACK_ADDITEM_TO_CART:
+      this->ReceiveAckAddItemToCart(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_ADD_ITEM_TO_CART: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ADD_ITEM_TO_CART*>(g_gameModePacketBuffer);
       ITEM_INFO item;
@@ -27573,18 +27671,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_ACK_WEAPONREFINE:
       this->ReceiveItemObtainNotice(g_gameModePacketBuffer);
       break;
-    case ID_ZC_ACK_ITEMREPAIR: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_ITEMREPAIR*>(g_gameModePacketBuffer);
-      switch (packet->result) {
-      case ITEMREPAIR_SUCCESS:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_REPAIR_SUCCEESS)), 0xFFFF00, 0, 0, 0);
-        break;
-      case ITEMREPAIR_FAIL:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_REPAIR_FAIL)), 0xFF, 0, 0, 0);
-        break;
-      }
+    case ID_ZC_ACK_ITEMREPAIR:
+      this->ReceiveAckItemRepair(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_ACK_REQMAKINGITEM:
       this->ReceiveItemEffectResult(g_gameModePacketBuffer);
       break;
@@ -28113,53 +28202,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_PROPERTY_HOMUN_NO_ACCESSORY:
       this->ReceiveHomunculusInfo2(g_gameModePacketBuffer);
       break;
-    case ID_ZC_PROPERTY_HOMUN_NO_ACCESSORY2: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_PROPERTY_HOMUN_NO_ACCESSORY2*>(g_gameModePacketBuffer);
-      StringFormat(g_session.m_homunName, 32, static_cast<std::size_t>(-1), "%s",
-                   packet->name);
-      g_session.homunNameModified = packet->flags;
-      g_session.m_homunLevel = packet->level;
-      g_session.homunHunger = packet->hunger;
-      g_session.RefreshHomunculusInfo();
-      switch (packet->hunger) {
-      case 1:
-      case 5:
-      case 10:
-        if (g_session.m_homunHungerNotified != packet->hunger) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
-          g_session.m_homunHungerNotified = packet->hunger;
-        }
-        break;
-      }
-      g_session.homunFriendly = packet->intimacy;
-      g_session.m_homunStats[0] = packet->atk2;
-      g_session.m_homunStats[1] = packet->matk;
-      g_session.m_homunStats[2] = packet->hit;
-      g_session.m_homunStats[3] = packet->crit;
-      g_session.m_homunStats[4] = packet->def;
-      g_session.m_homunStats[5] = packet->mdef;
-      g_session.m_homunStats[6] = packet->flee;
-      g_session.m_homunStats[7] = packet->amotion;
-      g_session.m_homunHp = packet->hp;
-      g_session.RefreshHomunculusInfo();
-      g_session.m_homunMaxHp = packet->maxHp;
-      g_session.RefreshHomunculusInfo();
-      g_session.m_homunSp = packet->sp;
-      g_session.RefreshHomunculusInfo();
-      g_session.homunMaxSp = packet->maxSp;
-      g_session.RefreshHomunculusInfo();
-      g_session.m_homunExp = packet->exp;
-      g_session.RefreshHomunculusInfo();
-      g_session.m_homunMaxExp = packet->expNext;
-      g_session.RefreshHomunculusInfo();
-      g_session.m_homunSkillPoint = packet->skillPoints;
-      g_session.InvalidateWindowFrames();
-      if (g_windowMgr.homunculusSkillWnd) {
-        g_windowMgr.homunculusSkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-      }
-      g_session.m_homunAttackRange = packet->range;
+    case ID_ZC_PROPERTY_HOMUN_NO_ACCESSORY2:
+      this->ReceiveHomunculusInfo4(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_HO_PAR_CHANGE:
       this->ReceiveHomunculusProperty(g_gameModePacketBuffer);
       break;

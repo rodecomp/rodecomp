@@ -226,24 +226,6 @@ struct HomunculusInfoPacket3 {
   /* 0053 */ std::int16_t attackRange;
 };
 
-struct HomunculusInfoPacket4 {
-  /* 0000 */ std::int16_t id;
-  /* 0002 */ char name[24];
-  /* 001A */ unsigned char flags;
-  /* 001B */ std::int16_t level;
-  /* 001D */ std::int16_t hunger;
-  /* 001F */ std::int16_t intimacy;
-  /* 0021 */ std::int16_t stats[8];
-  /* 0031 */ int hp;
-  /* 0035 */ int maxHp;
-  /* 0039 */ int sp;
-  /* 003D */ int maxSp;
-  /* 0041 */ int exp;
-  /* 0045 */ int maxExp;
-  /* 0049 */ std::int16_t skillPoints;
-  /* 004B */ std::int16_t attackRange;
-};
-
 using ItemRewardOption = ItemOptionRecord;
 
 struct ItemRewardPacket {
@@ -419,12 +401,6 @@ struct PACKET_ZC_PET_ACT {
   /* 0006 */ int data;
 };
 
-struct PlayerMessage82Packet {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t unknown_0002;
-  /* 0006 */ int rechargeTime;
-};
-
 struct PACKET_ZC_READ_BOOK {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ int bookId;
@@ -583,7 +559,6 @@ static_assert(sizeof(PACKET_ZC_PC_CASH_POINT_UPDATE) == 0xC);
 static_assert(sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST2) == 0x17);
 static_assert(sizeof(PACKET_ZC_PC_SELL_ITEMLIST) == 0xE);
 static_assert(sizeof(PACKET_ZC_PET_ACT) == 0xA);
-static_assert(sizeof(PlayerMessage82Packet) == 0xA);
 static_assert(sizeof(PACKET_ZC_READ_BOOK) == 0xA);
 static_assert(sizeof(PACKET_ZC_REPLY_REMAINTIME) == 0xE);
 static_assert(sizeof(PACKET_ZC_REQ_GROUPINFO_CHANGE_V2) == 8);
@@ -1113,30 +1088,6 @@ void CGameMode::ReceiveNpcBgm(const unsigned char* packet) {
 void CGameMode::IgnoreRemovedPacket1(const unsigned char*) {
 }
 
-// OFFSET: 0x00D3D2F0
-// FUNCTION: fn_21801
-void CGameMode::ReceivePlayerMessage82(const unsigned char* packet) {
-  const auto* value = reinterpret_cast<const PlayerMessage82Packet*>(packet);
-  CPlayer* player = this->scene->player;
-  if (!player) {
-    return;
-  }
-
-  player->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(value->rechargeTime * 1000), 0, 0, 0, 0, 0);
-  g_session.m_playerMessage82Pending = true;
-}
-
-// OFFSET: 0x00D3D340
-// FUNCTION: fn_48644
-void CGameMode::ReceiveProgressCancel(const unsigned char* data) {
-  if (CPlayer* player = this->scene->player) {
-    player->SendMsg(nullptr, AM_DELETE_SKILL_RECHARGEGAGE, 0, 0, 0, 0, 0, 0);
-    if (player->render.state == ST_BEGIN_SKILL) {
-      player->SetState(ST_STAND, 1);
-    }
-  }
-}
-
 // OFFSET: 0x00D3D390
 // FUNCTION: fn_21802
 void CGameMode::ReceiveHomunculusInfo(const unsigned char* data) {
@@ -1183,57 +1134,6 @@ void CGameMode::ReceiveHomunculusInfo(const unsigned char* data) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
     notified = packet->hunger;
   }
-}
-
-// OFFSET: 0x00D3D560
-// FUNCTION: fn_48562
-void CGameMode::ReceiveHomunculusInfo4(const unsigned char* data) {
-  if (!data) {
-    return;
-  }
-
-  const HomunculusInfoPacket4* packet = reinterpret_cast<const HomunculusInfoPacket4*>(data);
-  int* stats = g_session.m_homunStats;
-  StringFormat(g_session.m_homunName, 32, static_cast<std::size_t>(-1), "%s", packet->name);
-  g_session.homunNameModified = packet->flags;
-  g_session.m_homunLevel = packet->level;
-  g_session.homunHunger = packet->hunger;
-  g_session.RefreshHomunculusInfo();
-  int& notified = g_session.m_homunHungerNotified;
-  const int state = packet->hunger;
-  switch (state) {
-  case 1:
-  case 5:
-  case 10:
-    if (notified != state) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
-      notified = packet->hunger;
-    }
-  }
-
-  g_session.homunFriendly = packet->intimacy;
-  for (int i = 0; i < 8; ++i) {
-    stats[i] = packet->stats[i];
-  }
-  g_session.m_homunHp = packet->hp;
-  g_session.RefreshHomunculusInfo();
-  g_session.m_homunMaxHp = packet->maxHp;
-  g_session.RefreshHomunculusInfo();
-  g_session.m_homunSp = packet->sp;
-  g_session.RefreshHomunculusInfo();
-  g_session.homunMaxSp = packet->maxSp;
-  g_session.RefreshHomunculusInfo();
-  g_session.m_homunExp = packet->exp;
-  g_session.RefreshHomunculusInfo();
-  g_session.m_homunMaxExp = packet->maxExp;
-  g_session.RefreshHomunculusInfo();
-  g_session.m_homunSkillPoint = packet->skillPoints;
-  g_session.InvalidateWindowFrames();
-  if (g_windowMgr.homunculusSkillWnd) {
-    g_windowMgr.homunculusSkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  }
-
-  g_session.m_homunAttackRange = packet->attackRange;
 }
 
 // OFFSET: 0x00D3D710
@@ -1727,24 +1627,6 @@ void CGameMode::ReceiveWindow181Message(const unsigned char* packet) {
   if (window) {
     window->SendMsg(nullptr, UM_REFRESH, 1, packet[2], 0, 0);
   }
-}
-
-#pragma pack(push, 1)
-struct SelectDealTypePacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ int naid;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D400C0
-// FUNCTION: fn_48642
-void CGameMode::ReceiveSelectDealType(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const SelectDealTypePacket*>(data);
-  this->isOnQuest = 1;
-  g_windowMgr.EnsureWindow(WID_CHOOSESELLBUYWND)->SendMsg(nullptr, UM_SETNAID, packet->naid, 0, 0, 0);
-  g_windowMgr.CloseWindow(WID_ITEMSHOPWND);
-  g_windowMgr.CloseWindow(WID_ITEMPURCHASEWND);
-  g_windowMgr.CloseWindow(WID_ITEMSELLWND);
 }
 
 // OFFSET: 0x00D40120
