@@ -13118,7 +13118,7 @@ namespace {
 // FUNCTION: fn_21774
 void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NPC_MARKET_PURCHASE_RESULT*>(packet);
-  const int count = static_cast<unsigned int>(p->packetLength - 6) / sizeof(ParaResultRecord);
+  int count = static_cast<unsigned int>(p->packetLength - 6) / sizeof(ParaResultRecord);
   switch (p->result) {
   case PURCHASE_SUCCEED:
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -13155,7 +13155,7 @@ void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
 
   UIParaResultWnd* window = dynamic_cast<UIParaResultWnd*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_PARARESULTWND)));
   const ParaResultRecord* records = reinterpret_cast<const ParaResultRecord*>(p + 1);
-  for (int i = 0; i - count < 0; ++i) {
+  for (int i = 0; i < count; ++i) {
     const ParaResultRecord record = records[i];
     RawItemBasic item = {};
     _itoa(record.itemId, item.itemId, 10);
@@ -13166,7 +13166,9 @@ void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
     window->AddItem(item, record.quantity);
   }
 
-  window->SendMsg(nullptr, UM_SETTITLE, (count - 2 > 0 ? count - 2 : 0) * 32 + 120, 0, 0, 0);
+  count -= 2;
+  count = count <= 0 ? 0 : count;
+  window->SendMsg(nullptr, UM_SETTITLE, count * 32 + 120, 0, 0, 0);
   window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
 }
 
