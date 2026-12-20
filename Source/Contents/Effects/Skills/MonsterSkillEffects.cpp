@@ -1569,20 +1569,6 @@ void CFromTheAbyssEffect::OnProcess() {
   }
 }
 
-// INLINED
-static __forceinline void FollowAbyssOwner(const CFromTheAbyssEffect* effect, CEZ2STRParticle* emitter) {
-  const vector3d origin = effect->positionVector;
-  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  vector3d viewPosition = {origin.x * view.values[0] + origin.y * view.values[3] + origin.z * view.values[6] + view.values[9],
-                           origin.x * view.values[1] + origin.y * view.values[4] + origin.z * view.values[7] + view.values[10],
-                           origin.x * view.values[2] + origin.y * view.values[5] + origin.z * view.values[8] + view.values[11]};
-  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-  viewPosition += emitter->offset;
-  vector3d world;
-  TransformPoint(world, inverse, viewPosition);
-  emitter->position = world;
-}
-
 // OFFSET: 0x007154A0
 // FUNCTION: fn_07269
 void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> particle) {
@@ -1601,10 +1587,10 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
       entry.emitter = nullptr;
       return;
     }
-    FollowAbyssOwner(this, emitter);
+    this->ProcessEmitter(emitter);
     break;
   case ABYSS_PARTICLE_LOOP:
-    FollowAbyssOwner(this, emitter);
+    this->ProcessEmitter(emitter);
     break;
   case ABYSS_PARTICLE_CREATE:
     if (IsEmitterAlive(emitter) != true) {
@@ -1625,18 +1611,14 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
       entry.emitter = dying;
       return;
     }
-    FollowAbyssOwner(this, emitter);
+    this->ProcessEmitter(emitter);
     break;
-  default:
-    return;
   }
-
-  emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
 // OFFSET: 0x00715D30
 // FUNCTION: fn_48869
-void CFromTheAbyssEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+__forceinline void CFromTheAbyssEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (!emitter) {
     return;
   }
@@ -2446,12 +2428,11 @@ void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
   }
 
   particle->scale -= particle->scale / static_cast<float>(alpha);
-  const float fall = particle->speedParameter * g_projectionDepthNumerator;
-  particle->offset = Add(particle->offset, vector3d{0.0f, -fall, 0.0f});
+  particle->offset = Add(particle->offset, vector3d{0.0f, particle->speedParameter * -1.0f, 0.0f});
 
   particle->position = Add(particle->offset, this->positionVector);
 
-  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
+  int angle = static_cast<int>(particle->angle + 1.0f);
   angle %= 360;
   particle->angle = static_cast<float>(angle);
 
@@ -2498,12 +2479,10 @@ void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
   yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
 
   vector3d position;
-  position.x = particle->offsetX * yaw.values[0] + particle->offsetY * yaw.values[3] +
-               particle->offsetZ * yaw.values[6] + yaw.values[9] + this->position[0];
-  position.y = particle->offsetX * yaw.values[1] + particle->offsetY * yaw.values[4] +
-               particle->offsetZ * yaw.values[7] + yaw.values[10] + this->position[1];
-  position.z = particle->offsetX * yaw.values[2] + particle->offsetY * yaw.values[5] +
-               particle->offsetZ * yaw.values[8] + yaw.values[11] + this->position[2];
+  const vector3d& offset = particle->offset;
+  position.x = offset.x * yaw.values[0] + offset.y * yaw.values[3] + offset.z * yaw.values[6] + yaw.values[9] + this->position[0];
+  position.y = offset.x * yaw.values[1] + offset.y * yaw.values[4] + offset.z * yaw.values[7] + yaw.values[10] + this->position[1];
+  position.z = offset.x * yaw.values[2] + offset.y * yaw.values[5] + offset.z * yaw.values[8] + yaw.values[11] + this->position[2];
   particle->position = position;
 }
 
@@ -2566,7 +2545,7 @@ __forceinline void CNewCloudKillEffect::UpdateCloudParticleForProcess(CParticle*
   }
 
   particle->scale -= particle->scale / static_cast<float>(alpha);
-  particle->offset = Add(particle->offset, vector3d{0.0f, -particle->speedParameter * g_projectionDepthNumerator, 0.0f});
+  particle->offset = Add(particle->offset, vector3d{0.0f, particle->speedParameter * -1.0f, 0.0f});
 
   particle->position = Add(particle->offset, this->positionVector);
 
@@ -3518,7 +3497,14 @@ void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter, unsigned int
     return;
   }
 
-  PlaceServantEmitter(this, emitter, column);
+  const vector3d position = *&this->positionVector;
+  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+  vector3d viewPosition = Transformed(view, position);
+  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+  viewPosition += this->offsets[column];
+  emitter->position = Transformed(inverse, viewPosition);
+  emitter->Process(0.0f, 0.0f, 0.0f);
+  ++emitter->elapsedFrames;
 }
 
 // OFFSET: 0x00724100
