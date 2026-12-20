@@ -319,6 +319,11 @@ void UIItemReformWnd_Item::OnRBtnDown(int x, int y) {
   }
 }
 
+// OFFSET: 0x005FDD00
+// FUNCTION: fn_04125
+void UIItemReformWnd_List::OnRBtnDown(int, int) {
+}
+
 // OFFSET: 0x005FDD10
 // FUNCTION: fn_04126
 void UIItemReformWnd_List::OnRBtnUp(int x, int y) {
