@@ -218,24 +218,26 @@ void CMapChainEffect::OnProcess() {
       const int tilt = particle->phaseParameter;
       const float cosTilt = g_cosTable[tilt];
       const float centerY = particle->scale * g_sinTable[index];
-      const float centerX = (g_sinTable[tilt] * particle->scale) * g_cosTable[index];
-      const float centerZ = (particle->scale * cosTilt) * g_cosTable[index];
-      const float sideX = particle->speedParameter * cosTilt;
+      const float centerX = g_sinTable[tilt] * particle->scale * g_cosTable[index];
+      const float centerZ = cosTilt * particle->scale * g_cosTable[index];
+      const float sideX = cosTilt * particle->speedParameter;
       const float sideZ = -g_sinTable[tilt] * particle->speedParameter;
+      const vector3d offset = {0.0f, particle->animationParameter, 0.0f};
 
-      const float animation = particle->animationParameter;
       auto& vertices = particle->vertices;
-      points[1].x = (centerX - sideX) + 0.0f;
+      points[1].x = centerX - sideX + offset.x;
       vertices[1].x = points[1].x;
-      points[1].y = (centerY - 0.0f) + animation;
+      points[1].y = centerY - 0.0f + offset.y;
       vertices[1].y = points[1].y;
-      points[1].z = (centerZ - sideZ) + 0.0f;
+      points[1].z = centerZ - sideZ + offset.z;
       vertices[1].z = points[1].z;
-      points[0].x = (sideX + centerX) + 0.0f;
+
+      const vector3d edge = {centerX + sideX + offset.x, centerY + 0.0f + offset.y, centerZ + sideZ + offset.z};
+      points[0].x = edge.x;
+      points[0].y = edge.y;
+      points[0].z = edge.z;
       vertices[3].x = points[0].x;
-      points[0].y = (centerY + 0.0f) + animation;
       vertices[3].y = points[0].y;
-      points[0].z = (sideZ + centerZ) + 0.0f;
       vertices[3].z = points[0].z;
 
       if (segment != 0) {
