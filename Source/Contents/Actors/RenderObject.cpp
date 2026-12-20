@@ -5925,7 +5925,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
         message.effectId = -1;
       }
     } else if (skillId == WL_COMET) {
-      if ((hit & 1) == 0) {
+      if (0 == (hit & 1)) {
         if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
           message.hitEffect = EF_MINEFFECT_COMET_SUB_EXP;
           message.effectId = EF_MINEFFECT_COMET_SUB_EXP_BOTTOM;

@@ -1696,7 +1696,7 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
     return false;
   }
 
-  const std::uint32_t& inputCount = RevealConstant<0x60, 0xEB082218, 0x9C2B76A5>();
+  const std::uint32_t inputCount = RevealConstant<0x60, 0xEB082218, 0x9C2B76A5>();
   const std::uint32_t& inputOffset = RevealConstant<8, 0xEB082218, 0x9C2B76A5>();
   std::span<const std::uint8_t> input = std::span<const std::uint8_t>(data, size).subspan(inputOffset, inputCount);
   std::span<std::uint8_t> output =
