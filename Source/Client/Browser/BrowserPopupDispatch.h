@@ -4,8 +4,6 @@
 #include <windows.h>
 #include <ole2.h>
 
-extern float g_effectScaleSeventyPercent;
-
 class BrowserClientSite;
 
 class BrowserPopupDispatch final : public IDispatch {

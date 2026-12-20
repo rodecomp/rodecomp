@@ -565,18 +565,16 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
     zeny = g_session.otherExchangeMoney;
   }
 
-  volatile int amount = zeny;
-  [=]() {
-    char text[24];
-    FormatGroupedInteger(zeny, text, sizeof(text));
-    highlight->SetText(text);
-    label->SetText(text);
-    shadow->SetText(text);
+  const std::int64_t amount = zeny;
+  char text[24];
+  FormatGroupedInteger(zeny, text, sizeof(text));
+  highlight->SetText(text);
+  label->SetText(text);
+  shadow->SetText(text);
 
-    const std::uint32_t color = PriceColor(amount).primary;
-    highlight->SetColor(color);
-    label->SetColor(color);
-  }();
+  const std::uint32_t color = PriceColor(amount).primary;
+  highlight->SetColor(color);
+  label->SetColor(color);
 }
 
 // OFFSET: 0x00A18AA0

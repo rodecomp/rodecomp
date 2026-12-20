@@ -1,7 +1,6 @@
 #include "Contents/Effects/Skills/HitLineEffect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
-#include "Client/Browser/BrowserPopupDispatch.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
@@ -149,7 +148,7 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
       float factor = g_projectionDepthNumerator;
       for (int step = 0; step < count; ++step) {
         distance += particle->speedParameter * 2.0f * factor;
-        factor *= g_effectScaleSeventyPercent;
+        factor *= 0.7f;
       }
 
       const float turn = animationValues[segment + index];
@@ -160,7 +159,7 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
       float scale = g_projectionDepthNumerator;
       points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
-        scale *= g_effectScaleSeventyPercent;
+        scale *= 0.7f;
       }
 
       points[index].y *= scale;
@@ -219,10 +218,10 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
     for (int index = 0; index < 2; ++index) {
       const int count = (&particle->animationState)[segment + index];
       float distance = 0.0f;
-      float factor = 1.0f;
+      float factor = g_projectionDepthNumerator;
       for (int step = 0; step < count; ++step) {
         distance += particle->speedParameter * 2.0f * factor;
-        factor *= g_effectScaleSeventyPercent;
+        factor *= 0.7f;
       }
 
       const float turn = particle->animationValues[segment + index];
@@ -230,10 +229,10 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
         distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
       }
 
-      float scale = 1.0f;
+      float scale = g_projectionDepthNumerator;
       points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
-        scale *= g_effectScaleSeventyPercent;
+        scale *= 0.7f;
       }
 
       points[index].y *= scale;

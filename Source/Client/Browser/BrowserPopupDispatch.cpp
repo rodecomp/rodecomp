@@ -9,9 +9,6 @@
 #include <cwchar>
 #include <memory>
 
-// GLOBAL: gl_13426
-float g_effectScaleSeventyPercent = 0.7f;
-
 // OFFSET: 0x00AB1AA0
 // FUNCTION: fn_17380
 HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::QueryInterface(REFIID iid, void** output) {
