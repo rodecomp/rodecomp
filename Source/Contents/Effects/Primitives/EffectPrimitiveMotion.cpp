@@ -1144,39 +1144,33 @@ void CEffectPrim::PrimEffectTexture2() {
 // FUNCTION: fn_19802
 void CEffectPrim::PrimEffectTexture_Ani() {
   FaceCamera(this->state.slots);
+  this->placement.position = this->state.master->placement.position;
 
-  const float x = this->state.master->placement.position.x;
-  this->placement.position.x = this->state.master->placement.position.x;
-  this->placement.position.y = this->state.master->placement.position.y;
-  this->placement.position.z = this->state.master->placement.position.z;
+  for (int index = 0; index < 1; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process++;
 
-  EffectPrimitiveSlot& slot = this->state.slots[0];
+      const int frameTicks = this->state.slots[index].flag1[4] == 0 ? 8 : 6;
 
-  if (slot.life != 1) {
-    return;
-  }
+      if (this->state.slots[index].process % frameTicks == 0) {
+        this->state.slots[index].flag1[0]++;
 
-  ++slot.process;
+        if (this->state.slots[index].flag1[0] >= static_cast<int>(this->state.totalTexture)) {
+          this->state.slots[index].flag1[0] = 0;
+        }
+      }
 
-  const int frameTicks = slot.flag1[4] == 0 ? 8 : 6;
+      if (this->state.slots[index].alphaB >= 255) {
+        this->state.slots[index].alphaB = 255;
+      } else if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+      }
 
-  if (slot.process % frameTicks == 0) {
-    ++slot.flag1[0];
-
-    if (slot.flag1[0] >= static_cast<int>(this->state.totalTexture)) {
-      slot.flag1[0] = 0;
+      this->state.slots[index].vecBNow.y = this->state.slots[index].vecBPre.y;
+      this->state.slots[index].vecBNow.x = this->placement.position.x;
+      this->state.slots[index].vecBNow.z = this->placement.position.z;
     }
   }
-
-  if (slot.alphaB >= 255) {
-    slot.alphaB = 255;
-  } else if (slot.alphaB < 0) {
-    slot.alphaB = 0;
-  }
-
-  slot.vecBNow.y = slot.vecBPre.y;
-  slot.vecBNow.x = x;
-  slot.vecBNow.z = this->placement.position.z;
 }
 
 // OFFSET: 0x00BBD480
@@ -4594,50 +4588,58 @@ void CEffectPrim::PrimExpandPulse() {
 // FUNCTION: fn_19829
 void CEffectPrim::PrimPulseRing() {
   for (int index = 0; index < 4; ++index) {
-    EffectPrimitiveSlot& slot = this->state.slots[index];
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
 
-    if (slot.life != 1) {
-      continue;
-    }
-
-    const int process = slot.process + 1;
-    slot.process = process;
-    if (process <= 0) {
-      continue;
-    }
-
-    const float mode = slot.height[3];
-    const std::int16_t nextAngle = slot.fullDisplayAngle + 1;
-    slot.fullDisplayAngle = nextAngle;
-    if (nextAngle >= 360) {
-      slot.fullDisplayAngle = static_cast<std::int16_t>(nextAngle - 360);
-    }
-    const int angle = slot.fullDisplayAngle;
-
-    if (process > slot.alphaT) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 2);
-      if (slot.alphaB < 0) {
-        slot.alphaB = 0;
-      }
-    }
-
-    slot.height[2] = slot.maxHeight * g_sinTable[angle] * 0.35f + slot.maxHeight * 0.65f;
-    if (process < 90) {
-      slot.height[2] *= g_sinTable[process];
-    }
-
-    if (static_cast<float>(PULSE_RING_OSCILLATING_BLUE_CHANNEL) == mode) {
-      if (0.0f == slot.height[6]) {
-        slot.height[5] += 1.0f;
-        if (slot.height[5] > 200.0f) {
-          slot.height[6] = 1.0f;
-          slot.height[5] = 200.0f;
+      if (this->state.slots[index].process > 0) {
+        if (this->state.slots[index].height[3] == 0.0f) {
+          this->state.slots[index].fullDisplayAngle += 1;
+        } else {
+          this->state.slots[index].fullDisplayAngle += 1;
         }
-      } else if (1.0f == slot.height[6]) {
-        slot.height[5] -= 1.0f;
-        if (slot.height[5] < 0.0f) {
-          slot.height[6] = 0.0f;
-          slot.height[5] = 0.0f;
+
+        if (this->state.slots[index].fullDisplayAngle >= 360) {
+          this->state.slots[index].fullDisplayAngle -= 360;
+        }
+
+        const int angle = this->state.slots[index].fullDisplayAngle;
+
+        if (this->state.slots[index].process > this->state.slots[index].alphaT) {
+          this->state.slots[index].alphaB -= 2;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+          }
+        }
+
+        if (this->state.slots[index].height[3] == 0.0f) {
+          this->state.slots[index].height[2] = this->state.slots[index].maxHeight * g_sinTable[angle] * 0.35f;
+          this->state.slots[index].height[2] += this->state.slots[index].maxHeight * 0.65f;
+        } else {
+          this->state.slots[index].height[2] = this->state.slots[index].maxHeight * g_sinTable[angle] * 0.35f;
+          this->state.slots[index].height[2] += this->state.slots[index].maxHeight * 0.65f;
+        }
+
+        if (this->state.slots[index].process < 90) {
+          this->state.slots[index].height[2] *= g_sinTable[this->state.slots[index].process];
+        }
+
+        if (static_cast<float>(PULSE_RING_OSCILLATING_BLUE_CHANNEL) == this->state.slots[index].height[3]) {
+          if (0.0f == this->state.slots[index].height[6]) {
+            this->state.slots[index].height[5] += 1.0f;
+
+            if (this->state.slots[index].height[5] > 200.0f) {
+              this->state.slots[index].height[6] = 1.0f;
+              this->state.slots[index].height[5] = 200.0f;
+            }
+          } else if (1.0f == this->state.slots[index].height[6]) {
+            this->state.slots[index].height[5] -= 1.0f;
+
+            if (this->state.slots[index].height[5] < 0.0f) {
+              this->state.slots[index].height[6] = 0.0f;
+              this->state.slots[index].height[5] = 0.0f;
+            }
+          }
         }
       }
     }
@@ -6249,6 +6251,1782 @@ bool CEffectPrim::PrimFloatingMotes() {
   return true;
 }
 
+// OFFSET: 0x00BAE420
+// FUNCTION: fn_48767
+bool CEffectPrim::AnimTexture() {
+  if (this->state.stateCnt % this->state.animSpeed == 0) {
+    ++this->render.curMotion;
+    const int total = static_cast<int>(this->state.totalTexture);
+
+    if (this->state.repeatAnim == 0) {
+      if (this->render.curMotion == total) {
+        return false;
+      }
+    } else {
+      this->render.curMotion %= total;
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BB4690
+// FUNCTION: fn_48770
+void CEffectPrim::Prim2DCircle() {
+  float x = this->state.deltaPos2.x;
+  x += this->state.master->state.tlvertX;
+  this->placement.position.x = x;
+  float y = this->state.deltaPos2.y;
+  y += this->state.master->state.tlvertY;
+  this->placement.position.y = y;
+  this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
+  this->state.radius = this->state.radiusSpeed + this->state.radius;
+
+  if ((this->state.pattern & 1u) != 0 || this->state.radius < this->state.innerSize) {
+    this->state.size = this->state.radius;
+  } else {
+    this->state.size = this->state.innerSize;
+  }
+
+  this->ProcessAlpha();
+}
+
+// OFFSET: 0x00BB4710
+// FUNCTION: fn_48769
+void CEffectPrim::Prim2DFlash() {
+  this->placement.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
+  this->placement.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+
+  if ((this->state.pattern & 1u) != 0) {
+    if (this->state.heightSize <= 0.0f) {
+      this->state.heightSpeed = 0;
+      this->state.heightAccel = 0;
+    }
+  }
+
+  if (this->state.stateCnt == this->state.changePoint) {
+    this->state.heightSpeed = this->state.changeHeightSpeed;
+    this->state.longSpeed = this->state.changeSpeed;
+    this->state.longAccel = this->state.changeAccel;
+  }
+
+  if (this->state.heightSize < 0.0f) {
+    this->state.heightSize = 0;
+    this->state.heightSpeed *= -1.0f;
+  }
+
+  this->state.longSpeed += this->state.longAccel;
+  this->state.heightSpeed += this->state.heightAccel;
+  this->state.longitude += this->state.longSpeed;
+  this->state.heightSize += this->state.heightSpeed;
+  this->state.arcAngle += this->state.widthSpeed;
+  this->ProcessAlpha();
+}
+
+// OFFSET: 0x00BB4CC0
+// FUNCTION: fn_48768
+bool CEffectPrim::Prim2DTextureOrbit() {
+  this->state.orgPos.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
+  this->state.orgPos.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+  this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
+  this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
+  this->state.widthSpeed = this->state.widthAccel + this->state.widthSpeed;
+  this->state.heightSpeed = this->state.heightAccel + this->state.heightSpeed;
+  this->state.rollSpeed = this->state.rollAccel + this->state.rollSpeed;
+  this->state.radius = this->state.radiusSpeed + this->state.radius;
+  this->state.longitude = this->state.longSpeed + this->state.longitude;
+  this->state.roll = this->state.rollSpeed + this->state.roll;
+  this->state.widthSize = this->state.widthSpeed + this->state.widthSize;
+  this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
+  this->placement.position.x = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
+  this->placement.position.y = this->state.orgPos.y - ClientCosine(static_cast<int>(this->state.longitude)) * this->state.radius;
+  this->ProcessAlpha();
+
+  if (!this->AnimTexture()) {
+    return false;
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BB4E60
+// FUNCTION: fn_48783
+bool CEffectPrim::Prim3DAura() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 2; ++index) {
+    this->state.slots[index].riseAngle += 3;
+
+    if (this->state.slots[index].riseAngle >= 360) {
+      this->state.slots[index].riseAngle -= 360;
+    }
+  }
+
+  if (!this->AnimTexture()) {
+    return false;
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BB5D30
+// FUNCTION: fn_48774
+bool CEffectPrim::Prim3DCasting2() {
+  int sample;
+  int index;
+  int middle;
+  int step;
+
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+
+      if (index == 0 || index == 2) {
+        ++this->state.slots[index].rotStart;
+      } else {
+        this->state.slots[index].rotStart += 2;
+      }
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      if (this->state.slots[index].process >= this->state.duration - 20) {
+        this->state.slots[index].alphaB -= 5;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+      } else if (this->state.slots[index].process < 100) {
+        ++this->state.slots[index].alphaB;
+
+        if (this->state.slots[index].alphaB > 80) {
+          this->state.slots[index].alphaB = 80;
+        }
+      }
+
+      for (sample = 0; sample < 21; ++sample) {
+        int limit;
+        int angle;
+
+        if (index < 2) {
+          angle = (this->state.slots[index].process + index * 90) % 360;
+        } else {
+          angle = (this->state.slots[index].process * 2 + index * 90) % 360;
+        }
+
+        limit = 90 + (sample - middle) * step;
+
+        this->state.slots[index].height[sample] = this->state.slots[index].maxHeight * g_sinTable[limit];
+        this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
+      }
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BB6E00
+// FUNCTION: fn_48773
+void CEffectPrim::Prim3DFlash() {
+  this->placement.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+  this->placement.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
+
+  if ((this->state.pattern & 1u) != 0) {
+    if (this->state.heightSize <= 0.0f) {
+      this->state.heightSpeed = 0;
+      this->state.heightAccel = 0;
+    }
+  }
+
+  if (this->state.stateCnt == this->state.changePoint) {
+    this->state.heightSpeed = this->state.changeHeightSpeed;
+    this->state.longSpeed = this->state.changeSpeed;
+    this->state.longAccel = this->state.changeAccel;
+  }
+
+  if (this->state.heightSize < 0.0f) {
+    this->state.heightSize = 0;
+    this->state.heightSpeed *= -1.0f;
+  }
+
+  this->state.longSpeed += this->state.longAccel;
+  this->state.heightSpeed += this->state.heightAccel;
+  this->state.arcAngle += this->state.widthSpeed;
+  this->state.longitude += this->state.longSpeed;
+  this->state.heightSize += this->state.heightSpeed;
+  this->ProcessAlpha();
+}
+
+// OFFSET: 0x00BB8450
+// FUNCTION: fn_48771
+void CEffectPrim::Prim3DQuadHorn2() {
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+
+  if (this->state.stateCnt >= 550) {
+    if (this->state.stateCnt == 550) {
+      this->state.speed = this->state.changeSpeed;
+      this->state.accel = this->state.changeAccel;
+    }
+  } else if (this->state.stateCnt % 6 == 2) {
+    this->state.speed = this->state.changeSpeed;
+    this->state.accel = this->state.changeAccel;
+  } else if (this->state.stateCnt % 6 == 5) {
+    this->state.speed = 1.18f;
+    this->state.accel = 0.01f;
+  }
+
+  this->state.speed += this->state.accel;
+  Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
+  this->state.deltaPos += this->state.speed3d;
+  this->placement.position = this->state.orgPos + this->state.deltaPos;
+  this->ProcessAlpha();
+}
+
+// OFFSET: 0x00BB89A0
+// FUNCTION: fn_48772
+void CEffectPrim::Prim3DSphere() {
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+  this->placement.position = this->state.orgPos;
+  this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
+  this->state.radius = this->state.radiusSpeed + this->state.radius;
+  this->state.longitude = this->state.longSpeed + this->state.longitude;
+  this->ProcessAlpha();
+}
+
+// OFFSET: 0x00BBA170
+// FUNCTION: fn_48813
+void CEffectPrim::PrimAirTexture() {
+  int index;
+
+  for (index = 0; index < 1; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process++;
+
+      if (this->state.slots[index].process < 50) {
+        this->state.slots[index].distance += 0.1f;
+      }
+
+      if (this->state.slots[index].process <= 5) {
+        this->state.slots[index].alphaB += 50;
+      }
+
+      if (this->state.slots[index].process > 5) {
+        this->state.slots[index].alphaB -= 3;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBA650
+// FUNCTION: fn_48780
+void CEffectPrim::PrimAttackEnergy2() {
+  int index;
+  int angle;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1 || ++this->state.slots[index].process <= 0) {
+      continue;
+    }
+
+    if (this->state.slots[index].height[1] < 90.0f) {
+      this->state.slots[index].height[1] += 1.0f;
+      this->state.slots[index].alphaB += 10;
+
+      if (this->state.slots[index].alphaB > 60) {
+        this->state.slots[index].alphaB = 60;
+      }
+    } else {
+      this->state.slots[index].alphaB = 10;
+      this->state.slots[index].height[1] = 0;
+    }
+
+    if (this->state.slots[index].process > 30 && this->state.slots[index].alphaB >= (45 - this->state.slots[index].process) * 4) {
+      this->state.slots[index].alphaB = static_cast<std::int16_t>((45 - this->state.slots[index].process) * 4);
+
+      if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+      }
+    }
+
+    this->state.slots[index].riseAngle += 1;
+
+    if (this->state.slots[index].riseAngle >= 360) {
+      this->state.slots[index].riseAngle -= 360;
+    }
+
+    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+
+    if (this->state.slots[index].rotStart >= 360) {
+      this->state.slots[index].rotStart -= 360;
+    }
+
+    angle = this->state.slots[index].rotStart + 90;
+
+    if (angle >= 360) {
+      angle -= 360;
+    }
+    this->state.slots[index].vecTNow.x = g_cosTable[angle];
+    this->state.slots[index].vecTNow.z = g_sinTable[angle];
+  }
+}
+
+// OFFSET: 0x00BBA7E0
+// FUNCTION: fn_48779
+void CEffectPrim::PrimAttackEnergy() {
+  int index;
+  int angle;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+
+      if (this->state.slots[index].process > 0) {
+        if (index < 2) {
+          this->state.slots[index].riseAngle += 1;
+        } else {
+          this->state.slots[index].riseAngle += 0;
+        }
+
+        if (this->state.slots[index].riseAngle >= 360) {
+          this->state.slots[index].riseAngle -= 360;
+        }
+
+        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+
+        if (this->state.slots[index].rotStart >= 360) {
+          this->state.slots[index].rotStart -= 360;
+        }
+
+        angle = this->state.slots[index].rotStart + 90;
+
+        if (angle >= 360) {
+          angle -= 360;
+        }
+
+        this->state.slots[index].vecTNow.x = g_cosTable[angle] * 5.0f;
+        this->state.slots[index].vecTNow.z = g_sinTable[angle] * 5.0f;
+
+        if (this->state.slots[index].alphaB < 40) {
+          this->state.slots[index].alphaB += 5;
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBA910
+// FUNCTION: fn_48812
+void CEffectPrim::PrimBash3D() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+
+      if (this->state.slots[index].process <= 0) {
+        continue;
+      }
+
+      if (this->state.slots[index].height[4] == 2.0f || this->state.slots[index].height[4] == 6.0f) {
+        if (this->state.slots[index].process <= 10) {
+          this->state.slots[index].alphaB += 10;
+        } else if (this->state.slots[index].process > 11) {
+          this->state.slots[index].alphaB -= 3;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+          }
+        }
+
+        this->state.slots[index].distance = this->state.slots[index].distance + 3.0f;
+      } else if (this->state.slots[index].height[4] == 3.0f) {
+        if (this->state.slots[index].process <= 10) {
+          this->state.slots[index].alphaB += 6;
+        } else if (this->state.slots[index].process > 11) {
+          --this->state.slots[index].alphaB;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+          }
+        }
+
+        this->state.slots[index].distance = this->state.slots[index].distance + 3.0f;
+      } else {
+        if (this->state.slots[index].process <= 10) {
+          this->state.slots[index].alphaB += 20;
+        } else if (this->state.slots[index].process > 12) {
+          this->state.slots[index].alphaB -= 15;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+          }
+        }
+
+        this->state.slots[index].distance = this->state.slots[index].distance * 1.15f;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBB900
+// FUNCTION: fn_48815
+void CEffectPrim::PrimCallZone() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+
+      if (this->state.slots[index].process <= 10 && this->state.slots[index].alphaB < 100) {
+        ++this->state.slots[index].alphaB;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBBD90
+// FUNCTION: fn_48810
+bool CEffectPrim::PrimChimTo() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 1; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.deltaPos = this->state.slots[index].vecBPre;
+    }
+  }
+
+  this->placement.position = this->state.deltaPos;
+
+  if ((this->state.pattern & 0x20u) != 0) {
+    CGameMode* mode = g_modeMgr.GetGameMode();
+    this->state.roll = this->render.angle - mode->camera->camera.yaw;
+  }
+
+  this->ProcessAlpha();
+  this->ShiftSegment();
+
+  if (!this->AnimMotion()) {
+    return false;
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BBBF00
+// FUNCTION: fn_48796
+void CEffectPrim::PrimColorPanel() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1 || ++this->state.slots[index].process <= 0) {
+      continue;
+    }
+
+    ++this->state.slots[index].fullDisplayAngle;
+
+    if (this->state.slots[index].fullDisplayAngle >= 360) {
+      this->state.slots[index].fullDisplayAngle -= 360;
+    }
+
+    const int angle = this->state.slots[index].fullDisplayAngle;
+    this->state.slots[index].maxHeight *= 1.02f;
+
+    if (this->state.slots[index].maxHeight > 20.0f) {
+      this->state.slots[index].alphaB -= 3;
+
+      if (this->state.slots[index].alphaB <= 0) {
+        if (this->state.slots[index].height[5] >= 2.0f) {
+          if (this->state.slots[index].process > 300) {
+            this->state.slots[index].alphaB = 0;
+            this->state.slots[index].life = 0;
+          } else {
+            this->state.slots[index].maxHeight = 10.0f;
+            this->state.slots[index].rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
+            this->state.slots[index].alphaB = 100;
+          }
+        } else {
+          this->state.slots[index].maxHeight = 10.0f;
+          this->state.slots[index].rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
+          this->state.slots[index].alphaB = 200;
+        }
+      }
+    }
+
+    this->state.slots[index].height[2] = this->state.slots[index].maxHeight * g_sinTable[angle] * 0.1f + this->state.slots[index].maxHeight * 0.9f;
+
+    if (this->state.slots[index].height[2] < 0.0f) {
+      this->state.slots[index].height[2] = 0;
+    }
+  }
+}
+
+// OFFSET: 0x00BBC910
+// FUNCTION: fn_48816
+void CEffectPrim::PrimBladeTrail() {
+  int index;
+
+  FaceCamera(this->state.slots);
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+      ++this->state.slots[index].fullDisplayAngle;
+
+      if (this->state.slots[index].fullDisplayAngle >= 360) {
+        this->state.slots[index].fullDisplayAngle -= 360;
+      }
+
+      if (this->state.slots[index].process < 10) {
+        this->state.slots[index].alphaB += 25;
+      } else if (this->state.slots[index].process > 40) {
+        this->state.slots[index].alphaB -= 5;
+      }
+
+      if (this->state.slots[index].alphaB >= 255) {
+        this->state.slots[index].alphaB = 255;
+      } else if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBC9F0
+// FUNCTION: fn_48782
+void CEffectPrim::PrimColorPaper() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+      this->state.slots[index].riseAngle += 2;
+
+      if (this->state.slots[index].riseAngle >= 360) {
+        this->state.slots[index].riseAngle -= 360;
+      }
+
+      this->state.slots[index].vecBNow.y += this->state.slots[index].distance;
+
+      if (this->state.slots[index].vecBNow.y > -10.0f) {
+        this->state.slots[index].alphaB -= 10;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+          this->state.slots[index].fullDisplayAngle++;
+
+          if (this->state.slots[index].fullDisplayAngle < 3) {
+            this->state.slots[index].vecBNow.x = static_cast<float>(NonNegativeRandom(101) - 50);
+            this->state.slots[index].vecBNow.z = static_cast<float>(NonNegativeRandom(101) - 50);
+            this->state.slots[index].vecBNow.y = static_cast<float>(-NonNegativeRandom(50) - 110);
+            this->state.slots[index].process = 0;
+          }
+        }
+      } else if (this->state.slots[index].vecBNow.y > 0.0f) {
+        this->state.slots[index].life = 0;
+      }
+
+      if (this->state.slots[index].process < 60) {
+        this->state.slots[index].alphaB += 5;
+
+        if (this->state.slots[index].alphaB > 250) {
+          this->state.slots[index].alphaB = 250;
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBD6E0
+// FUNCTION: fn_48808
+bool CEffectPrim::PrimFoot() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 1; ++index) {
+    this->state.slots[index].process++;
+
+    if (this->state.slots[index].process > 0) {
+      if (this->state.slots[index].process % 2 >= 1) {
+        this->state.slots[index].alphaB--;
+      }
+
+      if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+      }
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BBDAB0
+// FUNCTION: fn_48786
+void CEffectPrim::PrimGI1Heights() {
+  int sample;
+  int index;
+  int middle;
+  int step;
+
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    ++this->state.slots[index].process;
+
+    if (this->state.slots[index].process <= 0) {
+      continue;
+    }
+
+    this->state.slots[index].distance += 0.07f;
+    --this->state.slots[index].riseAngle;
+
+    if (this->state.slots[index].riseAngle < 10) {
+      this->state.slots[index].riseAngle = 10;
+      this->state.slots[index].alphaB = 0;
+    }
+
+    if (this->state.slots[index].distance >= 4.0f) {
+      this->state.slots[index].alphaB -= 3;
+
+      if (this->state.slots[index].alphaB <= 0) {
+        this->state.slots[index].alphaB = 0;
+
+        if (this->state.slots[index].process < this->state.duration - 30) {
+          this->state.slots[index].distance = 3.37f;
+
+          if (this->state.slots[index].alphaT == 22) {
+            this->state.slots[index].riseAngle = 64;
+          } else {
+            this->state.slots[index].riseAngle = 74;
+          }
+        }
+      }
+    } else if (this->state.slots[index].alphaT == 22) {
+      this->state.slots[index].alphaB += 5;
+    } else {
+      this->state.slots[index].alphaB += 10;
+    }
+
+    for (sample = 0; sample < 21; ++sample) {
+      int limit;
+      int angle;
+
+      if (index < 2) {
+        angle = (this->state.slots[index].process + index * 90) % 360;
+      } else {
+        angle = (this->state.slots[index].process * 2 + index * 90) % 360;
+      }
+
+      limit = 90 + (sample - middle) * step;
+
+      this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
+      this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
+    }
+  }
+}
+
+// OFFSET: 0x00BBDF50
+// FUNCTION: fn_48787
+void CEffectPrim::PrimGI4Heights() {
+  int sample;
+  int index;
+  int middle;
+  int step;
+
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+      this->state.slots[index].distance += 0.04f;
+      --this->state.slots[index].riseAngle;
+
+      if (this->state.slots[index].riseAngle < 10) {
+        this->state.slots[index].riseAngle = 10;
+        this->state.slots[index].alphaB = 0;
+      }
+
+      if (this->state.slots[index].distance >= 2.5f) {
+        this->state.slots[index].alphaB -= 2;
+
+        if (this->state.slots[index].alphaB <= 0) {
+          this->state.slots[index].alphaB = 0;
+          this->state.slots[index].distance = 2.1399999f;
+          this->state.slots[index].riseAngle = 74;
+        }
+      } else {
+        this->state.slots[index].alphaB += 20;
+      }
+
+      for (sample = 0; sample < 21; ++sample) {
+        int limit;
+        int angle;
+
+        if (index < 2) {
+          angle = (this->state.slots[index].process + index * 90) % 360;
+        } else {
+          angle = (this->state.slots[index].process * 2 + index * 90) % 360;
+        }
+
+        limit = 90 + (sample - middle) * step;
+
+        this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
+        this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBE0A0
+// FUNCTION: fn_48788
+void CEffectPrim::PrimGI5() {
+  int sample;
+  int index;
+  int middle;
+  int step;
+
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+      this->state.slots[index].alphaT++;
+
+      if (this->state.slots[index].alphaT >= 360) {
+        this->state.slots[index].alphaT -= 360;
+      }
+
+      this->state.slots[index].distance = 3.0f + g_sinTable[this->state.slots[index].alphaT];
+      this->state.slots[index].rotStart += 3;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      for (sample = 0; sample < 21; ++sample) {
+        int limit;
+        int angle;
+
+        if (index < 2) {
+          angle = (this->state.slots[index].process + index * 90) % 360;
+        } else {
+          angle = (this->state.slots[index].process * 2 + index * 90) % 360;
+        }
+
+        limit = 90 + (sample - middle) * step;
+
+        this->state.slots[index].height[sample] = this->state.slots[index].maxHeight * g_sinTable[limit];
+        this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBE1E0
+// FUNCTION: fn_48789
+void CEffectPrim::PrimGroundRing() {
+  int sample;
+  int index;
+  int middle;
+  int step;
+
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    ++this->state.slots[index].process;
+    this->state.slots[index].distance += 0.04f;
+    --this->state.slots[index].riseAngle;
+
+    if (this->state.slots[index].riseAngle < 10) {
+      this->state.slots[index].riseAngle = 10;
+      this->state.slots[index].alphaB = 0;
+    }
+
+    if (this->state.slots[index].distance >= this->state.slots[index].vecTNow.x + 1.0f) {
+      this->state.slots[index].alphaB -= 2;
+
+      if (this->state.slots[index].alphaB <= 0) {
+        this->state.slots[index].alphaB = 0;
+        this->state.slots[index].distance = this->state.slots[index].vecTNow.x;
+        this->state.slots[index].riseAngle = 74;
+      }
+    } else {
+      this->state.slots[index].alphaB += 10;
+
+      if (this->state.slots[index].alphaB > 200) {
+        this->state.slots[index].alphaB = 200;
+      }
+    }
+
+    for (sample = 0; sample < 21; ++sample) {
+      int limit;
+      int angle;
+
+      if (index < 2) {
+        angle = (this->state.slots[index].process + index * 90) % 360;
+      } else {
+        angle = (this->state.slots[index].process * 2 + index * 90) % 360;
+      }
+
+      limit = 90 + (sample - middle) * step;
+
+      this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
+      this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
+    }
+  }
+}
+
+// OFFSET: 0x00BBE790
+// FUNCTION: fn_48794
+void CEffectPrim::PrimGrandCross2() {
+  int middle;
+  int step;
+  int index;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+
+      if (this->state.slots[index].process >= 10) {
+        --this->state.slots[index].alphaB;
+
+        if (this->state.slots[index].alphaB <= 0) {
+          this->state.slots[index].alphaB = 0;
+
+          if (this->state.slots[index].process > 30) {
+            this->state.slots[index].life = 0;
+          }
+        }
+      } else {
+        this->state.slots[index].alphaB += 9;
+      }
+
+      this->state.slots[index].height[1] += 0.005f;
+      this->state.slots[index].height[0] += 0.005f;
+      this->state.slots[index].height[2] = g_sinTable[this->state.slots[index].process] * this->state.slots[index].maxHeight;
+    }
+  }
+}
+
+// OFFSET: 0x00BBE820
+// FUNCTION: fn_48814
+void CEffectPrim::PrimGroundSample() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].rotStart++;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      this->state.slots[index].maxHeight = 1.5f + g_sinTable[this->state.slots[index].rotStart] * 0.5f;
+    }
+  }
+}
+
+// OFFSET: 0x00BBED80
+// FUNCTION: fn_48778
+void CEffectPrim::PrimHalfSphere() {
+  int index;
+  int angle;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    this->state.slots[index].process++;
+    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+
+    if (this->state.slots[index].rotStart >= 360) {
+      this->state.slots[index].rotStart -= 360;
+    }
+
+    angle = this->state.slots[index].rotStart + 90;
+
+    if (angle >= 360) {
+      angle -= 360;
+    }
+
+    this->state.slots[index].vecTNow.x = g_cosTable[angle] * 5.0f;
+    this->state.slots[index].vecTNow.z = g_sinTable[angle] * 5.0f;
+
+    if (this->state.slots[index].process <= 50 && this->state.slots[index].alphaB < 120) {
+      this->state.slots[index].alphaB += 5;
+    }
+  }
+}
+
+// OFFSET: 0x00BBF1A0
+// FUNCTION: fn_48805
+bool CEffectPrim::PrimHermode() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 1; ++index) {
+    if (this->state.slots[index].alphaB < 140) {
+      this->state.slots[index].alphaB += 2;
+    }
+
+    this->state.slots[index].riseAngle += 1;
+
+    if (this->state.slots[index].riseAngle >= 360) {
+      this->state.slots[index].riseAngle -= 360;
+    }
+
+    this->state.slots[index].rotStart++;
+
+    if (this->state.slots[index].rotStart >= 360) {
+      this->state.slots[index].rotStart -= 360;
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BBF230
+// FUNCTION: fn_48777
+void CEffectPrim::PrimHitLine3() {
+  int index;
+  int value;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+
+      if (this->state.slots[index].process > 0) {
+        if (this->state.slots[index].process > 35) {
+          this->state.slots[index].alphaB -= 5;
+        }
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+
+        this->state.slots[index].height[0] += 6.0f;
+        if (this->state.slots[index].height[0] > 180.0f) {
+          this->state.slots[index].height[0] = 180.0f;
+        }
+
+        for (value = static_cast<int>(this->state.slots[index].vecTNow.y); value >= 1; value--) {
+          this->state.slots[index].height[value] = this->state.slots[index].height[value - 1];
+          this->state.slots[index].flag1[value] = this->state.slots[index].flag1[value - 1];
+        }
+
+        this->state.slots[index].vecBNow = this->state.master->placement.position;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBF330
+// FUNCTION: fn_48776
+void CEffectPrim::PrimHitLine() {
+  int index;
+  int value;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+
+      if (this->state.slots[index].process > 0) {
+        if (this->state.slots[index].process > 35) {
+          this->state.slots[index].alphaB -= 5;
+        }
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+
+        this->state.slots[index].height[0] += 8.0f;
+        if (this->state.slots[index].height[0] > 180.0f) {
+          this->state.slots[index].height[0] -= 180.0f;
+          this->state.slots[index].flag1[0]++;
+        }
+
+        for (value = 20; value >= 1; value--) {
+          this->state.slots[index].height[value] = this->state.slots[index].height[value - 1];
+          this->state.slots[index].flag1[value] = this->state.slots[index].flag1[value - 1];
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBF740
+// FUNCTION: fn_48803
+bool CEffectPrim::PrimLandProtector() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 2; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    if (this->state.slots[index].height[4] == 4.0f) {
+      this->state.slots[index].rotStart += 6;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+    } else if (this->state.slots[index].height[4] == 10.0f || this->state.slots[index].height[4] == 11.0f || this->state.slots[index].height[4] == 12.0f) {
+      this->state.slots[index].rotStart += 3;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+    }
+
+    if (this->state.slots[index].height[4] == 2.0f) {
+      ++this->state.slots[index].riseAngle;
+    } else if (this->state.slots[index].height[4] == 10.0f || this->state.slots[index].height[4] == 11.0f || this->state.slots[index].height[4] == 12.0f) {
+      if (this->state.slots[index].height[4] == 10.0f) {
+        if (180 >= this->state.slots[index].rotStart) {
+          this->state.slots[index].distance -= 0.3f;
+        } else {
+          this->state.slots[index].distance += 0.3f;
+        }
+      }
+    } else {
+      this->state.slots[index].riseAngle += 3;
+    }
+
+    if (this->state.slots[index].riseAngle >= 360) {
+      this->state.slots[index].riseAngle -= 360;
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BBF870
+// FUNCTION: fn_48817
+bool CEffectPrim::PrimGlowDisc() {
+  if (this->state.slots[0].life != 1) {
+    return true;
+  }
+
+  FaceCamera(this->state.slots);
+  this->placement.position = this->state.master->placement.position;
+  ++this->state.slots[0].process;
+
+  if (0.0f == this->state.slots[0].height[9]) {
+    this->state.slots[0].alphaB += 4;
+
+    if (this->state.slots[0].alphaB > 255) {
+      this->state.slots[0].alphaB = 255;
+      this->state.slots[0].height[9] = 1.0f;
+    }
+  } else {
+    this->state.slots[0].alphaB -= 2;
+
+    if (this->state.slots[0].alphaB < 0) {
+      this->state.slots[0].alphaB = 0;
+      this->state.slots[0].height[9] = 0;
+    }
+  }
+
+  this->state.slots[0].vecBNow.x = g_sinTable[static_cast<int>(this->state.slots[0].height[0])];
+  this->state.slots[0].vecBNow.z = g_sinTable[static_cast<int>(this->state.slots[0].height[2])];
+  this->state.slots[0].vecBNow.y = g_sinTable[static_cast<int>(this->state.slots[0].height[4])];
+  const int angle = static_cast<int>(this->state.slots[0].height[6]);
+  this->state.slots[0].vecBNow.x = g_sinTable[angle] * 15.0f + this->state.slots[0].vecBNow.x;
+  this->state.slots[0].vecBNow.z = g_cosTable[angle] * 15.0f + this->state.slots[0].vecBNow.z;
+  this->state.slots[0].vecBNow.y = this->state.slots[0].vecBNow.y + this->state.slots[0].height[7];
+
+  return true;
+}
+
+// OFFSET: 0x00BBF9F0
+// FUNCTION: fn_48811
+void CEffectPrim::PrimLightSphere() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life > 0) {
+      this->state.slots[index].process++;
+
+      if (this->state.slots[index].distance < 10.0f) {
+        this->state.slots[index].distance *= 1.02f;
+      }
+
+      if (this->state.slots[index].process > 500) {
+        if (this->state.slots[index].alphaB > 0) {
+          this->state.slots[index].alphaB--;
+        }
+      }
+
+      this->state.slots[index].fullDisplayAngle += this->state.slots[index].maxHeight;
+
+      if (this->state.slots[index].fullDisplayAngle >= 360) {
+        this->state.slots[index].fullDisplayAngle -= 360;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BBFC60
+// FUNCTION: fn_48775
+bool CEffectPrim::PrimMagnum2() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    ++this->state.slots[index].process;
+
+    if (this->state.slots[index].riseAngle < 0) {
+      this->state.slots[index].riseAngle = 0;
+    }
+
+    if (this->state.slots[index].rotStart >= 360) {
+      this->state.slots[index].rotStart -= 360;
+    }
+
+    if (this->state.slots[index].process < 9) {
+      if (this->state.slots[index].alphaT == 0) {
+        this->state.slots[index].alphaB += 10;
+
+        if (this->state.slots[index].alphaB > 80) {
+          this->state.slots[index].alphaB = 80;
+        }
+      } else {
+        this->state.slots[index].alphaB += 5;
+
+        if (this->state.slots[index].alphaB > 40) {
+          this->state.slots[index].alphaB = 40;
+        }
+      }
+    } else {
+      this->state.slots[index].alphaB -= 30;
+
+      if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+        this->state.slots[index].life = 0;
+      }
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BBFD20
+// FUNCTION: fn_48784
+bool CEffectPrim::PrimMapMagicZone() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 1; ++index) {
+    if (this->state.slots[index].height[4] == 14.0f) {
+      this->state.slots[index].rotStart -= 1;
+
+      if (this->state.slots[index].rotStart < 0) {
+        this->state.slots[index].rotStart += 360;
+      }
+    } else {
+      this->state.slots[index].rotStart += 1;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+    }
+  }
+
+  if (!this->AnimTexture()) {
+    return false;
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BC01D0
+// FUNCTION: fn_48790
+void CEffectPrim::PrimMapPillar() {
+  int value;
+  int index;
+  int middle;
+  int step;
+
+  this->placement.position = this->state.master->placement.position;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
+      ++this->state.slots[index].rotStart;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      if (this->state.slots[index].alphaT == 1 && this->state.slots[index].process > 250) {
+        --this->state.slots[index].alphaB;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+      }
+
+      if (this->state.slots[index].process >= 800) {
+        this->state.slots[index].maxHeight -= 1.0f;
+
+        if (this->state.slots[index].maxHeight < 0.0f) {
+          this->state.slots[index].maxHeight = 0;
+        }
+      }
+
+      for (value = 0; value < 21; ++value) {
+        if (this->state.slots[index].process < 200) {
+          this->state.slots[index].height[value] = 0.0f;
+        } else if (this->state.slots[index].process <= 290) {
+          this->state.slots[index].height[value] = g_sinTable[this->state.slots[index].process - 200] * this->state.slots[index].maxHeight;
+        } else {
+          this->state.slots[index].height[value] = this->state.slots[index].maxHeight;
+        }
+
+        if (this->state.slots[index].height[value] < 0.0f) {
+          this->state.slots[index].height[value] = 0;
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BC1470
+// FUNCTION: fn_48792
+void CEffectPrim::PrimRainbow() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life > 0) {
+      ++this->state.slots[index].process;
+
+      if (this->state.slots[index].process <= 180) {
+        ++this->state.slots[index].alphaB;
+        ++this->state.slots[index].rotStart;
+      } else if (this->state.slots[index].process <= 360) {
+        --this->state.slots[index].alphaB;
+        ++this->state.slots[index].rotStart;
+      }
+
+      if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+      } else if (this->state.slots[index].alphaB >= 250) {
+        this->state.slots[index].alphaB = 250;
+      }
+
+      if (this->state.slots[index].riseAngle >= 360) {
+        this->state.slots[index].riseAngle -= 360;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BC22F0
+// FUNCTION: fn_48800
+void CEffectPrim::PrimSTIN5() {
+  int index;
+
+  for (index = 0; index < 1; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process++;
+
+      if (this->state.slots[index].process > 0) {
+        this->state.slots[index].riseAngle += 30;
+
+        if (this->state.slots[index].riseAngle >= 360) {
+          this->state.slots[index].riseAngle -= 360;
+        }
+
+        if (this->state.slots[index].process == 1) {
+          const float x = this->state.deltaPos.x - this->placement.position.x;
+          const float z = this->state.deltaPos.z - this->placement.position.z;
+          this->Get_Angle(x, z, &this->state.slots[index].rotStart);
+        } else if (this->state.slots[index].process <= 10) {
+          this->state.slots[index].alphaB += 6;
+
+          if (this->state.slots[index].alphaB > 60) {
+            this->state.slots[index].alphaB = 60;
+          }
+
+          this->state.slots[index].height[1] *= 1.02f;
+        } else {
+          this->state.slots[index].alphaB -= 3;
+          this->state.slots[index].height[1] *= 1.04f;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+            this->state.slots[index].life = 0;
+          }
+        }
+
+        this->state.slots[index].vecBNow.x += this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].rotStart];
+        this->state.slots[index].vecBNow.z += this->state.slots[index].height[1] * g_sinTable[this->state.slots[index].rotStart];
+
+        if (this->state.slots[index].process % 3 == 0) {
+          for (int trail = 3; trail >= 1; --trail) {
+            this->state.slots[trail].vecBNow = this->state.slots[trail - 1].vecBNow;
+            this->state.slots[trail].alphaB = static_cast<std::int16_t>(this->state.slots[trail - 1].alphaB * 0.8f);
+            this->state.slots[trail].riseAngle = this->state.slots[trail - 1].riseAngle;
+          }
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BC24C0
+// FUNCTION: fn_48799
+void CEffectPrim::PrimSTIN() {
+  int index;
+
+  for (index = 0; index < 1; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process++;
+
+      if (this->state.slots[index].process > 0) {
+        this->state.slots[index].riseAngle += 30;
+
+        if (this->state.slots[index].riseAngle >= 360) {
+          this->state.slots[index].riseAngle -= 360;
+        }
+
+        if (this->state.slots[index].process == 1) {
+          const float x = this->state.deltaPos.x - this->placement.position.x;
+          const float z = this->state.deltaPos.z - this->placement.position.z;
+          this->Get_Angle(x, z, &this->state.slots[index].rotStart);
+        } else if (this->state.slots[index].process <= 10) {
+          this->state.slots[index].alphaB += 25;
+
+          if (this->state.slots[index].alphaB > 250) {
+            this->state.slots[index].alphaB = 250;
+          }
+
+          this->state.slots[index].height[1] *= 1.02f;
+        } else {
+          this->state.slots[index].alphaB -= 5;
+          this->state.slots[index].height[1] *= 1.04f;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+            this->state.slots[index].life = 0;
+          }
+        }
+
+        this->state.slots[index].vecBNow.x += this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].rotStart];
+        this->state.slots[index].vecBNow.z += this->state.slots[index].height[1] * g_sinTable[this->state.slots[index].rotStart];
+
+        if (this->state.slots[index].process % 3 == 0) {
+          for (int trail = 3; trail >= 1; --trail) {
+            this->state.slots[trail].vecBNow = this->state.slots[trail - 1].vecBNow;
+            this->state.slots[trail].alphaB = static_cast<std::int16_t>(this->state.slots[trail - 1].alphaB * 0.8f);
+            this->state.slots[trail].riseAngle = this->state.slots[trail - 1].riseAngle;
+          }
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BC3250
+// FUNCTION: fn_48795
+void CEffectPrim::PrimSlash1() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    ++this->state.slots[index].process;
+    this->state.slots[index].height[0] += 1.0f;
+
+    if (this->state.slots[index].height[0] > 10.0f) {
+      this->state.slots[index].alphaB -= 2;
+
+      if (this->state.slots[index].alphaB < 0) {
+        this->state.slots[index].alphaB = 0;
+        this->state.slots[index].life = 0;
+      }
+    }
+
+    if (this->state.slots[index].flag1[0] == 1) {
+      this->state.slots[index].distance += 1.0f;
+
+      if (this->state.slots[index].maxHeight < 2.0f) {
+        this->state.slots[index].maxHeight += 0.2f;
+      }
+
+      if (this->state.slots[index].process <= 5) {
+        this->state.slots[index].alphaB += 5;
+      }
+    } else {
+      this->state.slots[index].distance += 2.0f;
+
+      if (this->state.slots[index].maxHeight < 4.0f) {
+        this->state.slots[index].maxHeight += 0.4f;
+      }
+
+      if (this->state.slots[index].process <= 7) {
+        this->state.slots[index].alphaB += 5;
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BC3340
+// FUNCTION: fn_48798
+void CEffectPrim::PrimSoulBreaker2() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    const int process = this->state.slots[index].process++;
+
+    if (this->state.slots[index].process <= 0) {
+      continue;
+    }
+
+    if (process != 0) {
+      if (process < 10) {
+        this->state.slots[index].alphaB += 10;
+        this->state.slots[index].height[1] *= 1.02f;
+      } else {
+        this->state.slots[index].alphaB -= 5;
+        this->state.slots[index].height[1] *= 1.04f;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+          this->state.slots[index].life = 0;
+        }
+      }
+    }
+
+    this->state.slots[index].vecBNow.x += this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].rotStart];
+    this->state.slots[index].vecBNow.z += this->state.slots[index].height[1] * g_sinTable[this->state.slots[index].rotStart];
+  }
+}
+
+// OFFSET: 0x00BC3410
+// FUNCTION: fn_48797
+void CEffectPrim::PrimSoulBreaker() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      const int process = this->state.slots[index].process++;
+
+      if (this->state.slots[index].process <= 0) {
+        continue;
+      }
+
+      if (process == 0) {
+        this->Get_Angle(this->state.deltaPos.x - this->placement.position.x,
+          this->state.deltaPos.z - this->placement.position.z, &this->state.slots[index].rotStart);
+
+        if (this->state.slots[index].flag1[1] == 1) {
+          int roll = rand() % 11;
+
+          if (roll < 0) {
+            roll = 0;
+          }
+
+          this->state.slots[index].rotStart += static_cast<std::int16_t>(roll - 5);
+        } else {
+          int roll = rand() % 31;
+
+          if (roll < 0) {
+            roll = 0;
+          }
+
+          this->state.slots[index].rotStart += static_cast<std::int16_t>(roll - 15);
+        }
+
+        if (this->state.slots[index].rotStart >= 360) {
+          this->state.slots[index].rotStart -= 360;
+        }
+
+        if (this->state.slots[index].rotStart < 0) {
+          this->state.slots[index].rotStart += 360;
+        }
+      } else if (process < 10) {
+        this->state.slots[index].alphaB += 10;
+        this->state.slots[index].height[1] *= 1.02f;
+      } else {
+        this->state.slots[index].alphaB -= 5;
+        this->state.slots[index].height[1] *= 1.04f;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+          this->state.slots[index].life = 0;
+        }
+      }
+
+      this->state.slots[index].vecBNow.x += this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].rotStart];
+      this->state.slots[index].vecBNow.z += this->state.slots[index].height[1] * g_sinTable[this->state.slots[index].rotStart];
+    }
+  }
+}
+
+// OFFSET: 0x00BC35A0
+// FUNCTION: fn_48785
+bool CEffectPrim::PrimSoulLinkLight() {
+  int index;
+
+  FaceCamera(this->state.slots);
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    const int process = this->state.slots[index].process + 1;
+    this->state.slots[index].process = process;
+
+    if (process <= 0) {
+      continue;
+    }
+
+    if (process <= 10) {
+      this->state.slots[index].height[13] += 20.0f;
+    } else if (process > 170) {
+      this->state.slots[index].height[13] -= 5.0f;
+
+      if (this->state.slots[index].height[13] < 0.0f) {
+        this->state.slots[index].height[13] = 0.0f;
+      }
+    }
+
+    float angle = static_cast<float>(process) / 10.0f / 3.0f + this->state.slots[index].vecTNow.x;
+    this->state.slots[index].vecTNow.x = angle;
+
+    if (angle >= 359.0f) {
+      this->state.slots[index].vecTNow.x = 359.0f;
+      angle = 359.0f;
+    }
+
+    this->state.slots[index].vecBPre.x = static_cast<float>(static_cast<int>(angle)) / 6.0f - 30.0f;
+    this->state.slots[index].vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * 20.0f) - 40.0f;
+    this->state.slots[index].vecBPre.z = 0.0f;
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BC3B60
+// FUNCTION: fn_48781
+void CEffectPrim::PrimSphereWind() {
+  int index;
+
+  this->placement.position = this->state.master->placement.position;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    ++this->state.slots[index].process;
+    this->state.slots[index].rotStart += this->state.slots[index].height[1];
+
+    if (this->state.slots[index].rotStart >= 360) {
+      this->state.slots[index].rotStart -= 360;
+    }
+  }
+}
+
+// OFFSET: 0x00BC45F0
+// FUNCTION: fn_48793
+void CEffectPrim::PrimTeleportation2() {
+  int sample;
+  int index;
+  int middle;
+  int step;
+
+  middle = (21 - 1) / 2;
+  step = 90 / middle;
+
+  for (index = 0; index < 4; ++index) {
+    int angle;
+
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+      this->state.slots[index].rotStart += 5 - index;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      if (this->state.slots[index].process > 0) {
+        if (this->state.slots[index].flag1[0] == 0) {
+          angle = this->state.slots[index].process * 2;
+
+          if (angle >= 180) {
+            this->state.slots[index].flag1[0] = 1;
+          } else if (angle >= 135) {
+            this->state.slots[index].alphaB--;
+
+            if (this->state.slots[index].alphaB < 0) {
+              this->state.slots[index].alphaB = 0;
+            }
+          }
+
+          this->state.slots[index].maxHeight = this->state.slots[index].flag1[1] * g_sinTable[angle];
+        } else {
+          this->state.slots[index].alphaB -= 10;
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+          }
+        }
+
+        for (sample = 0; sample < 21; ++sample) {
+          int limit;
+          if (index < 2) {
+            angle = (this->state.slots[index].process + index * 90) % 360;
+          } else {
+            angle = (this->state.slots[index].process * 3 + index * 90) % 360;
+          }
+
+          limit = 90 + (sample - middle) * step;
+
+          this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
+          this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
+        }
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00BC4AF0
+// FUNCTION: fn_48801
+bool CEffectPrim::PrimTripleAttack() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life > 0) {
+      this->state.slots[index].process++;
+
+      if (this->state.slots[index].process > 0) {
+        if (this->state.slots[index].height[4] == 5.0f) {
+          if (this->state.slots[index].process <= 20) {
+            this->state.slots[index].alphaB += 8;
+          } else {
+            this->state.slots[index].alphaB -= 2;
+
+            if (this->state.slots[index].alphaB < 0) {
+              this->state.slots[index].alphaB = 0;
+            }
+          }
+        } else if (this->state.slots[index].process <= 5) {
+          if (this->state.slots[index].height[4] == 2.0f) {
+            this->state.slots[index].alphaB += 2;
+          } else if (this->state.slots[index].height[4] == 3.0f) {
+            this->state.slots[index].alphaB += 8;
+          } else {
+            this->state.slots[index].alphaB += 8;
+          }
+        } else {
+          if (this->state.slots[index].height[4] == 2.0f) {
+            this->state.slots[index].alphaB -= 1;
+          } else if (this->state.slots[index].height[4] == 3.0f) {
+            this->state.slots[index].alphaB -= 4;
+          } else {
+            this->state.slots[index].alphaB -= 4;
+          }
+
+          if (this->state.slots[index].alphaB < 0) {
+            this->state.slots[index].alphaB = 0;
+          }
+        }
+
+        this->state.slots[index].vecTNow.x = this->state.slots[index].vecBNow.x + this->state.slots[index].distance * g_cosTable[this->state.slots[index].rotStart];
+        this->state.slots[index].vecTNow.z = this->state.slots[index].vecBNow.z + this->state.slots[index].distance * g_sinTable[this->state.slots[index].rotStart];
+      }
+    }
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00BC4E30
+// FUNCTION: fn_48791
+void CEffectPrim::PrimWaterFallTicks() {
+  int index;
+
+  for (index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life > 0) {
+      ++this->state.slots[index].process;
+    }
+  }
+}
+
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
@@ -6321,83 +8099,17 @@ bool CEffectPrim::OnProcess() {
     case PP_3DCROSSTEXTURE:
       this->MoveEffectPrimitive();
       break;
-    case PP_2DTEXTUREORBIT: {
-      this->state.orgPos.x = this->state.deltaPos2.x;
-      this->state.orgPos.x += this->state.master->state.tlvertX;
-      this->state.orgPos.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
-      this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
-      this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
-      this->state.widthSpeed = this->state.widthAccel + this->state.widthSpeed;
-      this->state.heightSpeed = this->state.heightAccel + this->state.heightSpeed;
-      this->state.rollSpeed = this->state.rollAccel + this->state.rollSpeed;
-      this->state.radius = this->state.radiusSpeed + this->state.radius;
-      this->state.longitude = this->state.longSpeed + this->state.longitude;
-      this->state.roll = this->state.rollSpeed + this->state.roll;
-      this->state.widthSize = this->state.widthSpeed + this->state.widthSize;
-      this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
-      this->placement.position.x = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
-      this->placement.position.y = this->state.orgPos.y - ClientCosine(static_cast<int>(this->state.longitude)) * this->state.radius;
-      this->ProcessAlpha();
-
-      if (this->state.stateCnt % this->state.animSpeed == 0) {
-        const auto next = this->render.curMotion + 1u;
-        this->render.curMotion = next;
-
-        const int total = static_cast<int>(this->state.totalTexture);
-
-        if (this->state.repeatAnim != 0) {
-          this->render.curMotion = static_cast<int>(next) % total;
-        } else if (static_cast<int>(next) == total) {
-          return false;
-        }
+    case PP_2DTEXTUREORBIT:
+      if (!this->Prim2DTextureOrbit()) {
+        return false;
       }
-    } break;
-    case PP_2DFLASH: {
-      const CRagEffect* master = this->state.master;
-      this->placement.position.x = this->state.deltaPos2.x + master->state.tlvertX;
-      this->placement.position.y = this->state.deltaPos2.y + master->state.tlvertY;
-
-      if ((this->state.pattern & 1u) != 0 && this->state.heightSize <= 0.0f) {
-        this->state.heightSpeed = 0;
-        this->state.heightAccel = 0;
-      }
-
-      if (this->state.stateCnt == this->state.changePoint) {
-        this->state.heightSpeed = this->state.changeHeightSpeed;
-        this->state.longSpeed = this->state.changeSpeed;
-        this->state.longAccel = this->state.changeAccel;
-      }
-
-      if (this->state.heightSize < 0.0f) {
-        this->state.heightSpeed *= -1.0f;
-        this->state.heightSize = 0;
-      }
-
-      this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
-      this->state.heightSpeed = this->state.heightSpeed + this->state.heightAccel;
-      this->state.longitude = this->state.longSpeed + this->state.longitude;
-      this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
-      this->state.arcAngle = this->state.widthSpeed + this->state.arcAngle;
-      this->ProcessAlpha();
-    } break;
-    case PP_2DCIRCLE: {
-      float x = this->state.deltaPos2.x;
-      x += this->state.master->state.tlvertX;
-      this->placement.position.x = x;
-      float y = this->state.deltaPos2.y;
-      y += this->state.master->state.tlvertY;
-      this->placement.position.y = y;
-      this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
-      this->state.radius = this->state.radiusSpeed + this->state.radius;
-
-      if ((this->state.pattern & 1u) != 0 || this->state.radius < this->state.innerSize) {
-        this->state.size = this->state.radius;
-      } else {
-        this->state.size = this->state.innerSize;
-      }
-
-      this->ProcessAlpha();
-    } break;
+      break;
+    case PP_2DFLASH:
+      this->Prim2DFlash();
+      break;
+    case PP_2DCIRCLE:
+      this->Prim2DCircle();
+      break;
     case PP_3DPARTICLE:
       if (!this->Prim3DParticle()) {
         return false;
@@ -6424,73 +8136,24 @@ bool CEffectPrim::OnProcess() {
     case PP_3DQUADHORN:
       this->AdvanceEffectPrimitive();
       break;
-    case PP_3DQUADHORN2: {
-      this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
-
-      if (this->state.stateCnt >= 550) {
-        if (this->state.stateCnt == 550) {
-          this->state.speed = this->state.changeSpeed;
-          this->state.accel = this->state.changeAccel;
-        }
-      } else if (this->state.stateCnt % 6 == 2) {
-        this->state.speed = this->state.changeSpeed;
-        this->state.accel = this->state.changeAccel;
-      } else if (this->state.stateCnt % 6 == 5) {
-        this->state.speed = 1.18f;
-        this->state.accel = 0.01f;
-      }
-
-      this->state.speed += this->state.accel;
-      Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
-      this->state.deltaPos += this->state.speed3d;
-      this->placement.position = this->state.orgPos + this->state.deltaPos;
-      this->ProcessAlpha();
-    } break;
+    case PP_3DQUADHORN2:
+      this->Prim3DQuadHorn2();
+      break;
     case PP_3DCIRCLE:
       this->Prim3DCircle();
       break;
     case PP_3DCYLINDER:
       this->Prim3DCylinder();
       break;
-    case PP_3DSPHERE: {
-      this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
-      this->placement.position = this->state.orgPos;
-      this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
-      this->state.radius = this->state.radiusSpeed + this->state.radius;
-      this->state.longitude = this->state.longSpeed + this->state.longitude;
-      this->ProcessAlpha();
-    } break;
+    case PP_3DSPHERE:
+      this->Prim3DSphere();
+      break;
     case PP_3DCYLINDERHALF:
       this->Prim3DCylinderHalf();
       break;
-    case PP_3DFLASH: {
-      const CRagEffect* master = this->state.master;
-      this->placement.position.y = this->state.deltaPos2.y + master->state.tlvertY;
-      this->placement.position.x = this->state.deltaPos2.x + master->state.tlvertX;
-
-      if ((this->state.pattern & 1u) != 0 && this->state.heightSize <= 0.0f) {
-        this->state.heightSpeed = 0;
-        this->state.heightAccel = 0;
-      }
-
-      if (this->state.stateCnt == this->state.changePoint) {
-        this->state.heightSpeed = this->state.changeHeightSpeed;
-        this->state.longSpeed = this->state.changeSpeed;
-        this->state.longAccel = this->state.changeAccel;
-      }
-
-      if (this->state.heightSize < 0.0f) {
-        this->state.heightSpeed *= -1.0f;
-        this->state.heightSize = 0;
-      }
-
-      this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
-      this->state.heightSpeed = this->state.heightSpeed + this->state.heightAccel;
-      this->state.arcAngle = this->state.widthSpeed + this->state.arcAngle;
-      this->state.longitude = this->state.longSpeed + this->state.longitude;
-      this->state.heightSize = this->state.heightSpeed + this->state.heightSize;
-      this->ProcessAlpha();
-    } break;
+    case PP_3DFLASH:
+      this->Prim3DFlash();
+      break;
     case PP_3DSPLINE:
     case PP_3DSPIRAL: {
       this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
@@ -6511,7 +8174,7 @@ bool CEffectPrim::OnProcess() {
       this->ProcessAlpha();
       this->ShiftSegment();
       this->state.longitude = this->state.longSpeed + this->state.longitude;
-      this->state.deltaPos2.y = this->state.deltaPos2.y + this->state.heightSpeed;
+      this->state.deltaPos2.y += this->state.heightSpeed;
     } break;
     case PP_3DLINE:
       this->placement.position.y = this->placement.position.y + 5.0f;
@@ -6541,52 +8204,9 @@ bool CEffectPrim::OnProcess() {
     case PP_WAVE_HEIGHTS_SLOW:
       this->PrimWaveHeightsSlow();
       break;
-    case PP_3DCASTING_2: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-
-          if (index == 0 || index == 2) {
-            ++this->state.slots[index].rotStart;
-          } else {
-            this->state.slots[index].rotStart += 2;
-          }
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-
-          if (this->state.slots[index].process >= this->state.duration - 20) {
-            this->state.slots[index].alphaB -= 5;
-
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-            }
-          } else if (this->state.slots[index].process < 100) {
-            ++this->state.slots[index].alphaB;
-
-            if (this->state.slots[index].alphaB > 80) {
-              this->state.slots[index].alphaB = 80;
-            }
-          }
-
-          int fullTurn = 360;
-          for (int sample = 0; sample < 21; ++sample) {
-            int angle;
-            if (index * 45 < 90) {
-              angle = (this->state.slots[index].process + index * 90) % fullTurn;
-            } else {
-              angle = (this->state.slots[index].process + index * 45) * 2 % fullTurn;
-            }
-            this->state.slots[index].height[sample] = this->state.slots[index].maxHeight * g_sinTable[sample * 9];
-            this->state.slots[index].height[sample] =
-              g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle] + this->state.slots[index].height[sample];
-          }
-        }
-      }
-    } break;
+    case PP_3DCASTING_2:
+      this->Prim3DCasting2();
+      break;
     case PP_3DCASTING_3:
       this->UpdateFireWall();
       break;
@@ -6602,49 +8222,9 @@ bool CEffectPrim::OnProcess() {
     case PP_ACIDDEMON:
       this->PrimAcidDemon();
       break;
-    case PP_MAGNUM2: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        ++this->state.slots[index].process;
-
-        if (this->state.slots[index].riseAngle < 0) {
-          this->state.slots[index].riseAngle = 0;
-        }
-
-        if (this->state.slots[index].rotStart >= 360) {
-          this->state.slots[index].rotStart -= 360;
-        }
-
-        if (this->state.slots[index].process < 9) {
-          if (this->state.slots[index].alphaT == 0) {
-            this->state.slots[index].alphaB += 10;
-
-            if (this->state.slots[index].alphaB > 80) {
-              this->state.slots[index].alphaB = 80;
-            }
-          } else {
-            this->state.slots[index].alphaB += 5;
-
-            if (this->state.slots[index].alphaB > 40) {
-              this->state.slots[index].alphaB = 40;
-            }
-          }
-        } else {
-          this->state.slots[index].alphaB -= 30;
-
-          if (this->state.slots[index].alphaB < 0) {
-            this->state.slots[index].alphaB = 0;
-            this->state.slots[index].life = 0;
-          }
-        }
-      }
-    } break;
+    case PP_MAGNUM2:
+      this->PrimMagnum2();
+      break;
     case PP_ASURACASTING:
       this->PrimAsuraCasting();
       break;
@@ -6654,61 +8234,12 @@ bool CEffectPrim::OnProcess() {
     case PP_RISING_FAN2:
       this->PrimRisingFan2();
       break;
-    case PP_HITLINE: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          this->state.slots[index].process += 1;
-
-          if (this->state.slots[index].process > 0) {
-            if (this->state.slots[index].process > 35) {
-              this->state.slots[index].alphaB -= 5;
-            }
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-            }
-
-            this->state.slots[index].height[0] += 8.0f;
-            if (this->state.slots[index].height[0] > 180.0f) {
-              this->state.slots[index].height[0] -= 180.0f;
-              this->state.slots[index].flag1[0]++;
-            }
-
-            for (int value = 20; value >= 1; value--) {
-              this->state.slots[index].height[value] = this->state.slots[index].height[value - 1];
-              this->state.slots[index].flag1[value] = this->state.slots[index].flag1[value - 1];
-            }
-          }
-        }
-      }
-    } break;
-    case PP_HITLINE3: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          this->state.slots[index].process += 1;
-
-          if (this->state.slots[index].process > 0) {
-            if (this->state.slots[index].process > 35) {
-              this->state.slots[index].alphaB -= 5;
-            }
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-            }
-
-            this->state.slots[index].height[0] += 6.0f;
-            if (this->state.slots[index].height[0] > 180.0f) {
-              this->state.slots[index].height[0] = 180.0f;
-            }
-
-            for (int value = static_cast<int>(this->state.slots[index].vecTNow.y); value >= 1; value--) {
-              this->state.slots[index].height[value] = this->state.slots[index].height[value - 1];
-              this->state.slots[index].flag1[value] = this->state.slots[index].flag1[value - 1];
-            }
-
-            this->state.slots[index].vecBNow = this->state.master->placement.position;
-          }
-        }
-      }
-    } break;
+    case PP_HITLINE:
+      this->PrimHitLine();
+      break;
+    case PP_HITLINE3:
+      this->PrimHitLine3();
+      break;
     case PP_STORMKICK:
       this->PrimSpinFade();
       break;
@@ -6760,238 +8291,42 @@ bool CEffectPrim::OnProcess() {
     case PP_GUARD:
       this->PrimGuard();
       break;
-    case PP_HALFSPHERE: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        this->state.slots[index].process++;
-        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
-
-        if (this->state.slots[index].rotStart >= 360) {
-          this->state.slots[index].rotStart -= 360;
-        }
-
-        int angle = this->state.slots[index].rotStart + 90;
-
-        if (angle >= 360) {
-          angle -= 360;
-        }
-
-        this->state.slots[index].vecTNow.x = g_cosTable[angle] * 5.0f;
-        this->state.slots[index].vecTNow.z = g_sinTable[angle] * 5.0f;
-
-        if (this->state.slots[index].process <= 50 && this->state.slots[index].alphaB < 120) {
-          this->state.slots[index].alphaB += 5;
-        }
-      }
-    } break;
-    case PP_ATTACKENERGY: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1 || ++this->state.slots[index].process <= 0) {
-          continue;
-        }
-
-        const std::int16_t rise = this->state.slots[index].riseAngle + 1;
-        this->state.slots[index].riseAngle = index < 2 ? rise : this->state.slots[index].riseAngle;
-
-        if (this->state.slots[index].riseAngle >= 360) {
-          this->state.slots[index].riseAngle -= 360;
-        }
-
-        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
-
-        if (this->state.slots[index].rotStart >= 360) {
-          this->state.slots[index].rotStart -= 360;
-        }
-
-        int angle = this->state.slots[index].rotStart + 90;
-
-        if (angle >= 360) {
-          angle -= 360;
-        }
-
-        this->state.slots[index].vecTNow.x = g_cosTable[angle] * 5.0f;
-        this->state.slots[index].vecTNow.z = g_sinTable[angle] * 5.0f;
-
-        if (this->state.slots[index].alphaB < 40) {
-          this->state.slots[index].alphaB += 5;
-        }
-      }
-    } break;
-    case PP_ATTACKENERGY2: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1 || ++this->state.slots[index].process <= 0) {
-          continue;
-        }
-
-        if (this->state.slots[index].height[1] < 90.0f) {
-          this->state.slots[index].height[1] += 1.0f;
-          this->state.slots[index].alphaB += 10;
-
-          if (this->state.slots[index].alphaB > 60) {
-            this->state.slots[index].alphaB = 60;
-          }
-        } else {
-          this->state.slots[index].alphaB = 10;
-          this->state.slots[index].height[1] = 0;
-        }
-
-        if (this->state.slots[index].process > 30 && this->state.slots[index].alphaB >= (45 - this->state.slots[index].process) * 4) {
-          this->state.slots[index].alphaB = static_cast<std::int16_t>((45 - this->state.slots[index].process) * 4);
-
-          if (this->state.slots[index].alphaB < 0) {
-            this->state.slots[index].alphaB = 0;
-          }
-        }
-
-        if (++this->state.slots[index].riseAngle >= 360) {
-          this->state.slots[index].riseAngle -= 360;
-        }
-
-        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
-
-        if (this->state.slots[index].rotStart >= 360) {
-          this->state.slots[index].rotStart -= 360;
-        }
-
-        const int angle = this->state.slots[index].rotStart + (this->state.slots[index].rotStart < 270 ? 90 : -270);
-        this->state.slots[index].vecTNow.x = g_cosTable[angle];
-        this->state.slots[index].vecTNow.z = g_sinTable[angle];
-      }
-    } break;
+    case PP_HALFSPHERE:
+      this->PrimHalfSphere();
+      break;
+    case PP_ATTACKENERGY:
+      this->PrimAttackEnergy();
+      break;
+    case PP_ATTACKENERGY2:
+      this->PrimAttackEnergy2();
+      break;
     case PP_SAINTWING:
       this->PrimSaintWing();
       break;
-    case PP_SPHEREWIND: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        ++this->state.slots[index].process;
-        this->state.slots[index].rotStart += this->state.slots[index].height[1];
-
-        if (this->state.slots[index].rotStart >= 360) {
-          this->state.slots[index].rotStart -= 360;
-        }
-      }
-    } break;
+    case PP_SPHEREWIND:
+      this->PrimSphereWind();
+      break;
     case PP_SPHEREWIND2:
       this->PrimSphereWind2();
       break;
-    case PP_COLORPAPER: {
-      for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1) {
-          continue;
-        }
-
-        ++slot.process;
-        slot.riseAngle += 2;
-
-        if (slot.riseAngle >= 360) {
-          slot.riseAngle -= 360;
-        }
-
-        slot.vecBNow.y = slot.distance + slot.vecBNow.y;
-
-        if (slot.vecBNow.y > -10.0f) {
-          slot.alphaB -= 10;
-
-          if (slot.alphaB < 0) {
-            slot.alphaB = 0;
-            ++slot.fullDisplayAngle;
-
-            if (slot.fullDisplayAngle < 3) {
-              slot.vecBNow.x = static_cast<float>(NonNegativeRandom(101) - 50);
-              slot.vecBNow.z = static_cast<float>(NonNegativeRandom(101) - 50);
-              slot.vecBNow.y = static_cast<float>(-110 - NonNegativeRandom(50));
-              slot.process = 0;
-            }
-          }
-        } else if (slot.vecBNow.y > 0.0f) {
-          slot.life = 0;
-        }
-
-        if (slot.process < 60) {
-          slot.alphaB += 5;
-
-          if (slot.alphaB > 250) {
-            slot.alphaB = 250;
-          }
-        }
-      }
-    } break;
+    case PP_COLORPAPER:
+      this->PrimColorPaper();
+      break;
     case PP_WIND:
       this->PrimWind();
       break;
     case PP_PORTAL:
       this->PrimRippleRings();
       break;
-    case PP_3DAURA: {
-      this->placement.position = this->state.master->placement.position;
-      this->state.slots[0].riseAngle += 3;
-
-      if (this->state.slots[0].riseAngle >= 360) {
-        this->state.slots[0].riseAngle -= 360;
-      }
-
-      this->state.slots[1].riseAngle += 3;
-
-      if (this->state.slots[1].riseAngle >= 360) {
-        this->state.slots[1].riseAngle -= 360;
-      }
-
-      if (this->state.stateCnt % this->state.animSpeed == 0) {
-        const auto next = this->render.curMotion + 1u;
-        const int total = static_cast<int>(this->state.totalTexture);
-        this->render.curMotion = next;
-
-        if (this->state.repeatAnim != 0) {
-          this->render.curMotion = static_cast<int>(next) % total;
-        }
-      }
-    } break;
+    case PP_3DAURA:
+      this->Prim3DAura();
+      break;
     case PP_TWIN_SPIN:
       this->PrimTwinSpin();
       break;
-    case PP_MAPMAGICZONE: {
-      this->placement.position = this->state.master->placement.position;
-
-      if (this->state.slots[0].height[4] == 14.0f) {
-        --this->state.slots[0].rotStart;
-
-        if (this->state.slots[0].rotStart < 0) {
-          this->state.slots[0].rotStart += 360;
-        }
-      } else {
-        ++this->state.slots[0].rotStart;
-
-        if (this->state.slots[0].rotStart >= 360) {
-          this->state.slots[0].rotStart -= 360;
-        }
-      }
-
-      if (this->state.stateCnt % this->state.animSpeed == 0) {
-        const auto next = this->render.curMotion + 1u;
-        this->render.curMotion = next;
-
-        if (this->state.repeatAnim != 0) {
-          this->render.curMotion = static_cast<int>(next) % static_cast<int>(this->state.totalTexture);
-        }
-      }
-    } break;
+    case PP_MAPMAGICZONE:
+      this->PrimMapMagicZone();
+      break;
     case PP_GROUNDSHAKE:
       this->PrimGrowFollow();
       break;
@@ -7019,47 +8354,9 @@ bool CEffectPrim::OnProcess() {
     case PP_ORBIT_FADE:
       this->PrimOrbitFade();
       break;
-    case PP_SOULLINK: {
-      FaceCamera(this->state.slots);
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1) {
-          continue;
-        }
-
-        const int process = slot.process + 1;
-        slot.process = process;
-
-        if (process <= 0) {
-          continue;
-        }
-
-        if (process <= 10) {
-          slot.height[13] += 20.0f;
-        } else if (process > 170) {
-          slot.height[13] -= 5.0f;
-
-          if (slot.height[13] < 0.0f) {
-            slot.height[13] = 0.0f;
-          }
-        }
-
-        float angle = static_cast<float>(process) / 10.0f / 3.0f + slot.vecTNow.x;
-        slot.vecTNow.x = angle;
-
-        if (angle >= 359.0f) {
-          slot.vecTNow.x = 359.0f;
-          angle = 359.0f;
-        }
-
-        slot.vecBPre.x = static_cast<float>(static_cast<int>(angle)) / 6.0f - 30.0f;
-        slot.vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * 20.0f) - 40.0f;
-        slot.vecBPre.z = 0.0f;
-      }
-    } break;
+    case PP_SOULLINK:
+      this->PrimSoulLinkLight();
+      break;
     case PP_SPIRAL_FADE:
       this->PrimSpiralFade();
       break;
@@ -7075,241 +8372,30 @@ bool CEffectPrim::OnProcess() {
     case PP_FALLING_PETALS2:
       this->PrimFallingPetals2();
       break;
-    case PP_GI_1: {
-      this->placement.position = this->state.master->placement.position;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        ++this->state.slots[index].process;
-
-        if (this->state.slots[index].process <= 0) {
-          continue;
-        }
-
-        this->state.slots[index].distance += 0.07f;
-        --this->state.slots[index].riseAngle;
-
-        if (this->state.slots[index].riseAngle < 10) {
-          this->state.slots[index].riseAngle = 10;
-          this->state.slots[index].alphaB = 0;
-        }
-
-        if (this->state.slots[index].distance >= 4.0f) {
-          this->state.slots[index].alphaB -= 3;
-
-          if (this->state.slots[index].alphaB <= 0) {
-            this->state.slots[index].alphaB = 0;
-
-            if (this->state.slots[index].process < this->state.duration - 30) {
-              this->state.slots[index].distance = 3.37f;
-
-              if (this->state.slots[index].alphaT == 22) {
-                this->state.slots[index].riseAngle = 64;
-              } else {
-                this->state.slots[index].riseAngle = 74;
-              }
-            }
-          }
-        } else if (this->state.slots[index].alphaT == 22) {
-          this->state.slots[index].alphaB += 5;
-        } else {
-          this->state.slots[index].alphaB += 10;
-        }
-
-        int fullTurn = 360;
-        for (int sample = 0; sample < 21; ++sample) {
-          int angle;
-          if (index * 45 < 90) {
-            angle = (this->state.slots[index].process + index * 90) % fullTurn;
-          } else {
-            angle = (this->state.slots[index].process + index * 45) * 2 % fullTurn;
-          }
-          this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
-          this->state.slots[index].height[sample] =
-            g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle] + this->state.slots[index].height[sample];
-        }
-      }
-    } break;
+    case PP_GI_1:
+      this->PrimGI1Heights();
+      break;
     case PP_GI_2:
       this->PrimWaveSpin();
       break;
     case PP_GI_3:
       this->PrimGI3();
       break;
-    case PP_GI_4: {
-      this->placement.position = this->state.master->placement.position;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-          this->state.slots[index].distance += 0.04f;
-          --this->state.slots[index].riseAngle;
-
-          if (this->state.slots[index].riseAngle < 10) {
-            this->state.slots[index].riseAngle = 10;
-            this->state.slots[index].alphaB = 0;
-          }
-
-          if (this->state.slots[index].distance >= 2.5f) {
-            this->state.slots[index].alphaB -= 2;
-
-            if (this->state.slots[index].alphaB <= 0) {
-              this->state.slots[index].alphaB = 0;
-              this->state.slots[index].distance = 2.1399999f;
-              this->state.slots[index].riseAngle = 74;
-            }
-          } else {
-            this->state.slots[index].alphaB += 20;
-          }
-
-          int fullTurn = 360;
-          for (int sample = 0; sample < 21; ++sample) {
-            int angle;
-            if (index * 45 < 90) {
-              angle = (this->state.slots[index].process + index * 90) % fullTurn;
-            } else {
-              angle = (this->state.slots[index].process + index * 45) * 2 % fullTurn;
-            }
-            this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
-            this->state.slots[index].height[sample] =
-              g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle] + this->state.slots[index].height[sample];
-          }
-        }
-      }
-    } break;
-    case PP_GI_5: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-          ++this->state.slots[index].alphaT;
-
-          if (this->state.slots[index].alphaT >= 360) {
-            this->state.slots[index].alphaT -= 360;
-          }
-
-          this->state.slots[index].distance = g_sinTable[this->state.slots[index].alphaT] + 3.0f;
-          this->state.slots[index].rotStart += 3;
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-
-          int fullTurn = 360;
-          for (int value = 0; value < 21; ++value) {
-            const int phase = index * 45;
-            int angle;
-            if (phase < 90) {
-              angle = (this->state.slots[index].process + index * 90) % fullTurn;
-            } else {
-              angle = (this->state.slots[index].process + phase) * 2 % fullTurn;
-            }
-            this->state.slots[index].height[value] = g_sinTable[value * 9] * this->state.slots[index].maxHeight;
-            this->state.slots[index].height[value] += g_sinTable[value * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle];
-          }
-        }
-      }
-    } break;
+    case PP_GI_4:
+      this->PrimGI4Heights();
+      break;
+    case PP_GI_5:
+      this->PrimGI5();
+      break;
     case PP_GROUND_RING:
-      this->placement.position = this->state.master->placement.position;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        ++this->state.slots[index].process;
-        this->state.slots[index].distance += 0.04f;
-        --this->state.slots[index].riseAngle;
-
-        if (this->state.slots[index].riseAngle < 10) {
-          this->state.slots[index].riseAngle = 10;
-          this->state.slots[index].alphaB = 0;
-        }
-
-        if (this->state.slots[index].distance >= this->state.slots[index].vecTNow.x + 1.0f) {
-          this->state.slots[index].alphaB -= 2;
-
-          if (this->state.slots[index].alphaB < 1) {
-            this->state.slots[index].alphaB = 0;
-            this->state.slots[index].distance = this->state.slots[index].vecTNow.x;
-            this->state.slots[index].riseAngle = 74;
-          }
-        } else {
-          this->state.slots[index].alphaB += 10;
-
-          if (this->state.slots[index].alphaB > 200) {
-            this->state.slots[index].alphaB = 200;
-          }
-        }
-
-        int fullTurn = 360;
-        for (int sample = 0; sample < 21; ++sample) {
-          int angle;
-          if (index * 45 < 90) {
-            angle = (this->state.slots[index].process + index * 90) % fullTurn;
-          } else {
-            angle = (this->state.slots[index].process + index * 45) * 2 % fullTurn;
-          }
-          this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
-          this->state.slots[index].height[sample] =
-            g_sinTable[sample * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle] + this->state.slots[index].height[sample];
-        }
-      }
+      this->PrimGroundRing();
       break;
     case PP_BREATHING_WAVE:
       this->PrimBreathingWave();
       break;
-    case PP_MAPPILLAR: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-          ++this->state.slots[index].rotStart;
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-
-          if (this->state.slots[index].alphaT == 1 && this->state.slots[index].process > 250) {
-            --this->state.slots[index].alphaB;
-
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-            }
-          }
-
-          if (this->state.slots[index].process >= 800) {
-            this->state.slots[index].maxHeight -= 1.0f;
-
-            if (this->state.slots[index].maxHeight < 0.0f) {
-              this->state.slots[index].maxHeight = 0;
-            }
-          }
-
-          for (int value = 0; value < 21; ++value) {
-            if (this->state.slots[index].process < 200) {
-              this->state.slots[index].height[value] = 0.0f;
-            } else if (this->state.slots[index].process <= 290) {
-              this->state.slots[index].height[value] = g_sinTable[this->state.slots[index].process - 200] * this->state.slots[index].maxHeight;
-            } else {
-              this->state.slots[index].height[value] = this->state.slots[index].maxHeight;
-            }
-
-            if (this->state.slots[index].height[value] < 0.0f) {
-              this->state.slots[index].height[value] = 0;
-            }
-          }
-        }
-      }
-    } break;
+    case PP_MAPPILLAR:
+      this->PrimMapPillar();
+      break;
     case PP_HEIGHT_RAMP:
       this->PrimHeightRamp();
       break;
@@ -7319,208 +8405,29 @@ bool CEffectPrim::OnProcess() {
     case PP_BOBBING:
       this->PrimBobbing();
       break;
-    case PP_WATERFALL: {
-      for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life > 0) {
-          ++slot.process;
-        }
-      }
-    } break;
+    case PP_WATERFALL:
+      this->PrimWaterFallTicks();
+      break;
     case PP_WATERFALL_PANELS:
       this->PrimWaterFall();
       break;
-    case PP_RAINBOW: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life > 0) {
-          ++this->state.slots[index].process;
-
-          if (this->state.slots[index].process <= 180) {
-            ++this->state.slots[index].alphaB;
-            ++this->state.slots[index].rotStart;
-          } else if (this->state.slots[index].process <= 360) {
-            --this->state.slots[index].alphaB;
-            ++this->state.slots[index].rotStart;
-          }
-
-          if (this->state.slots[index].alphaB < 0) {
-            this->state.slots[index].alphaB = 0;
-          } else if (this->state.slots[index].alphaB >= 250) {
-            this->state.slots[index].alphaB = 250;
-          }
-
-          if (this->state.slots[index].riseAngle >= 360) {
-            this->state.slots[index].riseAngle -= 360;
-          }
-        }
-      }
-    } break;
-    case PP_TELEPORTATION2: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-          this->state.slots[index].rotStart += 5 - index;
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-
-          if (this->state.slots[index].process <= 0) {
-            continue;
-          }
-
-          if (this->state.slots[index].flag1[0] == 0) {
-            if (this->state.slots[index].process * 2 >= 180) {
-              this->state.slots[index].flag1[0] = 1;
-            } else if (this->state.slots[index].process * 2 >= 135) {
-              --this->state.slots[index].alphaB;
-
-              if (this->state.slots[index].alphaB < 0) {
-                this->state.slots[index].alphaB = 0;
-              }
-            }
-
-            this->state.slots[index].maxHeight = static_cast<float>(this->state.slots[index].flag1[1]) * g_sinTable[this->state.slots[index].process * 2];
-          } else {
-            this->state.slots[index].alphaB -= 10;
-
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-            }
-          }
-
-          int fullTurn = 360;
-          for (int value = 0; value < 21; ++value) {
-            const int phase = index * 90;
-            int angle;
-            if (phase < 180) {
-              angle = (this->state.slots[index].process + phase) % fullTurn;
-            } else {
-              angle = (this->state.slots[index].process + index * 30) * 3 % fullTurn;
-            }
-            this->state.slots[index].height[value] = this->state.slots[index].maxHeight;
-            this->state.slots[index].height[value] += g_sinTable[value * 9] * this->state.slots[index].maxHeight * 0.3f * g_sinTable[angle];
-          }
-        }
-      }
-    } break;
-    case PP_GRANDCROSS2: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-
-          if (this->state.slots[index].process >= 10) {
-            --this->state.slots[index].alphaB;
-
-            if (this->state.slots[index].alphaB <= 0) {
-              this->state.slots[index].alphaB = 0;
-
-              if (this->state.slots[index].process > 30) {
-                this->state.slots[index].life = 0;
-              }
-            }
-          } else {
-            this->state.slots[index].alphaB += 9;
-          }
-
-          this->state.slots[index].height[1] += 0.005f;
-          this->state.slots[index].height[0] += 0.005f;
-          this->state.slots[index].height[2] = g_sinTable[this->state.slots[index].process] * this->state.slots[index].maxHeight;
-        }
-      }
-    } break;
-    case PP_SLASH1: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        ++this->state.slots[index].process;
-        this->state.slots[index].height[0] += 1.0f;
-
-        if (this->state.slots[index].height[0] > 10.0f) {
-          this->state.slots[index].alphaB -= 2;
-
-          if (this->state.slots[index].alphaB < 0) {
-            this->state.slots[index].alphaB = 0;
-            this->state.slots[index].life = 0;
-          }
-        }
-
-        if (this->state.slots[index].flag1[0] == 1) {
-          this->state.slots[index].distance += 1.0f;
-
-          if (this->state.slots[index].maxHeight < 2.0f) {
-            this->state.slots[index].maxHeight += 0.2f;
-          }
-
-          if (this->state.slots[index].process <= 5) {
-            this->state.slots[index].alphaB += 5;
-          }
-        } else {
-          this->state.slots[index].distance += 2.0f;
-
-          if (this->state.slots[index].maxHeight < 4.0f) {
-            this->state.slots[index].maxHeight += 0.4f;
-          }
-
-          if (this->state.slots[index].process <= 7) {
-            this->state.slots[index].alphaB += 5;
-          }
-        }
-      }
-    } break;
+    case PP_RAINBOW:
+      this->PrimRainbow();
+      break;
+    case PP_TELEPORTATION2:
+      this->PrimTeleportation2();
+      break;
+    case PP_GRANDCROSS2:
+      this->PrimGrandCross2();
+      break;
+    case PP_SLASH1:
+      this->PrimSlash1();
+      break;
     case PP_RECT_UP:
       this->PrimPulseRing();
       break;
     case PP_COLOR_PANEL:
-      this->placement.position = this->state.master->placement.position;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1 || ++this->state.slots[index].process <= 0) {
-          continue;
-        }
-
-        ++this->state.slots[index].fullDisplayAngle;
-
-        if (this->state.slots[index].fullDisplayAngle >= 360) {
-          this->state.slots[index].fullDisplayAngle -= 360;
-        }
-
-        const int angle = this->state.slots[index].fullDisplayAngle;
-        this->state.slots[index].maxHeight *= 1.02f;
-
-        if (this->state.slots[index].maxHeight > 20.0f) {
-          this->state.slots[index].alphaB -= 3;
-
-          if (this->state.slots[index].alphaB <= 0) {
-            if (this->state.slots[index].height[5] >= 2.0f) {
-              if (this->state.slots[index].process > 300) {
-                this->state.slots[index].alphaB = 0;
-                this->state.slots[index].life = 0;
-              } else {
-                this->state.slots[index].maxHeight = 10.0f;
-                this->state.slots[index].rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
-                this->state.slots[index].alphaB = 100;
-              }
-            } else {
-              this->state.slots[index].maxHeight = 10.0f;
-              this->state.slots[index].rotStart = static_cast<std::int16_t>(NonNegativeRandom(360));
-              this->state.slots[index].alphaB = 200;
-            }
-          }
-        }
-
-        this->state.slots[index].height[2] = this->state.slots[index].maxHeight * g_sinTable[angle] * 0.1f + this->state.slots[index].maxHeight * 0.9f;
-
-        if (this->state.slots[index].height[2] < 0.0f) {
-          this->state.slots[index].height[2] = 0;
-        }
-      }
+      this->PrimColorPanel();
       break;
     case PP_RECT_UP2:
       this->PrimFadingColumns();
@@ -7531,213 +8438,34 @@ bool CEffectPrim::OnProcess() {
     case PP_TEIHIT1:
       this->PrimExpandPulse();
       break;
-    case PP_SOULBREAKER: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          const int process = this->state.slots[index].process++;
-
-          if (this->state.slots[index].process <= 0) {
-            continue;
-          }
-
-          if (process == 0) {
-            this->Get_Angle(this->state.deltaPos.x - this->placement.position.x,
-              this->state.deltaPos.z - this->placement.position.z, &this->state.slots[index].rotStart);
-
-            if (this->state.slots[index].flag1[1] == 1) {
-              int roll = rand() % 11;
-
-              if (roll < 0) {
-                roll = 0;
-              }
-
-              this->state.slots[index].rotStart += static_cast<std::int16_t>(roll - 5);
-            } else {
-              int roll = rand() % 31;
-
-              if (roll < 0) {
-                roll = 0;
-              }
-
-              this->state.slots[index].rotStart += static_cast<std::int16_t>(roll - 15);
-            }
-
-            if (this->state.slots[index].rotStart >= 360) {
-              this->state.slots[index].rotStart -= 360;
-            }
-
-            if (this->state.slots[index].rotStart < 0) {
-              this->state.slots[index].rotStart += 360;
-            }
-          } else if (process < 10) {
-            this->state.slots[index].alphaB += 10;
-            this->state.slots[index].height[1] *= 1.02f;
-          } else {
-            this->state.slots[index].alphaB -= 5;
-            this->state.slots[index].height[1] *= 1.04f;
-
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-              this->state.slots[index].life = 0;
-            }
-          }
-
-          this->state.slots[index].vecBNow.x += this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].rotStart];
-          this->state.slots[index].vecBNow.z += this->state.slots[index].height[1] * g_sinTable[this->state.slots[index].rotStart];
-        }
-      }
-    } break;
-    case PP_SOULBREAKER2: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        const int process = this->state.slots[index].process++;
-
-        if (this->state.slots[index].process <= 0) {
-          continue;
-        }
-
-        if (process != 0) {
-          if (process < 10) {
-            this->state.slots[index].alphaB += 10;
-            this->state.slots[index].height[1] *= 1.02f;
-          } else {
-            this->state.slots[index].alphaB -= 5;
-            this->state.slots[index].height[1] *= 1.04f;
-
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-              this->state.slots[index].life = 0;
-            }
-          }
-        }
-
-        this->state.slots[index].vecBNow.x += this->state.slots[index].height[1] * g_cosTable[this->state.slots[index].rotStart];
-        this->state.slots[index].vecBNow.z += this->state.slots[index].height[1] * g_sinTable[this->state.slots[index].rotStart];
-      }
-    } break;
-    case PP_STIN: {
-      EffectPrimitiveSlot* slots = this->state.slots;
-
-      if (this->state.slots[0].life != 1) {
-        break;
-      }
-
-      ++this->state.slots[0].process;
-
-      if (this->state.slots[0].process <= 0) {
-        break;
-      }
-
-      const std::int16_t riseAngle = static_cast<std::int16_t>(this->state.slots[0].riseAngle + 30);
-      this->state.slots[0].riseAngle = riseAngle;
-
-      if (riseAngle >= 360) {
-        this->state.slots[0].riseAngle = static_cast<std::int16_t>(riseAngle - 360);
-      }
-
-      if (this->state.slots[0].process == 1) {
-        this->Get_Angle(this->state.deltaPos.x - this->placement.position.x,
-          this->state.deltaPos.z - this->placement.position.z, &this->state.slots[0].rotStart);
-      } else if (this->state.slots[0].process <= 10) {
-        this->state.slots[0].alphaB += 25;
-
-        if (this->state.slots[0].alphaB > 250) {
-          this->state.slots[0].alphaB = 250;
-        }
-
-        this->state.slots[0].height[1] *= 1.02f;
-      } else {
-        this->state.slots[0].alphaB -= 5;
-        this->state.slots[0].height[1] *= 1.04f;
-
-        if (this->state.slots[0].alphaB < 0) {
-          this->state.slots[0].alphaB = 0;
-          this->state.slots[0].life = 0;
-        }
-      }
-
-      this->state.slots[0].vecBNow.x = this->state.slots[0].vecBNow.x + this->state.slots[0].height[1] * g_cosTable[this->state.slots[0].rotStart];
-      this->state.slots[0].vecBNow.z = this->state.slots[0].height[1] * g_sinTable[this->state.slots[0].rotStart] + this->state.slots[0].vecBNow.z;
-
-      if (this->state.slots[0].process % 3 == 0) {
-        for (int index = 3; index >= 1; --index) {
-          slots[index].vecBNow = slots[index - 1].vecBNow;
-          slots[index].alphaB = static_cast<std::int16_t>(slots[index - 1].alphaB * 0.8f);
-          slots[index].riseAngle = slots[index - 1].riseAngle;
-        }
-      }
-    } break;
+    case PP_SOULBREAKER:
+      this->PrimSoulBreaker();
+      break;
+    case PP_SOULBREAKER2:
+      this->PrimSoulBreaker2();
+      break;
+    case PP_STIN:
+      this->PrimSTIN();
+      break;
     case PP_STIN2:
       this->PrimSTIN3();
       break;
     case PP_STIN4:
       this->PrimSTIN4();
       break;
-    case PP_STIN5: {
-      EffectPrimitiveSlot* slots = this->state.slots;
-
-      if (this->state.slots[0].life != 1) {
-        break;
-      }
-
-      ++this->state.slots[0].process;
-
-      if (this->state.slots[0].process <= 0) {
-        break;
-      }
-
-      const std::int16_t riseAngle = static_cast<std::int16_t>(this->state.slots[0].riseAngle + 30);
-      this->state.slots[0].riseAngle = riseAngle;
-
-      if (riseAngle >= 360) {
-        this->state.slots[0].riseAngle = static_cast<std::int16_t>(riseAngle - 360);
-      }
-
-      if (this->state.slots[0].process == 1) {
-        this->Get_Angle(this->state.deltaPos.x - this->placement.position.x,
-          this->state.deltaPos.z - this->placement.position.z, &this->state.slots[0].rotStart);
-      } else if (this->state.slots[0].process <= 10) {
-        this->state.slots[0].alphaB += 6;
-
-        if (this->state.slots[0].alphaB > 60) {
-          this->state.slots[0].alphaB = 60;
-        }
-
-        this->state.slots[0].height[1] *= 1.02f;
-      } else {
-        this->state.slots[0].alphaB -= 3;
-        this->state.slots[0].height[1] *= 1.04f;
-
-        if (this->state.slots[0].alphaB < 0) {
-          this->state.slots[0].alphaB = 0;
-          this->state.slots[0].life = 0;
-        }
-      }
-
-      this->state.slots[0].vecBNow.x = this->state.slots[0].height[1] * g_cosTable[this->state.slots[0].rotStart] + this->state.slots[0].vecBNow.x;
-      this->state.slots[0].vecBNow.z = this->state.slots[0].height[1] * g_sinTable[this->state.slots[0].rotStart] + this->state.slots[0].vecBNow.z;
-
-      if (this->state.slots[0].process % 3 == 0) {
-        for (int index = 3; index >= 1; --index) {
-          slots[index].vecBNow = slots[index - 1].vecBNow;
-          slots[index].alphaB = static_cast<std::int16_t>(slots[index - 1].alphaB * 0.8f);
-          slots[index].riseAngle = slots[index - 1].riseAngle;
-        }
-      }
-    } break;
+    case PP_STIN5:
+      this->PrimSTIN5();
+      break;
     case PP_SMA:
       this->PrimSMA();
       break;
-    case PP_SMA2:
+    case PP_SMA2: {
       for (int index = 0; index < 4; ++index) {
         if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-          this->state.slots[index].rotStart += 3 + index;
+          this->state.slots[index].process += 1;
+          this->state.slots[index].rotStart += index + 3;
 
-          if (this->state.slots[index].rotStart > 359) {
+          if (this->state.slots[index].rotStart >= 360) {
             this->state.slots[index].rotStart -= 360;
           }
 
@@ -7756,10 +8484,8 @@ bool CEffectPrim::OnProcess() {
           }
 
           if (this->state.deltaPos2.x > 50.0f) {
-            const float limit = 200.0f - (this->state.deltaPos2.x - 50.0f) * 5.0f;
-
-            if (limit < this->state.slots[index].alphaB) {
-              this->state.slots[index].alphaB = static_cast<std::int16_t>(limit);
+            if (this->state.slots[index].alphaB > 200.0f - (this->state.deltaPos2.x - 50.0f) * 5.0f) {
+              this->state.slots[index].alphaB = static_cast<std::int16_t>(200.0f - (this->state.deltaPos2.x - 50.0f) * 5.0f);
             }
 
             if (this->state.slots[index].alphaB < 0) {
@@ -7768,27 +8494,24 @@ bool CEffectPrim::OnProcess() {
           }
 
           for (int value = 0; value < 21; ++value) {
-            if (this->state.slots[index].flag1[value] != 0) {
-              continue;
-            }
+            if (this->state.slots[index].flag1[value] == 0) {
+              if (this->state.slots[index].process <= 90) {
+                this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9] * g_sinTable[this->state.slots[index].process];
+              }
 
-            if (this->state.slots[index].process <= 90) {
-              this->state.slots[index].height[value] =
-                g_sinTable[value * 9] * this->state.slots[index].maxHeight * g_sinTable[this->state.slots[index].process];
-            }
+              if (this->state.slots[index].height[value] > this->state.slots[index].maxHeight * g_sinTable[value * 9]) {
+                this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9];
+                this->state.slots[index].flag1[value] = 1;
+              }
 
-            if (g_sinTable[value * 9] * this->state.slots[index].maxHeight < this->state.slots[index].height[value]) {
-              this->state.slots[index].height[value] = g_sinTable[value * 9] * this->state.slots[index].maxHeight;
-              this->state.slots[index].flag1[value] = 1;
-            }
-
-            if (this->state.slots[index].height[value] < 0.0f) {
-              this->state.slots[index].height[value] = 0;
+              if (this->state.slots[index].height[value] < 0.0f) {
+                this->state.slots[index].height[value] = 0;
+              }
             }
           }
         }
       }
-      break;
+    } break;
     case PP_CHOOKGI:
       if (!this->PrimDriftingOrbs()) {
         return false;
@@ -7807,56 +8530,9 @@ bool CEffectPrim::OnProcess() {
     case PP_LINELINK:
       this->PrimLineLink();
       break;
-    case PP_TRIPLEATTACK: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life <= 0) {
-          continue;
-        }
-
-        ++this->state.slots[index].process;
-
-        if (this->state.slots[index].process <= 0) {
-          continue;
-        }
-
-        const float kind = this->state.slots[index].height[4];
-
-        if (kind == 5.0f) {
-          if (this->state.slots[index].process <= 20) {
-            this->state.slots[index].alphaB += 8;
-          } else {
-            this->state.slots[index].alphaB -= 2;
-
-            if (this->state.slots[index].alphaB < 0) {
-              this->state.slots[index].alphaB = 0;
-            }
-          }
-        } else if (this->state.slots[index].process <= 5) {
-          if (kind == 2.0f) {
-            this->state.slots[index].alphaB += 2;
-          } else {
-            this->state.slots[index].alphaB += 8;
-          }
-        } else {
-          if (kind == 2.0f) {
-            this->state.slots[index].alphaB -= 1;
-          } else if (kind == 3.0f) {
-            this->state.slots[index].alphaB -= 4;
-          } else {
-            this->state.slots[index].alphaB -= 4;
-          }
-
-          if (this->state.slots[index].alphaB < 0) {
-            this->state.slots[index].alphaB = 0;
-          }
-        }
-
-        this->state.slots[index].vecTNow.x =
-          this->state.slots[index].distance * g_cosTable[this->state.slots[index].rotStart] + this->state.slots[index].vecBNow.x;
-        this->state.slots[index].vecTNow.z =
-          this->state.slots[index].distance * g_sinTable[this->state.slots[index].rotStart] + this->state.slots[index].vecBNow.z;
-      }
-    } break;
+    case PP_TRIPLEATTACK:
+      this->PrimTripleAttack();
+      break;
     case PP_CLOUD:
       this->PrimFieldFireflies();
       break;
@@ -7870,117 +8546,30 @@ bool CEffectPrim::OnProcess() {
     case PP_DOUBLEGUMGANG:
       this->PrimFloatingBubbles();
       break;
-    case PP_LANDPROTECTOR: {
-      this->placement.position = this->state.master->placement.position;
-
-      for (int index = 0; index < 2; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        if (this->state.slots[index].height[4] == 4.0f) {
-          this->state.slots[index].rotStart += 6;
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-        } else if (this->state.slots[index].height[4] == 10.0f || this->state.slots[index].height[4] == 11.0f || this->state.slots[index].height[4] == 12.0f) {
-          this->state.slots[index].rotStart += 3;
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-        }
-
-        if (this->state.slots[index].height[4] == 2.0f) {
-          ++this->state.slots[index].riseAngle;
-        } else if (this->state.slots[index].height[4] == 10.0f || this->state.slots[index].height[4] == 11.0f || this->state.slots[index].height[4] == 12.0f) {
-          if (this->state.slots[index].height[4] == 10.0f) {
-            if (this->state.slots[index].rotStart <= 180) {
-              this->state.slots[index].distance -= 0.3f;
-            } else {
-              this->state.slots[index].distance += 0.3f;
-            }
-          }
-        } else {
-          this->state.slots[index].riseAngle += 3;
-        }
-
-        if (this->state.slots[index].riseAngle >= 360) {
-          this->state.slots[index].riseAngle -= 360;
-        }
-      }
-    } break;
+    case PP_LANDPROTECTOR:
+      this->PrimLandProtector();
+      break;
     case PP_TEXTURE_SPIN:
       this->PrimTextureSpin();
       break;
     case PP_GROUND_SQUARE_BLEND:
       this->FollowMasterAndTickSlots2();
       break;
-    case PP_HERMODE: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      if (this->state.slots[0].alphaB < 140) {
-        this->state.slots[0].alphaB += 2;
-      }
-
-      const std::int16_t riseAngle = static_cast<std::int16_t>(this->state.slots[0].riseAngle + 1);
-      this->state.slots[0].riseAngle = riseAngle;
-
-      if (riseAngle >= 360) {
-        this->state.slots[0].riseAngle = static_cast<std::int16_t>(riseAngle - 360);
-      }
-
-      const std::int16_t rotStart = static_cast<std::int16_t>(this->state.slots[0].rotStart + 1);
-      this->state.slots[0].rotStart = rotStart;
-
-      if (rotStart >= 360) {
-        this->state.slots[0].rotStart = static_cast<std::int16_t>(rotStart - 360);
-      }
-    } break;
-    case PP_FOOT: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      const int process = this->state.slots[0].process + 1;
-      this->state.slots[0].process = process;
-
-      if (process > 0) {
-        if (process % 2 >= 1) {
-          --this->state.slots[0].alphaB;
-        }
-
-        if (this->state.slots[0].alphaB < 0) {
-          this->state.slots[0].alphaB = 0;
-        }
-      }
-    } break;
+    case PP_HERMODE:
+      this->PrimHermode();
+      break;
+    case PP_FOOT:
+      this->PrimFoot();
+      break;
     case PP_SAKURA:
       this->PrimSakura();
       break;
     case PP_KOUENKA:
       this->PrimKouenka();
       break;
-    case PP_CHIMTO: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
-
-      if (this->state.slots[0].life == 1) {
-        this->state.deltaPos = this->state.slots[0].vecBPre;
-      }
-
-      this->placement.position = this->state.deltaPos;
-
-      if ((this->state.pattern & 0x20u) != 0) {
-        CGameMode* mode = g_modeMgr.GetGameMode();
-        this->state.roll = this->render.angle - mode->camera->camera.yaw;
-      }
-
-      this->ProcessAlpha();
-      this->ShiftSegment();
-      this->AnimMotion();
-    } break;
+    case PP_CHIMTO:
+      this->PrimChimTo();
+      break;
     case PP_GHOST:
       this->PrimGhost();
       break;
@@ -7996,33 +8585,9 @@ bool CEffectPrim::OnProcess() {
     case PP_SUPERANGEL:
       this->PrimSuperAngel();
       break;
-    case PP_LIGHTSPHERE: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life <= 0) {
-          continue;
-        }
-
-        ++slot.process;
-
-        if (slot.distance < 10.0f) {
-          slot.distance *= 1.02f;
-        }
-
-        if (slot.process > 500 && slot.alphaB > 0) {
-          --slot.alphaB;
-        }
-
-        slot.fullDisplayAngle = static_cast<std::int16_t>(slot.fullDisplayAngle + slot.maxHeight);
-
-        if (slot.fullDisplayAngle >= 360) {
-          slot.fullDisplayAngle -= 360;
-        }
-      }
-    } break;
+    case PP_LIGHTSPHERE:
+      this->PrimLightSphere();
+      break;
     case PP_SHIELDBOOMERANG:
       this->PrimShieldBoomerang();
       break;
@@ -8038,61 +8603,9 @@ bool CEffectPrim::OnProcess() {
     case PP_BUBBLE_DROP:
       this->PrimBubbleDrop();
       break;
-    case PP_BASH3D: {
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life == 1) {
-          ++slot.process;
-
-          if (slot.process <= 0) {
-            continue;
-          }
-
-          const float kind = slot.height[4];
-
-          if (kind == 2.0f || kind == 6.0f) {
-            if (slot.process <= 10) {
-              slot.alphaB += 10;
-            } else if (slot.process > 11) {
-              slot.alphaB -= 3;
-
-              if (slot.alphaB < 0) {
-                slot.alphaB = 0;
-              }
-            }
-
-            slot.distance = slot.distance + 3.0f;
-          } else if (kind == 3.0f) {
-            if (slot.process <= 10) {
-              slot.alphaB += 6;
-            } else if (slot.process > 11) {
-              --slot.alphaB;
-
-              if (slot.alphaB < 0) {
-                slot.alphaB = 0;
-              }
-            }
-
-            slot.distance = slot.distance + 3.0f;
-          } else {
-            if (slot.process <= 10) {
-              slot.alphaB += 20;
-            } else if (slot.process > 12) {
-              slot.alphaB -= 15;
-
-              if (slot.alphaB < 0) {
-                slot.alphaB = 0;
-              }
-            }
-
-            slot.distance = slot.distance * 1.15f;
-          }
-        }
-      }
-    } break;
+    case PP_BASH3D:
+      this->PrimBash3D();
+      break;
     case PP_SPIRAL_COLLAPSE:
       this->PrimSpiralCollapse();
       break;
@@ -8114,27 +8627,9 @@ bool CEffectPrim::OnProcess() {
     case PP_FIRSTAID:
       this->PrimFirstAid();
       break;
-    case PP_AIRTEXTURE: {
-      EffectPrimitiveSlot& slot = this->state.slots[0];
-
-      if (slot.life == 1) {
-        ++slot.process;
-
-        if (slot.process < 50) {
-          slot.distance += 0.1f;
-        }
-
-        if (slot.process <= 5) {
-          slot.alphaB += 50;
-        } else {
-          slot.alphaB -= 3;
-
-          if (slot.alphaB < 0) {
-            slot.alphaB = 0;
-          }
-        }
-      }
-    } break;
+    case PP_AIRTEXTURE:
+      this->PrimAirTexture();
+      break;
     case PP_THROWITEM:
       this->PrimThrowItem();
       break;
@@ -8151,81 +8646,52 @@ bool CEffectPrim::OnProcess() {
       this->PrimFlashFade();
       break;
     case PP_GROUNDSAMPLE:
-      for (int index = 0; index < 4; ++index) {
-        EffectPrimitiveSlot& slot = this->state.slots[index];
-
-        if (slot.life != 1) {
-          continue;
-        }
-
-        ++this->state.slots[index].rotStart;
-
-        if (slot.rotStart >= 360) {
-          slot.rotStart -= 360;
-        }
-
-        slot.maxHeight = g_sinTable[slot.rotStart] * 0.5f + 1.5f;
-      }
+      this->PrimGroundSample();
       break;
-    case PP_GI_EXPLOSION:
-      FollowMaster(*this);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        this->state.slots[index].rotStart += 4;
-        ++this->state.slots[index].process;
-
-        if (this->state.slots[index].rotStart >= 360) {
-          this->state.slots[index].rotStart -= 360;
-        }
-
-        if (this->state.slots[index].process <= 30) {
-          this->state.slots[index].alphaB += 8;
-
-          if (this->state.slots[index].alphaB > 160) {
-            this->state.slots[index].alphaB = 160;
-          }
-        }
-
-        this->state.slots[index].distance -= 0.2f;
-
-        for (int value = 0; value < 21; ++value) {
-          if (this->state.slots[index].flag1[value] != 0) {
-            continue;
-          }
-
-          if (this->state.slots[index].process <= 90) {
-            this->state.slots[index].height[value] = g_sinTable[value * 9] * this->state.slots[index].maxHeight * g_sinTable[this->state.slots[index].process];
-          }
-
-          if (g_sinTable[value * 9] * this->state.slots[index].maxHeight < this->state.slots[index].height[value]) {
-            this->state.slots[index].height[value] = g_sinTable[value * 9] * this->state.slots[index].maxHeight;
-            this->state.slots[index].flag1[value] = 1;
-          }
-
-          if (this->state.slots[index].height[value] < 0.0f) {
-            this->state.slots[index].height[value] = 0;
-          }
-        }
-      }
-      break;
-    case PP_CALLZONE: {
-      const vector3d& parent = this->state.master->placement.position;
-      this->placement.position = parent;
+    case PP_GI_EXPLOSION: {
+      this->placement.position = this->state.master->placement.position;
 
       for (int index = 0; index < 4; ++index) {
         if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
+          this->state.slots[index].process++;
+          this->state.slots[index].rotStart += 4;
 
-          if (this->state.slots[index].process <= 10 && this->state.slots[index].alphaB < 100) {
-            ++this->state.slots[index].alphaB;
+          if (this->state.slots[index].rotStart >= 360) {
+            this->state.slots[index].rotStart -= 360;
+          }
+
+          if (this->state.slots[index].process <= 30) {
+            this->state.slots[index].alphaB += 8;
+
+            if (this->state.slots[index].alphaB > 160) {
+              this->state.slots[index].alphaB = 160;
+            }
+          }
+
+          this->state.slots[index].distance -= 0.2f;
+
+          for (int value = 0; value < 21; ++value) {
+            if (this->state.slots[index].flag1[value] == 0) {
+              if (this->state.slots[index].process <= 90) {
+                this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9] * g_sinTable[this->state.slots[index].process];
+              }
+
+              if (this->state.slots[index].height[value] > this->state.slots[index].maxHeight * g_sinTable[value * 9]) {
+                this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9];
+                this->state.slots[index].flag1[value] = 1;
+              }
+
+              if (this->state.slots[index].height[value] < 0.0f) {
+                this->state.slots[index].height[value] = 0;
+              }
+            }
           }
         }
       }
     } break;
+    case PP_CALLZONE:
+      this->PrimCallZone();
+      break;
     case PP_BLIND:
       this->PrimFadeInFollow();
       break;
@@ -8270,30 +8736,7 @@ bool CEffectPrim::OnProcess() {
       this->PrimAnimatedFlash();
       break;
     case PP_BLADE_TRAIL:
-      FaceCamera(this->state.slots);
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          ++this->state.slots[index].process;
-          ++this->state.slots[index].fullDisplayAngle;
-
-          if (this->state.slots[index].fullDisplayAngle >= 360) {
-            this->state.slots[index].fullDisplayAngle -= 360;
-          }
-
-          if (this->state.slots[index].process < 10) {
-            this->state.slots[index].alphaB += 25;
-          } else if (this->state.slots[index].process > 40) {
-            this->state.slots[index].alphaB -= 5;
-          }
-
-          if (this->state.slots[index].alphaB >= 255) {
-            this->state.slots[index].alphaB = 255;
-          } else if (this->state.slots[index].alphaB < 0) {
-            this->state.slots[index].alphaB = 0;
-          }
-        }
-      }
+      this->PrimBladeTrail();
       break;
     case PP_BOTTOM2:
       this->PrimBottom2();
@@ -8325,41 +8768,9 @@ bool CEffectPrim::OnProcess() {
       this->ShiftSegment();
       this->AnimMotion();
     } break;
-    case PP_GLOW_DISC: {
-      EffectPrimitiveSlot& slot = this->state.slots[0];
-
-      if (slot.life != 1) {
-        break;
-      }
-
-      FaceCamera(this->state.slots);
-      this->placement.position = this->state.master->placement.position;
-      ++slot.process;
-
-      if (0.0f == slot.height[9]) {
-        slot.alphaB += 4;
-
-        if (slot.alphaB > 255) {
-          slot.alphaB = 255;
-          slot.height[9] = 1.0f;
-        }
-      } else {
-        slot.alphaB -= 2;
-
-        if (slot.alphaB < 0) {
-          slot.alphaB = 0;
-          slot.height[9] = 0;
-        }
-      }
-
-      slot.vecBNow.x = g_sinTable[static_cast<int>(slot.height[0])];
-      slot.vecBNow.z = g_sinTable[static_cast<int>(slot.height[2])];
-      slot.vecBNow.y = g_sinTable[static_cast<int>(slot.height[4])];
-      const int angle = static_cast<int>(slot.height[6]);
-      slot.vecBNow.x = g_sinTable[angle] * 15.0f + slot.vecBNow.x;
-      slot.vecBNow.z = g_cosTable[angle] * 15.0f + slot.vecBNow.z;
-      slot.vecBNow.y = slot.vecBNow.y + slot.height[7];
-    } break;
+    case PP_GLOW_DISC:
+      this->PrimGlowDisc();
+      break;
     default: {
       char text[128];
       std::sprintf(text, "Illegal Effect PrimitiveId %d", this->state.count);
