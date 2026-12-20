@@ -3578,7 +3578,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), 1, 0);
     this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), 2, 0);
     this->m_otherButton->SetSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
-    this->m_otherButton->Move(x, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
+    this->m_otherButton->Move(x, g_session.replayPacketMode > 0 ? bottom - 60 : bottom + 170);
     this->m_otherButton->SetId(ID_EQUIP_OPTION_OPEN);
     this->m_otherButton->SetTooltip(g_session.replayPacketMode > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : "");
     this->AddChild(this->m_otherButton);
@@ -3697,18 +3697,18 @@ void UIEquipWnd::OnCreate(int width, int height) {
       radio->Show(WINDOW_HIDDEN);
       this->AddChild(radio);
     }
+  }
 
-    if (this->m_viewOther == 0) {
-      this->abilityButton = new UIBitmapButton();
-      this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_a.bmp", 0, 0);
-      this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_b.bmp", 1, 0);
-      this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_b.bmp", 2, 0);
-      this->abilityButton->SetSize(this->abilityButton->BitmapWidth(), this->abilityButton->BitmapHeight());
-      this->abilityButton->Move(g_equipAbilityButtonPosition[0], g_equipAbilityButtonPosition[1]);
-      this->abilityButton->SetId(ID_EQUIPMENT_PROPERTIES);
-      this->abilityButton->SetTooltip(LookupMessage(MSI_EQUIPMENT_PROPERTIES));
-      this->AddChild(this->abilityButton);
-    }
+  if (this->m_viewOther == 0) {
+    this->abilityButton = new UIBitmapButton();
+    this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_a.bmp", 0, 0);
+    this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_b.bmp", 1, 0);
+    this->abilityButton->SetBitmap("유저인터페이스\\basic_interface\\btn_e_ability_b.bmp", 2, 0);
+    this->abilityButton->SetSize(this->abilityButton->BitmapWidth(), this->abilityButton->BitmapHeight());
+    this->abilityButton->Move(g_equipAbilityButtonPosition[0], g_equipAbilityButtonPosition[1]);
+    this->abilityButton->SetId(ID_EQUIPMENT_PROPERTIES);
+    this->abilityButton->SetTooltip(LookupMessage(MSI_EQUIPMENT_PROPERTIES));
+    this->AddChild(this->abilityButton);
   }
 
   if (g_session.m_swapEquipmentMode == 1) {
