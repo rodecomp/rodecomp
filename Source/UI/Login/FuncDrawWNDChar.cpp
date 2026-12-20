@@ -186,10 +186,11 @@ void FuncDrawWNDChar::DrawLayer(int layer, const CharacterResource& resource, co
   }
 
   if (clip <= y) {
-    auto* surface = this->m_window->geometry.surface;
+    UIWindow* window = this->m_window;
     const int scaleY = image->doubleHeight + 1;
-    const int height = image->height + clip;
     const int scaleX = image->doubleWidth + 1;
+    auto* surface = window->geometry.surface;
+    const int height = image->height + clip;
     surface->DrawSurface(
       x, y, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width, height,
       cell.mirrored, scaleX, scaleY, 0
