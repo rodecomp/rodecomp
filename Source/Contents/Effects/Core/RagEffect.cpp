@@ -18575,15 +18575,14 @@ void CRagEffect::HealRingSparkle(const char* name, char type) {
 // OFFSET: 0x00C56940
 // FUNCTION: fn_20204
 void CRagEffect::HealBurst(const char* name, char flag) {
-  auto& state = this->state;
-  this->placement.position = state.parent->placement.position;
+  this->placement.position = this->state.parent->placement.position;
 
   const int limit = flag != 0 ? 25 : 50;
 
-  if (state.stateCnt == 0) {
+  if (this->state.stateCnt == 0) {
     this->scene.lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-    this->scene.lastPrim->state.duration = state.duration;
+    this->scene.lastPrim->state.duration = this->state.duration;
     this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
 
@@ -18593,34 +18592,35 @@ void CRagEffect::HealBurst(const char* name, char flag) {
       this->scene.lastPrim->state.size = TEI_RECT_WHITE_ADDITIVE;
     }
 
-    this->scene.lastPrim->state.slots[0].life = 1;
-    this->scene.lastPrim->state.slots[0].process = 0;
-    this->scene.lastPrim->state.slots[0].fullDisplayAngle = 360;
-    this->scene.lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-    this->scene.lastPrim->state.slots[0].alphaB = 0;
-    this->scene.lastPrim->state.slots[0].riseAngle = 90;
-    this->scene.lastPrim->state.slots[0].vecBNow.y = 0.0f;
+    int slot0 = 0;
+    this->scene.lastPrim->state.slots[slot0].life = 1;
+    this->scene.lastPrim->state.slots[slot0].process = 0;
+    this->scene.lastPrim->state.slots[slot0].fullDisplayAngle = 360;
+    this->scene.lastPrim->state.slots[slot0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->scene.lastPrim->state.slots[slot0].alphaB = 0;
+    this->scene.lastPrim->state.slots[slot0].riseAngle = 90;
+    this->scene.lastPrim->state.slots[slot0].vecBNow.y = 0.0f;
 
     if (flag == 0) {
-      this->scene.lastPrim->state.slots[0].alphaT = 60;
-      this->scene.lastPrim->state.slots[0].maxHeight = 40.0f;
-      this->scene.lastPrim->state.slots[0].distance = 4.6f;
+      this->scene.lastPrim->state.slots[slot0].alphaT = 60;
+      this->scene.lastPrim->state.slots[slot0].maxHeight = 40.0f;
+      this->scene.lastPrim->state.slots[slot0].distance = 4.6f;
     } else if (flag == 1) {
-      this->scene.lastPrim->state.slots[0].alphaT = 30;
-      this->scene.lastPrim->state.slots[0].maxHeight = static_cast<float>(ClampedRandom(20)) + 40.0f;
-      this->scene.lastPrim->state.slots[0].distance = 4.5f;
-      this->scene.lastPrim->state.slots[0].distance += static_cast<float>(ClampedRandom(100)) * 0.005f;
+      this->scene.lastPrim->state.slots[slot0].alphaT = 30;
+      this->scene.lastPrim->state.slots[slot0].maxHeight = static_cast<float>(ClampedRandomAtZero(20)) + 40.0f;
+      this->scene.lastPrim->state.slots[slot0].distance = 4.5f;
+      this->scene.lastPrim->state.slots[slot0].distance += static_cast<float>(ClampedRandomAtZero(100)) * 0.005f;
     }
 
     for (int i = 0; i < 21; ++i) {
-      this->scene.lastPrim->state.slots[0].height[i] = 0.0f;
-      this->scene.lastPrim->state.slots[0].flag1[i] = 0;
+      this->scene.lastPrim->state.slots[slot0].height[i] = 0.0f;
+      this->scene.lastPrim->state.slots[slot0].flag1[i] = 0;
     }
 
     this->scene.lastPrim->state.slots[1].life = 1;
     this->scene.lastPrim->state.slots[1].process = 0;
     this->scene.lastPrim->state.slots[1].fullDisplayAngle = 360;
-    this->scene.lastPrim->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
+    this->scene.lastPrim->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
     this->scene.lastPrim->state.slots[1].alphaB = 0;
     this->scene.lastPrim->state.slots[1].riseAngle = 90;
     this->scene.lastPrim->state.slots[1].vecBNow.y = 0.0f;
@@ -18647,18 +18647,18 @@ void CRagEffect::HealBurst(const char* name, char flag) {
     return;
   }
 
-  if (state.stateCnt > limit) {
+  if (this->state.stateCnt > limit) {
     return;
   }
 
-  if (state.stateCnt % 6 != 0) {
+  if (this->state.stateCnt % 6 != 0) {
     return;
   }
 
   if (flag == 0) {
     this->scene.lastPrim = this->LaunchEffectPrim(PP_PARTICLE_UP, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-    this->scene.lastPrim->state.duration = state.duration;
+    this->scene.lastPrim->state.duration = this->state.duration;
     this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\pok1.tga", 0, false, true, false);
     this->scene.lastPrim->state.size = 0.0f;
@@ -18667,15 +18667,15 @@ void CRagEffect::HealBurst(const char* name, char flag) {
     for (int i = 0; i < 4; ++i) {
       this->scene.lastPrim->state.slots[i].life = 1;
       this->scene.lastPrim->state.slots[i].process = 0;
-      this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandom(10)) * 0.1f + 2.0f;
+      this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(10)) * 0.1f + 2.0f;
       this->scene.lastPrim->state.slots[i].height[8] = 0.0f;
       this->scene.lastPrim->state.slots[i].alphaB = 0;
-      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(13)) + this->placement.position.x - 6.0f;
-      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandom(13)) + this->placement.position.z - 6.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandomAtZero(13)) + this->placement.position.x - 6.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandomAtZero(13)) + this->placement.position.z - 6.0f;
       this->scene.lastPrim->state.slots[i].vecBNow.y = this->placement.position.y;
       this->scene.lastPrim->state.slots[i].rotStart = 0;
       this->scene.lastPrim->state.slots[i].height[1] = 0.0f;
-      this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandom(40)) * 0.01f + 0.3f;
+      this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandomAtZero(40)) * 0.01f + 0.3f;
       this->scene.lastPrim->state.slots[i].fullDisplayAngle = 0;
       this->scene.lastPrim->state.slots[i].flag1[0] = 0;
       this->scene.lastPrim->state.slots[i].flag1[1] = 0;
@@ -18689,7 +18689,7 @@ void CRagEffect::HealBurst(const char* name, char flag) {
   if (flag == 1) {
     this->scene.lastPrim = this->LaunchEffectPrim(PP_PARTICLE_UP, vector3d{0.0f, 0.0f, 0.0f});
     this->scene.lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-    this->scene.lastPrim->state.duration = state.duration;
+    this->scene.lastPrim->state.duration = this->state.duration;
     this->scene.lastPrim->state.totalTexture = 2;
     this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
     this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\pok1.tga", 0, false, true, false);
@@ -18700,15 +18700,15 @@ void CRagEffect::HealBurst(const char* name, char flag) {
     for (int i = 0; i < 4; ++i) {
       this->scene.lastPrim->state.slots[i].life = 1;
       this->scene.lastPrim->state.slots[i].process = 0;
-      this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandom(10)) * 0.1f + 2.0f;
+      this->scene.lastPrim->state.slots[i].distance = static_cast<float>(ClampedRandomAtZero(10)) * 0.1f + 2.0f;
       this->scene.lastPrim->state.slots[i].height[8] = 0.0f;
       this->scene.lastPrim->state.slots[i].alphaB = 0;
-      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandom(13)) + this->placement.position.x - 6.0f;
-      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandom(13)) + this->placement.position.z - 6.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandomAtZero(13)) + this->placement.position.x - 6.0f;
+      this->scene.lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandomAtZero(13)) + this->placement.position.z - 6.0f;
       this->scene.lastPrim->state.slots[i].vecBNow.y = this->placement.position.y;
       this->scene.lastPrim->state.slots[i].rotStart = 0;
       this->scene.lastPrim->state.slots[i].height[1] = 0.0f;
-      this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandom(40)) * 0.01f + 0.4f;
+      this->scene.lastPrim->state.slots[i].height[2] = static_cast<float>(ClampedRandomAtZero(40)) * 0.01f + 0.4f;
       this->scene.lastPrim->state.slots[i].fullDisplayAngle = 0;
       this->scene.lastPrim->state.slots[i].flag1[0] = 0;
       this->scene.lastPrim->state.slots[i].flag1[1] = 1;
