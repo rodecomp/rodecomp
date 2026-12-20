@@ -2933,10 +2933,11 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   switch (event) {
   case MM_SOCKETERROR:
     GetRagConnection().Close();
-    if (g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), 0, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
-      g_charServerAccountIdPending = 0;
-      this->pendingCursorType = LOGIN_STATE_LOGIN;
+    if (g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), 0, true, true, 0, "메시지", 280, 120, 0) == ID_CONNECTION_FAILED_UNUSED_269) {
+      return 0;
     }
+    g_charServerAccountIdPending = 0;
+    this->pendingCursorType = LOGIN_STATE_LOGIN;
     return 0;
   resetToLogin:
   case LMM_RESET_TO_LOGIN:
@@ -3192,9 +3193,10 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     GetRagConnection().Close();
     if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 0, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
       this->otpStarted = timeGetTime();
-      goto resetToLogin;
+      g_charServerAccountIdPending = 0;
+      this->pendingCursorType = LOGIN_STATE_LOGIN;
     }
-    return 0;
+    break;
   case LMM_SELECTSVR: {
     this->selectedServer = argument1;
     if (argument1 == -1) {
@@ -3231,12 +3233,12 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   case LMM_CANCEL:
     if (this->cursorType == LOGIN_STATE_SELECT_SERVER || this->cursorType == LOGIN_STATE_SELECT_REPLAY) {
       GetRagConnection().Close();
-      goto resetToLogin;
-    }
-    if (this->cursorType == LOGIN_STATE_SELECT_MAP) {
+      g_charServerAccountIdPending = 0;
+      this->pendingCursorType = LOGIN_STATE_LOGIN;
+    } else if (this->cursorType == LOGIN_STATE_SELECT_MAP) {
       this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     }
-    return 0;
+    break;
   case LMM_GET_BILLING_INFO: {
     char* output = reinterpret_cast<char*>(argument1);
     std::uint32_t time;
@@ -3306,6 +3308,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   default:
     return CMode::SendMsg(event, argument1, argument2, argument3, 0);
   }
+  return 0;
 }
 
 #pragma pack(push, 1)
