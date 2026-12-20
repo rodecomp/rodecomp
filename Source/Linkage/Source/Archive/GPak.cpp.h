@@ -798,13 +798,6 @@ constexpr myGPack::PakEntry* std::vector<myGPack::PakEntry>::_Ufill(pointer _Des
   return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
 }
 template <>
-// OFFSET: 0x00E55780
-// FUNCTION: fn_24307
-std::set<myGPack::PakFreeBlock>::_Mybase::~_Tree() noexcept {
-  const auto scary = this->_Get_scary();
-  scary->_Erase_head(this->_Getal());
-}
-template <>
 // OFFSET: 0x006451C0
 // FUNCTION: fn_04852
 template <>

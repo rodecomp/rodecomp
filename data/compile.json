@@ -361,6 +361,7 @@
   ]
  ],
  "units": {
+  "Source/Archive/CGPak.cpp": 1,
   "Source/Archive/CipherModeBase.cpp": 1,
   "Source/Archive/GPak.cpp": 1,
   "Source/Archive/MemMapPakFile.cpp": 1,

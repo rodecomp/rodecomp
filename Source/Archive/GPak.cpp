@@ -152,12 +152,6 @@ void PakIntrusiveLink::Unlink657820() {
   this->m_next->m_prev = this->m_prev;
 }
 
-// OFFSET: 0x00AE97D0
-// FUNCTION: fn_18107
-CGPak::~CGPak() {
-  DeleteCriticalSection(&this->m_criticalSection);
-}
-
 // OFFSET: 0x00AEBC00
 // FUNCTION: fn_18130
 void CGPak::Reset() {
@@ -440,17 +434,6 @@ void CGPak::ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* ident
   if (identifier) {
     *identifier = ReadAuxiliaryIdentifier(output);
   }
-}
-
-// OFFSET: 0x00E555A0
-// FUNCTION: fn_24306
-myGPack::CGPakUpdate::CGPakUpdate() {
-}
-
-// OFFSET: 0x00E55940
-// FUNCTION: fn_24308
-__declspec(noinline) myGPack::CGPakUpdate::~CGPakUpdate() {
-  this->Close();
 }
 
 namespace {
