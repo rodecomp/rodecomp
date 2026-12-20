@@ -12697,7 +12697,7 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     this->previousButton->Enable(1);
     this->nextButton->Enable(1);
     CTipBoxMgr* tips = g_itemTagOwner;
-    tips->SelectTip(this->searchResults->lines[this->searchResults->selected].id);
+    tips->SelectTip(this->searchResults->lines.try_emplace(this->searchResults->selected).first->second.id);
     if (g_itemTagOwner->IsLastTip() == true) {
       this->SetPageButtonEnabled(PageButton::Next, 0);
     } else {

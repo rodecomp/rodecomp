@@ -13,12 +13,7 @@ constexpr std::vector<unsigned char>::vector(const size_type _Count, const unsig
 #include "UI/Window/FrameTextCache.h"
 
 extern template std::_Tree_node<std::pair<int const ,IdListLine>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,IdListLine> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,IdListLine>,void *> *>,std::_Tree_node<std::pair<int const ,IdListLine>,void *> * const) noexcept;
-template <>
-// OFFSET: 0x00872120
-// FUNCTION: fn_11114
-inline IdListLine& std::map<int, IdListLine, std::less<int>, std::allocator<std::pair<int const, IdListLine>>>::operator[](int const& _Keyval) {
-  return _Try_emplace(_Keyval).first->_Myval.second;
-}
+extern template IdListLine& std::map<int, IdListLine>::operator[](const int&);
 
 template <>
 // OFFSET: 0x0090BD30
