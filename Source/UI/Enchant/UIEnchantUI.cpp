@@ -814,14 +814,7 @@ void CUIUpgradeEnchantPage::OnSelectSlot(int value) {
 void CUIUpgradeEnchantPage::SetSlot(int value) {
   this->selectedSlot = value;
   for (const auto& slot : this->slots) {
-    CUISlot* item = slot.second;
-    const bool selected = value == slot.first;
-    auto* radioButton = item->radioButton;
-    radioButton->checked = selected;
-    radioButton->Invalidate();
-    item->description->SetTextColor(selected ? 0x644031 : 0xB6752E);
-    item->description->SetBold(selected);
-    item->description->Relayout();
+    slot.second->SetSelected(value == slot.first);
   }
   this->UpdateEnchantInfo();
 }
@@ -1320,6 +1313,17 @@ void CUIEnchantPage::ResetSlots() {
   this->SetSlot(-1);
 }
 
+// OFFSET: 0x00A069F0
+// FUNCTION: fn_48890
+void CUISlot::SetSelected(bool selected) {
+  CUIRadioButton* radioButton = this->radioButton;
+  radioButton->checked = selected;
+  radioButton->Invalidate();
+  this->description->SetTextColor(selected ? 0x644031 : 0xB6752E);
+  this->description->SetBold(selected);
+  this->description->Relayout();
+}
+
 // OFFSET: 0x00A06F80
 // FUNCTION: fn_15009
 bool CUINormalPerfect::LoadEnchantList() {
@@ -1440,6 +1444,19 @@ bool CUIReset::LoadEnchantList() {
   return !empty;
 }
 
+// OFFSET: 0x00A078D0
+// FUNCTION: fn_48891
+void CUISlot::SetCard(int card) {
+  ITEM_INFO cardInfo;
+  cardInfo.SetItemId(card);
+  cardInfo.identified = 1;
+  this->itemIcon->SetItem(cardInfo);
+  CUIRadioButton* radioButton = this->radioButton;
+  radioButton->tooltip = this->itemIcon->name;
+  this->description->Clear();
+  this->description->AddLine(cardInfo.DisplayName(0));
+}
+
 // OFFSET: 0x00A079E0
 // FUNCTION: fn_15014
 bool CUIEnchantPage::SetItem(const ITEM_INFO& item) {
@@ -1453,16 +1470,7 @@ bool CUIEnchantPage::SetItem(const ITEM_INFO& item) {
     if (entry.first < 4) {
       const int card = item.cards[entry.first];
       if (card > 0) {
-        {
-          ITEM_INFO cardInfo;
-          cardInfo.SetItemId(card);
-          cardInfo.identified = 1;
-          slot->itemIcon->SetItem(cardInfo);
-          CUIRadioButton* radioButton = slot->radioButton;
-          radioButton->tooltip = slot->itemIcon->name;
-          slot->description->Clear();
-          slot->description->AddLine(cardInfo.DisplayName(0));
-        }
+        slot->SetCard(card);
         entry.second->Show(WINDOW_VISIBLE);
         continue;
       }

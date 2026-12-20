@@ -277,6 +277,8 @@ public:
   void OnRBtnDown(int x, int y) override;
 
   void SelectSlot(UIWindow* button);
+  void SetSelected(bool selected);
+  void SetCard(int card);
 };
 
 class CUISlot0 : public CUISlot {
