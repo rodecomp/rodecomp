@@ -216,9 +216,10 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
 __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle, int segment, HitLineVector3d* points) {
     const int phase = particle->phaseParameter;
     for (int index = 0; index < 2; ++index) {
+      auto& point = points[index];
       const int count = (&particle->animationState)[segment + index];
       float distance = 0.0f;
-      float factor = g_projectionDepthNumerator;
+      float factor = 1.0f;
       for (int step = 0; step < count; ++step) {
         distance += particle->speedParameter * 2.0f * factor;
         factor *= 0.7f;
@@ -229,20 +230,21 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
         distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
       }
 
-      float scale = g_projectionDepthNumerator;
-      points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
+      float scale = 1.0f;
+      point.y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
       for (int step = 0; step < count; ++step) {
         scale *= 0.7f;
       }
 
-      points[index].y *= scale;
-      points[index].x = g_cosTable[phase] * distance;
-      points[index].z = g_sinTable[phase] * distance;
+      point.y *= scale;
+      point.x = g_cosTable[phase] * distance;
+      point.z = g_sinTable[phase] * distance;
     }
 
     const float dx = points[0].x - points[1].x;
     const float dz = points[0].z - points[1].z;
     const int heading = (this->LineDirection(dx, dz) + 90) % 360;
+    const int fade = segment * 5;
     int corner = 0;
     for (int degree = 0; degree <= 360; degree += 120) {
       const float side = particle->scale * g_cosTable[degree];
@@ -271,7 +273,7 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
         verticesRef[2].x = this->previous[0].x;
         verticesRef[2].y = this->previous[0].y;
         verticesRef[2].z = this->previous[0].z;
-        const int alpha = particle->effectParameter - segment * 5;
+        const int alpha = particle->effectParameter - fade;
         if (alpha > 0) {
           particle->alpha = alpha;
           particle->SetColor(255, 200, static_cast<short>(segment * 7 + 10));
