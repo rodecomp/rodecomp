@@ -2596,7 +2596,7 @@ void UIChatRoomWnd::WriteChatToFile() {
 
 // OFFSET: 0x008AAAF0
 // FUNCTION: fn_11725
-std::vector<unsigned char> UIChatRoomWnd::SerializeReplayData() {
+std::vector<unsigned char> UIChatRoomWnd::GetReplayData() {
   std::vector<unsigned char> records;
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_BEGIN, nullptr, 0));
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_SAVED, this->saved, 16));

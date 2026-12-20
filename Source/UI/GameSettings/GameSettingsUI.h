@@ -139,7 +139,7 @@ public:
   bool IsModified();
   void OnCreate(int width, int height) override;
   void OnInit() override;
-  void Apply() override;
+  void ApplyBackend();
   void Refresh() override;
   void LoadBackends();
   void OnSelect(CUIComboItem* item, const RenderBackend& backend);

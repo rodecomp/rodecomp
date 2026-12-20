@@ -2710,7 +2710,7 @@ int UITextButton::GetLinesCount() const {
 
 // OFFSET: 0x00884710
 // FUNCTION: fn_11309
-void __stdcall Nullsub275(int, int, int, int) {
+void UIItemTagCtrl::PlaceTagButton(UIWindow*, const std::string&, const int&, const int&) {
 }
 
 #include "UI/Login/UIDescriptRace.h"

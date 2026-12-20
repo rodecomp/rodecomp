@@ -248,7 +248,7 @@ void UIParaResultWnd::OnRBtnDown(int x, int y) {
 
 // OFFSET: 0x009A96B0
 // FUNCTION: fn_13753
-void __stdcall Nullsub344(int, int) {
+void UIParaResultWnd::OnLBtnDblClk(int, int) {
 }
 
 // OFFSET: 0x009A83C0

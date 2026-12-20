@@ -18,7 +18,7 @@ public:
   virtual bool CanInsertTag(const std::string& name, int width);
   virtual void AddTagButton(UIWindow* button);
   virtual void RemoveTagChild(UIWindow* child);
-  virtual void PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int& unused) = 0;
+  virtual void PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int& unused);
 
   void ClearTags();
   std::string AppendTag(const std::string& name);

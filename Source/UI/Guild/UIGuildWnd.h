@@ -70,6 +70,7 @@ public:
   UIGuildWnd();
   ~UIGuildWnd() override;
   void StoreInfo() override;
+  void OnCreate(int width, int height) override = 0;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;

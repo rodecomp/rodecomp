@@ -560,7 +560,7 @@ void UIEmailAddressWnd::OnCreate(int, int) {
 
 // OFFSET: 0x008E9360
 // FUNCTION: fn_12202
-void __stdcall Nullsub301(int, int) {
+void UIStorePasswordInputWnd::OnCreate(int, int) {
 }
 
 // OFFSET: 0x008ED130
@@ -6682,11 +6682,11 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     std::strcpy(key, g_subKey);
     std::strcat(key, "\\NeoCash");
     HKEY handle;
-    const LSTATUS status = RegOpenKeyExA((( HKEY ) (ULONG_PTR)((LONG)0x80000002) ), key, 0, (0x0001), &handle);
-    DWORD type = ( 4ul );
+    const LSTATUS status = RegOpenKeyExA(HKEY_LOCAL_MACHINE, key, 0, KEY_QUERY_VALUE, &handle);
+    DWORD type = REG_DWORD;
     DWORD size = 4;
     this->m_tab = 0;
-    if (status == 0L) {
+    if (status == ERROR_SUCCESS) {
       RegQueryValueExA(handle, "CASH_CATEGORY", nullptr, &type, reinterpret_cast<BYTE*>(&this->m_tab), &size);
     }
     RegCloseKey(handle);
@@ -6943,8 +6943,8 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       std::strcat(key, "\\NeoCash");
       HKEY handle;
       DWORD disposition = 0;
-      if (RegCreateKeyExA((( HKEY ) (ULONG_PTR)((LONG)0x80000002) ), key, 0, nullptr, 0, (((0x001F0000L) | (0x0001) | (0x0002) | (0x0004) | (0x0008) | (0x0010) | (0x0020)) & (~(0x00100000L))), nullptr, &handle, &disposition) == 0L) {
-        RegSetValueExA(handle, "CASH_CATEGORY", 0, ( 4ul ), reinterpret_cast<const BYTE*>(&this->m_tab), 4);
+      if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, key, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &handle, &disposition) == ERROR_SUCCESS) {
+        RegSetValueExA(handle, "CASH_CATEGORY", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->m_tab), 4);
         RegCloseKey(handle);
       }
       this->SendMsg(this, UM_REFRESH_PAGES, 0, 0, 0, 0);

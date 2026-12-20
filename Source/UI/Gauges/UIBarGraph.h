@@ -38,6 +38,7 @@ class UIBarGraph3 : public UIWindow {
 public:
   UIBarGraph3();
   ~UIBarGraph3() override;
+  void Paint() override = 0;
 
 protected:
   /* 007C */ const int* m_current;

@@ -1868,7 +1868,7 @@ void CUIGameSettingsUI::OnGraphicsTabClick() {
 
 // OFFSET: 0x00A42FC0
 // FUNCTION: fn_16019
-void GameSettingsUI::CUIGroupGraphicsAPI::Apply() {
+void GameSettingsUI::CUIGroupGraphicsAPI::ApplyBackend() {
   this->m_backend = this->m_pendingBackend;
   g_configuredRenderBackend = this->m_pendingBackend;
 }

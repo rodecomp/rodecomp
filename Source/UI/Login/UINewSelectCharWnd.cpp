@@ -578,7 +578,7 @@ void UINewSelectCharWnd::Paint() {
 
 // OFFSET: 0x007D7740
 // FUNCTION: fn_09592
-void __stdcall Nullsub244(int, int) {
+void UINewSelectCharWnd::OnLBtnDown(int, int) {
 }
 
 // OFFSET: 0x007D7750
