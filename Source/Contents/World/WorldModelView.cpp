@@ -22,10 +22,10 @@ int g_groundOverlayA;
 int g_groundOverlayB;
 
 // GLOBAL: gl_24782
-int g_groundOverlaySkip;
+int g_groundOverlaySkip = 1;
 
 // GLOBAL: gl_24783
-int g_groundOverlayC;
+int g_groundOverlayC = 0xAA55FFFF;
 
 namespace {
   // INLINED

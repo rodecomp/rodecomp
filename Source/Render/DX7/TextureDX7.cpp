@@ -7,20 +7,14 @@
 #include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
 
-#include <climits>
 #include <cstring>
 #include <memory>
 #include <new>
 
 namespace {
   // STATIC: 0x01387270
-  DDPIXELFORMAT formats[5] = {
-    {UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX},
-    {UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX},
-    {UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX},
-    {UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX},
-    {UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX, UINT_MAX},
-  };
+  // GLOBAL: gl_24347
+  DDPIXELFORMAT formats[5];
 
   // OFFSET: 0x00544B50
   // FUNCTION: fn_01824

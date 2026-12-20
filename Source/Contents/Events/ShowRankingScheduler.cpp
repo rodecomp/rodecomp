@@ -21,7 +21,7 @@
 int g_schedulerSerial;
 
 // GLOBAL: gl_24731
-std::string g_namelessName;
+std::string g_namelessName = "<NAMELESS>";
 
 // OFFSET: 0x00637550
 // FUNCTION: fn_04735

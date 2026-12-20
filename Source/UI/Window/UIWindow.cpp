@@ -176,7 +176,7 @@ inline std::uint32_t WindowGeometry::Color() {
 
 // STATIC: 0x0145723C
 // GLOBAL: gl_24364
-std::uint32_t g_windowUid = 0xFFFFFFFFu;
+std::uint32_t g_windowUid;
 
 // OFFSET: 0x00A79A90
 // FUNCTION: fn_16914
