@@ -77,11 +77,16 @@ void AutomaticSkills::DisableAll() {
   g_session.automaticSkillHotkey = 0;
 
   for (int id : this->m_ids) {
-    const auto skill = static_cast<std::int16_t>(id);
-    const int option = ActiveOption(skill);
-    if (static_cast<int>(g_session.m_options.Get(option)) != 0) {
-      Cancel(skill, option);
-    }
+    this->Disable(static_cast<std::int16_t>(id));
+  }
+}
+
+// OFFSET: 0x007AF4E0
+// FUNCTION: fn_48889
+void AutomaticSkills::Disable(std::int16_t id) {
+  const int option = ActiveOption(id);
+  if (static_cast<int>(g_session.m_options.Get(option)) != 0) {
+    Cancel(id, option);
   }
 }
 

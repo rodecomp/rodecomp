@@ -15,6 +15,7 @@ public:
 
 private:
   int ActiveOption(int id) const;
+  void Disable(std::int16_t id);
   void RegisterSkills();
 
   /* 0000 */ std::set<int> m_ids;
