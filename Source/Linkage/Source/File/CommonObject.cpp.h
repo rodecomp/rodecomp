@@ -9,6 +9,8 @@
 #include <new>
 #include <vector>
 
+template __forceinline char** std::allocator<char*>::allocate(const std::size_t);
+template __forceinline void std::vector<char*>::_Change_array(char** const, const std::size_t, const std::size_t);
 template <>
 template <>
 // OFFSET: 0x005B6FF0
