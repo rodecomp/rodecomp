@@ -4687,11 +4687,11 @@ void UIFrameWnd::SplitHighlightText(
   points.erase(std::unique(points.begin(), points.end()), points.end());
   auto it = std::find(points.begin(), points.end(), highlight);
   if (it == points.end()) {
-    refs.segments.emplace_back(refs.color, static_cast<const char*>(text));
+    refs.segments.emplace_back(refs.color, text);
   } else {
     auto next = it + 1;
     if (next == points.end()) {
-      refs.segments.emplace_back(refs.highlightColor, static_cast<const char*>(text));
+      refs.segments.emplace_back(refs.highlightColor, text);
     } else {
       std::string full(text);
       const int start = *it - text;
