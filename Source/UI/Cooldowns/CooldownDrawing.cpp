@@ -172,6 +172,59 @@ void CooldownOwner::Draw(
   this->m_normal.emplace_back(command);
 }
 
+// OFFSET: 0x00CA6F20
+// FUNCTION: fn_48877
+void CooldownOwner::DrawNormal(CooldownState& value, int limit, int offsetX, int offsetY) {
+  if (value.duration == 0) {
+    return;
+  }
+
+  switch (value.segment) {
+  case 0:
+    value.vertices[23].x = value.Update();
+    break;
+  case 1:
+    value.vertices[20].y = value.Update();
+    break;
+  case 2:
+    value.vertices[17].y = value.Update();
+    break;
+  case 3:
+    value.vertices[14].x = value.Update();
+    break;
+  case 4:
+    value.vertices[11].x = value.Update();
+    break;
+  case 5:
+    value.vertices[8].y = value.Update();
+    break;
+  case 6:
+    value.vertices[5].y = value.Update();
+    break;
+  case 7:
+    value.vertices[2].x = value.Update();
+    break;
+  }
+
+  if ((limit != 0 ? limit : 6) <= value.y) {
+    return;
+  }
+
+  RenderCommand* command = g_renderer->AcquireCommand();
+  CTexture* texture = g_texMgr.Default();
+  command->vertices = value.vertices;
+  command->texture = texture;
+  command->vertexCount = value.vertexCount;
+
+  for (int i = 0; i < 24; ++i) {
+    value.vertices[i].x += static_cast<float>(value.x + 12 + offsetX);
+    value.vertices[i].y += static_cast<float>(value.y + 12 + offsetY);
+  }
+
+  RenderCommand* queued = command;
+  this->m_normal.emplace_back(queued);
+}
+
 // OFFSET: 0x00CA6C00
 // FUNCTION: fn_20965
 void CooldownOwner::DrawReverse(CooldownState& value) {

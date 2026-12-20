@@ -30,6 +30,7 @@ public:
   void Draw(
     int centerX, int centerY, int radiusX, int radiusY, CooldownState& value, int limit, int offsetX, int offsetY
   );
+  void DrawNormal(CooldownState& value, int limit, int offsetX, int offsetY);
   void SubmitNormal();
   void SubmitReverse();
 
