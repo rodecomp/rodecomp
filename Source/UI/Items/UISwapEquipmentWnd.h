@@ -45,6 +45,7 @@ public:
   ITEM_INFO ItemAtPoint(int x, int y);
   __declspec(noinline) ITEM_INFO GetSlotItem(int slot);
   void SetSlotValue(int index, int value);
+  void DrawCharacter();
   void DrawEquipmentSlots();
 
 protected:

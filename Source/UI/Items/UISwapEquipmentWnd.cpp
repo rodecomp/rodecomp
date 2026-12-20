@@ -105,6 +105,32 @@ static void DrawGradeIcon(UIWindow* window, int x, int y, CBitmapRes* icon) {
   window->DrawBitmap(x, y, icon, true);
 }
 
+// OFFSET: 0x0082FBA0
+// FUNCTION: fn_48911
+void UISwapEquipmentWnd::DrawCharacter() {
+  FuncDrawWNDChar(
+    this,
+    this->geometry.width / 2 + 1,
+    this->geometry.height - 53,
+    g_session.GetCurrentSex(),
+    static_cast<short>(g_session.m_job),
+    g_session.m_job,
+    static_cast<short>(g_session.m_bodyCostume),
+    static_cast<short>(g_session.m_head),
+    static_cast<short>(this->topAccessory),
+    static_cast<short>(this->midAccessory),
+    static_cast<short>(this->bottomAccessory),
+    this->weaponView,
+    0,
+    0,
+    g_session.m_bodyStyle,
+    g_session.m_headPalette,
+    0,
+    0,
+    this->previewTick
+  ).Draw(false);
+}
+
 // OFFSET: 0x0082FD90
 // FUNCTION: fn_10391
 void UISwapEquipmentWnd::DrawEquipmentSlots() {
@@ -399,28 +425,7 @@ void UISwapEquipmentWnd::Paint() {
   this->DrawCenteredText(140, 4, LookupMessage(MSI_SWAP_EQUIPITEM), std::strlen(LookupMessage(MSI_SWAP_EQUIPITEM)), 0, 12, 0x14234B, 0);
 
   this->DrawEquipmentSlots();
-
-  FuncDrawWNDChar(
-    this,
-    this->geometry.width / 2 + 1,
-    this->geometry.height - 53,
-    g_session.GetCurrentSex(),
-    static_cast<short>(g_session.m_job),
-    g_session.m_job,
-    static_cast<short>(g_session.m_bodyCostume),
-    static_cast<short>(g_session.m_head),
-    static_cast<short>(this->topAccessory),
-    static_cast<short>(this->midAccessory),
-    static_cast<short>(this->bottomAccessory),
-    this->weaponView,
-    0,
-    0,
-    g_session.m_bodyStyle,
-    g_session.m_headPalette,
-    0,
-    0,
-    this->previewTick
-  ).Draw(false);
+  this->DrawCharacter();
 
   ITEM_INFO dragItem = g_session.LookupClientItemByIdentity(g_session.swapArrowIndex);
   if (dragItem.itemIndex > 0) {
