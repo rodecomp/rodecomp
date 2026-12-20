@@ -496,25 +496,15 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       } else if (pick->job != JT_WARPNPC) {
         result = MOUSE_INPUT_HANDLED;
         if (g_session.IsPlayerJob(pick->job)) {
-          const std::intptr_t mode = this->skillUseType;
-          int skillMode;
-          int shift;
-          int support;
-          unsigned int attack;
-          if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-            skillMode = 1;
-            shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+          const int skillMode = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
+          const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+          int attack = shift;
+          int support = 0;
+          if (skillMode) {
             support = IsSupportSkill(this->skillId);
-            attack = shift;
-            if (support) {
-              skillMode = 1;
-              attack = shift == 0;
-            }
-          } else {
-            skillMode = 0;
-            shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-            attack = shift;
-            support = 0;
+          }
+          if (support) {
+            attack = shift == 0;
           }
 
           CGameActor* actor = this->scene->GetGameActorByAID(aid);
@@ -578,21 +568,15 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             result = MOUSE_INPUT_PASS_THROUGH;
           }
         } else if (g_session.IsMonsterClass(pick->job)) {
-          const std::intptr_t mode = this->skillUseType;
-          int skillMode;
-          unsigned int attack;
-          if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-            skillMode = 1;
-            const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-            if (!IsSupportSkill(this->skillId)) {
-              attack = shift == 0;
-            } else {
-              attack = shift;
-              skillMode = 1;
-            }
-          } else {
-            skillMode = 0;
-            attack = HIBYTE(GetAsyncKeyState(VK_SHIFT)) == 0;
+          const int skillMode = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
+          const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+          int attack = shift == 0;
+          int support = 0;
+          if (skillMode) {
+            support = IsSupportSkill(this->skillId);
+          }
+          if (support) {
+            attack = shift;
           }
           if (selfTargetOption != 0) {
             attack = 1;
@@ -793,16 +777,15 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
 
       const int job = pick->job;
       if (g_session.IsMonsterClass(job)) {
-        const std::intptr_t mode = this->skillUseType;
-        unsigned int attack;
-        if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-          const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-          attack = shift == 0;
-          if (IsSupportSkill(this->skillId)) {
-            attack = shift;
-          }
-        } else {
-          attack = HIBYTE(GetAsyncKeyState(VK_SHIFT)) == 0;
+        const int skillMode = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
+        const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+        int attack = shift == 0;
+        int support = 0;
+        if (skillMode) {
+          support = IsSupportSkill(this->skillId);
+        }
+        if (support) {
+          attack = shift;
         }
         if (selfTargetOption != 0) {
           attack = 1;
@@ -814,16 +797,16 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
-                message.target = aid;
                 message.type = ATTACK_OBJECT_CMD;
+                message.target = aid;
                 homun->SetResMsg2AI(&message, 0);
               }
             } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == aid) {
               CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
-                message.target = g_session.homunEnemyGid;
                 message.type = ATTACK_OBJECT_CMD;
+                message.target = g_session.homunEnemyGid;
                 homun->SetMsg2AI(&message, 0);
               }
               g_session.attackHomunEnemy = 0;
@@ -842,10 +825,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
             if (homun != nullptr && homun->HasActiveHomunculusAI()) {
               AiMessage message = {};
-              message.target = aid;
               message.type = SKILL_OBJECT_CMD;
               message.level = this->skillUseLevel;
               message.skill = this->skillId;
+              message.target = aid;
               homun->SetMsg2AI(&message, 0);
             }
             return result;
@@ -857,16 +840,16 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
-              message.target = aid;
               message.type = ATTACK_OBJECT_CMD;
+              message.target = aid;
               mercenary->SetResMsg2AI(&message, 1);
             }
           } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == aid) {
             CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
-              message.target = g_session.mercenaryEnemyGid;
               message.type = ATTACK_OBJECT_CMD;
+              message.target = g_session.mercenaryEnemyGid;
               mercenary->SetMsg2AI(&message, 1);
             }
             g_session.attackMercenaryEnemy = 0;
@@ -885,10 +868,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
             AiMessage message = {};
-            message.target = aid;
             message.type = SKILL_OBJECT_CMD;
             message.level = this->skillUseLevel;
             message.skill = this->skillId;
+            message.target = aid;
             mercenary->SetMsg2AI(&message, 1);
           }
           return result;
@@ -923,18 +906,12 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         break;
       }
 
-      const std::intptr_t mode = this->skillUseType;
-      int shift;
-      int support;
-      unsigned int attack;
-      if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+      int support = 0;
+      const int skillMode = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
+      const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+      int attack = shift;
+      if (skillMode) {
         support = IsSupportSkill(this->skillId);
-        attack = shift;
-      } else {
-        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        attack = shift;
-        support = 0;
       }
       if (support) {
         attack = shift == 0;
@@ -962,10 +939,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
         if (active) {
           AiMessage message = {};
-          message.target = aid;
           message.type = SKILL_OBJECT_CMD;
           message.level = this->skillUseLevel;
           message.skill = this->skillId;
+          message.target = aid;
           companion->SetMsg2AI(&message, index);
           return result;
         }
@@ -1050,18 +1027,12 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       result = MOUSE_INPUT_UNHANDLED;
-      const std::intptr_t mode = this->skillUseType;
-      int shift;
-      int support;
-      unsigned int attack;
-      if (mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL) {
-        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+      int support = 0;
+      const int skillMode = this->skillUseType == SUT_TO_CHARACTER || this->skillUseType == SUT_TO_ALL;
+      const int shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
+      int attack = shift;
+      if (skillMode) {
         support = IsSupportSkill(this->skillId);
-        attack = shift;
-      } else {
-        shift = HIBYTE(GetAsyncKeyState(VK_SHIFT));
-        attack = shift;
-        support = 0;
       }
       if (support) {
         attack = shift == 0;
