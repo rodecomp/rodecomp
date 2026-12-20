@@ -345,13 +345,18 @@ static void SetCloudVelocity(CCloud* cloud, float x, float y, float z) {
 
 // INLINED
 static void SetCloudScriptParameters(CCloud* cloud, int fadeInBase, float fadeInStep, int fadeInRange, int fadeOutBase, float fadeOutStep, int fadeOutRange) {
-  auto& target = cloud;
-  target->fadeInBase = fadeInBase;
-  target->fadeInRange = fadeInRange;
-  target->fadeOutRange = fadeOutRange;
-  target->fadeOutBase = fadeOutBase;
-  target->fadeInStep = fadeInStep;
-  target->fadeOutStep = fadeOutStep;
+  cloud->fadeInStep = fadeInStep;
+  cloud->fadeInBase = fadeInBase;
+  cloud->fadeInRange = fadeInRange;
+  cloud->fadeOutStep = fadeOutStep;
+  cloud->fadeOutBase = fadeOutBase;
+  cloud->fadeOutRange = fadeOutRange;
+}
+
+// INLINED
+static void SetCloudSpan(CCloud* cloud, float x, float z) {
+  cloud->offsetRangeX = x;
+  cloud->offsetRangeZ = z;
 }
 
 // OFFSET: 0x005B90F0
@@ -431,8 +436,7 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
       SetCloudVelocity(cloud, static_cast<float>(velX), static_cast<float>(velY), static_cast<float>(velZ));
       SetCloudScriptParameters(cloud, param0, static_cast<float>(param2), param1, param3, static_cast<float>(param5), param4);
       cloud->offsetRangeY = static_cast<float>(param7);
-      cloud->offsetRangeX = spanX;
-      cloud->offsetRangeZ = spanZ;
+      SetCloudSpan(cloud, spanX, spanZ);
       cloud->renderFlag = flag;
       cloud->ResetParticles();
     }
