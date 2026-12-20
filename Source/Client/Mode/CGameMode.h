@@ -274,6 +274,8 @@ public:
   __declspec(noinline) std::string GetMapResource(unsigned int index);
   void RequestPlayerAction(int target, int argument);
   void UpdateLoopSounds();
+  void FollowHoverActor();
+  void SendPendingStatPoints();
   void AddSceneObject(CGameObject* object);
   __declspec(noinline) void SendMousePointerPosition(float x, float y, int value);
   void InitializeChatLog();

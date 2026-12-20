@@ -106,6 +106,7 @@
 #include "File/ShortcutFilename.h"
 #include "UI/Dialogs/UICntWnd.h"
 #include "UI/Dialogs/UINormalMB.h"
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -9455,6 +9456,35 @@ void CGameMode::DrawDragCursor() {
   }
 }
 
+// OFFSET: 0x00CCF5A0
+// FUNCTION: fn_48766
+void CGameMode::SendPendingStatPoints() {
+  for (int index = 0; index < 6; ++index) {
+    if (this->pendingStatPoints[index] > 0) {
+      StatusPointRequestPacket packet;
+      packet.packetType = ID_CZ_STATUS_CHANGE;
+      if (index == 0) {
+        packet.statusId = SP_STR;
+      } else if (index == 1) {
+        packet.statusId = SP_AGI;
+      } else if (index == 2) {
+        packet.statusId = SP_LUK;
+      } else if (index == 3) {
+        packet.statusId = SP_INT;
+      } else if (index == 4) {
+        packet.statusId = SP_VIT;
+      } else if (index == 5) {
+        packet.statusId = SP_DEX;
+      }
+      packet.amount = 1;
+      if (this->isPlayerDead == 0) {
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        --this->pendingStatPoints[index];
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00CDF1E0
 // FUNCTION: fn_21323
 void CGameMode::Update() {
@@ -9471,57 +9501,7 @@ void CGameMode::Update() {
     g_guildMgr->UpdateEmblemRequests();
     g_asyncWorkMgr->Update(1000);
     this->ProcessInput();
-    if (g_hoverActorGid != 0) {
-      if (g_mouse.buttons[0] != 0) {
-        g_hoverActorGid = 0;
-        g_followLostTick = 0;
-        g_followUpdateTick = 0;
-      } else {
-        CGameActor* actor = static_cast<CGameActor*>(this->scene->GetActorByGID(g_hoverActorGid));
-        if (actor == nullptr) {
-          if (g_followLostTick == 0) {
-            g_followLostTick = timeGetTime();
-          }
-          if (timeGetTime() - g_followLostTick > 10000) {
-            g_hoverActorGid = 0;
-            g_followUpdateTick = 0;
-            g_followLostTick = 0;
-          }
-        } else {
-          g_followLostTick = 0;
-          if (timeGetTime() - g_followUpdateTick > 1000) {
-            g_followUpdateTick = timeGetTime();
-            int x = actor->movementState[5];
-            int y = actor->destCellY;
-            int cellX = x;
-            int cellY = y;
-            if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
-              bool valid = this->IsValidCell(x, y);
-              if (!valid) {
-                valid = this->GetClosestValidCell(&cellX, &cellY);
-                if (valid) {
-                  x = cellX;
-                  y = cellY;
-                }
-              }
-              if (valid) {
-                if (g_windowMgr.menuWnd != nullptr) {
-                  g_windowMgr.CloseWindow(WID_MENUWND);
-                }
-                CPlayer* player = this->scene->player;
-                const std::int64_t targetY = y;
-                player->SendMsg(nullptr, AM_REQ_MOVE, x, targetY, 0, 0, 0, 0);
-              }
-            } else {
-              CPlayer* player = this->scene->player;
-              const std::int64_t targetY = y;
-              player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, x, targetY, 0, 0, 0, 0);
-            }
-          }
-        }
-      }
-    }
-
+    this->FollowHoverActor();
     this->UpdateLoopSounds();
     g_soundMgr->Update();
     if (g_soundMgr->IsComplete() && g_soundMgr->secondaryEnabled != 0) {
@@ -9605,29 +9585,58 @@ void CGameMode::Update() {
   }
 
   this->TakeScreenshot();
-  unsigned char* pending = this->pendingStatPoints;
-  for (int index = 0; index < 6; ++index) {
-    if (pending[index] > 0) {
-      StatusPointRequestPacket packet;
-      packet.packetType = ID_CZ_STATUS_CHANGE;
-      if (index == 0) {
-        packet.statusId = SP_STR;
-      } else if (index == 1) {
-        packet.statusId = SP_AGI;
-      } else if (index == 2) {
-        packet.statusId = SP_LUK;
-      } else if (index == 3) {
-        packet.statusId = SP_INT;
-      } else if (index == 4) {
-        packet.statusId = SP_VIT;
-      } else if (index == 5) {
-        packet.statusId = SP_DEX;
+  this->SendPendingStatPoints();
+}
+
+// OFFSET: 0x00CE0070
+// FUNCTION: fn_48765
+void CGameMode::FollowHoverActor() {
+  if (g_hoverActorGid == 0) {
+    return;
+  }
+
+  if (g_mouse.buttons[0] != 0) {
+    g_hoverActorGid = 0;
+    g_followLostTick = 0;
+    g_followUpdateTick = 0;
+    return;
+  }
+
+  CGameActor* actor = static_cast<CGameActor*>(this->scene->GetActorByGID(g_hoverActorGid));
+  if (actor == nullptr) {
+    if (g_followLostTick == 0) {
+      g_followLostTick = timeGetTime();
+    }
+    if (timeGetTime() - g_followLostTick > 10000) {
+      g_hoverActorGid = 0;
+      g_followUpdateTick = 0;
+      g_followLostTick = 0;
+    }
+    return;
+  }
+
+  g_followLostTick = 0;
+  if (timeGetTime() - g_followUpdateTick > 1000) {
+    g_followUpdateTick = timeGetTime();
+    std::array<int, 2> cell;
+    cell[0] = actor->movementState[5];
+    int closestX = cell[0];
+    cell[1] = actor->destCellY;
+    int closestY = cell[1];
+    if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
+      if (!this->IsValidCell(cell[0], cell[1])) {
+        if (!this->GetClosestValidCell(&closestX, &closestY)) {
+          return;
+        }
+        cell[0] = closestX;
+        cell[1] = closestY;
       }
-      packet.amount = 1;
-      if (this->isPlayerDead == 0) {
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        --pending[index];
+      if (g_windowMgr.menuWnd != nullptr) {
+        g_windowMgr.CloseWindow(WID_MENUWND);
       }
+      this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, cell[0], cell[1], 0, 0, 0, 0);
+    } else {
+      this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, cell[0], cell[1], 0, 0, 0, 0);
     }
   }
 }
