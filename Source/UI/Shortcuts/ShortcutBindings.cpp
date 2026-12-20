@@ -32,10 +32,9 @@ int CSession::RotateShortcut(int index, int bank) const {
 // OFFSET: 0x00E26050
 // FUNCTION: fn_23913
 void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, int slot, int bank) {
-  (void)*reinterpret_cast<volatile int*>(&bank);
-  const int page = this->m_hotkeyPage;
-  const int rowStart = this->RotateShortcut(9 * page, bank);
-  const int destination = this->RotateShortcut(slot, bank);
+  const int rowStart = this->RotateShortcut(9 * this->m_hotkeyPage, bank);
+  int destination = slot;
+  destination = this->RotateShortcut(destination, bank);
   CGameMode* modeEvents = g_modeMgr.GetGameMode();
   std::list<ShortcutCooldownRecord>& cooldowns = g_session.m_requestTimers;
   if (id == 0) {
@@ -51,7 +50,10 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
 
     if (bank == 0) {
       this->m_shortcutSlots[destination] = {};
-    } else if (bank == 1) {
+      modeEvents->SendMsg(MM_SHORTCUT_KEY_CHANGE, destination, bank, 0, 0);
+      return;
+    }
+    if (bank == 1) {
       this->m_secondaryShortcutSlots[destination] = {};
     }
     modeEvents->SendMsg(MM_SHORTCUT_KEY_CHANGE, destination, bank, 0, 0);
@@ -80,8 +82,7 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
     const auto record =
       std::find_if(cooldowns.begin(), cooldowns.end(), [&](const ShortcutCooldownRecord& value) { return value.id == id; });
     if (record != cooldowns.end() && record->end > timeGetTime()) {
-      int positionValues[1] = {9 * page - rowStart + index};
-      const int& position = positionValues[0];
+      const int& position = 9 * this->m_hotkeyPage - rowStart + index;
       for (auto state = record->main.begin(); state != record->main.end(); ++state) {
         if (state->slot == position) {
           record->main.erase(state);
