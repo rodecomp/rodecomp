@@ -689,7 +689,8 @@ bool UIStylingshopTabParentWnd::IsBuyable() const {
   return this->m_showInfo->m_buyable;
 }
 
-// INLINED
+// OFFSET: 0x008257A0
+// FUNCTION: fn_48912
 bool UIMyStyleWnd::IsBuyable() const {
   if (this->m_selectedSlot < 2) {
     UISlotOfMyStyleWnd* slot = this->m_slots[this->m_selectedSlot];
@@ -701,7 +702,8 @@ bool UIMyStyleWnd::IsBuyable() const {
   return false;
 }
 
-// INLINED
+// OFFSET: 0x008257D0
+// FUNCTION: fn_48913
 bool UIStylingShopWnd::RefreshBuyButton() {
   for (auto it = this->m_tabs.begin(); it != this->m_tabs.end(); ++it) {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
@@ -712,7 +714,8 @@ bool UIStylingShopWnd::RefreshBuyButton() {
   return false;
 }
 
-// INLINED
+// OFFSET: 0x008267C0
+// FUNCTION: fn_48914
 bool UIStylingshopTabParentWnd::IsTabVisible(unsigned int index) const {
   if (index <= 4) {
     return this->tabVisible[index];
@@ -1029,7 +1032,8 @@ std::string UIDisplayCharacter::GetStyleTable(const int& type) {
   }
 }
 
-// INLINED
+// OFFSET: 0x008277E0
+// FUNCTION: fn_48915
 int UIStylingShopWnd::IsFavoriteVisible() {
   for (auto it = this->m_tabs.begin(); it != this->m_tabs.end(); ++it) {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
@@ -1740,7 +1744,8 @@ void UIDisplayCharacter::Paint() {
 #include <cstdio>
 #include <vector>
 
-// INLINED
+// OFFSET: 0x0082E6D0
+// FUNCTION: fn_48916
 void UIShowInfoWnd::UpdatePayable(const bool& payable, const int& row, std::uint32_t* color, const int& zeny, int* totalZeny) {
   if (payable == true) {
     *color = 0x5A5A84;
