@@ -332,7 +332,7 @@ bool g_replayMode;
 // GLOBAL: gl_25383
 int g_restoreSurfaces;
 // GLOBAL: gl_25384
-int g_isAppActive;
+int g_isAppActive = 1;
 
 static_assert(sizeof(CharacterSlotsPacket) == 0x1D);
 static_assert(offsetof(AcceptLoginPacket, body) == 0x2F);

@@ -619,11 +619,11 @@ void CGameMode::DrawMiniMapCoordinates() {
 }
 
 // GLOBAL: gl_25044
-int g_minimapCoordinateValue;
+int g_minimapCoordinateValue = -1;
 // GLOBAL: gl_25045
-int g_minimapCoordinateDigits;
+int g_minimapCoordinateDigits = 1;
 // GLOBAL: gl_25046
-int g_minimapCoordinateDigitValues[4];
+int g_minimapCoordinateDigitValues[4] = {9, 9, 9, 9};
 
 // OFFSET: 0x00CD2A10
 // FUNCTION: fn_21261
