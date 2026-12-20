@@ -3511,6 +3511,15 @@ static __forceinline void PlaceServantEmitter(CServantWeaponEffect* effect, CEZ2
   ++emitter->elapsedFrames;
 }
 
+// OFFSET: 0x00724C90
+// FUNCTION: fn_48858
+void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column) {
+  if (!emitter || column >= 5) {
+    return;
+  }
+
+  PlaceServantEmitter(this, emitter, column);
+}
 
 // OFFSET: 0x00724100
 // FUNCTION: fn_07405
