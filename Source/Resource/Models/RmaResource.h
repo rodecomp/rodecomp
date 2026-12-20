@@ -36,12 +36,12 @@ public:
   /* 0110 */ std::vector<RmaAction> actions;
   /* 011C */ std::vector<std::string> models;
   /* 0128 */ std::vector<int> actionModels;
-  /* 0134 */ float interiorZoom = 1.0f;
+  /* 0134 */ float interiorZoom;
   /* 0138 */ float shadowZoom;
-  /* 013C */ int interiorOffsetX = 0;
-  /* 0140 */ int interiorOffsetY = 0;
-  /* 0144 */ int interiorFrameStart = 0;
-  /* 0148 */ int interiorFrameEnd = 0;
+  /* 013C */ int interiorOffsetX;
+  /* 0140 */ int interiorOffsetY;
+  /* 0144 */ int interiorFrameStart;
+  /* 0148 */ int interiorFrameEnd;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

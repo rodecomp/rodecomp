@@ -16,7 +16,7 @@ struct RmaNameTag {
 
 // OFFSET: 0x007461C0
 // FUNCTION: fn_07770
-CRmaRes::CRmaRes() {
+CRmaRes::CRmaRes() : interiorZoom(1.0f), interiorOffsetX(0), interiorOffsetY(0), interiorFrameStart(0), interiorFrameEnd(0) {
   this->shadowZoom = 1.0f;
 }
 
