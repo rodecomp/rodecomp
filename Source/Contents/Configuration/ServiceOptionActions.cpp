@@ -146,6 +146,12 @@ void NotifyGameModeMenu() {
   }
 }
 
+// OFFSET: 0x006C60D0
+// FUNCTION: fn_48918
+void SaveChatToFile() {
+  g_windowMgr.SendNotice(UIM_SAVE_CHAT_TO_FILE, 0, 0, 0, 0, 0);
+}
+
 // OFFSET: 0x006C40C0
 // FUNCTION: fn_06350
 void RotatePlayerDirection(bool clockwise) {
@@ -695,7 +701,7 @@ void CGameSettingsMgr::Init_Func() {
   this->functions[0x1B] = &RequestModeAction61;
   this->functions[0x09] = &ShowPlayerLocation;
   this->functions[0x2B] = &NotifyGameModeMenu;
-  this->functions[0x33] = +[]() { g_windowMgr.SendNotice(UIM_SAVE_CHAT_TO_FILE, 0, 0, 0, 0, 0); };
+  this->functions[0x33] = &SaveChatToFile;
   this->functions[0x6E] = &ToggleSitStand;
   this->functions[0x6F] = []() { RotatePlayerDirection(false); };
   this->functions[0x70] = []() { RotatePlayerDirection(true); };
