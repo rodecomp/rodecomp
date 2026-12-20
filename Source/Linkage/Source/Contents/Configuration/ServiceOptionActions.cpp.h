@@ -61,6 +61,8 @@ extern "C" {
 #include <unordered_map>
 
 template <>
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::function<void __cdecl(void)>>>>>>>::_Assign_grow(const size_type, const value_type);
+template <>
 void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::function<void __cdecl(int,bool,bool,int,int)>>>>>>>::_Assign_grow(const size_type, const value_type);
 #include <list>
 #include <optional>

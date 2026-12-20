@@ -152,6 +152,8 @@ template __declspec(noinline) const char* EncryptedName<18, 0x038535BB092533B7UL
 template __declspec(noinline) const char* EncryptedName<10, 0xFB2BC75769E777D3ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0xB5D7B5AF4FEDFF57ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<10, 0x9B9D51AD3515F779ULL>::Text();
+template <>
+EncryptedName<14, 0xB5F3F779237315F3ULL>::EncryptedName(const char (&)[14]);
 template __declspec(noinline) const char* EncryptedName<14, 0xB5F3F779237315F3ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<10, 0x67DD5BAB1919D9D1ULL>::Text();
 template __declspec(noinline) const char* EncryptedName<14, 0x91493751EF33B5FDULL>::Text();
