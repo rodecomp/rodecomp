@@ -4936,8 +4936,8 @@ int GetEquipTempValue(lua_State* state) {
 // OFFSET: 0x006BF3F0
 // FUNCTION: fn_06292
 int SetEquipTempValue(lua_State* state) {
-  std::vector<unsigned int> args;
   int number = 0;
+  std::vector<unsigned int> args;
   for (int index = -2; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
       lua_pushboolean(state, 0);
