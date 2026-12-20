@@ -90,18 +90,24 @@ constexpr std::vector<ExchangeUI::CUIItem *, std::allocator<ExchangeUI::CUIItem 
   this->_Tidy();
 }
 
+// INLINED
+template <class Allocator, class Node>
+static __forceinline void FreeExchangeItemNodes(Allocator& _Al, Node* _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (Node* _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    Node::_Freenode(_Al, _Pnode);
+  }
+}
+
 // OFFSET: 0x00A16930
 // FUNCTION: fn_15280
 template <>
 template <>
-inline void std::_List_node<ExchangeUI::CItemData,void *>::_Free_non_head<std::allocator<std::_List_node<ExchangeUI::CItemData,void *> > >(std::allocator<std::_List_node<ExchangeUI::CItemData,void *> > & _Al, _Nodeptr _Head) noexcept {
-  _Head->_Prev->_Next = nullptr;
-
-  auto _Pnode = _Head->_Next;
-  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
-    _Pnext = _Pnode->_Next;
-    _Freenode(_Al, _Pnode);
-  }
+__declspec(noinline) void std::_List_node<ExchangeUI::CItemData,void *>::_Free_non_head<std::allocator<std::_List_node<ExchangeUI::CItemData,void *> > >(std::allocator<std::_List_node<ExchangeUI::CItemData,void *> > & _Al, _Nodeptr _Head) noexcept {
+  FreeExchangeItemNodes(_Al, _Head);
 }
 
 template <>
@@ -163,7 +169,11 @@ template <>
 // OFFSET: 0x00A0FBF0
 // FUNCTION: fn_15182
 inline std::list<ExchangeUI::CItemData,std::allocator<ExchangeUI::CItemData> >::~list() noexcept {
-  this->_Tidy();
+  auto& _Al = this->_Getal();
+  auto& _My_data = this->_Mypair._Myval2;
+  _My_data._Orphan_all();
+  FreeExchangeItemNodes(_Al, _My_data._Myhead);
+  _Node::_Freenode0(_Al, _My_data._Myhead);
 }
 
 template <>
