@@ -35,7 +35,30 @@ void UICaptchaPreviewWnd::AddImageData(const void* data, int size) {
   memcpy_s(this->m_imageData + this->m_imageReceived, 0x400, data, size);
   this->m_imageReceived += size;
 
-  if (this->m_imageSize == this->m_imageReceived && this->m_imageData && this->m_imageReceived) {
+  if (this->m_imageSize == this->m_imageReceived) {
+    this->DecodeImage();
+  }
+}
+
+// OFFSET: 0x007ED400
+// FUNCTION: fn_09809
+void UIMacroDetectorWnd::AddImageData(const void* data, int size) {
+  memcpy_s(this->m_imageData + this->m_imageReceived, 0x400, data, size);
+  this->m_imageReceived += size;
+
+  if (this->m_imageSize == this->m_imageReceived) {
+    this->DecodeImage();
+
+    MacroDetectorImageReceivedPacket packet;
+    packet.id = ID_CZ_COMPLETE_APPLY_MACRO_DETECTOR_CAPTCHA;
+    GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
+  }
+}
+
+// OFFSET: 0x007ED550
+// FUNCTION: fn_48895
+void UICaptchaPreviewWnd::DecodeImage() {
+  if (this->m_imageData && this->m_imageReceived) {
     uLongf length = 39600;
     Bytef* image = new (std::nothrow) Bytef[0x9AB0];
     uncompress(image, &length, this->m_imageData, this->m_imageReceived);
@@ -47,28 +70,19 @@ void UICaptchaPreviewWnd::AddImageData(const void* data, int size) {
   }
 }
 
-// OFFSET: 0x007ED400
-// FUNCTION: fn_09809
-void UIMacroDetectorWnd::AddImageData(const void* data, int size) {
-  memcpy_s(this->m_imageData + this->m_imageReceived, 0x400, data, size);
-  this->m_imageReceived += size;
-
-  if (this->m_imageSize == this->m_imageReceived) {
-    if (this->m_imageData && this->m_imageReceived) {
-      uLongf length = 39600;
-      Bytef* image = new (std::nothrow) Bytef[0x9AB0];
-      uncompress(image, &length, this->m_imageData, this->m_imageReceived);
-      this->m_image->m_bitmap.DecodeBitmap(image, length, false);
-      if (image) {
-        delete[] image;
-      }
-      this->m_image->Invalidate();
-      this->Invalidate();
+// OFFSET: 0x007ED5D0
+// FUNCTION: fn_48896
+void UIMacroDetectorWnd::DecodeImage() {
+  if (this->m_imageData && this->m_imageReceived) {
+    uLongf length = 39600;
+    Bytef* image = new (std::nothrow) Bytef[0x9AB0];
+    uncompress(image, &length, this->m_imageData, this->m_imageReceived);
+    this->m_image->m_bitmap.DecodeBitmap(image, length, false);
+    if (image) {
+      delete[] image;
     }
-
-    MacroDetectorImageReceivedPacket packet;
-    packet.id = ID_CZ_COMPLETE_APPLY_MACRO_DETECTOR_CAPTCHA;
-    GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
+    this->m_image->Invalidate();
+    this->Invalidate();
   }
 }
 

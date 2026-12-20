@@ -22,6 +22,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
   void AddImageData(const void* data, int size);
+  void DecodeImage();
   void ClearImageData();
   void SetCountdown(unsigned char count, std::uint32_t duration);
   void InitImageData(unsigned short size);
