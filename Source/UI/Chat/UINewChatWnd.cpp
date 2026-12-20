@@ -261,10 +261,10 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         } else if (this->m_whisperEdit->historyIndex > index) {
           this->m_whisperEdit->historyIndex = this->m_whisperEdit->historyIndex - 1;
         }
-        break;
+        return 0;
       }
     }
-    return 0;
+    break;
   }
   case UM_COMBOBOX_SELECTED:
     switch (this->m_menuMode) {
@@ -443,9 +443,9 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         g_windowMgr.CloseWindow(WID_COMBOBOXWND);
       }
       const int count = static_cast<int>(this->m_whisperEdit->history.size());
-      if (count > 0) {
+      if (count != 0) {
         UIWindow* menu = g_windowMgr.EnsureWindow(WID_COMBOBOXWND);
-        for (int i = 0; i <= count - 1; ++i) {
+        for (int i = 0; i < count; ++i) {
           menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->m_whisperEdit->history[i].c_str()), 0, 0, 0);
         }
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(""), 0, 0, 0);
@@ -514,7 +514,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       g_windowMgr.SetFocus(this->m_chatEdit);
       this->m_chatEdit->linkedText.erase();
       if (std::strlen(buffer) == 0) {
-        break;
+        return 0;
       }
 
       if (g_serviceType == ServiceAmerica && !g_session.ValidateCharacterName(buffer)) {
@@ -526,28 +526,23 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         g_windowMgr.chatInputText = buffer;
         CMode* mode = g_modeMgr.currentMode;
         mode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(this->m_whisperEdit->Text()), 0, 0, 0);
-        break;
-      }
-
-      if (g_session.ProcessEmotionShortcut(buffer) != 0) {
-        break;
-      }
-
-      std::string parts[3];
-      int talkType;
-      const int offset = g_session.GetTalkType(buffer, &talkType, parts);
-      if (talkType == 0x37 || talkType == 0x1A || talkType == 0x12) {
-        if (_mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_chatItemLinkOpening.c_str())) != nullptr
-            || _mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_itemLinkClosing.c_str())) != nullptr) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0x64FFFF, 0, 0, 0);
-          break;
+      } else if (g_session.ProcessEmotionShortcut(buffer) == 0) {
+        std::string parts[3];
+        int talkType;
+        const int offset = g_session.GetTalkType(buffer, &talkType, parts);
+        if (talkType == 0x37 || talkType == 0x1A || talkType == 0x12) {
+          if (_mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_chatItemLinkOpening.c_str())) != nullptr
+              || _mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_itemLinkClosing.c_str())) != nullptr) {
+            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0x64FFFF, 0, 0, 0);
+            break;
+          }
         }
+        if (offset != -1) {
+          g_windowMgr.SetChatInputText(buffer + offset);
+        }
+        g_modeMgr.currentMode->SendMsg(MM_PROCESS_TALK_TYPE, talkType, reinterpret_cast<int>(parts), 0, 0);
       }
-      if (offset != -1) {
-        g_windowMgr.SetChatInputText(buffer + offset);
-      }
-      g_modeMgr.currentMode->SendMsg(MM_PROCESS_TALK_TYPE, talkType, reinterpret_cast<int>(parts), 0, 0);
-      break;
+      return 0;
     }
     case ID_HIS:
       this->SendMsg(nullptr, UM_TOGGLEPUSH, 0, 0, 0, 0);
@@ -644,7 +639,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     default:
       return 0;
     }
-    return 0;
+    break;
   case UM_RESIZE:
     switch (a) {
     case 2:
@@ -711,7 +706,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       this->ResizeRows(1);
     }
     return 0;
+  default:
+    return this->UIFrameWnd::SendMsg(sender, message, a, b, c, d);
   }
-
-  return this->UIFrameWnd::SendMsg(sender, message, a, b, c, d);
+  return 0;
 }
