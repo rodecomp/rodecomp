@@ -443,7 +443,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         g_windowMgr.CloseWindow(WID_COMBOBOXWND);
       }
       const int count = static_cast<int>(this->m_whisperEdit->history.size());
-      if (count != 0) {
+      if (count > 0) {
         UIWindow* menu = g_windowMgr.EnsureWindow(WID_COMBOBOXWND);
         for (int i = 0; i < count; ++i) {
           menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->m_whisperEdit->history[i].c_str()), 0, 0, 0);
