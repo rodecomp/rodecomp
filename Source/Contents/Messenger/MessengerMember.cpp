@@ -1560,10 +1560,11 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           dead = 1;
         }
         const std::string prefix = "유저인터페이스\\renewalparty\\";
+        const int job = it->job;
         if (!dead) {
-          sprintf(path, "%sicon_jobs_%d.bmp", prefix.c_str(), it->job);
+          sprintf(path, "%sicon_jobs_%d.bmp", prefix.c_str(), job);
         } else {
-          sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), it->job);
+          sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), job);
         }
         this->jobIcons[index]->SetBitmap(path, 0, 0);
         this->jobIcons[index]->SetBitmap(path, 1, 0);
@@ -1891,15 +1892,19 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       for (auto it = this->members.begin(); it != this->members.end(); ++it, ++index) {
         if (it->valid && !it->offline && it->accountId == static_cast<std::uint32_t>(b)) {
           CRenderObject* actor;
+          int current;
+          int maximum;
           if (it->accountId == g_session.m_aid) {
             actor = gameMode->scene->player;
-            c = g_session.hp;
-            d = g_session.maxHp;
+            current = g_session.hp;
+            maximum = g_session.maxHp;
           } else {
             actor = gameMode->scene->GetGameActorByAID(it->accountId);
+            current = c;
+            maximum = d;
           }
           if (actor) {
-            this->gauges[index]->SetValues(c, d);
+            this->gauges[index]->SetValues(current, maximum);
           }
           this->UpdateGauges();
           this->Invalidate();
