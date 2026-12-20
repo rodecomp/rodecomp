@@ -8027,6 +8027,50 @@ void CEffectPrim::PrimWaterFallTicks() {
   }
 }
 
+// OFFSET: 0x00BBE650
+// FUNCTION: fn_48884
+void CEffectPrim::PrimGIExplosion() {
+  this->placement.position = this->state.master->placement.position;
+
+  for (int index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process++;
+      this->state.slots[index].rotStart += 4;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      if (this->state.slots[index].process <= 30) {
+        this->state.slots[index].alphaB += 8;
+
+        if (this->state.slots[index].alphaB > 160) {
+          this->state.slots[index].alphaB = 160;
+        }
+      }
+
+      this->state.slots[index].distance -= 0.2f;
+
+      for (int value = 0; value < 21; ++value) {
+        if (this->state.slots[index].flag1[value] == 0) {
+          if (this->state.slots[index].process <= 90) {
+            this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9] * g_sinTable[this->state.slots[index].process];
+          }
+
+          if (this->state.slots[index].height[value] > this->state.slots[index].maxHeight * g_sinTable[value * 9]) {
+            this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9];
+            this->state.slots[index].flag1[value] = 1;
+          }
+
+          if (this->state.slots[index].height[value] < 0.0f) {
+            this->state.slots[index].height[value] = 0;
+          }
+        }
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
@@ -8648,47 +8692,9 @@ bool CEffectPrim::OnProcess() {
     case PP_GROUNDSAMPLE:
       this->PrimGroundSample();
       break;
-    case PP_GI_EXPLOSION: {
-      this->placement.position = this->state.master->placement.position;
-
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life == 1) {
-          this->state.slots[index].process++;
-          this->state.slots[index].rotStart += 4;
-
-          if (this->state.slots[index].rotStart >= 360) {
-            this->state.slots[index].rotStart -= 360;
-          }
-
-          if (this->state.slots[index].process <= 30) {
-            this->state.slots[index].alphaB += 8;
-
-            if (this->state.slots[index].alphaB > 160) {
-              this->state.slots[index].alphaB = 160;
-            }
-          }
-
-          this->state.slots[index].distance -= 0.2f;
-
-          for (int value = 0; value < 21; ++value) {
-            if (this->state.slots[index].flag1[value] == 0) {
-              if (this->state.slots[index].process <= 90) {
-                this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9] * g_sinTable[this->state.slots[index].process];
-              }
-
-              if (this->state.slots[index].height[value] > this->state.slots[index].maxHeight * g_sinTable[value * 9]) {
-                this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9];
-                this->state.slots[index].flag1[value] = 1;
-              }
-
-              if (this->state.slots[index].height[value] < 0.0f) {
-                this->state.slots[index].height[value] = 0;
-              }
-            }
-          }
-        }
-      }
-    } break;
+    case PP_GI_EXPLOSION:
+      this->PrimGIExplosion();
+      break;
     case PP_CALLZONE:
       this->PrimCallZone();
       break;
