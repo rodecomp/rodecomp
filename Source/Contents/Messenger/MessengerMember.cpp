@@ -2017,7 +2017,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->scrollTop = this->visibleRows - 1 + previous;
     } else {
-      this->scrollTop = a + previous;
+      this->scrollTop += a;
     }
     if (previous != this->scrollTop) {
       this->UpdateScroll();
