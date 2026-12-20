@@ -856,9 +856,9 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
   this->titleBar->SetSize(352, 17);
   this->titleBar->Move(29, 0);
-  this->titleBar->SetImages(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL, char).Text(),
-  OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x2BAD156DE3E1F9D9ULL, char).Text(),
-  OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x637B959D55771F69ULL, char).Text());
+  this->titleBar->SetImages(std::string(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL, char).Text()),
+  std::string(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x2BAD156DE3E1F9D9ULL, char).Text()),
+  std::string(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x637B959D55771F69ULL, char).Text()));
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
