@@ -1442,69 +1442,19 @@ CEZ2STRParticle* CFootprintStrEffect::CreateBottomEmitter(vector3d position) {
 // OFFSET: 0x00713960
 // FUNCTION: fn_07251
 void CFootprintStrEffect::SpawnFootprint() {
-  CEZ2STRParticle* emitter = nullptr;
-  vector3d direction = Subtract(this->positionVector, this->lastPosition);
-  direction.y = 0.0f;
-  const float inverse = 1.0f / SquareRoot(direction.x * direction.x + g_zeroValue + direction.z * direction.z);
-  const float side = static_cast<float>((this->leftFoot != 0) * 2 - 1);
-  direction.x = inverse * direction.x;
-  direction.y = inverse * direction.y;
-  direction.z = inverse * direction.z;
-
-  matrix rotation;
-  rotation.MakeYRotation(1.570796f);
-  const float gap = static_cast<float>(this->footGap);
-  vector3d point;
-  point.x =
-    (direction.x * rotation.values[0] + direction.y * rotation.values[3] + direction.z * rotation.values[6] + rotation.values[9]) * gap * side +
-    this->position[0];
-  point.z =
-    (direction.x * rotation.values[2] + direction.y * rotation.values[5] + direction.z * rotation.values[8] + rotation.values[11]) * gap * side +
-    this->position[2];
-  point.y = g_modeMgr.GetGameMode()->scene->terrain->Height(point.x, point.z);
-  vector3d spawn = point;
-
-  const std::string& bottom = this->leftFoot ? this->bottomFiles.first : this->bottomFiles.second;
-  if (bottom.size() != 0) {
-    CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
-    if (particle) {
-      float angle;
-      if (this->adjustAngle) {
-        angle = ScreenAngle(&this->lastPosition.x, &spawn.x, g_modeMgr.GetGameMode()->camera->frame.view.values) + g_cameraYawOffset;
-      } else {
-        angle = 0.0f;
-      }
-      particle->Open(bottom);
-      emitter = particle;
-      particle->m_scale = static_cast<float>(this->bottomScale);
-      particle->m_angle = angle;
-      this->emitters.push_back(std::move(emitter));
-    }
+  const vector3d point = this->GetFootPosition();
+  CEZ2STRParticle* bottom = this->CreateBottomEmitter(point);
+  if (bottom) {
+    this->emitters.push_back(std::move(bottom));
   }
 
-  const std::string& top = [this]() -> const std::string& {
-    if (this->leftFoot) {
-      return this->topFiles.first;
-    }
-    return this->topFiles.second;
-  }();
-  if (top.size() != 0) {
-    const double height = -this->topHeight;
-    spawn = {point.x + 0.0f, point.y + static_cast<float>(height), point.z + 0.0f};
-    CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
-    if (particle) {
-      particle->Open(top);
-      particle->m_scale = static_cast<float>(this->topScale);
-      particle->depthOffset = 0.000035f;
-      emitter = particle;
-      this->topEmitters.push_back(std::move(emitter));
-    }
+  CEZ2STRParticle* top = this->CreateTopEmitter(point);
+  if (top) {
+    this->topEmitters.push_back(std::move(top));
   }
 
   this->leftFoot = this->leftFoot == 0;
-  this->lastPosition.x = this->position[0];
-  this->lastPosition.y = this->position[1];
-  this->lastPosition.z = this->position[2];
+  this->lastPosition = this->positionVector;
 }
 
 // OFFSET: 0x00713CF0
