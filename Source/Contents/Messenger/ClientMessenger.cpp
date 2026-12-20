@@ -1057,11 +1057,11 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadADSkill() {
 // INLINED
 static int ReadUnsigned(const CLuaInstance& script, unsigned int& value, int index) {
   const int type = lua_type(script.GetState(), index);
-  if (type == LUA_TNUMBER) {
+  const int result = type == LUA_TNUMBER ? 0 : type != LUA_TNIL ? 2 : 1;
+  if (result == 0) {
     value = static_cast<unsigned int>(lua_tonumber(script.GetState(), index));
-    return 0;
   }
-  return (type != LUA_TNIL) + 1;
+  return result;
 }
 
 // OFFSET: 0x006B05A0
@@ -1108,13 +1108,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadCombiitem() {
 
 // INLINED
 static int ReadString(const CLuaInstance& script, std::string& value, int index) {
-  int result;
   const int type = lua_type(script.GetState(), index);
-  if (type == LUA_TSTRING) {
-    result = 0;
+  const int result = type == LUA_TSTRING ? 0 : type != LUA_TNIL ? 2 : 1;
+  if (result == 0) {
     value = lua_tolstring(script.GetState(), index, nullptr);
-  } else {
-    result = (type != LUA_TNIL) + 1;
   }
   return result;
 }
@@ -4283,7 +4280,7 @@ int CLuaInstance::GetFieldUIntMap(std::map<unsigned int, unsigned int>& values, 
       if (result != 0) {
         break;
       }
-      values[static_cast<unsigned int>(key)] = value;
+      values[key] = value;
       lua_settop(this->m_state, -2);
     }
   } else {
@@ -4314,7 +4311,7 @@ int CLuaInstance::GetFieldStringMap(std::map<unsigned int, std::string>& values,
       if (result != 0) {
         break;
       }
-      values[static_cast<unsigned int>(key)] = value;
+      values[key] = value;
     }
   } else {
     result = (type != LUA_TNIL) + 1;
