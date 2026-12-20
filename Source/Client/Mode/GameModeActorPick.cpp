@@ -949,7 +949,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       const bool self = aid == g_session.m_aid;
-      if (!((self && this->skillUseType == SUT_TO_ALL) || !self) || !attack) {
+      if ((self && this->skillUseType != SUT_TO_ALL) || !attack) {
         return result;
       }
 
