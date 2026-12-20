@@ -16,6 +16,8 @@ struct ChangeMaterialEntry {
   // INLINED
   ChangeMaterialEntry(const ChangeMaterialEntry& other) : itemId(other.itemId), count(other.count) {}
   ChangeMaterialEntry& operator=(const ChangeMaterialEntry& other) = default;
+  // INLINED
+  ~ChangeMaterialEntry() {}
 
   /* 0000 */ int itemId;
   /* 0004 */ int count;
