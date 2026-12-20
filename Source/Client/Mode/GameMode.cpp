@@ -4108,8 +4108,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     break;
   }
   case MM_CANCEL_LOCKON: {
-    const std::uint16_t packet[1] = {ID_CZ_CANCEL_LOCKON};
-    GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CANCEL_LOCKON), packet);
+    const std::uint16_t packet = ID_CZ_CANCEL_LOCKON;
+    GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_CANCEL_LOCKON), &packet);
     break;
   }
   case MM_SELECT_WARPPOINT: {
