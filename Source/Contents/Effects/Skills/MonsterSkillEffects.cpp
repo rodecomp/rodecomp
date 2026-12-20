@@ -1684,6 +1684,22 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
   emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
+// OFFSET: 0x00715D30
+// FUNCTION: fn_48869
+void CFromTheAbyssEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (!emitter) {
+    return;
+  }
+
+  const vector3d origin = *&this->positionVector;
+  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+  vector3d viewPosition = Transformed(view, origin);
+  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+  viewPosition += emitter->offset;
+  emitter->position = Transformed(inverse, viewPosition);
+  emitter->Process(0.0f, 0.0f, 0.0f);
+}
+
 // OFFSET: 0x00715C80
 // FUNCTION: fn_07270
 void CFromTheAbyssEffect::Render() {
@@ -3544,6 +3560,7 @@ static __forceinline void PlaceServantEmitter(CServantWeaponEffect* effect, CEZ2
   emitter->Process(0.0f, 0.0f, 0.0f);
   ++emitter->elapsedFrames;
 }
+
 
 // OFFSET: 0x00724100
 // FUNCTION: fn_07405

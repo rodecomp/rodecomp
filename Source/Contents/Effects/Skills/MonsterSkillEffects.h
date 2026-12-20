@@ -322,6 +322,7 @@ public:
   void CreateBall(long long index);
   void KillBall(long long index);
   void UpdateParticle(std::pair<long long, AbyssParticle> particle);
+  void ProcessEmitter(CEZ2STRParticle* emitter);
   void SetLevel(long long level);
   void OnProcess() override;
   void Open() override;
@@ -460,6 +461,7 @@ public:
   void SetSignShot(int column);
   void SetLoop(int column);
   void AddWeapon();
+  void ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column);
 
   /* 00CC */ EffectOffset offsets[5];
   /* 0108 */ CEZ2STRParticle* emitters[3][5];
