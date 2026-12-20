@@ -169,18 +169,14 @@ void CEmitterEffect::MoveParticle(CParticle* particle) {
     particle->alpha = alpha;
   }
 
-  vector3d velocity = particle->motionVelocity;
+  vector3d& motion = particle->motionVelocity;
   const float speed = particle->speedParameter;
-  velocity.x *= speed;
-  velocity.y *= speed;
-  velocity.z *= speed;
-  vector3d nextOffset = velocity * this->timeScale;
-  nextOffset += particle->offset;
-  particle->offset = nextOffset;
-  vector3d nextPosition = nextOffset;
-  nextPosition += particle->position;
-  particle->position = nextPosition;
-  particle->motionVelocity += this->acceleration * this->timeScale;
+  vector3d next = motion * speed * this->timeScale;
+  next += particle->offset;
+  particle->offset = next;
+  next += particle->position;
+  particle->position = next;
+  motion += this->acceleration * this->timeScale;
 
   if (this->billboard == 1) {
     matrix transform;
@@ -252,18 +248,14 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         particle->alpha = alpha;
       }
 
-      vector3d velocity = particle->motionVelocity;
+      vector3d& motion = particle->motionVelocity;
       const float speed = particle->speedParameter;
-      velocity.x *= speed;
-      velocity.y *= speed;
-      velocity.z *= speed;
-      vector3d nextOffset = velocity * this->timeScale;
-      nextOffset += particle->offset;
-      particle->offset = nextOffset;
-      vector3d nextPosition = nextOffset;
-      nextPosition += particle->position;
-      particle->position = nextPosition;
-      particle->motionVelocity += this->acceleration * this->timeScale;
+      vector3d next = motion * speed * this->timeScale;
+      next += particle->offset;
+      particle->offset = next;
+      next += particle->position;
+      particle->position = next;
+      motion += this->acceleration * this->timeScale;
 
       if (this->billboard == 1) {
         matrix transform;
