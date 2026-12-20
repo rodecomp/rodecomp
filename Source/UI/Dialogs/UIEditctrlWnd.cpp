@@ -98,7 +98,7 @@ void UIMiniMapWnd::AddTownMarks() {
       button->SetTooltip(info.name.c_str());
       button->Move(this->MapToWindowX(static_cast<float>(info.x), 6), this->MapToWindowY(static_cast<float>(info.y), 6));
       this->AddChild(button);
-      this->townButtons.insert(std::make_pair(index, button));
+      this->townButtons.insert(std::map<int, UIBitmapButton*>::value_type(index, button));
     }
   }
 }
@@ -530,7 +530,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     button->SetTooltip(LookupMessage(MSI_MINIMAP_MSG_12));
     button->Move(this->MapToWindowX(static_cast<float>(argument3), 6), this->MapToWindowY(static_cast<float>(argument4), 6));
     this->AddChild(button);
-    this->questButtons.insert(std::make_pair(id, button));
+    this->questButtons.insert(std::map<int, UIBitmapButton*>::value_type(id, button));
     this->questMarks.insert({id, std::pair<int, int>{argument3, argument4}});
     this->Invalidate();
     break;

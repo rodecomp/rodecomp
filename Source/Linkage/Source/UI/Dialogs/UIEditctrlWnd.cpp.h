@@ -92,6 +92,7 @@ template <>
 template <>
 // OFFSET: 0x0099AF80
 // FUNCTION: fn_13547
-inline auto std::map<int,UIBitmapButton *,std::less<int>,std::allocator<std::pair<int const ,UIBitmapButton *> > >::insert<std::pair<int,UIBitmapButton *>, 0>(std::pair<int,UIBitmapButton *>&& _Val) -> std::pair<iterator, bool> {
-  return this->emplace(std::forward<std::pair<int,UIBitmapButton *>>(_Val));
+inline auto std::map<int, UIBitmapButton*>::_Mybase::insert<false, 0>(value_type&& _Val) -> std::pair<iterator, bool> {
+  const auto _Result = _Emplace(std::move(_Val));
+  return {iterator(_Result.first, _Get_scary()), _Result.second};
 }
