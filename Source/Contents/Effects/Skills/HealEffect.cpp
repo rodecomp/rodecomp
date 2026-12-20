@@ -601,7 +601,7 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   particle->alpha = alpha;
 
   const int segment = particle->columnIndex;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
+  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * g_pulsingColumnBaseHeightScale;
   if (age <= 90) {
     height *= g_sinTable[age];
   }
@@ -611,7 +611,8 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
 
   const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
   int angle = static_cast<int>(step * segment + particle->angle);
-  angle %= 360;
+  volatile int circle = 360;
+  angle %= circle;
 
   const int tilt = particle->phaseParameter;
   const float cosTilt = g_cosTable[tilt];
