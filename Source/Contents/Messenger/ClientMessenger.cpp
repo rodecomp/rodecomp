@@ -4938,14 +4938,14 @@ int GetEquipTempValue(lua_State* state) {
 int SetEquipTempValue(lua_State* state) {
   int number = 0;
   std::vector<unsigned int> args;
-  for (int index = -2; index < 0; ++index) {
+  for (; number < 2; ++number) {
+    int index = number - 2;
     if (!lua_isnumber(state, index)) {
       lua_pushboolean(state, 0);
       lua_pushstring(state, fmt::format("arg{0} is must number", number + 1).c_str());
       return 2;
     }
     args.push_back(static_cast<int>(lua_tonumber(state, index)));
-    ++number;
   }
 
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->SetDisplayValue(args[0], args[1]);
