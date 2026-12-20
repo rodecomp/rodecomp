@@ -273,6 +273,9 @@ public:
   bool IsAlive() override;
   bool IsVisible() override;
   void Close() override;
+  vector3d GetFootPosition();
+  CEZ2STRParticle* CreateBottomEmitter(vector3d position);
+  CEZ2STRParticle* CreateTopEmitter(vector3d position);
   void SpawnFootprint();
   bool ProcessEmitter(CEZ2STRParticle* emitter);
 

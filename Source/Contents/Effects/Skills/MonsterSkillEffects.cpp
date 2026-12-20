@@ -1356,6 +1356,23 @@ void CFootprintStrEffect::Close() {
   this->topEmitters.clear();
 }
 
+// OFFSET: 0x007131B0
+// FUNCTION: fn_48802
+vector3d CFootprintStrEffect::GetFootPosition() {
+  vector3d direction = Subtract(this->positionVector, this->lastPosition);
+  direction.y = 0.0f;
+  direction *= 1.0f / SquareRoot(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
+
+  matrix rotation;
+  rotation.MakeYRotation(1.570796f);
+  TransformPoint(direction, rotation, direction);
+
+  vector3d point;
+  point = EmitterPosition(direction * static_cast<float>(this->footGap) * static_cast<float>(this->leftFoot ? 1 : -1), this->positionVector);
+  point.y = g_modeMgr.GetGameMode()->scene->terrain->Height(point.x, point.z);
+  return point;
+}
+
 // OFFSET: 0x00713370
 // FUNCTION: fn_07248
 bool CFootprintStrEffect::IsVisible() {
@@ -1402,6 +1419,24 @@ void CFootprintStrEffect::Open() {
 // FUNCTION: fn_07250
 bool CFootprintStrEffect::IsAlive() {
   return this->ActorExists();
+}
+
+// OFFSET: 0x00713840
+// FUNCTION: fn_48804
+CEZ2STRParticle* CFootprintStrEffect::CreateBottomEmitter(vector3d position) {
+  const std::string& file = this->leftFoot ? this->bottomFiles.first : this->bottomFiles.second;
+  if (file.size() != 0) {
+    CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
+    if (particle) {
+      const float angle =
+        this->adjustAngle ? ScreenAngle(&this->lastPosition.x, &position.x, g_modeMgr.GetGameMode()->camera->frame.view.values) + g_cameraYawOffset : 0.0f;
+      particle->Open(file);
+      particle->m_scale = static_cast<float>(this->bottomScale);
+      particle->m_angle = angle;
+      return particle;
+    }
+  }
+  return nullptr;
 }
 
 // OFFSET: 0x00713960
@@ -1470,6 +1505,25 @@ void CFootprintStrEffect::SpawnFootprint() {
   this->lastPosition.x = this->position[0];
   this->lastPosition.y = this->position[1];
   this->lastPosition.z = this->position[2];
+}
+
+// OFFSET: 0x00713CF0
+// FUNCTION: fn_48806
+CEZ2STRParticle* CFootprintStrEffect::CreateTopEmitter(vector3d position) {
+  const std::string& file = this->leftFoot ? this->topFiles.first : this->topFiles.second;
+  if (file.size() != 0) {
+    const float height = static_cast<float>(-this->topHeight);
+    vector3d spawn;
+    spawn = Add(position, vector3d{0.0f, height, 0.0f});
+    CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&spawn, 5));
+    if (particle) {
+      particle->Open(file);
+      particle->m_scale = static_cast<float>(this->topScale);
+      particle->depthOffset = 0.000035f;
+      return particle;
+    }
+  }
+  return nullptr;
 }
 
 // OFFSET: 0x00713E00
