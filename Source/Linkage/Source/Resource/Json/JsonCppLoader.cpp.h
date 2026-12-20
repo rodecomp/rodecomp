@@ -876,7 +876,7 @@ template <>
 template <>
 // OFFSET: 0x00510ED0
 // FUNCTION: fn_00909
-inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > > >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >&& _Val) -> std::pair<_Nodeptr, bool> {
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > > >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > >>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > >&& _Val) -> std::pair<_Nodeptr, bool> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Loc;
   _Nodeptr _Inserted;
@@ -887,7 +887,7 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   }
 
   _Check_grow_by_1();
-  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::vector<int,std::allocator<int> > >>(_Val))._Release();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::vector<int,std::allocator<int> > >>(_Val))._Release();
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
@@ -895,7 +895,7 @@ template <>
 template <>
 // OFFSET: 0x00511410
 // FUNCTION: fn_00912
-inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>&& _Val) -> std::pair<_Nodeptr, bool> {
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool>&& _Val) -> std::pair<_Nodeptr, bool> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Loc;
   _Nodeptr _Inserted;
@@ -906,7 +906,7 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   }
 
   _Check_grow_by_1();
-  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool>>(_Val))._Release();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,bool>>(_Val))._Release();
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
