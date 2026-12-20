@@ -29,7 +29,6 @@ constexpr std::vector<NaviLink>::~vector() noexcept {
 
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
-template __declspec(noinline) void std::vector<PathCell>::push_back(const PathCell&);
 template __declspec(noinline) void std::_Destroy_range<std::allocator<NaviRouteLine>>(NaviRouteLine*, NaviRouteLine* const, std::allocator<NaviRouteLine>&) noexcept;
 template __declspec(noinline) void std::_Destroy_range<std::allocator<NavigationTarget>>(NavigationTarget*, NavigationTarget* const, std::allocator<NavigationTarget>&) noexcept;
 template __declspec(noinline) void std::vector<NavigationTarget>::_Destroy(NavigationTarget*, NavigationTarget*);
@@ -138,10 +137,16 @@ constexpr void std::vector<NavigationTarget,std::allocator<NavigationTarget> >::
 }
 
 template <>
+template <>
 // OFFSET: 0x00B92430
 // FUNCTION: fn_19549
-constexpr void std::vector<PathCell,std::allocator<PathCell> >::push_back(const value_type& _Val) {
-  emplace_back(_Val);
+__declspec(noinline) constexpr decltype(auto) std::vector<PathCell>::emplace_back<const PathCell&>(const PathCell& _Val) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Mylast = _My_data._Mylast;
+  if (_Mylast != _My_data._Myend) {
+    return _Emplace_back_with_unused_capacity(_Val);
+  }
+  return *_Emplace_reallocate(_Mylast, _Val);
 }
 
 template <>
