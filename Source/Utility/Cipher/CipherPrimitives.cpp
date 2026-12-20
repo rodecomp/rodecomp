@@ -425,8 +425,9 @@ void CryptonEncryptBlock(const unsigned int* input, unsigned int* output) {
   g_cryptonEncryptKey[4 * n + 10] = rc ^ g_cryptonEncryptKey[4 * n + 2];                                                                                       \
   g_cryptonEncryptKey[4 * n + 11] = _rotl(g_cryptonEncryptKey[4 * n + 3], r1)
 
-// INLINED
-static void CryptonGenerateTables() {
+// OFFSET: 0x00B119C0
+// FUNCTION: fn_48886
+void CryptonGenerateTables() {
   unsigned int i, xl, xr, yl, yr;
 
   for (i = 0; i < 256; ++i) {
@@ -612,6 +613,17 @@ unsigned int FealF(unsigned int alpha, unsigned int beta) {
   return result.all;
 }
 
+// OFFSET: 0x00B113E0
+// FUNCTION: fn_48887
+unsigned int MistyFI(unsigned int input, unsigned int key) {
+  unsigned int d9 = (input >> 7) & 0x1FF;
+  unsigned int d7 = input & 0x7F;
+  d9 = g_mistyS9[d9] ^ d7;
+  d7 = (g_mistyS7[d7] ^ (key >> 9) ^ d9) & 0x7F;
+  d9 = g_mistyS9[(key & 0x1FF) ^ d9] ^ d7;
+  return d9 | (d7 << 9);
+}
+
 // OFFSET: 0x00B11430
 // FUNCTION: fn_18408
 unsigned int MistyFL(const unsigned int* ek, unsigned int input, unsigned char k) {
@@ -627,16 +639,6 @@ unsigned int MistyFL(const unsigned int* ek, unsigned int input, unsigned char k
     d0 ^= d1 | ek[((t + 6) % 8) + 8];
   }
   return (d0 << 16) | d1;
-}
-
-// INLINED
-static __forceinline unsigned int MistyFI(unsigned int input, unsigned int key) {
-  unsigned int d9 = (input >> 7) & 0x1FF;
-  unsigned int d7 = input & 0x7F;
-  d9 = g_mistyS9[d9] ^ d7;
-  d7 = (g_mistyS7[d7] ^ (key >> 9) ^ d9) & 0x7F;
-  d9 = g_mistyS9[(key & 0x1FF) ^ d9] ^ d7;
-  return d9 | (d7 << 9);
 }
 
 // OFFSET: 0x00B11510
