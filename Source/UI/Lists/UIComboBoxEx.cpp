@@ -14,10 +14,6 @@
 
 #include <algorithm>
 
-// OFFSET: 0x00870770
-// FUNCTION: fn_47471
-UIComboBoxEx::~UIComboBoxEx() = default;
-
 // OFFSET: 0x0087B5A0
 // FUNCTION: fn_11243
 void UIComboBoxEx::Configure(int x, int y, int width, int height, unsigned char value) {
@@ -282,10 +278,6 @@ void UIComboBoxEx::Paint() {
 
   this->parent->Invalidate();
 }
-
-// OFFSET: 0x008706D0
-// FUNCTION: fn_11102
-UIComboBoxEx2::~UIComboBoxEx2() = default;
 
 // OFFSET: 0x0086E6E0
 // FUNCTION: fn_11075

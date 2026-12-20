@@ -7,7 +7,10 @@
 class UIComboBoxEx : public UIListBoxEx {
 public:
   __declspec(noinline) UIComboBoxEx();
-  ~UIComboBoxEx() override;
+  // OFFSET: 0x00870770
+  // FUNCTION: fn_47471
+  ~UIComboBoxEx() override {
+  }
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -31,7 +34,10 @@ public:
   // FUNCTION: fn_11036
   UIComboBoxEx2() : UIComboBoxEx(), alignment(0) {
   }
-  ~UIComboBoxEx2() override;
+  // OFFSET: 0x008706D0
+  // FUNCTION: fn_11102
+  ~UIComboBoxEx2() override {
+  }
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
   void Paint() override;

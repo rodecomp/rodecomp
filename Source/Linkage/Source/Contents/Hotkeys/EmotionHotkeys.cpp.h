@@ -73,3 +73,9 @@ template <>
 constexpr std::string* std::vector<std::string>::_Ufill(std::string* _Dest, const size_type _Count, std::_Value_init_tag) {
   return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
 }
+
+#include "Contents/Hotkeys/UserHotkeyMgr.h"
+
+#include <list>
+
+template std::list<CUserHotkeyMgr::Hotkey>::~list() noexcept;

@@ -667,3 +667,5 @@ template <>
 constexpr myGPack::PakEntry* std::allocator<myGPack::PakEntry>::allocate(const size_t _Count) {
   return static_cast<myGPack::PakEntry*>(std::_Allocate<std::_New_alignof<myGPack::PakEntry>>(std::_Get_size_of_n<sizeof(myGPack::PakEntry)>(_Count)));
 }
+
+template std::_Tree<std::_Tmap_traits<int, std::pair<int, int>, std::less<int>, std::allocator<std::pair<const int, std::pair<int, int>>>, false>>::~_Tree() noexcept;

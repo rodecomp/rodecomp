@@ -124,6 +124,7 @@ template __forceinline std::set<unsigned int>::~set() noexcept;
 template __forceinline std::map<int, int>::~map() noexcept;
 template std::string fmt::format<const char*&, int&>(fmt::format_string<const char*&, int&>, const char*&, int&);
 template std::string fmt::format<int&, const char*&>(fmt::format_string<int&, const char*&>, int&, const char*&);
+template __declspec(noinline) std::wstring fmt::vformat<wchar_t>(fmt::basic_string_view<wchar_t>, fmt::basic_format_args<fmt::buffer_context<wchar_t>>);
 template std::wstring fmt::format<std::wstring, std::wstring>(fmt::wformat_string<std::wstring, std::wstring>, std::wstring&&, std::wstring&&);
 template std::_Hash<std::_Umap_traits<int, int, std::_Uhash_compare<int, EquipmentProperties::CEquipmentValueHash, std::equal_to<int>>, std::allocator<std::pair<const int, int>>, false>>::~_Hash();
 template __forceinline void std::_Hash<std::_Umap_traits<std::string, std::string, std::_Uhash_compare<std::string, std::hash<std::string>, std::equal_to<std::string>>, std::allocator<std::pair<const std::string, std::string>>, false>>::clear() noexcept;
