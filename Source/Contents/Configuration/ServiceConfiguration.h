@@ -8,7 +8,6 @@ extern signed char g_language;
 extern bool g_serviceFlag05;
 extern bool g_serviceFlag06;
 extern int g_serviceType;
-extern char g_homepageUrl[256];
 
 extern int g_serviceMode;
 extern unsigned char g_startupSecondPhase;

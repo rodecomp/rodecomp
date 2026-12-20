@@ -4,15 +4,13 @@
 #include "Contents/Configuration/ServiceEnums.h"
 #include "File/File.h"
 #include "File/ResourcePath.h"
+#include "UI/Window/UIWindowMgr.h"
 #include "UI/Text/TextWrapping.h"
 
 #include <cstdio>
 
 // GLOBAL: gl_24741
 CTipOfTheDay g_tipOfTheDay;
-
-// GLOBAL: gl_24740
-bool g_tipOfTheDayEnglish;
 
 // OFFSET: 0x00AE7760
 // FUNCTION: fn_18079
@@ -27,7 +25,7 @@ int CTipOfTheDay::Load() {
   if (g_serviceType == ServiceKorea) {
     fName = "tipOfTheday.txt";
   } else if (g_serviceType == ServiceUae) {
-    fName = g_tipOfTheDayEnglish ? "tipoftheday.txt" : "tipOfTheday_Eng.txt";
+    fName = g_windowMgr.tipOfTheDayEnglish ? "tipoftheday.txt" : "tipOfTheday_Eng.txt";
   } else {
     fName = g_serverLanguage->ServiceName("tipofday.txt");
 

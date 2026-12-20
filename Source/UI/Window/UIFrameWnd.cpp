@@ -1025,7 +1025,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       const int leave = static_cast<int>(message.find(")님이 퇴장 하였습니다.", 0));
       const int colon = static_cast<int>(message.find(" :", 0));
       if (enter > 0 && enter < length) {
-        if (g_serviceType == ServiceUae && g_tipOfTheDayEnglish) {
+        if (g_serviceType == ServiceUae && g_windowMgr.tipOfTheDayEnglish) {
           std::memcpy(name, text + enter + 1, length - enter);
           name[length - enter] = '\0';
         } else {
@@ -1033,7 +1033,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           name[enter - 1] = '\0';
         }
       } else if (leave > 0 && leave < length) {
-        if (g_serviceType == ServiceUae && g_tipOfTheDayEnglish) {
+        if (g_serviceType == ServiceUae && g_windowMgr.tipOfTheDayEnglish) {
           std::memcpy(name, text + leave + 1, length - leave);
           name[length - leave] = '\0';
         } else {
@@ -1041,7 +1041,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           name[leave - 1] = '\0';
         }
       } else if (colon > 0 && colon < length && colon < 24) {
-        if (g_serviceType == ServiceUae && g_tipOfTheDayEnglish) {
+        if (g_serviceType == ServiceUae && g_windowMgr.tipOfTheDayEnglish) {
           std::memcpy(name, text + colon, length - colon);
           name[length - colon] = '\0';
         } else {

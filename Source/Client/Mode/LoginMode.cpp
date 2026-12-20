@@ -3175,12 +3175,12 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     if (g_serviceType == ServiceUae) {
       std::string suffix;
       if (argument1 == 1) {
-        g_tipOfTheDayEnglish = true;
+        g_windowMgr.tipOfTheDayEnglish = true;
         g_serverLanguage->alternateLanguage = static_cast<std::uint16_t>(argument1);
         g_serverLanguage->SetServicePrefix(OBFUSCATE_BYTES_TEXT("uae\\", 0x23BBD58F8B5FF5C9ULL));
         suffix = OBFUSCATE_BYTES_TEXT("uae\\", 0x0B7109397F6B1387ULL);
       } else {
-        g_tipOfTheDayEnglish = false;
+        g_windowMgr.tipOfTheDayEnglish = false;
         g_serverLanguage->alternateLanguage = 9;
         g_serverLanguage->SetServicePrefix(OBFUSCATE_BYTES_TEXT("english\\", 0x03772763F96D9DA5ULL));
         suffix = OBFUSCATE_BYTES_TEXT("english\\", 0xEDC74F6D13DF71EFULL);

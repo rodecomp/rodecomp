@@ -10,6 +10,7 @@
 #include "Contents/Map/MapSkyMgr.h"
 #include "File/CommonObject.h"
 #include "File/File.h"
+#include "UI/Window/UIWindowMgr.h"
 #include "File/ResourcePath.h"
 #include "Network/TextEncoding.h"
 #include "Render/DeviceContext/DCSurface.h"
@@ -94,9 +95,6 @@ bool g_readFolder;
 
 // GLOBAL: gl_25279
 bool g_clientInfoLoaded;
-
-// GLOBAL: gl_25280
-char g_homepageUrl[256];
 
 // GLOBAL: gl_25364
 int g_serviceFlag07;
@@ -607,7 +605,7 @@ void ReadClientInfo(XmlNode* clientInfo) {
   XmlNode* homepage =
       clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("viewhomepage", 0x31D7C1EDA345E36DULL).Text());
   if (homepage) {
-    sprintf_s(g_homepageUrl, sizeof(g_homepageUrl), "%s", homepage->Text().c_str());
+    sprintf_s(g_windowMgr.homepageUrl, sizeof(g_windowMgr.homepageUrl), "%s", homepage->Text().c_str());
   }
 
   g_clientInfoLoaded = true;

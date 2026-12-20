@@ -173,8 +173,8 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
     ValidateRect(window, nullptr);
     return 0;
   case WM_DESTROY:
-    if (std::strlen(g_homepageUrl) != 0) {
-      ShellExecuteA(hWnd, "open", g_homepageUrl, nullptr, nullptr, SW_SHOWNORMAL);
+    if (std::strlen(g_windowMgr.homepageUrl) != 0) {
+      ShellExecuteA(hWnd, "open", g_windowMgr.homepageUrl, nullptr, nullptr, SW_SHOWNORMAL);
     }
     return 0;
   case WM_KEYDOWN:

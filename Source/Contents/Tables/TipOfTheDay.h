@@ -18,7 +18,6 @@ public:
 };
 
 extern CTipOfTheDay g_tipOfTheDay;
-extern bool g_tipOfTheDayEnglish;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CTipOfTheDay) == 0x10);
