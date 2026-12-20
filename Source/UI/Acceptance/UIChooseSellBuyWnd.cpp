@@ -1175,8 +1175,12 @@ int UINpcTextEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     } else {
       CMode* mode = g_modeMgr.currentMode;
       NavigationLinkParser* parser = g_navigationLinkParser;
-      const bool hasLink = parser->HasLink(std::string(this->edit->Text()));
-      if (hasLink || (!this->edit->LinkedText().empty() && this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty())) {
+      if (parser->HasLink(std::string(this->edit->Text()))) {
+        this->edit->SetText("");
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
+        return 0;
+      }
+      if (!this->edit->LinkedText().empty() && this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty()) {
         this->edit->SetText("");
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 0xFF, 0, 0, 0);
         return 0;
@@ -1184,7 +1188,7 @@ int UINpcTextEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 
       if (!this->edit->LinkedText().empty()) {
         mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->edit->LinkedText().c_str()), 0);
-      } else if (this->m_tagCtrl && !this->m_tagCtrl->linkedText.empty()) {
+      } else if (this->m_tagCtrl && this->m_tagCtrl->linkedText != "") {
         NavigationLinkParser* linkParser = g_navigationLinkParser;
         if (linkParser->HasUnownedItemLink(std::string(this->m_tagCtrl->linkedText.c_str())) == true) {
           this->edit->SetText("");
