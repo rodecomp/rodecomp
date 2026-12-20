@@ -7210,11 +7210,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(100, 200);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300) - 120);
       this->AddRendered(window);
-      window->Show(WINDOW_VISIBLE);
     } else {
       window = this->roundBoxTooltipWnd;
-      this->roundBoxTooltipWnd->Show(WINDOW_VISIBLE);
     }
+    window->Show(WINDOW_VISIBLE);
     break;
   case WID_STYLINGSHOPWND:
     window = this->LookupWindow(WID_STYLINGSHOPWND);
