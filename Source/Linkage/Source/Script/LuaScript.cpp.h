@@ -359,3 +359,8 @@ constexpr auto std::vector<std::pair<std::basic_string<char,std::char_traits<cha
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template __forceinline std::pair<std::_Tree_node<std::pair<const std::string, std::vector<std::string>>, void*>*, bool> std::map<std::string, std::vector<std::string>>::_Try_emplace<const std::string&>(const std::string&);
+template __forceinline std::_Tree_temp_node<std::map<std::string, std::vector<std::string>>::_Mybase::_Alnode>::_Tree_temp_node(
+  std::map<std::string, std::vector<std::string>>::_Mybase::_Alnode&, std::map<std::string, std::vector<std::string>>::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<const std::string&>&&, std::tuple<>&&
+);
