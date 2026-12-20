@@ -130,15 +130,14 @@ void CStarEmperorEffect::BuildSphere() {
         u3 = right;
       }
       particle->vertices[3].u = u3;
-      float v3 = bottom;
-      if (v3 < 0.0f) {
+      float& v3 = particle->vertices[3].v;
+      if (bottom < 0.0f) {
         v3 = 0.0f;
-      } else if (v3 > 1.0f) {
+      } else if (bottom > 1.0f) {
         v3 = 1.0f;
       } else {
         v3 = bottom;
       }
-      particle->vertices[3].v = v3;
 
       matrix corners[4];
       corners[0].MakeXRotation(topPitch);
