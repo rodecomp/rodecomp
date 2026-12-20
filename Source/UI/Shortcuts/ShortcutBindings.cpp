@@ -13,13 +13,11 @@
 // OFFSET: 0x00E12FC0
 // FUNCTION: fn_23821
 int CSession::RotateShortcut(int index, int bank) const {
-  int rotation;
+  int rotation = 0;
   if (bank == 0) {
     rotation = this->mainShortcutRow;
   } else if (bank == 1) {
     rotation = this->alternateShortcutRow;
-  } else {
-    return index;
   }
 
   if (rotation != 0) {
@@ -33,8 +31,7 @@ int CSession::RotateShortcut(int index, int bank) const {
 // FUNCTION: fn_23913
 void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, int slot, int bank) {
   const int rowStart = this->RotateShortcut(9 * this->m_hotkeyPage, bank);
-  int destination = slot;
-  destination = this->RotateShortcut(destination, bank);
+  const int destination = this->RotateShortcut(slot, bank);
   CGameMode* modeEvents = g_modeMgr.GetGameMode();
   std::list<ShortcutCooldownRecord>& cooldowns = g_session.m_requestTimers;
   if (id == 0) {
@@ -49,12 +46,9 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
     }
 
     if (bank == 0) {
-      this->m_shortcutSlots[destination] = {};
-      modeEvents->SendMsg(MM_SHORTCUT_KEY_CHANGE, destination, bank, 0, 0);
-      return;
-    }
-    if (bank == 1) {
-      this->m_secondaryShortcutSlots[destination] = {};
+      std::memset(&this->m_shortcutSlots[destination], 0, sizeof(NormalItemSlot));
+    } else if (bank == 1) {
+      std::memset(&this->m_secondaryShortcutSlots[destination], 0, sizeof(NormalItemSlot));
     }
     modeEvents->SendMsg(MM_SHORTCUT_KEY_CHANGE, destination, bank, 0, 0);
     return;
@@ -92,9 +86,9 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
     }
 
     if (bank == 0) {
-      this->m_shortcutSlots[index] = {};
+      std::memset(&this->m_shortcutSlots[index], 0, sizeof(NormalItemSlot));
     } else if (bank == 1) {
-      this->m_secondaryShortcutSlots[index] = {};
+      std::memset(&this->m_secondaryShortcutSlots[index], 0, sizeof(NormalItemSlot));
     }
     modeEvents->SendMsg(MM_SHORTCUT_KEY_CHANGE, index, bank, 0, 0);
   }
