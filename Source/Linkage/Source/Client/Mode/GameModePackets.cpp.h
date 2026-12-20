@@ -274,7 +274,7 @@ constexpr std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Emp
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, _Unfancy(_Newvec + _Whereoff), _Val);
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<const SkillListEntry&>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
