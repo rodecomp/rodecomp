@@ -55,14 +55,15 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
     }
 
     for (j = 0; j < columns * rows; ++j) {
-      if (static_cast<int>(i + j) > 0xFFFF) {
+      const int sampleIndex = static_cast<int>(i + j);
+      if (sampleIndex > 0xFFFF) {
         break;
       }
 
       int x = static_cast<int>(j % columns) * 4;
       int y = static_cast<int>(j / columns) * 4;
-      float tu = static_cast<float>(static_cast<int>(i + j) % 256) * 0.00390625f;
-      float tv = static_cast<float>(static_cast<int>(i + j) / 256) * 0.00390625f;
+      float tu = static_cast<float>(sampleIndex % 256) * 0.00390625f;
+      float tv = static_cast<float>(sampleIndex / 256) * 0.00390625f;
       ScreenPoint xy[2] = {ScreenPoint(static_cast<float>(x), static_cast<float>(y)), ScreenPoint(static_cast<float>(x + 4), static_cast<float>(y + 4))};
       const float textureWidth = static_cast<float>(texture.TextureWidth());
       const float textureHeight = static_cast<float>(texture.TextureHeight());
