@@ -38,7 +38,7 @@ public:
   void DrawBorder(int x, int y, int width, int height);
   void DrawSkinBox(const char* name, int x, int y, int width, int height, bool tiled);
   void DrawSkinBox(const char* name, int x, int y, int width, int height, std::uint32_t color, bool customColor);
-  void WrapTextSegments(int width, int maxLines, const std::vector<std::pair<int, std::string>>& segments, FrameTextLines& lines);
+  void WrapTextSegments(int width, int maxLines, const std::vector<FrameTextSegment>& segments, FrameTextLines& lines);
   void FitLastTextLine(int width, unsigned lineCount, int family, int height, FrameTextLines& lines);
   void DrawTextLines(int x, int y, int family, int lineHeight, const FrameTextLines& lines);
   int DrawItemName(int x, int y, int width, const ITEM_INFO* item, int unused, int family, int height);
@@ -54,7 +54,7 @@ public:
   int DrawFittedItemName(int x, int y, const ITEM_INFO* item, std::uint32_t color, int unused, int unused2, char option);
   void SplitHighlightText(
     const char* text, const char* highlight, const int& highlightColor, const int& color, const std::vector<const char*>& breaks,
-    std::vector<std::pair<int, std::string>>& segments
+    std::vector<FrameTextSegment>& segments
   );
 
 protected:

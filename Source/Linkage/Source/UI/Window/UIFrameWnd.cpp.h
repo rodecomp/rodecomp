@@ -68,26 +68,26 @@
 #include <windows.h>
 #include <timeapi.h>
 
-extern template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::tuple<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned int,unsigned int> const ,std::vector<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,std::allocator<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > > > > > > > >::~_Hash_vec();
+extern template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::tuple<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned int,unsigned int> const ,std::vector<std::vector<FrameTextSegment,std::allocator<FrameTextSegment > >,std::allocator<std::vector<FrameTextSegment,std::allocator<FrameTextSegment > > > > > > > > > >::~_Hash_vec();
 extern template std::list<
   std::pair<
     std::tuple<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, unsigned int, unsigned int> const,
     std::vector<
       std::vector<
-        std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>,
-        std::allocator<std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>,
+        FrameTextSegment,
+        std::allocator<FrameTextSegment>>,
       std::allocator<std::vector<
-        std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>,
-        std::allocator<std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>>>>,
+        FrameTextSegment,
+        std::allocator<FrameTextSegment>>>>>,
   std::allocator<std::pair<
     std::tuple<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, unsigned int, unsigned int> const,
     std::vector<
       std::vector<
-        std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>,
-        std::allocator<std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>,
+        FrameTextSegment,
+        std::allocator<FrameTextSegment>>,
       std::allocator<std::vector<
-        std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>,
-        std::allocator<std::pair<int, std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>>>>>>>::~list() noexcept;
+        FrameTextSegment,
+        std::allocator<FrameTextSegment>>>>>>>::~list() noexcept;
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
 template __declspec(noinline) std::string& std::string::erase(std::size_t, std::size_t);
 template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
@@ -98,7 +98,7 @@ template __forceinline int std::string::compare(const std::string&) const noexce
 template <>
 // OFFSET: 0x008C3CD0
 // FUNCTION: fn_11832
-inline void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::tuple<std::basic_string<char,std::char_traits<char>,std::allocator<char>>,unsigned int,unsigned int>,std::vector<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>,std::allocator<std::vector<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>,std::allocator<std::pair<int,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
+inline void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::tuple<std::basic_string<char,std::char_traits<char>,std::allocator<char>>,unsigned int,unsigned int>,std::vector<std::vector<FrameTextSegment,std::allocator<FrameTextSegment>>,std::allocator<std::vector<FrameTextSegment,std::allocator<FrameTextSegment>>>>>>>>>>::_Assign_grow(const size_type _Cells, const value_type _Val) {
   const auto _Oldsize = size();
   auto& _Alvec = _Mypair._Get_first();
   if (_Oldsize < _Cells) {

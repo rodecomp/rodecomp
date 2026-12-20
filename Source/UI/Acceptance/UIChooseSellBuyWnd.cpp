@@ -4638,11 +4638,11 @@ void UIFrameWnd::FitLastTextLine(int width, unsigned lineCount, int family, int 
 
   int total = 0;
   for (auto it = last.begin(); it != last.end(); ++it) {
-    int segment = this->TextWidth(it->second.c_str(), it->second.size(), 0, 12, 0, 0);
+    int segment = this->TextWidth(it->text.c_str(), it->text.size(), 0, 12, 0, 0);
     total += segment;
     if (total >= width) {
-      const std::string fitted = this->FitDisplayText(width - total + segment, it->second.c_str(), family, height, 0);
-      it->second = fitted;
+      const std::string fitted = this->FitDisplayText(width - total + segment, it->text.c_str(), family, height, 0);
+      it->text = fitted;
       ++it;
       if (last.end() != it) {
         last.erase(it, last.end());
@@ -4659,8 +4659,8 @@ void UIFrameWnd::DrawTextLines(int x, int y, int family, int lineHeight, const F
   for (const auto& line : lines) {
     int left = x;
     for (const auto& segment : line) {
-      this->DrawShadowedText(left, lineY, segment.second.c_str(), segment.second.size(), segment.first, 0xE0E0E0, family, 12, 0);
-      left += this->TextWidth(segment.second.c_str(), segment.second.size(), 0, 12, 0, 0);
+      this->DrawShadowedText(left, lineY, segment.text.c_str(), segment.text.size(), segment.color, 0xE0E0E0, family, 12, 0);
+      left += this->TextWidth(segment.text.c_str(), segment.text.size(), 0, 12, 0, 0);
     }
     lineY += lineHeight;
   }
@@ -4670,51 +4670,47 @@ void UIFrameWnd::DrawTextLines(int x, int y, int family, int lineHeight, const F
 // FUNCTION: fn_12132
 void UIFrameWnd::SplitHighlightText(
   const char* text, const char* highlight, const int& highlightColor, const int& color, const std::vector<const char*>& breaks,
-  std::vector<std::pair<int, std::string>>& segments
+  std::vector<FrameTextSegment>& segments
 ) {
-  struct HighlightRefs {
-    const int& highlightColor;
-    const int& color;
-    std::vector<std::pair<int, std::string>>& segments;
-  };
-  HighlightRefs refs{highlightColor, color, segments};
   if (!highlight) {
-    refs.segments.emplace_back(refs.color, text);
+    segments.emplace_back(color, text);
     return;
   }
 
   std::vector<const char*> points = breaks;
   points.erase(std::unique(points.begin(), points.end()), points.end());
   auto it = std::find(points.begin(), points.end(), highlight);
-  if (it == points.end()) {
-    refs.segments.emplace_back(refs.color, text);
-  } else {
-    auto next = it + 1;
-    if (next == points.end()) {
-      refs.segments.emplace_back(refs.highlightColor, text);
-    } else {
-      std::string full(text);
-      const int start = *it - text;
-      std::string word = full.substr(start, *next - *it);
-      if (g_inlineCharset) {
-        std::string::size_type marker = 0;
-        while ((marker = full.find('|', marker)) != std::string::npos) {
-          if (marker + 2 < full.size()) {
-            full.erase(marker, 3);
-          }
-        }
-      }
+  if (points.end() == it) {
+    segments.emplace_back(color, text);
+    return;
+  }
 
-      std::string::size_type pos = full.find(word);
-      if (pos != std::string::npos) {
-        if (pos != 0) {
-          refs.segments.emplace_back(refs.color, full.substr(0, pos));
-        }
-        refs.segments.emplace_back(refs.highlightColor, full.substr(pos, word.size()));
-        if (word.size() + pos < full.size()) {
-          refs.segments.emplace_back(refs.color, full.substr(word.size() + pos));
-        }
+  auto next = it + 1;
+  if (next == points.end()) {
+    segments.emplace_back(highlightColor, text);
+    return;
+  }
+
+  std::string full(text);
+  const int start = *it - text;
+  std::string word = full.substr(start, *next - *it);
+  if (g_inlineCharset) {
+    std::string::size_type marker = 0;
+    while ((marker = full.find('|', marker)) != std::string::npos) {
+      if (marker + 2 < full.size()) {
+        full.erase(marker, 3);
       }
+    }
+  }
+
+  std::string::size_type pos = full.find(word);
+  if (pos != std::string::npos) {
+    if (pos != 0) {
+      segments.push_back({color, full.substr(0, pos)});
+    }
+    segments.push_back({highlightColor, full.substr(pos, word.size())});
+    if (word.size() + pos < full.size()) {
+      segments.push_back({color, full.substr(word.size() + pos)});
     }
   }
 }
@@ -12783,16 +12779,16 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
 // OFFSET: 0x008D7FF0
 // FUNCTION: fn_45767
 void UIFrameWnd::WrapTextSegments(
-  int width, int maxLines, const std::vector<std::pair<int, std::string>>& segments, FrameTextLines& lines
+  int width, int maxLines, const std::vector<FrameTextSegment>& segments, FrameTextLines& lines
 ) {
   int lineWidth = 0;
   int lineCount = 1;
   auto line = lines.begin();
   for (const auto& segment : segments) {
-    const char* begin = segment.second.c_str();
+    const char* begin = segment.text.c_str();
     const char* lineStart = begin;
     const char* next = begin;
-    const char* end = segment.second.c_str() + segment.second.size();
+    const char* end = segment.text.c_str() + segment.text.size();
     std::size_t offset = 0;
     int length;
     int measured;
@@ -12801,9 +12797,9 @@ void UIFrameWnd::WrapTextSegments(
       length = static_cast<int>(next - lineStart);
       measured = this->TextWidth(begin, length, 0, 12, 0, 0);
       if (measured + lineWidth > width) {
-        std::pair<int, std::string> piece;
-        piece.second = segment.second.substr(offset, length);
-        piece.first = segment.first;
+        FrameTextSegment piece;
+        piece.text = segment.text.substr(offset, length);
+        piece.color = segment.color;
         line->push_back(piece);
         ++line;
         ++lineCount;
@@ -12818,9 +12814,9 @@ void UIFrameWnd::WrapTextSegments(
       break;
     }
     if (next >= end) {
-      std::pair<int, std::string> piece;
-      piece.second = segment.second.substr(offset, length);
-      piece.first = segment.first;
+      FrameTextSegment piece;
+      piece.text = segment.text.substr(offset, length);
+      piece.color = segment.color;
       line->push_back(piece);
     }
   }
@@ -12847,7 +12843,7 @@ void UIFrameWnd::DrawItemNameText(
     return;
   }
 
-  std::vector<std::pair<int, std::string>> segments;
+  std::vector<FrameTextSegment> segments;
   this->SplitHighlightText(text, highlight, static_cast<int>(highlightColor), static_cast<int>(color), *breaks, segments);
 
   FrameTextLines lines(2);

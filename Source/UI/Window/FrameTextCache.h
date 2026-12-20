@@ -16,7 +16,11 @@ using FrameTextKey = std::tuple<std::string, std::uint32_t, std::uint32_t>;
 struct FrameTextHash {
   std::size_t operator()(const FrameTextKey& key) const;
 };
-using FrameTextLines = std::vector<std::vector<std::pair<int, std::string>>>;
+struct FrameTextSegment {
+  int color = 0;
+  std::string text;
+};
+using FrameTextLines = std::vector<std::vector<FrameTextSegment>>;
 using FrameTextCache = std::unordered_map<FrameTextKey, FrameTextLines, FrameTextHash>;
 
 #if defined(_WIN32) && !defined(_WIN64)
