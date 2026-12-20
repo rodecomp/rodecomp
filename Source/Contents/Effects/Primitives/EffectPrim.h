@@ -103,6 +103,12 @@ struct CEffectPrim : CRenderObject {
   bool Move2DPrimitive();
   bool PrimFloatingMotes();
   void Render2DCircle();
+  void Render2DFlash();
+  void Render3DFlash(matrix& wtm);
+  void Render3DLine(matrix& wtm);
+  void Render3DTextureNoMaster(matrix& wtm);
+  void RenderBobbing(matrix& wtm);
+  void RenderColoredFlash(matrix& wtm);
   void Render2DPrimitive();
   void RenderSegmentSprites2(matrix& wtm);
   void RenderSphere(matrix& wtm);
