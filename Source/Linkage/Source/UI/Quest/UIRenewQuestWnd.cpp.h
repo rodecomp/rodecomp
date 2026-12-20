@@ -158,3 +158,7 @@ constexpr auto std::vector<unsigned int,std::allocator<unsigned int> >::_Emplace
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template UIWindow*& std::map<int, UIWindow*>::operator[](const int&);
+
+#include "Linkage/Source/UI/Shortcuts/WindowMapIndex.h"

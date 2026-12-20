@@ -75,3 +75,11 @@ inline void std::deque<CActorNameCardHolder::Request,std::allocator<CActorNameCa
   _Mapsize() = 0;
   _Map() = _Mapptr();
 }
+
+#include <string>
+#include <vector>
+
+template __declspec(noinline) void std::vector<std::string>::_Tidy() noexcept;
+template std::vector<std::string>::~vector() noexcept;
+
+#include "Linkage/Source/Contents/Tables/StringVectorDestructor.h"

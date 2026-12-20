@@ -943,10 +943,7 @@ inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_va
   this->_Tidy();
 }
 
-template <>
-// OFFSET: 0x00596170
-// FUNCTION: fn_02911
-inline std::unordered_map<int,int,std::hash<int>,std::equal_to<int>,std::allocator<std::pair<int const ,int> > >::unordered_map() : _Mybase(_Key_compare(), allocator_type()) {}
+#include "Linkage/Source/Contents/CashEmotion/IntHashMapConstructor.h"
 
 template <>
 template <>

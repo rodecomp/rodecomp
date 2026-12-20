@@ -581,3 +581,14 @@ template <>
 constexpr std::vector<BarterChunk16,std::allocator<BarterChunk16> >::~vector() noexcept {
     _Tidy();
 }
+
+#include <unordered_map>
+
+template __declspec(noinline) void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>>>>>::_Assign_grow(std::size_t, std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, int>>> >);
+template std::unordered_map<int, int>::unordered_map();
+
+#include "Linkage/Source/Contents/CashEmotion/IntHashMapConstructor.h"
+
+#include "Linkage/Source/UI/Items/ItemInfoVectorGrowth.h"
+
+template void std::vector<ITEM_INFO>::push_back(const ITEM_INFO&);

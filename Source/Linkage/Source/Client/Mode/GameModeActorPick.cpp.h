@@ -128,3 +128,7 @@ template std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>* std::allo
 template std::_List_node<UIWindow*, void*>* std::allocator<std::_List_node<UIWindow*, void*>>::allocate(const std::size_t);
 template BarterChunk16* std::allocator<BarterChunk16>::allocate(const std::size_t);
 
+template void std::vector<SearchStoreResult>::clear() noexcept;
+
+#include "Linkage/Source/UI/Shop/SearchResultVectorClear.h"
+

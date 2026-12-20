@@ -365,3 +365,13 @@ inline auto std::_Tree<std::_Tmap_traits<int, ItemCardName, std::less<int>, std:
 }
 
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ItemCardName>, void*>*> std::_Tree<std::_Tmap_traits<int, ItemCardName, std::less<int>, std::allocator<std::pair<const int, ItemCardName>>, false>>::_Find_lower_bound<int>(const int&) const;
+
+template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
+template __forceinline int std::string::compare(const std::string&) const noexcept;
+template __forceinline std::_Tree_temp_node<std::map<std::string, int>::_Mybase::_Alnode>::_Tree_temp_node(
+  std::map<std::string, int>::_Mybase::_Alnode&, std::map<std::string, int>::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<std::string&&>&&, std::tuple<>&&
+);
+template __forceinline std::pair<std::_Tree_node<std::pair<const std::string, int>, void*>*, bool> std::map<std::string, int>::_Try_emplace<std::string>(std::string&&);
+template int& std::map<std::string, int>::operator[](std::string&&);
+
+#include "Linkage/Source/UI/Window/StringIntMapIndex.h"
