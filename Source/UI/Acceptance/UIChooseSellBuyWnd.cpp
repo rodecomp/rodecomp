@@ -6683,11 +6683,11 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     std::strcpy(key, g_subKey);
     std::strcat(key, "\\NeoCash");
     HKEY handle;
-    const LSTATUS status = RegOpenKeyExA(HKEY_LOCAL_MACHINE, key, 0, KEY_QUERY_VALUE, &handle);
-    DWORD type = REG_DWORD;
+    const LSTATUS status = RegOpenKeyExA((( HKEY ) (ULONG_PTR)((LONG)0x80000002) ), key, 0, (0x0001), &handle);
+    DWORD type = ( 4ul );
     DWORD size = 4;
     this->m_tab = 0;
-    if (status == ERROR_SUCCESS) {
+    if (status == 0L) {
       RegQueryValueExA(handle, "CASH_CATEGORY", nullptr, &type, reinterpret_cast<BYTE*>(&this->m_tab), &size);
     }
     RegCloseKey(handle);
@@ -6851,24 +6851,26 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
 
     case ID_FIND: {
       std::string query(this->m_searchEdit->Text());
-      if (query.size() != 0) {
-        g_session.ClearInventoryCategoryItems(10);
-        for (int list = 0; list < 9; ++list) {
-          const int count = g_session.GetInventoryCategorySize(list);
-          for (int index = 0; index < count; ++index) {
-            ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(list, index);
-            std::string name(item.displayName);
-            if (name.find(query) != std::string::npos && !g_session.HasInventorySearchItem(std::atoi(item.itemId.c_str()))) {
-              g_session.inventoryCategories[10].push_back(item);
-            }
+      if (query.size() == 0) {
+        break;
+      }
+
+      g_session.ClearInventoryCategoryItems(10);
+      for (int list = 0; list < 9; ++list) {
+        const int count = g_session.GetInventoryCategorySize(list);
+        for (int index = 0; index < count; ++index) {
+          ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(list, index);
+          std::string name(item.displayName);
+          if (name.find(query) != std::string::npos && !g_session.HasInventorySearchItem(std::atoi(item.itemId.c_str()))) {
+            g_session.inventoryCategories[10].push_back(item);
           }
         }
-        if (g_session.GetInventoryCategorySize(10) == 0) {
-          g_windowMgr.Confirm(LookupMessage(MSI_NOTHING_SEARCH_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
-        }
-        this->m_searchEdit->SetText("");
-        this->SendMsg(this, UM_COMMAND, ID_CASHSHOP_TAB_SEARCH, 0, 0, 0);
       }
+      if (g_session.GetInventoryCategorySize(10) == 0) {
+        g_windowMgr.Confirm(LookupMessage(MSI_NOTHING_SEARCH_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
+      }
+      this->m_searchEdit->SetText("");
+      this->SendMsg(this, UM_COMMAND, ID_CASHSHOP_TAB_SEARCH, 0, 0, 0);
       break;
     }
 
@@ -6942,8 +6944,8 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       std::strcat(key, "\\NeoCash");
       HKEY handle;
       DWORD disposition = 0;
-      if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, key, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &handle, &disposition) == ERROR_SUCCESS) {
-        RegSetValueExA(handle, "CASH_CATEGORY", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->m_tab), 4);
+      if (RegCreateKeyExA((( HKEY ) (ULONG_PTR)((LONG)0x80000002) ), key, 0, nullptr, 0, (((0x001F0000L) | (0x0001) | (0x0002) | (0x0004) | (0x0008) | (0x0010) | (0x0020)) & (~(0x00100000L))), nullptr, &handle, &disposition) == 0L) {
+        RegSetValueExA(handle, "CASH_CATEGORY", 0, ( 4ul ), reinterpret_cast<const BYTE*>(&this->m_tab), 4);
         RegCloseKey(handle);
       }
       this->SendMsg(this, UM_REFRESH_PAGES, 0, 0, 0, 0);
