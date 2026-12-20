@@ -88,58 +88,46 @@ bool CRotateLineEffect::IsAlive() {
 // OFFSET: 0x00B74C20
 // FUNCTION: fn_46216
 void CRotateLineEffect::UpdateVertices(CParticle* particle) {
-  if (particle) {
-    const int segment = particle->columnIndex;
-    const int& particleSpread = particle->angleParameter;
-    const float& particleAngle = particle->angle;
-    int index = static_cast<int>(static_cast<float>(static_cast<int>(particleSpread / 21.0f) * segment) + particleAngle) % 360;
-    if (particleSpread == 360 && segment == 20) {
-      index = static_cast<int>(particleAngle);
-    }
-    const float cosine = g_cosTable[index];
-    const int tilt = particle->phaseParameter;
-    const float tiltCosine = g_cosTable[tilt];
-    const float sine = g_sinTable[index];
-    const float tiltSine = g_sinTable[tilt];
-    const float height = particle->animationParameters[0];
-    const float offsetY = height - tiltSine;
-    const float offsetZ = tiltCosine * sine;
-    const float offsetX = tiltCosine * cosine;
-    EffectPoint points[2];
-    float inner[3];
-    inner[1] = -particle->animationParameter;
-    inner[0] = cosine * particle->scale;
-    inner[2] = sine * particle->scale;
-    points[0].x = inner[0];
-    points[0].y = inner[1];
-    points[0].z = inner[2];
-    points[1].x = points[0].x + offsetX;
-    points[1].z = offsetZ + points[0].z;
-    points[1].y = offsetY + points[0].y;
-
-    particle->vertices[3].x = points[0].x;
-    particle->vertices[3].y = points[0].y;
-    particle->vertices[3].z = points[0].z;
-    particle->vertices[1].x = points[1].x;
-    particle->vertices[1].y = points[1].y;
-    particle->vertices[1].z = points[1].z;
-
-    EffectPoint* previous = this->previous;
-    if (segment != 0) {
-      particle->vertices[0].x = previous[1].x;
-      particle->vertices[0].y = previous[1].y;
-      particle->vertices[0].z = previous[1].z;
-      particle->vertices[2].x = previous[0].x;
-      particle->vertices[2].y = previous[0].y;
-      particle->vertices[2].z = previous[0].z;
-    }
-    previous[0].x = points[0].x;
-    previous[0].y = points[0].y;
-    previous[0].z = points[0].z;
-    previous[1].x = points[1].x;
-    previous[1].y = points[1].y;
-    previous[1].z = points[1].z;
+  if (!particle) {
+    return;
   }
+  const int segment = particle->columnIndex;
+  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 21.0f);
+  int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  if (particle->angleParameter == 360 && segment == 20) {
+    angle = static_cast<int>(particle->angle);
+  }
+  const float cosine = g_cosTable[angle];
+  const float sine = g_sinTable[angle];
+  const float tiltCosine = g_cosTable[particle->phaseParameter];
+  const float tiltSine = g_sinTable[particle->phaseParameter];
+  EffectPoint points[2];
+  points[0].x = cosine * particle->scale;
+  points[0].y = -particle->animationParameter;
+  points[0].z = particle->scale * sine;
+  points[1].x = tiltCosine * cosine + points[0].x;
+  particle->vertices[1].x = points[1].x;
+  points[1].y = particle->animationParameters[0] - tiltSine + points[0].y;
+  particle->vertices[3].x = points[0].x;
+  particle->vertices[3].y = points[0].y;
+  particle->vertices[3].z = points[0].z;
+  particle->vertices[1].y = points[1].y;
+  points[1].z = tiltCosine * sine + points[0].z;
+  particle->vertices[1].z = points[1].z;
+  if (segment != 0) {
+    particle->vertices[0].x = this->previous[1].x;
+    particle->vertices[0].y = this->previous[1].y;
+    particle->vertices[0].z = this->previous[1].z;
+    particle->vertices[2].x = this->previous[0].x;
+    particle->vertices[2].y = this->previous[0].y;
+    particle->vertices[2].z = this->previous[0].z;
+  }
+  this->previous[0].x = points[0].x;
+  this->previous[0].y = points[0].y;
+  this->previous[0].z = points[0].z;
+  this->previous[1].x = points[1].x;
+  this->previous[1].y = points[1].y;
+  this->previous[1].z = points[1].z;
 }
 
 namespace {
