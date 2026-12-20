@@ -107,6 +107,14 @@ void LegacyScaleTrack::Sample(int, matrix& output) const {
   }
 }
 
+// INLINED
+static void Lerp(ModelRotationKey& result, float amount, const ModelRotationKey& a, const ModelRotationKey& b) {
+  const float previous = 1.0f - amount;
+  result.x = previous * a.x + amount * b.x;
+  result.y = previous * a.y + amount * b.y;
+  result.z = previous * a.z + amount * b.z;
+}
+
 // OFFSET: 0x00540C60
 // FUNCTION: fn_01726
 void ModelScaleTrack::Sample(float frame, matrix& output) const {
@@ -118,7 +126,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
     return;
   }
 
-  if (count - 1 == 0) {
+  if (count == 1) {
     output.SetScale(keys[0].x, keys[0].y, keys[0].z);
     return;
   }
@@ -132,13 +140,8 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
 
   matrix scale;
   std::memcpy(scale.values, g_identityMatrix, sizeof(g_identityMatrix));
-  ModelRotationKey first;
-  first.frame = 0;
-  first.z = 1.0f;
-  first.x = 1.0f;
-  first.y = 1.0f;
-  first.w = 1.0f;
-  ModelRotationKey second = first;
+  ModelRotationKey first{0, 1.0f, 1.0f, 1.0f, 1.0f};
+  ModelRotationKey second{0, 1.0f, 1.0f, 1.0f, 1.0f};
 
   for (unsigned next = 0; next < count; ++next) {
     if (static_cast<float>(keys[next].frame) > frame) {
@@ -159,11 +162,9 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
     amount = (frame - static_cast<float>(first.frame)) / static_cast<float>((second.frame - first.frame));
   }
 
-  const vector3d factors{
-    first.x * (1.0f - amount) + second.x * amount, first.y * (1.0f - amount) + second.y * amount,
-    first.z * (1.0f - amount) + second.z * amount
-  };
-  scale.SetScale(factors.x, factors.y, factors.z);
+  ModelRotationKey result;
+  Lerp(result, amount, first, second);
+  scale.SetScale(result.x, result.y, result.z);
   output = scale;
 }
 
@@ -230,72 +231,43 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
 }
 
 // INLINED
-static __forceinline void SampleRotation(const std::vector<ModelRotationKey>& keys, unsigned count, float frame, const matrix& base, matrix& rotation) {
-  ModelRotationKey a{0, 0, 0, 0, 1};
-  ModelRotationKey b{0, 0, 0, 0, 1};
+static void Slerp(ModelRotationKey& result, float amount, ModelRotationKey& a, ModelRotationKey& b, int) {
+  float dot = a.y * b.y + a.x * b.x + a.z * b.z + a.w * b.w;
 
-  for (unsigned next = 0; next < count; ++next) {
-    if (static_cast<float>(keys[next].frame) > frame) {
-      if (next == 0) {
-        a = base.GetRotation();
-        a.frame = 0;
-        b = keys[0];
-      } else {
-        a = keys[next - 1];
-        b = keys[next];
-      }
-
-      break;
-    }
+  if (dot < 0.0f) {
+    a.x = -a.x;
+    a.y = -a.y;
+    a.z = -a.z;
+    a.w = -a.w;
+    dot = -dot;
   }
 
-  float amount = 0.0f;
+  float firstWeight;
+  float secondWeight;
 
-  if (b.frame != a.frame) {
-    amount = (frame - static_cast<float>(a.frame)) / static_cast<float>((b.frame - a.frame));
-  }
-
-  {
-    ModelRotationKey result{0, 0, 0, 0, 1};
-    float dot = a.x * b.x;
-    dot += a.y * b.y;
-    dot += a.z * b.z;
-    dot += a.w * b.w;
-
-    if (dot < 0.0f) {
-      a.x = -a.x;
-      a.y = -a.y;
-      a.z = -a.z;
-      a.w = -a.w;
-      dot = -dot;
-    }
-
-    float firstWeight;
-
-    if (dot > -0.95f) {
-      firstWeight = g_projectionDepthNumerator - amount;
-
-      if (!(dot > 0.95f)) {
-        const float angle = static_cast<float>(std::acos(static_cast<double>(dot)));
-        const float denominator = ClientSin(angle);
-        firstWeight = ClientSin(firstWeight * angle) / denominator;
-        amount = ClientSin(angle * amount) / denominator;
-      }
+  if (dot > -0.95f) {
+    if (dot > 0.95f) {
+      firstWeight = 1.0f - amount;
+      secondWeight = amount;
     } else {
-      b.x = -a.y;
-      b.y = a.x;
-      b.z = -a.w;
-      b.w = a.z;
-      firstWeight = ClientSin((g_depthAverageHalf - amount) * 3.141592f);
-      amount = ClientSin(amount * 3.141592f);
+      const float angle = static_cast<float>(std::acos(static_cast<double>(dot)));
+      const float denominator = ClientSin(angle);
+      firstWeight = ClientSin((1.0f - amount) * angle) / denominator;
+      secondWeight = ClientSin(angle * amount) / denominator;
     }
-
-    result.x = b.x * amount + a.x * firstWeight;
-    result.z = b.z * amount + a.z * firstWeight;
-    result.y = b.y * amount + a.y * firstWeight;
-    result.w = b.w * amount + a.w * firstWeight;
-    rotation.MakeRotation(result);
+  } else {
+    b.x = -a.y;
+    b.y = a.x;
+    b.z = -a.w;
+    b.w = a.z;
+    firstWeight = ClientSin((0.5f - amount) * 3.141592f);
+    secondWeight = ClientSin(amount * 3.141592f);
   }
+
+  result.x = firstWeight * a.x + secondWeight * b.x;
+  result.y = firstWeight * a.y + secondWeight * b.y;
+  result.z = firstWeight * a.z + secondWeight * b.z;
+  result.w = firstWeight * a.w + secondWeight * b.w;
 }
 
 // OFFSET: 0x005407A0
@@ -313,7 +285,33 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
   } else if (frame >= static_cast<float>(keys[count - 1].frame)) {
     rotation.MakeRotation(keys[count - 1]);
   } else {
-    SampleRotation(keys, count, frame, base, rotation);
+    ModelRotationKey a{0, 0, 0, 0, 1};
+    ModelRotationKey b{0, 0, 0, 0, 1};
+
+    for (unsigned next = 0; next < count; ++next) {
+      if (static_cast<float>(keys[next].frame) > frame) {
+        if (next == 0) {
+          a = base.GetRotation();
+          a.frame = 0;
+          b = keys[0];
+        } else {
+          a = keys[next - 1];
+          b = keys[next];
+        }
+
+        break;
+      }
+    }
+
+    float amount = 0.0f;
+
+    if (b.frame != a.frame) {
+      amount = (frame - static_cast<float>(a.frame)) / static_cast<float>(b.frame - a.frame);
+    }
+
+    ModelRotationKey result{0, 0, 0, 0, 1};
+    Slerp(result, amount, a, b, 0);
+    rotation.MakeRotation(result);
   }
 
   matrix previous = output;
