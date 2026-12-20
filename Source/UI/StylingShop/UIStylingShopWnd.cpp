@@ -637,6 +637,32 @@ __declspec(noinline) void UIStylingshopTabParentWnd::UpdateFavoriteButton(const 
   display->m_favoriteButton->Invalidate();
 }
 
+// OFFSET: 0x00824A80
+// FUNCTION: fn_48907
+bool UIMyStyleWnd::AddStyle(UIDisplayCharacter* display) {
+  int index = 0;
+  for (; index < 2; ++index) {
+    if (this->m_slots[index] == nullptr) {
+      break;
+    }
+  }
+  if (index >= 2) {
+    return false;
+  }
+
+  UISlotOfMyStyleWnd* slot = new UISlotOfMyStyleWnd();
+  slot->SetSize(static_cast<int>(this->geometry.width * 0.5 - 3.0), this->geometry.height + 25);
+  slot->Move(static_cast<int>(this->geometry.width * 0.5 * index), 0);
+  display->slotNumber = index;
+  slot->m_display->CopyStyle(display);
+  this->AddChildFront(slot);
+  this->m_slots[index] = slot;
+  this->deleteStyleButtons[index]->Enable(1);
+  this->rotateLeftButtons[index]->Enable(1);
+  this->rotateRightButtons[index]->Enable(1);
+  return true;
+}
+
 // OFFSET: 0x00824BF0
 // FUNCTION: fn_10317
 bool UIStylingShopWnd::AddToMyStyle() {
@@ -650,27 +676,7 @@ bool UIStylingShopWnd::AddToMyStyle() {
   for (std::map<UIWindow*, UIStylingshopTabParentWnd*>::iterator it = this->m_tabs.begin(); it != this->m_tabs.end(); ++it) {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
       UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(it->second);
-      int index = 0;
-      for (; index < 2; ++index) {
-        if (myStyle->m_slots[index] == nullptr) {
-          break;
-        }
-      }
-      if (index >= 2) {
-        return false;
-      }
-
-      UISlotOfMyStyleWnd* slot = new UISlotOfMyStyleWnd();
-      slot->SetSize(static_cast<int>(myStyle->geometry.width * 0.5 - 3.0), myStyle->geometry.height + 25);
-      slot->Move(static_cast<int>(myStyle->geometry.width * 0.5 * index), 0);
-      display->slotNumber = index;
-      slot->m_display->CopyStyle(display);
-      myStyle->AddChildFront(slot);
-      myStyle->m_slots[index] = slot;
-      myStyle->deleteStyleButtons[index]->Enable(1);
-      myStyle->rotateLeftButtons[index]->Enable(1);
-      myStyle->rotateRightButtons[index]->Enable(1);
-      return true;
+      return myStyle->AddStyle(display);
     }
   }
 
@@ -1699,15 +1705,9 @@ void UIStylingShopWnd::OnCreate(int, int) {
   this->AddChild(label);
 }
 
-// OFFSET: 0x00829D10
-// FUNCTION: fn_10347
-void UIDisplayCharacter::Paint() {
-  this->ClearSurface(0xFFFFFFFF);
-  CBitmapRes* shadow = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->shadowBitmapName)));
-  if (shadow) {
-    this->DrawBitmap(this->shadow.x, this->shadow.y, shadow, false);
-  }
-
+// OFFSET: 0x00826000
+// FUNCTION: fn_48908
+void UIDisplayCharacter::DrawCharacter() {
   CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
   if (!player) {
     return;
@@ -1720,6 +1720,18 @@ void UIDisplayCharacter::Paint() {
     static_cast<short>(this->topAccessory), static_cast<short>(this->middleAccessory), this->robe, player->isRiding, player->GetMadogearType(),
     previewBodyStyle, this->headPalette, this->direction, 0, this->animationStartTick
   ).Draw(false);
+}
+
+// OFFSET: 0x00829D10
+// FUNCTION: fn_10347
+void UIDisplayCharacter::Paint() {
+  this->ClearSurface(0xFFFFFFFF);
+  CBitmapRes* shadow = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->shadowBitmapName)));
+  if (shadow) {
+    this->DrawBitmap(this->shadow.x, this->shadow.y, shadow, false);
+  }
+
+  this->DrawCharacter();
 }
 
 #include "Render/Text/TextContext.h"
