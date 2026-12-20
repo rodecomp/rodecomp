@@ -2809,6 +2809,9 @@ void CLoginMode::PollNetworkStatus() {
     case ID_AC_NOTIFY_ERROR:
       this->ReceiveNotifyError(reinterpret_cast<const LoginMessagePacket*>(g_gameModePacketBuffer));
       break;
+    case ID_AC_SHUTDOWN_NOTIFY:
+      this->ReceiveShutdownNotify(reinterpret_cast<const ShutdownNoticePacket*>(g_gameModePacketBuffer));
+      break;
     case ID_HC_CHARNOTBEENSELECTED:
       this->ReceiveCharacterNotSelected(reinterpret_cast<const AcceptEnterNeoUnionPacket*>(g_gameModePacketBuffer));
       break;
@@ -2874,9 +2877,6 @@ void CLoginMode::PollNetworkStatus() {
       break;
     case ID_CH_ACK_CHANGE_CHARACTERNAME:
       this->Hc_Ack_Change_CharName(reinterpret_cast<const char*>(g_gameModePacketBuffer));
-      break;
-    case ID_AC_SHUTDOWN_NOTIFY:
-      this->ReceiveShutdownNotify(reinterpret_cast<const ShutdownNoticePacket*>(g_gameModePacketBuffer));
       break;
     case ID_HC_NOTIFY_ZONESVR_DOMAIN:
       this->ReceiveNotifyZoneServer2(reinterpret_cast<const NotifyZoneServer2Packet*>(g_gameModePacketBuffer));
