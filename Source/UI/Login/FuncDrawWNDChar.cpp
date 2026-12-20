@@ -57,7 +57,7 @@ void FuncDrawWNDChar::Draw(bool option) {
     FuncDrawOffset offset = this->DoramItemOffset(layer);
     const ActionFrame* frame = &resource.act->Frame(this->m_action, this->m_motion);
     if (layer == WNDCHAR_LAYER_HEAD) {
-      FuncDrawOffset body = this->BodyAnchorOffset(frame, option);
+      const FuncDrawOffset& body = this->BodyAnchorOffset(frame, option);
       if (this->customRendering == 1) {
         continue;
       }
@@ -69,7 +69,7 @@ void FuncDrawWNDChar::Draw(bool option) {
         this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).act->Frame(this->m_action, this->m_motion), option);
       }
 
-      FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, resource.act);
+      const FuncDrawOffset& anchor = this->LayerAnchorOffset(layer, &frame, resource.act);
       offset.x += anchor.x;
       offset.y += anchor.y;
     } else if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
