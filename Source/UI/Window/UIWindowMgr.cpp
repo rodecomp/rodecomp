@@ -6901,10 +6901,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window->Show(WINDOW_VISIBLE);
     break;
   case WID_SECONDPASSWORDINPUTWND: {
+    const int minX = (g_renderer->viewport.width - 540) / 2;
     const int rangeX = g_renderer->viewport.width - 540;
-    const int minX = rangeX / 2;
+    const int minY = (g_renderer->viewport.height - 365) / 2;
     const int rangeY = g_renderer->viewport.height - 365;
-    const int minY = rangeY / 2;
     window = this->secondPasswordInputWnd;
     if (window == nullptr) {
       window = new UISecondPasswordInputWnd();
@@ -6930,10 +6930,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   }
   case WID_SECONDPASSWORDEDITWND: {
+    const int minX = (g_renderer->viewport.width - 540) / 2;
     const int rangeX = g_renderer->viewport.width - 540;
-    const int minX = rangeX / 2;
+    const int minY = (g_renderer->viewport.height - 365) / 2;
     const int rangeY = g_renderer->viewport.height - 365;
-    const int minY = rangeY / 2;
     window = this->secondPasswordEditWnd;
     if (window == nullptr) {
       window = this->secondPasswordEditWnd = new UISecondPasswordEditWnd;
