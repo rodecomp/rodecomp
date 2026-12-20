@@ -150,6 +150,12 @@ bool UIScrollBar::IsTransmitMouseInput() {
   return false;
 }
 
+// OFFSET: 0x00880C50
+// FUNCTION: fn_11287
+int UIScrollBar4::ThumbLength() {
+  return this->m_thumbLength;
+}
+
 // OFFSET: 0x00880C60
 // FUNCTION: fn_11288
 int UIScrollBar::ThumbLength() {

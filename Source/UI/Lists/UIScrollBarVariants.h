@@ -31,6 +31,7 @@ public:
   UIScrollBar4();
 
   void Paint() override;
+  int ThumbLength() override;
 
   /* 00B4 */ int m_thumbLength;
 };
