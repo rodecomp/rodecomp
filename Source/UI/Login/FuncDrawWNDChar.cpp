@@ -141,12 +141,9 @@ void FuncDrawWNDChar::Draw(bool option) {
     }
 
     if (option == true) {
-      this->DrawLayerOverlay(layer, resource, frame, palette, FuncDrawOffset(offset));
+      this->DrawLayerOverlay(layer, resource, frame, palette, offset);
     } else {
-      FuncDrawOffset layerOffset;
-      layerOffset.x = offset.x;
-      layerOffset.y = offset.y;
-      this->DrawLayer(layer, resource, frame, palette, layerOffset);
+      this->DrawLayer(layer, resource, frame, palette, offset);
     }
   }
 }
