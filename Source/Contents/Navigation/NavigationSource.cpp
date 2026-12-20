@@ -895,11 +895,12 @@ int CNavigationManager::RouteFromPlayer() {
   this->drawRoute = false;
   this->routeFlag = false;
   this->drawDestination = false;
-  std::pair<int, int> player(0, 0);
+  std::pair<int, int> player;
   if (CGameMode* mode = g_modeMgr.GetGameMode()) {
     mode->PlayerCell(&player.first, &player.second);
   }
 
+  bool routed = false;
   if (this->data.GetInfo() == info) {
     if (this->savedTarget.type != NAVIGATION_TARGET_NPC && this->savedTarget.type != NAVIGATION_TARGET_CELL) {
       if (this->savedTarget.type == NAVIGATION_TARGET_MAP) {
@@ -934,22 +935,23 @@ int CNavigationManager::RouteFromPlayer() {
       this->drawRoute = true;
       this->routeFlag = true;
       this->drawDestination = true;
+      if (this->savedTarget.type == NAVIGATION_TARGET_NPC) {
+        routed = true;
+      }
       if (this->savedTarget.type == NAVIGATION_TARGET_CELL) {
         result = NAVIGATION_RESULT_SAME_TARGET;
-        this->viewMode = NAVIGATION_VIEW_ROUTE;
-        return result;
-      }
-      if (this->savedTarget.type == NAVIGATION_TARGET_NPC) {
-        this->viewMode = NAVIGATION_VIEW_ROUTE;
-        return result;
+        routed = true;
       }
     }
   }
 
-  if (this->SelectRouteFrom(info, player)) {
-    result = NAVIGATION_RESULT_ROUTE_SUCCESS;
+  if (routed) {
+    this->viewMode = NAVIGATION_VIEW_ROUTE;
+  } else if (this->SelectRouteFrom(info, player)) {
     if (this->selectedNode == 0 && this->nodes[0]->GetType() == NAVIGATION_OBJECT_SCROLL) {
       result = NAVIGATION_RESULT_SCROLL;
+    } else {
+      result = NAVIGATION_RESULT_ROUTE_SUCCESS;
     }
     this->viewMode = NAVIGATION_VIEW_ROUTE;
   }
