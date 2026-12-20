@@ -34,7 +34,7 @@ float g_fireflyArcStep84 = 84.0f;
 // GLOBAL: gl_25995
 float g_fireflyModeFive = 5.0f;
 
-// GLOBAL: gl_25997
+// GLOBAL: gl_28558
 float g_fireflyModeTwelve = 12.0f;
 
 // GLOBAL: gl_25998
@@ -43,7 +43,7 @@ float g_fireflyModeThirteen = 13.0f;
 // GLOBAL: gl_29352
 float g_fireflyArcLength = 100.0f;
 
-// GLOBAL: gl_25974
+// GLOBAL: gl_28597
 float g_changeEpsilon = 0.0001f;
 
 // GLOBAL: gl_28680
