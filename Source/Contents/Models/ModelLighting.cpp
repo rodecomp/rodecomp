@@ -26,17 +26,12 @@ static ModelColor g_modelFaceColors[90000];
 
 namespace {
   // INLINED
-  float InverseLength(float squared) {
-    return 1.0f / SquareRoot(squared);
-  }
-
-  // INLINED
   __forceinline void Light(const float* normal, const matrix transform, const float* direction, const float* diffuse, const float* ambient, float* output) {
     float transformed[3];
     transformed[0] = ((normal[0] * transform.values[0] + normal[1] * transform.values[3]) + normal[2] * transform.values[6]) + 0.0f;
     transformed[1] = ((normal[0] * transform.values[1] + normal[1] * transform.values[4]) + normal[2] * transform.values[7]) + 0.0f;
     transformed[2] = ((normal[0] * transform.values[2] + normal[1] * transform.values[5]) + normal[2] * transform.values[8]) + 0.0f;
-    const float inverse = InverseLength((transformed[1] * transformed[1] + transformed[0] * transformed[0]) + transformed[2] * transformed[2]);
+    const float inverse = 1.0f / SquareRoot((transformed[1] * transformed[1] + transformed[0] * transformed[0]) + transformed[2] * transformed[2]);
     const float dot = transformed[1] * inverse * direction[1] + transformed[0] * inverse * direction[0] + transformed[2] * inverse * direction[2];
     const float amount = dot > 0.0f ? dot : 0.0f;
     output[0] = amount * diffuse[0] + ambient[0];
