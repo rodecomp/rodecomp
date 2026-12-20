@@ -4091,24 +4091,6 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       this->LaunchDummyEffect(&position, EF_THUNDERSTORM2, 200, 0);
       break;
     }
-    case NPC_CLOUD_KILL:
-    case SO_CLOUD_KILL:
-      actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
-      g_soundMgr->PlayWave("effect\\S클라우드킬.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-      break;
-    case WL_FROSTMISTY: {
-      CGameMode* mode = g_modeMgr.GetGameMode();
-      float x;
-      float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
-      const float y = mode->scene->terrain->Height(x, z);
-      vector3d position;
-      position.x = x;
-      position.z = z;
-      position.y = y;
-      this->LaunchDummyEffect(&position, EF_FROSTMYSTY, EffectLifetime(EF_FROSTMYSTY) + 10, 0);
-      break;
-    }
     case NPC_PSYCHIC_WAVE:
     case SO_PSYCHIC_WAVE: {
       CGameMode* mode = g_modeMgr.GetGameMode();
@@ -4145,6 +4127,24 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
           }
         }
       }
+      break;
+    }
+    case NPC_CLOUD_KILL:
+    case SO_CLOUD_KILL:
+      actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
+      g_soundMgr->PlayWave("effect\\S클라우드킬.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case WL_FROSTMISTY: {
+      CGameMode* mode = g_modeMgr.GetGameMode();
+      float x;
+      float z;
+      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      const float y = mode->scene->terrain->Height(x, z);
+      vector3d position;
+      position.x = x;
+      position.z = z;
+      position.y = y;
+      this->LaunchDummyEffect(&position, EF_FROSTMYSTY, EffectLifetime(EF_FROSTMYSTY) + 10, 0);
       break;
     }
     case SO_EARTHGRAVE: {
