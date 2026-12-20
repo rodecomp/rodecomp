@@ -161,6 +161,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
   }
 
+  int spriteLayer = layer;
   for (int index = 8; index >= 0; --index) {
     const int actionDir = this->actionIndex - this->actionIndex % 8;
     int type = GetSpriteLayerOrder(imf, index, actionDir, this->actionIndex, this->frameIndex);
@@ -186,11 +187,12 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       continue;
     }
 
-    int slotType = type;
+    int cellIndex;
     if (g_session.IsSpecialMonsterJob(this->layerViews[type])) {
-      slotType = SPRITE_LAYER_HEAD;
+      cellIndex = GetSlotLayer(SPRITE_LAYER_HEAD);
+    } else {
+      cellIndex = GetSlotLayer(type);
     }
-    const int cellIndex = GetSlotLayer(slotType);
     const int frameIndex = this->frameIndex;
     if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
@@ -212,14 +214,13 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
 
     const SpriteFrameCell* cell = &frame->Cell(cellIndex);
-    int imageIndex = cell->image;
-    if (imageIndex == -1) {
+    if (cell->image == -1) {
       continue;
     }
 
     int offsetX = 0;
     int offsetY = 0;
-    const SpriteRleImage* image = sprites[type]->images[cell->imageType][imageIndex];
+    const SpriteRleImage* image = sprites[type]->images[cell->imageType][cell->image];
     if (g_session.IsDoramJob(this->job) == true) {
       int doramX = 0;
       int doramY = 0;
@@ -238,11 +239,9 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         )));
         const ActionFrame& bodyFrame = bodyAction->Frame(this->actionIndex, this->frameIndex);
         if (frame->anchorCount > 0 && bodyFrame.anchorCount > 0) {
-          const ActionAnchor& anchor = frame->anchors[0];
-          const ActionAnchor& bodyAnchor = bodyFrame.anchors[0];
-          if (anchor.attachmentId == bodyAnchor.attachmentId) {
-            offsetX += bodyAnchor.x - anchor.x;
-            offsetY += bodyAnchor.y - anchor.y;
+          if (frame->anchors[0].attachmentId == bodyFrame.anchors[0].attachmentId) {
+            offsetX += bodyFrame.anchors[0].x - frame->anchors[0].x;
+            offsetY += bodyFrame.anchors[0].y - frame->anchors[0].y;
             g_headAnchorOffsetX = offsetX;
             g_headAnchorOffsetY = offsetY;
           }
@@ -256,25 +255,22 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       case SPRITE_LAYER_HEAD_TOP:
       case SPRITE_LAYER_HEAD_MID:
       case SPRITE_LAYER_ROBE: {
+        const ActionFrame* layerFrame = frame;
         int syncedIndex = 0;
-        const ActionFrame* layerFrame = g_session.GetSyncedFrame(actions[1], actions[type], this->actionIndex, this->frameIndex, 0, &syncedIndex);
-        if (layerFrame != nullptr && syncedIndex != this->frameIndex) {
-          cell = &layerFrame->Cell(cellIndex);
-          imageIndex = cell->image;
-          if (imageIndex != -1) {
-            image = sprites[type]->images[cell->imageType][imageIndex];
+        const ActionFrame* synced = g_session.GetSyncedFrame(actions[1], actions[type], this->actionIndex, this->frameIndex, 0, &syncedIndex);
+        if (synced && syncedIndex != this->frameIndex) {
+          layerFrame = synced;
+          cell = &synced->Cell(cellIndex);
+          if (cell->image != -1) {
+            image = sprites[type]->images[cell->imageType][cell->image];
           }
-        } else {
-          layerFrame = frame;
         }
 
         const ActionFrame& bodyFrame = actions[1]->Frame(this->actionIndex, this->frameIndex);
         if (layerFrame->anchorCount > 0 && bodyFrame.anchorCount > 0) {
-          const ActionAnchor& anchor = layerFrame->anchors[0];
-          const ActionAnchor& bodyAnchor = bodyFrame.anchors[0];
-          if (anchor.attachmentId == bodyAnchor.attachmentId) {
-            offsetX += bodyAnchor.x - anchor.x;
-            offsetY += bodyAnchor.y - anchor.y;
+          if (layerFrame->anchors[0].attachmentId == bodyFrame.anchors[0].attachmentId) {
+            offsetX += bodyFrame.anchors[0].x - layerFrame->anchors[0].x;
+            offsetY += bodyFrame.anchors[0].y - layerFrame->anchors[0].y;
           }
         }
 
@@ -300,19 +296,20 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     SpriteCellBounds rect;
     SpriteQuad quad;
-    const bool ok = [&]() {
+    {
       float bottomDepth = 0.0f;
       float topDepth = 0.0f;
       std::memset(&quad, 0, sizeof(quad));
       SpriteColor color{};
       if (!this->ProjectCell(
-            index, layer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
+            index, spriteLayer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
             quad, rect, color, offsetX, offsetY, 0
           )) {
-        return false;
+        continue;
       }
+
       *boundsUpdated = 1;
-      ++layer;
+      layer = ++spriteLayer;
       switch (type) {
         case SPRITE_LAYER_HEAD_LOW:
         case SPRITE_LAYER_HEAD_TOP:
@@ -324,10 +321,6 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
           this->OffsetAccessoryLayerDepth(type, quad, bottomDepth, topDepth);
           break;
       }
-      return true;
-    }();
-    if (!ok) {
-      continue;
     }
 
     quad.image = image;
@@ -407,6 +400,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       this->bodyCellX = cell->x;
       this->bodyCellY = cell->y;
       this->RenderRobeCommands(commands, true, view, layer, &position.x, this->screenX, this->screenY, distanceScale, 0.0f, rhw);
+      spriteLayer = layer;
     }
   }
 
