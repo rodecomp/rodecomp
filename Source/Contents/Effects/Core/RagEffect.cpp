@@ -19995,7 +19995,7 @@ bool CRagEffect::OnProcess3() {
     if (this->state.parent->render.angle > 360.0f) {
       this->state.parent->render.angle -= 360.0f;
     }
-      return true;
+    break;
   case EF_TEIHIT1T:
     if (this->state.stateCnt == 5) {
       this->placement.position = this->state.parent->placement.position;
@@ -21609,27 +21609,6 @@ bool CRagEffect::OnProcess3() {
       return false;
     }
     break;
-  case EF_HAMIDEFENCE:
-  case EF_FIREHIT2:
-  case EF_WEWISH:
-  case EF_POISON_MIST:
-  case EF_ERASER_CUTTER:
-  case EF_LAVA_SLIDE:
-  case EF_SONIC_CLAW:
-  case EF_TINDER_BREAKER:
-  case EF_MIDNIGHT_FRENZY:
-  case EF_VOLCANIC_ASH:
-  case EF_ALL_RAY_OF_PROTECTION:
-  case EF_VENOMFOG:
-  case EF_DUSTSTORM:
-  case EF_DANCE_BLADE_ATK:
-  case EF_INVINCIBLEOFF2:
-  case EF_DEATHSUMMON:
-  case EF_NPC_CHILL:
-    if (!this->EZ2STROnlyEffect()) {
-      return false;
-    }
-    break;
   case EF_COOKING_FAIL:
     if (this->state.stateCnt == 50) {
       this->placement.position = this->state.parent->placement.position;
@@ -22076,7 +22055,7 @@ bool CRagEffect::OnProcess3() {
         this->state.parent->SetColor(-1, 255, 255, 255);
       }
     }
-    return true;
+    break;
   case EF_RG_COIN2:
     if (this->state.stateCnt != 1) {
       if (this->state.stateCnt != 11) {
@@ -22430,7 +22409,10 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_GC_DARKCROW:
-    return this->ProcessEZ2STR(0.0f, 40.0f, 0.0f);
+    if (!this->ProcessEZ2STR(0.0f, 40.0f, 0.0f)) {
+      return false;
+    }
+    break;
   case EF_RK_DRAGONBREATH_WATER:
     this->TexturedClassChange(86);
     break;
@@ -22627,13 +22609,12 @@ bool CRagEffect::OnProcess3() {
       this->WhiteLightTrail("effect\\whitelight.tga", 1);
     }
     for (int index = 0; index < 4; ++index) {
-      const int angle = index * 90;
-      this->TexturedScatterArc("effect\\peong1.tga", angle, 1);
-      this->TexturedScatterArc("effect\\peong2.tga", angle, 1);
-      this->TexturedScatterArc("effect\\peong3.tga", angle, 1);
-      this->TexturedScatterArc("effect\\peong2.tga", angle, 1);
+      this->TexturedScatterArc("effect\\peong1.tga", index * 90, 1);
+      this->TexturedScatterArc("effect\\peong2.tga", index * 90, 1);
+      this->TexturedScatterArc("effect\\peong3.tga", index * 90, 1);
+      this->TexturedScatterArc("effect\\peong2.tga", index * 90, 1);
     }
-    return true;
+    break;
   case EF_WARPZONE3:
     this->AlphaDownRipples("effect\\ring_red.tga", 1);
     break;
@@ -22697,7 +22678,7 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->state.parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\mon_침투경.wav", 0.0f);
     }
-    if ((this->state.parent->render.flags & 0x40) == 0 && this->state.stateCnt >= 14 && this->GetDuration() > this->state.stateCnt) {
+    if (0 == (this->state.parent->render.flags & 0x40) && this->state.stateCnt >= 14 && this->GetDuration() > this->state.stateCnt) {
       this->state.parent->render.flags += 0x40;
       this->state.parent->render.effectPhase = static_cast<short>(this->state.stateCnt - 14);
     }
@@ -22887,14 +22868,37 @@ bool CRagEffect::OnProcess3() {
       this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 23);
     }
     break;
+  case EF_HAMIDEFENCE:
+  case EF_FIREHIT2:
+  case EF_WEWISH:
+  case EF_POISON_MIST:
+  case EF_ERASER_CUTTER:
+  case EF_LAVA_SLIDE:
+  case EF_SONIC_CLAW:
+  case EF_TINDER_BREAKER:
+  case EF_MIDNIGHT_FRENZY:
+  case EF_VOLCANIC_ASH:
+  case EF_ALL_RAY_OF_PROTECTION:
+  case EF_VENOMFOG:
+  case EF_DUSTSTORM:
+  case EF_DANCE_BLADE_ATK:
+  case EF_INVINCIBLEOFF2:
+  case EF_DEATHSUMMON:
+  case EF_NPC_CHILL:
+    if (!this->EZ2STROnlyEffect()) {
+      return false;
+    }
+    break;
   case EF_NEW_CROSSIMPACT_HIT:
     for (int index = 0; index < 2; ++index) {
-      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      const bool minimum = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF);
+      if (minimum == true) {
         this->LineStreakTextured(10, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(11, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(10, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_red.tga");
         this->LineStreakTextured(11, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_red.tga");
-      } else {
+      }
+      if (minimum == false) {
         this->LineStreakTextured(10, "effect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(11, "effect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(10, "effect\\new_crossimpact\\new_crossimpact_line\\line_red.tga");
@@ -24642,10 +24646,6 @@ bool CRagEffect::OnProcess() {
           this->state.parent->SetColor(-1, 250, 250, 250);
         }
       }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        return false;
-      }
-      break;
     case EF_SLOWPOISON:
     case EF_CARTBOOST:
     case EF_SOULBURN:
