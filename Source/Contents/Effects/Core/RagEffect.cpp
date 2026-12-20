@@ -194,7 +194,7 @@ static int ClampedRandom(int range) {
 }
 
 // INLINED
-static __forceinline RagEffectFaceVertex ProjectToScreen(const matrix& view, const vector3d& position) {
+static RagEffectFaceVertex ProjectToScreen(const matrix& view, const vector3d& position) {
   RagEffectFaceVertex vertex;
   g_renderer->Project(&position.x, view.values, reinterpret_cast<RenderVertex&>(vertex));
   return vertex;
@@ -23589,6 +23589,728 @@ inline bool CRagEffect::Suffragium() {
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
 }
 
+// OFFSET: 0x00C0B220
+// FUNCTION: fn_48818
+void CRagEffect::Aqua() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_Aqua.wav", 0.0f);
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.deltaPos2.y = -20.0f;
+    this->scene.lastPrim->state.animSpeed = 2;
+    this->scene.lastPrim->state.repeatAnim = 0;
+    this->scene.lastPrim->SetSpriteName("이팩트\\성수뜨기.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\성수뜨기.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C0B6C0
+// FUNCTION: fn_48819
+void CRagEffect::Banjjakii() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.pattern |= 0x200;
+    this->scene.lastPrim->state.duration = 125;
+    this->scene.lastPrim->state.deltaPos2.y = -10.0f;
+    if (this->state.param[0] <= 0.0f) {
+      this->state.param[0] = 1.0f;
+    }
+    if (this->state.param[1] < 1.0f) {
+      this->state.param[1] = 1.0f;
+    }
+    this->scene.lastPrim->state.animSpeed = static_cast<int>(this->state.param[1]);
+    this->scene.lastPrim->SetSpriteName("이팩트\\크리스마스.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\크리스마스.act");
+    const int kind = rand() % 10;
+    if (kind % 3 == 1) {
+      this->scene.lastPrim->state.size = 0.01f;
+    } else {
+      this->scene.lastPrim->state.size = 1.0f;
+    }
+    this->scene.lastPrim->SetAction(kind / 2, 1, 1);
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C0B820
+// FUNCTION: fn_48820
+void CRagEffect::Barrier() {
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DSPHERE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 250;
+    this->scene.lastPrim->state.radius = 13.5f;
+    this->scene.lastPrim->state.deltaPos2.y = -10.0f;
+    this->scene.lastPrim->state.longitude = 2.0f;
+    this->scene.lastPrim->state.alpha = 100.0f;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\대폭발.tga", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C0BD70
+// FUNCTION: fn_48821
+void CRagEffect::BeginSpell2() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\ring_blue.tga", 2);
+  }
+}
+
+// OFFSET: 0x00C0BE10
+// FUNCTION: fn_48822
+void CRagEffect::BeginSpell3() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\ring_yellow.tga", 1);
+  }
+}
+
+// OFFSET: 0x00C0BEB0
+// FUNCTION: fn_48823
+void CRagEffect::BeginSpell4() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\Magic_Green.tga", 33);
+  }
+}
+
+// OFFSET: 0x00C0BF50
+// FUNCTION: fn_48824
+void CRagEffect::BeginSpell5() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\ring_yellow.tga", 0);
+  }
+}
+
+// OFFSET: 0x00C0BFF0
+// FUNCTION: fn_48825
+void CRagEffect::BeginSpell6() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 0);
+    this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 0);
+  }
+}
+
+// OFFSET: 0x00C0C0A0
+// FUNCTION: fn_48826
+void CRagEffect::BeginSpell7() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\Magic_Violet.tga", 33);
+  }
+}
+
+// OFFSET: 0x00C0C290
+// FUNCTION: fn_48827
+void CRagEffect::BeginSpell() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 1);
+    this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 1);
+  }
+}
+
+// OFFSET: 0x00C0E5F0
+// FUNCTION: fn_48828
+void CRagEffect::ChangeCold() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_blue.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E610
+// FUNCTION: fn_48829
+void CRagEffect::ChangeDark() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_black.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E630
+// FUNCTION: fn_48830
+void CRagEffect::ChangeEarth() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_brown.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E650
+// FUNCTION: fn_48831
+void CRagEffect::ChangeFire() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_red.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E670
+// FUNCTION: fn_48832
+void CRagEffect::ChangeFlame() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_jadu.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E690
+// FUNCTION: fn_48833
+void CRagEffect::ChangeHoly() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_white.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E6B0
+// FUNCTION: fn_48834
+void CRagEffect::ChangePoison() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_purple.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0E6D0
+// FUNCTION: fn_48835
+void CRagEffect::ChangeWind() {
+  if (this->state.stateCnt == 0) {
+    this->QuadRingStackSized("effect\\ring_yellow.tga", 3);
+  }
+}
+
+// OFFSET: 0x00C0F260
+// FUNCTION: fn_48836
+void CRagEffect::Cone() {
+  if (this->state.stateCnt % 130 == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLEORBIT, vector3d{0.0f, 0.0f, 0.0f});
+    this->state.duration = 200;
+    this->scene.lastPrim->state.duration = 300;
+    this->scene.lastPrim->state.radius = 0.1f;
+    this->scene.lastPrim->state.radiusSpeed = 0.2f;
+    this->scene.lastPrim->state.gravSpeed = 0.1f;
+    this->scene.lastPrim->state.gravAccel = 0.005f;
+    this->scene.lastPrim->state.longitude = 2.0f;
+    this->scene.lastPrim->state.longSpeed = 15.0f;
+    this->scene.lastPrim->state.longAccel = -0.01f;
+    this->scene.lastPrim->state.size = 1.2f;
+    this->scene.lastPrim->state.transform.MakeYRotation(GetRadian(static_cast<int>(this->scene.lastPrim->state.longitude)));
+    EffectPrimitiveState& orbit = this->scene.lastPrim->state;
+    const float* transform = orbit.transform.values;
+    const float radius = orbit.radius;
+    orbit.deltaPos2.x = (transform[0] * 0.0f - transform[3] * 30.0f) + radius * transform[6] + transform[9];
+    orbit.deltaPos2.y = (transform[1] * 0.0f - transform[4] * 30.0f) + radius * transform[7] + transform[10];
+    orbit.deltaPos2.z = (transform[2] * 0.0f - transform[5] * 30.0f) + radius * transform[8] + transform[11];
+    this->scene.lastPrim->SetSpriteName("이팩트\\particle1.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\particle1.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C0F5D0
+// FUNCTION: fn_48837
+void CRagEffect::CurseAttack() {
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 9999;
+    this->scene.lastPrim->state.longitude = 0.0f;
+    this->scene.lastPrim->state.longSpeed = 4.5f;
+    this->scene.lastPrim->state.deltaPos2.y -= 30.0f;
+    this->scene.lastPrim->state.widthSize = 4.0f;
+    this->scene.lastPrim->state.heightSize = 4.0f;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\curse.bmp", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C0F6E0
+// FUNCTION: fn_48838
+void CRagEffect::DarkBreath() {
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 65;
+    this->scene.lastPrim->state.renderFlag |= RSF_NO_DEPTH;
+    this->scene.lastPrim->state.deltaPos2.y -= 20.0f;
+    this->scene.lastPrim->state.size = 0.8f;
+    this->scene.lastPrim->state.animSpeed = 1;
+    this->scene.lastPrim->state.green = 0;
+    this->scene.lastPrim->state.blue = 0;
+    this->scene.lastPrim->state.fadeOutCnt = 60;
+    this->scene.lastPrim->SetSpriteName("이팩트\\DarkBreath.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\DarkBreath.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C14C20
+// FUNCTION: fn_48839
+bool CRagEffect::FireHit() {
+  if (this->state.stateCnt == 0) {
+    const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
+    CSoundMgr* soundMgr = g_soundMgr;
+    soundMgr->PlayWave(
+      g_session.GetAttrWaveName(3), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
+    );
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C14CE0
+// FUNCTION: fn_48840
+void CRagEffect::FireIvy() {
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\wizard_fire_ivy.wav", 0.0f);
+  }
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.pattern = 0x40;
+    this->scene.lastPrim->state.pattern |= 0x100;
+    this->scene.lastPrim->state.renderFlag |= RSF_ADDITIVE;
+    this->scene.lastPrim->state.widthSize = 3.5f;
+    this->scene.lastPrim->state.heightSize = 3.5f;
+    EffectPrimitiveState& rise = this->scene.lastPrim->state;
+    rise.speed3d.y = -(25.0f / static_cast<float>(rise.duration));
+    this->scene.lastPrim->state.deltaPos2.y = -5.0f;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\fire_ivy.bmp", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C15180
+// FUNCTION: fn_48841
+void CRagEffect::FireSplashHit() {
+  const CGameMode* gameMode = g_modeMgr.GetGameMode();
+  const RagEffectFaceVertex vertex = ProjectToScreen(gameMode->camera->frame.view, this->state.parent->placement.position);
+  this->state.tlvertX = vertex.x;
+  this->state.tlvertY = vertex.y;
+  const int roll = ClampedRandom(360);
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 30;
+    this->scene.lastPrim->state.deltaPos2.y = -20.0f;
+    this->scene.lastPrim->state.widthSize = 10.0f;
+    this->scene.lastPrim->state.heightSize = 10.0f;
+    this->scene.lastPrim->state.widthSpeed = 5.7f;
+    this->scene.lastPrim->state.heightSpeed = 5.7f;
+    this->scene.lastPrim->state.roll = static_cast<float>(roll);
+    this->scene.lastPrim->state.rollSpeed = -18.0f;
+    EffectPrimitiveState& spin = this->scene.lastPrim->state;
+    spin.rollAccel = -(spin.rollSpeed / static_cast<float>(spin.duration)) / 2.5f;
+    EffectPrimitiveState& fade = this->scene.lastPrim->state;
+    fade.fadeOutCnt = fade.duration - fade.duration / 2;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\FireRing.tga", 0, false, true, false);
+    this->scene.lastPrim->state.slots[0].life = 0;
+  }
+}
+
+// OFFSET: 0x00C1E940
+// FUNCTION: fn_48842
+bool CRagEffect::Lord() {
+  const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
+  switch (this->state.stateCnt) {
+  case 0:
+    g_soundMgr->PlayWave(
+      "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
+      1.0f, 0
+    );
+  case 10:
+    g_soundMgr->PlayWave(
+      "effect\\hunter_blastmine.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250,
+      40, 1.0f, 0
+    );
+    break;
+  case 20:
+  case 50:
+  case 80:
+  case 100:
+  case 130:
+  case 140:
+  case 180:
+  case 200:
+    g_soundMgr->PlayWave(
+      "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
+      1.0f, 0
+    );
+    break;
+  }
+  if (this->state.stateCnt >= 50 && this->state.stateCnt % 50 == 0 && this->state.stateCnt < 300) {
+    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C353F0
+// FUNCTION: fn_48843
+void CRagEffect::Party() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 9998) {
+    this->state.stateCnt = 0;
+  }
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 9999;
+    this->scene.lastPrim->state.longitude = 0.0f;
+    this->scene.lastPrim->state.roll = 90.0f;
+    this->scene.lastPrim->state.widthSize = 4.0f;
+    this->scene.lastPrim->state.heightSize = 4.0f;
+    this->scene.lastPrim->state.red = 50;
+    this->scene.lastPrim->state.blue = 253;
+    this->scene.lastPrim->state.green = 50;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\party.tga", 0, false, true, false);
+  }
+  this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
+}
+
+// OFFSET: 0x00C35FB0
+// FUNCTION: fn_48844
+void CRagEffect::PoisonHit() {
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.size = 1.5f;
+    this->scene.lastPrim->state.animSpeed = 2;
+    this->scene.lastPrim->state.pattern |= 0x200;
+    this->scene.lastPrim->state.repeatAnim = 0;
+    this->scene.lastPrim->SetSpriteName("이팩트\\PoisonHit.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\PoisonHit.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C36670
+// FUNCTION: fn_48845
+bool CRagEffect::Potion_() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 30) {
+    g_soundMgr->PlayWave("effect\\ac_concentration.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+    this->PotionPillar(1.9f, 30);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C36F20
+// FUNCTION: fn_48846
+bool CRagEffect::Potion_Con() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    g_soundMgr->PlayWave("effect\\ac_concentration.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+    this->PotionPillar(2.0f, 50);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C375D0
+// FUNCTION: fn_48847
+bool CRagEffect::Quagmire() {
+  if (this->state.stateCnt == 0 && ClampedRandomAtZero(12) == 0) {
+    PlayEffectWaveAt(*this, "effect\\wizard_quagmire.wav", -100.0f);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C37680
+// FUNCTION: fn_48848
+void CRagEffect::ReadyPortal() {
+  if (this->state.stateCnt % 14 == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_ReadyPortal.wav", 0.0f);
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 30;
+    this->scene.lastPrim->state.deltaPos2.y = -1.0f;
+    this->scene.lastPrim->state.innerSize = 8.0f;
+    this->scene.lastPrim->state.latitude = 90.0f;
+    this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->scene.lastPrim->state.latitude)));
+    this->scene.lastPrim->state.radiusSpeed = 1.0f;
+    EffectPrimitiveState& ring = this->scene.lastPrim->state;
+    ring.radiusAccel = -(ring.radiusSpeed / static_cast<float>(ring.duration)) * g_depthAverageHalf;
+    EffectPrimitiveState& fade = this->scene.lastPrim->state;
+    fade.fadeOutCnt = fade.duration - fade.duration / 2;
+    this->scene.lastPrim->InitSegment();
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_blue.tga", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C38350
+// FUNCTION: fn_48849
+bool CRagEffect::RepairWeapon() {
+  if (this->state.stateCnt == 20) {
+    PlayEffectWaveAt(*this, "effect\\black_weapon_repair_a.wav", 0.0f);
+  }
+  if (this->state.stateCnt == 55) {
+    PlayEffectWaveAt(*this, "effect\\black_weapon_repair_a.wav", 0.0f);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C384F0
+// FUNCTION: fn_48850
+void CRagEffect::Revive() {
+  if (this->state.stateCnt % 25 == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCYLINDER, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 60;
+    this->scene.lastPrim->state.longSpeed = 1.5f;
+    this->scene.lastPrim->state.longAccel = 0.03f;
+    this->scene.lastPrim->state.outerSize = 10.5f;
+    this->scene.lastPrim->state.innerSpeed = -0.12f;
+    this->scene.lastPrim->state.innerAccel = 0.003f;
+    this->scene.lastPrim->state.outerSpeed = -0.12f;
+    this->scene.lastPrim->state.outerAccel = 0.003f;
+    this->scene.lastPrim->state.innerSize = 7.5f;
+    this->scene.lastPrim->state.heightSize = 7.5f;
+    this->scene.lastPrim->state.alpha = 240.0f;
+    EffectPrimitiveState& fade = this->scene.lastPrim->state;
+    fade.fadeOutCnt = fade.duration - fade.duration / 2;
+    if (this->state.stateCnt == 0) {
+      this->scene.lastPrim->state.duration = this->state.duration;
+      this->scene.lastPrim->state.innerSpeed = 0.0f;
+      this->scene.lastPrim->state.innerAccel = 0.0f;
+      this->scene.lastPrim->state.longSpeed = 1.5f;
+      this->scene.lastPrim->state.outerSize = 11.0f;
+      this->scene.lastPrim->state.innerSize = 7.5f;
+      this->scene.lastPrim->state.outerSpeed = 0.0f;
+      this->scene.lastPrim->state.outerAccel = 0.0f;
+      EffectPrimitiveState& late = this->scene.lastPrim->state;
+      late.fadeOutCnt = late.duration - late.duration / 10;
+    }
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_yellow.tga", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C387B0
+// FUNCTION: fn_48851
+void CRagEffect::Ruwach() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt % 3 == 0) {
+    const float turn = this->state.stateCnt / 1.3 * -5.0;
+    const float radius = 15.0f;
+    const float sine = ClientSine(static_cast<int>(turn));
+    const float cosine = ClientCosine(static_cast<int>(turn));
+    GetRadian(static_cast<int>(turn));
+
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 25;
+    vector3d& bodyOffset = this->scene.lastPrim->state.deltaPos2;
+    bodyOffset.x = radius * sine;
+    bodyOffset.y = -10.0f;
+    bodyOffset.z = -radius * cosine;
+    this->scene.lastPrim->SetSpriteName("이팩트\\particle2.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\particle2.act");
+    this->scene.lastPrim->state.size = 3.0f;
+    this->scene.lastPrim->state.sizeSpeed = -0.1f;
+    this->scene.lastPrim->state.alpha = 250.0f;
+    this->scene.lastPrim->state.alphaSpeed = -3.0f;
+    this->scene.lastPrim->state.fadeOutCnt = this->scene.lastPrim->state.duration - 6;
+    this->scene.lastPrim->InitSegment();
+
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 25;
+    vector3d& shadowOffset = this->scene.lastPrim->state.deltaPos2;
+    shadowOffset.x = radius * sine;
+    shadowOffset.y = 0.0f;
+    shadowOffset.z = -radius * cosine;
+    this->scene.lastPrim->SetSpriteName("Shadow.spr");
+    this->scene.lastPrim->SetActionName("Shadow.act");
+    this->scene.lastPrim->state.animSpeed = 2;
+    this->scene.lastPrim->state.size = 1.5f;
+    this->scene.lastPrim->state.sizeSpeed = -0.06f;
+    this->scene.lastPrim->state.alpha = 150.0f;
+    this->scene.lastPrim->state.alphaSpeed = -2.5f;
+    this->scene.lastPrim->state.fadeOutCnt = this->scene.lastPrim->state.duration - 6;
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C391F0
+// FUNCTION: fn_48852
+bool CRagEffect::ShockWave() {
+  if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+    this->InitEZ2STRFrame();
+  }
+  return true;
+}
+
+// OFFSET: 0x00C3A740
+// FUNCTION: fn_48853
+void CRagEffect::Smoke() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    const int count = ClampedRandom(4) + 1;
+    for (int index = 0; index < count; ++index) {
+      this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+      this->scene.lastPrim->state.duration = this->state.duration;
+      this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(ClampedRandom(30) + 75));
+      this->scene.lastPrim->state.transform.AppendYRotation(GetRadian(ClampedRandom(360)));
+      this->scene.lastPrim->state.deltaPos2.y = -9.0f;
+      this->scene.lastPrim->state.rollSpeed = 0.75f;
+      this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(3) + 3) / 10.0f;
+      this->scene.lastPrim->state.size = 1.5f;
+      EffectPrimitiveState& fade = this->scene.lastPrim->state;
+      fade.fadeOutCnt = fade.duration - fade.duration / 3;
+      this->scene.lastPrim->SetSpriteName("이팩트\\굴뚝연기.spr");
+      this->scene.lastPrim->SetActionName("이팩트\\굴뚝연기.act");
+      this->scene.lastPrim->InitSegment();
+    }
+  }
+}
+
+// OFFSET: 0x00C3ACE0
+// FUNCTION: fn_48854
+void CRagEffect::SonicBlow() {
+  const CGameMode* gameMode = g_modeMgr.GetGameMode();
+  const RagEffectFaceVertex vertex = ProjectToScreen(gameMode->camera->frame.view, this->state.parent->placement.position);
+  this->state.tlvertX = vertex.x;
+  this->state.tlvertY = vertex.y;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_StoneCurse.wav", 0.0f);
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_2DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.fadeOutCnt = 0;
+    this->scene.lastPrim->state.deltaPos2.y = -20.0f;
+    this->scene.lastPrim->state.arcAngle = 10.0f;
+    this->scene.lastPrim->state.innerSize = 10.0f;
+    this->scene.lastPrim->state.radiusSpeed = 7.0f;
+    EffectPrimitiveState& ring = this->scene.lastPrim->state;
+    ring.radiusAccel = -(ring.radiusSpeed / static_cast<float>(ring.duration + 40)) * 2.0f;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_center.tga", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C3BCA0
+// FUNCTION: fn_48855
+bool CRagEffect::Splasher() {
+  if (this->state.stateCnt == 10) {
+    PlayEffectWaveAt(*this, "effect\\assasin_venomsplasher.wav", 0.0f);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C3D090
+// FUNCTION: fn_48856
+bool CRagEffect::SuiExplosion() {
+  if (this->state.stateCnt == 0) {
+    this->Hit2(1);
+  } else if (this->state.stateCnt == 3 || this->state.stateCnt == 7 || this->state.stateCnt == 9) {
+    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_SHORT, 0, 0, 0);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C3D490
+// FUNCTION: fn_48857
+void CRagEffect::Teleportation() {
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_Teleportation.wav", 0.0f);
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCYLINDER, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 60;
+    this->scene.lastPrim->state.pattern |= 1;
+    this->scene.lastPrim->state.outerSize = 4.0f;
+    this->scene.lastPrim->state.innerSize = 4.0f;
+    this->scene.lastPrim->state.heightSpeed = 5.0f;
+    this->scene.lastPrim->state.heightAccel = 0.25f;
+    this->scene.lastPrim->state.longSpeed = 2.0f;
+    this->scene.lastPrim->state.fadeOutCnt = 0;
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_blue.tga", 0, false, true, false);
+  }
+}
+
+// OFFSET: 0x00C3DC90
+// FUNCTION: fn_48859
+void CRagEffect::TopRank() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 9998) {
+    this->state.stateCnt = 0;
+  }
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 9999;
+    this->scene.lastPrim->state.longitude = 0.0f;
+    this->scene.lastPrim->state.longSpeed = 4.5f;
+    this->scene.lastPrim->state.roll = 90.0f;
+    this->scene.lastPrim->state.widthSize = 4.0f;
+    this->scene.lastPrim->state.heightSize = 4.0f;
+    if (this->state.count != 11) {
+      this->scene.lastPrim->state.red = 250;
+      this->scene.lastPrim->state.blue = (10 - this->state.count) * 25;
+      this->scene.lastPrim->state.green = (10 - this->state.count) * 25;
+    } else {
+      this->scene.lastPrim->state.red = 0;
+      this->scene.lastPrim->state.blue = 0;
+      this->scene.lastPrim->state.green = 250;
+    }
+    this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
+    this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\LockOn128.tga", 0, false, true, false);
+  }
+  this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
+}
+
+// OFFSET: 0x00C3DE70
+// FUNCTION: fn_48860
+void CRagEffect::Torch() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.pattern |= 0x200;
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.deltaPos2.y = -10.0f;
+    if (this->state.param[0] <= 0.0f) {
+      this->state.param[0] = 1.0f;
+    }
+    if (this->state.param[1] < 1.0f) {
+      this->state.param[1] = 1.0f;
+    }
+    this->scene.lastPrim->state.size = this->state.param[0];
+    this->scene.lastPrim->state.animSpeed = static_cast<int>(this->state.param[1]);
+    this->scene.lastPrim->SetSpriteName("이팩트\\torch_01.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\torch_01.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C3E760
+// FUNCTION: fn_48861
+void CRagEffect::VenomDust2() {
+  if (this->state.stateCnt % 5 == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = 10;
+    this->scene.lastPrim->state.transform.MakeYRotation(GetRadian(ClampedRandom(360)));
+    this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(90));
+    this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
+    EffectPrimitiveState& moving = this->scene.lastPrim->state;
+    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * g_depthAverageHalf;
+    this->scene.lastPrim->state.size = 0.8f;
+    this->scene.lastPrim->state.rollSpeed = 3.0f;
+    this->scene.lastPrim->state.alpha = 70.0f;
+    this->scene.lastPrim->state.alphaSpeed = this->scene.lastPrim->state.maxAlpha / 10.0f;
+    EffectPrimitiveState& fade = this->scene.lastPrim->state;
+    fade.fadeOutCnt = fade.duration - fade.duration / 5;
+    this->scene.lastPrim->SetSpriteName("이팩트\\particle3.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\particle3.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C3E920
+// FUNCTION: fn_48862
+bool CRagEffect::VenomDust() {
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\assasin_poisonreact.wav", 0.0f);
+  }
+  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
 // OFFSET: 0x00C2CF20
 // FUNCTION: fn_20088
 bool CRagEffect::OnProcess() {
@@ -23710,8 +24432,7 @@ bool CRagEffect::OnProcess() {
     switch (this->state.type) {
     case EF_HIT1:
       this->Hit1();
-      ++this->state.stateCnt;
-      return this->state.stateCnt < this->state.duration;
+      break;
     case EF_HIT2:
       this->Hit2(0);
       break;
@@ -23769,12 +24490,7 @@ bool CRagEffect::OnProcess() {
       this->Endure();
       break;
     case EF_BEGINSPELL:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 1);
-        this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 1);
-      }
+      this->BeginSpell();
       break;
     case EF_HEALSP:
       this->HealSP();
@@ -23805,82 +24521,13 @@ bool CRagEffect::OnProcess() {
       this->Detoxication();
       break;
     case EF_RUWACH:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt % 3 == 0) {
-        const float turn = this->state.stateCnt / 1.3 * -5.0;
-        const int angle = static_cast<int>(turn);
-        float sine = ClientSine(angle);
-        float cosine = ClientCosine(angle);
-        GetRadian(angle);
-
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 25;
-        sine *= 15.0f;
-        vector3d& bodyOffset = this->scene.lastPrim->state.deltaPos2;
-        bodyOffset.x = sine;
-        bodyOffset.y = -10.0f;
-        cosine *= -15.0f;
-        bodyOffset.z = cosine;
-        this->scene.lastPrim->SetSpriteName("이팩트\\particle2.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\particle2.act");
-        this->scene.lastPrim->state.size = 3.0f;
-        this->scene.lastPrim->state.sizeSpeed = -0.1f;
-        this->scene.lastPrim->state.alpha = 250.0f;
-        this->scene.lastPrim->state.alphaSpeed = -3.0f;
-        this->scene.lastPrim->state.fadeOutCnt = this->scene.lastPrim->state.duration - 6;
-        this->scene.lastPrim->InitSegment();
-
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 25;
-        vector3d& shadowOffset = this->scene.lastPrim->state.deltaPos2;
-        shadowOffset.x = sine;
-        shadowOffset.y = 0.0f;
-        shadowOffset.z = cosine;
-        this->scene.lastPrim->SetSpriteName("Shadow.spr");
-        this->scene.lastPrim->SetActionName("Shadow.act");
-        this->scene.lastPrim->state.animSpeed = 2;
-        this->scene.lastPrim->state.size = 1.5f;
-        this->scene.lastPrim->state.sizeSpeed = -0.06f;
-        this->scene.lastPrim->state.alpha = 150.0f;
-        this->scene.lastPrim->state.alphaSpeed = -2.5f;
-        this->scene.lastPrim->state.fadeOutCnt = this->scene.lastPrim->state.duration - 6;
-        this->scene.lastPrim->InitSegment();
-      }
+      this->Ruwach();
       break;
     case EF_TELEPORTATION:
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_Teleportation.wav", 0.0f);
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCYLINDER, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 60;
-        this->scene.lastPrim->state.pattern |= 1;
-        this->scene.lastPrim->state.outerSize = 4.0f;
-        this->scene.lastPrim->state.innerSize = 4.0f;
-        this->scene.lastPrim->state.heightSpeed = 5.0f;
-        this->scene.lastPrim->state.heightAccel = 0.25f;
-        this->scene.lastPrim->state.longSpeed = 2.0f;
-        this->scene.lastPrim->state.fadeOutCnt = 0;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_blue.tga", 0, false, true, false);
-      }
+      this->Teleportation();
       break;
     case EF_READYPORTAL:
-      if (this->state.stateCnt % 14 == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_ReadyPortal.wav", 0.0f);
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 30;
-        this->scene.lastPrim->state.deltaPos2.y = -1.0f;
-        this->scene.lastPrim->state.innerSize = 8.0f;
-        this->scene.lastPrim->state.latitude = 90.0f;
-        this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->scene.lastPrim->state.latitude)));
-        this->scene.lastPrim->state.radiusSpeed = 1.0f;
-        EffectPrimitiveState& ring = this->scene.lastPrim->state;
-        ring.radiusAccel = -(ring.radiusSpeed / static_cast<float>(ring.duration)) * g_depthAverageHalf;
-        EffectPrimitiveState& fade = this->scene.lastPrim->state;
-        fade.fadeOutCnt = fade.duration - fade.duration / 2;
-        this->scene.lastPrim->InitSegment();
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_blue.tga", 0, false, true, false);
-      }
+      this->ReadyPortal();
       break;
     case EF_PORTAL:
       this->Portal();
@@ -23979,18 +24626,7 @@ bool CRagEffect::OnProcess() {
       this->DecAgility();
       break;
     case EF_AQUA:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_Aqua.wav", 0.0f);
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = this->state.duration;
-        this->scene.lastPrim->state.deltaPos2.y = -20.0f;
-        this->scene.lastPrim->state.animSpeed = 2;
-        this->scene.lastPrim->state.repeatAnim = 0;
-        this->scene.lastPrim->SetSpriteName("이팩트\\성수뜨기.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\성수뜨기.act");
-        this->scene.lastPrim->InitSegment();
-      }
+      this->Aqua();
       break;
     case EF_BLESSING:
       this->Blessing();
@@ -23999,25 +24635,7 @@ bool CRagEffect::OnProcess() {
       this->IncAgiDex();
       break;
     case EF_SMOKE:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        const int count = ClampedRandom(4) + 1;
-        for (int index = 0; index < count; ++index) {
-          this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-          this->scene.lastPrim->state.duration = this->state.duration;
-          this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(ClampedRandom(30) + 75));
-          this->scene.lastPrim->state.transform.AppendYRotation(GetRadian(ClampedRandom(360)));
-          this->scene.lastPrim->state.deltaPos2.y = -9.0f;
-          this->scene.lastPrim->state.rollSpeed = 0.75f;
-          this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(3) + 3) / 10.0f;
-          this->scene.lastPrim->state.size = 1.5f;
-          EffectPrimitiveState& fade = this->scene.lastPrim->state;
-          fade.fadeOutCnt = fade.duration - fade.duration / 3;
-          this->scene.lastPrim->SetSpriteName("이팩트\\굴뚝연기.spr");
-          this->scene.lastPrim->SetActionName("이팩트\\굴뚝연기.act");
-          this->scene.lastPrim->InitSegment();
-        }
-      }
+      this->Smoke();
       break;
     case EF_FIREFLY:
       this->FireSparks();
@@ -24026,50 +24644,13 @@ bool CRagEffect::OnProcess() {
       this->SandScatter();
       break;
     case EF_TORCH:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.pattern |= 0x200;
-        this->scene.lastPrim->state.duration = this->state.duration;
-        this->scene.lastPrim->state.deltaPos2.y = -10.0f;
-        if (this->state.param[0] <= 0.0f) {
-          this->state.param[0] = 1.0f;
-        }
-        if (this->state.param[1] < 1.0f) {
-          this->state.param[1] = 1.0f;
-        }
-        this->scene.lastPrim->state.size = this->state.param[0];
-        this->scene.lastPrim->state.animSpeed = static_cast<int>(this->state.param[1]);
-        this->scene.lastPrim->SetSpriteName("이팩트\\torch_01.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\torch_01.act");
-        this->scene.lastPrim->InitSegment();
-      }
+      this->Torch();
       break;
     case EF_SPRAYPOND:
       this->SprayPond();
       break;
     case EF_BANJJAKII:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.pattern |= 0x200;
-        this->scene.lastPrim->state.duration = 125;
-        this->scene.lastPrim->state.deltaPos2.y = -10.0f;
-        if (this->state.param[0] <= 0.0f) {
-          this->state.param[0] = 1.0f;
-        }
-        if (this->state.param[1] < 1.0f) {
-          this->state.param[1] = 1.0f;
-        }
-        this->scene.lastPrim->state.animSpeed = static_cast<int>(this->state.param[1]);
-        this->scene.lastPrim->SetSpriteName("이팩트\\크리스마스.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\크리스마스.act");
-        const int kind = rand() % 10;
-        EffectPrimitiveState& ornament = this->scene.lastPrim->state;
-        ornament.size = kind % 3 == 1 ? 0.01f : 1.0f;
-        this->scene.lastPrim->SetAction(kind / 2, 1, 1);
-        this->scene.lastPrim->InitSegment();
-      }
+      this->Banjjakii();
       break;
     case EF_SNOW:
       this->Snow();
@@ -24129,89 +24710,31 @@ bool CRagEffect::OnProcess() {
       this->TexturedCrossKind("effect\\ring_yellow.tga", 1);
       break;
     case EF_FIRESPLASHHIT:
-    {
-      const RagEffectFaceVertex vertex = ProjectToScreen(g_modeMgr.GetGameMode()->camera->frame.view, this->state.parent->placement.position);
-      this->state.tlvertX = vertex.x;
-      this->state.tlvertY = vertex.y;
-      const int roll = rand() % 360;
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_2DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 30;
-        this->scene.lastPrim->state.deltaPos2.y = -20.0f;
-        this->scene.lastPrim->state.widthSize = 10.0f;
-        this->scene.lastPrim->state.heightSize = 10.0f;
-        this->scene.lastPrim->state.widthSpeed = 5.7f;
-        this->scene.lastPrim->state.heightSpeed = 5.7f;
-        this->scene.lastPrim->state.roll = static_cast<float>(roll >= 0 ? roll : 0);
-        this->scene.lastPrim->state.rollSpeed = -18.0f;
-        EffectPrimitiveState& spin = this->scene.lastPrim->state;
-        spin.rollAccel = -(spin.rollSpeed / static_cast<float>(spin.duration)) / 2.5f;
-        EffectPrimitiveState& fade = this->scene.lastPrim->state;
-        fade.fadeOutCnt = fade.duration - fade.duration / 2;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\FireRing.tga", 0, false, true, false);
-        this->scene.lastPrim->state.slots[0].life = 0;
-      }
+      this->FireSplashHit();
       break;
-    }
     case EF_COLDHIT:
       this->ColdHit();
       break;
     case EF_POISONHIT:
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = this->state.duration;
-        this->scene.lastPrim->state.size = 1.5f;
-        this->scene.lastPrim->state.animSpeed = 2;
-        this->scene.lastPrim->state.pattern |= 0x200;
-        this->scene.lastPrim->state.repeatAnim = 0;
-        this->scene.lastPrim->SetSpriteName("이팩트\\PoisonHit.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\PoisonHit.act");
-        this->scene.lastPrim->InitSegment();
-      }
+      this->PoisonHit();
       break;
     case EF_BEGINSPELL2:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->QuadRingStackSized("effect\\ring_blue.tga", 2);
-      }
+      this->BeginSpell2();
       break;
     case EF_BEGINSPELL3:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->QuadRingStackSized("effect\\ring_yellow.tga", 1);
-      }
+      this->BeginSpell3();
       break;
     case EF_BEGINSPELL4:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->QuadRingStackSized("effect\\Magic_Green.tga", 33);
-      }
+      this->BeginSpell4();
       break;
     case EF_BEGINSPELL5:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->QuadRingStackSized("effect\\ring_yellow.tga", 0);
-      }
+      this->BeginSpell5();
       break;
     case EF_BEGINSPELL6:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 0);
-        this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 0);
-      }
+      this->BeginSpell6();
       break;
     case EF_BEGINSPELL7:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-        this->QuadRingStackSized("effect\\Magic_Violet.tga", 33);
-      }
+      this->BeginSpell7();
       break;
     case EF_BLUECASTING:
       this->BlueSpellRings();
@@ -24411,32 +24934,13 @@ bool CRagEffect::OnProcess() {
           this->state.parent->render.flags += 1;
         }
       }
-      ++this->state.stateCnt;
-      return this->state.stateCnt < this->state.duration;
+      break;
     case EF_CLOAKING:
       this->AssassinCloaking();
       break;
     case EF_SONICBLOW:
-    {
-      const RagEffectFaceVertex vertex = ProjectToScreen(g_modeMgr.GetGameMode()->camera->frame.view, this->state.parent->placement.position);
-      this->state.tlvertX = vertex.x;
-      this->state.tlvertY = vertex.y;
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\EF_StoneCurse.wav", 0.0f);
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_2DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = this->state.duration;
-        this->scene.lastPrim->state.fadeOutCnt = 0;
-        this->scene.lastPrim->state.deltaPos2.y = -20.0f;
-        this->scene.lastPrim->state.arcAngle = 10.0f;
-        this->scene.lastPrim->state.innerSize = 10.0f;
-        this->scene.lastPrim->state.radiusSpeed = 7.0f;
-        EffectPrimitiveState& ring = this->scene.lastPrim->state;
-        ring.radiusAccel = -(ring.radiusSpeed / static_cast<float>(ring.duration + 40)) * 2.0f;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_center.tga", 0, false, true, false);
-      }
+      this->SonicBlow();
       break;
-    }
     case EF_SONICBLOWHIT:
       this->SonicBlowHit();
       break;
@@ -24444,6 +24948,8 @@ bool CRagEffect::OnProcess() {
       this->GrimTooth();
       break;
     case EF_PATTACK:
+      this->PoisonAttack(0);
+      break;
     case EF_ENCHANTPOISON:
       this->PoisonAttack(0);
       break;
@@ -24457,44 +24963,13 @@ bool CRagEffect::OnProcess() {
       this->WarpZone();
       break;
     case EF_BARRIER:
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DSPHERE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 250;
-        this->scene.lastPrim->state.radius = 13.5f;
-        this->scene.lastPrim->state.deltaPos2.y = -10.0f;
-        this->scene.lastPrim->state.longitude = 2.0f;
-        this->scene.lastPrim->state.alpha = 100.0f;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\대폭발.tga", 0, false, true, false);
-      }
+      this->Barrier();
       break;
     case EF_SIGHTRASHER:
       this->Sightrasher();
       break;
     case EF_CONE:
-      if (this->state.stateCnt % 130 == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLEORBIT, vector3d{0.0f, 0.0f, 0.0f});
-        this->state.duration = 200;
-        this->scene.lastPrim->state.duration = 300;
-        this->scene.lastPrim->state.radius = 0.1f;
-        this->scene.lastPrim->state.radiusSpeed = 0.2f;
-        this->scene.lastPrim->state.gravSpeed = 0.1f;
-        this->scene.lastPrim->state.gravAccel = 0.005f;
-        this->scene.lastPrim->state.longitude = 2.0f;
-        this->scene.lastPrim->state.longSpeed = 15.0f;
-        this->scene.lastPrim->state.longAccel = -0.01f;
-        this->scene.lastPrim->state.size = 1.2f;
-        this->scene.lastPrim->state.transform.MakeYRotation(GetRadian(static_cast<int>(this->scene.lastPrim->state.longitude)));
-        EffectPrimitiveState& orbit = this->scene.lastPrim->state;
-        const float* transform = orbit.transform.values;
-        const float radius = orbit.radius;
-        orbit.deltaPos2.x = (transform[0] * 0.0f - transform[3] * 30.0f) + radius * transform[6] + transform[9];
-        orbit.deltaPos2.y = (transform[1] * 0.0f - transform[4] * 30.0f) + radius * transform[7] + transform[10];
-        orbit.deltaPos2.z = (transform[2] * 0.0f - transform[5] * 30.0f) + radius * transform[8] + transform[11];
-        this->scene.lastPrim->SetSpriteName("이팩트\\particle1.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\particle1.act");
-        this->scene.lastPrim->InitSegment();
-      }
+      this->Cone();
       break;
     case EF_SPHERE:
       this->Sphere();
@@ -24548,23 +25023,7 @@ bool CRagEffect::OnProcess() {
       this->WaterBall2();
       break;
     case EF_FIREIVY:
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\wizard_fire_ivy.wav", 0.0f);
-      }
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = this->state.duration;
-        this->scene.lastPrim->state.pattern = 0x40;
-        this->scene.lastPrim->state.pattern |= 0x100;
-        this->scene.lastPrim->state.renderFlag |= RSF_ADDITIVE;
-        this->scene.lastPrim->state.widthSize = 3.5f;
-        this->scene.lastPrim->state.heightSize = 3.5f;
-        EffectPrimitiveState& rise = this->scene.lastPrim->state;
-        rise.speed3d.y = -(25.0f / static_cast<float>(rise.duration));
-        this->scene.lastPrim->state.deltaPos2.y = -5.0f;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\fire_ivy.bmp", 0, false, true, false);
-      }
+      this->FireIvy();
       break;
     case EF_DETECTING:
       this->TexturedSkillAura(0);
@@ -24577,6 +25036,8 @@ bool CRagEffect::OnProcess() {
       this->ProcessEZ2STR(0.0f, -80.0f, 0.0f);
       break;
     case EF_TWOHANDQUICKEN:
+      this->TwoHandQuicken();
+      break;
     case EF_SPEARQUICKEN:
       this->TwoHandQuicken();
       break;
@@ -24675,87 +25136,16 @@ bool CRagEffect::OnProcess() {
       this->RingStack(0);
       break;
     case EF_REVIVE:
-      if (this->state.stateCnt % 25 == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DCYLINDER, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 60;
-        this->scene.lastPrim->state.longSpeed = 1.5f;
-        this->scene.lastPrim->state.longAccel = 0.03f;
-        this->scene.lastPrim->state.outerSize = 10.5f;
-        this->scene.lastPrim->state.innerSpeed = -0.12f;
-        this->scene.lastPrim->state.innerAccel = 0.003f;
-        this->scene.lastPrim->state.outerSpeed = -0.12f;
-        this->scene.lastPrim->state.outerAccel = 0.003f;
-        this->scene.lastPrim->state.innerSize = 7.5f;
-        this->scene.lastPrim->state.heightSize = 7.5f;
-        this->scene.lastPrim->state.alpha = 240.0f;
-        EffectPrimitiveState& fade = this->scene.lastPrim->state;
-        fade.fadeOutCnt = fade.duration - fade.duration / 2;
-        if (this->state.stateCnt == 0) {
-          this->scene.lastPrim->state.duration = this->state.duration;
-          this->scene.lastPrim->state.innerSpeed = 0.0f;
-          this->scene.lastPrim->state.innerAccel = 0.0f;
-          this->scene.lastPrim->state.longSpeed = 1.5f;
-          this->scene.lastPrim->state.outerSize = 11.0f;
-          this->scene.lastPrim->state.innerSize = 7.5f;
-          this->scene.lastPrim->state.outerSpeed = 0.0f;
-          this->scene.lastPrim->state.outerAccel = 0.0f;
-          EffectPrimitiveState& late = this->scene.lastPrim->state;
-          late.fadeOutCnt = late.duration - late.duration / 10;
-        }
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_yellow.tga", 0, false, true, false);
-      }
+      this->Revive();
       break;
     case EF_HEAVENSDRIVE:
       this->StoneSpike();
       break;
     case EF_TOPRANK:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 9998) {
-        this->state.stateCnt = 0;
-      }
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 9999;
-        this->scene.lastPrim->state.longitude = 0.0f;
-        this->scene.lastPrim->state.longSpeed = 4.5f;
-        this->scene.lastPrim->state.roll = 90.0f;
-        this->scene.lastPrim->state.widthSize = 4.0f;
-        this->scene.lastPrim->state.heightSize = 4.0f;
-        if (this->state.count != 11) {
-          this->scene.lastPrim->state.red = 250;
-          this->scene.lastPrim->state.blue = (10 - this->state.count) * 25;
-          this->scene.lastPrim->state.green = (10 - this->state.count) * 25;
-        } else {
-          this->scene.lastPrim->state.red = 0;
-          this->scene.lastPrim->state.blue = 0;
-          this->scene.lastPrim->state.green = 250;
-        }
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\LockOn128.tga", 0, false, true, false);
-      }
-      this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
-      ++this->state.stateCnt;
-      return this->state.stateCnt < this->state.duration;
+      this->TopRank();
+      break;
     case EF_PARTY:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 9998) {
-        this->state.stateCnt = 0;
-      }
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 9999;
-        this->scene.lastPrim->state.longitude = 0.0f;
-        this->scene.lastPrim->state.roll = 90.0f;
-        this->scene.lastPrim->state.widthSize = 4.0f;
-        this->scene.lastPrim->state.heightSize = 4.0f;
-        this->scene.lastPrim->state.red = 50;
-        this->scene.lastPrim->state.blue = 253;
-        this->scene.lastPrim->state.green = 50;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\party.tga", 0, false, true, false);
-      }
-      this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
+      this->Party();
       break;
     case EF_STATUS_STATE:
       this->StatusIconColumn();
@@ -24767,10 +25157,14 @@ bool CRagEffect::OnProcess() {
       this->FreezingCircle(0);
       break;
     case EF_LEVEL99:
+      this->TripleRingStack("effect\\ring_blue.tga", 0);
+      break;
     case EF_LEVEL99_5:
       this->TripleRingStack("effect\\ring_blue.tga", 0);
       break;
     case EF_LEVEL99_2:
+      this->TexturedDoubleRing("effect\\pikapika2.bmp", 0);
+      break;
     case EF_LEVEL99_6:
       this->TexturedDoubleRing("effect\\pikapika2.bmp", 0);
       break;
@@ -25228,8 +25622,12 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_FIREWALL:
+      if (!this->ProcessEZ2STRC153A0()) {
+        return false;
+      }
+      break;
     case EF_LIGHTBOLT:
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->ProcessEZ2STRRaised()) {
         return false;
       }
       break;
@@ -25255,97 +25653,43 @@ bool CRagEffect::OnProcess() {
       this->ThrowItem("유저인터페이스\\item\\빈포션병.bmp", 1);
       break;
     case EF_VENOMDUST2:
-      if (this->state.stateCnt % 5 == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 10;
-        this->scene.lastPrim->state.transform.MakeYRotation(GetRadian(ClampedRandom(360)));
-        this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(90));
-        this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
-        EffectPrimitiveState& moving = this->scene.lastPrim->state;
-        moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * g_depthAverageHalf;
-        this->scene.lastPrim->state.size = 0.8f;
-        this->scene.lastPrim->state.rollSpeed = 3.0f;
-        this->scene.lastPrim->state.alpha = 70.0f;
-        this->scene.lastPrim->state.alphaSpeed = this->scene.lastPrim->state.maxAlpha / 10.0f;
-        EffectPrimitiveState& fade = this->scene.lastPrim->state;
-        fade.fadeOutCnt = fade.duration - fade.duration / 5;
-        this->scene.lastPrim->SetSpriteName("이팩트\\particle3.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\particle3.act");
-        this->scene.lastPrim->InitSegment();
-      }
+      this->VenomDust2();
       break;
     case EF_CHANGEDARK:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_black.tga", 3);
-      }
+      this->ChangeDark();
       break;
     case EF_CHANGEFIRE:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_red.tga", 3);
-      }
+      this->ChangeFire();
       break;
     case EF_CHANGECOLD:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_blue.tga", 3);
-      }
+      this->ChangeCold();
       break;
     case EF_CHANGEWIND:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_yellow.tga", 3);
-      }
+      this->ChangeWind();
       break;
     case EF_CHANGEFLAME:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_jadu.tga", 3);
-      }
+      this->ChangeFlame();
       break;
     case EF_CHANGEEARTH:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_brown.tga", 3);
-      }
+      this->ChangeEarth();
       break;
     case EF_CHAINGEHOLY:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_white.tga", 3);
-      }
+      this->ChangeHoly();
       break;
     case EF_CHANGEPOISON:
-      if (this->state.stateCnt == 0) {
-        this->QuadRingStackSized("effect\\ring_purple.tga", 3);
-      }
+      this->ChangePoison();
       break;
     case EF_HITDARK:
+      this->HitDark();
+      break;
     case EF_DARKATTACK:
       this->HitDark();
       break;
     case EF_CURSEATTACK:
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 9999;
-        this->scene.lastPrim->state.longitude = 0.0f;
-        this->scene.lastPrim->state.longSpeed = 4.5f;
-        this->scene.lastPrim->state.deltaPos2.y -= 30.0f;
-        this->scene.lastPrim->state.widthSize = 4.0f;
-        this->scene.lastPrim->state.heightSize = 4.0f;
-        this->scene.lastPrim->state.textures = new CTexture*[this->scene.lastPrim->state.totalTexture];
-        this->scene.lastPrim->state.textures[0] = g_texMgr.Load("effect\\curse.bmp", 0, false, true, false);
-      }
+      this->CurseAttack();
       break;
     case EF_DARKBREATH:
-      if (this->state.stateCnt == 0) {
-        this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-        this->scene.lastPrim->state.duration = 65;
-        this->scene.lastPrim->state.renderFlag |= RSF_NO_DEPTH;
-        this->scene.lastPrim->state.deltaPos2.y -= 20.0f;
-        this->scene.lastPrim->state.size = 0.8f;
-        this->scene.lastPrim->state.animSpeed = 1;
-        this->scene.lastPrim->state.green = 0;
-        this->scene.lastPrim->state.blue = 0;
-        this->scene.lastPrim->state.fadeOutCnt = 60;
-        this->scene.lastPrim->SetSpriteName("이팩트\\DarkBreath.spr");
-        this->scene.lastPrim->SetActionName("이팩트\\DarkBreath.act");
-        this->scene.lastPrim->InitSegment();
-      }
+      this->DarkBreath();
       break;
     case EF_SUMMONSLAVE:
       this->AlphaCenterRise();
@@ -25473,42 +25817,10 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_LORD:
-    {
-      const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
-      switch (this->state.stateCnt) {
-      case 0:
-        g_soundMgr->PlayWave(
-          "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-          1.0f, 0
-        );
-      case 10:
-        g_soundMgr->PlayWave(
-          "effect\\hunter_blastmine.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250,
-          40, 1.0f, 0
-        );
-        break;
-      case 20:
-      case 50:
-      case 80:
-      case 100:
-      case 130:
-      case 140:
-      case 180:
-      case 200:
-        g_soundMgr->PlayWave(
-          "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-          1.0f, 0
-        );
-        break;
-      }
-      if (this->state.stateCnt >= 50 && this->state.stateCnt % 50 == 0 && this->state.stateCnt < 300) {
-        g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->Lord()) {
         return false;
       }
       break;
-    }
     case EF_BENEDICTIO:
       if (!this->Benedictio()) {
         return false;
@@ -25520,10 +25832,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_QUAGMIRE:
-      if (this->state.stateCnt == 0 && ClampedRandomAtZero(12) == 0) {
-        PlayEffectWaveAt(*this, "effect\\wizard_quagmire.wav", -100.0f);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->Quagmire()) {
         return false;
       }
       break;
@@ -25538,13 +25847,7 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_REPAIRWEAPON:
-      if (this->state.stateCnt == 20) {
-        PlayEffectWaveAt(*this, "effect\\black_weapon_repair_a.wav", 0.0f);
-      }
-      if (this->state.stateCnt == 55) {
-        PlayEffectWaveAt(*this, "effect\\black_weapon_repair_a.wav", 0.0f);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->RepairWeapon()) {
         return false;
       }
       break;
@@ -25599,44 +25902,38 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_VENOMDUST:
-    case EF_POISONREACT2:
-      if (this->state.stateCnt == 0) {
-        PlayEffectWaveAt(*this, "effect\\assasin_poisonreact.wav", 0.0f);
+      if (!this->VenomDust()) {
+        return false;
       }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      break;
+    case EF_POISONREACT2:
+      if (!this->PoisonReact2()) {
         return false;
       }
       break;
     case EF_SPLASHER:
-      if (this->state.stateCnt == 10) {
-        PlayEffectWaveAt(*this, "effect\\assasin_venomsplasher.wav", 0.0f);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->Splasher()) {
         return false;
       }
       break;
     case EF_FREEZE:
+      if (!this->ProcessEZ2STRC15990()) {
+        return false;
+      }
+      break;
     case EF_FREEZED:
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        this->state.stateCnt = 9999;
+      if (!this->ProcessEZ2STRC159D0()) {
         return false;
       }
       break;
     case EF_FIREHIT:
-      if (this->state.stateCnt == 0) {
-        const vector3d& player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player)->placement.position;
-        CSoundMgr* soundMgr = g_soundMgr;
-        soundMgr->PlayWave(
-          g_session.GetAttrWaveName(3), this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
-        );
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->FireHit()) {
         return false;
       }
       break;
     case EF_SHOCKWAVE:
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        this->InitEZ2STRFrame();
+      if (!this->ShockWave()) {
+        return false;
       }
       break;
     case EF_CONCENTRATION:
@@ -25683,28 +25980,20 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_SUI_EXPLOSION:
-      if (this->state.stateCnt == 0) {
-        this->Hit2(1);
-      } else if (this->state.stateCnt == 3 || this->state.stateCnt == 7 || this->state.stateCnt == 9) {
-        g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_SHORT, 0, 0, 0);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->SuiExplosion()) {
         return false;
       }
       break;
     case EF_SUICIDE:
-    {
-      EffectActor* parent = this->state.parent;
-      this->state.deltaPos2 = parent->placement.position;
-      this->state.parent->placement.position = this->state.deltaPos;
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-        this->state.parent->placement.position = this->state.deltaPos2;
+      if (!this->ProcessEZ2STRAtTarget()) {
         return false;
       }
-      this->state.parent->placement.position = this->state.deltaPos2;
       break;
-    }
     case EF_STONECURSE:
+      if (!this->ProcessEZ2STRC3CC40()) {
+        return false;
+      }
+      break;
     case EF_PETRIFYATTACK:
       if (!this->ProcessEZ2STRC3CC40()) {
         return false;
@@ -25735,22 +26024,12 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_POTION_CON:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 0) {
-        g_soundMgr->PlayWave("effect\\ac_concentration.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-        this->PotionPillar(2.0f, 50);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->Potion_Con()) {
         return false;
       }
       break;
     case EF_POTION_:
-      this->placement.position = this->state.parent->placement.position;
-      if (this->state.stateCnt == 30) {
-        g_soundMgr->PlayWave("effect\\ac_concentration.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-        this->PotionPillar(1.9f, 30);
-      }
-      if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+      if (!this->Potion_()) {
         return false;
       }
       break;
@@ -25783,45 +26062,205 @@ bool CRagEffect::OnProcess() {
       this->TexturedRise("effect\\foot_r2.tga", 1);
       break;
     case EF_WINDHIT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_ARROWSHOT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_BRANDISHSPEAR:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_BUBBLE:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_GASPUSH:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_POISONREACT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_ICECRASH:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SANDMAN:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_PNEUMA:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SONICBLOW2:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_BRANDISH2:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SHOCKWAVEHIT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_EARTHHIT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_PIERCESELF:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_BOWLINGSELF:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SPEARSTABSELF:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SPEARBMRSELF:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_HOLYHIT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_JOBCHANGE:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_LVUP:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_JOBLVUP:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_TAMINGSUCCESS:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_TAMINGFAILED:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_ENERGYCOAT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_MENTALBREAK:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_MAGICALATTHIT:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_COMBOATTACK1:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_COMBOATTACK2:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_COMBOATTACK3:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_COMBOATTACK4:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_COMBOATTACK5:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_GUIDEDATTACK:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_POISONATTACK:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SILENCEATTACK:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_STUNATTACK:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SLEEPATTACK:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_PONG:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_DEFFENDER:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_KEEPING:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_DISPELL:
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_STEALCOIN:
       if (!this->EZ2STROnlyEffect()) {
         return false;
@@ -25854,8 +26293,32 @@ bool CRagEffect::OnProcess() {
       }
       break;
     case EF_FLAMELAUNCHER:
+      if (this->state.stateCnt == 10) {
+        this->placement.position = this->state.parent->placement.position;
+        PlayEffectWaveAt(*this, "_enemy_hit_wind1.wav", -150.0f);
+      }
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_FROSTWEAPON:
+      if (this->state.stateCnt == 10) {
+        this->placement.position = this->state.parent->placement.position;
+        PlayEffectWaveAt(*this, "_enemy_hit_wind1.wav", -150.0f);
+      }
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_LIGHTNINGLOADER:
+      if (this->state.stateCnt == 10) {
+        this->placement.position = this->state.parent->placement.position;
+        PlayEffectWaveAt(*this, "_enemy_hit_wind1.wav", -150.0f);
+      }
+      if (!this->EZ2STROnlyEffect()) {
+        return false;
+      }
+      break;
     case EF_SEISMICWEAPON:
       if (this->state.stateCnt == 10) {
         this->placement.position = this->state.parent->placement.position;
@@ -25870,10 +26333,12 @@ bool CRagEffect::OnProcess() {
       this->SageMagicRod();
       break;
     default:
+    {
       char text[128];
       std::sprintf(text, "Invalid Effect Id %d", this->state.type);
       ShowErrorDialog(text, 0);
       return false;
+    }
     }
   }
 
