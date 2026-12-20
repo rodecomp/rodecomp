@@ -491,6 +491,8 @@ public:
   __declspec(noinline) bool AddDestination(CNaviInfo* info);
   __declspec(noinline) bool AddObject(CNavi_Link* link);
   CNavi_Link* FindLink(unsigned int key, bool byId);
+  bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side);
+  bool SelectFinalEntry(int index, int* best, bool direct);
   int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
   __declspec(noinline) void ResetLinkDepths();
   __declspec(noinline) bool CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out);
