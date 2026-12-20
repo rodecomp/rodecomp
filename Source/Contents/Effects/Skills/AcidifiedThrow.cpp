@@ -26,38 +26,11 @@ __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
 }
 
 // INLINED
-static vector3d TransformToView(const matrix& view, const vector3d& point) {
+static vector3d TransformPoint(const matrix& m, const vector3d& p) {
   vector3d result;
-  result.x = point.x * view.values[0];
-  result.x += point.y * view.values[3];
-  result.x += point.z * view.values[6];
-  result.x += view.values[9];
-  result.y = point.y * view.values[4];
-  result.y += point.x * view.values[1];
-  result.y += point.z * view.values[7];
-  result.y += view.values[10];
-  result.z = point.y * view.values[5];
-  result.z += point.x * view.values[2];
-  result.z += point.z * view.values[8];
-  result.z += view.values[11];
-  return result;
-}
-
-// INLINED
-static vector3d TransformToWorld(const matrix& inverse, const vector3d& point) {
-  vector3d result;
-  result.x = point.y * inverse.values[3];
-  result.x += point.x * inverse.values[0];
-  result.x += point.z * inverse.values[6];
-  result.x += inverse.values[9];
-  result.y = point.x * inverse.values[1];
-  result.y += point.y * inverse.values[4];
-  result.y += point.z * inverse.values[7];
-  result.y += inverse.values[10];
-  result.z = point.x * inverse.values[2];
-  result.z += point.y * inverse.values[5];
-  result.z += point.z * inverse.values[8];
-  result.z += inverse.values[11];
+  result.x = p.x * m.values[0] + p.y * m.values[3] + p.z * m.values[6] + m.values[9];
+  result.y = p.x * m.values[1] + p.y * m.values[4] + p.z * m.values[7] + m.values[10];
+  result.z = p.x * m.values[2] + p.y * m.values[5] + p.z * m.values[8] + m.values[11];
   return result;
 }
 
@@ -177,7 +150,7 @@ void CAcidifiedThrow::OnProcess() {
     const vector3d actorPos = actor->placement.position;
     const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
 
-    vector3d actorView = TransformToView(view, actorPos);
+    vector3d actorView = TransformPoint(view, actorPos);
     float targetViewX = this->impactPosition.y * view.values[3];
     targetViewX += this->impactPosition.x * view.values[0];
     targetViewX += this->impactPosition.z * view.values[6];
@@ -193,21 +166,19 @@ void CAcidifiedThrow::OnProcess() {
     actorView.y -= g_projectionDepthOffset;
 
     const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-    const vector3d world = TransformToWorld(inverse, actorView);
+    const vector3d world = TransformPoint(inverse, actorView);
 
-    this->trajectoryTime -= 0.07f;
+    float& time = this->trajectoryTime;
+    time -= 0.07f;
 
     const vector3d delta{this->impactPosition.x - world.x, this->impactPosition.y - world.y, this->impactPosition.z - world.z};
-    float distSq = delta.x * delta.x;
-    distSq += delta.y * delta.y;
+    float distSq = delta.y * delta.y;
+    distSq += delta.x * delta.x;
     distSq += delta.z * delta.z;
     const float length = SquareRoot(distSq);
     const float inverseDist = 1.0f / SquareRoot(distSq);
     const vector3d offset{delta.x * inverseDist * length, delta.y * inverseDist * length, delta.z * inverseDist * length};
-    const vector3d rotated{
-        offset.x * rotation.values[0] + offset.y * rotation.values[3] + offset.z * rotation.values[6] + rotation.values[9],
-        offset.x * rotation.values[1] + offset.y * rotation.values[4] + offset.z * rotation.values[7] + rotation.values[10],
-        offset.x * rotation.values[2] + offset.y * rotation.values[5] + offset.z * rotation.values[8] + rotation.values[11]};
+    const vector3d rotated = TransformPoint(rotation, offset);
     const vector3d control{this->impactPosition.x + rotated.x, this->impactPosition.y + rotated.y, this->impactPosition.z + rotated.z};
 
     this->projectileEmitter->position = this->PointOnCurve(this->impactPosition, control, world, this->trajectoryTime);
@@ -248,7 +219,7 @@ void CAcidifiedThrow::OnProcess() {
   __int64 activeCount = 0;
   for (__int64 i = 0; i < 3; ++i) {
     if (this->impactEmitters[i]) {
-      if (IsParticleActive(this->impactEmitters[i]) == false) {
+      if (IsParticleActive(this->impactEmitters[i]) != true) {
         FreeParticle(this->impactEmitters[i]);
         this->impactEmitters[i] = nullptr;
       } else {
