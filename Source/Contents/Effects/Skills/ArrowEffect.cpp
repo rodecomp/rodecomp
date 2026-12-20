@@ -35,8 +35,7 @@ void CArrowEffect::Reset() {
 // FUNCTION: fn_24280
 __declspec(safebuffers) bool CArrowEffect::OnProcess() {
   float frame = static_cast<float>(static_cast<double>(timeGetTime() - this->render.motionStartTime) / 24.0);
-  const volatile float& startFrame = this->startFrame;
-  if (startFrame > frame) {
+  if (this->startFrame > frame) {
     return true;
   }
 

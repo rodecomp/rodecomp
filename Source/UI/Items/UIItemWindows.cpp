@@ -1050,7 +1050,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
             g_windowMgr.SetFocus(this->quantityEdit);
             this->quantityEdit->SetText("0");
-            g_modeMgr.currentMode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
+            mode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
             this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           }
         } else {

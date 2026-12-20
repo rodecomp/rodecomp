@@ -286,7 +286,7 @@ static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* 
     width = particle->speedParameter;
   }
 
-  width = std::max(0.0f, width);
+  width = std::max(width, 0.0f);
 
   const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
   const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
