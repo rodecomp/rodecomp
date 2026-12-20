@@ -288,6 +288,31 @@ inline auto std::map<std::basic_string<char,std::char_traits<char>,std::allocato
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
+using FrameTextRow = std::vector<FrameTextSegment>;
+template __forceinline void FrameTextRow::_Tidy() noexcept;
+template __forceinline FrameTextRow::~vector() noexcept;
+template __forceinline void std::_Destroy_range(FrameTextRow*, FrameTextRow* const, std::allocator<FrameTextRow>&) noexcept;
+template __forceinline void std::vector<FrameTextRow>::_Destroy(FrameTextRow*, FrameTextRow*);
+template <>
+// OFFSET: 0x008C4930
+// FUNCTION: fn_11886
+constexpr void std::vector<std::vector<FrameTextSegment,std::allocator<FrameTextSegment > >,std::allocator<std::vector<FrameTextSegment,std::allocator<FrameTextSegment > > > >::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+template __declspec(noinline) void std::vector<FrameTextRow>::_Tidy() noexcept;
+
 template <>
 // OFFSET: 0x008C4A90
 // FUNCTION: fn_11887

@@ -362,24 +362,7 @@ constexpr auto std::vector<char const *,std::allocator<char const *> >::_Emplace
   return _Newvec + _Whereoff;
 }
 
-template <>
-// OFFSET: 0x008C4930
-// FUNCTION: fn_11886
-constexpr void std::vector<std::vector<FrameTextSegment,std::allocator<FrameTextSegment > >,std::allocator<std::vector<FrameTextSegment,std::allocator<FrameTextSegment > > > >::_Tidy() noexcept {
-  auto& _My_data = _Mypair._Myval2;
-  pointer& _Myfirst = _My_data._Myfirst;
-  pointer& _Mylast = _My_data._Mylast;
-  pointer& _Myend = _My_data._Myend;
-
-  _My_data._Orphan_all();
-  if (_Myfirst) {
-    _Destroy(_Myfirst, _Mylast);
-    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-    _Myfirst = nullptr;
-    _Mylast = nullptr;
-    _Myend = nullptr;
-  }
-}
+extern template void std::vector<std::vector<FrameTextSegment>>::_Tidy() noexcept;
 
 template <>
 template <>
