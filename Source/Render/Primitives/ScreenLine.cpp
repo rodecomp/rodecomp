@@ -33,15 +33,27 @@
 #include <windows.h>
 #include <timeapi.h>
 
+// INLINED
+static ScreenPoint operator+(ScreenPoint a, ScreenPoint b) {
+  return ScreenPoint(a.x + b.x, a.y + b.y);
+}
+
+// INLINED
+static ScreenPoint operator-(ScreenPoint a, ScreenPoint b) {
+  return ScreenPoint(a.x - b.x, a.y - b.y);
+}
+
+// INLINED
+static ScreenPoint operator*(ScreenPoint a, float s) {
+  return ScreenPoint(a.x * s, a.y * s);
+}
+
 // OFFSET: 0x00918380
 // FUNCTION: fn_12594
 void UIRoMapWnd::DrawDashedArrow(
   ScreenPoint start, ScreenPoint end, int stepWidth, int thickness, CTexture* body, int headSize, CTexture* head, float progress, std::uint32_t color,
   int offset
 ) {
-  ScreenPoint current;
-  ScreenPoint next;
-  ScreenPoint visibleEnd;
   const float visibleDistance = PointDistance(start, end) * progress;
   ScreenPoint direction = {end.x - start.x, end.y - start.y};
   NormalizePoint(direction);
@@ -55,68 +67,44 @@ void UIRoMapWnd::DrawDashedArrow(
   const float cosine = ClientCos(angle);
   ScreenPoint normal = {cosine, sine};
   NormalizePoint(normal);
-  const float& normalX = normal.x;
-  const float& normalY = normal.y;
-  std::uint32_t segmentColor = 0x33FFFFFF;
-  float side[2] = {static_cast<float>(thickness) * normalX, static_cast<float>(thickness) * normalY};
-  const float sideX = side[0];
-  const float sideY = side[1];
-  current.x = start.x - static_cast<float>(offset) * normalX;
-  current.y = start.y - static_cast<float>(offset) * normalY;
-  const float step[2] = {static_cast<float>(stepWidth) * direction.x, static_cast<float>(stepWidth) * direction.y};
-  const float& stepX = step[0];
-  const float& stepY = step[1];
-  ScreenPoint* visibleEndPtr = &visibleEnd;
-  ScreenPoint* nextPtr = &next;
-  visibleEndPtr->x = direction.x * visibleDistance + start.x;
-  nextPtr->x = stepX + current.x;
-  visibleEndPtr->y = direction.y * visibleDistance + start.y;
-  nextPtr->y = stepY + current.y;
 
-  const float firstDistance = PointDistance(start, next);
-  if (firstDistance < visibleDistance) {
-    const ScreenPoint halfStep = {stepX * 0.5f, stepY * 0.5f};
-    const float halfStepX = halfStep.x;
-    const float halfStepY = halfStep.y;
-    ScreenPoint p0;
-    ScreenPoint p1;
-    ScreenPoint p2;
-    ScreenPoint p3;
+  std::uint32_t segmentColor = 0x33FFFFFF;
+  const ScreenPoint side = normal * static_cast<float>(thickness);
+  ScreenPoint current = start - normal * static_cast<float>(offset);
+  const ScreenPoint step = direction * static_cast<float>(stepWidth);
+  ScreenPoint next = {step.x + current.x, step.y + current.y};
+  const ScreenPoint visibleEnd = start + direction * visibleDistance;
+
+  if (PointDistance(start, next) < visibleDistance) {
+    const ScreenPoint halfStep = step * 0.5f;
     do {
-      p0 = {current.x, current.y};
-      p1 = {current.x + sideX, current.y + sideY};
-      p2 = {next.x, next.y};
-      p3 = {next.x + sideX, next.y + sideY};
+      ScreenPoint p0;
+      ScreenPoint p1;
+      ScreenPoint p2;
+      ScreenPoint p3;
+      p0 = current;
+      p1 = current + side;
+      p2 = next;
+      p3 = next + side;
       if (PointDistance(current, visibleEnd) < g_fireflyArcLength) {
         DrawScreenQuad(p0, p1, p2, p3, body, segmentColor);
         segmentColor += 0x33000000;
       }
 
-      current = {halfStepX + next.x, halfStepY + next.y};
-      next = {current.x + stepX, current.y + stepY};
+      current = {halfStep.x + next.x, halfStep.y + next.y};
+      next = current + step;
     } while (PointDistance(start, next) < visibleDistance);
   }
 
   if (progress < g_projectionDepthNumerator) {
-    const ScreenPoint tipBase = {(sideX * 0.5f + next.x) - static_cast<float>(thickness) * direction.x,
-                                 (sideY * 0.5f + next.y) - static_cast<float>(thickness) * direction.y};
-    const float tipBaseX = tipBase.x;
-    const float tipBaseY = tipBase.y;
-    const int headX = headSize;
-    ScreenPoint p0;
-    ScreenPoint p1;
-    ScreenPoint p2;
-    ScreenPoint p3;
-    const float doubledStepX = (headX * direction.x + headX * direction.x);
-    const float doubledStepY = (headX * direction.y + headX * direction.y);
-    p1.x = tipBaseX + headX * normalX;
-    p1.y = tipBaseY + headX * normalY;
-    p3.x = p1.x + doubledStepX;
-    p3.y = p1.y + doubledStepY;
-    p0.x = tipBaseX - headX * normalX;
-    p0.y = tipBaseY - headX * normalY;
-    p2.x = doubledStepX + p0.x;
-    p2.y = doubledStepY + p0.y;
+    const ScreenPoint tipBase = {(side.x * 0.5f + next.x) - static_cast<float>(thickness) * direction.x,
+                                 (side.y * 0.5f + next.y) - static_cast<float>(thickness) * direction.y};
+    const float size = static_cast<float>(headSize);
+    const ScreenPoint reach = {size * direction.x * 2.0f, size * direction.y * 2.0f};
+    const ScreenPoint p1 = {tipBase.x + size * normal.x, tipBase.y + size * normal.y};
+    const ScreenPoint p3 = p1 + reach;
+    const ScreenPoint p0 = {tipBase.x - size * normal.x, tipBase.y - size * normal.y};
+    const ScreenPoint p2 = reach + p0;
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
