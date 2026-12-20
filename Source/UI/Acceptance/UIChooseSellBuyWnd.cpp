@@ -3253,12 +3253,11 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
     const int height = this->contentOffset + 167;
     const int viewButtonY = height - this->contentOffset - 40;
-    const WindowGeometry& frame = this->geometry;
-    const int width = frame.width;
+    const int width = this->geometry.width;
     this->m_viewButton->Move(width / 2 - 18, this->IsEquipViewHidden() * 230 + viewButtonY);
-    const int& otherX = frame.width / 2 - 14;
-    const int& bottom = height - this->contentOffset;
-    this->m_otherButton->Move(otherX, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
+    const int& otherX = this->geometry.width / 2 - 14;
+    const int bottom = height - this->contentOffset;
+    this->m_otherButton->Move(otherX, g_session.replayPacketMode > 0 ? bottom - 60 : bottom + 170);
     this->Invalidate();
     break;
   }
