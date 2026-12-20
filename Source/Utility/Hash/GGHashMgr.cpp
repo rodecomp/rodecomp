@@ -27,25 +27,8 @@ CGGHashMgr::CGGHashMgr() {
   this->m_initialized = false;
   InitializeCriticalSection(&this->m_lock);
 
-  this->m_hash = new (std::nothrow) CGGHash;
-  if (this->m_hash) {
-    bool valid;
-    {
-      std::string filename("RagHash.dat");
-      if (!this->m_hash->Load(filename.c_str())) {
-        return;
-      }
-
-      if (this->m_hash->GetSize() < 2) {
-        return;
-      }
-
-      valid = this->m_hash->Check() == 1;
-    }
-
-    if (valid) {
-      this->m_initialized = true;
-    }
+  if (this->Init()) {
+    this->m_initialized = true;
   }
 }
 
@@ -110,6 +93,26 @@ void CGGHashMgr::VerifyPendingFiles() {
     }
     g_session.skyMapNames.clear();
   }
+}
+
+// OFFSET: 0x0076BCB0
+// FUNCTION: fn_48892
+bool CGGHashMgr::Init() {
+  this->m_hash = new (std::nothrow) CGGHash;
+  if (!this->m_hash) {
+    return false;
+  }
+
+  std::string filename("RagHash.dat");
+  if (!this->m_hash->Load(filename.c_str())) {
+    return false;
+  }
+
+  if (this->m_hash->GetSize() < 2) {
+    return false;
+  }
+
+  return this->m_hash->Check() == 1;
 }
 
 // OFFSET: 0x0076BE20
