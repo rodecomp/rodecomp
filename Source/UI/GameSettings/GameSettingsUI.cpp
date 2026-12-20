@@ -3697,12 +3697,14 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   basicButton->Invalidate();
   basicButton->SetId(0);
   {
-    basicButton->SetText(std::string(OBFUSCATE_TEXT("기본 설정", 0xDD69EDFFA18F537DULL)));
+    std::string label(OBFUSCATE_TEXT("기본 설정", 0xDD69EDFFA18F537DULL));
+    basicButton->SetText(label);
   }
   basicButton->SetFitText(0);
   basicButton->SetAlign(6, 6);
   {
-    basicButton->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x8BBF792B47E72173ULL)));
+    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0x8BBF792B47E72173ULL));
+    basicButton->SetFont(font);
   }
   basicButton->SetFontHeight(12);
   basicButton->SetBold(0);
@@ -3770,7 +3772,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   graphicsButton->Invalidate();
   graphicsButton->SetId(3);
   {
-    std::string label(OBFUSCATE_TEXT("그래픽 설정", 0xFB2BC75769E777D3ULL));
+    std::string label(OBFUSCATE_SOURCE_TEXT("그래픽 설정", 0xFB2BC75769E777D3ULL));
     graphicsButton->SetText(label);
   }
   graphicsButton->SetFitText(0);
