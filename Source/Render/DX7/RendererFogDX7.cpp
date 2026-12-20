@@ -71,7 +71,6 @@ void CRendererDX7::ApplyFog() {
     D3DDEVICEDESC7 capsPair[2];
     capsPair[0] = g_emptyCapabilitiesDX7;
     D3DMATRIX identity;
-    identity._24 = 0.0f;
     if (g_deviceOwnerDX7)
       capsPair[1] = g_deviceOwnerDX7->caps;
     else
@@ -95,6 +94,7 @@ void CRendererDX7::ApplyFog() {
     identity._33 = 1.0f;
     identity._22 = 1.0f;
     identity._11 = 1.0f;
+    identity._24 = 0.0f;
     D3DMATRIX projection;
     PerspectiveMatrixDX7(projection, 0.26179934f, this->viewport.aspect, 10.0f, 1500.0f);
     this->device->SetTransform(D3DTRANSFORMSTATE_WORLD, &identity);
