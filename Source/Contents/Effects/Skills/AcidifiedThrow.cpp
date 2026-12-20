@@ -78,7 +78,7 @@ __declspec(noinline) CAcidifiedThrow::~CAcidifiedThrow() {
 // FUNCTION: fn_46015
 vector3d CAcidifiedThrow::PointOnCurve(vector3d start, vector3d control, vector3d end, float t) {
   const float oneMinusT = 1.0f - t;
-  const vector3d first = start * static_cast<float>(std::pow(static_cast<double>(oneMinusT), 2.0));
+  const vector3d first = start * static_cast<float>(std::pow(static_cast<double>(1.0f - t), 2.0));
   const vector3d third = end * static_cast<float>(std::pow(static_cast<double>(t), 2.0));
   const vector3d second = control * ((t + t) * oneMinusT);
   return vector3d{second.x + third.x + first.x, second.y + third.y + first.y, second.z + third.z + first.z};
@@ -248,7 +248,7 @@ void CAcidifiedThrow::OnProcess() {
   __int64 activeCount = 0;
   for (__int64 i = 0; i < 3; ++i) {
     if (this->impactEmitters[i]) {
-      if (!IsParticleActive(this->impactEmitters[i])) {
+      if (IsParticleActive(this->impactEmitters[i]) != true) {
         FreeParticle(this->impactEmitters[i]);
         this->impactEmitters[i] = nullptr;
       } else {
