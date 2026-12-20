@@ -289,9 +289,9 @@ static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* 
   width = std::max(width, 0.0f);
 
   const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-  const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
-  const float cosAngle = g_cosTable[angle];
-  const float sinAngle = g_sinTable[angle];
+  const float rotation = static_cast<float>(step * segment) + particle->angle;
+  const float cosAngle = g_cosTable[static_cast<int>(rotation) % 360];
+  const float sinAngle = g_sinTable[static_cast<int>(rotation) % 360];
   const float flat = width * g_cosTable[particle->phaseParameter];
   const float rise = width * g_sinTable[particle->phaseParameter];
   float outer[3];
@@ -315,19 +315,22 @@ static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* 
   outerY = innerY - rise;
   outerZ += innerZ;
 
-  innerX += particle->offsetX;
-  innerY += particle->offsetY;
-  innerZ += particle->offsetZ;
-  outerX += particle->offsetX;
-  outerY += particle->offsetY;
-  outerZ += particle->offsetZ;
+  RenderVertex& outerVertex = particle->vertices[1];
+  RenderVertex& innerVertex = particle->vertices[3];
+  const vector3d& offset = particle->offset;
+  innerX += offset.x;
+  innerY += offset.y;
+  innerZ += offset.z;
+  outerX += offset.x;
+  outerY += offset.y;
+  outerZ += offset.z;
 
-  particle->vertices[3].y = innerY;
-  particle->vertices[3].x = innerX;
-  particle->vertices[1].y = outerY;
-  particle->vertices[1].z = outerZ;
-  particle->vertices[3].z = innerZ;
-  particle->vertices[1].x = outerX;
+  outerVertex.x = outerX;
+  outerVertex.y = outerY;
+  outerVertex.z = outerZ;
+  innerVertex.x = innerX;
+  innerVertex.y = innerY;
+  innerVertex.z = innerZ;
 
   if (segment != 0) {
     particle->vertices[0].x = self->previousPoints[1].x;
