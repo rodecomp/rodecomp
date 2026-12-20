@@ -2720,7 +2720,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (g_windowMgr.itemWnd == nullptr) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OPEN_ITEMWND_TO_THROW)), 0xFF, 0, 0, 0);
         this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-        return 0;
+        break;
       }
       if (g_session.m_lockItemDrop) {
         this->drag.source = DRAG_NONE;
