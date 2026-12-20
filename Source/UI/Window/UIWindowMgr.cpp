@@ -4983,10 +4983,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\bg_back1.tga")));
     if (background && bitmap) {
       background->SetSize(bitmap->image.width, bitmap->image.height);
-      background->Move((g_renderer->viewport.width - background->geometry.width) / 2, (g_renderer->viewport.height - background->geometry.height) / 2);
+      background->Move((g_renderer->viewport.width - background->geometry.width) / 2, (g_renderer->viewport.height - background->Height()) / 2);
       this->AddRendered(background);
       window->SetSize(background->geometry.width, background->geometry.height);
-      window->Move((g_renderer->viewport.width - background->geometry.width) / 2, (g_renderer->viewport.height - background->geometry.height) / 2);
+      window->Move((g_renderer->viewport.width - background->geometry.width) / 2, (g_renderer->viewport.height - background->Height()) / 2);
       this->AddRendered(window);
     }
     g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
@@ -6977,7 +6977,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       break;
     }
     window->SetSize(300, 150);
-    window->Move((g_renderer->viewport.width - window->geometry.width) / 2, (g_renderer->viewport.height - window->geometry.height) / 2);
+    window->Move((g_renderer->viewport.width - window->geometry.width) / 2, (g_renderer->viewport.height - window->Height()) / 2);
     window->Show(WINDOW_VISIBLE);
     this->AddRendered(window);
     break;
@@ -7546,7 +7546,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (window == nullptr) {
       window = new UIAccountLimitedToolWnd();
       window->SetSize(390, 350);
-      window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->geometry.height / 2);
+      window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->Height() / 2);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);
     }
@@ -7595,7 +7595,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = new UIAdvenPartyBoardWnd();
       this->advenPartyBoardWnd = static_cast<UIAdvenPartyBoardWnd*>(window);
       window->SetSize(480, 340);
-      window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->geometry.height / 2);
+      window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->Height() / 2);
       this->AddRendered(window);
       this->advenPartyBoardWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->advenPartyBoardWndInfo.x), 0, 0, 0);
     }
@@ -7617,7 +7617,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = new UIRequestJoinPartyWnd();
       this->requestJoinPartyWnd = static_cast<UIRequestJoinPartyWnd*>(window);
       window->SetSize(220, 160);
-      window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->geometry.height / 2);
+      window->Move(g_renderer->viewport.centerX - window->geometry.width / 2, g_renderer->viewport.centerY - window->Height() / 2);
       this->AddRendered(window);
     }
     break;
@@ -7686,7 +7686,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       }
       window = new UIRuneSystemWnd();
       window->SetSize(910, 539);
-      window->Move(static_cast<int>((g_renderer->viewport.width - window->geometry.width) * 0.5), static_cast<int>((g_renderer->viewport.height - window->geometry.height) * 0.5));
+      window->Move(static_cast<int>((g_renderer->viewport.width - window->geometry.width) * 0.5), static_cast<int>((g_renderer->viewport.height - window->Height()) * 0.5));
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);
