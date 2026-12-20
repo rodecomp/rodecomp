@@ -9496,16 +9496,26 @@ void CGameMode::Update() {
             int cellX = x;
             int cellY = y;
             if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
-              if (this->IsValidCell(x, y) || this->GetClosestValidCell(&cellX, &cellY)) {
-                x = cellX;
-                y = cellY;
+              bool valid = this->IsValidCell(x, y);
+              if (!valid) {
+                valid = this->GetClosestValidCell(&cellX, &cellY);
+                if (valid) {
+                  x = cellX;
+                  y = cellY;
+                }
+              }
+              if (valid) {
                 if (g_windowMgr.menuWnd != nullptr) {
                   g_windowMgr.CloseWindow(WID_MENUWND);
                 }
-                this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, x, y, 0, 0, 0, 0);
+                CPlayer* player = this->scene->player;
+                const std::int64_t targetY = y;
+                player->SendMsg(nullptr, AM_REQ_MOVE, x, targetY, 0, 0, 0, 0);
               }
             } else {
-              this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, x, y, 0, 0, 0, 0);
+              CPlayer* player = this->scene->player;
+              const std::int64_t targetY = y;
+              player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, x, targetY, 0, 0, 0, 0);
             }
           }
         }
