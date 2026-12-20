@@ -157,13 +157,17 @@ __forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
   const float& sine = sineValues[0];
 
   EffectPoint points[4];
+  EffectPoint& base = points[0];
+  EffectPoint& edge = points[1];
   const float scale = particle->scale;
-  points[0].x = scale * cosine + 0.0f;
-  points[0].y = scale * 0.0f - particle->animationParameter;
-  points[0].z = scale * sine + 0.0f;
-  points[1].y = this->width + points[0].y;
-  points[1].x = (cosine + 0.0f) * this->width + points[0].x;
-  points[1].z = (sine + 0.0f) * this->width + points[0].z;
+  const vector3d start = {cosine * scale + 0.0f, 0.0f * scale - particle->animationParameter, sine * scale + 0.0f};
+  base.x = start.x;
+  base.y = start.y;
+  base.z = start.z;
+  const vector3d end = {this->width * (cosine + 0.0f) + start.x, this->width + start.y, this->width * (sine + 0.0f) + start.z};
+  edge.x = end.x;
+  edge.y = end.y;
+  edge.z = end.z;
 
   matrix transform;
   transform.MakeXRotation(this->rotation.x / g_angleDivisor * 3.141592f);
