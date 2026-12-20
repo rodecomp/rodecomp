@@ -6512,7 +6512,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->homunculusSkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->homunculusSkillWndInfo.x), 0, 0, 0);
     }
     this->homunculusSkillWnd->skillTab = SKILL_LIST_TAB_HOMUNCULUS;
-    this->homunculusSkillWnd->Show(WINDOW_VISIBLE);
+    window->Show(WINDOW_VISIBLE);
     this->homunculusSkillWndVisible = 1;
     break;
   case WID_MERINFOWND:
@@ -6619,7 +6619,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->mercenarySkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->mercenarySkillWndInfo.x), 0, 0, 0);
     }
     this->mercenarySkillWnd->skillTab = SKILL_LIST_TAB_MERCENARY;
-    this->mercenarySkillWnd->Show(WINDOW_VISIBLE);
+    window->Show(WINDOW_VISIBLE);
     this->mercenarySkillWndVisible = 1;
     break;
   case WID_AUTOMESSAGEWND:
@@ -7729,10 +7729,12 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   if (window) {
     window->SetId(id);
     this->windows[(WindowId&)id] = window;
-    UIWindow* root = window;
-    while (root->parent) {
-      root = root->parent;
-    }
+    UIWindow* root;
+    UIWindow* parent = window;
+    do {
+      root = parent;
+      parent = root->parent;
+    } while (parent != nullptr);
     this->keyboardCommandRootWnd = root;
   }
 
@@ -7755,23 +7757,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   }
 
   if (notify) {
-    switch (id) {
-    case WID_JOINGUILDACCEPTWND:
-      this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_JOIN_GUILD_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
-      break;
-    case WID_ALLYGUILDACCEPTWND:
-      this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_ALLY_GUILD_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
-      break;
-    case WID_JOINFRIENDACCEPTWND:
-      this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_JOIN_FRIEND_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
-      break;
-    case WID_JOINPARTYACCEPTWND:
-      this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_JOIN_PARTY_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
-      break;
-    case WID_EXCHANGEACCEPTWND:
-      this->SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTIFY_EXCHANGE_ACCEPT_WND)), 0xFFFF00, 0, 0, 0);
-      break;
-    }
+    this->NotifyAcceptWindow(id);
   }
   return window;
 }
