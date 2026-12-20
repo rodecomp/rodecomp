@@ -66,6 +66,20 @@ namespace {
       return reinterpret_cast<const char*>(this->m_text);
     }
 
+    // INLINED
+    void Decrypt() {
+      if (this->m_encrypted) {
+        utility::XorBytes(this->m_text, Length, Key);
+        this->m_encrypted = false;
+      }
+    }
+
+    // INLINED
+    const char* DecryptedText() {
+      this->Decrypt();
+      return reinterpret_cast<const char*>(this->m_text);
+    }
+
     /* 0000 */ std::uint8_t m_text[Length];
     bool m_encrypted;
   };
