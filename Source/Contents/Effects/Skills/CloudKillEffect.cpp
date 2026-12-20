@@ -159,9 +159,12 @@ void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   AdvanceSpriteVelocity(particle);
   auto& positionRef = particle->position;
-  positionRef.z = center.z + particle->originZ + particle->velocity.z;
-  positionRef.x = center.x + particle->originX + particle->velocity.x;
-  positionRef.y = center.y + particle->originY + particle->velocity.y;
+  positionRef.z = center.z + particle->velocity.z;
+  positionRef.z += particle->originZ;
+  positionRef.x = center.x + particle->velocity.x;
+  positionRef.x += particle->originX;
+  positionRef.y = center.y + particle->velocity.y;
+  positionRef.y += particle->originY;
   particle->angle = particle->spin + particle->angle;
   float& animationParameterRef = particle->animationParameter;
   float fade = animationParameterRef;
