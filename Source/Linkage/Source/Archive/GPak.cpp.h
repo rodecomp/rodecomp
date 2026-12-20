@@ -778,7 +778,8 @@ template <>
 inline PakKeyMaterial PakObfuscated<PakKeyMaterial>::Unmask() const {
   std::uint8_t bytes[sizeof(PakKeyMaterial)];
   for (std::size_t i = 0; i < sizeof(PakKeyMaterial); ++i) {
-    bytes[i] = this->m_data[i] ^ this->m_mask[i % 4] ^ this->m_mask[i % 4 + 1];
+    const std::size_t index = i % 4;
+    bytes[i] = this->m_data[i] ^ this->m_mask[index] ^ this->m_mask[index + 1];
   }
 
   return std::bit_cast<PakKeyMaterial>(bytes);
