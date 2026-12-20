@@ -36,7 +36,7 @@ void ModelTextureChannels::Sample(float frame, ModelTextureTransform& output) {
 
 // OFFSET: 0x00541160
 // FUNCTION: fn_01728
-__declspec(safebuffers) void ModelKeyList1::Read(CFile& file) {
+void ModelKeyList1::Read(CFile& file) {
   int count = 0;
   file.Read(&count, sizeof(count));
   for (int i = 0; i < count; ++i) {
@@ -48,7 +48,7 @@ __declspec(safebuffers) void ModelKeyList1::Read(CFile& file) {
 
 // OFFSET: 0x005411E0
 // FUNCTION: fn_01729
-__declspec(safebuffers) void ModelKeyList2::Read(CFile& file) {
+void ModelKeyList2::Read(CFile& file) {
   int count;
   file.Read(&count, sizeof(count));
   for (int i = 0; i < count; ++i) {
@@ -60,11 +60,11 @@ __declspec(safebuffers) void ModelKeyList2::Read(CFile& file) {
 
 // OFFSET: 0x00541250
 // FUNCTION: fn_01730
-__declspec(safebuffers) void ModelKeyList3::Read(CFile& file) {
+void ModelKeyList3::Read(CFile& file) {
   int count = 0;
   file.Read(&count, sizeof(count));
   for (int i = 0; i < count; ++i) {
-    ModelRotationKey key{0, {0.0f, 0.0f, 0.0f, 1.0f}};
+    ModelRotationKey key{0, 0.0f, 0.0f, 0.0f, 1.0f};
     file.Read(&key, sizeof(key));
     this->emplace_back(key);
   }
@@ -72,7 +72,7 @@ __declspec(safebuffers) void ModelKeyList3::Read(CFile& file) {
 
 // OFFSET: 0x00541350
 // FUNCTION: fn_01731
-__declspec(safebuffers) void ModelKeyList4::Read(CFile& file) {
+void ModelKeyList4::Read(CFile& file) {
   int count = 0;
   file.Read(&count, sizeof(count));
   for (int i = 0; i < count; ++i) {

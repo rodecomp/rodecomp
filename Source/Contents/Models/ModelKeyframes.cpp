@@ -66,62 +66,62 @@ struct ModelScaleKeysV2 : std::vector<ModelVectorKey> {
 
 // OFFSET: 0x0053FB40
 // FUNCTION: fn_01711
-ModelQuaternionKey::ModelQuaternionKey() : frame(0), rotation{0.0f, 0.0f, 0.0f, 1.0f} {
+ModelQuaternionKey::ModelQuaternionKey() : frame(0), x(0.0f), y(0.0f), z(0.0f), w(1.0f) {
 }
 
 // OFFSET: 0x0053FF20
 // FUNCTION: fn_01715
-__declspec(safebuffers) void LegacyPositionTrack::Add(int frame, float x, float y, float z) {
+void LegacyPositionTrack::Add(int frame, float x, float y, float z) {
   ModelPositionKey key;
   key.frame = frame;
-  key.position[0] = x;
-  key.position[1] = y;
-  key.position[2] = z;
+  key.x = x;
+  key.y = y;
+  key.z = z;
   this->push_back(key);
 }
 
 // OFFSET: 0x0053FFE0
 // FUNCTION: fn_01716
-__declspec(safebuffers) void LegacyRotationTrack::Add(int frame, float x, float y, float z, float angle) {
+void LegacyRotationTrack::Add(int frame, float x, float y, float z, float angle) {
   angle *= 0.5f;
   const float sine = ClientSin(angle);
   ModelRotationKey key;
   key.frame = frame;
-  key.rotation[0] = sine * x;
-  key.rotation[1] = sine * y;
-  key.rotation[2] = sine * z;
-  key.rotation[3] = ClientCos(angle);
+  key.x = sine * x;
+  key.y = sine * y;
+  key.z = sine * z;
+  key.w = ClientCos(angle);
   this->push_back(std::move(key));
 }
 
 // OFFSET: 0x00540080
 // FUNCTION: fn_48679
-__declspec(safebuffers) void ModelQuaternionKeys::Add(int frame, float x, float y, float z, float angle) {
+void ModelQuaternionKeys::Add(int frame, float x, float y, float z, float angle) {
   angle *= 0.5f;
   const float sine = ClientSin(angle);
   ModelQuaternionKey key;
   key.frame = frame;
-  key.rotation[0] = sine * x;
-  key.rotation[1] = sine * y;
-  key.rotation[2] = sine * z;
-  key.rotation[3] = ClientCos(angle);
+  key.x = sine * x;
+  key.y = sine * y;
+  key.z = sine * z;
+  key.w = ClientCos(angle);
   this->push_back(std::move(key));
 }
 
 // OFFSET: 0x00540120
 // FUNCTION: fn_01717
-__declspec(safebuffers) void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, float x, float y, float z, float angle) {
+void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, float x, float y, float z, float angle) {
   angle *= 0.5f;
   const float sine = ClientSin(angle);
   ModelScaleKey key;
   key.frame = frame;
-  key.scale[0] = scaleX;
-  key.scale[1] = scaleY;
-  key.scale[2] = scaleZ;
-  key.rotation[0] = sine * x;
-  key.rotation[1] = sine * y;
-  key.rotation[2] = sine * z;
-  key.rotation[3] = ClientCos(angle);
+  key.scaleX = scaleX;
+  key.scaleY = scaleY;
+  key.scaleZ = scaleZ;
+  key.x = sine * x;
+  key.y = sine * y;
+  key.z = sine * z;
+  key.w = ClientCos(angle);
   this->push_back(key);
 }
 

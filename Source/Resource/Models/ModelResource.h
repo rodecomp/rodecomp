@@ -25,7 +25,9 @@ struct ModelPositionKey {
   ModelPositionKey() {}
 
   /* 0000 */ int frame;
-  /* 0004 */ float position[3];
+  /* 0004 */ float x;
+  /* 0008 */ float y;
+  /* 000C */ float z;
 };
 
 struct ModelScaleKey {
@@ -34,13 +36,21 @@ struct ModelScaleKey {
     return *this;
   }
   /* 0000 */ int frame;
-  /* 0004 */ float scale[3];
-  /* 0010 */ float rotation[4];
+  /* 0004 */ float scaleX;
+  /* 0008 */ float scaleY;
+  /* 000C */ float scaleZ;
+  /* 0010 */ float x;
+  /* 0014 */ float y;
+  /* 0018 */ float z;
+  /* 001C */ float w;
 };
 
 struct ModelQuaternionKey {
   /* 0000 */ int frame;
-  /* 0004 */ float rotation[4];
+  /* 0004 */ float x;
+  /* 0008 */ float y;
+  /* 000C */ float z;
+  /* 0010 */ float w;
 
   ModelQuaternionKey();
 };
@@ -50,7 +60,7 @@ struct ModelRotationKey {
   // INLINED
   ModelRotationKey() {}
   // INLINED
-  ModelRotationKey(int frame, const float (&rotation)[4]) : frame(frame), rotation{rotation[0], rotation[1], rotation[2], rotation[3]} {}
+  ModelRotationKey(int frame, float x, float y, float z, float w) : frame(frame), x(x), y(y), z(z), w(w) {}
   ModelRotationKey& operator=(const ModelQuaternionKey& key) {
     std::memcpy(this, &key, sizeof(*this));
     return *this;
@@ -58,7 +68,10 @@ struct ModelRotationKey {
 
   void Interpolate(float amount, const ModelRotationKey& first, const ModelRotationKey& second, int spins);
   /* 0000 */ int frame;
-  /* 0004 */ float rotation[4];
+  /* 0004 */ float x;
+  /* 0008 */ float y;
+  /* 000C */ float z;
+  /* 0010 */ float w;
 };
 
 struct ModelTextureKey {

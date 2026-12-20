@@ -8,18 +8,18 @@
 // OFFSET: 0x00554B90
 // FUNCTION: fn_02029
 void matrix::MakeRotation(const ModelRotationKey& key) {
-  const float x2 = key.rotation[0] + key.rotation[0];
-  const float y2 = key.rotation[1] + key.rotation[1];
-  const float z2 = key.rotation[2] + key.rotation[2];
-  const float wx = key.rotation[3] * x2;
-  const float wy = key.rotation[3] * y2;
-  const float wz = key.rotation[3] * z2;
-  const float xx = key.rotation[0] * x2;
-  const float xy = key.rotation[0] * y2;
-  const float xz = key.rotation[0] * z2;
-  const float yy = key.rotation[1] * y2;
-  const float yz = key.rotation[1] * z2;
-  const float zz = key.rotation[2] * z2;
+  const float x2 = key.x + key.x;
+  const float y2 = key.y + key.y;
+  const float z2 = key.z + key.z;
+  const float wx = key.w * x2;
+  const float wy = key.w * y2;
+  const float wz = key.w * z2;
+  const float xx = key.x * x2;
+  const float xy = key.x * y2;
+  const float xz = key.x * z2;
+  const float yy = key.y * y2;
+  const float yz = key.y * z2;
+  const float zz = key.z * z2;
 
   this->values[0] = 1.0f - (yy + zz);
   this->values[1] = xy + wz;
@@ -38,8 +38,10 @@ void matrix::MakeRotation(const ModelRotationKey& key) {
 // OFFSET: 0x00541B30
 // FUNCTION: fn_01736
 void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, const ModelRotationKey& second, int spins) {
-  float magnitude = ((second.rotation[1] * first.rotation[1] + second.rotation[0] * first.rotation[0]) + first.rotation[2] * second.rotation[2]) +
-                    first.rotation[3] * second.rotation[3];
+  float magnitude = first.y * second.y;
+  magnitude += first.x * second.x;
+  magnitude += first.z * second.z;
+  magnitude += first.w * second.w;
   bool flip = false;
   if (magnitude < 0.0f) {
     magnitude = -magnitude;
@@ -65,8 +67,8 @@ void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, 
     secondWeight = -secondWeight;
   }
 
-  this->rotation[0] = first.rotation[0] * firstWeight + second.rotation[0] * secondWeight;
-  this->rotation[1] = secondWeight * second.rotation[1] + firstWeight * first.rotation[1];
-  this->rotation[2] = firstWeight * first.rotation[2] + secondWeight * second.rotation[2];
-  this->rotation[3] = firstWeight * first.rotation[3] + secondWeight * second.rotation[3];
+  this->x = first.x * firstWeight + second.x * secondWeight;
+  this->y = secondWeight * second.y + firstWeight * first.y;
+  this->z = firstWeight * first.z + secondWeight * second.z;
+  this->w = firstWeight * first.w + secondWeight * second.w;
 }
