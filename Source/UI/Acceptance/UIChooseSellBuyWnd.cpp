@@ -13205,9 +13205,9 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_viewButton->Move(6, viewY);
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode->HasInventoryItem(std::atoi(this->m_item.itemId.c_str()))) {
-      const int y = IsBookItem(std::atoi(this->m_item.itemId.c_str())) * 100 - 94;
+      const int offset = IsBookItem(std::atoi(this->m_item.itemId.c_str())) * 100;
       for (int index = 0; index < 2; ++index) {
-        this->m_readButtons[index]->Move(this->m_readButtons[index]->FrameWidth(0, 0) * index + 6, y);
+        this->m_readButtons[index]->Move(this->m_readButtons[index]->FrameWidth(0, 0) * index + 6, offset - 94);
       }
       if (IsBookItem(std::atoi(this->m_item.itemId.c_str()))) {
         this->m_readButtons[1]->animate = 1;
@@ -13402,13 +13402,14 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     for (unsigned index = 0; index < descriptions.size(); ++index) {
       lines.push_back(descriptions[index]);
     }
-    const int viewY = IsItemCard(std::atoi(this->m_item.itemId.c_str())) * 100 - 94;
+    const int viewOffset = IsItemCard(std::atoi(this->m_item.itemId.c_str())) * 100;
+    const int viewY = viewOffset - 94;
     this->m_viewButton->Move(6, viewY);
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode->HasInventoryItem(std::atoi(this->m_item.itemId.c_str()))) {
-      const int y = IsBookItem(std::atoi(this->m_item.itemId.c_str())) * 100 - 94;
+      const int offset = IsBookItem(std::atoi(this->m_item.itemId.c_str())) * 100;
       for (int index = 0; index < 2; ++index) {
-        this->m_readButtons[index]->Move(this->m_readButtons[index]->FrameWidth(0, 0) * index + 6, y);
+        this->m_readButtons[index]->Move(this->m_readButtons[index]->FrameWidth(0, 0) * index + 6, offset - 94);
       }
     }
     this->m_viewer->Clear();
