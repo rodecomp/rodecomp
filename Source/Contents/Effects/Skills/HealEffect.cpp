@@ -812,9 +812,9 @@ void CHealEffect::OnProcess() {
       const float sine = g_sinTable[angle];
       const float tiltSin = g_sinTable[particle->phaseParameter];
       const float reach = height * tiltCos;
+      const float reachZ = reach * sine;
       const float reachXValues[1] = {reach * cosine};
       const float& reachX = reachXValues[0];
-      const float reachZ = reach * sine;
       const float rise = height * tiltSin;
 
       EffectPoint points[2];
