@@ -178,6 +178,23 @@ void UINavigationV4Wnd::DrawMapTexture(int x, int y, int size) {
   }
 }
 
+// OFFSET: 0x005C4370
+// FUNCTION: fn_48903
+bool UINavigationV4Wnd::DrawPlayerMarker(int x, int y, float size) {
+  int column = 0;
+  int row = 0;
+  if (g_navigationManager.PlayerCell(&column, &row)) {
+    NaviCell view;
+    g_navigationManager.MapCellToView(&view, g_session.m_navigationPlayerMap, column, row, size);
+    this->DrawBitmap(
+      view.x + x - 9, view.y + y - 17,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\ico_location.bmp"))), true
+    );
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x005C45D0
 // FUNCTION: fn_03568
 bool UINavigationV4Wnd::IsListShown() const {
@@ -836,16 +853,7 @@ void UINavigationV4Wnd::Paint() {
       );
     }
 
-    int column = 0;
-    int row = 0;
-    if (g_navigationManager.PlayerCell(&column, &row)) {
-      NaviCell view;
-      g_navigationManager.MapCellToView(&view, g_session.m_navigationPlayerMap, column, row, 266.0f);
-      this->DrawBitmap(
-        view.x - 6, view.y + 29,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\navigation_interface3\\ico_location.bmp"))), true
-      );
-    }
+    this->DrawPlayerMarker(3, 46, 266.0f);
     return;
   }
 
