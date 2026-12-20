@@ -16,6 +16,8 @@ public:
   HRESULT Initialize(HWND window, GUID* drawIdentity, const GUID* renderIdentity, const DDSURFACEDESC2* mode, DWORD flags);
   HRESULT CreateDevice(GUID* drawIdentity, const GUID* renderIdentity, const DDSURFACEDESC2* mode, DWORD flags);
   HRESULT CreateSurfaces(const DDSURFACEDESC2* mode, DWORD flags);
+  HRESULT CreateDirectDraw(GUID* drawIdentity, DWORD flags);
+  HRESULT CreateDirect3D(const GUID* renderIdentity, DWORD flags);
   HRESULT Close();
   void DestroyRenderer(CRenderer* renderer);
   HRESULT Clear(DWORD color);
