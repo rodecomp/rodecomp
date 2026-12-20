@@ -5867,7 +5867,7 @@ void ShowCurrentMapName() {
 }
 
 // GLOBAL: gl_25129
-char g_chatLogPath[260];
+char g_chatLogPath[256];
 
 // OFFSET: 0x00CED760
 // FUNCTION: fn_21369
