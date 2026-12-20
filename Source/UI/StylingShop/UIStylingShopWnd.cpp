@@ -1043,7 +1043,8 @@ int UIStylingShopWnd::IsFavoriteVisible() {
   return 0;
 }
 
-// INLINED
+// OFFSET: 0x00825890
+// FUNCTION: fn_48917
 bool UIShowInfoWnd::CheckZeny(int zeny, int index) {
   if (g_session.m_zeny >= zeny) {
     this->m_checks[index]->SetTooltip("");
