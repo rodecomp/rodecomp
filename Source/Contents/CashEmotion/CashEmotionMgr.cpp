@@ -1039,12 +1039,12 @@ CashEmotionPackRefresh CCashEmotionMgr::RefreshUnownedPacks() {
   bool changed = false;
   const unsigned int now = this->ToServerTime(_time32(nullptr));
 
-  std::unordered_map<int, int> owned;
+  std::unordered_map<int, char> owned;
   for (int packId : this->m_ownedPacks) {
     owned.emplace(packId, 1);
   }
 
-  std::unordered_map<int, int> unowned;
+  std::unordered_map<int, char> unowned;
   for (int packId : this->m_unownedPacks) {
     unowned.emplace(packId, 1);
   }
@@ -1063,15 +1063,14 @@ CashEmotionPackRefresh CCashEmotionMgr::RefreshUnownedPacks() {
 
     const unsigned int startTime = pack->startTime;
     const unsigned int endTime = pack->endTime;
-    if ((startTime == 0 && endTime == 0) || (startTime == 0 && endTime != 0 && now < endTime) ||
-        (startTime != 0 && endTime == 0 && startTime <= now) ||
-        (startTime != 0 && endTime != 0 && now >= startTime && now < endTime)) {
+    if ((startTime == 0 && endTime == 0) || (endTime == 0 && startTime <= now) || (startTime <= 0 && now < endTime) ||
+        (now >= startTime && now < endTime)) {
       if (!owned.contains(packId)) {
         packs.push_back(packId);
       }
-    }
-    if ((startTime == 0 && endTime == 0) || (endTime == 0 && startTime <= now)) {
-      continue;
+      if ((startTime <= 0 && endTime == 0) || (endTime == 0 && startTime <= now)) {
+        continue;
+      }
     }
 
     if (startTime > now && static_cast<int>(startTime) < nextTime) {
