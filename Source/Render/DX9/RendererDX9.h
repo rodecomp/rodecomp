@@ -52,6 +52,8 @@ public:
   void DrawAlphaQueues();
   void DrawAuxiliaryQueue();
   void DrawBaseQueue();
+  void DrawLightmapOverlayQueue();
+  void DrawLightmappedQueue();
   void DrawQueues();
   void ApplyFog();
   bool SaveScreenshot(const char* filename, int format, CTexture* overlay, const tagRECT* rectangle);
