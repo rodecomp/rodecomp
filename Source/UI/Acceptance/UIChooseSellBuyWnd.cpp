@@ -7311,7 +7311,7 @@ ITEM_INFO UIExchangeWnd::ItemAt(int x, int y) {
   } else {
     it = this->m_otherItems.begin();
     if (row == 0) {
-      if (it == this->m_otherItems.end()) {
+      if (this->m_otherItems.end() == it) {
         return ITEM_INFO(0);
       }
       return *it;
