@@ -193,7 +193,7 @@ constexpr auto std::vector<std::pair<int,int>,std::allocator<std::pair<int,int>>
 
   const size_type _Newsize = _Oldsize + 1;
   const size_type _Newcapacity = _Calculate_growth(_Newsize);
-  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Newvec = _Alty_traits::allocate(_Al, _Newcapacity);
   const pointer _Constructed_last = _Newvec + _Whereoff + 1;
   pointer _Constructed_first = _Constructed_last;
 
