@@ -3118,6 +3118,12 @@ void EquipmentProperties::CEquipmentPropertiesMgr::Rebuild() {
   this->m_dirty = false;
 }
 
+// OFFSET: 0x006B75E0
+// FUNCTION: fn_48876
+void EquipmentProperties::CEquipmentPropertiesMgr::SetDisplayValue(const int& key, const unsigned int& value) {
+  this->displayValues[key].value = value;
+}
+
 // OFFSET: 0x006B75C0
 // FUNCTION: fn_06208
 void EquipmentProperties::CEquipmentPropertiesMgr::SetCurrentEquipment(CEquipment* equipment) {
@@ -4942,10 +4948,7 @@ int SetEquipTempValue(lua_State* state) {
     ++number;
   }
 
-  EquipmentProperties::CEquipmentPropertiesMgr* mgr = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
-  const std::pair<int, int> entry{args[0], args[1]};
-  std::unordered_map<int, EquipmentValueC>& displayValues = mgr->GetDisplayValues();
-  displayValues[entry.first] = EquipmentValueC{entry.second};
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->SetDisplayValue(args[0], args[1]);
   return 0;
 }
 

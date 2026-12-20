@@ -30,6 +30,11 @@ enum EquipmentExpansionKind : int {
 };
 
 struct EquipmentValueC {
+  // INLINED
+  EquipmentValueC() : value(0) {}
+  // INLINED
+  EquipmentValueC(int value) : value(value) {}
+
   /* 0000 */ int value;
 };
 
@@ -189,6 +194,7 @@ namespace EquipmentProperties {
     EquipmentPropertyDefinition* FindRandomOptionDefinition(const int& key);
     std::list<unsigned int>* FindSkillGroup(const unsigned int& key);
     std::unordered_map<int, EquipmentValueC>& GetDisplayValues();
+    void SetDisplayValue(const int& key, const unsigned int& value);
     bool HasFunctionPair(const std::uint64_t& key);
     EquipmentPropertyDefinition* FindDefinition(const std::uint64_t& key);
     int GetRefiningBonus(const int& first, const unsigned int& second, const unsigned int& third);
