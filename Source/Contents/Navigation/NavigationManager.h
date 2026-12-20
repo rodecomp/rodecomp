@@ -264,7 +264,7 @@ public:
   virtual int GetFlag() const;
   virtual const char* GetName() const;
   virtual const char* GetTitle() const;
-  virtual NaviCell* GetCell(NaviCell* out) const;
+  virtual std::pair<int, int> GetCell() const;
   virtual CNaviInfo* GetInfo() const;
   virtual bool SetId(int id);
   virtual void SetType(int type);
@@ -292,7 +292,7 @@ public:
 
   CNaviInfo* GetLinkedInfo() const;
   const char* GetLinkedName() const;
-  NaviCell GetLinkedCell() const;
+  std::pair<int, int> GetLinkedCell() const;
   void SetDepth(int depth);
   int GetDepth() const;
   std::vector<NaviLink>::iterator LinkedBegin();
@@ -309,7 +309,7 @@ public:
   int GetIndex() const override;
   const char* GetName() const override;
   const char* GetTitle() const override;
-  NaviCell* GetCell(NaviCell* out) const override;
+  std::pair<int, int> GetCell() const override;
   CNaviInfo* GetInfo() const override;
   bool SetId(int id) override;
   void SetType(int type) override;
@@ -485,7 +485,7 @@ public:
 
   bool SetDestination(CNaviInfo* info, int cellX, int cellY);
   CNaviInfo* GetInfo();
-  NaviCell* GetCell(NaviCell* out);
+  std::pair<int, int> GetCell();
   void Clear();
   void ClearAll();
   __declspec(noinline) bool AddDestination(CNaviInfo* info);
@@ -520,7 +520,7 @@ public:
   std::string GetCurrentTargetName() const;
   NavigationTarget GetSavedTarget() const;
   CNaviInfo* GetDestinationInfo();
-  NaviCell* GetDestinationCell(NaviCell* out);
+  std::pair<int, int> GetDestinationCell();
   void ClearData();
   bool IsCurrentTarget(const char* name) const;
   int GetCurrentTargetType() const;
@@ -600,7 +600,9 @@ public:
   void DrawRoute(const float* matrix);
   void DrawLocationMarker(const float* matrix, int x, int y, std::uint32_t color);
   void CheckArrival(int cellX, int cellY);
+  bool SelectRouteFrom(CNaviInfo* info, std::pair<int, int> cell);
   int RouteFromPlayer();
+  bool IsPlayerAtTarget(std::pair<int, int> cell);
   int Navigate(std::pair<int, int> cell);
   int LoadReplayState(const std::vector<unsigned char>& data);
   void ResumeRoute();

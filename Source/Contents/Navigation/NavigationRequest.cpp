@@ -50,10 +50,8 @@ const char* CNavi_Object::GetName() const {
 
 // OFFSET: 0x00B8E7F0
 // FUNCTION: fn_19484
-NaviCell* CNavi_Object::GetCell(NaviCell* out) const {
-  const NaviCell cell = {this->cell.first, this->cell.second};
-  *out = cell;
-  return out;
+std::pair<int, int> CNavi_Object::GetCell() const {
+  return this->cell;
 }
 
 // OFFSET: 0x00B8E810
@@ -172,8 +170,7 @@ int CNavigationManager::RequestRoute(std::pair<int, int> cell) {
 
   CNaviInfo* target = nullptr;
   const int type = this->savedTarget.type;
-  int destX = cell.first;
-  int destY = cell.second;
+  std::pair<int, int> destination = cell;
   if (type == NAVIGATION_TARGET_MOB) {
     if (info == static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo()) {
       return NAVIGATION_RESULT_MOB_TARGET_MAP;
@@ -194,10 +191,7 @@ int CNavigationManager::RequestRoute(std::pair<int, int> cell) {
   } else if (type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     target = object->GetInfo();
-    NaviCell npcCell;
-    const NaviCell* position = object->GetCell(&npcCell);
-    destX = position->x;
-    destY = position->y;
+    destination = object->GetCell();
   }
   if (info != target) {
     return NAVIGATION_RESULT_NOT_SAME_MAP;
@@ -209,10 +203,10 @@ int CNavigationManager::RequestRoute(std::pair<int, int> cell) {
   if (mode != nullptr) {
     mode->PlayerCell(&startX, &startY);
     this->UpdateGround();
-    if (!this->BuildRoute(startX, startY, destX, destY, false)) {
+    if (!this->BuildRoute(startX, startY, destination.first, destination.second, false)) {
       return NAVIGATION_RESULT_NOT_SAME_MAP;
     }
-    this->data.SetDestination(target, destX, destY);
+    this->data.SetDestination(target, destination.first, destination.second);
     this->drawRoute = true;
     this->routeFlag = true;
     this->drawDestination = true;

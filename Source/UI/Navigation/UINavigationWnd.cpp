@@ -321,9 +321,7 @@ void UINavigationWnd::RefreshRouteList() {
     this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
     std::memset(text, 0, sizeof(text));
-    NaviCell cellX;
-    NaviCell cellY;
-    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_S_D_D), npc->GetName(), npc->GetCell(&cellX)->x, npc->GetCell(&cellY)->y);
+    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_S_D_D), npc->GetName(), npc->GetCell().first, npc->GetCell().second);
     this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     lineOffset = 5;
   } else if (target.type == NAVIGATION_TARGET_MOB) {
@@ -353,9 +351,7 @@ void UINavigationWnd::RefreshRouteList() {
     this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
     std::memset(text, 0, sizeof(text));
-    NaviCell cellX;
-    NaviCell cellY;
-    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_D_D), g_navigationManager.GetDestinationCell(&cellX)->x, g_navigationManager.GetDestinationCell(&cellY)->y);
+    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_D_D), g_navigationManager.GetDestinationCell().first, g_navigationManager.GetDestinationCell().second);
     this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     lineOffset = 5;
   } else {
@@ -366,10 +362,6 @@ void UINavigationWnd::RefreshRouteList() {
   this->m_searchPanel->SetLineOffset(lineOffset);
 
   CNavi_Link* previous = nullptr;
-  NaviCell firstX;
-  NaviCell firstY;
-  NaviCell cellX;
-  NaviCell cellY;
   for (int index = 0; index < nodeCount; ++index) {
     std::memset(text, 0, 64);
     CNavi_Link* node = g_navigationManager.GetNode(index);
@@ -381,7 +373,7 @@ void UINavigationWnd::RefreshRouteList() {
         int row = 0;
         g_navigationManager.PlayerCell(&column, &row);
         std::sprintf(
-          text, LookupMessage(MSI_NAVIGATION_D_S_D_D_D_D), index, node->GetInfo()->GetName(), column, row, node->GetCell(&firstX)->x, node->GetCell(&firstY)->y
+          text, LookupMessage(MSI_NAVIGATION_D_S_D_D_D_D), index, node->GetInfo()->GetName(), column, row, node->GetCell().first, node->GetCell().second
         );
       }
     } else {
@@ -390,10 +382,10 @@ void UINavigationWnd::RefreshRouteList() {
         LookupMessage(MSI_NAVIGATION_D_S_D_D_D_D),
         index,
         node->GetInfo()->GetName(),
-        previous->GetLinkedCell().x,
-        previous->GetLinkedCell().y,
-        node->GetCell(&cellX)->x,
-        node->GetCell(&cellY)->y
+        previous->GetLinkedCell().first,
+        previous->GetLinkedCell().second,
+        node->GetCell().first,
+        node->GetCell().second
       );
     }
     previous = node;
@@ -408,25 +400,13 @@ void UINavigationWnd::RefreshRouteList() {
   int destinationY;
   if (nodeCount == 0) {
     g_navigationManager.PlayerCell(&startX, &startY);
-    {
-      NaviCell cell;
-      destinationX = g_navigationManager.GetDestinationCell(&cell)->x;
-    }
-    {
-      NaviCell cell;
-      destinationY = g_navigationManager.GetDestinationCell(&cell)->y;
-    }
+    destinationX = g_navigationManager.GetDestinationCell().first;
+    destinationY = g_navigationManager.GetDestinationCell().second;
   } else {
-    startX = previous->GetLinkedCell().x;
-    startY = previous->GetLinkedCell().y;
-    {
-      NaviCell cell;
-      destinationX = g_navigationManager.GetDestinationCell(&cell)->x;
-    }
-    {
-      NaviCell cell;
-      destinationY = g_navigationManager.GetDestinationCell(&cell)->y;
-    }
+    startX = previous->GetLinkedCell().first;
+    startY = previous->GetLinkedCell().second;
+    destinationX = g_navigationManager.GetDestinationCell().first;
+    destinationY = g_navigationManager.GetDestinationCell().second;
   }
 
   if (savedType == NAVIGATION_TARGET_NPC || savedType == NAVIGATION_TARGET_CELL) {

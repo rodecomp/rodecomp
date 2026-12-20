@@ -1148,14 +1148,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           int x = 1000;
           int y = 1000;
           if (type == NAVIGATION_TARGET_NPC) {
-            {
-              NaviCell cell;
-              x = object->GetCell(&cell)->x;
-            }
-            {
-              NaviCell cell;
-              y = object->GetCell(&cell)->y;
-            }
+            x = object->GetCell().first;
+            y = object->GetCell().second;
           }
           this->InsertNavigationLink(object->GetInfo()->GetName(), x, y);
         }
@@ -1375,13 +1369,11 @@ int UINavigationRuideWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::
 void UINavigationRuideWnd::RefreshRoute() {
   char text[50];
   std::memset(text, 0, sizeof(text));
-  NaviCell first;
-  NaviCell second;
   this->routeList->Clear();
 
   for (int index = 0; index < g_navigationManager.NodeCount(); ++index) {
     CNavi_Link* node = g_navigationManager.GetNode(index);
-    std::sprintf(text, "%s (%d %d)", node->GetInfo()->GetName(), node->GetCell(&first)->x, node->GetCell(&second)->y);
+    std::sprintf(text, "%s (%d %d)", node->GetInfo()->GetName(), node->GetCell().first, node->GetCell().second);
 
     UIListBox_NaviSearch* list = this->routeList;
     int icon;
@@ -1396,8 +1388,8 @@ void UINavigationRuideWnd::RefreshRoute() {
     list->Invalidate();
   }
 
-  if (g_navigationManager.GetDestinationCell(&first)->x > 0) {
-    std::sprintf(text, "%s (%d %d)", g_navigationManager.GetDestinationInfo()->GetName(), g_navigationManager.GetDestinationCell(&second)->x, g_navigationManager.GetDestinationCell(&first)->y);
+  if (g_navigationManager.GetDestinationCell().first > 0) {
+    std::sprintf(text, "%s (%d %d)", g_navigationManager.GetDestinationInfo()->GetName(), g_navigationManager.GetDestinationCell().first, g_navigationManager.GetDestinationCell().second);
   } else {
     std::sprintf(text, "%s", g_navigationManager.GetDestinationInfo()->GetName());
   }
@@ -1463,9 +1455,7 @@ std::string UINavigationV4Wnd::ObjectLabel(int type, void* object) {
 
   if (type == NAVIGATION_TARGET_NPC) {
     label.assign(static_cast<CNavi_Object*>(object)->GetInfo()->GetName());
-    NaviCell first;
-    NaviCell second;
-    std::sprintf(suffix, " [%d,%d]", static_cast<CNavi_Object*>(object)->GetCell(&second)->x, static_cast<CNavi_Object*>(object)->GetCell(&first)->y);
+    std::sprintf(suffix, " [%d,%d]", static_cast<CNavi_Object*>(object)->GetCell().first, static_cast<CNavi_Object*>(object)->GetCell().second);
     label.append(suffix);
   } else if (type == NAVIGATION_TARGET_MOB) {
     label.assign(static_cast<CNavi_Object*>(object)->GetInfo()->GetName());

@@ -165,9 +165,8 @@ __declspec(noinline) CNaviInfo* CNaviData::GetInfo() {
 
 // OFFSET: 0x00B888F0
 // FUNCTION: fn_19378
-__declspec(noinline) NaviCell* CNaviData::GetCell(NaviCell* out) {
-  *out = NaviCell{this->cellX, this->cellY};
-  return out;
+__declspec(noinline) std::pair<int, int> CNaviData::GetCell() {
+  return std::make_pair(this->cellX, this->cellY);
 }
 
 // OFFSET: 0x00B8A720
