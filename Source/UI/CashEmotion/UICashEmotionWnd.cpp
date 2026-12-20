@@ -274,6 +274,7 @@ public:
   UIBitmapButton* CreateButton(int x, int y, int width, int height, int id, const char* format, bool hasDisabled);
   void RefreshCurrentList();
   __declspec(noinline) void ShowPack(int packId);
+  int SendPurchaseRequest();
   void RefreshPackLists();
   __declspec(noinline) void ResetLists();
   int SetPeriod(int packId);
@@ -1067,6 +1068,18 @@ void UICashEmotionListWnd::ShowPack(int packId) {
   if (this->m_currentList) {
     this->m_currentList->SendMsg(this, UM_CASH_EMOTION_SELECT_PACK, packId, 0, 0, 0);
   }
+}
+
+// OFFSET: 0x007C7E00
+// FUNCTION: fn_48883
+int UICashEmotionListWnd::SendPurchaseRequest() {
+  CashEmotionPurchasePacket packet;
+  packet.id = ID_CZ_REQ_BUY_EMOTION_EXPANSION;
+  packet.packId = g_cashEmotionMgr->selectedPackId;
+  packet.itemId = g_cashEmotionMgr->purchaseItemId;
+  packet.price = g_cashEmotionMgr->GetPackPrice(packet.packId);
+  GetRagConnection().Send(sizeof(packet), &packet);
+  return 0;
 }
 
 // OFFSET: 0x007C7E50
