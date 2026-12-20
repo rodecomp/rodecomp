@@ -329,6 +329,11 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         }
         break;
       }
+      case CHAT_MESSAGE_PARTY_ITEM_PICKUP:
+      case CHAT_MESSAGE_PARTY_STATUS_CHANGE: {
+        const int length = static_cast<int>(std::strlen(reinterpret_cast<const char*>(a)));
+        break;
+      }
       }
 
       if (g_serviceType == ServiceGermany && std::strlen(name) > 24) {
