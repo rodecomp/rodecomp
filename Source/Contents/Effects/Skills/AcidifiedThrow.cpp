@@ -248,7 +248,7 @@ void CAcidifiedThrow::OnProcess() {
   __int64 activeCount = 0;
   for (__int64 i = 0; i < 3; ++i) {
     if (this->impactEmitters[i]) {
-      if (IsParticleActive(this->impactEmitters[i]) != true) {
+      if (IsParticleActive(this->impactEmitters[i]) == false) {
         FreeParticle(this->impactEmitters[i]);
         this->impactEmitters[i] = nullptr;
       } else {
