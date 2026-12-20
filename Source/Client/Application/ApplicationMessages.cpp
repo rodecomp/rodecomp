@@ -7,20 +7,9 @@
 #include <cstdint>
 #include <imm.h>
 
-// OFFSET: 0x00E57380
-// FUNCTION: fn_24357
-void PumpApplicationMessages() {
-  MSG message;
-
-  while (PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE)) {
-    if (message.message == WM_KEYDOWN && message.wParam == VK_PROCESSKEY) {
-      g_serverLanguage->ProcessKey(ImmGetVirtualKey(message.hwnd));
-    }
-
-    TranslateMessage(&message);
-    DispatchMessageA(&message);
-  }
-
+// OFFSET: 0x00E572D0
+// FUNCTION: fn_48888
+void UpdateWindowDrag() {
   if (g_windowDragging == true) {
     POINT point;
     GetCursorPos(&point);
@@ -41,4 +30,21 @@ void PumpApplicationMessages() {
       }
     }
   }
+}
+
+// OFFSET: 0x00E57380
+// FUNCTION: fn_24357
+void PumpApplicationMessages() {
+  MSG message;
+
+  while (PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE)) {
+    if (message.message == WM_KEYDOWN && message.wParam == VK_PROCESSKEY) {
+      g_serverLanguage->ProcessKey(ImmGetVirtualKey(message.hwnd));
+    }
+
+    TranslateMessage(&message);
+    DispatchMessageA(&message);
+  }
+
+  UpdateWindowDrag();
 }
