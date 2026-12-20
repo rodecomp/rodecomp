@@ -10687,22 +10687,7 @@ bool CRagEffect::OnProcess2() {
     }
     break;
   case EF_DRAGONSMOKE:
-    this->placement.position = this->state.parent->placement.position;
-    if (this->state.stateCnt == 0) {
-      this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, this->state.deltaPos);
-      this->scene.lastPrim->state.duration = this->state.duration;
-      this->scene.lastPrim->state.rollSpeed = 0.75f;
-      this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(ClampedRandom(30) + 75));
-      this->scene.lastPrim->state.transform.AppendYRotation(GetRadian(ClampedRandom(360)));
-      this->scene.lastPrim->state.deltaPos2.y = -9.0f;
-      this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(3) + 3) / 10.0f;
-      this->scene.lastPrim->state.size = 1.5f;
-      EffectPrimitiveState& fade = this->scene.lastPrim->state;
-      fade.fadeOutCnt = fade.duration - fade.duration / 3;
-      this->scene.lastPrim->SetSpriteName("이팩트\\굴뚝연기.spr");
-      this->scene.lastPrim->SetActionName("이팩트\\굴뚝연기.act");
-      this->scene.lastPrim->InitSegment();
-    }
+    this->DragonSmoke();
     break;
   case EF_CHEMICALPROTECTION:
     if (this->state.stateCnt == 0) {
@@ -21571,20 +21556,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_THUNDERSTORM2:
-    this->placement.position = this->state.parent->placement.position;
-    if (this->state.stateCnt == 0) {
-      PlayEffectWaveAt(*this, "effect\\EF_ThunderStorm.wav", 0.0f);
-      this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-      this->scene.lastPrim->state.duration = this->state.duration;
-      this->scene.lastPrim->state.renderFlag |= RSF_NO_DEPTH;
-      this->scene.lastPrim->state.pattern |= 0x200;
-      this->scene.lastPrim->state.deltaPos2.y = -4.5f;
-      this->scene.lastPrim->state.animSpeed = 2;
-      this->scene.lastPrim->state.size = 2.5f;
-      this->scene.lastPrim->SetSpriteName("이팩트\\썬더스톰.spr");
-      this->scene.lastPrim->SetActionName("이팩트\\썬더스톰.act");
-      this->scene.lastPrim->InitSegment();
-    }
+    this->Thunderstorm2();
     break;
   case EF_STIN4:
     if (this->state.stateCnt == 0) {
@@ -23046,11 +23018,7 @@ bool CRagEffect::OnProcess3() {
     this->WhiteRingRippleSized(29);
     break;
   case EF_NEW_SANCTUARY:
-    this->placement.position = this->state.parent->placement.position;
-    if (this->state.stateCnt == 0) {
-      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-      this->QuadRingStackSized("effect\\ring_yellow.tga", 33);
-    }
+    this->BeginSpell8();
     break;
   case EF_NEW_SAFETYWALL:
     this->placement.position = this->state.parent->placement.position;
@@ -23070,15 +23038,7 @@ bool CRagEffect::OnProcess3() {
     this->TexturedFanSweep("effect\\new_sonicwave\\new_sonicwave\\son_wave_00.tga", 0);
     break;
   case EF_NEW_EARTHDRIVE_CAST:
-    this->placement.position = this->state.parent->placement.position;
-    if (this->state.stateCnt == 0) {
-      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-        this->QuadRingStackSized("effect\\mineffect\\new_earthdrive\\ring_brown.tga", 33);
-      } else {
-        this->QuadRingStackSized("effect\\new_earthdrive\\ring_brown.tga", 33);
-      }
-    }
+    this->BeginSpellEarthDrive();
     break;
   case EF_NEW_PNEUMA:
     this->placement.position = this->state.parent->placement.position;
@@ -23261,12 +23221,7 @@ bool CRagEffect::OnProcess3() {
     this->TexturedClassChange(105);
     break;
   case EF_BEGINSPELL_RING_YELLOW:
-    this->placement.position = this->state.parent->placement.position;
-    if (this->state.stateCnt == 0) {
-      PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
-      this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 0);
-      this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 0);
-    }
+    this->BeginSpell9();
     break;
   case EF_BEGINSPELL_SWIRL:
     this->BeginSpellSwirl(45, "", 11);
@@ -24309,6 +24264,81 @@ bool CRagEffect::VenomDust() {
     PlayEffectWaveAt(*this, "effect\\assasin_poisonreact.wav", 0.0f);
   }
   return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+}
+
+// OFFSET: 0x00C0C140
+// FUNCTION: fn_48878
+void CRagEffect::BeginSpell8() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\ring_yellow.tga", 33);
+  }
+}
+
+// OFFSET: 0x00C0C1E0
+// FUNCTION: fn_48879
+void CRagEffect::BeginSpell9() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->TexturedQuadRingSized(45, "effect\\ring_yellow.tga", 0);
+    this->TexturedQuadRingSized(25, "effect\\ring_yellow.tga", 0);
+  }
+}
+
+// OFFSET: 0x00C0C340
+// FUNCTION: fn_48880
+void CRagEffect::BeginSpellEarthDrive() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      this->QuadRingStackSized("effect\\mineffect\\new_earthdrive\\ring_brown.tga", 33);
+    } else {
+      this->QuadRingStackSized("effect\\new_earthdrive\\ring_brown.tga", 33);
+    }
+  }
+}
+
+// OFFSET: 0x00C106A0
+// FUNCTION: fn_48881
+void CRagEffect::DragonSmoke() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, this->state.deltaPos);
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.rollSpeed = 0.75f;
+    this->scene.lastPrim->state.transform.MakeXRotation(GetRadian(ClampedRandom(30) + 75));
+    this->scene.lastPrim->state.transform.AppendYRotation(GetRadian(ClampedRandom(360)));
+    this->scene.lastPrim->state.deltaPos2.y = -9.0f;
+    this->scene.lastPrim->state.speed = static_cast<float>(ClampedRandom(3) + 3) / 10.0f;
+    this->scene.lastPrim->state.size = 1.5f;
+    EffectPrimitiveState& fade = this->scene.lastPrim->state;
+    fade.fadeOutCnt = fade.duration - fade.duration / 3;
+    this->scene.lastPrim->SetSpriteName("이팩트\\굴뚝연기.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\굴뚝연기.act");
+    this->scene.lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C3DA80
+// FUNCTION: fn_48882
+void CRagEffect::Thunderstorm2() {
+  this->placement.position = this->state.parent->placement.position;
+  if (this->state.stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_ThunderStorm.wav", 0.0f);
+    this->scene.lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->scene.lastPrim->state.duration = this->state.duration;
+    this->scene.lastPrim->state.renderFlag |= RSF_NO_DEPTH;
+    this->scene.lastPrim->state.pattern |= 0x200;
+    this->scene.lastPrim->state.deltaPos2.y = -4.5f;
+    this->scene.lastPrim->state.animSpeed = 2;
+    this->scene.lastPrim->state.size = 2.5f;
+    this->scene.lastPrim->SetSpriteName("이팩트\\썬더스톰.spr");
+    this->scene.lastPrim->SetActionName("이팩트\\썬더스톰.act");
+    this->scene.lastPrim->InitSegment();
+  }
 }
 
 // OFFSET: 0x00C2CF20

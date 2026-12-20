@@ -415,6 +415,11 @@ struct CRagEffect : CRenderObject {
   void BeginSpell6();
   void BeginSpell7();
   void BeginSpell();
+  void BeginSpell8();
+  void BeginSpell9();
+  void BeginSpellEarthDrive();
+  void DragonSmoke();
+  void Thunderstorm2();
   void ChangeCold();
   void ChangeDark();
   void ChangeEarth();
