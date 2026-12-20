@@ -62,14 +62,16 @@ void FuncDrawWNDChar::Draw(bool option) {
         continue;
       }
 
-      offset = offset + body;
+      offset.x += body.x;
+      offset.y += body.y;
     } else if (this->IsHeadgearLayer(layer)) {
       if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).act) {
         this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).act->Frame(this->m_action, this->m_motion), option);
       }
 
       FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, resource.act);
-      offset = offset + anchor;
+      offset.x += anchor.x;
+      offset.y += anchor.y;
     } else if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
       frame = this->SyncedFrame(layer);
     }
