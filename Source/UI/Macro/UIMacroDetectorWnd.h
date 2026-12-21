@@ -13,6 +13,7 @@ class UIBitmapButton;
 class UIMacroDetectorWnd : public UIFrameWnd {
 public:
   UIMacroDetectorWnd();
+  ~UIMacroDetectorWnd() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
   void Paint() override;

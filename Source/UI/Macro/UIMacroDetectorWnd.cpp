@@ -26,6 +26,15 @@ struct CaptchaAnswerPacket {
 static_assert(sizeof(CaptchaAnswerPacket) == 18);
 }
 
+// OFFSET: 0x007ED120
+// FUNCTION: fn_49391
+__declspec(noinline) UIMacroDetectorWnd::~UIMacroDetectorWnd() {
+  if (this->m_imageData) {
+    delete[] this->m_imageData;
+    this->m_imageData = nullptr;
+  }
+}
+
 // OFFSET: 0x007EDC00
 // FUNCTION: fn_09814
 void UIMacroDetectorWnd::OnLBtnDown(int, int) {
