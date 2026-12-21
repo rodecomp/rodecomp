@@ -3047,22 +3047,6 @@ static __forceinline void WaveSlotHeightsFixed(EffectPrimitiveState& state, Effe
   }
 }
 
-// INLINED
-static __forceinline void RaiseElectricHeights(EffectPrimitiveState& state, EffectPrimitiveSlot& slot, int index) {
-  for (int step = 0; step < 21; ++step) {
-    slot.height[0] += 9.0f;
-
-    if (slot.height[0] > 180.0f) {
-      state.slots[index].height[0] = 180.0f;
-    } else {
-      for (int value = static_cast<int>(state.slots[index].vecTNow.y); value >= 1; value--) {
-        state.slots[index].height[value] = state.slots[index].height[value - 1];
-        state.slots[index].flag1[value] = state.slots[index].flag1[value - 1];
-      }
-    }
-  }
-}
-
 // OFFSET: 0x00BB9FA0
 // FUNCTION: fn_19787
 bool CEffectPrim::PrimAcidDemon() {
@@ -3304,6 +3288,53 @@ bool CEffectPrim::PrimAsuraCasting() {
   }
 
   return true;
+}
+
+// OFFSET: 0x00BBD230
+// FUNCTION: fn_48904
+void CEffectPrim::PrimElectric() {
+  for (int index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life != 1) {
+      continue;
+    }
+
+    const int process = ++this->state.slots[index].process;
+
+    if (process <= 0) {
+      continue;
+    }
+
+    this->state.slots[index].distance += 0.4f;
+
+    if (this->state.slots[index].distance > 15.0f) {
+      this->state.slots[index].alphaB -= 2;
+    }
+
+    if (process <= 25) {
+      const int roll = rand() % 4;
+      this->state.slots[index].alphaB += static_cast<std::int16_t>((roll >= 0 ? roll : 0) + 5);
+    }
+
+    if (this->state.slots[index].alphaB < 0) {
+      this->state.slots[index].alphaB = 0;
+    }
+
+    if (this->state.slots[index].process == 1) {
+      auto& slots = this->state.slots;
+      for (int step = 0; step < 21; ++step) {
+        this->state.slots[index].height[0] += 9.0f;
+
+        if (this->state.slots[index].height[0] > 180.0f) {
+          this->state.slots[index].height[0] = 180.0f;
+        } else {
+          for (int value = static_cast<int>(this->state.slots[index].vecTNow.y); value >= 1; value--) {
+            this->state.slots[index].height[value] = this->state.slots[index].height[value - 1];
+            slots[index].flag1[value] = slots[index].flag1[value - 1];
+          }
+        }
+      }
+    }
+  }
 }
 
 // OFFSET: 0x00BBD020
@@ -8200,7 +8231,10 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_3DSPLINE:
     case PP_3DSPIRAL: {
-      this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+      this->state.orgPos = vector3d{
+        this->state.master->placement.position.x + this->state.deltaPos2.x,
+        this->state.master->placement.position.y + this->state.deltaPos2.y,
+        this->state.master->placement.position.z + this->state.deltaPos2.z};
 
       const float x0 = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
       const float y0 = this->state.orgPos.y;
@@ -8287,38 +8321,9 @@ bool CEffectPrim::OnProcess() {
     case PP_STORMKICK:
       this->PrimSpinFade();
       break;
-    case PP_ELECTRIC: {
-      for (int index = 0; index < 4; ++index) {
-        if (this->state.slots[index].life != 1) {
-          continue;
-        }
-
-        const int process = ++this->state.slots[index].process;
-
-        if (process <= 0) {
-          continue;
-        }
-
-        this->state.slots[index].distance += 0.4f;
-
-        if (this->state.slots[index].distance > 15.0f) {
-          this->state.slots[index].alphaB -= 2;
-        }
-
-        if (process <= 25) {
-          const int roll = rand() % 4;
-          this->state.slots[index].alphaB += static_cast<std::int16_t>((roll >= 0 ? roll : 0) + 5);
-        }
-
-        if (this->state.slots[index].alphaB < 0) {
-          this->state.slots[index].alphaB = 0;
-        }
-
-        if (this->state.slots[index].process == 1) {
-          RaiseElectricHeights(this->state, this->state.slots[index], index);
-        }
-      }
-    } break;
+    case PP_ELECTRIC:
+      this->PrimElectric();
+      break;
     case PP_TRAIL_SHIFT:
       this->PrimTrailShift();
       break;

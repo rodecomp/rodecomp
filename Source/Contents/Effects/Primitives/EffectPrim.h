@@ -142,6 +142,7 @@ struct CEffectPrim : CRenderObject {
   void PrimWaterFall();
   bool PrimAcidDemon();
   bool PrimAsuraCasting();
+  void PrimElectric();
   void PrimElectric2();
   void PrimGIExplosion();
   bool PrimFlowerCast();
