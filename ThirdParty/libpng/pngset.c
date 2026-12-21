@@ -513,6 +513,8 @@ png_set_sCAL_s(png_const_structrp png_ptr, png_inforp info_ptr,
 }
 
 #  ifdef PNG_FLOATING_POINT_SUPPORTED
+// OFFSET: 0x00E82310
+// FUNCTION: fn_50040
 void PNGAPI
 png_set_sCAL(png_const_structrp png_ptr, png_inforp info_ptr, int unit,
     double width, double height)
@@ -543,6 +545,8 @@ png_set_sCAL(png_const_structrp png_ptr, png_inforp info_ptr, int unit,
 #  endif
 
 #  ifdef PNG_FIXED_POINT_SUPPORTED
+// OFFSET: 0x00E823E0
+// FUNCTION: fn_50039
 void PNGAPI
 png_set_sCAL_fixed(png_const_structrp png_ptr, png_inforp info_ptr, int unit,
     png_fixed_point width, png_fixed_point height)
