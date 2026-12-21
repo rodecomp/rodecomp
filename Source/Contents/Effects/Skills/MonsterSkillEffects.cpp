@@ -738,6 +738,12 @@ CCylinderEffect::CCylinderEffect() : CEffect(EF_NONE) {
 // FUNCTION: fn_07193
 void CCylinderEffect::Open() {
   this->startTime = timeGetTime();
+  this->SpawnParticles();
+}
+
+// OFFSET: 0x0070FA10
+// FUNCTION: fn_49211
+void CCylinderEffect::SpawnParticles() {
   for (long long i = 0; i < 21; ++i) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     CParticle* created = particle;
@@ -813,9 +819,15 @@ __forceinline void CWarningPlaneEffect::ProcessEmitter(CParticle* particle) {
 // FUNCTION: fn_07188
 void CWarningPlaneEffect::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    if (this->expireTime != 0 && *it) {
-      (*it)->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x0070F6D0
+// FUNCTION: fn_49203
+void CWarningPlaneEffect::RenderEmitter(CParticle* particle) {
+  if (this->expireTime != 0 && particle) {
+    particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
 }
 
@@ -1988,8 +2000,16 @@ void CHawkVumerangEffect::OnProcess() {
       const double alpha = g_projectionDepthNumerator - g_projectionDepthNumerator / static_cast<float>(this->count) * static_cast<float>(index);
       current->m_scale = static_cast<float>(alpha);
       current->m_alpha = static_cast<float>(alpha);
-      current->Process(0.0f, 0.0f, 0.0f);
+      this->ProcessEmitter(current);
     }
+  }
+}
+
+// OFFSET: 0x00718E40
+// FUNCTION: fn_49210
+void CHawkVumerangEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->Process(0.0f, 0.0f, 0.0f);
   }
 }
 
@@ -2322,17 +2342,31 @@ __forceinline void CJupitelThunderHit::ProcessEmitter(CParticle* particle) {
 // FUNCTION: fn_07326
 void CJupitelThunderHit::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    CParticle* particle = *it;
-    if ((*it)->elapsedFrames >= 0 && particle) {
-      particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
+    if ((*it)->elapsedFrames >= 0) {
+      this->RenderEmitter(*it);
     }
   }
 
   for (auto it = this->hitEmitters.begin(); it != this->hitEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if ((*it)->elapsedFrames >= 0 && particle) {
-      particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
+    if ((*it)->elapsedFrames >= 0) {
+      this->RenderHitEmitter(*it);
     }
+  }
+}
+
+// OFFSET: 0x0071CC30
+// FUNCTION: fn_49204
+void CJupitelThunderHit::RenderEmitter(CParticle* particle) {
+  if (particle) {
+    particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
+  }
+}
+
+// OFFSET: 0x0071CC70
+// FUNCTION: fn_49205
+void CJupitelThunderHit::RenderHitEmitter(CParticle* particle) {
+  if (particle) {
+    particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
 }
 
@@ -3223,15 +3257,19 @@ bool CRichsCoinEffect::IsAlive() {
 // FUNCTION: fn_07380
 void CRichsCoinEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    if (*it) {
-      (*it)->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
-    }
+    this->RenderParticle(*it);
   }
 
   for (auto it = this->coins.begin(); it != this->coins.end(); ++it) {
-    if (*it) {
-      (*it)->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
-    }
+    this->RenderParticle(*it);
+  }
+}
+
+// OFFSET: 0x00722030
+// FUNCTION: fn_49206
+void CRichsCoinEffect::RenderParticle(CParticle* particle) {
+  if (particle) {
+    particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
 }
 
@@ -3270,7 +3308,13 @@ __forceinline void CSavageImpactEffect::ProcessEmitter(CEZ2STRParticle* emitter)
 // OFFSET: 0x00722560
 // FUNCTION: fn_07387
 void CSavageImpactEffect::Render() {
-  this->emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
+  this->RenderEmitter(this->emitter);
+}
+
+// OFFSET: 0x00722590
+// FUNCTION: fn_49207
+void CSavageImpactEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
 }
 
 // OFFSET: 0x007226A0
@@ -3587,14 +3631,6 @@ void CServantWeaponEffect::OnProcess() {
   }
 }
 
-// INLINED
-static __forceinline void OrbitServantEmitter(const CServantWeaponNewEffect* effect, CEZ2STRParticle* emitter) {
-  const float radians = emitter->angle / 180.0f * 3.141592f;
-  const float sine = ClientSin(radians) * 13.0f;
-  const float cosine = ClientCos(radians) * 13.0f;
-  emitter->position = vector3d{cosine + effect->position[0], effect->position[1] - 10.0f, sine + effect->position[2]};
-}
-
 // OFFSET: 0x00724900
 // FUNCTION: fn_07406
 void CServantWeaponNewEffect::OnProcess() {
@@ -3617,7 +3653,7 @@ void CServantWeaponNewEffect::OnProcess() {
       }
     }
 
-    OrbitServantEmitter(this, *it);
+    this->OrbitEmitter(*it);
     ++it;
   }
 
@@ -3628,7 +3664,7 @@ void CServantWeaponNewEffect::OnProcess() {
       continue;
     }
 
-    OrbitServantEmitter(this, *it);
+    this->OrbitEmitter(*it);
     ++it;
   }
 }
@@ -3637,15 +3673,9 @@ void CServantWeaponNewEffect::OnProcess() {
 // FUNCTION: fn_07407
 void CServantWeaponEffect::Render() {
   for (int column = 0; column < 5; ++column) {
-    if (this->emitters[0][column] != nullptr) {
-      this->emitters[0][column]->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
-    if (this->emitters[1][column] != nullptr) {
-      this->emitters[1][column]->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
-    if (this->emitters[2][column] != nullptr) {
-      this->emitters[2][column]->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(this->emitters[0][column]);
+    this->RenderEmitter(this->emitters[1][column]);
+    this->RenderEmitter(this->emitters[2][column]);
   }
 }
 
@@ -3659,6 +3689,23 @@ void CServantWeaponNewEffect::Render() {
   for (CEZ2STRParticle* trail : this->trails) {
     trail->DrawBillboards(g_modeMgr.GetGameMode()->camera->frame.view);
   }
+}
+
+// OFFSET: 0x00724FD0
+// FUNCTION: fn_49208
+void CServantWeaponEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
+  }
+}
+
+// OFFSET: 0x00725000
+// FUNCTION: fn_49215
+void CServantWeaponNewEffect::OrbitEmitter(CEZ2STRParticle* emitter) {
+  const float radians = emitter->angle / 180.0f * 3.141592f;
+  const float sine = ClientSin(radians) * 13.0f;
+  const float cosine = ClientCos(radians) * 13.0f;
+  emitter->position = vector3d{cosine + this->position[0], this->position[1] - 10.0f, sine + this->position[2]};
 }
 
 // OFFSET: 0x00725090
@@ -3716,49 +3763,9 @@ static void ResetCircleParticle(CParticle* particle) {
   particle->InitParticleQuad(particle->vertices);
 }
 
-// OFFSET: 0x0071D760
-// FUNCTION: fn_07335
-void CNewCloudKillEffect::Open() {
-  this->circleResetTime = static_cast<int>(timeGetTime());
-  this->cloudResetTime = static_cast<int>(timeGetTime());
-
-  if (CParticle* circle = CreateParticle(&this->positionVector, 5)) {
-    circle->SetTexture("effect\\new_cloud_kill\\ef_cloud_circle.tga");
-    SetIndices(circle, this->id, 1, 1, 0);
-    circle->scale = 20.0f;
-    ResetCircleParticle(circle);
-    this->circleEmitters.push_back(circle);
-  }
-
-  for (int i = 0; i < 100; ++i) {
-    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
-      SetIndices(particle, this->id, 1, i, 0);
-      particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
-      ResetCloudParticle(particle);
-      this->cloudEmitters.push_back(particle);
-    }
-  }
-
-  for (int i = 0; i < 30; ++i) {
-    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
-      SetIndices(particle, this->id, 1, i, 0);
-      particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
-      ResetSmokeParticle(particle);
-      particle->elapsedFrames = -ClampedRandom(71);
-      this->smokeEmitters.push_back(particle);
-    }
-  }
-
-  if (CParticle* lightning = CreateParticle(&this->positionVector, 5)) {
-    SetIndices(lightning, this->id, 1, 1, 0);
-    lightning->SetTexture("effect\\new_cloud_kill\\ef_comm_lightning_cloud.tga");
-    lightning->alpha = 0xFF;
-    lightning->depthOffset = 0.035f;
-    ResetLightning(lightning);
-    lightning->phaseParameter = 50;
-    this->lightningEmitters.push_back(lightning);
-  }
-
+// OFFSET: 0x0071CFD0
+// FUNCTION: fn_49198
+void CNewCloudKillEffect::CreateMistParticles() {
   for (int i = 0; i < 30; ++i) {
     if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
       SetIndices(particle, this->id, 1, i, 0);
@@ -3768,6 +3775,71 @@ void CNewCloudKillEffect::Open() {
       this->mistEmitters.push_back(particle);
     }
   }
+}
+
+// OFFSET: 0x0071D100
+// FUNCTION: fn_49199
+void CNewCloudKillEffect::CreateCircleParticle() {
+  if (CParticle* circle = CreateParticle(&this->positionVector, 5)) {
+    circle->SetTexture("effect\\new_cloud_kill\\ef_cloud_circle.tga");
+    SetIndices(circle, this->id, 1, 1, 0);
+    circle->scale = 20.0f;
+    ResetCircleParticle(circle);
+    this->circleEmitters.push_back(circle);
+  }
+}
+
+// OFFSET: 0x0071D1A0
+// FUNCTION: fn_49200
+void CNewCloudKillEffect::CreateCloudParticles() {
+  for (int i = 0; i < 100; ++i) {
+    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
+      SetIndices(particle, this->id, 1, i, 0);
+      particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
+      ResetCloudParticle(particle);
+      this->cloudEmitters.push_back(particle);
+    }
+  }
+}
+
+// OFFSET: 0x0071D2B0
+// FUNCTION: fn_49201
+void CNewCloudKillEffect::CreateLightningParticle() {
+  if (CParticle* lightning = CreateParticle(&this->positionVector, 5)) {
+    SetIndices(lightning, this->id, 1, 1, 0);
+    lightning->SetTexture("effect\\new_cloud_kill\\ef_comm_lightning_cloud.tga");
+    lightning->alpha = 0xFF;
+    lightning->depthOffset = 0.035f;
+    ResetLightning(lightning);
+    lightning->phaseParameter = 50;
+    this->lightningEmitters.push_back(lightning);
+  }
+}
+
+// OFFSET: 0x0071D330
+// FUNCTION: fn_49202
+void CNewCloudKillEffect::CreateSmokeParticles() {
+  for (int i = 0; i < 30; ++i) {
+    if (CParticle* particle = CreateParticle(&this->positionVector, 5)) {
+      SetIndices(particle, this->id, 1, i, 0);
+      particle->SetTexture("effect\\new_cloud_kill\\ef_cloud_kill.tga");
+      ResetSmokeParticle(particle);
+      particle->elapsedFrames = -ClampedRandom(71);
+      this->smokeEmitters.push_back(particle);
+    }
+  }
+}
+
+// OFFSET: 0x0071D760
+// FUNCTION: fn_07335
+void CNewCloudKillEffect::Open() {
+  this->circleResetTime = static_cast<int>(timeGetTime());
+  this->cloudResetTime = static_cast<int>(timeGetTime());
+  this->CreateCircleParticle();
+  this->CreateCloudParticles();
+  this->CreateSmokeParticles();
+  this->CreateLightningParticle();
+  this->CreateMistParticles();
 }
 
 // OFFSET: 0x0071DB70
@@ -4103,19 +4175,7 @@ void CSevereRainStorm::SpawnParticles() {
     break;
   case EF_CROSS_RAIN:
     if (this->elapsedFrames % (9 - this->effectLevel / 3) == 0) {
-      const long long ranges[10] = {3, 3, 3, 5, 5, 5, 7, 7, 7, 9};
-      const long long spread = ranges[std::min(static_cast<unsigned int>(this->effectLevel), 10u) - 1] * 50;
-      vector3d position = this->positionVector;
-      const int range = static_cast<int>(spread) + 1;
-      const int offsetX = ClampedRandom(range);
-      const float half = static_cast<float>(spread) * g_depthAverageHalf;
-      position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
-      position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + position.z;
-
-      CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-      CEZ2STRParticle* emitter = particle;
-      particle->Load(std::string("crossrain\\cross_rain\\cross_rain.str"));
-      this->emitters.push_back(std::move(emitter));
+      this->SpawnCrossRainDrop();
     }
     break;
   case EF_SKE_TWINKLING_GALAXY:
@@ -4149,6 +4209,24 @@ void CSevereRainStorm::SpawnParticles() {
     }
     break;
   }
+}
+
+// OFFSET: 0x00725AC0
+// FUNCTION: fn_49216
+void CSevereRainStorm::SpawnCrossRainDrop() {
+  const long long ranges[10] = {3, 3, 3, 5, 5, 5, 7, 7, 7, 9};
+  const long long spread = ranges[std::min(static_cast<unsigned int>(this->effectLevel), 10u) - 1] * 50;
+  vector3d position = this->positionVector;
+  const int range = static_cast<int>(spread) + 1;
+  const int offsetX = ClampedRandom(range);
+  const float half = static_cast<float>(spread) * g_depthAverageHalf;
+  position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
+  position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + position.z;
+
+  CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
+  CEZ2STRParticle* emitter = particle;
+  particle->Load(std::string("crossrain\\cross_rain\\cross_rain.str"));
+  this->emitters.push_back(std::move(emitter));
 }
 
 // OFFSET: 0x00725D60
@@ -4450,10 +4528,15 @@ __forceinline void CSevereRainStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
 // FUNCTION: fn_07426
 void CSevereRainStorm::Render() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
-    CEZ2STRParticle* emitter = *it;
-    if (emitter) {
-      emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
-    }
+    this->RenderEmitter(*it);
+  }
+}
+
+// OFFSET: 0x00727CC0
+// FUNCTION: fn_49209
+void CSevereRainStorm::RenderEmitter(CEZ2STRParticle* emitter) {
+  if (emitter) {
+    emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
@@ -4667,24 +4750,68 @@ void CCurseOfCubeEffect::SpawnShock() {
   }
 }
 
+// OFFSET: 0x0071F060
+// FUNCTION: fn_49197
+void CNewCloudKillEffect::RenderMistParticle(CParticle* particle) {
+  if (particle) {
+    ParticleQuad quad;
+    quad.billboard = false;
+    quad.unused = false;
+    quad.depth = true;
+    quad.left = 0.0f;
+    quad.top = 0.5f;
+    quad.right = 0.25f;
+    quad.bottom = 0.75f;
+    particle->Render(quad);
+  }
+}
+
 // OFFSET: 0x0071F0C0
 // FUNCTION: fn_07342
 void CNewCloudKillEffect::Render() {
   for (auto it = this->circleEmitters.begin(); it != this->circleEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (particle->animationState != 0 || !*it) {
-      continue;
+    if ((*it)->animationState == 0) {
+      this->RenderCircleParticle(*it);
     }
-
-    particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
 
   for (auto it = this->cloudEmitters.begin(); it != this->cloudEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (particle->animationState != 0 || !*it) {
-      continue;
+    if ((*it)->animationState == 0) {
+      this->RenderCloudParticle(*it);
     }
+  }
 
+  for (auto it = this->smokeEmitters.begin(); it != this->smokeEmitters.end(); ++it) {
+    if ((*it)->elapsedFrames > 0) {
+      this->RenderSmokeParticle(*it);
+    }
+  }
+
+  for (auto it = this->lightningEmitters.begin(); it != this->lightningEmitters.end(); ++it) {
+    if ((*it)->animationState > 0) {
+      this->RenderLightningParticle(*it);
+    }
+  }
+
+  for (auto it = this->mistEmitters.begin(); it != this->mistEmitters.end(); ++it) {
+    if ((*it)->elapsedFrames > 0) {
+      this->RenderMistParticle(*it);
+    }
+  }
+}
+
+// OFFSET: 0x0071F350
+// FUNCTION: fn_49193
+void CNewCloudKillEffect::RenderCircleParticle(CParticle* particle) {
+  if (particle) {
+    particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
+  }
+}
+
+// OFFSET: 0x0071F390
+// FUNCTION: fn_49194
+void CNewCloudKillEffect::RenderCloudParticle(CParticle* particle) {
+  if (particle) {
     const int frame = particle->frameIndex;
     ParticleQuad quad;
     quad.billboard = false;
@@ -4696,13 +4823,29 @@ void CNewCloudKillEffect::Render() {
     quad.right = static_cast<float>(frame + 2) * 0.25f;
     particle->Render(quad);
   }
+}
 
-  for (auto it = this->smokeEmitters.begin(); it != this->smokeEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (particle->elapsedFrames <= 0 || !*it) {
-      continue;
-    }
+// OFFSET: 0x0071F410
+// FUNCTION: fn_49195
+void CNewCloudKillEffect::RenderLightningParticle(CParticle* particle) {
+  if (particle) {
+    const int frame = particle->frameIndex;
+    ParticleQuad quad;
+    quad.billboard = false;
+    quad.unused = false;
+    quad.depth = true;
+    quad.left = static_cast<float>(frame % 2) * 0.5f;
+    quad.top = static_cast<float>(frame / 2) * 0.5f;
+    quad.right = static_cast<float>(frame % 2 + 1) * 0.5f;
+    quad.bottom = static_cast<float>(frame / 2 + 1) * 0.5f;
+    particle->Render(quad);
+  }
+}
 
+// OFFSET: 0x0071F4C0
+// FUNCTION: fn_49196
+void CNewCloudKillEffect::RenderSmokeParticle(CParticle* particle) {
+  if (particle) {
     const int frame = particle->frameIndex;
     ParticleQuad quad;
     quad.billboard = false;
@@ -4712,43 +4855,6 @@ void CNewCloudKillEffect::Render() {
     quad.bottom = 0.25f;
     quad.left = static_cast<float>(frame) * 0.25f;
     quad.right = static_cast<float>(frame + 1) * 0.25f;
-    particle->Render(quad);
-  }
-
-  for (auto it = this->lightningEmitters.begin(); it != this->lightningEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (particle->animationState <= 0 || !*it) {
-      continue;
-    }
-
-    const int frame = particle->frameIndex;
-    ParticleQuad quad;
-    quad.billboard = false;
-    quad.unused = false;
-    quad.depth = true;
-    const int column = frame % 2;
-    const int row = frame / 2;
-    quad.left = static_cast<float>(column) * 0.5f;
-    quad.top = static_cast<float>(row) * 0.5f;
-    quad.right = static_cast<float>(column + 1) * 0.5f;
-    quad.bottom = static_cast<float>(row + 1) * 0.5f;
-    particle->Render(quad);
-  }
-
-  for (auto it = this->mistEmitters.begin(); it != this->mistEmitters.end(); ++it) {
-    CParticle* particle = *it;
-    if (particle->elapsedFrames <= 0 || !*it) {
-      continue;
-    }
-
-    ParticleQuad quad;
-    quad.billboard = false;
-    quad.unused = false;
-    quad.depth = true;
-    quad.left = 0.0f;
-    quad.top = 0.5f;
-    quad.right = 0.25f;
-    quad.bottom = 0.75f;
     particle->Render(quad);
   }
 }
@@ -5191,9 +5297,9 @@ void CGaleStorm::SpawnStorm() {
   }
 }
 
-// OFFSET: 0x00717ED0
-// FUNCTION: fn_07287
-void CGaleStorm::OnProcess() {
+// OFFSET: 0x00717AD0
+// FUNCTION: fn_49212
+void CGaleStorm::SpawnEmitters() {
   const int frame = this->frame;
   if (frame <= this->effectLifetime) {
     if (0 == frame % (100 / this->count)) {
@@ -5203,6 +5309,12 @@ void CGaleStorm::OnProcess() {
       this->SpawnArrow();
     }
   }
+}
+
+// OFFSET: 0x00717ED0
+// FUNCTION: fn_07287
+void CGaleStorm::OnProcess() {
+  this->SpawnEmitters();
 
   for (auto it = this->emitters.begin(); it != this->emitters.end();) {
     CEZ2STRParticle* emitter = *it;
@@ -5275,38 +5387,13 @@ void CHawkVumerangEffect::Open() {
 // OFFSET: 0x00721AF0
 // FUNCTION: fn_07379
 void CRichsCoinEffect::OnProcess() {
-  char name[256];
-
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
     particlePosition.x = this->position[0];
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
-    if (particle) {
-      const float angle = particle->animationParameter + 0.015f;
-      particle->animationParameter = angle;
-      const float cosine = ClientCos(angle) * 7.0f;
-      const float sine = ClientSin(angle) * 7.0f;
-      const float z = cosine + this->position[2];
-      const float x = sine + this->position[0];
-      const float y = this->position[1] - 10.0f;
-      particle->position.z = z;
-      particle->position.x = x;
-      particle->position.y = y;
-
-      float degrees = angle / 3.141592f * 180.0f - g_modeMgr.GetGameMode()->camera->camera.yaw;
-      if (degrees > 360.0f) {
-        degrees = static_cast<float>(static_cast<int>(degrees) % 360);
-      }
-      while (degrees < 0.0f) {
-        degrees += 360.0f;
-      }
-
-      const int frame = static_cast<int>(degrees / 36.0f);
-      std::sprintf(name, "effect\\rl_richs_coin_b\\rcoin%d.bmp", frame % 5 + 1);
-      particle->SetTexture(name);
-    }
+    this->ProcessParticle(particle);
     ++particle->elapsedFrames;
   }
 
@@ -5316,19 +5403,55 @@ void CRichsCoinEffect::OnProcess() {
     coinPosition.x = this->position[0];
     coinPosition.y = this->position[1];
     coinPosition.z = this->position[2];
-    if (coin) {
-      const float angle = coin->animationParameter + 0.015f;
-      coin->animationParameter = angle;
-      const float cosine = ClientCos(angle) * 7.0f;
-      const float sine = ClientSin(angle) * 7.0f;
-      const float z = cosine + this->position[2];
-      const float x = sine + this->position[0];
-      const float y = this->position[1] - 10.0f;
-      coin->position.z = z;
-      coin->position.y = y;
-      coin->position.x = x;
-    }
+    this->ProcessCoin(coin);
     ++coin->elapsedFrames;
+  }
+}
+
+// OFFSET: 0x00721D80
+// FUNCTION: fn_49213
+void CRichsCoinEffect::ProcessCoin(CParticle* coin) {
+  if (coin) {
+    const float angle = coin->animationParameter + 0.015f;
+    coin->animationParameter = angle;
+    const float cosine = ClientCos(angle) * 7.0f;
+    const float sine = ClientSin(angle) * 7.0f;
+    const float z = cosine + this->position[2];
+    const float x = sine + this->position[0];
+    const float y = this->position[1] - 10.0f;
+    coin->position.z = z;
+    coin->position.y = y;
+    coin->position.x = x;
+  }
+}
+
+// OFFSET: 0x00721E10
+// FUNCTION: fn_49214
+void CRichsCoinEffect::ProcessParticle(CParticle* particle) {
+  if (particle) {
+    const float angle = particle->animationParameter + 0.015f;
+    particle->animationParameter = angle;
+    const float cosine = ClientCos(angle) * 7.0f;
+    const float sine = ClientSin(angle) * 7.0f;
+    const float z = cosine + this->position[2];
+    const float x = sine + this->position[0];
+    const float y = this->position[1] - 10.0f;
+    particle->position.z = z;
+    particle->position.x = x;
+    particle->position.y = y;
+
+    float degrees = angle / 3.141592f * 180.0f - g_modeMgr.GetGameMode()->camera->camera.yaw;
+    if (degrees > 360.0f) {
+      degrees = static_cast<float>(static_cast<int>(degrees) % 360);
+    }
+    while (degrees < 0.0f) {
+      degrees += 360.0f;
+    }
+
+    const int frame = static_cast<int>(degrees / 36.0f);
+    char name[256];
+    std::sprintf(name, "effect\\rl_richs_coin_b\\rcoin%d.bmp", frame % 5 + 1);
+    particle->SetTexture(name);
   }
 }
 
