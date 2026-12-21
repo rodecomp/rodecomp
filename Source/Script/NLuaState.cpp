@@ -67,6 +67,8 @@ NLuaState::NLuaState() : m_state(nullptr), m_isValid(false) {
   }
 }
 
+// OFFSET: 0x00CA4D20
+// FUNCTION: fn_20942
 NLuaState::~NLuaState() {
   if (this->m_state != nullptr) {
     lua_close(this->m_state);
