@@ -9742,20 +9742,12 @@ std::vector<unsigned char> UIMakingArrowListWnd::GetReplayData() {
   return records;
 }
 
-// OFFSET: 0x008EF5D0
-// FUNCTION: fn_12234
-void UINotifyItemObtainWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
-  if (this->m_itemId.size() != 0) {
-    this->DrawItemIconFromId(13, 5, this->m_itemId.c_str(), this->m_identified);
-  }
-
-  const int kind = this->m_kind;
-  ITEM_INFO* item = &this->m_item;
-  const int width = this->geometry.width - 49;
+// OFFSET: 0x008D1220
+// FUNCTION: fn_49242
+int UINotifyItemObtainWnd::DrawObtainedItemName(int x, int y, int width, ITEM_INFO* item, std::uint32_t color, int unused, int lineHeight) {
   char text[256];
-  char* highlight = nullptr;
   char* cursor = text;
+  char* highlight = nullptr;
   std::vector<const char*> breaks;
   int remaining = sizeof(text);
   int highlightColor;
@@ -9768,7 +9760,19 @@ void UINotifyItemObtainWnd::Paint() {
     breaks.push_back(cursor);
   }
 
-  this->DrawItemNameSegments(kind == ITEM_OBTAIN_NOTICE_ITEM ? 41 : 13, 10, width, breaks, text, highlight, highlightColor, 0, 0, 12);
+  return this->DrawItemNameSegments(x, y, width, breaks, text, highlight, highlightColor, color, unused, lineHeight);
+}
+
+// OFFSET: 0x008EF5D0
+// FUNCTION: fn_12234
+void UINotifyItemObtainWnd::Paint() {
+  this->DrawBorder(0, 0, 0, 0);
+  if (this->m_itemId.size() != 0) {
+    this->DrawItemIconFromId(13, 5, this->m_itemId.c_str(), this->m_identified);
+  }
+
+  const int kind = this->m_kind;
+  this->DrawObtainedItemName(kind == ITEM_OBTAIN_NOTICE_ITEM ? 41 : 13, 10, this->geometry.width - 49, &this->m_item, 0, 0, 12);
 }
 
 // OFFSET: 0x008EB010
