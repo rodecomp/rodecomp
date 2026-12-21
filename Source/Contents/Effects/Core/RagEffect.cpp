@@ -15173,8 +15173,8 @@ void CRagEffect::SendMsg(
         }
       }
     } else {
-      for (auto it = this->primList.begin(); it != this->primList.end(); ++it) {
-        (*it)->HandleMasterMessage(nullptr, 24, 0, 0, 0, 0, 0, 0, 0);
+      for (CEffectPrim* prim : this->primList) {
+        prim->HandleMasterMessage(nullptr, 24, 0, 0, 0, 0, 0, 0, 0);
       }
       this->primList.erase(this->primList.begin(), this->primList.end());
     }
