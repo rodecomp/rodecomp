@@ -1287,8 +1287,9 @@ struct NavigationDestinationRecord {
 
 static_assert(sizeof(NavigationDestinationRecord) == 0x2C);
 
-// INLINED
-static void RecordDestination(std::string name, int x, int y) {
+// OFFSET: 0x00B9C480
+// FUNCTION: fn_49509
+int CNavigationManager::RecordDestination(std::string name, int x, int y) {
   if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
     char packet[100] = {};
     NavigationDestinationRecord record = {};
@@ -1300,7 +1301,10 @@ static void RecordDestination(std::string name, int x, int y) {
     std::memcpy(packet, &record, sizeof(record));
 
     Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, 0x29, 0);
+    return sizeof(record);
   }
+
+  return 0;
 }
 
 // OFFSET: 0x00B9E290
@@ -1311,7 +1315,7 @@ bool CNavigationManager::SetDestinationMap(std::string mapName, int x, int y) {
     return false;
   }
 
-  RecordDestination(mapName, x, y);
+  this->RecordDestination(mapName, x, y);
 
   char text[50];
   std::memset(text, 0, sizeof(text));

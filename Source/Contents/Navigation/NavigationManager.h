@@ -594,6 +594,7 @@ public:
   bool SelectState(int index);
   bool SelectNodeState();
   bool SetDestinationMap(std::string mapName, int x, int y);
+  int RecordDestination(std::string name, int x, int y);
   bool LoadTargetPreview();
   bool BuildTargetRouteLines();
   bool RouteToSavedTarget(std::pair<int, int> cell);
