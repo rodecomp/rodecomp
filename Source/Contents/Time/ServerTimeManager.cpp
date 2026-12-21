@@ -8,6 +8,12 @@
 #include <cstring>
 #include <ctime>
 
+// OFFSET: 0x0053E4A0
+// FUNCTION: fn_49220
+ServerTimeManager::ServerTimeManager()
+    : now(std::chrono::system_clock::now()), offset(0), year(0), month(0), day(0), hour(0), minute(0), second(0) {
+}
+
 // OFFSET: 0x0053E4F0
 // FUNCTION: fn_01685
 void ServerTimeManager::Initialize() {

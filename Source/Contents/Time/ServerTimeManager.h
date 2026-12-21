@@ -19,6 +19,7 @@ public:
   /* 0028 */ int minute;
   /* 002C */ int second;
 
+  ServerTimeManager();
   ~ServerTimeManager() override;
 
   void Initialize();
