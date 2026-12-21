@@ -34,6 +34,13 @@
 // GLOBAL: gl_25249
 static bool s_recommendedTabFirstSelect = true;
 
+// OFFSET: 0x00A65D00
+// FUNCTION: fn_49373
+RenewQuestUI::CUIQuestItem::~CUIQuestItem() = default;
+
+// OFFSET: 0x00A65D50
+// FUNCTION: fn_49375
+RenewQuestUI::CUIQuestList::~CUIQuestList() = default;
 
 // OFFSET: 0x00A66BE0
 // FUNCTION: fn_16618

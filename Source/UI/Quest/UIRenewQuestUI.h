@@ -31,6 +31,7 @@ namespace RenewQuestUI {
 class CUIQuestItem : public CUIListItem {
 public:
   __declspec(noinline) CUIQuestItem();
+  ~CUIQuestItem() override;
 
   void OnCreate(int width, int height) override;
   void Move(int x, int y) override;
@@ -60,6 +61,7 @@ public:
 class CUIQuestList : public CUIControl {
 public:
   __declspec(noinline) CUIQuestList();
+  ~CUIQuestList() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnInit() override;
