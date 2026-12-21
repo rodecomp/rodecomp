@@ -471,6 +471,8 @@ StyledWriter::pushValue( const std::string &value )
 }
 
 
+// OFFSET: 0x006E7400
+// FUNCTION: fn_49777
 void 
 StyledWriter::writeIndent()
 {
@@ -761,6 +763,8 @@ StyledStreamWriter::pushValue( const std::string &value )
 }
 
 
+// OFFSET: 0x006E73D0
+// FUNCTION: fn_49776
 void 
 StyledStreamWriter::writeIndent()
 {
