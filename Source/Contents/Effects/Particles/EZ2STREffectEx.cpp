@@ -13,6 +13,11 @@
 CEZ2STREffectEx::CEZ2STREffectEx() : CEffect(EF_NONE), emitter(nullptr), timed(0), frameStep(0), alternateRender(0) {
 }
 
+// OFFSET: 0x006FF500
+// FUNCTION: fn_49346
+CEZ2STREffectEx::~CEZ2STREffectEx() {
+}
+
 // OFFSET: 0x006FF740
 // FUNCTION: fn_06964
 void CEZ2STREffectEx::Close() {

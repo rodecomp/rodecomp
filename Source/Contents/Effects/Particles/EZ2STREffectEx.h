@@ -10,6 +10,7 @@ struct CEZ2STRParticle;
 class CEZ2STREffectEx : public CEffect {
 public:
   CEZ2STREffectEx();
+  ~CEZ2STREffectEx() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
