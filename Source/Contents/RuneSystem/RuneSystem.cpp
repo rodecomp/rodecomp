@@ -23,6 +23,27 @@ extern "C" {
 #include <string>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x00765040
+// FUNCTION: fn_49442
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, std::vector<Decom_ItemInfo>>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+// OFFSET: 0x007652A0
+// FUNCTION: fn_49443
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, std::vector<Decom_ItemInfo>>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // GLOBAL: gl_24845
 CRuneSystemMgr* g_runeSystemMgr;
 

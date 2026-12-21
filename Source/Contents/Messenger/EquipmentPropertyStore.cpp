@@ -74,6 +74,15 @@ extern "C" {
 }
 #include "Contents/Messenger/EquipmentProperties.h"
 
+template <>
+// OFFSET: 0x0068AB10
+// FUNCTION: fn_49444
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
 // OFFSET: 0x00696390
 // FUNCTION: fn_49225
 template <>
