@@ -4,6 +4,8 @@
 #include <cstdio>
 #include <io.h>
 
+// OFFSET: 0x0046F3F0
+// FUNCTION: fn_49228
 // GLOBAL: gl_24634
 CSkinMgr g_skinInfo;
 

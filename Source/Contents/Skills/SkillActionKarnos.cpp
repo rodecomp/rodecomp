@@ -18,6 +18,7 @@
 #include "Contents/Skills/SkillInfo.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Math/Vector3d.h"
+#include "Utility/Math/RadialGrid.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -29,6 +30,8 @@
 #include <cstdint>
 #include <cstdlib>
 #include <string>
+#include <unordered_map>
+#include <vector>
 #include <windows.h>
 
 class CSkillAction_AnimalForm : public CSkillAction {
@@ -1120,3 +1123,8 @@ static SkillActionRegistrar s_skillActionKrWindVeil{KR_WIND_VEIL, NewAction<CSki
 // FUNCTION: fn_47959
 // GLOBAL: gl_25683
 static SkillActionRegistrar s_skillActionKrChopChop{KR_CHOP_CHOP, NewAction<CSkillAction_SKID_KR_CHOP_CHOP, CSkillAction>};
+
+// OFFSET: 0x0040F3C0
+// FUNCTION: fn_49227
+// GLOBAL: gl_30055
+static std::unordered_map<int, std::vector<RadialGridPoint>> s_chopChopClawMarkRings;
