@@ -14,6 +14,7 @@
 class CParticle;
 class CEZ2STRParticle;
 class CSpriteParticle;
+class CRenderObject;
 
 struct EffectOffset : vector3d {
   // INLINED
@@ -591,6 +592,7 @@ public:
   void Open() override;
   void OnProcess() override;
   void Render() override;
+  void DebugDumpRenderInfo(CRenderObject* object);
   bool IsAlive() override;
   void Close() override;
   void InitEvents() override;

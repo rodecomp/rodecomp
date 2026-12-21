@@ -2133,6 +2133,46 @@ void CItemDropEffect::Render() {
   }
 }
 
+// OFFSET: 0x00719D00
+// FUNCTION: fn_49009
+void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
+  CActRes* actionResource = object->GetActRes();
+  CSprRes* spriteResource = object->GetSprite();
+
+  for (int action = 0; action < static_cast<int>(actionResource->animations.size()); ++action) {
+    int frameCount = static_cast<int>(actionResource->FrameCount(action));
+    for (int frameIndex = 0; frameIndex < frameCount; ++frameIndex) {
+      const ActionFrame& frame = actionResource->Frame(action, frameIndex);
+      for (int cellIndex = 0; cellIndex < static_cast<int>(frame.cells.size()); ++cellIndex) {
+        std::string info;
+        info += std::string(actionResource->GetName()) + " a:" + std::to_string(action) + ", mo:" + std::to_string(frameIndex) +
+                ", clip:" + std::to_string(cellIndex) + "\n";
+        OutputDebugStringA(info.c_str());
+
+        const SpriteFrameCell& cell = frame.cells[cellIndex];
+        std::string cellInfo;
+        cellInfo += " x:" + std::to_string(cell.x) + ", y:" + std::to_string(cell.y) + ", zoomx:" + std::to_string(cell.scaleX) +
+                    ", zoomy:" + std::to_string(cell.scaleY) + "\n";
+        OutputDebugStringA(cellInfo.c_str());
+      }
+    }
+  }
+
+  int indexedCount = spriteResource->indexedCount;
+  for (int index = 0; index < indexedCount; ++index) {
+    std::vector<SpriteRleImage*> images = spriteResource->images[index];
+    for (std::size_t i = 0; i < images.size(); ++i) {
+      SpriteRleImage* image = images[i];
+      if (image != nullptr) {
+        std::string imageInfo;
+        imageInfo += " w:" + std::to_string(image->width) + ", h:" + std::to_string(image->height) +
+                     ", halfw:" + std::to_string(image->doubleWidth) + ", halfh:" + std::to_string(image->doubleHeight) + "\n";
+        OutputDebugStringA(imageInfo.c_str());
+      }
+    }
+  }
+}
+
 // OFFSET: 0x0071B8C0
 // FUNCTION: fn_07318
 CJupitelThunderHit::CJupitelThunderHit() : CEffect(EF_NONE) {
