@@ -133,12 +133,20 @@
 #include "UI/Edit/UICandidateWnd.h"
 #include "UI/Items/UIMakeTargetProcessWnd.h"
 
+// OFFSET: 0x0047D6B0
+// FUNCTION: fn_48945
 // GLOBAL: gl_24651
 const std::string g_itemLinkOpen = "<ITEML>";
+// OFFSET: 0x0047D650
+// FUNCTION: fn_48944
 // GLOBAL: gl_24652
 const std::string g_itemLinkClose = "</ITEML>";
+// OFFSET: 0x0047D860
+// FUNCTION: fn_48947
 // GLOBAL: gl_24647
 static const std::string g_editNaviTagBegin = "<NAVIL>";
+// OFFSET: 0x0047D800
+// FUNCTION: fn_48946
 // GLOBAL: gl_24648
 static const std::string g_editNaviTagEnd = "</NAVIL>";
 
