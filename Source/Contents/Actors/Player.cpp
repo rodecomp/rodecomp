@@ -4391,6 +4391,10 @@ CPlayer::CPlayer() {
   this->Initialize();
 }
 
+// OFFSET: 0x00DB5120
+// FUNCTION: fn_49358
+CPlayer::~CPlayer() = default;
+
 // OFFSET: 0x00DB5340
 // FUNCTION: fn_22665
 void CPlayer::Initialize() {
