@@ -152,5 +152,7 @@ CEZeffectRes::CEZeffectRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044C8A0
+// FUNCTION: fn_49157
 // GLOBAL: gl_25555
 CEZeffectRes g_strPrototype("str", "texture\\effect\\");

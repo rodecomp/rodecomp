@@ -208,5 +208,7 @@ CGndRes::CGndRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044CAC0
+// FUNCTION: fn_49159
 // GLOBAL: gl_25556
 CGndRes g_gndPrototype("gnd", "");

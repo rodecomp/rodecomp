@@ -241,5 +241,7 @@ CSprRes::CSprRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044DDC0
+// FUNCTION: fn_49158
 // GLOBAL: gl_25563
 CSprRes g_sprPrototype("spr", "sprite\\");
