@@ -112,9 +112,13 @@
 
 #include "Resource/MSGSTRINGID.h"
 
+// OFFSET: 0x0047E990
+// FUNCTION: fn_48963
 // GLOBAL: gl_25153
 const std::string s_messageBoxItemLinkOpening = "<ITEML>";
 
+// OFFSET: 0x0047E930
+// FUNCTION: fn_48964
 // GLOBAL: gl_25154
 const std::string s_messageBoxItemLinkClosing = "</ITEML>";
 
