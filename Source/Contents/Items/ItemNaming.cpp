@@ -16,6 +16,14 @@
 #include <vector>
 #include "Resource/MSGSTRINGID.h"
 
+template <>
+// OFFSET: 0x006D4B60
+// FUNCTION: fn_49399
+inline std::map<int, std::vector<const char*>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 static_assert(sizeof(ReplayTaggedRecordHeader) == 6);
 
 // OFFSET: 0x0042BBC0
