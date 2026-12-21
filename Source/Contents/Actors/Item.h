@@ -18,6 +18,7 @@ enum ItemDropGrade : std::uint16_t {
 class CItem : public EffectActor {
 public:
   CItem();
+  ~CItem() override;
   void SubD8B5A0();
   void SubD8B5B0();
   bool OnProcess() override;
