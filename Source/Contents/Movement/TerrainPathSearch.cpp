@@ -83,6 +83,23 @@ bool CPathFinder::FindPath(
   return false;
 }
 
+// OFFSET: 0x00AD8DD0
+// FUNCTION: fn_49179
+PathNode* CPathFinder::AllocateNode() {
+  if (this->useNodePool) {
+    const int count = static_cast<int>(this->nodePool.size());
+    if (this->nodeCount >= count - 1) {
+      this->nodePool.resize(this->attr->height * this->attr->width + 1);
+    }
+    return &this->nodePool[this->nodeCount++];
+  }
+
+  if (this->nodeCount >= 149) {
+    return nullptr;
+  }
+  return &this->nodes[this->nodeCount++];
+}
+
 // OFFSET: 0x00AD9030
 // FUNCTION: fn_17875
 PathNode* CPathFinder::FindOrCreateNode(int x, int y) {
@@ -93,20 +110,7 @@ PathNode* CPathFinder::FindOrCreateNode(int x, int y) {
     return found->second;
   }
 
-  PathNode* node;
-  if (this->useNodePool) {
-    const int count = static_cast<int>(this->nodePool.size());
-    if (this->nodeCount >= count - 1) {
-      this->nodePool.resize(this->attr->height * width + 1);
-    }
-    node = &this->nodePool[this->nodeCount++];
-  } else {
-    if (this->nodeCount >= 149) {
-      return nullptr;
-    }
-    node = &this->nodes[this->nodeCount++];
-  }
-
+  PathNode* node = this->AllocateNode();
   if (!node) {
     return nullptr;
   }
