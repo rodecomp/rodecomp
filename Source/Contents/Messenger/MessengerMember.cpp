@@ -260,6 +260,8 @@ public:
   /* 028C */ int mode;
 };
 
+// OFFSET: 0x0044AE30
+// FUNCTION: fn_49063
 // GLOBAL: gl_25250
 std::string g_messengerNamelessTag = "<NAMELESS>";
 

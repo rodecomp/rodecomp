@@ -7,6 +7,8 @@
 // GLOBAL: gl_24634
 CSkinMgr g_skinInfo;
 
+// OFFSET: 0x0046F4F0
+// FUNCTION: fn_49066
 // GLOBAL: gl_24583
 std::string g_defaultSkinPrefix = "<Basic Skin>";
 

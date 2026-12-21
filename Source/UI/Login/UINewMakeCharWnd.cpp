@@ -34,9 +34,13 @@
 #include <string>
 #include <timeapi.h>
 
+// OFFSET: 0x0046E140
+// FUNCTION: fn_49064
 // GLOBAL: gl_25613
 static const std::string s_makeCharItemLinkOpen = "<ITEML>";
 
+// OFFSET: 0x0046E0E0
+// FUNCTION: fn_49065
 // GLOBAL: gl_25614
 static const std::string s_makeCharItemLinkClose = "</ITEML>";
 

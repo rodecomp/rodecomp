@@ -2336,6 +2336,8 @@ namespace {
     g_pakDecryptFunctions.emplace(0x100, DecryptSubXorBlockCipherBody<GPakEx::TEA, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>);
   }
 
+  // OFFSET: 0x00425CF0
+  // FUNCTION: fn_49062
   // GLOBAL: gl_26228
   PakCrypterRegistrar s_pakCrypterRegistrar;
 
