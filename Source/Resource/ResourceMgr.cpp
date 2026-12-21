@@ -11,6 +11,13 @@
 #include <windows.h>
 #include <timeapi.h>
 
+template <>
+// OFFSET: 0x00518FF0
+// FUNCTION: fn_49451
+inline std::map<std::string, std::string>::_Mybase::~_Tree() noexcept {
+  this->_Get_scary()->_Erase_head(this->_Getal());
+}
+
 // GLOBAL: gl_24581
 unsigned g_resourceReuseDelay = 15000;
 
