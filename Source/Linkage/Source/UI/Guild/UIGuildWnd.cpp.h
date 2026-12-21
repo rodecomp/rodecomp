@@ -45,6 +45,15 @@
 #include "Contents/Skills/SkillInfo.h"
 
 template <>
+// OFFSET: 0x0076FF30
+// FUNCTION: fn_49456
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<CSkillInfo, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+template <>
 // OFFSET: 0x007701E0
 // FUNCTION: fn_48931
 inline std::_List_node_emplace_op2<std::allocator<std::_List_node<CSkillInfo, void*>>>::~_List_node_emplace_op2() {
