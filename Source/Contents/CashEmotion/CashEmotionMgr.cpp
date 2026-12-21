@@ -78,6 +78,13 @@ extern "C" {
 #include <windows.h>
 
 template <>
+// OFFSET: 0x00596B70
+// FUNCTION: fn_49464
+inline std::_Func_class<int>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
+template <>
 // OFFSET: 0x00596B20
 // FUNCTION: fn_49440
 constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<std::pair<int, Timestamp>, void*>>>::~_Alloc_construct_ptr() {
