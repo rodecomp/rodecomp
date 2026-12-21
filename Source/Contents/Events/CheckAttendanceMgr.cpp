@@ -13,6 +13,27 @@ extern "C" {
 #include <utility>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x00670CE0
+// FUNCTION: fn_49449
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, CCheckAttendanceMgr::lcReward>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+// OFFSET: 0x00670D90
+// FUNCTION: fn_49450
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, CCheckAttendanceMgr::lcReward>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // GLOBAL: gl_24876
 CCheckAttendanceMgr* g_checkAttendanceMgr;
 
