@@ -21,6 +21,10 @@ inline std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
 #include <utility>
 #include <vector>
 
+// OFFSET: 0x005F9870
+// FUNCTION: fn_49383
+template std::map<int, unsigned __int64>::~map() noexcept;
+
 extern template std::string& std::string::insert(std::string::size_type, const char*, std::string::size_type);
 template <>
 // OFFSET: 0x005FB650
