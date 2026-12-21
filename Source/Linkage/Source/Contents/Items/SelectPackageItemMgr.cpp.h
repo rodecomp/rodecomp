@@ -17,6 +17,10 @@ extern "C" {
 #include <map>
 #include <vector>
 
+// OFFSET: 0x0061E410
+// FUNCTION: fn_49424
+template std::map<int, std::map<int, SelectPackageTab>>::_Mybase::~_Tree() noexcept;
+
 template <>
 // OFFSET: 0x0061E8B0
 // FUNCTION: fn_04441
