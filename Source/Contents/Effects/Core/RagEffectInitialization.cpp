@@ -692,18 +692,24 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
   }
 
   if (std::strlen(name) != 0) {
-    this->scene.resource = ResourceMgr::Instance().Load(name);
+    this->LoadScene(name);
+  }
+}
 
-    if (this->scene.resource) {
-      this->scene.resource->Lock();
+// OFFSET: 0x00C1E4D0
+// FUNCTION: fn_49241
+void CRagEffect::LoadScene(const char* name) {
+  this->scene.resource = ResourceMgr::Instance().Load(name);
 
-      auto* resource = static_cast<CEZeffectRes*>(this->scene.resource);
-      this->scene.resourceData = &resource->data;
-      this->scene.endLayer = this->scene.resourceData->clipCount;
+  if (this->scene.resource) {
+    this->scene.resource->Lock();
 
-      if (this->scene.resourceData->clips[0].frameCount == 0) {
-        --this->scene.endLayer;
-      }
+    auto* resource = static_cast<CEZeffectRes*>(this->scene.resource);
+    this->scene.resourceData = &resource->data;
+    this->scene.endLayer = this->scene.resourceData->clipCount;
+
+    if (this->scene.resourceData->clips[0].frameCount == 0) {
+      --this->scene.endLayer;
     }
   }
 }
