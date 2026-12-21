@@ -219,8 +219,9 @@ bool CGPak::Open(CPakFile* file) {
 // STRING: st_14036
 char g_specialPakExtensions[4][5] = {".gnd", ".gat", ".act", ".str"};
 
-// INLINED
-static bool IsNeverEncrypt(const char* fileName) {
+// OFFSET: 0x00AEBC40
+// FUNCTION: fn_49237
+bool CGPak::IsNeverEncrypt(const char* fileName) {
   fileName = std::strrchr(fileName, '.');
   if (fileName) {
     for (const char* extension : g_specialPakExtensions) {
@@ -290,7 +291,7 @@ bool CGPak::ReadTableV1() {
     entry.flags = fileEntry->flags;
     entry.dataOffset = fileEntry->dataOffset;
     entry.name.Assign(name);
-    if (IsNeverEncrypt(name)) {
+    if (this->IsNeverEncrypt(name)) {
       entry.flags |= 4;
     } else {
       entry.flags |= 2;

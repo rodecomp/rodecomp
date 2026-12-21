@@ -191,6 +191,7 @@ public:
 
 protected:
   void Clear();
+  bool IsNeverEncrypt(const char* fileName);
   bool ReadTableV1();
   bool ReadTableV2();
   bool ReadTableV3();
