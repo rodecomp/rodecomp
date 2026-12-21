@@ -148,9 +148,7 @@ namespace EquipmentProperties {
     /* 0038 */ int m_slotIndex;
     /* 003C */ CEquipment* m_owner;
 
-    // INLINED
-    CEquipmentAttachable(const int& id, int index, CEquipment* owner) : CEquipment(id), m_slotIndex(index), m_owner(owner) {
-    }
+    CEquipmentAttachable(const int& id, const int& index, CEquipment* owner);
     // OFFSET: 0x0068A030
     // FUNCTION: fn_05599
     CEquipmentAttachable(const CEquipmentAttachable&) = default;

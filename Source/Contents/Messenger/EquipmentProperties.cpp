@@ -95,6 +95,11 @@ __declspec(noinline) EquipmentProperties::CEquipmentProperties::~CEquipmentPrope
 __declspec(noinline) EquipmentProperties::CEquipmentProperties2Dim::~CEquipmentProperties2Dim() {
 }
 
+// OFFSET: 0x00689FA0
+// FUNCTION: fn_49010
+EquipmentProperties::CEquipmentAttachable::CEquipmentAttachable(const int& id, const int& index, CEquipment* owner) : CEquipment(id), m_slotIndex(index), m_owner(owner) {
+}
+
 // OFFSET: 0x0068A0C0
 // FUNCTION: fn_05600
 __declspec(noinline) EquipmentProperties::CEquipmentCombiitem::CEquipmentCombiitem(const int& id) : CEquipment(id) {
