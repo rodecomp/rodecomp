@@ -256,7 +256,11 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     std::string name(reinterpret_cast<const char*>(a));
     const int count = static_cast<int>(this->m_whisperEdit->history.size());
     int index = 0;
-    for (std::vector<std::string>::iterator it = this->m_whisperEdit->history.begin(); it != this->m_whisperEdit->history.end(); ++it, ++index) {
+    auto it = this->m_whisperEdit->history.begin();
+    if (it == this->m_whisperEdit->history.end()) {
+      return 0;
+    }
+    do {
       if (*it == name) {
         UIWhisperEditCtrl* whisper = this->m_whisperEdit;
         whisper->history.erase(it);
@@ -267,7 +271,9 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         }
         return 0;
       }
-    }
+      ++it;
+      ++index;
+    } while (it != this->m_whisperEdit->history.end());
     break;
   }
   case UM_COMBOBOX_SELECTED:
