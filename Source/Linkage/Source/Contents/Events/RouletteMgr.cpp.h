@@ -2,6 +2,17 @@
 
 #include <map>
 
+struct RouletteSlot;
+struct ITEM_INFO;
+
+template <>
+// OFFSET: 0x0080A5C0
+// FUNCTION: fn_49488
+inline std::multimap<RouletteSlot, ITEM_INFO>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 #include "UI/Window/UIEnums.h"
 #include "Contents/Events/RouletteMgr.h"
 #include "Render/Renderer.h"
