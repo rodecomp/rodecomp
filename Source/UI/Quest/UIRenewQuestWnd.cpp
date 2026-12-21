@@ -746,6 +746,12 @@ UIRenewQuestWnd::UIRenewQuestWnd()
   this->m_questIds[2].clear();
 }
 
+// OFFSET: 0x007FC120
+// FUNCTION: fn_48995
+__declspec(noinline) UIRenewQuestWnd::~UIRenewQuestWnd() {
+  g_windowMgr.CloseWindow(WID_RENEWDETAILQUESTINFOWND);
+}
+
 // OFFSET: 0x007FC4A0
 // FUNCTION: fn_09972
 void UIRenewQuestWnd::OnCreate(int, int) {

@@ -128,6 +128,7 @@ struct RenewQuestRowControls {
 class UIRenewQuestWnd : public UIFrameWnd {
 public:
   UIRenewQuestWnd();
+  ~UIRenewQuestWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
