@@ -18,6 +18,8 @@ std::string itemLinkTagOpening = "<ITEML>";
 // GLOBAL: gl_24564
 std::string itemLinkTagClosing = "</ITEML>";
 
+// OFFSET: 0x00487AF0
+// FUNCTION: fn_48942
 // GLOBAL: gl_24558
 std::vector<CTagPrototype> g_textTagRegistry = BuildTextTagRegistry();
 

@@ -42,6 +42,8 @@ enum FlyingShipRouteType : int {
   FLYING_SHIP_ROUTE_EINBROCH = 1,
 };
 
+// OFFSET: 0x0041DD10
+// FUNCTION: fn_48941
 // GLOBAL: gl_24799
 CWorldViewMgr g_worldViewMgr;
 
