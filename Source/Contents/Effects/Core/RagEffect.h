@@ -535,17 +535,53 @@ struct CRagEffect : CRenderObject {
   virtual int GetDuration();
   virtual void SetStateDuration(int duration);
 
-  /* 0138 */ RagEffectState state;
+  /* 0138 */ EffectActor* parent;
+  /* 013C */ float param[4];
+  /* 014C */ float longitude;
+  /* 0150 */ float latitude;
+  /* 0154 */ float tlvertX;
+  /* 0158 */ float tlvertY;
+  /* 015C */ float tlvertZ;
+  /* 0160 */ std::uint32_t defZ;
+  /* 0164 */ std::uint32_t isDirection;
+  /* 0168 */ int type;
+  /* 016C */ int level;
+  /* 0170 */ std::uint32_t flag;
+  /* 0174 */ std::uint32_t count;
+  /* 0178 */ std::int32_t stateCnt;
+  /* 017C */ int duration;
+  /* 0180 */ vector3d deltaPos{0.0f, 0.0f, 0.0f};
+  /* 018C */ vector3d deltaPos2{0.0f, 0.0f, 0.0f};
+  /* 0198 */ vector3d deltaPos3{0.0f, 0.0f, 0.0f};
   /* 01A4 */ std::list<CEffectPrim*> primList;
-  /* 01AC */ RagEffectScene scene;
+  /* 01AC */ RagEffectSegment objSeg[20];
+  /* 07EC */ CRes* resource;
+  /* 07F0 */ EZeffectData* resourceData;
+  /* 07F4 */ EZeffectTransform transforms[128];
+  /* 41F4 */ RagEffectFace vertices[512];
+  /* 119F4 */ int currentLayer;
+  /* 119F8 */ int endLayer;
+  /* 119FC */ bool layerDrawn[128];
+  /* 11A7C */ int currentKey[128];
+  /* 11C7C */ int loopCount;
+  /* 11C80 */ int loopLimit;
+  /* 11C84 */ CEffectPrim* lastPrim;
+  /* 11C88 */ std::int32_t colorChannels[4];
+  /* 11C98 */ unsigned char forceRender;
+  /* 11C99 */ unsigned char padding_11C99[3];
+  /* 11C9C */ std::uint32_t tag;
+  /* 11CA0 */ unsigned char visibilityFlags;
+  /* 11CA1 */ unsigned char padding_11CA1[7];
 };
 
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CRagEffect) == 0x11CA8);
-static_assert(offsetof(CRagEffect, state) == 0x138);
+static_assert(offsetof(CRagEffect, parent) == 0x138);
 static_assert(offsetof(CRagEffect, primList) == 0x1A4);
-static_assert(offsetof(CRagEffect, scene) == 0x1AC);
+static_assert(offsetof(CRagEffect, objSeg) == 0x1AC);
+static_assert(offsetof(CRagEffect, transforms) == 0x7F4);
+static_assert(offsetof(CRagEffect, loopLimit) == 0x11C80);
 #endif
 
 #endif

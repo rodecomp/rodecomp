@@ -58,16 +58,16 @@ std::uint32_t CRagEffect::GetStateFlags() {
 // OFFSET: 0x00612500
 // FUNCTION: fn_04341
 bool CRollingCutterRagEffect::OnProcess() {
-  if (!this->state.parent) {
+  if (!this->parent) {
     return false;
   }
 
-  if (g_updateTick > 0 && this->state.parent->render.flagsResetPending == 1) {
-    this->state.parent->render.flags = 0;
-    this->state.parent->render.flagsResetPending = 0;
+  if (g_updateTick > 0 && this->parent->render.flagsResetPending == 1) {
+    this->parent->render.flags = 0;
+    this->parent->render.flagsResetPending = 0;
   }
 
-  const vector3d& parentPosition = this->state.parent->placement.position;
+  const vector3d& parentPosition = this->parent->placement.position;
   this->placement.position = parentPosition;
 
   if (this->elapsed == 0) {
@@ -76,14 +76,14 @@ bool CRollingCutterRagEffect::OnProcess() {
     g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", soundPosition.x, soundPosition.y, soundPosition.z, 250, 40, 1.0f, 0);
   }
 
-  this->state.parent->render.angle += 12.0f;
-  if (this->state.parent->render.angle >= 360.0f) {
-    this->state.parent->render.angle -= 360.0f;
+  this->parent->render.angle += 12.0f;
+  if (this->parent->render.angle >= 360.0f) {
+    this->parent->render.angle -= 360.0f;
   }
 
   ++this->elapsed;
   if (this->elapsed >= this->GetDuration()) {
-    CGameActor* actor = dynamic_cast<CGameActor*>(static_cast<CRenderObject*>(this->state.parent));
+    CGameActor* actor = dynamic_cast<CGameActor*>(static_cast<CRenderObject*>(this->parent));
     if (actor) {
       actor->instant.Values()[1] = static_cast<int>(actor->GetInstant(1)) - 1;
       if (static_cast<int>(actor->GetInstant(1)) <= 0) {
@@ -130,7 +130,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rot
 
   bool force = false;
   g_session.m_hotkeyScript->Call("IsForceRenderEffect", "d>b", effectId, &force);
-  effect->scene.forceRender = force;
+  effect->forceRender = force;
 
   const int degrees = static_cast<int>(rotation);
   const float sine = ClientSine(degrees);
@@ -171,7 +171,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, int duration) {
 CRagEffect* EffectActor::LaunchTaggedEffect(int effectId, std::uint32_t tag) {
   CRagEffect* effect = this->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   if (effect) {
-    effect->scene.tag = tag;
+    effect->tag = tag;
   }
 
   return effect;

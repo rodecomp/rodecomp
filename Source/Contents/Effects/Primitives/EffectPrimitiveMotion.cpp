@@ -153,7 +153,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
   }
 
   if ((this->state.pattern & 0x400u) != 0) {
-    if (g_masterReachDistance >= this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z)) {
+    if (g_masterReachDistance >= this->CalcDist(this->state.master->deltaPos.x, this->state.master->deltaPos.z)) {
       this->state.masterReached = 1;
       return false;
     }
@@ -206,14 +206,14 @@ bool CEffectPrim::MoveEffectPrimitive() {
   }
 
   if ((this->state.pattern & 0x10u) != 0) {
-    this->state.master->state.deltaPos = this->state.deltaPos2 + this->state.deltaPos;
+    this->state.master->deltaPos = this->state.deltaPos2 + this->state.deltaPos;
   }
 
   if ((this->state.pattern & 4u) != 0 && this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
     this->state.pattern &= ~4u;
     this->state.stateCnt = this->state.duration - 25;
     this->state.speed = 0;
-    this->state.master->state.flag = 1;
+    this->state.master->flag = 1;
   }
 
   const int frame = this->state.stateCnt;
@@ -1304,12 +1304,12 @@ void CEffectPrim::PrimGuard() {
       this->state.slots[index].process += 1;
 
       if (this->state.slots[index].process <= 1) {
-        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 270.0f);
+        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->parent->render.angle + 270.0f);
       } else {
         if (this->state.slots[index].flag1[0] == 1) {
           this->state.slots[index].rotStart += 10;
         } else {
-          this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 270.0f);
+          this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->parent->render.angle + 270.0f);
         }
       }
 
@@ -2497,7 +2497,7 @@ bool CEffectPrim::Prim3DParticle() {
   this->placement.position = this->state.orgPos + this->state.deltaPos;
 
   if ((this->state.pattern & 0x100u) != 0) {
-    if (this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z) <= 3.0f) {
+    if (this->CalcDist(this->state.master->deltaPos.x, this->state.master->deltaPos.z) <= 3.0f) {
       return false;
     }
   }
@@ -2636,7 +2636,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   }
 
   if ((this->state.pattern & 0x400u) != 0) {
-    if (g_masterReachDistance >= this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z)) {
+    if (g_masterReachDistance >= this->CalcDist(this->state.master->deltaPos.x, this->state.master->deltaPos.z)) {
       this->state.masterReached = 1;
       return false;
     }
@@ -2692,7 +2692,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   }
 
   if ((this->state.pattern & 0x10u) != 0) {
-    this->state.master->state.deltaPos = this->state.deltaPos2 + this->state.deltaPos;
+    this->state.master->deltaPos = this->state.deltaPos2 + this->state.deltaPos;
   }
 
   if ((this->state.pattern & 4u) != 0 && this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
@@ -2701,7 +2701,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
     const int& newStateCnt = durationState[1];
     this->state.stateCnt = newStateCnt;
     this->state.speed = 0;
-    this->state.master->state.flag = 1;
+    this->state.master->flag = 1;
   }
 
   if ((this->state.pattern & 0x20u) != 0 && this->state.stateCnt % static_cast<int>(this->state.type) == 0) {
@@ -4992,8 +4992,8 @@ bool CEffectPrim::PrimFloatingBubbles() {
       }
     }
 
-    if (this->state.master->state.parent) {
-      this->state.slots[index].height[20] = static_cast<CGameActor*>(this->state.master->state.parent)->GetNameOffset();
+    if (this->state.master->parent) {
+      this->state.slots[index].height[20] = static_cast<CGameActor*>(this->state.master->parent)->GetNameOffset();
     }
   }
 
@@ -5969,8 +5969,8 @@ bool CEffectPrim::Move2DPrimitive() {
     this->placement.position.x = this->state.deltaPos2.x;
     this->placement.position.y = this->state.deltaPos2.y;
   } else {
-    this->placement.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
-    this->placement.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+    this->placement.position.x = this->state.master->tlvertX + this->state.deltaPos2.x;
+    this->placement.position.y = this->state.master->tlvertY + this->state.deltaPos2.y;
   }
 
   particle.speed = particle.accel + particle.speed;
@@ -6305,10 +6305,10 @@ bool CEffectPrim::AnimTexture() {
 // FUNCTION: fn_48770
 void CEffectPrim::Prim2DCircle() {
   float x = this->state.deltaPos2.x;
-  x += this->state.master->state.tlvertX;
+  x += this->state.master->tlvertX;
   this->placement.position.x = x;
   float y = this->state.deltaPos2.y;
-  y += this->state.master->state.tlvertY;
+  y += this->state.master->tlvertY;
   this->placement.position.y = y;
   this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
   this->state.radius = this->state.radiusSpeed + this->state.radius;
@@ -6325,8 +6325,8 @@ void CEffectPrim::Prim2DCircle() {
 // OFFSET: 0x00BB4710
 // FUNCTION: fn_48769
 void CEffectPrim::Prim2DFlash() {
-  this->placement.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
-  this->placement.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+  this->placement.position.x = this->state.master->tlvertX + this->state.deltaPos2.x;
+  this->placement.position.y = this->state.master->tlvertY + this->state.deltaPos2.y;
 
   if ((this->state.pattern & 1u) != 0) {
     if (this->state.heightSize <= 0.0f) {
@@ -6357,8 +6357,8 @@ void CEffectPrim::Prim2DFlash() {
 // OFFSET: 0x00BB4CC0
 // FUNCTION: fn_48768
 bool CEffectPrim::Prim2DTextureOrbit() {
-  this->state.orgPos.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
-  this->state.orgPos.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
+  this->state.orgPos.x = this->state.master->tlvertX + this->state.deltaPos2.x;
+  this->state.orgPos.y = this->state.master->tlvertY + this->state.deltaPos2.y;
   this->state.radiusSpeed = this->state.radiusAccel + this->state.radiusSpeed;
   this->state.longSpeed = this->state.longAccel + this->state.longSpeed;
   this->state.widthSpeed = this->state.widthAccel + this->state.widthSpeed;
@@ -6467,8 +6467,8 @@ bool CEffectPrim::Prim3DCasting2() {
 // OFFSET: 0x00BB6E00
 // FUNCTION: fn_48773
 void CEffectPrim::Prim3DFlash() {
-  this->placement.position.y = this->state.master->state.tlvertY + this->state.deltaPos2.y;
-  this->placement.position.x = this->state.master->state.tlvertX + this->state.deltaPos2.x;
+  this->placement.position.y = this->state.master->tlvertY + this->state.deltaPos2.y;
+  this->placement.position.x = this->state.master->tlvertX + this->state.deltaPos2.x;
 
   if ((this->state.pattern & 1u) != 0) {
     if (this->state.heightSize <= 0.0f) {
@@ -6599,7 +6599,7 @@ void CEffectPrim::PrimAttackEnergy2() {
       this->state.slots[index].riseAngle -= 360;
     }
 
-    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->parent->render.angle + 180.0f);
 
     if (this->state.slots[index].rotStart >= 360) {
       this->state.slots[index].rotStart -= 360;
@@ -6638,7 +6638,7 @@ void CEffectPrim::PrimAttackEnergy() {
           this->state.slots[index].riseAngle -= 360;
         }
 
-        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->parent->render.angle + 180.0f);
 
         if (this->state.slots[index].rotStart >= 360) {
           this->state.slots[index].rotStart -= 360;
@@ -7213,7 +7213,7 @@ void CEffectPrim::PrimHalfSphere() {
     }
 
     this->state.slots[index].process++;
-    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->state.parent->render.angle + 180.0f);
+    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.master->parent->render.angle + 180.0f);
 
     if (this->state.slots[index].rotStart >= 360) {
       this->state.slots[index].rotStart -= 360;

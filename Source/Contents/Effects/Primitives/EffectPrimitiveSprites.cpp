@@ -132,8 +132,8 @@ void CEffectPrim::RenderGroundSprite(matrix& wtm) {
   g_renderer->ProjectViewport(&position.x, wtm.values, &screenX, &screenY, &reciprocalDepth);
   float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
 
-  if (this->state.master->state.type == EF_SOUL_REAPER_COLLECT && this->state.master && this->state.master->state.parent) {
-    this->state.master->state.parent->ScaleByFadePulse(distanceScale);
+  if (this->state.master->type == EF_SOUL_REAPER_COLLECT && this->state.master && this->state.master->parent) {
+    this->state.master->parent->ScaleByFadePulse(distanceScale);
   }
 
   CSprRes* sprite = this->GetSprite();

@@ -5,7 +5,7 @@
 // FUNCTION: fn_21062
 bool EffectActor::HasId(int id) const {
   for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
-    if (*it && (*it)->state.type == id) {
+    if (*it && (*it)->type == id) {
       return true;
     }
   }

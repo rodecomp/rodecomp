@@ -14,10 +14,10 @@ static __forceinline void LimitAlpha(CEffectPrim& primitive) {
     }
   }
 
-  if (primitive.state.isDisappear == 0 && primitive.state.duration - primitive.state.stateCnt > primitive.state.master->state.duration - primitive.state.master->state.stateCnt + 1) {
+  if (primitive.state.isDisappear == 0 && primitive.state.duration - primitive.state.stateCnt > primitive.state.master->duration - primitive.state.master->stateCnt + 1) {
     primitive.state.isDisappear = 1;
     primitive.state.pattern &= ~0x80u;
-    primitive.state.alphaSpeed = -(primitive.state.alpha / static_cast<float>(primitive.state.master->state.duration - primitive.state.master->state.stateCnt));
+    primitive.state.alphaSpeed = -(primitive.state.alpha / static_cast<float>(primitive.state.master->duration - primitive.state.master->stateCnt));
   }
 }
 

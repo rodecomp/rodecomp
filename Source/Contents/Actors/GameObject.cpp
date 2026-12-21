@@ -1166,7 +1166,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         CRagEffect* const effect = *it;
         if (!effect) {
           this->effectList.erase(it);
-        } else if (effect->state.type == b) {
+        } else if (effect->type == b) {
           effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
           this->effectList.erase(it);
           return;
@@ -1184,8 +1184,8 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         CRagEffect* const effect = *it;
         if (!effect) {
           this->effectList.erase(it);
-        } else if (static_cast<int>(effect->scene.tag) == b &&
-                   effect->state.type == c) {
+        } else if (static_cast<int>(effect->tag) == b &&
+                   effect->type == c) {
           effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
           this->effectList.erase(it);
           return;
@@ -1198,7 +1198,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         CRagEffect* const effect = *it;
         if (!effect) {
           this->effectList.erase(it);
-        } else if (effect->state.type == b) {
+        } else if (effect->type == b) {
           effect->SendMsg(this, AM_EFFECT_LOOP_COUNT, 0, b, static_cast<int>(c), static_cast<int>(c >> 32), 0, 0);
         }
       }
@@ -1217,7 +1217,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         CRagEffect* const effect = *it;
         if (!effect) {
           this->effectList.erase(it);
-        } else if (*effectId == effect->state.type) {
+        } else if (*effectId == effect->type) {
           *effectId = -1;
           return;
         }
@@ -3540,9 +3540,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_SPHEREWIND2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->scene.colorChannels[0] = 180;
-          effect->scene.colorChannels[1] = 180;
-          effect->scene.colorChannels[2] = -1;
+          effect->colorChannels[0] = 180;
+          effect->colorChannels[1] = 180;
+          effect->colorChannels[2] = -1;
         }
       }
       break;

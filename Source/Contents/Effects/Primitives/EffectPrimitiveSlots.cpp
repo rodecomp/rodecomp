@@ -742,8 +742,8 @@ void CEffectPrim::PrimTrailShift() {
 // OFFSET: 0x00BE75D0
 // FUNCTION: fn_19934
 void CEffectPrim::ScaleByMaster(float& scale) const {
-  if (this->state.master && this->state.master->state.parent && this->state.count == PP_3DPARTICLE) {
-    this->state.master->state.parent->ScaleByFadePulse(scale);
+  if (this->state.master && this->state.master->parent && this->state.count == PP_3DPARTICLE) {
+    this->state.master->parent->ScaleByFadePulse(scale);
   }
 }
 
@@ -1259,7 +1259,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
   const vector3d& offset = this->state.deltaPos;
   this->placement.position = this->state.orgPos + offset;
 
-  if ((this->state.pattern & 0x100u) != 0 && 3.0f >= this->CalcDist(this->state.master->state.deltaPos.x, this->state.master->state.deltaPos.z)) {
+  if ((this->state.pattern & 0x100u) != 0 && 3.0f >= this->CalcDist(this->state.master->deltaPos.x, this->state.master->deltaPos.z)) {
     return false;
   }
 

@@ -5150,7 +5150,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   }
 
   if (effect) {
-    switch (effect->state.type) {
+    switch (effect->type) {
     case EF_CHOOKGI:
     case EF_CHOOKGI2:
     case EF_CHOOKGI3: {

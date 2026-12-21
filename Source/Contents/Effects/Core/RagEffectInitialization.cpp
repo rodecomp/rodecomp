@@ -17,15 +17,15 @@
 // OFFSET: 0x00C1C2D0
 // FUNCTION: fn_20074
 void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
-  this->state.type = id;
-  this->state.parent = parent;
+  this->type = id;
+  this->parent = parent;
   this->placement.position = parent->placement.position;
-  this->state.longitude = parent->render.angle;
-  this->SetStateDuration(EffectLifetime(this->state.type));
-  this->state.deltaPos = deltaPos;
+  this->longitude = parent->render.angle;
+  this->SetStateDuration(EffectLifetime(this->type));
+  this->deltaPos = deltaPos;
   char name[64];
   std::sprintf(name, "");
-  switch (this->state.type) {
+  switch (this->type) {
   case EF_ANGELUS:
   case EF_WEWISH:
     std::sprintf(name, g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) != 0 ? "jong_mini.str" : "Angelus.str");
@@ -637,7 +637,7 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
     break;
   case EF_DUSTSTORM:
     std::sprintf(name, "dust.str");
-    this->scene.loopLimit = 10;
+    this->loopLimit = 10;
     break;
   case EF_DANCE_BLADE_ATK:
     std::sprintf(name, "dancingblade.str");
@@ -651,7 +651,7 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
     break;
   case EF_GC_DARKCROW:
     std::sprintf(name, "gc_darkcrow.str");
-    this->scene.loopLimit = 9999;
+    this->loopLimit = 9999;
     break;
   case EF_ALL_FULL_THROTTLE:
     std::sprintf(name, "all_full_throttle.str");
@@ -670,22 +670,22 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
     break;
   case EF_AB_OFFERTORIUM_RING:
     std::sprintf(name, "AB_OFFERTORIUM_ring.str");
-    this->scene.loopLimit = 9999;
+    this->loopLimit = 9999;
     break;
   case EF_WL_TELEKINESIS_INTENSE:
     std::sprintf(name, "WL_TELEKINESIS_INTENSE.str");
-    this->scene.loopLimit = 9999;
+    this->loopLimit = 9999;
     break;
   case EF_GN_ILLUSIONDOPING:
     std::sprintf(name, "GN_ILLUSIONDOPING.str");
     break;
   case EF_NC_MAGMA_ERUPTION:
     std::sprintf(name, "NC_MAGMA_ERUPTION.str");
-    this->scene.loopLimit = 9999;
+    this->loopLimit = 9999;
     break;
   case EF_NPC_CHILL:
     std::sprintf(name, "chill.str");
-    this->scene.loopLimit = 9999;
+    this->loopLimit = 9999;
     break;
   default:
     break;
@@ -699,17 +699,17 @@ void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
 // OFFSET: 0x00C1E4D0
 // FUNCTION: fn_49241
 void CRagEffect::LoadScene(const char* name) {
-  this->scene.resource = ResourceMgr::Instance().Load(name);
+  this->resource = ResourceMgr::Instance().Load(name);
 
-  if (this->scene.resource) {
-    this->scene.resource->Lock();
+  if (this->resource) {
+    this->resource->Lock();
 
-    auto* resource = static_cast<CEZeffectRes*>(this->scene.resource);
-    this->scene.resourceData = &resource->data;
-    this->scene.endLayer = this->scene.resourceData->clipCount;
+    auto* resource = static_cast<CEZeffectRes*>(this->resource);
+    this->resourceData = &resource->data;
+    this->endLayer = this->resourceData->clipCount;
 
-    if (this->scene.resourceData->clips[0].frameCount == 0) {
-      --this->scene.endLayer;
+    if (this->resourceData->clips[0].frameCount == 0) {
+      --this->endLayer;
     }
   }
 }

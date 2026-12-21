@@ -36,18 +36,18 @@ static inline bool ActorEffectVisible(const EffectActor* actor, bool restricted)
 // OFFSET: 0x00C734B0
 // FUNCTION: fn_20327
 bool CRagEffect::PartyEffectVisible() {
-  if (g_serviceOptions.Get(TT_EFFECT_ON_OFF) == 0 && this->scene.forceRender == 0) {
+  if (g_serviceOptions.Get(TT_EFFECT_ON_OFF) == 0 && this->forceRender == 0) {
     return false;
   }
 
-  if (this->state.type == EF_LINELINK) {
+  if (this->type == EF_LINELINK) {
     CWorld* scene = g_modeMgr.GetGameMode()->scene;
-    const EffectActor* target = static_cast<const EffectActor*>(scene->GetGameActorByAidIncludeMe(static_cast<std::uint32_t>(this->state.deltaPos.y)));
+    const EffectActor* target = static_cast<const EffectActor*>(scene->GetGameActorByAidIncludeMe(static_cast<std::uint32_t>(this->deltaPos.y)));
 
     if (!ActorEffectVisible(target, false)) {
       return false;
     }
   }
 
-  return ActorEffectVisible(this->state.parent, this->scene.visibilityFlags != 0);
+  return ActorEffectVisible(this->parent, this->visibilityFlags != 0);
 }

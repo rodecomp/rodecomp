@@ -899,20 +899,20 @@ void CWhirlwindEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
 // OFFSET: 0x005B6BD0
 // FUNCTION: fn_03404
 bool CWhirlwindEffect::OnProcess() {
-  if (!this->state.parent) {
+  if (!this->parent) {
     return false;
   }
 
-  this->placement.position = this->state.parent->placement.position;
+  this->placement.position = this->parent->placement.position;
 
   const std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
   const int remaining = std::max(std::chrono::duration_cast<std::chrono::duration<int, std::milli>>(this->endTime - now).count(), 0);
-  this->state.parent->render.angle = static_cast<float>(MulDiv(remaining % this->duration, 360, this->duration));
+  this->parent->render.angle = static_cast<float>(MulDiv(remaining % this->duration, 360, this->duration));
   if (now < this->endTime) {
     return true;
   }
 
-  EffectActor* parent = this->state.parent;
+  EffectActor* parent = this->parent;
   const std::map<int, std::int64_t>& values = parent->instant.Values();
   const auto entry = values.find(25);
   const std::int64_t angle = entry == values.end() ? 0 : entry->second;

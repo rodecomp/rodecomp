@@ -126,7 +126,7 @@ vector3d CWeatherEffect::GetWindDirection() const {
 // FUNCTION: fn_20367
 __declspec(noinline) void CWeatherEffect::Play(char kind) {
   if (this->effect) {
-    if (this->effect->GetDuration() - this->effect->state.stateCnt <= 300) {
+    if (this->effect->GetDuration() - this->effect->stateCnt <= 300) {
       return;
     }
   }
@@ -183,7 +183,7 @@ void CWeatherEffect::Fireworks() {
 // FUNCTION: fn_45933
 void CWeatherEffect::Maple() {
   if (this->effect) {
-    if (this->effect->GetDuration() - this->effect->state.stateCnt <= 300) {
+    if (this->effect->GetDuration() - this->effect->stateCnt <= 300) {
       return;
     }
   }
@@ -197,7 +197,7 @@ void CWeatherEffect::Maple() {
 // FUNCTION: fn_45581
 void CWeatherEffect::Sakura() {
   if (this->effect) {
-    if (this->effect->GetDuration() - this->effect->state.stateCnt <= 300) {
+    if (this->effect->GetDuration() - this->effect->stateCnt <= 300) {
       return;
     }
   }
@@ -211,7 +211,7 @@ void CWeatherEffect::Sakura() {
 // FUNCTION: fn_20370
 void CWeatherEffect::Snow() {
   if (this->effect) {
-    if (this->effect->GetDuration() - this->effect->state.stateCnt <= 300) {
+    if (this->effect->GetDuration() - this->effect->stateCnt <= 300) {
       return;
     }
   }
@@ -310,7 +310,7 @@ void CWeatherEffect::StopDarken() {
 // FUNCTION: fn_20377
 void CWeatherEffect::ExtendEffect() {
   if (this->effect) {
-    this->effect->SetStateDuration(this->effect->state.stateCnt + 300);
+    this->effect->SetStateDuration(this->effect->stateCnt + 300);
   }
 }
 

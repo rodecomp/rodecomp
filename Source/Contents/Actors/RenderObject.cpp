@@ -1368,7 +1368,7 @@ void CGameActor::SetSprWeapon(std::int64_t) {
 // INLINED
 static bool HasEffectOfType(const std::list<CRagEffect*>& effects, int type) {
   for (auto it = effects.begin(); it != effects.end(); ++it) {
-    if (*it && (*it)->state.type == type) {
+    if (*it && (*it)->type == type) {
       return true;
     }
   }
@@ -2294,7 +2294,7 @@ void CGameActor::ShowPartyMemberEffect(std::uint32_t accountId) {
     MessengerMember member = g_session.PartyAt(index);
     if (member.accountId == accountId) {
       for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
-        if (*it && (*it)->state.type == EF_PARTY) {
+        if (*it && (*it)->type == EF_PARTY) {
           return;
         }
       }
@@ -3204,7 +3204,7 @@ void CGameActor::SetHatEffect(int effectId, bool on) {
   if (effect) {
     effect->headAttached = 1;
   } else if (CRagEffect* ragEffect = this->LaunchEffect(hatEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    ragEffect->scene.visibilityFlags = 1;
+    ragEffect->visibilityFlags = 1;
   }
 }
 
