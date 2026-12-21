@@ -87,6 +87,14 @@ struct ModelTextureKey {
 
 class CFile;
 
+template <>
+// OFFSET: 0x00755BA0
+// FUNCTION: fn_49423
+inline std::map<int, std::vector<ModelTextureKey>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 struct ModelTextureChannels {
   ~ModelTextureChannels();
   void Sample(float frame, ModelTextureTransform& output);
@@ -94,6 +102,11 @@ struct ModelTextureChannels {
 
   /* 0000 */ std::map<int, std::vector<ModelTextureKey>> channels;
 };
+
+// OFFSET: 0x00756CF0
+// FUNCTION: fn_49187
+inline ModelTextureChannels::~ModelTextureChannels() {
+}
 
 struct ModelKeyList1 : std::vector<ModelRotationKey> {
   void Read(CFile& file);
