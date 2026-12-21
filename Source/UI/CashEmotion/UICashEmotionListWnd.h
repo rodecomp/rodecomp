@@ -20,6 +20,7 @@ class UIStaticText;
 class UICashEmotionListWnd : public UIFrameWnd {
 public:
   UICashEmotionListWnd();
+  ~UICashEmotionListWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;

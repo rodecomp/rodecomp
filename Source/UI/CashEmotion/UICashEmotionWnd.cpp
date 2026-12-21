@@ -262,6 +262,7 @@ static_assert(sizeof(CashEmotionPurchasePacket) == 7);
 class UICashEmotionListWnd : public UIFrameWnd {
 public:
   UICashEmotionListWnd();
+  ~UICashEmotionListWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
@@ -878,6 +879,13 @@ UICashEmotionListWnd::UICashEmotionListWnd()
     : UIFrameWnd(0), m_placement(nullptr), m_basicList(nullptr), m_purchaseList(nullptr), m_unpurchasedList(nullptr), m_searchList(nullptr),
       m_tab(0), m_backButton(nullptr), m_searchEdit(nullptr), m_searchButton(nullptr), m_shortcutButton(nullptr), m_buyButton(nullptr), m_currentList(nullptr),
       m_period(nullptr) {
+}
+
+// OFFSET: 0x007C6FD0
+// FUNCTION: fn_49330
+UICashEmotionListWnd::~UICashEmotionListWnd() {
+  g_cashEmotionMgr->selectedPackId = -1;
+  g_timeScheduler->RemoveSchedulesByKey(7);
 }
 
 // OFFSET: 0x007C7170
