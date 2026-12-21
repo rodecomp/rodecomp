@@ -220,6 +220,10 @@ static const std::string g_parserMessageCloseTag = "</MSG>";
 static const std::string g_parserMessageIdPrefix = "MSI_";
 // STRING: st_13793
 static const std::string g_parserLineBreakTag = "<NR>";
+// OFFSET: 0x0047A970
+// FUNCTION: fn_49483
+// GLOBAL: gl_25541
+static const std::string g_parserNamelessTag = "<NAMELESS>";
 // OFFSET: 0x0047AA00
 // FUNCTION: fn_49071
 // GLOBAL: gl_25498
