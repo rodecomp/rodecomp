@@ -6758,8 +6758,14 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     const int count = g_session.GetInventoryCategorySize(this->m_tab);
     for (int index = 0; index < count; ++index) {
       ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(this->m_tab, index);
-      if (item.itemIndex > 0 && (this->m_tab != NCASH_BUTTON_TAB_BARGAIN || 0xFFFF != item.bindOnEquip)) {
-        this->items.push_back(item);
+      if (item.itemIndex > 0) {
+        if (this->m_tab == NCASH_BUTTON_TAB_BARGAIN) {
+          if (0xFFFF != item.bindOnEquip) {
+            this->items.push_back(item);
+          }
+        } else {
+          this->items.push_back(item);
+        }
       }
     }
     this->Invalidate();
