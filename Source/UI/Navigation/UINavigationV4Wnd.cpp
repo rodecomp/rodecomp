@@ -933,22 +933,27 @@ void UINavigationV4Wnd::Paint() {
     }
     this->DrawMapTexture(mapX, mapY, mapSize);
 
-    const int active = g_navigationManager.previewType;
-    const int count = static_cast<int>(g_navigationManager.routeLines.size());
-    int index = 0;
-    while (index < count) {
-      if (active == g_navigationManager.routeLines[index].kind) {
-        const int labelX = g_navigationManager.routeLines[index].position.first;
-        const int labelY = g_navigationManager.routeLines[index].position.second;
-        this->DrawTextAt(labelX + 1, labelY + 1, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12,
-          g_navigationManager.routeLines[index].color, 0, 0
-        );
-        this->DrawTextAt(labelX, labelY, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12,
-          g_navigationManager.routeLines[index].shadowColor, 0, 0
-        );
-      }
-      ++index;
+    this->DrawRouteLines(g_navigationManager.previewType);
+  }
+}
+
+// OFFSET: 0x005CA100
+// FUNCTION: fn_49002
+void UINavigationV4Wnd::DrawRouteLines(int kind) {
+  const int count = static_cast<int>(g_navigationManager.routeLines.size());
+  int index = 0;
+  while (index < count) {
+    if (kind == g_navigationManager.routeLines[index].kind) {
+      const int labelX = g_navigationManager.routeLines[index].position.first;
+      const int labelY = g_navigationManager.routeLines[index].position.second;
+      this->DrawTextAt(labelX + 1, labelY + 1, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12,
+        g_navigationManager.routeLines[index].color, 0, 0
+      );
+      this->DrawTextAt(labelX, labelY, g_navigationManager.routeLines[index].text.c_str(), 0, 0, 12,
+        g_navigationManager.routeLines[index].shadowColor, 0, 0
+      );
     }
+    ++index;
   }
 }
 

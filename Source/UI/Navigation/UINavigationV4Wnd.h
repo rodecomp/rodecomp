@@ -44,6 +44,7 @@ public:
   __declspec(noinline) void SelectRouteNode(int node);
   bool IsListShown() const;
   void DrawMapTexture(int x, int y, int size);
+  void DrawRouteLines(int kind);
   std::string ObjectName(int type, void* object);
   std::string ObjectLabel(int type, void* object);
   std::string MobName(CNavi_Object* mob);
