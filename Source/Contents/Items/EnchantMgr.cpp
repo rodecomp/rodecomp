@@ -20,6 +20,14 @@
 #include <cstdint>
 #include <new>
 
+template <>
+// OFFSET: 0x00680850
+// FUNCTION: fn_49410
+inline std::map<uint64_t, EnchantInfo>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 namespace {
 #pragma pack(push, 1)
 struct CloseEnchantPacket {

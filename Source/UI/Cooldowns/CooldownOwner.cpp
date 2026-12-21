@@ -1,5 +1,13 @@
 #include "UI/Cooldowns/CooldownOwner.h"
 
+template <>
+// OFFSET: 0x00CA5DC0
+// FUNCTION: fn_49409
+inline std::map<unsigned, CooldownState>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 // OFFSET: 0x00CA5C90
 // FUNCTION: fn_45873
 CooldownOwner::CooldownOwner() {

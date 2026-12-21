@@ -26,6 +26,14 @@ extern "C" {
 #include <new>
 #include <utility>
 
+template <>
+// OFFSET: 0x006CE200
+// FUNCTION: fn_49408
+inline std::map<std::string, MapInfo>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 // GLOBAL: gl_24842
 CMapInfoMgr* g_mapInfoMgr;
 
