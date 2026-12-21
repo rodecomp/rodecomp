@@ -1111,6 +1111,8 @@ uLong ZEXPORT crc32_combine(crc1, crc2, len2)
 }
 
 /* ========================================================================= */
+// OFFSET: 0x00E6BCD0
+// FUNCTION: fn_49983
 uLong ZEXPORT crc32_combine_gen64(len2)
     z_off64_t len2;
 {
@@ -1121,6 +1123,8 @@ uLong ZEXPORT crc32_combine_gen64(len2)
 }
 
 /* ========================================================================= */
+// OFFSET: 0x00E6BCB0
+// FUNCTION: fn_49982
 uLong ZEXPORT crc32_combine_gen(len2)
     z_off_t len2;
 {
@@ -1128,6 +1132,8 @@ uLong ZEXPORT crc32_combine_gen(len2)
 }
 
 /* ========================================================================= */
+// OFFSET: 0x00E6BCF0
+// FUNCTION: fn_49984
 uLong ZEXPORT crc32_combine_op(crc1, crc2, op)
     uLong crc1;
     uLong crc2;
