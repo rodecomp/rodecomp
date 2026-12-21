@@ -17,6 +17,13 @@
 #include <utility>
 #include <vector>
 
+template <>
+// OFFSET: 0x005D9220
+// FUNCTION: fn_49480
+inline std::multimap<int, ITEM_INFO>::_Mybase::~_Tree() noexcept {
+  this->_Get_scary()->_Erase_head(this->_Getal());
+}
+
 struct BarterTreeNode {
   /* 0000 */ BarterTreeNode* left;
   /* 0004 */ BarterTreeNode* parent;
