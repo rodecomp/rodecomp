@@ -149,7 +149,7 @@ void C3DCooRendering::Create() {
 
 // OFFSET: 0x00821EC0
 // FUNCTION: fn_10268
-void C3DCooRendering::SetOverrideColor() {
+void CIcon::SetOverrideColor() {
   this->render.overrideColor = 0xFFFFFF00;
 }
 

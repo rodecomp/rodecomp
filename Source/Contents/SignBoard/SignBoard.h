@@ -50,6 +50,7 @@ public:
   void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
   void Render(int argument) override;
   void SetRenderInfo(const float* bounds, float x, float y) override;
+  virtual void SetOverrideColor();
   void Load(const std::string& name);
 };
 
@@ -60,7 +61,6 @@ public:
   bool OnProcess() override;
   void Render(int argument) override;
   void Create();
-  void SetOverrideColor();
   void SetBoard(const std::string& text, const std::string& color);
   void SetWindowImage(const std::string& name);
 
