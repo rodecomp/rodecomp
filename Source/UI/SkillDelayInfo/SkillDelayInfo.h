@@ -68,6 +68,7 @@ class CUITextViewer;
 class CUISkillDelayInfo : public CUIFrameWnd {
 public:
   __declspec(noinline) CUISkillDelayInfo();
+  ~CUISkillDelayInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;
