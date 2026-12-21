@@ -158,6 +158,29 @@ constexpr void std::vector<ColoredTextSegment>::_Tidy() noexcept {
   }
 }
 
+// OFFSET: 0x00A79C70
+// FUNCTION: fn_49457
+template <>
+constexpr std::_Tidy_guard<std::vector<ColoredTextSegment>>::~_Tidy_guard() {
+  if (_Target) {
+    _Target->_Tidy();
+  }
+}
+
+// OFFSET: 0x00A79CA0
+// FUNCTION: fn_49458
+template <>
+constexpr std::_Uninitialized_backout_al<std::allocator<ColoredTextSegment>>::~_Uninitialized_backout_al() {
+  _Destroy_range(_First, _Last, _Al);
+}
+
+// OFFSET: 0x00A79DC0
+// FUNCTION: fn_49459
+template <>
+constexpr std::vector<ColoredTextSegment>::~vector() noexcept {
+  _Tidy();
+}
+
 template <>
 template <>
 // OFFSET: 0x00A79430
