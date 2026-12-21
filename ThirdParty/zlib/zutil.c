@@ -132,6 +132,8 @@ void ZLIB_INTERNAL z_error(m)
 /* exported to allow conversion of error code to string for compress() and
  * uncompress()
  */
+// OFFSET: 0x00E6C200
+// FUNCTION: fn_50029
 const char * ZEXPORT zError(err)
     int err;
 {
