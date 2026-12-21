@@ -771,35 +771,32 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         if (this->shopOpen == 1) {
           g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1);
           mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-          goto closed;
-        }
-
-        mode->SendMsg(MM_REQ_CLOSE_BUYING_STORE, 0, 0, 0, 0);
-        mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-        g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1);
-        UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_1);
-        if (window) {
-          window->Show(WINDOW_VISIBLE);
-          window->Move(this->geometry.x, this->geometry.y);
+        } else {
+          mode->SendMsg(MM_REQ_CLOSE_BUYING_STORE, 0, 0, 0, 0);
+          mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
+          g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1);
+          UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_1);
+          if (window) {
+            window->Show(WINDOW_VISIBLE);
+            window->Move(this->geometry.x, this->geometry.y);
+          }
         }
       } else {
         if (this->shopOpen == 1) {
           g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND);
           mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-          goto closed;
-        }
-
-        mode->SendMsg(MM_REQ_CLOSESTORE, 0, 0, 0, 0);
-        mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-        g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND);
-        UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_0);
-        if (window) {
-          window->Show(WINDOW_VISIBLE);
-          window->Move(this->geometry.x, this->geometry.y);
+        } else {
+          mode->SendMsg(MM_REQ_CLOSESTORE, 0, 0, 0, 0);
+          mode->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
+          g_windowMgr.CloseWindow(WID_MERCHANTITEMMYSHOPWND);
+          UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_0);
+          if (window) {
+            window->Show(WINDOW_VISIBLE);
+            window->Move(this->geometry.x, this->geometry.y);
+          }
         }
       }
 
-    closed:
       if (this->shopOpen == 0) {
         g_session.m_storeInfoBackup.Save(this->buyingShop);
       }

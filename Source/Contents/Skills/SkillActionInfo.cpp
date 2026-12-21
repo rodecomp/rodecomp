@@ -209,7 +209,7 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
   case CR_FULLPROTECTION:
     motion = 0;
     effectId = EF_BEGINSPELL;
-    goto variant;
+    break;
   case MG_SRECOVERY:
   case MG_SIGHT:
   case MG_NAPALMBEAT:
@@ -357,12 +357,12 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
   case EM_EL_AVALANCHE:
   case EM_EL_DEADLY_POISON:
     effectId = EF_BEGINSPELL;
-    goto variant;
+    break;
   case CR_SLIMPITCHER:
   case CR_ACIDDEMONSTRATION:
     motion = 28;
     effectId = EF_BEGINSPELL;
-    goto variant;
+    break;
   case ST_PRESERVE:
     motion = 0;
     effectId = EF_BEGINSPELL7;
@@ -438,7 +438,7 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
   case AM_BERSERKPITCHER:
     motion = 12;
     effectId = EF_BEGINSPELL;
-    goto variant;
+    break;
   case AM_TWILIGHT1:
     motion = 7;
     effectId = EF_TWILIGHT1;
@@ -877,7 +877,7 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
   case NC_FLAMELAUNCHER:
     motion = 2;
     effectId = EF_BEGINSPELL;
-    goto variant;
+    break;
   case NC_ARMSCANNON:
     motion = 2;
     effectId = EF_NONE;
@@ -905,7 +905,7 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
   case SO_SUMMON_TERA:
     motion = -1;
     effectId = EF_BEGINSPELL;
-    goto variant;
+    break;
   case NC_SELFDESTRUCTION:
     motion = -1;
     effectId = EF_CASTSPIN2;
@@ -1218,7 +1218,6 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
     return;
   }
 
-variant:
   switch (variant) {
   case ELE_WATER:
     effectId = EF_BEGINSPELL2;
