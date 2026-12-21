@@ -1,5 +1,16 @@
 #pragma once
 
+#include <functional>
+
+class CUIListItem;
+
+template <>
+// OFFSET: 0x009BEF60
+// FUNCTION: fn_49463
+inline std::_Func_class<void, CUIListItem*>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
 #include "UI/Window/WindowId.h"
 #include "UI/Quest/UIOngoingQuestInfo.h"
 #include "Client/Input/InputCharset.h"
