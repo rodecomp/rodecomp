@@ -13,9 +13,11 @@
 
 // INLINED
 static const char* RenewSetupSubKey() {
-  return OBFUSCATE_BYTES_TEXT("Software\\Gravity Soft\\RenewSetup", 0xC52FB5FBB94FF917ULL);
+  return OBFUSCATE_TEXT("Software\\Gravity Soft\\RenewSetup", 0xC52FB5FBB94FF917ULL);
 }
 
+// OFFSET: 0x004D2360
+// FUNCTION: fn_49173
 // GLOBAL: gl_25476
 const char* g_renewSetupSubKey = RenewSetupSubKey();
 
