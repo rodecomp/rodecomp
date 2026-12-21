@@ -45,7 +45,7 @@ public:
   void SetOnSelect(std::function<void(T*, const D&)> handler) {
     this->onSelect = handler;
   }
-  void SetButton(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& disabled);
+  void SetButton(int width, int height, const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& disabled);
 
   /* 0080 */ T* display;
   /* 0084 */ CUIButton* button;

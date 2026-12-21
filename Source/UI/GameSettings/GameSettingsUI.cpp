@@ -212,7 +212,7 @@ void GameSettingsUI::CUIGroupSkin::OnCreate(int width, int height) {
   auto& combo = this->m_combo;
   combo = new CUIComboBox<CUIComboItem, std::string>();
   combo->Create(162, 16, 5);
-  combo->SetButton(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x192D654D29337BE5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0xB3E307A5F753D5E3ULL)),
+  combo->SetButton(18, 18, std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x192D654D29337BE5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0xB3E307A5F753D5E3ULL)),
                    std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x0B23D10F2F49D72BULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x136F2F9915D1DBCFULL)));
   combo->Move(110, 9);
   combo->SetOnSelect([this](CUIComboItem* item, const std::string& name) { this->OnSelect(item, name); });
@@ -350,19 +350,27 @@ void CUIComboBox<T, D>::SetItemBinder(std::function<void(T*, const D&)> binder) 
   this->listBox->SetBinder(binder);
 }
 
-// INLINED
+// OFFSET: 0x00A37150
+// FUNCTION: fn_49504
+// OFFSET: 0x00A37290
+// FUNCTION: fn_49505
+// OFFSET: 0x00A373D0
+// FUNCTION: fn_49506
+// OFFSET: 0x00A37510
+// FUNCTION: fn_49507
 template <class T, class D>
-void CUIComboBox<T, D>::SetButton(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& disabled) {
+void CUIComboBox<T, D>::SetButton(int width, int height, const std::string& normal, const std::string& hover, const std::string& pressed,
+                                  const std::string& disabled) {
   if (this->dropDownButton != nullptr) {
     this->RemoveChild(this->dropDownButton, 1);
     this->dropDownButton = nullptr;
-    this->Resize(this->geometry.width - 18, this->geometry.height);
+    this->Resize(this->geometry.width - width, this->geometry.height);
   }
   if (this->dropDownButton == nullptr) {
-    this->Resize(this->geometry.width + 18, this->geometry.height);
+    this->Resize(this->geometry.width + width, this->geometry.height);
     this->dropDownButton = new CUIImageButton();
-    this->dropDownButton->SetSize(18, 18);
-    this->dropDownButton->Move(this->geometry.width - 18, 0);
+    this->dropDownButton->SetSize(width, height);
+    this->dropDownButton->Move(this->geometry.width - width, 0);
     this->dropDownButton->SetImages(normal, hover, pressed, disabled);
     this->dropDownButton->SetOnClick([this]() {
       if (!g_windowMgr.CloseDropDown()) {
@@ -2851,7 +2859,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   adapterCombo = new CUIComboBox<CUIComboItem, RenderAdapter>();
   adapterCombo->Create(162, 16, 5);
   adapterCombo->SetButton(
-      OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x0753A7E1EFA9E139ULL),
+      18, 18, OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x0753A7E1EFA9E139ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x7FC1015DFFCF6D19ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x474DC581D5E98357ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x3F557BE333F95F6DULL));
@@ -2881,7 +2889,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   modeCombo = new CUIComboBox<CUIComboItem, DisplayMode>();
   modeCombo->Create(162, 16, 5);
   modeCombo->SetButton(
-      OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x6DED3DD1CF75AD9BULL),
+      18, 18, OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x6DED3DD1CF75AD9BULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x49C3759B77DBD3C1ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x1BF915E1F37DFDFDULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x01FF9313695DD9DFULL));
@@ -2913,7 +2921,7 @@ void GameSettingsUI::CUIGroupGraphicsAPI::OnCreate(int width, int height) {
   auto& combo = this->m_combo;
   combo = new CUIComboBox<CUIComboItem, RenderBackend>();
   combo->Create(162, 16, 5);
-  combo->SetButton(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x4F637DC51307B759ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x2DCB7567394DC1ABULL)),
+  combo->SetButton(18, 18, std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x4F637DC51307B759ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x2DCB7567394DC1ABULL)),
                            std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0xB39FA7917BCFBB8DULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x8D1D0FF1AF2B13F7ULL)));
   combo->Move(150, 9);
   combo->SetOnSelect([this](CUIComboItem* item, const RenderBackend& backend) { this->OnSelect(item, backend); });
