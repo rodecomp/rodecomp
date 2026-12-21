@@ -1191,6 +1191,8 @@ png_set_compression_level(png_structrp png_ptr, int level)
    png_ptr->zlib_level = level;
 }
 
+// OFFSET: 0x00E7CD20
+// FUNCTION: fn_49941
 void PNGAPI
 png_set_compression_mem_level(png_structrp png_ptr, int mem_level)
 {
@@ -1272,6 +1274,8 @@ png_set_compression_method(png_structrp png_ptr, int method)
 
 /* The following were added to libpng-1.5.4 */
 #ifdef PNG_WRITE_CUSTOMIZE_ZTXT_COMPRESSION_SUPPORTED
+// OFFSET: 0x00E7CFB0
+// FUNCTION: fn_49940
 void PNGAPI
 png_set_text_compression_level(png_structrp png_ptr, int level)
 {
@@ -1283,6 +1287,8 @@ png_set_text_compression_level(png_structrp png_ptr, int level)
    png_ptr->zlib_text_level = level;
 }
 
+// OFFSET: 0x00E7CFD0
+// FUNCTION: fn_49939
 void PNGAPI
 png_set_text_compression_mem_level(png_structrp png_ptr, int mem_level)
 {
@@ -1294,6 +1300,8 @@ png_set_text_compression_mem_level(png_structrp png_ptr, int mem_level)
    png_ptr->zlib_text_mem_level = mem_level;
 }
 
+// OFFSET: 0x00E7D020
+// FUNCTION: fn_49938
 void PNGAPI
 png_set_text_compression_strategy(png_structrp png_ptr, int strategy)
 {
@@ -1349,6 +1357,8 @@ png_set_text_compression_method(png_structrp png_ptr, int method)
 #endif /* WRITE_CUSTOMIZE_ZTXT_COMPRESSION */
 /* end of API added to libpng-1.5.4 */
 
+// OFFSET: 0x00E7D090
+// FUNCTION: fn_49937
 void PNGAPI
 png_set_write_status_fn(png_structrp png_ptr, png_write_status_ptr write_row_fn)
 {
