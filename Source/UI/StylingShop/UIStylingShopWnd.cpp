@@ -589,14 +589,9 @@ void UIStylingShopWnd::RefreshFavoriteButton() {
   }
 }
 
-// OFFSET: 0x00824900
-// FUNCTION: fn_10316
-__declspec(noinline) void UIStylingshopTabParentWnd::UpdateFavoriteButton(const bool& favorite) {
-  UIDisplayCharacter* display = this->m_display;
-  if (!display) {
-    return;
-  }
-
+// OFFSET: 0x008245F0
+// FUNCTION: fn_49016
+void UIDisplayCharacter::UpdateFavoriteButton(const bool& favorite) {
   UIStylingShopWnd* shop = static_cast<UIStylingShopWnd*>(g_windowMgr.LookupWindow(WID_STYLINGSHOPWND));
   if (!shop) {
     return;
@@ -620,21 +615,32 @@ __declspec(noinline) void UIStylingshopTabParentWnd::UpdateFavoriteButton(const 
   }
 
   if (!full) {
-    display->m_favoriteButton->SetTooltip("");
+    this->m_favoriteButton->SetTooltip("");
   }
 
-  display->m_favoriteButton->m_argument = 0;
-  display->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 0, 0);
-  display->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 1, 0);
-  display->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 2, 0);
+  this->m_favoriteButton->m_argument = 0;
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 0, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 1, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 2, 0);
   if (favorite == true) {
-    display->m_favoriteButton->m_argument = 1;
-    display->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 0, 0);
-    display->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 1, 0);
-    display->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 2, 0);
+    this->m_favoriteButton->m_argument = 1;
+    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 0, 0);
+    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 1, 0);
+    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 2, 0);
   }
 
-  display->m_favoriteButton->Invalidate();
+  this->m_favoriteButton->Invalidate();
+}
+
+// OFFSET: 0x00824900
+// FUNCTION: fn_10316
+__declspec(noinline) void UIStylingshopTabParentWnd::UpdateFavoriteButton(const bool& favorite) {
+  UIDisplayCharacter* display = this->m_display;
+  if (!display) {
+    return;
+  }
+
+  display->UpdateFavoriteButton(favorite);
 }
 
 // OFFSET: 0x00824A80

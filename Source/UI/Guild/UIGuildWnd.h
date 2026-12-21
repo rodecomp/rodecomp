@@ -161,6 +161,7 @@ protected:
   bool DrawMember(GuildInfo::Member& member, int& index, int row);
   bool GetMember(int index, GuildInfo::Member& member);
   void SortMembers(int column);
+  void ReverseSortOrder();
 
   /* 00D0 */ UIStaticText* m_rowTexts[4][6];
   /* 0130 */ UIBitmapButton* m_rowButtons[6];

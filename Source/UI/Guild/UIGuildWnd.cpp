@@ -2637,6 +2637,22 @@ void UIGuildMemberManageWnd::Paint() {
   }
 }
 
+// OFFSET: 0x009654B0
+// FUNCTION: fn_49014
+void UIGuildMemberManageWnd::ReverseSortOrder() {
+  if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    this->m_sortOrders[this->m_sortColumn] = 2;
+  } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    this->m_sortOrders[this->m_sortColumn] = 1;
+  }
+  this->SortMembers(1);
+  g_guildInfo.ClearMembers();
+  for (auto it = this->m_members.begin(); it != this->m_members.end(); ++it) {
+    const GuildInfo::Member member = *it;
+    g_guildInfo.AddMember(member);
+  }
+}
+
 // OFFSET: 0x00962380
 // FUNCTION: fn_13129
 int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a1, std::intptr_t a2, std::intptr_t a3, std::intptr_t a4) {
