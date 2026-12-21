@@ -44,6 +44,7 @@
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Cipher/XorBytes.h"
+#include "Render/Text/EmbedFont.h"
 #include "Script/LuaScript.h"
 #include "Contents/Map/MapPropertyMgr.h"
 #include "Contents/Tables/ForbiddenWords.h"
@@ -54,6 +55,7 @@
 #include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Jobs/JobNames.h"
 #include "Contents/Tables/SimpleStringMgr.h"
+#include "Contents/Tables/TipBoxTitles.h"
 #include "File/CommonObject.h"
 #include "Contents/World/WorldViewData.h"
 #include "UI/Navigation/UIRoMapWnd.h"
@@ -140,6 +142,7 @@ int CTokenizer::TokenCount() const {
 class CUserHotkeyMgr {
 public:
   static bool Initialize();
+  static void Shutdown();
 };
 
 // GLOBAL: gl_25445
@@ -4291,6 +4294,55 @@ CSession::CSession()
   this->m_damageSkinMode = DAMAGE_SKIN_DRIFT_OWNER_FACING;
   this->m_damageMillionUnit = 0;
   this->m_navigationPlayerMap[0] = '\0';
+}
+
+// OFFSET: 0x00DC61D0
+// FUNCTION: fn_50447
+CSession::~CSession() {
+  CChangeMaterialMgr::DestroyInstance();
+  CUserHotkeyMgr::Shutdown();
+  CBarterMarketItemMgr::DestroyInstance();
+  CExpandedBarterMarketItemMgr::DestroyInstance();
+  this->m_prohibitionLog.clear();
+  if (this->m_hotkeyScript != nullptr) {
+    this->m_hotkeyScript->Close();
+    delete this->m_hotkeyScript;
+  }
+
+  const int listCount = static_cast<int>(this->m_mapPosBounds.size());
+  for (int i = 0; i < listCount; ++i) {
+    this->m_mapPosLists[i].clear();
+  }
+  delete[] this->m_mapPosLists;
+
+  if (g_serviceType == 0) {
+    FreeEmbedFont();
+  }
+  CItemInfoMgr::Destroy();
+  CPetEvolutionMgr::Destroy();
+  CAchievementMgr::DestroyInstance();
+  this->m_robeAlpha.clear();
+  this->m_maxBaseLevel = 0;
+  this->m_maxLevel = 0;
+  this->m_maxBaseLevelExtend2 = 0;
+  this->m_maxBaseLevelUpperJob = 0;
+  this->m_maxBaseLevelHomun = 0;
+  this->m_maxJobLevelNovice = 0;
+  this->m_maxJobLevelSuperNovice = 0;
+  this->m_maxJobLevelBase = 0;
+  this->m_maxJobLevel2nd = 0;
+  this->m_maxJobLevel3rd = 0;
+  this->m_maxJobLevelExtend2 = 0;
+  this->m_maxJobLevelUpperJob = 0;
+  this->m_maxBaseLevelDoram = 0;
+  this->m_maxJobLevelDoram = 0;
+  CPrivateAirplaneMgr::Destroy();
+  CCheckAttendanceMgr::Destroy();
+  CTipBoxMgr::Destroy();
+  this->m_default185LvAura = 0;
+  this->m_default185LvAuraSub = 0;
+  CSpecialPopupMgr::Destroy();
+  CRuneSystemMgr::Destroy();
 }
 
 // OFFSET: 0x00DE7290

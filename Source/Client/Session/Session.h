@@ -1458,6 +1458,7 @@ public:
   void RefreshItem1738Window();
   void RefreshHpSpWindows();
   CSession();
+  ~CSession();
   void Init();
   void InitVariables();
   void ClearItemContainers();
