@@ -60,6 +60,14 @@ UIGuildLeaveReasonDescWnd::UIGuildLeaveReasonDescWnd()
 UIGuildBanReasonDescWnd::UIGuildBanReasonDescWnd() {
 }
 
+// OFFSET: 0x00954CD0
+// FUNCTION: fn_49355
+UICreateGuildWnd::~UICreateGuildWnd() = default;
+
+// OFFSET: 0x00954D30
+// FUNCTION: fn_49356
+__declspec(noinline) UIGuildBanReasonDescWnd::~UIGuildBanReasonDescWnd() = default;
+
 // OFFSET: 0x0095DB20
 // FUNCTION: fn_13071
 void UIGuildHelperWnd::Paint() {
