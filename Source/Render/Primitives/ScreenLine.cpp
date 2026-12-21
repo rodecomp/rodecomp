@@ -326,6 +326,18 @@ void UIRoMapWnd::DrawArrow(
   }
 }
 
+// OFFSET: 0x009160A0
+// FUNCTION: fn_49059
+void UIRoMapWnd::ApplyExceptionMiniMapOffset(WorldViewRecord* record) {
+  if (g_exceptionMiniMapPosList.find(record->name) != g_exceptionMiniMapPosList.end()) {
+    const MiniMapPosition offset = g_exceptionMiniMapPosList[record->name];
+    record->area.left = static_cast<int>(static_cast<float>(record->area.left) + offset.x);
+    record->area.top = static_cast<int>(static_cast<float>(record->area.top) + offset.y);
+    record->area.right = static_cast<int>(static_cast<float>(record->area.right) + offset.x);
+    record->area.bottom = static_cast<int>(static_cast<float>(record->area.bottom) + offset.y);
+  }
+}
+
 // OFFSET: 0x00918D70
 // FUNCTION: fn_12596
 void UIRoMapWnd::DrawSelectedMapPreview() {
@@ -361,14 +373,7 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
       hasKafraService = g_kafraServiceMapList.find(mapName) != g_kafraServiceMapList.end();
     }
     if (hasKafraService) {
-      WorldViewRecord* current = this->selectedRecord;
-      if (g_exceptionMiniMapPosList.find(current->name) != g_exceptionMiniMapPosList.end()) {
-        const MiniMapPosition offset = g_exceptionMiniMapPosList[current->name];
-        current->area.left = static_cast<int>(static_cast<float>(current->area.left) + offset.x);
-        current->area.top = static_cast<int>(static_cast<float>(current->area.top) + offset.y);
-        current->area.right = static_cast<int>(static_cast<float>(current->area.right) + offset.x);
-        current->area.bottom = static_cast<int>(static_cast<float>(current->area.bottom) + offset.y);
-      }
+      this->ApplyExceptionMiniMapOffset(this->selectedRecord);
     }
 
     this->selectedRecord->area = savedArea;

@@ -92,6 +92,7 @@ public:
   __declspec(noinline) void DrawRecordFaces(int unused);
   void DrawRecordAreas();
   void DrawSelectedMapPreview();
+  void ApplyExceptionMiniMapOffset(WorldViewRecord* record);
   void DrawPreviewTexture();
   void DrawKafraIcon(ScreenPoint point);
   void DrawArrow(
