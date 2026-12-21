@@ -9260,6 +9260,7 @@ void CRagEffect::WhiteLightSparkle(char kind) {
   this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\whitelight.tga", 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
 
+  auto slot = [this](int i) -> auto& { return this->lastPrim->state.slots[i]; };
   for (int i = 0; i < 4; ++i) {
     if (kind == 1 && i >= 1) {
       this->lastPrim->state.slots[i].life = 0;
@@ -9267,8 +9268,8 @@ void CRagEffect::WhiteLightSparkle(char kind) {
       this->lastPrim->state.slots[i].life = 1;
     }
 
-    this->lastPrim->state.slots[i].maxHeight = 0.15f;
-    this->lastPrim->state.slots[i].distance = 2.4f;
+    slot(i).maxHeight = 0.15f;
+    slot(i).distance = 2.4f;
     if (kind == 1) {
       this->lastPrim->state.slots[i].vecBPre.x = 0.0f;
       this->lastPrim->state.slots[i].vecBPre.z = 0.0f;
