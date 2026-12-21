@@ -207,6 +207,8 @@ Value::CZString::CZString( const CZString &other )
 {
 }
 
+// OFFSET: 0x006E0960
+// FUNCTION: fn_49879
 Value::CZString::~CZString()
 {
    if ( cstr_  &&  index_ == duplicate )
@@ -222,6 +224,8 @@ Value::CZString::swap( CZString &other )
    std::swap( index_, other.index_ );
 }
 
+// OFFSET: 0x006E0B90
+// FUNCTION: fn_49878
 Value::CZString &
 Value::CZString::operator =( const CZString &other )
 {
@@ -663,6 +667,8 @@ Value::operator >=( const Value &other ) const
    return !(*this < other);
 }
 
+// OFFSET: 0x006E1610
+// FUNCTION: fn_49877
 bool 
 Value::operator >( const Value &other ) const
 {
@@ -1362,6 +1368,8 @@ Value::isNull() const
 }
 
 
+// OFFSET: 0x006E3040
+// FUNCTION: fn_49876
 bool 
 Value::isBool() const
 {
@@ -1369,6 +1377,8 @@ Value::isBool() const
 }
 
 
+// OFFSET: 0x006E3210
+// FUNCTION: fn_49875
 bool 
 Value::isInt() const
 {
@@ -1376,6 +1386,8 @@ Value::isInt() const
 }
 
 
+// OFFSET: 0x006E32F0
+// FUNCTION: fn_49874
 bool 
 Value::isUInt() const
 {
@@ -1394,6 +1406,8 @@ Value::isIntegral() const
 }
 
 
+// OFFSET: 0x006E31E0
+// FUNCTION: fn_49873
 bool 
 Value::isDouble() const
 {
@@ -1410,6 +1424,8 @@ Value::isNumeric() const
 }
 
 
+// OFFSET: 0x006E32E0
+// FUNCTION: fn_49872
 bool 
 Value::isString() const
 {
@@ -1639,12 +1655,16 @@ Value::end()
 // class PathArgument
 // //////////////////////////////////////////////////////////////////
 
+// OFFSET: 0x006DFF40
+// FUNCTION: fn_49871
 PathArgument::PathArgument()
    : kind_( kindNone )
 {
 }
 
 
+// OFFSET: 0x006DFE40
+// FUNCTION: fn_49870
 PathArgument::PathArgument( Value::UInt index )
    : index_( index )
    , kind_( kindIndex )
@@ -1652,6 +1672,8 @@ PathArgument::PathArgument( Value::UInt index )
 }
 
 
+// OFFSET: 0x006DFEB0
+// FUNCTION: fn_49869
 PathArgument::PathArgument( const char *key )
    : key_( key )
    , kind_( kindKey )
@@ -1659,6 +1681,8 @@ PathArgument::PathArgument( const char *key )
 }
 
 
+// OFFSET: 0x006DFDB0
+// FUNCTION: fn_49868
 PathArgument::PathArgument( const std::string &key )
    : key_( key.c_str() )
    , kind_( kindKey )
@@ -1731,6 +1755,8 @@ Path::makePath( const std::string &path,
 }
 
 
+// OFFSET: 0x006E2030
+// FUNCTION: fn_49867
 void 
 Path::addPathInArg( const std::string &path, 
                     const InArgs &in, 
@@ -1760,6 +1786,8 @@ Path::invalidPath( const std::string &path,
 }
 
 
+// OFFSET: 0x006E3D90
+// FUNCTION: fn_49866
 const Value &
 Path::resolve( const Value &root ) const
 {
