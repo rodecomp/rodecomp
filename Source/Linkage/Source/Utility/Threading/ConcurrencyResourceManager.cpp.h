@@ -100,3 +100,11 @@ std::_Tree_unchecked_const_iterator<ResourceMapVal, std::_Iterator_base0>::opera
 
   return *this;
 }
+
+template <>
+// OFFSET: 0x00E87EE0
+// FUNCTION: fn_49262
+inline ResourceMap::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
