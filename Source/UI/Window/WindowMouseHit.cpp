@@ -175,6 +175,17 @@ __declspec(noinline) UIWindow* UIWindowMgr::HitTestWindows(int x, int y) {
   return nullptr;
 }
 
+// OFFSET: 0x00A90130
+// FUNCTION: fn_49567
+void UIWindowMgr::DeleteDeferredWindows() {
+  for (UIWindow* window : this->deferredDeletion) {
+    if (window) {
+      delete window;
+    }
+  }
+  this->deferredDeletion.clear();
+}
+
 // OFFSET: 0x00AA4730
 // FUNCTION: fn_17222
 int UIWindowMgr::ProcessMouse() {
@@ -202,12 +213,7 @@ int UIWindowMgr::ProcessMouse() {
     this->retired.erase(this->retired.begin(), this->retired.end());
   }
 
-  for (UIWindow* window : this->deferredDeletion) {
-    if (window) {
-      delete window;
-    }
-  }
-  this->deferredDeletion.clear();
+  this->DeleteDeferredWindows();
 
   for (auto account = this->closedMiniPartyIds.begin(); account != this->closedMiniPartyIds.end(); ++account) {
     for (auto entry = this->snapExcluded.begin(); entry != this->snapExcluded.end();) {

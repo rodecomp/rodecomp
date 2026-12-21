@@ -679,6 +679,7 @@ public:
   void ClearPreviousMouseWnd();
   void ClearChatInputText();
   int ProcessMouse();
+  void DeleteDeferredWindows();
   void UpdateFrameWindows();
   CWebBrowser* CreateBrowser(int width, int height);
   CWebBrowser* EnsureSpecialBrowser(int width, int height);
