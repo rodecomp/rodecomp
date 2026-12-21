@@ -1,6 +1,13 @@
 #pragma once
 
 #include <map>
+#include <list>
+#include <vector>
+
+struct RadialGridPoint;
+using ClawRingNode = std::_List_node<std::pair<const int, std::vector<RadialGridPoint>>, void*>;
+template __declspec(noinline) void ClawRingNode::_Free_non_head<std::allocator<ClawRingNode>>(std::allocator<ClawRingNode>&, ClawRingNode*) noexcept;
+template __declspec(noinline) void std::vector<RadialGridPoint>::_Tidy() noexcept;
 
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Effects/Core/EffectTypes.h"
