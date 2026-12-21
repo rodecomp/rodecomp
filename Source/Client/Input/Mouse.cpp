@@ -4,10 +4,6 @@
 
 #include <timeapi.h>
 
-// OFFSET: 0x006370C0
-// FUNCTION: fn_04724
-CMouse::~CMouse() = default;
-
 // OFFSET: 0x00637100
 // FUNCTION: fn_04726
 void CMouse::Update() {

@@ -14,6 +14,8 @@ enum MouseButtonState : int {
 
 class CMouse {
 public:
+  // INLINED
+  CMouse() {}
   virtual ~CMouse();
   void Update();
   void Reset();
