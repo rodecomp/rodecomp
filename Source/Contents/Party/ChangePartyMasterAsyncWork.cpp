@@ -19,8 +19,10 @@ namespace {
   // INLINED
   }
 
+// OFFSET: 0x00411FB0
+// FUNCTION: fn_49149
 // GLOBAL: gl_25602
-const char* g_changePartyMasterPoolName = OBFUSCATE_BYTES_TEXT("Change_PartyMaster", 0x93E7A3A1F587CDC5ULL);
+const char* g_changePartyMasterPoolName = OBFUSCATE_TEXT("Change_PartyMaster", 0x93E7A3A1F587CDC5ULL);
 
 // OFFSET: 0x005CD7B0
 // FUNCTION: fn_03677

@@ -18,8 +18,10 @@ namespace {
 
 }
 
+// OFFSET: 0x004163F0
+// FUNCTION: fn_49153
 // GLOBAL: gl_25609
-const char* g_emblemDataDownloadPoolName = OBFUSCATE_BYTES_TEXT("Emblem_Download", 0x17359BF953C367B3ULL);
+const char* g_emblemDataDownloadPoolName = OBFUSCATE_TEXT("Emblem_Download", 0x17359BF953C367B3ULL);
 
 // OFFSET: 0x005E9C00
 // FUNCTION: fn_03963

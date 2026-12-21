@@ -23,11 +23,15 @@ namespace {
 
 }
 
+// OFFSET: 0x004199B0
+// FUNCTION: fn_49154
 // GLOBAL: gl_25611
-const char* g_mcStoreInfoBackupLoadPoolName = OBFUSCATE_BYTES_TEXT("MerchantStoreInformation_Load", 0xA7471985F93F9BDFULL);
+const char* g_mcStoreInfoBackupLoadPoolName = OBFUSCATE_TEXT("MerchantStoreInformation_Load", 0xA7471985F93F9BDFULL);
 
+// OFFSET: 0x0041A010
+// FUNCTION: fn_49155
 // GLOBAL: gl_25612
-const char* g_mcStoreInfoBackupSavePoolName = OBFUSCATE_BYTES_TEXT("MerchantStoreInformation_Save", 0x73D1674B61DF7B0BULL);
+const char* g_mcStoreInfoBackupSavePoolName = OBFUSCATE_TEXT("MerchantStoreInformation_Save", 0x73D1674B61DF7B0BULL);
 
 // OFFSET: 0x00607B10
 // FUNCTION: fn_04241

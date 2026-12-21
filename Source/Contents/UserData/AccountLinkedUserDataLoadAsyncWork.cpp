@@ -21,8 +21,10 @@ namespace {
 
 }
 
+// OFFSET: 0x00410780
+// FUNCTION: fn_49146
 // GLOBAL: gl_25600
-const char* g_accountLinkedUserDataLoadPoolName = OBFUSCATE_BYTES_TEXT("AccountLinkedUserData_Load", 0x1D6D75EDE7CD311FULL);
+const char* g_accountLinkedUserDataLoadPoolName = OBFUSCATE_TEXT("AccountLinkedUserData_Load", 0x1D6D75EDE7CD311FULL);
 
 // OFFSET: 0x005B9E50
 // FUNCTION: fn_03440

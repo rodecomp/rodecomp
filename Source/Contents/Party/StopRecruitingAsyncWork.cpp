@@ -19,8 +19,10 @@ namespace {
   // INLINED
   }
 
+// OFFSET: 0x004137F0
+// FUNCTION: fn_49150
 // GLOBAL: gl_25606
-const char* g_stopRecruitingPoolName = OBFUSCATE_BYTES_TEXT("Stop_Recruiting", 0xD97D5DBDBB2F2709ULL);
+const char* g_stopRecruitingPoolName = OBFUSCATE_TEXT("Stop_Recruiting", 0xD97D5DBDBB2F2709ULL);
 
 // OFFSET: 0x005D5D70
 // FUNCTION: fn_03711

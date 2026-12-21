@@ -21,8 +21,10 @@ namespace {
   // INLINED
   }
 
+// OFFSET: 0x00415FE0
+// FUNCTION: fn_49152
 // GLOBAL: gl_25608
-const char* g_characterLinkedUserDataSavePoolName = OBFUSCATE_BYTES_TEXT("CharacterLinkedUserData_Save", 0x17359BF953C367B3ULL);
+const char* g_characterLinkedUserDataSavePoolName = OBFUSCATE_TEXT("CharacterLinkedUserData_Save", 0x17359BF953C367B3ULL);
 
 // OFFSET: 0x005E7C10
 // FUNCTION: fn_03944
