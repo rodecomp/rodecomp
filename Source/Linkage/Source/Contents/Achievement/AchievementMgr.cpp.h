@@ -12,6 +12,25 @@ constexpr auto std::vector<AchievementReward,std::allocator<AchievementReward> >
 
 #include <cstddef>
 #include <string>
+#include <map>
+struct AchievementInfo;
+
+template <>
+// OFFSET: 0x00551CA0
+// FUNCTION: fn_49404
+inline std::map<int, std::vector<int>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
+// OFFSET: 0x0066CB40
+// FUNCTION: fn_49405
+inline std::map<int, AchievementInfo>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 #include "Contents/Achievement/AchievementMgr.h"
 #include "Client/Session/Session.h"
 #include "Script/NLuaState.h"
