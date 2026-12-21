@@ -6,6 +6,15 @@ template <>
 constexpr auto std::vector<TownInfo,std::allocator<TownInfo> >::_Emplace_reallocate<TownInfo const &>(const pointer _Whereptr, TownInfo const & _Val0) -> pointer;
 #include <cstddef>
 #include <string>
+#include <map>
+
+template <>
+// OFFSET: 0x00AE1C20
+// FUNCTION: fn_49415
+inline std::map<std::string, std::vector<TownInfo>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
 #include "Contents/Map/TownInfoMgr.h"
 #include "Script/NLuaState.h"
 extern "C" {

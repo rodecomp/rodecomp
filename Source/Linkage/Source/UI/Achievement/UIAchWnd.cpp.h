@@ -5,6 +5,14 @@ template <>
 inline UIAchTabGroup& std::map<int, UIAchTabGroup>::operator[](const int& _Keyval);
 
 #include <string>
+
+template <>
+// OFFSET: 0x007B2730
+// FUNCTION: fn_49416
+inline std::map<int, std::string>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
 #include "Script/LuaScript.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
