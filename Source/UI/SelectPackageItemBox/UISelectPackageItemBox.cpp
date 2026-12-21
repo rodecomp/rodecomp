@@ -30,6 +30,21 @@
 #include <iterator>
 #include <new>
 
+// OFFSET: 0x00A6F700
+// FUNCTION: fn_49374
+SelectPackageItemBox::CUIItemInfo::~CUIItemInfo() {
+}
+
+// OFFSET: 0x00A6F750
+// FUNCTION: fn_49376
+CUISelectPackageItemBox::~CUISelectPackageItemBox() {
+}
+
+// OFFSET: 0x00A6F7A0
+// FUNCTION: fn_49377
+SelectPackageItemBox::CUITabInfo::~CUITabInfo() {
+}
+
 // OFFSET: 0x00A684E0
 // FUNCTION: fn_16646
 template <>

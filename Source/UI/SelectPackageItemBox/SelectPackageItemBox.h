@@ -36,6 +36,7 @@ public:
 class CUIItemInfo : public CUIListItem {
 public:
   __declspec(noinline) CUIItemInfo();
+  ~CUIItemInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;
@@ -48,6 +49,7 @@ public:
 class CUITabInfo : public CUIListItem {
 public:
   __declspec(noinline) CUITabInfo();
+  ~CUITabInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
 
@@ -58,6 +60,7 @@ public:
 class CUISelectPackageItemBox : public CUIFrameWnd {
 public:
   __declspec(noinline) CUISelectPackageItemBox();
+  ~CUISelectPackageItemBox() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   virtual void Initialize();
