@@ -211,6 +211,8 @@ CStoveMgr::CStoveMgr()
   this->Initialize();
 }
 
+// OFFSET: 0x0063AE10
+// FUNCTION: fn_49032
 CStoveMgr::~CStoveMgr() {
   this->Uninitialize();
 }
