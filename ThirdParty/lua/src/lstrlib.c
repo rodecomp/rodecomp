@@ -576,6 +576,8 @@ static int str_find (lua_State *L) {
 }
 
 
+// OFFSET: 0x00536D90
+// FUNCTION: fn_01593
 static int str_match (lua_State *L) {
   return str_find_aux(L, 0);
 }
