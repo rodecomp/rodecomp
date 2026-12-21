@@ -5331,10 +5331,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     hitCount = 1;
   }
 
-  int level = info->level;
-  if (skillId == KN_PIERCE) {
-    level = hitCount;
-  }
+  int level = skillId == KN_PIERCE ? hitCount : info->level;
   const int damage = info->damage / hitCount;
   this->hitTargetAid = info->targetAid;
 
