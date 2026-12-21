@@ -1319,6 +1319,8 @@ png_get_io_state (png_const_structrp png_ptr)
    return png_ptr->io_state;
 }
 
+// OFFSET: 0x00E7B410
+// FUNCTION: fn_49880
 png_uint_32 PNGAPI
 png_get_io_chunk_type (png_const_structrp png_ptr)
 {
