@@ -45,6 +45,7 @@ public:
   CSkillInfo VisibleSkill(int row);
   std::list<CSkillInfo>& SkillList(int tab, bool live);
   bool IsExtraTab(int tab);
+  bool HasLearnedSkill(int id);
   CSkillInfo SkillAt(int index, bool live);
   CSkillInfo FindSkillById(int id, bool live);
   bool CanUseSkill(const CSkillInfo& skill) const;

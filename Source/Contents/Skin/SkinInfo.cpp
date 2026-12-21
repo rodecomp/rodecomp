@@ -36,11 +36,17 @@ const char* CSkinMgr::Name() const {
 // OFFSET: 0x007E1060
 // FUNCTION: fn_09687
 const char* CSkinMgr::Prefix() const {
-  if (this->selected == -1) {
+  return this->Prefix(this->selected);
+}
+
+// OFFSET: 0x007E10A0
+// FUNCTION: fn_48991
+const char* CSkinMgr::Prefix(int index) const {
+  if (index == -1) {
     return g_defaultSkinPrefix.c_str();
   }
 
-  return this->prefixes[this->selected].c_str();
+  return this->prefixes[index].c_str();
 }
 
 // OFFSET: 0x007E10E0

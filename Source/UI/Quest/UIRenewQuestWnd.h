@@ -138,6 +138,7 @@ public:
   void RefreshRows();
   void UpdateScroll();
   void RefreshQuestLists(int type, unsigned int questId);
+  bool RowAt(int x, int y, unsigned int& row);
 
   /* 00B4 */ UITab* m_tabs;
   /* 00B8 */ UIRenewQuestScrollBar* m_scrollBar;

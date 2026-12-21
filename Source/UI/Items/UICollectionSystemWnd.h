@@ -18,6 +18,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
 private:
+  void DrawFrame();
   void AdvanceFrame(std::uint32_t now);
   void CheckFinalFrame(std::uint32_t now);
 

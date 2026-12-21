@@ -28,6 +28,7 @@ public:
   bool Selected() const;
   void Select(int index);
   const char* Prefix() const;
+  const char* Prefix(int index) const;
   const char* Name() const;
   const char* Name(int index) const;
   void ExtractFilesIfZipSkin();

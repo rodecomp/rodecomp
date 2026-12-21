@@ -36,6 +36,13 @@ void CUICollectionSystemWnd::OnCreate(int, int) {}
 // OFFSET: 0x0092B830
 // FUNCTION: fn_12658
 void CUICollectionSystemWnd::Paint() {
+  this->DrawFrame();
+  this->AdvanceFrame(timeGetTime());
+}
+
+// OFFSET: 0x00918800
+// FUNCTION: fn_48992
+void CUICollectionSystemWnd::DrawFrame() {
   const ActionFrame& current = this->m_action->Frame(this->animationIndex, this->m_frame);
   const std::uint32_t* palette = this->m_sprite->palette;
   SpriteAtlasRecord record{};
@@ -56,8 +63,6 @@ void CUICollectionSystemWnd::Paint() {
       static_cast<int>(record.v0 * 256.0f), image->width, image->height, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
     );
   }
-
-  this->AdvanceFrame(timeGetTime());
 }
 
 // OFFSET: 0x00916640

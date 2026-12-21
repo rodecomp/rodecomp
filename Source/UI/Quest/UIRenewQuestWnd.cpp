@@ -876,6 +876,19 @@ void UIRenewQuestWnd::Paint() {
   }
 }
 
+// OFFSET: 0x007FC430
+// FUNCTION: fn_48994
+bool UIRenewQuestWnd::RowAt(int x, int y, unsigned int& row) {
+  if (x >= 38 && x <= 368 && y >= 24 && y <= 438) {
+    row = (y - 24) / 46 + this->m_scroll;
+    if (this->m_questIds[this->m_tab].size() > row) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 // OFFSET: 0x007FCC90
 // FUNCTION: fn_09975
 void UIRenewQuestWnd::OnLBtnDown(int x, int y) {
@@ -884,18 +897,16 @@ void UIRenewQuestWnd::OnLBtnDown(int x, int y) {
     return;
   }
 
-  if (x >= 38 && x <= 368 && y >= 24 && y <= 438) {
-    const unsigned int row = (y - 24) / 46 + this->m_scroll;
-    if (this->m_questIds[this->m_tab].size() > row) {
-      this->m_pressed = 1;
-      this->m_selected = row;
-      this->Invalidate();
-      UIRenewDetailQuestInfoWnd* detail = static_cast<UIRenewDetailQuestInfoWnd*>(g_windowMgr.EnsureWindow(WID_RENEWDETAILQUESTINFOWND));
-      if (detail) {
-        const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
-        const bool recommended = this->m_tab == RENEW_QUEST_TAB_RECOMMENDED;
-        detail->SetQuest(ids.empty() ? 0 : ids[this->m_selected], recommended);
-      }
+  unsigned int row;
+  if (this->RowAt(x, y, row)) {
+    this->m_pressed = 1;
+    this->m_selected = row;
+    this->Invalidate();
+    UIRenewDetailQuestInfoWnd* detail = static_cast<UIRenewDetailQuestInfoWnd*>(g_windowMgr.EnsureWindow(WID_RENEWDETAILQUESTINFOWND));
+    if (detail) {
+      const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
+      const bool recommended = this->m_tab == RENEW_QUEST_TAB_RECOMMENDED;
+      detail->SetQuest(ids.empty() ? 0 : ids[this->m_selected], recommended);
     }
   }
 }

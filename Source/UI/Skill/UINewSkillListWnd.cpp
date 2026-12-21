@@ -362,21 +362,12 @@ void UINewSkillListWnd::DrawSkillList() {
         } else {
           int sp = static_cast<int>(skill.spCost);
           const int useLevel = g_session.UseLevel(static_cast<int>(skill.id));
-          bool found = false;
-          if (usesLevel) {
-            const std::uint32_t id = skill.id;
-            for (const CSkillInfo& live : this->SkillList(this->m_tab, true)) {
-              if (live.id == id && live.level != 0) {
-                const int amount = skill.UseSpAmount(useLevel);
-                if (amount != 0 && useLevel <= skill.level) {
-                  sp = amount;
-                }
-                found = true;
-                break;
-              }
+          if (usesLevel && this->HasLearnedSkill(static_cast<int>(skill.id))) {
+            const int amount = skill.UseSpAmount(useLevel);
+            if (amount != 0 && useLevel <= skill.level) {
+              sp = amount;
             }
-          }
-          if (!found) {
+          } else {
             sp = skill.UseSpAmount(skill.level);
           }
 
@@ -792,6 +783,17 @@ bool UINewSkillListWnd::HasSkillValue(int id) {
 // FUNCTION: fn_13812
 bool UINewSkillListWnd::IsExtraTab(int tab) {
   return tab >= 0 && static_cast<int>(this->m_tabs->labels.size()) - 1 == tab;
+}
+
+// OFFSET: 0x009B0F20
+// FUNCTION: fn_48983
+bool UINewSkillListWnd::HasLearnedSkill(int id) {
+  for (const CSkillInfo& live : this->SkillList(this->m_tab, true)) {
+    if (live.id == id && live.level != 0) {
+      return true;
+    }
+  }
+  return false;
 }
 
 // OFFSET: 0x009B0FA0

@@ -1195,6 +1195,17 @@ int CCreateLineInfo::AddLink(int index, int type) {
   return index;
 }
 
+// OFFSET: 0x00839D30
+// FUNCTION: fn_48993
+std::pair<std::uint32_t, std::uint32_t> LinkColors(int type) {
+  switch (type) {
+  case LINE_SEGMENT_URL:
+    return std::make_pair(0xE6A300u, 0xEFB700u);
+  default:
+    return std::make_pair(0xF4934Au, 0xFF7864u);
+  }
+}
+
 // OFFSET: 0x0083A5F0
 // FUNCTION: fn_10463
 UITextButton* CCreateLineInfo::CreateLinkWindow(const std::string& text, const std::vector<std::string>& parts, int type, LineTextStyle style) {
@@ -1203,15 +1214,7 @@ UITextButton* CCreateLineInfo::CreateLinkWindow(const std::string& text, const s
   }
 
   const int width = MeasureText(this->m_parent, text, style).cx;
-  std::pair<std::uint32_t, std::uint32_t> colors;
-  switch (type) {
-  case LINE_SEGMENT_URL:
-    colors = std::make_pair(0xE6A300u, 0xEFB700u);
-    break;
-  default:
-    colors = std::make_pair(0xF4934Au, 0xFF7864u);
-    break;
-  }
+  const std::pair<std::uint32_t, std::uint32_t> colors = LinkColors(type);
 
   UITextButton* button = new UITextButton();
   button->Configure(text.c_str(), colors.first, 0, 12, 0, 1);

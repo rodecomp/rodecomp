@@ -357,6 +357,37 @@ static __forceinline bool AtBottom(SnapObject* object, int dy) {
   return object->window->geometry.y - dy + down == g_renderer->viewport.height;
 }
 
+// OFFSET: 0x007E3230
+// FUNCTION: fn_48975
+void SnapObject::MoveEdge(int dx, int dy, int side) {
+  if (side == -1 || this->visited == 1) {
+    return;
+  }
+
+  this->visited = 1;
+  const bool top = AtTop(this);
+  const bool bottom = AtBottom(this, dy);
+  if (!top) {
+    SnapObject* root = g_snapMgr.root;
+    if (!root || root != this || bottom) {
+      if (side == 3 && (ContainsAbove(root, this) || bottom)) {
+        side = g_snapDirection;
+        dy = -dy;
+      }
+
+      if (side == 1 && this->window) {
+        this->window->geometry.x += dx;
+        this->window->geometry.y = (this->window->geometry.y + dy);
+        g_windowMgr.StoreSnapRectangle(this->window);
+      }
+    }
+  }
+
+  for (auto next = this->edges[side].begin(); next != this->edges[side].end(); ++next) {
+    (*next)->MoveBranch(dx, dy, side);
+  }
+}
+
 // OFFSET: 0x007E2FD0
 // FUNCTION: fn_09716
 void CSnapMgr::MoveEdge(UIWindow* window, int dx, int dy, int side) {
@@ -372,31 +403,7 @@ void CSnapMgr::MoveEdge(UIWindow* window, int dx, int dy, int side) {
     return;
   }
 
-  if (side != -1 && object->visited != 1) {
-    object->visited = 1;
-    const bool top = AtTop(object);
-    const bool bottom = AtBottom(object, dy);
-    if (!top) {
-      SnapObject* root = g_snapMgr.root;
-      if (!root || root != object || bottom) {
-        if (side == 3 && (ContainsAbove(root, object) || bottom)) {
-          side = g_snapDirection;
-          dy = -dy;
-        }
-
-        if (side == 1 && object->window) {
-          object->window->geometry.x += dx;
-          object->window->geometry.y = (object->window->geometry.y + dy);
-          g_windowMgr.StoreSnapRectangle(object->window);
-        }
-      }
-    }
-
-    for (auto next = object->edges[side].begin(); next != object->edges[side].end(); ++next) {
-      (*next)->MoveBranch(dx, dy, side);
-    }
-  }
-
+  object->MoveEdge(dx, dy, side);
   this->Refresh(window);
 }
 
