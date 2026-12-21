@@ -1423,8 +1423,12 @@ using PakThreeWayEncryption =
 using PakIdeaDecryption =
   GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 
+// OFFSET: 0x00425E00
+// FUNCTION: fn_49167
 // GLOBAL: gl_26227
 PakDecryptFunctionMap g_pakDecryptFunctions;
+// OFFSET: 0x00425C20
+// FUNCTION: fn_49169
 // GLOBAL: gl_26226
 PakCrypterMap g_pakCrypters;
 

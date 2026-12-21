@@ -82,6 +82,8 @@ namespace {
 
 }
 
+// OFFSET: 0x0040BD60
+// FUNCTION: fn_49172
 // GLOBAL: gl_24870
 std::unordered_map<int, std::vector<RadialGridPoint>> g_clawMarkRings;
 
