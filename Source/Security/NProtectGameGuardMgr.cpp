@@ -59,6 +59,13 @@ CNProtectGameGuardMgr::~CNProtectGameGuardMgr() {
   DeleteCriticalSection(&this->m_lock);
 }
 
+// OFFSET: 0x0076C5D0
+// FUNCTION: fn_49058
+void CNProtectGameGuardMgr::AddToken(const lcCSAuthToken& token) {
+  NSyncObject lock(&this->m_lock);
+  this->m_tokens.push_back(token);
+}
+
 // OFFSET: 0x0076C670
 // FUNCTION: fn_08205
 void CNProtectGameGuardMgr::ProcessAuth(int first, int second) {
@@ -265,11 +272,9 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
     return 1;
   case NPGAMEMON_CHECK_CSAUTH3: {
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    CNProtectGameGuardMgr::lcCSAuthToken token(
+    manager->AddToken(CNProtectGameGuardMgr::lcCSAuthToken(
       packet[0], std::vector<unsigned char>(reinterpret_cast<const unsigned char*>(packet + 2), reinterpret_cast<const unsigned char*>(packet + 2) + packet[1])
-    );
-    NSyncObject lock(&manager->m_lock);
-    manager->m_tokens.push_back(token);
+    ));
     break;
   }
   default:

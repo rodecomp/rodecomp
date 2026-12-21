@@ -48,6 +48,7 @@ public:
   /* 002C */ CRITICAL_SECTION m_lock;
   /* 0044 */ std::vector<lcCSAuthToken> m_tokens;
 
+  void AddToken(const lcCSAuthToken& token);
   void ProcessAuth(int first, int second);
   void Stop();
   void Tick();
