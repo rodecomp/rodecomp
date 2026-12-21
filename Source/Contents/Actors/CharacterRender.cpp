@@ -582,7 +582,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         )));
         const ActionFrame& bodyFrame = bodyAction->Frame(this->actionIndex, this->frameIndex);
         if (frame->anchorCount > 0 && bodyFrame.anchorCount > 0) {
-          if (frame->anchors[0].attachmentId == bodyFrame.anchors[0].attachmentId) {
+          if (bodyFrame.anchors[0].attachmentId == frame->anchors[0].attachmentId) {
             offsetX += bodyFrame.anchors[0].x - frame->anchors[0].x;
             offsetY += bodyFrame.anchors[0].y - frame->anchors[0].y;
             g_headAnchorOffsetX = offsetX;
@@ -637,8 +637,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       }
     }
 
-    SpriteCellBounds rect;
     SpriteQuad quad;
+    SpriteCellBounds rect;
     {
       float bottomDepth = 0.0f;
       float topDepth = 0.0f;
