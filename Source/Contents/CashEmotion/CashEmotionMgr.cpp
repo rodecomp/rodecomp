@@ -922,6 +922,12 @@ void CCashEmotionMgr::SetOwnedPack(int packId, unsigned int expiry) {
     }
   }
 
+  this->SetPackExpiry(packId, expiry);
+}
+
+// OFFSET: 0x0059D440
+// FUNCTION: fn_49236
+void CCashEmotionMgr::SetPackExpiry(int packId, unsigned int expiry) {
   auto it = this->m_expiry.begin();
   for (const auto last = this->m_expiry.end(); it != last; ++it) {
     if (it->first == packId) {
