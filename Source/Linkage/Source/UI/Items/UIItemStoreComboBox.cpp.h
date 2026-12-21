@@ -1,5 +1,12 @@
 #pragma once
 
+#include <map>
+
+struct ExtendedListLine;
+
+template <>
+inline std::map<int, ExtendedListLine>::_Mybase::~_Tree() noexcept;
+
 #include <cstddef>
 #include <string>
 #include "UI/Buttons/UIBitmapButton.h"

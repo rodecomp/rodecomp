@@ -12,6 +12,14 @@
 #include <memory>
 
 template <>
+// OFFSET: 0x006D1800
+// FUNCTION: fn_49421
+std::map<int, std::map<int, NEO_PACKAGEITEM::PackageGroup>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
 // OFFSET: 0x006D2930
 // FUNCTION: fn_06529
 constexpr __declspec(allocator) std::_List_node<NEO_PACKAGEITEM::PackageEntry,void *> * std::allocator<std::_List_node<NEO_PACKAGEITEM::PackageEntry,void *> >::allocate(const size_t _Count) {

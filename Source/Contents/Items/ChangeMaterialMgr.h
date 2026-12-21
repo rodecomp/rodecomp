@@ -91,6 +91,14 @@ public:
   /* 0000 */ std::vector<ChangeMaterialRecipe> m_recipes;
 };
 
+template <>
+// OFFSET: 0x005DC660
+// FUNCTION: fn_49420
+inline std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 class CChangeMaterialMgr {
 public:
   CChangeMaterialMgr();

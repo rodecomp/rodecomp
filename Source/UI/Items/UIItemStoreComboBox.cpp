@@ -7,6 +7,14 @@
 #include <cstdio>
 #include <string>
 
+template <>
+// OFFSET: 0x0086F690
+// FUNCTION: fn_49419
+inline std::map<int, ExtendedListLine>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 // OFFSET: 0x0086D530
 // FUNCTION: fn_11047
 UIItemStoreComboBox::UIItemStoreComboBox()
