@@ -653,6 +653,52 @@ void CKafraMoveMapServiceInfo::Update(UIRoMapWnd* wnd, float elapsed) {
   this->markers.clear();
 }
 
+// OFFSET: 0x0092B380
+// FUNCTION: fn_49038
+void CKafraMoveMapServiceInfo::Draw(UIRoMapWnd* wnd) {
+  if (!wnd) {
+    return;
+  }
+
+  wnd->m_kafraBounds.top = 0;
+  wnd->m_kafraBounds.bottom = 0;
+  wnd->m_kafraBounds.left = 0;
+  wnd->m_kafraBounds.right = 0;
+  if (this->markers.empty()) {
+    return;
+  }
+
+  std::map<std::string, RoMapMarker> targets;
+  const int count = static_cast<int>(this->markers.size());
+  for (int i = 0; i < count; ++i) {
+    RoMapMarker from = this->current;
+    RoMapMarker to = this->markers[i];
+    targets.insert(std::pair<std::string, RoMapMarker>(to.name, to));
+    if (to.name == "izlude.rsw") {
+      from.center.x = static_cast<float>(from.area.right);
+      to.center.x = to.width * 0.8f + static_cast<float>(to.area.left);
+      to.center.y = static_cast<float>(to.area.top);
+    }
+
+    const ScreenPoint fromMin(static_cast<float>(from.area.left), static_cast<float>(from.area.top));
+    const ScreenPoint fromMax(static_cast<float>(from.area.right), static_cast<float>(from.area.bottom));
+    const ScreenPoint toMin(static_cast<float>(to.area.left), static_cast<float>(to.area.top));
+    const ScreenPoint toMax(static_cast<float>(to.area.right), static_cast<float>(to.area.bottom));
+    wnd->DrawArrow(
+      from.center, to.center, fromMin, fromMax, toMin, toMax, 10,
+      g_texMgr.Load("mapArrow_body.bmp", 1, true, true, false), 20, g_texMgr.Load("mapArrow_head.bmp", 0, true, true, false), this->blend,
+      0xAAFFFFFF
+    );
+  }
+
+  wnd->DrawKafraIcon(
+    ScreenPoint{static_cast<float>(this->current.area.right), static_cast<float>(this->current.area.top)}
+  );
+  for (std::map<std::string, RoMapMarker>::iterator it = targets.begin(); it != targets.end(); ++it) {
+    wnd->DrawMapMarker(it->second, 1);
+  }
+}
+
 // OFFSET: 0x00940510
 // FUNCTION: fn_12778
 void UIRoMapWnd::DrawKafraMarkers(float elapsed) {

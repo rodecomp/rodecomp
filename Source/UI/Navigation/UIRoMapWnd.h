@@ -53,6 +53,7 @@ struct CKafraMoveMapServiceInfo {
   void Build(std::string mapName);
   void SetCurrentMarker(const WorldViewRecord& record);
   __declspec(noinline) void Update(UIRoMapWnd* wnd, float elapsed);
+  void Draw(UIRoMapWnd* wnd);
 
   /* 0004 */ std::vector<RoMapMarker> markers;
   /* 0010 */ RoMapMarker current;
