@@ -162,6 +162,7 @@ struct RuneSetInfoLine {
 class UIRuneSetinfoList : public UIRuneSetList {
 public:
   UIRuneSetinfoList();
+  ~UIRuneSetinfoList() override;
 
   void Paint() override;
   __declspec(noinline) void AddLine(std::string text, std::uint32_t color, bool bold);
@@ -187,6 +188,7 @@ public:
 class UIRuneSystem_ActiveWnd : public UIWindow {
 public:
   UIRuneSystem_ActiveWnd();
+  ~UIRuneSystem_ActiveWnd() override;
 
   void Paint() override;
   void OnMouseHover(int x, int y) override;

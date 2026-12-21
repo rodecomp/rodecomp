@@ -1533,6 +1533,16 @@ UIRuneSystemWnd::UIRuneSystemWnd() : UIFrameWnd(0), m_nextTick(0) {
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
 }
 
+// OFFSET: 0x00815800
+// FUNCTION: fn_49292
+UIRuneSetinfoList::~UIRuneSetinfoList() {
+}
+
+// OFFSET: 0x00815900
+// FUNCTION: fn_49293
+UIRuneSystem_ActiveWnd::~UIRuneSystem_ActiveWnd() {
+}
+
 // OFFSET: 0x00814DE0
 // FUNCTION: fn_10138
 UIRuneSystem_ActiveWnd::UIRuneSystem_ActiveWnd() : UIWindow(0), m_columns(4), m_rows(2), m_listId(-1) {
