@@ -11,6 +11,15 @@ inline std::map<int, std::uint64_t>::_Mybase::~_Tree() noexcept {
   scary->_Erase_head(this->_Getal());
 }
 
+struct ItemReformInfo;
+
+template <>
+// OFFSET: 0x005F9530
+// FUNCTION: fn_49484
+inline std::map<std::uint64_t, ItemReformInfo>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
 #include <string>
 #include "Contents/Items/ItemReformMgr.h"
 #include <map>
