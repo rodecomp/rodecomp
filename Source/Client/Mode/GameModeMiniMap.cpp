@@ -921,13 +921,13 @@ void CGameMode::UpdateMiniMapTooltip() {
   int id = this->miniMapIllustration.id;
   if (id > ILLUSTRATION_MULTI_CENTER - 1) {
     this->RefreshMiniMapTooltips();
-    *reinterpret_cast<volatile int*>(&id) = this->miniMapIllustration.id;
+    id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
     }
   } else if (id == ILLUSTRATION_CLEAR) {
     this->RefreshMiniMapTooltips();
-    *reinterpret_cast<volatile int*>(&id) = this->miniMapIllustration.id;
+    id = this->miniMapIllustration.id;
     if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
     }

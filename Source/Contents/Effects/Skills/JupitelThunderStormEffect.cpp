@@ -82,10 +82,9 @@ void CJupitelThunderStormEffect::Open() {
   this->step = this->step * scale * speed;
 
   const float angle = ScreenAngle(origin, target, g_modeMgr.GetGameMode()->camera->frame.view.values);
-  CEZ2STRParticle* ball = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-  this->particle = ball;
-  if (ball) {
-    ball->Load(std::string("HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm_ball\\jupitel_thunder_storm_ball.str"));
+  this->particle = CreateEZ2STRParticle(&this->positionVector, 5);
+  if (this->particle) {
+    static_cast<CEZ2STRParticle*>(this->particle)->Load(std::string("HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm_ball\\jupitel_thunder_storm_ball.str"));
     static_cast<CEZ2STRParticle*>(this->particle)->m_angle = angle;
   }
 
@@ -102,7 +101,6 @@ void CJupitelThunderStormEffect::Open() {
       if (bolt) {
         const int range = (rings * 10 + 25) / 2;
         const int corner = index % 4;
-        __assume(corner >= 0 && corner < 4);
         int offsetX;
         float offsetZ;
         if (range == 0) {
@@ -117,13 +115,7 @@ void CJupitelThunderStormEffect::Open() {
 
         const int variant = rand() % 3;
         LoadFormatted(bolt, "HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm\\jupitel_thunder_storm_%02d.str", variant >= 0 ? variant : 0);
-        const float z = offsetZ + target[2];
-        const float x = static_cast<float>(corners.values[corner][0]) * (static_cast<float>(offsetX) + g_depthAverageHalf) + target[0];
-        const float y = target[1] - 15.0f;
-        bolt->position.z = z;
-        bolt->position.y = y;
-        bolt->position.x = x;
-        (void)static_cast<volatile int&>(delay);
+        bolt->position = vector3d{static_cast<float>(corners.values[corner][0]) * (static_cast<float>(offsetX) + g_depthAverageHalf) + target[0], target[1] - 15.0f, offsetZ + target[2]};
         bolt->m_delay = delay;
         this->particles.push_back(bolt);
 
