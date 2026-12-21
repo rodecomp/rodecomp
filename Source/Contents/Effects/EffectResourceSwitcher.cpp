@@ -27,6 +27,13 @@
 template <>
 CEZ2STREffectMgr* Singleton<CEZ2STREffectMgr>::s_instance = nullptr;
 
+template <>
+// OFFSET: 0x00700790
+// FUNCTION: fn_49485
+inline std::map<std::string, EZ2STREffectRecord>::_Mybase::~_Tree() noexcept {
+  this->_Get_scary()->_Erase_head(this->_Getal());
+}
+
 // OFFSET: 0x005A1B70
 // FUNCTION: fn_03077
 EffectResourceSwitcher::EffectResourceSwitcher() : CEffect(EF_NONE), active(0), effect(nullptr), spawnPosition{0.0f, 0.0f, 0.0f} {
