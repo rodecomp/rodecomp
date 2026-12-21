@@ -88,6 +88,8 @@
 // GLOBAL: gl_25173
 int g_playerPoisoned;
 
+// OFFSET: 0x004A60A0
+// FUNCTION: fn_48934
 // GLOBAL: gl_25144
 CActorPickNode g_actorPickNode;
 

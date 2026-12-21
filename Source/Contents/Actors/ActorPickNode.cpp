@@ -34,14 +34,6 @@ bool CPathFinder::Walkable(int column, int row) const {
   return this->attr->Walkable(column, row);
 }
 
-// OFFSET: 0x00ADA4F0
-// FUNCTION: fn_45894
-CActorPickNode::CActorPickNode() {
-  for (int index = 0; index < 4; ++index) {
-    this->children[index] = nullptr;
-  }
-}
-
 // OFFSET: 0x00ADA690
 // FUNCTION: fn_17906
 __declspec(noinline) CActorPickNode::~CActorPickNode() {

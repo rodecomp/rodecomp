@@ -43,7 +43,13 @@ struct ActorPickBounds {
 
 class CActorPickNode {
 public:
-  CActorPickNode();
+  // OFFSET: 0x00ADA4F0
+  // FUNCTION: fn_45894
+  CActorPickNode() {
+    for (int index = 0; index < 4; ++index) {
+      this->children[index] = nullptr;
+    }
+  }
   virtual ~CActorPickNode();
   void AddPickInfo(ActorPickInfo* info);
   __declspec(noinline) void Clear();
