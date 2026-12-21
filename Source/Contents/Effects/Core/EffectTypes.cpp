@@ -2475,9 +2475,14 @@ std::unordered_map<int, int> LifetimeBuilder::operator()() const {
 }
 
 namespace {
+  // GLOBAL: gl_30006
+  LifetimeBuilder lifetimeBuilder;
+
+  // OFFSET: 0x004C7650
+  // FUNCTION: fn_49191
   // STATIC: 0x016FDAC0
   // GLOBAL: gl_24388
-  std::unordered_map<int, int> lifetimes = LifetimeBuilder()();
+  std::unordered_map<int, int> lifetimes = lifetimeBuilder();
 }
 
 // OFFSET: 0x00C16440
