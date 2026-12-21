@@ -2206,8 +2206,8 @@ void UISkillListWnd::Paint() {
       continue;
     }
 
-    int x = drawn % this->columns * 32;
-    const int top = drawn / this->columns * 32;
+    const int x = drawn % this->columns * 32 + 40;
+    const int top = drawn / this->columns * 32 + 17;
     if (this->hovered == index) {
       unsigned selectRed, selectGreen, selectBlue;
       g_skinInfo.PaletteChannels(6, 2, selectRed, selectGreen, selectBlue);
@@ -2216,20 +2216,19 @@ void UISkillListWnd::Paint() {
       } else if (it->spCost == 0) {
         g_skinInfo.PaletteChannels(14, 2, selectRed, selectGreen, selectBlue);
       }
-      this->FillRegion(x + 104, top + 19, 164, 28, RGB(selectRed, selectGreen, selectBlue));
+      this->FillRegion(x + 64, top + 2, 164, 28, RGB(selectRed, selectGreen, selectBlue));
     }
 
     g_session.ItemBitmapPath(it->name, text);
     auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
-    this->DrawBitmap(x + 44, top + 21, icon, true);
+    this->DrawBitmap(x + 4, top + 4, icon, true);
 
     int shade;
     if (it->level != 0) {
-      const char* format;
       int levelX;
       if (CSkillInfo::UsesLevel(static_cast<int>(it->id))) {
         std::sprintf(text, g_serviceType == ServiceBrazil ? "Nv :" : "Lv :");
-        this->DrawTextAt(x + 124, top + 34, text, 0, 0, 12, 0, 0, 0);
+        this->DrawTextAt(x + 84, top + 17, text, 0, 0, 12, 0, 0, 0);
         if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
           skillLevel = g_session.HomunSkillLevel(static_cast<int>(it->id));
         } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
@@ -2239,32 +2238,32 @@ void UISkillListWnd::Paint() {
           skillLevel = it->level;
         }
         std::sprintf(text, "%2d", skillLevel);
-        this->DrawTextAt(x + 149, top + 34, text, 0, 0, 12, skillLevel != it->level ? 0xFF : 0, 0, 0);
-        format = "/ %2d";
-        levelX = 168;
+        this->DrawTextAt(x + 109, top + 17, text, 0, 0, 12, skillLevel != it->level ? 0xFF : 0, 0, 0);
+        std::sprintf(text, "/ %2d", it->level);
+        levelX = 128;
       } else {
         if (g_serviceType == ServiceBrazil) {
-          format = "Nv : %d";
+          std::sprintf(text, "Nv : %d", it->level);
         } else {
-          format = "Lv : %d";
+          std::sprintf(text, "Lv : %d", it->level);
         }
-        levelX = 113;
+        levelX = 73;
       }
-      std::sprintf(text, format, it->level);
-      this->DrawTextAt(levelX + x, top + 34, text, 0, 0, 12, 0, 0, 0);
+      this->DrawTextAt(levelX + x, top + 17, text, 0, 0, 12, 0, 0, 0);
 
       if (it->type == SKILLTYPE_PASSIVE) {
         std::sprintf(text, LookupMessage(MSI_PASSIVE));
       } else {
         int sp = static_cast<int>(it->spCost);
         if (CSkillInfo::UsesLevel(static_cast<int>(it->id))) {
+          const CSkillInfo& skill = *it;
           if (this->skillTab == SKILL_LIST_TAB_HOMUNCULUS) {
             spLevel = g_session.HomunSkillLevel(static_cast<int>(it->id));
           } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
             spLevel = g_session.MercSkillLevel(static_cast<int>(it->id));
           }
-          const int amount = it->UseSpAmount(spLevel);
-          if (amount != 0 && spLevel <= it->level) {
+          const int amount = skill.UseSpAmount(spLevel);
+          if (amount != 0 && spLevel <= skill.level) {
             sp = amount;
           }
         }
@@ -2275,16 +2274,15 @@ void UISkillListWnd::Paint() {
           std::sprintf(text, "Sp : %d", sp);
         }
       }
-      this->DrawTextAt(x + 212, top + 34, text, 0, 0, 12, 0, 0, 0);
+      this->DrawTextAt(x + 172, top + 17, text, 0, 0, 12, 0, 0, 0);
       shade = 0;
-    }
-    if (it->level == 0) {
+    } else {
       shade = 120;
     }
 
-    const int nameX = x + 112;
+    const int nameX = x + 72;
     std::string name = this->FitDisplayText(this->geometry.width - nameX - 20, it->DisplayName(), 0, 12, 0);
-    this->DrawTextAt(nameX, top + 22, name.c_str(), 0, 0, 12, (shade << 8 | shade) << 8 | shade, 0, 0);
+    this->DrawTextAt(nameX, top + 5, name.c_str(), 0, 0, 12, (shade << 8 | shade) << 8 | shade, 0, 0);
     if (++drawn == this->visibleRows * this->columns) {
       break;
     }
