@@ -949,21 +949,19 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       const bool self = aid == g_session.m_aid;
-      if ((self && this->skillUseType != SUT_TO_ALL) || !attack) {
-        return result;
+      if (((self && this->skillUseType == SUT_TO_ALL) || !self) && attack) {
+        this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
+        this->lastLockOnMonGid = aid;
+        this->lastMonGid = aid;
+        this->isAutoMoveClickOn = 0;
+        if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
+          this->RequestPlayerAction(aid, 0);
+          this->forcedAttack = 1;
+          return result;
+        }
+        this->RequestPlayerAction(aid, 1);
+        this->forcedAttack = 0;
       }
-
-      this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-      this->lastLockOnMonGid = aid;
-      this->lastMonGid = aid;
-      this->isAutoMoveClickOn = 0;
-      if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
-        this->RequestPlayerAction(aid, 0);
-        this->forcedAttack = 1;
-        return result;
-      }
-      this->RequestPlayerAction(aid, 1);
-      this->forcedAttack = 0;
       return result;
     }
     case ACTOR_PICK_GROUND_SKILL:
