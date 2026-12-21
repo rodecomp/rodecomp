@@ -25,3 +25,10 @@ inline auto std::list<NAsyncWorkPtr,std::allocator<NAsyncWorkPtr> >::_Emplace<NA
   ++_Mysize;
   return _Op._Transfer_before(_Where);
 }
+
+// OFFSET: 0x00732020
+// FUNCTION: fn_49436
+template <>
+inline std::list<std::pair<std::uint32_t, std::uint32_t>>::~list() noexcept {
+  this->_Tidy();
+}
