@@ -68,6 +68,8 @@ png_get_fixed_point(png_structrp png_ptr, png_const_bytep buf)
  */
 
 /* Grab an unsigned 32-bit integer from a buffer in big-endian format. */
+// OFFSET: 0x00E83DC0
+// FUNCTION: fn_49955
 png_uint_32 (PNGAPI
 png_get_uint_32)(png_const_bytep buf)
 {
@@ -103,6 +105,8 @@ png_get_int_32)(png_const_bytep buf)
 }
 
 /* Grab an unsigned 16-bit integer from a buffer in big-endian format. */
+// OFFSET: 0x00E83D60
+// FUNCTION: fn_49954
 png_uint_16 (PNGAPI
 png_get_uint_16)(png_const_bytep buf)
 {
