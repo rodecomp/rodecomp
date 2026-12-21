@@ -94,6 +94,14 @@
 #include "UI/Status/UIMerInfoWnd.h"
 
 template <>
+// OFFSET: 0x00B15E70
+// FUNCTION: fn_49487
+inline std::map<int, PartyBookingEntry>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
 // OFFSET: 0x00DC4BF0
 // FUNCTION: fn_49418
 inline std::map<int, SessionShop>::_Mybase::~_Tree() noexcept {
