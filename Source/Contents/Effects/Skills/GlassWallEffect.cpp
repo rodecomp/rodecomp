@@ -130,7 +130,7 @@ __forceinline void CGlassWall::UpdatePanel(CParticle* particle) {
   float speed = particle->speedParameter;
   const float angle = speed + particle->animationValues[0];
   if (frame % static_cast<int>(particle->animationValues[4]) == 0) {
-    speed *= g_heightSpeedSign;
+    speed *= -1.0f;
   }
 
   if (frame == static_cast<int>(particle->animationValues[2])) {

@@ -156,7 +156,7 @@ void CEmitterEffect::MoveParticle(CParticle* particle) {
 
   if (!this->fixedAlpha) {
     const float value = static_cast<float>(particle->alpha);
-    const float fade = this->timeScale * g_unshadedColorScale;
+    const float fade = this->timeScale * 255.0f;
 
     int alpha;
     if (60.0f > particle->life * 60.0f - static_cast<float>(age)) {
@@ -235,7 +235,7 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
 
       if (!this->fixedAlpha) {
         const float value = static_cast<float>(particle->alpha);
-        const float fade = this->timeScale * g_unshadedColorScale;
+        const float fade = this->timeScale * 255.0f;
 
         int alpha;
         if (60.0f > particle->life * 60.0f - static_cast<float>(age)) {

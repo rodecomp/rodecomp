@@ -8,7 +8,7 @@
 
 // STATIC: 0x01334698
 // GLOBAL: gl_21916
-const int g_snapOppositeSide[4] = {2, 3, 0, 1};
+int g_snapOppositeSide[4] = {2, 3, 0, 1};
 // STATIC: 0x013346A8
 // GLOBAL: gl_21918
 bool g_snapEnabled = true;

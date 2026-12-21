@@ -4,9 +4,6 @@
 
 #include <algorithm>
 
-// GLOBAL: gl_26172
-float g_gageThreshold = 0.25f;
-
 // OFFSET: 0x0086D2D0
 // FUNCTION: fn_11044
 UIGage::UIGage() : UIWindow(0) {

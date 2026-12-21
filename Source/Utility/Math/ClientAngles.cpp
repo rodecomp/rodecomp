@@ -14,7 +14,7 @@
 
 // STATIC: 0x01312438
 // GLOBAL: gl_21913
-const float g_identityMatrix[12] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
+float g_identityMatrix[12] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
 
 namespace {
   // INLINED
@@ -440,7 +440,7 @@ void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation) {
   const float wz = z > w ? z : w;
   const float wyz = y > wz ? y : wz;
   const float largest = x > wyz ? x : wyz;
-  const float divisor = SquareRoot(largest) * g_effectIconOuterRadius;
+  const float divisor = SquareRoot(largest) * 2.0f;
 
   if (x == largest) {
     result.x = largest / divisor;

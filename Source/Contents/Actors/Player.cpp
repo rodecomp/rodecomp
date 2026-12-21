@@ -99,12 +99,6 @@ unsigned char g_statusRefreshSuppressed;
 // GLOBAL: gl_25150
 static std::uint32_t g_groundShadowPixels[35 * 35];
 
-// GLOBAL: gl_28505
-float g_jitterDistanceScale = 400.0f;
-
-// GLOBAL: gl_28682
-float g_layerDepth = 0.00005f;
-
 // OFFSET: 0x00DA7700
 // FUNCTION: fn_22558
 CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
@@ -1138,7 +1132,7 @@ void CPc::ApplyLayerEffects(
 
     float wave = g_sinTable[this->render.wavePhase] + g_masterReachDistance;
     CGameMode* mode = g_modeMgr.GetGameMode();
-    float spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * wave;
+    float spread = 400.0f / mode->camera->camera.desiredDistance * wave;
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
     jitter.right = static_cast<float>(box->right) + shiftX;
@@ -1150,9 +1144,9 @@ void CPc::ApplyLayerEffects(
       jitter.left -= spread;
       jitter.right += spread;
     }
-    const float jitterBottomRhw = bottomRhw - g_layerDepth;
+    const float jitterBottomRhw = bottomRhw - 0.00005f;
     jitter.bottomRhw = jitterBottomRhw;
-    const float jitterTopRhw = topRhw - g_layerDepth;
+    const float jitterTopRhw = topRhw - 0.00005f;
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x64FFFFFF;
     jitter.image = image;
@@ -1161,7 +1155,7 @@ void CPc::ApplyLayerEffects(
 
     wave = g_sinTable[this->render.wavePhase];
     mode = g_modeMgr.GetGameMode();
-    spread = g_jitterDistanceScale / mode->camera->camera.desiredDistance * (wave + wave + g_fireflyModeFive);
+    spread = 400.0f / mode->camera->camera.desiredDistance * (wave + wave + g_fireflyModeFive);
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
     jitter.right = static_cast<float>(box->right) + shiftX;
@@ -1248,7 +1242,7 @@ void CPc::ApplyLayerEffects(
       alpha = 0;
     }
     CGameMode* mode = g_modeMgr.GetGameMode();
-    const float rise = g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(phase * 20);
+    const float rise = 400.0f / mode->camera->camera.desiredDistance * static_cast<float>(phase * 20);
     quad->top = static_cast<float>(box->top) - rise;
     quad->bottom = static_cast<float>(box->bottom) - rise;
     quad->color = (alpha << 24) + 0xFFFFFF;
@@ -1257,7 +1251,7 @@ void CPc::ApplyLayerEffects(
   if ((this->render.flags & 0x20000) != 0) {
     const int riseUnits = (25 - this->render.tintPhase) * 20;
     CGameMode* mode = g_modeMgr.GetGameMode();
-    const float rise = std::max(g_jitterDistanceScale / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
+    const float rise = std::max(400.0f / mode->camera->camera.desiredDistance * static_cast<float>(riseUnits), 0.0f);
     short alpha = static_cast<short>((this->render.tintPhase - 10) * 17);
     if (alpha > 255) {
       alpha = 255;
@@ -4274,8 +4268,8 @@ void CGrannyPc::RenderModel(
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   vector3d position;
   position = this->placement.position;
-  position.x -= g_effectIconOuterRadius;
-  position.z -= g_effectIconOuterRadius;
+  position.x -= 2.0f;
+  position.z -= 2.0f;
   rotation.AppendTranslate(&position.x);
 
   float screenX;

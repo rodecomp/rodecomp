@@ -397,7 +397,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
       particle->angle = 330.0f;
       particle->speedParameter = 1.5f;
       particle->alpha = 255;
-      particle->offset = vector3d{this->position[0], this->position[1] - g_jupitelThunderStormHeightOffset, this->position[2]};
+      particle->offset = vector3d{this->position[0], this->position[1] - 15.0f, this->position[2]};
     }
     break;
   }

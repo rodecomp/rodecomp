@@ -274,7 +274,7 @@ void CGameMode::DrawMiniMap() {
     int column;
     int row;
     this->WorldCell(worldX, worldZ, column, row);
-    const float half = g_projectionDepthNumerator / (g_effectIconOuterRadius * g_windowMgr.minimapZoom);
+    const float half = g_projectionDepthNumerator / (2.0f * g_windowMgr.minimapZoom);
     const float u = static_cast<float>(column) / static_cast<float>(width);
     const float v = static_cast<float>(height - row) / static_cast<float>(height);
     view.left = u - half;

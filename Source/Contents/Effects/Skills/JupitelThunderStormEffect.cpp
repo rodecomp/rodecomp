@@ -16,9 +16,6 @@
 #include <cstring>
 #include <string>
 
-// GLOBAL: gl_26012
-const float g_jupitelThunderStormHeightOffset = 15.0f;
-
 namespace {
 struct Corners {
   int values[4][2];
@@ -122,7 +119,7 @@ void CJupitelThunderStormEffect::Open() {
         LoadFormatted(bolt, "HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm\\jupitel_thunder_storm_%02d.str", variant >= 0 ? variant : 0);
         const float z = offsetZ + target[2];
         const float x = static_cast<float>(corners.values[corner][0]) * (static_cast<float>(offsetX) + g_depthAverageHalf) + target[0];
-        const float y = target[1] - g_jupitelThunderStormHeightOffset;
+        const float y = target[1] - 15.0f;
         bolt->position.z = z;
         bolt->position.y = y;
         bolt->position.x = x;

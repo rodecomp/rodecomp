@@ -14,9 +14,6 @@
 #include <cstdlib>
 #include <string>
 
-// GLOBAL: gl_28272
-float g_pulsingColumnBaseHeightScale = 0.75f;
-
 // INLINED
 static int ClampedRandom(int range) {
   const int value = rand() % range;
@@ -447,7 +444,7 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
 
   const int segment = particle->columnIndex;
   const int age = particle->elapsedFrames;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * g_pulsingColumnBaseHeightScale;
+  float height = particle->speedParameter * 0.25f * g_sinTable[((4 - particle->rowIndex) * age + segment * 34) % 360] + particle->speedParameter * 0.75f;
   if (age <= 90) {
     height *= g_sinTable[age];
   }
@@ -508,7 +505,7 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
 
   const int segment = particle->columnIndex;
   const int age = particle->elapsedFrames;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * g_pulsingColumnBaseHeightScale;
+  float height = particle->speedParameter * 0.25f * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
   if (age <= 90) {
     height *= g_sinTable[age];
   }
@@ -601,7 +598,7 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   particle->alpha = alpha;
 
   const int segment = particle->columnIndex;
-  float height = particle->speedParameter * g_gageThreshold * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * g_pulsingColumnBaseHeightScale;
+  float height = particle->speedParameter * 0.25f * g_sinTable[((segment * 17 + age) * 2) % 360] + particle->speedParameter * 0.75f;
   if (age <= 90) {
     height *= g_sinTable[age];
   }

@@ -10,7 +10,7 @@ void GroundGeometry::InitializeLighting() {
 
   // STATIC: 0x01348128
   // GLOBAL: gl_25590
-  static constexpr int offsets[5][2] = {{0, 0}, {0, -1}, {0, 1}, {1, 0}, {-1, 0}};
+  static int offsets[5][2] = {{0, 0}, {0, -1}, {0, 1}, {1, 0}, {-1, 0}};
 
   for (int row = 0; row < 2 * this->height; ++row) {
     for (int column = 0; column < 2 * this->width; ++column) {

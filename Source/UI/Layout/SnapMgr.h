@@ -35,7 +35,7 @@ private:
   CSnapMgr& operator=(const CSnapMgr&) = delete;
 };
 
-extern const int g_snapOppositeSide[4];
+extern int g_snapOppositeSide[4];
 extern bool g_snapEnabled;
 extern int g_snapDirection;
 extern CSnapMgr g_snapMgr;

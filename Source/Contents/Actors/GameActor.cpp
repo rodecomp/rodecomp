@@ -986,7 +986,7 @@ float CGameActor::GetNameOffset() {
     if (this->isRiding) {
       return g_effectIconRadius;
     }
-    return g_heightSpeedSign;
+    return -1.0f;
   }
 
   if (g_session.IsDoramJob(this->GetEffectiveJob(-1))) {

@@ -48,12 +48,6 @@ float g_ribbonNegativeTwelve = -12.0f;
 // GLOBAL: gl_28557
 float g_attackMotionTimeMultiplier = 24.0f;
 
-// GLOBAL: gl_28581
-float g_effectIconMidRadius = 1.2f;
-
-// GLOBAL: gl_25977
-float g_effectIconOuterRadius = 2.0f;
-
 // GLOBAL: gl_25975
 float g_effectIconRadius = 4.0f;
 
@@ -65,18 +59,6 @@ float g_fullCircleAngle = 360.0f;
 
 // GLOBAL: gl_25987
 float g_masterReachDistance = 3.0f;
-
-// GLOBAL: gl_26023
-float g_unshadedColorScale = 255.0f;
-
-// GLOBAL: gl_28584
-float g_fireflyNormalDrift = 0.05f;
-
-// GLOBAL: gl_28810
-float g_fireflyWideDrift = 0.2f;
-
-// GLOBAL: gl_28681
-float g_teiRectDepthBias = 0.000045f;
 
 struct MatrixElements {
   /* 0000 */ float v11;
@@ -3258,7 +3240,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTrailSquares(matrix& wtm) {
       if (step == 0) {
         shrink += g_depthAverageHalf;
       } else {
-        shrink += g_gageThreshold;
+        shrink += 0.25f;
       }
     } while (index < 2);
   }
@@ -3486,8 +3468,8 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   }
 
   int rpCnt = 0;
-  float rx = (static_cast<float>(slot.alphaB) / g_unshadedColorScale * g_fireflyWideDrift + g_projectionDepthNumerator) * slot.distance
-    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift;
+  float rx = (static_cast<float>(slot.alphaB) / 255.0f * 0.2f + g_projectionDepthNumerator) * slot.distance
+    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f;
   ZeroVector3d vec1;
   ZeroVector3d vec2;
   ZeroVector3d vec3;
@@ -3515,7 +3497,7 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   glowTm.AppendTranslate(&offset.x);
   this->RenderTeiRect(&rpCnt, slot.alphaB, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), glowTm, 0, 0, 0, 180, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
-  rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * g_fireflyNormalDrift + slot.distance;
+  rx = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
   vec1.y = 0.0f;
   vec2.y = 0.0f;
   vec3.y = 0.0f;
@@ -3786,7 +3768,7 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
       this->state.slots[ec].height[8] = 0.0f;
     }
 
-    rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * g_fireflyNormalDrift;
+    rx += g_sinTable[static_cast<int>(this->state.slots[ec].height[8])] * this->state.slots[ec].distance * 0.05f;
 
     cs1 = g_cosTable[angle];
     sn1 = g_sinTable[angle];
@@ -5739,7 +5721,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
       int dif;
 
       dif = static_cast<int>(this->state.slots[ec].height[3] - this->state.slots[0].alphaT);
-      if (this->state.slots[ec].height[2] == 0.0f || this->state.slots[ec].height[2] == g_effectIconOuterRadius) {
+      if (this->state.slots[ec].height[2] == 0.0f || this->state.slots[ec].height[2] == 2.0f) {
         if ((dif < 70 && dif > -80) || dif < -270 || dif > 270) {
           dif = 0;
         } else {
@@ -5772,7 +5754,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->state.slots[ec].height[7] - this->state.slots[0].alphaT);
-      if (this->state.slots[ec].height[6] == 0.0f || this->state.slots[ec].height[6] == g_effectIconOuterRadius) {
+      if (this->state.slots[ec].height[6] == 0.0f || this->state.slots[ec].height[6] == 2.0f) {
         if ((dif < 70 && dif > -80) || dif < -270 || dif > 270) {
           dif = 0;
         } else {
@@ -5805,7 +5787,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->state.slots[ec].height[11] - this->state.slots[0].alphaT);
-      if (this->state.slots[ec].height[10] == 0.0f || this->state.slots[ec].height[10] == g_effectIconOuterRadius) {
+      if (this->state.slots[ec].height[10] == 0.0f || this->state.slots[ec].height[10] == 2.0f) {
         if ((dif < 70 && dif > -80) || dif < -270 || dif > 270) {
           dif = 0;
         } else {
@@ -5838,7 +5820,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitIcons(matrix& wtm, float sc
         0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->state.slots[ec].height[15] - this->state.slots[0].alphaT);
-      if (this->state.slots[ec].height[14] == 0.0f || this->state.slots[ec].height[14] == g_effectIconOuterRadius) {
+      if (this->state.slots[ec].height[14] == 0.0f || this->state.slots[ec].height[14] == 2.0f) {
         if ((dif < 70 && dif > -80) || dif < -270 || dif > 270) {
           dif = 0;
         } else {
@@ -7601,7 +7583,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     } else {
       alpha = 50;
       if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
       }
       if (g_effectHoverUpperY < vec1.y) {
         alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
@@ -7660,7 +7642,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     } else {
       alpha = 50;
       if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
       }
       if (g_effectHoverUpperY < vec1.y) {
         alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
@@ -7717,7 +7699,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     } else {
       alpha = 50;
       if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
       }
       if (g_effectHoverUpperY < vec1.y) {
         alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
@@ -7775,7 +7757,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundFog(matrix& wtm) {
     } else {
       alpha = 50;
       if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * g_jupitelThunderStormHeightOffset + g_effectHoverBaseAlpha);
+        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
       }
       if (g_effectHoverUpperY < vec1.y) {
         alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
@@ -9118,7 +9100,7 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
     for (j = 0.0f; j <= temp; j += this->state.arcAngle) {
       radian[0] = GetRadian(static_cast<int>(j + this->state.longitude));
       radian[1] = GetRadian(static_cast<int>(i));
-      radian[2] = GetRadian(static_cast<int>(j + this->state.arcAngle + g_gageThreshold + this->state.longitude));
+      radian[2] = GetRadian(static_cast<int>(j + this->state.arcAngle + 0.25f + this->state.longitude));
       radian[3] = GetRadian(static_cast<int>(i + this->state.arcAngle));
 
       mat1.transform.MakeXRotation(radian[1]);

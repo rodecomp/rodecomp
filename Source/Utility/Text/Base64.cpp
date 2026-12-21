@@ -8,7 +8,7 @@ namespace {
   // STRING: st_01144
   const char urlAlphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
   // GLOBAL: gl_24501
-  const char* const alphabets[] = {standardAlphabet, urlAlphabet};
+  const char* alphabets[] = {standardAlphabet, urlAlphabet};
 
   // OFFSET: 0x0061AD10
   // FUNCTION: fn_04416

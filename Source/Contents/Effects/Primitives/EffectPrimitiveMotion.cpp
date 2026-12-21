@@ -219,7 +219,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
   const int frame = this->state.stateCnt;
 
   if ((this->state.pattern & 0x20u) != 0 && frame % static_cast<int>(this->state.type) == 0) {
-    this->state.heightSpeed *= g_heightSpeedSign;
+    this->state.heightSpeed *= -1.0f;
   }
 
   if ((this->state.pattern & 0x800u) != 0 && (this->state.red == 254 || this->state.blue == 254 || this->state.green == 254)) {
@@ -1350,7 +1350,7 @@ bool CEffectPrim::PrimLineLink() {
     this->state.slots[slot].vecTNow = this->placement.position;
     this->state.slots[slot].vecTNow.y -= 8.0f;
 
-    if (this->state.slots[slot].height[4] == g_effectIconOuterRadius) {
+    if (this->state.slots[slot].height[4] == 2.0f) {
       if (this->state.slots[slot].process > 40) {
         this->state.slots[slot].alphaB -= 3;
 
@@ -2705,7 +2705,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   }
 
   if ((this->state.pattern & 0x20u) != 0 && this->state.stateCnt % static_cast<int>(this->state.type) == 0) {
-    this->state.heightSpeed *= g_heightSpeedSign;
+    this->state.heightSpeed *= -1.0f;
   }
 
   if ((this->state.pattern & 0x800u) != 0 && (this->state.red == 254 || this->state.blue == 254 || this->state.green == 254)) {
@@ -5988,10 +5988,10 @@ bool CEffectPrim::Move2DPrimitive() {
   if ((particle.pattern & 0x80u) != 0) {
     if (particle.alphaSpeed < 0.0f) {
       if (particle.alpha <= particle.minAlpha) {
-        particle.alphaSpeed *= g_heightSpeedSign;
+        particle.alphaSpeed *= -1.0f;
       }
     } else if (particle.alpha >= particle.maxAlpha) {
-      particle.alphaSpeed *= g_heightSpeedSign;
+      particle.alphaSpeed *= -1.0f;
     }
   }
 

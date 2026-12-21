@@ -46,7 +46,8 @@ float C3dAttr::PlaneHeight(float x, float z) const {
   const float normalZ = ((third.y - first.y) * second.x + (second.y - third.y) * first.x) + (first.y - second.y) * third.x;
   const float determinant = ((first.z * third.y - third.z * first.y) * second.x + (third.z * second.y - second.z * third.y) * first.x) +
                             (second.z * first.y - first.z * second.y) * third.x;
+  const float distance = determinant * -1.0f;
   const float normalY = ((second.x - third.x) * first.z + (third.x - first.x) * second.z) + (first.x - second.x) * third.z;
 
-  return ((normalX * x + normalZ * z + determinant * g_heightSpeedSign) * g_heightSpeedSign) / normalY;
+  return ((normalX * x + normalZ * z + distance) * -1.0f) / normalY;
 }

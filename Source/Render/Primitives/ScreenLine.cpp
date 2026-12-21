@@ -86,7 +86,7 @@ void UIRoMapWnd::DrawDashedArrow(
       p1 = current + side;
       p2 = next;
       p3 = next + side;
-      if (PointDistance(current, visibleEnd) < g_fireflyArcLength) {
+      if (PointDistance(current, visibleEnd) < 100.0f) {
         DrawScreenQuad(p0, p1, p2, p3, body, segmentColor);
         segmentColor += 0x33000000;
       }

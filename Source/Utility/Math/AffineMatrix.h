@@ -4,7 +4,7 @@
 #include <cstddef>
 #include <cstring>
 
-extern const float g_identityMatrix[12];
+extern float g_identityMatrix[12];
 extern float g_radTable[722];
 extern float g_sinTable[];
 extern float g_cosTable[];

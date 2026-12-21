@@ -37,21 +37,6 @@ float g_fireflyModeFive = 5.0f;
 // GLOBAL: gl_28558
 float g_fireflyModeTwelve = 12.0f;
 
-// GLOBAL: gl_25998
-float g_fireflyModeThirteen = 13.0f;
-
-// GLOBAL: gl_29352
-float g_fireflyArcLength = 100.0f;
-
-// GLOBAL: gl_28597
-float g_changeEpsilon = 0.0001f;
-
-// GLOBAL: gl_28680
-float g_trailGlowBias = 0.0002f;
-
-// GLOBAL: gl_29351
-float g_segmentSpriteAlphaScale = 0.85f;
-
 // INLINED
 static __forceinline void ZeroVector(vector3d& v) {
   v.x = 0.0f;
@@ -322,7 +307,7 @@ void CEffectPrim::RenderGroundArcStep(matrix& wtm) {
       curT.x = riseX * cosine + curB.x;
       curT.z = riseX * sine + curB.z;
       if (this->state.slots[ec].maxHeight == 6.001f) {
-        curT.y = -(g_effectIconOuterRadius + riseY);
+        curT.y = -(2.0f + riseY);
       } else if (this->state.slots[ec].maxHeight == 24.001f) {
         curT.y = -(g_projectionDepthNumerator + riseY);
       } else {
@@ -896,7 +881,7 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
       const float dist = step * this->state.slots[ec].maxHeight + this->state.slots[ec].distance;
       const float offX = dist * dirCos;
       const float offZ = dist * dirSin;
-      if (dist > g_fireflyArcLength) {
+      if (dist > 100.0f) {
         break;
       }
 

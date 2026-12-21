@@ -62,8 +62,8 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
     this->velocity *= 0.125f;
 
     float distance = this->CalcDist(target.x, target.y, target.z);
-    if (distance < g_fogDepthOffset) {
-      this->speedScale = g_fogDepthOffset / distance;
+    if (distance < 40.0f) {
+      this->speedScale = 40.0f / distance;
       this->velocity *= this->speedScale;
     }
 
