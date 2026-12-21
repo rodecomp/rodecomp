@@ -122,6 +122,8 @@ Reader::Reader()
 }
 
 
+// OFFSET: 0x006DA720
+// FUNCTION: fn_50038
 Reader::Reader( const Features &features )
    : features_( features )
 {
@@ -142,6 +144,8 @@ Reader::parse( const std::string &document,
 }
 
 
+// OFFSET: 0x006DD260
+// FUNCTION: fn_50037
 bool
 Reader::parse( std::istream& sin,
                Value &root,
@@ -278,6 +282,8 @@ Reader::skipCommentTokens( Token &token )
 }
 
 
+// OFFSET: 0x006DCA20
+// FUNCTION: fn_50036
 bool 
 Reader::expectToken( TokenType type, Token &token, const char *message )
 {
