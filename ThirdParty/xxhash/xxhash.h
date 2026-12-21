@@ -2144,11 +2144,15 @@ XXH_PUBLIC_API XXH32_hash_t XXH32 (const void* input, size_t len, XXH32_hash_t s
 /*!
  * @ingroup xxh32_family
  */
+// OFFSET: 0x004D3430
+// FUNCTION: fn_49992
 XXH_PUBLIC_API XXH32_state_t* XXH32_createState(void)
 {
     return (XXH32_state_t*)XXH_malloc(sizeof(XXH32_state_t));
 }
 /*! @ingroup xxh32_family */
+// OFFSET: 0x004D3520
+// FUNCTION: fn_49994
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState(XXH32_state_t* statePtr)
 {
     XXH_free(statePtr);
@@ -2156,12 +2160,16 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState(XXH32_state_t* statePtr)
 }
 
 /*! @ingroup xxh32_family */
+// OFFSET: 0x004D3400
+// FUNCTION: fn_49991
 XXH_PUBLIC_API void XXH32_copyState(XXH32_state_t* dstState, const XXH32_state_t* srcState)
 {
     XXH_memcpy(dstState, srcState, sizeof(*dstState));
 }
 
 /*! @ingroup xxh32_family */
+// OFFSET: 0x004D3550
+// FUNCTION: fn_49996
 XXH_PUBLIC_API XXH_errorcode XXH32_reset(XXH32_state_t* statePtr, XXH32_hash_t seed)
 {
     XXH32_state_t state;   /* using a local state to memcpy() in order to avoid strict-aliasing warnings */
@@ -2177,6 +2185,8 @@ XXH_PUBLIC_API XXH_errorcode XXH32_reset(XXH32_state_t* statePtr, XXH32_hash_t s
 
 
 /*! @ingroup xxh32_family */
+// OFFSET: 0x004D35C0
+// FUNCTION: fn_49997
 XXH_PUBLIC_API XXH_errorcode
 XXH32_update(XXH32_state_t* state, const void* input, size_t len)
 {
@@ -2232,6 +2242,8 @@ XXH32_update(XXH32_state_t* state, const void* input, size_t len)
 
 
 /*! @ingroup xxh32_family */
+// OFFSET: 0x004D3440
+// FUNCTION: fn_49993
 XXH_PUBLIC_API XXH32_hash_t XXH32_digest(const XXH32_state_t* state)
 {
     xxh_u32 h32;
@@ -2267,6 +2279,8 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_digest(const XXH32_state_t* state)
  * The following functions allow transformation of hash values to and from their
  * canonical format.
  */
+// OFFSET: 0x004D33F0
+// FUNCTION: fn_49990
 XXH_PUBLIC_API void XXH32_canonicalFromHash(XXH32_canonical_t* dst, XXH32_hash_t hash)
 {
     XXH_STATIC_ASSERT(sizeof(XXH32_canonical_t) == sizeof(XXH32_hash_t));
@@ -2274,6 +2288,8 @@ XXH_PUBLIC_API void XXH32_canonicalFromHash(XXH32_canonical_t* dst, XXH32_hash_t
     XXH_memcpy(dst, &hash, sizeof(*dst));
 }
 /*! @ingroup xxh32_family */
+// OFFSET: 0x004D3540
+// FUNCTION: fn_49995
 XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical(const XXH32_canonical_t* src)
 {
     return XXH_readBE32(src);
@@ -2544,6 +2560,8 @@ XXH64_endian_align(const xxh_u8* input, size_t len, xxh_u64 seed, XXH_alignment 
 
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DEDC0
+// FUNCTION: fn_50018
 XXH_PUBLIC_API XXH64_hash_t XXH64 (const void* input, size_t len, XXH64_hash_t seed)
 {
 #if 0
@@ -2566,11 +2584,15 @@ XXH_PUBLIC_API XXH64_hash_t XXH64 (const void* input, size_t len, XXH64_hash_t s
 /*******   Hash Streaming   *******/
 
 /*! @ingroup xxh64_family*/
+// OFFSET: 0x004DF1D0
+// FUNCTION: fn_50021
 XXH_PUBLIC_API XXH64_state_t* XXH64_createState(void)
 {
     return (XXH64_state_t*)XXH_malloc(sizeof(XXH64_state_t));
 }
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF5A0
+// FUNCTION: fn_50023
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState(XXH64_state_t* statePtr)
 {
     XXH_free(statePtr);
@@ -2578,12 +2600,16 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState(XXH64_state_t* statePtr)
 }
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF190
+// FUNCTION: fn_50020
 XXH_PUBLIC_API void XXH64_copyState(XXH64_state_t* dstState, const XXH64_state_t* srcState)
 {
     XXH_memcpy(dstState, srcState, sizeof(*dstState));
 }
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF5E0
+// FUNCTION: fn_50025
 XXH_PUBLIC_API XXH_errorcode XXH64_reset(XXH64_state_t* statePtr, XXH64_hash_t seed)
 {
     XXH64_state_t state;   /* use a local state to memcpy() in order to avoid strict-aliasing warnings */
@@ -2598,6 +2624,8 @@ XXH_PUBLIC_API XXH_errorcode XXH64_reset(XXH64_state_t* statePtr, XXH64_hash_t s
 }
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF6B0
+// FUNCTION: fn_50026
 XXH_PUBLIC_API XXH_errorcode
 XXH64_update (XXH64_state_t* state, const void* input, size_t len)
 {
@@ -2650,6 +2678,8 @@ XXH64_update (XXH64_state_t* state, const void* input, size_t len)
 
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF1E0
+// FUNCTION: fn_50022
 XXH_PUBLIC_API XXH64_hash_t XXH64_digest(const XXH64_state_t* state)
 {
     xxh_u64 h64;
@@ -2673,6 +2703,8 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_digest(const XXH64_state_t* state)
 /******* Canonical representation   *******/
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF170
+// FUNCTION: fn_50019
 XXH_PUBLIC_API void XXH64_canonicalFromHash(XXH64_canonical_t* dst, XXH64_hash_t hash)
 {
     XXH_STATIC_ASSERT(sizeof(XXH64_canonical_t) == sizeof(XXH64_hash_t));
@@ -2681,6 +2713,8 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash(XXH64_canonical_t* dst, XXH64_hash_t
 }
 
 /*! @ingroup xxh64_family */
+// OFFSET: 0x004DF5C0
+// FUNCTION: fn_50024
 XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical(const XXH64_canonical_t* src)
 {
     return XXH_readBE64(src);
@@ -2919,35 +2953,6 @@ enum XXH_VECTOR_TYPE /* fake enum */ {
 #else
 #  define XXH_SEC_ALIGN 8
 #endif
-
-/*
- * UGLY HACK:
- * GCC usually generates the best code with -O3 for xxHash.
- *
- * However, when targeting AVX2, it is overzealous in its unrolling resulting
- * in code roughly 3/4 the speed of Clang.
- *
- * There are other issues, such as GCC splitting _mm256_loadu_si256 into
- * _mm_loadu_si128 + _mm256_inserti128_si256. This is an optimization which
- * only applies to Sandy and Ivy Bridge... which don't even support AVX2.
- *
- * That is why when compiling the AVX2 version, it is recommended to use either
- *   -O2 -mavx2 -march=haswell
- * or
- *   -O2 -mavx2 -mno-avx256-split-unaligned-load
- * for decent performance, or to use Clang instead.
- *
- * Fortunately, we can control the first one with a pragma that forces GCC into
- * -O2, but the other one we can't control without "failed to inline always
- * inline function due to target mismatch" warnings.
- */
-#if XXH_VECTOR == XXH_AVX2 /* AVX2 */ \
-  && defined(__GNUC__) && !defined(__clang__) /* GCC, not Clang */ \
-  && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__) /* respect -O0 and -Os */
-#  pragma GCC push_options
-#  pragma GCC optimize("-O2")
-#endif
-
 
 #if XXH_VECTOR == XXH_NEON
 /*
@@ -3635,31 +3640,6 @@ XXH3_len_129to240_64b(const xxh_u8* XXH_RESTRICT input, size_t len,
         }
         acc = XXH3_avalanche(acc);
         XXH_ASSERT(nbRounds >= 8);
-#if defined(__clang__)                                /* Clang */ \
-    && (defined(__ARM_NEON) || defined(__ARM_NEON__)) /* NEON */ \
-    && !defined(XXH_ENABLE_AUTOVECTORIZE)             /* Define to disable */
-        /*
-         * UGLY HACK:
-         * Clang for ARMv7-A tries to vectorize this loop, similar to GCC x86.
-         * In everywhere else, it uses scalar code.
-         *
-         * For 64->128-bit multiplies, even if the NEON was 100% optimal, it
-         * would still be slower than UMAAL (see XXH_mult64to128).
-         *
-         * Unfortunately, Clang doesn't handle the long multiplies properly and
-         * converts them to the nonexistent "vmulq_u64" intrinsic, which is then
-         * scalarized into an ugly mess of VMOV.32 instructions.
-         *
-         * This mess is difficult to avoid without turning autovectorization
-         * off completely, but they are usually relatively minor and/or not
-         * worth it to fix.
-         *
-         * This loop is the easiest to fix, as unlike XXH32, this pragma
-         * _actually works_ because it is a loop vectorization instead of an
-         * SLP vectorization.
-         */
-        #pragma clang loop vectorize(disable)
-#endif
         for (i=8 ; i < nbRounds; i++) {
             acc += XXH3_mix16B(input+(16*i), secret+(16*(i-8)) + XXH3_MIDSIZE_STARTOFFSET, seed);
         }
@@ -3681,6 +3661,8 @@ XXH3_len_129to240_64b(const xxh_u8* XXH_RESTRICT input, size_t len,
 #  define ACC_NB XXH_ACC_NB
 #endif
 
+// OFFSET: 0x004DF8F0
+// FUNCTION: fn_50027
 XXH_FORCE_INLINE void XXH_writeLE64(void* dst, xxh_u64 v64)
 {
     if (!XXH_CPU_LITTLE_ENDIAN) v64 = XXH_swap64(v64);
@@ -4615,6 +4597,8 @@ XXH3_64bits_withSeed(const void* input, size_t len, XXH64_hash_t seed)
     return XXH3_64bits_internal(input, len, seed, XXH3_kSecret, sizeof(XXH3_kSecret), XXH3_hashLong_64b_withSeed);
 }
 
+// OFFSET: 0x004DAA20
+// FUNCTION: fn_50011
 XXH_PUBLIC_API XXH64_hash_t
 XXH3_64bits_withSecretandSeed(const void* input, size_t len, const void* secret, size_t secretSize, XXH64_hash_t seed)
 {
@@ -4692,6 +4676,8 @@ static void XXH_alignedFree(void* p)
     }
 }
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004DBDF0
+// FUNCTION: fn_50013
 XXH_PUBLIC_API XXH3_state_t* XXH3_createState(void)
 {
     XXH3_state_t* const state = (XXH3_state_t*)XXH_alignedMalloc(sizeof(XXH3_state_t), 64);
@@ -4701,6 +4687,8 @@ XXH_PUBLIC_API XXH3_state_t* XXH3_createState(void)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004DBE30
+// FUNCTION: fn_50014
 XXH_PUBLIC_API XXH_errorcode XXH3_freeState(XXH3_state_t* statePtr)
 {
     XXH_alignedFree(statePtr);
@@ -4708,6 +4696,8 @@ XXH_PUBLIC_API XXH_errorcode XXH3_freeState(XXH3_state_t* statePtr)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004DBDD0
+// FUNCTION: fn_50012
 XXH_PUBLIC_API void
 XXH3_copyState(XXH3_state_t* dst_state, const XXH3_state_t* src_state)
 {
@@ -4744,6 +4734,8 @@ XXH3_reset_internal(XXH3_state_t* statePtr,
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D9120
+// FUNCTION: fn_50006
 XXH_PUBLIC_API XXH_errorcode
 XXH3_64bits_reset(XXH3_state_t* statePtr)
 {
@@ -4753,6 +4745,8 @@ XXH3_64bits_reset(XXH3_state_t* statePtr)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D9150
+// FUNCTION: fn_50007
 XXH_PUBLIC_API XXH_errorcode
 XXH3_64bits_reset_withSecret(XXH3_state_t* statePtr, const void* secret, size_t secretSize)
 {
@@ -4764,6 +4758,8 @@ XXH3_64bits_reset_withSecret(XXH3_state_t* statePtr, const void* secret, size_t 
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D91E0
+// FUNCTION: fn_50009
 XXH_PUBLIC_API XXH_errorcode
 XXH3_64bits_reset_withSeed(XXH3_state_t* statePtr, XXH64_hash_t seed)
 {
@@ -4776,6 +4772,8 @@ XXH3_64bits_reset_withSeed(XXH3_state_t* statePtr, XXH64_hash_t seed)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D9190
+// FUNCTION: fn_50008
 XXH_PUBLIC_API XXH_errorcode
 XXH3_64bits_reset_withSecretandSeed(XXH3_state_t* statePtr, const void* secret, size_t secretSize, XXH64_hash_t seed64)
 {
@@ -4938,6 +4936,8 @@ XXH3_update(XXH3_state_t* XXH_RESTRICT const state,
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D92B0
+// FUNCTION: fn_50010
 XXH_PUBLIC_API XXH_errorcode
 XXH3_64bits_update(XXH3_state_t* state, const void* input, size_t len)
 {
@@ -4981,6 +4981,8 @@ XXH3_digest_long (XXH64_hash_t* acc,
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D8B10
+// FUNCTION: fn_50005
 XXH_PUBLIC_API XXH64_hash_t XXH3_64bits_digest (const XXH3_state_t* state)
 {
     const unsigned char* const secret = (state->extSecret == NULL) ? state->customSecret : state->extSecret;
@@ -5307,6 +5309,8 @@ XXH3_hashLong_128b_default(const void* XXH_RESTRICT input, size_t len,
  * It's important for performance to pass @secretLen (when it's static)
  * to the compiler, so that it can properly optimize the vectorized loop.
  */
+// OFFSET: 0x004DC4B0
+// FUNCTION: fn_50017
 XXH_FORCE_INLINE XXH128_hash_t
 XXH3_hashLong_128b_withSecret(const void* XXH_RESTRICT input, size_t len,
                               XXH64_hash_t seed64,
@@ -5409,6 +5413,8 @@ XXH3_128bits_withSeed(const void* input, size_t len, XXH64_hash_t seed)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D6720
+// FUNCTION: fn_50004
 XXH_PUBLIC_API XXH128_hash_t
 XXH3_128bits_withSecretandSeed(const void* input, size_t len, const void* secret, size_t secretSize, XXH64_hash_t seed)
 {
@@ -5418,6 +5424,8 @@ XXH3_128bits_withSecretandSeed(const void* input, size_t len, const void* secret
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D3150
+// FUNCTION: fn_49985
 XXH_PUBLIC_API XXH128_hash_t
 XXH128(const void* input, size_t len, XXH64_hash_t seed)
 {
@@ -5433,6 +5441,8 @@ XXH128(const void* input, size_t len, XXH64_hash_t seed)
  */
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D48E0
+// FUNCTION: fn_49999
 XXH_PUBLIC_API XXH_errorcode
 XXH3_128bits_reset(XXH3_state_t* statePtr)
 {
@@ -5440,6 +5450,8 @@ XXH3_128bits_reset(XXH3_state_t* statePtr)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D4910
+// FUNCTION: fn_50000
 XXH_PUBLIC_API XXH_errorcode
 XXH3_128bits_reset_withSecret(XXH3_state_t* statePtr, const void* secret, size_t secretSize)
 {
@@ -5447,6 +5459,8 @@ XXH3_128bits_reset_withSecret(XXH3_state_t* statePtr, const void* secret, size_t
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D49A0
+// FUNCTION: fn_50002
 XXH_PUBLIC_API XXH_errorcode
 XXH3_128bits_reset_withSeed(XXH3_state_t* statePtr, XXH64_hash_t seed)
 {
@@ -5454,6 +5468,8 @@ XXH3_128bits_reset_withSeed(XXH3_state_t* statePtr, XXH64_hash_t seed)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D4950
+// FUNCTION: fn_50001
 XXH_PUBLIC_API XXH_errorcode
 XXH3_128bits_reset_withSecretandSeed(XXH3_state_t* statePtr, const void* secret, size_t secretSize, XXH64_hash_t seed)
 {
@@ -5461,6 +5477,8 @@ XXH3_128bits_reset_withSecretandSeed(XXH3_state_t* statePtr, const void* secret,
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D4A70
+// FUNCTION: fn_50003
 XXH_PUBLIC_API XXH_errorcode
 XXH3_128bits_update(XXH3_state_t* state, const void* input, size_t len)
 {
@@ -5469,6 +5487,8 @@ XXH3_128bits_update(XXH3_state_t* state, const void* input, size_t len)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D4210
+// FUNCTION: fn_49998
 XXH_PUBLIC_API XXH128_hash_t XXH3_128bits_digest (const XXH3_state_t* state)
 {
     const unsigned char* const secret = (state->extSecret == NULL) ? state->customSecret : state->extSecret;
@@ -5500,6 +5520,8 @@ XXH_PUBLIC_API XXH128_hash_t XXH3_128bits_digest (const XXH3_state_t* state)
 
 /* return : 1 is equal, 0 if different */
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D32B0
+// FUNCTION: fn_49989
 XXH_PUBLIC_API int XXH128_isEqual(XXH128_hash_t h1, XXH128_hash_t h2)
 {
     /* note : XXH128_hash_t is compact, it has no padding byte */
@@ -5511,6 +5533,8 @@ XXH_PUBLIC_API int XXH128_isEqual(XXH128_hash_t h1, XXH128_hash_t h2)
  *          <0 if *h128_1  < *h128_2
  *          =0 if *h128_1 == *h128_2  */
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D31E0
+// FUNCTION: fn_49987
 XXH_PUBLIC_API int XXH128_cmp(const void* h128_1, const void* h128_2)
 {
     XXH128_hash_t const h1 = *(const XXH128_hash_t*)h128_1;
@@ -5524,6 +5548,8 @@ XXH_PUBLIC_API int XXH128_cmp(const void* h128_1, const void* h128_2)
 
 /*======   Canonical representation   ======*/
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D3180
+// FUNCTION: fn_49986
 XXH_PUBLIC_API void
 XXH128_canonicalFromHash(XXH128_canonical_t* dst, XXH128_hash_t hash)
 {
@@ -5537,6 +5563,8 @@ XXH128_canonicalFromHash(XXH128_canonical_t* dst, XXH128_hash_t hash)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004D3280
+// FUNCTION: fn_49988
 XXH_PUBLIC_API XXH128_hash_t
 XXH128_hashFromCanonical(const XXH128_canonical_t* src)
 {
@@ -5561,6 +5589,8 @@ static void XXH3_combine16(void* dst, XXH128_hash_t h128)
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004DBE50
+// FUNCTION: fn_50015
 XXH_PUBLIC_API XXH_errorcode
 XXH3_generateSecret(void* secretBuffer, size_t secretSize, const void* customSeed, size_t customSeedSize)
 {
@@ -5598,6 +5628,8 @@ XXH3_generateSecret(void* secretBuffer, size_t secretSize, const void* customSee
 }
 
 /*! @ingroup xxh3_family */
+// OFFSET: 0x004DBFF0
+// FUNCTION: fn_50016
 XXH_PUBLIC_API void
 XXH3_generateSecret_fromSeed(void* secretBuffer, XXH64_hash_t seed)
 {
@@ -5608,13 +5640,6 @@ XXH3_generateSecret_fromSeed(void* secretBuffer, XXH64_hash_t seed)
 }
 
 
-
-/* Pop our optimization override from above */
-#if XXH_VECTOR == XXH_AVX2 /* AVX2 */ \
-  && defined(__GNUC__) && !defined(__clang__) /* GCC, not Clang */ \
-  && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__) /* respect -O0 and -Os */
-#  pragma GCC pop_options
-#endif
 
 #endif  /* XXH_NO_LONG_LONG */
 
