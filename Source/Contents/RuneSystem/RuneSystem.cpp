@@ -598,27 +598,32 @@ bool CRuneSystemMgr::LoadScripts() {
   return true;
 }
 
+// OFFSET: 0x00767DE0
+// FUNCTION: fn_49257
+void CTagData::Reset() {
+  this->m_locked = false;
+  for (int type = 0; type < 2; ++type) {
+    for (std::vector<RuneData*>::iterator runeIt = this->m_runes[type].begin(); this->m_runes[type].end() != runeIt; ++runeIt) {
+      if (*runeIt) {
+        (*runeIt)->SetActive(false);
+        if (type == 0) {
+          RuneSetData* runeSet = dynamic_cast<RuneSetData*>(*runeIt);
+          runeSet->m_grade = 0;
+          runeSet->m_gradeLevel = 0;
+          runeSet->m_rewardStep = 0;
+        }
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00767D20
 // FUNCTION: fn_08147
 void CRuneSystemMgr::Reset() {
   this->LoadDefaultTag();
 
   for (std::vector<CTagData*>::iterator tagIt = this->m_tags.begin(); tagIt != this->m_tags.end(); ++tagIt) {
-    CTagData* tag = *tagIt;
-    tag->m_locked = false;
-    for (int type = 0; type < 2; ++type) {
-      for (std::vector<RuneData*>::iterator runeIt = tag->m_runes[type].begin(); tag->m_runes[type].end() != runeIt; ++runeIt) {
-        if (*runeIt) {
-          (*runeIt)->SetActive(false);
-          if (type == 0) {
-            RuneSetData* runeSet = dynamic_cast<RuneSetData*>(*runeIt);
-            runeSet->m_grade = 0;
-            runeSet->m_gradeLevel = 0;
-            runeSet->m_rewardStep = 0;
-          }
-        }
-      }
-    }
+    (*tagIt)->Reset();
   }
 
   this->m_curRuneSet = nullptr;

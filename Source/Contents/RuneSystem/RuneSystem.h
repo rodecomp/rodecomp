@@ -135,6 +135,7 @@ public:
     }
   }
 
+  void Reset();
   void UpdateActiveCount(int type);
   int GetRuneCount(int type) const;
   RuneData* FindRune(int type, std::int64_t id, unsigned int* index);
