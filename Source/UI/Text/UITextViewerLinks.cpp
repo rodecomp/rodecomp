@@ -18,9 +18,13 @@
 #include <string>
 #include <vector>
 
+// OFFSET: 0x0047DCF0
+// FUNCTION: fn_48968
 // GLOBAL: gl_24664
 static const std::string g_viewerItemTagBegin = "<ITEM>";
 
+// OFFSET: 0x0047DCC0
+// FUNCTION: fn_48966
 // GLOBAL: gl_24665
 static const std::string g_viewerItemTagEnd = "</ITEM>";
 
