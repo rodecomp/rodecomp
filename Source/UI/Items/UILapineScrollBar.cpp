@@ -384,9 +384,22 @@ UILapineScrollBar::UILapineScrollBar() : UIScrollBar() {
 // FUNCTION: fn_04143
 __declspec(noinline) UIIngredientInfoWnd::~UIIngredientInfoWnd() = default;
 
+struct LapineCombineClosePacket {
+  /* 0000 */ short id;
+};
+
+// OFFSET: 0x005FF400
+// FUNCTION: fn_48999
 UILapineBoxWnd::~UILapineBoxWnd() {
   this->items.clear();
-  short packetType = ID_CZ_RANDOM_COMBINE_ITEM_UI_CLOSE;
+
+  LapineCombineClosePacket packet;
+  packet.id = ID_CZ_RANDOM_COMBINE_ITEM_UI_CLOSE;
   CRagConnection& connection = GetRagConnection();
-  connection.Send(GetRagConnection().GetPacketSize(packetType), &packetType);
+  const int packetSize = GetRagConnection().GetPacketSize(packet.id);
+  connection.Send(packetSize, &packet);
 }
+
+// OFFSET: 0x005FF4E0
+// FUNCTION: fn_49000
+UILapineBox_IngredientListWnd::~UILapineBox_IngredientListWnd() = default;

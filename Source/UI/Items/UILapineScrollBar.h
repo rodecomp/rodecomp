@@ -61,6 +61,7 @@ class UILapineBox_IngredientListWnd : public UIScrollWnd {
 
 public:
   UILapineBox_IngredientListWnd(int width, int height);
+  ~UILapineBox_IngredientListWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
   void OnWheel(int argument) override;
