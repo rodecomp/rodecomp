@@ -1,3 +1,4 @@
+#include "Contents/Actors/MousePointer.h"
 #include "Render/Primitives/RenderPrimitivePool.h"
 #include <new>
 #include "Client/Mode/GameModeEnums.h"
@@ -4674,5 +4675,10 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->EffectActor::SendMsg(sender, message, b, c, d, e, 0, 0);
     break;
   }
+}
+
+// OFFSET: 0x00CA8F40
+// FUNCTION: fn_49357
+CMousePointer::~CMousePointer() {
 }
 
