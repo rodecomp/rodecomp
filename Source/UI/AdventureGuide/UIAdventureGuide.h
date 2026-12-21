@@ -103,6 +103,7 @@ public:
   __declspec(noinline) explicit CUIItem()
       : CUIPage(), itemList(nullptr), findButton(nullptr), navigationButton(nullptr), navigationTarget(), location(-1) {
   }
+  ~CUIItem() override;
 
   void OnCreate(int width, int height) override;
   void OnInit() override;

@@ -947,6 +947,10 @@ namespace AdventureGuide {
 // FUNCTION: fn_49384
 CUIIntro::~CUIIntro() = default;
 
+// OFFSET: 0x009DA240
+// FUNCTION: fn_49385
+CUIItem::~CUIItem() = default;
+
 // OFFSET: 0x009DA420
 // FUNCTION: fn_49326
 CUIMonster::~CUIMonster() = default;
