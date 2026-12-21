@@ -1005,10 +1005,20 @@ void CGameMode::ReceiveCongratulation(const unsigned char* data) {
   }
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_COUPLENAME {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ char name[24];
+};
+#pragma pack(pop)
+
+static_assert(sizeof(PACKET_ZC_COUPLENAME) == 0x1A);
+
 // OFFSET: 0x00D6E9D0
 // FUNCTION: fn_22109
 void CGameMode::ReceiveCoupleName(const unsigned char* data) {
-  std::sprintf(this->coupleName, reinterpret_cast<const char*>(data + 2));
+  const auto* packet = reinterpret_cast<const PACKET_ZC_COUPLENAME*>(data);
+  std::sprintf(this->coupleName, packet->name);
 }
 
 // OFFSET: 0x00D6E9F0
@@ -3688,10 +3698,26 @@ void CGameMode::ReceiveLongParChange(const unsigned char* data) {
   static_cast<UIINT64BarGraph*>(g_windowMgr.basicInfoWnd->jobExpBar)->SetValues(g_session.m_jobExp, g_session.m_nextJobExp);
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_NAVIGATION_ACTIVE {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char type;
+  /* 0003 */ unsigned char flag;
+  /* 0004 */ bool hideWindow;
+  /* 0005 */ char mapName[16];
+  /* 0015 */ std::int16_t x;
+  /* 0017 */ std::int16_t y;
+  /* 0019 */ std::int16_t mobId;
+};
+#pragma pack(pop)
+
+static_assert(sizeof(PACKET_ZC_NAVIGATION_ACTIVE) == 0x1B);
+
 // OFFSET: 0x00D73A10
 // FUNCTION: fn_22142
-void CGameMode::ReceiveNavigation(const unsigned char* packet) {
-  int code = packet[3];
+void CGameMode::ReceiveNavigation(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NAVIGATION_ACTIVE*>(data);
+  int code = packet->flag;
   unsigned char group = 0;
   if (code >= 100) {
     group = 1;
@@ -3703,22 +3729,19 @@ void CGameMode::ReceiveNavigation(const unsigned char* packet) {
   }
 
   const unsigned char mode = code >= 1 ? group + 4 : group;
-  g_navigationManager.StartNavigation(
-    std::string(reinterpret_cast<const char*>(packet + 5)), packet[2], mode, *reinterpret_cast<const bool*>(packet + 4),
-    *reinterpret_cast<const std::int16_t*>(packet + 0x15), *reinterpret_cast<const std::int16_t*>(packet + 0x17),
-    *reinterpret_cast<const std::int16_t*>(packet + 0x19)
-  );
+  g_navigationManager.StartNavigation(std::string(packet->mapName), packet->type, mode, packet->hideWindow, packet->x, packet->y, packet->mobId);
 }
 
 // OFFSET: 0x00D73AF0
 // FUNCTION: fn_22143
-void CGameMode::ReceiveNotifyEffect(const unsigned char* packet) {
-  CRenderObject* actor = this->scene->GetGameActorByAidIncludeMe(*reinterpret_cast<const std::uint32_t*>(packet + 2));
+void CGameMode::ReceiveNotifyEffect(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ActorEffectPacket*>(data);
+  CRenderObject* actor = this->scene->GetGameActorByAidIncludeMe(packet->aid);
   if (!actor) {
     return;
   }
 
-  int effectId = *reinterpret_cast<const int*>(packet + 6);
+  int effectId = packet->effectId;
   if (effectId == EF_DUSTSTORM) {
     EffectLists* effects = g_effectMgr;
     CEmitterEffect* emitter = static_cast<CEmitterEffect*>(effects->Spawn(0, EF_EMITTER, actor->placement.position, 0, -1, 0, 0));
@@ -3750,11 +3773,11 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* packet) {
     emitter->SetCount(30);
     emitter->SetTexture("smoke2.bmp");
     emitter->duration = 1250;
-    effectId = *reinterpret_cast<const int*>(packet + 6);
+    effectId = packet->effectId;
   }
 
   if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-    switch (*reinterpret_cast<const int*>(packet + 6)) {
+    switch (packet->effectId) {
     case EF_LORD:
       effectId = EF_LORD_OF_VERMILLION_VISUAL;
       break;
@@ -3770,10 +3793,10 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* packet) {
   CGameActor* gameActor = static_cast<CGameActor*>(actor);
   EffectLists* effects = g_effectMgr;
   if (!effects->Spawn(actor->render.accountId, effectId, actor->placement.position, 0, -1, 0, 0)) {
-    gameActor->LaunchEffect(*reinterpret_cast<const int*>(packet + 6), vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    gameActor->LaunchEffect(packet->effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }
 
-  if (g_session.IsMercenaryJob(gameActor->GetEffectiveJob(-1)) && *reinterpret_cast<const int*>(packet + 6) == EF_HO_UP) {
+  if (g_session.IsMercenaryJob(gameActor->GetEffectiveJob(-1)) && packet->effectId == EF_HO_UP) {
     ++gameActor->characterLevel;
     gameActor->ResetJobEffects();
     gameActor->UpdateMaxLevelAura();
@@ -3945,13 +3968,22 @@ static __forceinline void FillVendingItem(ITEM_INFO& item, const VendingItemReco
   item.sprite = record.sprite;
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_UPDATE_ITEM_FROM_BUYING_STORE {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ int itemId;
+  /* 0006 */ std::int16_t amount;
+  /* 0008 */ int zeny;
+};
+#pragma pack(pop)
+
+static_assert(sizeof(PACKET_ZC_UPDATE_ITEM_FROM_BUYING_STORE) == 0xC);
+
 // OFFSET: 0x00D47720
 // FUNCTION: fn_21850
 void CGameMode::ReceiveVendingItemSoldNow(const unsigned char* data) {
-  this->ProcessBuyingStorePurchase(
-    static_cast<int>(_time32(nullptr)), *reinterpret_cast<const int*>(data + 2), *reinterpret_cast<const short*>(data + 6),
-    *reinterpret_cast<const int*>(data + 8), 0, 0
-  );
+  const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_ITEM_FROM_BUYING_STORE*>(data);
+  this->ProcessBuyingStorePurchase(static_cast<int>(_time32(nullptr)), packet->itemId, packet->amount, packet->zeny, 0, 0);
 }
 
 // OFFSET: 0x00D6C410
@@ -4009,9 +4041,24 @@ void CGameMode::ReceiveVendingItemList2(int aid, int storeId, char own, int coun
   }
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_NOTIFY_GROUNDSKILL {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t skillId;
+  /* 0004 */ std::uint32_t aid;
+  /* 0008 */ std::int16_t level;
+  /* 000A */ std::int16_t x;
+  /* 000C */ std::int16_t y;
+  /* 000E */ std::uint32_t startTime;
+};
+#pragma pack(pop)
+
+static_assert(sizeof(PACKET_ZC_NOTIFY_GROUNDSKILL) == 0x12);
+
 // OFFSET: 0x00D742B0
 // FUNCTION: fn_22147
-void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
+void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_GROUNDSKILL*>(data);
   auto& effectMgr = g_effectMgr;
   struct GroundSkillMessage {
     /* 0000 */ int skillId;
@@ -4022,20 +4069,20 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
   };
 
   GroundSkillMessage message;
-  message.skillId = *reinterpret_cast<const std::uint16_t*>(packet + 2);
-  message.startTime = *reinterpret_cast<const std::uint32_t*>(packet + 0xE);
-  message.x = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
-  message.y = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
-  message.level = *reinterpret_cast<const std::int16_t*>(packet + 8);
+  message.skillId = packet->skillId;
+  message.startTime = packet->startTime;
+  message.x = packet->x;
+  message.y = packet->y;
+  message.level = packet->level;
   CGameActor* actor = nullptr;
   int job = -1;
 
-  if (*reinterpret_cast<const std::uint32_t*>(packet + 4) == g_session.m_aid) {
+  if (packet->aid == g_session.m_aid) {
     const std::int64_t value = reinterpret_cast<std::intptr_t>(&message);
     this->scene->player->SendMsg(nullptr, AM_GROUNDSKILL, value, 0, 0, 0, 0, 0);
     actor = this->scene->player;
   } else {
-    CGameActor* gameActor = this->scene->GetGameActorByAID(*reinterpret_cast<const std::uint32_t*>(packet + 4));
+    CGameActor* gameActor = this->scene->GetGameActorByAID(packet->aid);
     if (gameActor != nullptr) {
       const std::int64_t value = reinterpret_cast<std::intptr_t>(&message);
       gameActor->SendMsg(nullptr, AM_GROUNDSKILL, value, 0, 0, 0, 0, 0);
@@ -4047,9 +4094,9 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
   }
 
   if (!g_session.IsMonsterActor(actor)) {
-    this->SendMsg(MM_MAKE_SKILL_USED_MSG, *reinterpret_cast<const std::uint16_t*>(packet + 2), reinterpret_cast<std::intptr_t>(actor), *reinterpret_cast<const std::int16_t*>(packet + 8), 0);
+    this->SendMsg(MM_MAKE_SKILL_USED_MSG, packet->skillId, reinterpret_cast<std::intptr_t>(actor), packet->level, 0);
 
-    switch (*reinterpret_cast<const std::uint16_t*>(packet + 2)) {
+    switch (packet->skillId) {
     case PA_GOSPEL:
       g_soundMgr->PlayWave("effect\\가스펠.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       break;
@@ -4063,8 +4110,8 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       }
       vector3d* source = &actor->placement.position;
       mode->SpawnArrowEffectToPosition(source, source, 18.0f);
-      const int cellX = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
-      const int cellY = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
+      const int cellX = packet->x;
+      const int cellY = packet->y;
       const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
       for (int i = 0; i < 8; ++i) {
         float x;
@@ -4080,7 +4127,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       vector3d position;
       position.x = x;
@@ -4096,7 +4143,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       vector3d position;
       position.x = x;
@@ -4136,7 +4183,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       vector3d position;
       position.x = x;
@@ -4151,7 +4198,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       const vector3d center = {x, y, z};
       int delay = 0;
@@ -4183,7 +4230,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       g_soundMgr->PlayWave("effect\\G가시나무덫.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       vector3d position;
       position.x = x;
@@ -4230,7 +4277,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       vector3d position;
       position.x = x;
@@ -4249,7 +4296,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         CGameMode* mode = g_modeMgr.GetGameMode();
         float x;
         float z;
-        mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+        mode->CellCenter(packet->x, packet->y, x, z);
         const float y = mode->scene->terrain->Height(x, z);
         vector3d position;
         position.x = x;
@@ -4267,7 +4314,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
         CGameMode* mode = g_modeMgr.GetGameMode();
         float x;
         float z;
-        mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+        mode->CellCenter(packet->x, packet->y, x, z);
         const float y = mode->scene->terrain->Height(x, z);
         vector3d position;
         position.x = x;
@@ -4298,7 +4345,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
       break;
     case EM_DIAMOND_STORM: {
       vector3d position = {0.0f, 0.0f, 0.0f};
-      this->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), position.x, position.z);
+      this->CellCenter(packet->x, packet->y, position.x, position.z);
       position.y = this->scene->terrain->Height(position.x, position.z);
       effectMgr->Spawn(0, EF_DIAMOND_STORM_BOTTOM, vector3d(position), 0, -1, 0, 0);
       effectMgr->Spawn(0, EF_DIAMOND_STORM, vector3d(position), 0, -1, 0, 0);
@@ -4306,7 +4353,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
     }
     case EM_TERRA_DRIVE: {
       vector3d position = {0.0f, 0.0f, 0.0f};
-      this->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), position.x, position.z);
+      this->CellCenter(packet->x, packet->y, position.x, position.z);
       position.y = this->scene->terrain->Height(position.x, position.z);
       effectMgr->Spawn(0, EF_TERRA_DRIVE_BOTTOM, vector3d(position), 0, -1, 0, 0);
       effectMgr->Spawn(0, EF_TERRA_DRIVE, vector3d(position), 0, -1, 0, 0);
@@ -4315,10 +4362,10 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
     default: {
       CSkillActionMgr* mgr = CSkillActionMgr::GetInstance();
       GroundSkillMessage args{};
-      args.level = *reinterpret_cast<const std::int16_t*>(packet + 8);
-      args.y = *reinterpret_cast<const std::int16_t*>(packet + 0xC);
-      args.x = *reinterpret_cast<const std::int16_t*>(packet + 0xA);
-      args.skillId = *reinterpret_cast<const std::uint16_t*>(packet + 2);
+      args.level = packet->level;
+      args.y = packet->y;
+      args.x = packet->x;
+      args.skillId = packet->skillId;
       mgr->OnGroundSkillEffect(args.skillId, args.x, args.y, args.level, reinterpret_cast<int>(actor));
       break;
     }
@@ -4326,17 +4373,17 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* packet) {
   } else {
     int action;
     int loopType;
-    g_session.GetMonsterSkillInfo(g_session.GetJobName(job, -1), *reinterpret_cast<const std::uint16_t*>(packet + 2), &action, &loopType);
-    if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == NPC_PULSESTRIKE2) {
+    g_session.GetMonsterSkillInfo(g_session.GetJobName(job, -1), packet->skillId, &action, &loopType);
+    if (packet->skillId == NPC_PULSESTRIKE2) {
       actor->LaunchEffect(EF_SOULBREAKER2, ZeroVector3d(), 0.0f);
     }
-    if (*reinterpret_cast<const std::uint16_t*>(packet + 2) == NPC_PSYCHIC_WAVE) {
+    if (packet->skillId == NPC_PSYCHIC_WAVE) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       g_soundMgr->PlayWave("effect\\S사이킥웨이브.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       actor->LaunchEffect(EF_GUMGANG5, ZeroVector3d(), 0.0f);
       float x;
       float z;
-      mode->CellCenter(*reinterpret_cast<const std::int16_t*>(packet + 0xA), *reinterpret_cast<const std::int16_t*>(packet + 0xC), x, z);
+      mode->CellCenter(packet->x, packet->y, x, z);
       const float y = mode->scene->terrain->Height(x, z);
       vector3d position;
       position.x = x;
