@@ -16,6 +16,7 @@ class CUIScrollWindow;
 
 class CUIRecommendedQuestInfo : public CUIFrameWnd {
 public:
+  ~CUIRecommendedQuestInfo() override;
   __declspec(noinline) CUIRecommendedQuestInfo();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -35,6 +36,7 @@ namespace RecommendedQuestInfo {
 
 class CUIQuestInfo : public CUIControl {
 public:
+  ~CUIQuestInfo() override;
   __declspec(noinline) CUIQuestInfo();
 
   void OnCreate(int width, int height) override;
@@ -46,6 +48,7 @@ public:
 
 class CUIScrollWindow : public CUIControl {
 public:
+  ~CUIScrollWindow() override;
   __declspec(noinline) CUIScrollWindow();
   void OnCreate(int width, int height) override;
   void OnInit() override;

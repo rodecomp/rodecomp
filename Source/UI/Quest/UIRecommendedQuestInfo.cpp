@@ -14,6 +14,18 @@
 #include <cstring>
 #include <format>
 
+// OFFSET: 0x00A58910
+// FUNCTION: fn_49370
+RecommendedQuestInfo::CUIQuestInfo::~CUIQuestInfo() = default;
+
+// OFFSET: 0x00A58970
+// FUNCTION: fn_49371
+CUIRecommendedQuestInfo::~CUIRecommendedQuestInfo() = default;
+
+// OFFSET: 0x00A589C0
+// FUNCTION: fn_49372
+RecommendedQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;
+
 // OFFSET: 0x00A568E0
 // FUNCTION: fn_16321
 void CUIRecommendedQuestInfo::Initialize() {
