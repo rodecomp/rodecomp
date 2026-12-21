@@ -74,6 +74,18 @@ extern "C" {
 }
 #include "Contents/Messenger/EquipmentProperties.h"
 
+// OFFSET: 0x00696390
+// FUNCTION: fn_49225
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // OFFSET: 0x00696120
 // FUNCTION: fn_05739
 EquipmentProperties::CEquipmentProperties::CEquipmentProperties(EquipmentPropertyDefinition* definition) : m_definition(definition) {
