@@ -21,9 +21,9 @@
 
 #include <algorithm>
 
-// OFFSET: 0x00A96090
-// FUNCTION: fn_17183
-void UIWindowMgr::RebuildMiniPartyWindows() {
+// OFFSET: 0x00A8C580
+// FUNCTION: fn_49107
+void UIWindowMgr::RetireMiniPartyWindows() {
   auto entry = this->snapExcluded.begin();
   while (entry != this->snapExcluded.end()) {
     UIWindow* window = *entry;
@@ -51,6 +51,12 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
     entry = this->snapExcluded.erase(entry);
   }
   this->snapExcluded.clear();
+}
+
+// OFFSET: 0x00A96090
+// FUNCTION: fn_17183
+void UIWindowMgr::RebuildMiniPartyWindows() {
+  this->RetireMiniPartyWindows();
 
   const int count = g_session.PartyCount();
   std::list<SessionRecord0734> records;

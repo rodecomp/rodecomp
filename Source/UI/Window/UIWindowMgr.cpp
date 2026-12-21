@@ -934,6 +934,20 @@ __declspec(noinline) CMiniPartyWndAreaMgr::CMiniPartyWndAreaMgr() {
   SetRect(&this->area, 0, 0, g_windowMgr.screenWidth, g_windowMgr.screenHeight);
 }
 
+// OFFSET: 0x00A8F780
+// FUNCTION: fn_49095
+void UIWindowMgr::DestroyBrowsers() {
+  for (std::map<HWND, CWebBrowser*>::iterator entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {
+    delete entry->second;
+    entry->second = nullptr;
+  }
+  this->browsers.clear();
+  if (this->specialBrowser) {
+    delete this->specialBrowser;
+    this->specialBrowser = nullptr;
+  }
+}
+
 // OFFSET: 0x00AA66D0
 // FUNCTION: fn_17233
 void UIWindowMgr::Shutdown() {
@@ -966,15 +980,7 @@ void UIWindowMgr::Shutdown() {
     window = nullptr;
   }
 
-  for (std::map<HWND, CWebBrowser*>::iterator entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {
-    delete entry->second;
-    entry->second = nullptr;
-  }
-  this->browsers.clear();
-  if (this->specialBrowser) {
-    delete this->specialBrowser;
-    this->specialBrowser = nullptr;
-  }
+  this->DestroyBrowsers();
 
   for (auto entry = this->overlays.begin(); entry != this->overlays.end();) {
     delete entry->second;
@@ -1128,6 +1134,12 @@ UIWindowMgr::~UIWindowMgr() {
     delete this->backgroundSurface;
     this->backgroundSurface = nullptr;
   }
+  this->ClearSavedRectangles();
+}
+
+// OFFSET: 0x00A8C690
+// FUNCTION: fn_49128
+void UIWindowMgr::ClearSavedRectangles() {
   for (auto it = this->savedRectangles.begin(); it != this->savedRectangles.end(); ++it) {
     delete it->second;
   }
@@ -2755,11 +2767,12 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
   return false;
 }
 
-// INLINED
-static __forceinline void SaveWindowRectangle(UIWindowMgr* manager, int id) {
-  UIWindow* window = manager->LookupWindow(static_cast<WindowId>(id));
+// OFFSET: 0x00AA8FD0
+// FUNCTION: fn_49135
+void UIWindowMgr::SaveWindowRectangle(int id) {
+  UIWindow* window = this->LookupWindow(static_cast<WindowId>(id));
   if (window) {
-    auto& savedRectangles = manager->savedRectangles;
+    auto& savedRectangles = this->savedRectangles;
     if (savedRectangles.find(id) != savedRectangles.end()) {
       savedRectangles[id]->x = window->geometry.x;
       savedRectangles[id]->y = window->geometry.y;
@@ -2771,22 +2784,9 @@ static __forceinline void SaveWindowRectangle(UIWindowMgr* manager, int id) {
   }
 }
 
-// OFFSET: 0x00A8CF20
-// FUNCTION: fn_17143
-bool UIWindowMgr::CloseWindow(int id) {
-  const WindowId windowId = static_cast<WindowId>(id);
-  SaveWindowRectangle(this, id);
-
-  bool closed = false;
-  g_modeMgr.GetGameMode();
-  if (!this->modalWindows.empty() && this->modalWindows.back()) {
-    return false;
-  }
-
-  if (this->LookupWindow(windowId) == this->keyboardCommandRootWnd) {
-    this->keyboardCommandRootWnd = nullptr;
-  }
-
+// OFFSET: 0x00AA89F0
+// FUNCTION: fn_49136
+void UIWindowMgr::RecordCloseWindow(int id) {
   if (Replay::Instance().state == REPLAY_STATE_RECORDING && Replay::Instance().header.options.Get(ReplayRecordOption::Item) &&
       Replay::Instance().header.options.Get(ReplayRecordOption::BasicInfo) && Replay::Instance().header.options.Get(ReplayRecordOption::Status)) {
     switch (id) {
@@ -2808,6 +2808,25 @@ bool UIWindowMgr::CloseWindow(int id) {
       }
     }
   }
+}
+
+// OFFSET: 0x00A8CF20
+// FUNCTION: fn_17143
+bool UIWindowMgr::CloseWindow(int id) {
+  const WindowId windowId = static_cast<WindowId>(id);
+  this->SaveWindowRectangle(id);
+
+  bool closed = false;
+  g_modeMgr.GetGameMode();
+  if (!this->modalWindows.empty() && this->modalWindows.back()) {
+    return false;
+  }
+
+  if (this->LookupWindow(windowId) == this->keyboardCommandRootWnd) {
+    this->keyboardCommandRootWnd = nullptr;
+  }
+
+  this->RecordCloseWindow(id);
 
   switch (id) {
   case WID_CHATWND:

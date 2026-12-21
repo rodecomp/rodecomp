@@ -612,12 +612,17 @@ public:
   int WindowPolicy(int action, int id) const;
   void ResetWindows();
   void Shutdown();
+  void DestroyBrowsers();
+  void ClearSavedRectangles();
+  void SaveWindowRectangle(int id);
+  void RecordCloseWindow(int id);
   void ClearMapWindows();
   void SetScreenSize(int width, int height);
   void ArrangeMiniPartyWindows();
   __declspec(noinline) void AddMiniPartyWindow(UIWindow* window);
   void RearrangeMiniPartyWindows();
   void RebuildMiniPartyWindows();
+  void RetireMiniPartyWindows();
   void RestoreMiniPartyWindows();
   static int ScaleToViewportWidth(int value);
   static int CenterOnViewportX(int x);
