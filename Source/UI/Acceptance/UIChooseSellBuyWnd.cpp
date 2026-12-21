@@ -1980,6 +1980,53 @@ void UISelectCartWnd::AddCart(int index, int type) {
   this->AddChild(button);
 }
 
+// OFFSET: 0x008CE860
+// FUNCTION: fn_49239
+void UISelectCartWnd::RefreshCartTypes() {
+  const int level = g_session.m_level;
+  this->cartTypes.clear();
+  const int levels[] = {0, 40, 65, 80, 90, 100, 110, 120, 130};
+  for (int i = 0; i < 9; ++i) {
+    if (level <= levels[i]) {
+      break;
+    }
+    this->cartTypes.push_back(i + CART_TYPE_HANDCART);
+  }
+  if (level > 100) {
+    this->cartTypes.push_back(CART_TYPE_MAGIC);
+  }
+
+  int index = 0;
+  for (std::vector<int>::iterator cart = this->cartTypes.begin(); cart != this->cartTypes.end(); ++cart, ++index) {
+    this->AddCart(index, *cart);
+  }
+
+  const int count = static_cast<int>(this->cartTypes.size());
+  if (count != 0) {
+    this->Resize(this->geometry.width, ((count - 1) / 5 + 1) * 98);
+  }
+}
+
+// OFFSET: 0x008CE990
+// FUNCTION: fn_49240
+void UISelectCartWnd::SetCartTypes(const char* types, int count, int context) {
+  this->DeleteChildren();
+  this->AddCloseButton("", 0);
+  this->cartTypes.clear();
+  this->selectionContext = context;
+  for (int i = 0; i < count; ++i) {
+    const int type = types[i];
+    this->cartTypes.push_back(type);
+  }
+  int index = 0;
+  for (std::vector<int>::iterator cart = this->cartTypes.begin(); cart != this->cartTypes.end(); ++cart, ++index) {
+    this->AddCart(index, *cart);
+  }
+  if (count != 0) {
+    this->Resize(this->geometry.width, ((count - 1) / 5 + 1) * 98);
+  }
+}
+
 // OFFSET: 0x008F3860
 // FUNCTION: fn_12271
 void UIItemCollectionWnd::OnLBtnDown(int x, int y) {
@@ -9512,29 +9559,7 @@ void UICardItemIllustWnd::Paint() {
 // FUNCTION: fn_12198
 void UISelectCartWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
-
-  const int level = g_session.m_level;
-  this->cartTypes.clear();
-  const int levels[] = {0, 40, 65, 80, 90, 100, 110, 120, 130};
-  for (int i = 0; i < 9; ++i) {
-    if (level <= levels[i]) {
-      break;
-    }
-    this->cartTypes.push_back(i + CART_TYPE_HANDCART);
-  }
-  if (level > 100) {
-    this->cartTypes.push_back(CART_TYPE_MAGIC);
-  }
-
-  int index = 0;
-  for (std::vector<int>::iterator cart = this->cartTypes.begin(); cart != this->cartTypes.end(); ++cart, ++index) {
-    this->AddCart(index, *cart);
-  }
-
-  const int count = static_cast<int>(this->cartTypes.size());
-  if (count != 0) {
-    this->Resize(this->geometry.width, ((count - 1) / 5 + 1) * 98);
-  }
+  this->RefreshCartTypes();
 }
 
 // OFFSET: 0x00904810
@@ -9542,22 +9567,7 @@ void UISelectCartWnd::OnCreate(int, int) {
 int UISelectCartWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_SETINFO: {
-    this->DeleteChildren();
-    this->AddCloseButton("", 0);
-    this->cartTypes.clear();
-    this->selectionContext = static_cast<int>(c);
-    const char* types = reinterpret_cast<const char*>(a);
-    for (int i = 0; i < b; ++i) {
-      const int type = types[i];
-      this->cartTypes.push_back(type);
-    }
-    int index = 0;
-    for (std::vector<int>::iterator cart = this->cartTypes.begin(); cart != this->cartTypes.end(); ++cart, ++index) {
-      this->AddCart(index, *cart);
-    }
-    if (b != 0) {
-      this->Resize(this->geometry.width, ((static_cast<int>(b) - 1) / 5 + 1) * 98);
-    }
+    this->SetCartTypes(reinterpret_cast<const char*>(a), static_cast<int>(b), static_cast<int>(c));
     break;
   }
   case UM_COMMAND:
