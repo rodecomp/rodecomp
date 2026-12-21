@@ -25,6 +25,26 @@
 #include <format>
 #include <string>
 
+// OFFSET: 0x00A55140
+// FUNCTION: fn_49365
+OngoingQuestInfo::CUIContents::~CUIContents() = default;
+
+// OFFSET: 0x00A551F0
+// FUNCTION: fn_49366
+OngoingQuestInfo::CUIRewardItem::~CUIRewardItem() = default;
+
+// OFFSET: 0x00A551A0
+// FUNCTION: fn_49367
+CUIOngoingQuestInfo::~CUIOngoingQuestInfo() = default;
+
+// OFFSET: 0x00A55240
+// FUNCTION: fn_49368
+OngoingQuestInfo::CUIRewards::~CUIRewards() = default;
+
+// OFFSET: 0x00A552A0
+// FUNCTION: fn_49369
+OngoingQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;
+
 // OFFSET: 0x00A4F580
 // FUNCTION: fn_16213
 bool UnusedTrueA4F580() {
