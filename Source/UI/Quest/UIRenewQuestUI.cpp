@@ -853,6 +853,8 @@ static void SetButtonText(CUITextButton* button, const char* value) {
 // OFFSET: 0x00A5E8C0
 // FUNCTION: fn_16436
 void CUIRenewQuestUI::OnCreate(int width, int height) {
+  __assume(width >= 0);
+  __assume(height >= 0);
   this->titleBar = new CUITitleBar();
   this->titleBar->SetSize(352, 17);
   this->titleBar->Move(29, 0);
