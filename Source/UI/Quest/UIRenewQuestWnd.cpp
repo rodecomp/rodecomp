@@ -966,13 +966,15 @@ void UIRenewQuestWnd::RefreshRows() {
       const std::vector<unsigned int>& ids = this->m_questIds[1];
       if (index < ids.size()) {
         const RenewQuestRecommendedInfo& quest = g_renewQuestMgr->GetRecommendedQuest(ids[index]);
-        this->m_rows.lockBoxes[i]->geometry.state = quest.m_state;
-        this->m_rows.lockBoxes[i]->Invalidate();
+        UICheckBox* lock = this->m_rows.lockBoxes[i];
+        lock->geometry.state = quest.m_state;
+        lock->Invalidate();
         this->m_rows.lockBoxes[i]->SetTooltip(LookupMessage(MSI_RENEW_QUEST_CHECK_TOOTIP2_ITEM));
         this->m_rows.lockBoxes[i]->SetHidden(false);
         this->m_rows.checkBoxes[i]->SetHidden(true);
         std::string bitmap = quest.m_icon.empty() ? std::string("유저인터페이스\\renew_questui\\ico_nq.bmp") : "유저인터페이스\\renew_questui\\" + quest.m_icon;
-        this->m_rows.icons[i]->SetBitmap(bitmap.c_str());
+        auto& icons = this->m_rows.icons;
+        icons[i]->SetBitmap(bitmap.c_str());
         this->m_rows.icons[i]->SetTooltip(quest.m_iconTooltip.c_str());
         this->m_rows.icons[i]->Show(WINDOW_VISIBLE);
         this->m_rows.icons[i]->Invalidate();
