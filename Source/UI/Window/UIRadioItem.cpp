@@ -23,24 +23,28 @@ void CUIRadioItem::SetChecked(bool checked, bool notify) {
   button->Invalidate();
 }
 
+// OFFSET: 0x009E90A0
+// FUNCTION: fn_49260
+__forceinline void CUIRadioItem::OnSelect(CUIRadioButton*) {
+  if (this->parent) {
+    for (UIWindow* child : this->parent->m_children) {
+      CUIRadioItem* item = dynamic_cast<CUIRadioItem*>(child);
+      if (item) {
+        item->SetChecked(this == item, false);
+      }
+    }
+  }
+  if (this->onSelect) {
+    this->onSelect(this);
+  }
+}
+
 // OFFSET: 0x009E89C0
 // FUNCTION: fn_45573
 void CUIRadioItem::OnCreate(int width, int height) {
   this->radioButton = new CUIRadioButton(CUIRadioButton::CheckBoxInit);
   this->radioButton->SetSize(12, 12);
-  this->radioButton->SetOnSelect([this](CUIRadioButton* button) {
-    if (this->parent) {
-      for (UIWindow* child : this->parent->m_children) {
-        CUIRadioItem* item = dynamic_cast<CUIRadioItem*>(child);
-        if (item) {
-          item->SetChecked(this == item, false);
-        }
-      }
-    }
-    if (this->onSelect) {
-      this->onSelect(this);
-    }
-  });
+  this->radioButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   CUIRadioButton* button = this->radioButton;
   button->disabled = 0;
   button->Invalidate();
