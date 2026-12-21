@@ -73,6 +73,10 @@ public:
   explicit CUIGroup(int) : CUIControl() {
   }
 
+  // OFFSET: 0x00A3D780
+  // FUNCTION: fn_49425
+  ~CUIGroup() override = default;
+
   virtual void Apply();
   virtual void Refresh() = 0;
 
@@ -291,6 +295,10 @@ public:
   // INLINED
   explicit CUIPage() : CUIControl() {
   }
+
+  // OFFSET: 0x00A3DD80
+  // FUNCTION: fn_49426
+  ~CUIPage() override = default;
 
   void OnInit() override;
   void Paint() override;
