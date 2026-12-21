@@ -76,3 +76,22 @@ void CEmotionSaleExpireSchedule::Process(const std::uint64_t& now) {
   }
   this->active = false;
 }
+
+// OFFSET: 0x00636BD0
+// FUNCTION: fn_48920
+CEmotionPurchaseExpireSchedule::~CEmotionPurchaseExpireSchedule() {
+}
+
+
+// OFFSET: 0x00636D90
+// FUNCTION: fn_48921
+CEmotionPurchaseUseableTimeUISchedule::~CEmotionPurchaseUseableTimeUISchedule() {
+}
+
+
+// OFFSET: 0x00636EF0
+// FUNCTION: fn_48922
+CEmotionSaleExpireSchedule::~CEmotionSaleExpireSchedule() {
+}
+
+

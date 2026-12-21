@@ -6,21 +6,21 @@
 class CEmotionPurchaseExpireSchedule : public CSchedule {
 public:
   CEmotionPurchaseExpireSchedule(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType);
-  ~CEmotionPurchaseExpireSchedule() override = default;
+  ~CEmotionPurchaseExpireSchedule() override;
   void Process(const std::uint64_t& now) override;
 };
 
 class CEmotionPurchaseUseableTimeUISchedule : public CSchedule {
 public:
   CEmotionPurchaseUseableTimeUISchedule(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType);
-  ~CEmotionPurchaseUseableTimeUISchedule() override = default;
+  ~CEmotionPurchaseUseableTimeUISchedule() override;
   void Process(const std::uint64_t& now) override;
 };
 
 class CEmotionSaleExpireSchedule : public CSchedule {
 public:
   CEmotionSaleExpireSchedule(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType);
-  ~CEmotionSaleExpireSchedule() override = default;
+  ~CEmotionSaleExpireSchedule() override;
   void Process(const std::uint64_t& now) override;
 };
 
