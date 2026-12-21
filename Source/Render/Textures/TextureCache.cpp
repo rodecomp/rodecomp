@@ -18,6 +18,8 @@
 // GLOBAL: gl_24639
 int g_textureReduction = 1;
 
+// OFFSET: 0x004074D0
+// FUNCTION: fn_49036
 // GLOBAL: gl_24638
 TextureCache g_texMgr;
 
