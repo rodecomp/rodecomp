@@ -164,6 +164,7 @@ public:
   int AdvanceFrame();
   void ResetPlayback();
   bool Cipher(std::uint32_t bytes, void* data);
+  bool OpenFile(const char* path, int mode, int argument1, int argument2);
   void CloseFile();
   std::uint32_t Duration() const;
   int FindSection(int id) const;
@@ -171,6 +172,8 @@ public:
   void ResetFile();
   bool SetOptions(const void* data, int bytes);
   std::vector<unsigned char> ReadSection(int id);
+  std::size_t CopySection(int id, void* buffer);
+  std::uint32_t LastRecordTick();
   void CachePacket(std::uint16_t id, std::uint16_t size, const unsigned char* data);
   bool ReadRecord(unsigned char* buffer, std::uint16_t& id, bool force);
   bool AllowsEvent(int event) const;
@@ -233,6 +236,9 @@ public:
   }
 
   void Clear();
+  BOOL IsReplayFile(const char* name);
+  bool PathExists();
+  int BuildRecordPath();
   bool Refresh();
   const char* FileName(int index) const;
   char* SetPath(const char* value);

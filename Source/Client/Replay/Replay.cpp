@@ -450,6 +450,38 @@ int Replay::FindSection(int id) const {
   return -1;
 }
 
+// OFFSET: 0x00B84400
+// FUNCTION: fn_49168
+std::uint32_t Replay::LastRecordTick() {
+  std::uint32_t offset = this->fileOffset;
+  ReplayRecordHeader record;
+  const int count = static_cast<int>(this->header.records) - 1;
+  for (int index = 0; index < count; ++index) {
+    std::fseek(this->file, static_cast<long>(offset), SEEK_SET);
+    std::fread(&record, sizeof(record), 1, this->file);
+    offset += record.bytes + sizeof(record);
+  }
+  return record.tick;
+}
+
+// OFFSET: 0x00B84AC0
+// FUNCTION: fn_49170
+std::size_t Replay::CopySection(int id, void* buffer) {
+  if (!buffer) {
+    return 0;
+  }
+
+  const std::vector<unsigned char> data = this->ReadSection(id);
+  std::size_t bytes;
+  if (data.empty()) {
+    bytes = 0;
+  } else {
+    bytes = data.size();
+    std::memcpy(buffer, data.data(), bytes);
+  }
+  return bytes;
+}
+
 // OFFSET: 0x00B84620
 // FUNCTION: fn_19318
 int Replay::SpeedLevel() const {
@@ -595,24 +627,7 @@ std::uint32_t Replay::ParseMetadata(const std::vector<unsigned char>& data) {
         offset += tag.bytes;
 
         if (this->header.signature != this->header.closingSignature) {
-          std::uint32_t fileOffset = this->fileOffset;
-          std::uint32_t tick;
-          {
-            ReplayRecordHeader record;
-            int count = static_cast<int>(this->header.records) - 1;
-            if (count > 0) {
-              do {
-                std::fseek(this->file, static_cast<long>(fileOffset), SEEK_SET);
-                std::fread(&record, sizeof(record), 1, this->file);
-                fileOffset += record.bytes + sizeof(record);
-                --count;
-              } while (count != 0);
-            }
-
-            tick = record.tick;
-          }
-
-          this->header.duration = tick;
+          this->header.duration = this->LastRecordTick();
         }
         break;
       default:
@@ -692,10 +707,26 @@ __declspec(noinline) void ReplayFileList::Clear() {
   this->files.erase(this->files.begin(), this->files.end());
 }
 
+// INLINED
+static BOOL HasReplayExtension(const char* name) {
+  const std::size_t length = std::strlen(name);
+  BOOL valid = FALSE;
+  if (name[length - 1] == 'f' && name[length - 2] == 'r' && name[length - 3] == 'r') {
+    valid = name[length - 4] == '.';
+  }
+  return valid;
+}
+
+// OFFSET: 0x00B84780
+// FUNCTION: fn_49166
+BOOL ReplayFileList::IsReplayFile(const char* name) {
+  return name && HasReplayExtension(name);
+}
+
 // OFFSET: 0x00B84B60
 // FUNCTION: fn_19321
 bool ReplayFileList::Refresh() {
-    this->Clear();
+  this->Clear();
   BOOL more = TRUE;
   char directory[260] = {};
   GetCurrentDirectoryA(sizeof(directory), directory);
@@ -705,13 +736,7 @@ bool ReplayFileList::Refresh() {
   HANDLE search = FindFirstFileA(pattern.c_str(), &found);
   while (search != INVALID_HANDLE_VALUE && more) {
     if ((found.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
-      const std::size_t nameLength = std::strlen(found.cFileName);
-      BOOL isReplay = FALSE;
-      if (found.cFileName[nameLength - 1] == 'f' && found.cFileName[nameLength - 2] == 'r' && found.cFileName[nameLength - 3] == 'r') {
-        isReplay = found.cFileName[nameLength - 4] == '.';
-      }
-
-      if (isReplay) {
+      if (HasReplayExtension(found.cFileName)) {
         ReplayFileEntry entry = {};
         const std::size_t length = std::strlen(found.cFileName);
         std::memcpy(entry.name, found.cFileName, length);
@@ -790,66 +815,122 @@ bool Replay::SetOptions(const void* data, int bytes) {
   return true;
 }
 
-// INLINED
-static __forceinline bool OpenReplayFile(Replay* replay, const char* path, int mode) {
+// OFFSET: 0x00B840D0
+// FUNCTION: fn_49163
+__forceinline bool Replay::OpenFile(const char* path, int mode, int, int) {
   if (!path) {
     return false;
   }
 
-  replay->fileMode = mode;
+  this->fileMode = mode;
 
-  if (replay->fileMode == REPLAY_FILE_WRITE) {
-    replay->file = std::fopen(path, "wb");
-    if (!replay->file) {
+  if (this->fileMode == REPLAY_FILE_WRITE) {
+    this->file = std::fopen(path, "wb");
+    if (!this->file) {
       return false;
     }
 
-    replay->fileOffset = 0x174;
+    this->fileOffset = 0x174;
     return true;
   }
 
-  replay->file = std::fopen(path, "rb");
-  if (!replay->file) {
+  if (this->fileMode != REPLAY_FILE_READ) {
     return false;
   }
 
-  std::fseek(replay->file, 100, SEEK_SET);
-  std::memset(&replay->header, 0, 0xC);
-  std::fread(&replay->header, 0xC, 1, replay->file);
-  if (replay->header.signature == 0x52414705u || replay->header.signature == 0x51404605u) {
+  this->file = std::fopen(path, "rb");
+  if (!this->file) {
+    return false;
+  }
+
+  std::fseek(this->file, 100, SEEK_SET);
+  std::memset(&this->header, 0, 0xC);
+  std::fread(&this->header, 0xC, 1, this->file);
+  if (this->header.signature == 0x52414705u || this->header.signature == 0x51404605u) {
     ReplaySection section;
 
     bool reading = true;
 
     for (int index = 0; reading && index <= 0x1A; ++index) {
-      std::fread(&section, sizeof(section), 1, replay->file);
+      std::fread(&section, sizeof(section), 1, this->file);
       if (section.id < 0 || section.id > 0x1A) {
         reading = false;
       } else {
-        replay->sections[section.id].id = section.id;
-        replay->sections[section.id].bytes = section.bytes;
-        replay->sections[section.id].fileOffset = section.fileOffset;
+        this->sections[section.id].id = section.id;
+        this->sections[section.id].bytes = section.bytes;
+        this->sections[section.id].fileOffset = section.fileOffset;
         section.id = 0;
         section.bytes = 0;
         section.fileOffset = 0;
       }
     }
 
-    if (replay->ParseMetadata(replay->ReadSection(2)) == 0xFFFFFFFFu) {
-      std::memset(&replay->header, 0, sizeof(replay->header));
+    if (this->ParseMetadata(this->ReadSection(2)) == 0xFFFFFFFFu) {
+      std::memset(&this->header, 0, sizeof(this->header));
     } else {
       return true;
     }
   }
 
-  if (replay->file) {
-    std::fclose(replay->file);
-    replay->file = nullptr;
+  if (this->file) {
+    std::fclose(this->file);
+    this->file = nullptr;
   }
 
-  std::memset(&replay->header, 0, sizeof(replay->header));
-  std::memset(replay->sections, 0, sizeof(replay->sections));
+  std::memset(&this->header, 0, sizeof(this->header));
+  std::memset(this->sections, 0, sizeof(this->sections));
   return false;
+}
+
+// OFFSET: 0x00B84870
+// FUNCTION: fn_49165
+__forceinline bool ReplayFileList::PathExists() {
+  auto file = this->files.begin();
+  const auto end = this->files.end();
+  char existing[0x104];
+  std::memset(existing, 0, sizeof(existing));
+  std::sprintf(existing, g_replayExtensionFormat, this->path);
+  for (; file != end; ++file) {
+    if (std::strcmp(existing, file->name) == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// INLINED
+static __forceinline int MakeRecordPath(ReplayFileList* list, char (&name)[0x104]) {
+  list->Refresh();
+  if (list->pathEnabled) {
+    if (list->rejectExistingName && list->PathExists()) {
+      std::memset(list->path, 0, sizeof(list->path));
+      return -2;
+    }
+
+    std::memset(name, 0, sizeof(name));
+    std::sprintf(name, g_replayPathFormat, list->path);
+    std::memcpy(list->path, name, sizeof(list->path));
+  } else {
+    int index = 1;
+
+    for (auto it = list->files.begin(); it != list->files.end(); ++it) {
+      if (it->index == index) {
+        ++index;
+      }
+    }
+
+    std::memset(list->path, 0, sizeof(list->path));
+    std::sprintf(list->path, g_replayNewFileFormat, index);
+  }
+
+  return 1;
+}
+
+// OFFSET: 0x00B851E0
+// FUNCTION: fn_49164
+int ReplayFileList::BuildRecordPath() {
+  char name[0x104];
+  return MakeRecordPath(this, name);
 }
 
 // OFFSET: 0x00B86B50
@@ -868,48 +949,18 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
     name += this->files[this->selected].name;
     std::memset(this->path, 0, sizeof(this->path));
     std::memcpy(this->path, name.data(), name.size());
-    if (OpenReplayFile(this->replay, this->path, REPLAY_FILE_READ)) {
+    if (this->replay->OpenFile(this->path, REPLAY_FILE_READ, argument1, argument2)) {
       return 1;
     }
   } else {
     char name[0x104];
-
-    this->Refresh();
-    if (this->pathEnabled) {
-      if (this->rejectExistingName) {
-        auto file = this->files.begin();
-        const auto end = this->files.end();
-        char existing[0x104];
-        std::memset(existing, 0, sizeof(existing));
-        std::sprintf(existing, g_replayExtensionFormat, this->path);
-        for (; file != end; ++file) {
-          if (std::strcmp(existing, file->name) == 0) {
-            std::memset(this->path, 0, sizeof(this->path));
-            return -2;
-          }
-        }
-      }
-
-      std::memset(name, 0, sizeof(name));
-      std::sprintf(name, g_replayPathFormat, this->path);
-      std::memcpy(this->path, name, sizeof(this->path));
-    } else {
-      int index = 1;
-
-      for (auto it = this->files.begin(); it != this->files.end(); ++it) {
-        if (it->index == index) {
-          ++index;
-        }
-      }
-
-      std::memset(this->path, 0, sizeof(this->path));
-      std::sprintf(this->path, g_replayNewFileFormat, index);
+    const int result = MakeRecordPath(this, name);
+    if (result != 1) {
+      return result;
     }
-
-    if (OpenReplayFile(this->replay, this->path, REPLAY_FILE_WRITE)) {
+    if (this->replay->OpenFile(this->path, REPLAY_FILE_WRITE, argument1, argument2)) {
       return 1;
     }
-
     std::fill(std::begin(name), std::end(name), 0);
   }
 
