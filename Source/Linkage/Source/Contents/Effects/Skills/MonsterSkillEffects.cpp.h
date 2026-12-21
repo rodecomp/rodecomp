@@ -408,3 +408,21 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<__int64 const ,CFro
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+
+template <>
+// OFFSET: 0x007120B0
+// FUNCTION: fn_49400
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<CParticle*, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+template <>
+// OFFSET: 0x00712100
+// FUNCTION: fn_49401
+inline std::_List_node_emplace_op2<std::allocator<std::_List_node<CParticle*, void*>>>::~_List_node_emplace_op2() {
+  if (this->_Ptr != pointer{}) {
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
