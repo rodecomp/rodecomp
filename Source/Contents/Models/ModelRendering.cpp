@@ -326,25 +326,24 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 }
 
 // GLOBAL: gl_29986
-const unsigned short g_modelCorderIndices[24] = {
-  0, 1, 0, 2, 1, 3, 2, 3, 4, 5, 4, 6, 5, 7, 6, 7, 0, 4, 1, 5, 2, 6, 3, 7
+const unsigned short g_modelCorderIndices[6][4] = {
+  {0, 1, 0, 2}, {1, 3, 2, 3}, {4, 5, 4, 6}, {5, 7, 6, 7}, {0, 4, 1, 5}, {2, 6, 3, 7}
 };
 
 // OFFSET: 0x00AB8DB0
 // FUNCTION: fn_48954
 void C3dActor::DrawBounds(const float* matrix) {
   ProjectedVertex projected[8];
-  for (int i = 0; i < 8; ++i) {
+  for (int i = 0; i < sizeof(projected) / sizeof(projected[0]); ++i) {
     g_renderer->Project(this->corners[i].values, matrix, projected[i]);
     projected[i].diffuse = 0xFFFFFFFF;
   }
-  for (unsigned i = 0; i < 0x30; i += 8) {
+
+  for (unsigned i = 0; i < 6; ++i) {
     RenderPrimitive* primitive = g_renderer->primitives.Acquire();
-    const unsigned short* index = reinterpret_cast<const unsigned short*>(reinterpret_cast<const char*>(g_modelCorderIndices) + i);
-    primitive->vertices[0] = projected[index[0]];
-    primitive->vertices[1] = projected[index[1]];
-    primitive->vertices[2] = projected[index[2]];
-    primitive->vertices[3] = projected[index[3]];
+    for (int j = 0; j < 4; ++j) {
+      primitive->vertices[j] = projected[g_modelCorderIndices[i][j]];
+    }
     primitive->texture = g_texMgr.Default();
     primitive->primitiveType = 3;
     g_renderer->Submit(primitive, 0);
