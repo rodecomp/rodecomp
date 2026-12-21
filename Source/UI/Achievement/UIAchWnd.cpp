@@ -1571,6 +1571,11 @@ UIAchScrollBar::~UIAchScrollBar() = default;
 // FUNCTION: fn_48521
 UIAchTV::~UIAchTV() = default;
 
+// OFFSET: 0x007B2C90
+// FUNCTION: fn_49338
+UIAchSummaryWnd::~UIAchSummaryWnd() {
+}
+
 // OFFSET: 0x007B1FB0
 // FUNCTION: fn_09183
 UIAchSummaryWnd::UIAchSummaryWnd() : UIWindow(0), visibleCount(7) {

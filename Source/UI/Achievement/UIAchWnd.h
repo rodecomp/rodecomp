@@ -247,6 +247,7 @@ public:
 class UIAchSummaryWnd : public UIWindow {
 public:
   UIAchSummaryWnd();
+  ~UIAchSummaryWnd() override;
 
   /* 007C */ int visibleCount;
   /* 0080 */ std::vector<UICustomGageBar*> gauges;
