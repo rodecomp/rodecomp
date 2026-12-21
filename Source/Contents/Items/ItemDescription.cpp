@@ -7,6 +7,14 @@
 #include <cstdlib>
 #include <cstring>
 
+template <>
+// OFFSET: 0x006D4BC0
+// FUNCTION: fn_49406
+inline std::map<int, ITEM_DESC>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 // OFFSET: 0x0042BB60
 // FUNCTION: fn_48382
 // GLOBAL: gl_24500

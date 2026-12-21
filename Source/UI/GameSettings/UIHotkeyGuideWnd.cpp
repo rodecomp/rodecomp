@@ -24,6 +24,14 @@
 
 #include <algorithm>
 
+template <>
+// OFFSET: 0x009666A0
+// FUNCTION: fn_49407
+inline std::map<int, HotkeyGuideLabel>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 // GLOBAL: gl_26173
 const char g_gradeDLiteral[] = "D";
 // GLOBAL: gl_26177
