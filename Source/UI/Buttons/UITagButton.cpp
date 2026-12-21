@@ -5,6 +5,8 @@
 
 #include <windows.h>
 
+// OFFSET: 0x004083F0
+// FUNCTION: fn_49557
 // GLOBAL: gl_24936
 std::string g_emptyString;
 
