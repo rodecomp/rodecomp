@@ -35,9 +35,7 @@ public:
   };
 
   CItemInfoMgr();
-  // INLINED
-  virtual ~CItemInfoMgr() {
-  }
+  virtual ~CItemInfoMgr();
 
   static bool Create();
   static void Destroy();
@@ -87,6 +85,18 @@ private:
   void SetCostume(int id, bool isCostume);
   void SetPackageId(int id, int packageId);
 };
+
+template <>
+// OFFSET: 0x00ADF5C0
+// FUNCTION: fn_49422
+inline std::map<int, CItemInfoMgr::lcData>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// INLINED
+inline CItemInfoMgr::~CItemInfoMgr() {
+}
 
 extern CItemInfoMgr* g_itemInfoMgr;
 
