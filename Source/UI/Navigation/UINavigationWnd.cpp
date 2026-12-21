@@ -883,18 +883,19 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
   return 0;
 }
 
-// INLINED
-static std::string MobAmountText(int flag) {
+// OFFSET: 0x0091E810
+// FUNCTION: fn_49060
+std::string UINavigationWnd::MobAmountText(int flag) {
   std::string kind = "없음";
   if (flag > 99) {
     kind.assign(std::string_view(LookupMessage(MSI_NAVIGATION_NUM1)));
   } else if (flag > 49) {
     kind.assign(std::string_view(LookupMessage(MSI_NAVIGATION_NUM2)));
-  } else if (flag >= 20 && flag <= 49) {
+  } else if (unsigned(flag) - 20u <= 29u) {
     kind.assign(std::string_view(LookupMessage(MSI_NAVIGATION_NUM3)));
-  } else if (flag >= 5 && flag <= 19) {
+  } else if (unsigned(flag) - 5u <= 14u) {
     kind.assign(std::string_view(LookupMessage(MSI_NAVIGATION_NUM4)));
-  } else if (flag >= 1 && flag <= 4) {
+  } else if (unsigned(flag) - 1u <= 3u) {
     kind.assign(std::string_view(LookupMessage(MSI_NAVIGATION_NUM5)));
   }
   return kind;
