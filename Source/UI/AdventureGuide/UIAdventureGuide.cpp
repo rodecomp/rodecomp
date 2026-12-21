@@ -943,6 +943,10 @@ void CUIAdventureGuide::OnSelectTab(AdventureGuide::CUITab* tab) {
 
 namespace AdventureGuide {
 
+// OFFSET: 0x009DA1E0
+// FUNCTION: fn_49384
+CUIIntro::~CUIIntro() = default;
+
 // OFFSET: 0x009DA420
 // FUNCTION: fn_49326
 CUIMonster::~CUIMonster() = default;

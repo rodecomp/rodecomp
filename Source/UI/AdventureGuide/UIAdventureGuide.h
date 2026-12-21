@@ -81,6 +81,7 @@ public:
 class CUIIntro : public CUIPage {
 public:
   explicit CUIIntro();
+  ~CUIIntro() override;
 
   void OnCreate(int width, int height) override;
   void OnInit() override;
