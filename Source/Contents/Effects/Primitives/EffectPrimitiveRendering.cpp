@@ -9198,11 +9198,12 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
   int Angle;
   float Rx;
   int ec;
-  short alpha;
+  int alpha;
 
   for (ec=0 ; ec<4 ; ec++)
   {
-    if (this->state.slots[ec].life == 1)
+    EffectPrimitiveSlot& slot = this->state.slots[ec];
+    if (slot.life == 1)
     {
       alpha = this->state.slots[ec].alphaB;
       if (alpha > 0)
@@ -9218,19 +9219,19 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       vec1.z=sn1*Rx;
       vec1.y=0;
 
-      if (this->state.slots[ec].height[10] == 0)
+      if (slot.height[10] == 0)
       {
         Angle-=90;
         if (Angle<0)
           Angle+=360;
       }
-      else if (this->state.slots[ec].height[10] == 1)
+      else if (slot.height[10] == 1)
       {
         Angle-=60;
         if (Angle<0)
           Angle+=360;
       }
-      else if (this->state.slots[ec].height[10] == 2)
+      else if (slot.height[10] == 2)
       {
         Angle-=130;
         if (Angle<0)
@@ -9243,19 +9244,19 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       vec2.z=sn1*Rx;
       vec2.y=0;
 
-      if (this->state.slots[ec].height[10] == 0)
+      if (slot.height[10] == 0)
       {
         Angle-=90;
         if (Angle<0)
           Angle+=360;
       }
-      else if (this->state.slots[ec].height[10] == 1)
+      else if (slot.height[10] == 1)
       {
         Angle-=120;
         if (Angle<0)
           Angle+=360;
       }
-      else if (this->state.slots[ec].height[10] == 2)
+      else if (slot.height[10] == 2)
       {
         Angle-=50;
         if (Angle<0)
@@ -9268,19 +9269,19 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       vec3.z=sn1*Rx;
       vec3.y=0;
 
-      if (this->state.slots[ec].height[10] == 0)
+      if (slot.height[10] == 0)
       {
         Angle-=90;
         if (Angle<0)
           Angle+=360;
       }
-      else if (this->state.slots[ec].height[10] == 1)
+      else if (slot.height[10] == 1)
       {
         Angle-=60;
         if (Angle<0)
           Angle+=360;
       }
-      else if (this->state.slots[ec].height[10] == 2)
+      else if (slot.height[10] == 2)
       {
         Angle-=130;
         if (Angle<0)
@@ -9315,11 +9316,16 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
       this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->state.slots[0].alphaT,this->state.slots[1].alphaT);
 
-      const vector3d& now = this->state.slots[ec].vecBNow;
-      vec1+=now;
-      vec2+=now;
-      vec3+=now;
-      vec4+=now;
+      vec1.x+=slot.vecBNow.x;
+      vec1.y+=slot.vecBNow.y;
+      vec1.z+=slot.vecBNow.z;
+      vec2.x+=slot.vecBNow.x;
+      vec2.y+=slot.vecBNow.y;
+      vec2.z+=slot.vecBNow.z;
+      vec3.x+=slot.vecBNow.x;
+      vec3.y+=slot.vecBNow.y;
+      vec3.z+=slot.vecBNow.z;
+      vec4+=slot.vecBNow;
 
       switch (this->state.slots[ec].flag1[2])
       {
