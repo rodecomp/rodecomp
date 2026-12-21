@@ -82,6 +82,15 @@ CBlowEffect::CBlowEffect() {
 CGndRiser::CGndRiser() {
 }
 
+// OFFSET: 0x00DA2000
+// FUNCTION: fn_49392
+CGndRiser::~CGndRiser() {
+  CGameMode* mode = g_modeMgr.GetGameMode();
+  if (mode) {
+    mode->scene->ground->SetGndRiseAmount(0.0f, this->screenX, this->screenY);
+  }
+}
+
 // OFFSET: 0x00DA1270
 // FUNCTION: fn_22356
 CHalluNPC::CHalluNPC(CGameActor* source) {
