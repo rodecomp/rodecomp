@@ -32,6 +32,12 @@ UIAccessoryShowCase::~UIAccessoryShowCase() = default;
 // FUNCTION: fn_49288
 UIBasicStylingWnd::~UIBasicStylingWnd() = default;
 
+// OFFSET: 0x00823970
+// FUNCTION: fn_49289
+UIDisplayCharacter::~UIDisplayCharacter() {
+  this->m_jobs.clear();
+}
+
 
 // OFFSET: 0x00823A30
 // FUNCTION: fn_49290
@@ -39,6 +45,18 @@ UIMyStyleWnd::~UIMyStyleWnd() {
   this->SaveLikeList();
 }
 
+
+struct PACKET_CZ_CLOSE_UI_STYLINGSHOP {
+  /* 0000 */ std::int16_t packetType;
+};
+
+// OFFSET: 0x00823BF0
+// FUNCTION: fn_49291
+UIStylingShopWnd::~UIStylingShopWnd() {
+  PACKET_CZ_CLOSE_UI_STYLINGSHOP packet;
+  packet.packetType = ID_CZ_CLOSE_UI_STYLINGSHOP;
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+}
 
 // OFFSET: 0x00823BA0
 // FUNCTION: fn_48541
