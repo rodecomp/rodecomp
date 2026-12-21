@@ -40,6 +40,7 @@ public:
   bool LoadScript();
 
   CNeoPackageItemMgr();
+  ~CNeoPackageItemMgr() override;
 
   void Init();
   void InsertPackage(int packageId, int groupId, int itemId, const std::string& name, int probability);
@@ -56,6 +57,7 @@ public:
   bool LoadScript();
 
   CPaidPackageItemMgr();
+  ~CPaidPackageItemMgr() override;
 
   void Init();
   void AddItem(int itemId);

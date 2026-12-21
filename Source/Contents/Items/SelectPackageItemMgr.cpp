@@ -21,6 +21,10 @@ CSelectPackageItemMgr* Singleton<CSelectPackageItemMgr>::s_instance = nullptr;
 CSelectPackageItemMgr::CSelectPackageItemMgr() {
 }
 
+// OFFSET: 0x0061E7E0
+// FUNCTION: fn_49343
+CSelectPackageItemMgr::~CSelectPackageItemMgr() = default;
+
 // OFFSET: 0x0061EC30
 // FUNCTION: fn_04445
 void CSelectPackageItemMgr::AddTab(int packageId, int tabIndex, const std::string& name, int itemCount) {

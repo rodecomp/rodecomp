@@ -37,6 +37,7 @@ public:
   /* 0004 */ std::map<int, std::map<int, SelectPackageTab>> m_packages;
 
   CSelectPackageItemMgr();
+  ~CSelectPackageItemMgr() override;
 
   void AddItem(int packageId, int tabIndex, int slot, int itemId, int quantity, int duration, int refiningLevel, bool placeholder, short grade, unsigned char kind);
   void AddTab(int packageId, int tabIndex, const std::string& name, int itemCount);

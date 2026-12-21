@@ -19,6 +19,10 @@ namespace NEO_PACKAGEITEM {
 CNeoPackageItemMgr::CNeoPackageItemMgr() {
 }
 
+// OFFSET: 0x006D1CA0
+// FUNCTION: fn_49344
+CNeoPackageItemMgr::~CNeoPackageItemMgr() = default;
+
 // OFFSET: 0x006D1680
 // FUNCTION: fn_06519
 void CNeoPackageItemMgr::Init() {
