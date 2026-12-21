@@ -77,6 +77,12 @@ CGraffiSkill::CGraffiSkill() : CSkill(0) {
 // OFFSET: 0x00E4A6D0
 // FUNCTION: fn_24256
 CSkill::CSkill(std::uint32_t aid) {
+  this->Init(aid);
+}
+
+// OFFSET: 0x00E4BDE0
+// FUNCTION: fn_49008
+void CSkill::Init(std::uint32_t aid) {
   this->skillAid = aid;
   this->SetActorJob(JT_SAFETYWALL);
   this->m_effectTimer = 0x8CA0;
