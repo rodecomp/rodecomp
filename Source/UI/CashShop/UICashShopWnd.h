@@ -53,6 +53,7 @@ public:
 class UICashShopWnd_CartItem : public UIWindow {
 public:
   UICashShopWnd_CartItem();
+  ~UICashShopWnd_CartItem() override;
 
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;

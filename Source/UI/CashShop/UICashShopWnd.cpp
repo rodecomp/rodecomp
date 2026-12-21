@@ -105,6 +105,10 @@ UICashShopWnd_CartItem::UICashShopWnd_CartItem() : UIWindow(0) {
 __declspec(noinline) UICashShopWnd::~UICashShopWnd() {
 }
 
+// OFFSET: 0x007CDFB0
+// FUNCTION: fn_49348
+UICashShopWnd_CartItem::~UICashShopWnd_CartItem() = default;
+
 // OFFSET: 0x007CE110
 // FUNCTION: fn_09523
 EncryptedName<85, 0x3B915119EFD523EFULL>& CashShopReplaceCartItemText::operator()() const {
