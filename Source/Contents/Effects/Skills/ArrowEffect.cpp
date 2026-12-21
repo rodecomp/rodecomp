@@ -18,6 +18,10 @@ CArrowEffect::CArrowEffect() : startPos({0.0f, 0.0f, 0.0f}), velocity({0.0f, 0.0
   this->Reset();
 }
 
+// OFFSET: 0x00E4A850
+// FUNCTION: fn_49388
+CArrowEffect::~CArrowEffect() = default;
+
 // OFFSET: 0x00E4BA20
 // FUNCTION: fn_24277
 void CArrowEffect::Reset() {
