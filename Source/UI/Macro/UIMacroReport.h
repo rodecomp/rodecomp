@@ -30,6 +30,7 @@ public:
   /* 0108 */ std::string targetName;
 
   __declspec(noinline) CUIMacroReport();
+  ~CUIMacroReport() override;
 
   void OnCreate(int width, int height) override;
   void OnInit() override;

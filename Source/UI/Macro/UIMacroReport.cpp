@@ -51,6 +51,10 @@ CUIMacroReport::CUIMacroReport()
       reportButton(nullptr), m_firstTypeButton(nullptr), m_secondTypeButton(nullptr), warningText(nullptr), targetId(0), m_reportType(0) {
 }
 
+// OFFSET: 0x00A47950
+// FUNCTION: fn_49363
+CUIMacroReport::~CUIMacroReport() = default;
+
 // OFFSET: 0x00A47A30
 // FUNCTION: fn_16098
 void CUIMacroReport::OnButtonClick() {
