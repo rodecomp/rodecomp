@@ -21,6 +21,8 @@ CNeoPackageItemMgr::CNeoPackageItemMgr() {
 
 // OFFSET: 0x006D1CA0
 // FUNCTION: fn_49344
+// OFFSET: 0x006D1D80
+// FUNCTION: fn_06522
 CNeoPackageItemMgr::~CNeoPackageItemMgr() = default;
 
 // OFFSET: 0x006D1680
