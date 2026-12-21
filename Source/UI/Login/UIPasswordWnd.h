@@ -55,6 +55,7 @@ public:
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
+  void SetInputStage(int stage, int inputY, int digitCount, int maskX, bool clearCurrent, bool clearNew, bool clearConfirm);
 
   /* 00B4 */ unsigned char padding_00B4[0x8];
   /* 00BC */ int unknown_00BC;

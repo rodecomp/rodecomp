@@ -7734,6 +7734,24 @@ UISelectCartWnd::UISelectCartWnd()
     : UIFrameWnd(0), selectionContext(0), cartTypes() {
 }
 
+// OFFSET: 0x0090A1C0
+// FUNCTION: fn_49126
+void UIStorePasswordInputWnd::SetInputStage(int stage, int inputY, int digitCount, int maskX, bool clearCurrent, bool clearNew, bool clearConfirm) {
+  this->passwordStage = stage;
+  this->activeInputY = inputY;
+  this->inputDigitCount = digitCount;
+  this->maskTextX = maskX;
+  if (clearCurrent) {
+    std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
+  }
+  if (clearNew) {
+    std::memset(this->newPassword, 0, sizeof(this->newPassword));
+  }
+  if (clearConfirm) {
+    std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+  }
+}
+
 // OFFSET: 0x008C9280
 // FUNCTION: fn_11979
 UIStorePasswordInputWnd::UIStorePasswordInputWnd()
@@ -7750,13 +7768,7 @@ UIStorePasswordInputWnd::UIStorePasswordInputWnd()
   this->newPasswordY = 80;
   this->confirmPasswordY = 119;
   if (g_session.m_passwordInputAlternate) {
-    this->passwordStage = PASSWORD_INPUT_NEW;
-    this->activeInputY = 80;
-    this->inputDigitCount = 0;
-    this->maskTextX = 0;
-    std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-    std::memset(this->newPassword, 0, sizeof(this->newPassword));
-    std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+    this->SetInputStage(PASSWORD_INPUT_NEW, 80, 0, 0, true, true, true);
   }
 }
 
@@ -9165,55 +9177,28 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_8), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->Paint();
         break;
 
       case PASSWORD_INPUT_CHANGE_CURRENT:
         if (std::strlen(this->currentPassword) < 9 && std::strlen(this->currentPassword) > 3) {
-          this->passwordStage = PASSWORD_INPUT_NEW;
-          this->activeInputY = this->newPasswordY;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->newPassword, 0, sizeof(this->newPassword));
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
           this->FillRegion(111, 79, 98, 14, 0xFFFFFF);
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_8), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->Paint();
         break;
 
       case PASSWORD_INPUT_NEW:
         if (std::strlen(this->newPassword) < 9 && std::strlen(this->newPassword) > 3) {
-          this->activeInputY = this->confirmPasswordY;
-          this->passwordStage = PASSWORD_INPUT_CONFIRM;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_CONFIRM, this->confirmPasswordY, 0, 0, false, false, true);
           this->FillRegion(111, 118, 98, 14, 0xFFFFFF);
         } else {
           g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_8), 0, true, false, 0, "메시지", 280, 120, 0);
-          this->activeInputY = this->newPasswordY;
-          this->passwordStage = PASSWORD_INPUT_NEW;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-          std::memset(this->newPassword, 0, sizeof(this->newPassword));
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, true, true, true);
           this->FillRegion(111, 79, 98, 14, 0xFFFFFF);
         }
         break;
@@ -9233,25 +9218,14 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
             g_windowMgr.CloseWindow(WID_STOREPASSWORDINPUTWND);
           } else {
             g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_MISMATCH), 0, true, false, 0, "메시지", 280, 120, 0);
-            this->passwordStage = PASSWORD_INPUT_NEW;
-            this->activeInputY = this->newPasswordY;
-            this->inputDigitCount = 0;
-            this->maskTextX = 0;
-            std::memset(this->newPassword, 0, sizeof(this->newPassword));
-            std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+            this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
             this->FillRegion(111, 79, 98, 14, 0xFFFFFF);
             this->FillRegion(110, 117, 100, 16, 0xFAE6C8);
           }
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_8), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_CONFIRM;
-        this->activeInputY = this->confirmPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CONFIRM, this->confirmPasswordY, 0, 0, true, true, true);
         this->FillRegion(111, 118, 98, 14, 0xFFFFFF);
         break;
       }
@@ -9260,13 +9234,7 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     case ID_CHANGE_STORE_PASSWORD:
       g_session.m_storePasswordMode = STORE_PASSWORD_MODE_CHANGE;
       this->isChangingPassword = 1;
-      this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-      this->activeInputY = this->currentPasswordY;
-      this->inputDigitCount = 0;
-      this->maskTextX = 0;
-      std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-      std::memset(this->newPassword, 0, sizeof(this->newPassword));
-      std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+      this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       this->Paint();
       break;
 
@@ -9485,29 +9453,11 @@ int UIStorePasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 
     case ID_STORE_PASSWORD_NUM_RESET:
       if (this->passwordStage == PASSWORD_INPUT_CURRENT) {
-        this->passwordStage = PASSWORD_INPUT_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       } else if (g_session.m_passwordInputAlternate) {
-        this->passwordStage = PASSWORD_INPUT_NEW;
-        this->activeInputY = this->newPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, true, true, true);
       } else {
-        this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       }
       this->Paint();
       break;
@@ -11265,13 +11215,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
         break;
       }
       g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-      this->passwordStage = PASSWORD_INPUT_CURRENT;
-      this->activeInputY = this->currentPasswordY;
-      this->inputDigitCount = 0;
-      this->maskTextX = 0;
-      std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-      std::memset(this->newPassword, 0, sizeof(this->newPassword));
-      std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+      this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       break;
     case ID_CANCEL:
       if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
@@ -11295,13 +11239,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(0);
         this->actionButtons[3]->Enable(1);
         this->Invalidate();
@@ -11309,45 +11247,25 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
 
       case PASSWORD_INPUT_CHANGE_CURRENT:
         if (std::strlen(this->currentPassword) == static_cast<std::size_t>(this->passwordLength)) {
-          this->passwordStage = PASSWORD_INPUT_NEW;
-          this->activeInputY = this->newPasswordY;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->newPassword, 0, sizeof(this->newPassword));
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
           this->FillRegion(415, 128, 98, 14, 0xFFFFFF);
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->activeInputY = this->currentPasswordY;
-        this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->Invalidate();
         break;
 
       case PASSWORD_INPUT_NEW:
         if (std::strlen(this->newPassword) == static_cast<std::size_t>(this->passwordLength)) {
-          this->passwordStage = PASSWORD_INPUT_CONFIRM;
-          this->activeInputY = this->confirmPasswordY;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_CONFIRM, this->confirmPasswordY, 0, 0, false, false, true);
           this->FillRegion(415, 167, 98, 14, 0xFFFFFF);
           this->actionButtons[0]->Enable(1);
           this->actionButtons[3]->Enable(0);
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_NEW;
-        this->activeInputY = this->newPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
         this->FillRegion(415, 128, 98, 14, 0xFFFFFF);
         this->Invalidate();
         break;
@@ -11366,12 +11284,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
             this->DisableButtons();
           } else {
             g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_MISMATCH), 0, true, false, 0, "메시지", 280, 120, 0);
-            this->passwordStage = PASSWORD_INPUT_NEW;
-            this->activeInputY = this->newPasswordY;
-            this->inputDigitCount = 0;
-            this->maskTextX = 0;
-            std::memset(this->newPassword, 0, sizeof(this->newPassword));
-            std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+            this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
             this->FillRegion(415, 128, 98, 14, 0xFFFFFF);
             this->FillRegion(414, 166, 100, 16, 0xFAE6C8);
             this->actionButtons[0]->Enable(0);
@@ -11380,11 +11293,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_CONFIRM;
-        this->activeInputY = this->confirmPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CONFIRM, this->confirmPasswordY, 0, 0, false, false, true);
         this->FillRegion(415, 167, 98, 14, 0xFFFFFF);
         this->Invalidate();
         break;
@@ -11394,13 +11303,7 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
     case ID_CHANGE_STORE_PASSWORD:
       g_session.m_storePasswordMode = STORE_PASSWORD_MODE_CHANGE;
       this->isChangingPassword = 1;
-      this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-      this->activeInputY = this->currentPasswordY;
-      this->inputDigitCount = 0;
-      this->maskTextX = 0;
-      std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-      std::memset(this->newPassword, 0, sizeof(this->newPassword));
-      std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+      this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       this->actionButtons[0]->Enable(0);
       this->actionButtons[3]->Enable(1);
       {
@@ -11625,33 +11528,15 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
 
     case ID_STORE_PASSWORD_NUM_RESET:
       if (this->passwordStage == PASSWORD_INPUT_CURRENT) {
-        this->passwordStage = PASSWORD_INPUT_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(1);
         this->actionButtons[3]->Enable(0);
       } else if (g_session.m_passwordInputAlternate) {
-        this->passwordStage = PASSWORD_INPUT_NEW;
-        this->activeInputY = this->newPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(1);
         this->actionButtons[3]->Enable(0);
       } else {
-        this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(0);
         this->actionButtons[3]->Enable(1);
       }
@@ -11681,13 +11566,7 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         break;
       }
       g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-      this->passwordStage = PASSWORD_INPUT_CURRENT;
-      this->activeInputY = this->currentPasswordY;
-      this->inputDigitCount = 0;
-      this->maskTextX = 0;
-      std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-      std::memset(this->newPassword, 0, sizeof(this->newPassword));
-      std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+      this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       break;
     case ID_CANCEL:
       if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
@@ -11711,46 +11590,26 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(0);
         this->actionButtons[3]->Enable(1);
         break;
 
       case PASSWORD_INPUT_CHANGE_CURRENT:
-        this->passwordStage = PASSWORD_INPUT_NEW;
-        this->activeInputY = this->newPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
         this->FillRegion(415, 128, 98, 14, 0xFFFFFF);
         break;
 
       case PASSWORD_INPUT_NEW:
         if (std::strlen(this->newPassword) == static_cast<std::size_t>(this->passwordLength)) {
-          this->passwordStage = PASSWORD_INPUT_CONFIRM;
-          this->activeInputY = this->confirmPasswordY;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_CONFIRM, this->confirmPasswordY, 0, 0, false, false, true);
           this->FillRegion(415, 167, 98, 14, 0xFFFFFF);
           this->actionButtons[0]->Enable(1);
           this->actionButtons[3]->Enable(0);
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-        this->passwordStage = PASSWORD_INPUT_NEW;
-        this->activeInputY = this->newPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
         this->FillRegion(415, 128, 98, 14, 0xFFFFFF);
         break;
 
@@ -11767,12 +11626,7 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
             this->DisableButtons();
           } else {
             g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_MISMATCH), 0, true, false, 0, "메시지", 280, 120, 0);
-            this->passwordStage = PASSWORD_INPUT_NEW;
-            this->activeInputY = this->newPasswordY;
-            this->inputDigitCount = 0;
-            this->maskTextX = 0;
-            std::memset(this->newPassword, 0, sizeof(this->newPassword));
-            std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+            this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, false, true, true);
             this->FillRegion(415, 128, 98, 14, 0xFFFFFF);
             this->FillRegion(414, 166, 100, 16, 0xFAE6C8);
             this->actionButtons[0]->Enable(0);
@@ -11780,11 +11634,7 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
           }
         } else {
           g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), 0, true, false, 0, "메시지", 280, 120, 0);
-          this->passwordStage = PASSWORD_INPUT_CONFIRM;
-          this->activeInputY = this->confirmPasswordY;
-          this->inputDigitCount = 0;
-          this->maskTextX = 0;
-          std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+          this->SetInputStage(PASSWORD_INPUT_CONFIRM, this->confirmPasswordY, 0, 0, false, false, true);
           this->FillRegion(415, 167, 98, 14, 0xFFFFFF);
         }
         break;
@@ -11794,13 +11644,7 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     case ID_CHANGE_STORE_PASSWORD:
       g_session.m_storePasswordMode = STORE_PASSWORD_MODE_CHANGE;
       this->isChangingPassword = 1;
-      this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-      this->activeInputY = this->currentPasswordY;
-      this->inputDigitCount = 0;
-      this->maskTextX = 0;
-      std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-      std::memset(this->newPassword, 0, sizeof(this->newPassword));
-      std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+      this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
       this->actionButtons[0]->Enable(0);
       this->actionButtons[3]->Enable(1);
       {
@@ -12025,33 +11869,15 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 
     case ID_STORE_PASSWORD_NUM_RESET:
       if (this->passwordStage == PASSWORD_INPUT_CURRENT) {
-        this->passwordStage = PASSWORD_INPUT_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(1);
         this->actionButtons[3]->Enable(0);
       } else if (g_session.m_passwordInputAlternate) {
-        this->passwordStage = PASSWORD_INPUT_NEW;
-        this->activeInputY = this->newPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_NEW, this->newPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(1);
         this->actionButtons[3]->Enable(0);
       } else {
-        this->passwordStage = PASSWORD_INPUT_CHANGE_CURRENT;
-        this->activeInputY = this->currentPasswordY;
-        this->inputDigitCount = 0;
-        this->maskTextX = 0;
-        std::memset(this->currentPassword, 0, sizeof(this->currentPassword));
-        std::memset(this->newPassword, 0, sizeof(this->newPassword));
-        std::memset(this->confirmPassword, 0, sizeof(this->confirmPassword));
+        this->SetInputStage(PASSWORD_INPUT_CHANGE_CURRENT, this->currentPasswordY, 0, 0, true, true, true);
         this->actionButtons[0]->Enable(0);
         this->actionButtons[3]->Enable(1);
       }
