@@ -2283,7 +2283,8 @@ int UIMenuWnd::IsSeparator(int index) {
   return 0;
 }
 
-// INLINED
+// OFFSET: 0x008D9A40
+// FUNCTION: fn_49646
 int UIMenuWnd::CountSeparators(int index) {
   const int count = static_cast<int>(this->m_items.size());
   if (count == 0) {
