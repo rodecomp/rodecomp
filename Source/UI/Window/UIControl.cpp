@@ -46,6 +46,14 @@
 #include <format>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x009EB400
+// FUNCTION: fn_49417
+inline std::map<int, std::function<CUIFrameWnd*()>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 enum ListItemState : int {
   LIST_ITEM_NORMAL = 0,
   LIST_ITEM_SELECTED = 1,
