@@ -56,6 +56,13 @@ struct ChangeMaterialPacketItem {
 static_assert(sizeof(ChangeMaterialPacket) == 0xC);
 static_assert(sizeof(ChangeMaterialPacketItem) == 4);
 
+// OFFSET: 0x005E08D0
+// FUNCTION: fn_48926
+__declspec(noinline) UIChangeMaterialWnd::~UIChangeMaterialWnd() {
+  ChangeMaterialPacket packet = {ID_CZ_ITEMLISTWIN_RES, sizeof(ChangeMaterialPacket), 0, 0};
+  GetRagConnection().Send(packet.length, &packet);
+}
+
 // OFFSET: 0x005E12A0
 // FUNCTION: fn_47507
 inline const MaterialListEntry* UIChangeMaterialWnd_List::GetEntry(unsigned int index) const {

@@ -70,6 +70,7 @@ public:
 class UIChangeMaterialWnd : public UIFrameWnd {
 public:
   UIChangeMaterialWnd();
+  ~UIChangeMaterialWnd() override;
   void OnCreate(int width, int height) override;
   bool IsFrameWnd() override;
   void Paint() override;
