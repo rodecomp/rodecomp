@@ -786,6 +786,8 @@ int CompoundFile::DelTree(const wchar_t* path)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C8F5C0
+// FUNCTION: fn_50044
 int CompoundFile::DirectoryList(vector<vector<wchar_t> >& list, const wchar_t* path)
 {
    previousDirectories_.push_back(currentDirectory_);
@@ -961,6 +963,8 @@ int CompoundFile::WriteFile(const wchar_t* path, const char* data, size_t size)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C9F480
+// FUNCTION: fn_50047
 int CompoundFile::WriteFile(const wchar_t* path, const vector<char>& data, size_t size)
 // PURPOSE: Write data to a file in the compound file.
 // PROMISE: The file's original data will be replaced by the new data.
@@ -1038,6 +1042,8 @@ int CompoundFile::PresentWorkingDirectory(char* path)
    return ret;
 }
 
+// OFFSET: 0x00C92CB0
+// FUNCTION: fn_50045
 int CompoundFile::PresentWorkingDirectory(vector<char>& path)
 {
    vector<wchar_t> wpath;
@@ -1152,6 +1158,8 @@ int CompoundFile::WriteFile(const char* path, char* data, size_t size)
    delete[] wpath;
    return ret;
 }
+// OFFSET: 0x00C9F3A0
+// FUNCTION: fn_50046
 int CompoundFile::WriteFile(const char* path, vector<char>& data, size_t size)
 {
    size_t pathLength = strlen(path);
