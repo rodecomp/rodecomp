@@ -21,7 +21,8 @@ public:
     }
   };
 
-  // INLINED
+  // OFFSET: 0x007A8E70
+  // FUNCTION: fn_49684
   CSimpleStringMgr() : m_initialized(true) {
   }
 
