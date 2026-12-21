@@ -212,13 +212,7 @@ CStoveMgr::CStoveMgr()
 }
 
 CStoveMgr::~CStoveMgr() {
-  if (this->m_initialized) {
-    Stove::PCSDK::Result result = IAP_UnInitialize();
-    result.IsSuccessful();
-    result = Base_UnInitialize();
-    result.IsSuccessful();
-    this->m_initialized = false;
-  }
+  this->Uninitialize();
 }
 
 // GLOBAL: gl_24905
@@ -541,6 +535,18 @@ bool CStoveMgr::Initialize() {
     OBFUSCATE_TEXT("메시지", 0x812BE72BCD5707B7ULL), MB_OK
   );
   return false;
+}
+
+// OFFSET: 0x0063E2F0
+// FUNCTION: fn_49030
+void CStoveMgr::Uninitialize() {
+  if (this->m_initialized) {
+    Stove::PCSDK::Result result = IAP_UnInitialize();
+    result.IsSuccessful();
+    result = Base_UnInitialize();
+    result.IsSuccessful();
+    this->m_initialized = false;
+  }
 }
 
 // OFFSET: 0x0063E390

@@ -37,6 +37,7 @@ public:
   void FetchStoveTermsAgreement();
   void RunCallback();
   bool Initialize();
+  void Uninitialize();
   void StartPurchase(const std::vector<ITEM_INFO>& items);
 };
 
