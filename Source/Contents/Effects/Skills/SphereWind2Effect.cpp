@@ -232,7 +232,7 @@ void CSphereWind2Effect::OnProcess() {
       particle->phaseParameter += particle->phaseParameter + 1 < 360 ? 1 : -359;
       const int texPart = particle->columnIndex;
       particle->scale *= 1.01f;
-      const float scale = particle->scale;
+      const float& scale = particle->scale;
 
       if (particle->animationParameters[0] + particle->angle >= 360.0f) {
         particle->angle = particle->animationParameters[0] + particle->angle - 360.0f;
