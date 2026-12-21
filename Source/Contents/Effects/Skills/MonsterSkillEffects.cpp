@@ -510,13 +510,13 @@ void CStemSpearEffect::OnProcess() {
       direction -= this->positionVector;
       const float inverse = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
 
-      emitter->velocity.x += direction.x * inverse * emitter->frameDelay;
-      emitter->velocity.z += direction.z * inverse * emitter->frameDelay;
-      emitter->velocity.y += direction.y * inverse * emitter->frameDelay;
+      const vector3d velocity{direction.x * inverse * emitter->frameDelay + emitter->velocity.x, direction.y * inverse * emitter->frameDelay + emitter->velocity.y,
+                              direction.z * inverse * emitter->frameDelay + emitter->velocity.z};
+      emitter->velocity = velocity;
 
       vector3d position;
-      position.x = this->position[0] + emitter->velocity.x;
-      position.z = this->position[2] + emitter->velocity.z;
+      position.x = this->position[0] + velocity.x;
+      position.z = this->position[2] + velocity.z;
       position.y = this->position[1] - g_projectionDepthOffset;
       emitter->position = position;
 
