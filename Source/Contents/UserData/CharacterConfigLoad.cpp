@@ -43,15 +43,8 @@ void CCharacterLinkedUserDataMgr::CompleteLoad(
     this->LoadUseSkillLevels(root["data"]);
     this->LoadHomunculusSkillLevels(root["data"]);
 
-    {
-      const Json::Value comparison = root["data"]["ItemComparison"];
-      g_serviceOptions.Set(TT_ITEM_COMPARE_ON_OFF, comparison.isNull() ? true : comparison.asBool());
-    }
-
-    {
-      const Json::Value sorting = root["data"]["SortPrivateTab"];
-      g_session.m_sortPrivateTab = sorting.isNull() ? false : sorting.asBool();
-    }
+    this->LoadItemComparison(root["data"]);
+    this->LoadSortPrivateTab(root["data"]);
 
     this->LoadNormalItemSlots(root["data"]);
     this->m_loaded = true;
@@ -81,4 +74,18 @@ void CCharacterLinkedUserDataMgr::Load(std::uint32_t accountId, std::uint32_t ch
   manager->LoadCharacter(
     accountId, characterId, accountName, this->LoadUrl(), std::string(g_session.m_webAuthToken, 16)
   );
+}
+
+// OFFSET: 0x005E6550
+// FUNCTION: fn_48978
+void CCharacterLinkedUserDataMgr::LoadItemComparison(Json::Value& data) {
+  const Json::Value comparison = data["ItemComparison"];
+  g_serviceOptions.Set(TT_ITEM_COMPARE_ON_OFF, comparison.isNull() ? true : comparison.asBool());
+}
+
+// OFFSET: 0x005E6980
+// FUNCTION: fn_48979
+void CCharacterLinkedUserDataMgr::LoadSortPrivateTab(Json::Value& data) {
+  const Json::Value sorting = data["SortPrivateTab"];
+  g_session.m_sortPrivateTab = sorting.isNull() ? false : sorting.asBool();
 }

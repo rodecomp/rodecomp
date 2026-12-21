@@ -61,37 +61,6 @@ template <> bool std::_Func_impl_no_alloc<UseSkillLevelAppender, bool, const CSk
   return this->_Callee(skill);
 }
 
-// INLINED
-inline void CCharacterLinkedUserDataMgr::SaveUseSkillLevel(Json::Value& data) {
-  if (static_cast<int>(g_session.m_options.Get(7)) != 0) {
-    Json::Value values;
-
-    g_session.m_skillBundle.ForEachGrouped(UseSkillLevelAppender{&values});
-    data["UseSkillInfo"] = values;
-  }
-}
-
-// INLINED
-inline void CCharacterLinkedUserDataMgr::SaveHomunSkillLevel(Json::Value& data) {
-  if (static_cast<int>(g_session.m_options.Get(8)) != 0) {
-    Json::Value values;
-
-    for (auto skillIt = g_session.m_homunSkills.begin(); skillIt != g_session.m_homunSkills.end(); ++skillIt) {
-      const CSkillInfo& skill = *skillIt;
-      const int level = g_session.HomunSkillLevel(skill.id);
-
-      if (level != 0) {
-        Json::Value value;
-        value["HomunSKID"] = skill.id;
-        value["HomunSKLv"] = level;
-        values.append(value);
-      }
-    }
-
-    data["HomunSkillInfo"] = values;
-  }
-}
-
 // OFFSET: 0x005E6030
 // FUNCTION: fn_03926
 std::string CCharacterLinkedUserDataMgr::SaveUrl() const {
@@ -108,11 +77,16 @@ void CCharacterLinkedUserDataMgr::Save() {
   Json::Value root;
   Json::Value data;
 
-  this->SaveUseSkillLevel(data);
-  this->SaveHomunSkillLevel(data);
+  if (static_cast<int>(g_session.m_options.Get(7)) != 0) {
+    this->SaveUseSkillLevel(data);
+  }
 
-  data["ItemComparison"] = g_serviceOptions.Get(TT_ITEM_COMPARE_ON_OFF);
-  data["SortPrivateTab"] = g_session.m_sortPrivateTab;
+  if (static_cast<int>(g_session.m_options.Get(8)) != 0) {
+    this->SaveHomunSkillLevel(data);
+  }
+
+  this->SaveItemComparison(data);
+  this->SaveSortPrivateTab(data);
   this->ExportNormalItemSlots(data);
 
   if (data.isNull() == true) {
@@ -129,3 +103,43 @@ void CCharacterLinkedUserDataMgr::Save() {
   ++this->m_pendingSaves;
 }
 
+// OFFSET: 0x005E73E0
+// FUNCTION: fn_48973
+void CCharacterLinkedUserDataMgr::SaveHomunSkillLevel(Json::Value& data) {
+  Json::Value values;
+
+  for (auto skillIt = g_session.m_homunSkills.begin(); skillIt != g_session.m_homunSkills.end(); ++skillIt) {
+    const CSkillInfo& skill = *skillIt;
+    const int level = g_session.HomunSkillLevel(skill.id);
+
+    if (level != 0) {
+      Json::Value value;
+      value["HomunSKID"] = skill.id;
+      value["HomunSKLv"] = level;
+      values.append(value);
+    }
+  }
+
+  data["HomunSkillInfo"] = values;
+}
+
+// OFFSET: 0x005E7520
+// FUNCTION: fn_48974
+void CCharacterLinkedUserDataMgr::SaveItemComparison(Json::Value& data) {
+  data["ItemComparison"] = g_serviceOptions.Get(TT_ITEM_COMPARE_ON_OFF);
+}
+
+// OFFSET: 0x005E7830
+// FUNCTION: fn_48976
+void CCharacterLinkedUserDataMgr::SaveSortPrivateTab(Json::Value& data) {
+  data["SortPrivateTab"] = g_session.m_sortPrivateTab;
+}
+
+// OFFSET: 0x005E78C0
+// FUNCTION: fn_48977
+void CCharacterLinkedUserDataMgr::SaveUseSkillLevel(Json::Value& data) {
+  Json::Value values;
+
+  g_session.m_skillBundle.ForEachGrouped(UseSkillLevelAppender{&values});
+  data["UseSkillInfo"] = values;
+}

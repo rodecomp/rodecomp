@@ -24,6 +24,8 @@ public:
   void LoadUseSkillLevels(Json::Value& data);
   void LoadHomunculusSkillLevels(Json::Value& data);
   void LoadNormalItemSlots(Json::Value& data);
+  void LoadItemComparison(Json::Value& data);
+  void LoadSortPrivateTab(Json::Value& data);
   void Save();
   void ExportNormalItemSlots(Json::Value& data);
   void RefreshUrls();
@@ -42,6 +44,8 @@ protected:
 private:
   void SaveUseSkillLevel(Json::Value& data);
   void SaveHomunSkillLevel(Json::Value& data);
+  void SaveItemComparison(Json::Value& data);
+  void SaveSortPrivateTab(Json::Value& data);
 };
 
 extern CCharacterLinkedUserDataMgr* g_characterLinkedUserDataMgr;
