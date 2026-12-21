@@ -193,15 +193,15 @@ bool CTextureDX9::Create(int width, int height, int format) {
   UINT levels;
 
   if (self->m_allowDynamic && self->m_owner->dynamicTextures) {
-    const bool dynamic = self->m_owner->CanAutoGenerateMipmaps(nativeFormat);
+    self->m_dynamic = self->m_owner->CanAutoGenerateMipmaps(nativeFormat);
     levels = 0;
-    self->m_dynamic = dynamic;
-    if (dynamic) {
-      usage = !renderTarget ? (D3DUSAGE_DYNAMIC | D3DUSAGE_AUTOGENMIPMAP) : D3DUSAGE_AUTOGENMIPMAP;
-    }
   } else {
     self->m_dynamic = false;
     levels = 1;
+  }
+
+  if (self->m_dynamic) {
+    usage = renderTarget ? D3DUSAGE_AUTOGENMIPMAP : (D3DUSAGE_DYNAMIC | D3DUSAGE_AUTOGENMIPMAP);
   }
 
   if (FAILED(device->CreateTexture(width, height, levels, usage, nativeFormat, D3DPOOL_DEFAULT, &self->m_texture, nullptr)) ||
