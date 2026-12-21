@@ -40,6 +40,10 @@
 #include <vector>
 
 #pragma pack(push, 1)
+struct PACKET_CZ_CLOSE_REFORM_UI {
+  /* 0000 */ std::int16_t packetType;
+};
+
 struct PACKET_CZ_ITEM_REFORM {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ int itemId;
@@ -53,8 +57,9 @@ UIItemReformWnd::~UIItemReformWnd() {
   if (this->detailMsg) {
     g_windowMgr.Schedule(this->detailMsg);
   }
-  std::int16_t packet = ID_CZ_CLOSE_REFORM_UI;
-  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
+  PACKET_CZ_CLOSE_REFORM_UI packet;
+  packet.packetType = ID_CZ_CLOSE_REFORM_UI;
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
 }
 
 // OFFSET: 0x005FC010
