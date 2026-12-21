@@ -172,14 +172,14 @@ TimerLock* sub_E94520() {
 }
 
 // INLINED
-static unsigned int Rc4Next(Rc4State* key, unsigned int& x, unsigned int& y) {
+static unsigned int Rc4Next(unsigned int* data, unsigned int& x, unsigned int& y) {
   x = (x + 1) & 0xFF;
-  const unsigned int tx = key->data[x];
+  const unsigned int tx = data[x];
   y = (tx + y) & 0xFF;
-  const unsigned int ty = key->data[y];
-  key->data[x] = ty;
-  key->data[y] = tx;
-  return key->data[(tx + ty) & 0xFF];
+  const unsigned int ty = data[y];
+  data[x] = ty;
+  data[y] = tx;
+  return data[(tx + ty) & 0xFF];
 }
 
 // OFFSET: 0x00E97C60
@@ -187,60 +187,59 @@ static unsigned int Rc4Next(Rc4State* key, unsigned int& x, unsigned int& y) {
 void sub_E97C60(Rc4State* key, unsigned int length, const unsigned char* input, unsigned char* output) {
   unsigned int x = key->x;
   unsigned int y = key->y;
+  unsigned int* data = key->data;
 
-  unsigned int blocks = length >> 3;
-  if (blocks != 0) {
+  int count = length >> 3;
+  if (count != 0) {
     for (;;) {
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[0]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[1]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[2]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[3]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[4]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[5]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[6]);
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[7]);
-      input += 8;
-      if (--blocks == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
     }
   }
 
-  length &= 7;
-  if (length != 0) {
+  count = length & 7;
+  if (count != 0) {
     for (;;) {
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[0]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[1]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[2]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[3]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[4]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[5]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      *output++ = static_cast<unsigned char>(Rc4Next(key, x, y) ^ input[6]);
-      if (--length == 0) {
+      *output++ = static_cast<unsigned char>(Rc4Next(data, x, y) ^ *input++);
+      if (--count == 0) {
         break;
       }
-      input += 7;
     }
   }
 
-  key->y = y;
   key->x = x;
+  key->y = y;
 }

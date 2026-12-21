@@ -73,31 +73,31 @@ __declspec(noinline) Concurrency::details::Resource::Resource(int mode) {
 __declspec(noinline) void Concurrency::details::Resource::sub_E88720() {
   ScopedTimerLock guard(this->lock);
 
-  const unsigned int base = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase);
   if (this->mode != 0) {
     if (this->initialized == 0 || this->allocation == nullptr) {
       return;
     }
-    if (this->allocation[this->seed % this->regionSize] == (base / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])) {
+    if (this->allocation[this->seed % this->regionSize] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])) {
       return;
     }
     if (!this->sub_E90560()) {
       return;
     }
-    this->allocation[this->seed % this->regionSize] = base / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
+    this->allocation[this->seed % this->regionSize] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
+    this->sub_E8BAF0();
   } else {
     if (this->initialized == 0 || this->allocation == nullptr) {
       return;
     }
-    if (this->allocation[0] == (base / this->seed ^ this->allocation[1])) {
+    if (this->allocation[0] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1])) {
       return;
     }
     if (!this->sub_E90560()) {
       return;
     }
-    this->allocation[0] = base / this->seed ^ this->allocation[1];
+    this->allocation[0] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1];
+    this->sub_E8BAF0();
   }
-  this->sub_E8BAF0();
 }
 
 // OFFSET: 0x00E8BAF0
@@ -112,10 +112,9 @@ __declspec(noinline) void Concurrency::details::Resource::sub_E8BAF0() {
 void CALLBACK fptc(UINT, UINT, DWORD_PTR, DWORD_PTR, DWORD_PTR) {
   ScopedTimerLock guard(g_resourceState->lock);
   for (auto it = g_resourceState->resources.begin(); it != g_resourceState->resources.end(); ++it) {
-    Concurrency::details::Resource* resource = it->second;
-    ScopedTimerLock resourceGuard(resource->lock);
-    resource->sub_E88720();
-    resource->sub_E8CF10();
+    ScopedTimerLock resourceGuard(it->second->lock);
+    it->second->sub_E88720();
+    it->second->sub_E8CF10();
   }
 }
 
