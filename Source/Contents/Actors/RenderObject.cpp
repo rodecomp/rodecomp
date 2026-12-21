@@ -5536,7 +5536,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   }
 
   const bool keepAttackMotion = CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type);
-  if (target != nullptr && this != target && !keepAttackMotion && this->render.state != ST_ATTACK2 &&
+  if (!keepAttackMotion && target != nullptr && this != target && this->render.state != ST_ATTACK2 &&
       this->render.state != ST_ATTACK) {
     this->Face(targetPos.x, targetPos.z);
   }
