@@ -12,6 +12,9 @@
 
 template __declspec(noinline) std::vector<int>::vector(const std::vector<int>&);
 
+// OFFSET: 0x006D4FE0
+// FUNCTION: fn_49222
+template std::pair<const int, ITEM_DESC>::~pair() noexcept;
 
 // OFFSET: 0x006D45E0
 // FUNCTION: fn_06559
