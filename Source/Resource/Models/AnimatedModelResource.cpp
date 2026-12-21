@@ -454,8 +454,13 @@ C3dAnimModelRes g_rsxPrototype("rsx", "model\\");
 
 // INLINED
 C3dGrannyModelRes::C3dGrannyModelRes(const char* extension, const char* prefix) {
+  this->position[0] = 0.0f;
+  this->position[1] = 0.0f;
+  this->position[2] = 0.0f;
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044CFF0
+// FUNCTION: fn_49142
 // GLOBAL: gl_25559
 C3dGrannyModelRes g_gr2Prototype("gr2", "model\\3dmob\\");

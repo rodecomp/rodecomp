@@ -108,12 +108,20 @@ CBitmapRes::CBitmapRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044C340
+// FUNCTION: fn_49138
 // GLOBAL: gl_25549
 CBitmapRes g_tgaPrototype("tga", "texture\\");
+// OFFSET: 0x0044C3C0
+// FUNCTION: fn_49139
 // GLOBAL: gl_25550
 CBitmapRes g_jpgPrototype("jpg", "texture\\");
+// OFFSET: 0x0044C440
+// FUNCTION: fn_49140
 // GLOBAL: gl_25551
 CBitmapRes g_pngPrototype("png", "texture\\");
+// OFFSET: 0x0044C4C0
+// FUNCTION: fn_49141
 // GLOBAL: gl_25552
 CBitmapRes g_bmpPrototype("bmp", "texture\\");
 namespace {
@@ -161,6 +169,9 @@ namespace {
 // OFFSET: 0x0074A1D0
 // FUNCTION: fn_07861
 CBitmapRes::CBitmapRes() {
+  this->image.alpha = 0;
+  this->image.pixels = nullptr;
+  this->image.auxiliary = nullptr;
 }
 
 // OFFSET: 0x0074A250

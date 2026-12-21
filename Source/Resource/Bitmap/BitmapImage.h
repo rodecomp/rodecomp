@@ -11,9 +11,6 @@ struct BitmapImage {
   /* 011C */ std::uint32_t* pixels;
   /* 0120 */ void* auxiliary;
 
-  // INLINED
-  BitmapImage() : alpha(0), pixels(nullptr), auxiliary(nullptr) {
-  }
   void Clear();
 };
 
