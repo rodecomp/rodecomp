@@ -108,6 +108,24 @@ extern "C" {
 // GLOBAL: gl_24724
 EquipmentProperties::CEquipmentPropertiesMgr* g_equipmentPropertiesMgr;
 
+template <>
+// OFFSET: 0x006A21D0
+// FUNCTION: fn_49438
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<std::pair<const int, EquipmentValueC>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+template <>
+// OFFSET: 0x006A39F0
+// FUNCTION: fn_49439
+inline std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<const int, EquipmentValueC>, void*>>>::~_List_node_emplace_op2() {
+  if (this->_Ptr != pointer{}) {
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // OFFSET: 0x006BF770
 // FUNCTION: fn_06293
 __declspec(noinline) bool EquipmentPropertyDefinition::IsTwoDimensional() const {
