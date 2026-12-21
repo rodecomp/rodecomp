@@ -58,6 +58,7 @@ enum MacroReportMode : int {
 class UIMacroReporterWnd : public UIFrameWnd {
 public:
   UIMacroReporterWnd();
+  ~UIMacroReporterWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;

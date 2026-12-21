@@ -67,6 +67,22 @@ UIMacroUserInfoWnd::UIMacroUserInfoWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x007EEF60
+// FUNCTION: fn_49328
+UIMacroReporterWnd::~UIMacroReporterWnd() {
+  for (auto it = this->m_rows.begin(); it != this->m_rows.end(); ++it) {
+    this->RemoveChild(it->first, 1);
+    this->RemoveChild(it->second, 1);
+  }
+  this->m_rows.clear();
+
+  for (auto it = this->m_removedRows.begin(); it != this->m_removedRows.end(); ++it) {
+    this->RemoveChild(*it, 1);
+  }
+  this->m_removedRows.clear();
+  this->m_entries.clear();
+}
+
 // OFFSET: 0x007EF2C0
 // FUNCTION: fn_09839
 void UIMacroReporterWnd::AddPickedActor(ActorPickInfo* pick) {
