@@ -9,6 +9,11 @@
 #include <cstdlib>
 #include <windows.h>
 
+// OFFSET: 0x00489E50
+// FUNCTION: fn_48967
+// GLOBAL: gl_29987
+static const std::string s_editExLowerItemLinkClose = "</iteml>";
+
 // OFFSET: 0x009E4310
 // FUNCTION: fn_14429
 bool CUIEditBoxEx::IsEditable() {
