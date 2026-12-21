@@ -386,12 +386,16 @@ png_get_pixels_per_inch(png_const_structrp png_ptr, png_const_inforp info_ptr)
    return ppi_from_ppm(png_get_pixels_per_meter(png_ptr, info_ptr));
 }
 
+// OFFSET: 0x00E7BCC0
+// FUNCTION: fn_49892
 png_uint_32 PNGAPI
 png_get_x_pixels_per_inch(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
    return ppi_from_ppm(png_get_x_pixels_per_meter(png_ptr, info_ptr));
 }
 
+// OFFSET: 0x00E7BDD0
+// FUNCTION: fn_49891
 png_uint_32 PNGAPI
 png_get_y_pixels_per_inch(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
@@ -424,6 +428,8 @@ png_get_x_offset_inches_fixed(png_const_structrp png_ptr,
 #endif
 
 #ifdef PNG_FIXED_POINT_SUPPORTED
+// OFFSET: 0x00E7BD50
+// FUNCTION: fn_49890
 png_fixed_point PNGAPI
 png_get_y_offset_inches_fixed(png_const_structrp png_ptr,
     png_const_inforp info_ptr)
@@ -447,6 +453,8 @@ png_get_x_offset_inches(png_const_structrp png_ptr, png_const_inforp info_ptr)
 #endif
 
 #ifdef PNG_FLOATING_POINT_SUPPORTED
+// OFFSET: 0x00E7BD10
+// FUNCTION: fn_49889
 float PNGAPI
 png_get_y_offset_inches(png_const_structrp png_ptr, png_const_inforp info_ptr)
 {
@@ -842,6 +850,8 @@ png_get_sPLT(png_const_structrp png_ptr, png_inforp info_ptr,
 #endif
 
 #ifdef PNG_eXIf_SUPPORTED
+// OFFSET: 0x00E7B200
+// FUNCTION: fn_49888
 png_uint_32 PNGAPI
 png_get_eXIf(png_const_structrp png_ptr, png_inforp info_ptr,
     png_bytep *exif)
@@ -1241,6 +1251,8 @@ png_get_unknown_chunks(png_const_structrp png_ptr, png_inforp info_ptr,
 #endif
 
 #ifdef PNG_READ_RGB_TO_GRAY_SUPPORTED
+// OFFSET: 0x00E7B7E0
+// FUNCTION: fn_49887
 png_byte PNGAPI
 png_get_rgb_to_gray_status (png_const_structrp png_ptr)
 {
@@ -1249,6 +1261,8 @@ png_get_rgb_to_gray_status (png_const_structrp png_ptr)
 #endif
 
 #ifdef PNG_USER_CHUNKS_SUPPORTED
+// OFFSET: 0x00E7BB80
+// FUNCTION: fn_49886
 png_voidp PNGAPI
 png_get_user_chunk_ptr(png_const_structrp png_ptr)
 {
@@ -1284,12 +1298,16 @@ png_get_compression_buffer_size(png_const_structrp png_ptr)
 #ifdef PNG_SET_USER_LIMITS_SUPPORTED
 /* These functions were added to libpng 1.2.6 and were enabled
  * by default in libpng-1.4.0 */
+// OFFSET: 0x00E7BBC0
+// FUNCTION: fn_49885
 png_uint_32 PNGAPI
 png_get_user_width_max (png_const_structrp png_ptr)
 {
    return (png_ptr ? png_ptr->user_width_max : 0);
 }
 
+// OFFSET: 0x00E7BBA0
+// FUNCTION: fn_49884
 png_uint_32 PNGAPI
 png_get_user_height_max (png_const_structrp png_ptr)
 {
@@ -1297,6 +1315,8 @@ png_get_user_height_max (png_const_structrp png_ptr)
 }
 
 /* This function was added to libpng 1.4.0 */
+// OFFSET: 0x00E7B150
+// FUNCTION: fn_49883
 png_uint_32 PNGAPI
 png_get_chunk_cache_max (png_const_structrp png_ptr)
 {
@@ -1304,6 +1324,8 @@ png_get_chunk_cache_max (png_const_structrp png_ptr)
 }
 
 /* This function was added to libpng 1.4.1 */
+// OFFSET: 0x00E7B170
+// FUNCTION: fn_49882
 png_alloc_size_t PNGAPI
 png_get_chunk_malloc_max (png_const_structrp png_ptr)
 {
@@ -1313,6 +1335,8 @@ png_get_chunk_malloc_max (png_const_structrp png_ptr)
 
 /* These functions were added to libpng 1.4.0 */
 #ifdef PNG_IO_STATE_SUPPORTED
+// OFFSET: 0x00E7B420
+// FUNCTION: fn_49881
 png_uint_32 PNGAPI
 png_get_io_state (png_const_structrp png_ptr)
 {
