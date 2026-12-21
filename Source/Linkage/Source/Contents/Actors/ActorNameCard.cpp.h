@@ -1,8 +1,18 @@
 #pragma once
 
-#include "Contents/Actors/ActorNameCard.h"
-
 #include <map>
+
+class CActorNameCard;
+
+template <>
+// OFFSET: 0x005BF220
+// FUNCTION: fn_49486
+inline std::map<unsigned int, CActorNameCard>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+#include "Contents/Actors/ActorNameCard.h"
 
 template __declspec(noinline) std::_Tree_find_result<std::map<unsigned int, CActorNameCard>::_Mybase::_Nodeptr> std::map<unsigned int, CActorNameCard>::_Mybase::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 template <>
