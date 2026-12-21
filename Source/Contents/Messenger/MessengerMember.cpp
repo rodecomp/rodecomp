@@ -1579,18 +1579,20 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 
     this->UpdateScroll();
     this->Invalidate();
-    char title[64];
-    const char* titles[2] = {LookupMessage(MSI_FRIEND), LookupMessage(MSI_PARTY)};
-    if (this->mode == MESSENGER_TAB_PARTY) {
-      if (g_session.partyName.size()) {
-        sprintf(title, "%s(%s)", titles[1], g_session.partyName.c_str());
+    {
+      char title[64];
+      const char* titles[2] = {LookupMessage(MSI_FRIEND), LookupMessage(MSI_PARTY)};
+      if (this->mode == MESSENGER_TAB_PARTY) {
+        if (g_session.partyName.size()) {
+          sprintf(title, "%s(%s)", titles[1], g_session.partyName.c_str());
+        } else {
+          sprintf(title, "%s", titles[1]);
+        }
       } else {
-        sprintf(title, "%s", titles[1]);
+        sprintf(title, "%s(%d/%d)", titles[this->mode], this->members.size(), 40);
       }
-    } else {
-      sprintf(title, "%s(%d/%d)", titles[this->mode], this->members.size(), 40);
+      this->titleText->SetTextFitted(title);
     }
-    this->titleText->SetTextFitted(title);
     if (g_windowMgr.modal) {
       g_windowMgr.modal->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
@@ -1693,76 +1695,75 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       g_windowMgr.Confirm(LookupMessage(MSI_CALLING_USERNAME), 0, true, false, 0, aMessage, 280, 120, 0);
       break;
     }
-    if (!member.valid) {
-      break;
-    }
-    switch (this->menuItems[a].value) {
-    case MENUID_SEND_MSG:
-      this->SendMsg(nullptr, UM_COMMAND, ID_SENDMSG, 0, 0, 0);
-      break;
-    case MENUID_TALKONLYTWO:
-      this->SendMsg(nullptr, UM_COMMAND, ID_TALK, 0, 0, 0);
-      break;
-    case MENUID_QUERYINFO:
-      this->SendMsg(nullptr, UM_COMMAND, ID_FRIEND_INFO, 0, 0, 0);
-      break;
-    case MENUID_EXPEL:
-    case MENUID_DELETE_WHISPER_NAME:
-      this->SendMsg(nullptr, UM_COMMAND, ID_DELETE_FRIEND, 0, 0, 0);
-      break;
-    case MENUID_LEAVE:
-      this->SendMsg(nullptr, UM_COMMAND, ID_LEAVE, 0, 0, 0);
-      break;
-    case MENUID_MAKE_WHISPER_WINDOW:
-      this->SendMsg(nullptr, UM_MAKE_WHISPER_WINDOW, 0, 0, 0, 0);
-      break;
-    case MENUID_INVITE_IN_PARTY:
-      if (this->selected != -1) {
+    if (member.valid) {
+      switch (this->menuItems[a].value) {
+      case MENUID_SEND_MSG:
+        this->SendMsg(nullptr, UM_COMMAND, ID_SENDMSG, 0, 0, 0);
+        break;
+      case MENUID_TALKONLYTWO:
+        this->SendMsg(nullptr, UM_COMMAND, ID_TALK, 0, 0, 0);
+        break;
+      case MENUID_QUERYINFO:
+        this->SendMsg(nullptr, UM_COMMAND, ID_FRIEND_INFO, 0, 0, 0);
+        break;
+      case MENUID_EXPEL:
+      case MENUID_DELETE_WHISPER_NAME:
+        this->SendMsg(nullptr, UM_COMMAND, ID_DELETE_FRIEND, 0, 0, 0);
+        break;
+      case MENUID_LEAVE:
+        this->SendMsg(nullptr, UM_COMMAND, ID_LEAVE, 0, 0, 0);
+        break;
+      case MENUID_MAKE_WHISPER_WINDOW:
+        this->SendMsg(nullptr, UM_MAKE_WHISPER_WINDOW, 0, 0, 0, 0);
+        break;
+      case MENUID_INVITE_IN_PARTY:
+        if (this->selected != -1) {
+          const MessengerMember& target = this->MemberAtIndex(this->selected);
+          if (target.valid) {
+            g_modeMgr.currentMode->SendMsg(MM_REQ_JOIN_GROUP, reinterpret_cast<int>(target.name.c_str()), 0, 0, 0);
+          }
+        }
+        break;
+      case MENUID_YIELD_PARTYMASTER:
+        if (this->selected != -1) {
+          const MessengerMember& target = this->MemberAtIndex(this->selected);
+          if (target.valid && !target.offline) {
+            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_YIELD_PARTYMASTER), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
+              g_modeMgr.currentMode->SendMsg(MM_GROUP_CHANGE_MASTER, target.accountId, 0, 0, 0);
+            }
+          } else {
+            g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+            const char* message = LookupMessage(MSI_CANNOT_YIELD_PARTYMASTER);
+            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 3, 0, 0);
+          }
+        }
+        break;
+      case MENUID_WRITE_RODEX: {
         const MessengerMember& target = this->MemberAtIndex(this->selected);
         if (target.valid) {
-          g_modeMgr.currentMode->SendMsg(MM_REQ_JOIN_GROUP, reinterpret_cast<int>(target.name.c_str()), 0, 0, 0);
+          g_modeMgr.currentMode->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(target.name.c_str()), 0, 0, 0);
         }
+        break;
       }
-      break;
-    case MENUID_YIELD_PARTYMASTER:
-      if (this->selected != -1) {
+      case MENUID_OPEN_MINIPARTY: {
         const MessengerMember& target = this->MemberAtIndex(this->selected);
-        if (target.valid && !target.offline) {
-          if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_YIELD_PARTYMASTER), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
-            g_modeMgr.currentMode->SendMsg(MM_GROUP_CHANGE_MASTER, target.accountId, 0, 0, 0);
+        if (target.valid) {
+          SessionRecord0734 record = g_session.FindMiniPartyRecord(target.accountId);
+          if (record.active != 1) {
+            const int cell = g_windowMgr.FindMiniPartyCell();
+            this->OpenMiniPartyWnd(cell, target);
           }
-        } else {
-          g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-          const char* message = LookupMessage(MSI_CANNOT_YIELD_PARTYMASTER);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 3, 0, 0);
         }
+        break;
       }
-      break;
-    case MENUID_WRITE_RODEX: {
-      const MessengerMember& target = this->MemberAtIndex(this->selected);
-      if (target.valid) {
-        g_modeMgr.currentMode->SendMsg(MM_OPEN_WRITE_RODEX, reinterpret_cast<int>(target.name.c_str()), 0, 0, 0);
-      }
-      break;
-    }
-    case MENUID_OPEN_MINIPARTY: {
-      const MessengerMember& target = this->MemberAtIndex(this->selected);
-      if (target.valid) {
-        SessionRecord0734 record = g_session.FindMiniPartyRecord(target.accountId);
-        if (record.active != 1) {
-          const int cell = g_windowMgr.FindMiniPartyCell();
-          this->OpenMiniPartyWnd(cell, target);
+      case MENUID_CLOSE_MINIPARTY: {
+        const MessengerMember& target = this->MemberAtIndex(this->selected);
+        if (target.valid) {
+          g_windowMgr.CloseMiniPartyWindow(target.accountId);
         }
+        break;
       }
-      break;
-    }
-    case MENUID_CLOSE_MINIPARTY: {
-      const MessengerMember& target = this->MemberAtIndex(this->selected);
-      if (target.valid) {
-        g_windowMgr.CloseMiniPartyWindow(target.accountId);
       }
-      break;
-    }
     }
     break;
   }
@@ -1849,11 +1850,16 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     case ID_LEAVE:
       if (!g_session.m_lockMouse && this->selected != -1) {
         const MessengerMember& member = this->MemberAtIndex(this->selected);
-        if (member.valid && member.name == g_session.DecodePlayerName()) {
-          if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_LEAVE), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
-            g_modeMgr.currentMode->SendMsg(MM_REQ_LEAVE_GROUP, 0, 0, 0, 0);
-          }
+        if (!member.valid) {
+          break;
         }
+        if (member.name != g_session.DecodePlayerName()) {
+          break;
+        }
+        if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_LEAVE), 2, false, false, 0, aMessage, 280, 120, 0) != ID_YES) {
+          break;
+        }
+        g_modeMgr.currentMode->SendMsg(MM_REQ_LEAVE_GROUP, 0, 0, 0, 0);
         return 0;
       }
       break;
@@ -2017,7 +2023,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     if (message == UM_SCROLLVERTPAGEUP) {
       this->scrollTop = previous - this->visibleRows + 1;
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
-      this->scrollTop = this->visibleRows - 1 + previous;
+      this->scrollTop = previous + this->visibleRows - 1;
     } else {
       this->scrollTop += a;
     }
