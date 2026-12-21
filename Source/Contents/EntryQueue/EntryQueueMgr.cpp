@@ -36,6 +36,8 @@ struct EntryQueueNamePacket {
 
 // GLOBAL: gl_24868
 CEntryQueueMgr* g_entryQueueMgr;
+// OFFSET: 0x004C2120
+// FUNCTION: fn_49099
 // GLOBAL: gl_24869
 std::map<unsigned int, EntryQueueInfo*> g_entryQueueList;
 

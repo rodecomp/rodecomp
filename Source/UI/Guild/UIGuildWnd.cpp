@@ -65,6 +65,8 @@ int g_guildTotalInfoRowHeight = 19;
 // GLOBAL: gl_24990
 int g_guildTotalInfoColumnWidths[4] = {151, 82, 70, 70};
 
+// OFFSET: 0x00480440
+// FUNCTION: fn_49106
 // GLOBAL: gl_24994
 std::string g_guildNamelessTag = "<NAMELESS>";
 

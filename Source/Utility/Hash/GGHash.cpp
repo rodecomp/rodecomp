@@ -169,6 +169,8 @@ int CGGHash::Check() {
   return 1;
 }
 
+// OFFSET: 0x0100D160
+// FUNCTION: fn_49134
 // GLOBAL: gl_26181
 static CRC32 s_crc;
 

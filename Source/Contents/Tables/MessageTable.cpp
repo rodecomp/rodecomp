@@ -19,6 +19,8 @@
 // GLOBAL: gl_24382
 std::unordered_map<int, std::string, MessageIdHash> g_messageStrings;
 
+// OFFSET: 0x004AE460
+// FUNCTION: fn_49103
 // GLOBAL: gl_24601
 static CCommonObject g_messageTableObject;
 

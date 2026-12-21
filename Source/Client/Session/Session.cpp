@@ -93,6 +93,8 @@
 #include "UI/Status/UIHomunInfoWnd.h"
 #include "UI/Status/UIMerInfoWnd.h"
 
+// OFFSET: 0x004D0740
+// FUNCTION: fn_49098
 // STATIC: 0x01732638
 // GLOBAL: gl_24474
 CSession g_session;
@@ -100,6 +102,8 @@ CSession g_session;
 // GLOBAL: gl_24723
 int g_resetMessengerRandomStats = 1;
 
+// OFFSET: 0x004D02C0
+// FUNCTION: fn_49097
 // GLOBAL: gl_25140
 static std::string s_messageEndTag = "</MSG>";
 

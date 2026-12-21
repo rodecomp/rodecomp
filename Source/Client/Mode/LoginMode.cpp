@@ -2177,6 +2177,8 @@ bool g_pingLogEnabled;
 // GLOBAL: gl_25026
 std::uint32_t g_pingLogFirstTick;
 
+// OFFSET: 0x004CC7D0
+// FUNCTION: fn_49096
 // GLOBAL: gl_25027
 std::list<std::uint32_t> g_pingLogTicks;
 

@@ -44,11 +44,15 @@ enum ChatMenuMode : int {
   CHAT_MENU_TARGET = 1,
 };
 
+// OFFSET: 0x0047F6F0
+// FUNCTION: fn_49104
 // GLOBAL: gl_25380
 const std::string s_chatItemLinkOpening = "<ITEML>";
 
+// OFFSET: 0x0047F690
+// FUNCTION: fn_49105
 // GLOBAL: gl_25450
-static const std::string s_itemLinkClosing = "</ITEML>";
+static const std::string s_chatItemLinkClosing = "</ITEML>";
 
 // OFFSET: 0x00940D80
 // FUNCTION: fn_45679
@@ -537,7 +541,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         const int offset = g_session.GetTalkType(buffer, &talkType, parts);
         if (talkType == 0x37 || talkType == 0x1A || talkType == 0x12) {
           if (_mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_chatItemLinkOpening.c_str())) != nullptr
-              || _mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_itemLinkClosing.c_str())) != nullptr) {
+              || _mbsstr(reinterpret_cast<const unsigned char*>(buffer), reinterpret_cast<const unsigned char*>(s_chatItemLinkClosing.c_str())) != nullptr) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0x64FFFF, 0, 0, 0);
             break;
           }

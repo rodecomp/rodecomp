@@ -14,6 +14,8 @@
 #include <windows.h>
 #include <shlwapi.h>
 
+// OFFSET: 0x004C20A0
+// FUNCTION: fn_49100
 // GLOBAL: gl_24627
 CNavigationManager g_navigationManager;
 

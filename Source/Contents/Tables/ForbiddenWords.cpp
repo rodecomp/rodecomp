@@ -89,8 +89,12 @@ bool ForbiddenWords::Load(const char* name) {
 
 // GLOBAL: gl_24643
 static int g_forbiddenWordCloseTagLength = 8;
+// OFFSET: 0x004A8F80
+// FUNCTION: fn_49101
 // GLOBAL: gl_24644
 static const std::string g_forbiddenWordOpenTag = "<iteml>";
+// OFFSET: 0x004A8F20
+// FUNCTION: fn_49102
 // GLOBAL: gl_24645
 static const std::string g_forbiddenWordCloseTag = "</iteml>";
 
