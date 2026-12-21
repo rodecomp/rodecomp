@@ -189,7 +189,8 @@ protected:
 
 class UIAccessoryCusWnd : public UIStylingshopTabParentWnd {
 public:
-  // INLINED
+  // OFFSET: 0x00822CF0
+  // FUNCTION: fn_49661
   explicit UIAccessoryCusWnd() : UIStylingshopTabParentWnd() {
   }
   void OnCreate(int width, int height) override;
