@@ -76,12 +76,10 @@ void CSession::AssignShortcut(unsigned char type, std::uint32_t id, int level, i
     const auto record =
       std::find_if(cooldowns.begin(), cooldowns.end(), [&](const ShortcutCooldownRecord& value) { return value.id == id; });
     if (record != cooldowns.end() && record->end > timeGetTime()) {
-      const int& position = 9 * this->m_hotkeyPage - rowStart + index;
-      for (auto state = record->main.begin(); state != record->main.end(); ++state) {
-        if (state->slot == position) {
-          record->main.erase(state);
-          break;
-        }
+      const int position = 9 * this->m_hotkeyPage - rowStart + index;
+      const auto state = std::find_if(record->main.begin(), record->main.end(), [&](const auto& value) { return value.slot == position; });
+      if (state != record->main.end()) {
+        record->main.erase(state);
       }
     }
 
