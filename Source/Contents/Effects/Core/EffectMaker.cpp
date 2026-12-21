@@ -23,6 +23,11 @@ namespace {
   }
 }
 
+// OFFSET: 0x00E4A8A0
+// FUNCTION: fn_49360
+CEffectMaker::~CEffectMaker() {
+}
+
 // OFFSET: 0x00E4A2B0
 // FUNCTION: fn_24251
 CEffectMaker::CEffectMaker() {

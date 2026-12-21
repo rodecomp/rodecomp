@@ -8,6 +8,11 @@
 #include <windows.h>
 #include <timeapi.h>
 
+// OFFSET: 0x00E4A960
+// FUNCTION: fn_49359
+CMandraAttackEffect::~CMandraAttackEffect() {
+}
+
 // OFFSET: 0x00E4A4D0
 // FUNCTION: fn_24254
 CMandraAttackEffect::CMandraAttackEffect() {
