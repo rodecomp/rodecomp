@@ -4674,6 +4674,8 @@ size_t Worksheet::CellTable::RowBlock::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C94040
+// FUNCTION: fn_49864
 size_t Worksheet::CellTable::Read(const char* data)
 {
    size_t bytesRead = 0;
@@ -4762,12 +4764,16 @@ bool IsRKValueAnInteger(int rkValue)
 }
 
 // Returns true if the supplied rk value contains a double.
+// OFFSET: 0x00C91590
+// FUNCTION: fn_49863
 bool IsRKValueADouble(int rkValue)
 {
    return !(rkValue & 2);
 }
 
 // Convert a rk value to a double.
+// OFFSET: 0x00C90A10
+// FUNCTION: fn_49862
 double GetDoubleFromRKValue(int rkValue)
 {
    union
@@ -4785,6 +4791,8 @@ double GetDoubleFromRKValue(int rkValue)
 }
 
 // Convert a rk value to an integer.
+// OFFSET: 0x00C90B80
+// FUNCTION: fn_49861
 int GetIntegerFromRKValue(int rkValue)
 {
    bool isMultiplied = rkValue & 1;
@@ -4822,6 +4830,8 @@ int GetRKValueFromDouble(double value)
 }
 
 // Convert an integer to a rk value.
+// OFFSET: 0x00C90BD0
+// FUNCTION: fn_49860
 int GetRKValueFromInteger(int value)
 {
    value <<= 2;
@@ -5424,6 +5434,8 @@ void BasicExcel::AdjustDBCellPositions()
    }
 }
 
+// OFFSET: 0x00C8CD80
+// FUNCTION: fn_49859
 void BasicExcel::AdjustExtSSTPositions()
 {
    size_t offset = workbook_.bof_.RecordSize();
