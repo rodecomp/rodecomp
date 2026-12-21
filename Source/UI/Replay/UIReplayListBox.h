@@ -5,7 +5,8 @@
 
 class UIReplayListBox : public UIListBox {
 public:
-  // INLINED
+  // OFFSET: 0x008A44A0
+  // FUNCTION: fn_49675
   UIReplayListBox() : UIListBox() {
   }
   ~UIReplayListBox() override;
