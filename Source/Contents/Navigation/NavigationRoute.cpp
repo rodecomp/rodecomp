@@ -214,6 +214,15 @@ bool CNavi_Object::IsNamed(const char* name) const {
   return this->name == std::string(name);
 }
 
+// OFFSET: 0x00B8D390
+// FUNCTION: fn_48943
+bool CNavi_Object::IsNamed2(const char* name) const {
+  if (name == nullptr) {
+    return false;
+  }
+  return this->name == std::string(name);
+}
+
 // OFFSET: 0x00B8E8E0
 // FUNCTION: fn_19496
 __declspec(noinline) int CNaviInfo::GetCellX() const {

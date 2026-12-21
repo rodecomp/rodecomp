@@ -279,6 +279,7 @@ public:
 
   bool HasId(const unsigned int& id) const;
   bool IsNamed(const char* name) const;
+  bool IsNamed2(const char* name) const;
   std::vector<NaviLink> CopyLinks() const;
 };
 
