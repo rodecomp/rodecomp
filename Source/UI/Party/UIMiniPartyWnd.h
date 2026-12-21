@@ -37,6 +37,7 @@ struct MiniPartyInfoEntry {
 class UIMiniPartyInfoWnd : public UIFrameWnd {
 public:
   UIMiniPartyInfoWnd();
+  ~UIMiniPartyInfoWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;

@@ -2157,6 +2157,10 @@ UIMiniPartyInfoWnd::UIMiniPartyInfoWnd()
   this->m_entries.clear();
 }
 
+// OFFSET: 0x00740090
+// FUNCTION: fn_49347
+UIMiniPartyInfoWnd::~UIMiniPartyInfoWnd() = default;
+
 // OFFSET: 0x00740250
 // FUNCTION: fn_07729
 void UIMiniPartyInfoWnd::OnCreate(int width, int) {
