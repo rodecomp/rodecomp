@@ -2163,7 +2163,8 @@ void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
     int frameCount = static_cast<int>(actionResource->FrameCount(action));
     for (int frameIndex = 0; frameIndex < frameCount; ++frameIndex) {
       const ActionFrame& frame = actionResource->Frame(action, frameIndex);
-      for (int cellIndex = 0; cellIndex < static_cast<int>(frame.cells.size()); ++cellIndex) {
+      const int cellCount = static_cast<int>(frame.cells.size());
+      for (int cellIndex = 0; cellIndex < cellCount; ++cellIndex) {
         std::string info;
         info += std::string(actionResource->GetName()) + " a:" + std::to_string(action) + ", mo:" + std::to_string(frameIndex) +
                 ", clip:" + std::to_string(cellIndex) + "\n";
@@ -2181,8 +2182,7 @@ void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
   int indexedCount = spriteResource->indexedCount;
   for (int index = 0; index < indexedCount; ++index) {
     std::vector<SpriteRleImage*> images = spriteResource->images[index];
-    for (std::size_t i = 0; i < images.size(); ++i) {
-      SpriteRleImage* image = images[i];
+    for (SpriteRleImage* image : images) {
       if (image != nullptr) {
         std::string imageInfo;
         imageInfo += " w:" + std::to_string(image->width) + ", h:" + std::to_string(image->height) +
