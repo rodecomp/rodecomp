@@ -614,6 +614,7 @@ public:
   int WindowPolicy(int action, int id) const;
   void ResetWindows();
   void Shutdown();
+  void PollBrowsers();
   void DestroyBrowsers();
   void ClearSavedRectangles();
   void SaveWindowRectangle(int id);

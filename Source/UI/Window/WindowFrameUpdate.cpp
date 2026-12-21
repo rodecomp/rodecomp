@@ -10,17 +10,7 @@ void UIWindowMgr::UpdateFrameWindows() {
     (*window)->OnProcess();
   }
 
-  for (auto browser = this->browsers.begin(); browser != this->browsers.end();) {
-    if (browser->second) {
-      browser->second->Poll();
-    }
-
-    if (this->browsers.empty()) {
-      break;
-    }
-
-    ++browser;
-  }
+  PollBrowserWindows(this->browsers);
 
   for (auto window = this->overlays.begin(); window != this->overlays.end(); ++window) {
     window->second->OnProcess();

@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <ole2.h>
 #include <exdisp.h>
+#include <map>
 #include <string>
 #include <cstddef>
 
@@ -65,6 +66,18 @@ LRESULT CALLBACK BrowserHostProc(HWND window, UINT message, WPARAM value, LPARAM
 LRESULT CALLBACK BrowserAddressEditProc(HWND window, UINT message, WPARAM value, LPARAM flags);
 HRESULT __stdcall AdviseBrowserEvents(IUnknown* source, IUnknown* sink, REFIID events, DWORD* cookie);
 HRESULT __stdcall UnadviseBrowserEvents(IUnknown* source, REFIID events, DWORD cookie);
+
+// INLINED
+inline void PollBrowserWindows(std::map<HWND, CWebBrowser*>& browsers) {
+  for (auto browser = browsers.begin(); browser != browsers.end(); ++browser) {
+    if (browser->second) {
+      browser->second->Poll();
+    }
+    if (browsers.empty()) {
+      break;
+    }
+  }
+}
 
 enum class BrowserCommand : WORD { Navigate = 1000 };
 

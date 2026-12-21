@@ -933,6 +933,12 @@ __declspec(noinline) CMiniPartyWndAreaMgr::CMiniPartyWndAreaMgr() {
   SetRect(&this->area, 0, 0, g_windowMgr.screenWidth, g_windowMgr.screenHeight);
 }
 
+// OFFSET: 0x00AAB210
+// FUNCTION: fn_49090
+void UIWindowMgr::PollBrowsers() {
+  PollBrowserWindows(this->browsers);
+}
+
 // OFFSET: 0x00A8F780
 // FUNCTION: fn_49095
 void UIWindowMgr::DestroyBrowsers() {
