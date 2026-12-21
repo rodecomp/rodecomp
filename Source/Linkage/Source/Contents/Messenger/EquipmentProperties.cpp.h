@@ -159,6 +159,9 @@ inline EquipmentDefinitionGuard::~_Tree_head_scoped_ptr() {
 template EquipmentDefinitionGuard::~_Tree_head_scoped_ptr();
 template std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
+// OFFSET: 0x0068AFA0
+// FUNCTION: fn_49224
+template std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::~map() noexcept;
 
 template <>
 // OFFSET: 0x00689A90
