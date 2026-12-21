@@ -227,7 +227,9 @@ struct SavedWindowRectangle {
   /* 000C */ int height;
 };
 
-struct ModalWindowStack : std::deque<UIWindow*> {};
+struct ModalWindowStack : std::deque<UIWindow*> {
+  ~ModalWindowStack();
+};
 
 struct WindowPolicyEntry {
   /* 0000 */ int actions[8];

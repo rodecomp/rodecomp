@@ -1117,6 +1117,10 @@ void UIWindowMgr::ClearMapWindows() {
   }
 }
 
+// OFFSET: 0x00A89E80
+// FUNCTION: fn_49182
+ModalWindowStack::~ModalWindowStack() = default;
+
 // OFFSET: 0x00A8A1C0
 // FUNCTION: fn_17099
 UIWindowMgr::~UIWindowMgr() {
