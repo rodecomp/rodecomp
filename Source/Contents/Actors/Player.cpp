@@ -583,11 +583,10 @@ void CGrannyPc::SetModifyFactorOfmotionSpeed(int value) {
 }
 
 
-// OFFSET: 0x00DB0710
-// FUNCTION: fn_22620
-void CPc::SetModifyFactorOfmotionSpeed(int value) {
+// OFFSET: 0x00DA7FC0
+// FUNCTION: fn_49005
+float CPc::CalcMotionSpeedScale(int speed) {
   int weapon = this->weapon;
-  int speed = value;
 
   if (weapon > 105) {
     weapon = g_session.GetWeaponViewValue(weapon);
@@ -597,7 +596,13 @@ void CPc::SetModifyFactorOfmotionSpeed(int value) {
     speed = speed > g_maxMoveSpeed ? g_maxMoveSpeed : speed;
   }
 
-  this->render.motionSpeedScale = static_cast<float>(speed) / 432.0f;
+  return static_cast<float>(speed) / 432.0f;
+}
+
+// OFFSET: 0x00DB0710
+// FUNCTION: fn_22620
+void CPc::SetModifyFactorOfmotionSpeed(int value) {
+  this->render.motionSpeedScale = this->CalcMotionSpeedScale(value);
 }
 
 // OFFSET: 0x00DDD190
@@ -690,6 +695,12 @@ void CPc::LoadEquipAction(int slot, const char* name) {
     this->equipActions[slot]->Lock();
   }
 
+  this->UpdateBodyExtent();
+}
+
+// OFFSET: 0x00DA8010
+// FUNCTION: fn_49006
+void CPc::UpdateBodyExtent() {
   if (this->equipActions.size() <= 1) {
     return;
   }
@@ -718,9 +729,13 @@ void CPc::LoadEquipAction(int slot, const char* name) {
   }
 
   const ActionFrame* actionFrame = &action->Frame(0, 0);
-  if (actionFrame && !actionFrame->anchors.empty() && !baseFrame->anchors.empty()) {
-    this->extentLeft = static_cast<float>(actionFrame->anchors.front().x - baseFrame->anchors.front().x + cell->x);
-    this->extentTop = static_cast<float>(actionFrame->anchors.front().y - baseFrame->anchors.front().y + cell->y);
+  if (!actionFrame) {
+    return;
+  }
+
+  if (!actionFrame->anchors.empty() && !baseFrame->anchors.empty()) {
+    this->extentLeft = static_cast<float>(actionFrame->anchors[0].x - baseFrame->anchors[0].x + cell->x);
+    this->extentTop = static_cast<float>(actionFrame->anchors[0].y - baseFrame->anchors[0].y + cell->y);
   }
 }
 

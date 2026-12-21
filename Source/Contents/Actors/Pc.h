@@ -79,6 +79,8 @@ public:
   void RefreshAccessory3() override;
   void SetSex(int value) override;
 
+  float CalcMotionSpeedScale(int speed);
+  void UpdateBodyExtent();
   void AddMsgEffect(CGameObject* effect);
   void RenderBodyOutline(int layer, const float* position, float x, float y, float distanceScale, float scale, float depth, std::uint32_t color);
   bool IsDrawOnTop();
