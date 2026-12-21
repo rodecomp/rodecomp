@@ -355,9 +355,12 @@ bool C3dWorldRes::Load(const char* name) {
 }
 
 // INLINED
-C3dWorldRes::C3dWorldRes(const char* extension, const char* prefix) {
+C3dWorldRes::C3dWorldRes(const char* extension, const char* prefix)
+    : lightDirection{0.0f, 0.0f, 0.0f}, diffuse{0.0f, 0.0f, 0.0f}, ambient{0.0f, 0.0f, 0.0f} {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044E630
+// FUNCTION: fn_49144
 // GLOBAL: gl_25564
 C3dWorldRes g_rswPrototype("rsw", "");
