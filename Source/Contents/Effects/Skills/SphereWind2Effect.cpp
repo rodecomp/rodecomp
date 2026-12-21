@@ -245,11 +245,15 @@ void CSphereWind2Effect::OnProcess() {
       const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
 
       EffectPoint points[4];
-      points[0].x = scale * g_cosTable[angle] * g_cosTable[pitch];
-      points[0].y = scale * g_sinTable[angle] * g_cosTable[pitch];
-      points[0].z = scale * g_sinTable[pitch];
-      points[1].x = -g_sinTable[angle] * particle->speedParameter;
-      points[1].y = g_cosTable[angle] * particle->speedParameter;
+      const float cosAngle = g_cosTable[angle];
+      points[0].x = scale * cosAngle * g_cosTable[pitch];
+      const float sinAngle = g_sinTable[angle];
+      points[0].y = scale * sinAngle * g_cosTable[pitch];
+      points[0].z = g_sinTable[pitch] * scale;
+
+      const float radius = particle->speedParameter;
+      points[1].x = -sinAngle * radius;
+      points[1].y = radius * cosAngle;
       points[1].z = 0.0f;
       points[2].x = points[0].x - points[1].x + 0.0f;
       points[2].y = points[0].y - points[1].y + particle->animationParameter;
