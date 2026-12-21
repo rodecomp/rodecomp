@@ -15,9 +15,13 @@ namespace {
   }
 }
 
+// OFFSET: 0x0049D980
+// FUNCTION: fn_49116
 // GLOBAL: gl_24593
 const std::string g_naviTagBegin = "<NAVI>";
 
+// OFFSET: 0x0049D950
+// FUNCTION: fn_49117
 // GLOBAL: gl_24594
 const std::string g_naviTagEnd = "</NAVI>";
 
@@ -26,15 +30,23 @@ const std::string g_naviTagEnd = "</NAVI>";
 // GLOBAL: gl_25480
 static const std::string g_itemLinkTagOpen = "<ITEML>";
 
+// OFFSET: 0x0049D7D0
+// FUNCTION: fn_49118
 // GLOBAL: gl_24595
 const std::string g_itemTagBegin = "<ITEM>";
 
+// OFFSET: 0x0049D7A0
+// FUNCTION: fn_49119
 // GLOBAL: gl_24596
 const std::string g_itemTagEnd = "</ITEM>";
 
+// OFFSET: 0x0049D9F0
+// FUNCTION: fn_49122
 // GLOBAL: gl_24599
 const std::string g_questTagBegin = "<QUEST>";
 
+// OFFSET: 0x0049D9C0
+// FUNCTION: fn_49123
 // GLOBAL: gl_24600
 const std::string g_questTagEnd = "</QUEST>";
 
@@ -44,9 +56,13 @@ void UIWindow::ExtractNavigationTextLinks(const std::string& text, std::vector<T
   ExtractTextLinks(text, g_naviTagBegin, g_naviTagEnd, links);
 }
 
+// OFFSET: 0x0049DAB0
+// FUNCTION: fn_49120
 // GLOBAL: gl_24597
 const std::string g_tipBoxTagBegin = "<TIPBOX>";
 
+// OFFSET: 0x0049DA80
+// FUNCTION: fn_49121
 // GLOBAL: gl_24598
 const std::string g_tipBoxTagEnd = "</TIPBOX>";
 
@@ -56,9 +72,13 @@ void UIWindow::ExtractTipBoxTextLinks(const std::string& text, std::vector<TextL
   ExtractTextLinks(text, g_tipBoxTagBegin, g_tipBoxTagEnd, links);
 }
 
+// OFFSET: 0x0049DB10
+// FUNCTION: fn_49114
 // GLOBAL: gl_24591
 const std::string g_urlTagBegin = "<URL>";
 
+// OFFSET: 0x0049DAE0
+// FUNCTION: fn_49115
 // GLOBAL: gl_24592
 const std::string g_urlTagEnd = "</URL>";
 

@@ -461,9 +461,13 @@ std::vector<STagString> ExtractTextTags(std::string text) {
   return tags;
 }
 
+// OFFSET: 0x004878B0
+// FUNCTION: fn_49112
 // GLOBAL: gl_25151
 std::string infoTagOpening = "<INFO>";
 
+// OFFSET: 0x00487880
+// FUNCTION: fn_49113
 // GLOBAL: gl_25152
 std::string infoTagClosing = "</INFO>";
 

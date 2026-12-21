@@ -28,9 +28,13 @@ static const std::string g_viewerItemTagBegin = "<ITEM>";
 // GLOBAL: gl_24665
 static const std::string g_viewerItemTagEnd = "</ITEM>";
 
+// OFFSET: 0x0047DF10
+// FUNCTION: fn_49132
 // GLOBAL: gl_24666
 static const std::string g_viewerQuestTagBegin = "<QUEST>";
 
+// OFFSET: 0x0047DEE0
+// FUNCTION: fn_49133
 // GLOBAL: gl_24667
 static const std::string g_viewerQuestTagEnd = "</QUEST>";
 

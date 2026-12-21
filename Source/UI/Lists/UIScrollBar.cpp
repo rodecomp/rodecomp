@@ -1962,12 +1962,20 @@ void UITabControl::Configure(
 
 #include <mbstring.h>
 
+// OFFSET: 0x0047DC60
+// FUNCTION: fn_49108
 // GLOBAL: gl_24662
 std::string g_itemLinkTagBegin = "<ITEML>";
+// OFFSET: 0x0047DC00
+// FUNCTION: fn_49109
 // GLOBAL: gl_24663
 std::string g_itemLinkTagEnd = "</ITEML>";
+// OFFSET: 0x0047DE10
+// FUNCTION: fn_49110
 // GLOBAL: gl_24658
 std::string g_naviLinkTagBegin = "<NAVIL>";
+// OFFSET: 0x0047DDB0
+// FUNCTION: fn_49111
 // GLOBAL: gl_24659
 std::string g_naviLinkTagEnd = "</NAVIL>";
 // STRING: st_16864
