@@ -238,14 +238,15 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
           }
           ++run;
           ++scan;
-          const unsigned char marker = data[node.offset];
+          const unsigned char* next = data + node.offset;
+          const unsigned char marker = *next;
           if (marker < 0x20) {
             if ((marker & 2) && !HaveType(this->flags, *scan, 0x100)) {
               positions[count++] = run;
               positions[count] = 0;
             }
             if (marker & 4) {
-              entry = data + node.offset + 1;
+              entry = next + 1;
               break;
             }
             ++node.offset;
