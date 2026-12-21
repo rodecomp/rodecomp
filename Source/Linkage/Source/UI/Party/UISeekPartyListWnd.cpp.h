@@ -131,3 +131,11 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::
   }
   return {_Where, _Ok};
 }
+
+template <>
+// OFFSET: 0x00912BB0
+// FUNCTION: fn_49414
+inline std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
