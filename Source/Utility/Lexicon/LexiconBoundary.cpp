@@ -133,8 +133,8 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
   }
 
   const unsigned char* end = text + length;
-  const unsigned int punctuation = (split << 10) | 0x70;
-  const unsigned int word = ((split ^ 1) << 10) | 2;
+  const unsigned int punctuation = (split << 10) + 0x70;
+  const unsigned int word = ((split ^ 1) << 10) + 2;
   unsigned char output = 0;
   lengths[output] = 0;
   while (*start && start < end && output < capacity) {
@@ -231,10 +231,10 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       node.bytes[2] = *entry++ & 0x3F;
       node.bytes[1] = *entry++;
       node.bytes[0] = *entry++;
-      const unsigned int size = data[node.offset];
+      const int size = data[node.offset];
       if (size < 0x20 && data[node.offset + 1] == *scan) {
         ++node.offset;
-        for (unsigned int index = 0; index < size; ++index) {
+        for (int index = 0; index < size; ++index) {
           if (data[node.offset++] != *scan) {
             failed = true;
             break;
