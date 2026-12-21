@@ -48,6 +48,7 @@ class CUIStaticText;
 class CUIProbabilityTable : public CUIFrameWnd {
 public:
   __declspec(noinline) CUIProbabilityTable();
+  ~CUIProbabilityTable() override;
 
   void OnCreate(int width, int height) override;
   void OnInit() override;

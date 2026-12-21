@@ -415,6 +415,10 @@ CUIProbabilityTable::CUIProbabilityTable()
       m_itemId(0) {
 }
 
+// OFFSET: 0x00A4D9D0
+// FUNCTION: fn_49364
+CUIProbabilityTable::~CUIProbabilityTable() = default;
+
 // OFFSET: 0x00A4DC90
 // FUNCTION: fn_16195
 void CUIProbabilityTable::OnButtonClick() {
