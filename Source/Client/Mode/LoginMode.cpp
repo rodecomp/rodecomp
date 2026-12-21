@@ -414,9 +414,10 @@ void CLoginMode::SubD8D4F0(int) {
 
 // OFFSET: 0x00D8D500
 // FUNCTION: fn_22266
-void CLoginMode::Hc_Ack_Change_CharName(const char* packet) {
+void CLoginMode::Hc_Ack_Change_CharName(const char* data) {
+  const auto* packet = reinterpret_cast<const IntValuePacket*>(data);
   UIWindow* window = g_windowMgr.newSelectCharWnd;
-  switch (*reinterpret_cast<const int*>(packet + 2)) {
+  switch (packet->value) {
   case CHARACTER_RENAME_SUCCESS:
     g_windowMgr.Confirm(LookupMessage(MSI_CHANGE_NAME_SUCCESS), 0, true, false, 0, "메시지", 280, 120, 0);
     if (window) {

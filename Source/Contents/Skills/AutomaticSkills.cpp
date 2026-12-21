@@ -4,12 +4,23 @@
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 
-#include <cstring>
+#include <cstdint>
 
 namespace {
+#pragma pack(push, 1)
+  struct PACKET_CZ_USE_SKILL_START {
+    /* 0000 */ std::int16_t packetType;
+    /* 0002 */ std::int16_t skillId;
+    /* 0004 */ std::int16_t level;
+    /* 0006 */ std::uint32_t targetId;
+  };
+#pragma pack(pop)
+
+  static_assert(sizeof(PACKET_CZ_USE_SKILL_START) == 10);
+
   // INLINED
   void Cancel(std::int16_t id, int option) {
-    const std::uint16_t packet[2] = {2833, static_cast<std::uint16_t>(id)};
+    const std::uint16_t packet[2] = {ID_CZ_USE_SKILL_END, static_cast<std::uint16_t>(id)};
     GetRagConnection().Send(sizeof(packet), packet);
     g_session.SetOption(option, 0);
   }
@@ -88,7 +99,7 @@ void AutomaticSkills::Disable(std::int16_t id) {
   if (static_cast<int>(g_session.m_options.Get(option)) == 0) {
     return;
   }
-  const std::uint16_t packet[2] = {2833, static_cast<std::uint16_t>(id)};
+  const std::uint16_t packet[2] = {ID_CZ_USE_SKILL_END, static_cast<std::uint16_t>(id)};
   GetRagConnection().Send(sizeof(packet), packet);
   g_session.SetOption(option, 0);
 }
@@ -96,13 +107,8 @@ void AutomaticSkills::Disable(std::int16_t id) {
 // OFFSET: 0x007AF590
 // FUNCTION: fn_09153
 void AutomaticSkills::Use(std::int16_t id, std::int16_t level, std::uint32_t target) {
-  unsigned char packet[10];
-  const std::uint16_t header = ID_CZ_USE_SKILL_START;
-  std::memcpy(packet, &header, 2);
-  std::memcpy(packet + 2, &id, 2);
-  std::memcpy(packet + 4, &level, 2);
-  std::memcpy(packet + 6, &target, 4);
-  GetRagConnection().Send(sizeof(packet), packet);
+  const PACKET_CZ_USE_SKILL_START packet = {ID_CZ_USE_SKILL_START, id, level, target};
+  GetRagConnection().Send(sizeof(packet), &packet);
   const int cancel = this->CancelOption(id);
 
   if (static_cast<int>(g_session.m_options.Get(cancel)) != 0) {
