@@ -924,8 +924,9 @@ inline void CRuneSystemMgr::InsertRuneGrade(int tagId, int runeSetId, int grade,
   }
 }
 
-// INLINED
-inline void CRuneSystemMgr::InsertRuneSlot(int tagId, int runeSetId, int runeId) {
+// OFFSET: 0x007664A0
+// FUNCTION: fn_49248
+void CRuneSystemMgr::InsertRuneSlot(int tagId, std::int64_t runeSetId, int runeId) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet) {
     RuneData* rune = this->FindRune(tagId, 1, runeId, nullptr);
@@ -933,16 +934,18 @@ inline void CRuneSystemMgr::InsertRuneSlot(int tagId, int runeSetId, int runeId)
   }
 }
 
-// INLINED
-inline void CRuneSystemMgr::SetRuneName(int tagId, int type, int runeId, const std::string& name) {
+// OFFSET: 0x00768640
+// FUNCTION: fn_49249
+void CRuneSystemMgr::SetRuneName(int tagId, int type, std::int64_t runeId, const std::string& name) {
   RuneData* rune = this->FindRune(tagId, type, runeId, nullptr);
   if (rune) {
     rune->m_name = name;
   }
 }
 
-// INLINED
-inline void CRuneSystemMgr::SetRuneUpGrade(int tagId, int runeSetId, int gradeType, int gradeFailType) {
+// OFFSET: 0x007686B0
+// FUNCTION: fn_49250
+void CRuneSystemMgr::SetRuneUpGrade(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet) {
     runeSet->m_gradeType = gradeType;

@@ -180,9 +180,9 @@ public:
   void InsertItemList(int listId, int itemId, int count);
   void InsertRuneDescription(int tagId, int runeSetId, int index, std::string description);
   void InsertRuneGrade(int tagId, int runeSetId, int grade, int count);
-  void InsertRuneSlot(int tagId, int runeSetId, int runeId);
-  void SetRuneName(int tagId, int type, int runeId, const std::string& name);
-  void SetRuneUpGrade(int tagId, int runeSetId, int gradeType, int gradeFailType);
+  void InsertRuneSlot(int tagId, std::int64_t runeSetId, int runeId);
+  void SetRuneName(int tagId, int type, std::int64_t runeId, const std::string& name);
+  void SetRuneUpGrade(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType);
   int GetTagCount() const;
   int GetOwnedDecomItemCount() const;
   CTagData* GetTag(int tagId);
