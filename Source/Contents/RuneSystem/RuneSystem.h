@@ -173,6 +173,7 @@ public:
   // OFFSET: 0x00766690
   // FUNCTION: fn_46510
   void InsertDecomItem(int itemId) { this->m_decomItems.push_back(itemId); }
+  void InsertItemDecom(int itemId, int firstType, int secondType);
   void InsertDecomType(int type, int itemId, int minCount, int maxCount, int percent);
   void InsertGradeType(int gradeId, int index, int value);
   void InsertGradeFailType(int gradeId, int index, int value);
@@ -198,6 +199,8 @@ public:
   RuneData* FindRune(int tagId, int type, std::int64_t id, unsigned int* index);
   RuneSetData* GetRuneSet(int tagId, int runeSetId);
   int GetSelectTag() const;
+  std::vector<Decom_ItemInfo>* FindDecomType(int typeId);
+  DecomTypes* FindItemDecom(int itemId);
   std::vector<Decom_ItemInfo>* GetDecomList(int itemId, int which);
   bool IsRequestPending() const;
   bool LoadScripts();

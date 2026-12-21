@@ -431,18 +431,37 @@ int RuneSetData::GetGradeValue() const {
   return 0;
 }
 
+// OFFSET: 0x00766D10
+// FUNCTION: fn_49246
+std::vector<Decom_ItemInfo>* CRuneSystemMgr::FindDecomType(int typeId) {
+  const auto found = this->m_decomTypes.find(typeId);
+  if (this->m_decomTypes.end() == found) {
+    return nullptr;
+  }
+
+  return &found->second;
+}
+
+// OFFSET: 0x00766D60
+// FUNCTION: fn_49247
+DecomTypes* CRuneSystemMgr::FindItemDecom(int itemId) {
+  const auto found = this->m_itemDecoms.find(itemId);
+  if (this->m_itemDecoms.end() == found) {
+    return nullptr;
+  }
+
+  return &found->second;
+}
+
 // OFFSET: 0x00767180
 // FUNCTION: fn_08143
 std::vector<Decom_ItemInfo>* CRuneSystemMgr::GetDecomList(int itemId, int which) {
-  const auto decom = this->m_itemDecoms.find(static_cast<int>(itemId));
-  const DecomTypes* types = this->m_itemDecoms.end() == decom ? nullptr : &decom->second;
+  const DecomTypes* types = this->FindItemDecom(itemId);
   if (!types) {
     return nullptr;
   }
 
-  const int typeId = which == 0 ? types->first : types->second;
-  const auto found = this->m_decomTypes.find(typeId);
-  return this->m_decomTypes.end() == found ? nullptr : &found->second;
+  return this->FindDecomType(which == 0 ? types->first : types->second);
 }
 
 // OFFSET: 0x00767230
@@ -1301,12 +1320,18 @@ int AddItemDecom(lua_State* state) {
     return 2;
   }
 
-  DecomTypes& types = g_runeSystemMgr->m_itemDecoms[static_cast<int>(itemId)];
-  types.first = firstType;
-  types.second = secondType;
+  g_runeSystemMgr->InsertItemDecom(itemId, firstType, secondType);
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());
   return 2;
+}
+
+// OFFSET: 0x007666C0
+// FUNCTION: fn_49245
+void CRuneSystemMgr::InsertItemDecom(int itemId, int firstType, int secondType) {
+  DecomTypes& types = this->m_itemDecoms[itemId];
+  types.first = firstType;
+  types.second = secondType;
 }
 
 // OFFSET: 0x007667C0
