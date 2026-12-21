@@ -683,6 +683,8 @@ Reader::decodeDouble( Token &token )
 }
 
 
+// OFFSET: 0x006DC010
+// FUNCTION: fn_50035
 bool 
 Reader::decodeString( Token &token )
 {
