@@ -429,6 +429,8 @@ public:
   // FUNCTION: fn_49606
   // OFFSET: 0x00A3EED0
   // FUNCTION: fn_49607
+  // OFFSET: 0x00A55530
+  // FUNCTION: fn_49611
   int AddData(const D& value, bool refresh) {
     this->data.push_back(value);
     if (refresh) {
@@ -447,6 +449,8 @@ public:
   // FUNCTION: fn_49609
   // OFFSET: 0x00A3F8C0
   // FUNCTION: fn_49610
+  // OFFSET: 0x00A55670
+  // FUNCTION: fn_49612
   // OFFSET: 0x009DBE20
   // FUNCTION: fn_49613
   // OFFSET: 0x009DBEA0
