@@ -3687,11 +3687,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
       } else {
         radio->Move(index * 60 + 28, this->m_contentTop + 20);
       }
-      if (index == this->damageSkinMode) {
-        radio->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-      } else {
-        radio->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-      }
+      radio->SendMsg(this, UM_SETSTATE, index == this->damageSkinMode ? 1 : 0, 0, 0, 0);
       static_cast<UIRadioBtn*>(radio)->SetText(labels[index]);
       static_cast<UIRadioBtn*>(radio)->SetBitmaps("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp");
       radio->Show(WINDOW_HIDDEN);
