@@ -423,6 +423,10 @@ public:
   // FUNCTION: fn_14963
   // OFFSET: 0x00A3EB60
   // FUNCTION: fn_49604
+  // OFFSET: 0x00A3EC70
+  // FUNCTION: fn_49605
+  // OFFSET: 0x00A3EDA0
+  // FUNCTION: fn_49606
   // OFFSET: 0x00A3EED0
   // FUNCTION: fn_49607
   int AddData(const D& value, bool refresh) {
