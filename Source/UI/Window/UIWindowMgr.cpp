@@ -291,6 +291,8 @@ static_assert(offsetof(AddFriendPacket, name) == 2);
 // GLOBAL: gl_24525
 CMiniPartyWndAreaMgr* g_miniPartyWndAreaMgr = nullptr;
 
+// OFFSET: 0x0049E310
+// FUNCTION: fn_49178
 // GLOBAL: gl_24366
 UIWindowMgr g_windowMgr;
 
