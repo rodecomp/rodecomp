@@ -532,6 +532,7 @@ public:
   void ReceiveDdukddakBoxTest(const unsigned char* packet);
   void ReceiveDeferredReset(const unsigned char* packet);
   void ReceiveGradeEnchantResult(const unsigned char* packet);
+  bool HasPetFriendlyNoticeId(std::uint32_t id);
   void UpdatePetFriendlyNoticeIds(std::uint32_t id, bool add);
   void ClearGroundAlphaCheck();
   void SetDragIds(int source, int id);

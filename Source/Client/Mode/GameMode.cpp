@@ -1366,6 +1366,12 @@ std::string CGameMode::LocationText() {
   return result;
 }
 
+// OFFSET: 0x00CD5780
+// FUNCTION: fn_49020
+bool CGameMode::HasPetFriendlyNoticeId(std::uint32_t id) {
+  return this->petFriendlyNoticeIds.end() != this->petFriendlyNoticeIds.find(id);
+}
+
 // OFFSET: 0x00CD5800
 // FUNCTION: fn_21284
 bool CGameMode::HasInventoryItem(int id) {
@@ -6258,7 +6264,7 @@ void CGameMode::UpdatePetFriendlyWindow(int previousFriendly) {
 
   if (g_session.GetPetFriendlyState(g_session.m_petFriendly) == 0 && g_session.m_petFriendly <= 100) {
     const std::uint32_t petId = g_session.petGid;
-    if (this->petFriendlyNoticeIds.end() == this->petFriendlyNoticeIds.find(petId)) {
+    if (!this->HasPetFriendlyNoticeId(petId)) {
       if (g_windowMgr.petInfoWnd == nullptr) {
         g_windowMgr.EnsureWindow(WID_PETINFOWND);
       }
