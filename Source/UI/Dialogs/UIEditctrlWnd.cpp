@@ -49,6 +49,14 @@ UIEditctrlWnd::UIEditctrlWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x0099B2B0
+// FUNCTION: fn_49336
+UIMiniMapWnd::~UIMiniMapWnd() {
+  this->questCheckBox = nullptr;
+  this->townCheckBox = nullptr;
+  this->guildCheckBox = nullptr;
+}
+
 // OFFSET: 0x0099B120
 // FUNCTION: fn_13550
 UIMiniMapWnd::UIMiniMapWnd()

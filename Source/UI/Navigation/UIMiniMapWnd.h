@@ -27,6 +27,7 @@ struct MiniMapMark {
 class UIMiniMapWnd : public UIFrameWnd {
 public:
   UIMiniMapWnd();
+  ~UIMiniMapWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
