@@ -436,16 +436,17 @@ std::string ItemDisplayName(int id) {
   return item.DisplayName(0);
 }
 
-// INLINED
-static std::vector<const char*>& FindItemDescriptionLines(int id, std::map<int, std::vector<const char*>>& values) {
+// OFFSET: 0x006D3930
+// FUNCTION: fn_49011
+std::vector<const char*>& FindItemDescriptionLines(int id, std::map<int, std::vector<const char*>>& values) {
   // GLOBAL: gl_24728
   static std::vector<const char*> missingLines;
   const auto entry = values.find(id);
-  if (entry != values.end()) {
-    return entry->second;
+  if (entry == values.end()) {
+    return missingLines;
   }
 
-  return missingLines;
+  return entry->second;
 }
 
 // OFFSET: 0x006D69C0
