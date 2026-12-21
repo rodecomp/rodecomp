@@ -77,6 +77,12 @@ UINpcSprWnd::UINpcSprWnd()
   this->m_mapName.clear();
 }
 
+// OFFSET: 0x007F9130
+// FUNCTION: fn_49268
+UINpcSprWnd::~UINpcSprWnd() {
+  this->m_mapName.clear();
+}
+
 // OFFSET: 0x007F9240
 // FUNCTION: fn_09933
 void UINpcSprWnd::SetSprite(int width, int height, std::string name) {
@@ -605,6 +611,10 @@ UIRenewDetailQuestInfoWnd::UIRenewDetailQuestInfoWnd()
       m_recommended(false) {
 }
 
+// OFFSET: 0x007FB5C0
+// FUNCTION: fn_49349
+UIRenewDetailQuestInfoWnd::~UIRenewDetailQuestInfoWnd() = default;
+
 // OFFSET: 0x007FB6C0
 // FUNCTION: fn_09959
 void UIRenewDetailQuestInfoWnd::OnCreate(int, int) {
@@ -734,6 +744,10 @@ UIRenewQuestScrollBar::UIRenewQuestScrollBar() : UIScrollBar() {
   this->arrowLength = 3;
   this->thickness = 7;
 }
+
+// OFFSET: 0x007FC0D0
+// FUNCTION: fn_49354
+UIRenewQuestScrollBar::~UIRenewQuestScrollBar() = default;
 
 // OFFSET: 0x007FBFD0
 // FUNCTION: fn_09967

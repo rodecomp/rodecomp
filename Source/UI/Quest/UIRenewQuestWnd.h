@@ -33,10 +33,7 @@ class UITab;
 class UINpcSprWnd : public UIWindow {
 public:
   __declspec(noinline) UINpcSprWnd();
-  // INLINED
-  ~UINpcSprWnd() override {
-    this->m_mapName.clear();
-  }
+  ~UINpcSprWnd() override;
   void Paint() override;
   void ResetCursor(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
@@ -90,6 +87,7 @@ public:
 class UIRenewDetailQuestInfoWnd : public UIFrameWnd {
 public:
   UIRenewDetailQuestInfoWnd();
+  ~UIRenewDetailQuestInfoWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
@@ -111,6 +109,7 @@ public:
 class UIRenewQuestScrollBar : public UIScrollBar {
 public:
   __declspec(noinline) UIRenewQuestScrollBar();
+  ~UIRenewQuestScrollBar() override;
   // INLINED
   explicit UIRenewQuestScrollBar(int) : UIScrollBar() {
     this->arrowLength = 3;
