@@ -12802,6 +12802,9 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
       }
       effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      if (!effect) {
+        return;
+      }
       delay = lifeTime;
       break;
     }
