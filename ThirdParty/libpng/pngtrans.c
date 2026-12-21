@@ -822,6 +822,8 @@ png_set_user_transform_info(png_structrp png_ptr, png_voidp
  * are called.
  */
 #ifdef PNG_USER_TRANSFORM_PTR_SUPPORTED
+// OFFSET: 0x00E7A990
+// FUNCTION: fn_49944
 png_voidp PNGAPI
 png_get_user_transform_ptr(png_const_structrp png_ptr)
 {
@@ -833,6 +835,8 @@ png_get_user_transform_ptr(png_const_structrp png_ptr)
 #endif
 
 #ifdef PNG_USER_TRANSFORM_INFO_SUPPORTED
+// OFFSET: 0x00E7A970
+// FUNCTION: fn_49943
 png_uint_32 PNGAPI
 png_get_current_row_number(png_const_structrp png_ptr)
 {
@@ -845,6 +849,8 @@ png_get_current_row_number(png_const_structrp png_ptr)
    return PNG_UINT_32_MAX; /* help the app not to fail silently */
 }
 
+// OFFSET: 0x00E7A950
+// FUNCTION: fn_49942
 png_byte PNGAPI
 png_get_current_pass_number(png_const_structrp png_ptr)
 {
