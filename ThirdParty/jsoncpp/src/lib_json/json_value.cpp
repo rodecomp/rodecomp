@@ -655,12 +655,16 @@ Value::operator <( const Value &other ) const
    return 0;  // unreachable
 }
 
+// OFFSET: 0x006E15F0
+// FUNCTION: fn_50033
 bool 
 Value::operator <=( const Value &other ) const
 {
    return !(other > *this);
 }
 
+// OFFSET: 0x006E1620
+// FUNCTION: fn_50032
 bool 
 Value::operator >=( const Value &other ) const
 {
@@ -987,6 +991,8 @@ Value::empty() const
 }
 
 
+// OFFSET: 0x006E0D30
+// FUNCTION: fn_50031
 bool
 Value::operator!() const
 {
@@ -1124,6 +1130,8 @@ Value::resolveReference( const char *key,
 }
 
 
+// OFFSET: 0x006E2B40
+// FUNCTION: fn_50030
 Value 
 Value::get( UInt index, 
             const Value &defaultValue ) const
