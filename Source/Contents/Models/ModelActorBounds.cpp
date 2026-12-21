@@ -66,6 +66,9 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds) {
     stored[1] = ((point->values[0] * this->transform.values[1] + point->values[1] * this->transform.values[4]) + point->values[2] * this->transform.values[7]) + this->transform.values[10];
     stored[2] = ((point->values[0] * this->transform.values[2] + point->values[1] * this->transform.values[5]) + point->values[2] * this->transform.values[8]) + this->transform.values[11];
 
+    if constexpr (Modern) {
+      ++point;
+    }
     for (unsigned axis = 0; axis < 3; ++axis) {
       if (this->minimum[axis] > stored[axis]) {
         this->minimum[axis] = stored[axis];
@@ -78,7 +81,9 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds) {
       }
     }
     stored += 3;
-    ++point;
+    if constexpr (!Modern) {
+      ++point;
+    }
   }
 
   BoundsCorner high;
