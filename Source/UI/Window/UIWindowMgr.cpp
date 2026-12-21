@@ -7739,8 +7739,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     break;
   default:
-    if (Singleton<CUIRegisterMgr>::GetInstance()->IsRegistered(id)) {
-      window = this->LookupWindow(static_cast<WindowId>(id));
+    const WindowId registeredId = static_cast<WindowId>(id);
+    if (Singleton<CUIRegisterMgr>::GetInstance()->IsRegistered(registeredId)) {
+      window = this->LookupWindow(registeredId);
       if (window == nullptr) {
         window = Singleton<CUIRegisterMgr>::GetInstance()->Create(id);
         if (window == nullptr) {
