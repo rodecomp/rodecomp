@@ -682,7 +682,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     return;
   }
 
-  const std::vector<ActionFrame>* fitFrames = &actions[0]->Animation(0);
+  const std::vector<ActionFrame>* fitFrames = &actions[0]->Animation(0).frames;
   if (!fitFrames || fitFrames->empty()) {
     return;
   }
@@ -699,7 +699,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     surface->Copy(offsetX - image.width / 2 + x, offsetY - image.height / 2 + y, image.width, image.height, image.pixels, true);
   }
 
-  const std::vector<ActionFrame>* bodyFrames = &actions[0]->Animation(0);
+  const std::vector<ActionFrame>* bodyFrames = &actions[0]->Animation(0).frames;
   if (!bodyFrames) {
     return;
   }
@@ -733,7 +733,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     actions[8] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetRobeActName(look.job, look.job, look.sex, look.robe, 0, look.job)));
     sprites[8] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetRobeSprName(look.job, look.job, look.sex, look.robe, 0, look.job)));
     if (sprites[8] && actions[8]) {
-      const std::vector<ActionFrame>* robeFrames = &actions[8]->Animation(0);
+      const std::vector<ActionFrame>* robeFrames = &actions[8]->Animation(0).frames;
       if (robeFrames && !robeFrames->empty()) {
         const ActionFrame* robeFrame = &(*robeFrames)[bodyFrame];
         if (robeFrame) {
@@ -760,7 +760,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   actions[1] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetHeadActName(look.job, look.sex, &look.head)));
   sprites[1] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetHeadSprName(look.job, look.sex, &look.head)));
   if (sprites[1] && actions[1]) {
-    const std::vector<ActionFrame>* headFrames = &actions[1]->Animation(0);
+    const std::vector<ActionFrame>* headFrames = &actions[1]->Animation(0).frames;
     if (headFrames) {
       const std::uint32_t* headPalette = nullptr;
       const ActionFrame* headFrame = &(*headFrames)[bodyFrame];
@@ -781,7 +781,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     actions[2] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetAccessoryActName(look.job, look.sex, look.head, look.accessory0)));
     sprites[2] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetAccessorySprName(look.job, look.sex, look.head, look.accessory0)));
     if (sprites[2] && actions[2]) {
-      const std::vector<ActionFrame>* accessoryFrames = &actions[2]->Animation(0);
+      const std::vector<ActionFrame>* accessoryFrames = &actions[2]->Animation(0).frames;
       if (accessoryFrames) {
         const ActionFrame* frame = &(*accessoryFrames)[0];
         const int count = static_cast<int>(accessoryFrames->size());
@@ -804,7 +804,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     actions[3] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetAccessoryActName(look.job, look.sex, look.head, look.accessory1)));
     sprites[3] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetAccessorySprName(look.job, look.sex, look.head, look.accessory1)));
     if (sprites[3] && actions[3]) {
-      const std::vector<ActionFrame>* accessoryFrames = &actions[3]->Animation(0);
+      const std::vector<ActionFrame>* accessoryFrames = &actions[3]->Animation(0).frames;
       if (accessoryFrames) {
         const ActionFrame* frame = &(*accessoryFrames)[0];
         const int count = static_cast<int>(accessoryFrames->size());
@@ -827,7 +827,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     actions[4] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetAccessoryActName(look.job, look.sex, look.head, look.accessory2)));
     sprites[4] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetAccessorySprName(look.job, look.sex, look.head, look.accessory2)));
     if (sprites[4] && actions[4]) {
-      const std::vector<ActionFrame>* accessoryFrames = &actions[4]->Animation(0);
+      const std::vector<ActionFrame>* accessoryFrames = &actions[4]->Animation(0).frames;
       if (accessoryFrames) {
         const ActionFrame* frame = &(*accessoryFrames)[0];
         const int count = static_cast<int>(accessoryFrames->size());

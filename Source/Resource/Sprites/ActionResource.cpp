@@ -250,14 +250,14 @@ void ActionFrame::InitializeCells(unsigned cellCount) {
 
 // OFFSET: 0x00746F80
 // FUNCTION: fn_07783
-const std::vector<ActionFrame>& CActRes::Animation(unsigned index) const {
+const ActionAnimation& CActRes::Animation(unsigned index) const {
   if (index < this->animations.size()) {
-    return this->animations[index].frames;
+    return this->animations[index];
   }
 
   // STATIC: 0x0138D700
   // GLOBAL: gl_25519
-  static const std::vector<ActionFrame> missingAnimation;
+  static const ActionAnimation missingAnimation;
   return missingAnimation;
 }
 
@@ -292,12 +292,17 @@ const char* CActRes::Sound(unsigned index) const {
 // OFFSET: 0x00747170
 // FUNCTION: fn_07787
 const ActionFrame& CActRes::Frame(unsigned animation, unsigned frame) const {
-  const auto& frames = this->Animation(animation);
-  if (frame < frames.size()) {
-    return frames[frame];
+  return this->Animation(animation).Frame(frame);
+}
+
+// OFFSET: 0x00747270
+// FUNCTION: fn_49508
+const ActionFrame& ActionAnimation::Frame(unsigned frame) const {
+  if (frame < this->frames.size()) {
+    return this->frames[frame];
   }
-  if (!frames.empty()) {
-    return frames.front();
+  if (!this->frames.empty()) {
+    return this->frames.front();
   }
 
   // GLOBAL: gl_24507
@@ -308,7 +313,7 @@ const ActionFrame& CActRes::Frame(unsigned animation, unsigned frame) const {
 // OFFSET: 0x00747370
 // FUNCTION: fn_07788
 unsigned CActRes::FrameCount(unsigned animation) const {
-  const auto& frames = this->Animation(animation);
+  const auto& frames = this->Animation(animation).frames;
   return (std::max)(static_cast<unsigned>(frames.size()), 1u);
 }
 

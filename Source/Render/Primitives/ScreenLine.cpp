@@ -168,7 +168,7 @@ void UIRoMapWnd::DrawKafraIcon(ScreenPoint point) {
     return;
   }
 
-  const std::vector<ActionFrame>& frames = action->Animation(0);
+  const std::vector<ActionFrame>& frames = action->Animation(0).frames;
   const int count = static_cast<int>(frames.size());
   if (count == 0) {
     return;

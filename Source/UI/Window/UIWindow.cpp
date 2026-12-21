@@ -2509,7 +2509,7 @@ void UIWindow::DrawActionSprite(
     return;
   }
 
-  const std::vector<ActionFrame>* frames = &action->Animation(0);
+  const std::vector<ActionFrame>* frames = &action->Animation(0).frames;
   if (!frames || frames->empty()) {
     return;
   }

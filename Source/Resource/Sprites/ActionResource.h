@@ -34,6 +34,8 @@ struct ActionFrame {
 
 struct ActionAnimation {
   /* 0000 */ std::vector<ActionFrame> frames;
+
+  const ActionFrame& Frame(unsigned frame) const;
 };
 
 class CActRes : public CRes {
@@ -46,7 +48,7 @@ public:
   void Unload() override;
   void InitializeAnimations(unsigned animationCount);
   void ReCalcClipXY(SpriteFrameCell* cell, int width, int height, int doubleWidth, int doubleHeight);
-  const std::vector<ActionFrame>& Animation(unsigned index) const;
+  const ActionAnimation& Animation(unsigned index) const;
   const ActionFrame& Frame(unsigned animation, unsigned frame) const;
   unsigned FrameCount(unsigned animation) const;
   float Speed(unsigned index) const;
