@@ -6,6 +6,22 @@
 #include <cstddef>
 #include <functional>
 
+class CUIRadioButton;
+
+template <>
+// OFFSET: 0x009E85D0
+// FUNCTION: fn_49430
+inline std::_Func_class<void, CUIRadioButton*>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x009E8600
+// FUNCTION: fn_49431
+inline std::_Func_class<void, bool>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
 class CUICheckBox : public CUIImageButton {
 public:
   /* 0120 */ bool checked;
