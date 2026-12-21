@@ -486,6 +486,8 @@ CLanguageBase::CLanguageBase()
 CLanguageArabic::CLanguageArabic() : arabicInput(false) {
 }
 
+// OFFSET: 0x004A4CD0
+// FUNCTION: fn_49181
 // GLOBAL: gl_25168
 LexiconBoundary g_lexiconBoundary;
 

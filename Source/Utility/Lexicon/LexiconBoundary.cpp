@@ -90,6 +90,11 @@ LexiconSerializer::~LexiconSerializer() {
   this->Destroy(this->root);
 }
 
+// INLINED
+LexiconBoundary::LexiconBoundary() {
+  this->serializer = nullptr;
+}
+
 // OFFSET: 0x00AC3D90
 // FUNCTION: fn_45870
 LexiconBoundary::~LexiconBoundary() {

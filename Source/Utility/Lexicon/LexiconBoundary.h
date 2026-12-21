@@ -6,6 +6,8 @@
 struct LexiconSerializer;
 
 struct LexiconBoundary {
+  LexiconBoundary();
+
   ~LexiconBoundary();
 
   /* 0000 */ LexiconSerializer* serializer;
