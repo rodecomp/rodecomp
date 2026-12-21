@@ -234,6 +234,7 @@ protected:
 class UICashEmotionListChildWnd_UnPurchased : public UICashEmotionListChildWnd_Abstract {
 public:
   __declspec(noinline) UICashEmotionListChildWnd_UnPurchased(int width, int height);
+  ~UICashEmotionListChildWnd_UnPurchased() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
@@ -754,6 +755,12 @@ int UICashEmotionListChildWnd_Search::SendMsg(UIWindow* sender, int message, std
     this->m_action->Execute(argument1, argument2);
   }
   return 0;
+}
+
+// OFFSET: 0x007C62C0
+// FUNCTION: fn_49331
+__declspec(noinline) UICashEmotionListChildWnd_UnPurchased::~UICashEmotionListChildWnd_UnPurchased() {
+  this->m_items.clear();
 }
 
 // OFFSET: 0x007C6030
