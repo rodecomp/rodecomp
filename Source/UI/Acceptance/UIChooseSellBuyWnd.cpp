@@ -251,9 +251,13 @@ static const char bookmarkKeySuffixText[] = "\\BookMark";
 // GLOBAL: gl_24751
 const char* g_bookmarkKeySuffix = bookmarkKeySuffixText;
 
+// OFFSET: 0x0047F080
+// FUNCTION: fn_49188
 // GLOBAL: gl_25459
 static const std::string s_partyItemLinkOpen = "<ITEML>";
 
+// OFFSET: 0x0047F020
+// FUNCTION: fn_49189
 // GLOBAL: gl_25460
 static const std::string s_partyItemLinkClose = "</ITEML>";
 
