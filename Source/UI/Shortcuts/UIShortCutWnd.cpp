@@ -1234,6 +1234,10 @@ UINewChatWnd::UINewChatWnd() : UIFrameWnd(0) {
   this->m_suggestions = nullptr;
 }
 
+// OFFSET: 0x00914350
+// FUNCTION: fn_49333
+UINewChatWnd::~UINewChatWnd() = default;
+
 // OFFSET: 0x00933D60
 // FUNCTION: fn_12738
 void UISubChatHisWnd::Resize(int width, int height) {

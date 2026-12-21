@@ -47,6 +47,7 @@ enum ChatMessageCategory : std::intptr_t {
 class UINewChatWnd : public UIFrameWnd {
 public:
   UINewChatWnd();
+  ~UINewChatWnd() override;
 
   static void SaveChatWndInfo();
 
