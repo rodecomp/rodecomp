@@ -1102,6 +1102,47 @@ struct UIRegistration {
 // FUNCTION: fn_45549
 static UIRegistration s_exchangeUIRegistered(10011, CreateExchangeUI);
 
+// OFFSET: 0x00A0FEC0
+// FUNCTION: fn_49603
+template <>
+ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::CreateItem() {
+  ExchangeUI::CUIItem* item = new ExchangeUI::CUIItem();
+  item->SetSize(this->itemWidth, this->rowHeight);
+  item->Show(WINDOW_HIDDEN);
+  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
+  item->SetOnHover([this](CUIListItem* listItem) {
+    for (ExchangeUI::CUIItem* other : this->items) {
+      other->SetHighlighted(other == listItem);
+    }
+  });
+  item->SetOnPress([this](CUIListItem* listItem) {
+    if (this->layoutFlag) {
+      return;
+    }
+    for (ExchangeUI::CUIItem* other : this->items) {
+      if (listItem != other) {
+        other->SetSelected(0);
+      }
+    }
+    listItem->SetSelected(1);
+    if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
+      return;
+    }
+    ExchangeUI::CUIItem* selectedItem = dynamic_cast<ExchangeUI::CUIItem*>(listItem);
+    if (!selectedItem) {
+      return;
+    }
+    this->selected = selectedItem->index;
+    if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+      auto node = this->data.begin();
+      std::advance(node, static_cast<int>(this->selected));
+      this->onSelect(selectedItem, *node);
+    }
+  });
+  this->AddChild(item);
+  return item;
+}
+
 // OFFSET: 0x00A151F0
 // FUNCTION: fn_15195
 template <>
@@ -1124,41 +1165,7 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::AddNewItem() {
     }
     this->items.resize(count);
     for (ExchangeUI::CUIItem*& slot : this->items) {
-      ExchangeUI::CUIItem* item = new ExchangeUI::CUIItem();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (ExchangeUI::CUIItem* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        if (this->layoutFlag) {
-          return;
-        }
-        for (ExchangeUI::CUIItem* other : this->items) {
-          if (listItem != other) {
-            other->SetSelected(0);
-          }
-        }
-        listItem->SetSelected(1);
-        if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-          return;
-        }
-        ExchangeUI::CUIItem* selectedItem = dynamic_cast<ExchangeUI::CUIItem*>(listItem);
-        if (!selectedItem) {
-          return;
-        }
-        this->selected = selectedItem->index;
-        if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-          auto node = this->data.begin();
-          std::advance(node, static_cast<int>(this->selected));
-          this->onSelect(selectedItem, *node);
-        }
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 

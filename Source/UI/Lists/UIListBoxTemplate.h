@@ -421,6 +421,10 @@ public:
 
   // OFFSET: 0x00A04B30
   // FUNCTION: fn_14963
+  // OFFSET: 0x00A3EB60
+  // FUNCTION: fn_49604
+  // OFFSET: 0x00A3EED0
+  // FUNCTION: fn_49607
   int AddData(const D& value, bool refresh) {
     this->data.push_back(value);
     if (refresh) {
@@ -433,6 +437,16 @@ public:
   // FUNCTION: fn_14971
   // OFFSET: 0x00A662D0
   // FUNCTION: fn_16614
+  // OFFSET: 0x00A3F7C0
+  // FUNCTION: fn_49608
+  // OFFSET: 0x00A3F840
+  // FUNCTION: fn_49609
+  // OFFSET: 0x00A3F8C0
+  // FUNCTION: fn_49610
+  // OFFSET: 0x009DBE20
+  // FUNCTION: fn_49613
+  // OFFSET: 0x009DBEA0
+  // FUNCTION: fn_49614
   void ClearData() {
     this->data.clear();
     this->selected = static_cast<unsigned int>(-1);
