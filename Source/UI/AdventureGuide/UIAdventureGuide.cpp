@@ -943,6 +943,14 @@ void CUIAdventureGuide::OnSelectTab(AdventureGuide::CUITab* tab) {
 
 namespace AdventureGuide {
 
+// OFFSET: 0x009DA420
+// FUNCTION: fn_49326
+CUIMonster::~CUIMonster() = default;
+
+// OFFSET: 0x009DA530
+// FUNCTION: fn_49327
+CUIQuest::~CUIQuest() = default;
+
 // OFFSET: 0x009D8F50
 // FUNCTION: fn_14273
 __declspec(noinline) CUICharacterInfo::CUICharacterInfo() : CUIControl(), jobIcon(nullptr), level(nullptr), jobLevel(nullptr), name(nullptr) {

@@ -74,7 +74,8 @@ public:
   // INLINED
   CUIControl() : UIWindow(0), hitEnabled(1) {
   }
-  // INLINED
+  // OFFSET: 0x009BFE80
+  // FUNCTION: fn_49272
   ~CUIControl() override {
   }
   bool CanHitTest() override;

@@ -14,6 +14,7 @@ class CUIFrameWnd;
 class CUIRegisterMgr : public Singleton<CUIRegisterMgr> {
 public:
   __declspec(noinline) CUIRegisterMgr();
+  ~CUIRegisterMgr() override;
   bool IsRegistered(int key);
   void Register(int key, std::function<CUIFrameWnd*()> factory);
   CUIFrameWnd* Create(int key);

@@ -41,6 +41,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <new>
 #include <format>
 #include <windows.h>
@@ -3255,6 +3256,18 @@ CUIRegisterMgr::CUIRegisterMgr() {
   InitializeCriticalSection(&this->lock);
 }
 
+// OFFSET: 0x009EB560
+// FUNCTION: fn_49323
+CUIRegisterMgr::~CUIRegisterMgr() {
+  if (this->SaveTemporary()) {
+    std::remove(g_uiInfoPath);
+    if (std::rename(g_uiInfoTempPath, g_uiInfoPath) != 0) {
+      std::remove(g_uiInfoTempPath);
+    }
+  }
+  DeleteCriticalSection(&this->lock);
+}
+
 // OFFSET: 0x009EB770
 // FUNCTION: fn_14555
 CUIFrameWnd* CUIRegisterMgr::Create(int key) {
@@ -3504,6 +3517,14 @@ CUIAdventureGuide::CUIAdventureGuide()
     : background(nullptr), titleBar(nullptr), characterInfo(nullptr), titleText(nullptr), intro(nullptr), quest(nullptr), monster(nullptr), item(nullptr),
       tabs(nullptr) {
 }
+
+// OFFSET: 0x009DA130
+// FUNCTION: fn_49324
+CUIAdventureGuide::~CUIAdventureGuide() = default;
+
+// OFFSET: 0x009DA180
+// FUNCTION: fn_49325
+AdventureGuide::CUICharacterInfo::~CUICharacterInfo() = default;
 
 class TitleBarHelper : public CUITitleBar {
 public:
