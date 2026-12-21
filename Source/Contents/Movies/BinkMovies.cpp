@@ -12,6 +12,13 @@
 #include <cmath>
 #include <new>
 
+// OFFSET: 0x007AFDB0
+// FUNCTION: fn_49180
+template <>
+inline std::list<vector3d>::~list() noexcept {
+  this->_Tidy();
+}
+
 // OFFSET: 0x007AFAC0
 // FUNCTION: fn_46531
 NamedBinkMovie::NamedBinkMovie() : decoder(nullptr), radius(150.0f) {
