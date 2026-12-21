@@ -74,6 +74,7 @@ public:
   void InitializeMailActions();
   void RequestAllMailActions();
   void RequestMailAttachments(int type, std::int64_t mailId);
+  void RequestAllAttachments();
   bool RequestMailAction(int type, std::int64_t mailId);
 
   /* 0130 */ UIBmpRadioBtn* mailTab;

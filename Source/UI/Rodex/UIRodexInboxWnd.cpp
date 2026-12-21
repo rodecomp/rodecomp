@@ -852,17 +852,19 @@ void UIRodexInboxWnd::RequestAllMailActions() {
   }
 }
 
-// INLINED
-static void RequestAllAttachments(UIRodexInboxWnd* window) {
-  if (window->searchActive == 1) {
-    for (std::vector<RodexMailEntry>::iterator entry = window->searchResults.begin(); entry != window->searchResults.end(); ++entry) {
+// OFFSET: 0x008077C0
+// FUNCTION: fn_48969
+void UIRodexInboxWnd::RequestAllAttachments() {
+  if (this->searchActive == 1) {
+    for (std::vector<RodexMailEntry>::iterator entry = this->searchResults.begin(); entry != this->searchResults.end(); ++entry) {
       if (entry->first == 0) {
-        RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(entry->second);
-        if (mail != g_rodexMailStore->m_mails0.end() && mail->second.isKnownSender <= 0) {
+        RodexMailMap& mails = g_rodexMailStore->m_mails0;
+        RodexMailMap::iterator mail = mails.find(entry->second);
+        if (mail != mails.end() && mail->second.isKnownSender <= 0) {
           continue;
         }
       }
-      window->RequestMailAttachments(entry->first, entry->second);
+      this->RequestMailAttachments(entry->first, entry->second);
     }
   } else {
     const int mailType = g_rodexMailStore->inboxType;
@@ -870,7 +872,7 @@ static void RequestAllAttachments(UIRodexInboxWnd* window) {
     if (mails != nullptr) {
       for (RodexMailMap::iterator mail = mails->begin(); mail != mails->end(); ++mail) {
         if (mail->second.isKnownSender > 0) {
-          window->RequestMailAttachments(mailType, mail->first);
+          this->RequestMailAttachments(mailType, mail->first);
         }
       }
     }
@@ -1198,7 +1200,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
       const std::string confirmation = FormatOwnedString(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_ALL), type.c_str());
       if (g_windowMgr.Confirm(confirmation.c_str(), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        RequestAllAttachments(this);
+        this->RequestAllAttachments();
       }
       break;
     }
