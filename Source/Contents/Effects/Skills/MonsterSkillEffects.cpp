@@ -1640,9 +1640,7 @@ __forceinline void CFromTheAbyssEffect::ProcessEmitter(CEZ2STRParticle* emitter)
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
   vector3d viewPosition = Transformed(view, origin);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-  viewPosition.x += emitter->offset.x;
-  viewPosition.y += emitter->offset.y;
-  viewPosition.z += emitter->offset.z;
+  viewPosition += emitter->offset;
   emitter->position = Transformed(inverse, viewPosition);
   emitter->Process(0.0f, 0.0f, 0.0f);
 }
