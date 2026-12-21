@@ -1591,19 +1591,6 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
   }
 
   switch (particle.second.kind) {
-  case ABYSS_PARTICLE_DIE:
-    if (IsEmitterAlive(emitter) != true) {
-      FreeParticle(emitter);
-      AbyssParticle& entry = this->particles[id];
-      entry.kind = ABYSS_PARTICLE_INACTIVE;
-      entry.emitter = nullptr;
-      return;
-    }
-    this->ProcessEmitter(emitter);
-    break;
-  case ABYSS_PARTICLE_LOOP:
-    this->ProcessEmitter(emitter);
-    break;
   case ABYSS_PARTICLE_CREATE:
     if (IsEmitterAlive(emitter) != true) {
       const double scale = emitter->m_scale;
@@ -1624,6 +1611,19 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
       this->particles[id] = entry;
       return;
     }
+    this->ProcessEmitter(emitter);
+    break;
+  case ABYSS_PARTICLE_DIE:
+    if (IsEmitterAlive(emitter) != true) {
+      FreeParticle(emitter);
+      AbyssParticle& entry = this->particles[id];
+      entry.kind = ABYSS_PARTICLE_INACTIVE;
+      entry.emitter = nullptr;
+      return;
+    }
+    this->ProcessEmitter(emitter);
+    break;
+  case ABYSS_PARTICLE_LOOP:
     this->ProcessEmitter(emitter);
     break;
   }
