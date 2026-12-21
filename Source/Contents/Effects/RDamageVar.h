@@ -3,7 +3,7 @@
 
 class RDamageVar {
 public:
-  RDamageVar() : damageValue(0) {}
+  RDamageVar();
   virtual ~RDamageVar();
 
   /* 0004 */ int damageValue;
