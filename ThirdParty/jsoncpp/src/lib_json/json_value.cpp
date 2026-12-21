@@ -187,6 +187,8 @@ Value::CZString::CZString( int index )
 {
 }
 
+// OFFSET: 0x006DFB30
+// FUNCTION: fn_49780
 Value::CZString::CZString( const char *cstr, DuplicationPolicy allocate )
    : cstr_( allocate == duplicate ? valueAllocator()->makeMemberName(cstr) 
                                   : cstr )
@@ -194,6 +196,8 @@ Value::CZString::CZString( const char *cstr, DuplicationPolicy allocate )
 {
 }
 
+// OFFSET: 0x006DFAC0
+// FUNCTION: fn_49781
 Value::CZString::CZString( const CZString &other )
 : cstr_( other.index_ != noDuplication &&  other.cstr_ != 0
                 ?  valueAllocator()->makeMemberName( other.cstr_ )
@@ -226,6 +230,8 @@ Value::CZString::operator =( const CZString &other )
    return *this;
 }
 
+// OFFSET: 0x006E1490
+// FUNCTION: fn_49782
 bool 
 Value::CZString::operator<( const CZString &other ) const 
 {
@@ -234,6 +240,8 @@ Value::CZString::operator<( const CZString &other ) const
    return index_ < other.index_;
 }
 
+// OFFSET: 0x006E0D40
+// FUNCTION: fn_49783
 bool 
 Value::CZString::operator==( const CZString &other ) const 
 {
@@ -374,6 +382,8 @@ Value::Value( const char *value )
 }
 
 
+// OFFSET: 0x006E02E0
+// FUNCTION: fn_49784
 Value::Value( const char *beginValue, 
               const char *endValue )
    : type_( stringValue )
@@ -403,6 +413,8 @@ Value::Value( const std::string &value )
 
 }
 
+// OFFSET: 0x006E0250
+// FUNCTION: fn_49785
 Value::Value( const StaticString &value )
    : type_( stringValue )
    , allocated_( false )
@@ -544,6 +556,8 @@ Value::operator=( const Value &other )
    return *this;
 }
 
+// OFFSET: 0x006E4320
+// FUNCTION: fn_49786
 void 
 Value::swap( Value &other )
 {
@@ -701,6 +715,8 @@ Value::operator ==( const Value &other ) const
    return 0;  // unreachable
 }
 
+// OFFSET: 0x006E0F70
+// FUNCTION: fn_49787
 bool 
 Value::operator !=( const Value &other ) const
 {
@@ -972,6 +988,8 @@ Value::operator!() const
 }
 
 
+// OFFSET: 0x006E25C0
+// FUNCTION: fn_49788
 void 
 Value::clear()
 {
@@ -1109,6 +1127,8 @@ Value::get( UInt index,
 }
 
 
+// OFFSET: 0x006E3300
+// FUNCTION: fn_49789
 bool 
 Value::isValidIndex( UInt index ) const
 {
@@ -1155,6 +1175,8 @@ Value::operator[]( const std::string &key ) const
    return (*this)[ key.c_str() ];
 }
 
+// OFFSET: 0x006E0FB0
+// FUNCTION: fn_49790
 Value &
 Value::operator[]( const StaticString &key )
 {
@@ -1198,6 +1220,8 @@ Value::get( const char *key,
 }
 
 
+// OFFSET: 0x006E2AB0
+// FUNCTION: fn_49791
 Value 
 Value::get( const std::string &key,
             const Value &defaultValue ) const
@@ -1233,6 +1257,8 @@ Value::removeMember( const char* key )
 #endif
 }
 
+// OFFSET: 0x006E3940
+// FUNCTION: fn_49792
 Value
 Value::removeMember( const std::string &key )
 {
@@ -1248,6 +1274,8 @@ Value::get( const CppTL::ConstString &key,
 }
 # endif
 
+// OFFSET: 0x006E3260
+// FUNCTION: fn_49793
 bool 
 Value::isMember( const char *key ) const
 {
@@ -1256,6 +1284,8 @@ Value::isMember( const char *key ) const
 }
 
 
+// OFFSET: 0x006E3240
+// FUNCTION: fn_49794
 bool 
 Value::isMember( const std::string &key ) const
 {
@@ -1353,6 +1383,8 @@ Value::isUInt() const
 }
 
 
+// OFFSET: 0x006E3220
+// FUNCTION: fn_49795
 bool 
 Value::isIntegral() const
 {
@@ -1369,6 +1401,8 @@ Value::isDouble() const
 }
 
 
+// OFFSET: 0x006E3290
+// FUNCTION: fn_49796
 bool 
 Value::isNumeric() const
 {
@@ -1401,6 +1435,8 @@ Value::isObject() const
 }
 
 
+// OFFSET: 0x006E41F0
+// FUNCTION: fn_49797
 void 
 Value::setComment( const char *comment,
                    CommentPlacement placement )
@@ -1756,6 +1792,8 @@ Path::resolve( const Value &root ) const
 }
 
 
+// OFFSET: 0x006E3CA0
+// FUNCTION: fn_49798
 Value 
 Path::resolve( const Value &root, 
                const Value &defaultValue ) const
@@ -1783,6 +1821,8 @@ Path::resolve( const Value &root,
 }
 
 
+// OFFSET: 0x006E3440
+// FUNCTION: fn_49799
 Value &
 Path::make( Value &root ) const
 {
