@@ -18,7 +18,10 @@ public:
 
 class UIListBoxAgit : public UIListBox {
 public:
-  using UIListBox::UIListBox;
+  // OFFSET: 0x009540C0
+  // FUNCTION: fn_49682
+  UIListBoxAgit() : UIListBox() {
+  }
   void OnCreate(int width, int height) override;
   void OnLBtnDown(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
