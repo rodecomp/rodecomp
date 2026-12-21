@@ -2792,6 +2792,8 @@ size_t SmallString::StringSize()
 // OFFSET: 0x00C85EF0
 // FUNCTION: fn_49836
 LargeString::LargeString() : unicode_(-1), richtext_(0), phonetic_(0) {};
+// OFFSET: 0x00C89900
+// FUNCTION: fn_49956
 LargeString::~LargeString() {};
 // OFFSET: 0x00C85E70
 // FUNCTION: fn_20512
