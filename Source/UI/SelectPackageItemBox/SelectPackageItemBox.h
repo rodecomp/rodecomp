@@ -57,6 +57,20 @@ public:
 };
 }
 
+template <>
+// OFFSET: 0x00A68B20
+// FUNCTION: fn_49461
+inline std::_Func_class<void, SelectPackageItemBox::CUIItemInfo*, const ITEM_INFO&>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x00A68B50
+// FUNCTION: fn_49462
+inline std::_Func_class<void, SelectPackageItemBox::CUITabInfo*, const SelectPackageItemBox::CTabInfoData&>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
 class CUISelectPackageItemBox : public CUIFrameWnd {
 public:
   __declspec(noinline) CUISelectPackageItemBox();
