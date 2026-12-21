@@ -128,23 +128,12 @@ void UIAchTab::Create(int tabWidth, int groupHeight, int subHeight, unsigned cha
   this->groupHeight = groupHeight;
   this->subHeight = subHeight;
   this->tabState = tabState;
-  if (selectedGroupColor == 0) {
-    selectedGroupColor = 0x9C1810;
-  }
-  this->selectedGroupColor = selectedGroupColor;
-  if (groupColor == 0) {
-    groupColor = 0x9C6B5A;
-  }
-  this->groupColor = groupColor;
-  if (selectedSubColor == 0) {
-    selectedSubColor = 0x9B6A59;
-  }
-  this->selectedSubColor = selectedSubColor;
-  if (subColor == 0) {
-    subColor = 0x9B6A59;
-  }
-  this->subColor = subColor;
-  this->ClearGroups();
+  this->selectedGroupColor = selectedGroupColor ? selectedGroupColor : 0x9C1810;
+  this->groupColor = groupColor ? groupColor : 0x9C6B5A;
+  this->selectedSubColor = selectedSubColor ? selectedSubColor : 0x9B6A59;
+  this->subColor = subColor ? subColor : 0x9B6A59;
+  UIAchTab* tabs[1] = {this};
+  tabs[0]->ClearGroups();
 
   this->scrollBar = new UIAchScrollBar();
   this->scrollBar->Configure(this->scrollBarX, 0, 1, this->visibleSubs * this->subHeight);
@@ -248,21 +237,7 @@ bool UIAchTab::HitTestTab(int x, int y, int* a, int* b) {
 void UIAchievementWnd::CreateTab() {
   UIAchTab* tab = new (std::nothrow) UIAchTab();
   this->tab = tab;
-  tab->OnCreate(0, 0);
-  tab->tabWidth = 102;
-  tab->groupHeight = 40;
-  tab->subHeight = 26;
-  tab->tabState = 0;
-  tab->selectedGroupColor = 0x9C1810;
-  tab->groupColor = 0x9C6B5A;
-  tab->selectedSubColor = 0x9B6A59;
-  tab->subColor = 0x9B6A59;
-  UIAchTab* tabs[1] = {tab};
-  tabs[0]->ClearGroups();
-
-  tab->scrollBar = new UIAchScrollBar();
-  tab->scrollBar->Configure(tab->scrollBarX, 0, 1, tab->visibleSubs * tab->subHeight);
-  tab->AddChild(tab->scrollBar);
+  tab->Create(102, 40, 26, 0, 0, 0, 0, 0);
 
   this->tab->Move(0, 63);
   this->AddChild(this->tab);
